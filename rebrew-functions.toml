@@ -297878,13 +297878,14 @@ updated_by = "test"
 ["GOLD.0x00575b20"]
 size = 1976
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:58:42+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:35+00:00"
 symbol = "_d2_StepTutorialStateMachine"
 name = "d2_StepTutorialStateMachine"
 kind = "FUNCTION"
-file = "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 similarity = 96.425602
+moved_from = "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c"
 
 ["GOLD.0x00575b20".verification]
 source_hash = "06c6ea2d06f718e553e151cbb2ce604e21fe7abc25af130726af832c3486aaef"
@@ -298048,13 +298049,13 @@ updated_by = "test"
 size = 11
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:23+00:00"
-file = "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c"
+updated_at = "2026-12-26T02:02:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_PauseTutorialUpdates"
 kind = "FUNCTION"
 name = "d2_PauseTutorialUpdates"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ClearFlag0x6f2660.c"
+moved_from = "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c"
 
 ["GOLD.0x005762e0".verification]
 source_hash = "67938745d5723f37d5dc099f8ed77a95c575ad96cddd2dbe251aee04fda945a1"
@@ -298082,13 +298083,13 @@ measured_at = "2026-12-24T21:43:24+00:00"
 size = 11
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:23+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c"
+updated_at = "2026-12-26T02:02:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_ResumeTutorialUpdates"
 kind = "FUNCTION"
 name = "d2_ResumeTutorialUpdates"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_SetFlag0x6f2660.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c"
 
 ["GOLD.0x005762f0".verification]
 source_hash = "e851d1eef5f6497c628bbf49793d90b09a7607aa4480e7d4f16cfd67787f2e3e"
@@ -298115,13 +298116,14 @@ measured_at = "2026-12-24T21:43:24+00:00"
 ["GOLD.0x00576300"]
 size = 763
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:44:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_DispatchTutorialInput"
 symbol = "_d2_DispatchTutorialInput"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c"
 
 ["GOLD.0x00576300".verification]
 source_hash = "23b9ea229d2beab8dc9630fc933ab8e4703ccc7ecac65ba0548b4fb6fc30f13c"
@@ -298253,12 +298255,13 @@ kind = "FUNCTION"
 size = 125
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c"
+updated_at = "2026-12-26T02:03:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_DispatchTutorialEvent"
 symbol = "_d2_DispatchTutorialEvent"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c"
 
 ["GOLD.0x00576600".verification]
 source_hash = "30babe80f9a4925e0c67f0778acfac0b3ba7c371635fd32e6834b238c43ed2dc"
@@ -298351,12 +298354,13 @@ kind = "FUNCTION"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:12:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
+updated_at = "2026-12-26T02:03:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_TutorialAllowsFlag"
 kind = "FUNCTION"
 name = "d2_TutorialAllowsFlag"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
 
 ["GOLD.0x00576680".verification]
 source_hash = "c720c9a0bca70ceacd9a2c3bb29548ab553a46e4574b4752d21e5426ebdf80cb"
@@ -298384,12 +298388,13 @@ measured_at = "2026-12-24T22:14:54+00:00"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c"
+updated_at = "2026-12-26T02:03:17+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_IsTutorialActionAllowed"
 kind = "FUNCTION"
 name = "d2_IsTutorialActionAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c"
 
 ["GOLD.0x005766d0".verification]
 source_hash = "93e70fdadaf80a1d51f45c8a09f55affb3d2bb69fe7b4d65ad3844f2fbce3426"
@@ -298417,12 +298422,13 @@ measured_at = "2026-12-24T22:14:54+00:00"
 size = 40
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c"
+updated_at = "2026-12-26T02:03:23+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CanCloseWindowDuringTutorial"
 kind = "FUNCTION"
 name = "d2_CanCloseWindowDuringTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c"
 
 ["GOLD.0x00576720".verification]
 source_hash = "730ca1c7801ea824a840fd9ae92705e0a67752cd61289e37c31c41f28205d97f"
@@ -298450,12 +298456,13 @@ measured_at = "2026-12-24T22:14:54+00:00"
 size = 30
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c"
+updated_at = "2026-12-26T02:03:29+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_IsTutorialStepAllowed"
 kind = "FUNCTION"
 name = "d2_IsTutorialStepAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c"
 
 ["GOLD.0x00576750".verification]
 source_hash = "3046958e42fab3076ae9d93c6b4d177dfa534e183c2495d36e2b205bc7f41004"
@@ -298495,12 +298502,13 @@ updated_by = "test"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutMsg1aNotCat12Node74.c"
+updated_at = "2026-12-26T02:03:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutMsg1aNotCat12Node74"
 kind = "FUNCTION"
 name = "d2_CheckTutMsg1aNotCat12Node74"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutMsg1aNotCat12Node74.c"
 
 ["GOLD.0x00576770".verification]
 source_hash = "c5bfdbe7a08f7f4851a9d03ea862c8561e568c10c68e1993259ae25a63812e61"
@@ -298528,12 +298536,13 @@ measured_at = "2026-12-24T22:14:54+00:00"
 size = 131
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausGate.c"
+updated_at = "2026-12-26T02:03:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh2RathausGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh2RathausGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausGate.c"
 
 ["GOLD.0x005767c0".verification]
 source_hash = "26ec6e1997a307db725d1d8dd3c45c09eaf9ac9ceac5e8a2330dabc0044d65fb"
@@ -298561,12 +298570,13 @@ measured_at = "2026-12-24T22:14:54+00:00"
 size = 67
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausAction110.c"
+updated_at = "2026-12-26T02:03:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh2RathausAction110"
 kind = "FUNCTION"
 name = "d2_CheckTutCh2RathausAction110"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausAction110.c"
 
 ["GOLD.0x00576850".verification]
 source_hash = "3449700c0a91fefddb3da902834aa1339373dabbba955fb8e45eb8ccbd4e407c"
@@ -298594,12 +298604,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 25
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c"
+updated_at = "2026-12-26T02:03:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutorialStep0x1a"
 symbol = "_d2_CheckTutorialStep0x1a"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c"
 
 ["GOLD.0x005768a0".verification]
 source_hash = "f4f9f08073d044107b4f99281a5b817fe0ae6ea5e64b82be997877325bc2523a"
@@ -298704,12 +298715,13 @@ kind = "FUNCTION"
 size = 54
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2RathausMsg19.c"
+updated_at = "2026-12-26T02:03:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_AllowTutCh2RathausMsg19"
 kind = "FUNCTION"
 name = "d2_AllowTutCh2RathausMsg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2RathausMsg19.c"
 
 ["GOLD.0x005768c0".verification]
 source_hash = "9275f2c0d1bf9c63fbb53991b5da61ecbdc8006fbf62048b8ded2e707706689a"
@@ -298749,12 +298761,13 @@ updated_by = "test"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Msg19.c"
+updated_at = "2026-12-26T02:04:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_AllowTutCh2Cat0fOr02Msg19"
 kind = "FUNCTION"
 name = "d2_AllowTutCh2Cat0fOr02Msg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Msg19.c"
 
 ["GOLD.0x00576900".verification]
 source_hash = "669be9d5831eeff59a7d5a78fc76667ae0fa9820209bc8d8e83883d861338204"
@@ -298782,12 +298795,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Or12Msg19.c"
+updated_at = "2026-12-26T02:04:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_AllowTutCh2Cat0fOr02Or12Msg19"
 kind = "FUNCTION"
 name = "d2_AllowTutCh2Cat0fOr02Or12Msg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Or12Msg19.c"
 
 ["GOLD.0x00576940".verification]
 source_hash = "d69ed9d2526d6882bd6b24fae8075cdc1b3fa8688f4d2fad54f0f953cb4ff01e"
@@ -298815,12 +298829,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 247
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c"
+updated_at = "2026-12-26T02:04:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh1FocusStep"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh1FocusStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c"
 
 ["GOLD.0x00576990".verification]
 source_hash = "0f43b2923e0266cdb15b78bc562b694ae2704ff0cedc7d39dc2703d507ec8e9e"
@@ -298872,12 +298887,13 @@ updated_by = "test"
 size = 95
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c"
+updated_at = "2026-12-26T02:04:22+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh1Cat0aStep"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh1Cat0aStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c"
 
 ["GOLD.0x00576a90".verification]
 source_hash = "cea1a8488f33d024d3a4bf7bbeb96148f1a2393db4dd7d656287a099ac8abf1a"
@@ -298916,13 +298932,14 @@ updated_by = "test"
 ["GOLD.0x00576af0"]
 size = 112
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step2Done.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2Step2Done"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2Step2Done"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step2Done.c"
 
 ["GOLD.0x00576af0".verification]
 source_hash = "fdc70cc3be677c692ad5cb85573b93753580828900cf652f58a129335a501d25"
@@ -298949,13 +298966,14 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x00576b60"]
 size = 33
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:34+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_InitTutCh2RathausStep"
 kind = "FUNCTION"
 symbol = "_d2_InitTutCh2RathausStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c"
 
 ["GOLD.0x00576b60".verification]
 source_hash = "134522aa00ec316f015548902d21410e653a78a1c09b88a12e9e94a79a411f9d"
@@ -298982,13 +299000,14 @@ measured_at = "2026-12-24T20:27:39+00:00"
 ["GOLD.0x00576b90"]
 size = 73
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:06:40+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step3Done.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2Step3Done"
 symbol = "_d2_CheckTutCh2Step3Done"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step3Done.c"
 
 ["GOLD.0x00576b90".verification]
 source_hash = "28e10057fe5a81dd364e19ca40e96ea9a6374b891ef6e19b055d246d092a2eca"
@@ -299086,13 +299105,14 @@ kind = "FUNCTION"
 ["GOLD.0x00576be0"]
 size = 73
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:06:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausStepDone.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2RathausStepDone"
 symbol = "_d2_CheckTutCh2RathausStepDone"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausStepDone.c"
 
 ["GOLD.0x00576be0".verification]
 source_hash = "d5d06cbdc9dacbd7a8f810b409a49e0543a49c9c9bf91a40735d941f46c90208"
@@ -299191,12 +299211,13 @@ kind = "FUNCTION"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c"
+updated_at = "2026-12-26T02:04:51+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh2Action110Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh2Action110Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c"
 
 ["GOLD.0x00576c30".verification]
 source_hash = "1eb2f9add27f695b1040614eb49d1dc1ae2ce31d7d13ecf9e38dfa77beafb95c"
@@ -299236,12 +299257,13 @@ updated_by = "test"
 size = 192
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c"
+updated_at = "2026-12-26T02:04:57+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh2Cat0dStep"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh2Cat0dStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c"
 
 ["GOLD.0x00576c80".verification]
 source_hash = "569f8789fc01101e44b2c9bfaa5fe9fefe2f783a8e4d0151aa7a548274708cb4"
@@ -299280,13 +299302,14 @@ updated_by = "test"
 ["GOLD.0x00576d40"]
 size = 42
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:58:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:05:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_FocusTutorialBuilding0x0a"
 kind = "FUNCTION"
 symbol = "_d2_FocusTutorialBuilding0x0a"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c"
 
 ["GOLD.0x00576d40".verification]
 source_hash = "4a5cc03bb5330d6cfbf1bc477bb36b46c8b39af0c0f3732243b19dd5e4333d1c"
@@ -299314,12 +299337,13 @@ measured_at = "2026-12-24T20:27:39+00:00"
 size = 146
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c"
+updated_at = "2026-12-26T02:05:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh2Node13Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh2Node13Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c"
 
 ["GOLD.0x00576d70".verification]
 source_hash = "9fdf7edc9b143189f7b20b082b6594cdfaf55751adb09902c493a21b2fff1037"
@@ -299359,12 +299383,13 @@ updated_by = "test"
 size = 72
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c"
+updated_at = "2026-12-26T02:05:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh2Node74Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh2Node74Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c"
 
 ["GOLD.0x00576e10".verification]
 source_hash = "43de37b573c3d06d649cb805349bc550aa8379e2941f26292ec412fdc4a92ce2"
@@ -299404,12 +299429,13 @@ updated_by = "test"
 size = 295
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c"
+updated_at = "2026-12-26T02:06:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh4Cat12Msg10Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh4Cat12Msg10Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c"
 
 ["GOLD.0x00576e60".verification]
 source_hash = "25fce53b49f436532cee40e256a1f4cfa7a122117bbe4f458006830f9ba2dbee"
@@ -299449,12 +299475,13 @@ updated_by = "test"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action0cGate.c"
+updated_at = "2026-12-26T02:06:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh4Cat12Action0cGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh4Cat12Action0cGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action0cGate.c"
 
 ["GOLD.0x00576f90".verification]
 source_hash = "ccdde54d25730b9620e2d7a0dfcf0fcbebf919153ee7d84f2ec9b977742243eb"
@@ -299482,12 +299509,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 297
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c"
+updated_at = "2026-12-26T02:06:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh4Cat12Msg11Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh4Cat12Msg11Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c"
 
 ["GOLD.0x00577000".verification]
 source_hash = "fc5767b5ac36c5839a374945c2e4cce2b5de44fa8e87730da0ad5e44c7718f93"
@@ -299527,12 +299555,13 @@ updated_by = "test"
 size = 99
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action78Gate.c"
+updated_at = "2026-12-26T02:07:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh4Cat12Action78Gate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh4Cat12Action78Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action78Gate.c"
 
 ["GOLD.0x00577130".verification]
 source_hash = "632f478da0f1d69158c129788b5d6bebc49c2c6c32ee8214569cea6a3638ce6d"
@@ -299560,12 +299589,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 307
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c"
+updated_at = "2026-12-26T02:07:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh4Cat02Msg10Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh4Cat02Msg10Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c"
 
 ["GOLD.0x005771a0".verification]
 source_hash = "af2527300c6c6fa1ec5c7224c41aeae7b8f43915b6f27dbfe07606114caff993"
@@ -299605,12 +299635,13 @@ updated_by = "test"
 size = 117
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat02ActionGate.c"
+updated_at = "2026-12-26T02:07:14+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh4Cat02ActionGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh4Cat02ActionGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat02ActionGate.c"
 
 ["GOLD.0x005772e0".verification]
 source_hash = "5fc930c673ba18f2d8ee89b2b16b689fb7aa942d98c5f47e409805fb8e3b44a5"
@@ -299638,12 +299669,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c"
+updated_at = "2026-12-26T02:07:20+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GrantTutorialGold"
 kind = "FUNCTION"
 name = "d2_GrantTutorialGold"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c"
 
 ["GOLD.0x00577360".verification]
 source_hash = "75b7f9bc6a91dae6052268295cff2f3129b0c69de0582e8786ca6340eda82f22"
@@ -299671,12 +299703,13 @@ measured_at = "2026-12-24T20:27:39+00:00"
 size = 47
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Action155Gate.c"
+updated_at = "2026-12-26T02:07:26+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh3Action155Gate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh3Action155Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Action155Gate.c"
 
 ["GOLD.0x005773a0".verification]
 source_hash = "bf12aec58bb4dcc92822d2aaa13cf663ce3466188abbeb7238f53ae7bfa9b42f"
@@ -299703,13 +299736,14 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x005773d0"]
 size = 153
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:58:59+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "cm_SendPlayerReturnToBuilding"
 kind = "FUNCTION"
 symbol = "_cm_SendPlayerReturnToBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c"
 
 ["GOLD.0x005773d0".verification]
 source_hash = "b30ca493c111f0919309d8ef26020e3d587a5781a8d87af0ab33ad676927c1ae"
@@ -299737,12 +299771,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 120
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c"
+updated_at = "2026-12-26T02:07:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh3Cat0aBuildGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh3Cat0aBuildGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c"
 
 ["GOLD.0x00577470".verification]
 source_hash = "c82026c577fb901e7cf01a63ce12e03d11487e723106d86f065d4a64351641d6"
@@ -299770,12 +299805,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 92
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c"
+updated_at = "2026-12-26T02:07:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GrantTutorialLumber"
 kind = "FUNCTION"
 name = "d2_GrantTutorialLumber"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c"
 
 ["GOLD.0x005774f0".verification]
 source_hash = "8b36f1ba6931b7e33d4b89e7839a5ff6cb2aa10efb960ced4ac638fad874856e"
@@ -299803,12 +299839,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh5Msg29Node155Gate.c"
+updated_at = "2026-12-26T02:07:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh5Msg29Node155Gate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh5Msg29Node155Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh5Msg29Node155Gate.c"
 
 ["GOLD.0x00577550".verification]
 source_hash = "a2b347040d62c126f667494804eabbf26999ca6ba0a3fbb7ecd8e62ad4a7d333"
@@ -299836,12 +299873,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 67
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:11:07+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
+updated_at = "2026-12-26T02:07:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GetTutCh5SubStep"
 kind = "FUNCTION"
 name = "d2_GetTutCh5SubStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
 
 ["GOLD.0x00577590".verification]
 source_hash = "d12cdf68f6818dc18f863ee194fcbc37ffa1c234b4c9df970e088060e95166a8"
@@ -299869,12 +299907,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 9
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c"
+updated_at = "2026-12-26T02:08:03+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GetTutSubStepIndex"
 symbol = "_d2_GetTutSubStepIndex"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c"
 
 ["GOLD.0x005775e0".verification]
 source_hash = "a518d934eee3ddf50acaba1987a9f6f322b086ea110b9c3c96c2af5259a4aa35"
@@ -299939,12 +299978,13 @@ kind = "FUNCTION"
 size = 181
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c"
+updated_at = "2026-12-26T02:08:09+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh3Cat12BuyGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh3Cat12BuyGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c"
 
 ["GOLD.0x005775f0".verification]
 source_hash = "0b03a155133da31842438c097851000a9eca32df0d5ce314eb45b404c775e788"
@@ -299972,12 +300012,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 93
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c"
+updated_at = "2026-12-26T02:08:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GetTutCh3SubStep"
 kind = "FUNCTION"
 name = "d2_GetTutCh3SubStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c"
 
 ["GOLD.0x005776b0".verification]
 source_hash = "55cb2271e8dd0ae740325222d9e825943145affe4d39827f567cd51e31b6d29e"
@@ -300005,12 +300046,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c"
+updated_at = "2026-12-26T02:08:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh3Msg26Node1d0Gate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh3Msg26Node1d0Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c"
 
 ["GOLD.0x00577710".verification]
 source_hash = "5a023fcca90a4add724e32d7302050c5f6938183aef7b447e8c2f3765cda4887"
@@ -300038,12 +300080,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 56
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c"
+updated_at = "2026-12-26T02:08:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_AdvanceTutCh3BookCue"
 kind = "FUNCTION"
 name = "d2_AdvanceTutCh3BookCue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c"
 
 ["GOLD.0x00577750".verification]
 source_hash = "65f255d7ea2f5db3921c0a0cfcc5bda01b7e8b18e626b3485857ca79e7c1f13d"
@@ -300083,12 +300126,13 @@ updated_by = "test"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:58+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c"
+updated_at = "2026-12-26T02:08:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_FocusTutorialBuilding0x12"
 kind = "FUNCTION"
 name = "d2_FocusTutorialBuilding0x12"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c"
 
 ["GOLD.0x00577790".verification]
 source_hash = "64b5362534518c077ecc0a7fddf092bf4e91d394f69d3523cfc9965a421a2a8a"
@@ -300116,12 +300160,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 120
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:45+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c"
+updated_at = "2026-12-26T02:08:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_FocusTutorialBuilding0x02"
 kind = "FUNCTION"
 name = "d2_FocusTutorialBuilding0x02"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c"
 
 ["GOLD.0x00577800".verification]
 source_hash = "8b701087d2ca86df718a3ee614ff72278ada4f9ce0f12a4953392ab85bdb4e8c"
@@ -300149,12 +300194,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c"
+updated_at = "2026-12-26T02:08:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GrantTutorialCh5Reward"
 kind = "FUNCTION"
 name = "d2_GrantTutorialCh5Reward"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c"
 
 ["GOLD.0x00577880".verification]
 source_hash = "0caf7f79f5f2ae878a4ba0e62834871de61def21a6232960b875ab49c53432a3"
@@ -300181,13 +300227,14 @@ measured_at = "2026-12-24T20:27:39+00:00"
 ["GOLD.0x005778d0"]
 size = 117
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_RunTutorialOfficeStep"
 kind = "FUNCTION"
 symbol = "_d2_RunTutorialOfficeStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c"
 
 ["GOLD.0x005778d0".verification]
 source_hash = "336828300d77c17d6d9774db748f8dab7a88e695fa0e627033e3357682406b16"
@@ -506039,13 +506086,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x00575860"]
 size = 1976
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:22:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_StepTutorialStateMachine"
 kind = "FUNCTION"
 symbol = "_d2_StepTutorialStateMachine"
 similarity = 96.185737
+moved_from = "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c"
 
 ["GOLDDE.0x00575860".verification]
 source_hash = "06c6ea2d06f718e553e151cbb2ce604e21fe7abc25af130726af832c3486aaef"
@@ -506079,13 +506127,13 @@ updated_by = "test"
 size = 11
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c"
+updated_at = "2026-12-26T02:02:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_PauseTutorialUpdates"
 kind = "FUNCTION"
 symbol = "_d2_PauseTutorialUpdates"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ClearFlag0x6f2660.c"
+moved_from = "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c"
 
 ["GOLDDE.0x00576020".verification]
 source_hash = "67938745d5723f37d5dc099f8ed77a95c575ad96cddd2dbe251aee04fda945a1"
@@ -506113,13 +506161,13 @@ measured_at = "2026-12-24T21:45:00+00:00"
 size = 11
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c"
+updated_at = "2026-12-26T02:02:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_ResumeTutorialUpdates"
 kind = "FUNCTION"
 symbol = "_d2_ResumeTutorialUpdates"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_SetFlag0x6f2660.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c"
 
 ["GOLDDE.0x00576030".verification]
 source_hash = "e851d1eef5f6497c628bbf49793d90b09a7607aa4480e7d4f16cfd67787f2e3e"
@@ -506146,13 +506194,14 @@ measured_at = "2026-12-24T21:45:00+00:00"
 ["GOLDDE.0x00576040"]
 size = 763
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_DispatchTutorialInput"
 kind = "FUNCTION"
 symbol = "_d2_DispatchTutorialInput"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c"
 
 ["GOLDDE.0x00576040".verification]
 source_hash = "23b9ea229d2beab8dc9630fc933ab8e4703ccc7ecac65ba0548b4fb6fc30f13c"
@@ -506179,13 +506228,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576340"]
 size = 125
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_DispatchTutorialEvent"
 kind = "FUNCTION"
 symbol = "_d2_DispatchTutorialEvent"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c"
 
 ["GOLDDE.0x00576340".verification]
 source_hash = "30babe80f9a4925e0c67f0778acfac0b3ba7c371635fd32e6834b238c43ed2dc"
@@ -506212,13 +506262,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005763c0"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_TutorialAllowsFlag"
 kind = "FUNCTION"
 symbol = "_d2_TutorialAllowsFlag"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
 
 ["GOLDDE.0x005763c0".verification]
 source_hash = "c720c9a0bca70ceacd9a2c3bb29548ab553a46e4574b4752d21e5426ebdf80cb"
@@ -506245,13 +506296,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576410"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:17+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_IsTutorialActionAllowed"
 kind = "FUNCTION"
 symbol = "_d2_IsTutorialActionAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c"
 
 ["GOLDDE.0x00576410".verification]
 source_hash = "93e70fdadaf80a1d51f45c8a09f55affb3d2bb69fe7b4d65ad3844f2fbce3426"
@@ -506278,13 +506330,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576460"]
 size = 40
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:23+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CanCloseWindowDuringTutorial"
 kind = "FUNCTION"
 symbol = "_d2_CanCloseWindowDuringTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c"
 
 ["GOLDDE.0x00576460".verification]
 source_hash = "730ca1c7801ea824a840fd9ae92705e0a67752cd61289e37c31c41f28205d97f"
@@ -506311,13 +506364,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576490"]
 size = 30
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:29+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_IsTutorialStepAllowed"
 kind = "FUNCTION"
 symbol = "_d2_IsTutorialStepAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c"
 
 ["GOLDDE.0x00576490".verification]
 source_hash = "3046958e42fab3076ae9d93c6b4d177dfa534e183c2495d36e2b205bc7f41004"
@@ -506344,13 +506398,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x005764b0"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutMsg1aNotCat12Node74.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutMsg1aNotCat12Node74"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutMsg1aNotCat12Node74"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutMsg1aNotCat12Node74.c"
 
 ["GOLDDE.0x005764b0".verification]
 source_hash = "c5bfdbe7a08f7f4851a9d03ea862c8561e568c10c68e1993259ae25a63812e61"
@@ -506377,13 +506432,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576500"]
 size = 131
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2RathausGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2RathausGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausGate.c"
 
 ["GOLDDE.0x00576500".verification]
 source_hash = "26ec6e1997a307db725d1d8dd3c45c09eaf9ac9ceac5e8a2330dabc0044d65fb"
@@ -506410,13 +506466,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576590"]
 size = 67
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausAction110.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2RathausAction110"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2RathausAction110"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausAction110.c"
 
 ["GOLDDE.0x00576590".verification]
 source_hash = "3449700c0a91fefddb3da902834aa1339373dabbba955fb8e45eb8ccbd4e407c"
@@ -506443,13 +506500,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005765e0"]
 size = 25
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutorialStep0x1a"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutorialStep0x1a"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c"
 
 ["GOLDDE.0x005765e0".verification]
 source_hash = "f4f9f08073d044107b4f99281a5b817fe0ae6ea5e64b82be997877325bc2523a"
@@ -506476,13 +506534,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x00576600"]
 size = 54
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2RathausMsg19.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_AllowTutCh2RathausMsg19"
 kind = "FUNCTION"
 symbol = "_d2_AllowTutCh2RathausMsg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2RathausMsg19.c"
 
 ["GOLDDE.0x00576600".verification]
 source_hash = "9275f2c0d1bf9c63fbb53991b5da61ecbdc8006fbf62048b8ded2e707706689a"
@@ -506509,13 +506568,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576640"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Msg19.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_AllowTutCh2Cat0fOr02Msg19"
 kind = "FUNCTION"
 symbol = "_d2_AllowTutCh2Cat0fOr02Msg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Msg19.c"
 
 ["GOLDDE.0x00576640".verification]
 source_hash = "669be9d5831eeff59a7d5a78fc76667ae0fa9820209bc8d8e83883d861338204"
@@ -506542,13 +506602,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576680"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Or12Msg19.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_AllowTutCh2Cat0fOr02Or12Msg19"
 kind = "FUNCTION"
 symbol = "_d2_AllowTutCh2Cat0fOr02Or12Msg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Or12Msg19.c"
 
 ["GOLDDE.0x00576680".verification]
 source_hash = "d69ed9d2526d6882bd6b24fae8075cdc1b3fa8688f4d2fad54f0f953cb4ff01e"
@@ -506575,13 +506636,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005766d0"]
 size = 247
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh1FocusStep"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh1FocusStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c"
 
 ["GOLDDE.0x005766d0".verification]
 source_hash = "0f43b2923e0266cdb15b78bc562b694ae2704ff0cedc7d39dc2703d507ec8e9e"
@@ -506608,13 +506670,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005767d0"]
 size = 95
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:22+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh1Cat0aStep"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh1Cat0aStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c"
 
 ["GOLDDE.0x005767d0".verification]
 source_hash = "cea1a8488f33d024d3a4bf7bbeb96148f1a2393db4dd7d656287a099ac8abf1a"
@@ -506641,13 +506704,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576830"]
 size = 112
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step2Done.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2Step2Done"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2Step2Done"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step2Done.c"
 
 ["GOLDDE.0x00576830".verification]
 source_hash = "fdc70cc3be677c692ad5cb85573b93753580828900cf652f58a129335a501d25"
@@ -506674,13 +506738,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005768a0"]
 size = 33
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:34+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_InitTutCh2RathausStep"
 kind = "FUNCTION"
 symbol = "_d2_InitTutCh2RathausStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c"
 
 ["GOLDDE.0x005768a0".verification]
 source_hash = "134522aa00ec316f015548902d21410e653a78a1c09b88a12e9e94a79a411f9d"
@@ -506707,13 +506772,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x005768d0"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step3Done.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2Step3Done"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2Step3Done"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step3Done.c"
 
 ["GOLDDE.0x005768d0".verification]
 source_hash = "28e10057fe5a81dd364e19ca40e96ea9a6374b891ef6e19b055d246d092a2eca"
@@ -506740,13 +506806,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576920"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausStepDone.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2RathausStepDone"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2RathausStepDone"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausStepDone.c"
 
 ["GOLDDE.0x00576920".verification]
 source_hash = "d5d06cbdc9dacbd7a8f810b409a49e0543a49c9c9bf91a40735d941f46c90208"
@@ -506773,13 +506840,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576970"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:51+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh2Action110Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh2Action110Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c"
 
 ["GOLDDE.0x00576970".verification]
 source_hash = "1eb2f9add27f695b1040614eb49d1dc1ae2ce31d7d13ecf9e38dfa77beafb95c"
@@ -506806,13 +506874,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005769c0"]
 size = 192
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:57+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh2Cat0dStep"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh2Cat0dStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c"
 
 ["GOLDDE.0x005769c0".verification]
 source_hash = "569f8789fc01101e44b2c9bfaa5fe9fefe2f783a8e4d0151aa7a548274708cb4"
@@ -506839,13 +506908,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576a80"]
 size = 42
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:05:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_FocusTutorialBuilding0x0a"
 kind = "FUNCTION"
 symbol = "_d2_FocusTutorialBuilding0x0a"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c"
 
 ["GOLDDE.0x00576a80".verification]
 source_hash = "4a5cc03bb5330d6cfbf1bc477bb36b46c8b39af0c0f3732243b19dd5e4333d1c"
@@ -506872,13 +506942,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x00576ab0"]
 size = 146
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:05:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh2Node13Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh2Node13Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c"
 
 ["GOLDDE.0x00576ab0".verification]
 source_hash = "9fdf7edc9b143189f7b20b082b6594cdfaf55751adb09902c493a21b2fff1037"
@@ -506905,13 +506976,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576b50"]
 size = 72
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:05:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh2Node74Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh2Node74Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c"
 
 ["GOLDDE.0x00576b50".verification]
 source_hash = "43de37b573c3d06d649cb805349bc550aa8379e2941f26292ec412fdc4a92ce2"
@@ -506938,13 +507010,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576ba0"]
 size = 295
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:06:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh4Cat12Msg10Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh4Cat12Msg10Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c"
 
 ["GOLDDE.0x00576ba0".verification]
 source_hash = "25fce53b49f436532cee40e256a1f4cfa7a122117bbe4f458006830f9ba2dbee"
@@ -506971,13 +507044,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576cd0"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action0cGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:06:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh4Cat12Action0cGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh4Cat12Action0cGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action0cGate.c"
 
 ["GOLDDE.0x00576cd0".verification]
 source_hash = "ccdde54d25730b9620e2d7a0dfcf0fcbebf919153ee7d84f2ec9b977742243eb"
@@ -507004,13 +507078,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576d40"]
 size = 297
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:06:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh4Cat12Msg11Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh4Cat12Msg11Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c"
 
 ["GOLDDE.0x00576d40".verification]
 source_hash = "fc5767b5ac36c5839a374945c2e4cce2b5de44fa8e87730da0ad5e44c7718f93"
@@ -507037,13 +507112,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576e70"]
 size = 99
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action78Gate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh4Cat12Action78Gate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh4Cat12Action78Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action78Gate.c"
 
 ["GOLDDE.0x00576e70".verification]
 source_hash = "632f478da0f1d69158c129788b5d6bebc49c2c6c32ee8214569cea6a3638ce6d"
@@ -507070,13 +507146,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00576ee0"]
 size = 307
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh4Cat02Msg10Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh4Cat02Msg10Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c"
 
 ["GOLDDE.0x00576ee0".verification]
 source_hash = "af2527300c6c6fa1ec5c7224c41aeae7b8f43915b6f27dbfe07606114caff993"
@@ -507103,13 +507180,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577020"]
 size = 117
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat02ActionGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:14+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh4Cat02ActionGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh4Cat02ActionGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat02ActionGate.c"
 
 ["GOLDDE.0x00577020".verification]
 source_hash = "5fc930c673ba18f2d8ee89b2b16b689fb7aa942d98c5f47e409805fb8e3b44a5"
@@ -507136,13 +507214,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005770a0"]
 size = 51
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:20+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GrantTutorialGold"
 kind = "FUNCTION"
 symbol = "_d2_GrantTutorialGold"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c"
 
 ["GOLDDE.0x005770a0".verification]
 source_hash = "75b7f9bc6a91dae6052268295cff2f3129b0c69de0582e8786ca6340eda82f22"
@@ -507169,13 +507248,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x005770e0"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Action155Gate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:26+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh3Action155Gate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh3Action155Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Action155Gate.c"
 
 ["GOLDDE.0x005770e0".verification]
 source_hash = "bf12aec58bb4dcc92822d2aaa13cf663ce3466188abbeb7238f53ae7bfa9b42f"
@@ -507202,13 +507282,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577110"]
 size = 153
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:22+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "cm_SendPlayerReturnToBuilding"
 kind = "FUNCTION"
 symbol = "_cm_SendPlayerReturnToBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c"
 
 ["GOLDDE.0x00577110".verification]
 source_hash = "b30ca493c111f0919309d8ef26020e3d587a5781a8d87af0ab33ad676927c1ae"
@@ -507235,13 +507316,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005771b0"]
 size = 120
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh3Cat0aBuildGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh3Cat0aBuildGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c"
 
 ["GOLDDE.0x005771b0".verification]
 source_hash = "c82026c577fb901e7cf01a63ce12e03d11487e723106d86f065d4a64351641d6"
@@ -507268,13 +507350,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577230"]
 size = 92
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GrantTutorialLumber"
 kind = "FUNCTION"
 symbol = "_d2_GrantTutorialLumber"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c"
 
 ["GOLDDE.0x00577230".verification]
 source_hash = "8b36f1ba6931b7e33d4b89e7839a5ff6cb2aa10efb960ced4ac638fad874856e"
@@ -507301,13 +507384,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577290"]
 size = 49
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh5Msg29Node155Gate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh5Msg29Node155Gate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh5Msg29Node155Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh5Msg29Node155Gate.c"
 
 ["GOLDDE.0x00577290".verification]
 source_hash = "a2b347040d62c126f667494804eabbf26999ca6ba0a3fbb7ecd8e62ad4a7d333"
@@ -507334,13 +507418,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005772d0"]
 size = 67
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GetTutCh5SubStep"
 kind = "FUNCTION"
 symbol = "_d2_GetTutCh5SubStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
 
 ["GOLDDE.0x005772d0".verification]
 source_hash = "d12cdf68f6818dc18f863ee194fcbc37ffa1c234b4c9df970e088060e95166a8"
@@ -507367,13 +507452,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577320"]
 size = 9
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:03+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GetTutSubStepIndex"
 kind = "FUNCTION"
 symbol = "_d2_GetTutSubStepIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c"
 
 ["GOLDDE.0x00577320".verification]
 source_hash = "a518d934eee3ddf50acaba1987a9f6f322b086ea110b9c3c96c2af5259a4aa35"
@@ -507400,13 +507486,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577330"]
 size = 181
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:09+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh3Cat12BuyGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh3Cat12BuyGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c"
 
 ["GOLDDE.0x00577330".verification]
 source_hash = "0b03a155133da31842438c097851000a9eca32df0d5ce314eb45b404c775e788"
@@ -507433,13 +507520,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005773f0"]
 size = 93
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GetTutCh3SubStep"
 kind = "FUNCTION"
 symbol = "_d2_GetTutCh3SubStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c"
 
 ["GOLDDE.0x005773f0".verification]
 source_hash = "55cb2271e8dd0ae740325222d9e825943145affe4d39827f567cd51e31b6d29e"
@@ -507466,13 +507554,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577450"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh3Msg26Node1d0Gate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh3Msg26Node1d0Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c"
 
 ["GOLDDE.0x00577450".verification]
 source_hash = "5a023fcca90a4add724e32d7302050c5f6938183aef7b447e8c2f3765cda4887"
@@ -507499,13 +507588,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577490"]
 size = 56
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_AdvanceTutCh3BookCue"
 kind = "FUNCTION"
 symbol = "_d2_AdvanceTutCh3BookCue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c"
 
 ["GOLDDE.0x00577490".verification]
 source_hash = "65f255d7ea2f5db3921c0a0cfcc5bda01b7e8b18e626b3485857ca79e7c1f13d"
@@ -507532,13 +507622,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005774d0"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_FocusTutorialBuilding0x12"
 kind = "FUNCTION"
 symbol = "_d2_FocusTutorialBuilding0x12"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c"
 
 ["GOLDDE.0x005774d0".verification]
 source_hash = "64b5362534518c077ecc0a7fddf092bf4e91d394f69d3523cfc9965a421a2a8a"
@@ -507565,13 +507656,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x00577540"]
 size = 120
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_FocusTutorialBuilding0x02"
 kind = "FUNCTION"
 symbol = "_d2_FocusTutorialBuilding0x02"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c"
 
 ["GOLDDE.0x00577540".verification]
 source_hash = "8b701087d2ca86df718a3ee614ff72278ada4f9ce0f12a4953392ab85bdb4e8c"
@@ -507598,13 +507690,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005775c0"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GrantTutorialCh5Reward"
 kind = "FUNCTION"
 symbol = "_d2_GrantTutorialCh5Reward"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c"
 
 ["GOLDDE.0x005775c0".verification]
 source_hash = "0caf7f79f5f2ae878a4ba0e62834871de61def21a6232960b875ab49c53432a3"
@@ -507631,13 +507724,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x00577610"]
 size = 117
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:24+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_RunTutorialOfficeStep"
 kind = "FUNCTION"
 symbol = "_d2_RunTutorialOfficeStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c"
 
 ["GOLDDE.0x00577610".verification]
 source_hash = "336828300d77c17d6d9774db748f8dab7a88e695fa0e627033e3357682406b16"
@@ -672874,13 +672968,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x00563e90"]
 size = 1976
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:22:32+00:00"
-file = "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_StepTutorialStateMachine"
 kind = "FUNCTION"
 symbol = "_d2_StepTutorialStateMachine"
 similarity = 96.586178
+moved_from = "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c"
 
 ["GOLDDETL.0x00563e90".verification]
 source_hash = "06c6ea2d06f718e553e151cbb2ce604e21fe7abc25af130726af832c3486aaef"
@@ -672913,13 +673008,14 @@ updated_by = "test"
 ["GOLDDETL.0x00564650"]
 size = 11
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T00:37:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_PauseTutorialUpdates"
 kind = "FUNCTION"
 symbol = "_d2_PauseTutorialUpdates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c"
 
 ["GOLDDETL.0x00564650".verification]
 source_hash = "67938745d5723f37d5dc099f8ed77a95c575ad96cddd2dbe251aee04fda945a1"
@@ -672958,13 +673054,14 @@ updated_by = "test"
 ["GOLDDETL.0x00564660"]
 size = 11
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T00:37:46+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_ResumeTutorialUpdates"
 kind = "FUNCTION"
 symbol = "_d2_ResumeTutorialUpdates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c"
 
 ["GOLDDETL.0x00564660".verification]
 source_hash = "e851d1eef5f6497c628bbf49793d90b09a7607aa4480e7d4f16cfd67787f2e3e"
@@ -673003,13 +673100,14 @@ updated_by = "test"
 ["GOLDDETL.0x00564670"]
 size = 763
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_DispatchTutorialInput"
 kind = "FUNCTION"
 symbol = "_d2_DispatchTutorialInput"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c"
 
 ["GOLDDETL.0x00564670".verification]
 source_hash = "23b9ea229d2beab8dc9630fc933ab8e4703ccc7ecac65ba0548b4fb6fc30f13c"
@@ -673036,13 +673134,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564970"]
 size = 125
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_DispatchTutorialEvent"
 kind = "FUNCTION"
 symbol = "_d2_DispatchTutorialEvent"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c"
 
 ["GOLDDETL.0x00564970".verification]
 source_hash = "30babe80f9a4925e0c67f0778acfac0b3ba7c371635fd32e6834b238c43ed2dc"
@@ -673069,13 +673168,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005649f0"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_TutorialAllowsFlag"
 kind = "FUNCTION"
 symbol = "_d2_TutorialAllowsFlag"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
 
 ["GOLDDETL.0x005649f0".verification]
 source_hash = "c720c9a0bca70ceacd9a2c3bb29548ab553a46e4574b4752d21e5426ebdf80cb"
@@ -673102,13 +673202,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564a40"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:17+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_IsTutorialActionAllowed"
 kind = "FUNCTION"
 symbol = "_d2_IsTutorialActionAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c"
 
 ["GOLDDETL.0x00564a40".verification]
 source_hash = "93e70fdadaf80a1d51f45c8a09f55affb3d2bb69fe7b4d65ad3844f2fbce3426"
@@ -673135,13 +673236,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564a90"]
 size = 40
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:23+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CanCloseWindowDuringTutorial"
 kind = "FUNCTION"
 symbol = "_d2_CanCloseWindowDuringTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c"
 
 ["GOLDDETL.0x00564a90".verification]
 source_hash = "730ca1c7801ea824a840fd9ae92705e0a67752cd61289e37c31c41f28205d97f"
@@ -673168,13 +673270,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564ac0"]
 size = 30
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:29+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_IsTutorialStepAllowed"
 kind = "FUNCTION"
 symbol = "_d2_IsTutorialStepAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c"
 
 ["GOLDDETL.0x00564ac0".verification]
 source_hash = "3046958e42fab3076ae9d93c6b4d177dfa534e183c2495d36e2b205bc7f41004"
@@ -673201,13 +673304,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x00564ae0"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutMsg1aNotCat12Node74.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutMsg1aNotCat12Node74"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutMsg1aNotCat12Node74"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutMsg1aNotCat12Node74.c"
 
 ["GOLDDETL.0x00564ae0".verification]
 source_hash = "c5bfdbe7a08f7f4851a9d03ea862c8561e568c10c68e1993259ae25a63812e61"
@@ -673234,13 +673338,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564b30"]
 size = 131
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2RathausGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2RathausGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausGate.c"
 
 ["GOLDDETL.0x00564b30".verification]
 source_hash = "26ec6e1997a307db725d1d8dd3c45c09eaf9ac9ceac5e8a2330dabc0044d65fb"
@@ -673267,13 +673372,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564bc0"]
 size = 67
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausAction110.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2RathausAction110"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2RathausAction110"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausAction110.c"
 
 ["GOLDDETL.0x00564bc0".verification]
 source_hash = "3449700c0a91fefddb3da902834aa1339373dabbba955fb8e45eb8ccbd4e407c"
@@ -673300,13 +673406,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564c10"]
 size = 25
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutorialStep0x1a"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutorialStep0x1a"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c"
 
 ["GOLDDETL.0x00564c10".verification]
 source_hash = "f4f9f08073d044107b4f99281a5b817fe0ae6ea5e64b82be997877325bc2523a"
@@ -673333,13 +673440,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x00564c30"]
 size = 54
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2RathausMsg19.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_AllowTutCh2RathausMsg19"
 kind = "FUNCTION"
 symbol = "_d2_AllowTutCh2RathausMsg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2RathausMsg19.c"
 
 ["GOLDDETL.0x00564c30".verification]
 source_hash = "9275f2c0d1bf9c63fbb53991b5da61ecbdc8006fbf62048b8ded2e707706689a"
@@ -673366,13 +673474,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564c70"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Msg19.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_AllowTutCh2Cat0fOr02Msg19"
 kind = "FUNCTION"
 symbol = "_d2_AllowTutCh2Cat0fOr02Msg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Msg19.c"
 
 ["GOLDDETL.0x00564c70".verification]
 source_hash = "669be9d5831eeff59a7d5a78fc76667ae0fa9820209bc8d8e83883d861338204"
@@ -673399,13 +673508,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564cb0"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Or12Msg19.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_AllowTutCh2Cat0fOr02Or12Msg19"
 kind = "FUNCTION"
 symbol = "_d2_AllowTutCh2Cat0fOr02Or12Msg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Or12Msg19.c"
 
 ["GOLDDETL.0x00564cb0".verification]
 source_hash = "d69ed9d2526d6882bd6b24fae8075cdc1b3fa8688f4d2fad54f0f953cb4ff01e"
@@ -673432,13 +673542,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564d00"]
 size = 247
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh1FocusStep"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh1FocusStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c"
 
 ["GOLDDETL.0x00564d00".verification]
 source_hash = "0f43b2923e0266cdb15b78bc562b694ae2704ff0cedc7d39dc2703d507ec8e9e"
@@ -673465,13 +673576,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564e00"]
 size = 95
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:22+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh1Cat0aStep"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh1Cat0aStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c"
 
 ["GOLDDETL.0x00564e00".verification]
 source_hash = "cea1a8488f33d024d3a4bf7bbeb96148f1a2393db4dd7d656287a099ac8abf1a"
@@ -673498,13 +673610,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564e60"]
 size = 112
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step2Done.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2Step2Done"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2Step2Done"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step2Done.c"
 
 ["GOLDDETL.0x00564e60".verification]
 source_hash = "fdc70cc3be677c692ad5cb85573b93753580828900cf652f58a129335a501d25"
@@ -673531,13 +673644,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564ed0"]
 size = 33
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:34+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_InitTutCh2RathausStep"
 kind = "FUNCTION"
 symbol = "_d2_InitTutCh2RathausStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c"
 
 ["GOLDDETL.0x00564ed0".verification]
 source_hash = "134522aa00ec316f015548902d21410e653a78a1c09b88a12e9e94a79a411f9d"
@@ -673564,13 +673678,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x00564f00"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step3Done.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2Step3Done"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2Step3Done"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step3Done.c"
 
 ["GOLDDETL.0x00564f00".verification]
 source_hash = "28e10057fe5a81dd364e19ca40e96ea9a6374b891ef6e19b055d246d092a2eca"
@@ -673597,13 +673712,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564f50"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausStepDone.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2RathausStepDone"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh2RathausStepDone"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausStepDone.c"
 
 ["GOLDDETL.0x00564f50".verification]
 source_hash = "d5d06cbdc9dacbd7a8f810b409a49e0543a49c9c9bf91a40735d941f46c90208"
@@ -673630,13 +673746,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564fa0"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:51+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh2Action110Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh2Action110Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c"
 
 ["GOLDDETL.0x00564fa0".verification]
 source_hash = "1eb2f9add27f695b1040614eb49d1dc1ae2ce31d7d13ecf9e38dfa77beafb95c"
@@ -673663,13 +673780,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00564ff0"]
 size = 192
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:04:57+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh2Cat0dStep"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh2Cat0dStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c"
 
 ["GOLDDETL.0x00564ff0".verification]
 source_hash = "569f8789fc01101e44b2c9bfaa5fe9fefe2f783a8e4d0151aa7a548274708cb4"
@@ -673697,12 +673815,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 42
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:04+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c"
+updated_at = "2026-12-26T02:05:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_FocusTutorialBuilding0x0a"
 kind = "FUNCTION"
 symbol = "_d2_FocusTutorialBuilding0x0a"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c"
 
 ["GOLDDETL.0x005650b0".verification]
 source_hash = "4a5cc03bb5330d6cfbf1bc477bb36b46c8b39af0c0f3732243b19dd5e4333d1c"
@@ -673729,13 +673848,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x005650e0"]
 size = 146
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:05:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh2Node13Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh2Node13Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c"
 
 ["GOLDDETL.0x005650e0".verification]
 source_hash = "9fdf7edc9b143189f7b20b082b6594cdfaf55751adb09902c493a21b2fff1037"
@@ -673762,13 +673882,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565180"]
 size = 72
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:05:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh2Node74Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh2Node74Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c"
 
 ["GOLDDETL.0x00565180".verification]
 source_hash = "43de37b573c3d06d649cb805349bc550aa8379e2941f26292ec412fdc4a92ce2"
@@ -673795,13 +673916,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005651d0"]
 size = 295
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:06:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh4Cat12Msg10Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh4Cat12Msg10Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c"
 
 ["GOLDDETL.0x005651d0".verification]
 source_hash = "25fce53b49f436532cee40e256a1f4cfa7a122117bbe4f458006830f9ba2dbee"
@@ -673828,13 +673950,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565300"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action0cGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:06:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh4Cat12Action0cGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh4Cat12Action0cGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action0cGate.c"
 
 ["GOLDDETL.0x00565300".verification]
 source_hash = "ccdde54d25730b9620e2d7a0dfcf0fcbebf919153ee7d84f2ec9b977742243eb"
@@ -673861,13 +673984,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565370"]
 size = 297
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:06:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh4Cat12Msg11Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh4Cat12Msg11Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c"
 
 ["GOLDDETL.0x00565370".verification]
 source_hash = "fc5767b5ac36c5839a374945c2e4cce2b5de44fa8e87730da0ad5e44c7718f93"
@@ -673894,13 +674018,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005654a0"]
 size = 99
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action78Gate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh4Cat12Action78Gate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh4Cat12Action78Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action78Gate.c"
 
 ["GOLDDETL.0x005654a0".verification]
 source_hash = "632f478da0f1d69158c129788b5d6bebc49c2c6c32ee8214569cea6a3638ce6d"
@@ -673927,13 +674052,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565510"]
 size = 307
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_UpdateTutCh4Cat02Msg10Step"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTutCh4Cat02Msg10Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c"
 
 ["GOLDDETL.0x00565510".verification]
 source_hash = "af2527300c6c6fa1ec5c7224c41aeae7b8f43915b6f27dbfe07606114caff993"
@@ -673960,13 +674086,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565650"]
 size = 117
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat02ActionGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:14+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh4Cat02ActionGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh4Cat02ActionGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat02ActionGate.c"
 
 ["GOLDDETL.0x00565650".verification]
 source_hash = "5fc930c673ba18f2d8ee89b2b16b689fb7aa942d98c5f47e409805fb8e3b44a5"
@@ -673993,13 +674120,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005656d0"]
 size = 51
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:20+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GrantTutorialGold"
 kind = "FUNCTION"
 symbol = "_d2_GrantTutorialGold"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c"
 
 ["GOLDDETL.0x005656d0".verification]
 source_hash = "75b7f9bc6a91dae6052268295cff2f3129b0c69de0582e8786ca6340eda82f22"
@@ -674026,13 +674154,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x00565710"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Action155Gate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:26+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh3Action155Gate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh3Action155Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Action155Gate.c"
 
 ["GOLDDETL.0x00565710".verification]
 source_hash = "bf12aec58bb4dcc92822d2aaa13cf663ce3466188abbeb7238f53ae7bfa9b42f"
@@ -674059,13 +674188,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565740"]
 size = 153
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "cm_SendPlayerReturnToBuilding"
 kind = "FUNCTION"
 symbol = "_cm_SendPlayerReturnToBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c"
 
 ["GOLDDETL.0x00565740".verification]
 source_hash = "b30ca493c111f0919309d8ef26020e3d587a5781a8d87af0ab33ad676927c1ae"
@@ -674092,13 +674222,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005657e0"]
 size = 120
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh3Cat0aBuildGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh3Cat0aBuildGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c"
 
 ["GOLDDETL.0x005657e0".verification]
 source_hash = "c82026c577fb901e7cf01a63ce12e03d11487e723106d86f065d4a64351641d6"
@@ -674126,12 +674257,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 92
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c"
+updated_at = "2026-12-26T02:07:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GrantTutorialLumber"
 kind = "FUNCTION"
 symbol = "_d2_GrantTutorialLumber"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c"
 
 ["GOLDDETL.0x00565860".verification]
 source_hash = "8b36f1ba6931b7e33d4b89e7839a5ff6cb2aa10efb960ced4ac638fad874856e"
@@ -674158,13 +674290,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005658c0"]
 size = 49
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh5Msg29Node155Gate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh5Msg29Node155Gate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh5Msg29Node155Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh5Msg29Node155Gate.c"
 
 ["GOLDDETL.0x005658c0".verification]
 source_hash = "a2b347040d62c126f667494804eabbf26999ca6ba0a3fbb7ecd8e62ad4a7d333"
@@ -674191,13 +674324,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565900"]
 size = 67
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GetTutCh5SubStep"
 kind = "FUNCTION"
 symbol = "_d2_GetTutCh5SubStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
 
 ["GOLDDETL.0x00565900".verification]
 source_hash = "d12cdf68f6818dc18f863ee194fcbc37ffa1c234b4c9df970e088060e95166a8"
@@ -674224,13 +674358,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565950"]
 size = 9
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:03+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GetTutSubStepIndex"
 kind = "FUNCTION"
 symbol = "_d2_GetTutSubStepIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c"
 
 ["GOLDDETL.0x00565950".verification]
 source_hash = "a518d934eee3ddf50acaba1987a9f6f322b086ea110b9c3c96c2af5259a4aa35"
@@ -674257,13 +674392,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565960"]
 size = 181
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:09+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh3Cat12BuyGate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh3Cat12BuyGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c"
 
 ["GOLDDETL.0x00565960".verification]
 source_hash = "0b03a155133da31842438c097851000a9eca32df0d5ce314eb45b404c775e788"
@@ -674290,13 +674426,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565a20"]
 size = 93
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GetTutCh3SubStep"
 kind = "FUNCTION"
 symbol = "_d2_GetTutCh3SubStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c"
 
 ["GOLDDETL.0x00565a20".verification]
 source_hash = "55cb2271e8dd0ae740325222d9e825943145affe4d39827f567cd51e31b6d29e"
@@ -674323,13 +674460,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565a80"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh3Msg26Node1d0Gate"
 kind = "FUNCTION"
 symbol = "_d2_CheckTutCh3Msg26Node1d0Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c"
 
 ["GOLDDETL.0x00565a80".verification]
 source_hash = "5a023fcca90a4add724e32d7302050c5f6938183aef7b447e8c2f3765cda4887"
@@ -674356,13 +674494,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565ac0"]
 size = 56
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_AdvanceTutCh3BookCue"
 kind = "FUNCTION"
 symbol = "_d2_AdvanceTutCh3BookCue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c"
 
 ["GOLDDETL.0x00565ac0".verification]
 source_hash = "65f255d7ea2f5db3921c0a0cfcc5bda01b7e8b18e626b3485857ca79e7c1f13d"
@@ -674390,12 +674529,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:58+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c"
+updated_at = "2026-12-26T02:08:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_FocusTutorialBuilding0x12"
 kind = "FUNCTION"
 symbol = "_d2_FocusTutorialBuilding0x12"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c"
 
 ["GOLDDETL.0x00565b00".verification]
 source_hash = "64b5362534518c077ecc0a7fddf092bf4e91d394f69d3523cfc9965a421a2a8a"
@@ -674423,12 +674563,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 120
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:45+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c"
+updated_at = "2026-12-26T02:08:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_FocusTutorialBuilding0x02"
 kind = "FUNCTION"
 symbol = "_d2_FocusTutorialBuilding0x02"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c"
 
 ["GOLDDETL.0x00565b70".verification]
 source_hash = "8b701087d2ca86df718a3ee614ff72278ada4f9ce0f12a4953392ab85bdb4e8c"
@@ -674455,13 +674596,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00565bf0"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:08:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_GrantTutorialCh5Reward"
 kind = "FUNCTION"
 symbol = "_d2_GrantTutorialCh5Reward"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c"
 
 ["GOLDDETL.0x00565bf0".verification]
 source_hash = "0caf7f79f5f2ae878a4ba0e62834871de61def21a6232960b875ab49c53432a3"
@@ -674489,12 +674631,13 @@ measured_at = "2026-12-24T20:29:56+00:00"
 size = 117
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:40:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c"
+updated_at = "2026-12-26T02:08:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_RunTutorialOfficeStep"
 kind = "FUNCTION"
 symbol = "_d2_RunTutorialOfficeStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c"
 
 ["GOLDDETL.0x00565c40".verification]
 source_hash = "336828300d77c17d6d9774db748f8dab7a88e695fa0e627033e3357682406b16"
@@ -930619,13 +930762,14 @@ updated_by = "verify"
 ["GOLDTL.0x0057e0a0"]
 size = 1976
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T02:06:50+00:00"
-file = "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_StepTutorialStateMachine"
 name = "d2_StepTutorialStateMachine"
 kind = "FUNCTION"
 similarity = 96.747289
+moved_from = "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c"
 
 ["GOLDTL.0x0057e0a0".verification]
 source_hash = "06c6ea2d06f718e553e151cbb2ce604e21fe7abc25af130726af832c3486aaef"
@@ -930700,13 +930844,14 @@ updated_by = "test"
 ["GOLDTL.0x0057e860"]
 size = 11
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T00:36:50+00:00"
-file = "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_PauseTutorialUpdates"
 kind = "FUNCTION"
 name = "d2_PauseTutorialUpdates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c"
 
 ["GOLDTL.0x0057e860".verification]
 source_hash = "67938745d5723f37d5dc099f8ed77a95c575ad96cddd2dbe251aee04fda945a1"
@@ -930739,13 +930884,14 @@ updated_by = "test"
 ["GOLDTL.0x0057e870"]
 size = 11
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T00:37:34+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:02:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_ResumeTutorialUpdates"
 kind = "FUNCTION"
 name = "d2_ResumeTutorialUpdates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c"
 
 ["GOLDTL.0x0057e870".verification]
 source_hash = "e851d1eef5f6497c628bbf49793d90b09a7607aa4480e7d4f16cfd67787f2e3e"
@@ -930779,12 +930925,13 @@ updated_by = "test"
 size = 763
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c"
+updated_at = "2026-12-26T02:02:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_DispatchTutorialInput"
 kind = "FUNCTION"
 name = "d2_DispatchTutorialInput"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c"
 
 ["GOLDTL.0x0057e880".verification]
 source_hash = "23b9ea229d2beab8dc9630fc933ab8e4703ccc7ecac65ba0548b4fb6fc30f13c"
@@ -930830,12 +930977,13 @@ updated_by = "test"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:28:04+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialCuePhase.c"
+updated_at = "2026-12-26T02:02:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_IsTutorialCuePhase"
 kind = "FUNCTION"
 name = "d2_IsTutorialCuePhase"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialCuePhase.c"
 
 ["GOLDTL.0x0057eb80".verification]
 source_hash = "85ebec3efb83bbe019733fc4d0730588311b0f8235f32500d6ceccb9e64435ac"
@@ -930863,12 +931011,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 125
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c"
+updated_at = "2026-12-26T02:03:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_DispatchTutorialEvent"
 kind = "FUNCTION"
 name = "d2_DispatchTutorialEvent"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c"
 
 ["GOLDTL.0x0057eba0".verification]
 source_hash = "30babe80f9a4925e0c67f0778acfac0b3ba7c371635fd32e6834b238c43ed2dc"
@@ -930896,12 +931045,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:12:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
+updated_at = "2026-12-26T02:03:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_TutorialAllowsFlag"
 kind = "FUNCTION"
 name = "d2_TutorialAllowsFlag"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
 
 ["GOLDTL.0x0057ec20".verification]
 source_hash = "c720c9a0bca70ceacd9a2c3bb29548ab553a46e4574b4752d21e5426ebdf80cb"
@@ -930929,12 +931079,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c"
+updated_at = "2026-12-26T02:03:17+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_IsTutorialActionAllowed"
 kind = "FUNCTION"
 name = "d2_IsTutorialActionAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c"
 
 ["GOLDTL.0x0057ec70".verification]
 source_hash = "93e70fdadaf80a1d51f45c8a09f55affb3d2bb69fe7b4d65ad3844f2fbce3426"
@@ -930962,12 +931113,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 40
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c"
+updated_at = "2026-12-26T02:03:23+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CanCloseWindowDuringTutorial"
 kind = "FUNCTION"
 name = "d2_CanCloseWindowDuringTutorial"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c"
 
 ["GOLDTL.0x0057ecc0".verification]
 source_hash = "730ca1c7801ea824a840fd9ae92705e0a67752cd61289e37c31c41f28205d97f"
@@ -930995,12 +931147,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 30
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c"
+updated_at = "2026-12-26T02:03:29+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_IsTutorialStepAllowed"
 kind = "FUNCTION"
 name = "d2_IsTutorialStepAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c"
 
 ["GOLDTL.0x0057ecf0".verification]
 source_hash = "3046958e42fab3076ae9d93c6b4d177dfa534e183c2495d36e2b205bc7f41004"
@@ -931040,12 +931193,13 @@ updated_by = "verify"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutMsg1aNotCat12Node74.c"
+updated_at = "2026-12-26T02:03:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutMsg1aNotCat12Node74"
 kind = "FUNCTION"
 name = "d2_CheckTutMsg1aNotCat12Node74"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutMsg1aNotCat12Node74.c"
 
 ["GOLDTL.0x0057ed10".verification]
 source_hash = "c5bfdbe7a08f7f4851a9d03ea862c8561e568c10c68e1993259ae25a63812e61"
@@ -931073,12 +931227,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 131
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausGate.c"
+updated_at = "2026-12-26T02:03:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh2RathausGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh2RathausGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausGate.c"
 
 ["GOLDTL.0x0057ed60".verification]
 source_hash = "26ec6e1997a307db725d1d8dd3c45c09eaf9ac9ceac5e8a2330dabc0044d65fb"
@@ -931106,12 +931261,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 67
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausAction110.c"
+updated_at = "2026-12-26T02:03:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh2RathausAction110"
 kind = "FUNCTION"
 name = "d2_CheckTutCh2RathausAction110"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausAction110.c"
 
 ["GOLDTL.0x0057edf0".verification]
 source_hash = "3449700c0a91fefddb3da902834aa1339373dabbba955fb8e45eb8ccbd4e407c"
@@ -931139,12 +931295,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 25
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c"
+updated_at = "2026-12-26T02:03:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutorialStep0x1a"
 kind = "FUNCTION"
 name = "d2_CheckTutorialStep0x1a"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c"
 
 ["GOLDTL.0x0057ee40".verification]
 source_hash = "f4f9f08073d044107b4f99281a5b817fe0ae6ea5e64b82be997877325bc2523a"
@@ -931184,12 +931341,13 @@ updated_by = "verify"
 size = 54
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2RathausMsg19.c"
+updated_at = "2026-12-26T02:03:58+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_AllowTutCh2RathausMsg19"
 kind = "FUNCTION"
 name = "d2_AllowTutCh2RathausMsg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2RathausMsg19.c"
 
 ["GOLDTL.0x0057ee60".verification]
 source_hash = "9275f2c0d1bf9c63fbb53991b5da61ecbdc8006fbf62048b8ded2e707706689a"
@@ -931217,12 +931375,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Msg19.c"
+updated_at = "2026-12-26T02:04:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_AllowTutCh2Cat0fOr02Msg19"
 kind = "FUNCTION"
 name = "d2_AllowTutCh2Cat0fOr02Msg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Msg19.c"
 
 ["GOLDTL.0x0057eea0".verification]
 source_hash = "669be9d5831eeff59a7d5a78fc76667ae0fa9820209bc8d8e83883d861338204"
@@ -931250,12 +931409,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Or12Msg19.c"
+updated_at = "2026-12-26T02:04:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_AllowTutCh2Cat0fOr02Or12Msg19"
 kind = "FUNCTION"
 name = "d2_AllowTutCh2Cat0fOr02Or12Msg19"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllowTutCh2Cat0fOr02Or12Msg19.c"
 
 ["GOLDTL.0x0057eee0".verification]
 source_hash = "d69ed9d2526d6882bd6b24fae8075cdc1b3fa8688f4d2fad54f0f953cb4ff01e"
@@ -931283,12 +931443,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 247
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c"
+updated_at = "2026-12-26T02:04:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh1FocusStep"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh1FocusStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c"
 
 ["GOLDTL.0x0057ef30".verification]
 source_hash = "0f43b2923e0266cdb15b78bc562b694ae2704ff0cedc7d39dc2703d507ec8e9e"
@@ -931328,12 +931489,13 @@ updated_by = "test"
 size = 95
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c"
+updated_at = "2026-12-26T02:04:22+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh1Cat0aStep"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh1Cat0aStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c"
 
 ["GOLDTL.0x0057f030".verification]
 source_hash = "cea1a8488f33d024d3a4bf7bbeb96148f1a2393db4dd7d656287a099ac8abf1a"
@@ -931374,12 +931536,13 @@ size = 112
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_at = "2026-12-26T02:04:28+00:00"
 kind = "FUNCTION"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step2Done.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_CheckTutCh2Step2Done"
 symbol = "_d2_CheckTutCh2Step2Done"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step2Done.c"
 
 [["GOLDTL.0x0057f090".status_history]]
 old_status = "MISSING_SIZE"
@@ -931438,12 +931601,13 @@ size = 33
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_at = "2026-12-26T02:04:34+00:00"
 kind = "FUNCTION"
-file = "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_InitTutCh2RathausStep"
 symbol = "_d2_InitTutCh2RathausStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c"
 
 [["GOLDTL.0x0057f100".status_history]]
 old_status = "MISSING_SIZE"
@@ -931483,12 +931647,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step3Done.c"
+updated_at = "2026-12-26T02:04:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh2Step3Done"
 kind = "FUNCTION"
 name = "d2_CheckTutCh2Step3Done"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2Step3Done.c"
 
 ["GOLDTL.0x0057f130".verification]
 source_hash = "28e10057fe5a81dd364e19ca40e96ea9a6374b891ef6e19b055d246d092a2eca"
@@ -931528,12 +931693,13 @@ updated_by = "test"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausStepDone.c"
+updated_at = "2026-12-26T02:04:45+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh2RathausStepDone"
 kind = "FUNCTION"
 name = "d2_CheckTutCh2RathausStepDone"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh2RathausStepDone.c"
 
 ["GOLDTL.0x0057f180".verification]
 source_hash = "d5d06cbdc9dacbd7a8f810b409a49e0543a49c9c9bf91a40735d941f46c90208"
@@ -931573,12 +931739,13 @@ updated_by = "test"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c"
+updated_at = "2026-12-26T02:04:51+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh2Action110Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh2Action110Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c"
 
 ["GOLDTL.0x0057f1d0".verification]
 source_hash = "1eb2f9add27f695b1040614eb49d1dc1ae2ce31d7d13ecf9e38dfa77beafb95c"
@@ -931618,12 +931785,13 @@ updated_by = "test"
 size = 192
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c"
+updated_at = "2026-12-26T02:04:57+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh2Cat0dStep"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh2Cat0dStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c"
 
 ["GOLDTL.0x0057f220".verification]
 source_hash = "569f8789fc01101e44b2c9bfaa5fe9fefe2f783a8e4d0151aa7a548274708cb4"
@@ -931663,12 +931831,13 @@ updated_by = "test"
 size = 42
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitTutCh2GildeStep.c"
+updated_at = "2026-12-26T02:05:03+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_InitTutCh2GildeStep"
 kind = "FUNCTION"
 symbol = "_d2_InitTutCh2GildeStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitTutCh2GildeStep.c"
 
 [["GOLDTL.0x0057f2e0".status_history]]
 old_status = "MISSING_SIZE"
@@ -931702,12 +931871,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 146
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c"
+updated_at = "2026-12-26T02:05:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh2Node13Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh2Node13Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c"
 
 ["GOLDTL.0x0057f310".verification]
 source_hash = "9fdf7edc9b143189f7b20b082b6594cdfaf55751adb09902c493a21b2fff1037"
@@ -931747,12 +931917,13 @@ updated_by = "test"
 size = 42
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:04+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c"
+updated_at = "2026-12-26T02:05:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_FocusTutorialBuilding0x0a"
 kind = "FUNCTION"
 name = "d2_FocusTutorialBuilding0x0a"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c"
 
 ["GOLDTL.0x0057f3b0".verification]
 source_hash = "4a5cc03bb5330d6cfbf1bc477bb36b46c8b39af0c0f3732243b19dd5e4333d1c"
@@ -931780,12 +931951,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 72
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c"
+updated_at = "2026-12-26T02:05:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh2Node74Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh2Node74Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c"
 
 ["GOLDTL.0x0057f3e0".verification]
 source_hash = "43de37b573c3d06d649cb805349bc550aa8379e2941f26292ec412fdc4a92ce2"
@@ -931825,12 +931997,13 @@ updated_by = "test"
 size = 295
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c"
+updated_at = "2026-12-26T02:06:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh4Cat12Msg10Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh4Cat12Msg10Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c"
 
 ["GOLDTL.0x0057f430".verification]
 source_hash = "25fce53b49f436532cee40e256a1f4cfa7a122117bbe4f458006830f9ba2dbee"
@@ -931870,12 +932043,13 @@ updated_by = "test"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action0cGate.c"
+updated_at = "2026-12-26T02:06:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh4Cat12Action0cGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh4Cat12Action0cGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action0cGate.c"
 
 ["GOLDTL.0x0057f560".verification]
 source_hash = "ccdde54d25730b9620e2d7a0dfcf0fcbebf919153ee7d84f2ec9b977742243eb"
@@ -931903,12 +932077,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 297
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c"
+updated_at = "2026-12-26T02:06:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh4Cat12Msg11Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh4Cat12Msg11Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c"
 
 ["GOLDTL.0x0057f5d0".verification]
 source_hash = "fc5767b5ac36c5839a374945c2e4cce2b5de44fa8e87730da0ad5e44c7718f93"
@@ -931948,12 +932123,13 @@ updated_by = "test"
 size = 99
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action78Gate.c"
+updated_at = "2026-12-26T02:07:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh4Cat12Action78Gate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh4Cat12Action78Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat12Action78Gate.c"
 
 ["GOLDTL.0x0057f700".verification]
 source_hash = "632f478da0f1d69158c129788b5d6bebc49c2c6c32ee8214569cea6a3638ce6d"
@@ -931981,12 +932157,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 307
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c"
+updated_at = "2026-12-26T02:07:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_UpdateTutCh4Cat02Msg10Step"
 kind = "FUNCTION"
 name = "d2_UpdateTutCh4Cat02Msg10Step"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c"
 
 ["GOLDTL.0x0057f770".verification]
 source_hash = "af2527300c6c6fa1ec5c7224c41aeae7b8f43915b6f27dbfe07606114caff993"
@@ -932026,12 +932203,13 @@ updated_by = "test"
 size = 117
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat02ActionGate.c"
+updated_at = "2026-12-26T02:07:14+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh4Cat02ActionGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh4Cat02ActionGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh4Cat02ActionGate.c"
 
 ["GOLDTL.0x0057f8b0".verification]
 source_hash = "5fc930c673ba18f2d8ee89b2b16b689fb7aa942d98c5f47e409805fb8e3b44a5"
@@ -932059,12 +932237,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c"
+updated_at = "2026-12-26T02:07:20+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GrantTutorialGold"
 kind = "FUNCTION"
 name = "d2_GrantTutorialGold"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c"
 
 ["GOLDTL.0x0057f930".verification]
 source_hash = "75b7f9bc6a91dae6052268295cff2f3129b0c69de0582e8786ca6340eda82f22"
@@ -932092,12 +932271,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 47
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Action155Gate.c"
+updated_at = "2026-12-26T02:07:26+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh3Action155Gate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh3Action155Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Action155Gate.c"
 
 ["GOLDTL.0x0057f970".verification]
 source_hash = "bf12aec58bb4dcc92822d2aaa13cf663ce3466188abbeb7238f53ae7bfa9b42f"
@@ -932125,13 +932305,14 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 153
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "test"
-updated_at = "2026-11-28T13:21:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:32+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "cm_SendPlayerReturnToBuilding"
 symbol = "_cm_SendPlayerReturnToBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c"
 
 [["GOLDTL.0x0057f9a0".status_history]]
 old_status = "MISSING_SIZE"
@@ -932183,12 +932364,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 120
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c"
+updated_at = "2026-12-26T02:07:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh3Cat0aBuildGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh3Cat0aBuildGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c"
 
 ["GOLDTL.0x0057fa40".verification]
 source_hash = "c82026c577fb901e7cf01a63ce12e03d11487e723106d86f065d4a64351641d6"
@@ -932216,12 +932398,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 92
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:33:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c"
+updated_at = "2026-12-26T02:07:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GrantTutorialLumber"
 kind = "FUNCTION"
 name = "d2_GrantTutorialLumber"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c"
 
 ["GOLDTL.0x0057fac0".verification]
 source_hash = "8b36f1ba6931b7e33d4b89e7839a5ff6cb2aa10efb960ced4ac638fad874856e"
@@ -932249,12 +932432,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh5Msg29Node155Gate.c"
+updated_at = "2026-12-26T02:07:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh5Msg29Node155Gate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh5Msg29Node155Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh5Msg29Node155Gate.c"
 
 ["GOLDTL.0x0057fb20".verification]
 source_hash = "a2b347040d62c126f667494804eabbf26999ca6ba0a3fbb7ecd8e62ad4a7d333"
@@ -932282,12 +932466,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 67
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:11:07+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
+updated_at = "2026-12-26T02:07:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GetTutCh5SubStep"
 kind = "FUNCTION"
 name = "d2_GetTutCh5SubStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
 
 ["GOLDTL.0x0057fb60".verification]
 source_hash = "d12cdf68f6818dc18f863ee194fcbc37ffa1c234b4c9df970e088060e95166a8"
@@ -932315,12 +932500,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 9
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c"
+updated_at = "2026-12-26T02:08:03+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GetTutSubStepIndex"
 kind = "FUNCTION"
 name = "d2_GetTutSubStepIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c"
 
 ["GOLDTL.0x0057fbb0".verification]
 source_hash = "a518d934eee3ddf50acaba1987a9f6f322b086ea110b9c3c96c2af5259a4aa35"
@@ -932354,12 +932540,13 @@ updated_by = "test"
 size = 181
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c"
+updated_at = "2026-12-26T02:08:09+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh3Cat12BuyGate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh3Cat12BuyGate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c"
 
 ["GOLDTL.0x0057fbc0".verification]
 source_hash = "0b03a155133da31842438c097851000a9eca32df0d5ce314eb45b404c775e788"
@@ -932387,12 +932574,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 93
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c"
+updated_at = "2026-12-26T02:08:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GetTutCh3SubStep"
 kind = "FUNCTION"
 name = "d2_GetTutCh3SubStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c"
 
 ["GOLDTL.0x0057fc80".verification]
 source_hash = "55cb2271e8dd0ae740325222d9e825943145affe4d39827f567cd51e31b6d29e"
@@ -932420,12 +932608,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c"
+updated_at = "2026-12-26T02:08:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_CheckTutCh3Msg26Node1d0Gate"
 kind = "FUNCTION"
 name = "d2_CheckTutCh3Msg26Node1d0Gate"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c"
 
 ["GOLDTL.0x0057fce0".verification]
 source_hash = "5a023fcca90a4add724e32d7302050c5f6938183aef7b447e8c2f3765cda4887"
@@ -932453,12 +932642,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 56
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c"
+updated_at = "2026-12-26T02:08:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_AdvanceTutCh3BookCue"
 kind = "FUNCTION"
 name = "d2_AdvanceTutCh3BookCue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c"
 
 ["GOLDTL.0x0057fd20".verification]
 source_hash = "65f255d7ea2f5db3921c0a0cfcc5bda01b7e8b18e626b3485857ca79e7c1f13d"
@@ -932486,12 +932676,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:58+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c"
+updated_at = "2026-12-26T02:08:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_FocusTutorialBuilding0x12"
 kind = "FUNCTION"
 name = "d2_FocusTutorialBuilding0x12"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c"
 
 ["GOLDTL.0x0057fd60".verification]
 source_hash = "64b5362534518c077ecc0a7fddf092bf4e91d394f69d3523cfc9965a421a2a8a"
@@ -932519,12 +932710,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 120
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T07:16:45+00:00"
-file = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c"
+updated_at = "2026-12-26T02:08:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_FocusTutorialBuilding0x02"
 kind = "FUNCTION"
 name = "d2_FocusTutorialBuilding0x02"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c"
 
 ["GOLDTL.0x0057fdd0".verification]
 source_hash = "8b701087d2ca86df718a3ee614ff72278ada4f9ce0f12a4953392ab85bdb4e8c"
@@ -932552,12 +932744,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c"
+updated_at = "2026-12-26T02:08:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_GrantTutorialCh5Reward"
 kind = "FUNCTION"
 name = "d2_GrantTutorialCh5Reward"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c"
 
 ["GOLDTL.0x0057fe50".verification]
 source_hash = "0caf7f79f5f2ae878a4ba0e62834871de61def21a6232960b875ab49c53432a3"
@@ -932585,12 +932778,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 117
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:40:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c"
+updated_at = "2026-12-26T02:08:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 symbol = "_d2_RunTutorialOfficeStep"
 name = "d2_RunTutorialOfficeStep"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c"
 
 ["GOLDTL.0x0057fea0".verification]
 source_hash = "336828300d77c17d6d9774db748f8dab7a88e695fa0e627033e3357682406b16"

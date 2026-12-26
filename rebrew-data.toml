@@ -2835,15 +2835,15 @@ built_va = "0x1cf08ac"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006333e0"]
-file = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "tb_TimerPaused"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:12+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
 
 ["GOLD.0x006333e0".verification]
 status = "DISPLACED"
@@ -3334,15 +3334,15 @@ built_va = "0x1cf07a8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f2310"]
-file = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "sv_SelectedBuilding"
 kind = "GLOBAL"
 type = "char *"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:58+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
 
 ["GOLD.0x006f2310".verification]
 status = "DISPLACED"
@@ -3410,15 +3410,15 @@ built_va = "0x6b45b4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f265c"]
-file = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_TutorialActive"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:12+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
 
 ["GOLD.0x006f265c".verification]
 status = "DISPLACED"
@@ -7429,14 +7429,15 @@ built_va = "0x87fa24"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b7fc0"]
-file = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "tb_TimerPaused"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:12+00:00"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
 
 ["GOLDTL.0x006b7fc0".verification]
 status = "DISPLACED"
@@ -7997,14 +7998,15 @@ built_va = "0x87ff90"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x007746cc"]
-file = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "sv_SelectedBuilding"
 kind = "GLOBAL"
 type = "char *"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:07:58+00:00"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c"
 
 ["GOLDTL.0x007746cc".verification]
 status = "DISPLACED"
@@ -8072,14 +8074,15 @@ built_va = "0x8800bc"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00774a14"]
-file = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
+file = "src/Develop/Units/d2.v1/d2_tutorial_sm.c"
 name = "d2_TutorialActive"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-26T02:03:12+00:00"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c"
 
 ["GOLDTL.0x00774a14".verification]
 status = "DISPLACED"
