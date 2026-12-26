@@ -790,8 +790,10 @@ void d3_DrawObjectShadowPatches(char* o);
 #endif
 
 const float d3_ShadowSizeThresholds[2] = {60.0f, 200.0f};
+#if defined(REBREW_GOLD)
 /* black and white */
 const unsigned char d3_ShadowPalette[6] = {0, 0, 0, 0xff, 0xff, 0xff};
+#endif
 unsigned int d3s_ShadowCacheCapacity = 0;
 unsigned int d3s_ShadowCacheSlotSize = 0;
 

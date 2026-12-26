@@ -629,8 +629,6 @@ int d3sm_GetCellMaterial(int x, int y, int* img)
 	return d3_TerrainLayerSurfaceTypes[((unsigned char*) img[5])[off]];
 }
 
-static const float flt_1_0 = 1.0f;
-
 #define MAP ((D3SM_MAP_RECORD*) map)
 /* ADDRESS: GOLDTL 0x0045a3a0 */
 /* ADDRESS: GOLDDETL 0x0044f460 */
@@ -657,7 +655,7 @@ void d3sm_BuildFromTerrain(int* floor, int* map)
 
 	width = FLOOR->heightGridSide;
 	count = MAP->f_20;
-	ratio = flt_1_0 / MAP->f_14;
+	ratio = 1.0f / MAP->f_14;
 	step = count / width;
 	if (step == 0) {
 		D3SM_MAP_RECORD* target = MAP;
