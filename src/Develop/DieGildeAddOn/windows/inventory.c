@@ -304,9 +304,7 @@ void d2_TurnBookPagesBack(int*);
 void d3_CloseBookPagerDialog(int*);
 int d2_DispatchTutorialInput(int, int, int, int);
 int d2_CanCloseWindowDuringTutorial(void);
-#if defined(REBREW_GOLD)
-
-#else
+#if !defined(REBREW_GOLD)
 int d2_LoadForm(D2_COORD, D2_COORD, char*);
 #endif
 int d2_SetForm(int, int);
@@ -2982,8 +2980,6 @@ int gm_eval_SlotVoll(int, int, int);
 
 #ifdef REBREW_GOLD
 void d3snd_PlayWorkerOrderVoice(void);
-#else
-
 #endif
 
 /* One 0xf0-byte inventory entity slot. Only the eight bytes at +0x0c..+0x18
@@ -8212,17 +8208,10 @@ void d2_ShowGebaeudeSaleDialog(char* e)
 int d2_ShowTxt(D2_COORD, D2_COORD, char*, int);
 void d2_ResetSelectionAndInput(void);
 
-#if defined(REBREW_GOLDDETL)
 #define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
 #define ROOM_LIMIT_MESSAGE ((int) txt_TextEntries + 0x5f40)
 #define ROOM_IN_PROGRESS_LABEL ((int) txt_TextEntries + 0x5f44)
 #define ROOM_INSTALLED_LABEL ((int) txt_TextEntries + 0x5f48)
-#else
-#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
-#define ROOM_LIMIT_MESSAGE ((int) txt_TextEntries + 0x5f40)
-#define ROOM_IN_PROGRESS_LABEL ((int) txt_TextEntries + 0x5f44)
-#define ROOM_INSTALLED_LABEL ((int) txt_TextEntries + 0x5f48)
-#endif
 
 /* ADDRESS: GOLDTL 0x005c2a40 */
 /* ADDRESS: GOLD 0x005b7130 */
@@ -8940,11 +8929,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-#if defined(REBREW_GOLDDETL)
 #define FIRE_SUCCESS_SLOT ((int) txt_TextEntries + 0x5fdc)
-#else
-#define FIRE_SUCCESS_SLOT ((int) txt_TextEntries + 0x5fdc)
-#endif
 
 #if defined(REBREW_GOLD)
 #define FIRE_CONFIRM_ACTION 0

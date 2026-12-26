@@ -309,8 +309,6 @@ __declspec(naked) void ch_EnsureCharacterMeshes(char* character)
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
 void d3_SetNodePosition(void* obj, void* pos);
-#ifdef REBREW_GOLD
-#endif
 
 int d3_GetContextIndex(void* obj);
 char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
@@ -2133,9 +2131,6 @@ void ch_PreloadModelMotions(char* model, int n, ...)
 
 /* --- ch_AttachAni.c --- */
 
-#if !defined(REBREW_GOLD)
-#endif
-
 #if defined(REBREW_GOLD)
 /* Gold4045f9 calls the scene-context helper;40460e loads this frame. */
 #define d3_GetContextIndex(object) d3_GetContextIndex((char*) (object))
@@ -2182,11 +2177,7 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 			((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
 		}
 		else {
-#if defined(REBREW_GOLDDETL)
 			int frame = ch_AttachFrameValue;
-#else
-			int frame = ch_AttachFrameValue;
-#endif
 			((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = frame;
 		}
 	}
@@ -3507,14 +3498,7 @@ struct room_4066d0 {
 	char pad[0x3d8];
 };
 
-#if !defined(REBREW_GOLD)
-#endif
-#if !defined(REBREW_GOLD)
-#endif
 void d3_TransformPoint(char*, char*, float*);
-#if !defined(REBREW_GOLD)
-
-#endif
 
 #if defined(REBREW_GOLD)
 /* Native405bb0..405bbd select the 992-byte Gold scene record. */
@@ -7240,17 +7224,10 @@ void ch_UpdateWait(char* entry)
 /* --- ch_ResetGridAndUniverseCache.c --- */
 extern char* ch_PathGridSceneCache;
 extern char* ch_RenderContextSceneCache;
-#ifdef REBREW_GOLD
 #define VA_67530C ((int) &ch_RenderSceneId)
 #define VA_675310 ((int) &ch_RenderSectorId)
 #define VA_6B5C54 ((int) &ch_PathGridSceneCache)
 #define VA_6B5C58 ((int) &ch_RenderContextSceneCache)
-#else
-#define VA_67530C ((int) &ch_RenderSceneId)
-#define VA_675310 ((int) &ch_RenderSectorId)
-#define VA_6B5C54 ((int) &ch_PathGridSceneCache)
-#define VA_6B5C58 ((int) &ch_RenderContextSceneCache)
-#endif
 
 #if defined(REBREW_GOLDDETL)
 #define GRID_CACHE_X ((int) &ch_RenderSceneId)

@@ -279,9 +279,6 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 int gm_CalculateGebaeudeValue(char*, int);
-#if defined(REBREW_GOLD)
-#else
-#endif
 
 /* ADDRESS: GOLDDETL 0x005ab2b0 */
 /* ADDRESS: GOLDDE 0x005bd470 */
@@ -500,9 +497,6 @@ typedef struct D2_PERSON_CARD_ITEM {
 	int cw28;          /* +0x28 */
 	int pad2c[3];      /* +0x2c */
 } D2_PERSON_CARD_ITEM; /* SIZE 0x38 */
-#if defined(REBREW_GOLD)
-#else
-#endif
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 /* ADDRESS: GOLDTL 0x005c99a0 */
@@ -3057,13 +3051,8 @@ typedef struct {
 } TabRec_5ccca0;
 
 extern TabRec_5ccca0 d2_SelectionDialogTabs[8];
-#ifdef REBREW_GOLD
 #define VA_6AC8B0 ((int) &d2_SelectionDialogTabs + 0x8)
 #define VA_6AC950 ((int) &d2_SelectionDialogTabs + 0xa8)
-#else
-#define VA_6AC8B0 ((int) &d2_SelectionDialogTabs + 0x8)
-#define VA_6AC950 ((int) &d2_SelectionDialogTabs + 0xa8)
-#endif
 
 #if defined(REBREW_GOLDDETL)
 #define TAB_GROUPS ((int) &d2_SelectionDialogTabs + 0x8)
@@ -3593,11 +3582,7 @@ void d2_RunAmtCandidatesDialog(int office)
 	candidateCount = 0;
 	selectedEntity = 0;
 	formId = d2_LoadForm(0, 0, "special\\amt2");
-#if defined(REBREW_GOLD)
 	d2_CenterDialogWindows(formId);
-#else
-	d2_CenterDialogWindows(formId);
-#endif
 	hasSelection = 0;
 	refreshGrid = 1;
 	for (;;) {
@@ -3734,17 +3719,9 @@ void d2_RunAmtCandidatesDialog(int office)
 				);
 			}
 			for (i = 0; i < candidateCount; i++) {
-#if defined(REBREW_GOLD)
 				d2_SetElementEnabled(candidates[i].infoElementId, 1);
-#else
-				d2_SetElementEnabled(candidates[i].infoElementId, 1);
-#endif
 				if (candidates[i].selectionElementId != -1) {
-#if defined(REBREW_GOLD)
 					d2_SetElementEnabled(candidates[i].selectionElementId, 1);
-#else
-					d2_SetElementEnabled(candidates[i].selectionElementId, 1);
-#endif
 				}
 			}
 			refreshGrid = 0;
@@ -3807,11 +3784,7 @@ void d2_RunAmtCandidatesDialog(int office)
 		}
 	loopend:
 		if (!main_RunFrameLoop((int) d2_RunAmtCandidatesDialog, 0x657c7)) {
-#if defined(REBREW_GOLD)
 			d2_DestroyForm(formId);
-#else
-			d2_DestroyForm(formId);
-#endif
 			return;
 		}
 	}

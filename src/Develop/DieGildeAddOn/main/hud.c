@@ -1533,13 +1533,9 @@ int d2_GetHudThemeResourceId(void)
 #include "Develop/Units/d2.v1/gold_window.h"
 #endif
 
-#ifndef REBREW_GOLD
 /* Window record of the T&L clients. */
-
 /* SIZE 0x3cc */
-
 /* removed dup extern HUD_WINDOW d2_Windows[0x60]; */
-#endif
 
 extern int d2_HudVisibleFlag;
 extern int d2_GroundplanElements[15];
@@ -2796,9 +2792,7 @@ extern int d2_HudTopBarXOffsets[];
 static const float flt_0_1591549 = 0.15915494f;
 
 /* removed dup: extern const double dbl_4_0; */
-#ifndef REBREW_GOLD
 /* removed dup: extern Win_1015f40 d2_Windows[0x60]; */
-#endif
 extern char* txt_TextEntries[];
 
 #ifdef REBREW_GOLD
@@ -3579,9 +3573,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 }
 
 /* --- gm_IsEntityAtBuilding.c --- */
-#if !defined(REBREW_GOLD)
 /* removed dup: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
-#endif
 void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDETL 0x00512880 */
@@ -3618,9 +3610,7 @@ int gm_IsEntityAtBuilding(char* a, char* b)
 /* --- ch_IsEntityNearBuildingDoor.c --- */
 extern char d3_Universes[];
 
-#if !defined(REBREW_GOLD)
 /* removed dup: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
-#endif
 void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDETL 0x00512920 */
@@ -4034,9 +4024,7 @@ typedef struct WORKER_SLOT {
 
 extern int d2_PlayerBarFormId;
 extern char d2_PlayerBarEntityFilterMode;
-#ifdef REBREW_GOLD
 /* removed dup WORKER_SLOT d2_PlayerBarWorkerSlots */
-#endif
 
 /* removed dup: int d2_LoadForm(D2_COORD x, int y, char* name); */
 /* removed conflicting: void d2_SetForm(int form, int mode); */
@@ -4597,9 +4585,7 @@ double fabs(double);
 int abs(int);
 #pragma intrinsic(fabs, abs)
 
-#if !defined(REBREW_GOLD)
 /* removed dup: void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, int), int arg); */
-#endif
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 #endif
@@ -6048,10 +6034,7 @@ typedef struct H51_House {
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
 extern char* d2_SelectedBuilding;
 
-#ifdef REBREW_GOLD
-#else
 /* removed dup: float* __stdcall D3DXMatrixTranspose(float* out, float* in); */
-#endif
 /* removed dup: void d3_TransformPoint(char* src, char* pos, H51_Vec3* out); */
 /* removed dup: void d3_FreeObjectAnimation(H51_View* v); */
 void d3_SetNodePosition(void*, void*);
@@ -6480,9 +6463,7 @@ char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 /* removed conflicting char* gm_QueryEntities(int, int, int, int, int, int, int); */
 /* removed conflicting char* gm_NextEntityQueryMatch(void); */
-#if !defined(REBREW_GOLD)
 /* removed dup: void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, char* context); */
-#endif
 int d3_GetContextIndex(int);
 /* removed conflicting void SelectTextureSet(char*, int, int, int); */
 
@@ -6540,9 +6521,7 @@ extern int g_6b8010;
 
 int gm_GetSeason(int*);
 /* removed conflicting char d3_SelectSceneContext(int, int); */
-#if !defined(REBREW_GOLD)
 /* removed conflicting: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
-#endif
 /* removed conflicting: void* evt_LoadGfxScript(char*); */
 /* removed conflicting: int evt_CallScriptFunction(void*, int, int, int, int); */
 /* removed conflicting: void* evt_FindScriptById(int); */
@@ -6807,9 +6786,8 @@ extern unsigned char* lpGebaeudePROT;
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 
 /* removed conflicting: int gm_GetEntityMood(unsigned char* s); */
-#ifdef REBREW_GOLD
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
-#else
+#ifndef REBREW_GOLD
 int d2_LoadForm(int a, int b, char* s);
 #endif
 /* removed conflicting void d2_SetForm(int h, int mode); */
@@ -6830,15 +6808,9 @@ typedef struct H66_D2_WIN {
 	char pad10[0x3cc - 0x10];
 } H66_D2_WIN;
 #endif
-#ifdef REBREW_GOLD
 #define INFOPANEL_SCREEN_W d2_ViewportWidth
 #define INFOPANEL_WINDOWS d2_Windows
 #define INFOPANEL_CONTROLS d2_Controls
-#else
-#define INFOPANEL_SCREEN_W d2_ViewportWidth
-#define INFOPANEL_WINDOWS d2_Windows
-#define INFOPANEL_CONTROLS d2_Controls
-#endif
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 /* ADDRESS: GOLDTL 0x0052df40 */
@@ -7036,9 +7008,8 @@ extern int d2_TransporterPanelWinId;
 extern int g_6b5c48;
 
 /* removed conflicting: unsigned short* gm_ResolveParentEntity(unsigned short* e); */
-#ifdef REBREW_GOLD
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
-#else
+#ifndef REBREW_GOLD
 int d2_LoadForm(int a, int b, char* s);
 #endif
 /* removed conflicting void d2_SetForm(int h, int mode); */
@@ -7213,9 +7184,8 @@ extern int d2_PersonPanelPortraitId;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 
-#if defined(REBREW_GOLD)
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */ /* Gold computes the x position in 16 bits */
-#else
+#if !defined(REBREW_GOLD)
 int d2_LoadForm(int a, int b, char* s);
 #endif
 /* removed conflicting void d2_SetForm(int h, int mode); */
@@ -10720,17 +10690,10 @@ extern char* d3_ActiveCamera;
 extern int d2_ScreenSurface;
 extern int d2_CenterX;
 extern int d2_DialogCenterY;
-#ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 #define SCREEN_H d2_ScreenHeight
 #define SCREEN_W d2_ViewportWidth
-#else
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-
-#define SCREEN_H d2_ScreenHeight
-#define SCREEN_W d2_ViewportWidth
-#endif
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 /* removed conflicting: extern int d2_GetResourceData(int resource_id); */
 extern void d2_SetClipRect(int left, int top, int right, int bottom);
@@ -10957,9 +10920,6 @@ struct popup_slot {
 	int x8;
 };
 extern struct popup_slot d2_ActionPopupSlots[16];
-#ifdef REBREW_GOLD
-
-#endif
 void io_ClearInputState(void);
 void io_ClearMouseAndKeyState(void);
 /* removed conflicting: void io_ClearInputButtonFlags(int); */
@@ -11735,15 +11695,9 @@ extern char d2_StatusBannerText[];
 extern int d2_StatusBannerStartTick;
 extern volatile int gm_GameTicks;
 
-#ifdef REBREW_GOLD
 #define VA_6A251C ((int) &d2_StatusBannerStartTick)
 #undef VA_7E5FC0
 #define VA_7E5FC0 ((int) d2_StatusBannerText)
-#else
-#define VA_6A251C ((int) &d2_StatusBannerStartTick)
-#undef VA_7E5FC0
-#define VA_7E5FC0 ((int) d2_StatusBannerText)
-#endif
 
 #if defined(REBREW_GOLDDETL)
 #define STATUS_BANNER_TEXT ((int) d2_StatusBannerText)
@@ -11839,9 +11793,6 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 int d2_MeasureTextWidth(char* s, int font);
 /* removed conflicting: int d2_AddWindowTextButton(int x, int y, int resource_id, int text, int window_id); */
 void d2_SetElementWidth(int element, int width);
-#ifdef REBREW_GOLD
-
-#endif
 /* ADDRESS: GOLDTL 0x00533bb0 */
 /* ADDRESS: GOLDDETL 0x0051c4a0 */
 /* ADDRESS: GOLDDE 0x0052e4b0 */
@@ -12191,10 +12142,9 @@ void d2_InitWindowBounds(int index)
 
 /* --- d2_DrawSegmentedBar.c --- */
 
+/* removed conflicting: void d2_AddElementToWindow(int, int, int, int); */
 #ifdef REBREW_GOLD
 int d2_AddElementToWindow(short x, short y, int id, int win);
-#else
-/* removed conflicting: void d2_AddElementToWindow(int, int, int, int); */
 #endif
 
 /* ADDRESS: GOLDDETL 0x0051ca50 */
@@ -12232,9 +12182,8 @@ typedef struct BarImg {
 } BarImg;
 /* SIZE 0x54 */
 
-#ifdef REBREW_GOLD
 /* removed conflicting: int d2_AddElementToWindow(short x, short y, int a3, int win); */
-#else
+#ifndef REBREW_GOLD
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
 
@@ -13309,19 +13258,11 @@ unsigned char d3_NightLightVectors[224] = {
 	0xa8, 0x43, 0x00, 0x00, 0x1a, 0x43, 0x00, 0x00, 0x40, 0x43, 0x00, 0x00, 0x4e, 0x43, 0x00, 0x80, 0x9b, 0x43, 0x00,
 	0x00, 0x05, 0x43, 0x00, 0x00, 0xe0, 0x42, 0x00, 0x00, 0x7f, 0x43, 0x00, 0x00, 0x9e, 0x43
 };
-#if defined(REBREW_GOLD)
 #define SCROLL_CREATE_FORM d2_ScrollPergaForm
 #define SCROLL_CREATE_TOP d2_ScrollPergaTopElem
 #define SCROLL_CREATE_BOTTOM d2_ScrollPergaBottomElem
 #define SCROLL_CREATE_NAME "misc\\scroll_perga"
 #define SCROLL_CREATE_CENTER d2_CenterDialogWindows
-#else
-#define SCROLL_CREATE_FORM d2_ScrollPergaForm
-#define SCROLL_CREATE_TOP d2_ScrollPergaTopElem
-#define SCROLL_CREATE_BOTTOM d2_ScrollPergaBottomElem
-#define SCROLL_CREATE_NAME "misc\\scroll_perga"
-#define SCROLL_CREATE_CENTER d2_CenterDialogWindows
-#endif
 /* ADDRESS: GOLDTL 0x00535570 */
 /* ADDRESS: GOLDDETL 0x0051ddd0 */
 /* ADDRESS: GOLD 0x0052fa40 */
@@ -14277,11 +14218,7 @@ void d2_DestroyForm(int);
 /* removed conflicting void d2_SetForm(int, int); */
 int io_AppendText(char*, ...);
 
-#if defined(REBREW_GOLD)
 #define QUICK_DESTROY d2_DestroyForm
-#else
-#define QUICK_DESTROY d2_DestroyForm
-#endif
 #define QUICK_IN_CONSOLE (((Handler*) main_FrameHandlerStack)[main_FrameLoopDepth].fn == d2_RunChatConsole)
 #define QUICK_LAST_TICK d2_QuickChatLastTick
 #define QUICK_FORM d2_QuickChatFormId
@@ -14601,13 +14538,7 @@ extern float d3_ViewportWidthF;
 extern float d3_ViewportX;
 extern float d3_ViewportHeightF;
 extern float d3_ViewportY;
-#if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-
-#else
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-
-#endif
 
 /* ADDRESS: GOLDTL 0x00537320 */
 /* ADDRESS: GOLDDETL 0x0051ecd0 */
@@ -14625,13 +14556,8 @@ void d2_UpdateViewportCenter(int flags)
 		}
 	}
 	else {
-#if defined(REBREW_GOLD)
 		d2_CenterX = d2_ViewportWidth >> 1;
 		d2_DialogCenterY = d2_ScreenHeight >> 1;
-#else
-		d2_CenterX = d2_ViewportWidth >> 1;
-		d2_DialogCenterY = d2_ScreenHeight >> 1;
-#endif
 	}
 }
 
@@ -14740,9 +14666,7 @@ extern int msx_AudioVolumeSettings;
 
 extern void* memcpy(void*, const void*, unsigned int);
 
-#if !defined(REBREW_GOLD)
 /* removed dup extern void main_PumpWindowMessages(); */
-#endif
 extern void io_PopQueuedInputState();
 extern void io_ClearInputState();
 extern char* cut_FindCutsceneById(int);
@@ -14793,9 +14717,8 @@ extern void sv_UpdateObjectSelection();
 extern void d2_UpdateHoverTooltip();
 extern void d2_UpdateSceneTooltip();
 extern void d2_RefreshTownView(unsigned char, int);
-#if defined(REBREW_GOLD)
 /* removed conflicting: extern void d2_RenderAllElements(void); */
-#else
+#if !defined(REBREW_GOLD)
 extern void d2_RenderAllElements(int);
 #endif
 extern void d2_DrawElapsedTimer();
@@ -14883,11 +14806,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	volatile int* roundEndRequested;
 
 	main_LoopFlags = flags;
-#if defined(REBREW_GOLD)
 	main_PumpWindowMessages();
-#else
-	main_PumpWindowMessages();
-#endif
 	io_PopQueuedInputState();
 	if (handler_fn != 0) {
 		if (*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != handler_fn) {

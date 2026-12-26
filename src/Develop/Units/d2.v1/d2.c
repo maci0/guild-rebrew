@@ -425,7 +425,6 @@ typedef struct {
 extern unsigned int d2_ResourceCacheLimit;
 extern int shp_ShapeBlendMode;
 void* d2_ConvertShapeBankTo16(void* bank, int mode, int keepOriginal);
-#else
 #endif
 extern char d2_ResourceFilePath[];
 extern int d2_ExcludedShapeCount;
@@ -1187,15 +1186,9 @@ void d2_SetElementImage(int element, int bild)
 	eintrag->w = ((D2_BILD_GROESSE*) d2_FileObjTable)[bild].breite;
 	eintrag->f16 = ((D2_BILD_GROESSE*) d2_FileObjTable)[bild].hoehe;
 	eintrag->f22 = 0;
-#ifdef REBREW_GOLD
 	eintrag->f24 = d2_ScreenHeight;
 	eintrag->f1e = 0;
 	eintrag->f20 = d2_ViewportWidth;
-#else
-	eintrag->f24 = d2_ScreenHeight;
-	eintrag->f1e = 0;
-	eintrag->f20 = d2_ViewportWidth;
-#endif
 	if (eintrag->kind < 0x40) {
 		d2_AddRefcount(eintrag->f08);
 	}
@@ -1402,9 +1395,6 @@ typedef struct {
 int d2_MeasureTextWidth(char* s, int font);
 #endif
 
-#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x45a0d0: paired native operands (D18) */
-#else
-#endif
 #if defined(REBREW_GOLD)
 static const double dbl_1e_6 = 1e-6;
 #endif
@@ -3213,10 +3203,8 @@ char* itoa(int value, char* buf, int radix);
 /* ADDRESS: GOLDDETL 0x0045b2a0 */
 void d2_DrawValueGauge(int slotIndex, int surface)
 {
-#if defined(REBREW_GOLDDETL)
 /* German operands paired with the native TL body; raw ones have no GOLDDETL
  * owner yet. */
-#endif
 #define SURF ((int*) surface)
 	typedef struct {
 		unsigned short unk_00;
@@ -11624,11 +11612,7 @@ int d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleType)
 
 /* --- d2_SetLabelText.c --- */
 
-#ifdef REBREW_GOLD
 int d2_MeasureTextWidth(char* text, int font);
-#else
-int d2_MeasureTextWidth(char* text, int font);
-#endif
 
 /* ADDRESS: GOLD 0x004734c0 */
 /* ADDRESS: GOLDTL 0x0046f940 */
@@ -12624,7 +12608,6 @@ int txt_FindEntryIndex(const char*);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #if defined(REBREW_GOLD)
 void d2_PositionControl(short, short, int);
-#else
 #endif
 
 extern char d2_FormsPath[];
