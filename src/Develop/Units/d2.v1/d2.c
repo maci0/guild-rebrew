@@ -46,6 +46,9 @@ unsigned int d2_ResourceCacheLimit = 0x989680;
 int d2_CurrentElementId = -1;
 int d2_HitControlId = -1;
 int d2_CurrentFont = -1;
+#ifndef REBREW_GOLD
+unsigned char d2_ReservedFontFlags[2] = {1, 2};
+#endif
 int d2_DefaultFontSpaceWidth = 8;
 int d2_DefaultFontSpacing = 2;
 int d2_HitWindowResult = -1;
@@ -61,6 +64,7 @@ int d2_MouseCursorResourceId = -1;
 int d2_ExtraSymbolsResourceId = -1;
 int d2_HeadlineGoldBigResourceId = -1;
 #ifndef REBREW_GOLD
+float d2_ReservedSpriteScaleHead[2] = {0.5f, 1.0f};
 float d2_SpriteQuadScaleTable[3] = {1.0f, 1.0f, 1.5f};
 int d2_BackdropResourceId = -1;
 #endif
