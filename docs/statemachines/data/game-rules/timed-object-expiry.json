@@ -101,7 +101,7 @@
         "active = 0"
       ],
       "doc": "The object type has no duration at all, so a stray active flag is cleared.",
-      "src": "gm_TickStampedItems:72"
+      "src": "gm_TickStampedItems:76"
     },
     {
       "from": "running",

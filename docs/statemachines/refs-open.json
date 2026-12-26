@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "page": "curiosities.json",
+    "was": "86",
+    "ref": "d2_RunSabotageDialog:?",
+    "text": "io_AppendText((char*) (0x1700), 0x1711, value, *(unsigned short*) (record + 0x27), *record * 0xe + 0x48e)"
+  }
+]

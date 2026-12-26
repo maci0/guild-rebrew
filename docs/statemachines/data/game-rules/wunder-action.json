@@ -192,7 +192,7 @@
       ],
       "returns": "0",
       "doc": "For a remote human player (state 7) nothing happens on this machine.",
-      "src": "gm_HandleWunder:43"
+      "src": "gm_HandleWunder:47"
     },
     {
       "from": "dialog",
@@ -213,14 +213,14 @@
       ],
       "returns": "1",
       "doc": "The player confirms and can afford it: 4 points are spent, a random miracle happens and the dialog closes.",
-      "src": "gm_HandleWunder:28"
+      "src": "gm_HandleWunder:32"
     },
     {
       "from": "dialog",
       "to": "dialog",
       "event": "click-ok",
       "doc": "The player confirms with fewer than 4 points: message 0x74 says so and the dialog stays open.",
-      "src": "gm_HandleWunder:25",
+      "src": "gm_HandleWunder:29",
       "guard": "!blocker_ok",
       "calls": [
         "d2_CheckActionBlocker",
@@ -239,7 +239,7 @@
       ],
       "returns": "0",
       "doc": "The player cancels; no points are spent.",
-      "src": "gm_HandleWunder:32"
+      "src": "gm_HandleWunder:36"
     },
     {
       "from": "dialog",
@@ -253,7 +253,7 @@
       ],
       "returns": "0",
       "doc": "A right click dismisses the dialog without a miracle.",
-      "src": "gm_HandleWunder:36"
+      "src": "gm_HandleWunder:40"
     }
   ],
   "notes": [

@@ -10756,153 +10756,6 @@ int d2_AddWindowField(int, int, int, int, int);
 void d2_SetElementFont(int, int);
 int gm_MapEntityToCategorySlot(int);
 void d2_AddDisplayCounter(int key, int amt);
-/* ADDRESS: GOLD 0x005bafa0 */
-/* ADDRESS: GOLDDE 0x005bae50 */
-unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
-{
-	OBJECT_INSTANCE* item;
-	int* list;
-	int i;
-	int j;
-	int k;
-	int h;
-	int v;
-	int built;
-	int found;
-
-	built = 0;
-	d2_SetForm(dialog, form);
-	d2_TrainingRowCount = 0;
-	for (i = 0; i < 32; i++) {
-		if (!d2_TrainingRows[i].entity) {
-			continue;
-		}
-		d2_TrainingRowCount++;
-		found = 0;
-		for (list = (int*) ((int) ch_ContextCharacters); (int) list < TRAINING_ENTITY_LIST_END; list++) {
-			if (d2_TrainingRows[i].entity == *list) {
-				found = 1;
-				break;
-			}
-		}
-		if (!found) {
-			d2_TrainingRows[i].entity = 0;
-			if (d2_TrainingRows[i].portrait_element != -1) {
-				d2_DestroyElement(d2_TrainingRows[i].portrait_element);
-				d2_TrainingRows[i].portrait_element = -1;
-			}
-			if (d2_TrainingRows[i].row_element != -1) {
-				d2_DestroyElement(d2_TrainingRows[i].row_element);
-				d2_TrainingRows[i].row_element = -1;
-			}
-			if (d2_TrainingRows[i].window != -1) {
-				d2_DestroyElement(d2_TrainingRows[i].window);
-				d2_TrainingRows[i].window = -1;
-			}
-			continue;
-		}
-		d2_CurrentWindowId = d2_TrainingRows[i].window;
-		for (j = 0; j < 6; j++) {
-			if (d2_TrainingRows[i].item[j].objekt_id != 0 && !gm_QueryEntities(
-																 *(int*) (d2_TrainingRows[i].entity + 0x178),
-																 1,
-																 0,
-																 d2_TrainingRows[i].item[j].objekt_id
-															 )) {
-				d2_DestroyElement(d2_TrainingRows[i].item[j].button);
-				d2_TrainingRows[i].item[j].button = -1;
-				d2_TrainingRows[i].item[j].objekt_id = 0;
-			}
-		}
-		d2_CurrentWindowId = d2_TrainingRows[i].window;
-		io_AppendText(
-			(char*) ("$C%1N2 %i%%"),
-			*(unsigned short*) d2_TrainingRows[i].entity,
-			(int) (gm_GetEntityHealthRatio((char*) d2_TrainingRows[i].entity) * 100.0)
-		);
-		io_AppendText((char*) (0x16ac));
-		d2_DrawSegmentedBar(0x50, 0x16, *(unsigned char*) (d2_TrainingRows[i].entity + 0x83), 0x4f1);
-		io_AppendText((char*) (0x16ad));
-		d2_DrawSegmentedBar(0x50, 0x25, *(unsigned char*) (d2_TrainingRows[i].entity + 0x82), 0x4f1);
-		item = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (d2_TrainingRows[i].entity + 0x178), 1, 5);
-		while (item) {
-			if ((char) ((OBJECT_PROTOTYPE*) g_item_def_table)[item->type.u16].kind != '\t') {
-				for (j = 0; j < 6; j++) {
-					if (d2_TrainingRows[i].item[j].objekt_id == item->type.u16) {
-						goto present;
-					}
-				}
-				d2_SetForm(dialog, form);
-				for (j = 0; j < 6; j++) {
-					if (!d2_TrainingRows[i].item[j].objekt_id) {
-						goto found_item_slot;
-					}
-				}
-				goto present;
-			found_item_slot:
-				d2_TrainingRows[i].item[j].button =
-					d2_AddWindowField(j * 0x36 + 0x50, i * 0x78 + 0x28, item->type.u16 + 0xdf, 10, d2_CurrentWindowId);
-				d2_TrainingRows[i].item[j].objekt_id = item->type.u16;
-			present:
-				v = d2_GetControlValue(d2_TrainingRows[i].item[j].button);
-				d2_SetElementValue(d2_TrainingRows[i].item[j].button, 0, item->quantity, v);
-			}
-			item = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
-		}
-	}
-	for (list = (int*) ((int) ch_ContextCharacters); (int) list < TRAINING_ENTITY_LIST_END; list++) {
-		if (!*list) {
-			continue;
-		}
-		k = gm_MapEntityToCategorySlot(*(unsigned char*) (*list + 0x165));
-		if (k < 10 || k > 12) {
-			continue;
-		}
-		for (i = 0; i < 32; i++) {
-			if (d2_TrainingRows[i].entity == *list) {
-				goto next_list;
-			}
-		}
-		for (i = 0; i < 32; i++) {
-			if (!d2_TrainingRows[i].entity) {
-				goto found_row_slot;
-			}
-		}
-		continue;
-	found_row_slot:
-		d2_SetForm(dialog, form);
-		d2_TrainingRows[i].entity = *list;
-		h = d2_AddElementToWindow(0, i * 0x78, 0x74c, d2_CurrentWindowId);
-		d2_TrainingRows[i].row_element = h;
-		*&((D2_CONTROL_TL*) d2_Controls)[h].value_05c = 1;
-		d2_TrainingRows[i].portrait_element =
-			d2_AddElementToWindow(0x10, i * 0x78 + 5, *(int*) (d2_TrainingRows[i].entity + 0x18c), d2_CurrentWindowId);
-		h = d2_CreateChildWindow(0x40, i * 0x78, 0xb4, 0x50, 0x10, d2_CurrentWindowId);
-		d2_TrainingRows[i].window = h;
-		d2_SetElementFont(*(int*) (d2_WindowElementIdView + h * 0x3c4), 0x54);
-		io_AppendText(
-			(char*) (0x16ab),
-			*(unsigned short*) d2_TrainingRows[i].entity,
-			*(unsigned char*) (d2_TrainingRows[i].entity + 0x83)
-		);
-	next_list:;
-	}
-	for (i = 0; i < 32; i++) {
-		if (!d2_TrainingRows[i].entity) {
-			continue;
-		}
-		for (j = 0; j < 6; j++) {
-			if (d2_TrainingRows[i].item[j].button != -1 && d2_GetControlValue(d2_TrainingRows[i].item[j].button)) {
-				d2_AddDisplayCounter(
-					d2_TrainingRows[i].item[j].objekt_id + 0xdf,
-					d2_GetControlValue(d2_TrainingRows[i].item[j].button)
-				);
-				built = 1;
-			}
-		}
-	}
-	return built;
-}
 #else
 #define TRAINING_ENTITY_LIST_END ((int) ch_ContextCharacters + 0x80)
 
@@ -10916,7 +10769,10 @@ void d2_SetElementFont(int, int);
 int gm_MapEntityToCategorySlot(int);
 void d2_AddDisplayCounter(int key, int amt);
 float gm_GetEntityHealthRatio(char*);
+#endif
 
+/* ADDRESS: GOLD 0x005bafa0 */
+/* ADDRESS: GOLDDE 0x005bae50 */
 /* ADDRESS: GOLDTL 0x005c6a10 */
 /* ADDRESS: GOLDDETL 0x005a8c90 */
 unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
@@ -10987,7 +10843,11 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		d2_DrawSegmentedBar(0x50, 0x25, *(unsigned char*) (d2_TrainingRows[i].entity + 0x82), 0x4f1);
 		item = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (d2_TrainingRows[i].entity + 0x178), 1, 5);
 		while (item) {
+#if defined(REBREW_GOLD)
+			if ((char) ((OBJECT_PROTOTYPE*) g_item_def_table)[item->type.u16].kind != '\t') {
+#else
 			if ((char) ((OBJECT_PROTOTYPE*) lpObjektePROT)[item->type.u16].kind != '\t') {
+#endif
 				for (j = 0; j < 6; j++) {
 					if (d2_TrainingRows[i].item[j].objekt_id == item->type.u16) {
 						goto present;
@@ -11040,7 +10900,11 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 			d2_AddElementToWindow(0x10, i * 0x78 + 5, *(int*) (d2_TrainingRows[i].entity + 0x18c), d2_CurrentWindowId);
 		h = d2_CreateChildWindow(0x40, i * 0x78, 0xb4, 0x50, 0x10, d2_CurrentWindowId);
 		d2_TrainingRows[i].window = h;
+#if defined(REBREW_GOLD)
+		d2_SetElementFont(*(int*) (d2_WindowElementIdView + h * 0x3c4), 0x54);
+#else
 		d2_SetElementFont(*(int*) (d2_WindowElementIdView + h * 0x3cc), 0x54);
+#endif
 		io_AppendText(
 			(char*) (0x16ab),
 			*(unsigned short*) d2_TrainingRows[i].entity,
@@ -11064,7 +10928,6 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 	}
 	return built;
 }
-#endif
 
 /* --- d2_FinalizeTrainingRowsNoop.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -12370,8 +12233,8 @@ int d2_CreateGebaeudeListPanel(void)
 	d2_PlayerStatsBuildingCount =
 		d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x2a48));
 #else
-		d2_PlayerStatsBuildingCount =
-			d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x35c8));
+	d2_PlayerStatsBuildingCount =
+		d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x35c8));
 #endif
 	d2_SetForm(h, 0);
 	D2_WINDOW_SCROLLBAR(

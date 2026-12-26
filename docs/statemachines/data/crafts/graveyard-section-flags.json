@@ -132,7 +132,7 @@
         "ret = 0"
       ],
       "doc": "The first extra section is opened. Its field must exist.",
-      "src": "gv_ActivateSection:51"
+      "src": "gv_ActivateSection:57"
     },
     {
       "from": "base",
@@ -145,7 +145,7 @@
         "ret = 0"
       ],
       "doc": "Opening section 2 also opens section 1. The graveyard must be at level 2 or higher.",
-      "src": "gv_ActivateSection:40"
+      "src": "gv_ActivateSection:46"
     },
     {
       "from": "open1",
@@ -158,7 +158,7 @@
         "ret = 0"
       ],
       "doc": "Section 2 is opened in addition to section 1.",
-      "src": "gv_ActivateSection:40"
+      "src": "gv_ActivateSection:46"
     },
     {
       "from": "base",
@@ -172,7 +172,7 @@
         "ret = 0"
       ],
       "doc": "Opening section 3 opens all three extra sections. The graveyard must be at level 3.",
-      "src": "gv_ActivateSection:30"
+      "src": "gv_ActivateSection:36"
     },
     {
       "from": "open1",
@@ -186,7 +186,7 @@
         "ret = 0"
       ],
       "doc": "Section 3 is opened and section 2 with it.",
-      "src": "gv_ActivateSection:30"
+      "src": "gv_ActivateSection:36"
     },
     {
       "from": "open2",
@@ -200,7 +200,7 @@
         "ret = 0"
       ],
       "doc": "The last section of the graveyard opens, so plots of every type can be used.",
-      "src": "gv_ActivateSection:30"
+      "src": "gv_ActivateSection:36"
     },
     {
       "from": "base",
@@ -210,7 +210,7 @@
         "ret = -7"
       ],
       "doc": "Section 1 has no field yet, so it cannot be opened.",
-      "src": "gv_ActivateSection:49"
+      "src": "gv_ActivateSection:55"
     },
     {
       "from": "base",
@@ -220,7 +220,7 @@
         "ret = -7"
       ],
       "doc": "Section 2 has no field or the graveyard level is below 2.",
-      "src": "gv_ActivateSection:45"
+      "src": "gv_ActivateSection:51"
     },
     {
       "from": "open1",
@@ -230,7 +230,7 @@
         "ret = -7"
       ],
       "doc": "Section 2 has no field or the graveyard level is below 2.",
-      "src": "gv_ActivateSection:45"
+      "src": "gv_ActivateSection:51"
     },
     {
       "from": "base",
@@ -240,7 +240,7 @@
         "ret = -7"
       ],
       "doc": "Section 3 has no field or the graveyard level is below 3.",
-      "src": "gv_ActivateSection:35"
+      "src": "gv_ActivateSection:41"
     },
     {
       "from": "open1",
@@ -250,7 +250,7 @@
         "ret = -7"
       ],
       "doc": "Section 3 has no field or the graveyard level is below 3.",
-      "src": "gv_ActivateSection:35"
+      "src": "gv_ActivateSection:41"
     },
     {
       "from": "open2",
@@ -260,7 +260,7 @@
         "ret = -7"
       ],
       "doc": "Section 3 has no field or the graveyard level is below 3.",
-      "src": "gv_ActivateSection:35"
+      "src": "gv_ActivateSection:41"
     }
   ],
   "notes": [

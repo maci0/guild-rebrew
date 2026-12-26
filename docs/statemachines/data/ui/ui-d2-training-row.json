@@ -84,7 +84,7 @@
         "gm_MapEntityToCategorySlot"
       ],
       "doc": "Created in the second loop, after the row count for this call was taken.",
-      "src": "d2_UpdateTrainingRows:114"
+      "src": "d2_UpdateTrainingRows:118"
     },
     {
       "from": "shown",
@@ -146,7 +146,7 @@
   ],
   "notes": [
     "The removal path at d2_UpdateTrainingRows:29-42 does not destroy the row's item buttons and leaves their ids and Objekt ids in place. d2_ResetTrainingRows clears all fields without destroying elements.",
-    "A listed entity gets no row when all 32 rows are taken (d2_UpdateTrainingRows:111).",
+    "A listed entity gets no row when all 32 rows are taken (d2_UpdateTrainingRows:115).",
     "The function returns 1 when any item button of any row has a nonzero value (see ui-d2-training-row-item-button).",
     "d2_ResetTrainingRows: GOLD 0x005baf60, GOLDDE 0x005bae10, GOLDTL 0x005c69d0 and GOLDDETL 0x005a8c50. d2_UpdateTrainingRows: GOLD 0x005bafa0, GOLDDE 0x005bae50, GOLDTL 0x005c6a10 and GOLDDETL 0x005a8c90. The GOLD body of d2_UpdateTrainingRows (0x005bafa0) has the same control flow with the entity list at 0x7603a0, the health format at 0x62d034 and a window element stride of 0x3c4."
   ]

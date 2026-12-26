@@ -287,7 +287,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog:98",
+      "src": "d2_RunSabotageDialog:104",
       "doc": "The player backs out. No sabotage is ordered."
     },
     {
@@ -297,7 +297,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog:98",
+      "src": "d2_RunSabotageDialog:104",
       "doc": "The player closes the scroll. No sabotage is ordered."
     },
     {
@@ -309,7 +309,7 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog:101",
+      "src": "d2_RunSabotageDialog:107",
       "calls": [
         "cm_SendLogAction",
         "cm_SendCopyEntityData",
@@ -324,7 +324,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSabotageDialog:97",
+      "src": "d2_RunSabotageDialog:103",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -334,7 +334,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunSabotageDialog:97",
+      "src": "d2_RunSabotageDialog:103",
       "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
     }
   ],

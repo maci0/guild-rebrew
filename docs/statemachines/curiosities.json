@@ -952,7 +952,7 @@
     "category": "bug",
     "machine": "ui-d2-sabotage-dialog",
     "text": "The order prompt names the building's current holder from its field at +0x27. The confirmation receipt uses the field at +0x25, so it can name someone else when those fields differ.",
-    "evidence": ["GOLDTL 0x005bf0d0", "d2_RunSabotageDialog:86", "d2_RunSabotageDialog:111"],
+    "evidence": ["GOLDTL 0x005bf0d0", "d2_RunSabotageDialog:?", "d2_RunSabotageDialog:117"],
     "basis": "source"
   },
   {

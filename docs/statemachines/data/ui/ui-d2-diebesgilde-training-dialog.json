@@ -192,6 +192,6 @@
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog:6-35).",
   "d2_UpdateTrainingRows, not covered by this machine, maintains the rows and counters. Loop flags 0x677c7.",
-  "The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows:131-141), so the machine's return to clean lasts only while no item field is set."
+  "The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows:139-149), so the machine's return to clean lasts only while no item field is set."
  ]
 }

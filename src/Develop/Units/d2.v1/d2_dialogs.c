@@ -11362,54 +11362,8 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 }
 
 /* --- gm_HandleWunder.c --- */
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005cd430 */
 /* ADDRESS: GOLDDE 0x005cd2e0 */
-int gm_HandleWunder(char* e)
-{
-	int r;
-	int dlg;
-
-	if (e[2] != 6 && e[2] != 7) {
-		if (*(int*) (e + 0x194) < 4) {
-			return 0x20;
-		}
-		cm_RequestModifyHealth(*(int*) (e + 4), -4);
-		gm_ApplyMiracleEffect(e, gm_RandomMod(6));
-		return 0x10;
-	}
-	if (e[2] == 6) {
-		r = 0;
-		dlg = d2_LoadForm(0, 0, "privillegien\\wunder");
-		d2_SetOverlayAnimation(0, 0);
-		d2_CenterDialogWindows(dlg);
-		d2_SetForm(dlg, 1);
-		io_AppendText((char*) (0x1df6), 4);
-		d2_DialogButtonAction = -1;
-		do {
-			if (d2_DialogButtonAction != -1) {
-				if (d2_DialogButtonAction == 0) {
-					if (d2_CheckActionBlocker((unsigned char*) e, 4) != 0) {
-						cm_RequestModifyHealth(*(int*) (e + 4), -4);
-						gm_ApplyMiracleEffect(e, gm_RandomMod(6));
-						r = 1;
-						d2_DialogCloseRequested = 1;
-					}
-				}
-				else if (d2_DialogButtonAction == 1) {
-					d2_DialogCloseRequested = 1;
-				}
-			}
-			if (io_RightButtonReleased != 0) {
-				d2_DialogCloseRequested = 1;
-			}
-		} while (main_RunFrameLoop((int) gm_HandleWunder, 0x657c7) != 0);
-		d2_DestroyForm(dlg);
-		return r;
-	}
-	return 0;
-}
-#else
 /* ADDRESS: GOLDTL 0x005d96d0 */
 /* ADDRESS: GOLDDETL 0x005baf30 */
 int gm_HandleWunder(char* e)
@@ -11435,7 +11389,11 @@ int gm_HandleWunder(char* e)
 		d2_DialogButtonAction = -1;
 		do {
 			if (d2_DialogButtonAction != -1) {
+#if defined(REBREW_GOLD)
+				if (d2_DialogButtonAction == 0) {
+#else
 				if (d2_DialogButtonAction == 2) {
+#endif
 					if (d2_CheckActionBlocker((unsigned char*) e, 4) != 0) {
 						cm_RequestModifyHealth(*(int*) (e + 4), -4);
 						gm_ApplyMiracleEffect(e, gm_RandomMod(6));
@@ -11456,7 +11414,6 @@ int gm_HandleWunder(char* e)
 	}
 	return 0;
 }
-#endif
 
 /* --- d2_RunProfessionSelectDialog.c --- */
 
@@ -11760,93 +11717,6 @@ int gs_CollectEvidenceIndicesForTarget(int targetId, int* outIndices, unsigned s
 void d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void d2_SetElementEnabled(int idx, int flag);
-
-/* ADDRESS: GOLD 0x005cdce0 */
-/* ADDRESS: GOLDDE 0x005cdb90 */
-int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
-{
-	unsigned short* entity = (unsigned short*) actor;
-	unsigned short* other = (unsigned short*) target;
-	int flag;
-	int sel;
-	int n;
-	int dlg;
-	unsigned char law[36];
-	int list[32];
-	int q[0x88];
-	Rec2d_9a3800 rows[32];
-	int i;
-	int k;
-	int w;
-
-	flag = 0;
-	sel = -1;
-	if (*other == 0xffff) {
-		return 0;
-	}
-	n = gs_CollectEvidenceIndicesForTarget(*(int*) (other + 2), list, *entity);
-	if (n < 1) {
-		return 0x60;
-	}
-	for (i = 0; i < n; i++) {
-		rows[i] = cm_CrimeRecords[list[i]];
-		flag |= (rows[i].x25 == 1);
-	}
-	if (entity == other) {
-		flag = 0;
-	}
-	d2_SortCrimeRecordsByKind(n, rows);
-	dlg = d2_LoadForm(0, 0, "privillegien\\Beweise_Details");
-	d2_CenterDialogWindows(dlg);
-	d2_SetForm((int) dlg, 2);
-	w = d2_CurrentWindowId;
-	d2_SetForm((int) dlg, 4);
-	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-	d2_SetOverlayAnimation(0, 0);
-	d2_SetForm((int) dlg, 1);
-	io_AppendText((char*) (0x1742), *other);
-	d2_SetForm((int) dlg, 2);
-	for (k = 0; k < n; k++) {
-		d2_ShowWrappedText(
-			((CRIME_DESCRIPTION_VIEW*) &txt_TextEntries[5117])[rows[k].x1c].name,
-			10,
-			k * 0x28 + 10,
-			0x13b,
-			0x55
-		);
-		if (gm_GetLawEntry(rows[k].x1c, law) != 0 && *(int*) (law + 12) != 0) {
-			for (i = 0; i < *(int*) (law + 12); i++) {
-				d2_AddElementToWindow(i * 0x10 + 0x154, k * 0x28 + 10, 0x526, d2_CurrentWindowId);
-			}
-		}
-	}
-	memset(q, 0, sizeof(q));
-	q[0] = 1;
-	d2_SetForm((int) dlg, 3);
-	if (gm_CheckPrivilege(0x16, (char*) other, (DLG_69_Query*) q) & 2) {
-		io_AppendText((char*) (0x174a));
-	}
-	else {
-		sel = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1745)));
-		if (flag == 0) {
-			d2_SetElementEnabled(sel, 0);
-		}
-	}
-	d2_DialogButtonAction = -1;
-	do {
-		if (io_RightButtonReleased != 0) {
-			d2_DialogCloseRequested = 1;
-		}
-		if (d2_DialogButtonAction != -1) {
-			if (d2_CurrentElementId == sel) {
-				gs_StartCourtTrial((gs_CourtTrialEnt*) entity, (gs_CourtTrialEnt*) other, n, 0);
-				d2_DialogCloseRequested = 3;
-			}
-		}
-	} while (main_RunFrameLoop((int) d2_RunBeweiseDetailsTrialDialog, 0x657c7) != 0);
-	d2_DestroyForm(dlg);
-	return 0;
-}
 #else
 #pragma intrinsic(memset)
 
@@ -11862,7 +11732,10 @@ int gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
 void d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
 void d2_ShowWrappedText(int, int, int, int, int);
 int d2_AddElementToWindow(int x, int y, int id, int win);
+#endif
 
+/* ADDRESS: GOLD 0x005cdce0 */
+/* ADDRESS: GOLDDE 0x005cdb90 */
 /* ADDRESS: GOLDTL 0x005d9f70 */
 /* ADDRESS: GOLDDETL 0x005bb7d0 */
 int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
@@ -11949,7 +11822,6 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 	d2_DestroyForm(dlg);
 	return 0;
 }
-#endif
 
 /* --- d2_RunBeweiseSichtenDialog.c --- */
 #if defined(REBREW_GOLD)

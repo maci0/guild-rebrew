@@ -140,7 +140,7 @@
         "gm_NextEntityQueryMatch",
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerStealAction:68",
+      "src": "he_RunWorkerStealAction:74",
       "doc": "No theft: the employee is gone or content enough, or the storage is missing or empty."
     }
   ],
