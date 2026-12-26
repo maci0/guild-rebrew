@@ -2729,10 +2729,6 @@ void m_FreeTracked(void* p);
 int _ftol(void);
 
 extern char* d3_AnimListTail;
-static char str_d3_anim_CreateMorph_TempWPoints[] = "d3_anim:CreateMorph(TempWPoints)";
-static char str_d3_anim_CreateMorphAnimFrame[] = "d3_anim:CreateMorphAnimFrame";
-static char str_d3_anim_CreateMorphAnimWPoints0[] = "d3_anim:CreateMorphAnimWPoints0";
-static char str_d3_anim_CreateMorphAnimWPoints1[] = "d3_anim:CreateMorphAnimWPoints1";
 
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
@@ -2772,7 +2768,7 @@ char* d3_CreateMorphAnimation(
 		*(int*) (p + 0x148) = 2;
 		strcpy(p, name);
 
-		*(char**) (p + 0x15c) = m_alloc(*(int*) (p + 0x148) * 0xc0, str_d3_anim_CreateMorphAnimFrame);
+		*(char**) (p + 0x15c) = m_alloc(*(int*) (p + 0x148) * 0xc0, "d3_anim:CreateMorphAnimFrame");
 		**(int**) (p + 0x15c) = 0;
 		*(int*) (*(int*) (p + 0x15c) + 4) = end_frame * 3;
 		*(int*) (*(int*) (p + 0x15c) + 0x20) = *(int*) (source_frame + 0x20);
@@ -2834,7 +2830,7 @@ char* d3_CreateMorphAnimation(
 			char* copy_src;
 			char* copy_dst;
 			*(char**) (*(int*) (p + 0x15c) + 0xb4) =
-				m_alloc(*(int*) (p + 0x140) * 3, str_d3_anim_CreateMorphAnimWPoints0);
+				m_alloc(*(int*) (p + 0x140) * 3, "d3_anim:CreateMorphAnimWPoints0");
 			copy_len = *(int*) (p + 0x140) * 3;
 			copy_src = *(char**) (source_frame + 0xb4);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xb4);
@@ -2881,7 +2877,7 @@ char* d3_CreateMorphAnimation(
 			*(int*) (*(int*) (p + 0x15c) + 0x18) = *(int*) (source_frame + 0x18);
 			*(int*) (*(int*) (p + 0x15c) + 0x1c) = *(int*) (source_frame + 0x1c);
 			*(char**) (*(int*) (p + 0x15c) + 0x174) =
-				m_alloc(*(int*) (p + 0x140) * 3, str_d3_anim_CreateMorphAnimWPoints1);
+				m_alloc(*(int*) (p + 0x140) * 3, "d3_anim:CreateMorphAnimWPoints1");
 		}
 		*(int*) (*(int*) (p + 0x15c) + 0xc0) = end_frame;
 		*(int*) (*(int*) (p + 0x15c) + 0xc4) = end_frame * 3;
@@ -2930,7 +2926,7 @@ char* d3_CreateMorphAnimation(
 				}
 			}
 			if (*(int*) (source_frame + 0xb4) != 0) {
-				points = (float*) m_alloc(*(int*) (p + 0x140) << 4, str_d3_anim_CreateMorph_TempWPoints);
+				points = (float*) m_alloc(*(int*) (p + 0x140) << 4, "d3_anim:CreateMorph(TempWPoints)");
 				D3C_11_bounds_min.x = 1e10f;
 				D3C_11_bounds_min.y = 1e10f;
 				D3C_11_bounds_min.z = 1e10f;
