@@ -818,8 +818,6 @@ int PreloadSitMesh(char** character)
 	return 0;
 }
 
-char str_CharacterIdle_Invalid_character[] = "CharacterIdle(): Invalid character";
-
 /* ADDRESS: GOLDDETL 0x0040c8d0 */
 /* ADDRESS: GOLDDE 0x0040cba0 */
 int CharacterIdle(int** charakter_argument)
@@ -828,7 +826,7 @@ int CharacterIdle(int** charakter_argument)
 
 	if (*charakter_argument == 0) {
 		g = *(void**) ((char*) &evt_CurrentScript);
-		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), str_CharacterIdle_Invalid_character);
+		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), "CharacterIdle(): Invalid character");
 		return 0;
 	}
 	return *(*charakter_argument + 0x128 / 4) == 0;
