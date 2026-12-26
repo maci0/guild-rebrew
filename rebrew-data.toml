@@ -173738,9 +173738,9 @@ name = "d3_SceneFogMode"
 type = "int"
 size = 4
 section = ".data"
-file = "src/Develop/Units/d3/d3_interface.c"
+file = "src/Develop/Units/d3/d3_core.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T05:38:07+00:00"
 
 ["GOLDTL.0x0067a380"]
 name = "d3_SceneFogFlags"

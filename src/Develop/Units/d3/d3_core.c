@@ -4766,8 +4766,11 @@ int d3_DefaultRenderStateFlags[2] = {7, 3};
 #endif
 
 /* The smallest edge of a mip level; the Transform and Lighting version no longer uses it. */
+#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005f942c */
 unsigned int d3d_MinMipSize = 4;
+#endif
+int d3_SceneFogMode = 4;
 int d3_SceneFogFlags = 15;
 
 #if defined(REBREW_GOLD)

@@ -990,8 +990,6 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* out, int outAngles);
 #endif
 
-int d3_SceneFogMode = 4;
-
 /* Slot of the last blend. */
 int d3_LastLightingPresetSlot = -1;
 int d3_ActiveFogPaletteIndex = -1;
