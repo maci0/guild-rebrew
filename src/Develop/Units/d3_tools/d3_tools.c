@@ -5372,9 +5372,9 @@ void d3_CreateRenderVertexBuffers(void)
 }
 
 /* ADDRESS: GOLDDETL 0x004164c0 */
-void d3_InitRenderVertexBuffers(int a1)
+void d3_InitRenderVertexBuffers(int obj)
 {
-	((void (*)(int)) d3_CreateRenderVertexBuffers)(a1);
+	((void (*)(int)) d3_CreateRenderVertexBuffers)(obj);
 }
 
 #endif

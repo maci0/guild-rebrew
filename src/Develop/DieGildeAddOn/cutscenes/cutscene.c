@@ -271,8 +271,9 @@ void ch_RefreshContextCharacters(void)
 void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004c6fa0 */
-void d2_AddCouncilSeatMarker(int a1, void* ctx)
+void d2_AddCouncilSeatMarker(int unused, void* ctx)
 {
+	(void) unused;
 	d2_AddElementToWindow(0x8c, (short) (0x44 - *(short*) ((char*) ctx + 0x2c) * 10), 0x4df, d2_CurrentWindowId);
 	(*(int*) ((char*) ctx + 0x2c))++;
 }
@@ -295,10 +296,12 @@ void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDTL 0x004da510 */
 /* ADDRESS: GOLDDETL 0x004c6fe0 */
-void d2_UpdateVoteTallyIcons(int a1, int reset, int row)
+void d2_UpdateVoteTallyIcons(int unused, int reset, int row)
 {
 	char buf[0x40];
 	int h;
+
+	(void) unused;
 
 	if (reset != 0) {
 		d2_ClearWindowChildren(d2_CurrentWindowId, 1);
@@ -348,7 +351,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 /* ADDRESS: GOLDTL 0x004dc230 */
 /* ADDRESS: GOLDDETL 0x004c8d00 */
 /* ADDRESS: GOLDDE 0x004da9e0 */
-int d2_RunCouncilVoteDialog(ENTITY_SLOT* a1, ENTITY_SLOT* a2, char* a3, int* out)
+int d2_RunCouncilVoteDialog(ENTITY_SLOT* subjectEntity, ENTITY_SLOT* candidateA, char* candidateB, int* out)
 {
 	int aux;
 	int h;
@@ -362,13 +365,18 @@ int d2_RunCouncilVoteDialog(ENTITY_SLOT* a1, ENTITY_SLOT* a2, char* a3, int* out
 	h = d2_LoadForm(0, 0, "cutscenes\\sitzungen");
 	d2_CenterForm(h, 1);
 	d2_SetForm(h, 0);
-	t = io_AppendText((char*) (0x12c6), a2->entity_index.u16, a1->entity_index.u16);
+	t = io_AppendText((char*) (0x12c6), candidateA->entity_index.u16, subjectEntity->entity_index.u16);
 	b0 = d2_GetWindowListItem(h, 0, t);
 	d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
 	w = d2_AddWindowValueGauge((VOTE_WIN_WIDTH() - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, 0x5dc, 1);
-	res = ai_CompareOfficeCandidates((unsigned short*) a1, (unsigned short*) a2, (unsigned short*) a3, &aux);
+	res = ai_CompareOfficeCandidates(
+		(unsigned short*) subjectEntity,
+		(unsigned short*) candidateA,
+		(unsigned short*) candidateB,
+		&aux
+	);
 	d2_DialogButtonAction = -1;
 	while (main_RunFrameLoop((int) d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(w, 0, 0) == 0) {
@@ -2672,7 +2680,7 @@ void ReportMessage(char* msg);
 /* ADDRESS: GOLDTL 0x004e0620 */
 /* ADDRESS: GOLDDETL 0x004cd040 */
 /* ADDRESS: GOLDDE 0x004ded10 */
-void cut_MainDuell(char* a0)
+void cut_MainDuell(char* event_slot)
 {
 	int keepB;
 	int bank;
@@ -2704,17 +2712,17 @@ void cut_MainDuell(char* a0)
 	keepB = 0;
 	sel0 = gm_RandomMod(3) - 5;
 	loser = 0;
-	e1 = gm_LookupEntityRecordById(*(int*) (a0 + 0x34));
-	e2 = gm_LookupEntityRecordById(*(int*) (a0 + 0x38));
+	e1 = gm_LookupEntityRecordById(*(int*) (event_slot + 0x34));
+	e2 = gm_LookupEntityRecordById(*(int*) (event_slot + 0x38));
 	if (e1 == 0 || e2 == 0) {
 		goto fail;
 	}
 	if (cut_SkipMode != 0) {
-		cut_HandleDuellOfficeLoss(a0);
+		cut_HandleDuellOfficeLoss(event_slot);
 		return;
 	}
-	cut_ResetEventSlots((int*) a0);
-	lvl = (signed char) a0[0x7c];
+	cut_ResetEventSlots((int*) event_slot);
+	lvl = (signed char) event_slot[0x7c];
 	cut_StartSceneCutscene(scene[lvl]);
 	cut_InitShufflePool(0xa);
 	d3_UpdateSeasonTextures();
@@ -2745,8 +2753,8 @@ void cut_MainDuell(char* a0)
 	bank = sb_LoadLocalizedSampleBank("duell.sbf", 0);
 	event = cut_PlayEventScript("cutscenes\\duell\\enter_DUELL.esc");
 
-	e1 = gm_LookupEntityRecordById(*(int*) (a0 + 0x34));
-	e2 = gm_LookupEntityRecordById(*(int*) (a0 + 0x38));
+	e1 = gm_LookupEntityRecordById(*(int*) (event_slot + 0x34));
+	e2 = gm_LookupEntityRecordById(*(int*) (event_slot + 0x38));
 	sB = *(Snap*) e1;
 	sA = *(Snap*) e2;
 	cut_DuelFighterB = (char*) &sB;
@@ -2786,7 +2794,7 @@ void cut_MainDuell(char* a0)
 		io_AppendText(str_dollar_C);
 		d3snd_PlaySoundEffect(-7, 0, (char*) DUEL_INTRO, -1);
 
-		cut_RunTurnRound((unsigned char*) a0, 0);
+		cut_RunTurnRound((unsigned char*) event_slot, 0);
 		e = (char*) gm_FindPlayerById(sB.idx);
 		if (*(unsigned char*) (e + 0x94) == 1) {
 			p = d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_BETRUG_A");
@@ -2837,7 +2845,7 @@ void cut_MainDuell(char* a0)
 			if (cut_DuelFinishedFlag != 0) {
 				break;
 			}
-			cut_RunTurnRound((unsigned char*) a0, (int) a0);
+			cut_RunTurnRound((unsigned char*) event_slot, (int) event_slot);
 			e = (char*) gm_FindPlayerById(sA.idx);
 			cut_DuelAccuracyBoostA = 0;
 			cut_DuelAccuracyBoostB = 0;
@@ -2935,7 +2943,7 @@ void cut_MainDuell(char* a0)
 				io_AppendText((char*) (0x1123 + t), n);
 				d3snd_PlaySoundEffect(-8, 0, (char*) ADDR_68CC9C, *(unsigned char*) (loser + 9) + 1);
 				if (srv_GetEntityOfficeSlot(loser, outR, outS) != 0) {
-					if (*(int*) (a0 + 0xc) == ((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 135]) {
+					if (*(int*) (event_slot + 0xc) == ((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 135]) {
 						amt_SendOfficeCommand(outS[0], 0, 0, 4, 0xff);
 						q = (char*) gm_SlotTableKindView;
 						do {
@@ -2961,7 +2969,7 @@ void cut_MainDuell(char* a0)
 		}
 
 		cut_WaitTicks(5);
-		if (((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 135] == *(int*) (a0 + 0xc)) {
+		if (((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 135] == *(int*) (event_slot + 0xc)) {
 			cm_RequestCopyEntityData(sB.idx, sA.idx, 0xf, 1);
 			cm_RequestCopyEntityData(sA.idx, sB.idx, 0xf, 1);
 		}
@@ -5287,12 +5295,12 @@ extern int cut_SkipMode;
 /* ADDRESS: GOLD 0x004e3290 */
 /* ADDRESS: GOLDDETL 0x004d1480 */
 /* ADDRESS: GOLDDE 0x004e3290 */
-int cut_UnloadSampleBank(char* a0)
+int cut_UnloadSampleBank(char* bank)
 {
 	if (*&cut_SkipMode != 0) {
 		return 0;
 	}
-	return sb_ReleaseSampleBank(a0);
+	return sb_ReleaseSampleBank(bank);
 }
 
 /* --- d3snd_PlaySoundEffectIfAllowed.c --- */
@@ -5617,13 +5625,13 @@ int cut_AreAllPlayersDone(unsigned char* cutscene)
 /* --- cut_AreAllPlayersReady.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
-int cut_AreAllPlayersReady(unsigned char* a1)
+int cut_AreAllPlayersReady(unsigned char* cutscene)
 {
 	int i;
 	int r;
 
 	r = 1;
-	for (i = 0; i < a1[0x30]; i++) {
+	for (i = 0; i < cutscene[0x30]; i++) {
 		if (((Player35c*) cut_ParticipantSlots)[i].used != 0 && ((Player35c*) cut_ParticipantSlots)[i].x10 != -1 &&
 			gm_LookupEntityRecordById(((Player35c*) cut_ParticipantSlots)[i].x10) != 0 &&
 			((Player35c*) cut_ParticipantSlots)[i].x4 == 0) {
@@ -6391,7 +6399,7 @@ int cm_SendRawEntityPacket(char* rec, int size, char* src);
 /* ADDRESS: GOLDTL 0x004e6240 */
 /* ADDRESS: GOLDDETL 0x004d2a90 */
 /* ADDRESS: GOLDDE 0x004e48b0 */
-void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra)
+void he_SendCmdMessage(int* sender, char* target, char* text, char* extra)
 {
 	char message[0xf8];
 	char buf[0x800];
@@ -6405,16 +6413,16 @@ void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra)
 	*(int*) (message + 0xc) = -1;
 	message[0x36] = 9;
 	*(int*) (message + 0x58) = 0x5ec;
-	*(int*) (message + 8) = a1[1];
-	k = *(int*) (a2 + 0x14);
-	if (k != -1 && (a2[0x26] & 0x10) != 0) {
+	*(int*) (message + 8) = sender[1];
+	k = *(int*) (target + 0x14);
+	if (k != -1 && (target[0x26] & 0x10) != 0) {
 		message[0x9c] = 0xe;
 	}
 	else {
 		message[0x9c] = 0xc;
 	}
 	*(int*) (message + 0x5c) = k;
-	*(int*) (message + 0x64) = *(int*) a2;
+	*(int*) (message + 0x64) = *(int*) target;
 	*(int*) (message + 0x60) = -1;
 	if (k != -1) {
 		entity = gm_SearchTable67(k);
@@ -6761,13 +6769,13 @@ Ent114* cut_FindCutscene(int type, int key)
 /* ADDRESS: GOLDTL 0x004e6a30 */
 /* ADDRESS: GOLDDETL 0x004d3280 */
 /* ADDRESS: GOLDDE 0x004e50a0 */
-char* cut_FindCutsceneById(int a1)
+char* cut_FindCutsceneById(int id)
 {
 	int i;
 	int a;
 
 	for (i = 0, a = (int) cut_Cutscenes; a < (int) cut_Cutscenes + 0x6780; a += 0x114, i++) {
-		if (*(char*) (a + 0x30) != 0 && *(int*) a == a1) {
+		if (*(char*) (a + 0x30) != 0 && *(int*) a == id) {
 			return (char*) ((int) cut_Cutscenes + i * 276);
 		}
 	}
@@ -7199,20 +7207,20 @@ void cut_RunAuctionBidDialog(char* a, int* b);
 void cut_RegisterEventCallbacks(
 	int idx,
 	EVENT_RUN runEvent,
-	void* a3,
-	void* a4,
+	void* stepEvent,
+	void* handleEvent,
 	EVENT_CHECK checkEvent,
-	unsigned char a6
+	unsigned char flags
 )
 {
 	int o;
 
 	o = idx * 20;
 	*(EVENT_RUN*) (he_EventCallbacks + o) = runEvent;
-	*(void**) (he_EventCallbacks + 4 + o) = a3;
-	*(void**) (he_EventCallbacks + 8 + o) = a4;
+	*(void**) (he_EventCallbacks + 4 + o) = stepEvent;
+	*(void**) (he_EventCallbacks + 8 + o) = handleEvent;
 	*(EVENT_CHECK*) (he_EventCallbacks + 0x10 + o) = checkEvent;
-	*(unsigned char*) (he_EventCallbacks + 0xc + o) = a6;
+	*(unsigned char*) (he_EventCallbacks + 0xc + o) = flags;
 }
 
 #if defined(REBREW_GOLD)

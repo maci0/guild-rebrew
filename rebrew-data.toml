@@ -168306,8 +168306,10 @@ type = "int"
 size = 4
 
 ["GOLD.0x006f2ac8"]
-name = "g_774e80"
+name = "he_NotifyDetailBuf"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-26T02:46:22+00:00"
 
 ["GOLD.0x006f2f60"]
 name = "d2_InventoryPanelEntity"
@@ -174115,8 +174117,10 @@ updated_by = "data"
 updated_at = "2026-12-25T10:41:34+00:00"
 
 ["GOLDTL.0x00774e80"]
-name = "g_774e80"
+name = "he_NotifyDetailBuf"
 type = "char[]"
+updated_by = "rename"
+updated_at = "2026-12-26T02:46:13+00:00"
 
 ["GOLDTL.0x00775324"]
 name = "g_6f2f6c"
@@ -179835,8 +179839,10 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x006f2ac8"]
-name = "g_774e80"
+name = "he_NotifyDetailBuf"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-26T02:46:25+00:00"
 
 ["GOLDDE.0x006f2f60"]
 name = "d2_InventoryPanelEntity"
@@ -185703,8 +185709,10 @@ updated_by = "data"
 updated_at = "2026-12-25T10:41:39+00:00"
 
 ["GOLDDETL.0x0071dfa0"]
-name = "g_774e80"
+name = "he_NotifyDetailBuf"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-26T02:46:29+00:00"
 
 ["GOLDDETL.0x0071e438"]
 name = "d2_InventoryPanelEntity"
@@ -192491,17 +192499,20 @@ size = 4
 ["GOLDTL.0x006996b0"]
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:39+00:00"
+updated_at = "2026-12-26T02:27:19+00:00"
+name = "gm_CurrencyUnitValues"
 
 ["GOLD.0x0061a980"]
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:43:17+00:00"
+updated_at = "2026-12-26T02:27:21+00:00"
+name = "gm_CurrencyUnitValues"
 
 ["GOLDDETL.0x00643c30"]
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T02:43:25+00:00"
+updated_at = "2026-12-26T02:27:24+00:00"
+name = "gm_CurrencyUnitValues"
 
 ["GOLD.0x00934980"]
 type = "int[1024]"

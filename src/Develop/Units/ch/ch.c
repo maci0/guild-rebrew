@@ -29,6 +29,17 @@
 #include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 /* clang-format on */
 
+unsigned int ch_LastUpdateTime = 0xffffffff;
+unsigned char ch_DefaultMirrorFlag = 1;
+char ch_StepSampleName[96] = "normal_s";
+float ch_GameWalkSpeedScale = 1.0f;
+int ch_RenderSceneId = -1;
+int ch_RenderSectorId = -1;
+int ch_AttachFrameValue = 2;
+int ch_SkipUpdateFlag = 1;
+int ch_DirtyGridMinX = 256;
+int ch_DirtyGridMinY = 256;
+
 /* --- ch_UpdateFades.c --- */
 
 typedef struct {
@@ -5886,10 +5897,6 @@ int ch_StartWalkAnimation(char* ev, char* step)
 
 /* --- ch_UpdateWalkOnPath.c --- */
 extern int ch_UpdateTime;
-static const float flt_15_0_alt = 15.0f;
-static const float flt_50_0 = 50.0f;
-static const float flt_24_0 = 24.0f;
-static const float flt_45_0 = 45.0f;
 
 /* Keep the native declaration order. */
 int CompareVector3WithinTolerance(float* a, float* b, float eps);
@@ -5943,12 +5950,12 @@ unsigned int ch_UpdateWalkOnPath(int walk_action, int supermap)
 			delay_or_x_delta_or_distance = 30.0f;
 		}
 		else {
-			delay_or_x_delta_or_distance = *&flt_15_0_alt;
+			delay_or_x_delta_or_distance = 15.0f;
 		}
 		if (*(int*) (*(int*) (character + 0x88) + 0xac)) {
 			delay_or_x_delta_or_distance = (delay_or_x_delta_or_distance * 3.0);
 		}
-		delay_or_y_delta_or_world_offset = *&flt_50_0 / *(float*) (supermap_or_scene_object + 0x10);
+		delay_or_y_delta_or_world_offset = 50.0f / *(float*) (supermap_or_scene_object + 0x10);
 		ct = 2.0f;
 		if (ct < delay_or_y_delta_or_world_offset) {
 			delay_or_y_delta_or_world_offset = delay_or_x_delta_or_distance;
@@ -6097,7 +6104,7 @@ Lafter:
 	if (*(int*) (character + 0x70)) {
 		if (*(int*) (eventEntry + 0xf8) >= *(int*) (eventEntry + 0xf0) - 1 && *(int*) (eventEntry + 0xf0) > 1) {
 			if (*(int*) (character + 4) & 8) {
-				delay_or_x_delta_or_distance = *&flt_24_0;
+				delay_or_x_delta_or_distance = 24.0f;
 			}
 			else if (*(int*) (character + 4) & 0x10) {
 				delay_or_x_delta_or_distance = 64.0f;
@@ -6107,13 +6114,13 @@ Lafter:
 			}
 		}
 		else if (*(int*) (character + 4) & 8) {
-			delay_or_x_delta_or_distance = *&flt_45_0;
+			delay_or_x_delta_or_distance = 45.0f;
 		}
 		else if (*(int*) (character + 4) & 0x10) {
 			delay_or_x_delta_or_distance = 75.0f;
 		}
 		else {
-			delay_or_x_delta_or_distance = *&flt_15_0_alt;
+			delay_or_x_delta_or_distance = 15.0f;
 		}
 		if (*(int*) (*(int*) (character + 0x88) + 0xac)) {
 			delay_or_x_delta_or_distance = (delay_or_x_delta_or_distance * 3.0);

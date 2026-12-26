@@ -6861,62 +6861,62 @@ void he_NotifyStraftatExpired(void*, void*);
 void gm_KillSpieler(int slotIndex, int removeMode)
 {
 	char* e;
-	int v4;
-	int v12;
+	int entity_id;
+	int slot_offset;
 	char buf[512];
 	char* ent;
 	char* p;
 	char* e2;
-	int* v10;
-	int* v8;
-	unsigned int* v14;
-	int v9;
-	int v15;
-	int v5;
+	int* cursor;
+	int* link;
+	unsigned int* unused_ptr;
+	int idx;
+	int expired_count;
+	int crime_id;
 
-	v12 = slotIndex * 0x21c;
-	ent = gm_EntitySlotTable + v12;
-	v4 = *(int*) (ent + 4);
+	slot_offset = slotIndex * 0x21c;
+	ent = gm_EntitySlotTable + slot_offset;
+	entity_id = *(int*) (ent + 4);
 	if (ent[2] != 0x0f) {
 		ent[8] = 0;
 		*(unsigned short*) (ent + 0x28) = *(unsigned short*) &gm_GameTime;
 		gm_CleanupPlayerActions((unsigned short*) ent);
 		ent[2] = 0x0f;
 		e = 0;
-		v15 = 0;
-		v9 = 0;
+		expired_count = 0;
+		idx = 0;
 		p = gm_EntitySlotTable + 2;
 		do {
 			if (*p == 0x06) {
-				e = gm_EntitySlotTable + v9 * 0x21c;
+				e = gm_EntitySlotTable + idx * 0x21c;
 				break;
 			}
 			p += 0x21c;
-			v9 += 1;
+			idx += 1;
 		} while ((int) p < (int) (gm_EntitySlotTable + 0x65402));
-		v9 = *(int*) (ent + 4);
-		v10 = (int*) ((char*) cm_CrimeRecords + 0x16);
+		idx = *(int*) (ent + 4);
+		cursor = (int*) ((char*) cm_CrimeRecords + 0x16);
 		do {
-			if (*v10 == v9) {
-				v5 = *(int*) ((char*) v10 - 0x16);
-				v8 = (int*) cm_CrimeEvidenceLinks;
+			if (*cursor == idx) {
+				crime_id = *(int*) ((char*) cursor - 0x16);
+				link = (int*) cm_CrimeEvidenceLinks;
 				do {
-					if (v8[1] == v5) {
-						if (e != 0 && *(int*) (e + 4) == *v8) {
-							v15 += 1;
+					if (link[1] == crime_id) {
+						if (e != 0 && *(int*) (e + 4) == *link) {
+							expired_count += 1;
 						}
-						v8[1] = -1;
-						*v8 = -1;
+						link[1] = -1;
+						*link = -1;
 					}
-					v8 += 2;
-				} while ((int) v8 < (int) &cm_CrimeEvidenceLinks[0x800]);
-				v10[-1] = -1;
-				*v10 = -1;
-				*(int*) ((char*) v10 - 0x16) = -1;
+					link += 2;
+				} while ((int) link < (int) &cm_CrimeEvidenceLinks[0x800]);
+				cursor[-1] = -1;
+				*cursor = -1;
+				*(int*) ((char*) cursor - 0x16) = -1;
 			}
-			v10 = (int*) ((char*) v10 + 0x2d);
-		} while ((int) v10 < (int) ((char*) cm_CrimeRecords + 0x5a16));
-		if (v15 != 0 && e != 0 && e != ent) {
+			cursor = (int*) ((char*) cursor + 0x2d);
+		} while ((int) cursor < (int) ((char*) cm_CrimeRecords + 0x5a16));
+		if (expired_count != 0 && e != 0 && e != ent) {
 			he_NotifyStraftatExpired(e, ent);
 		}
 	}
@@ -6937,35 +6937,35 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 		if (*(unsigned short*) ent != 0xffff) {
 			gm_EntityCount -= 1;
 		}
-		v10 = (int*) (gm_EntitySlotTable + 0x5c);
+		cursor = (int*) (gm_EntitySlotTable + 0x5c);
 		do {
-			v9 = 8;
-			v8 = v10;
+			idx = 8;
+			link = cursor;
 			do {
-				if (*v8 == *(int*) (ent + 4)) {
-					*v8 = -1;
+				if (*link == *(int*) (ent + 4)) {
+					*link = -1;
 				}
-				v8 += 1;
-				v9 -= 1;
-			} while (v9 != 0);
-			v10 += 0x87;
-		} while ((int) v10 < (int) (gm_EntitySlotTable + 0x6545c));
-		v10 = (int*) ent;
-		for (v9 = 0; v9 < 0x87; v9++) {
-			v10[v9] = 0;
+				link += 1;
+				idx -= 1;
+			} while (idx != 0);
+			cursor += 0x87;
+		} while ((int) cursor < (int) (gm_EntitySlotTable + 0x6545c));
+		cursor = (int*) ent;
+		for (idx = 0; idx < 0x87; idx++) {
+			cursor[idx] = 0;
 		}
-		*(unsigned short*) (gm_EntitySlotTable + v12) = 0xffff;
-		*(int*) (gm_EntitySlotTable + v12 + 4) = -1;
-		for (v9 = 0; v9 < 8; v9++) {
-			((int*) (gm_EntitySlotTable + v12 + 0x5c))[v9] = -1;
+		*(unsigned short*) (gm_EntitySlotTable + slot_offset) = 0xffff;
+		*(int*) (gm_EntitySlotTable + slot_offset + 4) = -1;
+		for (idx = 0; idx < 8; idx++) {
+			((int*) (gm_EntitySlotTable + slot_offset + 0x5c))[idx] = -1;
 		}
 		if (removeMode != 1) {
 			return;
 		}
-		sprintf(buf, "gm_KillSpieler: Killing Player <id = %i> permanently", v4);
+		sprintf(buf, "gm_KillSpieler: Killing Player <id = %i> permanently", entity_id);
 		return;
 	}
-	sprintf(buf, "gm_KillSpieler: Killing Player <id = %i>, holding data", v4);
+	sprintf(buf, "gm_KillSpieler: Killing Player <id = %i>, holding data", entity_id);
 }
 #endif
 
@@ -9416,7 +9416,7 @@ int gm_GetOfficeRank(unsigned short slot, int skip_parent)
 /* ADDRESS: GOLD 0x00505e60 */
 /* ADDRESS: GOLDDE 0x00505e60 */
 /* ADDRESS: GOLDDETL 0x004f4030 */
-int amt_GetEffectiveRoleLevel(unsigned short id, int a1)
+int amt_GetEffectiveRoleLevel(unsigned short id, int skip_parent)
 {
 	Rec18_68da68 rec;
 	int level;
@@ -9435,7 +9435,7 @@ int amt_GetEffectiveRoleLevel(unsigned short id, int a1)
 	if ((char) *(unsigned int*) ((char*) &rec + 8) == '\n') {
 		return level;
 	}
-	if (a1 != 0) {
+	if (skip_parent != 0) {
 		return level;
 	}
 	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (((int) &gm_EntityIdField + 0x5c) + idx));
@@ -15629,7 +15629,7 @@ int d2_CalculateDependencyDepth(int i)
 /* ADDRESS: GOLDTL 0x0050e830 */
 /* ADDRESS: GOLDDETL 0x004f9570 */
 /* ADDRESS: GOLDDE 0x0050b3a0 */
-int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, int height)
+int d2_BuildDependencyDiagram(unsigned char* building, unsigned short* target_item, int width, int height)
 {
 	char* rec;
 	char* pItem;
@@ -15658,9 +15658,10 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 	int flag;
 	float scale;
 
-	rec = g_entity_type_table + *a0 * 0x24d;
+	rec = g_entity_type_table + *building * 0x24d;
 	idx = 0;
-	while (idx < *(unsigned char*) (rec + 0x22) && (*(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff) != *a1) {
+	while (idx < *(unsigned char*) (rec + 0x22) &&
+		   (*(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff) != *target_item) {
 		idx++;
 	}
 	if (idx >= *(unsigned char*) (rec + 0x22)) {
@@ -15845,14 +15846,14 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 	int i;
 	int st;
 	int n;
-	int v1;
+	int parent_window;
 	int windowId;
 	int h;
 	int k;
 	int ia;
 
 	i = 0;
-	v1 = *(int*) ((int) d2_Forms + 0x10 + d2_DependencyDiagramFormId * DIAGRAM_FORM_STRIDE);
+	parent_window = *(int*) ((int) d2_Forms + 0x10 + d2_DependencyDiagramFormId * DIAGRAM_FORM_STRIDE);
 	for (; i < d2_DependencyNodeCount; i++) {
 		st = 0;
 		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id]
@@ -15988,7 +15989,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					0x36,
 					0x36,
 					0x400,
-					v1
+					parent_window
 				);
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].window_id = windowId;
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_ctrl_id =
@@ -16007,7 +16008,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					0x36,
 					0x36,
 					0x400,
-					v1
+					parent_window
 				);
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].window_id = windowId;
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_ctrl_id =
@@ -16039,7 +16040,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					0x60,
 					0x11,
 					0x4510,
-					v1
+					parent_window
 				);
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);
@@ -16055,7 +16056,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					0x36,
 					0x36,
 					0x400,
-					v1
+					parent_window
 				);
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].window_id = windowId;
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_ctrl_id =
@@ -16085,7 +16086,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					0x60,
 					0x11,
 					0x4510,
-					v1
+					parent_window
 				);
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);
@@ -16101,7 +16102,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					0x36,
 					0x36,
 					0x400,
-					v1
+					parent_window
 				);
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].window_id = windowId;
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_ctrl_id =
@@ -16135,7 +16136,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					0x60,
 					0x11,
 					0x4510,
-					v1
+					parent_window
 				);
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);

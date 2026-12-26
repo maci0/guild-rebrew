@@ -761,24 +761,24 @@ HE_AP_EVENT he_ApEvents[256];
 
 /* ADDRESS: GOLDDETL 0x0052ba60 */
 /* ADDRESS: GOLDDE 0x0053d430 */
-void he_AllocNone(void* a1)
+void he_AllocNone(void* event)
 {
 	char buf[0x100];
 	unsigned int idx;
 
-	idx = *(unsigned short*) ((char*) a1 + 8);
+	idx = *(unsigned short*) ((char*) event + 8);
 #ifdef REBREW_GOLD
 	sprintf(
 		buf,
 		"he_AllocNone(): Invalid HE-Type : %i, von Spieler %s",
-		*(unsigned char*) a1,
+		*(unsigned char*) event,
 		(char*) (g_slot_table + 0x30) + idx * 0x21c
 	);
 #else
 	sprintf(
 		buf,
 		"he_AllocNone(): Invalid HE-Type : %i, von Spieler %s",
-		*(unsigned char*) a1,
+		*(unsigned char*) event,
 		gm_EntityNameField + idx * 0x21c
 	);
 #endif
@@ -960,7 +960,7 @@ unsigned int d2_EvictOldestActionPopupSlot(void)
 /* ADDRESS: GOLD 0x0053d950 */
 /* ADDRESS: GOLDDE 0x0053d6f0 */
 /* ADDRESS: GOLDDETL 0x0052bd20 */
-int d2_CreateActionPopupSlot(char* e, short a2, short a3, int a4, int a5)
+int d2_CreateActionPopupSlot(char* e, short x, short y, int form_path, int icon_id)
 {
 	int a;
 	int i;
@@ -991,10 +991,10 @@ found_slot:
 	d2_SetForm(d2_ActionPopupFormId, 0);
 	*(int*) (e + 0x74) = (int) &d2_ActionPopupSlots[i];
 	*(int*) ((char*) *(int*) (e + 0x74)) = (int) e;
-	*(int*) ((char*) *(int*) (e + 0x74) + 4) = d2_AddElementToWindow(i << 5, 0, a5, d2_CurrentWindowId);
+	*(int*) ((char*) *(int*) (e + 0x74) + 4) = d2_AddElementToWindow(i << 5, 0, icon_id, d2_CurrentWindowId);
 	v = *(int*) ((char*) *(int*) (e + 0x74) + 4);
 	((D2_GUI_CONTROL*) (d2_Controls))[v].value_058 = 1;
-	*(int*) ((char*) *(int*) (e + 0x74) + 8) = d2_LoadForm(a2, a3, a4);
+	*(int*) ((char*) *(int*) (e + 0x74) + 8) = d2_LoadForm(x, y, form_path);
 	d2_CenterForm(*(int*) ((char*) *(int*) (e + 0x74) + 8), 3);
 	d2_SetFormVisibility(*(int*) ((char*) *(int*) (e + 0x74) + 8), 0);
 	if (*(int*) ((char*) *(int*) (e + 0x74) + 4) == -1) {

@@ -550,7 +550,7 @@ void CreateObject(int* x, int* y, int* z, int* nameRef)
 #endif
 /* ADDRESS: GOLDDETL 0x0040d660 */
 /* ADDRESS: GOLDDE 0x0040d940 */
-int CreateObjectAtDummy(int* a1, char** dummy)
+int CreateObjectAtDummy(int* name, char** dummy)
 {
 	char transformedPosition[0x10];
 #if defined(REBREW_GOLD)
@@ -563,13 +563,13 @@ int CreateObjectAtDummy(int* a1, char** dummy)
 	d3_TransformPoint(*dummy, *dummy + 0x4c, transformedPosition);
 #if defined(REBREW_GOLD)
 	createdObject =
-		((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *a1);
+		((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *name);
 	if (createdObject != 0) {
 		d3_UpdateObjectLighting(createdObject);
 	}
 	return createdObject;
 #else
-	return ((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *a1);
+	return ((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *name);
 #endif
 }
 #if defined(REBREW_GOLD)
@@ -1170,9 +1170,9 @@ int SetNoTextures(int* value)
 
 /* ADDRESS: GOLDDETL 0x0040e350 */
 /* ADDRESS: GOLDDE 0x0040e640 */
-int SetLightSet(int* a1)
+int SetLightSet(int* preset)
 {
-	d3_BlendSceneLightingPreset(a1[0], 1.0f, 1.0f, 0);
+	d3_BlendSceneLightingPreset(preset[0], 1.0f, 1.0f, 0);
 	return 1;
 }
 
@@ -1596,11 +1596,11 @@ int ecmd_SetTransient(int* slot, unsigned char* tag)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x0040ec00 */
-int SetBlocked(S40fe00** a1, char* blocked)
+int SetBlocked(S40fe00** object, char* blocked)
 {
 	S40fe00* p;
 
-	p = *a1;
+	p = *object;
 	if (p == 0) {
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
@@ -1614,11 +1614,11 @@ int SetBlocked(S40fe00** a1, char* blocked)
 }
 
 /* ADDRESS: GOLDDETL 0x0040ec50 */
-int SetTransient(S40fe50** a1, char* value)
+int SetTransient(S40fe50** object, char* value)
 {
 	S40fe50* obj;
 
-	obj = *a1;
+	obj = *object;
 	if (obj == 0) {
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
@@ -2005,7 +2005,7 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 /* ADDRESS: GOLDTL 0x00410310 */
 /* ADDRESS: GOLDDETL 0x0040f110 */
 /* ADDRESS: GOLDDE 0x0040f400 */
-int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
+int SetEmitterRndVelocity(void** emitter, int* vx, int* vy, int* vz)
 {
 	char* p;
 	float x;
@@ -2021,9 +2021,9 @@ int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 		);
 		return 0;
 	}
-	x = (float) *a3 * 0.01f;
-	y = (float) *a4 * 0.01f;
-	z = (float) *a2 * 0.01f;
+	x = (float) *vy * 0.01f;
+	y = (float) *vz * 0.01f;
+	z = (float) *vx * 0.01f;
 	*(float*) (p + EMITTER_RANDOM_VELOCITY) = z;
 	*(float*) (p + EMITTER_RANDOM_VELOCITY + 4) = x;
 	*(float*) (p + EMITTER_RANDOM_VELOCITY + 8) = y;

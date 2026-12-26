@@ -189,7 +189,7 @@ int d2_ConfirmEinbruch(int unused, char* e);
 int d2_ConfirmUseObjekt(unsigned short* item);
 int d2_CreateRenderToSurface(void);
 int d2_FindRadioSlotByValue(int a);
-int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out);
+int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* out);
 int d2_RunPaymentTargetDialog(char* entity);
 int d2_RunSpionageDialog(char* rec);
 void d2_RunTagesordnungDialog(int a0, int a1, int level);
@@ -284,7 +284,7 @@ extern unsigned char d3_DayLightVectors[224];
 extern unsigned char d3_NightLightVectors[224];
 void d2_AcceptLoanOffer(char* building, char* offer);
 void d2_AddCouncilSeatMarker(int a1, void* ctx);
-int d2_AddMainMenuButton(int a1, int a2, int a3);
+int d2_AddMainMenuButton(int index, int text, int windowId);
 int d2_AddMenuOptionButton(int menu_option_index, int text_resource_id, int window_id);
 #ifdef REBREW_GOLD
 void d2_AddDirtyRect(int x, int y, int w, int h);
@@ -333,7 +333,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode);
 int d2_ChooseMission(int missionKey);
 void d2_ChooseNewLoan(char* p);
 int d2_ChoosePlayerCount(void);
-int d2_ChooseProfession(int a1);
+int d2_ChooseProfession(int flags);
 int d2_ChooseTutorial(void);
 void d2_ChooseWappen(void);
 void d2_ClearActionPopupSlots(void);
@@ -375,7 +375,16 @@ int d2_CreateGebaeudeTooltip(int i);
 int d2_CreateItemRowControls(int row, int id, int* out, int layer);
 int d2_CreateRentAGraveDialog(int* s, int a2);
 void d2_CreateRightAlignedText(int text, int b, int c, int d, int e);
-int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out);
+int d2_CreateRouteWareSlot(
+	unsigned short* cart,
+	int slot_count,
+	int ware_id,
+	int col,
+	int x,
+	int y,
+	int layer,
+	int* out
+);
 int d2_CreateScrollPerga(void);
 int d2_CreateShowTxtElement(D2_GUI_COORD xpos, D2_GUI_COORD ypos, char* name);
 int d2_CreateTextButton(int x, int y, int resourceId, int text);
@@ -437,7 +446,7 @@ int d2_FindLinkedRecordIndex(char* p, char* target);
 void d2_FocusBookmarkSlot(void);
 extern int d2_FontHeight;
 void d2_FormatCandidateRolePair(char* o, char* buf);
-void d2_FormatPriceText(int a1, int output);
+void d2_FormatPriceText(int price, int output);
 void d2_FormatWorkerFullName(void* record, void* output);
 extern char d2_FormsPath[256];
 void d2_FreeAllSprites(void);
@@ -575,7 +584,7 @@ void d2_RollSeanceAudioPairs(int n, int* a, int* b, int base);
 void d2_RunAblassDialog(int churchBuilding, int message);
 void d2_RunAdvancedGfxOptionsDialog(void);
 void d2_RunAlchemistryWorkshopDialog(char* e);
-void d2_RunAlchemyDialog(char* a0);
+void d2_RunAlchemyDialog(char* building);
 void d2_RunAmtCandidatesMenu(void);
 void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst);
 int d2_RunBeatupDialog(unsigned short* entity);
@@ -591,7 +600,7 @@ int d2_RunChooseHistoryLevelDialog(int n);
 int d2_RunChooseIntroMenu(void);
 int d2_RunChooseMissionDialog(void);
 void d2_RunChooseOpponentsDialog(int n);
-int d2_RunChoosePlayerDialog(int a0, int a1);
+int d2_RunChoosePlayerDialog(int flags, int is_mission);
 int d2_RunChooseTalentDialog(void);
 void d2_RunChurchSermonDialog(char* building);
 void d2_RunContactMenu(void* a);
@@ -638,7 +647,7 @@ void d2_RunSeanceItemsDialog(char* e, char* res);
 int d2_RunSeanceMenu(int entity, char* s, int resultOut);
 void d2_RunSeanceTreasureDialog(char* e, char* res);
 void d2_RunSpecialMissionDialog(int flags);
-void d2_RunSpyCabinetDialog(int a0);
+void d2_RunSpyCabinetDialog(int building);
 void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3);
 void d2_RunTaufeDialog(char* e, int unused);
 void d2_RunTheatreCutscenePicker(void);
@@ -735,7 +744,7 @@ void d2_ToggleActionPopupBar(int a);
 void d2_ToggleMessageFilterFlag(int id, int on);
 void d2_ToggleMouseClipBounds(int save);
 extern int d2_TutorialActive;
-int d2_TutorialAllowsFlag(int a1);
+int d2_TutorialAllowsFlag(int mask);
 extern int d2_TutorialPaused;
 extern int d2_TutorialSampleBanks[6];
 extern float d2_UiCenterScale;
@@ -758,7 +767,7 @@ void d2_UpdateScrollPerga(void);
 int d2_UpdateSelectedControlDrag(void);
 void d2_UpdateSelectionPanel(void);
 void d2_UpdateSelectionPanels(void);
-void d2_UpdateTutorialArrow(int a0);
+void d2_UpdateTutorialArrow(int mode);
 void d2_UpdateTutorialProgress(void);
 void d2_UpdateViewportCenter(int flags);
 void d2_UpdateVoteTallyIcons(int a1, int reset, int row);

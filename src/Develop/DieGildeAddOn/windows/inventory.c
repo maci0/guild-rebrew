@@ -478,7 +478,7 @@ void d2_ClearGauge(void* gauge_arg)
 /* ADDRESS: GOLDDETL 0x005984e0 */
 /* ADDRESS: GOLD 0x005aa670 */
 /* ADDRESS: GOLDDE 0x005aa520 */
-void d2_PopulateBookActionGauge(char* e, void* g_arg, int a3, int a4)
+void d2_PopulateBookActionGauge(char* e, void* g_arg, int action_type, int field_index)
 {
 	D2_GAUGE* g;
 	char buf[0x100];
@@ -487,8 +487,8 @@ void d2_PopulateBookActionGauge(char* e, void* g_arg, int a3, int a4)
 	char* dst;
 
 	g = (D2_GAUGE*) g_arg;
-	p = he_StartHandlungSearch(2, 0, a3, 3, *(int*) (e + 1));
-	if (p != 0 && *(int*) (p + a4 * 4 + 0xb0) != 0) {
+	p = he_StartHandlungSearch(2, 0, action_type, 3, *(int*) (e + 1));
+	if (p != 0 && *(int*) (p + field_index * 4 + 0xb0) != 0) {
 		src = txt_TextEntries[6692];
 		dst = buf;
 		while ((*dst++ = *src++) != 0) {
@@ -5717,7 +5717,7 @@ int gm_GetElapsedMinutes(void*, void*);
 /* ADDRESS: GOLD 0x005b3280 */
 /* ADDRESS: GOLDDE 0x005b3130 */
 /* ADDRESS: GOLDDETL 0x005a1020 */
-void d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
+void d2_RunTalenteDialog(int unused1, int unused2, int broadcastSlot)
 {
 	int big[0x88];
 	MsgBebe msg;
@@ -5731,6 +5731,9 @@ void d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	float f;
 	int h;
 	int x;
+
+	(void) unused1;
+	(void) unused2;
 
 	slot = he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x60);
 	flag = 0;
@@ -6413,8 +6416,8 @@ void d2_DestroyForm(int);
 void d2_RunOwnBeweiseSichtenDialog(char* unused)
 {
 	int ids[32];
-	int v11[32];
-	int v10[32];
+	int flagCounts[32];
+	int totals[32];
 	Rec38 recs[32];
 	char buf[64];
 	char* ent;
@@ -6437,15 +6440,15 @@ void d2_RunOwnBeweiseSichtenDialog(char* unused)
 	h2 = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, h2, 0x767);
-	n = gm_CollectEntityCrimesByGroup(ids, v11, v10, ((ENTITY_SLOT*) ent)->entity_index.u16);
+	n = gm_CollectEntityCrimesByGroup(ids, flagCounts, totals, ((ENTITY_SLOT*) ent)->entity_index.u16);
 	count = 0;
 	for (i = 0; i < n; i++) {
 		p = gm_LookupEntityRecordById(ids[i]);
 		if (p != 0) {
 
 			recs[count].x0 = (int) p;
-			recs[count].x2c = v10[i];
-			recs[count].x34 = v11[i];
+			recs[count].x2c = totals[i];
+			recs[count].x34 = flagCounts[i];
 			d2_BuildPersonStatusDesc(&recs[count]);
 			recs[count].x30 = 1;
 			count++;
@@ -6533,8 +6536,8 @@ void d2_DestroyForm(int);
 void d2_RunOwnBeweiseSichtenDialog(char* unused)
 {
 	int ids[32];
-	int v11[32];
-	int v10[32];
+	int flagCounts[32];
+	int totals[32];
 	Rec38 recs[32];
 	char buf[64];
 	char* ent;
@@ -6557,15 +6560,15 @@ void d2_RunOwnBeweiseSichtenDialog(char* unused)
 	h2 = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, h2, 0x767);
-	n = gm_CollectEntityCrimesByGroup(ids, v11, v10, ((ENTITY_SLOT*) ent)->entity_index.u16);
+	n = gm_CollectEntityCrimesByGroup(ids, flagCounts, totals, ((ENTITY_SLOT*) ent)->entity_index.u16);
 	count = 0;
 	for (i = 0; i < n; i++) {
 		p = (char*) gm_LookupEntityRecordById(ids[i]);
 		if (p != 0) {
 
 			recs[count].x0 = (int) p;
-			recs[count].x2c = v10[i];
-			recs[count].x34 = v11[i];
+			recs[count].x2c = totals[i];
+			recs[count].x34 = flagCounts[i];
 			d2_BuildPersonStatusDesc(&recs[count]);
 			recs[count].x30 = 1;
 			count++;
@@ -9913,7 +9916,7 @@ void ob_HandleBepflanzung(char* building)
 
 	int preview_object;
 	int plant_count_or_control_id;
-	int v17;
+	int tmp;
 	unsigned int texture_index_or_floor_pick;
 	unsigned int plant_lookup_command_id;
 	int selected_plant_index;
@@ -9992,11 +9995,11 @@ void ob_HandleBepflanzung(char* building)
 		d2_SetFormVisibility(d2_InfoPanelFormId, 0);
 	}
 	d2_SetForm(plant_bar_form_id, 1);
-	v17 = 0;
+	tmp = 0;
 	if (plant_count_or_control_id > 0) {
 		do {
-			control_id = d2_AddElementToWindow(0x1a, v17 * 0x32, plant_type_ids[v17] + 0xdf, d2_CurrentWindowId);
-			plant_control_ids[v17] = control_id;
+			control_id = d2_AddElementToWindow(0x1a, tmp * 0x32, plant_type_ids[tmp] + 0xdf, d2_CurrentWindowId);
+			plant_control_ids[tmp] = control_id;
 			if (plant_radio_group_id == -1) {
 				plant_radio_group_id = d2_CreateRadioGroup(1, control_id);
 				*(unsigned int*) (&((D2_GUI_CONTROL*) (d2_Controls))[control_id].value_038) = 1;
@@ -10005,8 +10008,8 @@ void ob_HandleBepflanzung(char* building)
 			else {
 				d2_AddToRadioGroup(plant_radio_group_id, control_id);
 			}
-			v17 += 1;
-		} while (v17 < plant_count_or_control_id);
+			tmp += 1;
+		} while (tmp < plant_count_or_control_id);
 	}
 	radio_group_word_index = plant_radio_group_id * 0x23;
 	for (;;) {
@@ -10060,13 +10063,13 @@ void ob_HandleBepflanzung(char* building)
 				0,
 				0xffffffff
 			);
-			v17 = cm_GetCommandStatus(plant_lookup_command_id);
-			while (!v17) {
+			tmp = cm_GetCommandStatus(plant_lookup_command_id);
+			while (!tmp) {
 				main_RunFrameLoop(0, 0x677c7);
-				v17 = cm_GetCommandStatus(plant_lookup_command_id);
+				tmp = cm_GetCommandStatus(plant_lookup_command_id);
 			}
-			v17 = cm_GetCommandResult(plant_lookup_command_id);
-			if (v17) {
+			tmp = cm_GetCommandResult(plant_lookup_command_id);
+			if (tmp) {
 				plant_value_in_credits = (int) eval_ObjektPreis2Credits(*query_item_or_plant_info, 100);
 				texture_name_address_or_planting_fee = ((int) plant_value_in_credits * 0.5);
 				if (texture_name_address_or_planting_fee <= 0x400) {
@@ -10078,16 +10081,16 @@ void ob_HandleBepflanzung(char* building)
 					gm_ActiveTownIndex,
 					texture_name_address_or_planting_fee
 				);
-				init_SetPflanzenMap(v17, 0);
-				v17 = *(int*) ((char*) v17 + 0x14);
-				if (v17) {
+				init_SetPflanzenMap(tmp, 0);
+				tmp = *(int*) ((char*) tmp + 0x14);
+				if (tmp) {
 					place[0] = world[0];
 					place[1] = world[1] - 60.0;
 					place[2] = world[2];
-					d3_SetNodePosition(v17, place);
-					d3_AnimateObjectTransform(v17, world, v17 + 0x84, 0x32, 0x20);
+					d3_SetNodePosition(tmp, place);
+					d3_AnimateObjectTransform(tmp, world, tmp + 0x84, 0x32, 0x20);
 #ifdef REBREW_GOLD
-					d3_UpdateObjectLighting(v17);
+					d3_UpdateObjectLighting(tmp);
 #endif
 				}
 			}
@@ -10096,15 +10099,15 @@ void ob_HandleBepflanzung(char* building)
 			d2_DialogCloseRequested = 1;
 		}
 		if (io_LeftButtonClicked) {
-			v17 = 0;
+			tmp = 0;
 			if (plant_count_or_control_id > 0) {
 				do {
-					if (d2_CurrentElementId == plant_control_ids[v17]) {
+					if (d2_CurrentElementId == plant_control_ids[tmp]) {
 						selected_plant_index = *(int*) (radio_group_word_index * 4 + (char*) d2_RadioGroupItems);
 						break;
 					}
-					v17 += 1;
-				} while (v17 < plant_count_or_control_id);
+					tmp += 1;
+				} while (tmp < plant_count_or_control_id);
 			}
 		}
 		if (io_LastKeyScancode == 'N') {
@@ -11619,14 +11622,14 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 
 int d2_GetControlValue(int);
 
-void d2_RunDiebesgildeTrainierenDialog(int a1)
+void d2_RunDiebesgildeTrainierenDialog(int building)
 {
 	int dlg;
 	int i;
 
 	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_trainieren");
 	d2_CenterDialogWindows(dlg);
-	((void (*)(int)) d2_ResetTrainingRows)(a1);
+	((void (*)(int)) d2_ResetTrainingRows)(building);
 	d2_SetOverlayAnimation(0, 0);
 	do {
 		d2_UpdateTrainingRows(dlg, 2);
@@ -13084,7 +13087,7 @@ void d2_OpenPlayerStats(void)
 	int delta;
 	int n;
 	int i;
-	int v3;
+	int gebaeude_list_panel;
 	int cur;
 	int h;
 	int t2;
@@ -13113,7 +13116,7 @@ void d2_OpenPlayerStats(void)
 		*(int*) (PLAYER_STATS_BUTTON_TEXT + 8)
 	);
 	firstWindow = d2_RunGeldInfoDialog();
-	v3 = d2_CreateGebaeudeListPanel();
+	gebaeude_list_panel = d2_CreateGebaeudeListPanel();
 	meister_list_form = d2_RunMeisterListeDialog();
 	vars[2] = d2_CreateRadioGroup(3, out[0], out[1], out[2]);
 	vars[1] = vars[2] * 0x8c;
@@ -13129,17 +13132,17 @@ void d2_OpenPlayerStats(void)
 		state = *(int*) (vars[1] + (unsigned long) &d2_RadioGroupItems);
 		if (state == 0) {
 			d2_SetFormVisibility(firstWindow, 1);
-			d2_SetFormVisibility(v3, 0);
+			d2_SetFormVisibility(gebaeude_list_panel, 0);
 			d2_SetFormVisibility(meister_list_form, 0);
 		}
 		else if (state == 1) {
-			d2_SetFormVisibility(v3, 1);
+			d2_SetFormVisibility(gebaeude_list_panel, 1);
 			d2_SetFormVisibility(firstWindow, 0);
 			d2_SetFormVisibility(meister_list_form, 0);
 		}
 		else if (state == 2) {
 			d2_SetFormVisibility(meister_list_form, 1);
-			d2_SetFormVisibility(v3, 0);
+			d2_SetFormVisibility(gebaeude_list_panel, 0);
 			d2_SetFormVisibility(firstWindow, 0);
 		}
 		if (firstWindow != -1) {
@@ -13152,7 +13155,7 @@ void d2_OpenPlayerStats(void)
 				0
 			);
 		}
-		if (v3 != -1 && *&d2_DialogButtonAction != -1) {
+		if (gebaeude_list_panel != -1 && *&d2_DialogButtonAction != -1) {
 			for (i = 0; i < d2_PlayerStatsBuildingCount; i++) {
 				if (d2_CurrentElementId == *(int*) (ADDR_778900 + i * 4)) {
 					d2_SetGroupVisibility(vars[0], 0);
@@ -13214,8 +13217,8 @@ void d2_OpenPlayerStats(void)
 	if (firstWindow != -1) {
 		d2_DestroyForm(firstWindow);
 	}
-	if (v3 != -1) {
-		d2_DestroyForm(v3);
+	if (gebaeude_list_panel != -1) {
+		d2_DestroyForm(gebaeude_list_panel);
 	}
 	if (meister_list_form != -1) {
 		d2_DestroyForm(meister_list_form);

@@ -15,17 +15,6 @@ const int gm_DaylightScheduleTable[4][6] = {
 	{480, 600, 690, 960, 1020, 1140}
 };
 
-unsigned int ch_LastUpdateTime = 0xffffffff;
-unsigned char ch_DefaultMirrorFlag = 1;
-char ch_StepSampleName[96] = "normal_s";
-float ch_GameWalkSpeedScale = 1.0f;
-int ch_RenderSceneId = -1;
-int ch_RenderSectorId = -1;
-int ch_AttachFrameValue = 2;
-int ch_SkipUpdateFlag = 1;
-int ch_DirtyGridMinX = 256;
-int ch_DirtyGridMinY = 256;
-
 char main_IniLanguage[64] = "german";
 
 int hst_HistoryTextSize = -1;

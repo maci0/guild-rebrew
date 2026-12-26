@@ -1721,8 +1721,9 @@ int gv_eval_SlotFrei(void* unused, int* entry)
 /* ADDRESS: GOLD 0x004ef770 */
 /* ADDRESS: GOLDDETL 0x004dd940 */
 /* ADDRESS: GOLDDE 0x004ef770 */
-int gm_IsSlotEntryValid(int a1, char* slot_entry)
+int gm_IsSlotEntryValid(int unused, char* slot_entry)
 {
+	(void) unused;
 	return *(int*) (slot_entry + 4) != -1;
 }
 

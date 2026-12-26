@@ -490,9 +490,9 @@ check_lighting_and_hotkeys:
 
 /* --- d3_debug_object_input.c --- */
 /* ADDRESS: GOLDTL 0x00449600 */
-int d3_SelectDebugLightAxis(int a1)
+int d3_SelectDebugLightAxis(int axis_mode)
 {
-	switch (a1) {
+	switch (axis_mode) {
 	case 1:
 		return d3_TopViewCamera;
 	case 2:

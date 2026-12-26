@@ -1111,7 +1111,7 @@ int gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 /* ADDRESS: GOLDTL 0x004b48d0 */
 /* ADDRESS: GOLDDETL 0x004a2bc0 */
 /* ADDRESS: GOLDDE 0x004b4760 */
-int gm_HasThreeFullyEquippedBuildings(unsigned short* a1)
+int gm_HasThreeFullyEquippedBuildings(unsigned short* entity)
 {
 	unsigned char* e;
 	int x;
@@ -1121,12 +1121,12 @@ int gm_HasThreeFullyEquippedBuildings(unsigned short* a1)
 	char* row;
 	unsigned short v;
 
-	x = gm_JobToBuildingCategory(*((unsigned char*) a1 + 0x164));
+	x = gm_JobToBuildingCategory(*((unsigned char*) entity + 0x164));
 	if (x == 0) {
 		return 0;
 	}
 	cnt = 0;
-	e = gm_StartFilteredEntitySearch(2, 4, a1[0], 5, x);
+	e = gm_StartFilteredEntitySearch(2, 4, entity[0], 5, x);
 	while (cnt < 3 && e != 0) {
 		ok = 1;
 		row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e];

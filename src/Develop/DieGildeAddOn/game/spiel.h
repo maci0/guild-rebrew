@@ -175,7 +175,7 @@ int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out);
+int ai_StartVerfluchen(int action, unsigned short* entity, int busy, char* out);
 #endif
 
 #ifndef REBREW_SERVER
@@ -242,7 +242,7 @@ void ai_StartGrabpflege(char* obj);
 int ai_StartUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut);
 int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out);
 void ai_UpdateEntityDrives(char* e);
-int aip_ExecPamphlet(char* actor, int a2, char* x);
+int aip_ExecPamphlet(char* actor, int unused, char* x);
 #endif
 
 #ifndef REBREW_SERVER

@@ -1083,7 +1083,7 @@ end:
 	return ok;
 }
 
-static const float g_665368 = 42.0f;
+static const float k_skill_gain_scale = 42.0f;
 
 /* ADDRESS: GOLDDETL 0x005be4e0 */
 /* ADDRESS: GOLDDE 0x005d08c0 */
@@ -1102,7 +1102,7 @@ int gm_IncreaseEntitySkill(unsigned char* e, int idx)
 		t2 = t1;
 		t2 *= 0.6f;
 		t2 += 0.2f;
-		add = (((float) gm_RandomFloat01() * t2 + (1.0f - t2)) * g_665368 * t1 + 1.0f);
+		add = (((float) gm_RandomFloat01() * t2 + (1.0f - t2)) * k_skill_gain_scale * t1 + 1.0f);
 		cur = e[idx + 0x80];
 		if (add + cur > 252.0f) {
 			add = (252.0f - cur);

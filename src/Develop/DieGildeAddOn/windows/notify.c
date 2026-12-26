@@ -25,7 +25,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 int gm_RandomMod(int);
 extern const char he_GraveSlotTextIds[];
-extern char g_774e80[];
+extern char he_NotifyDetailBuf[];
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 char str_NACHRICHTEN_FRIEDHOF_00[] = "_NACHRICHTEN_FRIEDHOF_00";
 char he_DomizilNotifyKey[] = "_NACHRICHTEN_DOMIZIL_04";
@@ -33,11 +33,11 @@ char he_DomizilNotifyKey[] = "_NACHRICHTEN_DOMIZIL_04";
 char io_MessageFormatBuf[1024] = {0};
 
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-char g_774e80[1176] = {0};
+char he_NotifyDetailBuf[1176] = {0};
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-char g_774e80[1024] = {0};
+char he_NotifyDetailBuf[1024] = {0};
 #endif
 
 /* ADDRESS: GOLDDETL 0x00596b50 */
@@ -643,23 +643,23 @@ void he_NotifyHauchDesVerfalls(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, unsi
 {
 	io_FormatTextBuffer(io_MessageFormatBuf, 0x40ad, 0x40a3, entity->entity_index.u16, entity->home_building.s32, *id);
 	if (includeDetails != 0) {
-		io_FormatTextBuffer(g_774e80, 0x40ae, (entity->gender.u8 != 0 ? 0x230 : 0x20d) + entity->role_id.u8);
-		strcat(io_MessageFormatBuf, g_774e80);
+		io_FormatTextBuffer(he_NotifyDetailBuf, 0x40ae, (entity->gender.u8 != 0 ? 0x230 : 0x20d) + entity->role_id.u8);
+		strcat(io_MessageFormatBuf, he_NotifyDetailBuf);
 	}
 	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_FRIEDHOF_00);
 }
 
 /* ADDRESS: GOLDDETL 0x00597ac0 */
 /* ADDRESS: GOLDDE 0x005a9af0 */
-void he_ShowFriedhofMessage(ENTITY_SLOT* recipient, ENTITY_SLOT* a2, ENTITY_SLOT* a3)
+void he_ShowFriedhofMessage(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, ENTITY_SLOT* other_entity)
 {
 	io_FormatTextBuffer(
 		io_MessageFormatBuf,
 		0x40af,
 		0x40a3,
-		a2->entity_index.u16,
-		a2->home_building.s32,
-		a3->entity_index.u16
+		entity->entity_index.u16,
+		entity->home_building.s32,
+		other_entity->entity_index.u16
 	);
 	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_FRIEDHOF_00);
 }

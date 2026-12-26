@@ -272,7 +272,7 @@ void gm_AdvanceTitle(unsigned int);
 int gm_FormatLawName(void* buf, int a2);
 
 #if !defined(REBREW_GOLD)
-void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1, int cap, int* out, int* out_count);
+void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* actor, int cap, int* out, int* out_count);
 #endif
 char str_Hm_das_ist_doch_nicht_verboten[] = "Hm, das ist doch nicht verboten";
 
@@ -768,7 +768,7 @@ fail:
 
 /* ADDRESS: GOLDDETL 0x004e11b0 */
 /* ADDRESS: GOLDDE 0x004f2fe0 */
-int gm_FormatLawName(void* buf, int a2)
+int gm_FormatLawName(void* buf, int law_id)
 {
 	GM_LAW_ENTRY local;
 	unsigned char a;
@@ -776,7 +776,7 @@ int gm_FormatLawName(void* buf, int a2)
 	int formatId;
 	int r = 1;
 
-	if (!gm_GetLawEntry(a2, &local)) {
+	if (!gm_GetLawEntry(law_id, &local)) {
 		return 0;
 	}
 	a = local.id;
@@ -1285,14 +1285,14 @@ int gs_RemoveEntityStraftaten(int key)
 }
 
 /* ADDRESS: GOLDTL 0x004f5cc0 */
-int gm_CheckStraftatCategoryClass(unsigned char a0, int a1)
+int gm_CheckStraftatCategoryClass(unsigned char category, int class_id)
 {
 	int r;
 
 	r = 0;
-	switch (a1) {
+	switch (class_id) {
 	case 1:
-		if ((a0 & 0xf0) < 0x30) {
+		if ((category & 0xf0) < 0x30) {
 			r = 1;
 		}
 		break;
@@ -1785,7 +1785,7 @@ int CountMatchingStraftatEntries(int entity_id, int player_slot)
 /* ADDRESS: GOLDDE 0x004f41b0 */
 unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int* out_count)
 {
-	ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1 = (ENTITY_SLOT_gm_FindMostWantedCrimeTarget*) actor;
+	ENTITY_SLOT_gm_FindMostWantedCrimeTarget* actor_slot = (ENTITY_SLOT_gm_FindMostWantedCrimeTarget*) actor;
 	unsigned char* groups[0x300];
 	int counts[0x300];
 	unsigned char* list[0x200];
@@ -1817,14 +1817,14 @@ unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int
 		if (*(unsigned int*) ((char*) cm_CrimeRecords + off + 0x25) <= 0) {
 			goto next;
 		}
-		if (*(int*) ((char*) cm_CrimeRecords + off + 0x16) == a1->entity_id.s32) {
+		if (*(int*) ((char*) cm_CrimeRecords + off + 0x16) == actor_slot->entity_id.s32) {
 			goto next;
 		}
 		ent = (unsigned char*) gm_LookupEntityRecordById(*(int*) ((char*) cm_CrimeRecords + off + 0x16));
 		if (ent == 0) {
 			goto next;
 		}
-		k = a1->entity_id.s32;
+		k = actor_slot->entity_id.s32;
 		rec = (unsigned char*) cm_CrimeEvidenceLinks + 4;
 		do {
 			if (*(int*) (rec - 4) == k && *(int*) rec == *(int*) ((char*) cm_CrimeRecords + off)) {
@@ -1886,7 +1886,7 @@ unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int
 #define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
 /* ADDRESS: GOLDTL 0x004f65a0 */
 /* ADDRESS: GOLDDETL 0x004e2380 */
-void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1, int cap, int* out, int* out_count)
+void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* actor, int cap, int* out, int* out_count)
 {
 	unsigned char* groups[0x300];
 	int counts[0x300];
@@ -1919,7 +1919,7 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1,
 		if (((STRAFTAT_RECORD*) ((char*) cm_CrimeRecords + off))->state <= 0) {
 			goto next;
 		}
-		if (((STRAFTAT_RECORD*) ((char*) cm_CrimeRecords + off))->target_id == a1->entity_id.s32) {
+		if (((STRAFTAT_RECORD*) ((char*) cm_CrimeRecords + off))->target_id == actor->entity_id.s32) {
 			goto next;
 		}
 		ent =
@@ -1927,7 +1927,7 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1,
 		if (ent == 0) {
 			goto next;
 		}
-		k = a1->entity_id.s32;
+		k = actor->entity_id.s32;
 		rec = (unsigned char*) cm_CrimeEvidenceLinks + 4;
 		do {
 			if (*(int*) (rec - 4) == k && *(int*) rec == ((STRAFTAT_RECORD*) ((char*) cm_CrimeRecords + off))->id) {
@@ -2028,24 +2028,24 @@ void d2_SortCrimeRecordsByKind(int n, Rec2d_d2_SortCrimeRecordsByKind* arr)
 /* ADDRESS: GOLDTL 0x004f6810 */
 /* ADDRESS: GOLDDETL 0x004e25f0 */
 /* ADDRESS: GOLDDE 0x004f4420 */
-int gm_ValidateProzessCharge(char* a1, unsigned int kind)
+int gm_ValidateProzessCharge(char* entity, unsigned int kind)
 {
 	int result;
 
 	result = 0;
-	if (a1 == 0) {
+	if (entity == 0) {
 		return -1;
 	}
 	if (kind >= 10) {
 		return -3;
 	}
 	if (kind == 5) {
-		if (a1[0x166] == 0) {
+		if (entity[0x166] == 0) {
 			result = -4;
 		}
 	}
 	else if (kind == 7) {
-		if (a1[0xd] == 0) {
+		if (entity[0xd] == 0) {
 			result = -4;
 		}
 	}
@@ -2436,7 +2436,7 @@ void gm_UpdateAllTitles(void)
 /* ADDRESS: GOLDTL 0x004f7120 */
 /* ADDRESS: GOLDDETL 0x004e2f00 */
 /* ADDRESS: GOLDDE 0x004f4d30 */
-int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode)
+int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* outAmount, short* outEntityId, int* outCode)
 {
 	int _sr_ret;
 	GM_LAW_ENTRY rec;
@@ -2457,7 +2457,7 @@ int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outE
 						*outEntityId = o->entity_index.s16;
 						extra = amt_GetEffectiveRoleLevel(o->entity_index.u16, 1);
 						f = gm_CalcEntityFavor(o->entity_index.u16, *(unsigned short*) referenceId, 1);
-						*a2 = ((f * 0.005f + 0.5f) * (extra + sum) * 1600.0f);
+						*outAmount = ((f * 0.005f + 0.5f) * (extra + sum) * 1600.0f);
 						*outCode = rec.id;
 						{
 							_sr_ret = (1);

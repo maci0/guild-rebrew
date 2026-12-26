@@ -294,7 +294,7 @@ int gm_RandomMod(unsigned short n);
 void he_NotifyFriedhof12(char* recipient);
 void he_NotifyFriedhof13(char* recipient);
 void he_NotifyHauchDesVerfalls(char* recipient, char* entity, char* id, int includeDetails);
-void he_ShowFriedhofMessage(char* recipient, char* a2, char* a3);
+void he_ShowFriedhofMessage(char* recipient, char* entity, char* other_entity);
 int ai_CollectMatchingBuildings(unsigned short*, int, CATEGORY_MASK, float, float, int, int*);
 extern int gm_CalcScaledWealthValue(char*);
 extern int gm_AmountToUnits(int, unsigned char);
@@ -972,17 +972,17 @@ fail_state:
  * action is rescheduled to 0xc with the longer delay, otherwise the short one. */
 /* ADDRESS: GOLDTL 0x00579320 */
 /* ADDRESS: GOLD 0x00570e80 */
-void he_StartDeathPactPrompt(char* a0)
+void he_StartDeathPactPrompt(char* event)
 {
-	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-	if (*(unsigned short*) (a0 + 0x56) >= 0x17) {
-		gm_AddTime(a0 + 0x52, 0x18, 0, 0);
-		*(unsigned short*) (a0 + 0x56) = 0xc;
-		*(int*) (a0 + 0x70) = 0;
+	*(pos14_7f4c00*) (event + 0x52) = gm_GameTime;
+	if (*(unsigned short*) (event + 0x56) >= 0x17) {
+		gm_AddTime((pos14_7f4c00*) (event + 0x52), 0x18, 0, 0);
+		*(unsigned short*) (event + 0x56) = 0xc;
+		*(int*) (event + 0x70) = 0;
 		return;
 	}
-	gm_AddTime(a0 + 0x52, 6, 0, 0);
-	*(int*) (a0 + 0x70) = 0;
+	gm_AddTime((pos14_7f4c00*) (event + 0x52), 6, 0, 0);
+	*(int*) (event + 0x70) = 0;
 }
 
 /* ADDRESS: GOLDDETL 0x0055f1f0 */

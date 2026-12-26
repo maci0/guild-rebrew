@@ -3555,7 +3555,7 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 }
 
 /* --- gm_AgeAndUpdateEntity.c --- */
-static const float g_662a94 = -1.0f;
+static const float k_neg_one_f = -1.0f;
 extern float flt_0_0;
 extern char gm_EntityIdField[];
 extern int gm_QueuedCommandCount;
@@ -3588,7 +3588,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 	unsigned short w = 0;
 
 	if (*(unsigned short*) entity == 0xffff) {
-		return g_662a94;
+		return k_neg_one_f;
 	}
 	if (entity[2] == 0x0f) {
 		check_or_tech_effect = gm_CanDeleteEntity(entity);
@@ -3596,7 +3596,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 			cm_RequestKillSpieler(*(int*) (entity + 4), 1);
 			gm_QueuedCommandCount += 1;
 		}
-		return g_662a94;
+		return k_neg_one_f;
 	}
 	if (entity[2] == 0x14) {
 		check_or_tech_effect = gm_DecayServantHealth(entity);

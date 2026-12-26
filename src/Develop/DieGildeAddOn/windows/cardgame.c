@@ -296,9 +296,9 @@ int d2_OpenPokerDialog(void)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005da0a0 */
 /* ADDRESS: GOLDDE 0x005d9f50 */
-void d2_UpdateCardGameBetGauge(int param_1)
+void d2_UpdateCardGameBetGauge(int show)
 {
-	if (param_1 != 0) {
+	if (show != 0) {
 		if (d2_CardGameBetGaugeId == -1) {
 			d2_SetForm(d2_CardGameFormId, 5);
 			d2_CardGameBetGaugeId = d2_AddWindowValueGauge(
@@ -320,7 +320,7 @@ void d2_UpdateCardGameBetGauge(int param_1)
 			);
 		}
 		else {
-			d2_SetSlotVisibility(d2_CardGameBetGaugeId, param_1);
+			d2_SetSlotVisibility(d2_CardGameBetGaugeId, show);
 		}
 	}
 }

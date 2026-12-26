@@ -1406,7 +1406,7 @@ int gm_HandleMsg1bDropFavor(void* request)
 /* ADDRESS: GOLDTL 0x004b8550 */
 /* ADDRESS: GOLDDETL 0x004a6600 */
 /* ADDRESS: GOLDDE 0x004b81a0 */
-int gm_HandleStenchFavorLoss(void* a1)
+int gm_HandleStenchFavorLoss(void* msg)
 {
 	char buf[0x400];
 	int d2;
@@ -1415,7 +1415,7 @@ int gm_HandleStenchFavorLoss(void* a1)
 	ENTITY_SLOT* target;
 	int n;
 
-	actor = gm_LookupEntityRecordById(*(int*) a1);
+	actor = gm_LookupEntityRecordById(*(int*) msg);
 	if (actor == 0) {
 		return 1;
 	}
@@ -1431,7 +1431,7 @@ int gm_HandleStenchFavorLoss(void* a1)
 	cm_RequestCopyEntityData(actor->entity_id.s32, target->entity_id.s32, -n, 1);
 	io_FormatTextBuffer(
 		buf,
-		*(unsigned short*) ((char*) a1 + 4) + 0x12e7,
+		*(unsigned short*) ((char*) msg + 4) + 0x12e7,
 		target->entity_index.u16,
 		target->entity_index.u16
 	);
@@ -2131,7 +2131,7 @@ int gm_HandleLocalTransportTheft(void)
 /* ADDRESS: GOLDDETL 0x004a7c80 */
 /* ADDRESS: GOLDDE 0x004b9820 */
 /* ADDRESS: GOLD 0x004b9810 */
-int gm_HandleLostLongDistanceTransport(int* a1)
+int gm_HandleLostLongDistanceTransport(int* msg)
 {
 	BUILDING_RECORD* x1;
 	char* x2;
@@ -2146,7 +2146,7 @@ int gm_HandleLostLongDistanceTransport(int* a1)
 	int index;
 
 	count = 0;
-	e = gm_LookupEntityRecordById(a1[0]);
+	e = (unsigned short*) gm_LookupEntityRecordById(msg[0]);
 	if (e == 0) {
 		return 1;
 	}
@@ -2181,7 +2181,7 @@ int gm_HandleLostLongDistanceTransport(int* a1)
 		if (*x2 == 'G') {
 			io_FormatTextBuffer(
 				buf,
-				*(unsigned short*) (a1 + 1) + 0x12e7,
+				*(unsigned short*) (msg + 1) + 0x12e7,
 				gm_TownTable + ((BUILDING_RECORD*) x2)->f_65.s32 * 756,
 				gm_TownTable,
 				&d,
@@ -2191,7 +2191,7 @@ int gm_HandleLostLongDistanceTransport(int* a1)
 		else {
 			io_FormatTextBuffer(
 				buf,
-				*(unsigned short*) (a1 + 1) + 0x12e7,
+				*(unsigned short*) (msg + 1) + 0x12e7,
 				gm_TownTable,
 				gm_TownTable + x1->f_65.s32 * 756,
 				&d,
@@ -2214,7 +2214,7 @@ int gm_HandleLostLongDistanceTransport(int* a1)
 /* ADDRESS: GOLDTL 0x004b9e60 */
 /* ADDRESS: GOLDDETL 0x004a7f10 */
 /* ADDRESS: GOLDDE 0x004b9ab0 */
-int gm_PostRepairBuildingMessage(int* a1)
+int gm_PostRepairBuildingMessage(int* msg)
 {
 	char* x2;
 	BUILDING_RECORD* x1;
@@ -2229,7 +2229,7 @@ int gm_PostRepairBuildingMessage(int* a1)
 	int choice;
 
 	n = 0;
-	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(a1[0]);
+	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(msg[0]);
 	if (e == 0) {
 		return 1;
 	}
@@ -2259,7 +2259,7 @@ int gm_PostRepairBuildingMessage(int* a1)
 	if (*x2 == 'G') {
 		io_FormatTextBuffer(
 			buf,
-			*(unsigned short*) (a1 + 1) + 0x12e7,
+			*(unsigned short*) (msg + 1) + 0x12e7,
 			gm_TownTable + ((BUILDING_RECORD*) x2)->f_65.s32 * 756,
 			gm_TownTable,
 			cnt,
@@ -2269,7 +2269,7 @@ int gm_PostRepairBuildingMessage(int* a1)
 	else {
 		io_FormatTextBuffer(
 			buf,
-			*(unsigned short*) (a1 + 1) + 0x12e7,
+			*(unsigned short*) (msg + 1) + 0x12e7,
 			gm_TownTable,
 			gm_TownTable + x1->f_65.s32 * 756,
 			cnt,
@@ -3239,14 +3239,14 @@ int gm_HandleMsgGrantPercentWealth(void* record)
 /* ADDRESS: GOLDTL 0x004bb640 */
 /* ADDRESS: GOLDDETL 0x004a96b0 */
 /* ADDRESS: GOLDDE 0x004bb250 */
-int gm_HandlePostSpouseSeasonMsg(int* a1)
+int gm_HandlePostSpouseSeasonMsg(int* msg)
 {
 	pos14_7f4c00 st;
 	struct PACKED_DATE_MSG d;
 	char buf[0x100];
 	ENTITY_SLOT* entity;
 
-	entity = gm_LookupEntityRecordById(a1[0]);
+	entity = gm_LookupEntityRecordById(msg[0]);
 	if (entity == 0) {
 		return 1;
 	}
@@ -3255,7 +3255,7 @@ int gm_HandlePostSpouseSeasonMsg(int* a1)
 	}
 	st = (*&gm_GameTime);
 	gm_PackGameTime(&st, &d);
-	io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_GetSeasonFromDate(&d) + 0x4c);
+	io_FormatTextBuffer(buf, *(unsigned short*) (msg + 1) + 0x12e7, gm_GetSeasonFromDate((char*) &d) + 0x4c);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

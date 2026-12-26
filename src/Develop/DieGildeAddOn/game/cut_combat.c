@@ -868,7 +868,7 @@ draw:
 /* ADDRESS: GOLDDETL 0x004c1cd0 */
 /* ADDRESS: GOLDDE 0x004d3980 */
 /* ADDRESS: GOLD 0x004d3980 */
-void cut_FinishBombThrow(char* a0)
+void cut_FinishBombThrow(char* action_context)
 {
 #if defined(REBREW_GOLD)
 #define CUT_BOMB_SAMPLE_NAME "ZuendschnurBrennt_l_01"
@@ -881,7 +881,7 @@ void cut_FinishBombThrow(char* a0)
 	WEAPON_SPEC* rec;
 	char* e;
 
-	obj = *(char**) (a0 + 0x180);
+	obj = *(char**) (action_context + 0x180);
 	rec = gm_GetEquippedCombatGear(obj);
 	d3_SpawnBombObject((char*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c));
 	sb_PlayVoice((void*) cut_BombSampleBank, (char*) CUT_BOMB_SAMPLE_NAME, 3, 0x3f, 0x7f, 0, 0);
@@ -1301,7 +1301,7 @@ char* ch_CreateAction(char*, int, ...);
 int ch_QueuePlayAnimation(char*, char*, int);
 int gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
 void gm_ResolveDuelHit(int action_context);
-void cut_FinishBombThrow(char* a0);
+void cut_FinishBombThrow(char* action_context);
 void cut_FinishPotThrow(char* e);
 void d3_ApplyWorldTransformToObject(int, char*, char*);
 void d3_SetObjectVisible(int, int);

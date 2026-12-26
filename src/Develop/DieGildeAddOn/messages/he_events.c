@@ -1334,7 +1334,14 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 
 /* ADDRESS: GOLDDETL 0x0052fdf0 */
 /* ADDRESS: GOLDDE 0x005417d0 */
-void he_ResolveAccidentOutcome(char* a1, char* entity, char* a3, char* a4, int a5, float value)
+void he_ResolveAccidentOutcome(
+	char* source_event,
+	char* entity,
+	char* owner,
+	char* building,
+	int kind_offset,
+	float value
+)
 {
 	int x0;
 	int x4;
@@ -1343,17 +1350,27 @@ void he_ResolveAccidentOutcome(char* a1, char* entity, char* a3, char* a4, int a
 	char buf[0x800];
 
 	if (value <= 0.0f) {
-		if (a3[2] == 6 || a3[2] == 7) {
-			io_FormatTextBuffer(buf, 0x1632, *(unsigned short*) entity, a4);
-			he_MessageBoxQuickjump(*(int*) (a3 + 4), *(int*) (a4 + 1), buf, 0, 0x5ed, *(int*) (a4 + 1), -1, 0, 0);
+		if (owner[2] == 6 || owner[2] == 7) {
+			io_FormatTextBuffer(buf, 0x1632, *(unsigned short*) entity, building);
+			he_MessageBoxQuickjump(
+				*(int*) (owner + 4),
+				*(int*) (building + 1),
+				buf,
+				0,
+				0x5ed,
+				*(int*) (building + 1),
+				-1,
+				0,
+				0
+			);
 		}
 		memset(&m, 0, sizeof(m));
 		m.type = 0x71;
-		if (a1 != 0) {
-			m.who = *(int*) (gm_EntityIdField + *(unsigned short*) (a1 + 8) * 0x21c);
+		if (source_event != 0) {
+			m.who = *(int*) (gm_EntityIdField + *(unsigned short*) (source_event + 8) * 0x21c);
 		}
 		else {
-			m.who = *(int*) (a3 + 4);
+			m.who = *(int*) (owner + 4);
 		}
 		m.fc = -1;
 		m.t = *(GAME_TIMESTAMP*) &gm_GameTime;
@@ -1374,15 +1391,35 @@ void he_ResolveAccidentOutcome(char* a1, char* entity, char* a3, char* a4, int a
 			else {
 				ch_StartMovement(*(int*) (entity + 4), x0, x4, 0, 0, "Unfall");
 			}
-			if (a3[2] == 6 || a3[2] == 7) {
-				io_FormatTextBuffer(buf, 0x1631, *(unsigned short*) entity, a4, a5 + 0x1626);
-				he_MessageBoxQuickjump(*(int*) (a3 + 4), *(int*) (a4 + 1), buf, 0, 0x5ed, *(int*) (a4 + 1), -1, 0, 0);
+			if (owner[2] == 6 || owner[2] == 7) {
+				io_FormatTextBuffer(buf, 0x1631, *(unsigned short*) entity, building, kind_offset + 0x1626);
+				he_MessageBoxQuickjump(
+					*(int*) (owner + 4),
+					*(int*) (building + 1),
+					buf,
+					0,
+					0x5ed,
+					*(int*) (building + 1),
+					-1,
+					0,
+					0
+				);
 			}
 			return;
 		}
-		if (a3[2] == 6 || a3[2] == 7) {
-			io_FormatTextBuffer(buf, 0x1630, *(unsigned short*) entity, a4, a5 + 0x1626);
-			he_MessageBoxQuickjump(*(int*) (a3 + 4), *(int*) (a4 + 1), buf, 0, 0x5ed, *(int*) (a4 + 1), -1, 0, 0);
+		if (owner[2] == 6 || owner[2] == 7) {
+			io_FormatTextBuffer(buf, 0x1630, *(unsigned short*) entity, building, kind_offset + 0x1626);
+			he_MessageBoxQuickjump(
+				*(int*) (owner + 4),
+				*(int*) (building + 1),
+				buf,
+				0,
+				0x5ed,
+				*(int*) (building + 1),
+				-1,
+				0,
+				0
+			);
 		}
 	}
 }
@@ -2339,7 +2376,7 @@ void he_StartAction0x2e(char* entity)
 	ENTITY_SLOT* firstEntity;
 	ENTITY_SLOT* secondEntity;
 	char* p;
-	int v4;
+	int building_id;
 
 	firstEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_ac.s32);
 	secondEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_b0);
@@ -2359,18 +2396,18 @@ void he_StartAction0x2e(char* entity)
 		io_FormatTextBuffer(buf, 0x175a, secondEntity->entity_index.u16, secondEntity->entity_index.u16);
 		he_PostEntityMessage(firstEntity->entity_id.s32, -1, buf, 0, 0x5fb, (char*) &str_empty);
 	}
-	v4 = -1;
+	building_id = -1;
 	p = secondEntity->current_building.p;
 	if (p != 0) {
-		v4 = ((BUILDING_RECORD*) p)->entity_id.s32;
+		building_id = ((BUILDING_RECORD*) p)->entity_id.s32;
 	}
 	else {
 		p = firstEntity->current_building.p;
 		if (p != 0) {
-			v4 = ((BUILDING_RECORD*) p)->entity_id.s32;
+			building_id = ((BUILDING_RECORD*) p)->entity_id.s32;
 		}
 	}
-	gm_TryRecordCrime(0x13, 1, ((HE_ACTION_RECORD*) entity)->f_b0, ((HE_ACTION_RECORD*) entity)->f_ac.s32, v4);
+	gm_TryRecordCrime(0x13, 1, ((HE_ACTION_RECORD*) entity)->f_b0, ((HE_ACTION_RECORD*) entity)->f_ac.s32, building_id);
 }
 
 /* ADDRESS: GOLDDETL 0x00531770 */
@@ -4531,7 +4568,7 @@ void he_AcceptDuell(char* o, ENTITY_SLOT* a, ENTITY_SLOT* b)
 /* ADDRESS: GOLDTL 0x0054f4a0 */
 /* ADDRESS: GOLDDETL 0x00535940 */
 /* ADDRESS: GOLDDE 0x005472d0 */
-void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEntity)
+void he_DeclineDuell(char* action, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEntity)
 {
 	Row_54f4a0 role;
 	Row_54f4a0 slot;
@@ -4566,8 +4603,8 @@ void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEnti
 		-9 - (int) (gm_GetEntitySkill((char*) firstEntity, 4) * 8.0f) - (gm_RandomMod(8) & 0xffff)
 	);
 	cm_RequestCopyEntityData(firstEntity->entity_id.s32, secondEntity->entity_id.s32, -0x14, 1);
-	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-	cm_SendSetHE(-1, a0);
+	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
+	cm_SendSetHE(-1, action);
 }
 
 /* ADDRESS: GOLDTL 0x0054f600 */
@@ -5595,10 +5632,10 @@ void he_RunPeriodicStipend(char* u)
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x005512f0 */
-void he_StartPeriodicApDrain(char* a1)
+void he_StartPeriodicApDrain(char* action)
 {
-	*(pos14_7f4c00*) (a1 + 0x52) = gm_GameTime;
-	gm_AddTime(a1 + 0x52, 0, 5, 0);
+	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
+	gm_AddTime(action + 0x52, 0, 5, 0);
 }
 
 #endif
@@ -6031,7 +6068,7 @@ void he_RunTalentBoost(char* actionRecord)
 	int byte;
 	int id;
 	int value;
-	int fn;
+	int len;
 	char* fp;
 
 	row = 0;
@@ -6054,12 +6091,12 @@ void he_RunTalentBoost(char* actionRecord)
 			id = *(unsigned char*) (((char*) row) + 0x80 + byte);
 			value = ((float) (id + delay) * 0.023809524f);
 			if (value > (int) ((float) id * 0.023809524f)) {
-				fn = 0xf8;
+				len = 0xf8;
 				fp = packet;
 #ifdef NOASM
 				{
 					char* fill_dst_ = (char*) (fp);
-					int fill_len_ = (int) (fn);
+					int fill_len_ = (int) (len);
 
 					while (fill_len_-- > 0) {
 						*fill_dst_++ = 0;
@@ -6074,7 +6111,7 @@ void he_RunTalentBoost(char* actionRecord)
 				/* clang-format off */
 				__asm {
 					mov edi, fp          ; edi = destination
-					mov ebx, fn          ; ebx = byte count
+					mov ebx, len         ; ebx = byte count
 					xor eax, eax         ; fill value 0
 					lea ecx, [edi+edi*2] ; ecx = 3 * destination
 					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -6775,11 +6812,14 @@ void he_StartSchutzgeldDialog(char* obj)
 /* ADDRESS: GOLDDETL 0x005394c0 */
 /* ADDRESS: GOLD 0x0054b0b0 */
 /* ADDRESS: GOLDDE 0x0054ae60 */
-void he_RunSchutzgeldDialog(int dlg, int a1, int a2)
+void he_RunSchutzgeldDialog(int dlg, int unused1, int unused2)
 {
 	BUILDING_RECORD* msg;
 	HE_ACTION_RECORD* actor;
 	int n;
+
+	(void) unused1;
+	(void) unused2;
 
 	msg = 0;
 	actor = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) dlg)->f_ac.s32);
@@ -9601,12 +9641,12 @@ void he_RunUnkendunk(char* obj)
 int he_SpawnSensenmann(char* action)
 {
 	int savedContext;
-	int v3;
-	int v5;
-	int v6;
-	int v7;
+	int action_addr;
+	int obj;
+	int src_obj;
+	int dst_obj;
 	void* out;
-	int v1;
+	int node;
 	VEC cur;
 	VEC pos;
 	VEC rot;
@@ -9614,37 +9654,37 @@ int he_SpawnSensenmann(char* action)
 
 	savedContext = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	v3 = (int) action;
-	gm_ResolveEntityById(&out, 0, 0, ((HE_ACTION_RECORD*) v3)->f_b0);
-	v5 = (int) out;
-	if (v5 == 0) {
+	action_addr = (int) action;
+	gm_ResolveEntityById(&out, 0, 0, ((HE_ACTION_RECORD*) action_addr)->f_b0);
+	obj = (int) out;
+	if (obj == 0) {
 		goto fail;
 	}
-	v1 = *(int*) (v5 + 0x61);
-	if (!v1 || !(v1 = *(int*) (v1 + 0x1cc)) || !*(int*) (v1 + SENS_MODEL_OFS)) {
+	node = *(int*) (obj + 0x61);
+	if (!node || !(node = *(int*) (node + 0x1cc)) || !*(int*) (node + SENS_MODEL_OFS)) {
 		goto fail;
 	}
 
 	{
-		v6 = v5;
-		gm_ResolveEntityById(&out, 0, 0, ((HE_ACTION_RECORD*) v3)->f_b4.s32);
-		v5 = (int) out;
-		if (v5 == 0) {
+		src_obj = obj;
+		gm_ResolveEntityById(&out, 0, 0, ((HE_ACTION_RECORD*) action_addr)->f_b4.s32);
+		obj = (int) out;
+		if (obj == 0) {
 			goto fail;
 		}
-		v1 = *(int*) (v5 + 0x61);
-		if (!v1 || !(v1 = *(int*) (v1 + 0x1cc)) || !*(int*) (v1 + SENS_MODEL_OFS)) {
+		node = *(int*) (obj + 0x61);
+		if (!node || !(node = *(int*) (node + 0x1cc)) || !*(int*) (node + SENS_MODEL_OFS)) {
 			goto fail;
 		}
-		v7 = v5;
+		dst_obj = obj;
 
-		if (((HE_ACTION_RECORD*) v3)->f_c4.s32 == 0) {
-			d3_TransformPoint(*(int*) (v6 + 0x61), *(int*) (v6 + 0x61) + 0x4c, &cur.x);
-			cur.y =
-				cur.y + *(float*) (*(int*) (*(int*) (*(int*) (v6 + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) + 80.0f;
-			d3_TransformPoint(*(int*) (v7 + 0x61), *(int*) (v7 + 0x61) + 0x4c, &pos.x);
-			pos.y =
-				pos.y + *(float*) (*(int*) (*(int*) (*(int*) (v7 + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) + 80.0f;
+		if (((HE_ACTION_RECORD*) action_addr)->f_c4.s32 == 0) {
+			d3_TransformPoint((char*) *(int*) (src_obj + 0x61), (char*) (*(int*) (src_obj + 0x61) + 0x4c), &cur.x);
+			cur.y = cur.y + *(float*) (*(int*) (*(int*) (*(int*) (src_obj + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) +
+					80.0f;
+			d3_TransformPoint((char*) *(int*) (dst_obj + 0x61), (char*) (*(int*) (dst_obj + 0x61) + 0x4c), &pos.x);
+			pos.y = pos.y + *(float*) (*(int*) (*(int*) (*(int*) (dst_obj + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) +
+					80.0f;
 			rot.x = 0;
 			rot.y = 0;
 			rot.z = 0;
@@ -9654,40 +9694,40 @@ int he_SpawnSensenmann(char* action)
 			rot.y = d3_WrapYawDelta(d3_UnitAxisVectors, &dir.x);
 		}
 		else {
-			*(int*) &rot.x = *(int*) (v3 + 0xe0);
-			*(int*) &rot.y = *(int*) (v3 + 0xe4);
-			*(int*) &rot.z = *(int*) (v3 + 0xe8);
-			*(int*) &cur.x = ((HE_ACTION_RECORD*) v3)->f_d0.s32;
-			*(int*) &cur.y = *(int*) (v3 + 0xd4);
-			*(int*) &cur.z = *(int*) (v3 + 0xd8);
-			d3_TransformPoint(*(int*) (v7 + 0x61), *(int*) (v7 + 0x61) + 0x4c, &pos.x);
-			pos.y =
-				pos.y + *(float*) (*(int*) (*(int*) (*(int*) (v7 + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) + 80.0f;
+			*(int*) &rot.x = *(int*) (action_addr + 0xe0);
+			*(int*) &rot.y = *(int*) (action_addr + 0xe4);
+			*(int*) &rot.z = *(int*) (action_addr + 0xe8);
+			*(int*) &cur.x = ((HE_ACTION_RECORD*) action_addr)->f_d0.s32;
+			*(int*) &cur.y = *(int*) (action_addr + 0xd4);
+			*(int*) &cur.z = *(int*) (action_addr + 0xd8);
+			d3_TransformPoint((char*) *(int*) (dst_obj + 0x61), (char*) (*(int*) (dst_obj + 0x61) + 0x4c), &pos.x);
+			pos.y = pos.y + *(float*) (*(int*) (*(int*) (*(int*) (dst_obj + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) +
+					80.0f;
 			dir.x = pos.x - cur.x;
 			dir.y = pos.y - cur.y;
 			dir.z = pos.z - cur.z;
 		}
-		v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, "Sensenmann");
-		((HE_ACTION_RECORD*) v3)->f_c8.s32 = v5;
-		if (v5 == 0) {
+		obj = d3_CreateSceneModelObject(0, &cur.x, &rot.x, "Sensenmann");
+		((HE_ACTION_RECORD*) action_addr)->f_c8.s32 = obj;
+		if (obj == 0) {
 			d3_SelectSceneContext(savedContext, 1);
 			return 0;
 		}
 		{
-			((HE_ACTION_RECORD*) v3)->f_c4.s32 = 1;
-			*(int*) (v3 + 0xe0) = *(int*) (v5 + 0x84);
-			*(int*) (v3 + 0xe4) = *(int*) (v5 + 0x88);
-			*(int*) (v3 + 0xe8) = *(int*) (v5 + 0x8c);
-			((HE_ACTION_RECORD*) v3)->f_d0.s32 = *(int*) (v5 + 0x4c);
-			*(int*) (v3 + 0xd4) = *(int*) (v5 + 0x50);
-			*(int*) (v3 + 0xd8) = *(int*) (v5 + 0x54);
-			*(unsigned char*) (v5 + SENS_FLAG0_OFS) = *(unsigned char*) (v5 + SENS_FLAG0_OFS) & SENS_FLAG0_AND;
-			*(unsigned char*) (((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG1_OFS) =
-				*(unsigned char*) (((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG1_OFS) | SENS_FLAG1_OR;
-			*(unsigned char*) (((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG2_OFS) =
-				*(unsigned char*) (((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG2_OFS) & SENS_FLAG2_AND;
-			d3_ApplyObjectAnimation(((HE_ACTION_RECORD*) v3)->f_c8.s32, "*sensenmann.baf", 1);
-			((HE_ACTION_RECORD*) v3)->f_ec = gm_GameTicks;
+			((HE_ACTION_RECORD*) action_addr)->f_c4.s32 = 1;
+			*(int*) (action_addr + 0xe0) = *(int*) (obj + 0x84);
+			*(int*) (action_addr + 0xe4) = *(int*) (obj + 0x88);
+			*(int*) (action_addr + 0xe8) = *(int*) (obj + 0x8c);
+			((HE_ACTION_RECORD*) action_addr)->f_d0.s32 = *(int*) (obj + 0x4c);
+			*(int*) (action_addr + 0xd4) = *(int*) (obj + 0x50);
+			*(int*) (action_addr + 0xd8) = *(int*) (obj + 0x54);
+			*(unsigned char*) (obj + SENS_FLAG0_OFS) = *(unsigned char*) (obj + SENS_FLAG0_OFS) & SENS_FLAG0_AND;
+			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + SENS_FLAG1_OFS) =
+				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + SENS_FLAG1_OFS) | SENS_FLAG1_OR;
+			*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + SENS_FLAG2_OFS) =
+				*(unsigned char*) (((HE_ACTION_RECORD*) action_addr)->f_c8.s32 + SENS_FLAG2_OFS) & SENS_FLAG2_AND;
+			d3_ApplyObjectAnimation(((HE_ACTION_RECORD*) action_addr)->f_c8.s32, "*sensenmann.baf", 1);
+			((HE_ACTION_RECORD*) action_addr)->f_ec = gm_GameTicks;
 			d3_SelectSceneContext(savedContext, 1);
 			return 1;
 		}

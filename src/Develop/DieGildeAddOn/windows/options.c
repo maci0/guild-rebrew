@@ -797,7 +797,7 @@ int vfs_ListFilesByExtension(char* dir, char* ext, void* output_slot_ptr)
 #define d2_ShowTxt ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int)) d2_ShowTxt)
 /* ADDRESS: GOLD 0x005d3600 */
 /* ADDRESS: GOLDDE 0x005d34b0 */
-int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char* out)
+int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, char* out)
 {
 	int list;
 	int field;
@@ -824,7 +824,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
-	count = vfs_ListFilesByExtension(a4, a5, recs);
+	count = vfs_ListFilesByExtension(dir, ext, recs);
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
@@ -852,7 +852,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 			for (i = 0; i < count; i++) {
 				if (d2_CurrentElementId == recs[i].id) {
 					if (flag) {
-						sprintf(out, "%s\\%s%s", a4, recs[i].name, a5);
+						sprintf(out, "%s\\%s%s", dir, recs[i].name, ext);
 						d2_DialogCloseRequested = 1;
 						result = 1;
 					}
@@ -865,7 +865,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 		}
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == ok) {
 			if (!flag) {
-				sprintf(out, "%s\\%s%s", a4, d2_GetControlValue(list), a5);
+				sprintf(out, "%s\\%s%s", dir, d2_GetControlValue(list), ext);
 			}
 			d2_DialogCloseRequested = 1;
 			result = 1;
@@ -882,7 +882,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #if !defined(REBREW_GOLD)
 #define vfs_ListFilesByExtension ((int (*)(int, int, Rec*)) vfs_ListFilesByExtension)
 /* ADDRESS: GOLDDETL 0x005c10d0 */
-int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out)
+int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* out)
 {
 	int list;
 	int field;
@@ -909,7 +909,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
-	count = vfs_ListFilesByExtension(a4, a5, recs);
+	count = vfs_ListFilesByExtension(dir, ext, recs);
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
@@ -937,7 +937,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 			for (i = 0; i < count; i++) {
 				if (d2_CurrentElementId == recs[i].id) {
 					if (flag) {
-						sprintf(out, "%s\\%s%s", a4, recs[i].name, a5);
+						sprintf(out, "%s\\%s%s", dir, recs[i].name, ext);
 						d2_DialogCloseRequested = 1;
 						result = 1;
 					}
@@ -950,7 +950,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 		}
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == ok) {
 			if (!flag) {
-				sprintf(out, "%s\\%s%s", a4, d2_GetControlValue(list), a5);
+				sprintf(out, "%s\\%s%s", dir, d2_GetControlValue(list), ext);
 			}
 			d2_DialogCloseRequested = 1;
 			result = 1;

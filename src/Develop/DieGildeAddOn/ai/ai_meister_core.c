@@ -172,7 +172,7 @@ void ai_UpdateMeisterBuilding(Master47de* master);
 void ai_StartMeisterProduction(Master47de* master);
 void ai_RunResourceMaster(ENTITY_SLOT* meister);
 void ai_CalcMeisterWache(Master47de* master);
-int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2);
+int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits);
 void ai_CalcMeisterDiebe(void* meister);
 void ai_CalcMeisterRaeuber(void* master);
 void ai_CalcMeisterBank(void* master);
@@ -1978,7 +1978,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00480c60 */
 /* ADDRESS: GOLDDETL 0x0046fc10 */
 /* ADDRESS: GOLDDE 0x004817a0 */
-int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
+int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 {
 	char msg[0xf8];
 	char buf[0x400];
@@ -2105,7 +2105,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 			if (*(unsigned char*) (q + 0x37) < (gm_RandomMod(0x32) & 0xffff) + 0x32) {
 				break;
 			}
-			if (a2 >= 3) {
+			if (free_hits >= 3) {
 				for (t = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 					 t = he_fn_Handlung()) {
 					if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
@@ -2142,7 +2142,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 					msg[0x36] = 1;
 					*(int*) (msg + 0x58) = *(int*) (cand + 1);
 					*(int*) (msg + 0x5c) = *(int*) (attackerRec->home_building.p + 1);
-					n = a2 < 8 ? a2 : 8;
+					n = free_hits < 8 ? free_hits : 8;
 					i = 0;
 					if (n > 0) {
 						rec = gm_EntitySlotTable;
@@ -2217,7 +2217,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 				msg[0x36] = 1;
 				*(int*) (msg + 0x58) = *(int*) (cand + 1);
 				*(int*) (msg + 0x5c) = *(int*) (attackerRec->home_building.p + 1);
-				n = a2 < 8 ? a2 : 8;
+				n = free_hits < 8 ? free_hits : 8;
 				i = 0;
 				if (n > 0) {
 					rec = gm_EntitySlotTable;

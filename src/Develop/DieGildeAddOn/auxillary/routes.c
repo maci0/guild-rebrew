@@ -492,12 +492,12 @@ void d2_PollRadioSlots(void)
 }
 
 /* Asks which good the wagon loads at a building: one icon for each good in its
- * stock and an empty slot. Returns the good, or a2 when the player cancels. */
+ * stock and an empty slot. Returns the good, or default_good when the player cancels. */
 /* ADDRESS: GOLD 0x004bdcd0 */
 /* ADDRESS: GOLDDE 0x004bdcd0 */
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDETL 0x004ac0e0 */
-unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned int a2)
+unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsigned int default_good)
 {
 	BUILDING_RECORD* building = buildingArg;
 	int items[10];
@@ -510,14 +510,15 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned 
 	int i;
 	unsigned int ret;
 
-	ret = a2;
+	(void) unused;
+	ret = default_good;
 	src = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
-	a2 = (int) d2_LoadForm(0, 0, ROUTE_FORM);
-	d2_CenterDialogWindows(a2);
-	d2_SetForm(a2, 4);
-	d2_GetWindowListItem(a2, 4, io_AppendText((char*) (0x7d)));
-	d2_SetForm(a2, 2);
-	win = a2;
+	default_good = (int) d2_LoadForm(0, 0, ROUTE_FORM);
+	d2_CenterDialogWindows(default_good);
+	d2_SetForm(default_good, 4);
+	d2_GetWindowListItem(default_good, 4, io_AppendText((char*) (0x7d)));
+	d2_SetForm(default_good, 2);
+	win = default_good;
 	if ((((BUILDING_PROTOTYPE*) src)->category) == 0x1c) {
 		q = (OBJECT_INSTANCE*) gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x1dc, 6);
 		n = 0;
@@ -806,7 +807,16 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 /* ADDRESS: GOLDTL 0x004bf000 */
 /* ADDRESS: GOLDDETL 0x004acb80 */
 /* ADDRESS: GOLDDE 0x004be790 */
-int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out)
+int d2_CreateRouteWareSlot(
+	unsigned short* cart,
+	int slot_count,
+	int ware_id,
+	int col,
+	int x,
+	int y,
+	int layer,
+	int* out
+)
 {
 	int tbl[3][3] = {{0x51, 0, 0}, {0x30, 0x71, 0}, {0x11, 0x52, 0x93}};
 	int k;
@@ -815,11 +825,11 @@ int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, i
 	int px;
 	int py;
 
-	k = gm_GetStorageSlotCapacity(a2, a3);
-	px = tbl[*a1 - 0x134][col] + x + 0x6e;
+	k = gm_GetStorageSlotCapacity(slot_count, ware_id);
+	px = tbl[*cart - 0x134][col] + x + 0x6e;
 	py = y + 0x22;
 	r = d2_AddWindowValueGauge(px - 8, py - 5, 0x2f, 0, k, 0x6a, 0x2d, layer);
-	id = d2_AddWindowField(px, py, a3 + 0xdf, 0x8a, layer);
+	id = d2_AddWindowField(px, py, ware_id + 0xdf, 0x8a, layer);
 	d2_SetElementFont(id, 0x54);
 	out[0] = -1;
 	out[1] = id;
@@ -828,12 +838,20 @@ int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, i
 	((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0 = 0x22;
 	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1cc = 4;
 	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1d0 = 0xf;
-	sprintf(((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc), "%s", (&txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]);
+	sprintf(
+		((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc),
+		"%s",
+		(&txt_TextEntries[TXT_OBJEKT_NAMES])[ware_id * 2]
+	);
 #else
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)) = 0x22;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1dc)) = 4;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1e0)) = 0xf;
-	sprintf(((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc), "%s", (&txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]);
+	sprintf(
+		((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc),
+		"%s",
+		(&txt_TextEntries[TXT_OBJEKT_NAMES])[ware_id * 2]
+	);
 #endif
 	return id;
 }

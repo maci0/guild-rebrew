@@ -671,7 +671,7 @@ void d3_UpdateObjectAnimPose(int obj)
 	int k;
 	int id;
 	char* fd;
-	int fn;
+	int byte_count;
 
 	if (obj == 0) {
 		return;
@@ -686,12 +686,12 @@ void d3_UpdateObjectAnimPose(int obj)
 	count = 0;
 	if (*((char*) plan + POSE_PLAN_ACTIVE) != 0) {
 		fd = (char*) rec;
-		fn = sizeof(rec);
+		byte_count = sizeof(rec);
 		/* Reviewed original operand-homed fill (inline fill/copy block). */
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (fd);
-			int fill_len_ = (int) (fn);
+			int fill_len_ = (int) (byte_count);
 
 			while (fill_len_-- > 0) {
 				*fill_dst_++ = 0;
@@ -705,7 +705,7 @@ void d3_UpdateObjectAnimPose(int obj)
 		 * (docs/handwritten-asm.md). */
 		__asm {
 			mov edi, fd          ; edi = destination
-			mov ebx, fn          ; ebx = byte count
+			mov ebx, byte_count  ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -9456,11 +9456,11 @@ void d3_ClassifyMeshClipFlags(unsigned char mask, char* vertices, int vertex_cou
 }
 #endif
 
-/* Clips the vertex list in the first list buffer against the planes of a0
+/* Clips the vertex list in the first list buffer against the planes of planes
  * (Sutherland-Hodgman), alternating the two list buffers at 0xfc4c60. */
 /* ADDRESS: GOLD 0x00439c90 */
 /* ADDRESS: GOLDDE 0x00439c90 */
-int d3_ClipVertexList(unsigned int* a0)
+int d3_ClipVertexList(unsigned int* planes)
 {
 	float t;
 	unsigned int k;
@@ -9485,13 +9485,13 @@ int d3_ClipVertexList(unsigned int* a0)
 	float dc;
 
 	*(int*) &d3_ClipOutputCount = 0;
-	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
+	if (((unsigned int) planes + 8 | *planes | (unsigned int) planes) == 0) {
 		return 0;
 	}
 	tmp = (D3_CLIP_VERTEX*) d3_ClipVertices;
 	pi = 0;
-	if (pi < *a0) {
-		pl = (float*) &a0[3];
+	if (pi < *planes) {
+		pl = (float*) &planes[3];
 		do {
 			*(int*) &d3_ClipOutputCount = 0;
 			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
@@ -9555,7 +9555,7 @@ int d3_ClipVertexList(unsigned int* a0)
 			*(int*) &d3_ClipInputCount = *(int*) &d3_ClipOutputCount;
 			pi++;
 			pl += 4;
-		} while (pi < *a0);
+		} while (pi < *planes);
 	}
 	return ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
 }
@@ -9584,7 +9584,7 @@ char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 				float z;
 				float w;
 			} D3C_30_delta;
-			float fn;
+			float lod_count;
 			float level;
 			int index;
 
@@ -9595,15 +9595,15 @@ char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 			D3C_30_delta.y -= *(float*) (d3_ActiveCamera + 0x50);
 			D3C_30_delta.z -= *(float*) (d3_ActiveCamera + 0x54);
 			count = *(unsigned char*) (object->f_1ec.p + 0x96c);
-			fn = (float) count;
+			lod_count = (float) count;
 			level = (float) sqrt(
 				D3C_30_delta.z * D3C_30_delta.z + D3C_30_delta.y * D3C_30_delta.y + D3C_30_delta.x * D3C_30_delta.x
 			);
-			level *= fn;
+			level *= lod_count;
 			level *= d3_InvViewportZFar;
 			index = (int) level;
 			if (index >= count) {
-				level = fn - 1.0f;
+				level = lod_count - 1.0f;
 			}
 			else if (level < flt_0_0) {
 				level = flt_0_0;
@@ -9651,7 +9651,7 @@ int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 				float z;
 				float w;
 			} vec;
-			float fn;
+			float lod_count;
 			float dist;
 			int idx;
 
@@ -9662,13 +9662,13 @@ int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 			vec.y -= *(float*) (d3_ActiveCamera + 0x50);
 			vec.z -= *(float*) (d3_ActiveCamera + 0x54);
 			count = *(unsigned char*) (obj->zeichendaten.p + 0x163c);
-			fn = (float) count;
+			lod_count = (float) count;
 			dist = sqrt(vec.z * vec.z + vec.y * vec.y + vec.x * vec.x);
-			dist *= fn;
+			dist *= lod_count;
 			dist *= d3_InvViewportZFar;
 			idx = (int) dist;
 			if (idx >= count) {
-				dist = fn - 1.0f;
+				dist = lod_count - 1.0f;
 			}
 			else if (dist < flt_0_0) {
 				dist = flt_0_0;
@@ -14481,7 +14481,7 @@ void d3_AttachCachedModelParts(char* o, int a, char* name);
 char d3_RefreshObjectMesh(char* object, int* state)
 {
 	char acStack_100[256];
-	char* pcVar5;
+	char* suffix;
 	int len;
 	int index;
 
@@ -14512,9 +14512,9 @@ char d3_RefreshObjectMesh(char* object, int* state)
 
 	len = (int) strlen(acStack_100);
 	if (len > 2) {
-		pcVar5 = acStack_100 + len - 2;
-		if (strcmp(pcVar5, "_0") == 0 || strcmp(pcVar5, "_1") == 0 || strcmpi(pcVar5, "_S") == 0) {
-			*pcVar5 = '\0';
+		suffix = acStack_100 + len - 2;
+		if (strcmp(suffix, "_0") == 0 || strcmp(suffix, "_1") == 0 || strcmpi(suffix, "_S") == 0) {
+			*suffix = '\0';
 		}
 	}
 
@@ -14906,7 +14906,7 @@ extern int d3_LastFramePolyCount;
 /* ADDRESS: GOLDDETL 0x00433ae0 */
 void d3_RenderScene(unsigned int pass, int update_animated_materials)
 {
-	int v3;
+	int node;
 	int cull_mode;
 	int* outer;
 	int* drawNode;
@@ -14963,10 +14963,10 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		*(int*) &d3_RenderedRootObjectCount = 0;
 		d3_FrameUpdatedObjectCount = 0;
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 1);
-		v3 = (int) d3_VisibleObjectListHead;
-		while (v3) {
-			((unsigned char (*)(int, int)) d3_RenderRootSceneObjects)(v3, 0);
-			v3 = *(int*) (v3 + 0x1f0);
+		node = (int) d3_VisibleObjectListHead;
+		while (node) {
+			((unsigned char (*)(int, int)) d3_RenderRootSceneObjects)(node, 0);
+			node = *(int*) (node + 0x1f0);
 		}
 		if (*(int*) &d3_PlanarReflectionTarget) {
 			d3_RenderPlanarReflections(*(int*) &d3_PlanarReflectionTarget);
@@ -14993,16 +14993,16 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 			}
 			drawNode = outer;
 			do {
-				v3 = drawNode[3];
-				DEV_43ad20->vtbl->SetTexture(DEV_43ad20, 0, *(int*) (v3 + 0x50));
+				node = drawNode[3];
+				DEV_43ad20->vtbl->SetTexture(DEV_43ad20, 0, *(int*) (node + 0x50));
 				((MaterialStateFn) d3_SetRenderMaterialState)(
 					((unsigned char*) drawNode)[0x1c],
-					((*(unsigned char*) (v3 + 0x54) & 1) << 1) | (((unsigned char*) drawNode)[0x1e] & 1),
+					((*(unsigned char*) (node + 0x54) & 1) << 1) | (((unsigned char*) drawNode)[0x1e] & 1),
 					drawNode[8],
 					(((unsigned char*) drawNode)[0x1e] >> 1) & 1,
-					(*(unsigned char*) (v3 + 0x54) >> 3) & 1
+					(*(unsigned char*) (node + 0x54) >> 3) & 1
 				);
-				if (!(*(unsigned char*) (v3 + 0x54) & 8) &&
+				if (!(*(unsigned char*) (node + 0x54) & 8) &&
 					((unsigned int) drawNode[6] >> 0x1b & 1) != (unsigned int) (cull_mode == 2)) {
 					cull_mode = (~drawNode[6] & 0x8000000U | 0x10000000) >> 0x1b;
 					DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, cull_mode);

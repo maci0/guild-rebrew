@@ -2905,16 +2905,16 @@ void d3_RenderDefaultFrame(void)
 /* ADDRESS: GOLDTL 0x004441c0 */
 void d3_RenderSceneCameras(void)
 {
-	char v4;
+	char quad_view;
 	unsigned int displayValue;
 	int* p;
 	char formatBuffer[256];
 
 	if (!d3_RenderSceneCamerasBusy && d3_Initialized && d3_SceneRenderLock <= 0) {
-		v4 = d3_QuadViewEnabled;
+		quad_view = d3_QuadViewEnabled;
 		displayValue = d3_InitConfig.f54;
 		d3_RenderSceneCamerasBusy = 1;
-		if (v4) {
+		if (quad_view) {
 			d3_SetViewport(
 				((d3_InitConfig.w >> 1) - 1),
 				(d3_InitConfig.h >> 1),

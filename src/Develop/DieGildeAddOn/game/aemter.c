@@ -1791,25 +1791,25 @@ int amt_SwapOfficeHolders(int* arg1)
 int amt_SendSameOfficeCommand(char* x, unsigned char* firstEntity, unsigned char* secondEntity)
 {
 	CM_SWAP_OFFICE_BODY message;
-	rec18_4e8240 a1;
+	rec18_4e8240 first_slot;
 	rec18_4e8240 b1;
-	rec18_4e8240 a2;
+	rec18_4e8240 first_info;
 	rec18_4e8240 b2;
 
 	if (x == 0 || firstEntity == 0 || secondEntity == 0) {
 		return -1;
 	}
-	if (srv_GetEntityOfficeSlot(firstEntity, &a1, &a2) == 0) {
+	if (srv_GetEntityOfficeSlot(firstEntity, &first_slot, &first_info) == 0) {
 		return -1;
 	}
 	if (srv_GetEntityOfficeSlot(secondEntity, &b1, &b2) == 0) {
 		return -1;
 	}
-	if (a1.kind != b1.kind || a1.id != b1.id) {
+	if (first_slot.kind != b1.kind || first_slot.id != b1.id) {
 		return -1;
 	}
 	message.entity_id = *(int*) (x + 4);
-	message.first_office_slot_id = a2.c0;
+	message.first_office_slot_id = first_info.c0;
 	message.second_office_slot_id = b2.c0;
 	message.cost = 6;
 	return cm_SendSwapOfficeOccupants(&message);
@@ -4855,7 +4855,7 @@ unsigned int gm_ExecZunftPreismanipulation(char* self, int* packet)
 	BUILDING_PROTOTYPE* b;
 	float t;
 	float scale;
-	unsigned int v20;
+	unsigned int firstId;
 	unsigned int secondId;
 	int found;
 	int best;
@@ -4864,7 +4864,7 @@ unsigned int gm_ExecZunftPreismanipulation(char* self, int* packet)
 	int i;
 
 	best = 0;
-	v20 = 0;
+	firstId = 0;
 	secondId = 0;
 	packet[3] = 0;
 	packet[4] = 0;
@@ -4889,17 +4889,17 @@ unsigned int gm_ExecZunftPreismanipulation(char* self, int* packet)
 		b = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e];
 		if ((int) b->level > best) {
 			best = (int) b->level;
-			v20 = *(unsigned char*) e;
+			firstId = *(unsigned char*) e;
 		}
 		e = (slot80*) gm_FindNextFilteredEntity();
 	} while (e != 0);
-	if (v20 == 0) {
+	if (firstId == 0) {
 		return 0;
 	}
 	k = 0;
 	q = (unsigned char*) gm_RecipeTable;
 	do {
-		if (*q == v20) {
+		if (*q == firstId) {
 			goto found;
 		}
 		q += 0x15;
@@ -4924,10 +4924,10 @@ found:
 	}
 	gm_GenerateShuffledIndices(n, pick);
 	if (n == 1) {
-		v20 = (unsigned int) ids[pick[0]];
+		firstId = (unsigned int) ids[pick[0]];
 	}
 	else {
-		v20 = (unsigned int) ids[pick[0]];
+		firstId = (unsigned int) ids[pick[0]];
 		secondId = (unsigned int) ids[pick[1]];
 	}
 	t = gm_GetEntitySkill(self, 2);
@@ -4938,13 +4938,13 @@ found:
 		scale = 1.0 - ((float) (gm_RandomFloat01() + 1.0f) * t * 0.3f + 0.2);
 	}
 
-	e = (slot80*) gm_FindSlotById(gm_ActiveTownIndex, v20);
+	e = (slot80*) gm_FindSlotById(gm_ActiveTownIndex, firstId);
 	if (e != 0) {
 		ent = *e;
 		ent.f24 = ent.f20 * scale;
-		ent.f38 = gm_CalcMarketSlotPriceByObjektId(gm_ActiveTownIndex, v20);
+		ent.f38 = gm_CalcMarketSlotPriceByObjektId(gm_ActiveTownIndex, firstId);
 		cm_SendMarktSlotDelta(&ent, gm_ActiveTownIndex);
-		packet[3] = v20;
+		packet[3] = firstId;
 		e = (slot80*) gm_FindSlotById(gm_ActiveTownIndex, secondId);
 		if (e != 0) {
 			ent = *e;
@@ -4958,11 +4958,11 @@ found:
 		found = gm_RandomMod(3);
 		if (packet[2] == 1) {
 			io_FormatTextBuffer(buf1, (found & 0xffff) + 0x1656, packet[1] + 0x1648);
-			io_FormatTextBuffer(buf2, 0x1655, buf1, v20 * 2 + 0x9a8, secondId * 2 + 0x9a8);
+			io_FormatTextBuffer(buf2, 0x1655, buf1, firstId * 2 + 0x9a8, secondId * 2 + 0x9a8);
 		}
 		else {
 			io_FormatTextBuffer(buf1, (found & 0xffff) + 0x165a, packet[1] + 0x1648);
-			io_FormatTextBuffer(buf2, 0x1659, buf1, v20 * 2 + 0x9a8, secondId * 2 + 0x9a8);
+			io_FormatTextBuffer(buf2, 0x1659, buf1, firstId * 2 + 0x9a8, secondId * 2 + 0x9a8);
 		}
 		for (q = (unsigned char*) gm_EntitySlotTable + 4; (int) q < (int) gm_EntitySlotTable + 0x65404; q += 0x21c) {
 			if ((*(unsigned char*) (q - 2) == 7 || *(unsigned char*) (q - 2) == 6) && *(int*) (self + 4) != *(int*) q) {

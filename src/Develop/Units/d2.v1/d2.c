@@ -10402,7 +10402,7 @@ int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int heig
 	int i;
 	int ei;
 	int h;
-	int v9[24];
+	int desc_buf[24];
 	int* q;
 
 	d2_OpenWindowCount++;
@@ -10411,7 +10411,7 @@ int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int heig
 	}
 	for (i = 0; i < 0x60; i++) {
 		if (((WinRec*) d2_Windows)[i].used == 0) {
-			v9[0] = i;
+			desc_buf[0] = i;
 			goto found;
 		}
 	}
@@ -10446,7 +10446,7 @@ found:
 		rec->alpha = 0.65f;
 	}
 	if (flags & 0x1000) {
-		q = &v9[1];
+		q = &desc_buf[1];
 		memset(q, 0, 0x5c);
 		q[2] = height;
 		q[1] = width;
@@ -10457,7 +10457,7 @@ found:
 		}
 	}
 	if ((rec->flags & 1) && (rec->flags & 0x1000)) {
-		q = &v9[1];
+		q = &desc_buf[1];
 		memset(q, 0, 0x5c);
 		q[1] = rec->width;
 		q[2] = rec->height;
@@ -10468,7 +10468,7 @@ found:
 		}
 	}
 	if (rec->flags & 0x10000) {
-		q = &v9[1];
+		q = &desc_buf[1];
 		memset(q, 0, 0x5c);
 		q[1] = rec->width;
 		q[2] = rec->height;
@@ -10486,8 +10486,8 @@ found:
 	((D2_CONTROL_TL*) d2_Controls)[ei].y = rec->top;
 	((D2_CONTROL_TL*) d2_Controls)[ei].width = rec->width;
 	((D2_CONTROL_TL*) d2_Controls)[ei].height = rec->height;
-	((D2_CONTROL_TL*) d2_Controls)[ei].value_008 = v9[0] + 0x400;
-	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = v9[0];
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_008 = desc_buf[0] + 0x400;
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = desc_buf[0];
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_top = rec->top;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_right = rec->width + rec->left;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_left = rec->left;
@@ -10511,7 +10511,7 @@ found:
 	rec->x3ac = 0;
 	rec->x3b0 = 0;
 	rec->x3b4 = 0;
-	ei = v9[0];
+	ei = desc_buf[0];
 	if (flags & 8) {
 		d2_AddElementToWindow(3, 3, d2_WinIconsResourceId, ei);
 	}
@@ -11493,7 +11493,7 @@ int d2_AddElementToWindow(short x, short y, int image, int window)
 #else
 /* ADDRESS: GOLDTL 0x0046f740 */
 /* ADDRESS: GOLDDETL 0x00462ca0 */
-int d2_AddElementToWindow(int x, int y, int a3, int win)
+int d2_AddElementToWindow(int x, int y, int resourceId, int win)
 {
 	D2_WIN* w;
 	int id;
@@ -11507,7 +11507,7 @@ int d2_AddElementToWindow(int x, int y, int a3, int win)
 		return -1;
 	}
 	w->children[w->count] =
-		d2_CreateElement(w->left - (*(int*) &w->pad3c[0x22c]) + x, w->top - (*(int*) &w->pad3c[0x21c]) + y, a3);
+		d2_CreateElement(w->left - (*(int*) &w->pad3c[0x22c]) + x, w->top - (*(int*) &w->pad3c[0x21c]) + y, resourceId);
 	id = w->children[w->count];
 	if (id != -1) {
 		d2_AddWindowChild(id, win);
@@ -14251,7 +14251,7 @@ void d2_PositionWindow(int, unsigned char);
 /* ADDRESS: GOLDTL 0x00471db0 */
 /* ADDRESS: GOLDDETL 0x004652b0 */
 /* ADDRESS: GOLDDE 0x00475870 */
-void d2_PositionFormWindows(int groupIndex, int a1)
+void d2_PositionFormWindows(int groupIndex, int center)
 {
 	char* base;
 	int i;
@@ -14263,7 +14263,7 @@ void d2_PositionFormWindows(int groupIndex, int a1)
 		id = *(int*) (base + 4 + i * 4);
 		t = FORM_WINDOW_CONTROL(id);
 		if (!FORM_CONTROL_HAS_PARENT(t)) {
-			FORM_POSITION_WINDOW(id, a1);
+			FORM_POSITION_WINDOW(id, center);
 		}
 	}
 }

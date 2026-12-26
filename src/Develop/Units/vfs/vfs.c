@@ -1069,14 +1069,14 @@ char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 /* ADDRESS: GOLD 0x0042fca0 */
 /* ADDRESS: GOLDDETL 0x00428f90 */
 /* ADDRESS: GOLDDE 0x0042fca0 */
-int vfs_ResolvePath(int path, int root, int a3, int a4)
+int vfs_ResolvePath(int path, int root, int stop, int out)
 {
 	VFS_FILE* file;
 
 	file = vfs_LookupPath((char*) path, (VFS_DIR*) root, (VFS_DIR**) &root);
 	if (file != 0) {
-		vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) root, (VFS_DIR*) a3, (char*) a4);
-		return a4;
+		vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) root, (VFS_DIR*) stop, (char*) out);
+		return out;
 	}
 	return 0;
 }

@@ -98,7 +98,7 @@ int main_RunFrameLoop(int (*)(void), int);
 /* ADDRESS: GOLDTL 0x0053d490 */
 /* ADDRESS: GOLDDETL 0x00524730 */
 /* ADDRESS: GOLDDE 0x005361d0 */
-int d2_RunChoosePlayerDialog(int a0, int a1)
+int d2_RunChoosePlayerDialog(int flags, int is_mission)
 {
 	char buf[0x100];
 	char itoa_buf[0x30];
@@ -183,7 +183,7 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	for (;;) {
 		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == close_button_id) ||
 			io_LastKeyScancode == 1) {
-			if (wizard_step == 0 && a1 == 0) {
+			if (wizard_step == 0 && is_mission == 0) {
 				d2_DialogCloseRequested = 1;
 			}
 			else {
@@ -282,7 +282,7 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 				((int*) PLAYER_RADIO_IDS)[list * 35 + ((int*) PLAYER_RADIO_SELECTED)[list * 35]]
 			);
 			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-			if (gm_SelectedMissionIndex != -1 && a1 != 0) {
+			if (gm_SelectedMissionIndex != -1 && is_mission != 0) {
 				result = 1;
 			}
 			else {
@@ -290,7 +290,7 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, a0) == 0) {
+		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, flags) == 0) {
 			d2_ClearRadioGroup(gender_group);
 			d2_ClearRadioGroup(faith_group);
 			d2_ClearRadioGroup(list);

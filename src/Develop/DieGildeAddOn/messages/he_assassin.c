@@ -733,10 +733,10 @@ char* he_FindAction0x18ByActor(char* b)
 unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spyAction)
 {
 	char message[1024];
-	char* v3;
+	char* assassin_node;
 	char* ent;
-	ENTITY_SLOT* v1;
-	ENTITY_SLOT* v8;
+	ENTITY_SLOT* spy_house;
+	ENTITY_SLOT* spy_subject;
 	struct {
 		float p1[4], p2[4];
 	} positions;
@@ -752,10 +752,10 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 			((HE_ACTION_RECORD*) action)->f_c4.u32 = ((HE_ACTION_RECORD*) action)->f_c4.u32 + 1;
 			ent = gm_LookupEntityRecordById(*(unsigned int*) (spyAction + 0xd8));
 			if (ent != 0 && *(int*) (ent + 0x184) != 0) {
-				v3 = (char*) *(int*) (assassin->character_instance.s32 + 0x34);
-				positions.p1[0] = (float) (double) (*(float*) (v3 + 0x4c));
-				positions.p1[1] = (float) (double) (*(float*) (v3 + 0x50));
-				positions.p1[2] = (float) (double) (*(float*) (v3 + 0x54));
+				assassin_node = (char*) *(int*) (assassin->character_instance.s32 + 0x34);
+				positions.p1[0] = (float) (double) (*(float*) (assassin_node + 0x4c));
+				positions.p1[1] = (float) (double) (*(float*) (assassin_node + 0x50));
+				positions.p1[2] = (float) (double) (*(float*) (assassin_node + 0x54));
 				ent = (char*) *(int*) (*(int*) (ent + 0x184) + 0x34);
 				positions.p2[0] = (float) (double) (*(float*) (ent + 0x4c));
 				positions.p2[1] = (float) (double) (*(float*) (ent + 0x50));
@@ -764,18 +764,19 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 				dy = positions.p1[1] - positions.p2[1];
 				dz = positions.p1[2] - positions.p2[2];
 				if ((float) sqrt(dz * dz + dy * dy + positions.p1[0] * positions.p1[0]) < 1850.0f) {
-					v1 = (ENTITY_SLOT*) ((int) gm_EntitySlotTable + ((HE_ACTION_RECORD*) spyAction)->house * 0x21c);
-					v8 = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) spyAction)->f_c4.u32);
+					spy_house =
+						(ENTITY_SLOT*) ((int) gm_EntitySlotTable + ((HE_ACTION_RECORD*) spyAction)->house * 0x21c);
+					spy_subject = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) spyAction)->f_c4.u32);
 					t0 = (float) (((HE_ACTION_RECORD*) spyAction)->f_e8 + 1) * 0.5f;
 					t1 = (float) (((HE_ACTION_RECORD*) action)->f_c0 + 1) * 0.5f;
-					s0 = gm_GetEntitySkill((char*) v1, 2);
-					s1 = gm_GetEntitySkill((char*) v8, 2);
+					s0 = gm_GetEntitySkill((char*) spy_house, 2);
+					s1 = gm_GetEntitySkill((char*) spy_subject, 2);
 					if (s1 + t1 > s0 + t0) {
 						*(unsigned int*) (spyAction + 0x84) = cm_SendSetHE(-1, (unsigned char*) spyAction);
-						io_FormatTextBuffer(message, (char*) 0x4028, v8->entity_index.u16);
-						he_PostEntityMessage(v1->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
-						io_FormatTextBuffer(message, (char*) 0x4029, v1->entity_index.u16);
-						he_PostEntityMessage(v8->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
+						io_FormatTextBuffer(message, 0x4028, spy_subject->entity_index.u16);
+						he_PostEntityMessage(spy_house->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
+						io_FormatTextBuffer(message, 0x4029, spy_house->entity_index.u16);
+						he_PostEntityMessage(spy_subject->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
 						return 1;
 					}
 				}

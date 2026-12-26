@@ -1115,7 +1115,7 @@ void d2_EvalCubicBezier2D(float* a, float* b, float* c, float* d, float t, float
 /* ADDRESS: GOLDTL 0x00584160 */
 /* ADDRESS: GOLDDETL 0x00569ed0 */
 /* ADDRESS: GOLDDE 0x0057b8a0 */
-void d2_UpdateTutorialArrow(int a0)
+void d2_UpdateTutorialArrow(int mode)
 {
 	char* o;
 	char* hdr;
@@ -1139,10 +1139,10 @@ void d2_UpdateTutorialArrow(int a0)
 		cb = *(int (**)(int))(hdr + 0x60);
 		if (cb != 0) {
 			int selection;
-			selection = cb(a0);
+			selection = cb(mode);
 			o = (char*) d2_TutorialState;
 			if (selection <= -1) {
-				a0 = 2;
+				mode = 2;
 			}
 			else if (
 				selection >= 0 && selection < *(int*) (*(char**) (o + 0x18) + 0x5c) && selection != *(int*) (o + 0x54)
@@ -1169,7 +1169,7 @@ void d2_UpdateTutorialArrow(int a0)
 		o = (char*) d2_TutorialState;
 	}
 
-	if (a0 == 0) {
+	if (mode == 0) {
 		*(int*) (o + 0x64) = main_FrameLoopDepth;
 		*(unsigned int*) ((char*) d2_TutorialState + 0x5c) = gm_GameTicks;
 		*(int*) ((char*) d2_TutorialState + 0x58) = 2;
@@ -1185,7 +1185,7 @@ void d2_UpdateTutorialArrow(int a0)
 		return;
 	}
 
-	if (a0 == 1) {
+	if (mode == 1) {
 		if (*(int*) (o + 0x58) == 2) {
 			if ((float) *(unsigned int*) (o + 0x5c) +
 					*(float*) (*(char**) (*(char**) (o + 0x18) + 0x64) + *(int*) (o + 0x54) * 0x2c + 0x20) >
@@ -1242,7 +1242,7 @@ void d2_UpdateTutorialArrow(int a0)
 			return;
 		}
 	}
-	else if (a0 == 2) {
+	else if (mode == 2) {
 		handle = *(int*) (o + 0x60);
 		if (handle != -1) {
 			d2_DestroyElement(handle);

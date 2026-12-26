@@ -726,38 +726,38 @@ int gm_HandleAbsetzenPrivilege(char* e, int* s)
 /* ADDRESS: GOLDTL 0x004f8140 */
 /* ADDRESS: GOLDDETL 0x004e3f20 */
 /* ADDRESS: GOLDDE 0x004f5d50 */
-int gm_HandlePrimaryLawPrivilege(char* a1, int* a2)
+int gm_HandlePrimaryLawPrivilege(char* entity, int* context)
 {
 	GM_LAW_ENTRY rec;
 	int result;
 	char* other;
 
 	result = 0;
-	if (*a2 == 3 || *a2 == 1) {
-		if (a1[0x166] == 0) {
+	if (*context == 3 || *context == 1) {
+		if (entity[0x166] == 0) {
 			return 1;
 		}
-		if (gm_FindLawByKindAndSub(a1, 1, &rec) == 0) {
+		if (gm_FindLawByKindAndSub(entity, 1, &rec) == 0) {
 			return 1;
 		}
-		if (a1[2] == 6) {
-			gm_FormatLawName((char*) a2 + 0x14, rec.id);
+		if (entity[2] == 6) {
+			gm_FormatLawName((char*) context + 0x14, rec.id);
 		}
-		if (*(int*) (a1 + 0x1c8) & 0x200) {
+		if (*(int*) (entity + 0x1c8) & 0x200) {
 			return 9;
 		}
-		if (*(int*) (a1 + 0x1c8) & 0x80000) {
+		if (*(int*) (entity + 0x1c8) & 0x80000) {
 			return 1;
 		}
-		a2[1] = rec.id;
-		if (*a2 == 3) {
-			*(int*) ((char*) a2 + 0x214) = 1;
-			result = d2_ShowGesetzDialog(a1, a2);
+		context[1] = rec.id;
+		if (*context == 3) {
+			*(int*) ((char*) context + 0x214) = 1;
+			result = d2_ShowGesetzDialog(entity, context);
 		}
 		return result | 2;
 	}
-	if (*a2 == 4 || *a2 == 2) {
-		if (((*(int*) (a1 + 0x1c8) & 0x100) == 0) || ((other = *(char**) ((char*) a2 + 0x21c)) == 0)) {
+	if (*context == 4 || *context == 2) {
+		if (((*(int*) (entity + 0x1c8) & 0x100) == 0) || ((other = *(char**) ((char*) context + 0x21c)) == 0)) {
 			return 1;
 		}
 		if (other[0x166] == 0) {
@@ -769,13 +769,13 @@ int gm_HandlePrimaryLawPrivilege(char* a1, int* a2)
 		if (gm_FindLawByKindAndSub(other, 1, &rec) == 0) {
 			return 1;
 		}
-		a2[1] = rec.id;
-		if (*a2 == 4) {
-			*(int*) ((char*) a2 + 0x214) = 1;
-			result = d2_ShowGesetzDialog(a1, a2);
+		context[1] = rec.id;
+		if (*context == 4) {
+			*(int*) ((char*) context + 0x214) = 1;
+			result = d2_ShowGesetzDialog(entity, context);
 		}
-		else if (a1[2] == 6) {
-			gm_FormatLawName((char*) a2 + 0x14, rec.id);
+		else if (entity[2] == 6) {
+			gm_FormatLawName((char*) context + 0x14, rec.id);
 		}
 		return result | 10;
 	}
@@ -1165,27 +1165,27 @@ int gm_HandleKerkermeisterSecondaryPrivilege(char* entity, int* command)
 /* ADDRESS: GOLDTL 0x004f8e60 */
 /* ADDRESS: GOLDDETL 0x004e4c40 */
 /* ADDRESS: GOLDDE 0x004f6a70 */
-int gm_HandlePrivilegeSlot32(char* a1, int* a2)
+int gm_HandlePrivilegeSlot32(char* entity, int* context)
 {
 	char buf[0x400];
 
-	if (a2[0] != 3 && a2[0] != 1) {
+	if (context[0] != 3 && context[0] != 1) {
 		return 1;
 	}
-	if (*(unsigned char*) (a1 + 0x166) != 0xe && *(unsigned char*) (a1 + 0x166) != 0xa) {
+	if (*(unsigned char*) (entity + 0x166) != 0xe && *(unsigned char*) (entity + 0x166) != 0xa) {
 		return 1;
 	}
-	if (a2[0] == 3) {
-		if (*(unsigned char*) (a1 + 2) == 6) {
+	if (context[0] == 3) {
+		if (*(unsigned char*) (entity + 2) == 6) {
 			memset(buf, 0, sizeof(buf));
-			io_FormatTextBuffer(buf, 0x1dc0, *(unsigned short*) a1);
+			io_FormatTextBuffer(buf, 0x1dc0, *(unsigned short*) entity);
 			d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 			return 2;
 		}
 	}
-	if (a2[0] == 1) {
-		if (*(unsigned char*) (a1 + 2) == 6) {
-			io_FormatTextBuffer((char*) a2 + 0x14, (int) &str_fmt_s, 0x1dbf);
+	if (context[0] == 1) {
+		if (*(unsigned char*) (entity + 2) == 6) {
+			io_FormatTextBuffer((char*) context + 0x14, (int) &str_fmt_s, 0x1dbf);
 			return 2;
 		}
 	}
@@ -1884,31 +1884,31 @@ int gm_DispatchVerhoerAction(int actor, int req)
 /* ADDRESS: GOLDDETL 0x004e5e70 */
 /* ADDRESS: GOLDDE 0x004f7ca0 */
 /* ADDRESS: GOLD 0x004f7ca0 */
-int gm_HandlePrivilege51(char* a0, int* a1)
+int gm_HandlePrivilege51(char* entity, int* request)
 {
 	char buf[0x100];
 	int* pa;
 	int flags;
 	char kind;
 
-	pa = a1;
+	pa = request;
 	if (*pa != 3 && *pa != 1) {
 		return 1;
 	}
-	flags = *(int*) (a0 + 0x1cc);
+	flags = *(int*) (entity + 0x1cc);
 	if (!(flags & 0x800)) {
 		return 1;
 	}
 	kind = 6;
 	if (*pa == 3) {
-		if (*(unsigned char*) (a0 + 2) == kind) {
-			io_FormatTextBuffer(buf, 0x1e12, *(unsigned char*) (a0 + 9) ? 0x2a0 : 0x278);
+		if (*(unsigned char*) (entity + 2) == kind) {
+			io_FormatTextBuffer(buf, 0x1e12, *(unsigned char*) (entity + 9) ? 0x2a0 : 0x278);
 			d2_ShowPrivilegMessage(buf, 0, (char*) 0x657c7);
 			return 2;
 		}
 	}
 	if (*pa == 1) {
-		if (*(unsigned char*) (a0 + 2) == kind) {
+		if (*(unsigned char*) (entity + 2) == kind) {
 			io_FormatTextBuffer((char*) pa + 0x14, (int) &str_fmt_s, 0x1e11);
 		}
 	}
@@ -2035,23 +2035,23 @@ int gm_HandleVerhoerMode2Privilege(void* obj, void* request)
 /* ADDRESS: GOLDTL 0x004fa460 */
 /* ADDRESS: GOLDDETL 0x004e6240 */
 /* ADDRESS: GOLDDE 0x004f8070 */
-int gm_HandlePrivilegeSlot56(void* a1, void* a2)
+int gm_HandlePrivilegeSlot56(void* entity, void* context)
 {
 	char buf[0x100];
 
-	if (*(int*) a2 != 3 && *(int*) a2 != 1) {
+	if (*(int*) context != 3 && *(int*) context != 1) {
 		return 1;
 	}
-	if ((*(unsigned int*) ((char*) a1 + 0x1cc) & 0x400) == 0) {
+	if ((*(unsigned int*) ((char*) entity + 0x1cc) & 0x400) == 0) {
 		return 1;
 	}
-	if (*(int*) a2 == 3 && *((char*) a1 + 2) == 6) {
-		io_FormatTextBuffer(buf, 0x1e22, 0x277 + (*((char*) a1 + 9) != 0 ? 0x28 : 0), 0x16bb);
+	if (*(int*) context == 3 && *((char*) entity + 2) == 6) {
+		io_FormatTextBuffer(buf, 0x1e22, 0x277 + (*((char*) entity + 9) != 0 ? 0x28 : 0), 0x16bb);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
-	if (*(int*) a2 == 1 && *((char*) a1 + 2) == 6) {
-		io_FormatTextBuffer((char*) a2 + 0x14, (int) "%s", 0x1e21);
+	if (*(int*) context == 1 && *((char*) entity + 2) == 6) {
+		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1e21);
 	}
 	return 2;
 }
@@ -2080,18 +2080,18 @@ int he_HandleExpelWorkersRequest(unsigned char* entity, int* context)
 
 /* ADDRESS: GOLDDETL 0x004e6390 */
 /* ADDRESS: GOLDDE 0x004f81c0 */
-int gm_CheckPrivilege(int index, char* a2, int a3)
+int gm_CheckPrivilege(int index, char* entity, int context)
 {
 	if (index >= 0x3a) {
 		return 0x40;
 	}
-	if (a2 == 0) {
+	if (entity == 0) {
 		return 0x40;
 	}
-	if (*(unsigned char*) (a2 + 2) >= 0xa) {
+	if (*(unsigned char*) (entity + 2) >= 0xa) {
 		return 1;
 	}
-	return gm_PrivilegeHandlers[index](a2, a3);
+	return gm_PrivilegeHandlers[index](entity, context);
 }
 
 /* ADDRESS: GOLDDETL 0x004e63d0 */

@@ -1377,7 +1377,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	int* cell;
 	unsigned char* bytes;
 	unsigned char* p;
-	int fn;
+	int byte_count;
 	int i;
 	int j;
 	int minb;
@@ -1406,13 +1406,13 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	box.mx[2] = -1e10f;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3sm_AccumulateObjectBounds, &box);
 	if (m[9]) {
-		fn = m[8] * m[8] * 0x1c;
+		byte_count = m[8] * m[8] * 0x1c;
 		cells = (int*) m[9];
 		/* Reviewed original operand-homed fill (inline fill/copy block). */
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (cells);
-			int fill_len_ = (int) (fn);
+			int fill_len_ = (int) (byte_count);
 
 			while (fill_len_-- > 0) {
 				*fill_dst_++ = 0;
@@ -1427,7 +1427,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		/* clang-format off */
 		__asm {
 			mov edi, cells       ; edi = destination
-			mov ebx, fn          ; ebx = byte count
+			mov ebx, byte_count  ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1524,13 +1524,13 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		d3sm_BuildFromTerrain((int*) t, m);
 	}
 	else {
-		fn = m[8] * m[8];
+		byte_count = m[8] * m[8];
 		bytes = (unsigned char*) m[10];
 		/* Reviewed original operand-homed fill (inline fill/copy block). */
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (bytes);
-			int fill_len_ = (int) (fn);
+			int fill_len_ = (int) (byte_count);
 
 			while (fill_len_-- > 0) {
 				*fill_dst_++ = 0;
@@ -1545,7 +1545,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		/* clang-format off */
 		__asm {
 			mov edi, bytes       ; edi = destination
-			mov ebx, fn          ; ebx = byte count
+			mov ebx, byte_count  ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary

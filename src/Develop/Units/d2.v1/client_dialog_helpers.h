@@ -47,7 +47,7 @@ extern double dbl_0_0;
 
 /* Initial maximum for the graph scaling loop.
  * Matched sibling 0x005d3c20. */
-extern float g_662a94;
+extern float k_neg_one_f;
 
 /* Current screen or menu mode, compared against 0x15..0x18. */
 extern int d3_RenderPixelFormat;

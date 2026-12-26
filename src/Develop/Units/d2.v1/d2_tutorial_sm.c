@@ -567,7 +567,7 @@ int d2_DispatchTutorialEvent(int a, int b, int c, int d)
 /* ADDRESS: GOLDTL 0x0057ec20 */
 /* ADDRESS: GOLDDETL 0x005649f0 */
 /* ADDRESS: GOLDDE 0x005763c0 */
-int d2_TutorialAllowsFlag(int a1)
+int d2_TutorialAllowsFlag(int mask)
 {
 	int* p;
 
@@ -585,7 +585,7 @@ int d2_TutorialAllowsFlag(int a1)
 	if (*(int*) ((char*) &tb_TimerPaused) != 0) {
 		return 0;
 	}
-	return (*(int*) ((char*) p + 0x68) & a1) != 0;
+	return (*(int*) ((char*) p + 0x68) & mask) != 0;
 }
 
 /* ADDRESS: GOLDDETL 0x00564a40 */

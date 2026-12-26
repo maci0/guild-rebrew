@@ -476,7 +476,7 @@ void d3_RemoveSubTreeFromCellTree(int node, int* cellTree)
 /* ADDRESS: GOLDTL 0x004550e0 */
 /* ADDRESS: GOLDDETL 0x0044a990 */
 /* ADDRESS: GOLDDE 0x004587b0 */
-void d3_PopulateQuadtreeNode(int a1, int* n)
+void d3_PopulateQuadtreeNode(int node, int* n)
 {
 	int i;
 
@@ -484,7 +484,7 @@ void d3_PopulateQuadtreeNode(int a1, int* n)
 		for (i = 0; i < 4; i++) {
 			d3_FreeQuadtreeNode((char**) n[i]);
 		}
-		d3_VisitSceneObjects(d3_ActiveScene, a1, n[0x11] | 0x200, d3_CollectActiveMeshObjects, n);
+		d3_VisitSceneObjects(d3_ActiveScene, node, n[0x11] | 0x200, d3_CollectActiveMeshObjects, n);
 		d3_SplitQuadtreeNode((unsigned int*) n, n[0xd], 1, n[0xe]);
 	}
 }

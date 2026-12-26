@@ -19,7 +19,7 @@ void d2_DestroyForm(int);
 int main_RunFrameLoop(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x0053d020 */
-unsigned int d2_ShowChoosePlayerDialog(int a0)
+unsigned int d2_ShowChoosePlayerDialog(int flags)
 {
 	int items[8];
 	int sel;
@@ -93,7 +93,7 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 		}
 	}
 	d2_ResetSelectionAndInput();
-	id = main_RunFrameLoop((int) d2_ShowChoosePlayerDialog, a0);
+	id = main_RunFrameLoop((int) d2_ShowChoosePlayerDialog, flags);
 	while (id) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
@@ -143,7 +143,7 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 				((D2_CONTROL_TL*) d2_Controls)[sel].value_03c = 1;
 			}
 		}
-		id = main_RunFrameLoop((int) d2_ShowChoosePlayerDialog, a0);
+		id = main_RunFrameLoop((int) d2_ShowChoosePlayerDialog, flags);
 	}
 	d2_DestroyForm(win);
 	return changed;

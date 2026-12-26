@@ -135,7 +135,7 @@ int io_CopyTrailingDigits(char* s, int end, char* out)
 /* ADDRESS: GOLDDETL 0x00502670 */
 /* ADDRESS: GOLD 0x00514400 */
 /* ADDRESS: GOLDDE 0x005143d0 */
-int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, unsigned char a3, char* nameOut)
+int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, unsigned char format, char* nameOut)
 {
 	unsigned char b1[0x100] = "";
 	unsigned char b3[0x100] = "";
@@ -157,15 +157,15 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, unsigned char
 	}
 	if (p == gm_CityEntity) {
 		strcpy(nameOut, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
-		if (a2 == 2) {
+		if (name_variant == 2) {
 			strcat(nameOut, "'s");
 		}
 		return 1;
 	}
-	switch (a3) {
+	switch (format) {
 	case 1:
 		strcpy(nameOut, p + 0x30);
-		if (a2 != 2) {
+		if (name_variant != 2) {
 			break;
 		}
 		if (nameOut[strlen(nameOut) - 1] == 's' || nameOut[strlen(nameOut) - 1] == 'z' ||
@@ -242,7 +242,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, unsigned char
 		else {
 			sprintf(nameOut, "%s", p + 0x30);
 		}
-		if (a2 != 2) {
+		if (name_variant != 2) {
 			break;
 		}
 		if (ENDS_APOSTROPHE((char*) p + 0x40)) {
@@ -273,7 +273,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, unsigned char
 		else {
 			sprintf(nameOut, "%s", p + 0x30);
 		}
-		if (a2 != 2) {
+		if (name_variant != 2) {
 			break;
 		}
 		if (ENDS_APOSTROPHE((char*) p + 0x30)) {
@@ -319,7 +319,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, unsigned char
 		}
 		break;
 	case 7:
-		if (a2 == 2) {
+		if (name_variant == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x40)) {
 				if (p[0x40]) {
 					sprintf(nameOut, "%s %s'", p + 0x30, p + 0x40);
@@ -348,7 +348,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, unsigned char
 				(char*) b3,
 				io_SelectDelimitedString(
 					txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
-					a2,
+					name_variant,
 					4
 				)
 			);
@@ -358,12 +358,12 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, unsigned char
 				(char*) b2,
 				io_SelectDelimitedString(
 					txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
-					a2,
+					name_variant,
 					4
 				)
 			);
 		}
-		if (a2 == 2) {
+		if (name_variant == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
 				sprintf((char*) b1, "%s'", p + 0x30);
 			}
@@ -407,15 +407,18 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, unsigned char
 				(char*) b3,
 				io_SelectDelimitedString(
 					txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
-					a2,
+					name_variant,
 					4
 				)
 			);
 		}
 		if (i != 0) {
-			strcpy((char*) b2, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], a2, 4));
+			strcpy(
+				(char*) b2,
+				io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], name_variant, 4)
+			);
 		}
-		if (a2 == 2) {
+		if (name_variant == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
 				sprintf((char*) b1, "%s'", p + 0x30);
 			}

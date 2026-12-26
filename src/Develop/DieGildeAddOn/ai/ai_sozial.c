@@ -216,7 +216,7 @@ int ai_RunBlutrache(int actor_address, char* primary_request, char* additional_p
 /* ADDRESS: GOLDTL 0x004ab910 */
 /* ADDRESS: GOLDDETL 0x00499c50 */
 /* ADDRESS: GOLDDE 0x004ab7f0 */
-int ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out)
+int ai_StartVerfluchen(int action, unsigned short* entity, int busy, char* out)
 {
 	unsigned int lim;
 	unsigned short id;
@@ -240,7 +240,7 @@ int ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out)
 	if (action != 0x45 && action != 0) {
 		return 0;
 	}
-	if (a3 != 0 || lvl == 0 || *((unsigned char*) entity + 2) == 3) {
+	if (busy != 0 || lvl == 0 || *((unsigned char*) entity + 2) == 3) {
 		return 0;
 	}
 	e = lpGebaeudeINST;
@@ -316,7 +316,7 @@ int ai_RunVerfluchen(char* actor, char* action)
 /* ADDRESS: GOLDTL 0x004abbe0 */
 /* ADDRESS: GOLDDETL 0x00499f20 */
 /* ADDRESS: GOLDDE 0x004abac0 */
-int ai_StartTheater(int a1, unsigned short* entity, int a3, char* action)
+int ai_StartTheater(int action, unsigned short* entity, int busy, char* out)
 {
 	int lvl;
 	int best;
@@ -329,13 +329,13 @@ int ai_StartTheater(int a1, unsigned short* entity, int a3, char* action)
 
 	lvl = gm_CheckStatLevel(*entity, 0xe);
 	best = 0;
-	if ((a1 != 0x46 && a1 != 0) || a3 != 0 || lvl == 0 || *((unsigned char*) entity + 2) == 3 ||
+	if ((action != 0x46 && action != 0) || busy != 0 || lvl == 0 || *((unsigned char*) entity + 2) == 3 ||
 		*(int*) ((char*) entity + 0x194) < 2) {
 		return 0;
 	}
 	e = lpGebaeudeINST;
 	found = 0;
-	for (a1 = 0x100; a1 != 0; a1--, e += 0xa9) {
+	for (action = 0x100; action != 0; action--, e += 0xa9) {
 		if (e[0] == 0 || *(unsigned short*) (e + 0x27) != *entity) {
 			continue;
 		}
@@ -384,10 +384,10 @@ int ai_StartTheater(int a1, unsigned short* entity, int a3, char* action)
 	else {
 		t = (r >= 7) + 3;
 	}
-	*(int*) (action + 4) = *(int*) (found + 1);
-	*(int*) (action + 0xc) = r;
-	*(int*) (action + 0x10) = t;
-	action[0] = 7;
+	*(int*) (out + 4) = *(int*) (found + 1);
+	*(int*) (out + 0xc) = r;
+	*(int*) (out + 0x10) = t;
+	out[0] = 7;
 	return 0x46;
 }
 
@@ -418,7 +418,7 @@ int ai_RunTheater(char* actor, char* x)
 /* ADDRESS: GOLDTL 0x004abe20 */
 /* ADDRESS: GOLDDETL 0x0049a160 */
 /* ADDRESS: GOLDDE 0x004abd00 */
-int ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result)
+int ai_StartEhrerbietung(int action, unsigned short* entity, int busy, char* result)
 {
 	unsigned int lim;
 	unsigned short id;
@@ -436,10 +436,10 @@ int ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result)
 	if (*(int*) ((char*) entity + 0x194) < 2) {
 		return 0;
 	}
-	if (a1 != 0x47 && a1 != 0) {
+	if (action != 0x47 && action != 0) {
 		return 0;
 	}
-	if (a3 != 0 || lvl == 0 || *((unsigned char*) entity + 2) == 3) {
+	if (busy != 0 || lvl == 0 || *((unsigned char*) entity + 2) == 3) {
 		return 0;
 	}
 	e = lpGebaeudeINST;

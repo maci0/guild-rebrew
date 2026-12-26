@@ -723,7 +723,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
 /* ADDRESS: GOLD 0x00581c10 */
-void d2_RunSpyCabinetDialog(int a0)
+void d2_RunSpyCabinetDialog(int building)
 {
 	int ids[3];
 	int q[20];
@@ -732,7 +732,7 @@ void d2_RunSpyCabinetDialog(int a0)
 	int elem;
 	int confirmButton;
 	int cancelButton;
-	int v16;
+	int tmp;
 	int sel;
 	int id;
 	int i;
@@ -773,13 +773,13 @@ void d2_RunSpyCabinetDialog(int a0)
 	d2_SetElementValue(elem, 0, 2, 0, 1);
 	d2_SetValueGaugeStepLabels(elem, 3, txt_TextEntries[0x4000], txt_TextEntries[0x4001], txt_TextEntries[0x4002]);
 	d2_SetForm(dlg, 3);
-	v16 = io_AppendText((char*) (0x4003));
-	confirmButton = d2_GetWindowListItem(dlg, 3, v16);
-	cancelButton = d2_GetWindowListItem(dlg, 3, v16 + 1);
+	tmp = io_AppendText((char*) (0x4003));
+	confirmButton = d2_GetWindowListItem(dlg, 3, tmp);
+	cancelButton = d2_GetWindowListItem(dlg, 3, tmp + 1);
 	d2_DialogButtonAction = -1;
 	do {
 		sel = d2_GetControlValue(elem);
-		v16 = sel;
+		tmp = sel;
 		d2_SetForm(dlg, 1);
 		io_AppendText(str_dollar_C);
 		io_AppendText((char*) (0x3ffd), 0x3ffb, ((ENTITY_SLOT*) targetEntity)->entity_index.u16, n);
@@ -791,7 +791,7 @@ void d2_RunSpyCabinetDialog(int a0)
 		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == confirmButton) {
 				if (d2_CheckActionBlocker(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c, cost) == 1 &&
-					he_HasNoActiveAssassinAction((void*) a0) != 0) {
+					he_HasNoActiveAssassinAction((void*) building) != 0) {
 					gm_ModifyHealth(*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4), -cost);
 					{
 						struct msg req;
@@ -800,13 +800,13 @@ void d2_RunSpyCabinetDialog(int a0)
 						req.code = 2;
 						req.f64 = -1;
 						req.f68 = 1;
-						req.owner = *(int*) (*(unsigned short*) (a0 + 0x27) * 0x21c + (int) gm_EntityIdField);
-						req.target = *(int*) (a0 + 1);
+						req.owner = *(int*) (*(unsigned short*) (building + 0x27) * 0x21c + (int) gm_EntityIdField);
+						req.target = *(int*) (building + 1);
 						req.when = gm_GameTime;
-						req.f5c = *(int*) (a0 + 1);
+						req.f5c = *(int*) (building + 1);
 						linkedObject = ((ENTITY_SLOT*) targetEntity)->current_building.p;
 						req.f60 = ((ENTITY_SLOT*) targetEntity)->entity_id.s32;
-						req.f6c = v16;
+						req.f6c = tmp;
 						if (linkedObject != 0) {
 							req.f58 = ((BUILDING_RECORD*) linkedObject)->entity_id.s32;
 						}
@@ -814,7 +814,7 @@ void d2_RunSpyCabinetDialog(int a0)
 							req.f58 = *(int*) (((ENTITY_SLOT*) targetEntity)->home_building.s32 + 1);
 						}
 						else {
-							v16 = -1;
+							tmp = -1;
 							f.mask = 0x7b4c4a0;
 							f.b = 0;
 							((int (*)(unsigned short*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(
@@ -823,9 +823,9 @@ void d2_RunSpyCabinetDialog(int a0)
 								f,
 								0,
 								100.0f,
-								&v16
+								&tmp
 							);
-							req.f58 = v16;
+							req.f58 = tmp;
 						}
 						i = cm_SendCopyEntityData(&req);
 					}
@@ -855,7 +855,7 @@ void d2_RunSpyCabinetDialog(int a0)
 /* ADDRESS: GOLDTL 0x0058a250 */
 /* ADDRESS: GOLDDETL 0x0056ff10 */
 /* ADDRESS: GOLDDE 0x00581950 */
-void d2_RunSpyCabinetDialog(int a0)
+void d2_RunSpyCabinetDialog(int building)
 {
 	int ids[3];
 	int q[20];
@@ -864,7 +864,7 @@ void d2_RunSpyCabinetDialog(int a0)
 	int elem;
 	int confirmButton;
 	int cancelButton;
-	int v16;
+	int tmp;
 	int sel;
 	int id;
 	int i;
@@ -906,13 +906,13 @@ void d2_RunSpyCabinetDialog(int a0)
 	d2_SetElementValue(elem, 0, 2, 0, 1);
 	d2_SetValueGaugeStepLabels(elem, 3, txt_TextEntries[0x4000], txt_TextEntries[0x4001], txt_TextEntries[0x4002]);
 	d2_SetForm(dlg, 3);
-	v16 = io_AppendText((char*) (0x4003));
-	confirmButton = d2_GetWindowListItem(dlg, 3, v16);
-	cancelButton = d2_GetWindowListItem(dlg, 3, v16 + 1);
+	tmp = io_AppendText((char*) (0x4003));
+	confirmButton = d2_GetWindowListItem(dlg, 3, tmp);
+	cancelButton = d2_GetWindowListItem(dlg, 3, tmp + 1);
 	d2_DialogButtonAction = -1;
 	do {
 		sel = d2_GetControlValue(elem);
-		v16 = sel;
+		tmp = sel;
 		d2_SetForm(dlg, 1);
 		io_AppendText(str_dollar_C);
 		io_AppendText((char*) (0x3ffd), 0x3ffb, ((ENTITY_SLOT*) targetEntity)->entity_index.u16, n);
@@ -924,7 +924,7 @@ void d2_RunSpyCabinetDialog(int a0)
 		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == confirmButton) {
 				if (d2_CheckActionBlocker(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c, cost) == 1 &&
-					he_HasNoActiveAssassinAction((void*) a0) != 0) {
+					he_HasNoActiveAssassinAction((void*) building) != 0) {
 					gm_ModifyHealth(*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4), -cost);
 					{
 						struct msg req;
@@ -933,13 +933,13 @@ void d2_RunSpyCabinetDialog(int a0)
 						req.code = 2;
 						req.f64 = -1;
 						req.f68 = 1;
-						req.owner = *(int*) (*(unsigned short*) (a0 + 0x27) * 0x21c + (int) gm_EntityIdField);
-						req.target = *(int*) (a0 + 1);
+						req.owner = *(int*) (*(unsigned short*) (building + 0x27) * 0x21c + (int) gm_EntityIdField);
+						req.target = *(int*) (building + 1);
 						req.when = gm_GameTime;
-						req.f5c = *(int*) (a0 + 1);
+						req.f5c = *(int*) (building + 1);
 						linkedObject = ((ENTITY_SLOT*) targetEntity)->current_building.p;
 						req.f60 = ((ENTITY_SLOT*) targetEntity)->entity_id.s32;
-						req.f6c = v16;
+						req.f6c = tmp;
 						if (linkedObject != 0) {
 							req.f58 = ((BUILDING_RECORD*) linkedObject)->entity_id.s32;
 						}
@@ -947,7 +947,7 @@ void d2_RunSpyCabinetDialog(int a0)
 							req.f58 = *(int*) (((ENTITY_SLOT*) targetEntity)->home_building.s32 + 1);
 						}
 						else {
-							v16 = -1;
+							tmp = -1;
 							f.mask = 0x7b4c4a0;
 							f.b = 0;
 							((int (*)(unsigned short*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(
@@ -956,9 +956,9 @@ void d2_RunSpyCabinetDialog(int a0)
 								f,
 								0,
 								100.0f,
-								&v16
+								&tmp
 							);
-							req.f58 = v16;
+							req.f58 = tmp;
 						}
 						i = cm_SendCopyEntityData(&req);
 					}

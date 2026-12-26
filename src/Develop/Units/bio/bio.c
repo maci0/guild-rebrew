@@ -66,13 +66,13 @@ int vfs_ReadByte(void* a, void* b)
 /* ADDRESS: GOLDDETL 0x004011a0 */
 /* ADDRESS: GOLD 0x004011a0 */
 /* ADDRESS: GOLDDE 0x004011a0 */
-void vfs_ReadCString(void* a0, char* text)
+void vfs_ReadCString(void* stream, char* text)
 {
 	char* cursor;
 
 	cursor = text - 1;
 	do {
-		vfs_ReadByte(a0, cursor + 1);
+		vfs_ReadByte(stream, cursor + 1);
 		cursor = cursor + 1;
 	} while (*cursor != 0);
 }
@@ -157,11 +157,11 @@ void ReadVfsFourDwords(void* stream, void* dst)
 /* ADDRESS: GOLDDETL 0x004012b0 */
 /* ADDRESS: GOLDTL 0x004012f0 */
 /* ADDRESS: GOLDDE 0x004012d0 */
-void vfs_WriteVec3(int a1, int* values)
+void vfs_WriteVec3(int stream, int* values)
 {
-	stream_write(a1, values[0]);
-	stream_write(a1, values[1]);
-	stream_write(a1, values[2]);
+	stream_write(stream, values[0]);
+	stream_write(stream, values[1]);
+	stream_write(stream, values[2]);
 }
 
 /* ADDRESS: GOLDDETL 0x004012e0 */

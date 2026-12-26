@@ -539,17 +539,17 @@ int ai_SetupSecretRoomMode3(Ent* e, char* firstOut, char* secondOut)
 /* ADDRESS: GOLDTL 0x0048e050 */
 /* ADDRESS: GOLDDETL 0x0047cf20 */
 /* ADDRESS: GOLDDE 0x0048eab0 */
-int ai_RunSecretRoom(int a1, char* p, int a3)
+int ai_RunSecretRoom(int actor, char* ctx, int entry)
 {
-	switch (*(int*) (p + 0x10)) {
+	switch (*(int*) (ctx + 0x10)) {
 	case 0:
-		return ai_RunSecretRoomDomizilAttack(a1, p, a3) ? 0x41 : 0;
+		return ai_RunSecretRoomDomizilAttack((char*) actor, ctx, (char*) entry) ? 0x41 : 0;
 	case 1:
-		return ai_RunSecretRoomMode1(a1, p, a3) ? 0x41 : 0;
+		return ai_RunSecretRoomMode1((char*) actor, ctx, (char*) entry) ? 0x41 : 0;
 	case 2:
-		return ai_RunSecretRoomMode2(a1, p, a3) ? 0x41 : 0;
+		return ai_RunSecretRoomMode2((char*) actor, ctx, (char*) entry) ? 0x41 : 0;
 	case 3:
-		return ai_RunSecretRoomSpyKiller(a1, p, a3) ? 0x41 : 0;
+		return ai_RunSecretRoomSpyKiller((char*) actor, ctx, (char*) entry) ? 0x41 : 0;
 	}
 	return 0;
 }
@@ -739,7 +739,7 @@ int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 /* ADDRESS: GOLDTL 0x0048e5b0 */
 /* ADDRESS: GOLDDETL 0x0047d480 */
 /* ADDRESS: GOLDDE 0x0048f010 */
-int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
+int ai_StartCannonTower(int action, char* actor, int busy, char* firstAction, char* secondAction)
 {
 	char* p;
 	BUILDING_RECORD* e;
@@ -749,11 +749,12 @@ int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
 	int out;
 	int r;
 
-	p = a1;
+	(void) busy;
+	p = actor;
 	if (p[2] == 3) {
 		return 0;
 	}
-	if (a0 != 0x42 && a0 != 0) {
+	if (action != 0x42 && action != 0) {
 		return 0;
 	}
 	e = gm_StartFilteredEntitySearch(2, 5, 0x1e, 4, *(unsigned short*) p);
@@ -771,7 +772,7 @@ int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
 		r = ai_SelectBestMethod(0x42, *(unsigned short*) p, 1, &m1, &m2);
 		if (r != 0) {
 			memcpy(firstAction, &m1, 24);
-			memcpy(a4, &m2, 24);
+			memcpy(secondAction, &m2, 24);
 			return r;
 		}
 		goto result;
@@ -788,17 +789,17 @@ int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
 			 ai_FindEntityInFavorRange)(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) &a1, 0, 0, out);
-	if (a1 == 0) {
+	gm_ResolveEntityById((void**) &actor, 0, 0, out);
+	if (actor == 0) {
 		return 0;
 	}
-	if (gm_ComputeCannonShot(p, (char*) e, (int) a1) == 0) {
+	if (gm_ComputeCannonShot(p, (char*) e, (int) actor) == 0) {
 		return 0;
 	}
 	*firstAction = 4;
 	*(int*) (firstAction + 4) = e->entity_id.s32;
-	*a4 = 4;
-	*(int*) (a4 + 4) = *(int*) (a1 + 1);
+	*secondAction = 4;
+	*(int*) (secondAction + 4) = *(int*) (actor + 1);
 	r = 0x42;
 result:
 	return r;
@@ -941,33 +942,33 @@ done:
 
 /* ADDRESS: GOLDDETL 0x0047d970 */
 /* ADDRESS: GOLDDE 0x0048f500 */
-int ai_RunSculpture(char* a1, char* a2, char* a3)
+int ai_RunSculpture(char* actor, char* ctx, char* entry)
 {
 	char msg[0xf8];
 
-	if (*a3 == 4) {
+	if (*entry == 4) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (a1 + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a3 + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entry + 4);
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
-		*(int*) (msg + 0x58) = *(int*) (a3 + 4);
+		*(int*) (msg + 0x58) = *(int*) (entry + 4);
 		cm_SendLogAction("building_upgrade");
 		cm_RequestMoveCredits(
 			-1,
-			*(int*) (a1 + 4),
+			*(int*) (actor + 4),
 			(*(char*) &gm_ActiveTownIndex),
-			(gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f)
+			(gm_GetTypeProductValue(*(int*) (ctx + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd("building_upgrade");
 		return 0x43;
 	}
-	return ((int (*)(char* a1, char* a2, char* a3)) amt_ExecGebaeudeBauen)(a1, a2, a3) ? 0x43 : 0;
+	return ((int (*)(char* actor, char* ctx, char* entry)) amt_ExecGebaeudeBauen)(actor, ctx, entry) ? 0x43 : 0;
 }
 
 /* Slot chooser for the execution scene. A fifteen-entry slot table is matched

@@ -12,10 +12,12 @@ void d2_AddElementToWindow(int, int, int, int);
 /* Twin of GOLDTL 0x4da510 without its (short) truncation of the x argument. */
 
 /* ADDRESS: GOLDDE 0x004d8cb0 */
-void d2_UpdateVoteTallyMarkers(int a1, int resetMarkers, int voteRowIndex)
+void d2_UpdateVoteTallyMarkers(int unused, int resetMarkers, int voteRowIndex)
 {
 	char buf[0x40];
 	int h;
+
+	(void) unused;
 
 	if (resetMarkers != 0) {
 		d2_ClearWindowChildren(d2_CurrentWindowId, 1);

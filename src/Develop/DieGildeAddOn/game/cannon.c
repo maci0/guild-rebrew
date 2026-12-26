@@ -1338,7 +1338,7 @@ int gm_SetSlot170Flag(int a, int b)
 #endif
 /* ADDRESS: GOLDDETL 0x004dd0b0 */
 /* ADDRESS: GOLDDE 0x004eeee0 */
-void gm_SetSlotCallback(int id, void* fn, void* ctx)
+void gm_SetSlotCallback(int id, void* callback, void* ctx)
 {
 	Slot170_gm_SetSlotCallback* slot;
 
@@ -1349,8 +1349,8 @@ void gm_SetSlotCallback(int id, void* fn, void* ctx)
 	if (slot == 0) {
 		return;
 	}
-	if (fn != 0) {
-		slot->fn = fn;
+	if (callback != 0) {
+		slot->fn = callback;
 		slot->ctx = ctx;
 	}
 	else {
@@ -1437,15 +1437,15 @@ void gm_ComputeCannonShotStats(int value, int* out)
 /* ADDRESS: GOLDTL 0x004f0ff0 */
 /* ADDRESS: GOLDDETL 0x004dd260 */
 /* ADDRESS: GOLDDE 0x004ef090 */
-int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2)
+int gm_CanFireCannonShot(char* obj, int level, int percent, int count, int* out1, int* out2)
 {
 	int c1;
 	int c2;
 	int c3;
 
-	c1 = __max(__min(a1, 4), 0);
-	c2 = __max(__min(a2, 0x64), 0);
-	c3 = __max(__min(a3, 3), 1);
+	c1 = __max(__min(level, 4), 0);
+	c2 = __max(__min(percent, 0x64), 0);
+	c3 = __max(__min(count, 3), 1);
 	*out1 = c1 + 2;
 	*out2 = (((float) c2 * 2.0f + 500.0f) * ((float) c1 * 0.25f + 1.0f) * c3 * 32.0f);
 	if (*(int*) (obj + 0x194) >= *out1 && gm_SumQueryEntryValues(*(int*) (obj + 0x178), gm_ActiveTownIndex) >= *out2) {

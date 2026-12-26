@@ -387,16 +387,16 @@ int gm_CalcBardPoemCost(unsigned short* e)
 /* ADDRESS: GOLDTL 0x004ac410 */
 /* ADDRESS: GOLDDETL 0x0049a750 */
 /* ADDRESS: GOLDDE 0x004ac2f0 */
-void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
+void gm_ApplyBardPoemEffect(unsigned char* entity, int cost, int event_id)
 {
 	BARD_EVENT* p;
 	char c;
 	int i;
 	ENTITY_SLOT* rec;
 
-	cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.s32, gm_ActiveTownIndex, a2);
+	cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.s32, gm_ActiveTownIndex, cost);
 	cm_RequestChangeBits(((ENTITY_SLOT*) entity)->entity_id.s32, 0x1c8, 4, 0x20000, 0);
-	p = gm_GetBardEventEntry(a3);
+	p = (BARD_EVENT*) gm_GetBardEventEntry(event_id);
 	if (p == 0) {
 		return;
 	}

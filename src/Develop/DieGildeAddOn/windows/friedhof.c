@@ -1423,7 +1423,7 @@ int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int
 
 /* ADDRESS: GOLDDETL 0x00572550 */
 /* ADDRESS: GOLDDE 0x00584010 */
-int d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int choice)
+int d2_RunFriedhofDialog(char* entity, int unlockedCount, unsigned char unused, int choice)
 {
 	int r;
 	int ok;
@@ -1469,8 +1469,8 @@ int d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int choice)
 						((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
 						choice,
 						entity,
-						a2,
-						a3,
+						unlockedCount,
+						unused,
 						cost
 					);
 					while (h != -1 && (s = cm_GetCommandStatus(h)) == 0) {
@@ -1500,7 +1500,7 @@ int d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int choice)
 /* ADDRESS: GOLD 0x00584520 */
 /* ADDRESS: GOLDDETL 0x005727a0 */
 /* ADDRESS: GOLDDE 0x00584260 */
-int d2_RunRentGraveDialog(char* p, int a1, int a2)
+int d2_RunRentGraveDialog(char* p, int unlockedCount, int unused)
 {
 	int sel;
 	int res;
@@ -1521,7 +1521,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 	d2_RefreshRentAGraveOptions(p, d, 2, ids, &sel);
 	d2_SetForm(d, 3);
 	back = d2_GetWindowListItem(d, 3, io_AppendText("%ia[%s]", 0x4119));
-	d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, a1, a2, ids, &sel));
+	d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, unlockedCount, unused, ids, &sel));
 	d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0) {
@@ -1530,7 +1530,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == back) {
 				d2_SetFormVisibility(d, 0);
-				if (d2_RunFriedhofDialog(p, a1, a2, sel) == 1) {
+				if (d2_RunFriedhofDialog(p, unlockedCount, unused, sel) == 1) {
 					res = 1;
 					d2_DialogCloseRequested = 1;
 				}
@@ -1546,7 +1546,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 			found:
 				sel = i;
 				d2_RefreshRentAGraveOptions(p, d, 2, ids, &sel);
-				d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, a1, a2, ids, &sel));
+				d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, unlockedCount, unused, ids, &sel));
 			}
 		}
 	} while (main_RunFrameLoop(d2_RunRentGraveDialog, 0x677c7) != 0);
@@ -1685,9 +1685,9 @@ int d2_ConfirmRentAGrave(char* who, int k)
 /* ADDRESS: GOLDTL 0x0058d020 */
 /* ADDRESS: GOLDDETL 0x00572ce0 */
 /* ADDRESS: GOLDDE 0x005847a0 */
-void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
+void d2_OpenRentAGraveDialog(unsigned char* buildingArg)
 {
-	char* a0;
+	char* building;
 	int sel;
 	int selected;
 	int ids[4];
@@ -1695,7 +1695,7 @@ void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 	int task;
 	int i;
 
-	a0 = (char*) a0Arg;
+	building = (char*) buildingArg;
 
 	sel = 0;
 	dlg = (int) d2_LoadForm(0, 0, "Locations\\Friedhof\\RentAGrave");
@@ -1705,7 +1705,7 @@ void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x410a), 0x4108);
-	d2_RefreshRentAGraveOptions(a0, dlg, 2, ids, &sel);
+	d2_RefreshRentAGraveOptions(building, dlg, 2, ids, &sel);
 	d2_SetForm(dlg, 3);
 	task = d2_GetWindowListItem(dlg, 3, io_AppendText("%ia[%s]", 0x4117));
 	selected = sel;
@@ -1717,7 +1717,7 @@ void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == task) {
 				d2_SetFormVisibility(dlg, 0);
-				if (d2_ConfirmRentAGrave(a0, selected) == 1) {
+				if (d2_ConfirmRentAGrave(building, selected) == 1) {
 					d2_DialogCloseRequested = 1;
 				}
 				d2_SetFormVisibility(dlg, 1);
@@ -1726,7 +1726,7 @@ void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 				for (i = 0; i < 4; i++) {
 					if (d2_CurrentElementId == ids[i] && i != selected) {
 						sel = i;
-						d2_RefreshRentAGraveOptions(a0, dlg, 2, ids, &sel);
+						d2_RefreshRentAGraveOptions(building, dlg, 2, ids, &sel);
 						selected = sel;
 						break;
 					}
@@ -1816,7 +1816,7 @@ int d2_ConfirmGrabpflege(char* who, char* request)
 
 /* ADDRESS: GOLDDETL 0x005730b0 */
 /* ADDRESS: GOLDDE 0x00584b70 */
-int d2_ShowFriedhofGehilfenDialog(int a1, Req_d2_ShowFriedhofGehilfenDialog* request)
+int d2_ShowFriedhofGehilfenDialog(int building, Req_d2_ShowFriedhofGehilfenDialog* request)
 {
 	int cancel;
 	int info;
@@ -1831,10 +1831,10 @@ int d2_ShowFriedhofGehilfenDialog(int a1, Req_d2_ShowFriedhofGehilfenDialog* req
 	char* p;
 
 	result = 0;
-	status = gv_CanHireGraveyardWorker(a1, &info);
+	status = gv_CanHireGraveyardWorker(building, &info);
 	if (status != 1) {
 		if (status == 0) {
-			io_FormatTextBuffer(buf, 0x4135, info, 0x229, a1);
+			io_FormatTextBuffer(buf, 0x4135, info, 0x229, building);
 			d2_ShowModalMessageBox(buf, 0);
 		}
 		return 0;
@@ -1861,7 +1861,7 @@ int d2_ShowFriedhofGehilfenDialog(int a1, Req_d2_ShowFriedhofGehilfenDialog* req
 					d2_DialogCloseRequested = 1;
 				}
 				else {
-					h = gv_SendAllocGraveyardWorker((char*) a1, *request->x0, request->x8, request->x10, 0x1c);
+					h = gv_SendAllocGraveyardWorker((char*) building, *request->x0, request->x8, request->x10, 0x1c);
 					while (h != -1 && (status = cm_GetCommandStatus(h)) == 0) {
 						main_RunFrameLoop((void*) status, 0x20007);
 					}
@@ -2108,12 +2108,12 @@ void d2_OpenFriedhofFogDialog(int building)
 	int dialogId;
 	int firstControl;
 	int secondControl;
-	int v5;
-	int v6;
-	int v9;
-	int v27;
+	int local_slot;
+	int cost;
+	int idx;
+	int ok_btn;
 	int rec;
-	int v30;
+	int cancel_btn;
 	int fill_n;
 	char* fill;
 
@@ -2193,25 +2193,25 @@ void d2_OpenFriedhofFogDialog(int building)
 	d2_SetValueGaugeLabel(secondControl, *(int*) FOG_14B562C);
 	d2_SetValueGaugeStepLabels(secondControl, 3, *(int*) FOG_14B5630, *(int*) FOG_14B5634, *(int*) FOG_14B5638);
 	d2_SetForm(dialogId, 2);
-	v30 = io_AppendText((char*) (0x40be));
-	v27 = d2_GetWindowListItem(dialogId, 2, v30);
-	v30 = d2_GetWindowListItem(dialogId, 2, v30 + 1);
+	cancel_btn = io_AppendText((char*) (0x40be));
+	ok_btn = d2_GetWindowListItem(dialogId, 2, cancel_btn);
+	cancel_btn = d2_GetWindowListItem(dialogId, 2, cancel_btn + 1);
 	d2_DialogButtonAction = -1;
 	do {
 		d2_SetForm(dialogId, 3);
 		io_AppendText((char*) ((int) str_dollar_C));
-		v6 = (d2_GetControlValue(secondControl) + 2) * (d2_GetControlValue(firstControl) + 2);
+		cost = (d2_GetControlValue(secondControl) + 2) * (d2_GetControlValue(firstControl) + 2);
 		io_AppendText((char*) (0x40b9));
-		io_AppendText((char*) (0x40ba), v6);
+		io_AppendText((char*) (0x40ba), cost);
 		if (io_RightButtonReleased) {
 			goto request_dialog_close;
 		}
 		if (d2_DialogButtonAction != -1) {
-			if (d2_CurrentElementId == v27) {
-				v5 = gm_LocalPlayerSlot;
-				if (d2_CheckActionBlocker((int) (gm_EntitySlotTable + v5 * 0x21c), v6) == 1) {
-					for (v9 = 0; v9 < 0x3e; v9++) {
-						req[v9] = 0;
+			if (d2_CurrentElementId == ok_btn) {
+				local_slot = gm_LocalPlayerSlot;
+				if (d2_CheckActionBlocker((int) (gm_EntitySlotTable + local_slot * 0x21c), cost) == 1) {
+					for (idx = 0; idx < 0x3e; idx++) {
+						req[idx] = 0;
 					}
 					((char*) req)[4] = 0x90;
 					((char*) req)[0x36] = 2;
@@ -2227,7 +2227,7 @@ void d2_OpenFriedhofFogDialog(int building)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-			else if (d2_CurrentElementId == v30) {
+			else if (d2_CurrentElementId == cancel_btn) {
 				goto request_dialog_close;
 			}
 		}
@@ -2238,7 +2238,7 @@ void d2_OpenFriedhofFogDialog(int building)
 
 /* ADDRESS: GOLDDETL 0x00573c70 */
 /* ADDRESS: GOLDDE 0x00585750 */
-int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
+int d2_OpenSeanceDialog(int unused, char* s, struct result* out)
 {
 	int b8;
 	int price[3];
@@ -2249,6 +2249,8 @@ int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 	int cancel;
 	int k;
 	struct rec44* p;
+
+	(void) unused;
 
 	r = 0;
 	out->cost = 0;
@@ -2315,7 +2317,7 @@ int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 /* ADDRESS: GOLDTL 0x0058e220 */
 /* ADDRESS: GOLDDETL 0x00573ee0 */
 /* ADDRESS: GOLDDE 0x005859c0 */
-char* d2_RunSeance(char* a1, char* scriptSubjectArg)
+char* d2_RunSeance(char* unused, char* scriptSubjectArg)
 {
 	int h;
 	unsigned int wait[9];

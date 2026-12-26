@@ -41,7 +41,7 @@ void main_RundenBeginn(void)
 	char* slot2;
 	int n;
 	int i;
-	int v5;
+	int value;
 	int eventValue;
 	int tmp;
 
@@ -70,12 +70,12 @@ void main_RundenBeginn(void)
 			}
 		}
 		if (*(unsigned char*) slot2 == 6 || *(unsigned char*) slot2 == 5) {
-			v5 = gm_GetEntityTableEntry(slot);
+			value = gm_GetEntityTableEntry(slot);
 			n = 0;
 			do {
 				i = gm_CheckStatLevel(*(unsigned short*) slot, n);
 				if (gm_GetOppositeStatIndex(i) == 6) {
-					io_FormatTextBuffer(bufF, 0x15c5, *(unsigned char*) (n + 0x74 + v5) + 0x130);
+					io_FormatTextBuffer(bufF, 0x15c5, *(unsigned char*) (n + 0x74 + value) + 0x130);
 					p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufF, 1, 0);
 					if (p) {
 						*p -= 1;
@@ -98,9 +98,9 @@ void main_RundenBeginn(void)
 				*p -= 1;
 			}
 		}
-		v5 = gm_HasActiveSpecialObject(slot, 0x2c4) != 0;
+		value = gm_HasActiveSpecialObject(slot, 0x2c4) != 0;
 		if (*(int*) (slot + 0x1cc) & 0x100000) {
-			if (v5 == 0) {
+			if (value == 0) {
 				io_FormatTextBuffer(bufC, 0x2054, 0xf18);
 				p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufC, -3, 0);
 				if (p) {
@@ -110,7 +110,7 @@ void main_RundenBeginn(void)
 			cm_RequestChangeBits(*(int*) (slot + 4), 0x1cc, 4, 0, 0x100000);
 		}
 		if (*(int*) (slot + 0x1cc) & 0x200000) {
-			if (v5 == 0) {
+			if (value == 0) {
 				io_FormatTextBuffer(bufB, 0x2054, 0xf2c);
 				p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufB, -8, 0);
 				if (p) {
@@ -121,10 +121,10 @@ void main_RundenBeginn(void)
 		}
 		gm_BuildDealSummary(*(unsigned short*) slot, disp);
 		if (*(int*) (slot + 0x170) != 0) {
-			v5 = gm_GetBuildingTechEffect(*(int*) (slot + 0x170), 3, 1);
-			if (v5 != 0) {
+			value = gm_GetBuildingTechEffect(*(int*) (slot + 0x170), 3, 1);
+			if (value != 0) {
 				io_FormatTextBuffer(bufH, 0x2053, *(int*) (slot + 0x170));
-				p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufH, v5, 0);
+				p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufH, value, 0);
 				if (p) {
 					*p -= 1;
 				}

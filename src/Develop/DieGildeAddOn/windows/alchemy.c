@@ -263,7 +263,7 @@ char str_fmt_s[] = "%s";
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDETL 0x0056a570 */
 /* ADDRESS: GOLDDE 0x0057bf00 */
-void d2_RunAlchemyDialog(char* a0)
+void d2_RunAlchemyDialog(char* building)
 {
 	char msg[1024];
 	char buf[256];
@@ -407,7 +407,7 @@ void d2_RunAlchemyDialog(char* a0)
 			if (d2_CurrentElementId == confirm) {
 				for (id = 0; id < 3; id++) {
 					if (d2_RadioGroupItems[dlg.group * 0x23] == id) {
-						if (d2_DispatchAlchemyOrder(a0, rec[id], val[id])) {
+						if (d2_DispatchAlchemyOrder(building, rec[id], val[id])) {
 							d2_DialogCloseRequested = 1;
 						}
 					}

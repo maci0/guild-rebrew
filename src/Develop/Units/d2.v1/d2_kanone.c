@@ -261,12 +261,12 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o);
 void d3_UpdateCannonAimMatrices(char* obj);
 int d2_CheckKanoneFireInput(D2_CANNON_STATE* o);
 void d2_UpdateDealSummaryLog(char* w);
-void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2);
+void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon);
 float d2_CalcKanoneProgress(float* a);
 void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedIndex, int loopMask);
 void d2_FireKanone(Emitter* emitter, char* building);
 void d2_ResetKanoneHitTable(void);
-void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1);
+void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon);
 
 static const float flt_half_pi = 1.5707964f;
 static const float flt_neg_twelfth_pi = -0.2617994f;
@@ -1068,15 +1068,15 @@ void d2_UpdateDealSummaryLog(char* w)
    bars, the two counter labels and the position/displacement fields. */
 /* ADDRESS: GOLD 0x0057fb50 */
 /* ADDRESS: GOLDDE 0x0057f890 */
-void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
+void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 {
 	int level;
 	int percent;
 	int max;
 	int rec;
 	int show;
-	unsigned int v1;
-	unsigned int v2;
+	unsigned int ap_cost;
+	unsigned int gold_cost;
 	float f;
 	char text[64];
 
@@ -1102,16 +1102,16 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 		level,
 		percent,
 		panel->f_a0 + 1,
-		(int*) &v1,
-		(int*) &v2
+		(int*) &ap_cost,
+		(int*) &gold_cost
 	);
-	show = panel->f_20 <= 0.01f && rec != 0 && *(float*) (a2 + 8 + panel->f_a0 * 4) >= f &&
-		   (*(unsigned char*) (a2 + 4) & 2) == 0;
+	show = panel->f_20 <= 0.01f && rec != 0 && *(float*) (cannon + 8 + panel->f_a0 * 4) >= f &&
+		   (*(unsigned char*) (cannon + 4) & 2) == 0;
 	d2_SetElementEnabled(panel->f_b8, show);
-	d2_SetElementEnabled(panel->f_bc, (~*(unsigned int*) (a2 + 4) >> 1) & 1);
+	d2_SetElementEnabled(panel->f_bc, (~*(unsigned int*) (cannon + 4) >> 1) & 1);
 	d2_SetElementValue(panel->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
 	d2_SetElementValue(panel->f_ac, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
-	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (a2 + 8 + panel->f_a0 * 4) * 100.0f), 1);
+	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (cannon + 8 + panel->f_a0 * 4) * 100.0f), 1);
 	d2_SetForm(panel->f_c0, 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextEntries[16488], *&d2_CurrentWindowId);
@@ -1119,7 +1119,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(text, "%T %a", v2, v1);
+	io_FormatTextBuffer(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
@@ -1166,15 +1166,15 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
    bars, the two counter labels and the position/displacement fields. */
 /* ADDRESS: GOLDTL 0x00588200 */
 /* ADDRESS: GOLDDETL 0x0056dec0 */
-void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
+void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 {
 	int level;
 	int percent;
 	int max;
 	int rec;
 	int show;
-	unsigned int v1;
-	unsigned int v2;
+	unsigned int ap_cost;
+	unsigned int gold_cost;
 	float f;
 	char text[64];
 
@@ -1200,16 +1200,16 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 		level,
 		percent,
 		panel->f_a0 + 1,
-		(int*) &v1,
-		(int*) &v2
+		(int*) &ap_cost,
+		(int*) &gold_cost
 	);
-	show = panel->f_20 <= 0.01f && rec != 0 && *(float*) (a2 + 8 + panel->f_a0 * 4) >= f &&
-		   (*(unsigned char*) (a2 + 4) & 2) == 0;
+	show = panel->f_20 <= 0.01f && rec != 0 && *(float*) (cannon + 8 + panel->f_a0 * 4) >= f &&
+		   (*(unsigned char*) (cannon + 4) & 2) == 0;
 	d2_SetElementEnabled(panel->f_b8, show);
-	d2_SetElementEnabled(panel->f_bc, (~*(unsigned int*) (a2 + 4) >> 1) & 1);
+	d2_SetElementEnabled(panel->f_bc, (~*(unsigned int*) (cannon + 4) >> 1) & 1);
 	d2_SetElementValue(panel->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
 	d2_SetElementValue(panel->f_ac, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
-	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (a2 + 8 + panel->f_a0 * 4) * 100.0f), 1);
+	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (cannon + 8 + panel->f_a0 * 4) * 100.0f), 1);
 	d2_SetForm(panel->f_c0, 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextEntries[16488], *&d2_CurrentWindowId);
@@ -1217,7 +1217,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(text, "%T %a", v2, v1);
+	io_FormatTextBuffer(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
@@ -1647,7 +1647,7 @@ void d2_ResetKanoneHitTable(void)
 /* ADDRESS: GOLDTL 0x005893d0 */
 /* ADDRESS: GOLDDETL 0x0056f090 */
 /* ADDRESS: GOLDDE 0x00580a90 */
-void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
+void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 {
 	int height;
 	int half;
@@ -1731,7 +1731,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	d2_SetElementValue(w->f_ac, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
 	d2_SetValueGaugeLabel(w->f_ac, *(int*) CANNON_LABEL_14B549C);
 	w->f_c4 = d2_AddWindowValueGauge(0x96, 0x33, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_c4, 0, 100, (int) (*(float*) (a1 + w->f_a0 * 4 + 8) * 100.0f), one);
+	d2_SetElementValue(w->f_c4, 0, 100, (int) (*(float*) (cannon + w->f_a0 * 4 + 8) * 100.0f), one);
 	d2_SetValueGaugeLabel(w->f_c4, *(int*) CANNON_LABEL_14B54A0);
 	w->f_74 = d2_LoadForm(0, 0, (char*) CANNON_AIM_FORM);
 	d2_CenterForm(w->f_74, 3);

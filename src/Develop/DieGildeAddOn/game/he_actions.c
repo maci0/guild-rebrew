@@ -1930,24 +1930,24 @@ void he_StepTransportEntry(char* ev)
 	char buf[1024];
 	char key[260];
 	float position[4];
-	char v10[4];
+	char map_out[4];
 	int n7;
 	unsigned int cellY;
 	unsigned int cellX;
-	BUILDING_RECORD* v6;
-	BUILDING_RECORD* v7;
-	BUILDING_RECORD* v8;
+	BUILDING_RECORD* world_entry;
+	BUILDING_RECORD* src_building;
+	BUILDING_RECORD* dst_building;
 	OBJECT_INSTANCE* e;
 	char* p;
-	unsigned int v4;
+	unsigned int saved_ctx;
 	BUILDING_PROTOTYPE* prot;
 	char* idx;
 
-	v6 = gm_StartFilteredEntitySearch(1, 0, 0x44);
+	world_entry = gm_StartFilteredEntitySearch(1, 0, 0x44);
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
-	v7 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb0));
-	v8 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ev)->f_b4.u32);
-	v4 = d3_CurrentContextIndex;
+	src_building = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb0));
+	dst_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ev)->f_b4.u32);
+	saved_ctx = d3_CurrentContextIndex;
 	e = gm_FindRecordById(((HE_ACTION_RECORD*) ev)->f_ac.s32);
 	if (!e) {
 		return;
@@ -1955,27 +1955,34 @@ void he_StepTransportEntry(char* ev)
 	he_ApplyTransportSpeedModifiers(ev, (char*) e);
 	if (!ev[0xd0]) {
 		cm_SendCancelCharacterActions(e->entity_id.u32);
-		ch_StartMovement(e->entity_id.u32, v8->entity_id.u32, 0xffffffff, 0, 1, "Trans");
-		*(unsigned int*) (ev + 0xec) = cm_RequestMoveObjekt(v6->entity_id.s32, v7->entity_id.s32, e->entity_id.s32);
+		ch_StartMovement(e->entity_id.u32, dst_building->entity_id.u32, 0xffffffff, 0, 1, "Trans");
+		*(unsigned int*) (ev + 0xec) =
+			cm_RequestMoveObjekt(world_entry->entity_id.s32, src_building->entity_id.s32, e->entity_id.s32);
 		ev[0xd0] = 1;
 	}
-	else if (ch_IsEntityNearBuildingDoor((char*) e, (unsigned char*) v8)) {
-		*(unsigned int*) (ev + 0xec) = cm_RequestMoveObjekt(v8->entity_id.s32, v6->entity_id.s32, e->entity_id.s32);
-		cm_RequestChrMoveToUniverse(e->entity_id.s32, v8->entity_id.s32, 0xffffffff, "dummy_TRANSPORTER_ENTRY");
-		n7 = init_AllocateGebaeudeSceneSlot((unsigned char*) v8);
+	else if (ch_IsEntityNearBuildingDoor((char*) e, (unsigned char*) dst_building)) {
+		*(unsigned int*) (ev + 0xec) =
+			cm_RequestMoveObjekt(dst_building->entity_id.s32, world_entry->entity_id.s32, e->entity_id.s32);
+		cm_RequestChrMoveToUniverse(
+			e->entity_id.s32,
+			dst_building->entity_id.s32,
+			0xffffffff,
+			"dummy_TRANSPORTER_ENTRY"
+		);
+		n7 = init_AllocateGebaeudeSceneSlot((unsigned char*) dst_building);
 		d3_SelectSceneContext(n7, 1);
 		if (he_PickRandomTransporterDummy(0)) {
 			idx = tp_ch_PathGrid[n7 * TRANSPORT_PATH_STRIDE];
-			if (idx != 0 && d3sm_3D2SuperMap((float*) idx, position, (int*) &cellX, (int*) &cellY, (float*) v10)) {
+			if (idx != 0 && d3sm_3D2SuperMap((float*) idx, position, (int*) &cellX, (int*) &cellY, (float*) map_out)) {
 				cm_RequestWalkOnPath(e->entity_id.s32, cellX, cellY, n7);
 			}
 		}
 		cm_RequestChangeBits(e->entity_id.s32, 0x13, 1, 0, 0x40);
-		if (v8->type.c == 0x47) {
-			io_FormatTextBuffer(buf, 0x1c3b, 1, 0x1c39, v8->f_65.s32 * 0x2f4 + (int) gm_TownTable);
+		if (dst_building->type.c == 0x47) {
+			io_FormatTextBuffer(buf, 0x1c3b, 1, 0x1c39, dst_building->f_65.s32 * 0x2f4 + (int) gm_TownTable);
 			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) !=
 					 (int) d2_RunTradeInventoryPanel ||
-				 d2_InteriorBuilding != ((unsigned char*) v8)) &&
+				 d2_InteriorBuilding != ((unsigned char*) dst_building)) &&
 				!(e->f_20.u8 & 1) && !ev[0xf2]) {
 				he_MessageBoxQuickjump(
 					*(int*) ((char*) g_slot_table + 4 + ((HE_ACTION_RECORD*) ev)->house * 0x21c),
@@ -1983,26 +1990,26 @@ void he_StepTransportEntry(char* ev)
 					buf,
 					0,
 					0x609,
-					v8->entity_id.s32,
+					dst_building->entity_id.s32,
 					-1,
 					0,
 					"_NACHRICHTEN_HS_59"
 				);
 			}
 		}
-		else if (v7->type.c == 0x47) {
+		else if (src_building->type.c == 0x47) {
 			io_FormatTextBuffer(
 				buf,
 				0x1c3d,
 				1,
 				0x1c39,
-				v7->f_65.s32 * 0x2f4 + (int) gm_TownTable,
-				v8->slot_index.u16,
-				v8
+				src_building->f_65.s32 * 0x2f4 + (int) gm_TownTable,
+				dst_building->slot_index.u16,
+				dst_building
 			);
 			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) !=
 					 (int) d2_RunTradeInventoryPanel ||
-				 d2_InteriorBuilding != ((unsigned char*) v8)) &&
+				 d2_InteriorBuilding != ((unsigned char*) dst_building)) &&
 				!(e->f_20.u8 & 1) && !ev[0xf2]) {
 				he_MessageBoxQuickjump(
 					*(int*) ((char*) g_slot_table + 4 + ((HE_ACTION_RECORD*) ev)->house * 0x21c),
@@ -2010,7 +2017,7 @@ void he_StepTransportEntry(char* ev)
 					buf,
 					0,
 					0x609,
-					v8->entity_id.s32,
+					dst_building->entity_id.s32,
 					-1,
 					0,
 					"_NACHRICHTEN_HS_60"
@@ -2018,31 +2025,31 @@ void he_StepTransportEntry(char* ev)
 			}
 		}
 		else {
-			prot = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[v8->type.u8];
-			if (v8->type.c == 0x1e) {
+			prot = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[dst_building->type.u8];
+			if (dst_building->type.c == 0x1e) {
 				strcpy(key, "_NACHRICHTEN_HS_58");
 			}
-			else if (v8->type.c == 0x1f) {
+			else if (dst_building->type.c == 0x1f) {
 				strcpy(key, "_NACHRICHTEN_HS_57");
 			}
-			else if (v8->type.c == 0x20) {
+			else if (dst_building->type.c == 0x20) {
 				strcpy(key, "_NACHRICHTEN_HS_56");
 			}
 			else {
 				key[0] = 0;
 			}
 			if (prot->category != 0x1d && prot->category != 0x1f) {
-				io_FormatTextBuffer(buf, 0x1c3f, 1, 0x1c39, v8->slot_index.u16, v8);
+				io_FormatTextBuffer(buf, 0x1c3f, 1, 0x1c39, dst_building->slot_index.u16, dst_building);
 			}
-			else if (gm_IsWarehouse((unsigned char*) v8)) {
+			else if (gm_IsWarehouse((unsigned char*) dst_building)) {
 				io_FormatTextBuffer(buf, 0x1c43);
 			}
 			else {
-				io_FormatTextBuffer(buf, 0x1c44, v8);
+				io_FormatTextBuffer(buf, 0x1c44, dst_building);
 			}
 			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) !=
 					 (int) d2_RunTradeInventoryPanel ||
-				 d2_InteriorBuilding != ((unsigned char*) v8)) &&
+				 d2_InteriorBuilding != ((unsigned char*) dst_building)) &&
 				!(e->f_20.u8 & 1) && !ev[0xf2]) {
 				if (key[0]) {
 					he_MessageBoxQuickjump(
@@ -2051,7 +2058,7 @@ void he_StepTransportEntry(char* ev)
 						buf,
 						0,
 						0x609,
-						v8->entity_id.s32,
+						dst_building->entity_id.s32,
 						-1,
 						0,
 						key
@@ -2064,7 +2071,7 @@ void he_StepTransportEntry(char* ev)
 						buf,
 						0,
 						0x609,
-						v8->entity_id.s32,
+						dst_building->entity_id.s32,
 						-1,
 						0,
 						0
@@ -2077,10 +2084,10 @@ void he_StepTransportEntry(char* ev)
 	else if (
 		ev[0xd0] && ((HE_ACTION_RECORD*) ev)->f_d4 > 0x10 && (p = e->scene_object) != 0 && *(int*) (p + 0x128) == 0
 	) {
-		ch_StartMovement(e->entity_id.u32, v8->entity_id.u32, 0xffffffff, 0, 1, "Trans");
+		ch_StartMovement(e->entity_id.u32, dst_building->entity_id.u32, 0xffffffff, 0, 1, "Trans");
 		((HE_ACTION_RECORD*) ev)->f_d4 = 0;
 	}
-	d3_SelectSceneContext(v4, 1);
+	d3_SelectSceneContext(saved_ctx, 1);
 }
 
 /* --- he_RunTransport.c --- */
@@ -5932,9 +5939,9 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x00573260 */
 /* ADDRESS: GOLDDE 0x0055e3a0 */
-void he_ResetActionEndTime(char* a1)
+void he_ResetActionEndTime(char* action)
 {
-	*(HE_END_TIME_REC*) (a1 + 0x52) = *(HE_END_TIME_REC*) (a1 + 0x44);
+	*(HE_END_TIME_REC*) (action + 0x52) = *(HE_END_TIME_REC*) (action + 0x44);
 }
 
 /* --- he_RunMeisterpruefungFinish.c --- */
@@ -9821,7 +9828,7 @@ extern char g_770b84[];
 extern unsigned short g_6f25b8;
 extern int g_6f2448;
 extern int g_633444;
-static const float g_5ecedc = 0.023809524f;
+static const float k_raid_tier_scale = 0.023809524f;
 
 extern void* cut_FindCutscene(int, int);
 extern int CompareVector3WithinTolerance(float*, float*, float);
@@ -9849,7 +9856,7 @@ void he_RunUeberfall(char* obj)
 	int code;
 	int limit;
 	int r;
-	int v11;
+	int tier;
 
 	code = ((HE_ACTION_RECORD*) obj)->pending_command_id;
 	if (code != -1 && !cm_GetCommandStatus(code)) {
@@ -10014,11 +10021,12 @@ check_raid_proximity:
 					if (code <= 0) {
 						goto next;
 					}
-					if ((int) ((double) *(unsigned int*) (obj + 0xe4) * g_5ecedc) == 0 && code > 100 && code < 500) {
+					if ((int) ((double) *(unsigned int*) (obj + 0xe4) * k_raid_tier_scale) == 0 && code > 100 &&
+						code < 500) {
 						goto accept;
 					}
-					v11 = (int) ((double) *(unsigned int*) (obj + 0xe4) * g_5ecedc);
-					if (v11 == 1) {
+					tier = (int) ((double) *(unsigned int*) (obj + 0xe4) * k_raid_tier_scale);
+					if (tier == 1) {
 						if (code <= 200) {
 							goto check_r;
 						}
@@ -10027,7 +10035,7 @@ check_raid_proximity:
 						}
 						goto accept;
 					}
-					if (v11 == 2) {
+					if (tier == 2) {
 						if (code <= 300) {
 							goto check_r;
 						}
@@ -10036,7 +10044,7 @@ check_raid_proximity:
 						}
 						goto accept;
 					}
-					if (v11 == 3) {
+					if (tier == 3) {
 						if (code <= 500) {
 							goto check_r;
 						}
@@ -10045,7 +10053,7 @@ check_raid_proximity:
 						}
 						goto accept;
 					}
-					if (v11 == 4) {
+					if (tier == 4) {
 						if (code <= 600) {
 							goto check_r;
 						}
@@ -10054,7 +10062,7 @@ check_raid_proximity:
 						}
 						goto accept;
 					}
-					if (v11 == 5 && code > 700) {
+					if (tier == 5 && code > 700) {
 						goto accept;
 					}
 				check_r:
@@ -10537,7 +10545,7 @@ void he_StartFireEvent(char* u)
  * state 3 re-resolves an existing target and copies its clock position. States -2 and -1 share the
  * release body. */
 /* ADDRESS: GOLDDE 0x005644e0 */
-void he_RunFireEvent(char* a0)
+void he_RunFireEvent(char* action)
 {
 	int zero;
 	float best;
@@ -10559,14 +10567,14 @@ void he_RunFireEvent(char* a0)
 	found = (BUILDING_RECORD*) zero;
 	best = 1.0e8f;
 	n = 0;
-	switch (((HE_ACTION_RECORD*) a0)->action_state) {
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		d3snd_QueueSound(-8, zero, "Brand_Beginn", -1, 100);
-		((HE_ACTION_RECORD*) a0)->action_state += 1;
+		((HE_ACTION_RECORD*) action)->action_state += 1;
 		return;
 	case 1:
-		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a0)->f_ec);
-		for (i = 0x10, e = a0 + 0xac; i != 0; i--, e += 4) {
+		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ec);
+		for (i = 0x10, e = action + 0xac; i != 0; i--, e += 4) {
 			if (rec == 0) {
 				continue;
 			}
@@ -10592,20 +10600,20 @@ void he_RunFireEvent(char* a0)
 			}
 		}
 		if (found != 0) {
-			((HE_ACTION_RECORD*) a0)->f_ec = found->entity_id.s32;
+			((HE_ACTION_RECORD*) action)->f_ec = found->entity_id.s32;
 		}
 		else {
-			((HE_ACTION_RECORD*) a0)->f_ec = -1;
+			((HE_ACTION_RECORD*) action)->f_ec = -1;
 		}
-		*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) a0)->action_state += 1;
+		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
+		((HE_ACTION_RECORD*) action)->action_state += 1;
 		return;
 	case 2:
-		if (((HE_ACTION_RECORD*) a0)->f_ec != -1) {
-			rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a0)->f_ec);
+		if (((HE_ACTION_RECORD*) action)->f_ec != -1) {
+			rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ec);
 			n = zero;
 			if (rec != (char*) zero) {
-				e = a0 + 0xac;
+				e = action + 0xac;
 				while (1) {
 					if (n >= 0x10) {
 						break;
@@ -10631,7 +10639,7 @@ void he_RunFireEvent(char* a0)
 						} m; /* 0xf8 */
 
 						*(int*) e = -1;
-						hi = ((HE_ACTION_RECORD*) a0)->house;
+						hi = ((HE_ACTION_RECORD*) action)->house;
 						m.type = 0x4f;
 						m.sender = *(int*) (gm_EntityIdField + hi * 0x21c);
 						hi = *(int*) (rec + 1);
@@ -10641,25 +10649,25 @@ void he_RunFireEvent(char* a0)
 						m.target = hi;
 						m.f_5c = 0x19;
 						m.f_b0 = 1;
-						m.f_a4 = ((HE_ACTION_RECORD*) a0)->serial;
+						m.f_a4 = ((HE_ACTION_RECORD*) action)->serial;
 						cm_SendCopyEntityData((char*) &m);
 					}
 					n++;
 					e += 4;
 				}
 			}
-			*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-			gm_AddTime((pos14_7f4c00*) (a0 + 0x52), zero, 10, zero);
-			((HE_ACTION_RECORD*) a0)->action_state = 1;
+			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
+			gm_AddTime((pos14_7f4c00*) (action + 0x52), zero, 10, zero);
+			((HE_ACTION_RECORD*) action)->action_state = 1;
 			return;
 		}
-		((HE_ACTION_RECORD*) a0)->action_state += 1;
+		((HE_ACTION_RECORD*) action)->action_state += 1;
 		return;
 	case 3:
 		rec = he_StartHandlungSearch(1, zero, 0x4f);
 		if (rec != (char*) zero) {
 			do {
-				if (*(int*) (rec + 0xf8) == ((HE_ACTION_RECORD*) a0)->serial) {
+				if (*(int*) (rec + 0xf8) == ((HE_ACTION_RECORD*) action)->serial) {
 					break;
 				}
 				rec = he_fn_Handlung();
@@ -10667,15 +10675,15 @@ void he_RunFireEvent(char* a0)
 		}
 		if (rec == (char*) zero) {
 			d3snd_QueueSound(-8, zero, "Brand_Ende", -1, 100);
-			he_FreeAction(a0);
+			he_FreeAction(action);
 			return;
 		}
-		*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (a0 + 0x52), zero, 10, zero);
+		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
+		gm_AddTime((pos14_7f4c00*) (action + 0x52), zero, 10, zero);
 		return;
 	case -2:
 	case -1:
-		he_FreeAction(a0);
+		he_FreeAction(action);
 		return;
 	}
 }
@@ -11619,14 +11627,14 @@ extern char gm_InWorldHud;
 /* ADDRESS: GOLDDETL 0x005548e0 */
 /* ADDRESS: GOLD 0x00566570 */
 /* ADDRESS: GOLDDE 0x005662d0 */
-void he_StartNightWatchmanAnnouncements(char* a0)
+void he_StartNightWatchmanAnnouncements(char* action)
 {
-	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-	*(pos14_7f4c00*) (a0 + 0x44) = gm_GameTime;
-	*(int*) (a0 + 0xac) = (int) gm_RandomMod(5) - 5;
-	*(unsigned short*) (a0 + 0x56) =
+	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
+	*(pos14_7f4c00*) (action + 0x44) = gm_GameTime;
+	*(int*) (action + 0xac) = (int) gm_RandomMod(5) - 5;
+	*(unsigned short*) (action + 0x56) =
 		(int) *(float*) (gm_GetSeason((char*) &gm_GameTime) * 4 + (int) &gm_BuildingOpenHours);
-	*(int*) (a0 + 0x58) = 0;
+	*(int*) (action + 0x58) = 0;
 }
 
 /* Night-watchman clock action: starts the evening/morning announce sequence

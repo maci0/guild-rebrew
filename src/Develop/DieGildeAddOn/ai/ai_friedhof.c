@@ -337,24 +337,25 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 /* ADDRESS: GOLDTL 0x0048fa60 */
 /* ADDRESS: GOLDDETL 0x0047e930 */
 /* ADDRESS: GOLDDE 0x004904c0 */
-int ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p)
+int ai_SendHauchDesVerfalls(char* actor, char* home, int req, char* out)
 {
 	char msg[0xf8];
 
+	(void) req;
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x89;
 	msg[0x36] = 1;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (a1 + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = ((BUILDING_RECORD*) a2)->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
-	((HE_MESSAGE_89*) msg)->f_5c = *(int*) (p + 0xc);
-	((HE_MESSAGE_89*) msg)->f_60 = *(int*) (p + 4);
-	((HE_MESSAGE_89*) msg)->f_64 = *(int*) (p + 0x10);
-	((HE_MESSAGE_89*) msg)->f_58 = *(int*) (p + 8);
-	((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (p + 4);
+	((HE_MESSAGE_89*) msg)->f_5c = *(int*) (out + 0xc);
+	((HE_MESSAGE_89*) msg)->f_60 = *(int*) (out + 4);
+	((HE_MESSAGE_89*) msg)->f_64 = *(int*) (out + 0x10);
+	((HE_MESSAGE_89*) msg)->f_58 = *(int*) (out + 8);
+	((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (out + 4);
 	cm_SendCopyEntityData(msg);
 	return 0x3d;
 }
@@ -409,7 +410,7 @@ int ai_RunDeathPact(char* actor, char* home, int req, char* out)
 /* ADDRESS: GOLD 0x00490680 */
 /* ADDRESS: GOLDDETL 0x0047eb00 */
 /* ADDRESS: GOLDDE 0x00490690 */
-int ai_StartGraveyardOwner(int a1, char* e, int a3, Blk24* o1, Blk24* o2)
+int ai_StartGraveyardOwner(int action, char* e, int busy, Blk24* o1, Blk24* o2)
 {
 	char* target;
 	int res[4];
@@ -426,10 +427,10 @@ int ai_StartGraveyardOwner(int a1, char* e, int a3, Blk24* o1, Blk24* o2)
 	res[3] = 0;
 	f.mask = 0x20000000;
 	f.b = 0;
-	if (a3 != 0) {
+	if (busy != 0) {
 		return 0;
 	}
-	if (a1 != 0x3d && a1 != 0) {
+	if (action != 0x3d && action != 0) {
 		return 0;
 	}
 	if (e[2] == 3) {

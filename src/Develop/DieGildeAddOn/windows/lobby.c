@@ -121,7 +121,7 @@ int* tp_d3_SceneState;
 /* ADDRESS: GOLDDETL 0x005783a0 */
 int d2_RunNetLobbySetup(void)
 {
-	char v11[0x100];
+	char err_buf[0x100];
 	char profileText[0x100];
 	char inputText[0x48];
 	int ret = 0;
@@ -229,8 +229,8 @@ int d2_RunNetLobbySetup(void)
 		cm_StepCommandQueue();
 	}
 	if (cm_GetCommandStatus(d) == 2) {
-		io_FormatTextBuffer(v11, 0x88);
-		d2_ShowModalMessageBox(v11, 0x100);
+		io_FormatTextBuffer(err_buf, 0x88);
+		d2_ShowModalMessageBox(err_buf, 0x100);
 		return -1;
 	}
 	d = lb_RequestPlayerList();
@@ -901,7 +901,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00593ff0 */
-int d2_ChooseProfession(int a1)
+int d2_ChooseProfession(int flags)
 {
 	int grp;
 	int r;
@@ -948,7 +948,7 @@ int d2_ChooseProfession(int a1)
 		d2_AddToRadioGroup(grp, h);
 	}
 	d2_DialogButtonAction = -1;
-	while (main_RunFrameLoop((void*) d2_ShowChooseProfessionDialog, a1) != 0) {
+	while (main_RunFrameLoop((void*) d2_ShowChooseProfessionDialog, flags) != 0) {
 		d2_UpdateRadioGroup(grp);
 		if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < 11; i++) {

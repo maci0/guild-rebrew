@@ -1831,13 +1831,13 @@ void d2_DrawSurfaceQuad(int x, int y, int w, int h, Tex_d2_DrawSurfaceQuad* tex,
 
 /* ADDRESS: GOLDTL 0x0047c9c0 */
 /* ADDRESS: GOLDDETL 0x0046b990 */
-void d2_DrawTexturedQuad(int a1, int a2, int a3, int a4, int tex, float alpha)
+void d2_DrawTexturedQuad(int x, int y, int w, int h, int tex, float alpha)
 {
 	Quad quad;
 	float t;
 	int i;
 
-	if (d2_BuildQuadVertices(a1, a2, a3, a4, &quad) == 0) {
+	if (d2_BuildQuadVertices(x, y, w, h, (Vtx*) &quad) == 0) {
 		return;
 	}
 	d2_SetQuadAlpha(&quad, (int) (alpha * 255.0f));

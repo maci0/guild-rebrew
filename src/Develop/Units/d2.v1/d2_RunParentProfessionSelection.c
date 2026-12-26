@@ -135,7 +135,7 @@ int d2_RunParentProfessionSelection(void)
 	int base;
 	int sub;
 	int empty;
-	VirtFn fn;
+	VirtFn callback;
 
 	spr = 0;
 	memset(&d2_ParentSelection, 0, sizeof(d2_ParentSelection));
@@ -147,9 +147,9 @@ int d2_RunParentProfessionSelection(void)
 	if (base != 0) {
 		sub = *(int*) (base + 0x3c8);
 		if (sub != 0) {
-			fn = *(VirtFn*) (sub + 0x210);
-			if (fn != 0) {
-				fn(base, 4, sub + 0x214, 0);
+			callback = *(VirtFn*) (sub + 0x210);
+			if (callback != 0) {
+				callback(base, 4, sub + 0x214, 0);
 			}
 		}
 	}
@@ -343,9 +343,9 @@ int d2_RunParentProfessionSelection(void)
 	if (base != (int) obj2) {
 		sub = *(int*) (base + 0x3c8);
 		if (sub != (int) obj2) {
-			fn = *(VirtFn*) (sub + 0x294);
-			if (fn != (VirtFn) obj2) {
-				fn(base, 5, sub + 0x298, (int) obj2);
+			callback = *(VirtFn*) (sub + 0x294);
+			if (callback != (VirtFn) obj2) {
+				callback(base, 5, sub + 0x298, (int) obj2);
 			}
 		}
 	}

@@ -1605,12 +1605,12 @@ void d2_ShutdownOverlayState(void)
 /* ADDRESS: GOLDTL 0x00473f50 */
 /* ADDRESS: GOLDDETL 0x00466c50 */
 /* ADDRESS: GOLDDE 0x004774a0 */
-void d2_UpdateSpinValue(Spin* p, int v, int a3, int a4)
+void d2_UpdateSpinValue(Spin* p, int start_value, int start_mouse_y, int current_mouse_y)
 {
 	int step;
 
 	step = d2_GetValueStep((char*) p);
-	p->value = v - step * ((a4 - a3) / 4);
+	p->value = start_value - step * ((current_mouse_y - start_mouse_y) / 4);
 	if (p->value > p->max) {
 		p->value = p->max;
 	}

@@ -93,12 +93,15 @@ int hst_ParseDate(int key, int flags, int* out, char* text);
 /* ADDRESS: GOLDTL 0x004b0b30 */
 /* ADDRESS: GOLDDETL 0x0049ee50 */
 /* ADDRESS: GOLDDE 0x004b09f0 */
-int hst_HandleGesetz(int a1, int a2, char* arg)
+int hst_HandleGesetz(int unused1, int unused2, char* arg)
 {
 	int ids[2];
 	int i;
 	int n;
 	int id;
+
+	(void) unused1;
+	(void) unused2;
 
 	if (*arg != '-') {
 		return 0;
@@ -843,10 +846,13 @@ int hst_TriggerDueEvent(void)
 /* ADDRESS: GOLDDE 0x004b1bd0 */
 /* ADDRESS: GOLD 0x004b1bd0 */
 /* ADDRESS: GOLDTL 0x004b1d10 */
-int gm_ParsePlagueCommand(int a1, int a2, char* s)
+int gm_ParsePlagueCommand(int unused1, int unused2, char* s)
 {
 	char buf[0xf8];
 	int v;
+
+	(void) unused1;
+	(void) unused2;
 
 	if (*s != '-') {
 		return 0;

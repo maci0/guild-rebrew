@@ -188,17 +188,17 @@ void main_ClearStartupBuffer(void)
 /* ADDRESS: GOLDDE 0x00587e00 */
 void d2_UpdateSceneTooltip(void)
 {
-	int v6;
-	int v7;
+	int building_id;
+	int contact_id;
 	unsigned short* p;
 	unsigned short* q;
-	int v4;
+	int object_id;
 	unsigned char* def;
 
-	v6 = 0;
+	building_id = 0;
 	p = 0;
-	v7 = 0;
-	v4 = 0;
+	contact_id = 0;
+	object_id = 0;
 	if ((d2_HoverLatchedFlag == -1 && d2_SceneTooltipEntityId != -1) ||
 		(d2_TooltipHoveredObject != 0 && io_MiddleButtonHeld == 0 && d2_SceneTooltipFormId != -1)) {
 		d2_DestroyForm(d2_SceneTooltipFormId);
@@ -206,15 +206,15 @@ void d2_UpdateSceneTooltip(void)
 		d2_SceneTooltipWindowId = -1;
 		d2_SceneTooltipEntityId = -1;
 		d2_TooltipHoveredObject = 0;
-		v7 = 0;
+		contact_id = 0;
 		CursorOsBypass = 1;
 		io_SetMouseCursorPos(TOOLTIP_MOUSE_X, TOOLTIP_MOUSE_Y);
 	}
 	if (((int) d2_HoveredSceneObject) != 0 && d2_TooltipHoveredObject != ((int) d2_HoveredSceneObject) &&
 		io_MiddleButtonHeld != 0) {
-		v4 = sv_HoveredObjekt != 0 ? *sv_HoveredObjekt : 0;
-		if (v4 == 0) {
-			v7 = ((int) d2_HoveredSceneObject);
+		object_id = sv_HoveredObjekt != 0 ? *sv_HoveredObjekt : 0;
+		if (object_id == 0) {
+			contact_id = ((int) d2_HoveredSceneObject);
 		}
 		d2_TooltipHoveredObject = ((int) d2_HoveredSceneObject);
 		d2_SceneTooltipEntityId = -1;
@@ -233,61 +233,61 @@ void d2_UpdateSceneTooltip(void)
 				(unsigned int) q >= (unsigned int) lpGebaeudeINST &&
 				(unsigned int) q < (unsigned int) lpGebaeudeINST + 0xa900
 			) {
-				v6 = *(unsigned char*) q;
-				if (v6 >= 0x58) {
-					v6 = 0;
+				building_id = *(unsigned char*) q;
+				if (building_id >= 0x58) {
+					building_id = 0;
 				}
 			}
 			else if (
 				(unsigned int) q >= (unsigned int) lpGebaeudePROT &&
 				(unsigned int) q < (unsigned int) lpGebaeudePROT + 0xca78
 			) {
-				v6 = ((int) q - (int) lpGebaeudePROT) / 0x24d;
+				building_id = ((int) q - (int) lpGebaeudePROT) / 0x24d;
 			}
 			else if (
 				(unsigned int) q >= (unsigned int) lpObjekteINST &&
 				(unsigned int) q < (unsigned int) lpObjekteINST + 0x14f218
 			) {
-				v4 = *q;
-				if (v4 >= 0x2dc) {
-					v4 = 0;
+				object_id = *q;
+				if (object_id >= 0x2dc) {
+					object_id = 0;
 				}
 			}
 			else if (
 				(unsigned int) q >= (unsigned int) ((unsigned char*) lpObjektePROT) &&
 				(unsigned int) q < (unsigned int) ((unsigned char*) lpObjektePROT) + 0xb9dc
 			) {
-				v4 = ((int) q - (int) ((unsigned char*) lpObjektePROT)) / 0x41;
+				object_id = ((int) q - (int) ((unsigned char*) lpObjektePROT)) / 0x41;
 			}
 		}
 		else if (d2_HoverLatchedFlag >= 0xdf && d2_HoverLatchedFlag < 0x427) {
-			v4 = d2_HoverLatchedFlag - 0xdf;
+			object_id = d2_HoverLatchedFlag - 0xdf;
 		}
 		else if (d2_HoverLatchedFlag >= 0x427 && d2_HoverLatchedFlag < 0x47f) {
-			v6 = d2_HoverLatchedFlag - 0x427;
+			building_id = d2_HoverLatchedFlag - 0x427;
 		}
 		d2_TooltipHoveredObject = 0;
 	}
-	if (v4 != 0 || v6 != 0 || v7 != 0 || p != 0) {
+	if (object_id != 0 || building_id != 0 || contact_id != 0 || p != 0) {
 		if (d2_SceneTooltipFormId != -1) {
 			d2_DestroyForm(d2_SceneTooltipFormId);
 			d2_SceneTooltipFormId = -1;
 			d2_SceneTooltipWindowId = -1;
 		}
-		if (v4 != 0) {
-			def = ((unsigned char*) lpObjektePROT) + v4 * 0x41;
+		if (object_id != 0) {
+			def = ((unsigned char*) lpObjektePROT) + object_id * 0x41;
 			if (*def == 0x20 || *def == 0x17 || *def == 0x25 || *def == 0x27) {
-				d2_SceneTooltipFormId = d2_ShowObjectTooltip(v4);
+				d2_SceneTooltipFormId = d2_ShowObjectTooltip(object_id);
 			}
 			else {
-				d2_SceneTooltipFormId = d2_OpenObjektUpgradeTooltip(v4);
+				d2_SceneTooltipFormId = d2_OpenObjektUpgradeTooltip(object_id);
 			}
 		}
-		else if (v6 != 0) {
-			d2_SceneTooltipFormId = d2_CreateGebaeudeTooltip(v6);
+		else if (building_id != 0) {
+			d2_SceneTooltipFormId = d2_CreateGebaeudeTooltip(building_id);
 		}
-		else if (v7 != 0) {
-			d2_SceneTooltipFormId = d2_ShowContactTooltip(v7);
+		else if (contact_id != 0) {
+			d2_SceneTooltipFormId = d2_ShowContactTooltip((char*) contact_id);
 		}
 		else if (p != 0) {
 			d2_SceneTooltipFormId = d2_ShowPersonTooltip(p);

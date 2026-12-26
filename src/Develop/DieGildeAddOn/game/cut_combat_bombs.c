@@ -386,7 +386,7 @@ int d3_UpdateMineExplosions(void)
 	int i;
 	int* q;
 	float position[4];
-	float v7[4];
+	float direction[4];
 	unsigned char color[4];
 
 	world = *(int*) (((char*) d3_ActiveScene) + 0xb0);
@@ -403,10 +403,10 @@ int d3_UpdateMineExplosions(void)
 				position[1] = -90.0f;
 				position[2] = 190.0f;
 				*(int*) &position[3] = 0;
-				v7[0] = -50.0f;
-				v7[1] = 0.0f;
-				v7[2] = 38.0f;
-				*(int*) &v7[3] = 0;
+				direction[0] = -50.0f;
+				direction[1] = 0.0f;
+				direction[2] = 38.0f;
+				*(int*) &direction[3] = 0;
 				position[0] = *(float*) (p0 + 0x4c);
 				color[2] = 0xc0;
 				color[1] = 0xc0;
@@ -424,7 +424,7 @@ int d3_UpdateMineExplosions(void)
 					150.0f,
 					140.0f,
 					35.0f,
-					v7,
+					direction,
 					0x190,
 					6,
 					*(int*) color

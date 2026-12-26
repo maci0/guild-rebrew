@@ -857,7 +857,7 @@ end:
 /* ADDRESS: GOLDTL 0x004d1790 */
 /* ADDRESS: GOLDDETL 0x004bea80 */
 /* ADDRESS: GOLDDE 0x004d0740 */
-void cut_UpdateCombatSelectionBox(int a0)
+void cut_UpdateCombatSelectionBox(int context)
 {
 	char** q;
 	char* o;
@@ -892,7 +892,7 @@ void cut_UpdateCombatSelectionBox(int a0)
 				if (o[8] == 0) {
 					continue;
 				}
-				if (!cut_DispatchTacticalOrder((char*) a0, o)) {
+				if (!cut_DispatchTacticalOrder((char*) context, o)) {
 					continue;
 				}
 				if (cut_ActivePlayerEntity == cut_CombatDefenderEntity) {

@@ -385,7 +385,7 @@ int cut_FindCutsceneById(int);
 /* ADDRESS: GOLD 0x005194f0 */
 /* ADDRESS: GOLDDETL 0x00507760 */
 /* ADDRESS: GOLDDE 0x005194c0 */
-int ls_WriteSaveHeader(void* f, int a1)
+int ls_WriteSaveHeader(void* f, int flags)
 {
 	char b0;
 	char b1;
@@ -419,7 +419,7 @@ int ls_WriteSaveHeader(void* f, int a1)
 	if (vfs_fwrite(&version, 4, 1, f) <= 0) {
 		goto fail;
 	}
-	if (vfs_fwrite(&a1, 1, 1, f) <= 0) {
+	if (vfs_fwrite(&flags, 1, 1, f) <= 0) {
 		goto fail;
 	}
 

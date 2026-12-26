@@ -43,57 +43,57 @@ int d2_RunChooseHistoryDialog(void)
 	int again;
 	int firstOption;
 	int lastOption;
-	int v12;
-	int v13;
-	int v2;
+	int secondOption;
+	int mission;
+	int reenter;
 	int obj;
-	int v4;
+	int radio_group;
 	int intro;
 
 	again = 0;
 	retry = 0;
-	v12 = -1;
-	v13 = 0xff;
-	v2 = 0;
+	secondOption = -1;
+	mission = 0xff;
+	reenter = 0;
 	obj = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	if (main_GetLanguage()) {
-		v4 = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac4, 0x1ac2, 0x1ac4, 1);
-		firstOption = d2_GetWindowListItem(obj, 0, v4);
-		lastOption = d2_GetWindowListItem(obj, 0, v4 + 1);
-		v4 = d2_GetWindowListItem(obj, 0, v4 + 2);
-		v4 = d2_CreateRadioGroup(3, firstOption, lastOption, v4);
+		radio_group = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac4, 0x1ac2, 0x1ac4, 1);
+		firstOption = d2_GetWindowListItem(obj, 0, radio_group);
+		lastOption = d2_GetWindowListItem(obj, 0, radio_group + 1);
+		radio_group = d2_GetWindowListItem(obj, 0, radio_group + 2);
+		radio_group = d2_CreateRadioGroup(3, firstOption, lastOption, radio_group);
 	}
 	else {
-		v4 = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac3, 0x1ac4, 0x1ac2, 0x1ac3, 0x1ac4, 1);
-		firstOption = d2_GetWindowListItem(obj, 0, v4);
-		v12 = d2_GetWindowListItem(obj, 0, v4 + 1);
-		lastOption = d2_GetWindowListItem(obj, 0, v4 + 2);
-		v4 = d2_GetWindowListItem(obj, 0, v4 + 3);
-		v4 = d2_CreateRadioGroup(4, firstOption, v12, lastOption, v4);
+		radio_group = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac3, 0x1ac4, 0x1ac2, 0x1ac3, 0x1ac4, 1);
+		firstOption = d2_GetWindowListItem(obj, 0, radio_group);
+		secondOption = d2_GetWindowListItem(obj, 0, radio_group + 1);
+		lastOption = d2_GetWindowListItem(obj, 0, radio_group + 2);
+		radio_group = d2_GetWindowListItem(obj, 0, radio_group + 3);
+		radio_group = d2_CreateRadioGroup(4, firstOption, secondOption, lastOption, radio_group);
 	}
 	intro = d2_HistorySpeedMode;
 	if (intro == 0) {
-		d2_SelectRadioGroup(v4, 2);
+		d2_SelectRadioGroup(radio_group, 2);
 	}
 	else if (intro == 1) {
-		d2_SelectRadioGroup(v4, 0);
+		d2_SelectRadioGroup(radio_group, 0);
 	}
 	else if (intro == 2) {
-		d2_SelectRadioGroup(v4, 1);
+		d2_SelectRadioGroup(radio_group, 1);
 	}
 	while (main_RunFrameLoop((int) d2_RunChooseHistoryDialog, 0xc6) != 0) {
-		d2_UpdateRadioGroup(v4);
+		d2_UpdateRadioGroup(radio_group);
 		if (io_RightButtonReleased || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 0 || io_LastKeyScancode == 0x1c || retry || v2) {
-			if (!v2) {
+		if (d2_DialogButtonAction == 0 || io_LastKeyScancode == 0x1c || retry || reenter) {
+			if (!reenter) {
 				if (d2_CurrentElementId == firstOption) {
 					hst_SetHistoryScrollModeFlag(1);
 				}
-				else if (d2_CurrentElementId == v12) {
+				else if (d2_CurrentElementId == secondOption) {
 					hst_SetHistoryScrollModeFlag(2);
 				}
 				else if (d2_CurrentElementId == lastOption || io_LastKeyScancode == 0x1c) {
@@ -101,27 +101,27 @@ int d2_RunChooseHistoryDialog(void)
 				}
 				d2_HistorySpeedMode = hst_HistoryTextActive;
 				if (d2_HistorySpeedMode == 0) {
-					d2_SelectRadioGroup(v4, 2);
+					d2_SelectRadioGroup(radio_group, 2);
 				}
 				else if (d2_HistorySpeedMode == 1) {
-					d2_SelectRadioGroup(v4, 0);
+					d2_SelectRadioGroup(radio_group, 0);
 				}
 				else if (d2_HistorySpeedMode == 2) {
-					d2_SelectRadioGroup(v4, 1);
+					d2_SelectRadioGroup(radio_group, 1);
 				}
 				d2_SetFormVisibility(obj, 0);
-				v13 = d2_RunChooseMissionDialogGold();
+				mission = d2_RunChooseMissionDialogGold();
 				d2_SetFormVisibility(obj, 1);
 			}
 			d2_SetFormVisibility(obj, 0);
 			retry = 0;
-			if (v13 != 0xff || v2) {
-				*(int*) (d2_MenuPlayerSetup + 0x4c) = v13;
-				if (!v2) {
+			if (mission != 0xff || reenter) {
+				*(int*) (d2_MenuPlayerSetup + 0x4c) = mission;
+				if (!reenter) {
 					main_LoopFlags = 0x12d6;
 					cut_WaitForScript(cut_PlayEventScript("Startmenu/B_Persoenliches.esc"));
 				}
-				v2 = 0;
+				reenter = 0;
 				again = d2_RunChoosePlayerDialog(0xc6, 0);
 				if (again == 0) {
 					main_LoopFlags = 0x12d6;
@@ -160,7 +160,7 @@ int d2_RunChooseHistoryDialog(void)
 				else if (intro == -1) {
 					again = 0;
 				label_53dfae:
-					v2 = 1;
+					reenter = 1;
 				}
 			}
 		label_setvis:
@@ -172,7 +172,7 @@ int d2_RunChooseHistoryDialog(void)
 			}
 		}
 	}
-	d2_ClearRadioGroup(v4);
+	d2_ClearRadioGroup(radio_group);
 	d2_DestroyForm(obj);
 	if (again) {
 		*(int*) &gm_ClientModeFlags |= 8;
@@ -229,57 +229,57 @@ int d2_RunChooseHistoryDialog(void)
 	int again;
 	int firstOption;
 	int lastOption;
-	int v12;
-	int v13;
-	int v2;
+	int secondOption;
+	int mission;
+	int reenter;
 	int obj;
-	int v4;
+	int radio_group;
 	int intro;
 
 	again = 0;
 	retry = 0;
-	v12 = -1;
-	v13 = 0xff;
-	v2 = 0;
+	secondOption = -1;
+	mission = 0xff;
+	reenter = 0;
 	obj = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	if (main_GetLanguage()) {
-		v4 = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac4, 0x1ac2, 0x1ac4, 1);
-		firstOption = d2_GetWindowListItem(obj, 0, v4);
-		lastOption = d2_GetWindowListItem(obj, 0, v4 + 1);
-		v4 = d2_GetWindowListItem(obj, 0, v4 + 2);
-		v4 = d2_CreateRadioGroup(3, firstOption, lastOption, v4);
+		radio_group = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac4, 0x1ac2, 0x1ac4, 1);
+		firstOption = d2_GetWindowListItem(obj, 0, radio_group);
+		lastOption = d2_GetWindowListItem(obj, 0, radio_group + 1);
+		radio_group = d2_GetWindowListItem(obj, 0, radio_group + 2);
+		radio_group = d2_CreateRadioGroup(3, firstOption, lastOption, radio_group);
 	}
 	else {
-		v4 = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac3, 0x1ac4, 0x1ac2, 0x1ac3, 0x1ac4, 1);
-		firstOption = d2_GetWindowListItem(obj, 0, v4);
-		v12 = d2_GetWindowListItem(obj, 0, v4 + 1);
-		lastOption = d2_GetWindowListItem(obj, 0, v4 + 2);
-		v4 = d2_GetWindowListItem(obj, 0, v4 + 3);
-		v4 = d2_CreateRadioGroup(4, firstOption, v12, lastOption, v4);
+		radio_group = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac3, 0x1ac4, 0x1ac2, 0x1ac3, 0x1ac4, 1);
+		firstOption = d2_GetWindowListItem(obj, 0, radio_group);
+		secondOption = d2_GetWindowListItem(obj, 0, radio_group + 1);
+		lastOption = d2_GetWindowListItem(obj, 0, radio_group + 2);
+		radio_group = d2_GetWindowListItem(obj, 0, radio_group + 3);
+		radio_group = d2_CreateRadioGroup(4, firstOption, secondOption, lastOption, radio_group);
 	}
 	intro = d2_HistorySpeedMode;
 	if (intro == 0) {
-		d2_SelectRadioGroup(v4, 2);
+		d2_SelectRadioGroup(radio_group, 2);
 	}
 	else if (intro == 1) {
-		d2_SelectRadioGroup(v4, 0);
+		d2_SelectRadioGroup(radio_group, 0);
 	}
 	else if (intro == 2) {
-		d2_SelectRadioGroup(v4, 1);
+		d2_SelectRadioGroup(radio_group, 1);
 	}
 	while (main_RunFrameLoop((int) d2_RunChooseHistoryDialog, 0xc6) != 0) {
-		d2_UpdateRadioGroup(v4);
+		d2_UpdateRadioGroup(radio_group);
 		if (io_RightButtonReleased || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2 || io_LastKeyScancode == 0x1c || retry || v2) {
-			if (!v2) {
+		if (d2_DialogButtonAction == 2 || io_LastKeyScancode == 0x1c || retry || reenter) {
+			if (!reenter) {
 				if (d2_CurrentElementId == firstOption) {
 					hst_SetHistoryScrollModeFlag(1);
 				}
-				else if (d2_CurrentElementId == v12) {
+				else if (d2_CurrentElementId == secondOption) {
 					hst_SetHistoryScrollModeFlag(2);
 				}
 				else if (d2_CurrentElementId == lastOption || io_LastKeyScancode == 0x1c) {
@@ -287,27 +287,27 @@ int d2_RunChooseHistoryDialog(void)
 				}
 				d2_HistorySpeedMode = hst_HistoryTextActive;
 				if (d2_HistorySpeedMode == 0) {
-					d2_SelectRadioGroup(v4, 2);
+					d2_SelectRadioGroup(radio_group, 2);
 				}
 				else if (d2_HistorySpeedMode == 1) {
-					d2_SelectRadioGroup(v4, 0);
+					d2_SelectRadioGroup(radio_group, 0);
 				}
 				else if (d2_HistorySpeedMode == 2) {
-					d2_SelectRadioGroup(v4, 1);
+					d2_SelectRadioGroup(radio_group, 1);
 				}
 				d2_SetFormVisibility(obj, 0);
-				v13 = d2_RunChooseMissionDialog();
+				mission = d2_RunChooseMissionDialog();
 				d2_SetFormVisibility(obj, 1);
 			}
 			d2_SetFormVisibility(obj, 0);
 			retry = 0;
-			if (v13 != 0xff || v2) {
-				*(int*) (d2_MenuPlayerSetup + 0x4c) = v13;
-				if (!v2) {
+			if (mission != 0xff || reenter) {
+				*(int*) (d2_MenuPlayerSetup + 0x4c) = mission;
+				if (!reenter) {
 					main_LoopFlags = 0x12d6;
 					cut_WaitForScript(cut_PlayEventScript("Startmenu/B_Persoenliches.esc"));
 				}
-				v2 = 0;
+				reenter = 0;
 				again = d2_RunChoosePlayerDialog(0xc6, 0);
 				if (again == 0) {
 					main_LoopFlags = 0x12d6;
@@ -346,7 +346,7 @@ int d2_RunChooseHistoryDialog(void)
 				else if (intro == -1) {
 					again = 0;
 				label_53dfae:
-					v2 = 1;
+					reenter = 1;
 				}
 			}
 		label_setvis:
@@ -358,7 +358,7 @@ int d2_RunChooseHistoryDialog(void)
 			}
 		}
 	}
-	d2_ClearRadioGroup(v4);
+	d2_ClearRadioGroup(radio_group);
 	d2_DestroyForm(obj);
 	if (again) {
 		*(int*) &gm_ClientModeFlags |= 8;

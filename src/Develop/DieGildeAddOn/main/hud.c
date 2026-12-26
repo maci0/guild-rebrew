@@ -2430,9 +2430,9 @@ int d2_BlitSurface(int x, int y, int w, int h, char* src, int sx, int sy, int ds
 /* ADDRESS: GOLDDE 0x005229b0 */
 void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 {
-	int v9;
-	int v6;
-	int v7;
+	int room_idx;
+	int idx;
+	int val;
 	int x;
 	int y;
 	int id;
@@ -2442,7 +2442,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 #endif
 	char name[128];
 	char path[128];
-	OBJECT_INSTANCE* v8;
+	OBJECT_INSTANCE* obj_inst;
 	BUILDING_PROTOTYPE* bp;
 	char* p;
 	char* q;
@@ -2479,17 +2479,17 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 		} while (c);
 		strupr(name);
 		sprintf(path, "_STADTWAPPEN_%s", name);
-		v6 = d2_FindResourceByName(path);
-		if (v6 == -1) {
-			v6 = d2_FindResourceByName("_STADTWAPPEN_BERLIN");
+		idx = d2_FindResourceByName(path);
+		if (idx == -1) {
+			idx = d2_FindResourceByName("_STADTWAPPEN_BERLIN");
 		}
-		v7 = (int) d2_GetResourceData(v6);
+		val = (int) d2_GetResourceData(idx);
 #if defined(REBREW_GOLD)
 		d2_DrawSpriteFromSet(
 			d2_ViewportWidth - 0x6e,
 			0x5b,
 			d2_ScreenSurface,
-			(char*) v7,
+			(char*) val,
 			(unsigned char) (d2_ResourceOffset + 1)
 		);
 #else
@@ -2497,7 +2497,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 			d2_ViewportWidth - 0x6e,
 			0x5b,
 			d2_ScreenSurface,
-			(D2_SPRITE_SET*) v7,
+			(D2_SPRITE_SET*) val,
 			d2_ResourceOffset + 1
 		);
 #endif
@@ -2538,109 +2538,116 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 				y < *(int*) (d2_GroundplanMaskSurface + 8)) {
 				d2_LockSurface(d2_GroundplanMaskSurface);
 				d2_ReadSurfacePixel(x, y, (int) d2_GroundplanMaskSurface, (unsigned char*) key);
-				v6 = 0;
+				idx = 0;
 				q = (char*) d2_GroundplanMarkerColors;
 				do {
 					if (!d2_CompareRgb(key, q)) {
 						break;
 					}
 					q += 3;
-					v6++;
+					idx++;
 				} while ((int) q < (int) d2_GroundplanMarkerColors + (int) sizeof(d2_GroundplanMarkerColors));
 				d2_UnlockSurface(d2_GroundplanMaskSurface);
-				if (v6 < 0xf) {
+				if (idx < 0xf) {
 					if (d2_VisitedBuilding) {
-						v8 = 0;
+						obj_inst = 0;
 						bp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *d2_VisitedBuilding];
-						v9 = 0;
+						room_idx = 0;
 						if (bp->category == 2) {
-							v8 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (d2_VisitedBuilding + 0x5d), 1, 4, 2);
-							while (v8) {
-								if (v8->type.u16 != 0xfd) {
-									if (v9 == v6) {
+							obj_inst =
+								(OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (d2_VisitedBuilding + 0x5d), 1, 4, 2);
+							while (obj_inst) {
+								if (obj_inst->type.u16 != 0xfd) {
+									if (room_idx == idx) {
 										break;
 									}
-									v9++;
+									room_idx++;
 								}
-								v8 = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+								obj_inst = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 							}
 						}
 						else {
-							for (v7 = 0; v7 < 0x40; v7++) {
-								if (bp->components[v7] != 0xffff) {
-									s = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[bp->components[v7] & 0x7fff].kind;
-									id = bp->components[v7] & 0x7fff;
+							for (val = 0; val < 0x40; val++) {
+								if (bp->components[val] != 0xffff) {
+									s = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[bp->components[val] & 0x7fff].kind;
+									id = bp->components[val] & 0x7fff;
 									if ((*s == 2 || *s == 6) && id != 0xfd) {
-										if (v9 == v6) {
-											v8 = (OBJECT_INSTANCE*)
+										if (room_idx == idx) {
+											obj_inst = (OBJECT_INSTANCE*)
 												gm_QueryEntities(*(int*) (d2_VisitedBuilding + 0x5d), 1, 0, id);
 											break;
 										}
-										v9++;
+										room_idx++;
 									}
 								}
 							}
 						}
 						if (io_LeftButtonPressed) {
-							if (!v8) {
+							if (!obj_inst) {
 								goto update_interior_selection;
 							}
-							if (v8->type.u16 != *(unsigned short*) sv_SelectedBuilding &&
-								d2_DispatchTutorialEvent(0x19, (int) d2_VisitedBuilding, 0, v8->type.u16) == 1 &&
+							if (obj_inst->type.u16 != *(unsigned short*) sv_SelectedBuilding &&
+								d2_DispatchTutorialEvent(0x19, (int) d2_VisitedBuilding, 0, obj_inst->type.u16) == 1 &&
 								gm_EntityBlockedField[gm_LocalPlayerSlot * 0x21c] <= 0) {
-								if (((int (*)(int a, int b, void* c, int d))
-										 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, (int) d2_VisitedBuilding, v8, 0) &
+								if (((
+										int (*)(int a, int b, void* c, int d)
+									) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, (int) d2_VisitedBuilding, obj_inst, 0) &
 									0x4000) {
-									gm_ChangeBuildingRoom(-1, v8->type.u16);
+									gm_ChangeBuildingRoom(-1, obj_inst->type.u16);
 								}
 								goto update_interior_selection;
 							}
 						}
-						if (v8) {
-							d2_SetMouseTooltip(txt_TextEntries[TXT_OBJEKT_NAMES + (v8->type.u16 * 2)]);
+						if (obj_inst) {
+							d2_SetMouseTooltip(txt_TextEntries[TXT_OBJEKT_NAMES + (obj_inst->type.u16 * 2)]);
 						}
 					}
 				update_interior_selection:
 					if (d2_InteriorBuilding) {
-						v7 = 0;
-						v8 = 0;
-						v8 = 0;
+						val = 0;
+						obj_inst = 0;
+						obj_inst = 0;
 						bp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *d2_InteriorBuilding];
-						v9 = 0;
-						v9 = 0;
-						for (v7 = 0; v7 < 0x40; v7++) {
-							if (bp->components[v7] != 0xffff) {
-								s = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[bp->components[v7] & 0x7fff].kind;
-								id = bp->components[v7] & 0x7fff;
+						room_idx = 0;
+						room_idx = 0;
+						for (val = 0; val < 0x40; val++) {
+							if (bp->components[val] != 0xffff) {
+								s = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[bp->components[val] & 0x7fff].kind;
+								id = bp->components[val] & 0x7fff;
 								if ((*s == 2 || *s == 6) && id != 0xfd) {
-									if (v9 == v6) {
-										v8 = (OBJECT_INSTANCE*)
+									if (room_idx == idx) {
+										obj_inst = (OBJECT_INSTANCE*)
 											gm_QueryEntities(*(int*) (d2_InteriorBuilding + 0x5d), 1, 0, id);
 										break;
 									}
-									v9++;
+									room_idx++;
 								}
 							}
 						}
 						if (io_LeftButtonPressed) {
-							if (!v8) {
+							if (!obj_inst) {
 								goto done;
 							}
 							if ((!sv_SelectedBuilding ||
-								 (v8->type.u16 != *(unsigned short*) sv_SelectedBuilding &&
-								  d2_DispatchTutorialEvent(0x19, (int) d2_InteriorBuilding, 0, v8->type.u16) == 1)) &&
+								 (obj_inst->type.u16 != *(unsigned short*) sv_SelectedBuilding &&
+								  d2_DispatchTutorialEvent(0x19, (int) d2_InteriorBuilding, 0, obj_inst->type.u16) ==
+									  1)) &&
 								gm_EntityBlockedField[gm_LocalPlayerSlot * 0x21c] <= 0) {
-								if (!(((int (*)(int a, int b, void* c, int d))
-										   gm_GetEntityUiFlags)(gm_LocalPlayerSlot, (int) d2_InteriorBuilding, v8, 0) &
+								if (!(((int (*)(int a, int b, void* c, int d)) gm_GetEntityUiFlags)(
+										  gm_LocalPlayerSlot,
+										  (int) d2_InteriorBuilding,
+										  obj_inst,
+										  0
+									  ) &
 									  0x4000)) {
 									goto done;
 								}
-								d2_EnterBuildingObjekt((char*) d2_InteriorBuilding, v8->entity_id.s32, str_empty);
+								d2_EnterBuildingObjekt((char*) d2_InteriorBuilding, obj_inst->entity_id.s32, str_empty);
 								goto done;
 							}
 						}
-						if (v8) {
-							d2_SetMouseTooltip(txt_TextEntries[TXT_OBJEKT_NAMES + (v8->type.u16 * 2)]);
+						if (obj_inst) {
+							d2_SetMouseTooltip(txt_TextEntries[TXT_OBJEKT_NAMES + (obj_inst->type.u16 * 2)]);
 						}
 					}
 				}
@@ -8781,7 +8788,7 @@ void sv_HandleObjects(void)
 	int flags;
 	char* found;
 	char* obj;
-	Fn_5305d0 fn;
+	Fn_5305d0 handler;
 
 	created = 0;
 	match = 0;
@@ -8864,9 +8871,9 @@ void sv_HandleObjects(void)
 				if (d2_HoveredSceneObject != 0) {
 					obj = *(char**) (d2_HoveredSceneObject + 0x1d4);
 					if (obj != 0) {
-						fn = *(Fn_5305d0*) (obj + 0x108);
-						if (fn != 0) {
-							(*fn)(d2_HoveredSceneObject, 2, obj + 0x10c, 0);
+						handler = *(Fn_5305d0*) (obj + 0x108);
+						if (handler != 0) {
+							(*handler)(d2_HoveredSceneObject, 2, obj + 0x10c, 0);
 						}
 					}
 				}
@@ -10954,14 +10961,14 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 {
 	char* p;
 	char* e;
-	char* v4;
-	char* v5;
+	char* active_building;
+	char* query_result;
 	int* ip;
 	unsigned char ch;
 	int i;
-	int v2;
+	int camera_restored;
 
-	v4 = 0;
+	active_building = 0;
 	if (io_RightButtonReleased &&
 		(main_FrameHandlerStack[main_FrameLoopDepth * 2] != D2_BUILDING_FRAME_HANDLER || sv_SelectedPersonCount ||
 		 d2_SelectedItem || d2_SelectedPerson || d2_SelectedBuilding)) {
@@ -11055,7 +11062,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 			if (sv_SelectedPersonCount || sv_SelectionGuardFlag || io_RightButtonReleased == 0) {
 				goto done;
 			}
-			v2 = 0;
+			camera_restored = 0;
 			if (d3_ActiveCameraAnimation) {
 				if (d2_VisitedBuilding == 0 && d2_InteriorBuilding == 0) {
 					goto done;
@@ -11064,7 +11071,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 					d3_FreeObjectAnimation(d3_ActiveCamera);
 					d3_ActiveCameraAnimation = 0;
 					d3_CameraAnimating = 0;
-					v2 = 1;
+					camera_restored = 1;
 					d3_SetNodePosition(d3_ActiveCamera, d3_SavedCameraPos);
 					d3_SetObjectRotation(d3_ActiveCamera, d3_CameraTargetRotation);
 				}
@@ -11074,7 +11081,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 					d3_CameraAnimating = 0;
 				}
 			}
-			if (main_FrameLoopDepth > main_BaseFrameLoopDepth && !v2) {
+			if (main_FrameLoopDepth > main_BaseFrameLoopDepth && !camera_restored) {
 				d2_DialogCloseRequested = 1;
 				if (d2_CameraUiFrameLoopDepth < main_FrameLoopDepth - 1) {
 					goto done;
@@ -11094,7 +11101,8 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 			}
 			else {
 				if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0x84), d3_CameraTargetRotation, 0.1f) &&
-					!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0x4c), d3_SavedCameraPos, 0.1f) && !v2) {
+					!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0x4c), d3_SavedCameraPos, 0.1f) &&
+					!camera_restored) {
 					if (d2_VisitedBuilding != 0 || d2_InteriorBuilding != 0) {
 						d3_AnimateCameraToStoredTransform();
 					}
@@ -11120,7 +11128,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 						}
 						goto done;
 					}
-					v5 = 0;
+					query_result = 0;
 					if (sv_SelectedBuilding != 0) {
 						p = 0;
 						if (d2_VisitedBuilding != 0) {
@@ -11141,10 +11149,10 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 							}
 						}
 						if (p != 0 && *(unsigned short*) sv_SelectedBuilding == 0xf2) {
-							v5 = (char*) gm_SetupEntityQuery(p);
+							query_result = (char*) gm_SetupEntityQuery(p);
 						}
-						if (d2_VisitedBuilding != 0 && v5 != 0 && v5 != sv_SelectedBuilding) {
-							gm_ChangeBuildingRoom(-1, *(unsigned short*) v5);
+						if (d2_VisitedBuilding != 0 && query_result != 0 && query_result != sv_SelectedBuilding) {
+							gm_ChangeBuildingRoom(-1, *(unsigned short*) query_result);
 						}
 						else {
 							sv_SelectedBuilding = 0;
@@ -11172,30 +11180,31 @@ done:
 		d2_UpdateSelectionPanels();
 	}
 	if (d2_VisitedBuilding != 0) {
-		v4 = d2_VisitedBuilding;
+		active_building = d2_VisitedBuilding;
 	}
 	else if (d2_InteriorBuilding != 0) {
-		v4 = d2_InteriorBuilding;
+		active_building = d2_InteriorBuilding;
 	}
-	if ((flags & 8) && v4 != 0) {
+	if ((flags & 8) && active_building != 0) {
 		if (sv_SelectedBuilding != 0) {
 			d2_ScratchEntityUiFlags =
-				gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, (unsigned short*) sv_SelectedBuilding, 0);
+				gm_GetEntityUiFlags(gm_LocalPlayerSlot, active_building, (unsigned short*) sv_SelectedBuilding, 0);
 		}
 		else {
-			d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, 0, 0);
+			d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, active_building, 0, 0);
 		}
-		if (*(unsigned short*) (v4 + 0x27) == gm_LocalPlayerSlot || (d2_ScratchEntityUiFlags & 0x1000)) {
+		if (*(unsigned short*) (active_building + 0x27) == gm_LocalPlayerSlot || (d2_ScratchEntityUiFlags & 0x1000)) {
 			d3_UpdateCameraAtScreenEdges();
 		}
 	}
-	if (d2_BldgUiCachedTargetEntity == v4 && d2_BldgUiCachedSelectedBldg == sv_SelectedBuilding &&
+	if (d2_BldgUiCachedTargetEntity == active_building && d2_BldgUiCachedSelectedBldg == sv_SelectedBuilding &&
 		d2_BuildingUiRefreshNeeded == 0) {
 		return;
 	}
-	d2_SelectedEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, (unsigned short*) sv_SelectedBuilding, 0);
+	d2_SelectedEntityUiFlags =
+		gm_GetEntityUiFlags(gm_LocalPlayerSlot, active_building, (unsigned short*) sv_SelectedBuilding, 0);
 	d2_ClearStatusTextSlots();
-	d2_BldgUiCachedTargetEntity = v4;
+	d2_BldgUiCachedTargetEntity = active_building;
 	d2_BldgUiCachedSelectedBldg = sv_SelectedBuilding;
 	d2_BuildingUiRefreshNeeded = 0;
 }
@@ -11268,14 +11277,14 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 {
 	char* p;
 	char* e;
-	char* v4;
-	char* v5;
+	char* active_building;
+	char* query_result;
 	int* ip;
 	unsigned char ch;
 	int i;
-	int v2;
+	int camera_restored;
 
-	v4 = 0;
+	active_building = 0;
 	if (io_RightButtonReleased &&
 		(main_FrameHandlerStack[main_FrameLoopDepth * 2] != D2_BUILDING_FRAME_HANDLER || sv_SelectedPersonCount ||
 		 d2_SelectedItem || d2_SelectedPerson || d2_SelectedBuilding)) {
@@ -11369,7 +11378,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 			if (sv_SelectedPersonCount || sv_SelectionGuardFlag || io_RightButtonReleased == 0) {
 				goto done;
 			}
-			v2 = 0;
+			camera_restored = 0;
 			if (d3_ActiveCameraAnimation) {
 				if (d2_VisitedBuilding == 0 && d2_InteriorBuilding == 0) {
 					goto done;
@@ -11378,7 +11387,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 					d3_FreeObjectAnimation(d3_ActiveCamera);
 					d3_ActiveCameraAnimation = 0;
 					d3_CameraAnimating = 0;
-					v2 = 1;
+					camera_restored = 1;
 					d3_SetNodePosition(d3_ActiveCamera, d3_SavedCameraPos);
 					d3_SetObjectRotation(d3_ActiveCamera, d3_CameraTargetRotation);
 				}
@@ -11388,7 +11397,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 					d3_CameraAnimating = 0;
 				}
 			}
-			if (main_FrameLoopDepth > main_BaseFrameLoopDepth && !v2) {
+			if (main_FrameLoopDepth > main_BaseFrameLoopDepth && !camera_restored) {
 				d2_DialogCloseRequested = 1;
 				if (d2_CameraUiFrameLoopDepth < main_FrameLoopDepth - 1) {
 					goto done;
@@ -11408,7 +11417,8 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 			}
 			else {
 				if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0x84), d3_CameraTargetRotation, 0.1f) &&
-					!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0x4c), d3_SavedCameraPos, 0.1f) && !v2) {
+					!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0x4c), d3_SavedCameraPos, 0.1f) &&
+					!camera_restored) {
 					if (d2_VisitedBuilding != 0 || d2_InteriorBuilding != 0) {
 						d3_AnimateCameraToStoredTransform();
 					}
@@ -11434,7 +11444,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 						}
 						goto done;
 					}
-					v5 = 0;
+					query_result = 0;
 					if (sv_SelectedBuilding != 0) {
 						p = 0;
 						if (d2_VisitedBuilding != 0) {
@@ -11455,10 +11465,10 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 							}
 						}
 						if (p != 0 && *(unsigned short*) sv_SelectedBuilding == 0xf2) {
-							v5 = (char*) gm_SetupEntityQuery(p);
+							query_result = (char*) gm_SetupEntityQuery(p);
 						}
-						if (d2_VisitedBuilding != 0 && v5 != 0 && v5 != sv_SelectedBuilding) {
-							gm_ChangeBuildingRoom(-1, *(unsigned short*) v5);
+						if (d2_VisitedBuilding != 0 && query_result != 0 && query_result != sv_SelectedBuilding) {
+							gm_ChangeBuildingRoom(-1, *(unsigned short*) query_result);
 						}
 						else {
 							sv_SelectedBuilding = 0;
@@ -11486,30 +11496,31 @@ done:
 		d2_UpdateSelectionPanels();
 	}
 	if (d2_VisitedBuilding != 0) {
-		v4 = d2_VisitedBuilding;
+		active_building = d2_VisitedBuilding;
 	}
 	else if (d2_InteriorBuilding != 0) {
-		v4 = d2_InteriorBuilding;
+		active_building = d2_InteriorBuilding;
 	}
-	if ((flags & 8) && v4 != 0) {
+	if ((flags & 8) && active_building != 0) {
 		if (sv_SelectedBuilding != 0) {
 			d2_ScratchEntityUiFlags =
-				gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, (unsigned short*) sv_SelectedBuilding, 0);
+				gm_GetEntityUiFlags(gm_LocalPlayerSlot, active_building, (unsigned short*) sv_SelectedBuilding, 0);
 		}
 		else {
-			d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, 0, 0);
+			d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, active_building, 0, 0);
 		}
-		if (*(unsigned short*) (v4 + 0x27) == gm_LocalPlayerSlot || (d2_ScratchEntityUiFlags & 0x1000)) {
+		if (*(unsigned short*) (active_building + 0x27) == gm_LocalPlayerSlot || (d2_ScratchEntityUiFlags & 0x1000)) {
 			d3_UpdateCameraAtScreenEdges();
 		}
 	}
-	if (d2_BldgUiCachedTargetEntity == v4 && d2_BldgUiCachedSelectedBldg == sv_SelectedBuilding &&
+	if (d2_BldgUiCachedTargetEntity == active_building && d2_BldgUiCachedSelectedBldg == sv_SelectedBuilding &&
 		d2_BuildingUiRefreshNeeded == 0) {
 		return;
 	}
-	d2_SelectedEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, (unsigned short*) sv_SelectedBuilding, 0);
+	d2_SelectedEntityUiFlags =
+		gm_GetEntityUiFlags(gm_LocalPlayerSlot, active_building, (unsigned short*) sv_SelectedBuilding, 0);
 	d2_ClearStatusTextSlots();
-	d2_BldgUiCachedTargetEntity = v4;
+	d2_BldgUiCachedTargetEntity = active_building;
 	d2_BldgUiCachedSelectedBldg = sv_SelectedBuilding;
 	d2_BuildingUiRefreshNeeded = 0;
 }
@@ -12716,7 +12727,7 @@ extern void d3_SetFogEnabled(int on);
 /* ADDRESS: GOLDDETL 0x0051d530 */
 int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, char pageCount, ...)
 {
-	int v4;
+	int tmp;
 	int* journalBook;
 	int pageLimit;
 	int renderedPageIndex;
@@ -12729,27 +12740,27 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 	if (journalBook == 0) {
 		return 0;
 	}
-	v4 = d3_FindSceneObjectByName(sceneObjectName, 1);
-	*journalBook = v4;
-	if (v4 == 0) {
+	tmp = d3_FindSceneObjectByName(sceneObjectName, 1);
+	*journalBook = tmp;
+	if (tmp == 0) {
 		m_FreeTracked(journalBook);
 		return 0;
 	}
 	if (createModelInstance != 0) {
-		d3_SetObjectVisible(v4, 0);
-		v4 = *journalBook;
-		journalBook[1] = v4;
+		d3_SetObjectVisible(tmp, 0);
+		tmp = *journalBook;
+		journalBook[1] = tmp;
 		*journalBook = d3_CreateSceneModelObject(
-			*(void**) (v4 + 0x1fc),
-			(void*) (v4 + 0x4c),
-			(void*) (v4 + 0x84),
+			*(void**) (tmp + 0x1fc),
+			(void*) (tmp + 0x4c),
+			(void*) (tmp + 0x84),
 			(const char*) createModelInstance
 		);
 	}
 	else {
 		journalBook[1] = 0;
 	}
-	v4 = 0;
+	tmp = 0;
 	renderedPageIndex = 0;
 	*(unsigned char*) (*journalBook + 0x215) &= 0xf7;
 	*((char*) journalBook + 0x271) = pageCount;
@@ -12757,19 +12768,19 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 	journalBook[0x9a] = -1;
 	journalBook[0x9b] = -1;
 	pageLimit = pageCount;
-	if (v4 < pageLimit) {
+	if (tmp < pageLimit) {
 		pageArguments = &pageCount;
 		formHandleSlot = (unsigned int*) &journalBook[0x8a];
-		while (v4 < pageLimit) {
+		while (tmp < pageLimit) {
 			pageArguments = pageArguments + 4;
 			*formHandleSlot = d2_CreateRenderableForm(0, 0, *(unsigned int*) pageArguments);
 			if (*formHandleSlot == 0) {
 				m_FreeTracked(journalBook);
 				return 0;
 			}
-			v4 = renderedPageIndex + 1;
-			sprintf(topPageTextureName, "Buch_Seite%i_oben_ns_nm", v4);
-			sprintf(bottomPageTextureName, "Buch_Seite%i_unten_ns_nm", v4);
+			tmp = renderedPageIndex + 1;
+			sprintf(topPageTextureName, "Buch_Seite%i_oben_ns_nm", tmp);
+			sprintf(bottomPageTextureName, "Buch_Seite%i_unten_ns_nm", tmp);
 			d2_CaptureFormPageTextures(*formHandleSlot, topPageTextureName, bottomPageTextureName);
 			{
 				int i;
@@ -12802,7 +12813,7 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 			if (renderedPageIndex > 2) {
 				d2_SetGroupVisibility(*formHandleSlot, 0);
 			}
-			renderedPageIndex = v4;
+			renderedPageIndex = tmp;
 			formHandleSlot = formHandleSlot + 1;
 		}
 	}

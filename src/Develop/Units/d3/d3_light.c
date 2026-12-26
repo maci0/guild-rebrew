@@ -1459,7 +1459,7 @@ lDone:
 
 /* ADDRESS: GOLD 0x00453910 */
 /* ADDRESS: GOLDDE 0x00453920 */
-void d3_InitSineTable(int param_1, int param_2)
+void d3_InitSineTable(int max_lighting_verts, int max_geometry_verts)
 {
 	int i;
 
@@ -1467,8 +1467,8 @@ void d3_InitSineTable(int param_1, int param_2)
 		g_fb993c[i + 1] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
 	}
 
-	d3_MaxLightingUpdateVerts = param_1;
-	d3_MaxGeometryUpdateVerts = param_2;
+	d3_MaxLightingUpdateVerts = max_lighting_verts;
+	d3_MaxGeometryUpdateVerts = max_geometry_verts;
 	g_633b0c = 0;
 	g_633b08 = 0;
 	g_633b10 = 0;

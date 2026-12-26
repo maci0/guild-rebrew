@@ -2710,7 +2710,7 @@ EVT_COMMAND* evt_FindCommand(const char* name)
 /* ADDRESS: GOLDTL 0x00429ed0 */
 /* ADDRESS: GOLDDETL 0x004248a0 */
 /* ADDRESS: GOLDDE 0x0042b5b0 */
-int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...)
+int evt_ImportCommand(const char* name, void* callback, int flags, int nargs, ...)
 {
 	int i;
 	int k;
@@ -2734,7 +2734,7 @@ int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...)
 		ReportMessage("evt_ImportCommand: Too many commands!");
 		return 0;
 	}
-	((EVT_COMMAND*) evt_CommandEntryTable)[i].fn = fn;
+	((EVT_COMMAND*) evt_CommandEntryTable)[i].fn = callback;
 	((EVT_COMMAND*) evt_CommandEntryTable)[i].argc = nargs;
 	((EVT_COMMAND*) evt_CommandEntryTable)[i].return_type = flags;
 	va_start(ap, nargs);
@@ -2748,10 +2748,13 @@ int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...)
 
 /* ADDRESS: GOLDDETL 0x004249b0 */
 /* ADDRESS: GOLDDE 0x0042b6c0 */
-int evt_LoadAndRunGfxScript(int a1, int a2, int script_name)
+int evt_LoadAndRunGfxScript(int unused1, int unused2, int script_name)
 {
 	int result;
 	EVT_SCRIPT_RECORD* script;
+
+	(void) unused1;
+	(void) unused2;
 
 	script = (EVT_SCRIPT_RECORD*) evt_LoadGfxScript((char*) script_name);
 	if (script != 0) {

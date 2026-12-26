@@ -169,7 +169,7 @@ void ai_UpdateMeisterBuilding(Master47de* master);
 void ai_StartMeisterProduction(Master47de* master);
 void ai_RunResourceMaster(ENTITY_SLOT* meister);
 void ai_CalcMeisterWache(Master47de* master);
-int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2);
+int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits);
 void ai_CalcMeisterDiebe(ENTITY_SLOT* meister);
 void ai_CalcMeisterRaeuber(Master47de* master);
 void ai_CalcMeisterBank(Master47de* master);
