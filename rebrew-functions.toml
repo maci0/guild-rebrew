@@ -786269,12 +786269,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 136
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ResetMemoryCountFlags.c"
+updated_at = "2026-12-26T00:15:28+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_ResetMemoryCountFlags"
 kind = "FUNCTION"
 name = "d3_ResetMemoryCountFlags"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetMemoryCountFlags.c"
 
 ["GOLDTL.0x00459be0".verification]
 source_hash = "d022210703ff0504516c94958137207c115f95bf510b22916389469df36be3ae"
@@ -786302,12 +786303,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 82
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetMeshMemorySize.c"
+updated_at = "2026-12-26T00:15:34+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_GetMeshMemorySize"
 kind = "FUNCTION"
 name = "d3_GetMeshMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetMeshMemorySize.c"
 
 ["GOLDTL.0x00459c70".verification]
 source_hash = "2f8d70478b3d55bdc31557712b521eabb7f74129d69aabaa567c8ee86cce1936"
@@ -786335,12 +786337,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 39
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetAnimMemorySize.c"
+updated_at = "2026-12-26T00:15:40+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_GetAnimMemorySize"
 kind = "FUNCTION"
 name = "d3_GetAnimMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetAnimMemorySize.c"
 
 ["GOLDTL.0x00459cd0".verification]
 source_hash = "681416e40a4481b41340b6210f9c75144e42a3ddc60fd344a53045e54362009b"
@@ -786368,12 +786371,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 72
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetTextureMemorySize.c"
+updated_at = "2026-12-26T00:15:46+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_GetTextureMemorySize"
 kind = "FUNCTION"
 name = "d3_GetTextureMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetTextureMemorySize.c"
 
 ["GOLDTL.0x00459d00".verification]
 source_hash = "e2113a1bd31486930ad2577d0b1e88c3e0b719a4c6cd768a9134300ed4807a41"
@@ -786401,12 +786405,13 @@ measured_at = "2026-12-24T21:43:34+00:00"
 size = 57
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/d3/d3sm_GetMemorySize.c"
+updated_at = "2026-12-26T00:15:52+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3sm_GetMemorySize"
 kind = "FUNCTION"
 name = "d3sm_GetMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3sm_GetMemorySize.c"
 
 ["GOLDTL.0x00459d50".verification]
 source_hash = "0b9852d4399ac21c6a11e04b0bedc06c8a1f87d3dcafcb05c8568fb5758997d9"
@@ -786434,12 +786439,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 262
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetTerrainMemorySize.c"
+updated_at = "2026-12-26T00:15:58+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_GetTerrainMemorySize"
 kind = "FUNCTION"
 name = "d3_GetTerrainMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetTerrainMemorySize.c"
 
 ["GOLDTL.0x00459d90".verification]
 source_hash = "bcbae3e67448d99164ee7abcb64a51e348b16b511c302c287adacdb2f1f6330f"
@@ -786467,12 +786473,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 644
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CalculateObjectMemorySize.c"
+updated_at = "2026-12-26T00:16:04+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_CalculateObjectMemorySize"
 kind = "FUNCTION"
 name = "d3_CalculateObjectMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalculateObjectMemorySize.c"
 
 ["GOLDTL.0x00459ea0".verification]
 source_hash = "70b38de034b6de708429722d427f6cc4194d4f041e54da505af6feaa3369c4e6"
@@ -786500,12 +786507,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetAllMeshesMemorySize.c"
+updated_at = "2026-12-26T00:16:10+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_GetAllMeshesMemorySize"
 kind = "FUNCTION"
 name = "d3_GetAllMeshesMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetAllMeshesMemorySize.c"
 
 ["GOLDTL.0x0045a130".verification]
 source_hash = "7f870fd6087dec383912a8256ebb741b62eebe458611a8e8d8436538483ce81c"
@@ -786533,12 +786541,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 71
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetAllTexturesMemorySize.c"
+updated_at = "2026-12-26T00:16:16+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_GetAllTexturesMemorySize"
 kind = "FUNCTION"
 name = "d3_GetAllTexturesMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetAllTexturesMemorySize.c"
 
 ["GOLDTL.0x0045a170".verification]
 source_hash = "df92b4232752728a3c804c03ba6711a2b18d532721b32295187c2ca6ae7a9403"
@@ -786566,12 +786575,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetAllAnimsMemorySize.c"
+updated_at = "2026-12-26T00:16:22+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_GetAllAnimsMemorySize"
 kind = "FUNCTION"
 name = "d3_GetAllAnimsMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetAllAnimsMemorySize.c"
 
 ["GOLDTL.0x0045a1c0".verification]
 source_hash = "bdab6705e2e4a7ae8e68f2c01e7305c52f861931e74d336db374d736b1ef6459"
@@ -786599,12 +786609,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_AccumulateObjectMemorySize.c"
+updated_at = "2026-12-26T00:16:28+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_AccumulateObjectMemorySize"
 kind = "FUNCTION"
 name = "d3_AccumulateObjectMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AccumulateObjectMemorySize.c"
 
 ["GOLDTL.0x0045a200".verification]
 source_hash = "f7aab49d65338c25b87a6e687ea9aefcfd38c6cda1659538ccad5c501a5c5d37"
@@ -786632,12 +786643,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 164
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetSceneMemorySize.c"
+updated_at = "2026-12-26T00:16:34+00:00"
+file = "src/Develop/Units/d3/d3_memory.c"
 symbol = "_d3_GetSceneMemorySize"
 kind = "FUNCTION"
 name = "d3_GetSceneMemorySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetSceneMemorySize.c"
 
 ["GOLDTL.0x0045a230".verification]
 source_hash = "434e3bdd60d0ec020459dd9ff8fc2a5cee8725110752c45fa08fb18d1dc3e99c"
