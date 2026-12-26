@@ -241,39 +241,6 @@ int vfs_WriteArray(int stream, int size, int count, int buffer)
 	return vfs_fwrite((void*) buffer, size, count, (char*) stream);
 }
 
-/* Block copy: copy n bytes from src to dst: bytewise up to a 4-byte destination
- * boundary, then dwords, then the tail. Asm because the original likely used an
- * inline asm copy, and no MSVC 6 memcpy spelling emits this sequence
- * (docs/handwritten-asm.md). */
-__inline static void vfs_CopyBytes(char* dst, char* src, int n)
-{
-#ifdef NOASM
-	while (n-- > 0) {
-		*dst++ = *src++;
-	}
-#else
-	/* clang-format off */
-	__asm {
-		mov edi, dst         ; edi = destination
-		mov esi, src         ; esi = source
-		mov ebx, n           ; ebx = byte count
-		lea ecx, [edi+edi*2] ; ecx = 3 * destination
-		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-		sub ebx, ecx         ; bytes left after the head
-		jle short CopyTail   ; too short for the aligned path: do it all bytewise
-		rep movsb            ; copy one byte at a time
-		mov ecx, ebx         ; ecx = bytes after the head
-		and ebx, 3           ; ebx = tail bytes
-		shr ecx, 2           ; ecx = whole dwords
-		rep movsd            ; copy four bytes at a time
-	CopyTail:
-		add ecx, ebx         ; ecx = remaining bytes
-		rep movsb            ; copy one byte at a time
-	}
-	/* clang-format on */
-#endif
-}
-
 /* Block fill: store the low byte of value n times at dst, in the same three
  * steps. Asm for the same reason; no MSVC 6 memset spelling emits it. */
 __inline static void vfs_FillBytes(char* dst, int value, int n)

@@ -18,7 +18,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"

@@ -33,7 +33,6 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/DieGildeAddOn/game/cutscene_clock.h"
 #include "Develop/DieGildeAddOn/game/client_timer.h"
@@ -1607,7 +1606,6 @@ int cut_NotifyProzess(char* cmd)
 
 /* --- cut_RunProzess.c --- */
 #ifdef REBREW_GOLD
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #endif
 int d3snd_PlaySoundEffectIfAllowed(int a1, int a2, char* name, int mode);
 int cut_RandMod(int straftat_zahl);

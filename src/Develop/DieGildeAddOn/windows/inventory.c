@@ -33,7 +33,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include <stdio.h>
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/Units/d2.v1/d2_win_view_tl.h"

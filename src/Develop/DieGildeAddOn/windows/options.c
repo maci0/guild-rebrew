@@ -5,7 +5,6 @@
 #else
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
 #endif
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/control_kinds.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"

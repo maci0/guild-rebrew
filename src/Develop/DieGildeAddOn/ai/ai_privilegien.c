@@ -19,7 +19,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 /* clang-format on */
 
 #define max(a, b) ((a) > (b) ? (a) : (b))

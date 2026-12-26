@@ -1,6 +1,5 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/client_types.h"
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"

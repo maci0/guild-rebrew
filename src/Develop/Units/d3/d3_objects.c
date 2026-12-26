@@ -5917,7 +5917,7 @@ void d3_AttachCachedModelParts(char* o, int a, char* name);
 /* ADDRESS: GOLDDE 0x0043df60 */
 char d3_RefreshObjectMesh(char* object, int* state)
 {
-	char acStack_100[256];
+	char mesh_name[256];
 	char* suffix;
 	int len;
 	int index;
@@ -5945,11 +5945,11 @@ char d3_RefreshObjectMesh(char* object, int* state)
 		((void (*)(int, int, int)) state[0])(0, index, state[2]);
 	}
 
-	strcpy(acStack_100, *(char**) (*(int*) (object + 0x1ec) + 0x104));
+	strcpy(mesh_name, *(char**) (*(int*) (object + 0x1ec) + 0x104));
 
-	len = (int) strlen(acStack_100);
+	len = (int) strlen(mesh_name);
 	if (len > 2) {
-		suffix = acStack_100 + len - 2;
+		suffix = mesh_name + len - 2;
 		if (strcmp(suffix, "_0") == 0 || strcmp(suffix, "_1") == 0 || strcmpi(suffix, "_S") == 0) {
 			*suffix = '\0';
 		}
@@ -5957,8 +5957,8 @@ char d3_RefreshObjectMesh(char* object, int* state)
 
 	d3_CleanupObjectResources((D3_OBJECT_VIEW_GOLD*) object);
 
-	if (d3_LoadModel(acStack_100, acStack_100) != 0) {
-		d3_AttachCachedModelParts(object, 0, acStack_100);
+	if (d3_LoadModel(mesh_name, mesh_name) != 0) {
+		d3_AttachCachedModelParts(object, 0, mesh_name);
 	}
 
 	d3_InvalidateSubTreeFlags((int) object, 1);

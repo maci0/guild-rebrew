@@ -33,7 +33,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 
 #if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include <stdlib.h>
 #include <windows.h>

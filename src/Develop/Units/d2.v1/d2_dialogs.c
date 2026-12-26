@@ -33,7 +33,6 @@
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include <stdio.h>
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 /* clang-format on */
 
 const int d2_DialogsRdataConst = 8;

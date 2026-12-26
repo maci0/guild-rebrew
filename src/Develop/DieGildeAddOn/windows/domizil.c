@@ -166,8 +166,6 @@ void d2_ShowModalMessageBox(int, int);
 
 #if !defined(REBREW_GOLD)
 extern char d2_Windows[];
-#else
-extern int gm_GameTimeHour;
 #endif
 extern pos14_7f4c00 gm_GameTime;
 int gm_CalcPersonWealth(unsigned short);
@@ -314,11 +312,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 					m.owner = ((ENTITY_RECORD_d2_ShowCabinetSpyDialog*)
 								   gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)]
 								  .entity_id;
-#if defined(REBREW_GOLD)
-					m.when_b = gm_GameTimeHour;
-#else
 					m.when_b = (*(int*) &gm_GameTimeHour);
-#endif
 					target = *(int*) (building + 1);
 					m.when_a = *(int*) &gm_GameTime;
 					m.when_d = (*(unsigned short*) &gm_GameTimeTailWord);

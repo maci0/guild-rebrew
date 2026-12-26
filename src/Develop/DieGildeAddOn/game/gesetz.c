@@ -23,7 +23,6 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #undef gm_LawEntries
 /* clang-format on */
 

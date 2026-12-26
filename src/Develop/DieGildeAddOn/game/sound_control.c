@@ -87,11 +87,7 @@ typedef struct {
 int sb_StartVoice(char**, int, int);
 int sb_CheckVoicePlaying(char**);
 
-#if defined(REBREW_GOLD)
-extern int gm_GameTimeHour;
-#else
 #define gm_GameTimeHour (*(int*) &gm_GameTimeHour)
-#endif
 int gm_GetSeason(int* p);
 int* sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol, int a, int b);
 int sb_SetVoiceVolume(int* voice, int vol);

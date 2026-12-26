@@ -349,7 +349,6 @@ extern int d2_SliderCaptureY;
 extern char d2_MouseRects[];
 extern int d2_HitWindowResult;
 #ifdef REBREW_GOLD
-extern char io_LastKeyScancode[];
 void d2_PositionControl(short x, short y, int id);
 int d2_CreateElement(short x, short y, int type);
 int d2_MeasureTextWidth(const char* text, int font);
@@ -516,7 +515,7 @@ void d2_ResetSelectionAndInput(void)
 {
 	d2_DialogButtonAction = 0xffffffff;
 	io_ClearInputState();
-	io_LastKeyScancode[0] = 0;
+	io_LastKeyScancode = 0;
 }
 
 #else
@@ -1347,10 +1346,10 @@ void d2_HandleTextInput(void)
 	int saved;
 
 	saved = io_CursorYGold;
-	if ((*(char*) io_LastKeyScancode) == 0) {
+	if (io_LastKeyScancode == 0) {
 		return;
 	}
-	switch ((unsigned char) (*(char*) io_LastKeyScancode)) {
+	switch ((unsigned char) io_LastKeyScancode) {
 	case 14: {
 		int len;
 
@@ -1358,7 +1357,7 @@ void d2_HandleTextInput(void)
 		if (len > 0) {
 			((char*) (*(Combo**) &tp_d2_SelectedControl))[len + 0x2b] = 0;
 		}
-		(*(char*) io_LastKeyScancode) = 0;
+		io_LastKeyScancode = 0;
 		goto common_tail;
 	}
 	case 28:
@@ -1462,14 +1461,14 @@ void d2_HandleTextInput(void)
 				d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
 			}
 		}
-		(*(char*) io_LastKeyScancode) = 0;
+		io_LastKeyScancode = 0;
 	}
 		goto common_tail;
 	default: {
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
-			if ((unsigned char) (*(char*) io_LastKeyScancode) >= 2 &&
-				(unsigned char) (*(char*) io_LastKeyScancode) <= 0xb && g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
+			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
+				g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
@@ -1484,17 +1483,15 @@ void d2_HandleTextInput(void)
 				d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
 										 (*(Combo**) &tp_d2_SelectedControl)->scroll) {
 				if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] =
-						io_TranslateKeyCode(0, 0, 0, (*(char*) io_LastKeyScancode));
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyScancode);
 				}
 				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] =
-						io_TranslateKeyCode(1, 0, 0, (*(char*) io_LastKeyScancode));
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyScancode);
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
 		}
-		(*(char*) io_LastKeyScancode) = 0;
+		io_LastKeyScancode = 0;
 	}
 		goto common_tail;
 	}

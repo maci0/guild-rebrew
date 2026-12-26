@@ -392,6 +392,15 @@ extern float ai_DifficultyFactor;
 #ifndef REBREW_SERVER
 extern volatile int gm_GameTicks;
 #endif
+#if !defined(REBREW_SERVER)
+extern char* txt_TextEntries[];
+extern char io_LastKeyScancode;
+extern unsigned char gm_PlayerCount;
+extern char* d2_FileObjTable;
+extern int tp_d2_SelectedControl;
+extern int cut_SkipMode;
+extern unsigned short gm_GameTimeHour;
+#endif
 #if !defined(REBREW_SERVER) && defined(REBREW_GOLD)
 extern float flt_0_01;
 #endif
@@ -399,26 +408,19 @@ extern float flt_0_01;
 extern char* d2_Controls;
 extern char d2_WindowElementIdView[];
 extern char d2_WindowActiveView[];
-extern char* txt_TextEntries[];
 extern int io_ActiveInputState[];
 extern short io_MouseY;
-extern char io_LastKeyScancode;
 extern int cm_StagedRawPacketLen;
 extern float flt_0_01;
 extern signed char gm_SelectedMissionIndex;
-extern unsigned char gm_PlayerCount;
-extern char* d2_FileObjTable;
-extern int tp_d2_SelectedControl;
 extern unsigned short* cut_CombatDefenderEntity;
 extern int cut_CombatCancelledEntity;
 extern int cut_CombatResolved;
 extern int cut_PlunderedAmount;
 extern int cut_BombSampleBank;
-extern int cut_SkipMode;
 extern char* sv_HoveredObjekt;
 extern int gm_AllEntitiesControllable;
 extern char gm_InWorldHud;
-extern unsigned short gm_GameTimeHour;
 extern char d3_ActiveBombs[];
 extern unsigned char* lpGebaeudeINST;
 extern unsigned short* lpObjekteINST;

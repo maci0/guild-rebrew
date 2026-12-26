@@ -32,7 +32,6 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #undef ai_SelectZunftPrivilegeGroup
 /* clang-format on */
 

@@ -15,7 +15,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_99.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include <stdio.h>
 /* clang-format on */
 

@@ -8,7 +8,6 @@
 #include "Develop/Units/d2.v1/control_kinds.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gui_window.h"
 #include "Develop/Units/d2.v1/d2_entered_building.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"

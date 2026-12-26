@@ -32,7 +32,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 #include "Develop/Units/Error/error_message.h"

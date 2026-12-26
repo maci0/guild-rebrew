@@ -15,7 +15,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #ifdef REBREW_GOLD
-#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"

@@ -7018,21 +7018,6 @@ int cm_MarkAndReturn(int cmd, char* result)
 }
 
 #if !defined(REBREW_SERVERDE)
-/*
- * Ghidra decompilation reference:
- * /+ WARNING: Unknown calling convention -- yet parameter storage is locked * / * / *
- *    Origin: GAME
- *    Size: 6B
- *    CFlags:
- *    Symbol: _RejectCommand
- *    Files: DieGildeAddOn/command/command.c * /
- *
- * int cm_RejectCommand(void)
- *
- * {
- *   return 1;
- * }
- */
 int cm_RejectCommand(void)
 {
 	return 1;
@@ -12050,20 +12035,6 @@ int cm_ExPlayCharacterAnimation(void* s, char* out)
 #endif
 
 #if !defined(REBREW_SERVERDE)
-/*
- * Ghidra decompilation reference:
- * /+
- *    Origin: GAME
- *    Size: 3B
- *    CFlags:
- *    Symbol: _chain_handler_noop
- *    Files: DieGildeAddOn/command/command.c * / *
- * int __cdecl cm_ChainNoop(void)
- *
- * {
- *   return 0;
- * }
- */
 /* Chain handler: no-op stub that always returns 0. */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000f3a0 */
@@ -14359,28 +14330,6 @@ int cut_RemoveCutsceneCommand(int* command, unsigned char* result)
 #endif
 
 #if !defined(REBREW_SERVERDE)
-/*
- * Ghidra decompilation reference:
- * /+
- *    Origin: GAME
- *    Size: 22B
- *    CFlags:
- *    Symbol: _cond_write
- *    Files: DieGildeAddOn/command/command.c * / *
- * int __cdecl cm_ExCondWrite(void *obj,char *buf)
- *
- * {
- *   if (buf != (char *)0x0) {
- *     *buf = '\x01';
- *     buf[1] = '\0';
- *     buf[6] = '\0';
- *     buf[7] = '\0';
- *     buf[8] = '\0';
- *     buf[9] = '\0';
- *   }
- *   return 0;
- * }
- */
 #if defined(REBREW_SERVER)
 int cm_ExCondWrite(void* obj, char* buf)
 {
@@ -14584,28 +14533,6 @@ cler_query:
 	return 0;
 }
 
-/*
- * Ghidra decompilation reference:
- * /+
- *    Origin: GAME
- *    Size: 22B
- *    CFlags:
- *    Symbol: _cond_write2
- *    Files: DieGildeAddOn/command/command.c * / *
- * int __cdecl cm_ExCondWrite2(void *obj,char *buf)
- *
- * {
- *   if (buf != (char *)0x0) {
- *     buf[1] = '\0';
- *     buf[6] = '\0';
- *     buf[7] = '\0';
- *     buf[8] = '\0';
- *     buf[9] = '\0';
- *     *buf = '\x01';
- *   }
- *   return 0;
- * }
- */
 /* ADDRESS: SERVERDE 0x1000ed30 */
 int cm_ExCondWrite2(void* obj, char* buf)
 {
