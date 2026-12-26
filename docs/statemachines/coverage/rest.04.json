@@ -1319,5 +1319,11 @@
     "verdict": "part-of",
     "machine": "ai-entity-feud",
     "reason": "Posts a random feud declaration message naming the initiator to a dynasty member recipient."
+  },
+  {
+    "functions": ["he_NotifyFeudWarning"],
+    "verdict": "part-of",
+    "machine": "ai-entity-feud",
+    "reason": "Posts a random feud warning message naming the initiator to a dynasty member recipient."
   }
 ]

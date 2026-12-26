@@ -95,9 +95,13 @@ function nameOf(head: string, kind: Definition["kind"]): string | undefined {
   }
   for (const m of head.matchAll(/(\w+)\s*\(/g)) {
     if (NOT_A_NAME.has(m[1])) continue;
+    const after = head.slice(m.index + m[0].length);
     // `void (*pick)(int)`: the first parenthesis follows the type, not the name.
-    const pointer = /^\s*(?:(?:__\w+|WINAPI|CALLBACK|APIENTRY)\s*)?\*+\s*(?:const\s+)?(\w+)/.exec(head.slice(m.index + m[0].length));
-    return pointer ? pointer[1] : m[1];
+    const pointer = /^\s*(?:(?:__\w+|WINAPI|CALLBACK|APIENTRY)\s*)?\*+\s*(?:const\s+)?(\w+)/.exec(after);
+    if (pointer) return pointer[1];
+    // `char(fn)(int)`: parentheses around the name suppress macro expansion.
+    const grouped = /^\s*(\w+)\s*\)\s*\(/.exec(after);
+    return grouped ? grouped[1] : m[1];
   }
   const plain = head.replace(/\[[\s\S]*$/, "");
   return /(\w+)\s*$/.exec(plain)?.[1];
