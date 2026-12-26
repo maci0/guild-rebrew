@@ -260,39 +260,8 @@ int d2_OpenPokerDialog(void)
 	return 1;
 }
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005da0a0 */
 /* ADDRESS: GOLDDE 0x005d9f50 */
-void d2_UpdateCardGameBetGauge(int show)
-{
-	if (show != 0) {
-		if (d2_CardGameBetGaugeId == -1) {
-			d2_SetForm(d2_CardGameFormId.form_id, 5);
-			d2_CardGameBetGaugeId = d2_AddWindowValueGauge(
-				0,
-				0,
-				d2_Windows[d2_CurrentWindowId].width - 0xb4,
-				0,
-				100,
-				0x7b,
-				2,
-				d2_CurrentWindowId
-			);
-			d2_SetElementValue(
-				d2_CardGameBetGaugeId,
-				gm_AmountToUnits(d2_CardGameAnte, (*(char*) &gm_ActiveTownIndex)),
-				gm_AmountToUnits(d2_CardGameMaxBet, (*(char*) &gm_ActiveTownIndex)),
-				gm_AmountToUnits(d2_CardGameAnte, (*(char*) &gm_ActiveTownIndex)),
-				1
-			);
-		}
-		else {
-			d2_SetSlotVisibility(d2_CardGameBetGaugeId, show);
-		}
-	}
-}
-
-#else
 /* ADDRESS: GOLDDETL 0x005c7fd0 */
 void d2_UpdateCardGameBetGauge(int show)
 {
@@ -302,7 +271,11 @@ void d2_UpdateCardGameBetGauge(int show)
 			d2_CardGameBetGaugeId = d2_AddWindowValueGauge(
 				0,
 				0,
+#if defined(REBREW_GOLD)
+				d2_Windows[d2_CurrentWindowId].width - 0xb4,
+#else
 				((int*) d2_WindowMetricsView)[d2_CurrentWindowId * 243] - 0xb4,
+#endif
 				0,
 				100,
 				0x7b,
@@ -322,8 +295,6 @@ void d2_UpdateCardGameBetGauge(int show)
 		}
 	}
 }
-
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLDDE 0x005da010 */

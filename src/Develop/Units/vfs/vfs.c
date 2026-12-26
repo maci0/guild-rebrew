@@ -730,48 +730,6 @@ void vfs_FinishFiles(VFS_DIR* dir, char recurse)
 	}
 }
 
-#if defined(REBREW_SERVER)
-/* Walks the '/'-separated directory path from dir down its children;
- * returns the matching node, dir for an empty path, or 0 when path is 0
- * or a component is missing. */
-VFS_DIR* vfs_FindPathNode(char* path, VFS_DIR* dir)
-{
-	char buf[0x100];
-	char name[0x100];
-	char* p;
-	VFS_DIR* cur;
-	VFS_DIR* c;
-
-	cur = dir;
-	if (path == 0) {
-		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 578, "vfs_FindDir(): path == NULL", 1);
-		return 0;
-	}
-	if (*path != 0) {
-		strcpy(buf, path);
-		vfs_NormalizeCase(buf);
-		if (buf[strlen(buf) - 1] != '/') {
-			strcat(buf, "/");
-		}
-		strcpy(name, buf);
-		for (p = strchr(name, '/'); p != 0 && cur != 0; p = strchr(name, '/')) {
-			p++;
-			strcpy(buf, p);
-			*p = 0;
-			for (c = cur->child; c != 0; c = c->next) {
-				if (vfs_CompareNames(c->name, name) == 0) {
-					break;
-				}
-			}
-			cur = c;
-			strcpy(name, buf);
-		}
-	}
-	return cur;
-}
-
-#else
 /* ADDRESS: GOLD 0x0042f7e0 */
 /* ADDRESS: GOLDTL 0x0042f010 */
 /* ADDRESS: GOLDDETL 0x00428ad0 */
@@ -786,6 +744,9 @@ VFS_DIR* vfs_FindPathNode(char* path, VFS_DIR* dir)
 
 	cur = dir;
 	if (path == 0) {
+#if defined(REBREW_SERVER)
+		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 578, "vfs_FindDir(): path == NULL", 1);
+#endif
 		return 0;
 	}
 	if (*path != 0) {
@@ -810,7 +771,6 @@ VFS_DIR* vfs_FindPathNode(char* path, VFS_DIR* dir)
 	}
 	return cur;
 }
-#endif
 
 /* Looks a path up: resolves its directory part, then the file name, which may start with '*' to search
  * the subdirectories too; returns the file entry and stores its directory in *found_dir. */
@@ -1082,127 +1042,6 @@ int vfs_ResolvePath(int path, int root, int stop, int out)
 }
 #endif
 
-#if defined(REBREW_SERVER)
-/* Mounts path below parent: a .BIN archive directly, or a directory tree
- * whose files and .BIN archives are added recursively; returns the new
- * directory node (sorted when parent is 0). */
-VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
-{
-	VFS_DIR* dir;
-	char* ext;
-	HANDLE h;
-	SYSTEMTIME st;
-	FILETIME ft;
-	char buf[0x100];
-	char dirpath[0x100];
-	WIN32_FIND_DATAA fd;
-	char name[0x100];
-	char sub[0x100];
-	char* s;
-	char found;
-	int i;
-	int n;
-
-	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 818, "vfs_ScanDir(): enter", 1);
-	dir = 0;
-	strcpy(dirpath, path);
-	vfs_NormalizeCase(dirpath);
-	if (parent == 0) {
-		vfs_ToSlashes(dirpath);
-	}
-	ext = strrchr(dirpath, '.');
-	n = strlen(dirpath) - 1;
-	if ((n <= 0 || (dirpath[n] != '/' && dirpath[n] != '\\')) && ext != 0) {
-		for (i = 0; i <= 6; i++) {
-			if (vfs_CompareNames(ext, vfs_ArchiveExtensions + i * 6) == 0) {
-				vfs_ScanArchive(dirpath, parent, i);
-			}
-		}
-	}
-	else {
-		if (dirpath[strlen(dirpath) - 1] != '/') {
-			strcat(dirpath, "/");
-		}
-		strcpy(buf, dirpath);
-		strcat(buf, "*");
-		strcpy(sub, buf);
-		h = FindFirstFileA(buf, &fd);
-		if (h != INVALID_HANDLE_VALUE) {
-			if (parent != 0) {
-				strcpy(buf, dirpath);
-				s = strrchr(buf, '/');
-				if (s != 0) {
-					*s = 0;
-					s = strrchr(buf, '/');
-				}
-				if (s != 0) {
-					strcpy(name, s + 1);
-					strcat(name, "/");
-				}
-				else {
-					strcpy(name, "");
-				}
-			}
-			else {
-				strcpy(name, dirpath);
-			}
-			dir = vfs_GetSubDir(name, parent);
-			do {
-				if (strcmp(fd.cFileName, ".") == 0 || strcmp(fd.cFileName, "..") == 0) {
-					continue;
-				}
-				if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-					strcpy(buf, dirpath);
-					strcat(buf, fd.cFileName);
-					strcat(buf, "/");
-					vfs_MountPath(buf, dir);
-					continue;
-				}
-				found = 0;
-				strcpy(buf, fd.cFileName);
-				vfs_NormalizeCase(buf);
-				ext = strrchr(buf, '.');
-				if (ext != 0) {
-					for (i = 0; i <= 6; i++) {
-						if (vfs_CompareNames(ext, vfs_ArchiveExtensions + i * 6) == 0) {
-							strcpy(sub, dirpath);
-							strcat(sub, buf);
-							vfs_MountPath(sub, dir);
-							found = 1;
-						}
-					}
-					if (found) {
-						continue;
-					}
-				}
-				FileTimeToLocalFileTime(&fd.ftLastWriteTime, &ft);
-				FileTimeToSystemTime(&ft, &st);
-				vfs_AddFile(
-					buf,
-					dir,
-					0,
-					0,
-					0,
-					0,
-					((unsigned long) (st.wYear - 1980) << 25) | ((unsigned long) st.wMonth << 21) |
-						((unsigned long) st.wDay << 16) | ((unsigned long) st.wHour << 11) |
-						((unsigned long) st.wMinute << 5) | (st.wSecond >> 1)
-				);
-			} while (FindNextFileA(h, &fd));
-			FindClose(h);
-		}
-	}
-	if (parent == 0 && dir != 0) {
-		vfs_FinishFiles(dir, 1);
-	}
-	return dir;
-}
-
-#else
-/* Mounts path below parent: a .BIN archive directly, or a directory tree whose
- * files and .BIN archives are added recursively; returns the new directory
- * node (sorted when parent is 0). */
 /* ADDRESS: GOLDTL 0x0042f6d0 */
 /* ADDRESS: GOLD 0x0042fce0 */
 /* ADDRESS: GOLDDETL 0x00428fd0 */
@@ -1224,6 +1063,9 @@ VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 	int i;
 	int n;
 
+#if defined(REBREW_SERVER)
+	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 818, "vfs_ScanDir(): enter", 1);
+#endif
 	dir = 0;
 	strcpy(dirpath, path);
 	vfs_NormalizeCase(dirpath);
@@ -1317,7 +1159,6 @@ VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 	}
 	return dir;
 }
-#endif
 
 char* unzOpen(const char* path);
 int unzGetCurrentFileInfo(
@@ -1869,72 +1710,7 @@ count_stream:
 }
 #endif
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: GOLDDE 0x00430aa0 */
-int CloseVfsStream(void* stream)
-{
-	int result;
-	int n;
-	unsigned int value;
-	char* write_cursor;
-
-	result = 0;
-	if (stream != 0) {
-		if (*(unsigned char*) ((char*) stream + 0x13c) & 0x20) {
-			if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
-				if (*(unsigned char*) ((char*) stream + 0x13c) & 1) {
-					inflateEnd((z_streamp) ((char*) stream + 0x100));
-				}
-				else {
-					deflate((z_streamp) ((char*) stream + 0x100), 4);
-					deflateEnd((z_streamp) ((char*) stream + 0x100));
-					if (*(unsigned int*) ((char*) stream + 0x110) >= 8) {
-						write_cursor = *(char**) ((char*) stream + 0x10c);
-						value = *(unsigned int*) ((char*) stream + 0x138);
-						n = 4;
-						do {
-							*write_cursor = (char) value;
-							value >>= 8;
-							write_cursor++;
-						} while (--n != 0);
-						value = *(unsigned int*) ((char*) stream + 0x108);
-						n = 4;
-						do {
-							*write_cursor = (char) value;
-							value >>= 8;
-							write_cursor++;
-						} while (--n != 0);
-						*(unsigned int*) ((char*) stream + 0x114) += 8;
-						*(char**) ((char*) stream + 0x10c) += 8;
-						*(unsigned int*) ((char*) stream + 0x110) -= 8;
-					}
-				}
-			}
-			if (!(*(unsigned char*) ((char*) stream + 0x13c) & 1)) {
-				result = *(unsigned int*) ((char*) stream + 0x114);
-			}
-		}
-		else {
-			if (*(void**) ((char*) stream + 0x100) != 0) {
-				if ((*(unsigned char*) ((char*) stream + 0x13c) & 1) &&
-					(*(unsigned char*) ((char*) stream + 0x13c) & 0x10)) {
-					unzCloseCurrentFile(*(void**) ((char*) stream + 0x100));
-					unzClose(*(void**) ((char*) stream + 0x100));
-				}
-				else if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
-					gzclose(*(void**) ((char*) stream + 0x100));
-				}
-				else {
-					fclose(*(void**) ((char*) stream + 0x100));
-				}
-			}
-		}
-		vfs_OpenStreamCount--;
-		m_pool_free(&vfs_StreamPool, stream);
-	}
-	return result;
-}
-#else
 /* ADDRESS: GOLDTL 0x00430580 */
 /* ADDRESS: GOLDDETL 0x00429d90 */
 int CloseVfsStream(void* stream)
@@ -2000,7 +1776,6 @@ int CloseVfsStream(void* stream)
 	}
 	return result;
 }
-#endif
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 #if defined(REBREW_SERVER)
 #if defined(REBREW_SERVERDE)
