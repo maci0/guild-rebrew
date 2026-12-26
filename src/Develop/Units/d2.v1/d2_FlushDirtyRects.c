@@ -13,7 +13,7 @@ extern int d2_ScreenSurface;
 extern int g_63120c;
 extern int g_6ed9a4[];
 extern D2_DIRTY_RECT* g_6ed994[];
-extern void* d2_GoldUiDrawingSurface;
+extern char* d2_GoldUiDrawingSurface;
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLD 0x00468e20 */

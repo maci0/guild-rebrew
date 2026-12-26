@@ -774,7 +774,7 @@ void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 extern VECTOR3 d3_SceneLightingVec;
 extern char d3_SceneRenderListHeadSentinel[];
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-extern int d3_InteriorSupermap;
+extern int* d3_InteriorSupermap;
 void d3sm_Rebuild(void*, int);
 char d3_GetObjectBoundingSphere(char*, char*, float*, float*);
 void d3_TransformPointToRef(
@@ -1814,7 +1814,7 @@ char d3_SelectSceneContext(int index, char force)
 					d3sm_Rebuild((void*) d3_InteriorSupermap, 0);
 				}
 				else {
-					d3_InteriorSupermap = (int) d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
+					d3_InteriorSupermap = (int*) d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
 					d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearAuxSlotState);
 				}
 			}

@@ -173,7 +173,7 @@ extern char* d2_RedrawInfo1;
 extern char* d2_RedrawInfo2;
 extern struct DirtyRect* d2_DirtyRects;
 extern char* d2_ExcludedShapeNames;
-extern int d3_LastReleaseRefCount;
+extern unsigned long d3_LastReleaseRefCount;
 
 void d2_FreeAnimTrackList(void* p);
 

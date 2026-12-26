@@ -5421,13 +5421,31 @@ void cut_HandleAuctionEvent(char* participant, int* bidCtx)
 void cut_WaitTicks(int);
 
 #ifdef REBREW_GOLD
-extern int d2_GoldUiDrawingSurface;
+extern char* d2_GoldUiDrawingSurface;
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 /* Shows the cleared screen: copies it to the back surface, runs one frame and copies it back. */
 #define PRESENT_CLEARED_SCREEN()                                                                                       \
-	d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, d2_ScreenSurface, 0, 0, d2_GoldUiDrawingSurface); \
+	d2_BlitSurfaceToSurface(                                                                                           \
+		0,                                                                                                             \
+		0,                                                                                                             \
+		d2_ViewportWidth,                                                                                              \
+		d2_ScreenHeight,                                                                                               \
+		d2_ScreenSurface,                                                                                              \
+		0,                                                                                                             \
+		0,                                                                                                             \
+		(int) d2_GoldUiDrawingSurface                                                                                  \
+	);                                                                                                                 \
 	main_RunFrameLoop(0, 0x86);                                                                                        \
-	d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, d2_GoldUiDrawingSurface, 0, 0, d2_ScreenSurface);
+	d2_BlitSurfaceToSurface(                                                                                           \
+		0,                                                                                                             \
+		0,                                                                                                             \
+		d2_ViewportWidth,                                                                                              \
+		d2_ScreenHeight,                                                                                               \
+		(int) d2_GoldUiDrawingSurface,                                                                                 \
+		0,                                                                                                             \
+		0,                                                                                                             \
+		d2_ScreenSurface                                                                                               \
+	);
 #define SCENE_CONTEXT_STRIDE 0x3e0
 extern char d3_Universes[];
 #define SCENE_BUSY_FLAGS (d3_Universes + 0x3d5)

@@ -19,7 +19,7 @@ typedef unsigned char u8;
 
 extern unsigned char d3_NoTextures;
 extern char d3_DebugHotkeyLastScancode;
-extern char io_KeyDownTable[]; /* key-down table, indexed by DirectInput scan code */
+extern unsigned char io_KeyDownTable[256]; /* key-down table, indexed by DirectInput scan code */
 extern char io_ShiftKeyDown;
 extern char io_LeftControlKeyDown;
 extern char io_TabKeyDown;

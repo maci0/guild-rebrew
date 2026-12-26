@@ -625,7 +625,7 @@ extern char* d3_FlaggedObjects[];
 extern int d3_FlaggedObjectCount;
 extern int g_633dc4;
 extern int g_633dc8;
-extern void* d3_InteriorSupermap;
+extern int* d3_InteriorSupermap;
 extern int g_fb91dc;
 extern int g_fb9220;
 extern void* d3s_BuildingPointBuffer;

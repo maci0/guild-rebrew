@@ -152,7 +152,7 @@ int d2_AddWindowField(int, int, int, int, int);
 void d2_SetElementFont(int, int);
 
 #if defined(REBREW_GOLD)
-extern int* d2_CityMapPreviewSurface;
+extern int d2_CityMapPreviewSurface;
 int* d2_CloneSurface(int* surface);
 void d2_ReleaseSurface(int* surface);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int* src, int dst_x, int dst_y, int* dst);
