@@ -32,6 +32,9 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+#if defined(REBREW_GOLDDETL)
+#include "Develop/DieGildeAddOn/game/ch_action.h"
+#endif
 #include <stdio.h>
 /* clang-format on */
 

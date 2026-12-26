@@ -700463,26 +700463,26 @@ similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowSpielerInfoDialog.c"
 
 ["GOLDDETL.0x005b2ff0".verification]
-source_hash = "e2fd753bb21a514347b44e32adf4b375892a53ddf4be3410cd7e8476b90eb17f"
+source_hash = "799828536d450bb3adadc6b876f231e8d9aa41e706a4ac80a5ecd71a9b437181"
 reference_hash = "fd9e73f529b5b924b2d4ddbd4ced8bd6f3606a4aa0ca6f6c043a1e665c183427"
 reference_size = "3295"
-headers_hash = "a7f324dbe64286a48f56d08c1ee5ece9c15763fcd164d06003a435bcf48e632b"
-compiler_hash = "9925cd31485b54abd5d562e6c473a452dc0432ccfc67057d9ff6816ebfc9c88f"
+headers_hash = "fc6ced53cf9716c477e0003aa255d0f98f97b87259f672e3590ab7aca22d86de"
+compiler_hash = "c673c830ab62706c2936ac5be28cfc7c8720882c62dedcce0380f9fee4e0707d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5b2ff0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "6e906aef369bf5358f1fbbcf8aed5bac38e55ac90a45fe84a20d3cb749986938"
+input_hash = "03b5d40cc4fb3d96bbf22ebceeb0430a7d28d4e6fcb12cb4e46f43a39f51e085"
 aligned_pairs = 976
 target_instructions = 976
 candidate_instructions = 976
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-24T21:45:12+00:00"
+writer = "test"
+measured_at = "2026-12-26T14:57:51+00:00"
 
 [["GOLDDETL.0x005b2ff0".status_history]]
 old_status = "NEAR_MATCHING"
