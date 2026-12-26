@@ -165804,10 +165804,10 @@ updated_at = "2026-12-23T10:13:31+00:00"
 
 ["GOLD.0x006f35b8"]
 type = "short"
-name = "g_776658"
+name = "d2_CardGameWinner"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-23T10:13:31+00:00"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x006f40a0"]
 type = "D2_WORKER_OVERLAY"
@@ -166237,10 +166237,10 @@ updated_at = "2026-12-23T10:13:37+00:00"
 
 ["GOLDDE.0x006f35b8"]
 type = "short"
-name = "g_776658"
+name = "d2_CardGameWinner"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-23T10:13:37+00:00"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x006f40a0"]
 type = "D2_WORKER_OVERLAY"
@@ -167160,23 +167160,23 @@ updated_at = "2026-12-25T10:50:27+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f8110"]
-name = "g_678db8"
+name = "ch_PathTerrainWeightA"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
 
 ["GOLD.0x005f8128"]
-name = "g_678dd0"
+name = "ch_PathTerrainWeightB"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
 
 ["GOLD.0x005f88c8"]
@@ -168442,14 +168442,18 @@ type = "float"
 size = 4
 
 ["GOLD.0x006f35a4"]
-name = "g_6f35a4"
+name = "d2_CardGameAnte"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x006f35a8"]
-name = "g_6f35a8"
+name = "d2_CardGameMaxBet"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x006f35c0"]
 name = "io_OptGfxPreset"
@@ -169909,48 +169913,64 @@ type = "int"
 size = 4
 
 ["GOLD.0x00f8a0a8"]
-name = "g_f8a0a8"
+name = "ai_ArmorGoodsId2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00f8a0ac"]
-name = "g_f8a0ac"
+name = "ai_ArmorGoodsId3"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00f8a0b0"]
-name = "g_f8a0b0"
+name = "ai_ArmorGoodsEnd"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00f8a0e0"]
 name = "ai_WeaponGoodsIds"
 type = "int[]"
 
 ["GOLD.0x00f8a0e4"]
-name = "g_100e764"
+name = "ai_WeaponGoodsId1"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00f8a0e8"]
-name = "g_f8a0e8"
+name = "ai_WeaponGoodsId2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00f8a0ec"]
-name = "g_f8a0ec"
+name = "ai_WeaponGoodsId3"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00f8a0f0"]
-name = "g_f8a0f0"
+name = "ai_WeaponGoodsId4"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00f8a0f4"]
-name = "g_f8a0f4"
+name = "ai_WeaponGoodsEnd"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00f8a52d"]
 name = "g_f8a52d"
@@ -170240,11 +170260,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:58+00:00"
 
 ["GOLD.0x00fb9594"]
-name = "g_fb9594"
+name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb9598"]
 name = "d3_SceneRenderListTail"
@@ -170256,69 +170278,95 @@ updated_by = "data"
 updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x00fb95a0"]
-name = "g_fb95a0"
+name = "d3_EffectFace0U0"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95a4"]
-name = "g_fb95a4"
+name = "d3_EffectFace0V0"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95a8"]
-name = "g_fb95a8"
+name = "d3_EffectFace0U1"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95ac"]
-name = "g_fb95ac"
+name = "d3_EffectFace0V1"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95b0"]
-name = "g_fb95b0"
+name = "d3_EffectFace0U2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95b4"]
-name = "g_fb95b4"
+name = "d3_EffectFace0V2"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95c0"]
-name = "g_fb95c0"
+name = "d3_EffectFace1U0"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95c4"]
-name = "g_fb95c4"
+name = "d3_EffectFace1V0"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95c8"]
-name = "g_fb95c8"
+name = "d3_EffectFace1U1"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95cc"]
-name = "g_fb95cc"
+name = "d3_EffectFace1V1"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95d0"]
-name = "g_fb95d0"
+name = "d3_EffectFace1U2"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb95d4"]
-name = "g_fb95d4"
+name = "d3_EffectFace1V2"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb98f8"]
-name = "g_fb98f8"
+name = "d3_SceneRenderListHeadPrev"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x00fb9900"]
 name = "g_fb9900"
@@ -173031,14 +173079,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:03+00:00"
 
 ["GOLD.0x01460aac"]
-name = "g_1460aac"
+name = "ch_PathCurrentWeightA"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x01460ab8"]
-name = "g_1460ab8"
+name = "ch_PathCurrentWeightB"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:00+00:00"
 
 ["GOLD.0x01461404"]
 name = "g_alloc_root_name_4"
@@ -173646,23 +173698,23 @@ updated_at = "2026-12-25T10:50:27+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDTL.0x00678db8"]
-name = "g_678db8"
+name = "ch_PathTerrainWeightA"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
 
 ["GOLDTL.0x00678dd0"]
-name = "g_678dd0"
+name = "ch_PathTerrainWeightB"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
 
 ["GOLDTL.0x0067a37c"]
@@ -174291,25 +174343,31 @@ type = "float"
 size = 4
 
 ["GOLDTL.0x00776644"]
-name = "g_776644"
+name = "d2_CardGameAnte"
 storage_kind = "alias"
 backing = "d2_CardGameState"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x00776648"]
-name = "g_776648"
+name = "d2_CardGameMaxBet"
 storage_kind = "alias"
 backing = "d2_CardGameState"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x00776658"]
-name = "g_776658"
+name = "d2_CardGameWinner"
 storage_kind = "alias"
 backing = "d2_CardGameState"
 type = "short"
 size = 2
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x00776660"]
 name = "io_OptGfxPreset"
@@ -175630,44 +175688,60 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x0100e728"]
-name = "g_100e728"
+name = "ai_ArmorGoodsId2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x0100e72c"]
-name = "g_100e72c"
+name = "ai_ArmorGoodsId3"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x0100e730"]
-name = "g_100e730"
+name = "ai_ArmorGoodsEnd"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x0100e764"]
-name = "g_100e764"
+name = "ai_WeaponGoodsId1"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x0100e768"]
-name = "g_100e768"
+name = "ai_WeaponGoodsId2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x0100e76c"]
-name = "g_100e76c"
+name = "ai_WeaponGoodsId3"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x0100e770"]
-name = "g_100e770"
+name = "ai_WeaponGoodsId4"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x0100e774"]
-name = "g_100e774"
+name = "ai_WeaponGoodsEnd"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x0100f1e8"]
 name = "d2_MouseX"
@@ -175791,11 +175865,13 @@ type = "float[15]"
 size = 60
 
 ["GOLDTL.0x01040954"]
-name = "g_1040954"
+name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x01040958"]
 name = "d3_SceneRenderListTail"
@@ -175816,9 +175892,11 @@ updated_by = "data"
 updated_at = "2026-12-24T20:51:41+00:00"
 
 ["GOLDTL.0x01040c78"]
-name = "g_1040c78"
+name = "d3_SceneRenderListHeadPrev"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x010421c0"]
 name = "d3_AnimListEndSentinel"
@@ -178424,14 +178502,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:26+00:00"
 
 ["GOLDTL.0x014cbc6c"]
-name = "g_14cbc6c"
+name = "ch_PathCurrentWeightA"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x014cbc78"]
-name = "g_14cbc78"
+name = "ch_PathCurrentWeightB"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:04+00:00"
 
 ["GOLDTL.0x014cc5c4"]
 name = "g_alloc_root_name_4"
@@ -178773,23 +178855,23 @@ updated_at = "2026-12-25T10:50:27+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f8110"]
-name = "g_678db8"
+name = "ch_PathTerrainWeightA"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
 
 ["GOLDDE.0x005f8128"]
-name = "g_678dd0"
+name = "ch_PathTerrainWeightB"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
 
 ["GOLDDE.0x005f88c8"]
@@ -180037,14 +180119,18 @@ type = "float"
 size = 4
 
 ["GOLDDE.0x006f35a4"]
-name = "g_6f35a4"
+name = "d2_CardGameAnte"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x006f35a8"]
-name = "g_6f35a8"
+name = "d2_CardGameMaxBet"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x006f35c0"]
 name = "io_OptGfxPreset"
@@ -181496,48 +181582,64 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x00f8a0a8"]
-name = "g_f8a0a8"
+name = "ai_ArmorGoodsId2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00f8a0ac"]
-name = "g_f8a0ac"
+name = "ai_ArmorGoodsId3"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00f8a0b0"]
-name = "g_f8a0b0"
+name = "ai_ArmorGoodsEnd"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00f8a0e0"]
 name = "ai_WeaponGoodsIds"
 type = "int[]"
 
 ["GOLDDE.0x00f8a0e4"]
-name = "g_100e764"
+name = "ai_WeaponGoodsId1"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00f8a0e8"]
-name = "g_f8a0e8"
+name = "ai_WeaponGoodsId2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00f8a0ec"]
-name = "g_f8a0ec"
+name = "ai_WeaponGoodsId3"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00f8a0f0"]
-name = "g_f8a0f0"
+name = "ai_WeaponGoodsId4"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00f8a0f4"]
-name = "g_f8a0f4"
+name = "ai_WeaponGoodsEnd"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00f8a52d"]
 name = "g_f8a52d"
@@ -181827,11 +181929,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:02+00:00"
 
 ["GOLDDE.0x00fb9594"]
-name = "g_fb9594"
+name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb9598"]
 name = "d3_SceneRenderListTail"
@@ -181843,69 +181947,95 @@ updated_by = "data"
 updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x00fb95a0"]
-name = "g_fb95a0"
+name = "d3_EffectFace0U0"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95a4"]
-name = "g_fb95a4"
+name = "d3_EffectFace0V0"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95a8"]
-name = "g_fb95a8"
+name = "d3_EffectFace0U1"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95ac"]
-name = "g_fb95ac"
+name = "d3_EffectFace0V1"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95b0"]
-name = "g_fb95b0"
+name = "d3_EffectFace0U2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95b4"]
-name = "g_fb95b4"
+name = "d3_EffectFace0V2"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95c0"]
-name = "g_fb95c0"
+name = "d3_EffectFace1U0"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95c4"]
-name = "g_fb95c4"
+name = "d3_EffectFace1V0"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95c8"]
-name = "g_fb95c8"
+name = "d3_EffectFace1U1"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95cc"]
-name = "g_fb95cc"
+name = "d3_EffectFace1V1"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95d0"]
-name = "g_fb95d0"
+name = "d3_EffectFace1U2"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb95d4"]
-name = "g_fb95d4"
+name = "d3_EffectFace1V2"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb98f8"]
-name = "g_fb98f8"
+name = "d3_SceneRenderListHeadPrev"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x00fb9900"]
 name = "g_fb9900"
@@ -184618,14 +184748,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:06+00:00"
 
 ["GOLDDE.0x01460aac"]
-name = "g_1460aac"
+name = "ch_PathCurrentWeightA"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x01460ab8"]
-name = "g_1460ab8"
+name = "ch_PathCurrentWeightB"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:02+00:00"
 
 ["GOLDDE.0x01461404"]
 name = "g_alloc_root_name_4"
@@ -185202,23 +185336,23 @@ updated_at = "2026-12-25T10:50:27+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x00623bd0"]
-name = "g_678db8"
+name = "ch_PathTerrainWeightA"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
 
 ["GOLDDETL.0x00623be8"]
-name = "g_678dd0"
+name = "ch_PathTerrainWeightB"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c"
 
 ["GOLDDETL.0x00624f5c"]
@@ -185949,25 +186083,31 @@ type = "float"
 size = 4
 
 ["GOLDDETL.0x0071f764"]
-name = "g_776644"
+name = "d2_CardGameAnte"
 storage_kind = "alias"
 backing = "d2_CardGameState"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x0071f768"]
-name = "g_776648"
+name = "d2_CardGameMaxBet"
 storage_kind = "alias"
 backing = "d2_CardGameState"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x0071f778"]
-name = "g_776658"
+name = "d2_CardGameWinner"
 storage_kind = "alias"
 backing = "d2_CardGameState"
 type = "short"
 size = 2
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x0071f785"]
 name = "d3_OptTextureScale"
@@ -187292,44 +187432,60 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00fb6268"]
-name = "g_100e728"
+name = "ai_ArmorGoodsId2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x00fb626c"]
-name = "g_100e72c"
+name = "ai_ArmorGoodsId3"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x00fb6270"]
-name = "g_100e730"
+name = "ai_ArmorGoodsEnd"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x00fb62a4"]
-name = "g_100e764"
+name = "ai_WeaponGoodsId1"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x00fb62a8"]
-name = "g_100e768"
+name = "ai_WeaponGoodsId2"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x00fb62ac"]
-name = "g_100e76c"
+name = "ai_WeaponGoodsId3"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x00fb62b0"]
-name = "g_100e770"
+name = "ai_WeaponGoodsId4"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x00fb62b4"]
-name = "g_100e774"
+name = "ai_WeaponGoodsEnd"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x00fb66dc"]
 name = "tp_d2_HoveredControl"
@@ -187514,11 +187670,13 @@ type = "float[15]"
 size = 60
 
 ["GOLDDETL.0x00fe5d94"]
-name = "g_1040954"
+name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:12+00:00"
 
 ["GOLDDETL.0x00fe5d98"]
 name = "d3_SceneRenderListTail"
@@ -187539,9 +187697,11 @@ updated_by = "data"
 updated_at = "2026-12-24T20:51:44+00:00"
 
 ["GOLDDETL.0x00fe60b8"]
-name = "g_1040c78"
+name = "d3_SceneRenderListHeadPrev"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:12+00:00"
 
 ["GOLDDETL.0x00fe74c0"]
 name = "d3_AnimListEndSentinel"
@@ -190188,14 +190348,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:25+00:00"
 
 ["GOLDDETL.0x01470b6c"]
-name = "g_14cbc6c"
+name = "ch_PathCurrentWeightA"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x01470b78"]
-name = "g_14cbc78"
+name = "ch_PathCurrentWeightB"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x01470bc0"]
 name = "nt_PacketCounts"

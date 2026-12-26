@@ -41,7 +41,7 @@
     {
       "id": "exists",
       "label": "Gauge exists",
-      "doc": "The gauge element exists in window part 5 of the card game form. Its range runs from the minimum bet (g_776644) to the maximum (g_776648), both converted to the town's currency units."
+      "doc": "The gauge element exists in window part 5 of the card game form. Its range runs from the minimum bet (d2_CardGameAnte) to the maximum (d2_CardGameMaxBet), both converted to the town's currency units."
     }
   ],
   "transitions": [

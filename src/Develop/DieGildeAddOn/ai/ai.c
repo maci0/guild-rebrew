@@ -174,29 +174,29 @@ extern GAME_TIMESTAMP ai_LastTurnTimestamp;
 extern int g_f89580;
 extern int g_f89584;
 extern int g_f89594;
-extern int g_f8a0f4;
-extern int g_f8a0b0;
+extern int ai_WeaponGoodsEnd;
+extern int ai_ArmorGoodsEnd;
 extern int g_f8a0e4;
 extern int g_f8a0e0;
-extern int g_f8a0e8;
-extern int g_f8a0ec;
-extern int g_f8a0f0;
+extern int ai_WeaponGoodsId2;
+extern int ai_WeaponGoodsId3;
+extern int ai_WeaponGoodsId4;
 extern int g_f8a0a0;
 extern int g_f8a0a4;
-extern int g_f8a0a8;
-extern int g_f8a0ac;
+extern int ai_ArmorGoodsId2;
+extern int ai_ArmorGoodsId3;
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-extern int g_100e774;
-extern int g_100e730;
-extern int g_100e764;
-extern int g_100e768;
-extern int g_100e76c;
-extern int g_100e770;
+extern int ai_WeaponGoodsEnd;
+extern int ai_ArmorGoodsEnd;
+extern int ai_WeaponGoodsId1;
+extern int ai_WeaponGoodsId2;
+extern int ai_WeaponGoodsId3;
+extern int ai_WeaponGoodsId4;
 extern int g_100e724;
-extern int g_100e728;
-extern int g_100e72c;
+extern int ai_ArmorGoodsId2;
+extern int ai_ArmorGoodsId3;
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -258,36 +258,36 @@ char* ai_FeudTargetEntity = 0;
 #endif
 
 #if defined(REBREW_GOLD)
-int g_f8a0a8;
-int g_f8a0ac;
-int g_f8a0b0;
+int ai_ArmorGoodsId2;
+int ai_ArmorGoodsId3;
+int ai_ArmorGoodsEnd;
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-int g_100e728;
-int g_100e72c;
-int g_100e730;
+int ai_ArmorGoodsId2;
+int ai_ArmorGoodsId3;
+int ai_ArmorGoodsEnd;
 #endif
 
 #if !defined(REBREW_SERVER)
 char* ai_CurrentMeisterBuilding;
 int ai_TradeCartCount;
 int ai_WeaponGoodsIds[1];
-int g_100e764;
+int ai_WeaponGoodsId1;
 #endif
 
 #if defined(REBREW_GOLD)
-int g_f8a0e8;
-int g_f8a0ec;
-int g_f8a0f0;
-int g_f8a0f4;
+int ai_WeaponGoodsId2;
+int ai_WeaponGoodsId3;
+int ai_WeaponGoodsId4;
+int ai_WeaponGoodsEnd;
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-int g_100e768;
-int g_100e76c;
-int g_100e770;
-int g_100e774;
+int ai_WeaponGoodsId2;
+int ai_WeaponGoodsId3;
+int ai_WeaponGoodsId4;
+int ai_WeaponGoodsEnd;
 #endif
 
 #if defined(REBREW_GOLD)
@@ -303,17 +303,17 @@ int ai_InitGoodsAndContext(void)
 		return 0;
 	}
 
-	g_f8a0f4 = 0;
-	g_f8a0b0 = 0;
+	ai_WeaponGoodsEnd = 0;
+	ai_ArmorGoodsEnd = 0;
 	g_f8a0e4 = 0x154;
 	g_f8a0e0 = 0x156;
-	g_f8a0e8 = 0x158;
-	g_f8a0ec = 0x172;
-	g_f8a0f0 = 0x16e;
+	ai_WeaponGoodsId2 = 0x158;
+	ai_WeaponGoodsId3 = 0x172;
+	ai_WeaponGoodsId4 = 0x16e;
 	g_f8a0a0 = 0x174;
 	g_f8a0a4 = 0x176;
-	g_f8a0a8 = 0x15e;
-	g_f8a0ac = 0x160;
+	ai_ArmorGoodsId2 = 0x15e;
+	ai_ArmorGoodsId3 = 0x160;
 
 	return 1;
 }
@@ -332,17 +332,17 @@ int ai_InitContextAndGoodsLists(void)
 	if (!am_InitMethods()) {
 		return 0;
 	}
-	g_100e774 = 0;
-	g_100e730 = 0;
-	g_100e764 = 0x154;
+	ai_WeaponGoodsEnd = 0;
+	ai_ArmorGoodsEnd = 0;
+	ai_WeaponGoodsId1 = 0x154;
 	ai_WeaponGoodsIds[0] = 0x156;
-	g_100e768 = 0x158;
-	g_100e76c = 0x172;
-	g_100e770 = 0x16e;
+	ai_WeaponGoodsId2 = 0x158;
+	ai_WeaponGoodsId3 = 0x172;
+	ai_WeaponGoodsId4 = 0x16e;
 	ai_ArmorGoodsIds[0] = 0x174;
 	g_100e724 = 0x176;
-	g_100e728 = 0x15e;
-	g_100e72c = 0x160;
+	ai_ArmorGoodsId2 = 0x15e;
+	ai_ArmorGoodsId3 = 0x160;
 	return 1;
 }
 

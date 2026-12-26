@@ -159,8 +159,8 @@ int d2_SetForm(int dlg, int stage);
 void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...);
 
 #if defined(REBREW_GOLD)
-extern int g_6f35a4;
-extern int g_6f35a8;
+extern int d2_CardGameAnte;
+extern int d2_CardGameMaxBet;
 int d2_AddWindowValueGauge(
 	int x,
 	int y,
@@ -176,8 +176,8 @@ int gm_AmountToUnits(int a, unsigned char k);
 
 #if !defined(REBREW_GOLD)
 extern s_1015f4c d2_WindowMetricsView[];
-extern int g_776644;
-extern int g_776648;
+extern int d2_CardGameAnte;
+extern int d2_CardGameMaxBet;
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int gm_AmountToUnits(int, char);
 #endif
@@ -212,7 +212,7 @@ int gm_ReplacePlayerCardSlot(int a1);
 #if !defined(REBREW_GOLD)
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-extern short g_776658;
+extern short d2_CardGameWinner;
 extern const int d2_CardSpriteBaseOffset;
 void d2_SetElementFont(int, int);
 int d2_AddElementToWindow(int x, int y, int gfx, int win);
@@ -231,15 +231,15 @@ int d2_CardGameBetGaugeId = 0;
 CARD_GAME d2_CardGameState;
 
 #if defined(REBREW_GOLD)
-int g_6f35a4;
-int g_6f35a8;
+int d2_CardGameAnte;
+int d2_CardGameMaxBet;
 #endif
 
 #if !defined(REBREW_GOLD)
-int g_776644;
-int g_776648;
+int d2_CardGameAnte;
+int d2_CardGameMaxBet;
 #endif
-short g_776658;
+short d2_CardGameWinner;
 
 /* ADDRESS: GOLDTL 0x005e6ba0 */
 /* ADDRESS: GOLD 0x005d9f30 */
@@ -313,9 +313,9 @@ void d2_UpdateCardGameBetGauge(int show)
 			);
 			d2_SetElementValue(
 				d2_CardGameBetGaugeId,
-				gm_AmountToUnits(g_6f35a4, (*(char*) &gm_ActiveTownIndex)),
-				gm_AmountToUnits(g_6f35a8, (*(char*) &gm_ActiveTownIndex)),
-				gm_AmountToUnits(g_6f35a4, (*(char*) &gm_ActiveTownIndex)),
+				gm_AmountToUnits(d2_CardGameAnte, (*(char*) &gm_ActiveTownIndex)),
+				gm_AmountToUnits(d2_CardGameMaxBet, (*(char*) &gm_ActiveTownIndex)),
+				gm_AmountToUnits(d2_CardGameAnte, (*(char*) &gm_ActiveTownIndex)),
 				1
 			);
 		}
@@ -346,9 +346,9 @@ void d2_UpdateCardGameBetGauge(int show)
 			);
 			d2_SetElementValue(
 				d2_CardGameBetGaugeId,
-				gm_AmountToUnits(g_776644, (*(char*) &gm_ActiveTownIndex)),
-				gm_AmountToUnits(g_776648, (*(char*) &gm_ActiveTownIndex)),
-				gm_AmountToUnits(g_776644, (*(char*) &gm_ActiveTownIndex)),
+				gm_AmountToUnits(d2_CardGameAnte, (*(char*) &gm_ActiveTownIndex)),
+				gm_AmountToUnits(d2_CardGameMaxBet, (*(char*) &gm_ActiveTownIndex)),
+				gm_AmountToUnits(d2_CardGameAnte, (*(char*) &gm_ActiveTownIndex)),
 				1
 			);
 		}
@@ -810,7 +810,7 @@ void d2_LayoutCardGameRow(int row, int count, int* list)
 				d2_CardGameRowWindows[row].win
 			);
 		}
-		else if (row != 0 && i < 2 && g_776658 == 4) {
+		else if (row != 0 && i < 2 && d2_CardGameWinner == 4) {
 			d2_CardGameRowWindows[row].items[i] = d2_AddElementToWindow(
 				x,
 				y - ((D2_CARD_GFX*) d2_FileObjTable)[d2_CardSpriteBaseOffset + 0x775].w / 2,

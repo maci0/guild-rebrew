@@ -3,12 +3,6 @@
 #include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 /* clang-format on */
 
-#if defined(REBREW_GOLD)
-/* The two current path costs have no common name yet. */
-#define g_14cbc6c g_1460aac
-#define g_14cbc78 g_1460ab8
-#endif
-
 /* SIZE 0x1c */
 struct PATH_CELL_REF {
 	char pad0[0x1a];
@@ -74,25 +68,12 @@ extern unsigned char ch_PathForwardFlag;
 extern float* ch_PathCostTable;
 extern unsigned char ch_PathReverseFlag;
 
-#if defined(REBREW_GOLD)
-extern float g_1460aac;
-#endif
-
-#if !defined(REBREW_GOLD)
-extern float g_14cbc6c;
-#endif
+extern float ch_PathCurrentWeightA;
 extern short ch_PathSearchSteps;
 extern short ch_PathSearchMark;
 extern unsigned short ch_PathTargetNode;
 extern unsigned short ch_PathStartNode;
-
-#if defined(REBREW_GOLD)
-extern float g_1460ab8;
-#endif
-
-#if !defined(REBREW_GOLD)
-extern float g_14cbc78;
-#endif
+extern float ch_PathCurrentWeightB;
 extern unsigned short ch_PathGoalNode;
 extern unsigned short ch_PathMeetNode;
 extern float ch_PathHeuristicScale;
@@ -114,32 +95,18 @@ float ch_PathTerrainCostMatrix[6][15] = {
 	{99.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 99.0f, 1.0f, 1.0f, -1.0f, 1.0f},
 	{999.0f, 99.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 99.0f, 10.0f, 0.5f, -1.0f, 99.0f}
 };
-float g_678db8[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
-float g_678dd0[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
+float ch_PathTerrainWeightA[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
+float ch_PathTerrainWeightB[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
 int ch_PathUseForwardSearch = 0;
 unsigned char ch_PathForwardFlag;
 float* ch_PathCostTable;
 unsigned char ch_PathReverseFlag;
-
-#if defined(REBREW_GOLD)
-float g_1460aac;
-#endif
-
-#if !defined(REBREW_GOLD)
-float g_14cbc6c;
-#endif
+float ch_PathCurrentWeightA;
 short ch_PathSearchSteps;
 short ch_PathSearchMark;
 unsigned short ch_PathTargetNode;
 unsigned short ch_PathStartNode;
-
-#if defined(REBREW_GOLD)
-float g_1460ab8;
-#endif
-
-#if !defined(REBREW_GOLD)
-float g_14cbc78;
-#endif
+float ch_PathCurrentWeightB;
 unsigned short ch_PathGoalNode;
 unsigned short ch_PathMeetNode;
 float ch_PathHeuristicScale;
@@ -232,8 +199,8 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	grid->nodes[goal_node].frontier_prev = 0xffff;
 	grid->nodes[goal_node].path_parent = 0xffff;
 	ch_PathCostTable = &ch_PathTerrainCostMatrix[terrain_kind][0];
-	g_14cbc6c = g_678db8[terrain_kind];
-	g_14cbc78 = g_678dd0[terrain_kind];
+	ch_PathCurrentWeightA = ch_PathTerrainWeightA[terrain_kind];
+	ch_PathCurrentWeightB = ch_PathTerrainWeightB[terrain_kind];
 	if (ch_PathCostTable[grid->nodes[node].terrain_type] < 0.0 ||
 		ch_PathCostTable[grid->nodes[goal_node].terrain_type] < 0.0) {
 		return 0xffff;
@@ -338,9 +305,9 @@ unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, in
 	grid->nodes[goal_node].frontier_next = 0xffff;
 	grid->nodes[goal_node].frontier_prev = 0xffff;
 	grid->nodes[goal_node].path_parent = 0xffff;
-	g_14cbc6c = g_678db8[terrain_kind];
+	ch_PathCurrentWeightA = ch_PathTerrainWeightA[terrain_kind];
 	costs = ch_PathTerrainCostMatrix[terrain_kind];
-	g_14cbc78 = g_678dd0[terrain_kind];
+	ch_PathCurrentWeightB = ch_PathTerrainWeightB[terrain_kind];
 	ch_PathCostTable = costs;
 	if (costs[grid->nodes[node].terrain_type] < 0.0 || costs[grid->nodes[goal_node].terrain_type] < 0.0) {
 		return 0xffff;

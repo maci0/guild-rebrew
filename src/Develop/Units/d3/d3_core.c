@@ -18067,10 +18067,6 @@ int d3_MapWaterRangeIndex(char* floor_cell, int x, int id, unsigned char tag)
 }
 
 #endif
-static char str_d3_fl_Water_strips[] = "d3_fl:Water(strips)";
-
-static char str_d3fl_TileRegions[] = "d3fl:TileRegions";
-
 /* ADDRESS: GOLDTL 0x0043c0d0 */
 /* ADDRESS: GOLDDETL 0x00434d90 */
 /* ADDRESS: GOLD 0x004402f0 */
@@ -18366,7 +18362,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 						if (!chunk->water_rows) {
 							chunk->water_rows = m_alloc(
 								floor->floorCellSpan.s32 * floor->floorCellSpan.s32 / 2 * sizeof(D3_FLOOR_WATER_ROW),
-								str_d3_fl_Water_strips
+								"d3_fl:Water(strips)"
 							);
 						}
 						strip = chunk->water_rows;
@@ -19545,7 +19541,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 						if (!cell->waterSpanMap) {
 							cell->waterSpanMap = m_alloc(
 								floor->floorCellSpan * floor->floorCellSpan / 2 * sizeof(D3_FLOOR_WATER_ROW),
-								str_d3_fl_Water_strips
+								"d3_fl:Water(strips)"
 							);
 						}
 						strip = cell->waterSpanMap;
@@ -19634,7 +19630,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 						cell->waterDrawRecordCount = draw_count;
 						if (!cell->waterDrawRecords) {
 							cell->waterDrawRecords =
-								m_alloc(draw_count * sizeof(WATER_DRAW_RECORD), str_d3fl_TileRegions);
+								m_alloc(draw_count * sizeof(WATER_DRAW_RECORD), "d3fl:TileRegions");
 						}
 						index_count = 0;
 						cell->indexBuffer->vtbl->Lock(cell->indexBuffer, 0, 0, &indices, 0);

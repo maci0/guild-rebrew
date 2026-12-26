@@ -46,7 +46,7 @@ extern char g_100b100[];
 extern float g_100d0f4;
 extern int g_100d10c;
 extern int g_100e724;
-extern int g_100e764;
+extern int ai_WeaponGoodsId1;
 extern int g_7f4c06;
 extern unsigned char g_entity_base[];
 extern unsigned char* g_entity_ptr;

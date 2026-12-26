@@ -359,26 +359,26 @@ enum {
    pattern in a register. */
 extern char d3_SceneRenderListHeadSentinel[788];
 extern int g_fb98f4;
-extern int g_fb9594;
-extern int g_fb98f8;
-extern int g_fb95a0;
-extern int g_fb95a4;
-extern float g_fb95a8;
-extern float g_fb95ac;
-extern int g_fb95b0;
-extern float g_fb95b4;
-extern int g_fb95c0;
-extern int g_fb95c4;
-extern float g_fb95c8;
-extern int g_fb95cc;
-extern float g_fb95d0;
-extern float g_fb95d4;
+extern int d3_SceneRenderListTailNext;
+extern int d3_SceneRenderListHeadPrev;
+extern int d3_EffectFace0U0;
+extern int d3_EffectFace0V0;
+extern float d3_EffectFace0U1;
+extern float d3_EffectFace0V1;
+extern int d3_EffectFace0U2;
+extern float d3_EffectFace0V2;
+extern int d3_EffectFace1U0;
+extern int d3_EffectFace1V0;
+extern float d3_EffectFace1U1;
+extern int d3_EffectFace1V1;
+extern float d3_EffectFace1U2;
+extern float d3_EffectFace1V2;
 #endif
 
 #if !defined(REBREW_GOLD)
 extern char d3_SceneRenderListHeadSentinel[];
-extern int g_1040954;
-extern int g_1040c78;
+extern int d3_SceneRenderListTailNext;
+extern int d3_SceneRenderListHeadPrev;
 extern unsigned long d3_LastReleaseRefCount;
 extern char* d3_TextureBank;
 int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
@@ -446,27 +446,27 @@ int d3_RenderVertexBufferCursor = 0;
 char d3_SceneRenderListTailSentinel[796];
 
 #if defined(REBREW_GOLD)
-int g_fb9594;
+int d3_SceneRenderListTailNext;
 #endif
 
 #if !defined(REBREW_GOLD)
-int g_1040954;
+int d3_SceneRenderListTailNext;
 #endif
 char* d3_SceneRenderListTail;
 
 #if defined(REBREW_GOLD)
-int g_fb95a0;
-int g_fb95a4;
-float g_fb95a8;
-float g_fb95ac;
-int g_fb95b0;
-float g_fb95b4;
-int g_fb95c0;
-int g_fb95c4;
-float g_fb95c8;
-int g_fb95cc;
-float g_fb95d0;
-float g_fb95d4;
+int d3_EffectFace0U0;
+int d3_EffectFace0V0;
+float d3_EffectFace0U1;
+float d3_EffectFace0V1;
+int d3_EffectFace0U2;
+float d3_EffectFace0V2;
+int d3_EffectFace1U0;
+int d3_EffectFace1V0;
+float d3_EffectFace1U1;
+int d3_EffectFace1V1;
+float d3_EffectFace1U2;
+float d3_EffectFace1V2;
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -476,11 +476,11 @@ char d3_SceneRenderListHeadSentinel[788];
 char* d3_SceneRenderListHead;
 
 #if defined(REBREW_GOLD)
-int g_fb98f8;
+int d3_SceneRenderListHeadPrev;
 #endif
 
 #if !defined(REBREW_GOLD)
-int g_1040c78;
+int d3_SceneRenderListHeadPrev;
 #endif
 
 #if defined(REBREW_GOLD)
@@ -489,21 +489,21 @@ int g_1040c78;
 void d3_ResetRenderGeometryScratch(void)
 {
 	g_fb98f4 = ((int) d3_SceneRenderListTailSentinel);
-	g_fb9594 = 0;
-	g_fb98f8 = 0;
+	d3_SceneRenderListTailNext = 0;
+	d3_SceneRenderListHeadPrev = 0;
 	d3_SceneRenderListTail = d3_SceneRenderListHeadSentinel;
-	g_fb95a0 = 0;
-	g_fb95a4 = 0;
-	g_fb95a8 = 1.0f;
-	g_fb95ac = 1.0f;
-	g_fb95b0 = 0;
-	g_fb95b4 = 1.0f;
-	g_fb95c0 = 0;
-	g_fb95c4 = 0;
-	g_fb95c8 = 1.0f;
-	g_fb95cc = 0;
-	g_fb95d0 = 1.0f;
-	g_fb95d4 = 1.0f;
+	d3_EffectFace0U0 = 0;
+	d3_EffectFace0V0 = 0;
+	d3_EffectFace0U1 = 1.0f;
+	d3_EffectFace0V1 = 1.0f;
+	d3_EffectFace0U2 = 0;
+	d3_EffectFace0V2 = 1.0f;
+	d3_EffectFace1U0 = 0;
+	d3_EffectFace1V0 = 0;
+	d3_EffectFace1U1 = 1.0f;
+	d3_EffectFace1V1 = 0;
+	d3_EffectFace1U2 = 1.0f;
+	d3_EffectFace1V2 = 1.0f;
 }
 
 /* ADDRESS: GOLDDE 0x004556b0 */
@@ -533,8 +533,8 @@ void d3_InitRenderVertexBuffer(void)
 	d3_RenderVertexFvf = fvf;
 	stride = ((fvf & 0x20) | 0x80) >> 3;
 	d3_SceneRenderListHead = d3_SceneRenderListTailSentinel;
-	g_1040954 = 0;
-	g_1040c78 = 0;
+	d3_SceneRenderListTailNext = 0;
+	d3_SceneRenderListHeadPrev = 0;
 	d3_SceneRenderListTail = d3_SceneRenderListHeadSentinel;
 	d3_RenderVertexStride = stride;
 	((CreateVertexBufferFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->unk_00[23])(
@@ -905,12 +905,12 @@ void d3_UpdateAndRenderEffect(void* arg)
 			face->verts[0] = v;
 			face->verts[1] = vertBR;
 			face->verts[2] = vertBL;
-			face->uvs = &g_fb95a0;
+			face->uvs = &d3_EffectFace0U0;
 			face->texture = texture;
 			face2->verts[0] = v;
 			face2->verts[1] = vertTR;
 			face2->verts[2] = vertBR;
-			face2->uvs = &g_fb95c0;
+			face2->uvs = &d3_EffectFace1U0;
 			face2->texture = texture;
 			if (texture != 0 && (texture[0x6e] & 1)) {
 				color[2] = (p->color[2] * p->color[3]) >> 8;

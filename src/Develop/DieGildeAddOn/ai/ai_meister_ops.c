@@ -46,7 +46,7 @@ extern char g_100b100[];
 extern float g_100d0f4;
 extern int g_100d10c;
 extern int g_100e724;
-extern int g_100e764;
+extern int ai_WeaponGoodsId1;
 extern int g_7f4c06;
 extern unsigned char g_entity_base[];
 extern unsigned char* g_entity_ptr;
@@ -3727,7 +3727,8 @@ void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)
 			return;
 		}
 		request_match_found = 0;
-		for (request_row_cursor = (char*) &g_100b100, equipment_id_cursor = (char*) &g_100e764; !request_match_found;
+		for (request_row_cursor = (char*) &g_100b100, equipment_id_cursor = (char*) &ai_WeaponGoodsId1;
+			 !request_match_found;
 			 equipment_id_cursor += 4, request_row_cursor += 0x40) {
 			if (*(int*) (equipment_id_cursor - 4) == 0 || *(int*) equipment_id_cursor == 0) {
 				break;
