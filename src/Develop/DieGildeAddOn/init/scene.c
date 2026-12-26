@@ -5530,15 +5530,15 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 /* ADDRESS: GOLDDETL 0x005015e0 */
 void d3_SetInteriorLightingDefaults(void)
 {
-	d3_DefaultMaterialDiffuseR = 1.0f;
-	d3_DefaultMaterialDiffuseG = 0.9f;
-	d3_DefaultMaterialDiffuseB = 1.0f;
-	d3_LightAtten0Base = 0.0f;
-	d3_LightAtten1Base = 0.001f;
-	d3_LightAtten2Base = 1.0f;
-	d3_LightAtten0Scale = 0.001f;
-	d3_LightAtten1Scale = 0.001f;
-	d3_LightAtten2Scale = 1.0f;
+	d3_DefaultMaterialDiffuse.x = 1.0f;
+	d3_DefaultMaterialDiffuse.y = 0.9f;
+	d3_DefaultMaterialDiffuse.z = 1.0f;
+	d3_LightAttenBase.x = 0.0f;
+	d3_LightAttenBase.y = 0.001f;
+	d3_LightAttenBase.z = 1.0f;
+	d3_LightAttenScale.x = 0.001f;
+	d3_LightAttenScale.y = 0.001f;
+	d3_LightAttenScale.z = 1.0f;
 	d3_DirLightPowerScale = 1.2e-05f;
 	d3_PointLightPowerScale = 0.064963f;
 }
@@ -5547,15 +5547,15 @@ void d3_SetInteriorLightingDefaults(void)
 /* ADDRESS: GOLDDETL 0x00501650 */
 void d3_SetExteriorLightingDefaults(void)
 {
-	d3_DefaultMaterialDiffuseR = 1.0f;
-	d3_DefaultMaterialDiffuseG = 1.0f;
-	d3_DefaultMaterialDiffuseB = 1.0f;
-	d3_LightAtten0Base = 0.0f;
-	d3_LightAtten1Base = 0.001f;
-	d3_LightAtten2Base = 1.0f;
-	d3_LightAtten0Scale = 0.001f;
-	d3_LightAtten1Scale = 0.001f;
-	d3_LightAtten2Scale = 1.0f;
+	d3_DefaultMaterialDiffuse.x = 1.0f;
+	d3_DefaultMaterialDiffuse.y = 1.0f;
+	d3_DefaultMaterialDiffuse.z = 1.0f;
+	d3_LightAttenBase.x = 0.0f;
+	d3_LightAttenBase.y = 0.001f;
+	d3_LightAttenBase.z = 1.0f;
+	d3_LightAttenScale.x = 0.001f;
+	d3_LightAttenScale.y = 0.001f;
+	d3_LightAttenScale.z = 1.0f;
 	d3_DirLightPowerScale = 1.1e-05f;
 	d3_PointLightPowerScale = 0.008f;
 }

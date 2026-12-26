@@ -396,18 +396,12 @@ void UpdateSceneLighting(byte mode);
 #if defined(REBREW_GOLD)
 float d3_SceneFogDistance = 200.0f;
 #endif
-VECTOR3 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f};
+D3_VECTOR4 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f, 0.0f};
 
 #if !defined(REBREW_GOLD)
-float d3_DefaultMaterialDiffuseR = 1.0f;
-float d3_DefaultMaterialDiffuseG = 1.0f;
-float d3_DefaultMaterialDiffuseB = 1.0f;
-float d3_LightAtten0Base = 0.0f;
-float d3_LightAtten1Base = 0.0f;
-float d3_LightAtten2Base = 1.0f;
-float d3_LightAtten0Scale = 0.0f;
-float d3_LightAtten1Scale = 0.0f;
-float d3_LightAtten2Scale = 1.0f;
+D3_SCENE_VECTOR4 d3_DefaultMaterialDiffuse = {1.0f, 1.0f, 1.0f, 0.0f};
+D3_SCENE_VECTOR4 d3_LightAttenBase = {0.0f, 0.0f, 1.0f, 0.0f};
+D3_SCENE_VECTOR4 d3_LightAttenScale = {0.0f, 0.0f, 1.0f, 0.0f};
 float d3_DirLightPowerScale = 3.921569e-06f;
 float d3_PointLightPowerScale = 0.039215688f;
 char d3_DynamicLightSortEnabled = 1;
@@ -1529,9 +1523,9 @@ void d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint)
 {
 	Material m;
 
-	m.diffuse[0] = d3_DefaultMaterialDiffuseR;
-	m.diffuse[1] = d3_DefaultMaterialDiffuseG;
-	m.diffuse[2] = d3_DefaultMaterialDiffuseB;
+	m.diffuse[0] = d3_DefaultMaterialDiffuse.x;
+	m.diffuse[1] = d3_DefaultMaterialDiffuse.y;
+	m.diffuse[2] = d3_DefaultMaterialDiffuse.z;
 	m.diffuse[3] = scale;
 	m.ambient[0] = scale * v[0] * (1.0f / 255.0f);
 	m.ambient[1] = scale * v[1] * (1.0f / 255.0f);
@@ -1779,12 +1773,12 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 			power = d3_PointLightPowerScale * ((D3_OBJECT_VIEW_TL*) e)->lightIntensity.f32;
 		}
 		power *= scale;
-		light.Attenuation0 = d3_LightAtten0Scale * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 + 1.1920929e-7f +
-							 d3_LightAtten0Base;
-		light.Attenuation1 = d3_LightAtten1Scale * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 +
-							 d3_LightAtten1Base + 1.1920929e-7f;
-		light.Attenuation2 = d3_LightAtten2Scale * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 +
-							 d3_LightAtten2Base + 1.1920929e-7f;
+		light.Attenuation0 = d3_LightAttenScale.x * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 +
+							 1.1920929e-7f + d3_LightAttenBase.x;
+		light.Attenuation1 = d3_LightAttenScale.y * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 +
+							 d3_LightAttenBase.y + 1.1920929e-7f;
+		light.Attenuation2 = d3_LightAttenScale.z * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 +
+							 d3_LightAttenBase.z + 1.1920929e-7f;
 	}
 	light.Diffuse.r = power * ((D3_OBJECT_VIEW_TL*) e)->lightColorRed.f32;
 	light.Diffuse.g = power * ((D3_OBJECT_VIEW_TL*) e)->lightColorGreen.f32;

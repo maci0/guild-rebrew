@@ -208,8 +208,14 @@ typedef struct {
 	float z;
 } VECTOR3;
 
-/* Three-float view; complete allocation and storage owner remain unresolved. */
-extern VECTOR3 d3_SceneAmbientColor;
+typedef struct {
+	float x;
+	float y;
+	float z;
+	float w;
+} D3_VECTOR4;
+
+extern D3_VECTOR4 d3_SceneAmbientColor;
 
 /* g_68da68, g_9a9220 */
 typedef struct {

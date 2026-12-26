@@ -18,6 +18,14 @@ typedef struct D3_SCENE_VECTOR3 {
 } D3_SCENE_VECTOR3;
 /* // SIZE 0x0c */
 
+typedef struct D3_SCENE_VECTOR4 {
+	float x; /* 0x00 */
+	float y; /* 0x04 */
+	float z; /* 0x08 */
+	float w; /* 0x0c */
+} D3_SCENE_VECTOR4;
+/* // SIZE 0x10 */
+
 /* Inferred scene palette entry names; color is also accessed as bytes. */
 typedef struct D3_SCENE_PALETTE_ENTRY {
 	int color; /* 0x00: color word */
@@ -794,9 +802,7 @@ extern int d3_DebugObjLeftDragActive;
 extern int d3_DebugObjRightDragActive;
 extern int d3_DebugSelectedNode;
 extern int d3_DefaultEffectMaterial;
-extern float d3_DefaultMaterialDiffuseB;
-extern float d3_DefaultMaterialDiffuseG;
-extern float d3_DefaultMaterialDiffuseR;
+extern D3_SCENE_VECTOR4 d3_DefaultMaterialDiffuse;
 extern int d3_DefaultMipLevels;
 extern float d3_DefaultParticleColor[4];
 extern int d3_DefaultRenderStateFlags[];
@@ -853,12 +859,8 @@ extern int d3_LastDaylightTimelinePos;
 extern int d3_LastFrameFaceCount;
 extern unsigned int d3_LastSceneScriptTick;
 extern int d3_LastStormHour;
-extern float d3_LightAtten0Base;
-extern float d3_LightAtten0Scale;
-extern float d3_LightAtten1Base;
-extern float d3_LightAtten1Scale;
-extern float d3_LightAtten2Base;
-extern float d3_LightAtten2Scale;
+extern D3_SCENE_VECTOR4 d3_LightAttenBase;
+extern D3_SCENE_VECTOR4 d3_LightAttenScale;
 extern void* d3_LineVertexBuffer;
 void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag);
 struct LB_SESSION_STATE;
