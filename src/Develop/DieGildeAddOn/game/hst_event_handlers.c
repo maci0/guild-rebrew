@@ -158,25 +158,6 @@ int sprintf(char* buf, const char* fmt, ...);
 Slot* hst_ParseCommandline_1st_Pass(int id);
 int hst_ParseContext(char* label, char* out, Slot* slot);
 
-/* ADDRESS: GOLDTL 0x004ae0f0 */
-/* ADDRESS: GOLDDETL 0x0049c410 */
-/* ADDRESS: GOLDDE 0x004adfb0 */
-/* ADDRESS: GOLD 0x004adfb0 */
-int hst_IsCandidateUnlisted(int id)
-{
-	int j;
-	int i;
-
-	for (j = 0; j < 4; j++) {
-		for (i = 0; i < 8; i++) {
-			if (((HST_GROUP_SLOT_DESC*) hst_HistoryGroups)[j].e[i].entity_id == id) {
-				return 0;
-			}
-		}
-	}
-	return 1;
-}
-
 /* ADDRESS: GOLDTL 0x004b0a90 */
 /* ADDRESS: GOLDDETL 0x0049edb0 */
 /* ADDRESS: GOLDDE 0x004b0950 */
