@@ -6,6 +6,8 @@
 #include "Develop/Units/vfs/vfs.h"
 /* clang-format on */
 
+int hst_HistoryTextSize = -1;
+
 extern char hst_EventHistoryFlags[16];
 extern char hst_HistoryTextActive;
 

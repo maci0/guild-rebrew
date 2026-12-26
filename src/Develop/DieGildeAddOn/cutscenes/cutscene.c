@@ -43,6 +43,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/Units/d2.v1/control_kinds.h"
 /* clang-format on */
+
+int cut_SceneScriptId = -1;
 extern char str_empty[];
 void d2_CenterForm(int, int);
 void d2_SetFormVisibility(int, int);

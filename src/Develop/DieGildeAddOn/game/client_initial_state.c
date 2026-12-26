@@ -8,7 +8,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
-int hst_HistoryTextSize = -1;
 int hst_HistoryTextCursor = -1;
 int hst_DueEventStartOffset = -1;
 int hst_DueEventEndOffset = -1;
@@ -17,7 +16,6 @@ int hst_DueEventReadOffset = -1;
 int cut_EventLoopFlags = 0x717c6;
 int cut_TurnDurationTicks = 10;
 int cut_DuelHudFormId = -1;
-int cut_SceneScriptId = -1;
 
 float gm_PregnancyAgeWeights[6] = {0.2400154f, 0.2222f, 0.125f, 0.05555f, 0.01385f};
 
