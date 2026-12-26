@@ -1196,7 +1196,6 @@ int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
 int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 
 #if !defined(REBREW_SERVER)
-extern float flt_0_44;
 extern const float gv_GravePlotProgressDecayByType[4];
 extern int cm_ExecCommand(void);
 extern int gv_SendSetGraveOwner(int* a, char* b, int c, int d);
@@ -4744,7 +4743,7 @@ void gv_UpdateGraveyardPlots(char* entity)
 				);
 			}
 			else if (slot->entity_state.c != 6 && slot->entity_state.c != 7) {
-				if ((int) (gm_GetSeasonTreasury((char*) slot, gm_ActiveTownIndex) * flt_0_44) > result) {
+				if ((int) (gm_GetSeasonTreasury((char*) slot, gm_ActiveTownIndex) * 0.44f) > result) {
 					handle = gv_SendExtendProductionTime(
 						slot,
 						(int) entity,

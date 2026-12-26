@@ -3027,7 +3027,6 @@ int ai_RunBetriebUpgradenAP(void)
 }
 
 #endif
-float flt_0_44 = 0.44f;
 
 /* ADDRESS: GOLDTL 0x00498e20 */
 /* ADDRESS: GOLDDETL 0x00487870 */
@@ -3068,7 +3067,7 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 	b1.kind = 2;
 	b1.a = upgrade_item_id;
 	b1.b = one;
-	b1.f = flt_0_44;
+	b1.f = 0.44f;
 	if (upgrade_container_id != -1) {
 		b2.kind = one;
 		b2.a = upgrade_container_id;

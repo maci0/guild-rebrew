@@ -871,6 +871,7 @@ int d2_TextCursorOffsetY = -7;
 #endif
 int d2_MousePressedRectId = -1;
 int sv_ActiveSceneDialogId = -1;
+int d2_ReservedActiveSceneSlot = -1; /* unreferenced 4-byte slot in all 4 clients */
 
 #if defined(REBREW_GOLD)
 int d2_GoldHoverAnchorX = -1;
