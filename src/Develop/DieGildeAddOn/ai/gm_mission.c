@@ -217,7 +217,11 @@ void gm_SummarizeBuildingOwnership(int kind, stat12* out);
 void d2_RunMissionDialog(int flags);
 #endif
 
+#if defined(REBREW_SERVER)
 signed char gm_SelectedMissionIndex = -2;
+#else
+extern signed char gm_SelectedMissionIndex;
+#endif
 
 /* ADDRESS: GOLDTL 0x00680bd0 */
 /* ADDRESS: GOLD 0x00601f68 */

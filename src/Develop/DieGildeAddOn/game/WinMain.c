@@ -93,6 +93,7 @@ extern void main_RunGameLoop(int skipBuildingInit);
 extern void main_SetScreensaverActive(void* p);
 extern short nt_ServerPort;
 extern char main_GfxPath[];
+extern char main_GamePath[];
 extern char main_CmdLineScenario[64];
 extern char d2_MenuPlayerSetup[];
 
@@ -163,7 +164,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 	}
 
 	GetPrivateProfileStringA("General", "GfxPath", "\\project\\gfx\\", main_GfxPath, 0x104, io_GameIniPath);
-	GetPrivateProfileStringA("General", "GamePath", "\\project\\game\\", "\\project\\game\\", 0x104, io_GameIniPath);
+	GetPrivateProfileStringA("General", "GamePath", "\\project\\game\\", main_GamePath, 0x104, io_GameIniPath);
 	GetPrivateProfileStringA("General", "MoviePath", "\\project\\movie\\", main_MoviePath, 0x104, io_GameIniPath);
 	GetPrivateProfileStringA("General", "Language", "german", main_IniLanguage, 0x40, io_GameIniPath);
 	main_SetLanguageByName(main_IniLanguage);

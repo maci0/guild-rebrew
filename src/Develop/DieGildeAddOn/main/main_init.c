@@ -46,7 +46,6 @@
 /* clang-format on */
 
 /* Shared globals */
-unsigned char gm_PlayerCount = 1;
 #if defined(REBREW_GOLD)
 Chan_14cc460* d2_MenuMusicTrack;
 #endif
@@ -60,20 +59,25 @@ extern char main_WindowActivated;
 extern int main_WindowMinimized;
 extern int main_ScreenWidth;
 extern int main_ScreenHeight;
-int main_RenderSceneLayerFlag = 1;
-int main_RenderHudLayerFlag = 1;
+#pragma data_seg(".data")
 int cut_PendingCutscenesReady = 1;
 int gm_DebugSetupLogFlag = 1;
+int main_ReservedDebugFlag = 1;
 int main_MultiplayerSyncGateFlag = 1;
 int ai_TickEnabled = 1;
 int gm_PopulationTickEnabled = 1;
 int he_ActionsTickEnabled = 1;
-int main_ReservedMask = 0xfe;
+#if defined(REBREW_GOLD)
+int main_RenderElementsEnabled = 1;
+#else
+int main_D2TickEnabled = 1;
+#endif
+signed char gm_SelectedMissionIndex = -2;
 int main_AmbientSoundEnabled = 1;
 char main_GfxPath[260] = "\\project\\gfx\\";
 char main_GamePath[260] = "\\project\\game\\";
 char main_MoviePath[260] = "\\project\\movie\\";
-int main_ReservedFlag = 1;
+unsigned char gm_PlayerCount = 1;
 int gm_ActiveMissionEntityId = -1;
 int d3_ViewportLeft_2 = 0;
 int d3_ViewportTop_2 = 0;
@@ -82,6 +86,7 @@ int d3_ViewportBottom_2 = 600;
 int gm_BaseGameSpeedStep = 100;
 char main_CitiesDataPath[128] = "gamedata/cities";
 int d2_HistoryMessageBoxForm = -1;
+#pragma data_seg()
 extern char main_GameVersionText[256];
 extern int main_MenuSaveToolMode;
 extern int main_FrameLoopDepth;
@@ -90,7 +95,6 @@ extern int main_ExitGameLoopFlag;
 extern int main_PendingGfxApply;
 extern int main_QuitRequested;
 extern pos14_7f4c00 gm_SyncGameTime;
-extern signed char gm_SelectedMissionIndex;
 extern char io_GameIniPath[];
 extern char io_LastKeyScancode;
 extern int io_RightButtonReleased;
@@ -1009,7 +1013,7 @@ int main_CreateGameWindowAndDevice(int mode)
 			sprintf(d2_FormsPath, "forms\\");
 			d3_ApplyGraphicsOptions();
 			sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
-			if (d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, "\\project\\game\\", text)) {
+			if (d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, main_GamePath, text)) {
 				d2_MainHwnd = (int) main_GameWindow;
 				io_MouseRightBound = d2_ViewportWidth - 8;
 				io_MouseBottomBound = d2_ScreenHeight;
@@ -1148,7 +1152,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	sprintf(d2_FormsPath, "forms\\");
 	d3_ApplyGraphicsOptions();
 	sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
-	if (!d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, "\\project\\game\\", text)) {
+	if (!d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, main_GamePath, text)) {
 		return 0;
 	}
 	d2_MainHwnd = (int) main_GameWindow;
@@ -1173,11 +1177,11 @@ int main_OpenEngine(void)
 
 	d2_SuppressOverlay = 1;
 	if (main_SoundEnabledInitFlag != 0) {
-		sprintf(path, "%s%s", "\\project\\game\\", "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", main_GamePath, "die_gilde_add_on_text.def");
 		txt_CompileTextResources(path, 0);
 	}
 	else {
-		sprintf(path, "%s%s", "\\project\\game\\", "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", main_GamePath, "die_gilde_add_on_text.def");
 		if (txt_LoadTextDefinitionList(path) == 0) {
 			ReportMessage("main_OpenEngine(): could not open txt-engine!");
 		}
@@ -1200,7 +1204,7 @@ int main_OpenEngine(void)
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
-	sprintf(path, "%sdata\\", "\\project\\game\\");
+	sprintf(path, "%sdata\\", main_GamePath);
 	gm_InitGameData(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
@@ -1220,7 +1224,7 @@ int main_OpenEngine(void)
 		}
 		d3snd_InitSoundSources(0x40);
 		d3sndw_Init(0x30);
-		sprintf(path, "%ssfx\\", "\\project\\game\\");
+		sprintf(path, "%ssfx\\", main_GamePath);
 		sb_SetSampleBasePath(path);
 		d3snd_SystemSampleBank = (char*) sb_LoadSampleBank("system.sbf", 0);
 		sprintf(ini, "%s\\include_sfx.ini", main_IniDirPath);
@@ -1228,7 +1232,7 @@ int main_OpenEngine(void)
 	}
 	if (msx_MusicEnabled != 0) {
 		msx_InitDrivers(2, 0x10, 44100);
-		sprintf(path, "%smsx\\", "\\project\\game\\");
+		sprintf(path, "%smsx\\", main_GamePath);
 		SetTrackPath(path);
 	}
 	msx_ApplyAudioSettings();
@@ -1315,11 +1319,11 @@ int main_OpenEngine(void)
 
 	d2_SuppressOverlay = 1;
 	if (main_SoundEnabledInitFlag != 0) {
-		sprintf(path, "%s%s", "\\project\\game\\", "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", main_GamePath, "die_gilde_add_on_text.def");
 		txt_OpenText(path, 0);
 	}
 	else {
-		sprintf(path, "%s%s", "\\project\\game\\", "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", main_GamePath, "die_gilde_add_on_text.def");
 		if (txt_LoadTextFileDefinition(path) == 0) {
 			ReportMessage("main_OpenEngine(): could not open txt-engine!");
 		}
@@ -1342,7 +1346,7 @@ int main_OpenEngine(void)
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
-	sprintf(path, "%sdata\\", "\\project\\game\\");
+	sprintf(path, "%sdata\\", main_GamePath);
 	gm_InitGameData(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
@@ -1362,7 +1366,7 @@ int main_OpenEngine(void)
 		}
 		d3snd_InitSources(0x40);
 		d3sndw_Init(0x30);
-		sprintf(path, "%ssfx\\", "\\project\\game\\");
+		sprintf(path, "%ssfx\\", main_GamePath);
 		sb_SetSampleBasePath(path);
 		(*(int*) &d3snd_SystemSampleBank) = sb_LoadSampleBank("system.sbf", 0);
 		sprintf(ini, "%s\\include_sfx.ini", main_IniDirPath);
@@ -1370,7 +1374,7 @@ int main_OpenEngine(void)
 	}
 	if (msx_MusicEnabled != 0) {
 		msx_InitDrivers(2, 0x10, 44100);
-		sprintf(path, "%smsx\\", "\\project\\game\\");
+		sprintf(path, "%smsx\\", main_GamePath);
 		SetTrackPath(path);
 	}
 	msx_ApplyAudioSettings();

@@ -667,9 +667,7 @@ void dd_FillSurfaceRect(int surf, int a, int b);
 int d3_LockSurface(unsigned int surf, int flags);
 void d3_BuildTextureMipMaps(unsigned int surf, int a);
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size);
-extern double dbl_0_0;
 #else
-extern char dbl_0_0[];
 D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
 	char* name,
 	D3_SHADOW_MAP_COLOR style,
@@ -2329,7 +2327,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 	rec = 0;
 	if (d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 && node->p1ec != 0 &&
 		(other->flags & NODE_CASTS_SHADOW) != 0 &&
-		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < (*(unsigned int*) &g_633dc4) * 2 - 2 && other->f94 != dbl_0_0) {
+		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < (*(unsigned int*) &g_633dc4) * 2 - 2 && other->f94 != 0.0) {
 		m = node->p1ec;
 		i = 0;
 		do {
@@ -2497,7 +2495,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 
 	rec = 0;
 	if (*(int*) &d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 &&
-		node->p1ec != 0 && (other->flags & NODE_CASTS_SHADOW) != 0 && other->f94 != *(double*) &dbl_0_0) {
+		node->p1ec != 0 && (other->flags & NODE_CASTS_SHADOW) != 0 && other->f94 != 0.0) {
 		m = node->p1ec;
 		i = 0;
 		do {

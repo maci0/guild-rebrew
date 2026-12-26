@@ -9,7 +9,6 @@
 #include <string.h>
 
 extern float g_100d0f4;
-extern float g_6628a8;
 extern int g_100d10c;
 extern int g_100e74c;
 extern char* g_100dbc0[];
@@ -113,7 +112,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 
 	n = 0;
 	k = 0;
-	if (!(g_100d0f4 <= g_6628a8) && g_100d10c != 0) {
+	if (!(g_100d0f4 <= 0.0f) && g_100d10c != 0) {
 		gm_CollectBuildingStock(o->home_building.p, name, 0);
 		for (i = 0; i < g_100e74c; i++) {
 			item = g_100dbc0[i];
@@ -237,7 +236,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 						break;
 					}
 					e = (char*) &g_100d0c0 + j * 0x58;
-					if (!(*(float*) (e + 0x34) <= g_6628a8)) {
+					if (!(*(float*) (e + 0x34) <= 0.0f)) {
 						break;
 					}
 					if (m.slots[3] == *(int*) (*(int*) (e + 0x14) + 1) && *(int*) (e + 0x4c) != 0) {
@@ -279,7 +278,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 						break;
 					}
 					e = g_100b0c0 + j * 0x40;
-					if (!(*(float*) (e + 0x20) <= g_6628a8)) {
+					if (!(*(float*) (e + 0x20) <= 0.0f)) {
 						break;
 					}
 					g = (char*) *(int*) (e + 8);

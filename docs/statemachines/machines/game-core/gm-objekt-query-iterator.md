@@ -59,12 +59,12 @@ stateDiagram-v2
 | 3 | any state | start |  | Filters set, first step pending | With tag 7 the cursor is the base of lpObjekteINST. | `active = 1` |  | `SERVER.gm_QueryEntities:83` |
 | 4 | Filters set, first step pending | automatic | `more` | Match returned | The first object that passes the filters is handed to the caller. | `active = 0`<br>`ret = 1` | `gm_NextEntityQueryMatch` | `SERVER.gm_QueryEntities:84` |
 | 5 | Filters set, first step pending | automatic | `!more` | End of walk | Nothing in the container passes the filters. | `active = 0`<br>`ret = 0` | `gm_NextEntityQueryMatch` | `SERVER.gm_QueryEntities:84` |
-| 6 | Armed on old cursor | next | `more` | Match returned | Continues from the previous query's cursor with the new filters. | `active = 0`<br>`ret = 1` |  | `gm_NextEntityQueryMatch:15` |
-| 7 | Armed on old cursor | next | `!more` | End of walk | Nothing passes the filters from the old position on. | `active = 0`<br>`ret = 0` |  | `gm_NextEntityQueryMatch:12` |
-| 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `gm_NextEntityQueryMatch:24` |
-| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `gm_NextEntityQueryMatch:116` |
-| 10 | End of walk | next |  | End of walk | The search is over and finds no further object. | `ret = 0` |  | `gm_NextEntityQueryMatch:12` |
-| 11 | No query | next |  | No query | No lookup is running, so there is nothing to return. | `ret = 0` |  | `gm_NextEntityQueryMatch:12` |
+| 6 | Armed on old cursor | next | `more` | Match returned | Continues from the previous query's cursor with the new filters. | `active = 0`<br>`ret = 1` |  | `gm_NextEntityQueryMatch:14` |
+| 7 | Armed on old cursor | next | `!more` | End of walk | Nothing passes the filters from the old position on. | `active = 0`<br>`ret = 0` |  | `gm_NextEntityQueryMatch:11` |
+| 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `gm_NextEntityQueryMatch:23` |
+| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `gm_NextEntityQueryMatch:113` |
+| 10 | End of walk | next |  | End of walk | The search is over and finds no further object. | `ret = 0` |  | `gm_NextEntityQueryMatch:11` |
+| 11 | No query | next |  | No query | No lookup is running, so there is nothing to return. | `ret = 0` |  | `gm_NextEntityQueryMatch:11` |
 
 ## Events
 

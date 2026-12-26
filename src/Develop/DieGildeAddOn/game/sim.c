@@ -781,14 +781,12 @@ void gm_CollectOccupancyStats(float* out)
 
 float gm_GetCityStatsSummary(char* p);
 
-static const float flt_0_5 = 0.5f;
-
 /* ADDRESS: GOLDTL 0x004fb2c0 */
 int gm_UpdateCityStats(void)
 {
 	float city_stats[10];
 	float population_change_ratio;
-	double projected_population;
+	float projected_population;
 
 	population_change_ratio = gm_GetCityStatsSummary((char*) city_stats);
 	if (gm_CityPopulation == 0.0f) {
@@ -800,8 +798,7 @@ int gm_UpdateCityStats(void)
 	else {
 		memcpy(gm_CityStatsBuffer, city_stats, 40);
 		projected_population = ((double) population_change_ratio + 1.0) * gm_PrevCityPopulation;
-		gm_TargetCityPopulation =
-			((projected_population - gm_TargetCityPopulation) * flt_0_5 + gm_TargetCityPopulation);
+		gm_TargetCityPopulation = ((projected_population - gm_TargetCityPopulation) * 0.5f + gm_TargetCityPopulation);
 	}
 	gm_LastCityPopTime = *(Blob14*) &gm_GameTime;
 	gm_CityPopulationSlope = (gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322;
@@ -1507,7 +1504,6 @@ extern float g_99ed4c;
 extern float g_99ed50;
 extern float g_99ed54;
 extern float g_99ed58;
-extern double g_dbl_662950;
 /* ADDRESS: GOLDTL 0x004fbdd0 */
 /* ADDRESS: GOLDDETL 0x004e7a20 */
 /* ADDRESS: GOLDDE 0x004f9850 */
@@ -1547,7 +1543,7 @@ void gm_PostPeriodicCityReport(void)
 		id1 = 0x1c16;
 	}
 	id2 = 0x1c13;
-	if (!(lit >= g_dbl_662950)) {
+	if (!(lit >= 0.0)) {
 		id2 = 0x1c17;
 	}
 	id3 = 0x1c14;
@@ -3661,7 +3657,6 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 
 /* --- gm_AgeAndUpdateEntity.c --- */
 extern char str_empty[];
-static const float k_neg_one_f = -1.0f;
 
 int gm_CanDeleteEntity(char*);
 int gm_DecayServantHealth(char*);
@@ -3672,7 +3667,7 @@ void gm_UpdateEntityPregnancy(char*);
 /* ADDRESS: GOLDTL 0x004fe5f0 */
 /* ADDRESS: GOLDDETL 0x004ea070 */
 /* ADDRESS: GOLDDE 0x004fbe90 */
-double gm_AgeAndUpdateEntity(char* entity)
+float gm_AgeAndUpdateEntity(char* entity)
 {
 	char msg[0xf8];
 	char nb[0x200];
@@ -3688,7 +3683,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 	unsigned short w = 0;
 
 	if (*(unsigned short*) entity == 0xffff) {
-		return k_neg_one_f;
+		return -1.0f;
 	}
 	if (entity[2] == 0x0f) {
 		check_or_tech_effect = gm_CanDeleteEntity(entity);
@@ -3696,7 +3691,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 			cm_RequestKillSpieler(*(int*) (entity + 4), 1);
 			gm_QueuedCommandCount += 1;
 		}
-		return k_neg_one_f;
+		return -1.0f;
 	}
 	if (entity[2] == 0x14) {
 		check_or_tech_effect = gm_DecayServantHealth(entity);

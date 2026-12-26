@@ -81,14 +81,14 @@
         "depth++"
       ],
       "doc": "Only while gm_QueryActive is set: the start record's child list is pushed.",
-      "src": "gm_NextEntityQueryMatch:17"
+      "src": "gm_NextEntityQueryMatch:16"
     },
     {
       "from": "walking",
       "to": "walking",
       "event": "first",
       "doc": "The start object has no contents to remember, or nested search is off.",
-      "src": "gm_NextEntityQueryMatch:16"
+      "src": "gm_NextEntityQueryMatch:15"
     },
     {
       "from": "walking",
@@ -99,7 +99,7 @@
         "depth++"
       ],
       "doc": "Move to the sibling and push its child list head.",
-      "src": "gm_NextEntityQueryMatch:97"
+      "src": "gm_NextEntityQueryMatch:94"
     },
     {
       "from": "walking",
@@ -107,7 +107,7 @@
       "event": "advance",
       "guard": "has_sibling",
       "doc": "The lookup moves to the next object in the same container.",
-      "src": "gm_NextEntityQueryMatch:92"
+      "src": "gm_NextEntityQueryMatch:89"
     },
     {
       "from": "walking",
@@ -115,7 +115,7 @@
       "event": "advance",
       "guard": "include_children && depth > 0 && has_kids",
       "doc": "Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged.",
-      "src": "gm_NextEntityQueryMatch:104"
+      "src": "gm_NextEntityQueryMatch:101"
     },
     {
       "from": "walking",
@@ -126,14 +126,14 @@
         "depth--"
       ],
       "doc": "Pop one child list head as the new cursor.",
-      "src": "gm_NextEntityQueryMatch:104"
+      "src": "gm_NextEntityQueryMatch:101"
     },
     {
       "from": "walking",
       "to": "ended",
       "event": "advance",
       "doc": "Cursor becomes 0 and the next call returns null.",
-      "src": "gm_NextEntityQueryMatch:93"
+      "src": "gm_NextEntityQueryMatch:90"
     },
     {
       "from": "ended",

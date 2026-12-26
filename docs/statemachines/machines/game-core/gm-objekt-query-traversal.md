@@ -42,13 +42,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Cursor on a record | first | `include_children && has_kids` | Cursor on a record | Only while gm_QueryActive is set: the start record's child list is pushed. | `depth++` |  | `gm_NextEntityQueryMatch:17` |
-| 1 | Cursor on a record | first |  | Cursor on a record | The start object has no contents to remember, or nested search is off. |  |  | `gm_NextEntityQueryMatch:16` |
-| 2 | Cursor on a record | advance | `has_sibling && include_children && has_kids` | Cursor on a record | Move to the sibling and push its child list head. | `depth++` |  | `gm_NextEntityQueryMatch:97` |
-| 3 | Cursor on a record | advance | `has_sibling` | Cursor on a record | The lookup moves to the next object in the same container. |  |  | `gm_NextEntityQueryMatch:92` |
-| 4 | Cursor on a record | advance | `include_children && depth > 0 && has_kids` | Cursor on a record | Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged. |  |  | `gm_NextEntityQueryMatch:104` |
-| 5 | Cursor on a record | advance | `include_children && depth > 0` | Cursor on a record | Pop one child list head as the new cursor. | `depth--` |  | `gm_NextEntityQueryMatch:104` |
-| 6 | Cursor on a record | advance |  | Cursor null | Cursor becomes 0 and the next call returns null. |  |  | `gm_NextEntityQueryMatch:93` |
+| 0 | Cursor on a record | first | `include_children && has_kids` | Cursor on a record | Only while gm_QueryActive is set: the start record's child list is pushed. | `depth++` |  | `gm_NextEntityQueryMatch:16` |
+| 1 | Cursor on a record | first |  | Cursor on a record | The start object has no contents to remember, or nested search is off. |  |  | `gm_NextEntityQueryMatch:15` |
+| 2 | Cursor on a record | advance | `has_sibling && include_children && has_kids` | Cursor on a record | Move to the sibling and push its child list head. | `depth++` |  | `gm_NextEntityQueryMatch:94` |
+| 3 | Cursor on a record | advance | `has_sibling` | Cursor on a record | The lookup moves to the next object in the same container. |  |  | `gm_NextEntityQueryMatch:89` |
+| 4 | Cursor on a record | advance | `include_children && depth > 0 && has_kids` | Cursor on a record | Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged. |  |  | `gm_NextEntityQueryMatch:101` |
+| 5 | Cursor on a record | advance | `include_children && depth > 0` | Cursor on a record | Pop one child list head as the new cursor. | `depth--` |  | `gm_NextEntityQueryMatch:101` |
+| 6 | Cursor on a record | advance |  | Cursor null | Cursor becomes 0 and the next call returns null. |  |  | `gm_NextEntityQueryMatch:90` |
 | 7 | Cursor null | first |  | Cursor on a record | A new gm_QueryEntities call resets the depth to 0 and sets a new cursor. | `depth = 0` |  | `SERVER.gm_QueryEntities:24` |
 
 ## Events

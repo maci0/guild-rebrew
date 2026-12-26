@@ -72,7 +72,7 @@ stateDiagram-v2
 | 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `d2_PackColorForPixelFormat` `m_FreeTracked` | `ls_LoadSavegameHeader:107` |
 | 9 | Tail fields | step | `version < 0x10025` | Version too old | The game no longer reads this format. | `ret = 0` |  | `ls_LoadSavegameHeader:110` |
 | 10 | Tail fields | step | `!read_ok` | Read failed | The file ends inside the tail fields. | `ret = 0` |  | `ls_LoadSavegameHeader:114` |
-| 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `ls_LoadSavegameHeader:130` |
+| 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `ls_LoadSavegameHeader:134` |
 
 ## Events
 

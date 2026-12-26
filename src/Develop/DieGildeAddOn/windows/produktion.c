@@ -1883,7 +1883,6 @@ void d2_RunWachstubeRegenMenu(int building);
 void d2_RunZollamtMenu(char* building);
 void d2_RunRazziaWacheMenu(int building);
 void d2_RunWachhofRegenMenu(int building);
-char str_dollar_C[] = "$C";
 
 Entry lc_BauplatzPrefixes[15] = {
 	{"bk_BRUNNEN", {8, 9, 10}},

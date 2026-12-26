@@ -787,8 +787,8 @@ v_end:
 	*(float*) (o + 0x14) = *(float*) (o + 0x5c) + *(float*) (o + 0x14);
 
 tail:
-	if (*(float*) (o + 0x10) < -0.2617994f || *(float*) (o + 0x10) > flt_quarter_pi) {
-		*(float*) (o + 0x10) = MIN(MAX(*(float*) (o + 0x10), -0.2617994f), flt_quarter_pi);
+	if (*(float*) (o + 0x10) < flt_neg_twelfth_pi || *(float*) (o + 0x10) > flt_quarter_pi) {
+		*(float*) (o + 0x10) = MIN(MAX(*(float*) (o + 0x10), flt_neg_twelfth_pi), flt_quarter_pi);
 		*(float*) (o + 0x58) = 0;
 	}
 	*(float*) (o + 0x14) = fmod(*(float*) (o + 0x14), 6.2831855f);

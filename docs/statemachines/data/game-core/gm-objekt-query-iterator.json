@@ -203,7 +203,7 @@
         "ret = 1"
       ],
       "doc": "Continues from the previous query's cursor with the new filters.",
-      "src": "gm_NextEntityQueryMatch:15"
+      "src": "gm_NextEntityQueryMatch:14"
     },
     {
       "from": "stale",
@@ -215,7 +215,7 @@
         "ret = 0"
       ],
       "doc": "Nothing passes the filters from the old position on.",
-      "src": "gm_NextEntityQueryMatch:12"
+      "src": "gm_NextEntityQueryMatch:11"
     },
     {
       "from": "matched",
@@ -226,7 +226,7 @@
         "ret = 1"
       ],
       "doc": "The next matching object is handed to the caller.",
-      "src": "gm_NextEntityQueryMatch:24"
+      "src": "gm_NextEntityQueryMatch:23"
     },
     {
       "from": "matched",
@@ -237,7 +237,7 @@
         "ret = 0"
       ],
       "doc": "No further object matches, the lookup is over.",
-      "src": "gm_NextEntityQueryMatch:116"
+      "src": "gm_NextEntityQueryMatch:113"
     },
     {
       "from": "exhausted",
@@ -247,7 +247,7 @@
         "ret = 0"
       ],
       "doc": "The search is over and finds no further object.",
-      "src": "gm_NextEntityQueryMatch:12"
+      "src": "gm_NextEntityQueryMatch:11"
     },
     {
       "from": "idle",
@@ -257,7 +257,7 @@
         "ret = 0"
       ],
       "doc": "No lookup is running, so there is nothing to return.",
-      "src": "gm_NextEntityQueryMatch:12"
+      "src": "gm_NextEntityQueryMatch:11"
     }
   ],
   "notes": [

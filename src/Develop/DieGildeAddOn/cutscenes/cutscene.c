@@ -1668,8 +1668,6 @@ typedef struct TrialLaw {
 #define max(a, b) ((a) > (b) ? (a) : (b))
 #define min(a, b) ((a) < (b) ? (a) : (b))
 
-extern char str_dollar_C[];
-
 /* ADDRESS: GOLDTL 0x004dcf50 */
 /* ADDRESS: GOLD 0x004db700 */
 /* ADDRESS: GOLDDE 0x004db700 */
@@ -4935,7 +4933,6 @@ typedef struct {
 	unsigned char unknown08[0x354];
 } AUCTION_SLOT;
 extern char cut_TrialVerdicts[];
-extern char str_fmt_s[];
 
 int cut_RandMod(int a);
 void SelectTextureSet(int a, int b, int c, int d);

@@ -35,7 +35,9 @@ extern int cm_NextCrimeId;
 
 int ls_FileVersion = 0x1005a;
 
+#if defined(REBREW_SERVER)
 char ls_LegacyTitle[] = "Savegame";
+#endif
 
 extern int g_active_player_count; /* 0x1003543c */
 
@@ -2904,7 +2906,11 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 		}
 	}
 	else {
+#if defined(REBREW_SERVER)
 		*(struct SAVE_HEADER_LEGACY_PREFIX*) (dest + 0x9c) = *(struct SAVE_HEADER_LEGACY_PREFIX*) ls_LegacyTitle;
+#else
+		*(struct SAVE_HEADER_LEGACY_PREFIX*) (dest + 0x9c) = *(struct SAVE_HEADER_LEGACY_PREFIX*) "Savegame";
+#endif
 	}
 	return 1;
 }

@@ -227,7 +227,6 @@ int gm_AmountToUnits(int, unsigned char);
 int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 void ahm_SendSetFloatValue(char*, float);
-char str_fmt_s[] = "%s";
 
 #if defined(REBREW_GOLD)
 #define d2_Windows (*(char (*)[1]) d2_Windows)

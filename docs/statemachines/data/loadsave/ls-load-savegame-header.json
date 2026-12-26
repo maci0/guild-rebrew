@@ -227,7 +227,7 @@
         "ret = 1"
       ],
       "doc": "Everything about the savegame is known: version, title, options and preview picture.",
-      "src": "ls_LoadSavegameHeader:130"
+      "src": "ls_LoadSavegameHeader:134"
     }
   ],
   "notes": [

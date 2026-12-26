@@ -1419,23 +1419,8 @@ int d2_ChooseTutorial(void)
 	return flag;
 }
 
-char* d2_TutorialExecStateNames[13] = {
-	"FTDisabled",
-	"FTStart",
-	"FTViewing",
-	"FTReviewing",
-	"FTIdle",
-	"FTBeginScript",
-	"FTIdleScript",
-	"FTEndScript",
-	"FTRemind",
-	"FTPartialSuccsess",
-	"FTBeginSuccsess",
-	"FTSuccsess",
-	"FTEndSuccsess"
-};
-char* d2_TutorialAnimStateNames[5] =
-	{"FTNoBezierAnim", "FTBezierAnimOff", "FTBezierStartDelay", "FTBezierAnimating", "FTBezierEndDelay"};
+extern char* d2_TutorialExecStateNames[13];
+extern char* d2_TutorialAnimStateNames[5];
 
 void d2_RenderTutorialDebugInfo(void)
 {

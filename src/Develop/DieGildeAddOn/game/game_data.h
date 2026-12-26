@@ -152,12 +152,20 @@ extern char io_RightKeyDown;
 extern char io_DownKeyDown;
 extern const char str_space[];
 extern char str_rb[];
+#ifdef str_fmt_s
+#undef str_fmt_s
+#endif
 extern char str_fmt_s[];
+#define str_fmt_s "%s"
 extern char str_wb[];
 extern char str_fmt_i[];
 extern char str_BLACK[];
 extern char str_building_upgrade[];
+#ifdef str_dollar_C
+#undef str_dollar_C
+#endif
 extern char str_dollar_C[];
+#define str_dollar_C "$C"
 extern int cm_GameSpeedIndex;
 extern char str_sp_fmt_i[];
 extern char str_s_s[];

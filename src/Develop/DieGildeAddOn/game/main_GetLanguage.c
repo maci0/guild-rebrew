@@ -1,4 +1,4 @@
-extern int main_LanguageId;
+int main_LanguageId = 65535;
 /* ADDRESS: GOLDTL 0x0051e070 */
 /* ADDRESS: GOLDDETL 0x00507340 */
 /* ADDRESS: GOLD 0x005190d0 */

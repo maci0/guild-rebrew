@@ -200,7 +200,6 @@ extern char* ai_FeudTargetEntity;
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
 extern char g_7f4e06[];
-extern char dbl_0_0[];
 extern unsigned char* g_entity_ptr;
 extern float gm_CannonShotVelocityY;
 extern float gm_CannonShotVelocityZ;
@@ -1823,7 +1822,7 @@ unsigned int ai_CollectEligibleEntities(
 			*out = *(unsigned short*) ai_FeudTargetEntity;
 		}
 	}
-	if ((minFavor > *(double*) &dbl_0_0 || maxFavor < 100.0) && minFavor < maxFavor) {
+	if ((minFavor > 0.0 || maxFavor < 100.0) && minFavor < maxFavor) {
 		checkFavor = 1;
 	}
 	base = amt_GetRoleLevel(*(unsigned char*) ((char*) source + 0x166));

@@ -30,6 +30,25 @@ pagefn d2_TutorialChapterInitFns[5] = {
 	(pagefn) d2_CreateTutorialChapter5,
 };
 
+char* d2_TutorialExecStateNames[13] = {
+	"FTDisabled",
+	"FTStart",
+	"FTViewing",
+	"FTReviewing",
+	"FTIdle",
+	"FTBeginScript",
+	"FTIdleScript",
+	"FTEndScript",
+	"FTRemind",
+	"FTPartialSuccsess",
+	"FTBeginSuccsess",
+	"FTSuccsess",
+	"FTEndSuccsess"
+};
+
+char* d2_TutorialAnimStateNames[5] =
+	{"FTNoBezierAnim", "FTBezierAnimOff", "FTBezierStartDelay", "FTBezierAnimating", "FTBezierEndDelay"};
+
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_SetFormVisibility(int, int);

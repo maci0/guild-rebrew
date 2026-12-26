@@ -293,7 +293,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action);
 
 #ifndef REBREW_SERVER
 int d2_ShowMedicusDialog(unsigned char* e);
-double gm_AgeAndUpdateEntity(char* entity);
+float gm_AgeAndUpdateEntity(char* entity);
 int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags);
 void gm_CollectAllTaxes(void);
 void gm_DispatchDebugActionKeys(void);

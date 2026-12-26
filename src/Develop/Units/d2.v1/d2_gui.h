@@ -790,7 +790,11 @@ extern unsigned int shp_KeyColorRedMask;
 extern int shp_ShapeBlendMode;
 extern int shp_SuppressDraw;
 void shp_WriteFrameOffsets(const void* src, char* hdr);
+#ifdef str_dollar_C
+#undef str_dollar_C
+#endif
 extern char str_dollar_C[];
+#define str_dollar_C "$C"
 extern volatile int tb_TimerPaused;
 extern volatile int tb_TimerTicks;
 extern int* tp_d3_SceneState;

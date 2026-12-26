@@ -190,7 +190,6 @@ typedef struct D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting {
 
 extern unsigned char g_633450;
 void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
-extern double dbl_0_0;
 void d3_TransformPointToRef(char*, char*, float*, float*);
 int d3_TraverseSceneObjects(int, int, int, int);
 void d3_RestoreItemStates(struct Context* context);
@@ -738,7 +737,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			d3_NormalizeVector(delta);
 			dot = delta[2] * *(float*) (vertex + 0x28) + delta[1] * *(float*) (vertex + 0x24) +
 				  delta[0] * *(float*) (vertex + 0x20);
-			if (!(dot < dbl_0_0)) {
+			if (!(dot < 0.0)) {
 				continue;
 			}
 			vertex[0x4c] |= 0x80;
@@ -1023,7 +1022,7 @@ char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 		*(*(char**) (o + 0x1e8) + 0x1a8) = 0;
 		d3_TransformPointToRef(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 		if (*(int*) (o + 0x218) == 7) {
-			if (*(float*) (o + 0x94) != dbl_0_0 && (*(unsigned char*) (o + 0x211) & 0x10) == 0) {
+			if (*(float*) (o + 0x94) != 0.0 && (*(unsigned char*) (o + 0x211) & 0x10) == 0) {
 				d3_TransformDirectionToView(
 					o,
 					d3_ActiveCamera,
@@ -1040,7 +1039,7 @@ char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 			dx = *(float*) (o + 0x1d8) - *(float*) (ref + 0x1d8);
 			dy = *(float*) (o + 0x1dc) - *(float*) (ref + 0x1dc);
 			dz = *(float*) (o + 0x1e0) - *(float*) (ref + 0x1e0);
-			if (*(float*) (o + 0x94) != dbl_0_0) {
+			if (*(float*) (o + 0x94) != 0.0) {
 				d = sqrt(dx * dx + dy * dy + dz * dz);
 				if (d < *(float*) (o + 0x1e4) + *(float*) (ref + 0x1e4)) {
 					q->count++;

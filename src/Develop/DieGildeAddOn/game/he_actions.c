@@ -7269,8 +7269,6 @@ out:
 	return 1;
 }
 
-static const float flt_7000_0 = 7000.0f;
-
 int ch_CountCharacters(int, int);
 
 /* --- he_GetEntityHomeTarget.c --- */
@@ -7505,7 +7503,7 @@ void he_RunDailyRoutine(char* action)
 								dy = home_world_position[1] - current_building_world_position[1];
 								dz = home_world_position[2] - current_building_world_position[2];
 								dist = sqrt(dz * dz + dy * dy + dx * dx);
-								if (!(dist < flt_7000_0)) {
+								if (!(dist < 7000.0f)) {
 									goto store0;
 								}
 							}
@@ -8257,12 +8255,7 @@ void he_StartEntfuehren(char* o)
 
 /* --- he_RunEntfuehren.c --- */
 
-static const double dbl_0_7 = 0.7;
-
 void cm_RequestChangeAttribute(void);
-
-/* Gold operands verified in the native kidnapping handler at 0x00560bf0. */
-static const float flt_1_0 = 1.0f;
 
 /* queued scene action handed to the packet builder */
 /* SIZE 0xf8 */
@@ -8399,7 +8392,7 @@ void he_RunEntfuehren(char* action)
 			} while (--n != 0);
 			countf = cnt;
 			chance = ((float) gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1) * 0.01f + 1.0) *
-					 ((countf * 0.1f + flt_1_0) * (total / countf));
+					 ((countf * 0.1f + 1.0f) * total / countf);
 			if (chance / (float) *(unsigned char*) (obj + 0x83) > gm_RandomFloat01() + 0.5f) {
 				sel = 1;
 			}
@@ -8505,7 +8498,7 @@ void he_RunEntfuehren(char* action)
 						upto = (unsigned short) gm_RandomMod((int) *(float*) (r + 0x1c));
 						gm_ApplyEntityHealthDelta(
 							*(unsigned short*) r,
-							-((double) upto * dbl_0_7 + (double) *(float*) (r + 0x1c) * 0.5)
+							-((double) (upto * 0.7) + (double) *(float*) (r + 0x1c) * 0.5)
 						);
 					}
 					p += 4;
@@ -9751,7 +9744,6 @@ extern char g_770b84[];
 extern unsigned short g_6f25b8;
 extern int g_6f2448;
 extern int g_633444;
-static const float k_raid_tier_scale = 0.023809524f;
 
 extern void* cut_FindCutscene(int, int);
 extern int CompareVector3WithinTolerance(float*, float*, float);
@@ -9944,11 +9936,10 @@ check_raid_proximity:
 					if (code <= 0) {
 						goto next;
 					}
-					if ((int) ((double) *(unsigned int*) (obj + 0xe4) * k_raid_tier_scale) == 0 && code > 100 &&
-						code < 500) {
+					if ((int) ((float) *(unsigned int*) (obj + 0xe4) * 0.023809524f) == 0 && code > 100 && code < 500) {
 						goto accept;
 					}
-					tier = (int) ((double) *(unsigned int*) (obj + 0xe4) * k_raid_tier_scale);
+					tier = (int) ((float) *(unsigned int*) (obj + 0xe4) * 0.023809524f);
 					if (tier == 1) {
 						if (code <= 200) {
 							goto check_r;
@@ -12234,7 +12225,8 @@ void he_OpenHelpEvents(char* name)
 	char* tok;
 	int i;
 
-	sprintf(path, "%s\\tutorial\\%s.ini", "\\project\\game\\", name);
+	extern char main_GamePath[];
+	sprintf(path, "%s\\tutorial\\%s.ini", main_GamePath, name);
 	memset(((struct helpev*) he_HelpEvents), 0, sizeof(struct helpev[0x80]));
 	f = fopen(path, "rt");
 	if (f == 0) {

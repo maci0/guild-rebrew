@@ -6,9 +6,6 @@
 
 /* Global variable stubs */
 const float flt_0_0 = 0.0f;
-const float g_6628a8 = 0.0f;
-const double dbl_0_0 = 0.0;
-const double g_dbl_662950 = 0.0;
 int d2_CardGameRowWindows[7] = {0};
 
 /* Special forwarding stubs */
