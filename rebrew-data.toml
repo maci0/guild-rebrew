@@ -6664,13 +6664,13 @@ built_va = "0x6a2030"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0069937c"]
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_FilterBuildingType"
 kind = "GLOBAL"
 type = "unsigned char"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T17:33:26+00:00"
 size = 1
 
 ["GOLDTL.0x0069937c".verification]
@@ -6682,13 +6682,13 @@ built_va = "0xc9a298"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699380"]
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_FilterBuildingId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T17:33:26+00:00"
 size = 4
 
 ["GOLDTL.0x00699380".verification]
@@ -6700,13 +6700,13 @@ built_va = "0xc9a988"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699384"]
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_FilterOwnerSlot"
 kind = "GLOBAL"
 type = "short"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T17:33:26+00:00"
 size = 2
 
 ["GOLDTL.0x00699384".verification]
@@ -6718,13 +6718,13 @@ built_va = "0xc9a98c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699386"]
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_FilterBuildingSlot"
 kind = "GLOBAL"
 type = "short"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T17:33:26+00:00"
 size = 2
 
 ["GOLDTL.0x00699386".verification]
@@ -6736,13 +6736,13 @@ built_va = "0xc9a98e"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699388"]
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_FilterBuildingCategory"
 kind = "GLOBAL"
 type = "unsigned char"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T17:33:26+00:00"
 size = 1
 
 ["GOLDTL.0x00699388".verification]
@@ -24687,10 +24687,10 @@ measured_at = "2026-12-17T23:57:07+00:00"
 name = "ch_AttachFrameValue"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/ch/ch.c"
 note = "Inferred address-only identity: .data dword read by 0x404dc0 at 0x404f2e; adjacent bytes look like an option-descriptor array (2,1,0x100,0x100) followed by the string ch_SetVisible(): so the full allocation/extent is not proven; only this dword is claimed. Inferred frame value; ch_AttachAni native load at 0x404f2e supplies the attached animation slot at offset 0x3c. Name follows the German counterpart. Only this dword is claimed; backing allocation and extent are unresolved. The GoldTL map supplies the existing comparison symbol."
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T17:33:26+00:00"
 link_symbol = "_ch_AttachFrameValue"
 type = "int"
 
@@ -29053,8 +29053,8 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/ch/ch.c"
 
 ["GOLD.0x00631054"]
 type = "int"
@@ -29329,8 +29329,8 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLD.0x00623798"]
 type = "int"
@@ -29358,8 +29358,8 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLD.0x00623794"]
 type = "float"
@@ -29448,8 +29448,8 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLD.0x0061a634"]
 type = "int"
@@ -30152,8 +30152,8 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 
 ["GOLD.0x0060d340"]
 type = "int"
@@ -31311,9 +31311,9 @@ name = "ch_StepSampleName"
 type = "char[96]"
 section = ".data"
 size = 96
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/ch/ch.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T17:33:26+00:00"
 
 ["GOLDTL.0x00675bbc"]
 kind = "GLOBAL"
@@ -40133,8 +40133,8 @@ name = "hst_HistoryTextCursor"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_SplitFormatPrefix.c"
 
 ["GOLDTL.0x0068b7a0"]
 type = "int"
@@ -43273,8 +43273,8 @@ name = "vfs_ArchiveExtensions"
 size = 41
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/vfs/readonly_strings.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x00679700"]
 type = "char[12]"
@@ -43577,8 +43577,8 @@ name = "main_CitiesDataPath"
 size = 128
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a1e54"]
 type = "char[5]"
@@ -44020,8 +44020,8 @@ name = "main_IniLanguage"
 size = 64
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/text/text.c"
 
 ["GOLDTL.0x006b5ddc"]
 type = "void *"
@@ -45545,8 +45545,8 @@ name = "main_MoviePath"
 size = 260
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3a04"]
 type = "char[24]"
@@ -46575,8 +46575,8 @@ name = "hst_HistoryTextSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_SplitFormatPrefix.c"
 
 ["GOLDTL.0x0068b79c"]
 type = "int"
@@ -89485,8 +89485,8 @@ name = "gm_DaylightScheduleTable"
 size = 96
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLDTL.0x00665de0"]
 type = "double"
@@ -89789,8 +89789,8 @@ name = "ch_GameWalkSpeedScale"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/ch/ch.c"
 
 ["GOLDTL.0x0067530c"]
 type = "int"
@@ -89798,8 +89798,8 @@ name = "ch_RenderSceneId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/ch/ch.c"
 
 ["GOLDTL.0x00675310"]
 type = "int"
@@ -89807,8 +89807,8 @@ name = "ch_RenderSectorId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/ch/ch.c"
 
 ["GOLDTL.0x00675314"]
 type = "int"
@@ -89824,8 +89824,8 @@ name = "ch_SkipUpdateFlag"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/ch/ch.c"
 
 ["GOLDTL.0x00675320"]
 type = "int"
@@ -89833,8 +89833,8 @@ name = "ch_DirtyGridMinX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/ch/ch.c"
 
 ["GOLDTL.0x00675324"]
 type = "int"
@@ -89842,8 +89842,8 @@ name = "ch_DirtyGridMinY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/Units/ch/ch.c"
 
 ["GOLDTL.0x00675328"]
 type = "char[35]"
@@ -91281,8 +91281,8 @@ name = "hst_DueEventStartOffset"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_SplitFormatPrefix.c"
 
 ["GOLDTL.0x0067fcb0"]
 type = "int"
@@ -91290,8 +91290,8 @@ name = "hst_DueEventEndOffset"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_SplitFormatPrefix.c"
 
 ["GOLDTL.0x0067fcb4"]
 type = "int"
@@ -91299,8 +91299,8 @@ name = "hst_DueEventReadOffset"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_SplitFormatPrefix.c"
 
 ["GOLDTL.0x0068074d"]
 type = "int"
@@ -91869,8 +91869,8 @@ name = "cut_TurnDurationTicks"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 
 ["GOLDTL.0x0068bfc0"]
 type = "int"
@@ -91878,8 +91878,8 @@ name = "cut_DuelHudFormId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 
 ["GOLDTL.0x0068bfc4"]
 type = "int"
@@ -91887,8 +91887,8 @@ name = "cut_SceneScriptId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 
 ["GOLDTL.0x0068bfc8"]
 type = "int"
@@ -92048,8 +92048,8 @@ name = "gm_PregnancyAgeWeights"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDTL.0x0069645c"]
 type = "char[17]"
@@ -92097,8 +92097,8 @@ name = "gm_ProducerInitDataTable"
 size = 10880
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDTL.0x00699058"]
 type = "GM_RECIPE_ENTRY[37]"
@@ -92106,8 +92106,8 @@ name = "gm_RecipeTable"
 size = 777
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDTL.0x0069938c"]
 type = "int"
@@ -92115,8 +92115,8 @@ name = "gm_ObjectQueryIdFilter"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDTL.0x00699390"]
 type = "int"
@@ -92124,8 +92124,8 @@ name = "gm_ObjectQueryOwnerFilter"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDTL.0x00699394"]
 type = "unsigned short"
@@ -92133,8 +92133,8 @@ name = "gm_ObjectQueryTypeFilter"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDTL.0x00699396"]
 type = "unsigned char"
@@ -92142,8 +92142,8 @@ name = "gm_QueryFilterState"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 
 ["GOLDTL.0x006997e8"]
 type = "char[54]"
@@ -92277,8 +92277,8 @@ name = "main_LanguageId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/main_language.c"
 
 ["GOLDTL.0x006a23b0"]
 type = "char[7]"
@@ -92391,8 +92391,8 @@ name = "cut_CameraUpdateEnabled"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLDTL.0x006a2578"]
 type = "int"
@@ -92806,8 +92806,8 @@ name = "sv_HoverCursorX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLDTL.0x006a2bf4"]
 type = "int"
@@ -92815,8 +92815,8 @@ name = "sv_HoverCursorY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLDTL.0x006a2c04"]
 type = "int"
@@ -92824,8 +92824,8 @@ name = "ch_UpdateCharactersEnabled"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLDTL.0x006a2c08"]
 type = "int"
@@ -92833,8 +92833,8 @@ name = "main_RenderSceneLayerFlag"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLDTL.0x006a2c0c"]
 type = "int"
@@ -92842,8 +92842,8 @@ name = "main_RenderHudLayerFlag"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLDTL.0x006a2c14"]
 type = "unsigned char[8]"
@@ -93094,8 +93094,8 @@ name = "cut_PendingCutscenesReady"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3424"]
 type = "int"
@@ -93103,8 +93103,8 @@ name = "gm_DebugSetupLogFlag"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a342c"]
 type = "int"
@@ -93112,8 +93112,8 @@ name = "main_MultiplayerSyncGateFlag"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3430"]
 type = "int"
@@ -93121,8 +93121,8 @@ name = "ai_TickEnabled"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3434"]
 type = "int"
@@ -93130,8 +93130,8 @@ name = "gm_PopulationTickEnabled"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3438"]
 type = "int"
@@ -93139,8 +93139,8 @@ name = "he_ActionsTickEnabled"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3448"]
 type = "char[260]"
@@ -93148,8 +93148,8 @@ name = "main_GfxPath"
 size = 260
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3550"]
 type = "char[15]"
@@ -93165,8 +93165,8 @@ name = "gm_ActiveMissionEntityId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3764"]
 type = "int"
@@ -93210,8 +93210,8 @@ name = "gm_BaseGameSpeedStep"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006a3a1c"]
 type = "char[10]"
@@ -173720,9 +173720,9 @@ name = "ch_DefaultMirrorFlag"
 type = "unsigned char"
 size = 1
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/ch/ch.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_at = "2026-12-26T17:33:26+00:00"
 
 ["GOLDTL.0x00676980"]
 name = "g_5f2900"
@@ -173966,9 +173966,9 @@ name = "main_AmbientSoundEnabled"
 type = "int"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
-updated_by = "rename"
-updated_at = "2026-12-25T10:52:59+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
+updated_by = "data"
+updated_at = "2026-12-26T17:33:26+00:00"
 
 ["GOLDTL.0x006acf68"]
 name = "main_ScreenSizes"
@@ -190833,8 +190833,8 @@ name = "main_ScriptTickEnabled"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/hud.c"
 
 ["GOLDTL.0x006a343c"]
 type = "int"
@@ -190842,8 +190842,8 @@ name = "main_D2TickEnabled"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-26T17:33:26+00:00"
+file = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x006b5d20"]
 type = "char[52]"

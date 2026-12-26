@@ -2156,8 +2156,8 @@
 // GOLDTL 0x0062eeb7 n/a _png_set_error_fn
 // GOLDTL 0x0062eed9 30 ?png_error@D3DX@@YAXPAUpng_struct_def@1@PBD@Z
 // GOLDTL 0x0062eef7 21 ?png_warning@D3DX@@YAXPAUpng_struct_def@1@PBD@Z
-// GOLDTL 0x0062ef0c n/a _png_chunk_error
-// GOLDTL 0x0062ef31 n/a _png_chunk_error
+// GOLDTL 0x0062ef0c 37 ?png_chunk_error@D3DX@@YAXPAUpng_struct_def@1@PBD@Z
+// GOLDTL 0x0062ef31 37 ?png_chunk_warning@D3DX@@YAXPAUpng_struct_def@1@PBD@Z
 // GOLDTL 0x0062ef56 259 ?png_create_read_struct@D3DX@@YAPAUpng_struct_def@1@PBDPAXP6AXPAU21@0@Z3@Z
 // GOLDTL 0x0062f059 192 ?png_read_init@D3DX@@YAXPAUpng_struct_def@1@@Z
 // GOLDTL 0x0062f119 371 ?png_read_info@D3DX@@YAXPAUpng_struct_def@1@PAUpng_info_struct@1@@Z

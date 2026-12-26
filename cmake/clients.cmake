@@ -8,7 +8,9 @@
 # constants and tables they share with the server, and the start values of variables.
 function(rebrew_add_client target output source_var)
   add_executable(${target} WIN32 ${${source_var}})
-  target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_initial_state.c)
+  if(target STREQUAL "europa1400gold" OR target STREQUAL "gildegold")
+    target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_initial_state.c)
+  endif()
   target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/src")
   set_target_properties(${target} PROPERTIES OUTPUT_NAME "${output}" SUFFIX ".exe")
 endfunction()
@@ -135,7 +137,7 @@ if(REBREW_BUILD_GOLDTL)
   rebrew_load_target_inputs("Europa1400Gold_TL.exe" GOLDTL)
   list(FILTER GOLDTL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so add the
@@ -285,6 +287,22 @@ foreach(_client europa1400gold europa1400gold_tl gildegold gildegold_tl)
       set_source_files_properties("${_client_data_layout_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
       target_sources(${_client} PRIVATE "${_client_data_layout_obj}")
       rebrew_use_native_link_time(${_client} "${_client_reference_target}" wine)
+      if(_client STREQUAL "europa1400gold_tl")
+        # Two-pass link against a private D: Wine mapping reproduces the exact
+        # NB10 record (signature 0x3ffd22bc, age 2, D:\develop\...\Europa1400Exp_TL.pdb)
+        # and PE timestamp 0x3ffed232 purely via LINK.EXE.
+        get_filename_component(_rebrew_venv_bin "${REBREW_BIN}" DIRECTORY)
+        set(_goldtl_link_launcher
+          " \"${REBREW_BIN}\" build warm-sessions --workers 1 --"
+          " \"${_rebrew_venv_bin}/python\""
+          " \"${PROJECT_SOURCE_DIR}/scripts/goldtl_link.py\""
+          " \"${PROJECT_SOURCE_DIR}\"")
+        string(JOIN "" _goldtl_link_launcher ${_goldtl_link_launcher})
+        set_property(TARGET ${_client} APPEND_STRING PROPERTY RULE_LAUNCH_LINK
+          "${_goldtl_link_launcher}")
+        set_property(TARGET ${_client} APPEND PROPERTY LINK_DEPENDS
+          "${PROJECT_SOURCE_DIR}/scripts/goldtl_link.py")
+      endif()
       add_dependencies(${_client} client_resource)
       set_property(TARGET ${_client} APPEND PROPERTY LINK_DEPENDS "${_client_res}")
       target_include_directories(${_client} PRIVATE
