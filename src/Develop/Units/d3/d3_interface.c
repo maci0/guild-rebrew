@@ -37,6 +37,9 @@
 #endif
 /* clang-format on */
 
+extern char d3_Universes[];
+int d3_ActiveScene = (int) d3_Universes;
+
 #if defined(REBREW_GOLD)
 /* Offsets of the levels of detail of a model, their size and number, and of the part count of a mesh. */
 #define MODEL_LODS 0x104

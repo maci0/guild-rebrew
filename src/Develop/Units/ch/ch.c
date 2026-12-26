@@ -29,12 +29,16 @@
 #include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 /* clang-format on */
 
+char ch_AnimationPath[256] = "x:\\gfx\\engine\\animations\\character";
+unsigned int ch_ReservedTime = 0xffffffff;
 unsigned int ch_LastUpdateTime = 0xffffffff;
+unsigned int ch_ReservedFlag = 1;
 unsigned char ch_DefaultMirrorFlag = 1;
 char ch_StepSampleName[96] = "normal_s";
 float ch_GameWalkSpeedScale = 1.0f;
 int ch_RenderSceneId = -1;
 int ch_RenderSectorId = -1;
+int ch_RenderNodeId = -1;
 int ch_AttachFrameValue = 2;
 int ch_SkipUpdateFlag = 1;
 int ch_DirtyGridMinX = 256;
@@ -3049,8 +3053,6 @@ int ch_FindNearbyCharacters(char* self, char** out, float range)
 }
 
 /* --- ch_Update.c --- */
-int d3_ActiveScene = (int) d3_Universes;
-
 char* ch_CreateAction(char* e, int kind, ...);
 
 #if defined(REBREW_GOLD)
