@@ -1,5 +1,4 @@
 /* clang-format off */
-#define flt_0_01 flt_0_01_in_header
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
@@ -16,7 +15,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_99.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include <stdio.h>
-#undef flt_0_01
 /* clang-format on */
 
 typedef struct {
@@ -137,7 +135,6 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut);
 int ai_SetupSecretRoomMode3(Ent* e, char* firstOut, char* secondOut);
 
 int gm_LastDomizilActionTick = -1;
-static const float flt_0_015 = 0.015f;
 int gm_DomizilActionCounter = 0;
 
 /* ADDRESS: GOLD 0x0048e060 */
@@ -427,10 +424,6 @@ int ai_SetupSecretRoomMode1(char* e, char* action, char* target)
 	return 1;
 }
 
-static const float flt_0_01 = 0.01f;
-
-static const float flt_0_02 = 0.02f;
-
 /* ADDRESS: GOLD 0x0048e820 */
 /* ADDRESS: GOLDTL 0x0048ddd0 */
 /* ADDRESS: GOLDDETL 0x0047cca0 */
@@ -472,9 +465,9 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 	gm_SumQueryEntryValues(*(int*) (actor + 0x178), *(char*) &gm_ActiveTownIndex);
 	total = gm_CalcPersonWealth(*(unsigned short*) actor);
 	total += gm_CalcPersonWealth(target->entity_index);
-	tot[0] = ((float) total * *&flt_0_01);
-	tot[1] = ((float) total * *&flt_0_015);
-	tot[2] = ((float) total * *&flt_0_02);
+	tot[0] = ((float) total * 0.01f);
+	tot[1] = ((float) total * 0.015f);
+	tot[2] = ((float) total * 0.02f);
 	if (total >= thr[2]) {
 		nv = 2;
 	}
