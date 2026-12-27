@@ -366,23 +366,16 @@ typedef struct rec5 {
 
 /* Shared externs */
 
-#if !defined(REBREW_GOLD)
-extern char main_GameVersionText[256];
-#endif
 extern int main_FrameLoopDepth;
 extern int main_BaseFrameLoopDepth;
 extern char d2_FormsPath[256];
 extern int d2_CurrentElementId;
 extern int d2_SuppressOverlay;
-#if !defined(REBREW_GOLD)
-#endif
 extern int d3e_EventHandlerResolver;
 extern ScreenSize main_ScreenSizes[3];
 
 extern char* d2_CurrentWindow;
 extern float d3_UnitAxisVectors[3];
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 extern unsigned char hst_HistoryTextActive;
 extern char* sv_ClickedObjekt;
 
@@ -416,9 +409,10 @@ void d3sndw_Shutdown(void);
 void txt_ReleaseTextBanks(void);
 void ahm_FreeAlchemyPrototypes(void);
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-#define cm_InitCommandQueuePool cm_InitCommandQueue
-#endif
+void cm_InitCommandQueue(void);
+#else
 void cm_InitCommandQueuePool(void);
+#endif
 void main_ShutdownClientSubsystems(void);
 void main_CenterDialogWindows(int);
 void d2_CenterDialogWindows(int);
@@ -881,7 +875,11 @@ void main_ShutdownGameModules(void)
 	gm_FreeHistoricalTable();
 	d3_DestroySceneSlotObjects();
 	ch_ShutdownCharacters();
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	cm_InitCommandQueue();
+#else
 	cm_InitCommandQueuePool();
+#endif
 }
 
 /* ADDRESS: GOLDTL 0x00538220 */
@@ -3350,9 +3348,6 @@ void main_Menue(void)
 #ifdef d2_ReleaseQuadVertexBufferThunk
 #undef d2_ReleaseQuadVertexBufferThunk
 #endif
-#ifdef cm_InitCommandQueuePool
-#undef cm_InitCommandQueuePool
-#endif
 
 /* 1. gm_InitCivicBuildings (GOLDTL 0x0053abe0) */
 
@@ -5017,8 +5012,6 @@ int d2_RunChoosePlayerDialog(int flags, int is_mission)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
-#endif
 #undef PLAYER_WINDOW_EXTENT
 #undef PLAYER_CONTROL_ADDRESS
 #undef PLAYER_CONTROL_VISIBLE
@@ -5364,6 +5357,7 @@ int d2_RunChooseHistoryMenu(void)
 }
 
 /* 12. d2_ChooseHistory (GOLDTL 0x0053e420) */
+#endif
 
 int d2_ChooseHistory(void)
 {
@@ -5448,6 +5442,7 @@ int d2_ChooseHistory(void)
 }
 
 /* 13. d3_CreateMapTableTowerMarker (GOLDTL 0x0053e660) */
+#if !defined(REBREW_GOLD)
 
 char* d3_CreateMapTableTowerMarker(float tx, float tz)
 {
@@ -5492,6 +5487,7 @@ char* d3_CreateMapTableTowerMarker(float tx, float tz)
 }
 
 /* 14. d3_SpawnCityMapMarker (GOLDTL 0x0053e7a0) */
+#endif
 
 /* ADDRESS: GOLDDETL 0x005252c0 */
 char* d3_SpawnCityMapMarker(char* name)
@@ -5516,13 +5512,18 @@ char* d3_SpawnCityMapMarker(char* name)
 	d3_TransformPoint(p, (float*) (p + 0x4c), (float*) &v);
 	r = (char*) d3_CreateSceneModelObject(0, &v, &(*(struct vec4*) d3_ZeroVec4), "sp_STADTPUNKT_K");
 	r[0x215] |= 1;
+#if defined(REBREW_GOLD)
+	*(int*) (r + 0x220) = 4;
+	r[0x216] = (r[0x216] & 0xfd) | 1;
+	*(int*) (r + 0x224) = 1;
+#else
 	((D3_OBJECT_VIEW_TL*) r)->scene_kind = 4;
 	r[0x216] = (r[0x216] & 0xfd) | 1;
 	((D3_OBJECT_VIEW_TL*) r)->pick_mask.s32 = 1;
+#endif
 	d3_ApplyObjectAnimation(r, "sonstiges\\STADTPUNKT_ANM_K.baf", 1);
 	return r;
 }
-#endif
 
 /* 15. d2_RunChooseCharacterIntroDialog (GOLDTL 0x0053e8a0) */
 
@@ -6754,11 +6755,11 @@ typedef struct {
 #if defined(REBREW_GOLD)
 #define TURN_ACCEPT_ACTION 0
 #define TURN_WINDOW_STRIDE 0x3c4
-#define ADDR_10161B4 ((int) d2_FramePool.d2_Windows + 0x264)
+#define TURN_WINDOW_FLAGS_BASE ((int) d2_FramePool.d2_Windows + 0x264)
 #else
 #define TURN_ACCEPT_ACTION 2
 #define TURN_WINDOW_STRIDE 972
-#define ADDR_10161B4 ((int) d2_FramePool.d2_Windows + 0x274)
+#define TURN_WINDOW_FLAGS_BASE ((int) d2_FramePool.d2_Windows + 0x274)
 #endif
 /* ADDRESS: GOLD 0x00538740 */
 /* ADDRESS: GOLDTL 0x00540020 */
@@ -6957,7 +6958,7 @@ void gm_BeginPlayerTurn(void)
 		d2_SetForm(breite, 2);
 		io_AppendText((char*) 0x7d);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(breite, 1), 0x767);
-		*(int*) (ADDR_10161B4 + d2_GetFormWindow(breite, 1) * TURN_WINDOW_STRIDE) = 0x18;
+		*(int*) (TURN_WINDOW_FLAGS_BASE + d2_GetFormWindow(breite, 1) * TURN_WINDOW_STRIDE) = 0x18;
 		d2_SetForm(breite, 1);
 		io_AppendText(
 			(char*) 0x2051,
@@ -7502,7 +7503,7 @@ void gm_ResetDynastySlot(int idx)
 #define SUMMARY_RECEIVED ((int) (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 0x19c))
 #define SUMMARY_PAID ((int) (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 0x198))
 #define SUMMARY_TITLE_A ((int) (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166))
-#define ADDR_7F4E09 ((int) (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 0x169))
+#define SUMMARY_TITLE_B ((int) (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 0x169))
 /* Keep this include here to preserve compiler declaration order. */
 /* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
@@ -7719,30 +7720,25 @@ void d2_RunRoundSummaryDialog(void)
 		}
 	}
 	k = (((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c;
-	if (*(char*) (k + SUMMARY_TITLE_A) != 0 || *(char*) (k + ADDR_7F4E09) != 0) {
+	if (*(char*) (k + SUMMARY_TITLE_A) != 0 || *(char*) (k + SUMMARY_TITLE_B) != 0) {
 		amt_ProcessPrivilegeIncome(((*(int*) &gm_LocalPlayerSlot)), 0, priv);
 		k = (((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c;
 		h1f0 = (*(char*) (k + ((int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x09))) != 0 ? 0x28 : 0) + 0x253;
 		if (*(unsigned char*) (k + SUMMARY_TITLE_A) != 0) {
 			io_AppendText((char*) (0x2049), *(unsigned char*) (k + SUMMARY_TITLE_A) + h1f0, priv[1]);
 		}
-		if (*(unsigned char*) ((((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c + ADDR_7F4E09) !=
+		if (*(unsigned char*) ((((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c + SUMMARY_TITLE_B) !=
 			0) {
 			io_AppendText(
 				(char*) (0x2049),
-				*(unsigned char*) ((((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c + ADDR_7F4E09) +
+				*(unsigned char*) ((((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c +
+								   SUMMARY_TITLE_B) +
 					h1f0,
 				priv[2]
 			);
 		}
-#if defined(REBREW_GOLD)
-		k = priv[1] + priv[2];
-		d1f8 += k;
-		c1fc += k;
-#else
 		d1f8 += priv[1] + priv[2];
 		c1fc += priv[1] + priv[2];
-#endif
 	}
 	n = gm_CalcEntityTaxSlots(((*(int*) &gm_LocalPlayerSlot)), (int*) &revenue, 0);
 	if (n != 0) {
@@ -9592,7 +9588,7 @@ void main_PlayOutroMovie(void)
 #endif
 #undef TURN_ACCEPT_ACTION
 #undef TURN_WINDOW_STRIDE
-#undef ADDR_10161B4
+#undef TURN_WINDOW_FLAGS_BASE
 #undef SUMMARY_GAME_TIME
 #undef SUMMARY_ENTITY_ID_FIELD
 #undef SUMMARY_VOICE
@@ -9603,7 +9599,7 @@ void main_PlayOutroMovie(void)
 #undef SUMMARY_RECEIVED
 #undef SUMMARY_PAID
 #undef SUMMARY_TITLE_A
-#undef ADDR_7F4E09
+#undef SUMMARY_TITLE_B
 #undef gm_CheckRoundDisc
 #ifdef gm_RunRoundPostActionsNoop
 #undef gm_RunRoundPostActionsNoop

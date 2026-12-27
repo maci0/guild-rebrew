@@ -38,7 +38,9 @@ extern void* d3d_D3D;      /* IDirect3D3 */
 extern void* d3d_Viewport; /* IDirect3DViewport3 */
 extern void* d3d_ZBuffer;  /* IDirectDrawSurface4 */
 /* Attested name; the format of the depth surface stands in the member format. */
+#if !defined(REBREW_GOLD)
 extern D3D_TEX_FORMATS d3d_UsedZBufferFormat;
+#endif
 extern int d3d_ZBufferMemoryCaps;
 extern unsigned char d3d_OptionsCached;
 /* Render state last sent to the device. */

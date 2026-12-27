@@ -5,10 +5,10 @@ Usage:
         [--dry-run | --apply] [--skip-list FILE] [--json] [--timeout SECONDS]
 
 Default `--dry-run` lists candidates without writing. `--apply` trials each candidate serially
-via `rebrew test <file> --source-targets --no-promote --json` (restoring `rebrew-functions.toml`
-per trial), keeping removals only when every row preserves status, similarity, and match count
-and reverting frame-affecting locals. Edits only single-line declarations; skips headers,
-`static` locals, side-effecting initializers, and multiline declarations.
+via `rebrew test <file> --source-targets --no-promote --json`, keeping removals only when every
+row preserves status, similarity, and match count and reverting frame-affecting locals. Edits only
+single-line declarations; skips headers, `static` locals, side-effecting initializers, and multiline
+declarations.
 """
 
 from __future__ import annotations
@@ -33,7 +33,6 @@ CALL_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\s*\(")
 SIDE_EFFECT_RE = re.compile(r"\+\+|--|(?<![=!<>])=(?!=)|[-+*/%&|^]=|<<=|>>=")
 QUALIFIERS = {"const", "volatile"}
 DEFAULT_TIMEOUT = 900.0
-METADATA = "rebrew-functions.toml"
 
 
 @dataclass(frozen=True, order=True)
@@ -271,13 +270,6 @@ def parse_test_json(stdout: str) -> dict[str, tuple[str, str, str]] | None:
     return rows
 
 
-def _restore(meta: Path, before: bytes) -> None:
-    """Put the metadata store back; the gate leaves it read-only."""
-    if meta.read_bytes() != before:
-        meta.chmod(meta.stat().st_mode | 0o200)
-        meta.write_bytes(before)
-
-
 def _trial(
     root: Path,
     rel: str,
@@ -287,14 +279,9 @@ def _trial(
     timeout: float,
 ) -> bool:
     """Write the edited file, test it, and report whether every row is unchanged."""
-    meta = root / METADATA
-    before = meta.read_bytes()
     new_text, _ = edit_source(original, cands)
     (root / rel).write_text(new_text, encoding="utf-8", newline="")
-    try:
-        rows = _rows(root, rel, timeout)
-    finally:
-        _restore(meta, before)
+    rows = _rows(root, rel, timeout)
     return rows is not None and rows == baseline
 
 
@@ -310,12 +297,7 @@ def process_file(
     viable = [c for c in cands if c not in skipped_set]
     if not viable:
         return
-    meta = root / METADATA
-    before = meta.read_bytes()
-    try:
-        baseline = _rows(root, rel, timeout)
-    finally:
-        _restore(meta, before)
+    baseline = _rows(root, rel, timeout)
     if not baseline or any(row[0] == "COMPILE_ERROR" for row in baseline.values()):
         reason = "source does not compile" if baseline else "no rebrew test rows"
         report.skipped.extend((c, reason) for c in viable)

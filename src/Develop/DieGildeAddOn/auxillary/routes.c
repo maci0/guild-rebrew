@@ -137,16 +137,28 @@ typedef struct LS_SAVED_ROUTE_POINT {
 } LS_SAVED_ROUTE_POINT;
 
 /* Opt in only after verifying the current translation unit's declaration. */
+#if !defined(REBREW_GOLD)
 extern int d2_CityScrollMapDragEnabled;
+#endif
+#if !defined(REBREW_GOLD)
 #if !defined(REBREW_GOLD)
 void cm_AppendCommandSyncField(int, int, int, char*);
 #endif
+#endif
+#if !defined(REBREW_GOLD)
 #if !defined(REBREW_GOLD)
 void cm_SendSetObjektRoute(int, void*);
 #endif
+#endif
+#if !defined(REBREW_GOLD)
 void cm_SendClearObjektResources(int);
+#endif
+#if !defined(REBREW_GOLD)
 void d2_LayoutCenteredButtonRow(int, int, void*, int, int, int, int);
+#endif
+#if !defined(REBREW_GOLD)
 void d2_BuildCityScrollMap(void*);
+#endif
 int d2_InitLandkarteDialog(void*);
 void d2_UpdateCityScrollMap(void*);
 void* gm_SearchTable67(int);
@@ -1117,6 +1129,12 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 #if defined(REBREW_GOLD)
 void cm_AppendCommandSyncField(int, int, int, char*);
 void cm_SendSetObjektRoute(int, void*);
+extern int d2_CityScrollMapDragEnabled;
+void cm_AppendCommandSyncField(int, int, int, char*);
+void cm_SendSetObjektRoute(int, void*);
+void cm_SendClearObjektResources(int);
+void d2_LayoutCenteredButtonRow(int, int, void*, int, int, int, int);
+void d2_BuildCityScrollMap(void*);
 #endif
 
 /* ADDRESS: GOLD 0x004bf080 */

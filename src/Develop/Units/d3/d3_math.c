@@ -29,8 +29,12 @@ const float d3_BasisUpY = 1.0f;
 const float d3_BasisUpZ = 0.0f;
 const float d3_BasisUpW = 0.0f;
 const float d3_ZeroVec4[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+#if defined(REBREW_GOLD)
+const char d3_ZeroRotationVec4[12] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+#else
 const char d3_ZeroRotationVec4[16] =
 	{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+#endif
 
 /* ADDRESS: GOLDTL 0x00451340 */
 /* ADDRESS: GOLDDETL 0x00446f20 */
@@ -133,7 +137,7 @@ float d3_WrapYawDelta(int left, int right)
 {
 	float value;
 
-	value = d3_SignedPlanarAngle(left, right);
+	value = d3_SignedPlanarAngle((float*) left, (float*) right);
 	if (value < -3.1415927f) {
 		value = value + 6.2831855f;
 	}

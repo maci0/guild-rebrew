@@ -176,16 +176,6 @@
 #pragma comment(linker, "/INCLUDE:_strpbrk")
 #endif
 
-#if !defined(REBREW_SERVERDE)
-int m_TrackedSlotCapacity = 0;
-int m_AllocatedBytes = 0;
-int m_AllocatedBlockCount = 0;
-int m_PeakBytes = 0;
-int m_PeakBlockCount = 0;
-int m_AllocationBalance = 0;
-int m_ReportGroupsOnShutdown = 0;
-void* m_TrackedSlotArray = 0;
-#endif
 #if defined(REBREW_SERVERDE)
 char g_gap_10034644[32] = {0};
 #else

@@ -74,8 +74,6 @@ char* io_SelectDelimitedString(char* base, int count, char mode)
 
 /* --- txt_text_index.c --- */
 
-#if !defined(REBREW_GOLD)
-
 int txt_FindLabelIndex(const char* name);
 
 /* ADDRESS: GOLDTL 0x0042b370 */
@@ -191,7 +189,6 @@ void txt_GenerateTextIndexHeader(void)
 	fclose(in);
 	fclose(out);
 }
-#endif
 
 /* --- txt_SkipLeadingSpaces.c --- */
 

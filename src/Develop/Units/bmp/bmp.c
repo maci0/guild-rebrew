@@ -430,7 +430,6 @@ __inline static void fill0(char* dst, int size)
 #endif
 }
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00401d10 */
 char SaveBMP8(char* path, int width, int height, unsigned char* pixels, unsigned char* palette)
 {
@@ -477,8 +476,6 @@ char SaveBMP8(char* path, int width, int height, unsigned char* pixels, unsigned
 	}
 	return 0;
 }
-
-#endif
 
 /* ADDRESS: GOLD 0x00401b90 */
 /* ADDRESS: GOLDTL 0x00401ed0 */

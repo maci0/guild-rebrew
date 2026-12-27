@@ -4115,6 +4115,8 @@ void d3_InitLensFlareParticles(D3_PARTICLE_EMITTER* emitter, float gravity, floa
 	}
 }
 
+#endif
+
 /* ADDRESS: GOLDTL 0x004172e0 */
 unsigned char d3_UpdateLensFlareParticles(D3_PARTICLE_EMITTER* emitter, unsigned int current_tick)
 {
@@ -4170,6 +4172,7 @@ unsigned char d3_UpdateLensFlareParticles(D3_PARTICLE_EMITTER* emitter, unsigned
 	return 1;
 }
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00417530 */
 void d3_ResetParticleEmitter(D3_PARTICLE_EMITTER* o, float f, float v)
 {
@@ -4184,6 +4187,8 @@ void d3_ResetParticleEmitter(D3_PARTICLE_EMITTER* o, float f, float v)
 		p++;
 	}
 }
+
+#endif
 
 /* ADDRESS: GOLDTL 0x00417570 */
 unsigned char d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)
@@ -4245,6 +4250,7 @@ unsigned char d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)
 	return 1;
 }
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004177d0 */
 int* d3_CreateLensFlareEmitter(int parentNode, int n)
 {

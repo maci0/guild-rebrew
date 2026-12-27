@@ -1012,7 +1012,7 @@ char d3_DestroyObject(D3_OBJECT* object)
 #ifdef REBREW_GOLD
 		((int (*)(int)) d3_DisposeObject)((int) object);
 #else
-		((void (*)(char*)) d3_DisposeObject)((char*) object);
+		d3_DisposeObject((char*) object);
 #endif
 		return 1;
 	}

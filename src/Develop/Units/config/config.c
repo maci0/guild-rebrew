@@ -45,7 +45,6 @@ void io_CloseRegistryKey(int value)
 	RegCloseKey((HKEY) value);
 }
 
-#if !defined(REBREW_GOLD)
 int io_ReadRegistryDword(int key, int value_name)
 {
 	int size_bytes;
@@ -67,7 +66,6 @@ int io_TryReadRegistryDword(int key, int value_name, int* out)
 	}
 	return 0;
 }
-#endif
 /* ADDRESS: GOLDDETL 0x00410150 */
 /* ADDRESS: GOLDDE 0x00410440 */
 int io_ReadRegistryString(HKEY key, const char* name, char* out)

@@ -7997,9 +7997,9 @@ int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, char);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a47f0: addresses read from its body (D18) */
-#define ADDR_8680B4 ((int) gm_TownBaseBlock.gm_TownTable + 0x54)
+#define TOWN_TABLE_OBJ_NAME_BASE ((int) gm_TownBaseBlock.gm_TownTable + 0x54)
 #else
-#define ADDR_8680B4 ((int) &gm_TownBaseBlock.gm_TownTable + 0x54)
+#define TOWN_TABLE_OBJ_NAME_BASE ((int) &gm_TownBaseBlock.gm_TownTable + 0x54)
 #endif
 /* ADDRESS: GOLDTL 0x005c23b0 */
 /* ADDRESS: GOLDDETL 0x005a47f0 */
@@ -8026,7 +8026,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 		io_AppendText(
 			(char*) (0x17c5),
 			e,
-			*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + TXT_OBJEKT_NAMES
+			*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + TOWN_TABLE_OBJ_NAME_BASE) * 2 + TXT_OBJEKT_NAMES
 		)
 	);
 	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * 1.5), v);
@@ -8321,7 +8321,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		i++;
 		p++;
 	}
-	p = ((unsigned short* (*)(int, int, int) ) gm_QueryEntities)(*(int*) (productionBuilding + 0x5d), 1, 5);
+	p = gm_QueryEntities(*(int*) (productionBuilding + 0x5d), 1, 5);
 	while (p != 0) {
 		r = lpObjektePROT + (int) (*p) * 0x41;
 		if ((*r == 2 || *r == 6) && *p != 0xfd) {
@@ -11360,6 +11360,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 void d2_FinalizeTrainingRowsNoop(void)
 {
 }
+#endif
 
 /* --- d2_ShowTrainingDialog.c --- */
 
@@ -11467,7 +11468,7 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 						pkt.x8 =
 							((ShowTrainPlayer*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].x4;
 						pkt.xc = *(int*) (obj + 1);
-						pkt.name = (*&gm_ClockTimestampNow);
+						pkt.name = *(pos14_7f4c00*) &gm_ClockTimestampNow;
 						pkt.x36 = 1;
 						if (sceneObj != 0) {
 							pkt.x60 = *(int*) (sceneObj + 2);
@@ -11505,6 +11506,7 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 }
 
 /* --- d2_RunDiebesgildeTrainierenDialog.c --- */
+#if !defined(REBREW_GOLD)
 /* SIZE 0x40 */
 
 int d2_GetControlValue(int);

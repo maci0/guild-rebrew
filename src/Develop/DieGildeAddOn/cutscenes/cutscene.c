@@ -221,9 +221,10 @@ void cut_DestroyAllCharacters(void)
 #endif
 
 /* --- cut_SpawnCutsceneSpectator.c --- */
-#if !defined(REBREW_GOLD)
-
 void d3_TransformPoint(char*, char*, float*);
+#if defined(REBREW_GOLD)
+void* cut_CreateCharacterIfActive(char*, float*);
+#endif
 #if !defined(REBREW_GOLDDETL)
 int cut_RandMod(int);
 #endif
@@ -265,7 +266,11 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 	else {
 		strcpy(name, r + 4);
 	}
+#if defined(REBREW_GOLD)
+	o = cut_CreateCharacterIfActive(name, pos);
+#else
 	o = cut_CreateCharacterAtPosition(name, pos);
+#endif
 	cutscene_Workspace.cut_CutsceneSpectators[idx] = o;
 	if (o != 0) {
 		ch_SetToDummy(o, w);
@@ -277,7 +282,6 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 fail:
 	return 0;
 }
-#endif
 
 /* --- ch_RefreshContextCharacters.c --- */
 #if !defined(REBREW_GOLD)
@@ -399,7 +403,6 @@ void d2_UpdateVoteTallyIcons(int unused, int reset, int row)
 	}
 }
 #else
-void io_FormatTextBuffer(char* out, int id, ...);
 void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLD 0x004d8cb0 */
@@ -1743,10 +1746,10 @@ int cut_NotifyProzess(char* cmd)
 }
 
 /* --- cut_RunProzess.c --- */
-#ifdef REBREW_GOLD
-#endif
 int d3snd_PlaySoundEffectIfAllowed(int a1, int a2, char* name, int mode);
+#if !defined(REBREW_GOLD)
 int cut_RandMod(int straftat_zahl);
+#endif
 int sb_CheckVoicePlaying(int a1);
 unsigned int strlen(const char*);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
@@ -5678,7 +5681,7 @@ void d3_ApplyDisplayFlags(void)
 
 	p = *(void**) &he_SalonSceneFlags;
 	if (p != 0) {
-		((void (*)(int)) d3_DeinitUniverse)((int) p);
+		d3_DeinitUniverse((int) p);
 	}
 }
 #endif
@@ -6924,9 +6927,7 @@ extern float d3_FogDistanceScale;
 extern float d2_UiCenterScale;
 extern float d3_ViewportZFar;
 extern int d2_HudVisibleFlag;
-/* The unnamed globals carry their GOLDTL address; the other editions map them to their own. */
 #if defined(REBREW_GOLD)
-#define cut_SceneScratchBuffer g_92c600
 /* Same functions under their GOLD names. */
 #define cut_DestroyAllActiveCharacters cut_DestroyAllCharacters
 #define cut_PauseWorldAndCharacters gm_PauseGameSimulation
@@ -6935,8 +6936,6 @@ extern int d2_HudVisibleFlag;
 void cut_DestroyAllCharacters(void);
 void gm_PauseGameSimulation(void);
 void gm_ResumeGameSimulation(void);
-#elif defined(REBREW_GOLDDETL)
-#define cut_SceneScratchBuffer g_9587c0
 #endif
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define CUT_SCENE_CONTROL_COUNT 0x300
@@ -7024,7 +7023,7 @@ void cut_ExecuteCutscene(int* event)
 	a = 0x480;
 #ifdef NOASM
 	{
-		char* fill_dst_ = cut_SceneScratchBuffer;
+		char* fill_dst_ = cutscene_Workspace.cut_SceneScratchBuffer;
 		int fill_len_ = (int) (a);
 
 		while (fill_len_-- > 0) {

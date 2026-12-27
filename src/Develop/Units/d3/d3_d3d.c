@@ -279,7 +279,7 @@ unsigned char d3_AnisotropicFilterEnabled = 0;
 
 #if defined(REBREW_GOLD)
 int d3d_ZBufferMemoryCaps;
-D3D_ZBUFFER_STATE d3d_ZBufferState;
+D3D_ZBUFFER_STATE d3d_UsedZBufferFormat;
 DD_DEVICE d3d_UsedCard;
 D3D_TEX_FORMATS d3d_UsedTexFormat;
 D3D_TL_VERTEX d3d_PrecacheBuffer[3];
@@ -839,11 +839,11 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	d3d_ViewportFarClip = -1.0f;
 	d3d_ViewportNearClip = -1.0f;
 	if (d3d_UsedCard.info.zBuffer) {
-		d3d_ZBufferState.used.bits = depthBits;
+		d3d_UsedZBufferFormat.used.bits = depthBits;
 		object = d3d_D3D;
 		d3d_LastResult = ((int(__stdcall*)(void*, void*, void*, void*))(
 			*(void***) object
-		)[10])(object, &d3d_UsedCard.guid, (void*) d3d_SelectDepthPixelFormat, &d3d_ZBufferState.used);
+		)[10])(object, &d3d_UsedCard.guid, (void*) d3d_SelectDepthPixelFormat, &d3d_UsedZBufferFormat.used);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(
 				"D:\\develop\\Units\\d3\\d3_d3d.c",
@@ -901,7 +901,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) (dst2);
-				const char* copy_src_ = (const char*) &d3d_ZBufferState.used.format;
+				const char* copy_src_ = (const char*) &d3d_UsedZBufferFormat.used.format;
 				int copy_len_ = (int) (n2);
 
 				while (copy_len_-- > 0) {
@@ -915,7 +915,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 			 * this sequence (docs/handwritten-asm.md). */
 			__asm {
 				mov edi, dst2        ; edi = destination
-				mov esi, offset d3d_ZBufferState + 8 ; esi = source
+				mov esi, offset d3d_UsedZBufferFormat + 8 ; esi = source
 				mov ebx, n2          ; ebx = byte count
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
 				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -1072,7 +1072,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 			0x203,
 			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZENABLE, d3d_UsedCard.info.zmode)")
 		);
-		if (d3d_ZBufferState.applied.fillmode != options->fillmode) {
+		if (d3d_UsedZBufferFormat.applied.fillmode != options->fillmode) {
 			OPTION_STATE(
 				8,
 				options->fillmode,
@@ -1080,7 +1080,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FILLMODE, c->fillmode)")
 			);
 		}
-		if (d3d_ZBufferState.applied.mipfilter != options->mipfilter) {
+		if (d3d_UsedZBufferFormat.applied.mipfilter != options->mipfilter) {
 			level = d3d_UsedCard.info.mipfilter;
 			if (options->mipfilter < level) {
 				level = options->mipfilter;
@@ -1092,7 +1092,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 				((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MIPFILTER, mipfilter)")
 			);
 		}
-		if (d3d_ZBufferState.applied.perspective != options->perspective) {
+		if (d3d_UsedZBufferFormat.applied.perspective != options->perspective) {
 			if (d3d_UsedCard.info.perspective && options->perspective) {
 				OPTION_STATE(
 					4,
@@ -1110,7 +1110,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 				);
 			}
 		}
-		if (d3d_ZBufferState.applied.linear != options->linear && d3d_UsedCard.info.linear) {
+		if (d3d_UsedZBufferFormat.applied.linear != options->linear && d3d_UsedCard.info.linear) {
 			if (options->linear) {
 				OPTION_STAGE(
 					0x10,
@@ -1140,7 +1140,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 				);
 			}
 		}
-		if (d3d_ZBufferState.applied.antialias != options->antialias && d3d_UsedCard.info.antialias) {
+		if (d3d_UsedZBufferFormat.applied.antialias != options->antialias && d3d_UsedCard.info.antialias) {
 			if (options->antialias) {
 				OPTION_STATE(
 					2,
@@ -1161,7 +1161,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 				);
 			}
 		}
-		if (options->dither != d3d_ZBufferState.applied.dither && d3d_UsedCard.info.dither) {
+		if (options->dither != d3d_UsedZBufferFormat.applied.dither && d3d_UsedCard.info.dither) {
 			OPTION_STATE(
 				0x1a,
 				options->dither,
@@ -1169,7 +1169,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_DITHERENABLE, c->dither)")
 			);
 		}
-		if (options->subpixel != d3d_ZBufferState.applied.subpixel && d3d_UsedCard.info.subpixel) {
+		if (options->subpixel != d3d_UsedZBufferFormat.applied.subpixel && d3d_UsedCard.info.subpixel) {
 			OPTION_STATE(
 				0x1f,
 				options->subpixel,
@@ -1178,11 +1178,11 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 			);
 		}
 		{
-			int bytes = sizeof d3d_ZBufferState.applied;
+			int bytes = sizeof d3d_UsedZBufferFormat.applied;
 
 #ifdef NOASM
 			{
-				char* copy_dst_ = (char*) &d3d_ZBufferState.applied;
+				char* copy_dst_ = (char*) &d3d_UsedZBufferFormat.applied;
 				const char* copy_src_ = (const char*) options;
 				int copy_len_ = bytes;
 
@@ -1196,7 +1196,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
 			 * this sequence (docs/handwritten-asm.md). */
 			__asm {
-				mov edi, offset d3d_ZBufferState + 80 ; edi = destination
+				mov edi, offset d3d_UsedZBufferFormat + 80 ; edi = destination
 				mov esi, options     ; esi = source
 				mov ebx, bytes       ; ebx = byte count
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -1385,11 +1385,11 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 		}
 		d3d_OptionsCached = 1;
 		{
-			int bytes = sizeof d3d_ZBufferState.applied;
+			int bytes = sizeof d3d_UsedZBufferFormat.applied;
 
 #ifdef NOASM
 			{
-				char* copy_dst_ = (char*) &d3d_ZBufferState.applied;
+				char* copy_dst_ = (char*) &d3d_UsedZBufferFormat.applied;
 				const char* copy_src_ = (const char*) options;
 				int copy_len_ = bytes;
 
@@ -1403,7 +1403,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 			 * original likely used an inline asm copy macro, and no MSVC 6 memcpy spelling emits
 			 * this sequence (docs/handwritten-asm.md). */
 			__asm {
-				mov edi, offset d3d_ZBufferState + 80 ; edi = destination
+				mov edi, offset d3d_UsedZBufferFormat + 80 ; edi = destination
 				mov esi, options     ; esi = source
 				mov ebx, bytes       ; ebx = byte count
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination

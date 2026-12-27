@@ -426,17 +426,18 @@ int d2_SliderDragStartMouseY = 0;
 int d2_ActiveButtonLatch = 0;
 int d2_ActiveDragState = 0;
 
-#if !defined(REBREW_GOLDDETL)
-D2_MOUSEINPUTTABLES d2_MouseInputTables;
-#endif
 #if defined(REBREW_GOLD)
+D2_MOUSE_STATE d2_MouseState;
 short d2_CursorScreenX;
 short d2_CursorScreenY;
 #else
+#if !defined(REBREW_GOLDDETL)
+D2_MOUSEINPUTTABLES d2_MouseInputTables;
+#endif
 int d2_CursorScreenX;
 int d2_CursorScreenY;
-#endif
 D2_MOUSE_TAILREGISTRY d2_mouse_TailRegistry;
+#endif
 
 DISPLAY_COUNTER d2_DisplayCounters[6];
 

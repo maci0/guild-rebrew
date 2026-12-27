@@ -112,9 +112,9 @@ void amt_InitRulerEntity(int type, int a, int b, char* rec);
 void ch_AssignHeadIcon(char* rec);
 
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
-#endif
 int cm_AppendPacketFieldDelta(unsigned char type, unsigned char count, unsigned short offset, void* data);
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
+#endif
 char* cm_GetCommandResult(int);
 void cm_RequestChangeAttribute(void);
 void cm_RequestChangeBits(int, int, int, int, int);
@@ -335,7 +335,7 @@ void sim_SetSyncParams(int target, unsigned char hour, unsigned int minute, unsi
 	*(unsigned int*) (target + 6) = minute & 0xff;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500c80 */
 void gm_CopyGameTime(pos14_7f4c00* out)
 {
@@ -427,7 +427,7 @@ void gm_UnpackGameTime(char* src, char* dst)
 	*(int*) (dst + 0xa) = *(int*) (src + 6);
 }
 #else
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500db0 */
 void gm_UnpackGameTimestamp(char* p, char* q)
 {
@@ -1397,6 +1397,8 @@ int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
 void ch_AssignHeadIcon(char* rec);
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
+int cm_AppendPacketFieldDelta(unsigned char type, unsigned char count, unsigned short offset, void* data);
+int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
 #endif
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
@@ -1432,260 +1434,260 @@ typedef struct {
  * returned by gm_MapEntityStatRange (0..16). */
 const InitialTraitProfile gm_InitialTraitRanges[17] = {
 	/* Class 0: default (occupation 0, 0x52, or unmapped) */
-	{{2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.0f, 3.0f},    /* aps */
+	 {2.0f, 3.0f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.0f, 3.0f},    /* geld */
+	 {2.0f, 3.0f},    /* beruf */
+	 {2.0f, 3.0f},    /* vergnuegen */
+	 {2.0f, 3.0f},    /* ansehen */
+	 {2.0f, 3.0f},    /* amt */
+	 {2.0f, 3.0f},    /* bildung */
+	 {2.0f, 3.0f},    /* rechtschaffenheit */
+	 {2.0f, 3.0f},    /* gemeinheit */
+	 {2.0f, 3.0f},    /* sicherheit */
+	 {2.0f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 1: occupation 0x2e..0x33 */
-	{{2.2f, 2.8f},
-	 {2.4f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.3f, 2.9f},
-	 {2.4f, 3.0f},
-	 {2.0f, 2.7f},
-	 {2.3f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.1f, 2.7f},
-	 {2.5f, 3.0f},
-	 {2.0f, 2.6f},
-	 {2.4f, 3.0f},
-	 {2.4f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.2f, 2.8f},    /* aps */
+	 {2.4f, 3.0f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.3f, 2.9f},    /* geld */
+	 {2.4f, 3.0f},    /* beruf */
+	 {2.0f, 2.7f},    /* vergnuegen */
+	 {2.3f, 2.9f},    /* ansehen */
+	 {2.5f, 3.0f},    /* amt */
+	 {2.1f, 2.7f},    /* bildung */
+	 {2.5f, 3.0f},    /* rechtschaffenheit */
+	 {2.0f, 2.6f},    /* gemeinheit */
+	 {2.4f, 3.0f},    /* sicherheit */
+	 {2.4f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 2: occupation 0x3a..0x3f */
-	{{2.2f, 2.8f},
-	 {2.4f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.3f, 2.9f},
-	 {2.4f, 3.0f},
-	 {2.0f, 2.7f},
-	 {2.3f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.1f, 2.7f},
-	 {2.5f, 3.0f},
-	 {2.0f, 2.6f},
-	 {2.4f, 3.0f},
-	 {2.4f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.2f, 2.8f},    /* aps */
+	 {2.4f, 3.0f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.3f, 2.9f},    /* geld */
+	 {2.4f, 3.0f},    /* beruf */
+	 {2.0f, 2.7f},    /* vergnuegen */
+	 {2.3f, 2.9f},    /* ansehen */
+	 {2.5f, 3.0f},    /* amt */
+	 {2.1f, 2.7f},    /* bildung */
+	 {2.5f, 3.0f},    /* rechtschaffenheit */
+	 {2.0f, 2.6f},    /* gemeinheit */
+	 {2.4f, 3.0f},    /* sicherheit */
+	 {2.4f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 3: occupation 0x40..0x45 */
-	{{2.2f, 2.8f},
-	 {2.4f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.3f, 2.9f},
-	 {2.4f, 3.0f},
-	 {2.0f, 2.7f},
-	 {2.3f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.1f, 2.7f},
-	 {2.5f, 3.0f},
-	 {2.0f, 2.6f},
-	 {2.4f, 3.0f},
-	 {2.4f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.2f, 2.8f},    /* aps */
+	 {2.4f, 3.0f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.3f, 2.9f},    /* geld */
+	 {2.4f, 3.0f},    /* beruf */
+	 {2.0f, 2.7f},    /* vergnuegen */
+	 {2.3f, 2.9f},    /* ansehen */
+	 {2.5f, 3.0f},    /* amt */
+	 {2.1f, 2.7f},    /* bildung */
+	 {2.5f, 3.0f},    /* rechtschaffenheit */
+	 {2.0f, 2.6f},    /* gemeinheit */
+	 {2.4f, 3.0f},    /* sicherheit */
+	 {2.4f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 4: occupation 0x46..0x4b */
-	{{2.3f, 2.8f},
-	 {2.3f, 2.8f},
-	 {2.0f, 3.0f},
-	 {2.3f, 2.8f},
-	 {2.4f, 3.0f},
-	 {2.2f, 2.9f},
-	 {2.3f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.0f, 2.6f},
-	 {2.4f, 2.8f},
-	 {2.2f, 2.8f},
-	 {2.4f, 3.0f},
-	 {2.2f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.3f, 2.8f},    /* aps */
+	 {2.3f, 2.8f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.3f, 2.8f},    /* geld */
+	 {2.4f, 3.0f},    /* beruf */
+	 {2.2f, 2.9f},    /* vergnuegen */
+	 {2.3f, 2.9f},    /* ansehen */
+	 {2.5f, 3.0f},    /* amt */
+	 {2.0f, 2.6f},    /* bildung */
+	 {2.4f, 2.8f},    /* rechtschaffenheit */
+	 {2.2f, 2.8f},    /* gemeinheit */
+	 {2.4f, 3.0f},    /* sicherheit */
+	 {2.2f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 5: occupation 0x22..0x27 */
-	{{2.3f, 2.8f},
-	 {2.3f, 2.8f},
-	 {2.0f, 3.0f},
-	 {2.3f, 2.8f},
-	 {2.4f, 3.0f},
-	 {2.2f, 2.9f},
-	 {2.3f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.3f, 2.8f},
-	 {2.4f, 2.8f},
-	 {2.2f, 2.8f},
-	 {2.3f, 2.8f},
-	 {2.4f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.3f, 2.8f},    /* aps */
+	 {2.3f, 2.8f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.3f, 2.8f},    /* geld */
+	 {2.4f, 3.0f},    /* beruf */
+	 {2.2f, 2.9f},    /* vergnuegen */
+	 {2.3f, 2.9f},    /* ansehen */
+	 {2.5f, 3.0f},    /* amt */
+	 {2.3f, 2.8f},    /* bildung */
+	 {2.4f, 2.8f},    /* rechtschaffenheit */
+	 {2.2f, 2.8f},    /* gemeinheit */
+	 {2.3f, 2.8f},    /* sicherheit */
+	 {2.4f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 6: occupation 0x13..0x18 */
-	{{2.3f, 2.8f},
-	 {2.3f, 2.8f},
-	 {2.0f, 3.0f},
-	 {2.3f, 2.8f},
-	 {2.4f, 3.0f},
-	 {2.2f, 2.9f},
-	 {2.2f, 2.7f},
-	 {2.5f, 3.0f},
-	 {2.5f, 3.0f},
-	 {2.4f, 2.7f},
-	 {2.3f, 2.9f},
-	 {2.2f, 2.8f},
-	 {2.0f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.3f, 2.8f},    /* aps */
+	 {2.3f, 2.8f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.3f, 2.8f},    /* geld */
+	 {2.4f, 3.0f},    /* beruf */
+	 {2.2f, 2.9f},    /* vergnuegen */
+	 {2.2f, 2.7f},    /* ansehen */
+	 {2.5f, 3.0f},    /* amt */
+	 {2.5f, 3.0f},    /* bildung */
+	 {2.4f, 2.7f},    /* rechtschaffenheit */
+	 {2.3f, 2.9f},    /* gemeinheit */
+	 {2.2f, 2.8f},    /* sicherheit */
+	 {2.0f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 7: occupation 0x0d..0x12 */
-	{{2.4f, 3.0f},
-	 {2.5f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.1f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.0f, 2.5f},
-	 {2.5f, 3.0f},
-	 {2.5f, 3.0f},
-	 {2.5f, 3.0f},
-	 {2.2f, 3.0f},
-	 {2.0f, 2.6f},
-	 {2.4f, 3.0f},
-	 {2.2f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.4f, 3.0f},    /* aps */
+	 {2.5f, 3.0f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.1f, 2.9f},    /* geld */
+	 {2.5f, 3.0f},    /* beruf */
+	 {2.0f, 2.5f},    /* vergnuegen */
+	 {2.5f, 3.0f},    /* ansehen */
+	 {2.5f, 3.0f},    /* amt */
+	 {2.5f, 3.0f},    /* bildung */
+	 {2.2f, 3.0f},    /* rechtschaffenheit */
+	 {2.0f, 2.6f},    /* gemeinheit */
+	 {2.4f, 3.0f},    /* sicherheit */
+	 {2.2f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 8: occupation 0x19..0x1e */
-	{{2.3f, 2.8f},
-	 {2.3f, 2.9f},
-	 {2.0f, 3.0f},
-	 {2.1f, 2.9f},
-	 {2.2f, 2.7f},
-	 {2.0f, 2.8f},
-	 {2.1f, 2.6f},
-	 {2.2f, 2.7f},
-	 {2.2f, 2.7f},
-	 {2.2f, 2.7f},
-	 {2.3f, 2.8f},
-	 {2.5f, 3.0f},
-	 {2.3f, 2.8f},
-	 {16.0f, 24.0f}},
+	{{2.3f, 2.8f},    /* aps */
+	 {2.3f, 2.9f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.1f, 2.9f},    /* geld */
+	 {2.2f, 2.7f},    /* beruf */
+	 {2.0f, 2.8f},    /* vergnuegen */
+	 {2.1f, 2.6f},    /* ansehen */
+	 {2.2f, 2.7f},    /* amt */
+	 {2.2f, 2.7f},    /* bildung */
+	 {2.2f, 2.7f},    /* rechtschaffenheit */
+	 {2.3f, 2.8f},    /* gemeinheit */
+	 {2.5f, 3.0f},    /* sicherheit */
+	 {2.3f, 2.8f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 9: occupation 0x07..0x0c */
-	{{2.5f, 2.9f},
-	 {2.4f, 2.9f},
-	 {2.0f, 3.0f},
-	 {2.1f, 2.9f},
-	 {2.0f, 2.9f},
-	 {2.0f, 2.6f},
-	 {2.6f, 2.9f},
-	 {2.3f, 2.8f},
-	 {2.4f, 2.8f},
-	 {2.2f, 2.8f},
-	 {2.3f, 2.8f},
-	 {2.5f, 3.0f},
-	 {2.3f, 2.8f},
-	 {16.0f, 24.0f}},
+	{{2.5f, 2.9f},    /* aps */
+	 {2.4f, 2.9f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.1f, 2.9f},    /* geld */
+	 {2.0f, 2.9f},    /* beruf */
+	 {2.0f, 2.6f},    /* vergnuegen */
+	 {2.6f, 2.9f},    /* ansehen */
+	 {2.3f, 2.8f},    /* amt */
+	 {2.4f, 2.8f},    /* bildung */
+	 {2.2f, 2.8f},    /* rechtschaffenheit */
+	 {2.3f, 2.8f},    /* gemeinheit */
+	 {2.5f, 3.0f},    /* sicherheit */
+	 {2.3f, 2.8f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 10: occupation 0x34..0x39 */
-	{{2.5f, 2.9f},
-	 {2.3f, 2.8f},
-	 {2.0f, 3.0f},
-	 {2.4f, 2.9f},
-	 {2.5f, 2.9f},
-	 {2.1f, 2.9f},
-	 {2.1f, 2.8f},
-	 {2.1f, 2.9f},
-	 {2.5f, 2.8f},
-	 {2.6f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.3f, 2.8f},
-	 {2.3f, 2.7f},
-	 {16.0f, 24.0f}},
+	{{2.5f, 2.9f},    /* aps */
+	 {2.3f, 2.8f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.4f, 2.9f},    /* geld */
+	 {2.5f, 2.9f},    /* beruf */
+	 {2.1f, 2.9f},    /* vergnuegen */
+	 {2.1f, 2.8f},    /* ansehen */
+	 {2.1f, 2.9f},    /* amt */
+	 {2.5f, 2.8f},    /* bildung */
+	 {2.6f, 2.9f},    /* rechtschaffenheit */
+	 {2.5f, 3.0f},    /* gemeinheit */
+	 {2.3f, 2.8f},    /* sicherheit */
+	 {2.3f, 2.7f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 11: occupation 0x01..0x06 */
-	{{2.3f, 2.9f},
-	 {2.3f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.4f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.1f, 3.0f},
-	 {2.0f, 2.7f},
-	 {2.0f, 2.9f},
-	 {2.3f, 2.8f},
-	 {2.0f, 2.3f},
-	 {2.6f, 3.0f},
-	 {2.0f, 2.4f},
-	 {2.3f, 2.7f},
-	 {16.0f, 24.0f}},
+	{{2.3f, 2.9f},    /* aps */
+	 {2.3f, 3.0f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.4f, 2.9f},    /* geld */
+	 {2.5f, 3.0f},    /* beruf */
+	 {2.1f, 3.0f},    /* vergnuegen */
+	 {2.0f, 2.7f},    /* ansehen */
+	 {2.0f, 2.9f},    /* amt */
+	 {2.3f, 2.8f},    /* bildung */
+	 {2.0f, 2.3f},    /* rechtschaffenheit */
+	 {2.6f, 3.0f},    /* gemeinheit */
+	 {2.0f, 2.4f},    /* sicherheit */
+	 {2.3f, 2.7f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 12: occupation 0x28..0x2d */
-	{{2.3f, 2.9f},
-	 {2.1f, 2.7f},
-	 {2.0f, 3.0f},
-	 {2.4f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.1f, 3.0f},
-	 {2.0f, 2.7f},
-	 {2.3f, 2.9f},
-	 {2.0f, 2.8f},
-	 {2.1f, 2.3f},
-	 {2.6f, 3.0f},
-	 {2.0f, 2.4f},
-	 {2.3f, 2.7f},
-	 {16.0f, 24.0f}},
+	{{2.3f, 2.9f},    /* aps */
+	 {2.1f, 2.7f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.4f, 2.9f},    /* geld */
+	 {2.5f, 3.0f},    /* beruf */
+	 {2.1f, 3.0f},    /* vergnuegen */
+	 {2.0f, 2.7f},    /* ansehen */
+	 {2.3f, 2.9f},    /* amt */
+	 {2.0f, 2.8f},    /* bildung */
+	 {2.1f, 2.3f},    /* rechtschaffenheit */
+	 {2.6f, 3.0f},    /* gemeinheit */
+	 {2.0f, 2.4f},    /* sicherheit */
+	 {2.3f, 2.7f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 13: occupation 0x4c..0x51 */
-	{{2.3f, 2.9f},
-	 {2.1f, 2.7f},
-	 {2.0f, 3.0f},
-	 {2.4f, 2.9f},
-	 {2.5f, 3.0f},
-	 {2.1f, 3.0f},
-	 {2.0f, 2.7f},
-	 {2.3f, 2.9f},
-	 {2.0f, 2.8f},
-	 {2.1f, 2.3f},
-	 {2.6f, 3.0f},
-	 {2.0f, 2.4f},
-	 {2.3f, 2.7f},
-	 {16.0f, 24.0f}},
+	{{2.3f, 2.9f},    /* aps */
+	 {2.1f, 2.7f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.4f, 2.9f},    /* geld */
+	 {2.5f, 3.0f},    /* beruf */
+	 {2.1f, 3.0f},    /* vergnuegen */
+	 {2.0f, 2.7f},    /* ansehen */
+	 {2.3f, 2.9f},    /* amt */
+	 {2.0f, 2.8f},    /* bildung */
+	 {2.1f, 2.3f},    /* rechtschaffenheit */
+	 {2.6f, 3.0f},    /* gemeinheit */
+	 {2.0f, 2.4f},    /* sicherheit */
+	 {2.3f, 2.7f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 14: occupation 0x53..0x58 */
-	{{2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {2.0f, 3.0f},
-	 {16.0f, 24.0f}},
+	{{2.0f, 3.0f},    /* aps */
+	 {2.0f, 3.0f},    /* unversehrtheit */
+	 {2.0f, 3.0f},    /* wohnung */
+	 {2.0f, 3.0f},    /* geld */
+	 {2.0f, 3.0f},    /* beruf */
+	 {2.0f, 3.0f},    /* vergnuegen */
+	 {2.0f, 3.0f},    /* ansehen */
+	 {2.0f, 3.0f},    /* amt */
+	 {2.0f, 3.0f},    /* bildung */
+	 {2.0f, 3.0f},    /* rechtschaffenheit */
+	 {2.0f, 3.0f},    /* gemeinheit */
+	 {2.0f, 3.0f},    /* sicherheit */
+	 {2.0f, 3.0f},    /* fortpflanzung */
+	 {16.0f, 24.0f}}, /* traegheit */
 	/* Class 15: occupation 0x59..0x5e */
-	{{0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f}},
+	{{0.0f, 0.0f},  /* aps */
+	 {0.0f, 0.0f},  /* unversehrtheit */
+	 {0.0f, 0.0f},  /* wohnung */
+	 {0.0f, 0.0f},  /* geld */
+	 {0.0f, 0.0f},  /* beruf */
+	 {0.0f, 0.0f},  /* vergnuegen */
+	 {0.0f, 0.0f},  /* ansehen */
+	 {0.0f, 0.0f},  /* amt */
+	 {0.0f, 0.0f},  /* bildung */
+	 {0.0f, 0.0f},  /* rechtschaffenheit */
+	 {0.0f, 0.0f},  /* gemeinheit */
+	 {0.0f, 0.0f},  /* sicherheit */
+	 {0.0f, 0.0f},  /* fortpflanzung */
+	 {0.0f, 0.0f}}, /* traegheit */
 	/* Class 16: occupation 0x1f..0x21 */
-	{{0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f},
-	 {0.0f, 0.0f}},
+	{{0.0f, 0.0f},  /* aps */
+	 {0.0f, 0.0f},  /* unversehrtheit */
+	 {0.0f, 0.0f},  /* wohnung */
+	 {0.0f, 0.0f},  /* geld */
+	 {0.0f, 0.0f},  /* beruf */
+	 {0.0f, 0.0f},  /* vergnuegen */
+	 {0.0f, 0.0f},  /* ansehen */
+	 {0.0f, 0.0f},  /* amt */
+	 {0.0f, 0.0f},  /* bildung */
+	 {0.0f, 0.0f},  /* rechtschaffenheit */
+	 {0.0f, 0.0f},  /* gemeinheit */
+	 {0.0f, 0.0f},  /* sicherheit */
+	 {0.0f, 0.0f},  /* fortpflanzung */
+	 {0.0f, 0.0f}}, /* traegheit */
 };
 #endif
 #include "spiel.h"
@@ -17591,10 +17593,13 @@ unsigned short gm_ObjectQueryTypeFilter = 0xffff;
 unsigned char gm_QueryFilterState = 0xff;
 
 /* Keep the byte modifiers readable while initializing the three-word ABI view. */
+/* Columns: stat0..stat4 in steps of 21 (0..11 -> 0..231), tier (0..4). */
+#define STAT_STEP(n) ((n) * 21)
 #define STAT_RECORD(a, b, c, d, e, f)                                                                                  \
 	{                                                                                                                  \
 		{                                                                                                              \
-			(short) ((a) | ((b) << 8)), (short) ((c) | ((d) << 8)), (short) ((e) | ((f) << 8))                         \
+			(short) (STAT_STEP(a) | (STAT_STEP(b) << 8)), (short) (STAT_STEP(c) | (STAT_STEP(d) << 8)),                \
+				(short) (STAT_STEP(e) | ((f) << 8))                                                                    \
 		}                                                                                                              \
 	}
 
@@ -17602,81 +17607,60 @@ unsigned char gm_QueryFilterState = 0xff;
 /* ADDRESS: GOLD 0x0061a668 */
 /* ADDRESS: GOLDDETL 0x00643918 */
 CharacterStatRecord gm_CharacterStatRecords[95] = {
-	STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x00), STAT_RECORD(0x69, 0x69, 0xe7, 0xe7, 0x69, 0x04),
-	STAT_RECORD(0x3f, 0x3f, 0xbd, 0xbd, 0x3f, 0x03), STAT_RECORD(0x3f, 0x3f, 0x7e, 0x7e, 0x2a, 0x02),
-	STAT_RECORD(0x3f, 0x2a, 0x54, 0x54, 0x15, 0x02), STAT_RECORD(0x3f, 0x15, 0x54, 0x54, 0x15, 0x01),
-	STAT_RECORD(0x2a, 0x15, 0x54, 0x54, 0x15, 0x01), STAT_RECORD(0x93, 0x69, 0x93, 0x69, 0xbd, 0x04),
-	STAT_RECORD(0x69, 0x3f, 0x69, 0x3f, 0x93, 0x03), STAT_RECORD(0x69, 0x2a, 0x54, 0x3f, 0x69, 0x02),
-	STAT_RECORD(0x69, 0x15, 0x3f, 0x2a, 0x3f, 0x02), STAT_RECORD(0x69, 0x15, 0x3f, 0x15, 0x3f, 0x01),
-	STAT_RECORD(0x54, 0x15, 0x3f, 0x15, 0x3f, 0x01), STAT_RECORD(0x69, 0x7e, 0x93, 0x69, 0xd2, 0x04),
-	STAT_RECORD(0x3f, 0x54, 0x69, 0x3f, 0xa8, 0x03), STAT_RECORD(0x3f, 0x3f, 0x54, 0x3f, 0x7e, 0x02),
-	STAT_RECORD(0x3f, 0x3f, 0x3f, 0x15, 0x54, 0x02), STAT_RECORD(0x2a, 0x3f, 0x3f, 0x15, 0x54, 0x01),
-	STAT_RECORD(0x15, 0x3f, 0x3f, 0x15, 0x54, 0x01), STAT_RECORD(0xd2, 0xa8, 0x69, 0x69, 0x69, 0x04),
-	STAT_RECORD(0xa8, 0x7e, 0x3f, 0x3f, 0x3f, 0x03), STAT_RECORD(0x7e, 0x69, 0x3f, 0x2a, 0x3f, 0x02),
-	STAT_RECORD(0x54, 0x54, 0x3f, 0x15, 0x2a, 0x02), STAT_RECORD(0x54, 0x54, 0x3f, 0x15, 0x15, 0x01),
-	STAT_RECORD(0x54, 0x54, 0x2a, 0x15, 0x15, 0x01), STAT_RECORD(0xe7, 0x69, 0x69, 0x69, 0x93, 0x04),
-	STAT_RECORD(0xbd, 0x3f, 0x3f, 0x3f, 0x69, 0x03), STAT_RECORD(0x93, 0x3f, 0x3f, 0x2a, 0x54, 0x02),
-	STAT_RECORD(0x7e, 0x15, 0x2a, 0x2a, 0x3f, 0x02), STAT_RECORD(0x7e, 0x15, 0x2a, 0x2a, 0x2a, 0x01),
-	STAT_RECORD(0x69, 0x15, 0x2a, 0x2a, 0x2a, 0x01), STAT_RECORD(0x54, 0x69, 0x3f, 0x54, 0x2a, 0x02),
-	STAT_RECORD(0x54, 0x69, 0x3f, 0x54, 0x2a, 0x02), STAT_RECORD(0x54, 0x69, 0x3f, 0x54, 0x2a, 0x02),
-	STAT_RECORD(0xa8, 0xbd, 0x69, 0x69, 0x7e, 0x04), STAT_RECORD(0x7e, 0x93, 0x3f, 0x3f, 0x54, 0x03),
-	STAT_RECORD(0x69, 0x69, 0x3f, 0x3f, 0x3f, 0x02), STAT_RECORD(0x54, 0x69, 0x2a, 0x15, 0x2a, 0x02),
-	STAT_RECORD(0x54, 0x69, 0x15, 0x15, 0x2a, 0x01), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x01),
-	STAT_RECORD(0x69, 0x69, 0xa8, 0xd2, 0x69, 0x04), STAT_RECORD(0x3f, 0x3f, 0x7e, 0xa8, 0x3f, 0x03),
-	STAT_RECORD(0x3f, 0x3f, 0x69, 0x7e, 0x2a, 0x02), STAT_RECORD(0x2a, 0x15, 0x54, 0x7e, 0x15, 0x02),
-	STAT_RECORD(0x2a, 0x15, 0x54, 0x69, 0x15, 0x01), STAT_RECORD(0x2a, 0x15, 0x54, 0x54, 0x15, 0x01),
-	STAT_RECORD(0xa8, 0xd2, 0x69, 0x69, 0x69, 0x04), STAT_RECORD(0x7e, 0xa8, 0x3f, 0x3f, 0x3f, 0x03),
-	STAT_RECORD(0x69, 0x7e, 0x3f, 0x3f, 0x2a, 0x02), STAT_RECORD(0x54, 0x7e, 0x2a, 0x15, 0x15, 0x02),
-	STAT_RECORD(0x54, 0x7e, 0x15, 0x15, 0x15, 0x01), STAT_RECORD(0x54, 0x69, 0x15, 0x15, 0x15, 0x01),
-	STAT_RECORD(0x69, 0x69, 0xa8, 0xd2, 0x69, 0x04), STAT_RECORD(0x3f, 0x3f, 0x7e, 0xa8, 0x3f, 0x03),
-	STAT_RECORD(0x3f, 0x3f, 0x69, 0x7e, 0x2a, 0x02), STAT_RECORD(0x3f, 0x15, 0x69, 0x54, 0x15, 0x02),
-	STAT_RECORD(0x2a, 0x15, 0x69, 0x54, 0x15, 0x01), STAT_RECORD(0x2a, 0x15, 0x54, 0x54, 0x15, 0x01),
-	STAT_RECORD(0xa8, 0xd2, 0x69, 0x69, 0x69, 0x04), STAT_RECORD(0x7e, 0xa8, 0x3f, 0x3f, 0x3f, 0x03),
-	STAT_RECORD(0x69, 0x7e, 0x3f, 0x3f, 0x2a, 0x02), STAT_RECORD(0x54, 0x7e, 0x2a, 0x15, 0x15, 0x02),
-	STAT_RECORD(0x54, 0x7e, 0x15, 0x15, 0x15, 0x01), STAT_RECORD(0x54, 0x69, 0x15, 0x15, 0x15, 0x01),
-	STAT_RECORD(0xa8, 0xd2, 0x69, 0x69, 0x69, 0x04), STAT_RECORD(0x7e, 0xa8, 0x3f, 0x3f, 0x3f, 0x03),
-	STAT_RECORD(0x69, 0x7e, 0x3f, 0x3f, 0x2a, 0x02), STAT_RECORD(0x54, 0x7e, 0x2a, 0x15, 0x15, 0x02),
-	STAT_RECORD(0x54, 0x7e, 0x15, 0x15, 0x15, 0x01), STAT_RECORD(0x54, 0x69, 0x15, 0x15, 0x15, 0x01),
-	STAT_RECORD(0xbd, 0xa8, 0x69, 0x69, 0x7e, 0x04), STAT_RECORD(0x93, 0x7e, 0x3f, 0x3f, 0x54, 0x03),
-	STAT_RECORD(0x69, 0x69, 0x3f, 0x2a, 0x54, 0x02), STAT_RECORD(0x54, 0x69, 0x2a, 0x15, 0x2a, 0x02),
-	STAT_RECORD(0x54, 0x54, 0x2a, 0x15, 0x2a, 0x01), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x01),
-	STAT_RECORD(0x93, 0x93, 0xbd, 0x69, 0x69, 0x04), STAT_RECORD(0x69, 0x69, 0x93, 0x3f, 0x3f, 0x03),
-	STAT_RECORD(0x54, 0x54, 0x69, 0x2a, 0x3f, 0x02), STAT_RECORD(0x3f, 0x54, 0x54, 0x15, 0x15, 0x02),
-	STAT_RECORD(0x3f, 0x3f, 0x54, 0x15, 0x15, 0x01), STAT_RECORD(0x3f, 0x3f, 0x54, 0x15, 0x15, 0x01),
-	STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x01), STAT_RECORD(0xbd, 0x93, 0x93, 0x69, 0x69, 0x04),
-	STAT_RECORD(0x93, 0x69, 0x69, 0x3f, 0x3f, 0x03), STAT_RECORD(0x69, 0x54, 0x54, 0x2a, 0x3f, 0x02),
-	STAT_RECORD(0x54, 0x3f, 0x3f, 0x15, 0x15, 0x02), STAT_RECORD(0x54, 0x3f, 0x3f, 0x15, 0x15, 0x01),
-	STAT_RECORD(0x54, 0x3f, 0x3f, 0x15, 0x15, 0x01), STAT_RECORD(0xa8, 0xbd, 0x69, 0x69, 0x7e, 0x04),
-	STAT_RECORD(0x7e, 0x93, 0x3f, 0x3f, 0x54, 0x03), STAT_RECORD(0x69, 0x69, 0x3f, 0x2a, 0x54, 0x02),
-	STAT_RECORD(0x69, 0x54, 0x2a, 0x15, 0x2a, 0x02), STAT_RECORD(0x54, 0x54, 0x2a, 0x15, 0x2a, 0x01),
-	STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x01),
+	STAT_RECORD(0, 0, 0, 0, 0, 0), STAT_RECORD(5, 5, 11, 11, 5, 4), STAT_RECORD(3, 3, 9, 9, 3, 3),
+	STAT_RECORD(3, 3, 6, 6, 2, 2), STAT_RECORD(3, 2, 4, 4, 1, 2),   STAT_RECORD(3, 1, 4, 4, 1, 1),
+	STAT_RECORD(2, 1, 4, 4, 1, 1), STAT_RECORD(7, 5, 7, 5, 9, 4),   STAT_RECORD(5, 3, 5, 3, 7, 3),
+	STAT_RECORD(5, 2, 4, 3, 5, 2), STAT_RECORD(5, 1, 3, 2, 3, 2),   STAT_RECORD(5, 1, 3, 1, 3, 1),
+	STAT_RECORD(4, 1, 3, 1, 3, 1), STAT_RECORD(5, 6, 7, 5, 10, 4),  STAT_RECORD(3, 4, 5, 3, 8, 3),
+	STAT_RECORD(3, 3, 4, 3, 6, 2), STAT_RECORD(3, 3, 3, 1, 4, 2),   STAT_RECORD(2, 3, 3, 1, 4, 1),
+	STAT_RECORD(1, 3, 3, 1, 4, 1), STAT_RECORD(10, 8, 5, 5, 5, 4),  STAT_RECORD(8, 6, 3, 3, 3, 3),
+	STAT_RECORD(6, 5, 3, 2, 3, 2), STAT_RECORD(4, 4, 3, 1, 2, 2),   STAT_RECORD(4, 4, 3, 1, 1, 1),
+	STAT_RECORD(4, 4, 2, 1, 1, 1), STAT_RECORD(11, 5, 5, 5, 7, 4),  STAT_RECORD(9, 3, 3, 3, 5, 3),
+	STAT_RECORD(7, 3, 3, 2, 4, 2), STAT_RECORD(6, 1, 2, 2, 3, 2),   STAT_RECORD(6, 1, 2, 2, 2, 1),
+	STAT_RECORD(5, 1, 2, 2, 2, 1), STAT_RECORD(4, 5, 3, 4, 2, 2),   STAT_RECORD(4, 5, 3, 4, 2, 2),
+	STAT_RECORD(4, 5, 3, 4, 2, 2), STAT_RECORD(8, 9, 5, 5, 6, 4),   STAT_RECORD(6, 7, 3, 3, 4, 3),
+	STAT_RECORD(5, 5, 3, 3, 3, 2), STAT_RECORD(4, 5, 2, 1, 2, 2),   STAT_RECORD(4, 5, 1, 1, 2, 1),
+	STAT_RECORD(4, 4, 1, 1, 2, 1), STAT_RECORD(5, 5, 8, 10, 5, 4),  STAT_RECORD(3, 3, 6, 8, 3, 3),
+	STAT_RECORD(3, 3, 5, 6, 2, 2), STAT_RECORD(2, 1, 4, 6, 1, 2),   STAT_RECORD(2, 1, 4, 5, 1, 1),
+	STAT_RECORD(2, 1, 4, 4, 1, 1), STAT_RECORD(8, 10, 5, 5, 5, 4),  STAT_RECORD(6, 8, 3, 3, 3, 3),
+	STAT_RECORD(5, 6, 3, 3, 2, 2), STAT_RECORD(4, 6, 2, 1, 1, 2),   STAT_RECORD(4, 6, 1, 1, 1, 1),
+	STAT_RECORD(4, 5, 1, 1, 1, 1), STAT_RECORD(5, 5, 8, 10, 5, 4),  STAT_RECORD(3, 3, 6, 8, 3, 3),
+	STAT_RECORD(3, 3, 5, 6, 2, 2), STAT_RECORD(3, 1, 5, 4, 1, 2),   STAT_RECORD(2, 1, 5, 4, 1, 1),
+	STAT_RECORD(2, 1, 4, 4, 1, 1), STAT_RECORD(8, 10, 5, 5, 5, 4),  STAT_RECORD(6, 8, 3, 3, 3, 3),
+	STAT_RECORD(5, 6, 3, 3, 2, 2), STAT_RECORD(4, 6, 2, 1, 1, 2),   STAT_RECORD(4, 6, 1, 1, 1, 1),
+	STAT_RECORD(4, 5, 1, 1, 1, 1), STAT_RECORD(8, 10, 5, 5, 5, 4),  STAT_RECORD(6, 8, 3, 3, 3, 3),
+	STAT_RECORD(5, 6, 3, 3, 2, 2), STAT_RECORD(4, 6, 2, 1, 1, 2),   STAT_RECORD(4, 6, 1, 1, 1, 1),
+	STAT_RECORD(4, 5, 1, 1, 1, 1), STAT_RECORD(9, 8, 5, 5, 6, 4),   STAT_RECORD(7, 6, 3, 3, 4, 3),
+	STAT_RECORD(5, 5, 3, 2, 4, 2), STAT_RECORD(4, 5, 2, 1, 2, 2),   STAT_RECORD(4, 4, 2, 1, 2, 1),
+	STAT_RECORD(4, 4, 1, 1, 2, 1), STAT_RECORD(7, 7, 9, 5, 5, 4),   STAT_RECORD(5, 5, 7, 3, 3, 3),
+	STAT_RECORD(4, 4, 5, 2, 3, 2), STAT_RECORD(3, 4, 4, 1, 1, 2),   STAT_RECORD(3, 3, 4, 1, 1, 1),
+	STAT_RECORD(3, 3, 4, 1, 1, 1), STAT_RECORD(0, 0, 0, 0, 0, 1),   STAT_RECORD(9, 7, 7, 5, 5, 4),
+	STAT_RECORD(7, 5, 5, 3, 3, 3), STAT_RECORD(5, 4, 4, 2, 3, 2),   STAT_RECORD(4, 3, 3, 1, 1, 2),
+	STAT_RECORD(4, 3, 3, 1, 1, 1), STAT_RECORD(4, 3, 3, 1, 1, 1),   STAT_RECORD(8, 9, 5, 5, 6, 4),
+	STAT_RECORD(6, 7, 3, 3, 4, 3), STAT_RECORD(5, 5, 3, 2, 4, 2),   STAT_RECORD(5, 4, 2, 1, 2, 2),
+	STAT_RECORD(4, 4, 2, 1, 2, 1), STAT_RECORD(4, 4, 1, 1, 2, 1),
 };
 
 /* ADDRESS: GOLDTL 0x006995d8 */
 /* ADDRESS: GOLD 0x0061a8a8 */
 /* ADDRESS: GOLDDETL 0x00643b58 */
 CharacterStatRecord gm_CategoryStatTemplates[35] = {
-	STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x00), STAT_RECORD(0x2a, 0x00, 0x7e, 0x7e, 0x15, 0x00),
-	STAT_RECORD(0x15, 0x00, 0x54, 0x54, 0x00, 0x00), STAT_RECORD(0x54, 0x54, 0x00, 0x00, 0x54, 0x00),
-	STAT_RECORD(0x15, 0x2a, 0x00, 0x00, 0x2a, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x2a, 0x00, 0x7e, 0x7e, 0x15, 0x00),
-	STAT_RECORD(0x15, 0x00, 0x54, 0x54, 0x00, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x2a, 0x00, 0x7e, 0x7e, 0x15, 0x00),
-	STAT_RECORD(0x15, 0x00, 0x54, 0x54, 0x00, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00), STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00),
-	STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00), STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00),
-	STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00), STAT_RECORD(0x2a, 0x2a, 0x00, 0x00, 0x15, 0x00),
-	STAT_RECORD(0x54, 0x54, 0x15, 0x15, 0x2a, 0x00), STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x00),
-	STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x00),
+	STAT_RECORD(0, 0, 0, 0, 0, 0), STAT_RECORD(2, 0, 6, 6, 1, 0), STAT_RECORD(1, 0, 4, 4, 0, 0),
+	STAT_RECORD(4, 4, 0, 0, 4, 0), STAT_RECORD(1, 2, 0, 0, 2, 0), STAT_RECORD(4, 4, 1, 1, 2, 0),
+	STAT_RECORD(2, 2, 0, 0, 1, 0), STAT_RECORD(4, 4, 1, 1, 2, 0), STAT_RECORD(2, 2, 0, 0, 1, 0),
+	STAT_RECORD(4, 4, 1, 1, 2, 0), STAT_RECORD(2, 2, 0, 0, 1, 0), STAT_RECORD(2, 2, 0, 0, 1, 0),
+	STAT_RECORD(2, 2, 0, 0, 1, 0), STAT_RECORD(4, 4, 1, 1, 2, 0), STAT_RECORD(2, 2, 0, 0, 1, 0),
+	STAT_RECORD(2, 0, 6, 6, 1, 0), STAT_RECORD(1, 0, 4, 4, 0, 0), STAT_RECORD(4, 4, 1, 1, 2, 0),
+	STAT_RECORD(2, 2, 0, 0, 1, 0), STAT_RECORD(2, 0, 6, 6, 1, 0), STAT_RECORD(1, 0, 4, 4, 0, 0),
+	STAT_RECORD(4, 4, 1, 1, 2, 0), STAT_RECORD(2, 2, 0, 0, 1, 0), STAT_RECORD(4, 4, 1, 1, 2, 0),
+	STAT_RECORD(2, 2, 0, 0, 1, 0), STAT_RECORD(4, 4, 1, 1, 2, 0), STAT_RECORD(2, 2, 0, 0, 1, 0),
+	STAT_RECORD(4, 4, 1, 1, 2, 0), STAT_RECORD(4, 4, 1, 1, 2, 0), STAT_RECORD(2, 2, 0, 0, 1, 0),
+	STAT_RECORD(4, 4, 1, 1, 2, 0), STAT_RECORD(2, 2, 0, 0, 1, 0), STAT_RECORD(4, 4, 1, 1, 2, 0),
+	STAT_RECORD(0, 0, 0, 0, 0, 0), STAT_RECORD(0, 0, 0, 0, 0, 0),
 };
 
 #undef STAT_RECORD
+#undef STAT_STEP
 
 /* Groschen per unit of the currency objects, object type 61 first. */
 /* ADDRESS: GOLDTL 0x006996b0 */

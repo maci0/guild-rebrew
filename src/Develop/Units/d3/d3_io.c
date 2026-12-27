@@ -372,12 +372,9 @@ typedef long(__stdcall* UnlockFn)(void*);
 
 #endif
 
-#if !defined(REBREW_GOLD)
 typedef struct {
 	char b[0x40];
 } TXS_TILE_NAME;
-
-#endif
 /* Material record, SIZE 0xe0. */
 typedef struct BGF_TEX {
 	char primary_name[0x40];
@@ -524,7 +521,6 @@ typedef struct CACHED_MODEL {
 
 #endif
 
-#if !defined(REBREW_GOLD)
 typedef struct {
 	int res_x;             /* 0x00 */
 	int res_y;             /* 0x04 */
@@ -547,8 +543,6 @@ typedef struct {
 	float window_far_z;    /* 0x50 */
 	float viewdistance;    /* 0x54 */
 } D3dRegCfg_44c940;
-
-#endif
 
 struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
 int vfs_ResolvePath(char*, int, int, char*);
@@ -573,10 +567,8 @@ long __stdcall D3DXWeldVertices(void* mesh, void* eps, int* adj_in, int* adj_out
 extern void* d3_Direct3DDevice8;
 #endif
 
-#if !defined(REBREW_GOLD)
 void vfs_WriteInt(void* s, int v);
 void vfs_WriteCString(void* s, TXS_TILE_NAME* t);
-#endif
 
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void*, void*);
@@ -596,9 +588,9 @@ int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 #if !defined(REBREW_GOLD)
 void io_WriteRegistryDword(int, char*, int);
 void io_WriteRegistryFloat(int, char*, int);
+#endif
 int io_ReadRegistryString(int h, const char* name, char* out);
 int io_TryReadRegistryFloat(int h, const char* name, float* out);
-#endif
 
 #if !defined(REBREW_GOLD)
 void d3_RecalculateObjectBounds(void* mArg);
@@ -1678,7 +1670,6 @@ int d3_BuildStockObjectMesh(D3_MESH* o)
 
 #endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044b200 */
 void d3_WriteTxsFile(char* o)
 {
@@ -1716,8 +1707,6 @@ void d3_WriteTxsFile(char* o)
 	}
 	CloseVfsStream(f);
 }
-
-#endif
 /* ADDRESS: GOLDTL 0x0044b340 */
 /* ADDRESS: GOLDDETL 0x004417e0 */
 /* ADDRESS: GOLDDE 0x0044d1f0 */
@@ -2630,6 +2619,8 @@ void d3_WriteRegistrySettings(
 	io_CloseRegistryKey(sectionId);
 }
 
+#endif
+
 /* Reads the Direct3D screen and window options from the registry over the
  * defaults. */
 /* ADDRESS: GOLDTL 0x0044c940 */
@@ -2730,8 +2721,6 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 	}
 	return 0;
 }
-
-#endif
 
 #if !defined(REBREW_GOLD)
 /* Layout scaffolding: shifts the next source object to its reference

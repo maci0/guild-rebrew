@@ -36,7 +36,6 @@
 #endif
 /* Loads the 3D object named by the plant info record, appends the caller's object name and places
  * it on the placement cell's two axes. */
-#define ADDR_6B8300 ((int) &d3_CurrentFloor)
 #define SUPERMAP ((SupermapContext*) &rd_SupermapState.rd_SupermapScenePtr)
 #endif
 
@@ -673,7 +672,7 @@ void init_SetPflanzenMap(char* slot, int mode)
 	sprintf(text_buffer, "_ID%i", *(int*) slot);
 	strcat(obj, text_buffer);
 	((D3_OBJECT*) obj)->pick_mask = 1;
-	mat = (char*) *(int*) ADDR_6B8300;
+	mat = (char*) *(int*) &d3_CurrentFloor;
 	if (mat != NULL) {
 		pos[0] = *(float*) (mat + FLOOR_GRID);
 		pos[1] = *(float*) (mat + FLOOR_GRID + 0x4);
