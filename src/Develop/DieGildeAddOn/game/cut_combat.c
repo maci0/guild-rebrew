@@ -52,6 +52,8 @@ void* gm_NextEntityQueryMatch(void);
 #include "Develop/client_types.h"
 /* clang-format on */
 
+int cut_CombatActionWeights[184];
+
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object_view.h"
 typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;

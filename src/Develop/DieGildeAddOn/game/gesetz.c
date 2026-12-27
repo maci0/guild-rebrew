@@ -275,7 +275,7 @@ GM_LAW_ENTRY gm_LawEntries[29] = {
 };
 CRIME_EVIDENCE_LINK cm_CrimeEvidenceLinks[0x800];
 STRAFTAT_RECORD cm_CrimeRecords[512];
-int d2_ActiveCannonUiState[8];
+extern int d2_ActiveCannonUiState[8];
 
 /* ADDRESS: GOLDTL 0x004f4830 */
 /* ADDRESS: GOLDDETL 0x004e08f0 */

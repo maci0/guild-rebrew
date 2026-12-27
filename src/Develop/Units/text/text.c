@@ -18,6 +18,8 @@ extern char txt_TextSourceDir[0x100];
 /* ADDRESS: GOLDTL 0x014a5320 */
 /* ADDRESS: GOLDDETL 0x0144a280 */
 char* txt_TextEntries[txt_TEXT_ENTRY_COUNT];
+int hst_CommandlineErrorFlag;
+int txt_LabelEntryIndices[txt_TEXT_ENTRY_COUNT];
 
 /* --- io_SelectDelimitedString.c --- */
 /* ADDRESS: GOLDTL 0x0042b2f0 */
@@ -384,7 +386,6 @@ void txt_ParseRandomText(char* s)
 /* --- txt_LoadTextDefinitionList.c --- */
 extern int txt_EntryCount;
 extern char txt_TextSourceDir[];
-extern int hst_CommandlineErrorFlag;
 
 int txt_LoadTextPointerTable(const char*);
 

@@ -390,7 +390,8 @@ typedef struct {
 } D2_MARKUP_FIELD;
 
 extern char d2_InputFields[];
-extern char d2_MarkupTokens[];
+char d2_MarkupTokens[17152];
+D2_SCREEN_DIMENSION d2_ViewportWidth;
 extern int d2_MarkupRunCount;
 extern int d2_MarkupTextColor;
 extern int d2_SuppressTextOutput;

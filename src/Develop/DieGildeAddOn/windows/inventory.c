@@ -3047,8 +3047,8 @@ typedef struct {
 extern char* d2_InventoryPanelEntity;
 extern int d2_SelectedEntityUiFlags;
 extern D2_FORM_RECORD d2_Forms[];
-extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
-extern int d2_ScrollbarDownButtonId;
+D2_ITEM_BUTTON d2_InventoryItemButtons[6];
+int d2_ScrollbarDownButtonId;
 extern int d2_ScrollbarUpButtonId;
 extern char* d2_SelectedBuilding;
 #define ROW(offset) ((D2_GUI_CONTROL*) ((char*) d2_Controls + (offset)))
@@ -5644,7 +5644,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 
 /* --- d2_ResetAuxiliaryDialogSlots.c --- */
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern char d2_AuxiliaryDialogSlots[16][56];
+char d2_AuxiliaryDialogSlots[16][56];
 /* ADDRESS: GOLDTL 0x005bebc0 */
 void d2_ResetAuxiliaryDialogSlots(void)
 {
@@ -11962,7 +11962,7 @@ typedef struct {
 } D2_GELD_INFO_LINE;
 /* SIZE 0xc */
 
-extern D2_GELD_INFO_TAB d2_GeldInfoSlots[16];
+D2_GELD_INFO_TAB d2_GeldInfoSlots[16];
 
 extern GOLD_GUI_WINDOW d2_Windows[];
 

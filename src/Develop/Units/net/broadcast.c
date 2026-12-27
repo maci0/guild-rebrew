@@ -5,6 +5,9 @@
 #include <string.h>
 #include "Develop/Units/net/net.h"
 #include "Develop/Units/net/nt_sockaddr_in.h"
+#include "Develop/Units/d2.v1/render_quad.h"
+
+RENDER_QUAD d2_QueuedQuads[0x400];
 #endif
 
 #if defined(REBREW_SERVER)

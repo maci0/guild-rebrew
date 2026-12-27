@@ -33,6 +33,9 @@ int d2_DrawSpriteFromSet(int a, int b, int c, char* shape, unsigned char frame)
 #include "Develop/Units/d2.v1/anim_slot.h"
 #include <math.h>
 #include <string.h>
+#if !defined(REBREW_GOLDDETL)
+Anim d2_AnimationSlots[48];
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/render_quad.h"
 /* clang-format on */

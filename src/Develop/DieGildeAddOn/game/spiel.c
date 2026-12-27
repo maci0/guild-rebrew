@@ -66,7 +66,9 @@ extern unsigned char* gm_FilterCursor;
 
 extern unsigned char* lpGebaeudeINST;
 extern unsigned short* lpObjekteINST;
-extern char* lpObjektePROT;
+char* lpObjektePROT;
+unsigned short gm_CollectedTradeItemCount;
+Rec34_7f3f00 d2_DependencyDiagramNodes[64];
 extern int d2_BuildingUiRefreshNeeded;
 extern int gm_AllEntitiesControllable;
 extern unsigned short gm_GameTimeHour;

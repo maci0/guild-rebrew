@@ -48,6 +48,8 @@
 
 extern char d3_Universes[64][992];
 int d3_ActiveScene = (int) d3_Universes;
+float d3_ViewportZFar;
+float d3_ViewportCenterY;
 
 /* Flag bits, fill mode and, in Gold, the largest mip filter (D3D_RENDER_OPTIONS). */
 #ifdef REBREW_GOLD

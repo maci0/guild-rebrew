@@ -54,7 +54,7 @@ volatile int tb_SlowMotionSubTicks = 0;
 unsigned int tb_TimeCaps[2];
 unsigned int tb_TimerDelay;
 TIMER_CALLBACK_SLOT tb_TimerCallbacks[32];
-int hst_CommandlineErrorFlag;
+extern int hst_CommandlineErrorFlag;
 
 /* Multimedia timer tick: runs the periodic callbacks and re-arms the
  * one-shot timer. */

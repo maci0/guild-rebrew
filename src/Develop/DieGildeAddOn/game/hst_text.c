@@ -35,6 +35,8 @@
 #include "client_table_names.h"
 /* clang-format on */
 
+int hst_DueHistoryScrollActive;
+
 #ifdef REBREW_GOLD
 #define SCROLL_TOP(w) (*(int*) ((char*) (w) + 0x248))
 #define SCROLL_KIND(w) (*((char*) (w) + 0x260))

@@ -81,6 +81,7 @@
 /* clang-format on */
 
 /* Shared globals */
+char d3_GroupsPath[256];
 #if defined(REBREW_GOLD)
 Chan_14cc460* d2_MenuMusicTrack;
 #endif

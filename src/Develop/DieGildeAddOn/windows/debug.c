@@ -127,7 +127,7 @@ void d2_CenterForm(int, int);
 void* gm_FindNextFilteredEntity(void);
 
 int d2_SmapDebugObjectCount = 0;
-char* d2_SmapDebugObjects[1];
+char* d2_SmapDebugObjects[128];
 
 /* ADDRESS: GOLDTL 0x005b3460 */
 char d2_CollectDebugObject(int value)

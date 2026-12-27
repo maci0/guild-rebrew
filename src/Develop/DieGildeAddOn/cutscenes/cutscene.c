@@ -7525,7 +7525,7 @@ char* cut_AllocCutscene(void* src)
 
 /* --- cutscene.c --- */
 
-extern char cut_Cutscenes[];
+char cut_Cutscenes[26496];
 
 /* ADDRESS: GOLDDETL 0x004d3360 */
 /* ADDRESS: GOLDDE 0x004e5180 */

@@ -33,6 +33,7 @@
 /* clang-format on */
 
 char ch_AnimationPath[256] = "x:\\gfx\\engine\\animations\\character";
+char ch_WalkPathCells[1024];
 unsigned int ch_ReservedTime = 0xffffffff;
 unsigned int ch_LastUpdateTime = 0xffffffff;
 unsigned int ch_ReservedFlag = 1;

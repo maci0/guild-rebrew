@@ -45,6 +45,8 @@
 #include "Develop/Units/vfs/vfs.h"
 /* clang-format on */
 
+char he_RumorMessageOrder[104];
+
 /* Hoisted file-local externs (header declarations for GOLDTL/GOLDDETL omit the REBREW_GOLD globals). */
 extern char d2_UiActionModalActive;
 extern unsigned char g_slot_table[];

@@ -36,6 +36,9 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 /* clang-format on */
 
+int ai_MeisterTradeAbortFlag;
+void* ai_TradeCartList[16];
+
 /* External globals */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;

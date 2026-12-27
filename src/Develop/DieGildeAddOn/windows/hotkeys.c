@@ -23,6 +23,7 @@
 #pragma intrinsic(memset)
 
 int d2_ScreenshotIndex = 0;
+Slot_779d00 main_CameraBookmarks[11];
 
 /* ADDRESS: GOLDTL 0x00591c30 */
 /* ADDRESS: GOLDDETL 0x005778e0 */

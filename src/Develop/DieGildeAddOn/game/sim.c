@@ -301,7 +301,12 @@ typedef struct {
 
 extern Rec24_99f5a0 gm_DisasterState;
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
+#if !defined(REBREW_SERVER)
+float gm_CityPopulationSlope;
+GRAPH_SAMPLE gm_CityHistorySamples[16];
+#else
 extern GRAPH_SAMPLE gm_CityHistorySamples[16];
+#endif
 extern char tp_ch_PathGrid[];
 extern CellStat g_99ef84[8][8];
 

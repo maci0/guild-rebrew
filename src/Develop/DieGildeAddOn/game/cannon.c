@@ -184,7 +184,7 @@ typedef struct {
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int kind);
 unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
-extern int d2_ActiveCannonUiState[8];
+int d2_ActiveCannonUiState[8];
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern Set_ls_LoadRenderSlots gm_CannonTowerSlotStates[8];
 void d3_SelectSceneContext(int, int);

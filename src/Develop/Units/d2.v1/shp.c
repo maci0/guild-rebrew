@@ -232,7 +232,9 @@ unsigned short* shp_ActivePalette16 = 0;
 Anim d2_AnimationSlots[16];
 int shp_BlendMode;
 #else
+#if defined(REBREW_GOLDDETL)
 Anim d2_AnimationSlots[48];
+#endif
 unsigned short shp_HalfPixelMask16;
 int shp_SuppressDraw;
 int d2_ActiveTextColorPacked16;

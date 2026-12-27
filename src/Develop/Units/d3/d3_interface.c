@@ -822,7 +822,7 @@ Pal_1041d20 d3_ActiveFogPalette[6];
 int d3_DebugLightAxisMode;
 char d3_ObjectHasActiveSlotFound;
 #endif
-char d3_CurrentLightingPreset[672];
+char d3_CurrentLightingPreset[976];
 
 /* ADDRESS: GOLD 0x00446e10 */
 /* ADDRESS: GOLDDETL 0x0043ad60 */

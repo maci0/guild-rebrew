@@ -263,7 +263,7 @@ int gm_CannonShotDamage = 0;
 #define gm_CannonShotDirectionY gm_CannonShotDirection[1]
 #define gm_CannonShotDirectionZ gm_CannonShotDirection[2]
 unsigned int gm_EntityCandidateCount = 0;
-ENTITY_CANDIDATE ai_ActionCandidates[16];
+ENTITY_CANDIDATE ai_ActionCandidates[32];
 
 __inline static void v_scale(float* o, float* v, float f)
 {

@@ -37,6 +37,7 @@ extern int cm_NextCrimeId;
 static const char main_LanguageNames[5][64] = {"GERMAN", "ENGLISH", "FRENCH", "ITALIAN", "SPANISH"};
 
 int main_LanguageId = 65535;
+unsigned short ls_SavePreviewPixels[19200];
 #endif
 
 int ls_FileVersion = 0x1005a;
