@@ -254,7 +254,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes without a pick.",
-      "src": "d2_ShowTabbedSelectionDialog:?"
+      "src": "d2_ShowTabbedSelectionDialog:204"
     }
   ],
   "notes": [

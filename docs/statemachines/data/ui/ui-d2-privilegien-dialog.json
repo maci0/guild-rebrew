@@ -292,7 +292,7 @@
     "d2_DispatchTutorialInput"
    ],
    "doc": "The player right clicks to close the book.",
-   "src": "d2_ShowPrivilegien:?"
+   "src": "d2_ShowPrivilegien:193"
   },
   {
    "from": "other",
@@ -303,7 +303,7 @@
     "d2_DispatchTutorialInput"
    ],
    "doc": "The player right clicks to close the book.",
-   "src": "d2_ShowPrivilegien:?"
+   "src": "d2_ShowPrivilegien:193"
   }
  ],
  "notes": [

@@ -49,8 +49,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call |  | Shift histories | The yearly counter step starts. | `batch = 0` |  | `gm_AdvanceRoundCounters:?` |
-| 1 | Done | call |  | Shift histories | The counter step of the next round starts. | `batch = 0` |  | `gm_AdvanceRoundCounters:?` |
+| 0 | Idle | call |  | Shift histories | The yearly counter step starts. | `batch = 0` |  | `gm_AdvanceRoundCounters:13` |
+| 1 | Done | call |  | Shift histories | The counter step of the next round starts. | `batch = 0` |  | `gm_AdvanceRoundCounters:13` |
 | 2 | Shift histories | automatic |  | Recompute tax slots | The five yearly tax histories (GoldTL 0x0099f6a0 to 0x0099f7f0) are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed. |  | `memcpy` `gm_CalcEntityTaxSlots` `cm_StepCommandQueue` | `gm_AdvanceRoundCounters:51` |
 | 3 | Recompute tax slots | automatic | `(flag & 1) != 0` | Faith law | With mask 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards. |  | `gm_ApplyFaithLaw` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `gm_AdvanceRoundCounters:64` |
 | 4 | Recompute tax slots | automatic |  | Reset building counters | Without mask 1 the faith law step is skipped. |  |  | `gm_AdvanceRoundCounters:86` |

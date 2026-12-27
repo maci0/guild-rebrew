@@ -67,7 +67,7 @@ stateDiagram-v2
 | 3 | Menu loop | click-laehmung | `!busy && (ui_flags & 0x400)` | d2_RunSchleichendeLaehmungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunSchleichendeLaehmungDialog` | `d2_RunDomizilKabinettMenu:34` |
 | 4 | Menu loop | click-beweise | `!busy && (ui_flags & 0x400)` | d2_RunBeweiseFaelschenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunBeweiseFaelschenDialog` | `d2_RunDomizilKabinettMenu:37` |
 | 5 | Menu loop | click-any | `busy` | d2_RunDomizilKabinettDialog | The cabinet is busy, so the click leads to the busy dialog whatever was clicked. |  | `d2_RunDomizilKabinettDialog` | `d2_RunDomizilKabinettMenu:24` |
-| 6 | Menu loop | right-click |  | Loop ended | The player right clicks to leave the cabinet. |  |  | `d2_RunDomizilKabinettMenu:?` |
+| 6 | Menu loop | right-click |  | Loop ended | The player right clicks to leave the cabinet. |  |  | `d2_RunDomizilKabinettMenu:20` |
 | 7 | d2_RunSpyCabinetDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu:13` |
 | 8 | d2_ShowCabinetSpyDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu:13` |
 | 9 | d2_RunSchleichendeLaehmungDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu:13` |

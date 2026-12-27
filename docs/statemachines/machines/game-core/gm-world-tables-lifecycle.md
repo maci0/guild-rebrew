@@ -51,7 +51,7 @@ stateDiagram-v2
 | 3 | Open | reset-buildings |  | Open | All buildings are removed while the prototypes stay loaded, as before loading a saved game. |  | `gm_FreeGebaeude` | `gm_ResetAllEntities:5` |
 | 4 | Open | reset-objects |  | Open | All goods and other objects are removed while the prototypes stay loaded. |  | `gm_ResolveEntityById` `gm_RemoveObjectByType` `gm_ClearObjektResources` | `gm_CleanupObjectEntities:9` |
 | 5 | Open | close |  | Closed | Cleans every building found by the any-match filter search, then frees each non-null table and zeroes its pointer. | `tables = 0` | `gm_StartFilteredEntitySearch` `gm_FreeGebaeude` `m_FreeTracked` | `gm_CleanupAllEntities:4` |
-| 6 | Partly allocated | close |  | Closed | Each table is freed only when its pointer is non-null. The building walk is skipped when lpGebaeudePROT is null. | `tables = 0` | `m_FreeTracked` | `gm_CleanupAllEntities:?` |
+| 6 | Partly allocated | close |  | Closed | Each table is freed only when its pointer is non-null. The building walk is skipped when lpGebaeudePROT is null. | `tables = 0` | `m_FreeTracked` | `gm_CleanupAllEntities:11` |
 
 ## Events
 

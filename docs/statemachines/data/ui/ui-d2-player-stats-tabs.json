@@ -306,7 +306,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenPlayerStats:?"
+      "src": "d2_OpenPlayerStats:51"
     },
     {
       "from": "tab1",
@@ -316,7 +316,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenPlayerStats:?"
+      "src": "d2_OpenPlayerStats:51"
     },
     {
       "from": "tab2",
@@ -326,7 +326,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenPlayerStats:?"
+      "src": "d2_OpenPlayerStats:51"
     },
     {
       "from": "tab0",

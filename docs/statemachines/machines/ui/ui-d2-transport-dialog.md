@@ -68,9 +68,9 @@ stateDiagram-v2
 | 6 | Export page shown | btn-import |  | Page change pending | The player switches to the import page. | `sel = 1` |  | `d2_RunTransportDialog:87` |
 | 7 | Import page shown | frame |  | Import page shown | The import slots are kept up to date and drawn. |  | `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `d2_RunTransportDialog:84` |
 | 8 | Export page shown | frame |  | Export page shown | The export slots are kept up to date and drawn. |  | `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `d2_RunTransportDialog:84` |
-| 9 | Import page shown | rmb |  | Form destroyed | The player right clicks to close the trade post dialog. |  | `d2_DestroyForm` | `d2_RunTransportDialog:?` |
-| 10 | Export page shown | rmb |  | Form destroyed | The player right clicks to close the trade post dialog. |  | `d2_DestroyForm` | `d2_RunTransportDialog:?` |
-| 11 | Page change pending | rmb |  | Form destroyed | The close request is raised before the rebuild of the same frame. |  | `d2_DestroyForm` | `d2_RunTransportDialog:?` |
+| 9 | Import page shown | rmb |  | Form destroyed | The player right clicks to close the trade post dialog. |  | `d2_DestroyForm` | `d2_RunTransportDialog:27` |
+| 10 | Export page shown | rmb |  | Form destroyed | The player right clicks to close the trade post dialog. |  | `d2_DestroyForm` | `d2_RunTransportDialog:27` |
+| 11 | Page change pending | rmb |  | Form destroyed | The close request is raised before the rebuild of the same frame. |  | `d2_DestroyForm` | `d2_RunTransportDialog:27` |
 
 ## Events
 

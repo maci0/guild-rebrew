@@ -51,7 +51,7 @@ stateDiagram-v2
 | 4 | Window in use | close |  | Record unused | Destroying its control closes the window. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement:25 calls d2_DestroyWindow; GOLD GOLD.d2_DestroyElement:26 calls d2_DestroyElementWindow). | `ret = 1` | `d2_DestroyElement` `d2_DestroyWindow` | `d2_CloseWindow:6` |
 | 5 | Record unused | close |  | Record unused | Closing a window that is not in use does nothing and reports 0. | `ret = 0` |  | `d2_CloseWindow:10` |
 | 6 | Window in use | close-all |  | Record unused | Every used record is closed in index order, for example when a whole screen is torn down. |  | `d2_CloseWindow` | `d2_CloseAllWindows:10` |
-| 7 | Record unused | close-all |  | Record unused | All windows are being closed and this record is not in use, so it is skipped. |  |  | `d2_CloseAllWindows:?` |
+| 7 | Record unused | close-all |  | Record unused | All windows are being closed and this record is not in use, so it is skipped. |  |  | `d2_CloseAllWindows:7` |
 
 ## Events
 

@@ -61,7 +61,7 @@ stateDiagram-v2
 | 6 | Becircen dialog | automatic | `same_gender` | Returned | The chosen person has the player's gender. A message box (text 0x1db1 with 0x1db2 or 0x1db3 by gender) refuses the charm and nothing is spent. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_ShowBecircenDialog:85` |
 | 7 | Becircen dialog | ok | `blocker_ok` | Returned | The player confirms: the chosen points are spent, the target's favor toward the player rises by the amount gm_CalcBecircenFavor computes, and a message (text 0x1db5) names the target. | `ap -= amount` | `gm_CalcBecircenFavor` `cm_RequestModifyHealth` `cm_RequestCopyEntityData` `d2_ShowModalMessageBox` | `d2_ShowBecircenDialog:104` |
 | 8 | Becircen dialog | cancel |  | Returned | The player backs out with the cancel button. Nothing is spent. |  |  | `d2_ShowBecircenDialog:135` |
-| 9 | Becircen dialog | right-click |  | Returned | A right click closes the dialog like cancel. Nothing is spent. |  |  | `d2_ShowBecircenDialog:?` |
+| 9 | Becircen dialog | right-click |  | Returned | A right click closes the dialog like cancel. Nothing is spent. |  |  | `d2_ShowBecircenDialog:139` |
 | 10 | Target picker open | picker-cancelled |  | Returned | The player left the picker. Nothing happens. | `ret = 0` |  | `gm_HandleBecircen:42` |
 
 ## Events

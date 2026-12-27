@@ -93,7 +93,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "0x20: first special group. On requests ai_PlanResourceRestock skips them (ai_PlanResourceRestock:?)."
+      "doc": "0x20: first special group. On requests ai_PlanResourceRestock skips them (ai_PlanResourceRestock:10)."
     },
     {
       "name": "bit40",

@@ -195,7 +195,7 @@
       "to": "left",
       "event": "right-click",
       "doc": "The player right clicks to leave the cabinet.",
-      "src": "d2_RunDomizilKabinettMenu:?"
+      "src": "d2_RunDomizilKabinettMenu:20"
     },
     {
       "from": "in-vergiften",

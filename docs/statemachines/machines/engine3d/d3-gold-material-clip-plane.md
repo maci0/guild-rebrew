@@ -33,7 +33,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No clip plane object this frame | `0` | initial | No object has claimed the slot; the pass that needs the plane (GOLD.d3_RenderScene:?) is skipped if this stays so. |  |
+| No clip plane object this frame | `0` | initial | No object has claimed the slot; the pass that needs the plane (GOLD.d3_RenderScene:75) is skipped if this stays so. |  |
 | Clip plane object chosen |  | normal | One object owns the plane for this frame; all later objects are ignored. |  |
 
 ## Transitions
@@ -74,6 +74,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Material flag 0x20 marks a mirror: d3_AllocMaterialClipBuffer, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_RenderScene:? that needs the plane visits the scene with d3_RenderMirroredObject.
+- Material flag 0x20 marks a mirror: d3_AllocMaterialClipBuffer, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_RenderScene:75 that needs the plane visits the scene with d3_RenderMirroredObject.
 - The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.
 - d3_AllocMaterialClipBuffer (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok.

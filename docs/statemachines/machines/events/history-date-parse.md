@@ -57,7 +57,7 @@ stateDiagram-v2
 | 2 | Check the label | automatic |  | Choose the date line | Day, month and year are cut out of the label at positions 0, 3 and 6; 0x578 is the year 1400. |  |  | `hst_ParseDate:55` |
 | 3 | Choose the date line | automatic | `(flags & 4) != 0` | Remember the date | The caller wants the label unchanged, to compare it with another date. | `style = 3` |  | `hst_ParseDate:56` |
 | 4 | Choose the date line | automatic | `(flags & 2) == 0` | Remember the date | The caller only needs the year. | `style = 4` |  | `hst_ParseDate:99` |
-| 5 | Choose the date line | automatic | `month == 0` | Remember the date | Only the year is known: the line reads town name and year. | `style = 2` | `io_FormatTextBuffer` | `hst_ParseDate:?` |
+| 5 | Choose the date line | automatic | `month == 0` | Remember the date | Only the year is known: the line reads town name and year. | `style = 2` | `io_FormatTextBuffer` | `hst_ParseDate:102` |
 | 6 | Choose the date line | automatic | `day == 0` | Remember the date | The day is unknown: the line reads town name, month name and year. | `style = 1` | `io_FormatTextBuffer` | `hst_ParseDate:112` |
 | 7 | Choose the date line | automatic |  | Remember the date | The full date is known and is written with the town name in front. | `style = 0` | `io_FormatTextBuffer` | `hst_ParseDate:121` |
 | 8 | Remember the date | automatic | `(flags & 1) != 0` | Date read | The date becomes the key of the current event for the KOMMENTARE (commentary) command. | `remembered = 1`<br>returns `1` |  | `hst_ParseDate:130` |

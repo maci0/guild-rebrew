@@ -46,7 +46,7 @@ stateDiagram-v2
 | 1 | any state | frame | `held && on_bar` | Dragging the bar | The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped. | `x = mouse_value`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:75` |
 | 2 | any state | frame | `pressed && arrow == 1` | Stepped by an arrow | A click on the first arrow lowers the value by one. | `x = value - 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:144` |
 | 3 | any state | frame | `pressed && arrow == 2` | Stepped by an arrow | A click on the second arrow raises the value by one. | `x = value + 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput:147` |
-| 4 | any state | frame |  | Not touching a slider | The mouse is on the slider but neither drags nor clicks an arrow. |  |  | `d2_HandleSliderInput:?` |
+| 4 | any state | frame |  | Not touching a slider | The mouse is on the slider but neither drags nor clicks an arrow. |  |  | `d2_HandleSliderInput:119` |
 
 ## Events
 

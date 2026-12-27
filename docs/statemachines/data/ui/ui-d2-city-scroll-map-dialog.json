@@ -220,7 +220,7 @@
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog. The return value is the current v, which may still hold the result of an earlier callback or law dialog click.",
-   "src": "d2_RunCityScrollMapDialog:?"
+   "src": "d2_RunCityScrollMapDialog:21"
   }
  ],
  "notes": [

@@ -201,7 +201,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenRaubzugDialog:?"
+      "src": "d2_OpenRaubzugDialog:30"
     },
     {
       "from": "open",

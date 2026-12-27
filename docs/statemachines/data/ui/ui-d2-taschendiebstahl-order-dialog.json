@@ -186,7 +186,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog without ordering anything.",
-      "src": "d2_OpenTaschendiebstahlDialog:?"
+      "src": "d2_OpenTaschendiebstahlDialog:23"
     },
     {
       "from": "open",

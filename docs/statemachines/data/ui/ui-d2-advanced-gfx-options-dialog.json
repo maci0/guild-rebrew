@@ -118,7 +118,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. The changes are discarded.",
-      "src": "d2_RunAdvancedGfxOptionsDialog:?"
+      "src": "d2_RunAdvancedGfxOptionsDialog:57"
     },
     {
       "from": "open",
@@ -128,7 +128,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses Escape. The changes are discarded and the dialog closes at the end of this frame.",
-      "src": "d2_RunAdvancedGfxOptionsDialog:?"
+      "src": "d2_RunAdvancedGfxOptionsDialog:57"
     },
     {
       "from": "open",
@@ -163,7 +163,7 @@
         "d3_SetGammaParams"
       ],
       "doc": "While the left button is held, every frame recomputes the ramp from all twelve sliders, so the screen colors follow a dragged slider at once.",
-      "src": "d2_RunAdvancedGfxOptionsDialog:?"
+      "src": "d2_RunAdvancedGfxOptionsDialog:69"
     },
     {
       "from": "open",

@@ -110,7 +110,7 @@
       "calls": [
         "d2_DrawCursorAndCounters"
       ],
-      "src": "d2_DrawMouseCursor:?",
+      "src": "d2_DrawMouseCursor:23",
       "doc": "While the left button is held the cursor moves one pixel left and one down and uses frames 7/5, which gives a pressed look."
     },
     {

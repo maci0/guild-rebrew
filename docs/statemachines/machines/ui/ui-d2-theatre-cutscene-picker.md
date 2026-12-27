@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form open with ten entries | rmb |  | Form destroyed | The tester right clicks to close the list. |  | `d2_DestroyForm` | `d2_RunTheatreCutscenePicker:?` |
+| 0 | Form open with ten entries | rmb |  | Form destroyed | The tester right clicks to close the list. |  | `d2_DestroyForm` | `d2_RunTheatreCutscenePicker:28` |
 | 1 | Form open with ten entries | pick-hochzeit |  | Form open with ten entries | Plays the wedding cutscene with the player. | `lastType = 6`<br>`fired++` | `cut_ExecuteCutscene` | `d2_RunTheatreCutscenePicker:82` |
 | 2 | Form open with ten entries | pick-tod |  | Form open with ten entries | Plays the death cutscene of the player character. | `lastType = 8`<br>`fired++` | `cut_ExecuteCutscene` | `d2_RunTheatreCutscenePicker:109` |
 | 3 | Form open with ten entries | pick-pleite |  | Form open with ten entries | Plays the bankruptcy cutscene. | `lastType = 9`<br>`fired++` | `cut_ExecuteCutscene` | `d2_RunTheatreCutscenePicker:98` |

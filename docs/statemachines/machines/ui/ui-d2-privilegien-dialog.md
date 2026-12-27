@@ -73,8 +73,8 @@ stateDiagram-v2
 | 9 | Other holder's privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses a privilege through the other office holder (request kind 4). | `ran++` | `d2_SetFormVisibility` `gm_CheckPrivilege` | `d2_ShowPrivilegien:172` |
 | 10 | Privilege dialog open (list hidden) | returned | `mode == 2` | Own privileges listed | The privilege dialog closed; if it was carried out the list is redrawn so the used privilege is no longer offered. |  | `d2_SetFormVisibility` | `d2_ShowPrivilegien:187` |
 | 11 | Privilege dialog open (list hidden) | returned | `mode == 10` | Other holder's privileges listed | The privilege dialog closed and the other holder's list is shown again. |  | `d2_SetFormVisibility` | `d2_ShowPrivilegien:187` |
-| 12 | Own privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:?` |
-| 13 | Other holder's privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:?` |
+| 12 | Own privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:193` |
+| 13 | Other holder's privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:193` |
 
 ## Events
 

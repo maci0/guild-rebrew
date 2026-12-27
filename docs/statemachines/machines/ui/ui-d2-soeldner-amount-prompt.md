@@ -51,7 +51,7 @@ stateDiagram-v2
 | 2 | Stock check | automatic |  | Prompt open | The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32. |  | `gm_CheckEntityStock` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` `gm_AccumulateTyped2` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_PromptSoeldnerAmountDialog:18` |
 | 3 | Prompt open | accept |  | Prompt open | The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book. | `ret = amount`<br>`close_requested = 1` | `d2_ShowModalMessageBox` `d2_GetControlValue` | `d2_PromptSoeldnerAmountDialog:37` |
 | 4 | Prompt open | cancel |  | Prompt open | The player presses cancel or Escape. Nothing is spent and 0 is returned. | `ret = 0`<br>`close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:31` |
-| 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:?` |
+| 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:41` |
 | 6 | Prompt open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_PromptSoeldnerAmountDialog:44` |
 
 ## Events
@@ -80,5 +80,5 @@ stateDiagram-v2
 
 ## Notes
 
-- A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:? only sets the close flag.
+- A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:41 only sets the close flag.
 - GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:30).

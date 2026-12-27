@@ -43,8 +43,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Gauges shown | The game calls the function, which starts this dialog. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_SetElementValue` `d2_SetValueGaugeStepLabels` | `d2_RunChooseOpponentsDialog:11` |
 | 1 | Gauges shown | click-ok |  | Values stored | The player confirms the opponent settings. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `d2_RunChooseOpponentsDialog:40` |
-| 2 | Gauges shown | key-esc |  | Values stored | The player presses Esc to leave the dialog. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `d2_RunChooseOpponentsDialog:?` |
-| 3 | Gauges shown | right-click |  | Values stored | The player right clicks, which dismisses the dialog. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `d2_RunChooseOpponentsDialog:?` |
+| 2 | Gauges shown | key-esc |  | Values stored | The player presses Esc to leave the dialog. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `d2_RunChooseOpponentsDialog:39` |
+| 3 | Gauges shown | right-click |  | Values stored | The player right clicks, which dismisses the dialog. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `d2_RunChooseOpponentsDialog:39` |
 
 ## Events
 

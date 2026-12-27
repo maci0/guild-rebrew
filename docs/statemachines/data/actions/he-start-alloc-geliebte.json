@@ -142,7 +142,7 @@
         "cm_SendTraceEnd",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte:?",
+      "src": "he_StartAllocGeliebte:24",
       "doc": "The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32."
     }
   ],

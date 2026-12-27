@@ -67,7 +67,7 @@ stateDiagram-v2
 | 5 | Confirmation shown | click-accept | `can_do` | Returned 0x81 | The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; each of these three requests is awaited before the next. | `ret = 0x81` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `cm_RequestMoveCredits` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDivorceAction:65` |
 | 6 | Confirmation shown | click-accept |  | Confirmation shown | The player lacks the action points or the money, so nothing happens and the dialog stays. |  |  | `d2_RunDivorceAction:61` |
 | 7 | Confirmation shown | click-cancel |  | Returned 2 | The player presses the cancel button. | `ret = 2` |  | `d2_RunDivorceAction:93` |
-| 8 | Confirmation shown | right-click |  | Returned 2 | The player right clicks, which dismisses the dialog. | `ret = 2` |  | `d2_RunDivorceAction:?` |
+| 8 | Confirmation shown | right-click |  | Returned 2 | The player right clicks, which dismisses the dialog. | `ret = 2` |  | `d2_RunDivorceAction:99` |
 
 ## Events
 

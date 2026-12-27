@@ -88,7 +88,7 @@ stateDiagram-v2
 | 16 | 6 or 7 Human player | succeed |  | 6 or 7 Human player | Seen from the player slot: it now holds the heir, with 4 action points, cleared per round flags and the deceased's wealth figure and kind 9 objects (heirlooms). |  | `gm_CalcPersonWealth` `gm_AddObjekt` | `0x005099b0` |
 | 17 | 6 or 7 Human player | dynasty-lost | `kind == 6 && !alive && players_left` | 5 Computer dynasty | A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here. | `kind = 5` | `he_FreeAction` `cut_FreeCutscene` | `gm_ResetDynastySlot:61` |
 | 18 | 6 or 7 Human player | dynasty-lost | `!players_left` | Game over | No living human player is left, so the game ends. | `game_over = 1` |  | `gm_ResetDynastySlot:38` |
-| 19 | 6 or 7 Human player | dynasty-lost |  | 6 or 7 Human player | The slot is alive or is of kind 7; nothing changes. |  |  | `gm_ResetDynastySlot:?` |
+| 19 | 6 or 7 Human player | dynasty-lost |  | 6 or 7 Human player | The slot is alive or is of kind 7; nothing changes. |  |  | `gm_ResetDynastySlot:41` |
 
 ## Events
 

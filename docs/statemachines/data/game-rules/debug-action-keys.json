@@ -145,7 +145,7 @@
         "ai_StartGraveyardOwner"
       ],
       "doc": "Key T starts the graveyard owner AI routine for the local player.",
-      "src": "gm_DispatchDebugActionKeys:?"
+      "src": "gm_DispatchDebugActionKeys:58"
     },
     {
       "from": "key",
@@ -167,7 +167,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_ComputeCannonShot"
       ],
-      "src": "gm_DispatchDebugActionKeys:?",
+      "src": "gm_DispatchDebugActionKeys:75",
       "doc": "Key U finds no shot. If a category 0x0f building exists, gm_ComputeCannonShot still ran and discarded any stored firing solution; nothing is fired."
     },
     {

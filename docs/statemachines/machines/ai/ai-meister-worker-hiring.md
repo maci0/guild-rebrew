@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | visit | `hour != 7 && hour != 0xc && hour != 0x12` | Waiting for a staffing hour | Not a staffing hour: the latch is released for the next one. | `latched = 0`<br>`promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers:?` |
+| 0 | any state | visit | `hour != 7 && hour != 0xc && hour != 0x12` | Waiting for a staffing hour | Not a staffing hour: the latch is released for the next one. | `latched = 0`<br>`promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers:15` |
 | 1 | Checked this hour | visit | `latched` | Checked this hour | Already handled in this hour. | `promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers:21` |
 | 2 | Waiting for a staffing hour | visit | `owner_human && !auto_manage` | Checked this hour | A human owner who has not let the master manage the staff is left alone. | `latched = 1`<br>`promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers:25` |
 | 3 | Waiting for a staffing hour | visit | `staff >= capacity` | Checked this hour | Experienced workers are promoted. The house is full, so nobody is hired. | `latched = 1`<br>`promoted = veterans`<br>`hired = 0` | `cm_SendCopyEntityData` | `ai_ManageMeisterWorkers:91` |

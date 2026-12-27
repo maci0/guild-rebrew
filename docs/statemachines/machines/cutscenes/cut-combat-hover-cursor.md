@@ -89,5 +89,5 @@ stateDiagram-v2
 ## Notes
 
 - Weapon names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8, read from the game's text data).
-- cut_UpdateCombatHoverTarget:? would show the weapon pointer over own men with the right shift key, but cut_UpdateCombatHoverTarget:64 counts no selected fighter while the key is held, so that case cannot occur.
+- cut_UpdateCombatHoverTarget:121 would show the weapon pointer over own men with the right shift key, but cut_UpdateCombatHoverTarget:64 counts no selected fighter while the key is held, so that case cannot occur.
 - The GOLDTL build of this function was used here.

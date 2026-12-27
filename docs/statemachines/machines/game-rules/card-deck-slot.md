@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 3 In deck | draw | `deck_left > 0` | 0..2 In a hand | The card is drawn for a seat: at random with more than 10 cards left, otherwise the first free card. | `holder = seat`<br>`deck_left--`<br>`face_up = 0` |  | `gm_DrawCard:20` |
 | 1 | 0..2 In a hand | deal-open |  | 0..2 In a hand | The third card of the initial deal and the fourth and fifth cards are dealt face up for all to see. | `face_up = 1` |  | `gm_DealInitialCards:11` |
-| 2 | 0..2 In a hand | replace | `slot_idx < 2` | 4 Discarded | The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat. | `holder = -1` | `gm_DrawCard` | `gm_ReplaceCardSlot:?` |
+| 2 | 0..2 In a hand | replace | `slot_idx < 2` | 4 Discarded | The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat. | `holder = -1` | `gm_DrawCard` | `gm_ReplaceCardSlot:7` |
 | 3 | 0..2 In a hand | reset |  | 3 In deck | The table is reset and the card goes back into the deck. | `holder = -1`<br>`deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound:16` |
 | 4 | 4 Discarded | reset |  | 3 In deck | The table is reset and the discarded card goes back into the deck. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound:16` |
 | 5 | 3 In deck | reset |  | 3 In deck | A reset leaves an undrawn card in the deck and refills the counter. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound:9` |

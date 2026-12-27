@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `player-asks` | gm_GenerateLoanOffers(bank, player, 3, out) | A player borrower (kind byte 6) opens the new loan dialog of a money lender (d2_ChooseNewLoan:?). |
+| `player-asks` | gm_GenerateLoanOffers(bank, player, 3, out) | A player borrower (kind byte 6) opens the new loan dialog of a money lender (d2_ChooseNewLoan:12). |
 | `take-offer` | Player takes the offer | The player picks this offer in the dialog, the principal is paid out and the credit command is sent. |
 
 ## Variables

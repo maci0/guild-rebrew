@@ -64,6 +64,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The box end corner is the cursor position clamped to the viewport (d3_UpdateCharacterBoxSelection:?).
+- The box end corner is the cursor position clamped to the viewport (d3_UpdateCharacterBoxSelection:19,23).
 - d3_SelectionBoxActive also pauses camera control in d3-camera-controller.
 - GOLDDETL twin at 0x0051cea0. No GOLD address is listed. The code that starts the box and applies the marks is not covered by this machine.

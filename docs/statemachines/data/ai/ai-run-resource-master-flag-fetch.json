@@ -240,6 +240,6 @@
   "notes": [
     "ai_ResourceRequests[i].flags uses bit 0x10 as well, set by ai_PlanGoodIngredients (0x004869d8) for a short special ingredient. The graveyard pass copies it to the plan row at 0x00483c15.",
     "What a worker does for kinds 8 and 0x8c is defined in ai-meister-action-dispatch.",
-    "ai_RunWorkshopMaster also tests plan flag 0x10 with 0x400 (ai_RunWorkshopMaster:?). That function is outside this assignment."
+    "ai_RunWorkshopMaster also tests plan flag 0x10 with 0x400 (ai_RunWorkshopMaster:159-166). That function is outside this assignment."
   ]
 }

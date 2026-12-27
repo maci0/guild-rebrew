@@ -146,7 +146,7 @@
         "close_req = 1"
       ],
       "doc": "Any key or mouse button stops the fast-forward.",
-      "src": "main_RunAdvanceGameDialog:?"
+      "src": "main_RunAdvanceGameDialog:19"
     },
     {
       "from": "running",

@@ -200,7 +200,7 @@
         "d3_ConfigureSceneRenderQuality"
       ],
       "doc": "The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent.",
-      "src": "d3_ApplyGraphicsOptions:?",
+      "src": "d3_ApplyGraphicsOptions:45",
       "actions": [
         "fog_set = !in_building"
       ]

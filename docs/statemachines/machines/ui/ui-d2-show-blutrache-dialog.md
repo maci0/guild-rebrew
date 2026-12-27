@@ -65,7 +65,7 @@ stateDiagram-v2
 | 8 | Action running | refresh | `!active` | Choosing an option | The action has finished, so a new choice is possible. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` |  | `d2_ShowBlutracheDialog:99` |
 | 9 | Choosing an option | btn-ok | `blockerOk` | Form destroyed | The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index. | `sent = 1` | `d2_CheckActionBlocker` `gm_ModifyHealth` `cm_SendCopyEntityData` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:120` |
 | 10 | Choosing an option | btn-cancel |  | Form destroyed | The player cancels with the second button. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:135` |
-| 11 | any state | rmb |  | Form destroyed | The player right clicks to leave the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:?` |
+| 11 | any state | rmb |  | Form destroyed | The player right clicks to leave the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:114` |
 
 ## Events
 

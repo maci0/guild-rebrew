@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a click | click |  | Looking at the target | The player points at something. |  |  | `cut_DispatchTacticalOrder:?` |
+| 0 | Waiting for a click | click |  | Looking at the target | The player points at something. |  |  | `cut_DispatchTacticalOrder:11` |
 | 1 | Looking at the target | automatic | `target == 1 && (enemy \|\| shift) && possible` | Order given | The fighter attacks the clicked person. | `order = 2` | `cut_AssignTargetOrder` | `cut_DispatchTacticalOrder:17` |
 | 2 | Looking at the target | automatic | `target == 2` | Order given | The fighter runs to the exit. | `order = 3` | `gm_IssueEscapeOrder` | `cut_DispatchTacticalOrder:25` |
 | 3 | Looking at the target | automatic | `target == 3` | Order given | The fighter takes the conquest point. | `order = 4` | `cut_AssignConquerTarget` | `cut_DispatchTacticalOrder:30` |

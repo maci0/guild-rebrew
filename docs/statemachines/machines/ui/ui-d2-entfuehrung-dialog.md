@@ -62,7 +62,7 @@ stateDiagram-v2
 | 5 | Confirmation shown | click-confirm | `henchmen > 0` | Returned 1 | Message 0x3c goes out with the victim, the hideout and the henchmen. Crime type 0x1a is recorded. The close request is 3, which also ends the two enclosing frame loops. | `ret = 1` | `cm_SendCopyEntityData` `cm_RequestModifyHealth` `gm_TryRecordCrime` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` | `d2_RunEntfuehrungDialog:86` |
 | 6 | Confirmation shown | click-confirm |  | Confirmation shown | No henchman is available; a message box says so and the dialog stays. |  | `d2_ShowModalMessageBox` | `d2_RunEntfuehrungDialog:82` |
 | 7 | Confirmation shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunEntfuehrungDialog:112` |
-| 8 | Confirmation shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunEntfuehrungDialog:?` |
+| 8 | Confirmation shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunEntfuehrungDialog:53` |
 
 ## Events
 

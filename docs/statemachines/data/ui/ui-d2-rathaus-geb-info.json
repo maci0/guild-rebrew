@@ -180,7 +180,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player right-clicks to leave. The camera and UI mode are restored and the list closes at the end of this frame.",
-      "src": "d2_OpenRathausGebInfo:?"
+      "src": "d2_OpenRathausGebInfo:68"
     },
     {
       "from": "listing",

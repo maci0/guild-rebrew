@@ -118,7 +118,7 @@
       "to": "marked",
       "event": "frame",
       "doc": "Still inside the window, or the player is looking at another scene: nothing changes.",
-      "src": "d3_UpdateLightningAndThunder:?"
+      "src": "d3_UpdateLightningAndThunder:48"
     },
     {
       "from": "none",

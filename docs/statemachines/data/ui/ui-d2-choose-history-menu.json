@@ -208,21 +208,21 @@
       "to": "cancelled",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunChooseHistoryMenu:?"
+      "src": "d2_RunChooseHistoryMenu:52"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "key-esc",
       "doc": "The player presses Esc to leave the dialog.",
-      "src": "d2_RunChooseHistoryMenu:?"
+      "src": "d2_RunChooseHistoryMenu:52"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunChooseHistoryMenu:?"
+      "src": "d2_RunChooseHistoryMenu:52"
     },
     {
       "from": "player",

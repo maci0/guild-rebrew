@@ -117,14 +117,14 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunLoadNetworkGameDialog:?",
+      "src": "d2_RunLoadNetworkGameDialog:36",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
       "from": "open",
       "to": "confirm",
       "event": "click-slot",
-      "src": "d2_RunLoadNetworkGameDialog:?",
+      "src": "d2_RunLoadNetworkGameDialog:39",
       "doc": "The player clicks a save game entry."
     },
     {

@@ -69,7 +69,7 @@ stateDiagram-v2
 | 9 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: 2 points are spent, the victim loses 3 and the privilege is marked used. The game waits for the flag change command, shows result box 0x1dd9 and, when the victim is a player character (kind 6 or 7), posts message 0x1dda to the victim. | `ap -= 2`<br>`used = 1`<br>`result = 0x81` | `d2_CheckActionBlocker` `cm_RequestModifyHealth` `cm_RequestChangeBits` `cm_GetCommandStatus` `cm_StepCommandQueue` `io_FormatTextBuffer` `d2_ShowModalMessageBox` `he_PostEntityMessage` | `gm_HandleDrainTargetAP:58` |
 | 10 | Modal dialog open | ok | `!blocker_ok` | Modal dialog open | The player confirms with fewer than 2 action points: message 0x74 says so, nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleDrainTargetAP:59` |
 | 11 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleDrainTargetAP:84` |
-| 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleDrainTargetAP:?` |
+| 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleDrainTargetAP:88` |
 | 13 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleDrainTargetAP:92` |
 
 ## Events
@@ -104,5 +104,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien:?), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien:134-150). Result 2 (cancel) leaves the panel unchanged.
+- Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien:175-185), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien:134-150). Result 2 (cancel) leaves the panel unchanged.
 - Texts used (game's text data): 0x1dd7 asks whom to interrogate, 0x1dd8 is the confirmation dialog with the cost, 0x1dd9 tells the actor the target lost the points, 0x1dda tells the target 'You are being interrogated!' and that it cost him points.

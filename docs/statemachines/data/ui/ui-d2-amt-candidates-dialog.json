@@ -240,7 +240,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAmtCandidatesDialog:?"
+      "src": "d2_RunAmtCandidatesDialog:168"
     },
     {
       "from": "shown",

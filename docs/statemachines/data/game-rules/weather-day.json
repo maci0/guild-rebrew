@@ -176,7 +176,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths.",
-      "src": "gm_UpdateWeatherAndSky:?"
+      "src": "gm_UpdateWeatherAndSky:23"
     },
     {
       "from": "rain-weather",

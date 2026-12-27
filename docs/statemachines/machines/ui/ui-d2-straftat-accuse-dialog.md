@@ -58,12 +58,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry checks | call | `!targetOk \|\| !blockerOk` | Returned 0 without a form | There is no valid target, the target is the player, or the player lacks the 2 action points. | `result = 0` |  | `d2_RunStraftatAccuseDialog:15` |
-| 1 | Entry checks | call | `!targetFree` | Message 0x409f: target already has action 0x88 | A court action against the target is already running. | `textId = 0x409f` | `d2_ShowModalMessageBox` | `d2_RunStraftatAccuseDialog:?` |
+| 1 | Entry checks | call | `!targetFree` | Message 0x409f: target already has action 0x88 | A court action against the target is already running. | `textId = 0x409f` | `d2_ShowModalMessageBox` | `d2_RunStraftatAccuseDialog:27` |
 | 2 | Entry checks | call | `evidence <= 0` | Message 0x1756: no evidence | The player holds no evidence for any crime of this person. | `textId = 0x1756` | `d2_ShowModalMessageBox` | `d2_RunStraftatAccuseDialog:40` |
 | 3 | Entry checks | call |  | Form misc_perga_rolle open | d2_CheckActionBlocker is tested a second time at d2_RunStraftatAccuseDialog:45 and returns 0 on failure. |  | `d2_LoadForm` `d2_DrawLawCandidateStatus` | `d2_RunStraftatAccuseDialog:49` |
 | 4 | Message 0x409f: target already has action 0x88 | ok |  | Returned 0 without a form | The player closes the notice. | `result = 0` |  | `d2_RunStraftatAccuseDialog:34` |
 | 5 | Message 0x1756: no evidence | ok |  | Returned 0 without a form | The player closes the notice. | `result = 0` |  | `d2_RunStraftatAccuseDialog:43` |
-| 6 | Form misc_perga_rolle open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunStraftatAccuseDialog:?` |
+| 6 | Form misc_perga_rolle open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunStraftatAccuseDialog:66` |
 | 7 | Form misc_perga_rolle open | pick-accuse | `duelWon` | Result message box | Sends command type 0x2e with flag 2 against the target. | `textId = 0x175b`<br>`result = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_ShowModalMessageBox` | `d2_RunStraftatAccuseDialog:73` |
 | 8 | Form misc_perga_rolle open | pick-accuse | `!duelWon` | Result message box | The player accuses but loses the skill duel on skill 4 (gm_CalcSkillDuelScore kind 4, its name is not shown in the code), so no accusation is sent. The action points are spent anyway. | `textId = 0x175c`<br>`result = 1` | `cm_RequestModifyHealth` `d2_ShowModalMessageBox` | `d2_RunStraftatAccuseDialog:84` |
 | 9 | Form misc_perga_rolle open | pick-cancel |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_RunStraftatAccuseDialog:91` |

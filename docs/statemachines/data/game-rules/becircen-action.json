@@ -243,7 +243,7 @@
       "to": "done",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "d2_ShowBecircenDialog:?"
+      "src": "d2_ShowBecircenDialog:139"
     },
     {
       "from": "picker",

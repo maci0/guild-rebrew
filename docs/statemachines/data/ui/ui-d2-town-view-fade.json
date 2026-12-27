@@ -106,7 +106,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys.",
-      "src": "d2_EnterMenuScreen:?"
+      "src": "d2_EnterMenuScreen:7"
     },
     {
       "from": "fading-to-town",
@@ -136,7 +136,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The options menu loop has ended. The screen fades to black again.",
-      "src": "d2_RestoreHudAfterPause:?"
+      "src": "d2_RestoreHudAfterPause:5"
     },
     {
       "from": "fading-to-hud",

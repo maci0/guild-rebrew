@@ -401,7 +401,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog:?",
+      "src": "d2_ShowExpelWorkerDialog:160",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     }
   ],

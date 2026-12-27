@@ -73,7 +73,7 @@ stateDiagram-v2
 | 8 | Confirmation shown | click-yes | `can_act` | Returned 1 | The swap is sent. Text 0x1dca reports success, 0x1dcb failure. | `ret = 1` | `d2_CheckActionBlocker` `amt_SendAndWaitOfficeCommand` `d2_ShowModalMessageBox` | `d2_RunGegenspionageDialog:79` |
 | 9 | Confirmation shown | click-yes |  | Confirmation shown | The player lacks the 6 action points; nothing happens. |  |  | `d2_RunGegenspionageDialog:78` |
 | 10 | Confirmation shown | click-no |  | Returned 1 | The player declines, so the seats stay as they are. | `ret = 1` |  | `d2_RunGegenspionageDialog:89` |
-| 11 | Confirmation shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. | `ret = 1` |  | `d2_RunGegenspionageDialog:?` |
+| 11 | Confirmation shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. | `ret = 1` |  | `d2_RunGegenspionageDialog:93` |
 
 ## Events
 

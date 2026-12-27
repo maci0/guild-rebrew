@@ -68,7 +68,7 @@ stateDiagram-v2
 | 9 | 0 Idle | right-hold-row | `!row_valid` | 0 Idle | No live entity is under the cursor: the reference pointer is cleared to 0 and the bars are not redrawn. While the button stays down the frames go to the normal click handling; the release then restores the local player as reference. |  |  | `d2_ShowTabbedSelectionDialog:212` |
 | 10 | 0 Idle | right-release |  | 4 Update favour bars | The reference returns to the local player and the bars are recomputed. |  |  | `d2_ShowTabbedSelectionDialog:232` |
 | 11 | 0 Idle | refresh-due |  | 3 Rebuild all tabs | Time for the periodic rebuild. The next one is due 0xd8 ticks later. |  |  | `d2_ShowTabbedSelectionDialog:270` |
-| 12 | any state | right-click |  | Dialog closed | The dialog closes without a pick. | `result = 0` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog:?` |
+| 12 | any state | right-click |  | Dialog closed | The dialog closes without a pick. | `result = 0` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog:204` |
 
 ## Events
 

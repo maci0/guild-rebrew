@@ -98,7 +98,7 @@ stateDiagram-v2
 | 12 | Dynasties | step |  | Players | The block was read and the next one follows. |  | `ls_LoadDynamicEntities` | `srv_RecvGame:103` |
 | 13 | Players | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Players". The server world stays incomplete. | `ret = 0` | `ls_LoadEntities` `CloseVfsStream` `m_FreeTracked` | `srv_RecvGame:119` |
 | 14 | Players | step |  | Players become computer controlled | The block was read and the next one follows. |  | `ls_LoadEntities` | `srv_RecvGame:118` |
-| 15 | Players become computer controlled | step |  | Towns | All loaded human player slots are handed to the computer. |  |  | `srv_RecvGame:?` |
+| 15 | Players become computer controlled | step |  | Towns | All loaded human player slots are handed to the computer. |  |  | `srv_RecvGame:133` |
 | 16 | Towns | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Towns". | `ret = 0` | `ls_LoadTownData` `CloseVfsStream` `m_FreeTracked` | `srv_RecvGame:141` |
 | 17 | Towns | step | `version < 0x10045` | Ids to pointers | Older files have no Aemter block at this position, so the server keeps its initial offices. |  | `ls_LoadTownData` | `srv_RecvGame:155` |
 | 18 | Towns | step |  | Aemter | The server knows the towns and reads the Aemter (public offices) next. |  | `ls_LoadTownData` | `srv_RecvGame:140` |

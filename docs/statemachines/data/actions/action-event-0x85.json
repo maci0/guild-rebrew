@@ -168,7 +168,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEvent0x85:?",
+      "src": "he_RunEvent0x85:48",
       "doc": "The tour ends: the dynasty slot is switched back to kind 6 (local human player) and the record is released."
     }
   ],

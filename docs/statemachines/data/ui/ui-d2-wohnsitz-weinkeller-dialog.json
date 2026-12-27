@@ -105,7 +105,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player leaves the wine cellar dialog.",
-      "src": "d2_ShowWeinkellerDialog:?"
+      "src": "d2_ShowWeinkellerDialog:16"
     }
   ],
   "notes": [

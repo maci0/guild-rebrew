@@ -150,7 +150,7 @@
         "hired = 0"
       ],
       "doc": "Not a staffing hour: the latch is released for the next one.",
-      "src": "ai_ManageMeisterWorkers:?"
+      "src": "ai_ManageMeisterWorkers:15"
     },
     {
       "from": "checked",

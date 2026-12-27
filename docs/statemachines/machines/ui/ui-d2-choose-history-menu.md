@@ -63,9 +63,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Mission list | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `d2_RunChooseHistoryMenu:18` |
 | 1 | Mission list | click-accept |  | Player data wizard | Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6. | `mission_index = option == 0 ? 0xff : (option == 4 ? 5 : option)` | `d2_SelectRadioGroup` `d2_SetFormVisibility` `cut_PlayEventScript` `cut_WaitForScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:57` |
-| 2 | Mission list | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseHistoryMenu:?` |
-| 3 | Mission list | key-esc |  | Returned 0 | The player presses Esc to leave the dialog. |  |  | `d2_RunChooseHistoryMenu:?` |
-| 4 | Mission list | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseHistoryMenu:?` |
+| 2 | Mission list | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseHistoryMenu:52` |
+| 3 | Mission list | key-esc |  | Returned 0 | The player presses Esc to leave the dialog. |  |  | `d2_RunChooseHistoryMenu:52` |
+| 4 | Mission list | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseHistoryMenu:52` |
 | 5 | Player data wizard | player-back |  | Mission list | The player backed out of the player data; the list returns. |  | `cut_PlayEventScript` `cut_WaitForScript` `d2_SetFormVisibility` | `d2_RunChooseHistoryMenu:87` |
 | 6 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. |  | `d2_RunChooseCharacterIntroDialog` | `d2_RunChooseHistoryMenu:93` |
 | 7 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `d2_OpenMessageBox` `d2_RunParentProfessionSelection` | `d2_RunChooseHistoryMenu:94` |

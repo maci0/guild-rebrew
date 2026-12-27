@@ -144,7 +144,7 @@
         "d3_SetSnowEffectOptions"
       ],
       "doc": "The current game hour's weather value is looked up and the snowfall steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot.",
-      "src": "d3_UpdateWeatherAndSkyBlend:?"
+      "src": "d3_UpdateWeatherAndSkyBlend:10"
     },
     {
       "from": "rain-count",
@@ -176,7 +176,7 @@
       "calls": [
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend:?",
+      "src": "d3_UpdateWeatherAndSkyBlend:45",
       "doc": "Snow season with an even weather value: it only snows, rain is faded to nothing."
     },
     {
@@ -224,7 +224,7 @@
         "d3_SetSkyLayerScrollSpeed",
         "d3_SetSkyLayerTransition"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend:?",
+      "src": "d3_UpdateWeatherAndSkyBlend:211",
       "doc": "Clear weather: the dark cloud layer is faded away slowly."
     },
     {

@@ -145,7 +145,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Result of the weighted comparison at ai_CalcMeisterLager:? between the first resource request and the first goods plan."
+      "doc": "Result of the weighted comparison at ai_CalcMeisterLager:80 between the first resource request and the first goods plan."
     },
     {
       "name": "routine",
@@ -617,7 +617,7 @@
       "actions": [
         "routine = 0"
       ],
-      "src": "ai_CalcMeisterLager:?",
+      "src": "ai_CalcMeisterLager:78",
       "doc": "The warehouse master starts its trade."
     },
     {

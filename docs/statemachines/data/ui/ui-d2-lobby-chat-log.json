@@ -128,7 +128,7 @@
         "write = 1",
         "count = 1"
       ],
-      "src": "lb_AppendChatLog:?",
+      "src": "lb_AppendChatLog:15",
       "doc": "The first line goes into record 0."
     },
     {
@@ -140,7 +140,7 @@
         "write++",
         "count++"
       ],
-      "src": "lb_AppendChatLog:?",
+      "src": "lb_AppendChatLog:15",
       "doc": "Another line is stored at the write index."
     },
     {

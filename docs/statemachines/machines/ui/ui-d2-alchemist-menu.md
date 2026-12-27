@@ -64,7 +64,7 @@ stateDiagram-v2
 | 9 | Hotspot loop | click-rezeptbuch | `ui_flag_200` | Hotspot loop | The player clicks the Rezeptbuch (recipe book). The alchemy formula book opens. | `opened = 6` | `d2_ShowAlchemyFormulaBook` | `d2_RunAlchemistMenu:58` |
 | 10 | Hotspot loop | click-vertrag | `ui_flag_400` | Hotspot loop | The player clicks the Alchimistenvertrag (alchemist contract). The dialog with the hired alchemist's skills opens. | `opened = 7` | `d2_RunAlchemistryWorkshopDialog` | `d2_RunAlchemistMenu:61` |
 | 11 | Hotspot loop | click-contract | `ui_flag_400` | Hotspot loop | The player clicks the contract hotspot. The alchemy recipe order dialog opens. | `opened = 8` | `d2_RunAlchemyDialog` | `d2_RunAlchemistMenu:64` |
-| 12 | Hotspot loop | right-click |  | Hotspot loop | The player right-clicks in the room to leave the building view. | `close_requested = 1` |  | `d2_RunAlchemistMenu:?` |
+| 12 | Hotspot loop | right-click |  | Hotspot loop | The player right-clicks in the room to leave the building view. | `close_requested = 1` |  | `d2_RunAlchemistMenu:21` |
 | 13 | Hotspot loop | automatic | `close_requested` | Left | The room loop ends and the player is back outside the alchemist building. |  |  | `d2_RunAlchemistMenu:20` |
 
 ## Events

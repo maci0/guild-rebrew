@@ -51,7 +51,7 @@ stateDiagram-v2
 | 3 | Polling loop | apply | `form_loaded` | Polling loop | The player presses apply. The application is sent, the game waits for the server and the tutorial is told. | `res = cmd_status == 1 ? 1 : res` | `amt_ApplyForOffice` `cm_StepCommandQueue` `d2_DispatchTutorialInput` | `d2_RunAmtsbewerbungDialog:88` |
 | 4 | Polling loop | list | `form_loaded` | Polling loop | The player presses the list button. The list of office holders of that office group opens on top. |  | `amt_GetOfficeGroup` `d2_RunOfficeListDialog` | `d2_RunAmtsbewerbungDialog:103` |
 | 5 | Polling loop | info | `form_loaded` | Polling loop | The player presses the info button. The description of the office opens on top. |  | `d2_ShowAmtInfo` | `d2_RunAmtsbewerbungDialog:107` |
-| 6 | Polling loop | right-click |  | Polling loop | The player right-clicks to dismiss the application dialog. | `close_requested = 1` |  | `d2_RunAmtsbewerbungDialog:?` |
+| 6 | Polling loop | right-click |  | Polling loop | The player right-clicks to dismiss the application dialog. | `close_requested = 1` |  | `d2_RunAmtsbewerbungDialog:84` |
 | 7 | Polling loop | automatic | `close_requested` | Returned | The dialog is removed if its form was created. Only after a successful application is the tutorial told again (d2_DispatchTutorialInput(0x2f, 0, 1, id)) and the caller's own dialog asked to close as well. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunAmtsbewerbungDialog:111` |
 
 ## Events

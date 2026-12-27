@@ -62,7 +62,7 @@ stateDiagram-v2
 | 7 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_QueryEntities` `he_NotifyDomizil01` `ahm_UnlockSlotRecipe` `he_AssignActionSlot` `he_FreeAction` | `he_RunAhmUnlockRecipe:23` |
 | 8 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:30` |
 | 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:42` |
-| 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:?` |
+| 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:36` |
 
 ## Events
 

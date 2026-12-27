@@ -150,7 +150,7 @@
         "d3_DestroyObject"
       ],
       "doc": "The player switched building info off. The icon object is destroyed and the remaining icons over that building are rearranged.",
-      "src": "d3_PruneEventGfxSlots:?"
+      "src": "d3_PruneEventGfxSlots:9"
     },
     {
       "from": "shown",
@@ -161,7 +161,7 @@
         "d3_FreeEventGfxSlot"
       ],
       "doc": "The action record was freed or reused (its serial no longer matches), so its orphaned icon is removed. The freed record is zeroed, which also clears the field.",
-      "src": "d3_PruneEventGfxSlots:?"
+      "src": "d3_PruneEventGfxSlots:7-8"
     },
     {
       "from": "shown",

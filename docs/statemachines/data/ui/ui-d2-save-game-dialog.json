@@ -154,7 +154,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSaveGameDialog:?",
+      "src": "d2_RunSaveGameDialog:44",
       "doc": "The player dismisses the dialog with the right mouse button. Nothing is sent."
     },
     {

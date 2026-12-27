@@ -241,7 +241,7 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmUnlockRecipe:?",
+      "src": "he_RunAhmUnlockRecipe:36",
       "doc": "Five more minutes of lab work are counted off the remaining time."
     }
   ],

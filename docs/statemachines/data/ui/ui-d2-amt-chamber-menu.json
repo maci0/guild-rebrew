@@ -164,7 +164,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAmtChamberMenu:?"
+      "src": "d2_RunAmtChamberMenu:68"
     },
     {
       "from": "open",

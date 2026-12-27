@@ -53,8 +53,8 @@ stateDiagram-v2
 | 2 | Open, pick mode | click-file |  | Open, pick mode | The player clicks a file in pick mode. That file's path is returned to the caller and the dialog closes. | `result = 1`<br>`close_requested = 1` | `sprintf` | `d2_OpenFileSelector:55` |
 | 3 | Open, name field and OK | click-file |  | Open, name field and OK | The player clicks a file in name mode. Its name is copied into the edit field so it can be reused or edited. | `field_set = 1` | `d2_SetElementValue` | `d2_OpenFileSelector:61` |
 | 4 | Open, name field and OK | ok |  | Open, name field and OK | The player presses OK. The text in the name field becomes the returned path and the dialog closes. | `result = 1`<br>`close_requested = 1` | `d2_GetControlValue` `sprintf` | `d2_OpenFileSelector:67` |
-| 5 | Open, pick mode | right-click |  | Open, pick mode | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector:?` |
-| 6 | Open, name field and OK | right-click |  | Open, name field and OK | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector:?` |
+| 5 | Open, pick mode | right-click |  | Open, pick mode | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector:49` |
+| 6 | Open, name field and OK | right-click |  | Open, name field and OK | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector:49` |
 | 7 | Open, pick mode | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenFileSelector:48` |
 | 8 | Open, name field and OK | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenFileSelector:48` |
 

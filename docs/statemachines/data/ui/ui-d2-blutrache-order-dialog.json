@@ -147,7 +147,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenBlutracheDialog:?"
+      "src": "d2_OpenBlutracheDialog:29"
     },
     {
       "from": "open",

@@ -124,7 +124,7 @@
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDomizilSkillConfirmDialog:?"
+      "src": "d2_RunDomizilSkillConfirmDialog:36"
     }
   ],
   "notes": [

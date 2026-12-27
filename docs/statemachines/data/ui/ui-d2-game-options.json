@@ -102,7 +102,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks; all changes on the page are thrown away.",
-   "src": "d2_ShowGameOptions:?"
+   "src": "d2_ShowGameOptions:156"
   },
   {
    "from": "open",
@@ -112,7 +112,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player presses Escape; all changes on the page are thrown away.",
-   "src": "d2_ShowGameOptions:?"
+   "src": "d2_ShowGameOptions:156"
   },
   {
    "from": "open",

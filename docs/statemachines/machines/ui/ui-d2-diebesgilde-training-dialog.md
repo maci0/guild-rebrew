@@ -59,8 +59,8 @@ stateDiagram-v2
 | 3 | No row selected | select-row |  | Rows selected | The player ticks a training row. |  | `d2_UpdateTrainingRows` | `d2_RunDiebesgildeTraining:11` |
 | 4 | Rows selected | select-row |  | Rows selected | The player ticks another row. |  | `d2_UpdateTrainingRows` | `d2_RunDiebesgildeTraining:11` |
 | 5 | Rows selected | right-click |  | No row selected | The first right click only withdraws the pending selection. |  | `CountDisplayCounters` `d2_SetElementValue` `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:17` |
-| 6 | Rows selected | click-reset |  | No row selected | The reset button withdraws the pending selection. |  | `d2_SetElementValue` `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:?` |
-| 7 | No row selected | click-reset |  | No row selected | Nothing is selected, so the reset has no visible effect. |  | `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:?` |
+| 6 | Rows selected | click-reset |  | No row selected | The reset button withdraws the pending selection. |  | `d2_SetElementValue` `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:26` |
+| 7 | No row selected | click-reset |  | No row selected | Nothing is selected, so the reset has no visible effect. |  | `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:26` |
 | 8 | No row selected | right-click |  | Closed | With nothing selected the right click leaves the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunDiebesgildeTraining:13` |
 
 ## Events

@@ -62,7 +62,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog:?",
+      "src": "d2_RunWechselGebuehrenDialog:20",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -72,7 +72,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog:?",
+      "src": "d2_RunWechselGebuehrenDialog:20",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {

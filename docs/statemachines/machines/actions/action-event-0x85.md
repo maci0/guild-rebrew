@@ -51,7 +51,7 @@ stateDiagram-v2
 | 2 | 0 Wait for world view | tick | `enabled && in_world` | 1 Touring | The world view is up: the dynasty slot is switched to kind 5 (computer dynasty) and the tour of buildings begins. | `slot_type = 5` |  | `he_RunEvent0x85:18` |
 | 3 | 1 Touring | tick | `enabled && hour >= 0x16` | 2 End of day | It is hour 0x16 or later, so no more buildings are visited today. |  |  | `he_RunEvent0x85:23` |
 | 4 | 1 Touring | tick | `enabled && hour < 0x16` | 1 Touring | The tour enters one random building of the dynasty, or the market. Collects up to 0x40 buildings of the dynasty plus gm_MarketEntity and picks one at random. With gm_RandomMod(4) != 0 and a non-market pick it enters at the building's primary slot or entry object, otherwise with -1. | `visits++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_RandomMod` `gm_FindBuildingPrimarySlot` `gm_SetupEntityQuery` `d2_EnterBuildingObjekt` | `he_RunEvent0x85:43` |
-| 5 | 2 End of day | tick | `enabled` | Freed | The tour ends: the dynasty slot is switched back to kind 6 (local human player) and the record is released. | `slot_type = 6` | `he_FreeAction` | `he_RunEvent0x85:?` |
+| 5 | 2 End of day | tick | `enabled` | Freed | The tour ends: the dynasty slot is switched back to kind 6 (local human player) and the record is released. | `slot_type = 6` | `he_FreeAction` | `he_RunEvent0x85:48` |
 
 ## Events
 

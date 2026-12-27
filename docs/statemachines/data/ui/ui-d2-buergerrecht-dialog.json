@@ -196,7 +196,7 @@
     "d3_EndCameraAndUiMode"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunBuergerrechtDialog:?"
+   "src": "d2_RunBuergerrechtDialog:35"
   }
  ],
  "notes": [

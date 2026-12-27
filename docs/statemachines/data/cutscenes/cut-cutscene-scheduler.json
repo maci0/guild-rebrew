@@ -174,7 +174,7 @@
       "calls": [
         "cut_CutsceneReady"
       ],
-      "src": "cut_UpdateCutscenes:?",
+      "src": "cut_UpdateCutscenes:16",
       "doc": "One hour before the event the hosting machine starts the attendance check."
     },
     {
@@ -210,7 +210,7 @@
       "calls": [
         "cm_RequestRemoveCutscene"
       ],
-      "src": "cut_UpdateCutscenes:?",
+      "src": "cut_UpdateCutscenes:35",
       "doc": "The event has lost its point, for example because the defendant died. It is cancelled on all machines."
     },
     {
@@ -219,7 +219,7 @@
       "actions": [
         "invited = 1"
       ],
-      "src": "cut_UpdateCutscenes:?",
+      "src": "cut_UpdateCutscenes:35",
       "doc": "Everybody can attend, so the event stays on the calendar."
     },
     {

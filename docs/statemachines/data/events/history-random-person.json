@@ -198,7 +198,7 @@
       "event": "next-person",
       "guard": "fits && who == 0",
       "doc": "Anybody may be picked and this person fits.",
-      "src": "hst_HandleRndGildenmeister:?"
+      "src": "hst_HandleRndGildenmeister:69"
     },
     {
       "from": "search",
@@ -206,7 +206,7 @@
       "event": "next-person",
       "guard": "fits && who == 1 && !is_player",
       "doc": "Only computer characters are wanted and this one fits.",
-      "src": "hst_HandleRndGildenmeister:?"
+      "src": "hst_HandleRndGildenmeister:84"
     },
     {
       "from": "search",
@@ -214,7 +214,7 @@
       "event": "next-person",
       "guard": "fits && who == 2 && is_player",
       "doc": "A player with the wanted office was found; players are preferred here.",
-      "src": "hst_HandleRndGildenmeister:?"
+      "src": "hst_HandleRndGildenmeister:106"
     },
     {
       "from": "search",

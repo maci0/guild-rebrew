@@ -43,7 +43,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Closed | open | `tutorial_allows` | Fast-forward running | The player pressed End: time now runs at top speed and a small notice is shown. | `saved = user_speed`<br>`active = 1`<br>`speed = 0x2ee`<br>`close_req = 0` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `main_RunAdvanceGameDialog:9` |
 | 1 | Closed | open |  | Closed | The tutorial forbids the dialog. |  |  | `main_RunAdvanceGameDialog:9` |
-| 2 | Fast-forward running | user-input |  | Closing | Any key or mouse button stops the fast-forward. | `close_req = 1` |  | `main_RunAdvanceGameDialog:?` |
+| 2 | Fast-forward running | user-input |  | Closing | Any key or mouse button stops the fast-forward. | `close_req = 1` |  | `main_RunAdvanceGameDialog:19` |
 | 3 | Fast-forward running | cutscene |  | Closing | Only in the world HUD, outside buildings, without flag 0x10000. | `close_req = 1` |  | `main_RunFrameLoop:111` |
 | 4 | Closing | frame |  | Closed | The game runs again at the speed the player had before the fast-forward. ch_GameWalkSpeedScale = saved * 0.00625 + 0.25. | `speed = saved`<br>`active = 0`<br>`close_req = 0` | `d2_DestroyForm` `d2_DispatchTutorialInput` | `main_RunAdvanceGameDialog:24` |
 

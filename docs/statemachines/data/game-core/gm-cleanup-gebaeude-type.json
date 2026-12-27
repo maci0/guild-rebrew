@@ -191,7 +191,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "No character lives or works here any more, everything stored in the building is discarded and the record is marked free.",
-      "src": "SERVER.gm_FreeGebaeude:?"
+      "src": "SERVER.gm_FreeGebaeude:34"
     }
   ],
   "notes": [

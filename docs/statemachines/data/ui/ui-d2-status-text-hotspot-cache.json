@@ -103,7 +103,7 @@
       "actions": [
         "pickable = 1"
       ],
-      "src": "RegisterStatusText:?",
+      "src": "RegisterStatusText:9",
       "doc": "A name already registered is only made pickable again; its old text and cursor stay."
     },
     {

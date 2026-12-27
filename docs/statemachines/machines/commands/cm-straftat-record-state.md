@@ -50,7 +50,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Free slot | add |  | 1 Open | A crime is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat:8). | `count = law_count` | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `cm_ExAddStraftat:27` |
 | 1 | 1 Open | claim | `linked` | Claimed by a trial | A trial starts and takes this crime as one of its charges, because the accuser holds evidence for it. | `ret = 1` |  | `cm_UpdateStraftatState:17` |
-| 2 | 1 Open | claim |  | 1 Open | A trial starts but the accuser has no evidence for this crime. It stays open. | `ret = 0` |  | `cm_UpdateStraftatState:?` |
+| 2 | 1 Open | claim |  | 1 Open | A trial starts but the accuser has no evidence for this crime. It stays open. | `ret = 0` |  | `cm_UpdateStraftatState:15` |
 | 3 | Claimed by a trial | release |  | 1 Open | The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1. | `ret = 1` |  | `cm_UpdateStraftatState:29` |
 | 4 | 1 Open | remove | `count > 1 && !force` | 1 Open | A round has ended and the crime is not yet old enough to expire. Its remaining lifetime drops by one and the record stays. | `count--`<br>`ret = 2` |  | `gs_RemoveStraftat:15` |
 | 5 | 1 Open | remove |  | 0 Free slot | The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` `he_NotifyStraftatExpired` | `gs_RemoveStraftat:44` |

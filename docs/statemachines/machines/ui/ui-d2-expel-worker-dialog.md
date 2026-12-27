@@ -91,7 +91,7 @@ stateDiagram-v2
 | 12 | Message 0x1dde | ok | `workerFound` | Form destroyed | A random worker of the chosen workshop is removed from town and the workshop owner, if a player family, receives a letter about it. | `expelled = 1`<br>`result = 0x81` | `gm_RandomMod` `he_PostEntityMessage` `gm_TransferEntityBuildings` `cm_RequestKillSpieler` `d2_DestroyForm` | `d2_ShowExpelWorkerDialog:149` |
 | 13 | Message 0x1dde | ok |  | Form destroyed | No worker found: the action points and the privilege are spent anyway. | `result = 0x81` | `gm_RandomMod` `d2_DestroyForm` | `d2_ShowExpelWorkerDialog:152` |
 | 14 | Form privillegien arbeiter_ausweisen open | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_ShowExpelWorkerDialog:156` |
-| 15 | Form privillegien arbeiter_ausweisen open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_ShowExpelWorkerDialog:?` |
+| 15 | Form privillegien arbeiter_ausweisen open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_ShowExpelWorkerDialog:160` |
 
 ## Events
 

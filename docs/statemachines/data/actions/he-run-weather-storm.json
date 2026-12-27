@@ -130,7 +130,7 @@
       "to": "s1",
       "event": "step",
       "doc": "The storm breaks: hourly weather slots hour+1..hour+3 get strength 1000 and variant 3, a strong storm for three hours. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly.",
-      "src": "he_RunWeatherStorm:?"
+      "src": "he_RunWeatherStorm:9"
     },
     {
       "from": "s1",

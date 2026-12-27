@@ -49,8 +49,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | reset |  | Empty | The ring is emptied; the record contents stay in memory. | `write = 0`<br>`count = 0` |  | `lb_ResetChatLog:3` |
-| 1 | Empty | append |  | Filling | The first line goes into record 0. | `write = 1`<br>`count = 1` |  | `lb_AppendChatLog:?` |
-| 2 | Filling | append | `count < 14` | Filling | Another line is stored at the write index. | `write++`<br>`count++` |  | `lb_AppendChatLog:?` |
+| 1 | Empty | append |  | Filling | The first line goes into record 0. | `write = 1`<br>`count = 1` |  | `lb_AppendChatLog:15` |
+| 2 | Filling | append | `count < 14` | Filling | Another line is stored at the write index. | `write++`<br>`count++` |  | `lb_AppendChatLog:15` |
 | 3 | Filling | append | `count == 14` | Full | The 15th line fills record 14 and the write index wraps to 0. | `write = 0`<br>`count = 15` |  | `lb_AppendChatLog:16` |
 | 4 | Full | append |  | Full | The oldest line is overwritten and the count stays at 15. | `write = write == 14 ? 0 : write + 1` |  | `lb_AppendChatLog:16` |
 | 5 | Empty | first |  | Empty | Returns 0 and leaves the cursor alone. |  |  | `lb_GetFirstChatRecord:10` |

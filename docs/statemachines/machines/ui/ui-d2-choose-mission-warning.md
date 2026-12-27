@@ -57,9 +57,9 @@ stateDiagram-v2
 | 2 | More than one player? | automatic |  | Mission picked? | A single player needs no warning. |  |  | `d2_RunChooseMissionWarning:31` |
 | 3 | Warning shown | click-accept |  | Mission picked? | The player accepts the mission for all players. |  | `d2_DestroyForm` | `d2_RunChooseMissionWarning:15` |
 | 4 | Warning shown | click-cancel |  | Mission picked? | The player presses the cancel button. | `ret = 0` | `d2_DestroyForm` | `d2_RunChooseMissionWarning:18` |
-| 5 | Warning shown | right-click |  | Mission picked? | The player right clicks, which dismisses the dialog. | `ret = 0` | `d2_DestroyForm` | `d2_RunChooseMissionWarning:?` |
+| 5 | Warning shown | right-click |  | Mission picked? | The player right clicks, which dismisses the dialog. | `ret = 0` | `d2_DestroyForm` | `d2_RunChooseMissionWarning:22` |
 | 6 | Mission picked? | automatic | `ret != 0` | Mission description shown, returned entry | A mission was drawn, so its description is shown. |  | `d2_ShowMissionSpecDialog` | `d2_RunChooseMissionWarning:32` |
-| 7 | Mission picked? | automatic |  | Returned 0 | No mission was drawn or the player declined. |  |  | `d2_RunChooseMissionWarning:?` |
+| 7 | Mission picked? | automatic |  | Returned 0 | No mission was drawn or the player declined. |  |  | `d2_RunChooseMissionWarning:34` |
 
 ## Events
 

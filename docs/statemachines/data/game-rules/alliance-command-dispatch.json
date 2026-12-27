@@ -162,7 +162,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Every human member gets text 0x189d.",
-      "src": "gm_HandleAllianceCommand:?"
+      "src": "gm_HandleAllianceCommand:108"
     },
     {
       "from": "route",

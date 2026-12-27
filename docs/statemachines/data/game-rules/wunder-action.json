@@ -253,7 +253,7 @@
       ],
       "returns": "0",
       "doc": "A right click dismisses the dialog without a miracle.",
-      "src": "gm_HandleWunder:?"
+      "src": "gm_HandleWunder:40"
     }
   ],
   "notes": [

@@ -71,7 +71,7 @@ stateDiagram-v2
 | 9 | Pick second person | picked |  | Modal dialog open | Both persons are chosen. The player sees a confirmation form. |  | `d2_LoadForm` | `gm_HandleFriedenStiften:57` |
 | 10 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8. | `ap -= 3`<br>`result = 1` | `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `d2_ShowModalMessageBox` `he_PostEntityMessage` | `gm_HandleFriedenStiften:67` |
 | 11 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleFriedenStiften:88` |
-| 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleFriedenStiften:?` |
+| 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleFriedenStiften:92` |
 | 13 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleFriedenStiften:96` |
 
 ## Events

@@ -55,7 +55,7 @@ stateDiagram-v2
 | 4 | Dialog open | confirm | `selected_count != 0` | Dialog open | The player confirms with characters selected. The raid order is sent, the player loses 1 action point and a worker voice acknowledges. | `sent = 1`<br>`close_requested = 1` | `cm_SendCopyEntityData` `gm_ModifyHealth` `d3snd_PlayWorkerOrderVoice` | `d2_OpenRaubzugDialog:51` |
 | 5 | Dialog open | confirm |  | Dialog open | The player confirms without any character selected. A message box says nobody is selected and the dialog closes. | `msgbox = 2`<br>`close_requested = 1` | `d2_ShowModalMessageBox` | `d2_OpenRaubzugDialog:60` |
 | 6 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenRaubzugDialog:65` |
-| 7 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenRaubzugDialog:?` |
+| 7 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenRaubzugDialog:30` |
 | 8 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `sv_ClearObjectSelection` | `d2_OpenRaubzugDialog:69` |
 
 ## Events

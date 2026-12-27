@@ -97,7 +97,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute"
       ],
-      "src": "cut_RunPendingCutscenes:?",
+      "src": "cut_RunPendingCutscenes:23",
       "doc": "Nothing is left to show."
     },
     {
@@ -108,7 +108,7 @@
         "cut_IsParticipant",
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_RunPendingCutscenes:?",
+      "src": "cut_RunPendingCutscenes:11",
       "doc": "The player takes part in this event, so it is shown."
     },
     {

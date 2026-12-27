@@ -165,7 +165,7 @@
       "to": "none",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDomizilSkillDialog:?"
+      "src": "d2_RunDomizilSkillDialog:49"
     },
     {
       "from": "ask",

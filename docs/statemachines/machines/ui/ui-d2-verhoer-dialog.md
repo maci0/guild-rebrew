@@ -75,7 +75,7 @@ stateDiagram-v2
 | 11 | Confirm dialog open | ok | `blocker_ok` | Confirm dialog open | The player presses OK and has the 4 action points. The interrogation order is sent and the game waits until the server has processed it. | `ret = 0x91`<br>`close_requested = 1` | `amt_SendAction0x45` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_OpenVerhoerDialog:53` |
 | 12 | Confirm dialog open | ok |  | Confirm dialog open | The player presses OK with fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is sent and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenVerhoerDialog:53` |
 | 13 | Confirm dialog open | cancel |  | Confirm dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog:61` |
-| 14 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog:?` |
+| 14 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog:65` |
 | 15 | Confirm dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenVerhoerDialog:68` |
 
 ## Events

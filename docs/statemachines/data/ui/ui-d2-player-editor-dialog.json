@@ -370,7 +370,7 @@
       "from": "s4",
       "to": "s5",
       "event": "click-crest",
-      "src": "d2_RunPlayerEditorDialog:?",
+      "src": "d2_RunPlayerEditorDialog:243",
       "doc": "The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is final."
     },
     {
@@ -532,6 +532,6 @@
     "If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog stays open with nothing active until back is used (d2_RunPlayerEditorDialog:239-253; not modeled as a state).",
     "At step 5 both branches of the gm_SelectedMissionIndex test set result = 1.",
     "GOLD and GOLDDE compile the same body with the GOLD control layout (macros at the top of the file). Addresses: GOLD 0x0058b220, GOLDDE 0x0058af50, GOLDTL 0x005936f0 and GOLDDETL 0x005793a0.",
-    "The four button texts are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9], next to the row headers 0x1ad4 \"Now enter your gender!\" and 0x1ad7 \"What is your faith?\"; d2_RunChoosePlayerDialog uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog:?), so gender 0 is male and faith 0 Catholic."
+    "The four button texts are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9], next to the row headers 0x1ad4 \"Now enter your gender!\" and 0x1ad7 \"What is your faith?\"; d2_RunChoosePlayerDialog uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog:63,75), so gender 0 is male and faith 0 Catholic."
   ]
 }

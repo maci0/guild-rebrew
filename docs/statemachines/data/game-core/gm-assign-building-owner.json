@@ -163,7 +163,7 @@
         "hp_AddProdSetting"
       ],
       "doc": "A building leaving the local player's hands drops out of the production overview, one coming in is added.",
-      "src": "gm_AssignBuildingOwner:?"
+      "src": "gm_AssignBuildingOwner:26"
     },
     {
       "from": "unlink-old",
@@ -179,7 +179,7 @@
       "event": "step",
       "guard": "!is_residence",
       "doc": "Workshops and other buildings do not affect the owner's residence.",
-      "src": "gm_AssignBuildingOwner:?"
+      "src": "gm_AssignBuildingOwner:41"
     },
     {
       "from": "residence",

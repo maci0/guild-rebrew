@@ -48,7 +48,7 @@ stateDiagram-v2
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  | `gm_LookupEntityRecordById` | `he_StartAllocGeliebte:9` |
 | 1 | Record filled, action_state 0 | create | `!target_found` | -1 Cancel requested | The chosen character no longer exists. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartAllocGeliebte:16` |
 | 2 | Record filled, action_state 0 | create | `target_taken` | -1 Cancel requested | The chosen character is already somebody's lover. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartAllocGeliebte:20` |
-| 3 | Record filled, action_state 0 | create |  | 2 Requested | The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32. | `requested_state = 2` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendLogAction` `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendTraceEnd` `cm_SendSetHE` | `he_StartAllocGeliebte:?` |
+| 3 | Record filled, action_state 0 | create |  | 2 Requested | The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32. | `requested_state = 2` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendLogAction` `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendTraceEnd` `cm_SendSetHE` | `he_StartAllocGeliebte:24` |
 
 ## Events
 

@@ -55,11 +55,11 @@ stateDiagram-v2
 | 2 | Prechecks | automatic | `!has_actions` | Returned | The action count lookup for this target fails. Message 0x190f is shown (wording not in this file) and nothing starts. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_RunAction0x35Dialog:19` |
 | 3 | Prechecks | automatic | `!no_action_0x88` | Returned | The player already runs a Heimsuchung (haunting, action 0x88) against the target. Message 0x409f is shown and nothing starts. | `msgbox = 2` | `d2_ShowModalMessageBox` | `d2_RunAction0x35Dialog:30` |
 | 4 | Prechecks | automatic | `count > 3` | Returned | More than three such actions already exist. Message 0x190e is shown and nothing starts. | `msgbox = 3` | `d2_ShowModalMessageBox` | `d2_RunAction0x35Dialog:39` |
-| 5 | Prechecks | automatic | `!blocker_ok` | Returned | The player lacks the 1 action point the order costs. The blocker check shows its own message. |  |  | `d2_RunAction0x35Dialog:?` |
+| 5 | Prechecks | automatic | `!blocker_ok` | Returned | The player lacks the 1 action point the order costs. The blocker check shows its own message. |  |  | `d2_RunAction0x35Dialog:44` |
 | 6 | Prechecks | automatic |  | Scroll dialog open | All checks pass. The scroll appears with the target's status drawn on it. |  | `d2_LoadForm` `d2_DrawLawCandidateStatus` | `d2_RunAction0x35Dialog:51` |
 | 7 | Scroll dialog open | accept |  | Scroll dialog open | The player accepts. A kind 0x35 message is sent with the local player as both actor fields (+8 and +0xc), the target's id (+0x68), the current game time and a random byte 0 to 0x1c at +0x6d, whose use is not in this file; the scroll closes. The gm_StartFilteredEntitySearch(1, 5, 0xa) call before it has its result discarded. | `res = 1`<br>`close_requested = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `cm_SendCopyEntityData` | `d2_RunAction0x35Dialog:70` |
 | 8 | Scroll dialog open | decline |  | Scroll dialog open | The player declines. Nothing is sent and the scroll closes. | `close_requested = 1` |  | `d2_RunAction0x35Dialog:97` |
-| 9 | Scroll dialog open | right-click |  | Scroll dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAction0x35Dialog:?` |
+| 9 | Scroll dialog open | right-click |  | Scroll dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAction0x35Dialog:66` |
 | 10 | Scroll dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_RunAction0x35Dialog:101` |
 
 ## Events

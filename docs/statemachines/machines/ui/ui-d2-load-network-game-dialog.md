@@ -47,8 +47,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Slot list | The player opens the load menu for network games. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_PositionFormWindows` `d2_CenterForm` `d2_PopulateSaveSlotList` | `d2_RunLoadNetworkGameDialog:13` |
-| 1 | Slot list | right-click |  | Slot list | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunLoadNetworkGameDialog:?` |
-| 2 | Slot list | click-slot |  | Confirm replace | The player clicks a save game entry. |  |  | `d2_RunLoadNetworkGameDialog:?` |
+| 1 | Slot list | right-click |  | Slot list | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunLoadNetworkGameDialog:36` |
+| 2 | Slot list | click-slot |  | Confirm replace | The player clicks a save game entry. |  |  | `d2_RunLoadNetworkGameDialog:39` |
 | 3 | Confirm replace | automatic | `!in_world \|\| confirm_yes` | Slot list | The choice stands: the file name is stored for the loader and the dialog will close with result 1. | `result = 1`<br>`close_requested = 1` | `d2_ConfirmTextIdMessageBox` `strcpy` | `d2_RunLoadNetworkGameDialog:64` |
 | 4 | Confirm replace | automatic |  | Slot list | The player declined to abandon the running game. Confirmation declined. The list stays open. |  |  | `d2_RunLoadNetworkGameDialog:64` |
 | 5 | Slot list | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` | `d2_RunLoadNetworkGameDialog:71` |

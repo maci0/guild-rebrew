@@ -59,7 +59,7 @@ stateDiagram-v2
 | `is_ingredient` | input | bool | 0 |  | The good is an ingredient of another good made in the same building. |
 | `bit2` | internal | bool | 0 |  | 0x02: a chosen product needs this good as an ingredient. The five functions covered here contain no reader. |
 | `bit4` | internal | bool | 0 |  | 0x04: not a direct product. ai_RunResourceMaster skips such rows in its ranked scan (0x0047f9fe) and fallback scan (0x0047fc80). |
-| `bit20` | internal | bool | 0 |  | 0x20: first special group. On requests ai_PlanResourceRestock skips them (ai_PlanResourceRestock:?). |
+| `bit20` | internal | bool | 0 |  | 0x20: first special group. On requests ai_PlanResourceRestock skips them (ai_PlanResourceRestock:10). |
 | `bit40` | internal | bool | 0 |  | 0x40: the good is both made here and used here as an ingredient. No reader was found in the five functions covered here. |
 | `bit200` | internal | bool | 0 |  | 0x200: second special group. ai_PlanResourceRestock skips such requests as well. |
 | `bit400` | internal | bool | 0 |  | 0x400: special goods of the graveyard group. ai_PlanMasterProduction never picks them (0x004838b4), strips flag 8 from them (0x00483bd9) and fetches them with action 0x8c (0x00483e1a). |

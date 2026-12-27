@@ -192,7 +192,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the empty contract dialog.",
-      "src": "d2_RunAlchemistryWorkshopDialog:?"
+      "src": "d2_RunAlchemistryWorkshopDialog:53"
     },
     {
       "from": "empty",
@@ -321,7 +321,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the contract panel.",
-      "src": "d2_RunAlchemistryWorkshopDialog:?"
+      "src": "d2_RunAlchemistryWorkshopDialog:249"
     },
     {
       "from": "open",

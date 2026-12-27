@@ -191,7 +191,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceDialog:?",
+      "src": "d2_RunSeanceDialog:67",
       "doc": "The player dismisses the result with the right mouse button."
     },
     {

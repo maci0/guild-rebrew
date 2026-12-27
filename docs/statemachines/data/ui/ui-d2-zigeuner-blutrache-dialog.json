@@ -227,7 +227,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZigeunerBlutracheDialog:?",
+      "src": "d2_RunZigeunerBlutracheDialog:104",
       "doc": "The player right clicks to leave."
     },
     {

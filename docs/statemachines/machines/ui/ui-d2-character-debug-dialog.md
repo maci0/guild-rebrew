@@ -53,7 +53,7 @@ stateDiagram-v2
 | 4 | Buttons shown | click-marriage |  | Buttons shown | The character is already married or no partner was picked, so nothing is sent. |  | `d2_SetFormVisibility` | `d2_RunCharacterDebugDialog:55` |
 | 5 | Buttons shown | click-child | `married && child_slot_free` | Buttons shown | The married character gets a child request. | `last_action = 3` | `cm_RequestAllocSpieler` | `d2_RunCharacterDebugDialog:86` |
 | 6 | Buttons shown | click-child |  | Buttons shown | No spouse or no free child slot, so nothing is sent. |  | `d2_SetFormVisibility` | `d2_RunCharacterDebugDialog:74` |
-| 7 | Buttons shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunCharacterDebugDialog:?` |
+| 7 | Buttons shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunCharacterDebugDialog:94` |
 
 ## Events
 

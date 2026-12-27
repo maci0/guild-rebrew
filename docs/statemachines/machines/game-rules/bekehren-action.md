@@ -59,7 +59,7 @@ stateDiagram-v2
 | 5 | Modal dialog open | ok | `blocker_ok && funds_ok` | Dialog closing | The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and message 0x1de2 reports how many converted. | `ap -= 6`<br>`result = 1` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestMoveCredits` `cm_RequestModifyHealth` `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `gm_HandleBekehren:65` |
 | 6 | Modal dialog open | ok | `!(blocker_ok && funds_ok)` | Modal dialog open | The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `gm_HandleBekehren:69` |
 | 7 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleBekehren:91` |
-| 8 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleBekehren:?` |
+| 8 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleBekehren:95` |
 | 9 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleBekehren:99` |
 
 ## Events

@@ -58,7 +58,7 @@ stateDiagram-v2
 | 7 | No home | set-wohnsitz |  | Has a home | The character gets the building as home. A house counts one more resident; any other building is linked without a count. | `residents = residents + (is_house ? 1 : 0)` |  | `cm_ExSetWohnsitz:53` |
 | 8 | Has a home | set-wohnsitz |  | Has a home | The character moves. The new house gains a resident and the old one, if it is a house with residents, loses one. |  |  | `cm_ExSetWohnsitz:53` |
 | 9 | No home | own-residence |  | Has a home | The first residence becomes the dynasty's home. |  |  | `gm_AssignBuildingOwner:37` |
-| 10 | Has a home | own-residence | `better` | Has a home | A residence of equal or higher prototype index replaces the current home. |  |  | `gm_AssignBuildingOwner:?` |
+| 10 | Has a home | own-residence | `better` | Has a home | A residence of equal or higher prototype index replaces the current home. |  |  | `gm_AssignBuildingOwner:35` |
 | 11 | Has a home | own-residence |  | Has a home | A lesser residence is owned but the home stays. |  |  | `gm_AssignBuildingOwner:34` |
 | 12 | Has a home | lose-building |  | No home | The home pointer is cleared when it points at the building that changes owner or is removed. |  |  | `gm_AssignBuildingOwner:28` |
 | 13 | Has a home | die |  | No home | A dead resident frees a place in the house. Only category 1 houses with a count above 0 are decremented. | `residents = max(residents - 1, 0)` |  | `gm_KillSpieler:68` |

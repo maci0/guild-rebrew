@@ -111,7 +111,7 @@
         "d2_RunCityScrollMapDialog"
       ],
       "doc": "The player bar replaces the info panel and the picker opens. For the Razzia the map query asks for buildings (size 0x400, kind 7, mask 0x90010, title id 0x727).",
-      "src": "d2_OpenRazziaDialog:?"
+      "src": "d2_OpenRazziaDialog:13"
     },
     {
       "from": "picking",

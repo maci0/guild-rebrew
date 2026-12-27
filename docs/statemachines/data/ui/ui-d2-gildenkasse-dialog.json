@@ -122,14 +122,14 @@
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGildenkasseDialog:?"
+   "src": "d2_RunGildenkasseDialog:78"
   },
   {
    "from": "deposit",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGildenkasseDialog:?"
+   "src": "d2_RunGildenkasseDialog:78"
   },
   {
    "from": "deposit",

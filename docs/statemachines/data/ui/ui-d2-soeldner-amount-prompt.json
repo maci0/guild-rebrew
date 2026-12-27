@@ -168,7 +168,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_PromptSoeldnerAmountDialog:?"
+      "src": "d2_PromptSoeldnerAmountDialog:41"
     },
     {
       "from": "open",
@@ -182,7 +182,7 @@
     }
   ],
   "notes": [
-    "A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:? only sets the close flag.",
+    "A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:41 only sets the close flag.",
     "GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:30)."
   ]
 }

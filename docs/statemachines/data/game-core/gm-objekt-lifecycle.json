@@ -364,7 +364,7 @@
         "count--"
       ],
       "doc": "The world reset deletes the object.",
-      "src": "gm_CleanupObjectEntities:?"
+      "src": "gm_CleanupObjectEntities:30"
     },
     {
       "from": "orphaned",

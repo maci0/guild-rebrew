@@ -186,7 +186,7 @@
       "to": "closed",
       "guard": "!blocker_ok",
       "doc": "The player lacks the 1 action point the order costs. The blocker check shows its own message.",
-      "src": "d2_RunAction0x35Dialog:?"
+      "src": "d2_RunAction0x35Dialog:44"
     },
     {
       "from": "check",
@@ -232,7 +232,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAction0x35Dialog:?"
+      "src": "d2_RunAction0x35Dialog:66"
     },
     {
       "from": "open",

@@ -57,7 +57,7 @@ stateDiagram-v2
 | 5 | Dialog loop | btn-theatre |  | Dialog loop | Lets the developer pick and play a cutscene. The form is hidden while the sub view runs, as for the potions and player buttons. | `opened = 5` | `d2_SetFormVisibility` `d2_RunTheatreCutscenePicker` | `d2_RunSceneChecker:52` |
 | 6 | Dialog loop | btn-potions |  | Dialog loop | Shows object counts per player. | `opened = 6` | `d2_SetFormVisibility` `d2_ShowPlayerObjektCounts` | `d2_RunSceneChecker:57` |
 | 7 | Dialog loop | btn-player |  | Dialog loop | Shows what the characters are currently doing. | `opened = 7` | `d2_SetFormVisibility` `d2_ShowCharacterActionDebug` | `d2_RunSceneChecker:62` |
-| 8 | Dialog loop | right-click |  | Dialog loop | The developer dismisses the tool with the right mouse button. | `close_requested = 1` |  | `d2_RunSceneChecker:?` |
+| 8 | Dialog loop | right-click |  | Dialog loop | The developer dismisses the tool with the right mouse button. | `close_requested = 1` |  | `d2_RunSceneChecker:116` |
 | 9 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSceneChecker:120` |
 | 10 | Dialog loop | frame |  | Dialog loop | The tool stays open. Every 128th frame the scene map picture is redrawn, with one colour family per group of cell types; what each cell type number stands for is not named in this function. | `redraws += has_map && frame_no % 128 == 0`<br>`frame_no++` | `d2_Plot` | `d2_RunSceneChecker:69` |
 

@@ -158,7 +158,7 @@
    "to": "none",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunFriedhofDialog:?"
+   "src": "d2_RunFriedhofDialog:33"
   }
  ],
  "notes": [

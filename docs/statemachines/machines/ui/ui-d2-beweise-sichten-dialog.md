@@ -63,7 +63,7 @@ stateDiagram-v2
 | 6 | AI path | automatic |  | Returned | The computer character has evidence. The court trial against the target starts at once. | `result = trial_result` | `gs_StartCourtTrial` | `d2_RunBeweiseSichtenDialog:30` |
 | 7 | Card list open | card-click |  | Evidence details | The player clicks a person's card. The list of evidence against that person opens. |  | `d2_RunBeweiseDetailsTrialDialog` | `d2_RunBeweiseSichtenDialog:86` |
 | 8 | Evidence details | details-closed |  | Card list open | The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result. | `result = trial_result` |  | `d2_RunBeweiseSichtenDialog:87` |
-| 9 | Card list open | right-click |  | Card list open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseSichtenDialog:?` |
+| 9 | Card list open | right-click |  | Card list open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseSichtenDialog:75` |
 | 10 | Card list open | automatic | `close_requested` | Returned | The card list is removed from the screen and the handler returns its result. |  | `d2_DestroyForm` | `d2_RunBeweiseSichtenDialog:90` |
 
 ## Events

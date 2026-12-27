@@ -47,7 +47,7 @@ stateDiagram-v2
 | 0 | any state | run | `!treasury \|\| office != 0x0a` | Rejected | Only the Baumeister can do this, and only if the town has a treasury. | `ret = 0`<br>returns `0` |  | `ai_RunBaumeister:7` |
 | 1 | any state | run | `o2_kind == 4` | Public building upgraded | The builder orders an upgrade of the named building. | `ret = 0x2f`<br>`msg = 0x1e`<br>returns `0x2f` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBaumeister:10` |
 | 2 | any state | run | `built` | Public building built | The builder has a new public building erected on the chosen site. | `ret = 0x2f`<br>`msg = 0`<br>returns `0x2f` | `cm_SendLogAction` `amt_ExecGebaeudeBauen` `cm_RequestMoveCredits` `cm_SendTraceEnd` | `ai_RunBaumeister:39` |
-| 3 | any state | run |  | Rejected | No building site could be used. | `ret = 0`<br>returns `0` | `cm_SendLogAction` `amt_ExecGebaeudeBauen` `cm_SendTraceEnd` | `ai_RunBaumeister:?` |
+| 3 | any state | run |  | Rejected | No building site could be used. | `ret = 0`<br>returns `0` | `cm_SendLogAction` `amt_ExecGebaeudeBauen` `cm_SendTraceEnd` | `ai_RunBaumeister:56` |
 
 ## Events
 

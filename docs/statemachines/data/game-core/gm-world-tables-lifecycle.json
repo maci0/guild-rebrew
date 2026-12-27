@@ -203,7 +203,7 @@
         "m_FreeTracked"
       ],
       "doc": "Each table is freed only when its pointer is non-null. The building walk is skipped when lpGebaeudePROT is null.",
-      "src": "gm_CleanupAllEntities:?"
+      "src": "gm_CleanupAllEntities:11"
     }
   ],
   "notes": [

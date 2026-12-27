@@ -262,7 +262,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTransportDialog:?",
+      "src": "d2_RunTransportDialog:27",
       "doc": "The player right clicks to close the trade post dialog."
     },
     {
@@ -272,7 +272,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTransportDialog:?",
+      "src": "d2_RunTransportDialog:27",
       "doc": "The player right clicks to close the trade post dialog."
     },
     {
@@ -283,7 +283,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The close request is raised before the rebuild of the same frame.",
-      "src": "d2_RunTransportDialog:?"
+      "src": "d2_RunTransportDialog:27"
     }
   ],
   "notes": [

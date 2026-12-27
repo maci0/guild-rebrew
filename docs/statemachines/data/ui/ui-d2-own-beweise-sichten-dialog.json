@@ -158,7 +158,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunOwnBeweiseSichtenDialog:?",
+      "src": "d2_RunOwnBeweiseSichtenDialog:78",
       "doc": "The player closes the list with the right mouse button."
     },
     {

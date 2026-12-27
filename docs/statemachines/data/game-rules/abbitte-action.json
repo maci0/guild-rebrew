@@ -190,7 +190,7 @@
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleAbbitte:?"
+      "src": "gm_HandleAbbitte:49"
     },
     {
       "from": "closed",

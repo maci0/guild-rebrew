@@ -62,7 +62,7 @@ stateDiagram-v2
 | 7 | Dialog loop | confirm |  | Dialog loop | The confirm button does nothing because the player is not ready. Ignored while the grade is below 1.0. |  |  | `d2_RunMeisterpruefungDialog:77` |
 | 8 | Dialog loop | cancel | `grade_ok` | Dialog loop | The player declines the examination. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:97` |
 | 9 | Dialog loop | cancel |  | Dialog loop | The cancel button does nothing because the player is not ready. Only a right click closes. Ignored while the grade is below 1.0. |  |  | `d2_RunMeisterpruefungDialog:77` |
-| 10 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:?` |
+| 10 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:101` |
 | 11 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunMeisterpruefungDialog:105` |
 | 12 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunMeisterpruefungDialog:76` |
 

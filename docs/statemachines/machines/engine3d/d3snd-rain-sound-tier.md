@@ -92,4 +92,4 @@ stateDiagram-v2
 - In the light to medium tier a new drip voice is created with loop argument 1, in all other tiers with 0 (d3snd_UpdateRainSoundTier:235). sb_PlayVoice (RELOC) stores it as the voice loop count, but sb_StartVoice (0x00423670, RELOC) sets the Miles sample loop count to 1 and uses the repeat interval instead whenever the interval is nonzero and voice flag 4 is clear. sb_AllocVoice clears the flags and every drip call passes an interval (1000, 2600, 3000 or 4000 ms), so the argument has no audible effect.
 - For an existing drip voice the light to medium tier uses the medium near volume, the other tiers the dominant near volume.
 - After the tier work the same call runs the wind gust check, see d3snd-wind-gust-timer.
-- The function also copies the current game time into four d3snd_RainLastUpdate* variables on every enabled call (d3snd_UpdateRainSoundTier:?). No reader was looked up.
+- The function also copies the current game time into four d3snd_RainLastUpdate* variables on every enabled call (d3snd_UpdateRainSoundTier:16-19). No reader was looked up.

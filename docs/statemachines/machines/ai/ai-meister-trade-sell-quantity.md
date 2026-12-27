@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | collect |  | 0, nothing to sell | The goods table is rebuilt; earlier sale plans are forgotten. | `qty = 0` |  | `ai_CollectBuildingGoodsPlan:?` |
+| 0 | any state | collect |  | 0, nothing to sell | The goods table is rebuilt; earlier sale plans are forgotten. | `qty = 0` |  | `ai_CollectBuildingGoodsPlan:30` |
 | 1 | 0, nothing to sell | stage | `stage_amount > 0` | Staged for sale | The pricing pass puts this good up for sale. | `qty = stage_amount` |  | `0x00489e54` |
 | 2 | Staged for sale | stage | `stage_amount > 0` | Staged for sale | A later pricing loop replaces the planned amount. | `qty = stage_amount` |  | `0x00489e54` |
 | 3 | Staged for sale | load | `cart_room >= qty` | 0, nothing to sell | A cart takes the whole planned amount. | `qty = 0` | `cm_SendSellObjekt` | `0x0048ad7e` |

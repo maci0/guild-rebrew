@@ -349,7 +349,7 @@
       "to": "towns",
       "event": "step",
       "doc": "All loaded human player slots are handed to the computer.",
-      "src": "srv_RecvGame:?"
+      "src": "srv_RecvGame:133"
     },
     {
       "from": "towns",

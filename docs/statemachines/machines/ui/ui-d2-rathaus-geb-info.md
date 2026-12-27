@@ -53,7 +53,7 @@ stateDiagram-v2
 | 3 | List shown | row-click | `!own_building && stock_ok` | List shown | The player clicks a building that belongs to someone else and has enough money for it. The game enters that building. | `entered = 1` | `gm_CheckEntityStock` `d2_EnterBuildingObjekt` | `d2_OpenRathausGebInfo:74` |
 | 4 | List shown | row-click | `!own_building` | List shown | The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays. |  | `gm_CheckEntityStock` | `d2_OpenRathausGebInfo:76` |
 | 5 | List shown | row-click |  | List shown | The player clicks one of their own buildings. Nothing happens. |  |  | `d2_OpenRathausGebInfo:75` |
-| 6 | List shown | right-click |  | List shown | The player right-clicks to leave. The camera and UI mode are restored and the list closes at the end of this frame. | `close_requested = 1` | `d3_EndCameraAndUiMode` | `d2_OpenRathausGebInfo:?` |
+| 6 | List shown | right-click |  | List shown | The player right-clicks to leave. The camera and UI mode are restored and the list closes at the end of this frame. | `close_requested = 1` | `d3_EndCameraAndUiMode` | `d2_OpenRathausGebInfo:68` |
 | 7 | List shown | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenRathausGebInfo:87` |
 
 ## Events

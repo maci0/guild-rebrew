@@ -123,7 +123,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog:?",
+      "src": "d2_RunKreditFreigabeDialog:30",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -133,7 +133,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog:?",
+      "src": "d2_RunKreditFreigabeDialog:30",
       "doc": "The lender presses cancel and keeps the old settings."
     },
     {

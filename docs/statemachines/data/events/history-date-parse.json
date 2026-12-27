@@ -180,7 +180,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "Only the year is known: the line reads town name and year.",
-      "src": "hst_ParseDate:?"
+      "src": "hst_ParseDate:102"
     },
     {
       "from": "output",

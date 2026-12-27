@@ -115,7 +115,7 @@
       "event": "advance",
       "guard": "include_children && depth > 0 && has_kids",
       "doc": "Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged.",
-      "src": "gm_NextEntityQueryMatch:?"
+      "src": "gm_NextEntityQueryMatch:100"
     },
     {
       "from": "walking",
@@ -126,7 +126,7 @@
         "depth--"
       ],
       "doc": "Pop one child list head as the new cursor.",
-      "src": "gm_NextEntityQueryMatch:?"
+      "src": "gm_NextEntityQueryMatch:100"
     },
     {
       "from": "walking",
@@ -143,7 +143,7 @@
         "depth = 0"
       ],
       "doc": "A new gm_QueryEntities call resets the depth to 0 and sets a new cursor.",
-      "src": "SERVER.gm_QueryEntities:?"
+      "src": "SERVER.gm_QueryEntities:24"
     }
   ],
   "notes": [

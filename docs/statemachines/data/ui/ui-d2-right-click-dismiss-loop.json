@@ -75,7 +75,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRightClickDismissLoop:?",
+      "src": "d2_RunRightClickDismissLoop:4",
       "doc": "The player dismisses the form with the right mouse button. Nothing is sent."
     },
     {

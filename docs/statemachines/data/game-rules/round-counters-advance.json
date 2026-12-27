@@ -88,7 +88,7 @@
         "batch = 0"
       ],
       "doc": "The yearly counter step starts.",
-      "src": "gm_AdvanceRoundCounters:?"
+      "src": "gm_AdvanceRoundCounters:13"
     },
     {
       "from": "done",
@@ -98,7 +98,7 @@
         "batch = 0"
       ],
       "doc": "The counter step of the next round starts.",
-      "src": "gm_AdvanceRoundCounters:?"
+      "src": "gm_AdvanceRoundCounters:13"
     },
     {
       "from": "history",

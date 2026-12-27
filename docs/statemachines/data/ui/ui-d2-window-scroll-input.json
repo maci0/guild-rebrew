@@ -130,7 +130,7 @@
         "queued = -1"
       ],
       "doc": "The player turns the wheel the other way.",
-      "src": "d2_UpdateMouseHoverAndScroll:?"
+      "src": "d2_UpdateMouseHoverAndScroll:84"
     },
     {
       "from": "arrow",
@@ -159,7 +159,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list under the cursor moves by one step.",
-      "src": "d2_UpdateMouseHoverAndScroll:?"
+      "src": "d2_UpdateMouseHoverAndScroll:78"
     },
     {
       "from": "wheel",
@@ -168,7 +168,7 @@
         "queued = 0"
       ],
       "doc": "No scrollable window is under the cursor or an input field has the mouse.",
-      "src": "d2_UpdateMouseHoverAndScroll:?"
+      "src": "d2_UpdateMouseHoverAndScroll:78"
     }
   ],
   "notes": [

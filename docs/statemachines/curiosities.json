@@ -606,7 +606,7 @@
     "evidence": [
       "GOLDTL 0x00531d20",
       "GOLDTL 0x0042e410",
-      "d2_UpdateHoverTooltip:?",
+      "d2_UpdateHoverTooltip:30",
       "d2_UpdateHoverTooltip:57",
       "d2_UpdateHoverTooltip:81",
       "d2_UpdateHoverTooltip:271",
@@ -709,7 +709,7 @@
       "GOLDTL 0x00579460",
       "GOLDTL 0x00579390",
       "GOLDTL 0x004fe5f0",
-      "he_HandleDeathPactPrompt:?",
+      "he_HandleDeathPactPrompt:55",
       "he_AcceptDeathPactPayment:11",
       "gm_AgeAndUpdateEntity:219"
     ],
@@ -724,7 +724,7 @@
       "GOLDTL 0x00526bf0",
       "GOLDTL 0x004730c0",
       "GOLDTL 0x00473320",
-      "d2_UpdateProgressOverlay:?",
+      "d2_UpdateProgressOverlay:94",
       "d2_StartScreenFade:19"
     ],
     "basis": "source"
@@ -1052,7 +1052,7 @@
     "category": "odd",
     "machine": "ui-d2-kanone-ui",
     "text": "Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. This write is local, not a command.",
-    "evidence": ["GOLDTL 0x00588200", "GOLDTL 0x009a921c", "d2_UpdateKanoneDialog:?"],
+    "evidence": ["GOLDTL 0x00588200", "GOLDTL 0x009a921c", "d2_UpdateKanoneDialog:101"],
     "basis": "source"
   },
   {

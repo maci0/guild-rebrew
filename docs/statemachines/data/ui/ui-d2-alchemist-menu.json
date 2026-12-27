@@ -315,7 +315,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks in the room to leave the building view.",
-      "src": "d2_RunAlchemistMenu:?"
+      "src": "d2_RunAlchemistMenu:21"
     },
     {
       "from": "menu",

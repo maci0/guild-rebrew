@@ -113,7 +113,7 @@ stateDiagram-v2
 ## Notes
 
 - Only this function reads and writes d2_ProdSettingsFocusMode. It is a global, so the next open shows the last page unless no settings record exists.
-- A right click takes priority over the held left button test in the same frame (if / else if at d2_RunProdSettingsDialog:?). The lock icon test and the button action test still run in that frame.
+- A right click takes priority over the held left button test in the same frame (if / else if at d2_RunProdSettingsDialog:81-84). The lock icon test and the button action test still run in that frame.
 - The lock icon loop at d2_RunProdSettingsDialog:125 runs in both modes and reads share_lock_icon_ids, which is only filled by d2_PopulateProdSettingBars. The model offers click-lock on page 1 only.
 - The flags output starts at 0 in the simulator. In the game it starts from the word at actor+0x1b4 and is reloaded from there before each flag change.
 - GOLD writes the lock icon state to control field +0x28, GOLDTL and GOLDDETL to field value_038 (d2_RunProdSettingsDialog:130-135). The GOLD body is 4 bytes longer.

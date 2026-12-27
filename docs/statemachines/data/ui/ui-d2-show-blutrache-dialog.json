@@ -292,7 +292,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_ShowBlutracheDialog:?",
+      "src": "d2_ShowBlutracheDialog:114",
       "doc": "The player right clicks to leave the dialog."
     }
   ],

@@ -53,8 +53,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Check tables and space | step | `!has_tables \|\| !has_space` | Null returned | Not enough room in the object table, or no tables: the room is not created. | `ret = 0` |  | `gm_AllocRaum:?` |
-| 1 | Check tables and space | step |  | Create room object | The tables are loaded and enough object records are free, so the room can be built. |  |  | `gm_AllocRaum:?` |
+| 0 | Check tables and space | step | `!has_tables \|\| !has_space` | Null returned | Not enough room in the object table, or no tables: the room is not created. | `ret = 0` |  | `gm_AllocRaum:14` |
+| 1 | Check tables and space | step |  | Create room object | The tables are loaded and enough object records are free, so the room can be built. |  |  | `gm_AllocRaum:14` |
 | 2 | Create room object | step |  | Create following components | The room object now hangs in the building. |  | `gm_AllocObjekt` | `gm_AllocRaum:22` |
 | 3 | Create following components | step |  | Set storage limits | Everything the prototype lists after this room, up to the next room, has been placed inside it. |  | `gm_AllocObjekt` | `gm_AllocRaum:42` |
 | 4 | Set storage limits | step | `is_stall` | Fill market stall | The room is a market stall (Marktstand), which needs goods to sell. |  | `gm_QueryEntities` | `gm_AllocRaum:88` |

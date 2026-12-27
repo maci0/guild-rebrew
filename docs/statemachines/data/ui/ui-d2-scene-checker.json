@@ -255,7 +255,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSceneChecker:?",
+      "src": "d2_RunSceneChecker:116",
       "doc": "The developer dismisses the tool with the right mouse button."
     },
     {

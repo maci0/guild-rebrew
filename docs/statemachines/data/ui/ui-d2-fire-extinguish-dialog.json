@@ -133,7 +133,7 @@
       "event": "click-effort",
       "guard": "!can_act",
       "doc": "Not enough action points for this effort.",
-      "src": "d2_RunFireExtinguishDialog:?"
+      "src": "d2_RunFireExtinguishDialog:55"
     },
     {
       "from": "ask",
@@ -180,7 +180,7 @@
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunFireExtinguishDialog:?"
+      "src": "d2_RunFireExtinguishDialog:31"
     },
     {
       "from": "ask",

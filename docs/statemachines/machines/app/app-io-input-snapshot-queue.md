@@ -61,9 +61,9 @@ stateDiagram-v2
 | 7 | Empty | pop |  | Empty | No snapshot: the frame only gets its click, press and release edges cleared. |  | `io_PollKeyboardInput` | `io_PopQueuedInputState:63` |
 | 8 | Snapshots waiting | pop |  | After pop | The oldest record is copied into the published mouse state and its pending flag is cleared. | `delivered++`<br>`lo++` | `io_PollKeyboardInput` | `io_PopQueuedInputState:21` |
 | 9 | Slot 31 pending | pop |  | After pop | The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records. | `delivered++`<br>`lo++` | `io_PollKeyboardInput` | `io_PopQueuedInputState:21` |
-| 10 | After pop | automatic | `lo > hi` | Empty | The game has seen every waiting mouse state; that was the last record. | `lo = 0`<br>`hi = 0` |  | `io_PopQueuedInputState:?` |
-| 11 | After pop | automatic | `hi == 31` | Slot 31 pending | Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet. |  |  | `io_PopQueuedInputState:?` |
-| 12 | After pop | automatic |  | Snapshots waiting | More records wait for later frames. |  |  | `io_PopQueuedInputState:?` |
+| 10 | After pop | automatic | `lo > hi` | Empty | The game has seen every waiting mouse state; that was the last record. | `lo = 0`<br>`hi = 0` |  | `io_PopQueuedInputState:38` |
+| 11 | After pop | automatic | `hi == 31` | Slot 31 pending | Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet. |  |  | `io_PopQueuedInputState:38` |
+| 12 | After pop | automatic |  | Snapshots waiting | More records wait for later frames. |  |  | `io_PopQueuedInputState:38` |
 
 ## Events
 

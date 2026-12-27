@@ -204,7 +204,7 @@
    "to": "cancelled",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunEntfuehrungDialog:?"
+   "src": "d2_RunEntfuehrungDialog:53"
   }
  ],
  "notes": [

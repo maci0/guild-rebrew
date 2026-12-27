@@ -137,7 +137,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowModalMessageBox:?",
+   "src": "d2_ShowModalMessageBox:88",
    "doc": "The player confirms. The caller gets the chosen button number, so any nonzero value means yes."
   },
   {
@@ -167,7 +167,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The result keeps its value, 0 unless a button fired in the same frame.",
-   "src": "d2_ShowModalMessageBox:?"
+   "src": "d2_ShowModalMessageBox:100"
   },
   {
    "from": "open",

@@ -54,7 +54,7 @@ stateDiagram-v2
 | 3 | Dialog loop | press-a | `has_a` | Dialog loop | The player buys the first slot kind. The caller performs the purchase. | `result = 1`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog:39` |
 | 4 | Dialog loop | press-b | `has_b` | Dialog loop | The player buys the second slot kind. The caller performs the purchase. | `result = 2`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog:43` |
 | 5 | Dialog loop | press-close |  | Dialog loop | The player closes the dialog without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog:47` |
-| 6 | Dialog loop | right-click |  | Dialog loop | The player cancels without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog:?` |
+| 6 | Dialog loop | right-click |  | Dialog loop | The player cancels without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog:51` |
 | 7 | Dialog loop | frame | `close_requested` | Closed | The dialog is destroyed and the choice goes back to the caller. |  | `d2_DestroyForm` | `d2_RunRoomSlotDialog:54` |
 | 8 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRoomSlotDialog:54` |
 

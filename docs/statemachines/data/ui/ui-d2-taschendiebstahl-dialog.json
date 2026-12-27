@@ -117,7 +117,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog:?",
+      "src": "d2_RunTaschendiebstahlDialog:26",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {

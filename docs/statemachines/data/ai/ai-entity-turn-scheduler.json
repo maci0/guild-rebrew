@@ -212,7 +212,7 @@
         "sim_SetSyncParams",
         "am_InitMethods"
       ],
-      "src": "ai_InitContextAndGoodsLists:?",
+      "src": "ai_InitContextAndGoodsLists:3",
       "doc": "The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and sim_SetSyncParams(6, 0, 0)."
     }
   ],

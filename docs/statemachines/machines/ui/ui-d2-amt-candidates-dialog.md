@@ -61,7 +61,7 @@ stateDiagram-v2
 | 6 | Grid shown | info-click |  | Office info dialog | The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens. |  | `d2_SetFormVisibility` `d2_ShowAmtInfo` | `d2_RunAmtCandidatesDialog:211` |
 | 7 | Office info dialog | info-closed |  | Rebuild the grid | The office info dialog closed. The grid is shown again and refreshed. | `refresh = 1` | `d2_SetFormVisibility` | `d2_RunAmtCandidatesDialog:222` |
 | 8 | Grid shown | other-click |  | Rebuild the grid | The player clicked something else in the grid. The grid is refreshed. | `refresh = 1` |  | `d2_RunAmtCandidatesDialog:222` |
-| 9 | Grid shown | right-click |  | Grid shown | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtCandidatesDialog:?` |
+| 9 | Grid shown | right-click |  | Grid shown | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtCandidatesDialog:168` |
 | 10 | Grid shown | automatic | `close_requested` | Returned | The card grid is removed and the chamber overview comes back. |  | `d2_DestroyForm` | `d2_RunAmtCandidatesDialog:226` |
 
 ## Events

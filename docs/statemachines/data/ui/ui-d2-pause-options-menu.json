@@ -229,7 +229,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu:?",
+      "src": "d2_RunPauseOptionsMenu:61",
       "doc": "The player dismisses the menu with the right mouse button or Escape and returns to the game."
     },
     {

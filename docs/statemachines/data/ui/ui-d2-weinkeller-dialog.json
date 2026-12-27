@@ -88,7 +88,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunWeinkellerDialog:?",
+      "src": "d2_RunWeinkellerDialog:30",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -99,7 +99,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunWeinkellerDialog:?",
+      "src": "d2_RunWeinkellerDialog:30",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {

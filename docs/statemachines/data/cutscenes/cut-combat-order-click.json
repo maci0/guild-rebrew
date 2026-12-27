@@ -103,7 +103,7 @@
       "from": "ready",
       "to": "look",
       "event": "click",
-      "src": "cut_DispatchTacticalOrder:?",
+      "src": "cut_DispatchTacticalOrder:11",
       "doc": "The player points at something."
     },
     {

@@ -66,7 +66,7 @@
     {
       "id": "player-asks",
       "label": "gm_GenerateLoanOffers(bank, player, 3, out)",
-      "doc": "A player borrower (kind byte 6) opens the new loan dialog of a money lender (d2_ChooseNewLoan:?)."
+      "doc": "A player borrower (kind byte 6) opens the new loan dialog of a money lender (d2_ChooseNewLoan:12)."
     },
     {
       "id": "take-offer",

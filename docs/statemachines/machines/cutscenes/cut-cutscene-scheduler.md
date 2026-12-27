@@ -57,11 +57,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Planned | hour-before | `is_owner && (flags & 5) == 0 && invited == 0` | Checking participants | One hour before the event the hosting machine starts the attendance check. |  | `cut_CutsceneReady` | `cut_UpdateCutscenes:?` |
+| 0 | Planned | hour-before | `is_owner && (flags & 5) == 0 && invited == 0` | Checking participants | One hour before the event the hosting machine starts the attendance check. |  | `cut_CutsceneReady` | `cut_UpdateCutscenes:16` |
 | 1 | Checking participants | automatic | `ready == -1` | Planned | The old host cannot lead the event any more. A new host was requested, so the event is tried again five minutes later. | `delay = delay + 5 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes:21` |
 | 2 | Checking participants | automatic | `ready == 0` | Planned | Somebody is still busy in another scene. The event moves by half an hour, plus nine hours if that would be at night. | `delay = delay + 30 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes:28` |
-| 3 | Checking participants | automatic | `has_check && check_ok == 0` | Removed | The event has lost its point, for example because the defendant died. It is cancelled on all machines. |  | `cm_RequestRemoveCutscene` | `cut_UpdateCutscenes:?` |
-| 4 | Checking participants | automatic |  | Announced | Everybody can attend, so the event stays on the calendar. | `invited = 1` |  | `cut_UpdateCutscenes:?` |
+| 3 | Checking participants | automatic | `has_check && check_ok == 0` | Removed | The event has lost its point, for example because the defendant died. It is cancelled on all machines. |  | `cm_RequestRemoveCutscene` | `cut_UpdateCutscenes:35` |
+| 4 | Checking participants | automatic |  | Announced | Everybody can attend, so the event stays on the calendar. | `invited = 1` |  | `cut_UpdateCutscenes:35` |
 | 5 | Planned | due | `(flags & 5) == 0` | Deciding at the due time | The time has come on a machine that does not host the event, or the host check was never needed. |  |  | `cut_UpdateCutscenes:53` |
 | 6 | Announced | due |  | Deciding at the due time | The planned time of an announced event is reached. |  |  | `cut_UpdateCutscenes:53` |
 | 7 | Deciding at the due time | automatic | `has_check == 0` | Playing | Event types without a check are always played when their time comes. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes:43` |

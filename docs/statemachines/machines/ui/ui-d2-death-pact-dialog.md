@@ -46,7 +46,7 @@ stateDiagram-v2
 | 1 | Offer shown | click-accept | `candidate` | Closed | The player accepts the pact and a victim exists. | `sent = 1` | `cm_SendCopyEntityData` | `d2_RunDeathPactDialog:50` |
 | 2 | Offer shown | click-accept |  | Offer shown | No person is selected, so the message box txt_TextEntries[0x4093] (pointer 0x14b556c, named txt_NoWorkerSelectedMsg) is shown and the offer stays open. |  | `d2_ShowModalMessageBox` | `d2_RunDeathPactDialog:47` |
 | 3 | Offer shown | click-decline |  | Closed | The player declines the pact. |  |  | `d2_RunDeathPactDialog:63` |
-| 4 | Offer shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDeathPactDialog:?` |
+| 4 | Offer shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDeathPactDialog:26` |
 
 ## Events
 

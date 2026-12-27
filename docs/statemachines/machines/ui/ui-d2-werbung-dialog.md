@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form open (text 0x1ce5) | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `io_ClearInputButtonFlags` | `d2_RunWerbungDialog:?` |
+| 0 | Form open (text 0x1ce5) | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `io_ClearInputButtonFlags` | `d2_RunWerbungDialog:20` |
 | 1 | Form open (text 0x1ce5) | btn-accept |  | Waiting for command status | The player agrees to start courting the target and the order is sent. |  | `cm_SendCopyEntityData` | `d2_RunWerbungDialog:24` |
 | 2 | Waiting for command status | step | `!acked` | Waiting for command status | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunWerbungDialog:35` |
 | 3 | Waiting for command status | step | `acked` | Form destroyed | The server confirmed; the courtship has started and the caller is told so. | `result = 1` | `cm_GetCommandStatus` `d2_DestroyForm` `io_ClearInputButtonFlags` | `d2_RunWerbungDialog:38` |

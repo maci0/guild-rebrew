@@ -56,7 +56,7 @@ stateDiagram-v2
 | 3 | Amount slider shown | click-ok | `can_pay` | Returned 1 | The player pays the chosen bonus. The value sent is amount / score * essence value 3 * 0.75. | `ret = 1` | `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `ahm_SendSetFloatValue` `cm_RequestMoveCredits` | `d2_RunDomizilSkillDialog:54` |
 | 4 | Amount slider shown | click-ok |  | Amount slider shown | The player cannot afford the chosen amount; the dialog stays. |  |  | `d2_RunDomizilSkillDialog:55` |
 | 5 | Amount slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunDomizilSkillDialog:74` |
-| 6 | Amount slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillDialog:?` |
+| 6 | Amount slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillDialog:49` |
 | 7 | Amount slider shown | owner-lost |  | Returned 0 | The dialog closes itself at once. |  | `main_RunFrameLoop` `d2_DestroyForm` | `d2_RunDomizilSkillDialog:43` |
 
 ## Events

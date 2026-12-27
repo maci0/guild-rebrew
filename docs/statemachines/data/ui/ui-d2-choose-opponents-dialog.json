@@ -114,7 +114,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseOpponentsDialog:?"
+   "src": "d2_RunChooseOpponentsDialog:39"
   },
   {
    "from": "open",
@@ -128,7 +128,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseOpponentsDialog:?"
+   "src": "d2_RunChooseOpponentsDialog:39"
   }
  ],
  "notes": [

@@ -200,7 +200,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunProfessionSelectDialog:?",
+      "src": "d2_RunProfessionSelectDialog:97",
       "doc": "The player backs out with the right mouse button. The profession stays as it is."
     },
     {

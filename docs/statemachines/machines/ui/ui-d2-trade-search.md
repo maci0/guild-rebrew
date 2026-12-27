@@ -55,7 +55,7 @@ stateDiagram-v2
 | 3 | Dialog open | pick-good | `workers_selected != 0` | Wait for the command | The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it. | `sent = 1` | `cm_SendCopyEntityData` | `d2_RunRohstoffsuchenDialog:180` |
 | 4 | Dialog open | pick-good |  | Dialog open | The player picks a good without any worker selected. A message box says so and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:193` |
 | 5 | Wait for the command | command-done |  | Dialog open | The server processed the search order. The worker selection is cleared and the dialog takes input again. |  | `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:184` |
-| 6 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunRohstoffsuchenDialog:?` |
+| 6 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunRohstoffsuchenDialog:199` |
 | 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunRohstoffsuchenDialog:96` |
 
 ## Events
@@ -89,6 +89,6 @@ stateDiagram-v2
 
 - Addresses: GOLD 0x00585030, GOLDDE 0x00584d70, GOLDTL 0x0058d5f0 and GOLDDETL 0x005732b0.
 - Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (d2_RunRohstoffsuchenDialog:22-39).
-- The right button is only read in frames without a button action (else-if at d2_RunRohstoffsuchenDialog:?).
+- The right button is only read in frames without a button action (else-if at d2_RunRohstoffsuchenDialog:199).
 - When cm_SendCopyEntityData returns -1 the wait is skipped (d2_RunRohstoffsuchenDialog:182).
 - The unused worker ids of the packet are filled with a step of 2 (d2_RunRohstoffsuchenDialog:177: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1.

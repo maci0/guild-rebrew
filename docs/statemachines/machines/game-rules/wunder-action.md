@@ -57,7 +57,7 @@ stateDiagram-v2
 | 6 | Miracle dialog open | click-ok | `blocker_ok` | Returned | The player confirms and can afford it: 4 points are spent, a random miracle happens and the dialog closes. | `x194 -= 4`<br>`effect = roll`<br>`ret = 1`<br>returns `1` | `d2_CheckActionBlocker` `cm_RequestModifyHealth` `gm_RandomMod` `gm_ApplyMiracleEffect` `d2_DestroyForm` | `gm_HandleWunder:32` |
 | 7 | Miracle dialog open | click-ok | `!blocker_ok` | Miracle dialog open | The player confirms with fewer than 4 points: message 0x74 says so and the dialog stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleWunder:29` |
 | 8 | Miracle dialog open | click-cancel |  | Returned | The player cancels; no points are spent. | `ret = 0`<br>returns `0` | `d2_DestroyForm` | `gm_HandleWunder:36` |
-| 9 | Miracle dialog open | right-click |  | Returned | A right click dismisses the dialog without a miracle. | `ret = 0`<br>returns `0` | `d2_DestroyForm` | `gm_HandleWunder:?` |
+| 9 | Miracle dialog open | right-click |  | Returned | A right click dismisses the dialog without a miracle. | `ret = 0`<br>returns `0` | `d2_DestroyForm` | `gm_HandleWunder:40` |
 
 ## Events
 

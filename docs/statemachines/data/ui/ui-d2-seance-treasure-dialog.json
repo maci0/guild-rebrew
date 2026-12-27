@@ -170,7 +170,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceTreasureDialog:?",
+      "src": "d2_RunSeanceTreasureDialog:74",
       "doc": "The player dismisses the result with the right mouse button."
     },
     {

@@ -57,9 +57,9 @@ stateDiagram-v2
 | 0 | No search | start | `mode == 1 && saved_ok` | Name written | The same person as in an earlier placeholder is named again. | returns `1` | `gm_LookupEntityRecordById` | `hst_HandleRndGildenmeister:62` |
 | 1 | No search | start | `mode == 1` | Nobody fits | The remembered person has died or lost the office since. | returns `0` |  | `hst_HandleRndGildenmeister:59` |
 | 2 | No search | start |  | Walking the people list | A random starting point in the list is drawn. | `left = 768`<br>`npc_found = 0` | `gm_RandomMod` | `hst_HandleRndGildenmeister:66` |
-| 3 | Walking the people list | next-person | `fits && who == 0` | Person found | Anybody may be picked and this person fits. |  |  | `hst_HandleRndGildenmeister:?` |
-| 4 | Walking the people list | next-person | `fits && who == 1 && !is_player` | Person found | Only computer characters are wanted and this one fits. |  |  | `hst_HandleRndGildenmeister:?` |
-| 5 | Walking the people list | next-person | `fits && who == 2 && is_player` | Person found | A player with the wanted office was found; players are preferred here. |  |  | `hst_HandleRndGildenmeister:?` |
+| 3 | Walking the people list | next-person | `fits && who == 0` | Person found | Anybody may be picked and this person fits. |  |  | `hst_HandleRndGildenmeister:69` |
+| 4 | Walking the people list | next-person | `fits && who == 1 && !is_player` | Person found | Only computer characters are wanted and this one fits. |  |  | `hst_HandleRndGildenmeister:84` |
+| 5 | Walking the people list | next-person | `fits && who == 2 && is_player` | Person found | A player with the wanted office was found; players are preferred here. |  |  | `hst_HandleRndGildenmeister:106` |
 | 6 | Walking the people list | next-person | `fits && who == 2 && left > 1` | Walking the people list | A suitable computer character is kept in reserve in case no player fits. | `npc_found = 1`<br>`left = left - 1` |  | `hst_HandleRndGildenmeister:103` |
 | 7 | Walking the people list | next-person | `left > 1` | Walking the people list | This person does not fit and the search goes on. | `left = left - 1` |  | `hst_HandleRndGildenmeister:75` |
 | 8 | Walking the people list | next-person | `npc_found \|\| (fits && who == 2)` | Person found | The whole list was searched without a fitting player, so the reserve computer character is used. | `left = 0` |  | `hst_HandleRndGildenmeister:117` |

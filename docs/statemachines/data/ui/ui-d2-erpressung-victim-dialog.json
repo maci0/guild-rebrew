@@ -156,7 +156,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog is dismissed without a decision.",
-      "src": "gm_HandleErpressung:?"
+      "src": "gm_HandleErpressung:78"
     }
   ],
   "notes": [

@@ -124,7 +124,7 @@
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDeathPactDialog:?"
+   "src": "d2_RunDeathPactDialog:26"
   }
  ],
  "notes": [

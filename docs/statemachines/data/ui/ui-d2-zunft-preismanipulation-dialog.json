@@ -183,7 +183,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog:?",
+      "src": "d2_RunZunftPreismanipulationDialog:63",
       "doc": "The player right clicks to leave."
     },
     {

@@ -164,7 +164,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The result keeps its value, 0 unless a button fired in the same frame.",
-   "src": "d2_ShowGreenMessageBox:?"
+   "src": "d2_ShowGreenMessageBox:71"
   },
   {
    "from": "open",

@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Buffer not locked | lock | `mode == 2 \|\| mode == 4` | Buffer locked | Memory buffer modes need no lock: the pointer is the engine's own frame buffer. | `ret = 1` |  | `dd_LockDrawingBuffer:?` |
+| 0 | Buffer not locked | lock | `mode == 2 \|\| mode == 4` | Buffer locked | Memory buffer modes need no lock: the pointer is the engine's own frame buffer. | `ret = 1` |  | `dd_LockDrawingBuffer:8` |
 | 1 | Buffer not locked | lock | `mode == 0` | Buffer locked | GDI mode: when a DIB section exists its pointer is used with negative pitch and row step, because Windows DIBs are stored bottom row first; otherwise the memory buffer is used. | `ret = 1` |  | `dd_LockDrawingBuffer:13` |
 | 2 | Buffer not locked | lock | `mode == 1 \|\| mode == 3` | Locking the DirectDraw surface | Surface modes: dd_LockDrawingBuffer calls dd_LockPrimarySurface, the WithWait variant calls d3_LockSurface with flags 0. |  | `dd_LockPrimarySurface` `d3_LockSurface` | `dd_LockDrawingBuffer:27` |
 | 3 | Buffer not locked | lock |  | Buffer not locked | An unknown display mode cannot be locked. | `ret = 0` |  | `dd_LockDrawingBuffer:31` |

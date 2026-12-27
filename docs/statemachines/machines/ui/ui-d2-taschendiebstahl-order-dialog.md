@@ -49,7 +49,7 @@ stateDiagram-v2
 | 2 | Dialog open | confirm | `selected_count == 0` | Dialog open | The player confirms without any character selected. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenTaschendiebstahlDialog:69` |
 | 3 | Dialog open | confirm |  | Dialog open | The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges. | `result = 1`<br>`sent = 1`<br>`close_requested = 2` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_OpenTaschendiebstahlDialog:73` |
 | 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog:95` |
-| 5 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog without ordering anything. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog:?` |
+| 5 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog without ordering anything. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog:23` |
 | 6 | Dialog open | automatic | `close_requested != 0` | Closed | The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed. |  | `d2_DestroyForm` | `d2_OpenTaschendiebstahlDialog:99` |
 
 ## Events

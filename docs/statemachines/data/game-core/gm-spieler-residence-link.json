@@ -208,7 +208,7 @@
       "event": "own-residence",
       "guard": "better",
       "doc": "A residence of equal or higher prototype index replaces the current home.",
-      "src": "gm_AssignBuildingOwner:?"
+      "src": "gm_AssignBuildingOwner:35"
     },
     {
       "from": "housed",

@@ -47,7 +47,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Price check | call | `!canPay` | Returned 0: cannot pay | The player lacks the money for this guild action. | `result = 0` |  | `d2_RunZunftLevel2Dialog:22` |
 | 1 | Price check | call |  | Form LOCATIONS ZUNFTHAUS LEVEL2 open | The offer is shown with the price and the target building. | `result = 1` | `d2_LoadForm` | `d2_RunZunftLevel2Dialog:31` |
-| 2 | Form LOCATIONS ZUNFTHAUS LEVEL2 open | rmb |  | Form destroyed | The player right clicks to decline. | `closeCode = 1` | `d2_DestroyForm` | `d2_RunZunftLevel2Dialog:?` |
+| 2 | Form LOCATIONS ZUNFTHAUS LEVEL2 open | rmb |  | Form destroyed | The player right clicks to decline. | `closeCode = 1` | `d2_DestroyForm` | `d2_RunZunftLevel2Dialog:52` |
 | 3 | Form LOCATIONS ZUNFTHAUS LEVEL2 open | pick-yes | `canPay` | Form destroyed | Request kind 2 with the target id and the cost. | `executed = 1`<br>`closeCode = 2` | `gm_ExecZunftAufruhr` `d2_DestroyForm` | `d2_RunZunftLevel2Dialog:56` |
 | 4 | Form LOCATIONS ZUNFTHAUS LEVEL2 open | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. | `closeCode = 1` | `d2_DestroyForm` | `d2_RunZunftLevel2Dialog:74` |
 

@@ -308,13 +308,13 @@ Machine: [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md
 
 The pact prompt can take payment from the local player and set the rescue flag on that character. The ageing routine only consumes the flag to restore health for characters outside player kinds 6 and 7.
 
-Machine: [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) · Evidence: `GOLDTL 0x00579460`, `GOLDTL 0x00579390`, `GOLDTL 0x004fe5f0`, `he_HandleDeathPactPrompt:?`, `he_AcceptDeathPactPayment:11`, `gm_AgeAndUpdateEntity:219` · Basis: byte-verified C source
+Machine: [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) · Evidence: `GOLDTL 0x00579460`, `GOLDTL 0x00579390`, `GOLDTL 0x004fe5f0`, `he_HandleDeathPactPrompt:55`, `he_AcceptDeathPactPayment:11`, `gm_AgeAndUpdateEntity:219` · Basis: byte-verified C source
 
 ### The progress overlay leaves a fade slot occupied
 
 When the progress overlay finishes, it starts a fade with flag 2 and discards the returned pointer. The sweep frees overlays marked with flag 8, so this path leaves its slot occupied. The fade allocator returns null when all 32 slots are in use.
 
-Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `d2_UpdateProgressOverlay:?`, `d2_StartScreenFade:19` · Basis: byte-verified C source
+Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `d2_UpdateProgressOverlay:94`, `d2_StartScreenFade:19` · Basis: byte-verified C source
 
 ### A trade order can pass the reserve check below reserve
 
@@ -900,7 +900,7 @@ Machine: [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.m
 
 The person-remark handler makes a random draw and discards the result before picking a topic. Topic and text selection can draw again from the same game random stream.
 
-Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `d2_UpdateHoverTooltip:?`, `d2_UpdateHoverTooltip:57`, `d2_UpdateHoverTooltip:81`, `d2_UpdateHoverTooltip:271`, `gm_RandomMod:1` · Basis: byte-verified C source
+Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `d2_UpdateHoverTooltip:30`, `d2_UpdateHoverTooltip:57`, `d2_UpdateHoverTooltip:81`, `d2_UpdateHoverTooltip:271`, `gm_RandomMod:1` · Basis: byte-verified C source
 
 ### Employee deaths and accidents share a message filter
 
@@ -1056,7 +1056,7 @@ Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Ev
 
 Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. This write is local, not a command.
 
-Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:?` · Basis: byte-verified C source
+Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:101` · Basis: byte-verified C source
 
 ### Skipping the birth scene can skip game random draws
 

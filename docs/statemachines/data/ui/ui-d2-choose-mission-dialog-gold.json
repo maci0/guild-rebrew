@@ -137,7 +137,7 @@
         "close_requested = 1"
       ],
       "doc": "The player backs out of the mission menu. The caller receives 0xff, which means no choice.",
-      "src": "GOLD.d2_RunChooseMissionDialog:?"
+      "src": "GOLD.d2_RunChooseMissionDialog:47"
     },
     {
       "from": "open",

@@ -274,7 +274,7 @@
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunErpressungDialog:?"
+      "src": "d2_RunErpressungDialog:131"
     }
   ],
   "notes": [

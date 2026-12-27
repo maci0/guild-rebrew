@@ -197,7 +197,7 @@
       "to": "free",
       "event": "close-all",
       "doc": "All windows are being closed and this record is not in use, so it is skipped.",
-      "src": "d2_CloseAllWindows:?"
+      "src": "d2_CloseAllWindows:7"
     }
   ],
   "notes": [

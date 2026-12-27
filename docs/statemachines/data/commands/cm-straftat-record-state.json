@@ -190,7 +190,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_UpdateStraftatState:?",
+      "src": "cm_UpdateStraftatState:15",
       "doc": "A trial starts but the accuser has no evidence for this crime. It stays open."
     },
     {

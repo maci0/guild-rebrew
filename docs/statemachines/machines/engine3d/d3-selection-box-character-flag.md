@@ -64,7 +64,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The rectangle end point follows the cursor, clamped to the viewport (d3_UpdateSelectionBoxCharacters:?).
+- The rectangle end point follows the cursor, clamped to the viewport (d3_UpdateSelectionBoxCharacters:20,24).
 - The box centre is computed by adding the first corner eight times and dividing by 8, so the first corner is used, not the true centre (comment at d3_UpdateSelectionBoxCharacters:65).
 - Without an open rectangle the flags keep their last values (d3_UpdateSelectionBoxCharacters:17).
 - Who reads +0x188 to build the selection is not covered by this machine.

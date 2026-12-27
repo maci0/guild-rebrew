@@ -180,7 +180,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog:?",
+      "src": "d2_ShowFriedhofGehilfenDialog:37",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {

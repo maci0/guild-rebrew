@@ -202,7 +202,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunCharacterDebugDialog:?"
+      "src": "d2_RunCharacterDebugDialog:94"
     }
   ],
   "notes": [

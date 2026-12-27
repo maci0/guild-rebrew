@@ -401,7 +401,7 @@
       ],
       "returns": "2",
       "doc": "A right click dismisses the confirmation without ordering anything.",
-      "src": "gm_HandleVerhoer:?"
+      "src": "gm_HandleVerhoer:96"
     }
   ],
   "notes": [

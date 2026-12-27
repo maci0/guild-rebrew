@@ -173,7 +173,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The player ticks the money to send.",
-      "src": "d2_RunGeldleiheWechselDialog:?"
+      "src": "d2_RunGeldleiheWechselDialog:120"
     },
     {
       "from": "item",
@@ -294,21 +294,21 @@
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeldleiheWechselDialog:?"
+      "src": "d2_RunGeldleiheWechselDialog:120"
     },
     {
       "from": "item",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeldleiheWechselDialog:?"
+      "src": "d2_RunGeldleiheWechselDialog:120"
     },
     {
       "from": "busy",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeldleiheWechselDialog:?"
+      "src": "d2_RunGeldleiheWechselDialog:125"
     }
   ],
   "notes": [

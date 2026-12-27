@@ -176,7 +176,7 @@
     "ret = 0xff"
    ],
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseMissionDialog:?"
+   "src": "d2_RunChooseMissionDialog:36"
   },
   {
    "from": "open",
@@ -186,7 +186,7 @@
     "ret = 0xff"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseMissionDialog:?"
+   "src": "d2_RunChooseMissionDialog:36"
   },
   {
    "from": "open",
@@ -196,7 +196,7 @@
     "ret = 0xff"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseMissionDialog:?"
+   "src": "d2_RunChooseMissionDialog:36"
   }
  ],
  "notes": [

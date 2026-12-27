@@ -197,14 +197,14 @@
         "he_PostEntityMessage"
       ],
       "doc": "The player spends the points. The used flag is set and a player controlled target gets message 0x420e.",
-      "src": "d2_RunEhrerbietungDialog:?"
+      "src": "d2_RunEhrerbietungDialog:72"
     },
     {
       "from": "ask",
       "to": "ask",
       "event": "click-ok",
       "doc": "The player lacks the points; the dialog stays.",
-      "src": "d2_RunEhrerbietungDialog:?"
+      "src": "d2_RunEhrerbietungDialog:72"
     },
     {
       "from": "ask",
@@ -218,7 +218,7 @@
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunEhrerbietungDialog:?"
+      "src": "d2_RunEhrerbietungDialog:67"
     }
   ],
   "notes": [

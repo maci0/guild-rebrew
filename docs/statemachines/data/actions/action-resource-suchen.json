@@ -202,7 +202,7 @@
         "he_FreeAction"
       ],
       "doc": "Nothing to find: releases the slots and frees the record without a message.",
-      "src": "he_RunResourceSuchen:?"
+      "src": "he_RunResourceSuchen:95"
     },
     {
       "from": "sm1",
@@ -216,7 +216,7 @@
         "he_FreeAction"
       ],
       "doc": "The search was broken off and the workers are free. The action slot of every entity that points at this record is cleared, then the record is freed.",
-      "src": "he_RunResourceSuchen:?"
+      "src": "he_RunResourceSuchen:108"
     },
     {
       "from": "s0",

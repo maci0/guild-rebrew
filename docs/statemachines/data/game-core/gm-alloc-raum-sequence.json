@@ -101,14 +101,14 @@
         "ret = 0"
       ],
       "doc": "Not enough room in the object table, or no tables: the room is not created.",
-      "src": "gm_AllocRaum:?"
+      "src": "gm_AllocRaum:14"
     },
     {
       "from": "check",
       "to": "alloc-room",
       "event": "step",
       "doc": "The tables are loaded and enough object records are free, so the room can be built.",
-      "src": "gm_AllocRaum:?"
+      "src": "gm_AllocRaum:14"
     },
     {
       "from": "alloc-room",

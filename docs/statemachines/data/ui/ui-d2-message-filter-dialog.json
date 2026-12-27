@@ -99,7 +99,7 @@
         "close_requested = 1",
         "applied = 1"
       ],
-      "src": "d2_RunMessageFilterDialog:?",
+      "src": "d2_RunMessageFilterDialog:24",
       "calls": [
         "d2_ToggleMessageFilterFlag"
       ],
@@ -113,7 +113,7 @@
         "close_requested = 1",
         "applied = 1"
       ],
-      "src": "d2_RunMessageFilterDialog:?",
+      "src": "d2_RunMessageFilterDialog:24",
       "calls": [
         "d2_ToggleMessageFilterFlag"
       ],

@@ -70,7 +70,7 @@ stateDiagram-v2
 | 8 | Victim list shown | click-person | `evidence < 3` | Victim list shown | Fewer than three pieces of evidence are not enough; a message says so. |  | `d2_ShowModalMessageBox` | `d2_RunErpressungDialog:117` |
 | 9 | Victim list shown | click-person | `deal_closed` | Returned 0x20 or 0x92 | The blackmail is carried out and the list closes. | `ret = 0x92` | `gm_HandleErpressung` | `d2_RunErpressungDialog:121` |
 | 10 | Victim list shown | click-person |  | Victim list shown | The attempt was made but the handler asks to keep the list open. | `ret = 0x92` | `gm_HandleErpressung` | `d2_RunErpressungDialog:124` |
-| 11 | Victim list shown | right-click |  | Returned 0x20 or 0x92 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunErpressungDialog:?` |
+| 11 | Victim list shown | right-click |  | Returned 0x20 or 0x92 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunErpressungDialog:131` |
 
 ## Events
 

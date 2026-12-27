@@ -69,7 +69,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Alchemist present? | The player opens the alchemist contract. The game looks up the hired alchemist and what he is doing. |  | `ahm_GetWorkshopOwner` `he_GetActionProgress` `d2_LoadForm` | `d2_RunAlchemistryWorkshopDialog:34` |
 | 1 | Alchemist present? | automatic | `!has_owner` | Open without alchemist | No alchemist is hired. The dialog only shows a text saying so. |  |  | `d2_RunAlchemistryWorkshopDialog:49` |
 | 2 | Alchemist present? | automatic |  | Workshop panel open | An alchemist is hired. His skill bars and the training and dismiss buttons are drawn. |  | `d2_AddWindowValueGauge` `d2_AddWindowTextButton` `d2_DrawSegmentedBar` `d2_GetWindowListItem` | `d2_RunAlchemistryWorkshopDialog:60` |
-| 3 | Open without alchemist | right-click |  | Open without alchemist | The player right-clicks to dismiss the empty contract dialog. | `close_requested = 1` |  | `d2_RunAlchemistryWorkshopDialog:?` |
+| 3 | Open without alchemist | right-click |  | Open without alchemist | The player right-clicks to dismiss the empty contract dialog. | `close_requested = 1` |  | `d2_RunAlchemistryWorkshopDialog:53` |
 | 4 | Open without alchemist | automatic | `close_requested` | Closed | The empty contract dialog is removed from the screen. |  | `d2_DestroyForm` | `d2_RunAlchemistryWorkshopDialog:56` |
 | 5 | Workshop panel open | refresh |  | Reload the alchemist | The alchemist started or finished a task, or some game time passed. The panel is rebuilt so the bars show current values. |  | `ahm_GetWorkshopOwner` | `d2_RunAlchemistryWorkshopDialog:174` |
 | 6 | Reload the alchemist | automatic | `!has_owner` | Closed | The alchemist is gone after the refresh. The dialog closes on its own after one more frame. |  | `main_RunFrameLoop` `d2_DestroyForm` | `d2_RunAlchemistryWorkshopDialog:176` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 | 12 | Workshop panel open | fire-button |  | Dismiss confirmation | The player presses the dismiss button. The panel is hidden and a dialog asks whether to fire the alchemist. |  | `d2_SetFormVisibility` `d2_ConfirmFireAlchemist` | `d2_RunAlchemistryWorkshopDialog:266` |
 | 13 | Dismiss confirmation | sub-closed | `fire_confirmed` | Workshop panel open | The player confirmed firing the alchemist. The contract panel has nothing left to show and closes. | `close_requested = 1` | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:268` |
 | 14 | Dismiss confirmation | sub-closed |  | Workshop panel open | The player kept the alchemist. The contract panel is shown again. |  | `d2_SetFormVisibility` | `d2_RunAlchemistryWorkshopDialog:271` |
-| 15 | Workshop panel open | right-click |  | Workshop panel open | The player right-clicks to dismiss the contract panel. | `close_requested = 1` |  | `d2_RunAlchemistryWorkshopDialog:?` |
+| 15 | Workshop panel open | right-click |  | Workshop panel open | The player right-clicks to dismiss the contract panel. | `close_requested = 1` |  | `d2_RunAlchemistryWorkshopDialog:249` |
 | 16 | Workshop panel open | automatic | `close_requested` | Closed | The contract panel is removed and the camera returns to the room. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunAlchemistryWorkshopDialog:274` |
 
 ## Events

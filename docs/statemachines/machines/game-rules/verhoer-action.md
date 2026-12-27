@@ -78,7 +78,7 @@ stateDiagram-v2
 | 14 | Confirm dialog open | click-ok | `blocker_ok` | Returned | The player confirms and can afford it: the office command unseats the target, 8 points are paid, the round flag is set and the game waits for the flag change before the dialog closes. A target of kind 6 or 7 gets message 0x1e10. | `slot_arg = hour > 0xd ? 0xff : 3`<br>`x194 -= 8`<br>`used = 1`<br>`ret = 0x91`<br>returns `0x91` | `d2_CheckActionBlocker` `amt_SendOfficeCommand` `gm_ModifyHealth` `cm_RequestChangeBits` `cm_GetCommandStatus` `cm_StepCommandQueue` `io_FormatTextBuffer` `he_PostEntityMessage` `d2_DestroyForm` | `gm_HandleVerhoer:86` |
 | 15 | Confirm dialog open | click-ok | `!blocker_ok` | Confirm dialog open | The player confirms but has fewer than 8 points; message 0x74 says so and the dialog stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleVerhoer:72` |
 | 16 | Confirm dialog open | click-cancel |  | Returned | The player cancels; nothing is spent. | returns `2` | `d2_DestroyForm` | `gm_HandleVerhoer:92` |
-| 17 | Confirm dialog open | right-click |  | Returned | A right click dismisses the confirmation without ordering anything. | returns `2` | `d2_DestroyForm` | `gm_HandleVerhoer:?` |
+| 17 | Confirm dialog open | right-click |  | Returned | A right click dismisses the confirmation without ordering anything. | returns `2` | `d2_DestroyForm` | `gm_HandleVerhoer:96` |
 
 ## Events
 

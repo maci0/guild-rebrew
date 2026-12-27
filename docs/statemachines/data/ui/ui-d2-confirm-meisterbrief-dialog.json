@@ -164,7 +164,7 @@
         "close_requested = 1"
       ],
       "doc": "A right click leaves the dialog without a request.",
-      "src": "d2_ConfirmMeisterbrief:?"
+      "src": "d2_ConfirmMeisterbrief:34"
     },
     {
       "from": "open",

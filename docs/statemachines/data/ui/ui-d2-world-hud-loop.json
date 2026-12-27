@@ -294,7 +294,7 @@
         "d3_FocusCameraOnEntity"
       ],
       "doc": "Needs the right button up and no active camera animation.",
-      "src": "d2_RunWorldHudLoop:?"
+      "src": "d2_RunWorldHudLoop:130"
     },
     {
       "from": "interior",

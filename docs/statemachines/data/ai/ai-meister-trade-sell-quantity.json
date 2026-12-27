@@ -89,7 +89,7 @@
       "actions": [
         "qty = 0"
       ],
-      "src": "ai_CollectBuildingGoodsPlan:?",
+      "src": "ai_CollectBuildingGoodsPlan:30",
       "doc": "The goods table is rebuilt; earlier sale plans are forgotten."
     },
     {
