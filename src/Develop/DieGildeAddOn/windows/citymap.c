@@ -132,10 +132,10 @@ void d2_RunPersonDialog(char*);
 
 #if defined(REBREW_GOLD)
 extern short g_14683c2;
-extern int g_6f4ee4;
-extern int g_6f4ee8;
-extern short g_f8a674;
-extern short g_f8a676;
+#if defined(REBREW_GOLD)
+extern short d2_MouseX;
+extern short d2_MouseY;
+#endif
 void ShowPersonTooltip(char*);
 int d2_CreateElement(short x, short y, int type);
 #else
@@ -648,9 +648,9 @@ int d2_UpdateWindowDrag(char* w)
 		d2_GoldDragSavedMouseLeftBound = io_MouseLeftBound;
 		d2_GoldDragSavedMouseTopBound = io_MouseTopBound;
 		io_MouseLeftBound = d2_GoldDragStartCursorX - d2_GoldDragStartWindowX;
-		io_MouseRightBound = g_6f4ee8 - d2_GoldDragStartWindowX - 0x200 + d2_GoldDragStartCursorX;
+		io_MouseRightBound = d2_CityMapWidth - d2_GoldDragStartWindowX - 0x200 + d2_GoldDragStartCursorX;
 		io_MouseTopBound = d2_GoldDragStartCursorY - d2_GoldDragStartWindowY;
-		io_MouseBottomBound = g_6f4ee4 - d2_GoldDragStartWindowY - 0x168 + d2_GoldDragStartCursorY;
+		io_MouseBottomBound = d2_CityMapHeight - d2_GoldDragStartWindowY - 0x168 + d2_GoldDragStartCursorY;
 	}
 	else if (io_MiddleButtonHeld == 0) {
 		if (d2_GoldWindowDragActive != 0) {
@@ -661,7 +661,7 @@ int d2_UpdateWindowDrag(char* w)
 			d2_GoldDragStartCursorY = 0;
 			io_MouseTopBound = d2_GoldDragSavedMouseTopBound;
 			CursorOsBypass = 1;
-			io_SetMouseCursorPos(g_f8a674, g_f8a676);
+			io_SetMouseCursorPos(d2_MouseX, d2_MouseY);
 			d2_GoldWindowDragActive = 0;
 			return 0;
 		}

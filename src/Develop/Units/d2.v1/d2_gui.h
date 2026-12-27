@@ -496,8 +496,13 @@ void d2_MarkDialogFormControls(int mark);
 extern int io_MouseBottomBound;
 extern int io_MouseRightBound;
 extern int io_MouseTopBound;
+#if defined(REBREW_GOLD)
+extern short d2_MouseX;
+extern short d2_MouseY;
+#else
 extern int d2_MouseX;
 extern int d2_MouseY;
+#endif
 extern int d2_NetLobbyForm;
 int d2_NextPowerOfTwo(int n);
 char* lb_GetNextChatRecord(void);

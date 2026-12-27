@@ -353,27 +353,19 @@ void d2_PositionControl(short x, short y, int id);
 int d2_CreateElement(short x, short y, int type);
 int d2_MeasureTextWidth(const char* text, int font);
 extern int d2_HeadlineGoldBigResourceId;
-extern int g_6ed9d4;
-extern int g_6f045c;
-extern int g_6f0458;
-extern char* g_6ed9cc;
-extern unsigned char g_6ed9d0;
-extern char* g_6ed918;
-extern unsigned char g_6ed98c;
 int d2_LockSurface(char*);
 int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
 int d2_UnlockSurface(void*);
 int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
-extern short g_f8a674;
-extern short g_f8a676;
+extern short d2_MouseX;
+extern short d2_MouseY;
 extern int tb_AnimationTicks;
 extern Control* d2_GoldControlTable;
 int d2_CreateSurface(int* descriptor, int flags);
 int d2_GetResourceBankEntry(int bank, unsigned int index);
 extern char io_ShiftKeyDown[];
 extern char g_14681f6;
-extern int g_f8ab68;
 extern char* d2_MouseSoundBank;
 void d2_NoOp(int);
 int d2_UpdateSelectedControl(void);
@@ -483,8 +475,13 @@ int d2_GoldSavedMouseTopBound;
 int d2_SavedMouseTopBound;
 #endif
 int tp_d2_HoveredControl;
+#if defined(REBREW_GOLD)
+short d2_MouseX;
+short d2_MouseY;
+#else
 int d2_MouseX;
 int d2_MouseY;
+#endif
 
 #if !defined(REBREW_GOLD)
 D2_HUD_RECT_SLOT d2_HudRectSlots[64];
@@ -495,11 +492,7 @@ TexSlot d2_OverlayLargeTexSlot;
 int d2_MousePreviousButton;
 TexSlot d2_OverlayTexSlots[3];
 
-#ifdef REBREW_GOLD
-int d2_ActiveFormId;
-#else
 int he_ActivePromptActorId;
-#endif
 int d2_HoverLatchedFlag;
 int d2_HoveredControlId;
 int d2_HoveredWindow;
@@ -671,20 +664,20 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	char* cur;
 	char label[64];
 
-	if (g_6ed9d4 != 0) {
+	if (d2_SuppressOverlay != 0) {
 		return;
 	}
 	had_surface = *(int*) (obj + 0x34);
 	if (had_surface == 0 && d2_LockSurface(obj) == 0) {
 		return;
 	}
-	old_x = g_6f0458;
-	old_y = g_6f045c;
+	old_x = d2_ClipLeft;
+	old_y = d2_ClipTop;
 	old_width = d2_ClipRight;
 	old_height = d2_ClipBottom;
 	d2_SetClipRect(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
 	if (d2_OverlayAnimSlotId == -1) {
-		d2_DrawSpriteFromSet(x, y, (int) obj, g_6ed9cc, g_6ed9d0);
+		d2_DrawSpriteFromSet(x, y, (int) obj, (char*) d2_CursorShapeBank, (unsigned char) d2_CursorStateId);
 	}
 	else {
 		d2_AnimationSlots[d2_OverlayAnimSlotId].x = x;
@@ -698,10 +691,10 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	for (;;) {
 		entry = (int*) cur;
 		if (*entry != -1) {
-			px = x + *(short*) (g_6ed918 + d2_MouseCursorResourceId * 84 + 80) + index % 3 * 26;
+			px = x + *(short*) (d2_FileObjTable + d2_MouseCursorResourceId * 84 + 80) + index % 3 * 26;
 			py = (d2_FontHeight + 26) * (index / 3) + y;
 			resource = (char*) d2_GetResourceData(*entry);
-			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, g_6ed98c, -2, 0)) {
+			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, d2_ResourceOffset, -2, 0)) {
 				font = entry[1];
 				if (*entry >= 0xdf && *entry < 0x3bb) {
 					if (font != -1) {
@@ -881,22 +874,22 @@ void d2_UpdateMouseHoverAndScroll(void)
 	int i;
 
 	sel = -1;
-	if (d2_HoveredControlId != d2_HoverPreviousControlId || g_f8a674 < d2_GoldHoverAnchorX - 5 ||
-		g_f8a676 < (ay = d2_GoldHoverAnchorY) - 5 || g_f8a674 > d2_GoldHoverAnchorX + 5 || g_f8a676 > ay + 5 ||
+	if (d2_HoveredControlId != d2_HoverPreviousControlId || d2_MouseX < d2_GoldHoverAnchorX - 5 ||
+		d2_MouseY < (ay = d2_GoldHoverAnchorY) - 5 || d2_MouseX > d2_GoldHoverAnchorX + 5 || d2_MouseY > ay + 5 ||
 		io_LeftButtonHeld != 0) {
 		d2_HoverLatchedFlag = -1;
 		d2_HoverStartTime = tb_AnimationTicks;
 		d2_HoverPendingFlag = 0;
-		d2_GoldHoverAnchorX = g_f8a674;
-		d2_GoldHoverAnchorY = g_f8a676;
+		d2_GoldHoverAnchorX = d2_MouseX;
+		d2_GoldHoverAnchorY = d2_MouseY;
 	}
 	if (d2_HoverLatchedFlag == -1) {
 		if (d2_HoveredControlId == -1 || io_MiddleButtonHeld == 0) {
 			goto done;
 		}
 		d2_HoverLatchedFlag = d2_HoveredControlId;
-		d2_GoldHoverAnchorX = g_f8a674;
-		d2_GoldHoverAnchorY = g_f8a676;
+		d2_GoldHoverAnchorX = d2_MouseX;
+		d2_GoldHoverAnchorY = d2_MouseY;
 		d2_HoverPendingFlag = 1;
 	}
 	else if (d2_HoverPendingFlag == 0) {
@@ -905,15 +898,15 @@ void d2_UpdateMouseHoverAndScroll(void)
 	if (io_MiddleButtonHeld == 0) {
 		d2_HoverLatchedFlag = -1;
 		d2_HoverStartTime = tb_AnimationTicks;
-		d2_GoldHoverAnchorX = g_f8a674;
-		d2_GoldHoverAnchorY = g_f8a676;
+		d2_GoldHoverAnchorX = d2_MouseX;
+		d2_GoldHoverAnchorY = d2_MouseY;
 		d2_HoverPendingFlag = 0;
 		io_ClearInputButtonFlags(0x10);
 	}
 done:
 	d2_HoverPreviousControlId = d2_HoveredControlId;
-	d2_HoverPreviousX = g_f8a674;
-	d2_HoverPreviousY = g_f8a676;
+	d2_HoverPreviousX = d2_MouseX;
+	d2_HoverPreviousY = d2_MouseY;
 	if (d2_CurrentFont != -1) {
 		sel = d2_CurrentFont;
 	}
@@ -1257,7 +1250,7 @@ void d2_HandleTextInput(void)
 					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
 					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-					g_f8ab68 = 0;
+					d2_ActiveControlIdleState = 0;
 					break;
 				}
 			}
@@ -1276,7 +1269,7 @@ void d2_HandleTextInput(void)
 					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
 					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-					g_f8ab68 = 0;
+					d2_ActiveControlIdleState = 0;
 					break;
 				}
 			}
@@ -2116,9 +2109,9 @@ typedef GOLD_GUI_WINDOW M_WIN_T;
 #define M_RECTS ((MouseRect*) d2_MouseRects)
 #define M_RADIO g_00fa5aa4
 #define M_SCROLL_CB d2_NoOp
-#define M_FORM_ID d2_ActiveFormId
-#define M_X g_f8a674
-#define M_Y g_f8a676
+#define M_FORM_ID he_ActivePromptActorId
+#define M_X d2_MouseX
+#define M_Y d2_MouseY
 #else
 #define M_OFF(g, t) (t)
 typedef int M_DIM_T;
@@ -2153,7 +2146,7 @@ void d2_ProcessMouseInput(void)
 	}
 #endif
 #ifdef REBREW_GOLD
-	d2_HoveredControlId = ((int (*)(short, short)) d2_HitTestGui)(g_f8a674, g_f8a676);
+	d2_HoveredControlId = ((int (*)(short, short)) d2_HitTestGui)(d2_MouseX, d2_MouseY);
 #else
 	d2_HoveredControlId = d2_HitTestGui(d2_MouseX, d2_MouseY);
 #endif

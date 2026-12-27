@@ -272,9 +272,6 @@ extern int g_14673a0;
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_SetLabelText(int index, char* text);
 void d2_SetElementFont(int id, int value);
-extern int g_6333fc;
-extern char* g_6ed980;
-extern int g_6ed938;
 extern short g_766320[];
 extern char* g_f8f080;
 extern SaveListWindowSlot g_f8f134[];
@@ -920,7 +917,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		count = 16;
 	}
 	for (i = 0; i < count; i++) {
-		file = vfs_Tfopen(records[i].filename, "rb", (struct VFS_DIR*) g_6333fc);
+		file = vfs_Tfopen(records[i].filename, "rb", (struct VFS_DIR*) (*(int*) &vfs_RootDir));
 		if (!file) {
 			continue;
 		}
@@ -934,11 +931,17 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			continue;
 		}
 		d2_SetForm(a, b);
-		element =
-			d2_CreateChildWindow(0, (short) (index * 130), (short) (*(short*) (g_6ed980 + 8) - 16), 0x82, 16, g_6ed938);
+		element = d2_CreateChildWindow(
+			0,
+			(short) (index * 130),
+			(short) (*(short*) (d2_CurrentWindow + 8) - 16),
+			0x82,
+			16,
+			d2_CurrentWindowId
+		);
 		items[index].win_id = element;
 		g_f8f134[element].font = 0x54;
-		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, -2, header + 0x9c, g_6ed938);
+		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, -2, header + 0x9c, d2_CurrentWindowId);
 		items[index].txt_id = element;
 		d2_SetElementFont(element, 0x53);
 		strcpy(items[index].title, header + 0x9c);
@@ -952,14 +955,21 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 				g_766320[x] = 0;
 				g_766320[119 * 160 + x] = 0;
 			}
-			d2_AddWindowRawElement(0, 0, 160, 120, g_766320, g_6ed938);
+			d2_AddWindowRawElement(0, 0, 160, 120, g_766320, d2_CurrentWindowId);
 		}
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x4c) = 1;
-		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (g_6ed980 + 8) - 0xa0;
+		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (d2_CurrentWindow + 8) - 0xa0;
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x1c0) = 3;
-		d2_CreateChildWindow(0xa4, 0x12, (short) (*(short*) (g_6ed980 + 8) - 0xb0), 0x6e, 16, g_6ed938);
-		g_f8f134[g_6ed938].font = 0x54;
-		g_f8f134[g_6ed938].state = 0;
+		d2_CreateChildWindow(
+			0xa4,
+			0x12,
+			(short) (*(short*) (d2_CurrentWindow + 8) - 0xb0),
+			0x6e,
+			16,
+			d2_CurrentWindowId
+		);
+		g_f8f134[d2_CurrentWindowId].font = 0x54;
+		g_f8f134[d2_CurrentWindowId].state = 0;
 		sprintf(text, "%i%c", *(int*) (header + 0x68), 0x11);
 		io_AppendText(
 			(char*) (0x1cc5),
@@ -991,20 +1001,33 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		}
 		d2_SetForm(a, b);
 		items[index].used = 0;
-		element =
-			d2_CreateChildWindow(0, (short) (index * 130), (short) (*(short*) (g_6ed980 + 8) - 16), 0x78, 16, g_6ed938);
+		element = d2_CreateChildWindow(
+			0,
+			(short) (index * 130),
+			(short) (*(short*) (d2_CurrentWindow + 8) - 16),
+			0x78,
+			16,
+			d2_CurrentWindowId
+		);
 		items[index].win_id = element;
 		g_f8f134[element].font = 0x54;
-		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, 0, items[index].label, g_6ed938);
+		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, 0, items[index].label, d2_CurrentWindowId);
 		items[index].txt_id = element;
 		d2_SetElementFont(element, 0x53);
-		d2_AddWindowRawElement(0, 0, 160, 120, g_766320, g_6ed938);
-		d2_AddElementToWindow(0x3c, 0x20, 0x4fb, g_6ed938);
+		d2_AddWindowRawElement(0, 0, 160, 120, g_766320, d2_CurrentWindowId);
+		d2_AddElementToWindow(0x3c, 0x20, 0x4fb, d2_CurrentWindowId);
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x4c) = 1;
-		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (g_6ed980 + 8) - 0xa0;
+		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (d2_CurrentWindow + 8) - 0xa0;
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x1c0) = 3;
-		d2_CreateChildWindow(0xa4, 0x18, (short) (*(short*) (g_6ed980 + 8) - 0xb0), 0x60, 16, g_6ed938);
-		g_f8f134[g_6ed938].font = 0x54;
+		d2_CreateChildWindow(
+			0xa4,
+			0x18,
+			(short) (*(short*) (d2_CurrentWindow + 8) - 0xb0),
+			0x60,
+			16,
+			d2_CurrentWindowId
+		);
+		g_f8f134[d2_CurrentWindowId].font = 0x54;
 		io_AppendText((char*) (0x1cc7));
 	}
 }

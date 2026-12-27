@@ -3058,7 +3058,7 @@ extern char* d2_SelectedBuilding;
  * Gold holds each group of the panel state in one block and has separate cart row pointers. */
 #ifdef REBREW_GOLD
 #define lpGebaeudePROT g_entity_type_table
-#define lpObjektePROT g_item_def_table
+#define lpObjektePROT lpObjektePROT
 #define gm_GameTime gm_CurrentYear
 #define d2_ClearSelectedControl d2_ResetSelectedControl
 #define PANEL_FORM_ID s1.panel_form_id
@@ -8079,7 +8079,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		}
 		if (*p != 0xffff) {
 			room_type = *p & 0x7fff;
-			r = g_item_def_table + room_type * 0x41;
+			r = lpObjektePROT + room_type * 0x41;
 			if ((*r == 2 || *r == 6) && room_type != 0xfd) {
 				room_slots[room_count * 3] = room_type;
 				room_count++;
@@ -8090,7 +8090,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 	}
 	p = ((unsigned short* (*)(int, int, int) ) gm_QueryEntities)(*(int*) (productionBuilding + 0x5d), 1, 5);
 	while (p != 0) {
-		r = g_item_def_table + (int) (*p) * 0x41;
+		r = lpObjektePROT + (int) (*p) * 0x41;
 		if ((*r == 2 || *r == 6) && *p != 0xfd) {
 			installed_room_count++;
 		}
@@ -10054,8 +10054,6 @@ typedef struct {
 	char pad[0x2ec];
 } D2_CTRL_2EC;
 
-extern char* g_6f2f60;
-
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 int d2_GetControlValue(int slot);
 char* gm_LookupSpecialObject(int id);
@@ -10074,7 +10072,7 @@ int d2_UpdateActiveItemSlots(void)
 	float* special;
 	OBJECT_INSTANCE* match;
 
-	container = g_6f2f60;
+	container = d2_InventoryPanelEntity;
 	result = 0;
 	if (container == 0) {
 		return 0;
@@ -10123,7 +10121,7 @@ int d2_UpdateActiveItemSlots(void)
 
 	match = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (container + 0x178), 1, 5);
 	while (match != 0) {
-		if (g_item_def_table[match->type.u16 * 0x41] != 9) {
+		if (lpObjektePROT[match->type.u16 * 0x41] != 9) {
 			for (i = 0; i < 6; i++) {
 				if (d2_InventoryItemButtons[i].item == (char*) match) {
 					break;
@@ -10851,7 +10849,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		item = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (d2_TrainingRows[i].entity + 0x178), 1, 5);
 		while (item) {
 #if defined(REBREW_GOLD)
-			if ((char) ((OBJECT_PROTOTYPE*) g_item_def_table)[item->type.u16].kind != '\t') {
+			if ((char) ((OBJECT_PROTOTYPE*) lpObjektePROT)[item->type.u16].kind != '\t') {
 #else
 			if ((char) ((OBJECT_PROTOTYPE*) lpObjektePROT)[item->type.u16].kind != '\t') {
 #endif
@@ -11246,7 +11244,7 @@ void d2_RunEquipmentDialog(int building_record)
 		&scroll_count_label
 	);
 	((D2_GUI_CONTROL*) (d2_Controls))[scroll_count_label].font = 0x54;
-	item_definition = g_item_def_table + (unsigned int) equipment_container->type.u16 * 0x41;
+	item_definition = lpObjektePROT + (unsigned int) equipment_container->type.u16 * 0x41;
 refresh_equipment_grid:
 	record_index_or_result = building_record;
 	if (equipment_container->type.u16 != 0x116 && *item_definition != 0x11) {

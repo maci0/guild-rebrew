@@ -155,7 +155,6 @@ extern GAME_TIMESTAMP ai_LastTurnTimestamp;
 
 #if defined(REBREW_GOLD)
 extern int g_f89584;
-extern int g_f8a0e0;
 extern int g_f8a0a0;
 extern int g_f8a0a4;
 #elif !defined(REBREW_SERVER)
@@ -243,7 +242,7 @@ int ai_InitGoodsAndContext(void)
 	ai_WeaponGoodsEnd = 0;
 	ai_ArmorGoodsEnd = 0;
 	ai_WeaponGoodsId1 = 0x154;
-	g_f8a0e0 = 0x156;
+	ai_WeaponGoodsIds[0] = 0x156;
 	ai_WeaponGoodsId2 = 0x158;
 	ai_WeaponGoodsId3 = 0x172;
 	ai_WeaponGoodsId4 = 0x16e;

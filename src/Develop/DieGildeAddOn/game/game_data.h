@@ -233,8 +233,13 @@ extern int ai_ResourceRequestCount;
 extern int ai_ProductionGoodsCount;
 extern int ai_MeisterHelperCount;
 extern int ai_TrackedGoodPlanCount;
+#if defined(REBREW_GOLD)
+extern short d2_MouseX;
+extern short d2_MouseY;
+#else
 extern int d2_MouseX;
 extern int d2_MouseY;
+#endif
 extern int he_ActivePromptActorId;
 extern int d2_HoveredWindow;
 extern int d2_FontHeight;

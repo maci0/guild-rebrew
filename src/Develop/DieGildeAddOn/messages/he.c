@@ -2161,7 +2161,7 @@ void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos)
 void he_TickEventDeals(void)
 {
 	int p;
-	for (p = (int) he_EventDeals + 0x4; p < (int) &he_ActiveActionCount; p += 0xa4) {
+	for (p = (int) he_EventDeals + 0x4; p < (int) he_EventDeals + 0xa404; p += 0xa4) {
 		if (--*(char*) p == 0) {
 			*(int*) (p - 4) = 0;
 		}

@@ -623,14 +623,8 @@ extern unsigned int d3s_ShadowGridSize;
 extern void* d3s_BuildingPolyBuffer;
 extern char* d3_FlaggedObjects[];
 extern int d3_FlaggedObjectCount;
-extern int g_633dc4;
-extern int g_633dc8;
 extern int* d3_InteriorSupermap;
-extern int g_fb91dc;
-extern int g_fb9220;
 extern void* d3s_BuildingPointBuffer;
-extern int g_fb925c;
-extern int g_fb9260;
 extern void* g_633448;
 extern char d3s_ShadowsInitialized;
 extern int g_fb9240;
@@ -952,14 +946,14 @@ void d3_InitShadowSystem(
 /* ADDRESS: GOLDDE 0x0045aee0 */
 void d3_ShutdownShadowSystem(void)
 {
-	g_fb91dc = 0;
-	g_fb9260 = 0;
-	g_633dc8 = 0;
-	g_633dc4 = 0;
-	g_fb925c = 0;
+	d3_ShadowMaxTextureSize = 0;
+	d3_ShadowTextureSize = 0;
+	d3s_ShadowGridSize = 0;
+	d3s_ShadowCellCount = 0;
+	d3s_BuildingPolyCount = 0;
 	m_FreeTracked(d3s_BuildingPolyBuffer);
 	d3s_BuildingPolyBuffer = 0;
-	g_fb9220 = 0;
+	d3s_BuildingPointCount = 0;
 	m_FreeTracked(d3s_BuildingPointBuffer);
 	d3s_BuildingPointBuffer = 0;
 	d3s_FreeCache();
@@ -1353,9 +1347,9 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 			}
 			w = x1 - x0;
 			h = z1 - z0;
-			if (mesh->faceCount + (h << 1) * w < (unsigned int) g_633dc4 * 2) {
+			if (mesh->faceCount + (h << 1) * w < (unsigned int) d3s_ShadowCellCount * 2) {
 				vertNeed = (h + 1) * (w + 1);
-				vertMax = ((unsigned int) g_633dc4 >> 4) * 25;
+				vertMax = ((unsigned int) d3s_ShadowCellCount >> 4) * 25;
 				if (mesh->vertCount + vertNeed < vertMax) {
 					uv.u = u0;
 					uv.du = du;
@@ -1390,10 +1384,10 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 		}
 		return 0;
 	}
-	else if (mesh->faceCount < (unsigned int) g_633dc4 * 2 - 2) {
+	else if (mesh->faceCount < (unsigned int) d3s_ShadowCellCount * 2 - 2) {
 		face = &mesh->faces[mesh->faceCount];
 		vert = &mesh->verts[mesh->vertCount];
-		pos = &((ShadowDecalPos*) d3s_BuildingPointBuffer)[g_fb9220];
+		pos = &((ShadowDecalPos*) d3s_BuildingPointBuffer)[d3s_BuildingPointCount];
 		face->v[0] = vert;
 		face->v[1] = vert + 1;
 		face->v[2] = vert + 2;
@@ -1451,7 +1445,7 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 		vert->color1 = *(unsigned int*) c;
 		ok = 1;
 		mesh->vertCount += 4;
-		g_fb9220 += 4;
+		d3s_BuildingPointCount += 4;
 	}
 	return ok;
 }
@@ -1733,7 +1727,8 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 	rec = 0;
 	if (d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 && node->p1ec != 0 &&
 		(other->flags & NODE_CASTS_SHADOW) != 0 &&
-		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < (*(unsigned int*) &g_633dc4) * 2 - 2 && other->f94 != 0.0) {
+		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < (*(unsigned int*) &d3s_ShadowCellCount) * 2 - 2 &&
+		other->f94 != 0.0) {
 		m = node->p1ec;
 		i = 0;
 		do {

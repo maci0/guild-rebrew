@@ -2998,8 +2998,6 @@ void d3_SetObjectEulerRotation(int object, int x, int y, int z)
 /* --- d3_SetViewport.c --- */
 #ifdef REBREW_GOLD
 extern int d3_ViewportBottomFixed16;
-extern char g_631222;
-extern char g_631223;
 extern float d3_ViewportAspectScale;
 
 void d3d_SetViewportProjection(float, float, float, float, float, float);
@@ -3044,8 +3042,8 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 		d3_ViewportRect[1] = top;
 		d3_ViewportRect[2] = right;
 		d3_ViewportRect[3] = bottom;
-		g_631222 = 0;
-		g_631223 = 0;
+		dd_BackBufferCleared = 0;
+		dd_BackBufferPresented = 0;
 	}
 	d3_ViewportX = x;
 	d3_ViewportY = y;
@@ -3729,14 +3727,10 @@ void d3_ResetScene(void)
 /* --- d3_Shutdown.c --- */
 void d3_ShutdownShadowSystem(void);
 extern char d3_GoldInitialized;
-extern unsigned int g_633dc4;
 extern char g_fd7c20;
 extern char g_fe7420;
 extern char g_fc2700;
-extern char* g_fb98f4;
 extern char g_fb9280[];
-extern int g_6338c4;
-extern char* g_633738;
 extern char* g_fc2ffc;
 extern char g_fc4a40;
 extern char* g_fc26e0;
@@ -3744,7 +3738,6 @@ extern char g_fe7440;
 extern int g_fb9904;
 extern void* g_fb9908;
 extern void* g_fe75c0;
-extern void* g_fba940;
 #ifdef REBREW_GOLD
 void d3_SelectSceneContext(int, int);
 void d3_FreeMeshObject(char*);
@@ -3771,8 +3764,8 @@ void d3_Shutdown(void)
 	}
 	d3_GoldInitialized = 0;
 	saved = d3_CurrentContextIndex;
-	(*(int**) ((char*) g_633448 + 0x1ec))[0x3f] = (g_633dc4 >> 4) * 25;
-	(*(int**) ((char*) g_633448 + 0x1ec))[0x40] = g_633dc4 * 2;
+	(*(int**) ((char*) g_633448 + 0x1ec))[0x3f] = (d3s_ShadowCellCount >> 4) * 25;
+	(*(int**) ((char*) g_633448 + 0x1ec))[0x40] = d3s_ShadowCellCount * 2;
 	d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) g_633448);
 	g_633448 = 0;
 	i = 0;
@@ -3783,14 +3776,14 @@ void d3_Shutdown(void)
 			while ((temp = d3_ObjectListHead) != &g_fc2700) {
 				d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) temp);
 			}
-			g_6338c4 = 0;
-			while ((temp = g_fb98f4) != g_fb9280) {
+			d3_MegaCamera = 0;
+			while ((temp = d3_SceneRenderListHead) != g_fb9280) {
 				d3_FreeMeshObject(temp);
 			}
-			temp = g_633738;
+			temp = (char*) d3_CurrentFloor;
 			if (temp != 0) {
 				d3_DestroyFloor(temp);
-				g_633738 = 0;
+				d3_CurrentFloor = 0;
 			}
 			temp = (char*) d3_ActiveSky;
 			if (temp != 0) {
@@ -3812,10 +3805,10 @@ void d3_Shutdown(void)
 	while ((temp = d3_ObjectListHead) != &g_fc2700) {
 		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) temp);
 	}
-	temp = g_633738;
+	temp = (char*) d3_CurrentFloor;
 	if (temp != 0) {
 		d3_DestroyFloor(temp);
-		g_633738 = 0;
+		d3_CurrentFloor = 0;
 	}
 	temp = (char*) d3_ActiveSky;
 	if (temp != 0) {
@@ -3849,7 +3842,7 @@ void d3_Shutdown(void)
 	d3_ShutdownFloorTiles();
 	d3_ReleaseAllRenderTextures();
 	d3_ResetGeometryScratchState();
-	g_fba940 = 0;
+	d3_ObjectBasePathDir = 0;
 	if (d3_HardwareAvailable != 0) {
 		d3d_ReleaseRenderDevice();
 	}
@@ -6111,9 +6104,7 @@ typedef struct ResetOwner {
 	ResetState* state;
 } ResetOwner;
 
-extern unsigned char g_633b14;
-extern unsigned int g_fb925c;
-extern unsigned int g_fb9220;
+extern unsigned char d3_LightingUpdatePending;
 
 /* ADDRESS: GOLD 0x0043e1b0 */
 /* ADDRESS: GOLDDE 0x0043e1b0 */
@@ -6122,11 +6113,11 @@ void d3_ResetSceneState(char increment)
 	if (increment != 0) {
 		++d3_CurrentTick;
 	}
-	g_633b14 = 0;
+	d3_LightingUpdatePending = 0;
 	((ResetOwner*) g_633448)->state->face_count = 0;
 	((ResetOwner*) g_633448)->state->vert_count = 0;
-	g_fb925c = 0;
-	g_fb9220 = 0;
+	d3s_BuildingPolyCount = 0;
+	d3s_BuildingPointCount = 0;
 }
 #else
 /* ADDRESS: GOLDTL 0x0043ad10 */
@@ -6162,8 +6153,6 @@ void d3_FlushRenderQueues(void);
 
 extern unsigned char d3_MirrorRenderFlags;
 extern void* d3_MirrorObject;
-extern unsigned int g_6334a0;
-extern int g_633b08;
 extern float g_fc5338;
 extern int d3_LastFrameVisibleVertexCount, d3_LastFrameShadowFaceCount, d3_LastFrameTextureBytes;
 extern int d3_FrameTextureBytes;
@@ -6189,10 +6178,15 @@ void d3_RenderScene(unsigned int pass, int overlay)
 		((void (*)(void*)) d3_ClearViewport)(d3_ViewportRect);
 	}
 	else {
-		d3_ClearSoftwareViewport(d3_ViewportRect, (g_6334a0 >> 16) & 0xff, (g_6334a0 >> 8) & 0xff, g_6334a0 & 0xff);
+		d3_ClearSoftwareViewport(
+			d3_ViewportRect,
+			((unsigned int) d3_FogColor >> 16) & 0xff,
+			((unsigned int) d3_FogColor >> 8) & 0xff,
+			d3_FogColor & 0xff
+		);
 	}
 	object = g_633448;
-	g_633b08 = 0;
+	d3_SineTableReady = 0;
 	d3_FrameUpdatedObjectCount = 0;
 	g_fc5338 = 0.0f;
 	d3_FrameMinDepth = 10000000000.0f;

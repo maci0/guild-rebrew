@@ -18,8 +18,8 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#define TOOLTIP_MOUSE_X g_f8a674
-#define TOOLTIP_MOUSE_Y g_f8a676
+#define TOOLTIP_MOUSE_X d2_MouseX
+#define TOOLTIP_MOUSE_Y d2_MouseY
 
 typedef struct D2_WIN {
 	char pad00[4];
@@ -86,8 +86,10 @@ int d2_ShowContactTooltip(char* name);
 #if defined(REBREW_GOLD)
 extern unsigned short* sv_HoveredObjekt;
 extern unsigned char* lpObjekteINST;
-extern short g_f8a674;
-extern short g_f8a676;
+#if defined(REBREW_GOLD)
+extern short d2_MouseX;
+extern short d2_MouseY;
+#endif
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_CreatePersonTooltip(ENTITY_SLOT* entity);
 #else

@@ -542,10 +542,9 @@ extern unsigned char d3_HardwareRendering;
 extern int d3_MirrorClipContext;
 extern int g_fb9904;
 extern int g_fb9908;
-extern int g_6334a0;
 extern int d3_PolyListWritePtr;
 extern char d3_GoldInitialized;
-extern unsigned char g_631222;
+extern unsigned char dd_BackBufferCleared;
 #else
 /* SIZE 0x40 */
 typedef struct {
@@ -1626,7 +1625,7 @@ char d3_SelectSceneContext(int index, char force)
 #endif
 		}
 #ifdef REBREW_GOLD
-		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].fd4 = g_6334a0;
+		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].fd4 = d3_FogColor;
 #else
 		((SceneCtx4432d0*) d3_Universes)[d3_CurrentContextIndex].fd4 = *(int*) ((int) &d3_UniverseStateFlags + 4);
 #endif
@@ -2518,12 +2517,12 @@ void d3_RenderDefaultFrame(void)
 	if (d3_HardwareRendering) {
 		d3_ClearViewport(d3_ViewportRect);
 	}
-	else if (!g_631222) {
+	else if (!dd_BackBufferCleared) {
 		d3_ClearSoftwareViewport(
 			d3_ViewportRect,
-			(unsigned char) ((*(unsigned int*) &g_6334a0) >> 16),
-			(unsigned char) (((unsigned short) (*(unsigned int*) &g_6334a0)) >> 8),
-			(unsigned char) (*(unsigned int*) &g_6334a0)
+			(unsigned char) ((*(unsigned int*) &d3_FogColor) >> 16),
+			(unsigned char) (((unsigned short) (*(unsigned int*) &d3_FogColor)) >> 8),
+			(unsigned char) (*(unsigned int*) &d3_FogColor)
 		);
 	}
 #else

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_InventoryPanelWindowId;
-extern int* g_6f2f60;
+extern int* d2_InventoryPanelEntity;
 extern unsigned char g_slot_table[];
 extern char* d2_CurrentWindow;
 extern short g_f8f39c[];
@@ -24,7 +24,7 @@ void d2_OpenEntityQuickSlots(int parent, short x, short y, unsigned int index, i
 			p += 2;
 		} while ((int) p < (int) &g_6f3874);
 
-		g_6f2f60 = (int*) &g_slot_table[(index & 0xffff) * 135 * 4];
+		d2_InventoryPanelEntity = (int*) &g_slot_table[(index & 0xffff) * 135 * 4];
 		d2_InventoryPanelWindowId = d2_CreateChildWindow(x, y, 0xcd, 0xc4, 0x10, parent);
 		d2_AddElementToWindow(0, 0, 0x587, d2_InventoryPanelWindowId);
 		d2_CreateChildWindow(0, 0x2c, *(short*) (d2_CurrentWindow + 8), 0x1e, 0x110, d2_CurrentWindowId);

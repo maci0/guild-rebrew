@@ -23,6 +23,7 @@
 #include "Develop/Units/d2.v1/d2_form_window.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include <stdlib.h>
+#include "Develop/Units/d2.v1/d2_dependency_node.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
@@ -161,7 +162,7 @@
 #define ZUNFT_GENDER(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].gender.u8)
 #define ZUNFT_GRADE(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].grade.u8)
 #define d2_NoopTargetPickerCallback am_RunBuergermeisterUpgrade
-#define lpObjektePROT g_item_def_table
+#define lpObjektePROT lpObjektePROT
 #else
 #define ABLASS_ENTITY(n) (&((ENTITY_RECORD*) gm_EntitySlotTable)[n])
 #define ABLASS_ID(n) (*(int*) ((char*) ABLASS_ENTITY(n) + 4))
@@ -1665,7 +1666,6 @@ void d3_FocusCameraOnEntity(int entity);
 int gm_IsWarehouse(void* building);
 void d2_SetMouseTooltip(char* a);
 void io_SetMouseCursorPos(int x, int y);
-extern char g_7f3f24[];
 int d2_OpenDependencyDiagram(char*, char*, void*);
 void d2_ShowTechTreeEffects(char*);
 void d2_UpdateDependencyDiagram(char*, char*);
@@ -3185,7 +3185,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 			*p = d2_AddElementToWindow(0, 0, 0x743, d2_CurrentWindowId);
 		}
 		p += 5;
+#if defined(REBREW_GOLD)
+	} while ((int) p < ((int) ((char*) d2_WareInputLanes + 0x60)));
+#else
 	} while ((int) p < ((int) d2_StockUiSlots));
+#endif
 
 	d2_SetForm(dialog, form);
 
@@ -3243,7 +3247,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 			((D2_GUI_CONTROL*) d2_Controls)[p[0]].value_048 = 1;
 		}
 		p += 5;
+#if defined(REBREW_GOLD)
+	} while ((int) p < ((int) ((char*) d2_WareInputLanes + 0x60)));
+#else
 	} while ((int) p < ((int) d2_StockUiSlots));
+#endif
 
 	col = 0;
 	i = 0;
@@ -3264,7 +3272,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 			 d2_UpdateProduktionSlotTile)(dialog, form, p, make_icon, 2, building_address);
 		p += 0xe;
 		n += 0x38;
+#if defined(REBREW_GOLD)
+	} while (n < ((int) ((char*) d2_StockUiSlots + 0x38c)));
+#else
 	} while (n < ((int) ((char*) d2_WareOutputLanes + 0x04)));
+#endif
 
 	d2_SetForm(dialog, form);
 
@@ -3315,7 +3327,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
+#if defined(REBREW_GOLD)
+	} while ((int) p < ((int) ((char*) d2_StockUiSlots + 0x390)));
+#else
 	} while ((int) p < ((int) ((char*) d2_WareOutputLanes + 0x08)));
+#endif
 
 	p = (int*) ((int) d2_TradeCartUiSlots + 0x10);
 	do {
@@ -3615,30 +3631,30 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 			 d2_UpdateProduktionSlotTile)(dialog, form, p, make_icon, 3, building_address);
 		p += 0xe;
 		n += 0x38;
-	} while (n < ((int) &d2_WareInputLanes + 0x3ec));
+	} while (n < ((int) &d2_StockUiSlots + 0x38c));
 
 	if (!make_icon) {
 		return;
 	}
 	ResetDisplayCounters();
 
-	p = (int*) ((int) &d2_WareInputLanes + 0x70);
+	p = (int*) ((int) &d2_StockUiSlots + 0x10);
 	do {
 		if (*p != -1) {
 			value = d2_GetControlValue(*p);
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
-	} while ((int) p < ((int) &d2_WareInputLanes + 0x3f0));
+	} while ((int) p < ((int) &d2_StockUiSlots + 0x390));
 
-	p = (int*) ((int) &d2_WareInputLanes + 0x9b0);
+	p = (int*) ((int) &d2_TradeCartUiSlots + 0x10);
 	do {
 		if (*p != -1) {
 			value = d2_GetControlValue(*p);
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
-	} while ((int) p < ((int) &d2_WareInputLanes + 0xb70));
+	} while ((int) p < ((int) &d2_TradeCartUiSlots + 0x1d0));
 }
 
 /* ADDRESS: GOLDTL 0x00596d70 */
@@ -4037,7 +4053,7 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 #endif
 		}
 		p += 5;
-	} while ((int) p < ((int) &d2_StockUiSlots));
+	} while ((int) p < ((int) &d2_WareInputLanes + 0x60));
 
 	/* col carries the lane 0x778d4c address for the loop bound only */
 	i = 0;
@@ -4072,7 +4088,7 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 			*(int*) (*(int*) &(*(char (*)[1]) & d2_Controls) + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 1;
 		}
 		p += 5;
-	} while ((int) p < ((int) &d2_StockUiSlots));
+	} while ((int) p < ((int) &d2_WareInputLanes + 0x60));
 
 	col = 0;
 	i = 0;
@@ -5867,7 +5883,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 		}
 		if (d2_DialogButtonAction >= 0xdf && d2_DialogButtonAction <= 0x3bb) {
 			for (i = 0; i < d2_DependencyNodeCount; i++) {
-				p = &g_7f3f24[i * 0x34];
+				p = (char*) &d2_DependencyDiagramNodes[i] + 0x24;
 				if (*(int*) p != -1 && d2_CurrentElementId == *(int*) p) {
 					break;
 				}
@@ -6368,10 +6384,10 @@ int d2_ShowProductionDialog(char* building)
 			(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible = 0x7fffffff;
 			for (k = 0; k < 4; k++) {
 				(((PanelRow59b*) d2_ProductionPanels)[(n)]).ingredient_ids[k] =
-					(((OBJECT_PROTOTYPE*) g_item_def_table)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
+					(((OBJECT_PROTOTYPE*) lpObjektePROT)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
 						.ingredient_ids[k];
 				(((PanelRow59b*) d2_ProductionPanels)[(n)]).ingredient_amounts[k] =
-					(((OBJECT_PROTOTYPE*) g_item_def_table)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
+					(((OBJECT_PROTOTYPE*) lpObjektePROT)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
 						.ingredient_amounts[k];
 				if ((((PanelRow59b*) d2_ProductionPanels)[(n)]).ingredient_ids[k] != 0) {
 					e = (char*) gm_QueryEntities(
@@ -6387,19 +6403,19 @@ int d2_ShowProductionDialog(char* building)
 						(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible =
 							((((PanelRow59b*) d2_ProductionPanels)[(n)]).producible <
 							 gm_GetMsgField(p2, e) / ((
-														  (OBJECT_PROTOTYPE*) g_item_def_table
+														  (OBJECT_PROTOTYPE*) lpObjektePROT
 													  )[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
 														 .ingredient_amounts[k])
 								? (((PanelRow59b*) d2_ProductionPanels)[(n)]).producible
 								: gm_GetMsgField(p2, e) / ((
-															   (OBJECT_PROTOTYPE*) g_item_def_table
+															   (OBJECT_PROTOTYPE*) lpObjektePROT
 														   )[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
 															  .ingredient_amounts[k];
 					}
 				}
 			}
 			(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible =
-				(((OBJECT_PROTOTYPE*) g_item_def_table)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
+				(((OBJECT_PROTOTYPE*) lpObjektePROT)[(((PanelRow59b*) d2_ProductionPanels)[(n)]).product_id])
 					.value_036 *
 				(((PanelRow59b*) d2_ProductionPanels)[(n)]).producible;
 			e = (char*) gm_QueryEntities(

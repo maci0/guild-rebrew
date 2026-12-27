@@ -13833,8 +13833,8 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	io_PollMouseInput();
 	if (CursorOsBypass != 0) {
-		g_f8a674 = ((short*) io_PolledCursorState)[0];
-		g_f8a676 = io_PolledCursorY;
+		d2_MouseX = ((short*) io_PolledCursorState)[0];
+		d2_MouseY = io_PolledCursorY;
 	}
 	d2_UpdateViewportCenter(flags);
 	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80)) {

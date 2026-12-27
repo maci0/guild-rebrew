@@ -185,7 +185,6 @@ extern int g_f8f3a0[];
 extern int g_fa5d20[];
 extern void* d2_FrontSurface;
 extern char* d2_GoldUiDrawingSurface;
-extern void* g_6ed930;
 extern void* g_6ed994;
 extern void* g_6ed998;
 extern GuiObj d2_Forms[];
@@ -638,9 +637,9 @@ void vfs_ShutdownResources(void)
 		d2_ReleaseSurface(d2_FrontSurface);
 		d2_FrontSurface = 0;
 	}
-	if (g_6ed930 != 0) {
-		d2_ReleaseSurface(g_6ed930);
-		g_6ed930 = 0;
+	if (d2_WhiteSurface != 0) {
+		d2_ReleaseSurface(d2_WhiteSurface);
+		d2_WhiteSurface = 0;
 	}
 	d2_FreeSpriteRemapLut();
 	if (d2_BlackTexture != 0) {
@@ -939,8 +938,6 @@ void main_FrameLoopNoop(void)
 #if defined(REBREW_GOLD)
 extern int dd_FlipParity;
 extern int g_6ed9a4[];
-extern int g_6f0458;
-extern int g_6f045c;
 extern int g_fb9060;
 extern int g_fb9064;
 extern int g_fb9068;
@@ -982,11 +979,11 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 		if (right > d2_ClipRight) {
 			w = d2_ClipRight - x;
 		}
-		if (y < g_6f045c) {
-			y = g_6f045c;
+		if (y < d2_ClipTop) {
+			y = d2_ClipTop;
 		}
-		if (x < g_6f0458) {
-			x = g_6f0458;
+		if (x < d2_ClipLeft) {
+			x = d2_ClipLeft;
 		}
 		if (w > 0 && hh > 0 && (y <= g_fb9064 || y + hh >= g_fb906c || x <= g_fb9060 || x + w >= g_fb9068)) {
 			((DirtyRectGold**) &g_6ed994)[idx][i].x = x;
@@ -2656,8 +2653,10 @@ int d2_ComputeSliderThumbPos(int idx, int* out1, int* out2)
 #else
 
 /* --- d2_DrawValueGauge.c --- */
-extern short g_f8a674;
-extern short g_f8a676;
+#if defined(REBREW_GOLD)
+extern short d2_MouseX;
+extern short d2_MouseY;
+#endif
 #endif
 
 /* HUD element value gauge renderer (0x2f4B element record).
@@ -2878,7 +2877,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					mx = d2_SliderCaptureX;
 				}
 				else {
-					mx = g_f8a674;
+					mx = d2_MouseX;
 				}
 				if (mx >= e->x && mx < e->x + arrow->f_6.u16) {
 					left = 1;
@@ -3076,7 +3075,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					my = d2_SliderCaptureY;
 				}
 				else {
-					my = g_f8a676;
+					my = d2_MouseY;
 				}
 				if (my >= e->y && my < e->y + arrow->f_a.u16) {
 					left = 1;
@@ -5058,7 +5057,6 @@ typedef struct {
 } D2_54_Rec;
 
 extern int g_6ed91c;
-extern signed char g_6ed934;
 
 extern void* d2_GetResourceData(int);
 extern int d2_LockSurface(void*);
@@ -5112,7 +5110,7 @@ void d2_DrawResource(short x, short y, int idx, int surface)
 			data = d2_GetResourceData(idx);
 		}
 		if (((D2_54_Rec*) d2_FileObjTable)[idx].flags & 2) {
-			idx += g_6ed934;
+			idx += d2_ResourceResolutionTier;
 		}
 		if (data == 0) {
 			data = ((D2_54_Rec*) d2_FileObjTable)[idx].data;
@@ -11804,8 +11802,8 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[1] = 0x100;
 	descriptor[2] = 0x100;
-	g_6ed930 = d2_CreateSurface(descriptor, 3);
-	if (g_6ed930 == 0) {
+	d2_WhiteSurface = (D2_SURFACE*) d2_CreateSurface(descriptor, 3);
+	if (d2_WhiteSurface == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
