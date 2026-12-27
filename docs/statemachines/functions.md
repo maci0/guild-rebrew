@@ -1723,8 +1723,8 @@ Game functions cited as the source of a machine.
 | `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
 | `d3_RenderSceneCameras` | [Viewport and debug camera dispatch](machines/engine3d/d3-render-scene-cameras.md) | source | EXACT |
 | `d3_RenderSkyLayer` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
-| `d3_RenderSortedTrianglesHW` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
-| `d3_RenderSortedTrianglesHW` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | RELOC |
+| `d3_RenderSortedTrianglesHW` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NO_SOURCE |
+| `d3_RenderSortedTrianglesHW` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | NO_SOURCE |
 | `d3_ResetDeviceObjects` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
 | `d3_ResetFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
 | `d3_ResetMemoryCountFlags` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |

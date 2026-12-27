@@ -161,7 +161,7 @@ stateDiagram-v2
 | `d3_UpdateSelectionBoxCharacters` | C source | EXACT | GOLDTL `0x005348a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_InitShadowSystem` | native disassembly | RELOC | GOLD `0x0045ad70` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 | `d3sm_DrawMeshTriangles` | native disassembly | EXACT | GOLDTL `0x0045a9d0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
-| `d3_RenderSortedTrianglesHW` | native disassembly | RELOC | GOLD `0x0043a7d0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_RenderSortedTrianglesHW` | native disassembly | NO_SOURCE | GOLD `0x0043a7d0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Sub-machines
 
