@@ -669,7 +669,7 @@ int evt_RequestScriptExit(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
 extern int d3_CurrentContextIndex;
 extern unsigned char* g_7e3f30;
-extern signed char g_76fa60[];
+extern signed char d3_BuildingCategorySceneIndices[36];
 void d3_SelectSceneContext(int a, int b);
 char* ch_CreateAction(char*, int, ...);
 int ch_FindCharacterByName(void* name);
@@ -875,7 +875,6 @@ void lc_GetBauplatzPrefix(int id, char* dst);
 int lc_GetGebaeudeBauplatz(char* name, void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 extern char g_75dca0[];
-extern char g_7e1ae0[];
 #endif
 
 #if defined(REBREW_GOLD)
@@ -7954,7 +7953,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			linked_list_ptr = (int*) (source_static_entity + 0xbc);
 			dest_owner_entity = source_static_entity;
 		}
-		if (*(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41) == '\x1d') {
+		if (*(lpObjektePROT + (uint) * (ushort*) (cmd + 0x18) * 0x41) == '\x1d') {
 			dest_game_object = (ushort*) 0;
 		}
 		else {
@@ -8031,7 +8030,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 		*(int*) (source_object + 7) = *(int*) (source_object + 7) - *(int*) (cmd + 0x1f);
 		amount = *(int*) (source_object + 7);
 		if (amount <= 0) {
-			obj_category = *(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41);
+			obj_category = *(lpObjektePROT + (uint) * (ushort*) (cmd + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
 				if (source_existing_entity != (void*) 0) {
 					gm_RemoveObjectWrapper((int) source_existing_entity, (uint) * (ushort*) (cmd + 0x18));
@@ -8081,7 +8080,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			*(int*) (dest_game_object + 7) = *(int*) (dest_game_object + 7) + *(int*) (cmd + 0x1f);
 		}
 		else {
-			obj_category = *(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41);
+			obj_category = *(lpObjektePROT + (uint) * (ushort*) (cmd + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
 				if (dest_existing_entity != (char*) 0) {
 					dest_game_object = (ushort*) gm_AllocRaum(dest_existing_entity, (uint) * (ushort*) (cmd + 0x18));
@@ -8118,7 +8117,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 					return 1;
 				}
 				if (dest_dynamic_entity != (short*) 0) {
-					capacity_check = g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41;
+					capacity_check = lpObjektePROT + (uint) * (ushort*) (cmd + 0x18) * 0x41;
 					*(int*) (dest_game_object + 7) = *(int*) (dest_game_object + 7) + 1;
 					if ((*capacity_check == '\x17' || *capacity_check == '%') &&
 						(*dest_dynamic_entity == 0x2a || *dest_dynamic_entity == 0x116) &&
@@ -8316,7 +8315,7 @@ write_sale_result:
 			dest_container = (char*) (source_static_entity + 0xbc);
 			dest_owner_entity = source_static_entity;
 		}
-		if (*(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41) == '\x1d') {
+		if (*(lpObjektePROT + (uint) * (ushort*) (cmd + 0x18) * 0x41) == '\x1d') {
 			dest_game_object = (ushort*) 0;
 		}
 		else {
@@ -8381,7 +8380,7 @@ write_sale_result:
 		*(int*) (source_object + 7) = *(int*) (source_object + 7) - *(int*) (cmd + 0x1f);
 		amount = *(int*) (source_object + 7);
 		if (amount <= 0) {
-			obj_category = *(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41);
+			obj_category = *(lpObjektePROT + (uint) * (ushort*) (cmd + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
 				if (source_existing_entity != (void*) 0) {
 					gm_RemoveObjectWrapper((int) source_existing_entity, (uint) * (ushort*) (cmd + 0x18));
@@ -8428,7 +8427,7 @@ write_sale_result:
 		else {
 			int item_id = *(ushort*) (cmd + 0x18);
 			char* new_object;
-			obj_category = *(g_item_def_table + item_id * 0x41);
+			obj_category = *(lpObjektePROT + item_id * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
 				if (dest_existing_entity != (char*) 0) {
 					dest_game_object = (ushort*) gm_AllocRaum(dest_existing_entity, item_id);
@@ -8454,7 +8453,7 @@ write_sale_result:
 						char kind;
 						char rest[0x40];
 					} sell_item_def;
-					sell_item_def* item_def = &((sell_item_def*) g_item_def_table)[*(ushort*) (cmd + 0x18)];
+					sell_item_def* item_def = &((sell_item_def*) lpObjektePROT)[*(ushort*) (cmd + 0x18)];
 					(*(int*) (dest_game_object + 7))++;
 					if ((item_def->kind == '\x17' || item_def->kind == '%') &&
 						(*dest_dynamic_entity == 0x2a || *dest_dynamic_entity == 0x116) &&
@@ -8569,7 +8568,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	}
 	recipe_idx = (uint) * (ushort*) (msg + 0x14);
 	quantity = *(int*) (msg + 0x16);
-	recipe_shift = g_item_def_table + (recipe_idx << 6);
+	recipe_shift = lpObjektePROT + (recipe_idx << 6);
 	recipe_def = recipe_shift + recipe_idx;
 	material_iter = (ushort*) (recipe_def + 0x26);
 	for (loop_count = 0; loop_count < 4; loop_count++) {
@@ -8728,7 +8727,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	}
 	recipe_idx = packet->item_id;
 	quantity = packet->amount;
-	recipe_shift = g_item_def_table + (recipe_idx << 6);
+	recipe_shift = lpObjektePROT + (recipe_idx << 6);
 	recipe_def = recipe_shift + recipe_idx;
 	material_iter = (ushort*) (recipe_def + 0x26);
 	for (loop_count = 0; loop_count < 4; loop_count++) {
@@ -11095,7 +11094,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 			);
 			if (found != (char*) 0x0 && *(int*) (found + 0x10) == *(int*) (cmd + 0x1d)) {
 				d3_SelectSceneContext(
-					(int) g_76fa60
+					(int) d3_BuildingCategorySceneIndices
 						[((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c]],
 					1
 				);
@@ -11116,8 +11115,8 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 
 		if (needs_create != 0) {
 			d3_SelectSceneContext(
-				(int)
-					g_76fa60[((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c]],
+				(int) d3_BuildingCategorySceneIndices
+					[((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c]],
 				1
 			);
 			found = plt_SetPlantMapSlot(
@@ -13629,7 +13628,7 @@ int cm_ExCreateGeb(char* request, char* out)
 #elif defined(REBREW_GOLD)
 #define CREATE_GEB_DATA_ROOT g_75dca0
 #else
-#define CREATE_GEB_DATA_ROOT g_7e1ae0
+#define CREATE_GEB_DATA_ROOT d3_GroupsPath
 #endif
 	char name[260];
 	char tmp[128];

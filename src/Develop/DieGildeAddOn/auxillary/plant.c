@@ -50,7 +50,7 @@ typedef struct {
 } PLANT_INFO;
 
 /* Client-only building-site boxes (TL 0x4bd1e0, after plt_SetPlantMap; discarded). The
- * boxes are the 0x60-byte records ls_LoadBuildingEntityState reads into g_aux_entity_buffer, counted
+ * boxes are the 0x60-byte records ls_LoadBuildingEntityState reads into gm_AuxEntityBuffer, counted
  * by g_aux_entity_count: a site name and the bounding box of its 3D object. */
 /* SIZE 0x50 */
 typedef struct BK_VERTEX {
@@ -164,7 +164,7 @@ PLANT_INFO plt_PlantInfo[4] = {
 
 #if !defined(REBREW_SERVER)
 int plt_NextPlantSlotId = 0;
-BK_BOX* g_aux_entity_buffer;
+BK_BOX* gm_AuxEntityBuffer;
 int* rd_SupermapScenePtr;
 #endif
 
@@ -458,7 +458,7 @@ char rd_AddBKBox(char* name)
 		return 1;
 	}
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
+		if (strcmpi(name, ((BK_BOX*) gm_AuxEntityBuffer)[i].name) == 0) {
 			return 1;
 		}
 	}
@@ -466,41 +466,41 @@ char rd_AddBKBox(char* name)
 	m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 	m[0] = m[5] = m[10] = m[15] = 1.0f;
 	v = (*(BK_GET_VERTICES*) (*(char**) (obj + 0x318) + 0x1f0))(name, obj, m);
-	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
-	d = ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].name;
+	gm_AuxEntityBuffer = realloc((void*) gm_AuxEntityBuffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+	d = ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].name;
 	while ((*d++ = *name++) != 0) {
 	}
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0] = v->p[0];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1] = v->p[1];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2] = v->p[2];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0] = v->p[0];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1] = v->p[1];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2] = v->p[2];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[0] = v->p[0];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[1] = v->p[1];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[2] = v->p[2];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[0] = v->p[0];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[1] = v->p[1];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[2] = v->p[2];
 	for (i = 1; i < 8; i++) {
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0] =
-			v[i].p[0] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0]
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[0] =
+			v[i].p[0] < ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[0]
 				? v[i].p[0]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1] =
-			v[i].p[1] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[0];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[1] =
+			v[i].p[1] < ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[1]
 				? v[i].p[1]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2] =
-			v[i].p[2] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[1];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[2] =
+			v[i].p[2] < ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[2]
 				? v[i].p[2]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0] =
-			v[i].p[0] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[2];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[0] =
+			v[i].p[0] > ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[0]
 				? v[i].p[0]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1] =
-			v[i].p[1] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[0];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[1] =
+			v[i].p[1] > ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[1]
 				? v[i].p[1]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2] =
-			v[i].p[2] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[1];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[2] =
+			v[i].p[2] > ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[2]
 				? v[i].p[2]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2];
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[2];
 	}
 	g_aux_entity_count++;
 	return 1;
@@ -515,8 +515,8 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 	int i;
 
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
-			return &((BK_BOX*) g_aux_entity_buffer)[i];
+		if (strcmpi(name, ((BK_BOX*) gm_AuxEntityBuffer)[i].name) == 0) {
+			return &((BK_BOX*) gm_AuxEntityBuffer)[i];
 		}
 	}
 	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);
@@ -760,7 +760,7 @@ char d3_CollectBkBoundingBox(char* name)
 		return 1;
 	}
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, g_aux_entity_buffer[i].name) == 0) {
+		if (strcmpi(name, gm_AuxEntityBuffer[i].name) == 0) {
 			return 1;
 		}
 	}
@@ -768,40 +768,40 @@ char d3_CollectBkBoundingBox(char* name)
 	m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 	m[0] = m[5] = m[10] = m[15] = 1.0f;
 	v = (*(BoxFn*) (*(char**) (obj + 0x318) + 0x1f0))(name, obj, m);
-	g_aux_entity_buffer = realloc(g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
-	d = g_aux_entity_buffer[g_aux_entity_count].name;
+	gm_AuxEntityBuffer = realloc(gm_AuxEntityBuffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+	d = gm_AuxEntityBuffer[g_aux_entity_count].name;
 	strcpy(d, name);
-	g_aux_entity_buffer[g_aux_entity_count].lo[0] = v->p[0];
-	g_aux_entity_buffer[g_aux_entity_count].lo[1] = v->p[1];
-	g_aux_entity_buffer[g_aux_entity_count].lo[2] = v->p[2];
-	g_aux_entity_buffer[g_aux_entity_count].hi[0] = v->p[0];
-	g_aux_entity_buffer[g_aux_entity_count].hi[1] = v->p[1];
-	g_aux_entity_buffer[g_aux_entity_count].hi[2] = v->p[2];
+	gm_AuxEntityBuffer[g_aux_entity_count].lo[0] = v->p[0];
+	gm_AuxEntityBuffer[g_aux_entity_count].lo[1] = v->p[1];
+	gm_AuxEntityBuffer[g_aux_entity_count].lo[2] = v->p[2];
+	gm_AuxEntityBuffer[g_aux_entity_count].hi[0] = v->p[0];
+	gm_AuxEntityBuffer[g_aux_entity_count].hi[1] = v->p[1];
+	gm_AuxEntityBuffer[g_aux_entity_count].hi[2] = v->p[2];
 	for (i = 1; i < 8; i++) {
-		g_aux_entity_buffer[g_aux_entity_count].lo[0] =
-			(double) v[i].p[0] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[0]
+		gm_AuxEntityBuffer[g_aux_entity_count].lo[0] =
+			(double) v[i].p[0] < (double) gm_AuxEntityBuffer[g_aux_entity_count].lo[0]
 				? v[i].p[0]
-				: g_aux_entity_buffer[g_aux_entity_count].lo[0];
-		g_aux_entity_buffer[g_aux_entity_count].lo[1] =
-			(double) v[i].p[1] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[1]
+				: gm_AuxEntityBuffer[g_aux_entity_count].lo[0];
+		gm_AuxEntityBuffer[g_aux_entity_count].lo[1] =
+			(double) v[i].p[1] < (double) gm_AuxEntityBuffer[g_aux_entity_count].lo[1]
 				? v[i].p[1]
-				: g_aux_entity_buffer[g_aux_entity_count].lo[1];
-		g_aux_entity_buffer[g_aux_entity_count].lo[2] =
-			(double) v[i].p[2] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[2]
+				: gm_AuxEntityBuffer[g_aux_entity_count].lo[1];
+		gm_AuxEntityBuffer[g_aux_entity_count].lo[2] =
+			(double) v[i].p[2] < (double) gm_AuxEntityBuffer[g_aux_entity_count].lo[2]
 				? v[i].p[2]
-				: g_aux_entity_buffer[g_aux_entity_count].lo[2];
-		g_aux_entity_buffer[g_aux_entity_count].hi[0] =
-			(double) v[i].p[0] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[0]
+				: gm_AuxEntityBuffer[g_aux_entity_count].lo[2];
+		gm_AuxEntityBuffer[g_aux_entity_count].hi[0] =
+			(double) v[i].p[0] > (double) gm_AuxEntityBuffer[g_aux_entity_count].hi[0]
 				? v[i].p[0]
-				: g_aux_entity_buffer[g_aux_entity_count].hi[0];
-		g_aux_entity_buffer[g_aux_entity_count].hi[1] =
-			(double) v[i].p[1] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[1]
+				: gm_AuxEntityBuffer[g_aux_entity_count].hi[0];
+		gm_AuxEntityBuffer[g_aux_entity_count].hi[1] =
+			(double) v[i].p[1] > (double) gm_AuxEntityBuffer[g_aux_entity_count].hi[1]
 				? v[i].p[1]
-				: g_aux_entity_buffer[g_aux_entity_count].hi[1];
-		g_aux_entity_buffer[g_aux_entity_count].hi[2] =
-			(double) v[i].p[2] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[2]
+				: gm_AuxEntityBuffer[g_aux_entity_count].hi[1];
+		gm_AuxEntityBuffer[g_aux_entity_count].hi[2] =
+			(double) v[i].p[2] > (double) gm_AuxEntityBuffer[g_aux_entity_count].hi[2]
 				? (*(2 + v[i].p))
-				: (*(2 + g_aux_entity_buffer[g_aux_entity_count].hi));
+				: (*(2 + gm_AuxEntityBuffer[g_aux_entity_count].hi));
 	}
 	g_aux_entity_count++;
 	return 1;
@@ -1158,8 +1158,8 @@ char* rd_GetBKSize(char* name)
 	int i;
 
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, (char*) g_aux_entity_buffer + i * 0x60) == 0) {
-			return (char*) g_aux_entity_buffer + i * 0x60;
+		if (strcmpi(name, (char*) gm_AuxEntityBuffer + i * 0x60) == 0) {
+			return (char*) gm_AuxEntityBuffer + i * 0x60;
 		}
 	}
 	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);

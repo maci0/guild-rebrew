@@ -2454,7 +2454,7 @@ int hst_CmdStadtkasse(int unused1, int unused2, char* argText)
 			return 1;
 		}
 		while (1) {
-			type = g_item_def_table[item->type.u16 * 0x41];
+			type = lpObjektePROT[item->type.u16 * 0x41];
 			if (type == 9) {
 				break;
 			}

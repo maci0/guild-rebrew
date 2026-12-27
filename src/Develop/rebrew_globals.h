@@ -85,7 +85,7 @@ extern char* g_entity_type_table;                   /* 0x100A8C30 */
 extern unsigned short* g_query_base;                /* 0x100A8C34 */
 extern int gm_ObjectQueryTraversalDepth;            /* 0x100A8C38 */
 extern unsigned char* g_entity_ptr;                 /* 0x1014D8C0 */
-extern char* g_item_def_table;                      /* 0x101DE450 */
+extern char* lpObjektePROT;                         /* 0x101DE450 */
 extern char g_office_slots[0x3f0];                  /* 0x101DE5A0 */
 extern int srv_ListenSocket;                        /* 0x101DEAEC, listen socket */
 extern unsigned char srv_ConnectionSlots[22566276]; /* 0x101DEB00, 9 slots, stride 0x264264, end 0x11764084 */

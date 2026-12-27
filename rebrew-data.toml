@@ -4039,10 +4039,10 @@ placement_method = "backing-offset"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00925510"]
 section = ".data"
-name = "cut_SavedContextIndex"
+name = "cut_PreviousContextIndex"
 note = "Inferred from cut_ExecuteCutscene: Gold 0x4e40d9 saves d3_CurrentContextIndex and 0x4e4671 reads it before restoring the context. The same address is also the one-past amt_OfficeSlots bound in amt_SendOfficeCommand at 0x4e66b4."
 updated_by = "data"
-updated_at = "2026-12-08T03:38:52+00:00"
+updated_at = "2026-12-27T02:21:27+00:00"
 
 ["GOLD.0x00925518"]
 section = ".data"
@@ -21590,15 +21590,14 @@ measured_at = "2026-12-15T07:47:35+00:00"
 
 ["SERVER.0x101de450"]
 file = "src/bss_layout/bss_late.c"
-name = "g_item_def_table"
+name = "lpObjektePROT"
 kind = "DATA"
 type = "char*"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-27T02:21:36+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x101de450".verification]
 writer = "verify"
@@ -21796,16 +21795,15 @@ measured_at = "2026-12-08T03:22:56+00:00"
 
 ["SERVER.0x101de55c"]
 file = "src/bss_layout/bss_late.c"
-name = "g_aux_entity_buffer"
+name = "gm_AuxEntityBuffer"
 kind = "GLOBAL"
 type = "BK_BOX *"
 size = 4
 section = ".bss"
 note = "auxiliary entity buffer (realloc'd)"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-27T02:21:36+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x101de55c".verification]
 writer = "verify"
@@ -30030,13 +30028,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLDTL.0x010058e4"]
 type = "BK_BOX *"
-name = "g_aux_entity_buffer"
+name = "gm_AuxEntityBuffer"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-05T15:47:11+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-27T02:21:33+00:00"
 
 ["GOLDTL.0x010058e4".verification]
 status = "DISPLACED"
@@ -30048,13 +30045,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T15:47:11+00:00"
 ["GOLD.0x00f812e4"]
 type = "BK_BOX *"
-name = "g_aux_entity_buffer"
+name = "gm_AuxEntityBuffer"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-27T02:21:27+00:00"
 
 ["GOLD.0x00f812e4".verification]
 status = "DISPLACED"
@@ -35532,12 +35528,12 @@ section = ".data"
 
 ["GOLDDETL.0x00fad4a4"]
 kind = "GLOBAL"
-name = "g_aux_entity_buffer"
+name = "gm_AuxEntityBuffer"
 size = 4
 type = "BK_BOX *"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-05T15:33:29+00:00"
+updated_at = "2026-12-27T02:21:31+00:00"
 
 ["GOLDDETL.0x0062bd28"]
 kind = "GLOBAL"
@@ -85371,12 +85367,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0076fdc8"]
 type = "int"
-name = "d2_DepDiagramOpenTick"
+name = "d2_DependencyDiagramStartTick"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-27T02:21:27+00:00"
 
 ["GOLD.0x0076fdc8".verification]
 status = "DISPLACED"
@@ -88375,13 +88370,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x014eaaf0"]
 type = "struct NT_SOCKADDR_IN"
-name = "nt_BroadcastBindAddr"
+name = "nt_BroadcastBindAddress"
 size = 16
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-27T02:21:27+00:00"
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x014eaaf0".verification]
 status = "DISPLACED"
@@ -99632,11 +99626,11 @@ updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDTL.0x007f3ee8"]
 type = "int"
-name = "d2_DepDiagramOpenTick"
+name = "d2_DependencyDiagramStartTick"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-27T02:21:33+00:00"
 
 ["GOLDTL.0x007f4c10"]
 type = "int"
@@ -101611,11 +101605,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x01552010"]
 type = "struct NT_SOCKADDR_IN"
-name = "nt_BroadcastBindAddr"
+name = "nt_BroadcastBindAddress"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-27T02:21:33+00:00"
 storage_kind = "object"
 
 ["GOLDDETL.0x00615060"]
@@ -112465,11 +112459,11 @@ updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDDETL.0x0079bf88"]
 type = "int"
-name = "d2_DepDiagramOpenTick"
+name = "d2_DependencyDiagramStartTick"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-27T02:21:31+00:00"
 
 ["GOLDDETL.0x0079bfa0"]
 type = "Rec34_7f3f00[]"
@@ -114396,11 +114390,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x014f6f30"]
 type = "struct NT_SOCKADDR_IN"
-name = "nt_BroadcastBindAddr"
+name = "nt_BroadcastBindAddress"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T15:47:40+00:00"
+updated_at = "2026-12-27T02:21:31+00:00"
 storage_kind = "object"
 
 ["SERVERDE.0x10024330"]
@@ -161640,12 +161634,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0076fdc8"]
-name = "d2_DepDiagramOpenTick"
+name = "d2_DependencyDiagramStartTick"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-27T02:21:29+00:00"
 
 ["GOLDDE.0x0076fde0"]
 name = "d2_DependencyDiagramNodes"
@@ -162031,10 +162025,10 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00925510"]
-name = "cut_SavedContextIndex"
+name = "cut_PreviousContextIndex"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-27T02:21:29+00:00"
 
 ["GOLDDE.0x00925518"]
 name = "amt_OfficeSlotKindEnd"
@@ -162658,13 +162652,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00f812e4"]
-name = "g_aux_entity_buffer"
+name = "gm_AuxEntityBuffer"
 type = "BK_BOX *"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-27T02:21:29+00:00"
 
 ["GOLDDE.0x00f82320"]
 name = "gm_MissionJobs"
@@ -165270,13 +165264,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x014eaaf0"]
-name = "nt_BroadcastBindAddr"
+name = "nt_BroadcastBindAddress"
 type = "struct NT_SOCKADDR_IN"
 size = 16
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-27T02:21:29+00:00"
 
 ["GOLD.0x0060f0f8"]
 type = "int"
@@ -175411,11 +175405,11 @@ backing = "d2_ActiveCannonUiState"
 type = "char[]"
 
 ["GOLDTL.0x009a9648"]
-name = "cut_SavedContextIndex"
+name = "cut_PreviousContextIndex"
 type = "int"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-25T15:43:04+00:00"
+updated_at = "2026-12-27T02:21:33+00:00"
 
 ["GOLDTL.0x009afe00"]
 name = "gm_ShuffledIndices"
@@ -187175,11 +187169,11 @@ backing = "d2_ActiveCannonUiState"
 type = "char[]"
 
 ["GOLDDETL.0x009516d0"]
-name = "cut_SavedContextIndex"
+name = "cut_PreviousContextIndex"
 type = "int"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-25T15:43:10+00:00"
+updated_at = "2026-12-27T02:21:31+00:00"
 
 ["GOLDDETL.0x00957e64"]
 name = "cut_DuelFighterB"

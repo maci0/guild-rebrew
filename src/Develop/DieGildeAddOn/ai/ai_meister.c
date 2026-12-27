@@ -63,12 +63,9 @@ extern int g_100b0f4;
 extern float g_100b0e0;
 extern int g_100d10c;
 extern float g_100d0f4;
-extern int g_100e74c;
-extern char* g_100dbc0[];
 extern char g_100b0c0[];
 extern int g_100b0a8;
 extern int g_100b0ac;
-extern int g_100b0a4;
 extern int g_100d0c0;
 extern int g_100d0d4;
 extern char g_7f4ca4[];
@@ -77,7 +74,6 @@ extern int g_7f4c00;
 extern int g_7f4c04;
 extern int g_7f4c08;
 extern short g_7f4c0c;
-extern int g_99ec10;
 
 /* Module globals */
 int ai_DispatchedTradeCount = 0;
@@ -2352,12 +2348,9 @@ extern int g_100b0f4;
 extern float g_100b0e0;
 extern int g_100d10c;
 extern float g_100d0f4;
-extern int g_100e74c;
-extern char* g_100dbc0[];
 extern char g_100b0c0[];
 extern int g_100b0a8;
 extern int g_100b0ac;
-extern int g_100b0a4;
 extern int g_100d0c0;
 extern int g_100d0d4;
 extern char g_7f4ca4[];
@@ -2366,7 +2359,6 @@ extern int g_7f4c00;
 extern int g_7f4c04;
 extern int g_7f4c08;
 extern short g_7f4c0c;
-extern int g_99ec10;
 
 /* Module globals */
 int ai_DispatchedTradeCount = 0;
@@ -5334,7 +5326,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 				scale = ai_ProductionGoodsPlans[parent_plan_index].capacity;
 				if ((t + n) * 4 < scale) {
 					t = resource_request->stock + resource_request->allocated;
-					if (t < ((OBJECT_PROTOTYPE*) g_item_def_table)[goodsPlan[0]].ingredient_amounts[ingredient] * 4) {
+					if (t < ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]].ingredient_amounts[ingredient] * 4) {
 						resource_request->flags |= 0x10;
 					}
 				}
@@ -5350,7 +5342,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 				scale = ai_ProductionGoodsPlans[resource_request->parent_index].capacity;
 				if ((t + n) * 4 < scale) {
 					if (scale >
-						*(unsigned short*) (g_item_def_table +
+						*(unsigned short*) (lpObjektePROT +
 											ai_ProductionGoodsPlans[resource_request->parent_index].goods_id * 0x41 +
 											0x36)) {
 						ai_ProductionGoodsPlans[resource_request->parent_index].flags |= 8;
@@ -5361,7 +5353,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 			else {
 				t = resource_request->stock;
 				if (t + resource_request->allocated <
-					((OBJECT_PROTOTYPE*) g_item_def_table)[goodsPlan[0]].ingredient_amounts[ingredient] * 4) {
+					((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]].ingredient_amounts[ingredient] * 4) {
 					gm_CollectItemSuppliers(resource_request->goods_id);
 					supplier_index = 0;
 					while (1) {
@@ -5383,7 +5375,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 							goto next_rec;
 						}
 						limit = ai_SupplyCandidates[supplier_index].limit;
-						w = ((OBJECT_PROTOTYPE*) g_item_def_table)[goodsPlan[0]].ingredient_amounts[ingredient];
+						w = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]].ingredient_amounts[ingredient];
 						if (limit < w) {
 							goto next_rec;
 						}
@@ -5400,7 +5392,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 									scale = 1;
 								}
 								n = resource_request->capacity;
-								w = ((OBJECT_PROTOTYPE*) g_item_def_table)[goodsPlan[0]].ingredient_amounts[ingredient];
+								w = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]].ingredient_amounts[ingredient];
 								t = w * scale - resource_request->allocated - resource_request->stock;
 								n = (n >> 1) - resource_request->allocated;
 								if (t <= n) {
@@ -9201,8 +9193,8 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 	k = 0;
 	if (!(g_100d0f4 <= 0.0f) && g_100d10c != 0) {
 		gm_CollectBuildingStock(o->home_building.p, name, 0);
-		for (i = 0; i < g_100e74c; i++) {
-			item = g_100dbc0[i];
+		for (i = 0; i < ai_TradeCartCount; i++) {
+			item = ai_TradeCartList[i];
 			if (*(unsigned char*) (item + 0x12) < 0x21) {
 				memset(&m, 0, sizeof(m));
 				m.type = 0x10;
@@ -9247,7 +9239,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 							"ai_MeisterTradeFernEinkauf(): Von Auto in \"%s\" %li Einheiten %s entladen",
 							o->home_building.s32 + 5,
 							st.quantities[j],
-							(char*) &((OBJECT_PROTOTYPE*) g_99ec10)[*sp] + 1
+							(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*sp] + 1
 						);
 						for (e = 0, lim = (int) g_100b0c0; e == 0 && lim < (int) &g_100d0c0; lim += 0x40) {
 							if (*(int*) lim == *sp) {
@@ -9262,7 +9254,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 							"ai_MeisterTradeFernEinkauf(): Fake-Verkauf aus Auto in \"%s\" von %li Einheiten %s",
 							o->home_building.s32 + 5,
 							st.quantities[j],
-							(char*) &((OBJECT_PROTOTYPE*) g_99ec10)[*sp] + 1
+							(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*sp] + 1
 						);
 						sprintf(
 							line,
@@ -9445,7 +9437,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 				m.f58 = *(int*) (item + 2);
 				m.f5c = lim;
 				m.f60 = o->entity_id.s32;
-				if (g_100b0a4 == 0) {
+				if (ai_MeisterTradeAbortFlag == 0) {
 					cm_SendCopyEntityData((void*) &m);
 					ai_DispatchedTradeCount++;
 				}

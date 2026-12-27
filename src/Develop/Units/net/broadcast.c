@@ -67,7 +67,7 @@ int nt_BroadcastSocket = -1;
 
 #if !defined(REBREW_SERVER)
 struct NT_SOCKADDR_IN nt_BroadcastAddr;
-struct NT_SOCKADDR_IN nt_BroadcastBindAddr;
+struct NT_SOCKADDR_IN nt_BroadcastBindAddress;
 #elif defined(REBREW_SERVERDE)
 struct sockaddr_in nt_BroadcastAddr;
 #endif
@@ -99,10 +99,11 @@ void nt_InitBroadcastSocket(unsigned short port)
 		return;
 	}
 	setsockopt(nt_BroadcastSocket, 0xffff, 0x20, (const char*) &one, 4);
-	nt_BroadcastBindAddr.family = 2;
-	nt_BroadcastBindAddr.addr = htonl(0);
-	nt_BroadcastBindAddr.port = htons(0);
-	bind(nt_BroadcastSocket, &nt_BroadcastBindAddr, 0x10);
+	nt_BroadcastBindAddress.family = 2;
+	nt_BroadcastBindAddress.addr = htonl(0);
+	nt_BroadcastBindAddress.port = htons(0);
+	/* NOLINTNEXTLINE(bugprone-unused-return-value): native code ignores bind result. */
+	bind(nt_BroadcastSocket, &nt_BroadcastBindAddress, 0x10);
 	nt_BroadcastAddr.family = 2;
 	nt_BroadcastAddr.addr = htonl(0xffffffff);
 	nt_BroadcastAddr.port = htons(port);

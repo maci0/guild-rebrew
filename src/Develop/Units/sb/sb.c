@@ -28,11 +28,9 @@ typedef SOUND_VOICE Voice;
 typedef SOUND_VOICE VOICE_ENTRY;
 
 extern char* sb_DummyVoice_sample;
-extern char sb_VoicePoolBase[];
 int msx_AllocateSampleHandle(int h, char* slot);
 
 Voice* sb_AllocVoice(void);
-extern char sb_UnusedVoice[64];
 
 #if defined(REBREW_GOLD)
 void msx_StartSamplePlayback(int sampleHandle);
@@ -83,7 +81,7 @@ char sb_NullSampleBank[324];
 char sb_LogBuffer[256];
 SOUND_VOICE sb_DummyVoice;
 char* sb_DummyVoice_sample;
-char sb_UnusedVoice[64];
+char sb_VoicePoolBase[64];
 
 /* ADDRESS: GOLD 0x00425bc0 */
 /* ADDRESS: GOLDTL 0x00421fe0 */
@@ -544,7 +542,7 @@ char* sb_FindOldestUnusedSample(void)
 	sample_bank = (SB_SAMPLE_BANK*) sb_BankListHead;
 	selected_sample_slot = 0;
 	if (sb_WaveDriver == 0) {
-		return ((char*) sb_UnusedVoice);
+		return ((char*) sb_VoicePoolBase);
 	}
 	while (sample_bank != 0) {
 		slot_index = 0;

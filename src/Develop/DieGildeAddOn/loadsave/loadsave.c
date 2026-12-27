@@ -918,15 +918,15 @@ int ls_WriteBuildingEntityState(char* file)
 	if (vfs_fwrite(&g_aux_entity_count, 4, 1, file) <= 0) {
 		return 0;
 	}
-	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
+	gm_AuxEntityBuffer = realloc((void*) gm_AuxEntityBuffer, g_aux_entity_count * 0x60);
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60), 0x40, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) gm_AuxEntityBuffer + i * 0x60), 0x40, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60 + 0x40), 0x10, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) gm_AuxEntityBuffer + i * 0x60 + 0x40), 0x10, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60 + 0x50), 0x10, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) gm_AuxEntityBuffer + i * 0x60 + 0x50), 0x10, 1, file) <= 0) {
 			return 0;
 		}
 	}
@@ -3378,25 +3378,15 @@ int ls_LoadClientBuildingEntityState(void* stream)
 		return 0;
 	}
 
-	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
+	gm_AuxEntityBuffer = realloc((void*) gm_AuxEntityBuffer, g_aux_entity_count * 0x60);
 	for (load_result = 0; load_result < g_aux_entity_count; load_result++) {
-		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60), 0x40, 1, stream)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60), 0x40, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
-				(void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x40),
-				0x10,
-				1,
-				stream
-			)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x40), 0x10, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
-				(void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x50),
-				0x10,
-				1,
-				stream
-			)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x50), 0x10, 1, stream)) {
 			return 0;
 		}
 	}
@@ -3674,13 +3664,13 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 		return 0;
 	}
 
-	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
+	gm_AuxEntityBuffer = realloc((void*) gm_AuxEntityBuffer, g_aux_entity_count * 0x60);
 	for (load_result = 0; load_result < g_aux_entity_count; load_result++) {
-		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60), 0x40, 1, stream_ctx)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60), 0x40, 1, stream_ctx)) {
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(
-				(void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x40),
+				(void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x40),
 				0x10,
 				1,
 				stream_ctx
@@ -3688,7 +3678,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(
-				(void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x50),
+				(void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x50),
 				0x10,
 				1,
 				stream_ctx
@@ -5840,7 +5830,7 @@ unsigned int ls_ID2Ptr(void)
 	for (i = 0; i < gm_ActiveObjectCount; i++) {
 		record_cursor = (char*) g_query_base + i * 0x43;
 		idx = *(unsigned short*) record_cursor;
-		if (*(char*) (g_item_def_table + idx * 64 + idx) == 0x1d) {
+		if (*(char*) (lpObjektePROT + idx * 64 + idx) == 0x1d) {
 			*(int*) (record_cursor + 0x24) = 0;
 		}
 		if (*(int*) (record_cursor + 6) != -1) {

@@ -6708,7 +6708,7 @@ void gm_ResumeGameSimulation(void);
 #else
 #define CUT_SCENE_CONTROL_COUNT 0x400
 #endif
-extern int cut_SavedContextIndex;
+int cut_PreviousContextIndex;
 unsigned short cut_HiddenControlIndices[CUT_SCENE_CONTROL_COUNT];
 char cut_SceneScratchBuffer[0x480];
 extern int cut_SavedEventContextId;
@@ -6784,7 +6784,7 @@ void cut_ExecuteCutscene(int* event)
 	dirty.maxX = d2_DirtyMaxX;
 	dirty.maxY = d2_DirtyMaxY;
 	dirty.minY = d2_DirtyMinY;
-	cut_SavedContextIndex = d3_CurrentContextIndex;
+	cut_PreviousContextIndex = d3_CurrentContextIndex;
 	cut_SavedEventContextId = evt_ActiveContextId;
 	cut_DuelTurnCounter = 0;
 	d3_ResetActionTimers();
@@ -6992,7 +6992,7 @@ fill_tail:
 				}
 			}
 		}
-		d3_SelectSceneContext(cut_SavedContextIndex, 0);
+		d3_SelectSceneContext(cut_PreviousContextIndex, 0);
 		if (d3_ActiveSky != 0) {
 			d3_InvalidateSkyGrid((char*) d3_ActiveSky, 1);
 		}

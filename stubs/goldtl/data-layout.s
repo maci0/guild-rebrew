@@ -203,7 +203,7 @@ VAR _d3snd_ActiveAmbientVoices, 0x7f3e20
 VAR _d3_FackelSlots, 0x7f3e60
 VAR _d3_ViewedBuildingRecord, 0x7f3ee0
 VAR _gm_CollectedTradeItemCount, 0x7f3ee4
-VAR _d2_DepDiagramOpenTick, 0x7f3ee8
+VAR _d2_DependencyDiagramStartTick, 0x7f3ee8
 VAR _d2_DependencyDiagramNodes, 0x7f3f00
 VAR _g_7f3f24, 0x7f3f24
 VAR _g_770ae0, 0x7f4c00
@@ -361,7 +361,7 @@ VAR _g_9a9218, 0x9a9218
 VAR _g_9a921c, 0x9a921c
 VAR _amt_OfficeSlots, 0x9a9220
 VAR _amt_RoleCountsByLevel, 0x9a9620
-VAR _cut_SavedContextIndex, 0x9a9648
+VAR _cut_PreviousContextIndex, 0x9a9648
 VAR _cut_Cutscenes, 0x9a9660
 VAR _cut_DuelFighterA, 0x9afde0
 VAR _cut_DuelFighterB, 0x9afde4
@@ -442,7 +442,7 @@ VAR _d3snd_RainMediumFarVoice, 0x100587c
 VAR _d3snd_RainHeavyFarVoice, 0x1005884
 VAR _d2_RadioSlots, 0x10058a0
 VAR _g_aux_entity_count, 0x10058e0
-VAR _g_aux_entity_buffer, 0x10058e4
+VAR _gm_AuxEntityBuffer, 0x10058e4
 VAR _rd_SupermapScenePtr, 0x1005900
 VAR _rd_SupermapPathMap, 0x1005904
 VAR _rd_SupermapNodeKindB, 0x1005908
@@ -886,5 +886,5 @@ VAR _ch_GridBackupLayerA, 0x14d1f40
 VAR _ch_GridBackupLayerB, 0x1511f40
 VAR _ch_FadeSlots, 0x1551f40
 VAR _nt_BroadcastAddr, 0x1552000
-VAR _nt_BroadcastBindAddr, 0x1552010
+VAR _nt_BroadcastBindAddress, 0x1552010
 VAR _d2_QueuedQuads, 0x1552020

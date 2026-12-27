@@ -7,7 +7,7 @@ typedef struct BK_BOX {
 	float hi[4];
 } BK_BOX;
 
-extern BK_BOX* g_aux_entity_buffer;
+extern BK_BOX* gm_AuxEntityBuffer;
 extern int g_aux_entity_count;
 
 #endif

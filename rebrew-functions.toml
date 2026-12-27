@@ -1394401,22 +1394401,6 @@ evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+
 source_hash = "8607d5e89c86e6fe98086adf281ebfc1a30a3947a4c612dc43af356031e84898"
 evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4283b7, 0x428409, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateBitmapElement.c".fill0.GOLDTL]
-source_hash = "6416334db4d2f4ff3d647ee24048a05b18bf1ac444baab51d32f70a150e41881"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4691f8. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateBitmapElement.c".fill0.GOLDDETL]
-source_hash = "6416334db4d2f4ff3d647ee24048a05b18bf1ac444baab51d32f70a150e41881"
-evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x0045cac0) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4691f8. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateBitmapElement.c".fill0.GOLD]
-source_hash = "6416334db4d2f4ff3d647ee24048a05b18bf1ac444baab51d32f70a150e41881"
-evidence = "Not compiled for this target: the helper stands in the T&L half of the file (#ifndef REBREW_GOLD), and the body of d2_CreateBitmapElement for this target has no fill block. The native T&L bodies have it at 0x4691f8 (GOLDTL) and 0x45cb78 (GOLDDETL)."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_CreateBitmapElement.c".fill0.GOLDDE]
-source_hash = "6416334db4d2f4ff3d647ee24048a05b18bf1ac444baab51d32f70a150e41881"
-evidence = "Not compiled for this target: the helper stands in the T&L half of the file (#ifndef REBREW_GOLD), and the body of d2_CreateBitmapElement for this target has no fill block. The native T&L bodies have it at 0x4691f8 (GOLDTL) and 0x45cb78 (GOLDDETL)."
-
 [source.definitions."src/Develop/Units/d3/d3_float_to_int.h".d3_FloatToInt.GOLDTL]
 source_hash = "6a5936cd7b24a8ed57802b709b6f5593fc81b62aaa2f4281f75657467a4e098a"
 evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same functions; no cast or /QIfist produces it (docs/handwritten-asm.md)"

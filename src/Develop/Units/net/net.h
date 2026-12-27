@@ -67,7 +67,7 @@ extern unsigned char* nt_SendCmd;
 #ifndef REBREW_SERVER
 struct NT_SOCKADDR_IN;
 struct LB_SELECTED_SESSION;
-extern struct NT_SOCKADDR_IN nt_BroadcastBindAddr;
+extern struct NT_SOCKADDR_IN nt_BroadcastBindAddress;
 extern int nt_LastRecvSequence;
 extern char nt_LocalIpString[];
 extern struct LB_SELECTED_SESSION d2_BrowserSelectedHost;

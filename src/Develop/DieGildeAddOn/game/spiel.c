@@ -531,7 +531,7 @@ int gm_GetSeason(int* time)
  *
  * All six `~~` operands resolved: the four calls are LogMessageInternal 0x10003640 (disps -0x120b5,
  * -0x1212f, -0x121c6, -0x122ca from 0x100156f0, 0x1001576a, 0x10015801, 0x10015905) and both
- * absolute loads are g_item_def_table 0x101de450. The four string arguments are unrelocated
+ * absolute loads are lpObjektePROT 0x101de450. The four string arguments are unrelocated
  * literals and read out of original/server.exe as the file name
  * "D:\Develop\DieGildeAddOn\game\spiel.c" at 0x10031004 plus three gm_InitObjektHersteller()
  * messages at 0x1003102c, 0x10030fb0 and 0x10030f54.
@@ -751,7 +751,7 @@ void gm_InitObjektHersteller(void)
 				unsigned short entry = *comp_ptr;
 				if (entry != 0xffff) {
 					int ent_idx = entry & 0x7fff;
-					int mfr_start = *(unsigned char*) (g_item_def_table + (ent_idx << 6) + ent_idx + 0x21);
+					int mfr_start = *(unsigned char*) (lpObjektePROT + (ent_idx << 6) + ent_idx + 0x21);
 					char* mfr_record;
 					int mfr_type;
 					int consec;
@@ -789,7 +789,7 @@ void gm_InitObjektHersteller(void)
 
 	{
 		int* min_ptr = (int*) &gm_ObjektNr2MinimalHersteller;
-		unsigned char* type_ptr = (unsigned char*) (g_item_def_table + 0x21);
+		unsigned char* type_ptr = (unsigned char*) (lpObjektePROT + 0x21);
 		do {
 			if (*min_ptr == 0x58) {
 				*min_ptr = *(int*) (*type_ptr * 4 + (int) gm_ManufacturerPrototypeByType);
@@ -926,7 +926,7 @@ void gm_InitObjektHersteller(void)
 					int new_val;
 
 					ent_idx = entry & 0x7fff;
-					mfr_start = *(unsigned char*) (g_item_def_table + (ent_idx << 6) + ent_idx + 0x21);
+					mfr_start = *(unsigned char*) (lpObjektePROT + (ent_idx << 6) + ent_idx + 0x21);
 					mfr_start = *(int*) (mfr_start * 4 + (int) gm_ManufacturerPrototypeByType);
 
 					mfr_record = record_base + mfr_start * 0x24d;
@@ -999,7 +999,7 @@ void gm_InitObjektHersteller(void)
 		unsigned char* type_ptr;
 
 		min_ptr = (int*) &gm_ObjektNr2MinimalHersteller;
-		type_ptr = (unsigned char*) (g_item_def_table + 0x21);
+		type_ptr = (unsigned char*) (lpObjektePROT + 0x21);
 
 		do {
 			if (*min_ptr == 0x58) {
@@ -1232,8 +1232,8 @@ int gm_Open(char* map_id)
 	}
 	fread((void*) g_entity_type_table, 0x24d, 0x58, file_handle);
 	fclose(file_handle);
-	g_item_def_table = (char*) m_alloc(0xb9dc, "f3_gm:lpObjektePROT");
-	if (g_item_def_table == 0) {
+	lpObjektePROT = (char*) m_alloc(0xb9dc, "f3_gm:lpObjektePROT");
+	if (lpObjektePROT == 0) {
 		return -4;
 	}
 	g_query_base = (unsigned short*) m_alloc(0x14f218, "f3_gm:lpObjekteINST");
@@ -1252,7 +1252,7 @@ int gm_Open(char* map_id)
 		);
 		return -6;
 	}
-	fread((void*) g_item_def_table, 0x41, 0x2dc, file_handle);
+	fread((void*) lpObjektePROT, 0x41, 0x2dc, file_handle);
 	fclose(file_handle);
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x536, "gm_Open(): gm_InitObjektHersteller", 1);
 	/* Called through a pointer: with the callee defined earlier in this TU a direct
@@ -1276,7 +1276,7 @@ int gm_Open(char* map_id)
 			slot_entry = *slot_ptr;
 			if (slot_entry != 0xffff) {
 				slot_idx = slot_entry & 0x7fff;
-				def_row = g_item_def_table + slot_idx * 0x40;
+				def_row = lpObjektePROT + slot_idx * 0x40;
 				cat_p = (char*) slot_idx;
 				cat_p += (int) def_row;
 				item_category = *(volatile char*) cat_p;
@@ -1299,7 +1299,7 @@ int gm_Open(char* map_id)
 			slot_entry = *slot_ptr;
 			if (slot_entry != 0xffff) {
 				slot_idx = slot_entry & 0x7fff;
-				def_row = g_item_def_table + slot_idx * 0x40;
+				def_row = lpObjektePROT + slot_idx * 0x40;
 				cat_p = (char*) slot_idx;
 				cat_p += (int) def_row;
 				item_category = *(volatile char*) cat_p;
@@ -1843,7 +1843,7 @@ int gm_IsRawItem(int item)
 {
 	char kind;
 
-	kind = g_item_def_table[item * 0x41];
+	kind = lpObjektePROT[item * 0x41];
 	if (kind == 1 || kind == 0x1a || kind == 0xb || kind == 0x1c || kind == 0x1b || kind == 3 || kind == 4) {
 		return 1;
 	}
@@ -1898,9 +1898,9 @@ void gm_CleanupAllEntities(void)
 		m_FreeTracked(g_entity_ptr);
 		g_entity_ptr = 0;
 	}
-	if (g_item_def_table) {
-		m_FreeTracked(g_item_def_table);
-		g_item_def_table = 0;
+	if (lpObjektePROT) {
+		m_FreeTracked(lpObjektePROT);
+		lpObjektePROT = 0;
 	}
 	if (g_query_base) {
 		m_FreeTracked(g_query_base);
@@ -1919,7 +1919,7 @@ int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int
 	int i;
 	char* entity_cursor;
 
-	if (g_item_def_table == NULL) {
+	if (lpObjektePROT == NULL) {
 		return 0;
 	}
 	if (dynamic != NULL) {
@@ -2063,7 +2063,7 @@ void gm_UpdateMarketStockSlots(int arg)
 					if (*(unsigned short*) (t + i * 0x80) != 0 &&
 						gm_QueryEntities(*(int*) (y + 0x14), 1, 0, *(unsigned short*) (t + i * 0x80)) != 0) {
 						*(int*) (t + i * 0x80 + 4) = 1;
-						s = g_item_def_table + *(unsigned short*) (t + i * 0x80) * 0x41;
+						s = lpObjektePROT + *(unsigned short*) (t + i * 0x80) * 0x41;
 						for (n = 0; n < 0x55; n++) {
 							for (k = 0; k < 4; k++) {
 								if (*(unsigned short*) (t + n * 0x80) == *(unsigned short*) (s + 0x2e + k * 2)) {
@@ -2259,7 +2259,7 @@ void gm_ObjectsAvailble(int season)
 						*(unsigned short*) (market_slots + item_index * 0x80)
 					) != 0) {
 					*(int*) (market_slots + item_index * 0x80 + 4) = 1;
-					item_def = g_item_def_table + *(unsigned short*) (market_slots + item_index * 0x80) * 0x41;
+					item_def = lpObjektePROT + *(unsigned short*) (market_slots + item_index * 0x80) * 0x41;
 					for (related_slot = 0; related_slot < 0x55; related_slot++) {
 						for (related_index = 0; related_index < 4; related_index++) {
 							if (*(unsigned short*) (market_slots + related_slot * 0x80) ==
@@ -2331,7 +2331,7 @@ int gm_GetItemCategory(unsigned short* item)
 	int i;
 
 	i = 0;
-	def = g_item_def_table + *item * 0x41;
+	def = lpObjektePROT + *item * 0x41;
 	while (kinds[i] != 0) {
 		if (*def == kinds[i]) {
 			return kinds[i];
@@ -2350,7 +2350,7 @@ int gm_FindItemTypeByName(char* name)
 	int i;
 
 	for (i = 0; i < 0x2dc; i++) {
-		if (strcmpi(name, g_item_def_table + i * 0x41 + 1) == 0) {
+		if (strcmpi(name, lpObjektePROT + i * 0x41 + 1) == 0) {
 			return i;
 		}
 	}
@@ -2686,7 +2686,7 @@ float gm_CalcMarketSlotPriceByObjektId(int a, int id)
 /* Client-only season-table helpers (TL 0x5016f0, 0x502450; discarded). The 5 x 0x2a90 season tables are
  * the server's market tables (0x1009b760, 54480 bytes). The client's at 0x85ab80 sit at the offset
  * gm_MarketSlots (0x85ab90) and g_entity_type_table (0x868050) have, and gm_GetSeasonPrice reads them.
- * 0x5016f0 sits before gm_ObjectsAvailble in the client; placed there, its g_item_def_table reference
+ * 0x5016f0 sits before gm_ObjectsAvailble in the client; placed there, its lpObjektePROT reference
  * would become the TU's first and change gm_ObjectsAvailble's registers (as for TL 0x5013c0). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -2703,7 +2703,7 @@ int gm_GetSlotBase(int season, int slot)
 
 	cell = (char*) &gm_MarketSlots + season * 0x2a90 + slot * 0x80;
 	id = *(unsigned short*) cell;
-	def = g_item_def_table + id * 0x40 + id;
+	def = lpObjektePROT + id * 0x40 + id;
 	if (*def == 0x17 || *def == 0x25) {
 		return 0;
 	}
@@ -2727,7 +2727,7 @@ void gm_RefreshSeasonSlots(int season)
 
 	for (slot = 0; slot < 0x55; slot++) {
 		cell = (char*) &gm_MarketSlots + season * 0x2a90 + slot * 0x80;
-		def = g_item_def_table + *(unsigned short*) cell * 0x40 + *(unsigned short*) cell;
+		def = lpObjektePROT + *(unsigned short*) cell * 0x40 + *(unsigned short*) cell;
 		*(int*) (cell + 0xc) = *(int*) ((char*) &gm_ProducerInitDataTable + 0xc + slot * 0x80);
 		*(int*) (cell + 0x30) = *(int*) ((char*) &gm_ProducerInitDataTable + 0x30 + slot * 0x80);
 		if (*def == 0x17 || *def == 0x25) {
@@ -2797,7 +2797,7 @@ float gm_GetSlotPrice(int season, int slot)
 	double scale;
 
 	id = *(unsigned short*) &gm_SEASON_TABLES[season][0x10 + slot * 0x80];
-	def = g_item_def_table + id * 0x40 + id;
+	def = lpObjektePROT + id * 0x40 + id;
 	store = gm_FindTavernServing(id);
 	if (store == 0 && season != gm_ActiveTownIndex) {
 		e = (char*) gm_FindKind47ByOwner(season);
@@ -2987,7 +2987,7 @@ have_depth:
 			unsigned int eid;
 			char* tbl;
 			eid = (unsigned int) *current;
-			tbl = g_item_def_table;
+			tbl = lpObjektePROT;
 			tbl += eid * 0x40;
 			is_match = (unsigned char) tbl[eid] == gm_QueryFilterState;
 		}
@@ -3297,7 +3297,7 @@ void* gm_NextQueryItemMatch(void)
 	char match;
 
 	match = 0;
-	if (g_item_def_table == 0) {
+	if (lpObjektePROT == 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\game\\spiel.c",
@@ -3385,7 +3385,7 @@ void* gm_NextQueryItemMatch(void)
 			match = 1;
 		}
 		if (gm_QueryFilterState != 0xff) {
-			if ((unsigned char) g_item_def_table[*cur * 0x41] != gm_QueryFilterState) {
+			if ((unsigned char) lpObjektePROT[*cur * 0x41] != gm_QueryFilterState) {
 				goto next;
 			}
 			match = 1;
@@ -3448,7 +3448,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, int first_arg,
 	unsigned char flag1;
 	unsigned char flag2;
 
-	if (g_item_def_table == 0) {
+	if (lpObjektePROT == 0) {
 		return (unsigned short*) 0;
 	}
 
@@ -3602,8 +3602,8 @@ void gm_ClearObjektResources(LinkedNode* node)
 #if defined(REBREW_SERVERDE)
 	/* The German server keeps the client's test with the action compiled out: still a bare ret, but unlike an
        empty body it does not let compiler 9044 drop the calls in gm_RemoveLinkedNodeById and
-       gm_FreeObjectListRecursive (SERVERDE 0x10014f10, 0x10014f90). g_item_def_table is the server's lpObjektePROT. */
-	if ((g_item_def_table + node->type * 64)[node->type] == 0x1d && *(int*) ((char*) node + 0x29) != 0) {
+       gm_FreeObjectListRecursive (SERVERDE 0x10014f10, 0x10014f90). lpObjektePROT is the server's lpObjektePROT. */
+	if ((lpObjektePROT + node->type * 64)[node->type] == 0x1d && *(int*) ((char*) node + 0x29) != 0) {
 	}
 #elif !defined(REBREW_SERVER)
 	if ((lpObjektePROT + node->type * 64)[node->type] == 0x1d && *(int*) ((char*) node + 0x29) != 0) {
@@ -3765,7 +3765,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 	rotation[1] = 0.0f;
 	rotation[2] = 0.0f;
 #endif
-	if (g_item_def_table == NULL) {
+	if (lpObjektePROT == NULL) {
 		return NULL;
 	}
 	if (parent_id == -1) {
@@ -3835,7 +3835,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 		}
 	}
 
-	entry = g_item_def_table + (type << 6) + type;
+	entry = lpObjektePROT + (type << 6) + type;
 	*(unsigned short*) slot = (unsigned short) type;
 	sprintf(buffer, "----->ObjID= %i ObjProt= %i", gm_NextEntityId, type & 0xffff);
 #ifdef REBREW_SERVER
@@ -5323,7 +5323,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			if (comp == 0xffff) {
 				continue;
 			}
-			comp_rec = (char*) g_item_def_table + (comp & 0x7fff) * 0x41;
+			comp_rec = (char*) lpObjektePROT + (comp & 0x7fff) * 0x41;
 			/* A volatile read is not folded into `[eax+ebx]`: the reference
 			 * materialises the address (`mov ecx,eax; add ecx,ebx; mov cl,[ecx]`,
 			 * 0x1001765d), and those 3 bytes push the loop's `je` to rel32. */
@@ -5461,7 +5461,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 #pragma optimize("", on)
 #if defined(REBREW_SERVER)
 #define lpGebaeudePROT g_entity_type_table
-#define lpObjektePROT g_item_def_table
+#define lpObjektePROT lpObjektePROT
 #include "building_prototype.h"
 #include "object_prototype.h"
 #endif
@@ -6008,7 +6008,7 @@ int gm_CheckEntityType(unsigned char* entity_ptr)
 }
 
 #if defined(REBREW_SERVER)
-#define lpObjektePROT g_item_def_table
+#define lpObjektePROT lpObjektePROT
 #endif
 /* SIZE 0x8 */
 typedef struct {
@@ -6085,7 +6085,7 @@ void gm_AssignBuildingOwner(unsigned char* building, unsigned short new_owner, u
 		obj_iter = (unsigned short*) g_query_base;
 		do {
 			if (((*(unsigned short*) obj_iter != 0) &&
-				 (*(g_item_def_table + *(unsigned short*) obj_iter * 0x41) == '\x1d')) &&
+				 (*(lpObjektePROT + *(unsigned short*) obj_iter * 0x41) == '\x1d')) &&
 				(*(unsigned int*) ((unsigned char*) obj_iter + 0x1c) == *(unsigned int*) (building + 1))) {
 				*(unsigned int*) ((unsigned char*) obj_iter + 0xa) = DWORD_100358A4(owner_index);
 				if (*(unsigned int*) ((unsigned char*) obj_iter + 0x14) != 0) {
@@ -6523,7 +6523,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 	int comp;
 	int alloc_count;
 
-	if (g_item_def_table == NULL || g_entity_type_table == NULL || gm_ActiveObjectCount + 0x40 >= 0x5008) {
+	if (lpObjektePROT == NULL || g_entity_type_table == NULL || gm_ActiveObjectCount + 0x40 >= 0x5008) {
 		return NULL;
 	}
 
@@ -6557,7 +6557,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 		}
 		if (raw != 0xffff) {
 			int id = raw & 0x7fff;
-			char* def = g_item_def_table + (id << 6) + id;
+			char* def = lpObjektePROT + (id << 6) + id;
 			if (def[0] == 2 || def[0] == 6) {
 				i = 0x40;
 			}
@@ -10993,7 +10993,7 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 	while (obj != NULL) {
 		obj_type = *(unsigned short*) obj;
 		if (obj_type != 0) {
-			if (g_item_def_table[(obj_type << 6) + obj_type] == 9) {
+			if (lpObjektePROT[(obj_type << 6) + obj_type] == 9) {
 				gm_AddObjekt(*(int*) (rec_a + 4), obj_type, *(int*) (obj + 0xe));
 			}
 		}
@@ -12351,7 +12351,7 @@ float gm_GetManufacturerRating(int item)
 	for (i = 0; i < 2; i++) {
 		sum += type[0x233 + i] * 896.0f * (1.0 / 720.0);
 	}
-	def = g_item_def_table + item * 0x41;
+	def = lpObjektePROT + item * 0x41;
 	return sum * *(int*) (def + 0x22) / (int) *(unsigned short*) (def + 0x36);
 }
 #else
@@ -12492,7 +12492,7 @@ double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
 	double percentage_as_double;
 	double acc;
 
-	entity = (char*) g_item_def_table + entity_index * 0x41;
+	entity = (char*) lpObjektePROT + entity_index * 0x41;
 	if (*(int*) (entity + 0x38) != 0) {
 		double cached;
 		volatile int* percentage_alias;
@@ -12882,7 +12882,7 @@ int gm_ListProducts(unsigned char* building, int* out)
 			break;
 		}
 		item = *(unsigned short*) (type + 0x23 + i * 2) & 0x7fff;
-		if (g_item_def_table[item * 0x41] != 0x21) {
+		if (lpObjektePROT[item * 0x41] != 0x21) {
 			n++;
 		}
 		if (out != 0) {
@@ -12944,7 +12944,7 @@ int gm_ListProductsAfter(unsigned char* building, unsigned short* key, int* out)
 			break;
 		}
 		item = *(unsigned short*) (type + 0x23 + i * 2) & 0x7fff;
-		kind = g_item_def_table[item * 0x41];
+		kind = lpObjektePROT[item * 0x41];
 		if (kind == 2 || kind == 6) {
 			break;
 		}
@@ -13043,7 +13043,7 @@ int gm_ScoreBuildingSlotChain(unsigned char* building)
 			break;
 		}
 		id = *slot & 0x7fff;
-		def = (unsigned char*) g_item_def_table + id * 0x41;
+		def = (unsigned char*) lpObjektePROT + id * 0x41;
 		if (seen != 0) {
 			chain_count += 1;
 		}
@@ -13062,7 +13062,7 @@ int gm_ScoreBuildingSlotChain(unsigned char* building)
 							break;
 						}
 						id2 = *s & 0x7fff;
-						def2 = (unsigned char*) g_item_def_table + id2 * 0x41;
+						def2 = (unsigned char*) lpObjektePROT + id2 * 0x41;
 						if (*def2 == 2 || *def2 == 6) {
 							break;
 						}
@@ -13753,7 +13753,7 @@ int gm_GetBuildingStock(char* building, void* stock, int producers)
 		}
 	}
 	for (e = gm_QueryEntities(*(int*) (store + 0x14), 1, 5); e != 0; e = (unsigned short*) gm_NextEntityQueryMatch()) {
-		def = g_item_def_table + *e * 0x41;
+		def = lpObjektePROT + *e * 0x41;
 		if (((*def == 0x17 || *def == 0x25) && producers) || (*def != 0x17 && *def != 0x25 && !producers) ||
 			*(unsigned short*) store == 0x116) {
 			out->vals[out->n] = gm_GetMsgField(store, (char*) e);
@@ -13871,7 +13871,7 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 		}
 	}
 	for (e = gm_QueryEntities(*(int*) (store + 0x14), 1, 5); e != 0; e = (unsigned short*) gm_NextEntityQueryMatch()) {
-		def = g_item_def_table + *e * 0x41;
+		def = lpObjektePROT + *e * 0x41;
 		if ((*def == 0x17 && producers) || (*def != 0x17 && !producers)) {
 			out->vals[out->n] = gm_GetMsgField(store, (char*) e);
 			out->caps[out->n] = gm_GetStorageSlotCapacity(store, *e);
@@ -13993,7 +13993,7 @@ int gm_CalculateGebaeudeValue(char* obj, int production_scale)
 		if (comp == 0) {
 			break;
 		}
-		comp_record = (char*) g_item_def_table + (comp & 0x7fff) * 0x41;
+		comp_record = (char*) lpObjektePROT + (comp & 0x7fff) * 0x41;
 		if (have_query == 0) {
 			if (*comp_record == 2 || *comp_record == 6) {
 				query_result = gm_QueryEntities(*(int*) (obj + 0x5d), 1, 0, comp & 0x7fff);
@@ -14003,8 +14003,8 @@ int gm_CalculateGebaeudeValue(char* obj, int production_scale)
 								   (double) total);
 					if (i < 0x3f) {
 						next_comp = *comp_ptr;
-						if (((char*) g_item_def_table)[(next_comp & 0x7fff) * 0x41] != 2 &&
-							((char*) g_item_def_table)[(next_comp & 0x7fff) * 0x41] != 6) {
+						if (((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 2 &&
+							((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 6) {
 							have_query = 1;
 						}
 					}
@@ -14018,8 +14018,8 @@ int gm_CalculateGebaeudeValue(char* obj, int production_scale)
 			}
 			if (i < 0x3f) {
 				next_comp = *comp_ptr;
-				if (((char*) g_item_def_table)[(next_comp & 0x7fff) * 0x41] == 2 ||
-					((char*) g_item_def_table)[(next_comp & 0x7fff) * 0x41] == 6) {
+				if (((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] == 2 ||
+					((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] == 6) {
 					have_query = 0;
 				}
 			}
@@ -14088,7 +14088,7 @@ int gm_GetTypeProductValue(int type_index)
 		if (w == 0) {
 			break;
 		}
-		item = g_item_def_table + (w & 0x7fff) * 0x40 + (w & 0x7fff);
+		item = lpObjektePROT + (w & 0x7fff) * 0x40 + (w & 0x7fff);
 		if (w & 0x8000) {
 			total = (int) (eval_ObjektPreis2Credits(*(unsigned char*) item, 100) + total);
 		}
@@ -15057,7 +15057,7 @@ int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 		}
 		return size - msg_field;
 	}
-	record = (char*) g_item_def_table + item_id * 0x41;
+	record = (char*) lpObjektePROT + item_id * 0x41;
 	if (is_cat2) {
 		is_producer = (*record == 0x17);
 	}
@@ -15075,7 +15075,7 @@ int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 		if (query_result != NULL) {
 			do {
 				q_id = *(unsigned short*) query_result;
-				record = (char*) g_item_def_table + q_id * 0x41;
+				record = (char*) lpObjektePROT + q_id * 0x41;
 				if (is_cat2) {
 					if (is_producer) {
 						if (*record == 0x17) {
@@ -15359,7 +15359,7 @@ int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 	list[5] = 0x20;
 	list[6] = 0x27;
 	list[7] = 0;
-	entity = (char*) g_item_def_table + entity_index * 0x41;
+	entity = (char*) lpObjektePROT + entity_index * 0x41;
 	if (*entity == 9) {
 		return requested;
 	}
@@ -15396,7 +15396,7 @@ int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 		query_result = gm_QueryEntities(*(int*) (obj + 0x178), 1, 5);
 		if (query_result != NULL) {
 			do {
-				if (*(char*) ((char*) g_item_def_table + *(unsigned short*) query_result * 0x41) != 9) {
+				if (*(char*) ((char*) lpObjektePROT + *(unsigned short*) query_result * 0x41) != 9) {
 					count++;
 				}
 				query_result = gm_NextEntityQueryMatch();
@@ -15736,7 +15736,7 @@ int gm_RollFavorRatioCheck(int entity1, int entity2, int numerator, int denomina
 
 extern unsigned short d2_DepDiagramDepthOffsets[];
 extern int d2_DepDiagramMaxDepth;
-extern int d2_DepDiagramOpenTick;
+int d2_DependencyDiagramStartTick;
 extern int d2_DependencyDiagramFormId;
 #if defined(REBREW_GOLD)
 extern D2_FORM_RECORD d2_Forms[];
@@ -15867,7 +15867,7 @@ int d2_BuildDependencyDiagram(unsigned char* building, unsigned short* target_it
 	d2_DependencyNodeCount = 0;
 
 	for (idx++; idx < *(unsigned char*) (rec + 0x22); idx++) {
-		pDef = g_item_def_table + (*(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff) * 0x41;
+		pDef = lpObjektePROT + (*(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff) * 0x41;
 		if (*pDef == 2 || *pDef == 6) {
 			break;
 		}
@@ -16415,7 +16415,7 @@ int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
 
 	d2_DependencyDiagramFormId = d2_LoadForm(0, 0, arg);
 	d2_CenterDialogWindows(d2_DependencyDiagramFormId);
-	d2_DepDiagramOpenTick = gm_GameTicks;
+	d2_DependencyDiagramStartTick = gm_GameTicks;
 	s = &(
 		(DIAGRAM_WINDOW*) d2_Windows
 	)[*(int*) ((int) d2_Forms + 0x10 + d2_DependencyDiagramFormId * DIAGRAM_FORM_STRIDE)];

@@ -550,7 +550,7 @@ void he_RunUpgradeDummy(char* o)
 			char name[0x80];
 
 			h = gm_QueryEntities(e->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
-			src = (unsigned char*) (g_item_def_table + ((HE_ACTION_RECORD*) o)->f_ac.u16 * 0x41);
+			src = (unsigned char*) (lpObjektePROT + ((HE_ACTION_RECORD*) o)->f_ac.u16 * 0x41);
 			if (h != 0 && ((OBJECT_INSTANCE*) h)->type.u16 != 0xfd) {
 				kind = 0x606;
 				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e->type.u8].category != 6) {

@@ -1127,7 +1127,6 @@ typedef struct {
 } CityUpdate;
 
 extern CityStats g_91b4c0;
-extern float g_6f1b9c;
 extern float g_6f1ba0;
 extern float g_91aaf4;
 extern int g_770ae0;
@@ -1151,18 +1150,18 @@ void gm_UpdateEconomyStats(void)
     gm_CollectOccupancyStats((float*) &occ);
 
 
-    if (g_6f1b9c == 0.0f) {
+    if (gm_CityPopulation == 0.0f) {
         g_91b4c0 = occ;
         g_6f1ba0 = occ.f5;
-        g_6f1b9c = occ.f5 * 0.95;
+        gm_CityPopulation = occ.f5 * 0.95;
     } else {
         g_91b4c0 = occ;
         g_6f1ba0 = (occ.f5 - g_6f1ba0) * 0.5f + g_6f1ba0;
     }
 
     g_91b4c0.f5 = g_6f1ba0;
-    g_91aaf4 = (g_6f1ba0 - g_6f1b9c) * 0.00073361823314063224;
-    g_91b4c0.f6 = g_6f1b9c;
+    g_91aaf4 = (g_6f1ba0 - gm_CityPopulation) * 0.00073361823314063224;
+    g_91b4c0.f6 = gm_CityPopulation;
 
     g_91b470 = g_770ae0;
     g_91b474 = g_770ae4;
@@ -1175,7 +1174,7 @@ void gm_UpdateEconomyStats(void)
     update.f3 = g_91b4c0.f3;
     update.f4 = g_91b4c0.f4;
     update.target = g_6f1ba0;
-    update.population = g_6f1b9c;
+    update.population = gm_CityPopulation;
     update.f7 = g_91b4c0.f7;
     update.f8 = g_91b4c0.f8;
     update.f9 = g_91b4c0.f9;

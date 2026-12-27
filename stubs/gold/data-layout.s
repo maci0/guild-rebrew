@@ -200,7 +200,7 @@ VAR _ls_NetSavePeerChecksums, 0x76fa20
 VAR _g_76fa60, 0x76fa60
 VAR _init_SceneContextIndices, 0x76faa0
 VAR _gm_CollectedTradeItemCount, 0x76fdc4
-VAR _d2_DepDiagramOpenTick, 0x76fdc8
+VAR _d2_DependencyDiagramStartTick, 0x76fdc8
 VAR _d2_DependencyDiagramNodes, 0x76fde0
 VAR _g_7f3f24, 0x76fe04
 VAR _g_770ae0, 0x770ae0
@@ -362,7 +362,7 @@ VAR _g_9a9210, 0x925110
 VAR _g_9a9214, 0x925114
 VAR _g_9a9218, 0x925118
 VAR _g_9a921c, 0x92511c
-VAR _cut_SavedContextIndex, 0x925510
+VAR _cut_PreviousContextIndex, 0x925510
 VAR _cut_Cutscenes, 0x925520
 VAR _cut_DuelFighterA, 0x92bca0
 VAR _cut_DuelFighterB, 0x92bca4
