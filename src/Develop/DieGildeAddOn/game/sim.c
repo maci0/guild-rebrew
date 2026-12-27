@@ -3881,7 +3881,6 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 }
 
 /* --- gm_AgeAndUpdateEntity.c --- */
-extern char str_empty[];
 
 int gm_CanDeleteEntity(char*);
 int gm_DecayServantHealth(char*);
@@ -3946,7 +3945,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 						nb,
 						0,
 						0x60a,
-						(int) (str_empty)
+						(int) ("")
 					);
 				}
 			}
@@ -4072,7 +4071,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 						nb,
 						0,
 						0x60a,
-						(int) (str_empty)
+						(int) ("")
 					);
 					gm_QueuedCommandCount += 1;
 				}
@@ -4157,7 +4156,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 						nb,
 						0,
 						0x60a,
-						(int) (str_empty)
+						(int) ("")
 					);
 				}
 				gm_QueuedCommandCount += 1;

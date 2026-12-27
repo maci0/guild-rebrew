@@ -349,7 +349,6 @@ extern int d2_CameraPanModeY;
 extern int cut_CombatSelectedUnitCount;
 extern void* cut_HoveredCombatObject;
 extern GUI_ENTRY d2_CombatUnitCards[6];
-extern char str_empty[];
 extern int sv_ClickedObjekt;
 extern struct CUT_STATUS_SLOT g_9b4bc0[32];
 extern int cut_CombatUnitCount;
@@ -2448,14 +2447,14 @@ void d2_UpdateCombatUnitHud(void)
 							else {
 								saved = d2_CombatUnitCards[i].label;
 								if (saved != -1) {
-									d2_SetLabelText(saved, str_empty);
+									d2_SetLabelText(saved, "");
 								}
 							}
 						}
 						else {
 							saved = d2_CombatUnitCards[i].label;
 							if (saved != -1) {
-								d2_SetLabelText(saved, str_empty);
+								d2_SetLabelText(saved, "");
 							}
 						}
 					}
@@ -2544,14 +2543,14 @@ void d2_UpdateCombatUnitHud(void)
 							else {
 								saved = g_9b4840[i].label;
 								if (saved != -1) {
-									d2_SetLabelText(saved, str_empty);
+									d2_SetLabelText(saved, "");
 								}
 							}
 						}
 						else {
 							saved = g_9b4840[i].label;
 							if (saved != -1) {
-								d2_SetLabelText(saved, str_empty);
+								d2_SetLabelText(saved, "");
 							}
 						}
 					}
@@ -2594,7 +2593,7 @@ void d2_InitCombatUnitCards(void)
 			if (name != 0 && *name != 0) {
 				d2_CombatUnitCards[k].name = d2_AddElementToWindow(0x54, 0xf, (int) (*name + 0xdf), d2_CurrentWindowId);
 				d2_SetElementScale(d2_CombatUnitCards[k].name, -2);
-				d2_CombatUnitCards[k].label = d2_ShowTxt(0x54, 0x26, &(*str_empty), d2_CurrentWindowId);
+				d2_CombatUnitCards[k].label = d2_ShowTxt(0x54, 0x26, "", d2_CurrentWindowId);
 				((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].label].font = 0x54;
 				((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].label].width = 0x18;
 				((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].label].value_06c = 1;
@@ -2604,7 +2603,7 @@ void d2_InitCombatUnitCards(void)
 			D2_WIN_F2(d2_CombatUnitCards[k].win) = 0x54;
 			d2_CombatUnitCards[k].icon = d2_AddElementToWindow(0x28, 0x11, *(int*) (unit + 0x18c), d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].icon].value_058 = 1;
-			d2_CombatUnitCards[k].text = d2_ShowTxt(0, 0, &(*str_empty), d2_CurrentWindowId);
+			d2_CombatUnitCards[k].text = d2_ShowTxt(0, 0, "", d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].text].font = 0x54;
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].text].width = 0x80;
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].text].value_06c = 1;
@@ -3842,7 +3841,7 @@ void cut_CleanupCombatScene(int dlg)
 	cut_CleanupCutscene();
 	msx_RestoreMusicVolume();
 	*(char*) &cut_CameraUpdateEnabled = 1;
-	d2_SetMouseTooltip((char*) &str_empty);
+	d2_SetMouseTooltip("");
 }
 
 /* ADDRESS: GOLDTL 0x004d2c80 */
@@ -5708,14 +5707,14 @@ int d2_DrawPartyStoreItems(int x, int y, int mode)
 			d2_AddElementToWindow(px, py, 0x525, d2_CurrentWindowId);
 			d2_AddElementToWindow(px, py, e->id + 0xdf, d2_CurrentWindowId);
 			tx = px - 0x10;
-			lbl = d2_ShowTxt(tx, py - 0xf, &(*str_empty), d2_CurrentWindowId);
+			lbl = d2_ShowTxt(tx, py - 0xf, "", d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[lbl].font = 0x56;
 			((D2_CONTROL_TL*) d2_Controls)[lbl].width = 0x50;
 			((D2_CONTROL_TL*) d2_Controls)[lbl].value_06c = 1;
 			sprintf(text, "%i ", e->count);
 			strcat(text, txt_TextEntries[16360]);
 			d2_SetLabelText(lbl, text);
-			lbl = d2_ShowTxt(tx, py + 0x34, &(*str_empty), d2_CurrentWindowId);
+			lbl = d2_ShowTxt(tx, py + 0x34, "", d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[lbl].font = 0x56;
 			((D2_CONTROL_TL*) d2_Controls)[lbl].width = 0x50;
 			((D2_CONTROL_TL*) d2_Controls)[lbl].value_06c = 1;
@@ -5781,7 +5780,7 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 		d2_AddElementToWindow(x - 4, y, ((ENTITY_SLOT*) rec)->target_id, d2_CurrentWindowId);
 		f = gm_GetScaledEntitySkill(rec, 3);
 		d2_DrawSegmentedBar(x, y + 0x3c, f, 0x4eb);
-		h = d2_ShowTxt(x - 0x24, y - 0x11, str_empty, d2_CurrentWindowId);
+		h = d2_ShowTxt(x - 0x24, y - 0x11, "", d2_CurrentWindowId);
 		((D2_CONTROL_TL*) (d2_Controls))[h].width = 0x78;
 		((D2_CONTROL_TL*) (d2_Controls))[h].value_06c = 1;
 		((D2_CONTROL_TL*) (d2_Controls))[h].font = 0x56;
@@ -6168,8 +6167,8 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	self = (char*) ctx;
 	rec = 0;
 	mode = 0;
-	d2_SetMouseTooltip(str_empty);
-	d2_ShowStatusBanner(str_empty);
+	d2_SetMouseTooltip("");
+	d2_ShowStatusBanner("");
 	if (*(int*) (self + 0x10c) != -1) {
 		entity = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x10c));
 		rec = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (entity + 0x5d), 2, 6, 0, 0x116);
@@ -6415,7 +6414,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			char* item;
 			int vermoegen;
 
-			text_buf[0] = str_empty[0];
+			text_buf[0] = ""[0];
 			memset(text_buf + 1, 0, 0x3ff);
 			io_FormatTextBuffer(text_buf, 0x11a5, *(unsigned short*) (char*) cut_CombatDefenderEntity, entity);
 			d2_ShowMessageBox(text_buf, 0);
@@ -6574,7 +6573,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			int vermoegen;
 			int menge;
 
-			text_buf[0] = str_empty[0];
+			text_buf[0] = ""[0];
 			memset(text_buf + 1, 0, 0x3ff);
 			io_FormatTextBuffer(text_buf, 0x11a5, *(unsigned short*) (char*) cut_CombatDefenderEntity, entity);
 			d2_ShowMessageBox(text_buf, 0);
@@ -6631,7 +6630,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 		}
 		else if (choice == 3) {
 		reduce:
-			text_buf[0] = str_empty[0];
+			text_buf[0] = ""[0];
 			memset(text_buf + 1, 0, 0x3ff);
 			io_FormatTextBuffer(text_buf, 0x11a6, *(unsigned short*) (char*) cut_CombatDefenderEntity, entity);
 			d2_ShowMessageBox(text_buf, 0);
@@ -6746,11 +6745,11 @@ int cut_NotifyCombatCutscene(char* event)
 		io_FormatTextBuffer(buf, 0x11e0, ((ENTITY_SLOT*) partyB)->entity_index.u16);
 		{
 			strcat(buf, txt_TextEntries[4578]);
-			he_SendCmdMessage((char*) partyA, event, buf, str_empty);
+			he_SendCmdMessage((char*) partyA, event, buf, "");
 		}
 		io_FormatTextBuffer(buf, 0x11e1, ((ENTITY_SLOT*) partyA)->entity_index.u16);
 		strcat(buf, txt_TextEntries[4578]);
-		he_SendCmdMessage(partyB, event, buf, str_empty);
+		he_SendCmdMessage(partyB, event, buf, "");
 	}
 	else if (flags & 2) {
 		_t770 = gm_SearchTable67(*(int*) (event + 0x10c));
@@ -6758,19 +6757,19 @@ int cut_NotifyCombatCutscene(char* event)
 		combatType = type;
 		io_FormatTextBuffer(buf, 0x11e3, type, ((ENTITY_SLOT*) partyB)->entity_index.u16, targetObj);
 		strcat(buf, txt_TextEntries[4581]);
-		he_SendCmdMessage((char*) partyA, event, buf, str_empty);
+		he_SendCmdMessage((char*) partyA, event, buf, "");
 		io_FormatTextBuffer(buf, 0x11e4, ((ENTITY_SLOT*) partyA)->entity_index.u16, combatType, targetObj);
 		strcat(buf, txt_TextEntries[4581]);
-		he_SendCmdMessage(partyB, event, buf, str_empty);
+		he_SendCmdMessage(partyB, event, buf, "");
 		return 1;
 	}
 	else if (flags & 4) {
 		io_FormatTextBuffer(buf, 0x11e6, ((ENTITY_SLOT*) partyB)->entity_index.u16);
 		strcat(buf, txt_TextEntries[4584]);
-		he_SendCmdMessage((char*) partyA, event, buf, str_empty);
+		he_SendCmdMessage((char*) partyA, event, buf, "");
 		io_FormatTextBuffer(buf, 0x11e7, ((ENTITY_SLOT*) partyA)->entity_index.u16);
 		strcat(buf, txt_TextEntries[4584]);
-		he_SendCmdMessage(partyB, event, buf, str_empty);
+		he_SendCmdMessage(partyB, event, buf, "");
 	}
 	return 1;
 }
@@ -7581,8 +7580,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			rotation[2] = 0.0f;
 			d3_TransformPoint(info, info + 0x4c, position);
 			obj = (char*) d3_CreateSceneModelObject(0, position, rotation, "ub_FLUCHTFLAGGE");
-			d3_CombatFlagObjects[cut_CombatUnitCount] =
-				(char*) d3_CreateSceneModelObject(0, position, rotation, str_empty);
+			d3_CombatFlagObjects[cut_CombatUnitCount] = (char*) d3_CreateSceneModelObject(0, position, rotation, "");
 			d3_ApplyObjectAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
 			mode = (BUILDING_RECORD*) ent->home_building.ip;
 			if (mode != 0 && *(int*) ((char*) mode + 0x54) != 0 &&
@@ -8512,7 +8510,7 @@ void cut_RunTacticalCombat(int arg)
 					ch_SetAnimationPaused(((TacticalUnit**) ch_ContextCharacters)[i]->obj, cut_TacticalCombatPaused);
 				}
 			}
-			d2_ShowStatusBanner(&(*str_empty));
+			d2_ShowStatusBanner("");
 		}
 		if (cut_TacticalCombatPaused != 0) {
 			d2_ShowStatusBanner(txt_TextEntries[4397]);

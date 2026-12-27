@@ -38,7 +38,6 @@ extern char gm_InWorldHud;
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 int RegisterStatusText(char*, int, int);
-extern char str_empty[];
 void d2_ShowStatusBanner(char*);
 
 #if defined(REBREW_GOLD)
@@ -224,7 +223,7 @@ void d2_PauseGameLoop(void)
 			break;
 		}
 	}
-	d2_ShowStatusBanner(str_empty);
+	d2_ShowStatusBanner("");
 	tb_TimerPaused = 0;
 	(*(unsigned char*) &gm_InWorldHud) = 1;
 }

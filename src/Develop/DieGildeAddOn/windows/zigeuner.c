@@ -128,7 +128,6 @@ int main_RunFrameLoop(void*, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, int, int, char*);
-extern char str_empty[];
 void d2_ShowModalMessageBox(int, int);
 int d2_CheckActionBlocker(ENTITY_RECORD*, int);
 int d2_OpenTargetPicker(void*, void*, int, void*);
@@ -307,7 +306,7 @@ void d2_SelectPlauschTarget(void)
 		req.a = 1;
 		req.size = 0x400;
 		req.kind = 6;
-		d2_OpenTargetPicker(&req, txt_TextEntries[16938], (int) str_empty, d2_ShowSchneidereiPlauschDialog);
+		d2_OpenTargetPicker(&req, txt_TextEntries[16938], (int) "", d2_ShowSchneidereiPlauschDialog);
 	}
 	d3_EndCameraAndUiMode();
 }

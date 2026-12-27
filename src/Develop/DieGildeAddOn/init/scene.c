@@ -592,7 +592,6 @@ extern int cm_StartingBonusChoices[];
 extern unsigned char* gm_CityEntity;
 extern int d2_LoadingScreenFormId;
 extern char d2_MenuPlayerSetup[];
-extern char str_empty[];
 extern char g_85a224[];
 extern unsigned char d3_GfxDetails;
 
@@ -3878,7 +3877,7 @@ void init_AssignBuildingNames(void)
 
 	for (e = ((unsigned char* (*)(int, ...)) gm_StartFilteredEntitySearch)(1, 6); e; e = gm_FindNextFilteredEntity()) {
 		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category != 0x1c) {
-			e[5] = str_empty[0];
+			e[5] = ""[0];
 		}
 	}
 	for (e = ((unsigned char* (*)(int, ...)) gm_StartFilteredEntitySearch)(1, 6); e; e = gm_FindNextFilteredEntity()) {
@@ -3887,7 +3886,7 @@ void init_AssignBuildingNames(void)
 		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == 0x1c) {
 			continue;
 		}
-		e[5] = str_empty[0];
+		e[5] = ""[0];
 		cnt = 0;
 		for (i = 0; i < 12; i++) {
 			if (*((BUILDING_NAME_ROW*) &txt_TextEntries[1166])[*e].alias[i] == 0) {

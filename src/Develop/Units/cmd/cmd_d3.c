@@ -304,7 +304,6 @@ int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
 int d3_RemoveObjectAnim(int);
 extern char SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
-extern char str_empty[];
 #if defined(REBREW_GOLD)
 extern unsigned char d3_TexturingDisabled;
 #else
@@ -1098,7 +1097,7 @@ int SelectAllTextureSets(char** args, char* pflag)
 	struct query_40f4b0 q;
 
 	strcpy(q.name, *args);
-	q.found[0] = (*str_empty);
+	q.found[0] = ""[0];
 	q.count = 0;
 	q.result = 0;
 	q.flag = *pflag;

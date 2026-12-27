@@ -46,7 +46,6 @@
 /* clang-format on */
 
 /* Hoisted file-local externs (header declarations for GOLDTL/GOLDDETL omit the REBREW_GOLD globals). */
-extern char str_empty[];
 extern char d2_UiActionModalActive;
 extern unsigned char g_slot_table[];
 #if defined(REBREW_GOLD)
@@ -3679,7 +3678,7 @@ void he_RunTrainierenSkill(char* e)
 				0x5f2,
 				((BUILDING_RECORD*) q)->entity_id.s32,
 				*(int*) (s + 2),
-				str_empty,
+				"",
 				"_NACHRICHTEN_HS_81"
 			);
 		}
@@ -4876,7 +4875,7 @@ void he_StartGebVerkaufen(char* u)
 								0x5ec,
 								e->entity_id.s32,
 								-1,
-								str_empty,
+								"",
 								"_NACHRICHTEN_HS_43"
 							);
 						}
@@ -5851,7 +5850,7 @@ void he_RunKredit(int loanEvent)
 					);
 				}
 				else {
-					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, buf, 0, 0x5ff, (char*) &str_empty);
+					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, buf, 0, 0x5ff, "");
 				}
 				if (slot->entity_state.u8 == 6 || slot->entity_state.u8 == 7) {
 					io_FormatTextBuffer(
@@ -6026,7 +6025,7 @@ void he_RunMeisterpruefungNotice(char* u)
 			h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 			if (h->current_building.p != 0) {
 				q = gm_QueryEntities(*(int*) (h->current_building.p + 0x5d), 2, 0, 0x13, 6);
-				d2_EnterBuildingObjekt(h->current_building.p, q->entity_id.s32, str_empty);
+				d2_EnterBuildingObjekt(h->current_building.p, q->entity_id.s32, "");
 			}
 			d2_CloseActionPopup(u);
 			he_FreeAction(u);
@@ -6792,7 +6791,7 @@ void he_RunBefoerdern(char* action)
 			if (ent->character_instance.s32 != 0) {
 				saved_scene_context = d3_CurrentContextIndex;
 				character_scene_context = d3_GetContextIndex(*(unsigned int*) (old_character + 0x88));
-				name[0] = str_empty[0];
+				name[0] = ""[0];
 				memset(name + 1, 0, 0x7f);
 				d3_SelectSceneContext(character_scene_context, 1);
 				old_character = ent->character_instance.s32;
@@ -7571,7 +7570,7 @@ void he_RunDailyRoutine(char* action)
 							out2,
 							"dummy_EINGANG"
 						);
-						cm_RequestChrWalkToDummy(((DAILY_ENTITY*) gm_EntitySlotTable)[idx].id, out1, out2, str_empty);
+						cm_RequestChrWalkToDummy(((DAILY_ENTITY*) gm_EntitySlotTable)[idx].id, out1, out2, "");
 						((DAILY_ENTITY*) gm_EntitySlotTable)[idx].flags |= 0x1000;
 					}
 				store0:
@@ -7602,7 +7601,7 @@ void he_RunDailyRoutine(char* action)
 							out2,
 							"dummy_EINGANG"
 						);
-						cm_RequestChrWalkToDummy(((DAILY_ENTITY*) gm_EntitySlotTable)[idx].id, out1, out2, str_empty);
+						cm_RequestChrWalkToDummy(((DAILY_ENTITY*) gm_EntitySlotTable)[idx].id, out1, out2, "");
 						((DAILY_ENTITY*) gm_EntitySlotTable)[idx].flags |= 0x1000;
 					}
 				}
@@ -7799,12 +7798,7 @@ void he_RunDailyRoutine(char* action)
 									out2,
 									"dummy_EINGANG"
 								);
-								cm_RequestChrWalkToDummy(
-									((DAILY_ENTITY*) gm_EntitySlotTable)[idx].id,
-									out1,
-									out2,
-									str_empty
-								);
+								cm_RequestChrWalkToDummy(((DAILY_ENTITY*) gm_EntitySlotTable)[idx].id, out1, out2, "");
 							}
 						}
 						else {
@@ -7815,12 +7809,7 @@ void he_RunDailyRoutine(char* action)
 									out2,
 									"dummy_EINGANG"
 								);
-								cm_RequestChrWalkToDummy(
-									((DAILY_ENTITY*) gm_EntitySlotTable)[idx].id,
-									out1,
-									out2,
-									str_empty
-								);
+								cm_RequestChrWalkToDummy(((DAILY_ENTITY*) gm_EntitySlotTable)[idx].id, out1, out2, "");
 							}
 							else {
 								cm_RequestChrMoveToUniverse(
@@ -10784,7 +10773,7 @@ void he_RunHausbrand(char* action)
 									e->entity_id.s32,
 									-1,
 									0,
-									str_empty
+									""
 								);
 							}
 						}
@@ -11447,8 +11436,8 @@ void he_RunCharacterDeath(char* eventState)
 						0x60a,
 						v,
 						-1,
-						str_empty,
-						str_empty
+						"",
+						""
 					);
 				}
 			}
@@ -12037,7 +12026,7 @@ void he_RunRaubzug(char* actionRecord)
 		if (he_HasNoActiveAction0x62((char*) rec1) == 0 || treffer_zahl == 0) {
 			goto search_action_target;
 		}
-		nachricht_buf[0] = str_empty[0];
+		nachricht_buf[0] = ""[0];
 		memset(nachricht_buf + 1, 0, 0x3ff);
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
 		anfrage = (int) gm_QueryEntities(rec1->object_list_head.s32, 2, 6, 0, 0x2a);
@@ -12107,7 +12096,7 @@ void he_RunRaubzug(char* actionRecord)
 				rec1->entity_id.s32,
 				-1,
 				0,
-				str_empty
+				""
 			);
 		}
 		if (*(char*) (zeile + 2) == 6 || *(char*) (zeile + 2) == 7) {
@@ -12121,7 +12110,7 @@ void he_RunRaubzug(char* actionRecord)
 				rec1->entity_id.s32,
 				-1,
 				0,
-				str_empty
+				""
 			);
 		}
 		goto tail;
@@ -12141,7 +12130,7 @@ void he_RunRaubzug(char* actionRecord)
 				rec1->entity_id.s32,
 				-1,
 				0,
-				str_empty
+				""
 			);
 		}
 		if (*(char*) (zeile + 2) == 6 || *(char*) (zeile + 2) == 7) {
@@ -12527,10 +12516,10 @@ void he_RunEvent0x85(char* action)
 			if (gm_RandomMod(4) != 0 && selected_building != gm_MarketEntity &&
 				((entity = gm_FindBuildingPrimarySlot(selected_building)) != 0 ||
 				 (entity = gm_SetupEntityQuery(selected_building)) != 0)) {
-				d2_EnterBuildingObjekt(selected_building, *(int*) (entity + 2), str_empty);
+				d2_EnterBuildingObjekt(selected_building, *(int*) (entity + 2), "");
 			}
 			else {
-				d2_EnterBuildingObjekt(selected_building, -1, str_empty);
+				d2_EnterBuildingObjekt(selected_building, -1, "");
 			}
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;

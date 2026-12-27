@@ -153,7 +153,6 @@ extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
-extern char s_6b5c60[];
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);
 int gm_FindObjektPrototypeByName(char* name);
@@ -651,7 +650,7 @@ int ahm_LoadAlchemyDataIni(void)
 	p = strrchr(path, 0x5c);
 	p[1] = 0;
 	strcat(path, "alchemy_data.ini");
-	GetPrivateProfileStringA("MAIN_PLAYER_SPECS", "NUM_OF_PLAYER_PROTOTYPES", s_6b5c60, out, 0x100, path);
+	GetPrivateProfileStringA("MAIN_PLAYER_SPECS", "NUM_OF_PLAYER_PROTOTYPES", "", out, 0x100, path);
 	ahm_PlayerPrototypeCount = atoi(out);
 	if (ahm_PlayerPrototypeCount <= 0) {
 		goto drop_first;
@@ -692,7 +691,7 @@ int ahm_LoadAlchemyDataIni(void)
 		ahm_PlayerPrototypes[i].recipe_object_id = ahm_FindObjektByObName(out);
 	}
 
-	GetPrivateProfileStringA("MAIN_RECIPES_SPECS", "NUM_OF_RECIPES_PROTOTYPES", s_6b5c60, out, 0x100, path);
+	GetPrivateProfileStringA("MAIN_RECIPES_SPECS", "NUM_OF_RECIPES_PROTOTYPES", "", out, 0x100, path);
 	ahm_RecipePrototypeCount = atoi(out);
 	if (ahm_RecipePrototypeCount <= 0) {
 		goto drop_first;

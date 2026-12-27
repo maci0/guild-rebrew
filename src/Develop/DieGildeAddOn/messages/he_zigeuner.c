@@ -155,7 +155,6 @@ extern int gm_AllEntitiesControllable;
 int gm_GetBuildingBonusTier(int);
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-extern char str_empty[];
 BUILDING_RECORD* gm_SearchTable67(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
@@ -782,8 +781,8 @@ void he_UpdateEvent0a0(char* p)
 				0x5fc,
 				s->entity_id.s32,
 				wnd->entity_id.s32,
-				str_empty,
-				str_empty
+				"",
+				""
 			);
 			gfx = d3_CurrentContextIndex;
 			r = init_EnsureObjektSceneContext((int) wnd);

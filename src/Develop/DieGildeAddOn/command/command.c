@@ -711,7 +711,6 @@ char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
 void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
 void gm_UpdateBuildingSmokeEffect(char*);
 char* gm_FindBuildingPrimarySlot(ushort*);
-extern char str_empty[];
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void gm_UpdateCityEconomyStats(void*);
 void gm_UpdateResidenceOwnerDecor(unsigned char*);
@@ -12877,7 +12876,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 				strcpy(o->character_instance.p + 0x170, buf);
 			}
 			else {
-				*(o->character_instance.p + 0x130) = str_empty[0];
+				*(o->character_instance.p + 0x130) = ""[0];
 			}
 		}
 		d3_SelectSceneContext(saved, 1);
@@ -12951,7 +12950,7 @@ int cm_ExSwapEntityModel(char* cmd, char* result)
 				strcpy(o->character_instance.p + 0x170, buf);
 			}
 			else {
-				*(o->character_instance.p + 0x130) = str_empty[0];
+				*(o->character_instance.p + 0x130) = ""[0];
 			}
 		}
 		d3_SelectSceneContext(saved, 1);

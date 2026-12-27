@@ -215,7 +215,6 @@ char* he_StartHandlungSearch(int a1, int a2, int a3);
 void cm_StepCommandQueue(void);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern char str_empty[];
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 #endif
 extern unsigned char g_entity_base[];
@@ -1178,7 +1177,7 @@ void gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 			for (i = 0; i < 0x800; i++) {
 				if (*(int*) (((int) ((Pair_99f800*) cm_CrimeEvidenceLinks)) + i * 8) == *(int*) e &&
 					*(int*) (((int) ((Pair_99f800*) cm_CrimeEvidenceLinks) + 0x4) + i * 8) == straftatId) {
-					he_PostEntityMessage(*(int*) e, -1, buf, 0, 0x5ec, str_empty);
+					he_PostEntityMessage(*(int*) e, -1, buf, 0, 0x5ec, "");
 					*(int*) (((int) gm_EntitySlotTable + 0x1e8) + i * 540) &= mask;
 					break;
 				}

@@ -559,7 +559,6 @@ void cm_RequestChangeAttribute(void);
 int gm_GetRangeStatId(int k, int b);
 int gm_CalculateGebaeudeValue(unsigned char* building, int condition_percent);
 void gm_ReplenishPersonFunds(void);
-extern char str_empty[];
 void io_FormatTextBuffer(char*, int, ...);
 int he_RegisterHandler(int index, int create_handler, int dispatch_handler);
 void he_FreeAction(HE_ACTION* u);
@@ -3328,7 +3327,7 @@ void gm_RolloverBuilding0x16Stats(void)
 						e->entity_id.s32,
 						-1,
 						0,
-						str_empty
+						""
 					);
 				}
 			}

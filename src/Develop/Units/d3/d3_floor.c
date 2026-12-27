@@ -596,7 +596,6 @@ void d3_TransformDirection(char* node, float* input, float* output);
 /* Gold 44217a..4421a0 uses the resolver's result as a pathname pointer. */
 char* d3_ResolveTexturePath(char* name);
 #endif
-extern char str_empty[];
 
 #if defined(REBREW_GOLD)
 char* vfs_BuildDirPath(void* directory, void* root, char* path);
@@ -4701,7 +4700,7 @@ int d3_ReloadFloorTextureSlot(char* p, int a, int b)
 {
 	void** slot;
 	int count, result;
-	((D3_FLOOR_GOLD*) p)->textureNames[b * 64] = str_empty[0];
+	((D3_FLOOR_GOLD*) p)->textureNames[b * 64] = ""[0];
 	slot = (void**) (p + 0x30 + b * 4);
 	count = 3;
 	do {
@@ -4934,7 +4933,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	/* eight texture names follow the spec record */
 	textureNames = (char (*)[64])(floorSpec + 1);
 	for (i = 0; i < 8; i++) {
-		floor->textureNames[i * 64] = str_empty[0];
+		floor->textureNames[i * 64] = ""[0];
 		if (textureNames[i] && *textureNames[i]) {
 			d3_LoadFloorTextureMipmaps((char*) floor, textureNames[i], -1);
 		}
@@ -5386,7 +5385,7 @@ int d3_ReloadFloorTextureSlot(char* floor, int name, int idx)
 {
 	int r;
 
-	((D3_FLOOR_TL*) floor)->textureNames[idx * 64] = (*str_empty);
+	((D3_FLOOR_TL*) floor)->textureNames[idx * 64] = ""[0];
 	r = d3_LoadFloorTexture((D3_FLOOR_TL*) floor, (char*) name, idx);
 	if (r >= 0) {
 		d3_InvalidateFloorChunks(floor);
@@ -5617,7 +5616,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 	name = (char*) ((D3_FLOOR_SPEC*) floorSpecArg) + 0xa4;
 	for (i = 0; i < 8; i++, name += 0x40) {
 		slot = ((D3_FLOOR_TL*) raw)->textureNames + i * 0x40;
-		*slot = str_empty[0];
+		*slot = ""[0];
 		if (name && *name) {
 			d3_LoadFloorTexture((D3_FLOOR_TL*) floor_patch, name, -1);
 		}
@@ -5733,7 +5732,7 @@ int* d3_CreateFloor(
 	floor->coarseLodDistance = 40.0f;
 	floor->renderFlags &= 0xe1;
 	for (i = 0; i < 8; i++) {
-		floor->textureNames[i * 0x40] = str_empty[0];
+		floor->textureNames[i * 0x40] = ""[0];
 		if (textureNames[i] != 0 && textureNames[i][0] != 0) {
 			d3_LoadFloorTexture((D3_FLOOR_TL*) floor, textureNames[i], -1);
 		}

@@ -5336,8 +5336,6 @@ void d3_ComputeSceneBoundingBox(float* mn, float* mx)
 
 /* --- d3_StartChildAnimByName.c --- */
 
-extern char str_empty[];
-
 typedef struct D3_ANIM_LIST_ENTRY {
 	char name[0x58];
 } D3_ANIM_LIST_ENTRY;
@@ -5389,7 +5387,7 @@ char d3_AttachChildToParentPoint(D3_ANIM_OBJ* o, char* name)
 	int i;
 
 	if (o != 0 && name != 0 && o->parent != 0 && o->ov != 0) {
-		o->ov->name[0] = str_empty[0];
+		o->ov->name[0] = ""[0];
 		p = o->parent;
 		if (p->ov != 0) {
 			l = p->ov->list;

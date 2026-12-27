@@ -403,7 +403,6 @@ extern char* sv_ClickedObjekt;
 extern int tp_d2_HoveredControl;
 extern ParentSelection d2_ParentSelection;
 extern int d2_LoadingScreenFormId;
-extern char str_empty[];
 
 extern int main_PreloadedSampleBanks[0x80];
 extern unsigned int gm_RandomSeed;
@@ -4010,7 +4009,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 #if defined(REBREW_GOLD)
 					""
 #else
-					str_empty
+					""
 #endif
 				);
 			}
@@ -6319,8 +6318,8 @@ void gm_ShutdownGameRuntime(void)
 	int* entry;
 
 	d3_ClearSceneObjectCache();
-	d2_SetMouseTooltip(str_empty);
-	d2_ShowStatusBanner(str_empty);
+	d2_SetMouseTooltip("");
+	d2_ShowStatusBanner("");
 	d2_SuppressOverlay = 1;
 	tb_CloseFunction((void*) gm_AdvanceGameClock);
 	cut_SkipMode = 0;
@@ -6426,7 +6425,7 @@ void main_RundenBeginn(void)
 	int eventValue;
 	int tmp;
 
-	bufA[0] = str_empty[0];
+	bufA[0] = ""[0];
 	for (i = 1; i < 0x100; i++) {
 		bufA[i] = 0;
 	}
@@ -8907,11 +8906,11 @@ void main_RunGameLoop(int skipBuildingInit)
 			d2_SceneOverlayModalCount = 2;
 			if ((base) && (x != 0)) {
 				init_LoadObjektScene(*(unsigned short*) x);
-				d2_EnterBuildingObjekt((char*) base, *(int*) (x + 2), str_empty);
+				d2_EnterBuildingObjekt((char*) base, *(int*) (x + 2), "");
 			}
 			else {
 				init_LoadGebaeudeScene(*((unsigned char*) base));
-				d2_EnterBuildingObjekt((char*) base, -1, str_empty);
+				d2_EnterBuildingObjekt((char*) base, -1, "");
 			}
 		}
 	}

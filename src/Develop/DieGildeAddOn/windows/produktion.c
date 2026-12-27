@@ -207,7 +207,7 @@
 #define ENTITY_RECORD_TABLE ((ENTITY_RECORD*) gm_EntitySlotTable)
 #define ENTITY_SLOT_TABLE ((ENTITY_SLOT*) gm_EntitySlotTable)
 #define ENTITY_TABLE gm_EntitySlotTable
-#define EXCH_EMPTY (*(char (*)[1]) & str_empty)
+#define EXCH_EMPTY ""
 #define EXCH_HOVER (d2_HoverTextBuffer[0])
 #define EXCH_MARGIN(offset) (*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
 #define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
@@ -1622,7 +1622,6 @@ void d3_TransformDirection(int, float*, float*);
 void d3_SetNodePosition(char*, float*);
 extern int vfs_RootDir;
 extern char* d2_CityScrollMapObjects;
-extern char str_empty;
 int gm_RandomMod(int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 int vfs_ResolvePath(char*, int, int, char*);
@@ -1791,7 +1790,6 @@ void d2_RunFriedhofSeanceMenu(void*);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void d3_SetObjectVisible(char* object, int flag);
 #endif
-extern char s_6b5c60[];
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 int gm_SumQueryEntryValues(int, char);
@@ -5041,7 +5039,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		ende_5988b0:
 			if (iErgebnis == 0) {
 				d3_DestroyObject((D3_OBJECT*) pAktuell);
-				*name_aus = str_empty;
+				*name_aus = ""[0];
 				pAktuell = 0;
 			}
 			else {
@@ -5211,12 +5209,8 @@ void d2_ShowBuildingMenu(void)
 								gm_ActiveTownIndex,
 								buf
 							);
-							txt = d2_ShowTxt(
-								(count % 3) * 0x46 + 2,
-								(count / 3) * 0x5a + 0x3f,
-								((char*) &str_empty),
-								d2_CurrentWindowId
-							);
+							txt =
+								d2_ShowTxt((count % 3) * 0x46 + 2, (count / 3) * 0x5a + 0x3f, (""), d2_CurrentWindowId);
 							d2_SetElementFont(txt, 0x54);
 							d2_SetLabelText(txt, buf);
 							(((D2_SYNC_CTL*) d2_Controls)[(txt)].width) = 0x8c;
@@ -5232,7 +5226,7 @@ void d2_ShowBuildingMenu(void)
 								0x4fb,
 								d2_CurrentWindowId
 							);
-							*(D2_CTL_NAME(id)) = ((char*) &str_empty)[0];
+							*(D2_CTL_NAME(id)) = ""[0];
 							D2_CTL_FLAGS1D0(id) = 3;
 							D2_CTL_V1CC(id) = 0x54;
 							count++;
@@ -5389,7 +5383,7 @@ void d2_RunStadtBauenDialog(void)
 		} while (c != 0);
 		((D2_CONTROL_TL*) d2_Controls)[raw].value_1cc = 0x54;
 		d2_FormatCurrencyString(cost, gm_ActiveTownIndex, key);
-		ent = d2_ShowTxt(ofs + 2, row + 0x40, ((char*) &str_empty), d2_CurrentWindowId);
+		ent = d2_ShowTxt(ofs + 2, row + 0x40, (""), d2_CurrentWindowId);
 		d2_SetElementFont(ent, 0x54);
 		d2_SetLabelText(ent, key);
 		ofs += 0x60;
@@ -5761,8 +5755,8 @@ void d2_RunWorldHudLoop(void)
 	d3snd_AmbientEnabled = 0;
 	gm_InWorldHud = 0;
 	snd_StopMarketAmbient();
-	d2_SetMouseTooltip(((char*) &str_empty));
-	d2_ShowStatusBanner(((char*) &str_empty));
+	d2_SetMouseTooltip((""));
+	d2_ShowStatusBanner((""));
 	sv_ResetSelectionState();
 	(*(unsigned short*) &d2_CursorStateId) = 0;
 	d2_SuppressOverlay = 0;
@@ -12971,7 +12965,7 @@ int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int window, int form
 					r->label = d2_ShowTxt(
 						(((D2_GUI_WINDOW*) d2_CurrentWindow)->width - 0xbe) >> 1,
 						j * 76 + 0x2e,
-						((char*) &str_empty),
+						(""),
 						d2_CurrentWindowId
 					);
 					d2_SetElementFont(r->icon, 0x54);
@@ -13711,13 +13705,13 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	cb = d2_ShowTxt(
 		D2_CTL_X(w1) - WINDOW_X + 2,
 		D2_CTL_HEIGHT(w1) - WINDOW_Y + D2_CTL_Y(w1) + 2,
-		(*(char (*)[1]) & str_empty),
+		"",
 		d2_CurrentWindowId
 	);
 	label2 = d2_ShowTxt(
 		D2_CTL_X(w2) - WINDOW_X + 2,
 		D2_CTL_HEIGHT(w2) - WINDOW_Y + D2_CTL_Y(w2) + 2,
-		(*(char (*)[1]) & str_empty),
+		"",
 		d2_CurrentWindowId
 	);
 	D2_CTL_FONT(cb) = 0x54;
@@ -15040,7 +15034,7 @@ void d2_OpenRathausGebInfo(void)
 						*(int*) (rows[i].rel + 0xb0),
 						(*(char*) &gm_ActiveTownIndex)
 					) != 0) {
-					d2_EnterBuildingObjekt(rows[i].obj, -1, s_6b5c60);
+					d2_EnterBuildingObjekt(rows[i].obj, -1, "");
 				}
 			}
 		}

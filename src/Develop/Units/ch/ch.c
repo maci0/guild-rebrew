@@ -1320,8 +1320,6 @@ int ch_LeaveLowPolyUnchanged(void)
 
 /* --- ch_CreateMesh.c --- */
 
-extern char str_empty[];
-
 /* ADDRESS: GOLD 0x00403070 */
 /* ADDRESS: GOLDTL 0x00403880 */
 /* ADDRESS: GOLDDETL 0x00402db0 */
@@ -1360,7 +1358,7 @@ int ch_CreateMesh(char* model, char* resource, float* position)
 		strcpy(model + 0x170, name);
 	}
 	else {
-		model[0x130] = str_empty[0];
+		model[0x130] = ""[0];
 	}
 	*(int*) (model + 0x88) = d3_ActiveScene;
 #ifdef REBREW_GOLD
@@ -7160,23 +7158,23 @@ int ch_InitActionQueue(void)
 	memset(((int*) ch_ActionDefinitions), 0, sizeof(int[0x4c0]));
 	memset(((int*) ch_CharacterSlots), 0, sizeof(int[0x300]));
 	ch_DeclareAction(7, ch_ExecuteTurn90, 1, "bewegung/dreh_90_rechts", 2);
-	ch_DeclareAction(0, ch_ExecFinishAnimation, 1, &(*str_empty), 0);
-	ch_DeclareAction(23, ch_ExecPlayAnimation, 1, &(*str_empty), 0);
+	ch_DeclareAction(0, ch_ExecFinishAnimation, 1, "", 0);
+	ch_DeclareAction(23, ch_ExecPlayAnimation, 1, "", 0);
 	ch_DeclareAction(45, ch_WalkOnPath, 1, "bewegung/gehen", 3);
 	ch_DeclareAction(58, ch_WalkOnPath58, 1, "bewegung/gehen", 3);
-	ch_DeclareAction(57, ch_RunWalkToRandomDummy, 1, &(*str_empty), 1);
-	ch_DeclareAction(46, ch_ExecPlayAnimation, 1, &(*str_empty), 1);
-	ch_DeclareAction(47, ch_RunAnimationEvent, 1, &(*str_empty), 0);
-	ch_DeclareAction(48, (void (*)(CH_ACTION*)) ch_RunStandUpAnimation, 1, &(*str_empty), 0);
-	ch_DeclareAction(49, ch_TakingObject, 1, &(*str_empty), 0);
-	ch_DeclareAction(50, ch_DroppingObject, 1, &(*str_empty), 0);
-	ch_DeclareAction(51, ch_Move2Universe, 1, &(*str_empty), 3);
-	ch_DeclareAction(53, ch_ExecTurnTowards, 1, &(*str_empty), 1);
-	ch_DeclareAction(54, ch_ExecuteAttachAnimation, 1, &(*str_empty), 0);
-	ch_DeclareAction(55, ch_DequeueIfIdle, 1, &(*str_empty), 1);
-	ch_DeclareAction(56, ch_UpdateFade, 1, &(*str_empty), 1);
-	ch_DeclareAction(59, ch_UpdateWait, 1, &(*str_empty), 1);
-	ch_DeclareAction(52, UsingGate, 1, &(*str_empty), 5);
+	ch_DeclareAction(57, ch_RunWalkToRandomDummy, 1, "", 1);
+	ch_DeclareAction(46, ch_ExecPlayAnimation, 1, "", 1);
+	ch_DeclareAction(47, ch_RunAnimationEvent, 1, "", 0);
+	ch_DeclareAction(48, (void (*)(CH_ACTION*)) ch_RunStandUpAnimation, 1, "", 0);
+	ch_DeclareAction(49, ch_TakingObject, 1, "", 0);
+	ch_DeclareAction(50, ch_DroppingObject, 1, "", 0);
+	ch_DeclareAction(51, ch_Move2Universe, 1, "", 3);
+	ch_DeclareAction(53, ch_ExecTurnTowards, 1, "", 1);
+	ch_DeclareAction(54, ch_ExecuteAttachAnimation, 1, "", 0);
+	ch_DeclareAction(55, ch_DequeueIfIdle, 1, "", 1);
+	ch_DeclareAction(56, ch_UpdateFade, 1, "", 1);
+	ch_DeclareAction(59, ch_UpdateWait, 1, "", 1);
+	ch_DeclareAction(52, UsingGate, 1, "", 5);
 	memset(ch_FadeSlots, 0, sizeof(ch_FadeSlots));
 	(*(int*) &ch_PathGridMap) = ch_AllocMap(60.0f);
 	return 1;

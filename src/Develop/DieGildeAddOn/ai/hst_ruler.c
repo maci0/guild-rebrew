@@ -147,7 +147,6 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void cm_AppendPacketFieldValue(int, int, short, char*);
 void cm_RequestChangeAttribute(void);
 void cm_RequestCopyEntityData(int, int, int, int);
-extern char str_empty[];
 extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 unsigned int vfs_ReadData(char* buf, int size, int count, char* stream);
@@ -400,12 +399,12 @@ unsigned int hmt_CreateBinaryFile(void)
 	p = strrchr(path, '\\');
 	p[1] = 0;
 	strcat(path, "historical.ini");
-	GetPrivateProfileStringA("main", "kcnt", str_empty, buf, 0x100, path);
+	GetPrivateProfileStringA("main", "kcnt", "", buf, 0x100, path);
 	hist.n1 = atoi(buf);
 	if (hist.n1 <= 0) {
 		return 0xffffffff;
 	}
-	GetPrivateProfileStringA("main", "pcnt", str_empty, buf, 0x100, path);
+	GetPrivateProfileStringA("main", "pcnt", "", buf, 0x100, path);
 	hist.n0 = atoi(buf);
 	if (hist.n0 <= 0) {
 		return 0xffffffff;
@@ -427,9 +426,9 @@ unsigned int hmt_CreateBinaryFile(void)
 		sprintf(key, "k_%i", i);
 		GetPrivateProfileStringA(key, "begin", "-1", buf, 0x100, path);
 		hist.r1[i].begin = atoi(buf);
-		GetPrivateProfileStringA(key, "vname", str_empty, buf, 0x100, path);
+		GetPrivateProfileStringA(key, "vname", "", buf, 0x100, path);
 		strncpy(hist.r1[i].nname, buf, 0xf);
-		GetPrivateProfileStringA(key, "nname", str_empty, buf, 0x100, path);
+		GetPrivateProfileStringA(key, "nname", "", buf, 0x100, path);
 		strncpy(hist.r1[i].vname, buf, 0xf);
 		GetPrivateProfileStringA(key, "end", "-1", buf, 0x100, path);
 		hist.r1[i].end = atoi(buf);
@@ -440,9 +439,9 @@ unsigned int hmt_CreateBinaryFile(void)
 		sprintf(key, "p_%i", i);
 		GetPrivateProfileStringA(key, "begin", "-1", buf, 0x100, path);
 		hist.r0[i].begin = atoi(buf);
-		GetPrivateProfileStringA(key, "vname", str_empty, buf, 0x100, path);
+		GetPrivateProfileStringA(key, "vname", "", buf, 0x100, path);
 		strncpy(hist.r0[i].nname, buf, 0xf);
-		GetPrivateProfileStringA(key, "nname", str_empty, buf, 0x100, path);
+		GetPrivateProfileStringA(key, "nname", "", buf, 0x100, path);
 		strncpy(hist.r0[i].vname, buf, 0xf);
 		GetPrivateProfileStringA(key, "end", "-1", buf, 0x100, path);
 		hist.r0[i].end = atoi(buf);

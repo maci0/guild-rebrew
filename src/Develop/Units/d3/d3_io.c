@@ -597,7 +597,6 @@ void d3_FreeObjectAnimation(void*);
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern char str_empty[];
 void io_WriteRegistryDword(int, char*, int);
 void io_WriteRegistryFloat(int, char*, int);
 int io_ReadRegistryString(int h, const char* name, char* out);
@@ -2612,7 +2611,7 @@ void d3_WriteRegistrySettings(
 		strcpy(lodText, "d3io_LOD_HIGH");
 		break;
 	default:
-		lodText[0] = str_empty[0];
+		lodText[0] = ""[0];
 		break;
 	}
 	io_WriteRegistryString(sectionId, "d3io_LODMode", lodText);

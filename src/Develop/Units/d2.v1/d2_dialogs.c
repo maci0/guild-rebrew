@@ -10848,8 +10848,6 @@ typedef struct {
 	int pad14[15];
 } gm_FriedenStiftenReq;
 
-extern char str_empty[];
-
 /* ADDRESS: GOLDDETL 0x005b9f00 */
 /* ADDRESS: GOLDDE 0x005cc2b0 */
 int gm_HandleFriedenStiften(unsigned char* e, unsigned char* ctx)
@@ -10885,11 +10883,11 @@ int gm_HandleFriedenStiften(unsigned char* e, unsigned char* ctx)
 		cm_RequestModifyHealth(*(int*) (e + 4), -3);
 		if (o1[2] == 6 || o1[2] == 7) {
 			io_FormatTextBuffer(text, 0x1de8, *(unsigned short*) o2, *(unsigned short*) e);
-			he_PostEntityMessage(*(int*) (o1 + 4), *(int*) (o1 + 4), text, 0, 0x5ec, str_empty);
+			he_PostEntityMessage(*(int*) (o1 + 4), *(int*) (o1 + 4), text, 0, 0x5ec, "");
 		}
 		if (o2[2] == 6 || o2[2] == 7) {
 			io_FormatTextBuffer(text, 0x1de8, *(unsigned short*) o1, *(unsigned short*) e);
-			he_PostEntityMessage(*(int*) (o2 + 4), *(int*) (o2 + 4), text, 0, 0x5ec, str_empty);
+			he_PostEntityMessage(*(int*) (o2 + 4), *(int*) (o2 + 4), text, 0, 0x5ec, "");
 		}
 		return 0x10;
 	}

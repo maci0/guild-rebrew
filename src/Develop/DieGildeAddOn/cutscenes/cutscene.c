@@ -79,7 +79,6 @@ int d3_CutsceneSkyDome = 0;
 int d3_ActiveRain = 0;
 unsigned int d2_ProgressBarStartTick = 0;
 char d2_MessageBoxActiveLock = 0;
-extern char str_empty[];
 void d2_CenterForm(int, int);
 void d2_SetFormVisibility(int, int);
 void cut_RunTurnRound(unsigned char*, int);
@@ -519,7 +518,7 @@ void cut_RunOfficeSessions(char* event)
 			}
 		}
 
-		cm_WaitNetworkSyncBanner(str_empty);
+		cm_WaitNetworkSyncBanner("");
 		if (amt_GetOfficeGroupHumanFlags(amts_gruppe) == 0) {
 			if (IST_MASTER) {
 				amt_ResolveOfficeApplications(amts_gruppe, slot_zahl, slots);
@@ -559,7 +558,7 @@ void cut_RunOfficeSessions(char* event)
 				SITZUNG_REC[i].id = -1;
 			}
 
-			cm_WaitNetworkSyncBanner(str_empty);
+			cm_WaitNetworkSyncBanner("");
 			haupt_fenster = d2_LoadForm(0, 0, "cutscenes\\sitzung_main");
 			d2_SetFormVisibility(haupt_fenster, 0);
 			d2_CenterForm(haupt_fenster, 3);
@@ -594,9 +593,9 @@ void cut_RunOfficeSessions(char* event)
 					evt_StartGfxScript("cutscenes\\sitzungen\\sitzungen_create_2.esc", text);
 				}
 				io_FormatTextBuffer(text, (int) "cutscenes\\sitzungen\\%s", flug[gruppen_index]);
-				cut_WaitForScript(evt_StartGfxScript(text, str_empty));
+				cut_WaitForScript(evt_StartGfxScript(text, ""));
 				szene_aktiv = 1;
-				cm_WaitNetworkSyncBanner(str_empty);
+				cm_WaitNetworkSyncBanner("");
 			}
 
 			for (slot_index = 0; slot_index < slot_zahl; slot_index++) {
@@ -823,7 +822,7 @@ void cut_RunOfficeSessions(char* event)
 					d2_DestroyForm(kopf_fenster);
 					d2_DestroyForm(fuss_fenster);
 					cut_WaitMilliseconds(1000);
-					cm_WaitNetworkSyncBanner(str_empty);
+					cm_WaitNetworkSyncBanner("");
 				}
 			}
 
@@ -856,9 +855,9 @@ void cut_RunOfficeSessions(char* event)
 					evt_StartGfxScript("cutscenes\\sitzungen\\sitzungen_create_2.esc", text);
 				}
 				io_FormatTextBuffer(text, (int) "cutscenes\\sitzungen\\%s", flug[gruppen_index]);
-				cut_WaitForScript(evt_StartGfxScript(text, str_empty));
+				cut_WaitForScript(evt_StartGfxScript(text, ""));
 				szene_aktiv = 1;
-				cm_WaitNetworkSyncBanner(str_empty);
+				cm_WaitNetworkSyncBanner("");
 			}
 
 			for (slot_index = 0; slot_index < slot_zahl; slot_index++) {
@@ -1104,14 +1103,14 @@ void cut_RunOfficeSessions(char* event)
 					d2_DestroyForm(links_fenster);
 					d2_DestroyForm(fuss_fenster);
 					cut_WaitMilliseconds(1000);
-					cm_WaitNetworkSyncBanner(str_empty);
+					cm_WaitNetworkSyncBanner("");
 				}
 			}
 
 			if (szene_aktiv != 0) {
 				cut_FadeToBlack();
 				cut_WaitMilliseconds(1000);
-				cut_WaitForScriptExit(evt_StartGfxScript("cutscenes\\sitzungen\\sitzungen_exit.esc", str_empty));
+				cut_WaitForScriptExit(evt_StartGfxScript("cutscenes\\sitzungen\\sitzungen_exit.esc", ""));
 				cut_CleanupCutscene();
 			}
 			d2_DestroyForm(haupt_fenster);
@@ -1327,7 +1326,7 @@ void cut_HandleOfficeSessionStep(char* o, int* m)
 		r = d2_RunCouncilVoteDialog((ENTITY_SLOT*) a, (ENTITY_SLOT*) p, q, &out);
 		*(int*) (o + 0x98) = out;
 		*(int*) (o + 0x94) = r;
-		sprintf(o + 0x14, str_empty);
+		sprintf(o + 0x14, "");
 	}
 	else if (m[0] == 2) {
 		if (amt_IsNextOfficeStep(a, m[2]) == 0) {
@@ -1337,7 +1336,7 @@ void cut_HandleOfficeSessionStep(char* o, int* m)
 				 cut_ShowSessionDialog)(*(char*) (m + 1), (unsigned short*) a, (int*) (m + 3), &out);
 		*(int*) (o + 0x98) = out;
 		*(int*) (o + 0x94) = r;
-		sprintf(o + 0x14, str_empty);
+		sprintf(o + 0x14, "");
 	}
 }
 
@@ -1393,7 +1392,7 @@ void cut_HandleOfficeSessionEvent(char* obj, int* request)
 		*(int*) (obj + 0x98) = tmp;
 		*(int*) (obj + 0x94) = r;
 		obj += 0x14;
-		sprintf(obj, str_empty);
+		sprintf(obj, "");
 		return;
 	}
 	if (request[0] == 2) {
@@ -1406,7 +1405,7 @@ void cut_HandleOfficeSessionEvent(char* obj, int* request)
 		*(int*) (obj + 0x98) = tmp;
 		*(int*) (obj + 0x94) = r;
 		obj += 0x14;
-		sprintf(obj, str_empty);
+		sprintf(obj, "");
 		return;
 	}
 }
@@ -1563,30 +1562,30 @@ int cut_NotifyProzess(char* cmd)
 		if (a->entity_state.c == 6 || a->entity_state.c == 7) {
 			io_FormatTextBuffer(text, 0x11d0, b->entity_index.u16);
 			strcat(text, suffix);
-			he_SendCmdMessage((int*) a, cmd, text, str_empty);
+			he_SendCmdMessage((int*) a, cmd, text, "");
 		}
 		if (b->entity_state.c == 6 || b->entity_state.c == 7) {
 			io_FormatTextBuffer(text, 0x11d1, a->entity_index.u16);
 			strcat(text, suffix);
-			he_SendCmdMessage((int*) b, cmd, text, str_empty);
+			he_SendCmdMessage((int*) b, cmd, text, "");
 		}
 		if (c->entity_state.c == 6 || c->entity_state.c == 7) {
 			io_FormatTextBuffer(text, 0x11d2, a->entity_index.u16, b->entity_index.u16);
 			strcat(text, suffix);
-			he_SendCmdMessage((int*) c, cmd, text, str_empty);
+			he_SendCmdMessage((int*) c, cmd, text, "");
 		}
 		io_FormatTextBuffer(text, 0x11d3, a->entity_index.u16, b->entity_index.u16);
 		strcat(text, suffix);
 		if (d->entity_state.c == 6 || d->entity_state.c == 7) {
-			he_SendCmdMessage((int*) d, cmd, text, str_empty);
+			he_SendCmdMessage((int*) d, cmd, text, "");
 		}
 		if (e->entity_state.c == 6 || e->entity_state.c == 7) {
-			he_SendCmdMessage((int*) e, cmd, text, str_empty);
+			he_SendCmdMessage((int*) e, cmd, text, "");
 		}
 		if (f != 0 && (f->entity_state.c == 6 || f->entity_state.c == 7)) {
 			io_FormatTextBuffer(text, 0x11d5, a->entity_index.u16, b->entity_index.u16);
 			strcat(text, suffix);
-			he_SendCmdMessage((int*) f, cmd, text, str_empty);
+			he_SendCmdMessage((int*) f, cmd, text, "");
 		}
 		return 1;
 	}
@@ -3338,7 +3337,7 @@ void cut_HandleDuellOfficeLoss(char* duel)
 								announcement,
 								0,
 								0x5fe,
-								str_empty
+								""
 							);
 						}
 						recipient_kind += sizeof(ENTITY_SLOT);
@@ -3660,7 +3659,7 @@ void cut_MainDuell(char* event_slot)
 									t = 0x10c8;
 								}
 								io_FormatTextBuffer(buf2, 0x10c7, *(unsigned short*) loser, t);
-								he_PostEntityMessage(*(int*) (q + 2), -1, buf2, 0, 0x5fe, str_empty);
+								he_PostEntityMessage(*(int*) (q + 2), -1, buf2, 0, 0x5fe, "");
 							}
 							q += 0x21c;
 						} while ((int) q < (int) gm_SlotTableKindView + 0x65400);
@@ -3790,13 +3789,13 @@ int cut_NotifyDuell(char* event)
 	if (a->kind == 6 || a->kind == 7) {
 		io_FormatTextBuffer(buf, 0x11ca, b->id);
 		strcat(buf, txt_TextEntries[4557]);
-		he_SendCmdMessage((int*) a, (char*) cmd, buf, str_empty);
+		he_SendCmdMessage((int*) a, (char*) cmd, buf, "");
 		result = 1;
 	}
 	if (b->kind == 6 || b->kind == 7) {
 		io_FormatTextBuffer(buf, 0x11ca, a->id);
 		strcat(buf, txt_TextEntries[4557]);
-		he_SendCmdMessage((int*) b, (char*) cmd, buf, str_empty);
+		he_SendCmdMessage((int*) b, (char*) cmd, buf, "");
 		result = 1;
 	}
 	if (result != 0) {
@@ -3828,7 +3827,7 @@ void d2_PromptDuellCheatDialog(char* state)
 	d2_SetForm(h, 0);
 	io_AppendText((char*) (0x10de), *cut_ActivePlayerEntity);
 	state[0x94] = 0;
-	state[0x14] = str_empty[0];
+	state[0x14] = ""[0];
 	w = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, cut_TurnDurationTicks * 75, 1);
 	while (main_RunFrameLoop((int) d2_PromptDuellCheatDialog, cut_EventLoopFlags) != 0) {
@@ -3883,7 +3882,7 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 	b1 = d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
 	state[0x94] = 4;
-	state[0x14] = str_empty[0];
+	state[0x14] = ""[0];
 	w = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, cut_TurnDurationTicks * 75, 1);
 	while (main_RunFrameLoop((int) d2_PromptDuellChoiceDialog, cut_EventLoopFlags) != 0) {
@@ -3995,13 +3994,13 @@ int cut_NotifyHinrichtung(char* x)
 		if (a[2] == 6 || a[2] == 7) {
 			io_FormatTextBuffer(buf, 0x11c5);
 			strcat(buf, txt_TextEntries[4553]);
-			he_SendCmdMessage((int*) a, x, buf, str_empty);
+			he_SendCmdMessage((int*) a, x, buf, "");
 		}
 		io_FormatTextBuffer(buf, 0x11c8, ((ENTITY_SLOT*) a)->entity_index.u16);
 		for (i = 1; i < (unsigned char) x[0x30]; i++) {
 			o = gm_LookupEntityRecordById(*(int*) (x + 0x34 + i * 4));
 			if (o != 0 && (o[2] == 6 || o[2] == 7)) {
-				he_SendCmdMessage((int*) o, x, buf, str_empty);
+				he_SendCmdMessage((int*) o, x, buf, "");
 			}
 		}
 		return 1;
@@ -4014,7 +4013,7 @@ int cut_NotifyHinrichtung(char* x)
 	for (i = 1; i < (unsigned char) x[0x30]; i++) {
 		o = gm_LookupEntityRecordById(*(int*) (x + 0x34 + i * 4));
 		if (o != 0 && (o[2] == 6 || o[2] == 7)) {
-			he_SendCmdMessage((int*) o, x, buf, str_empty);
+			he_SendCmdMessage((int*) o, x, buf, "");
 		}
 	}
 	return 1;
@@ -4113,28 +4112,28 @@ void cut_PlayHinrichtung(char* eventRecord_arg)
 	}
 	sprintf(s_dst, str_fmt_s, id + 4);
 	evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-create.esc", buf);
-	cut_WaitForScript(evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-intro.esc", str_empty));
+	cut_WaitForScript(evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-intro.esc", ""));
 	if (*(int*) (eventRecord + 0xc) == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField)) {
 		gm_ApplyEntityHealthDelta(p->entity_index.u16, -(p->scale.f32 + 5.0f));
 	}
 	switch (*(signed char*) (eventRecord + 0x7c)) {
 	case 0:
-		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-kopf.esc", str_empty);
+		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-kopf.esc", "");
 		break;
 	case 1:
 	case 2:
-		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-galgen.esc", str_empty);
+		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-galgen.esc", "");
 		break;
 	case 3:
-		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-shaufen.esc", str_empty);
+		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-shaufen.esc", "");
 		break;
 	case 4:
-		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-kanone.esc", str_empty);
+		evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-kanone.esc", "");
 		break;
 	}
 	cut_WaitMilliseconds(ranges[*(signed char*) (eventRecord + 0x7c)]);
 	cut_FadeToBlack();
-	cut_WaitForScript(evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-exit.esc", str_empty));
+	cut_WaitForScript(evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-exit.esc", ""));
 	if (mode != 0) {
 		d3_DestroySceneRain();
 	}
@@ -4216,7 +4215,7 @@ int cut_ReleaseSceneContexts(int* scene)
 	if (scene[0] != -1) {
 		evt_StopScriptIfActive(scene[0]);
 	}
-	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-exit.esc", str_empty);
+	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-exit.esc", "");
 	cut_WaitForScript(scene[0]);
 	scene[0] = -1;
 	scene[1] = -1;
@@ -4286,8 +4285,8 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	d2_CenterForm(scene[1], 3);
 	d2_SetFormVisibility(scene[1], 0);
 	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-create.esc", text);
-	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-intro.esc", str_empty);
-	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden1.esc", str_empty);
+	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-intro.esc", "");
+	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden1.esc", "");
 	if (cut_WaitForTimeoutOrInput(0x5dc, (int) cut_ReleaseSceneContexts, (int) scene)) {
 		return;
 	}
@@ -4315,7 +4314,7 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	if (cut_WaitForTimeoutOrInput(1000, (int) cut_ReleaseSceneContexts, (int) scene)) {
 		return;
 	}
-	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden2.esc", str_empty);
+	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden2.esc", "");
 	d2_SetForm(scene[1], 0);
 	d2_SetFormVisibility(scene[1], 1);
 	io_AppendText((char*) 0x1aac, entity1->entity_index.u16, entity2->entity_index.u16);
@@ -4354,7 +4353,7 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	if (value != 0) {
 		return;
 	}
-	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden3.esc", str_empty);
+	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden3.esc", "");
 	d2_SetFormVisibility(scene[1], 0);
 	d2_SetForm(scene[1], 0);
 	io_AppendText(str_dollar_C);
@@ -4399,7 +4398,7 @@ void cut_PlayHochzeitCutscene(char* event_arg)
 	if (value != 0) {
 		return;
 	}
-	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden4.esc", str_empty);
+	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden4.esc", "");
 	d2_SetForm(scene[1], 0);
 	io_AppendText((char*) 0x1aad);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_MAIN_04", 0);
@@ -4457,7 +4456,7 @@ int gm_NotifyGeburt(char* event)
 	if (parent[2] == 6 || parent[2] == 7) {
 		io_FormatTextBuffer(buf, 0x11c1);
 		strcat(buf, txt_TextEntries[4546]);
-		he_SendCmdMessage((int*) parent, event, buf, str_empty);
+		he_SendCmdMessage((int*) parent, event, buf, "");
 	}
 	return 1;
 }
@@ -4628,7 +4627,7 @@ void cut_PlayDeathCutscene(char* arg)
 	d3_InitSkyLayer("Sky_Schoen_02");
 	d3_BlendSceneLightingPreset(state, idxval, 1.0f, 1);
 	d3_InterpolateSceneFog(idxval, idxval, 0.0f);
-	xslot = evt_StartGfxScript("cutscenes\\tod\\enter_TOD.esc", str_empty);
+	xslot = evt_StartGfxScript("cutscenes\\tod\\enter_TOD.esc", "");
 	state = cut_WaitForTimeoutOrInput(3000, idxval, idxval);
 	if (state == 0) {
 		d3snd_QueueSoundIfAllowed(-8, handle, "_TOD_HS", idxval, idxval);
@@ -4867,7 +4866,7 @@ int cut_BroadcastCutsceneNotice(char* cutscene)
 	for (i = 0; i < *(unsigned char*) (cutscene + 0x30); i++) {
 		player = gm_LookupEntityRecordById(*(int*) (cutscene + 0x34 + i * 4));
 		if (player != 0 && (player->entity_state.u8 == 6 || player->entity_state.u8 == 7)) {
-			he_SendCmdMessage((int*) player, cutscene, buf, str_empty);
+			he_SendCmdMessage((int*) player, cutscene, buf, "");
 		}
 	}
 	return 1;
@@ -5064,8 +5063,8 @@ void cut_RunAuction(char* arg_c)
 			objs[i] = 0;
 		}
 	}
-	escBehavior = (int) evt_StartGfxScript("cutscenes\\auktion\\behavior_auktionator.esc", str_empty);
-	script = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc", str_empty);
+	escBehavior = (int) evt_StartGfxScript("cutscenes\\auktion\\behavior_auktionator.esc", "");
+	script = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc", "");
 	sprintf(temp, "_VERSTEIGERUNG_INTRO_%s_00", label);
 	d3snd_QueueSoundIfAllowed(-7, bank_intro, temp, -1, 0);
 	sprintf(temp, "_VERSTEIGERUNG_INTRO_%s", name);
@@ -5204,7 +5203,7 @@ void cut_RunAuction(char* arg_c)
 		}
 	}
 	d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 8, 500);
-	cut_WaitForScript((int) evt_StartGfxScript("cutscenes\\auktion\\Auktion_Outro.esc", str_empty));
+	cut_WaitForScript((int) evt_StartGfxScript("cutscenes\\auktion\\Auktion_Outro.esc", ""));
 	d2_DestroyForm(dlg);
 	cut_FadeToBlack();
 	evt_StopScriptIfActive(escBehavior);
@@ -6482,7 +6481,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			cm_WaitNetworkSyncBanner(txt_TextEntries[7346]);
 		}
 	}
-	d2_ShowStatusBanner((int) &str_empty);
+	d2_ShowStatusBanner((int) &"");
 	if (gm_ClientModeFlags & 8) {
 		for (i = 0; i < (int) cutscene[0x30]; i++) {
 			cut_DuelTurnPhase = i;

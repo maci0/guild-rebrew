@@ -279,7 +279,6 @@ __declspec(dllimport) HWND __stdcall CreateWindowExA(
 __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 __declspec(dllimport) int __stdcall ShowCursor(int);
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
-extern char str_empty[];
 LRESULT CALLBACK VideoWindowProc(HWND, UINT, WPARAM, LPARAM);
 /* Creates the MOVIEWNDCLASS movie window for a file, opens the DirectShow
    filter graph on it and returns the movie client id, or 0 on failure. */
@@ -447,7 +446,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 				hwnd = CreateWindowExA(
 					8,
 					"MOVIEWNDCLASS",
-					str_empty,
+					"",
 					0x86000000,
 					0,
 					0,
@@ -464,7 +463,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 				hwnd = CreateWindowExA(
 					8,
 					"MOVIEWNDCLASS",
-					str_empty,
+					"",
 					0xcf0000,
 					0x80000000,
 					0x80000000,

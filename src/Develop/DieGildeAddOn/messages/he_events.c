@@ -789,7 +789,6 @@ float gm_GetEntityMaxHealth(unsigned short* e);
 
 void he_FreeAction(char*);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
-extern char str_empty[];
 char* gm_QueryEntities(int, int, int, int, int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
 void cm_RequestRegularsTableAction(int*);
@@ -1348,17 +1347,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 			io_FormatTextBuffer(text1, 0x189c, obj, *(unsigned short*) e);
 			for (i = 0; i < n; i++) {
 				if ((found[i][2] == 6 || found[i][2] == 7) && *(int*) (found[i] + 4) != *(int*) (e + 4)) {
-					he_MessageBoxQuickjump(
-						*(int*) (found[i] + 4),
-						-1,
-						text1,
-						0,
-						0x5ec,
-						*(int*) (obj + 1),
-						-1,
-						0,
-						str_empty
-					);
+					he_MessageBoxQuickjump(*(int*) (found[i] + 4), -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 				}
 			}
 			if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
@@ -1373,7 +1362,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 				else {
 					io_FormatTextBuffer(text1, 0x1895, obj, *(unsigned short*) e);
 				}
-				he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
+				he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 			}
 			if (n == 4) {
 				int* p;
@@ -1385,17 +1374,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 						for (i = 0; i < 4; i++) {
 							if (*p == *(int*) (found[i] + 4)) {
 								if (i < 4) {
-									he_MessageBoxQuickjump(
-										*p,
-										-1,
-										text1,
-										0,
-										0x5ec,
-										*(int*) (obj + 1),
-										-1,
-										0,
-										str_empty
-									);
+									he_MessageBoxQuickjump(*p, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 								}
 								break;
 							}
@@ -1415,17 +1394,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 			io_FormatTextBuffer(text1, 0x189b, obj, *(unsigned short*) e);
 			for (i = 0; i < n; i++) {
 				if (found[i][2] == 6 || found[i][2] == 7) {
-					he_MessageBoxQuickjump(
-						*(int*) (found[i] + 4),
-						-1,
-						text1,
-						0,
-						0x5ec,
-						*(int*) (obj + 1),
-						-1,
-						0,
-						str_empty
-					);
+					he_MessageBoxQuickjump(*(int*) (found[i] + 4), -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 				}
 			}
 			if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
@@ -1440,7 +1409,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 				else {
 					io_FormatTextBuffer(text1, 0x1894, obj, *(unsigned short*) e);
 				}
-				he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
+				he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 				return;
 			}
 		}
@@ -1450,17 +1419,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 		io_FormatTextBuffer(text1, 0x189d, obj);
 		for (i = 0; i < n; i++) {
 			if (found[i][2] == 6 || found[i][2] == 7) {
-				he_MessageBoxQuickjump(
-					*(int*) (found[i] + 4),
-					-1,
-					text1,
-					0,
-					0x5ec,
-					*(int*) (obj + 1),
-					-1,
-					0,
-					str_empty
-				);
+				he_MessageBoxQuickjump(*(int*) (found[i] + 4), -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 			}
 		}
 		return;
@@ -1479,14 +1438,14 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 			cm_RequestTransferCurrencyNoKill(slot->entity_id.s32, *(int*) (e + 4), gm_ActiveTownIndex, step);
 			total += step;
 			if (e[2] == 6 || e[2] == 7) {
-				he_MessageBoxQuickjump(*(int*) (e + 4), -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
+				he_MessageBoxQuickjump(*(int*) (e + 4), -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 			}
 			cm_RequestCopyEntityData(slot->entity_id.s32, *(int*) (e + 4), 3, 1);
 			cm_RequestCopyEntityData(*(int*) (e + 4), slot->entity_id.s32, 3, 1);
 		}
 		if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
 			io_FormatTextBuffer(text1, 0x1893, obj, total);
-			he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
+			he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 		}
 		for (i = 0; i < n; i++) {
 			for (j = 0; j < n; j++) {
@@ -1505,7 +1464,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 		p = (int*) &gm_EntityIdField;
 		do {
 			if ((*(char*) ((int) p - 2) == 6 || *(char*) ((int) p - 2) == 7) && *p != slot->entity_id.s32) {
-				he_MessageBoxQuickjump(*p, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, str_empty);
+				he_MessageBoxQuickjump(*p, -1, text1, 0, 0x5ec, *(int*) (obj + 1), -1, 0, "");
 			}
 			p = (int*) ((int) p + 0x87 * 4);
 		} while ((int) p < (int) &gm_EntityIdField + 0x65400);
@@ -1724,7 +1683,7 @@ void he_RunPredigt(int action)
 						announcement_text,
 						0,
 						0x5ff,
-						str_empty
+						""
 					);
 				}
 				cm_RequestMoveCredits(
@@ -2019,7 +1978,7 @@ void he_StartAction0x2e(char* entity)
 	cm_RequestCopyEntityData(secondEntity->entity_id.s32, firstEntity->entity_id.s32, -0x14, 1);
 	if (firstEntity->entity_state.c == 6 || firstEntity->entity_state.c == 7) {
 		io_FormatTextBuffer(buf, 0x175a, secondEntity->entity_index.u16, secondEntity->entity_index.u16);
-		he_PostEntityMessage(firstEntity->entity_id.s32, -1, buf, 0, 0x5fb, (char*) &str_empty);
+		he_PostEntityMessage(firstEntity->entity_id.s32, -1, buf, 0, 0x5fb, "");
 	}
 	building_id = -1;
 	p = secondEntity->current_building.p;
@@ -2371,7 +2330,7 @@ void he_UpdateFest(Order* o)
 				io_FormatTextBuffer(line, 0x1788, party.members[i].ent->slot, k);
 				strcat(msg, line);
 			}
-			he_PostEntityMessage(party.ent->id, -1, msg, 0x20, 0x5fd, str_empty);
+			he_PostEntityMessage(party.ent->id, -1, msg, 0x20, 0x5fd, "");
 		}
 		o->stamp = (*&gm_GameTime);
 		((void (*)(int, Order*)) cm_SendSetHE)(-1, o);
@@ -6275,7 +6234,7 @@ void he_RunTaschendieb(int event)
 						message_buffer,
 						0,
 						0x5f0,
-						str_empty
+						""
 					);
 				}
 			}
@@ -7911,7 +7870,7 @@ void he_RunBardeEvent(char* obj)
 			if (*(char*) j != 6 && *(char*) j != 7) {
 				continue;
 			}
-			he_PostEntityMessage(*(int*) (j + 2), ((HE_ACTION_RECORD*) obj)->serial, buf, 0, 0x601, (void*) &str_empty);
+			he_PostEntityMessage(*(int*) (j + 2), ((HE_ACTION_RECORD*) obj)->serial, buf, 0, 0x601, (void*) &"");
 		}
 		gm_AddTime(obj + 0x52, 0, 5, 0);
 		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(2, obj);
@@ -8495,7 +8454,7 @@ void RunSimKrankheiten(char* s)
 								buf,
 								0,
 								0x5f7,
-								str_empty
+								""
 							);
 						}
 					}
@@ -8801,7 +8760,7 @@ void he_RunDunkleEcke(char* dlg)
 					hit->entity_id.s32,
 					((HE_ACTION_RECORD*) dlg_local)->f_b4.s32,
 					0,
-					str_empty
+					""
 				);
 			}
 			else {
@@ -8815,7 +8774,7 @@ void he_RunDunkleEcke(char* dlg)
 					hit->entity_id.s32,
 					((HE_ACTION_RECORD*) dlg_local)->f_b4.s32,
 					0,
-					str_empty
+					""
 				);
 			}
 			((HE_ACTION_RECORD*) dlg_local)->pending_command_id = cm_SendSetHE(-1, dlg_local);
@@ -8901,7 +8860,7 @@ void he_RunDunkleEcke(char* dlg)
 					hit->entity_id.s32,
 					((HE_ACTION_RECORD*) dlg_local)->f_b4.s32,
 					0,
-					str_empty
+					""
 				);
 				*(pos14_7f4c00*) (dlg_local + 0x52) = gm_GameTime;
 			}
@@ -8916,7 +8875,7 @@ void he_RunDunkleEcke(char* dlg)
 					hit->entity_id.s32,
 					((HE_ACTION_RECORD*) dlg_local)->f_b4.s32,
 					0,
-					str_empty
+					""
 				);
 				*(pos14_7f4c00*) (dlg_local + 0x52) = gm_GameTime;
 			}
@@ -10152,7 +10111,7 @@ void he_RunOfficeAudit(char* action)
 		p = (unsigned char*) ((char*) gm_SlotTableKindView);
 		do {
 			if (*p == 6 || *p == 7) {
-				he_PostEntityMessage(*(unsigned int*) (p + 2), -1, buf, 0x20, 0x600, str_empty);
+				he_PostEntityMessage(*(unsigned int*) (p + 2), -1, buf, 0x20, 0x600, "");
 			}
 			p += 0x21c;
 		} while ((int) p < ((int) g_entity_base + 0x2));
@@ -10196,11 +10155,11 @@ void he_RunOfficeAudit(char* action)
 							if ((office_holder->entity_state.u8 == 6 || office_holder->entity_state.u8 == 7)) {
 								if (!(((HE_ACTION_RECORD*) action)->f_ac.s32 != 0)) {
 									io_FormatTextBuffer(buf, 0x10bd, office_holder->entity_index.u16);
-									he_PostEntityMessage(office_holder->entity_id.s32, -1, buf, 1, 0x5fd, str_empty);
+									he_PostEntityMessage(office_holder->entity_id.s32, -1, buf, 1, 0x5fd, "");
 								}
 								else {
 									io_FormatTextBuffer(buf, 0x10bf, office_holder->entity_index.u16);
-									he_PostEntityMessage(office_holder->entity_id.s32, -1, (buf), 1, 0x5fd, str_empty);
+									he_PostEntityMessage(office_holder->entity_id.s32, -1, (buf), 1, 0x5fd, "");
 								}
 							}
 						}
@@ -10357,12 +10316,12 @@ void he_RunAction0x7f(char* u)
 			d = (a * f * 0.06f);
 			cm_RequestTransferCurrencyNoKill(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, gm_ActiveTownIndex, d);
 			io_FormatTextBuffer(buf, 0x10ba, d);
-			he_PostEntityMessage(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, buf, 0x20, 0x5fd, str_empty);
+			he_PostEntityMessage(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, buf, 0x20, 0x5fd, "");
 			he_FreeAction(u);
 			return;
 		}
 		io_FormatTextBuffer(buf, 0x10bb);
-		he_PostEntityMessage(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, buf, 0x20, 0x5fd, str_empty);
+		he_PostEntityMessage(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, buf, 0x20, 0x5fd, "");
 	}
 	he_FreeAction(u);
 }

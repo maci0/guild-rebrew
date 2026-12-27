@@ -429,7 +429,6 @@ void d2_SetFormVisibility(int, int);
 int sb_PlayVoice(char*, char*, int, int, int, int, int);
 extern int d2_GroundplanDirtyFlag;
 void* d2_StartScreenFade();
-extern char str_empty[];
 void cm_StepCommandQueue(void);
 extern Peer ls_NetSavePeerChecksums[8];
 void cm_SaveGameAndWait(int, char*);
@@ -2993,7 +2992,7 @@ void ls_QuickSave(void)
 		ls_CaptureSavePreview();
 		ls_SaveSlotIndex = 1;
 		ls_SaveGame("Gamedata\\Saves\\Quicksave.SAV", "Quicksave", 1);
-		d2_ShowStatusBanner(str_empty);
+		d2_ShowStatusBanner("");
 	}
 }
 
@@ -3058,7 +3057,7 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 		ls_SaveGame(networkSavePath, saveTitle, 6);
 		sprintf(networkSavePath, "Gamedata\\network\\%s.SAV", saveName);
 		ls_SaveGame(networkSavePath, saveTitle, 5);
-		d2_ShowStatusBanner(str_empty);
+		d2_ShowStatusBanner("");
 	}
 }
 

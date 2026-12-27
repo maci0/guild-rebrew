@@ -419,7 +419,6 @@ int gm_QueryEntities(int container_id, int arg_count, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int d2_CheckActionBlocker(char*, int);
 char* gm_SearchTable67(int);
-extern char str_empty[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0053ba90 */
@@ -2394,7 +2393,7 @@ int gm_ObjSetBuildingFlag0x1000(char* e, char* context)
 		req.c = 0xa0747980;
 		req.d = 1;
 		req.a = 0;
-		entry = d2_RunCityScrollMapDialog(1, &req, str_empty, 0, 0);
+		entry = d2_RunCityScrollMapDialog(1, (int*) &req, "", 0, 0);
 		if (entry == 0) {
 			return 0;
 		}

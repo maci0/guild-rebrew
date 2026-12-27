@@ -382,7 +382,6 @@ void txt_ParseRandomText(char* s)
 
 #if defined(REBREW_GOLD)
 /* --- txt_LoadTextDefinitionList.c --- */
-extern char str_empty[];
 extern int txt_EntryCount;
 extern char txt_TextSourceDir[];
 extern int hst_CommandlineErrorFlag;
@@ -410,7 +409,7 @@ int txt_LoadTextDefinitionList(const char* path)
 		txt_TextSourceDir[slash - path + 1] = 0;
 	}
 	else {
-		txt_TextSourceDir[0] = str_empty[0];
+		txt_TextSourceDir[0] = ""[0];
 	}
 	stream = fopen(path, "rt");
 	if (stream == 0) {
@@ -677,7 +676,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		do {
 			memset(line, 0, 0xc8);
 			fgets(line, 0xc8, fp);
-			if (strcmp(line, str_empty) == 0) {
+			if (strcmp(line, "") == 0) {
 				break;
 			}
 			lineNo++;
@@ -1034,8 +1033,6 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 
 /* --- txt_LoadTextFileDefinition.c --- */
 
-extern char str_empty[];
-
 /* ADDRESS: GOLDTL 0x0042bd20 */
 /* ADDRESS: GOLDDETL 0x00425cb0 */
 int txt_LoadTextFileDefinition(char* path)
@@ -1059,7 +1056,7 @@ int txt_LoadTextFileDefinition(char* path)
 		txt_TextSourceDir[len + 1] = 0;
 	}
 	else {
-		txt_TextSourceDir[0] = str_empty[0];
+		txt_TextSourceDir[0] = ""[0];
 	}
 	f = (char*) fopen(path, "rt");
 	n = 0;
@@ -1348,7 +1345,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		do {
 			memset(line, 0, 0xc8);
 			fgets(line, 0xc8, fp);
-			if (strcmp(line, str_empty) == 0) {
+			if (strcmp(line, "") == 0) {
 				break;
 			}
 			zeilen_nr++;

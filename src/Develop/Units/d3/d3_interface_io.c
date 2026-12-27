@@ -473,8 +473,6 @@ typedef struct {
 	int f154;
 } FLOOR_PART_REC;
 
-extern char str_empty[];
-
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044a770 */
 /* ADDRESS: GOLDDE 0x0044a770 */
@@ -519,7 +517,7 @@ void d3_SaveFloor(void* stream, char* model)
 					vfs_WriteByte(stream, object[0x68] & 1);
 				}
 				else {
-					vfs_WriteCString(stream, str_empty);
+					vfs_WriteCString(stream, "");
 					vfs_WriteByte(stream, 0);
 					vfs_WriteByte(stream, 0);
 					vfs_WriteByte(stream, 0);
@@ -605,7 +603,7 @@ void d3_SaveFloor(void* s, char* o)
 					vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model->f54 & 1);
 				}
 				else {
-					vfs_WriteCString(s, str_empty);
+					vfs_WriteCString(s, "");
 					vfs_WriteByte(s, 0);
 					vfs_WriteByte(s, 0);
 					vfs_WriteByte(s, 0);

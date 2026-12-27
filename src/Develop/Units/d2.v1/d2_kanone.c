@@ -167,7 +167,6 @@ extern const char d3_ZeroRotationVec4[];
 extern float d3_ProjectionDist;
 extern float d3_ViewportZFar;
 extern float d3_ViewportZNear;
-extern char str_empty[];
 extern char d2_KanoneShiftSpeedKey;
 extern char d2_KanoneFireKeyPending;
 extern const float d3_UnitAxisVectors[8];
@@ -579,7 +578,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		S_record->f_68.s32 = S_record->f_6c.s32;
 	}
 
-	d2_ShowStatusBanner(str_empty);
+	d2_ShowStatusBanner("");
 	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 1);
 	while (!(*(u8*) sp & 4)) {
 		main_RunFrameLoop(0, flags);

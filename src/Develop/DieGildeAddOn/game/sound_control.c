@@ -98,7 +98,6 @@ void d3_TransformPoint(int a, int b, char* buf);
 void d3snd_SetSourceVolume(int a, int b);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 unsigned short gm_RandomMod(int);
-extern char str_empty;
 int sb_PreparePrioritizedVoice(int bank, char* sample_name, int priority);
 int sb_PrepareVoice(int bank, char* sample_name);
 int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation);
@@ -1815,7 +1814,7 @@ int d3snd_PrepareVoiceSample(int speaker_code, int bank, char* sample_name, int 
 					memcpy(voice_suffix, "_HS", 4);
 				}
 				else if (speaker_code == -8) {
-					voice_suffix[0] = str_empty;
+					voice_suffix[0] = ""[0];
 				}
 			}
 			else {

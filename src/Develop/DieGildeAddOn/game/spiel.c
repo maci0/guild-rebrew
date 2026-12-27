@@ -4909,7 +4909,6 @@ void gm_SetBuildingWorkerLimits(unsigned char* building)
 /* Client (GOLDTL) building allocator. Sibling of the server body in
  * Develop/DieGildeAddOn/game/spiel.c, which shares the field layout but not the
  * client's prototype-name selection. */
-extern char str_empty;
 void gm_AssignBuildingResidents(char*, int);
 #pragma pack(push, 1)
 typedef struct {
@@ -5045,7 +5044,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		);
 	}
 	else {
-		geb->name_first_byte.c = str_empty;
+		geb->name_first_byte.c = ""[0];
 	}
 	for (i = 0; i < 12; i++) {
 		if (*((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[(unsigned char) type].alias[i] == 0) {

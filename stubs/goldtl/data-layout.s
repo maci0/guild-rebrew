@@ -11,8 +11,6 @@
 block:
 .comm __goldtl_common_pad, 0xe06c80
 
-VAR _s_6b5c60, 0x6b5c60
-VAR _str_empty, 0x6b5c60
 VAR _gm_WeatherWave, 0x7763a0
 VAR _d2_CardGameState, 0x7765a0
 VAR _d2_CardGameAnte, 0x776644

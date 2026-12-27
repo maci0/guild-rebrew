@@ -23,7 +23,6 @@ int* d2_CreateTutorialChapter4(void);
 int* d2_CreateTutorialChapter5(void);
 
 extern int tp_d2_ActiveHudSlot;
-extern char str_empty[];
 extern int d2_TutorialStateData[32];
 
 int* const d2_TutorialState = d2_TutorialStateData;
@@ -513,7 +512,7 @@ int d2_StepTutorialStateMachine(void)
 		d2_TutorialState[6] = *(int*) (d2_TutorialState[6] + 0x70);
 		d2_TutorialState[0] = 1;
 		d2_TutorialState[1] = 1;
-		d2_ShowStatusBanner(str_empty);
+		d2_ShowStatusBanner("");
 		break;
 	default:
 		break;
@@ -1071,7 +1070,7 @@ void d2_InitTutCh2GildeStep(int mode)
 	}
 	obj = gm_StartFilteredEntitySearch(1, 5, 10);
 	if (obj != 0) {
-		d2_EnterBuildingObjekt((char*) obj, -1, str_empty);
+		d2_EnterBuildingObjekt((char*) obj, -1, "");
 	}
 }
 
@@ -1107,7 +1106,7 @@ void d2_FocusTutorialBuilding0x0a(int step)
 	if (step == 1) {
 		entry = gm_StartFilteredEntitySearch(1, 5, 0xa);
 		if (entry != 0) {
-			d2_EnterBuildingObjekt((char*) entry, -1, str_empty);
+			d2_EnterBuildingObjekt((char*) entry, -1, "");
 		}
 	}
 }
@@ -1344,7 +1343,7 @@ void cm_SendPlayerReturnToBuilding(int unused)
 	}
 	if (he_GetEntityReturnTarget((char*) slot, &posX, &posY)) {
 		cm_RequestChrMoveToUniverse(slot->entity_id.s32, posX, posY, "dummy_EINGANG");
-		cm_RequestChrWalkToDummy(slot->entity_id.s32, posX, posY, str_empty);
+		cm_RequestChrWalkToDummy(slot->entity_id.s32, posX, posY, "");
 	}
 }
 
@@ -1538,7 +1537,7 @@ void d2_FocusTutorialBuilding0x12(int a)
 			if (e != 0) {
 				r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x74);
 				if (r != 0) {
-					d2_EnterBuildingObjekt(e, ((OBJECT_INSTANCE*) r)->entity_id.s32, str_empty);
+					d2_EnterBuildingObjekt(e, ((OBJECT_INSTANCE*) r)->entity_id.s32, "");
 				}
 			}
 		}
@@ -1559,7 +1558,7 @@ void d2_FocusTutorialBuilding0x02(int a)
 			if (e != 0) {
 				r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x13);
 				if (r != 0) {
-					d2_EnterBuildingObjekt(e, ((OBJECT_INSTANCE*) r)->entity_id.s32, str_empty);
+					d2_EnterBuildingObjekt(e, ((OBJECT_INSTANCE*) r)->entity_id.s32, "");
 				}
 			}
 		}
@@ -1802,7 +1801,7 @@ int d2_PollTutorialVoiceDone(void)
 void d2_ShowTutorialInlineForm(void)
 {
 	if (d2_TutorialState[6] != 0 && *(int*) (d2_TutorialState[6] + 0x14) != 0) {
-		d2_ShowStatusBanner(str_empty);
+		d2_ShowStatusBanner("");
 		d2_SetForm(d2_TutorialState[9], 0);
 		io_AppendText(str_dollar_C);
 		io_AppendText(*(char**) (d2_TutorialState[6] + 0x14));
@@ -1837,7 +1836,7 @@ void d2_HideTutorialHint(void)
 void d2_ShowTutorialStepMessage(void)
 {
 	if (d2_TutorialState[6] != 0 && *(int*) (d2_TutorialState[6] + 0x1c) != 0) {
-		d2_ShowStatusBanner(str_empty);
+		d2_ShowStatusBanner("");
 		d2_SetForm(d2_TutorialState[13], 0);
 		io_AppendText(str_dollar_C);
 		io_AppendText(*(char**) (d2_TutorialState[6] + 0x1c));

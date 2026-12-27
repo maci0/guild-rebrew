@@ -375,7 +375,6 @@ extern unsigned char shp_GoldKeyColorBlue;
 extern unsigned char shp_GoldKeyColorGreen;
 extern unsigned char shp_GoldKeyColorRed;
 extern int sprintf(char* buf, const char* fmt, ...);
-extern char str_empty[];
 extern char* sv_ClickedObjekt;
 extern void sv_HandleObjects();
 extern char* sv_HoveredObjekt;
@@ -587,8 +586,8 @@ void d2_ResetUiInputAndBounds(void)
 	d2_SetOverlayAnimation(0, 0);
 	ResetDisplayCounters();
 	io_ClearInputState();
-	d2_ShowStatusBanner(str_empty);
-	d2_SetMouseTooltip(str_empty);
+	d2_ShowStatusBanner("");
+	d2_SetMouseTooltip("");
 	CursorOsBypass = 1;
 	io_MouseLeftBound = 0;
 	io_MouseTopBound = 0;
@@ -2828,7 +2827,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 									  0x4000)) {
 									goto done;
 								}
-								d2_EnterBuildingObjekt((char*) d2_InteriorBuilding, obj_inst->entity_id.s32, str_empty);
+								d2_EnterBuildingObjekt((char*) d2_InteriorBuilding, obj_inst->entity_id.s32, "");
 								goto done;
 							}
 						}
@@ -3033,7 +3032,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		HUD_CONTROL(d2_HudRankingButtonId).HUD_FLAGS = 0x43;
 		HUD_CONTROL(d2_HudRankingButtonId).HUD_VISIBLE = 1;
 
-		d2_HudPlayerTitleButtonId = d2_ShowTxt(0x39, 0xd, str_empty, d2_HudTopBarWindowId);
+		d2_HudPlayerTitleButtonId = d2_ShowTxt(0x39, 0xd, "", d2_HudTopBarWindowId);
 		HUD_CONTROL(d2_HudPlayerTitleButtonId).HUD_FLAGS = 0x43;
 		HUD_CONTROL(d2_HudPlayerTitleButtonId).HUD_VISIBLE = 1;
 		HUD_CONTROL(d2_HudPlayerTitleButtonId).font = 0x55;
@@ -3063,7 +3062,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		HUD_CONTROL(d2_HudCompassButtonId).kind = 8;
 
 		d2_HudTreasuryLabelId =
-			d2_CreateShowTxtElement((short) (d2_ViewportWidth - 0x6a), (short) (d2_ScreenHeight - 0x7e), str_empty);
+			d2_CreateShowTxtElement((short) (d2_ViewportWidth - 0x6a), (short) (d2_ScreenHeight - 0x7e), "");
 #ifdef REBREW_GOLD
 		HUD_CONTROL(d2_HudTreasuryLabelId).value_05c = 1;
 #else
@@ -3096,22 +3095,22 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		}
 		else {
 			if (d2_HudFamilyTreeButtonId != -1) {
-				*(((char*) &HUD_CONTROL(d2_HudFamilyTreeButtonId)) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudFamilyTreeButtonId)) + HUD_TOOLTIP) = ""[0];
 			}
 			if (d2_HudRankingButtonId != -1) {
-				*(((char*) &HUD_CONTROL(d2_HudRankingButtonId)) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudRankingButtonId)) + HUD_TOOLTIP) = ""[0];
 			}
 			if (d2_HudPlayerTitleButtonId != -1) {
-				*(((char*) &HUD_CONTROL(d2_HudPlayerTitleButtonId)) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudPlayerTitleButtonId)) + HUD_TOOLTIP) = ""[0];
 			}
 			if (d2_HudPlayerStatsButtonId != -1) {
-				*(((char*) &HUD_CONTROL(d2_HudPlayerStatsButtonId)) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudPlayerStatsButtonId)) + HUD_TOOLTIP) = ""[0];
 			}
 			if (d2_HudInventoryButtonId != -1) {
-				*(((char*) &HUD_CONTROL(d2_HudInventoryButtonId)) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudInventoryButtonId)) + HUD_TOOLTIP) = ""[0];
 			}
 			if (d2_HudCompassButtonId != -1) {
-				*(((char*) &HUD_CONTROL(d2_HudCompassButtonId)) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudCompassButtonId)) + HUD_TOOLTIP) = ""[0];
 			}
 		}
 
@@ -3219,7 +3218,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 				}
 			}
 			else if (d2_HudCityStatsButtonId != -1) {
-				*(((char*) &HUD_CONTROL(d2_HudCityStatsButtonId)) + HUD_TOOLTIP) = *str_empty;
+				*(((char*) &HUD_CONTROL(d2_HudCityStatsButtonId)) + HUD_TOOLTIP) = ""[0];
 			}
 			d2_SelectFont(0x56);
 			strcpy(name, ((TOWN_NAME_ROW*) gm_TownTable)[gm_ActiveTownIndex].title);
@@ -3966,7 +3965,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					d2_CurrentWindowId
 				);
 				((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].label =
-					d2_ShowTxt(0, j * 0x4e + 4, str_empty, d2_CurrentWindowId);
+					d2_ShowTxt(0, j * 0x4e + 4, "", d2_CurrentWindowId);
 				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].label].value_06c = 1;
 				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].label].width = 0x5f;
 				((D2_GUI_CONTROL*) d2_Controls)[((PlayerBarRow*) d2_PlayerBarWorkerSlots)[j].item].value_058 = 1;
@@ -7818,7 +7817,7 @@ void d2_UpdateSelectionPanels(void)
 				query[5] = 4;
 			}
 			d2_DispatchTutorialInput(0xf, 0, 0, 0);
-			d2_OpenTargetPicker((char*) query, (int) str_empty, (int) str_empty, (void*) d2_NoopTargetPickerCallback);
+			d2_OpenTargetPicker((char*) query, (int) "", (int) "", (void*) d2_NoopTargetPickerCallback);
 			d2_DispatchTutorialInput(0xf, 0, 1, 0);
 		}
 	}
@@ -9546,7 +9545,7 @@ void d2_UpdateHoverTooltip(void)
 	}
 	gm_RandomMod(4);
 	id = -1;
-	text[0] = str_empty[0];
+	text[0] = ""[0];
 	for (i = 1; i < 0x200; i++) {
 		text[i] = 0;
 	}
@@ -11167,7 +11166,7 @@ int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int step, int* 
 	((D2_GUI_CONTROL*) d2_Controls)[*id2].flags_1d0 = 3;
 	((D2_GUI_CONTROL*) d2_Controls)[*id2].value_1f0 = other;
 	((D2_GUI_CONTROL*) d2_Controls)[*id1].value_1f0 = other;
-	*id3 = d2_ShowTxt(x - 0x13, y + 0x19, str_empty, owner);
+	*id3 = d2_ShowTxt(x - 0x13, y + 0x19, "", owner);
 	((int*) ((char*) &d2_Windows[owner] + WINDOW_SCROLL_CONTROLS))[2] = *id3;
 	((D2_GUI_CONTROL*) d2_Controls)[*id3].font = 0x54;
 	((D2_GUI_CONTROL*) d2_Controls)[*id3].value_06c = 1;
@@ -12019,10 +12018,10 @@ int d2_SetBookPageTextures(char* o, char n)
 	}
 	for (i = 0; i < o[0x271]; i++) {
 		if (i >= n && i <= n + 1) {
-			d2_SetFormTextures(((int*) (o + 0x228))[i], o + 8 + (i & 3) * 0x80, str_empty);
+			d2_SetFormTextures(((int*) (o + 0x228))[i], o + 8 + (i & 3) * 0x80, "");
 		}
 		else {
-			d2_SetFormTextures(((int*) (o + 0x228))[i], str_empty, str_empty);
+			d2_SetFormTextures(((int*) (o + 0x228))[i], "", "");
 		}
 	}
 	return 1;
@@ -12127,7 +12126,7 @@ int d2_TurnBookPages(void* book_ptr, signed char dir)
 			d2_SetFormControlsEnabled(book->widgets[i], 1);
 		}
 		else {
-			d2_SetFormTextures(book->widgets[i], &(*str_empty), &(*str_empty));
+			d2_SetFormTextures(book->widgets[i], "", "");
 			d2_SetFormControlsEnabled(book->widgets[i], 0);
 		}
 	}
@@ -12198,7 +12197,7 @@ int d2_TurnBookPages(void* b_ptr, signed char dir)
 			d2_SetFormControlsEnabled(b->widgets[i], 1);
 		}
 		else {
-			d2_SetFormTextures(b->widgets[i], &(*str_empty), &(*str_empty));
+			d2_SetFormTextures(b->widgets[i], "", "");
 			d2_SetFormControlsEnabled(b->widgets[i], 0);
 		}
 	}
@@ -12414,7 +12413,7 @@ void cm_SaveGameAndWait(int flags, char* name)
 		d2_ShowStatusBanner(name);
 		main_RunFrameLoop(0, flags);
 	}
-	d2_ShowStatusBanner(str_empty);
+	d2_ShowStatusBanner("");
 }
 
 /* --- cm_WaitNetworkSyncBanner.c --- */
@@ -12849,7 +12848,7 @@ void d2_DispatchDebugHotkey(void)
 		else if (d2_VisitedBuilding != 0) {
 			e = (int) d2_VisitedBuilding;
 		}
-		n = cm_SendAllocCharacter(0, *(int*) (e + 1), *(int*) (sv_SelectedBuilding + 2), 0, 4, 0, str_empty);
+		n = cm_SendAllocCharacter(0, *(int*) (e + 1), *(int*) (sv_SelectedBuilding + 2), 0, 4, 0, "");
 		if (cm_GetCommandStatus(n) == 0) {
 			do {
 				cm_StepCommandQueue();
@@ -13108,7 +13107,7 @@ void d2_RunChatConsole(void)
 	win = d2_AddWindowTextButton(0, 0, 0xc5, (int) txt_TextEntries[7362], d2_CurrentWindowId);
 	d2_SetElementFont(win, 0x54);
 	d2_SetForm(dlg, 2);
-	edit = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1cc3), str_empty));
+	edit = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1cc3), ""));
 	d2_SetBildArgument(edit, 0x60);
 	while (main_RunFrameLoop((int) d2_RunChatConsole, 0x657c7)) {
 		d2_SetForm(dlg, 1);
@@ -13128,7 +13127,7 @@ void d2_RunChatConsole(void)
 			sprintf(chat.text, "$%iFF ", ((H140_House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f54 - 0x59a);
 			strcat(chat.text, (const char*) d2_GetControlValue(edit));
 			strcat(chat.text, "$A");
-			d2_SetElementValue(edit, str_empty);
+			d2_SetElementValue(edit, "");
 			cm_RequestSendChat(&chat);
 			d2_DialogCloseRequested = 1;
 		}
@@ -13794,7 +13793,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					!(*(char*) ((char*) d2_Controls + d2_CurrentElementId * 756 + 0x1d0) & 0x40))
 #endif
 				{
-					d2_SetMouseTooltip(str_empty);
+					d2_SetMouseTooltip("");
 				}
 				d2_HoveredSceneObject = 0;
 				sv_HoveredObjekt = 0;

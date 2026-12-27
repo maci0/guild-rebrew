@@ -151,7 +151,6 @@ typedef Slot_779d00 Slot;
 
 extern char io_LastKeyScancode;
 extern char io_ShiftKeyDown[];
-extern char str_empty[];
 
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
@@ -171,10 +170,10 @@ void d2_FocusBookmarkSlot(void)
 					x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
 					r = gm_FindRecordById(main_CameraBookmarks[i].c);
 					if (r != 0) {
-						d2_EnterBuildingObjekt((char*) x, r->entity_id.s32, str_empty);
+						d2_EnterBuildingObjekt((char*) x, r->entity_id.s32, "");
 						return;
 					}
-					d2_EnterBuildingObjekt((char*) x, -1, str_empty);
+					d2_EnterBuildingObjekt((char*) x, -1, "");
 					return;
 				}
 			}
@@ -520,7 +519,7 @@ void d2_SaveScreenshot(void)
 #if defined(REBREW_GOLD)
 	void* p;
 
-	d2_ShowStatusBanner(str_empty);
+	d2_ShowStatusBanner("");
 	main_RunFrameLoop(0, main_LoopFlags);
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", d2_ScreenshotIndex++);
 	p = m_alloc((d2_ViewportWidth) * (d2_ScreenHeight) * 3, "f3_sv_t:d");
@@ -531,7 +530,7 @@ void d2_SaveScreenshot(void)
 	m_FreeTracked(p);
 	d2_ShowStatusBanner(*(char**) ((char*) txt_TextEntries + 0x10bf4));
 #else
-	d2_ShowStatusBanner(str_empty);
+	d2_ShowStatusBanner("");
 	main_RunFrameLoop(0, main_LoopFlags);
 	sprintf(buf, "%sgamedata/screenshots/gilde%04i.bmp", main_GfxPath, d2_ScreenshotIndex++);
 	D3DXSaveSurfaceToFileA(buf, 0, *(int*) (((char*) d2_ScreenSurface) + 0x24), 0, 0);

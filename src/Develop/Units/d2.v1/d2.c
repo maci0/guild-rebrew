@@ -12093,7 +12093,6 @@ void d2_BringFormToFront(int k)
 /* --- d2_LoadForm.c --- */
 #pragma intrinsic(memset)
 
-extern char str_empty[];
 extern int d2_LoadFormDirectFlag;
 extern int vfs_RootDir;
 
@@ -12464,7 +12463,7 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 				CONTROLS[control].value_050 = (int) &((D2_102_FORM_SLOT*) d2_Forms)[slot];
 #endif
 			}
-			if (current->control_kind[j] == 'C' && strcmp(current->control_name[j], str_empty) != 0) {
+			if (current->control_kind[j] == 'C' && strcmp(current->control_name[j], "") != 0) {
 				text = txt_FindEntryIndex(current->control_name[j]);
 				if (text != -1) {
 					text_control =

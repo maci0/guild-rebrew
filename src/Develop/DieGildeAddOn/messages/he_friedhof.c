@@ -297,7 +297,6 @@ char* gm_SearchTable67(int);
 GV_SLOT_ENTRY* gv_GetSlotEntry(int a, int b, unsigned char c);
 extern unsigned char gm_ActiveTownIndex;
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
-extern char str_empty[];
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 char* gm_SetupEntityQuery(char*);
 int gm_GetKindRecord(int type, int* out);
@@ -1599,7 +1598,7 @@ void he_RunUpgraden(char* e)
 					0x5f2,
 					((BUILDING_RECORD*) q)->entity_id.s32,
 					*(int*) (s + 2),
-					str_empty,
+					"",
 					"_NACHRICHTEN_HS_81"
 				);
 			}
@@ -1878,7 +1877,7 @@ void he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
 			}
 			else if (role == 1 && (u->type == 6 || u->type == 7)) {
 				io_FormatTextBuffer(buf, 0x163c, v + 0x1632);
-				he_PostEntityMessage(u->owner, -1, buf, 0, 0x5f7, str_empty);
+				he_PostEntityMessage(u->owner, -1, buf, 0, 0x5f7, "");
 			}
 		}
 	}

@@ -381,7 +381,7 @@ void d2_CreateGauge(int x, int y, D2_GAUGE* s)
 	s->name_label = d2_ShowTxt(x - 0x36, y - 0x11, txt_TextEntries[TXT_NO_ENTITY_NAME], d2_CurrentWindowId);
 	GUI(s->name_label).width = 0xa0;
 	GUI(s->name_label).value_06c = 1;
-	s->value_label = d2_ShowTxt(x - 0x36, y + 0x44, str_empty, d2_CurrentWindowId);
+	s->value_label = d2_ShowTxt(x - 0x36, y + 0x44, "", d2_CurrentWindowId);
 	GUI(s->value_label).width = 0xa0;
 	GUI(s->value_label).value_06c = 1;
 	s->portrait_element = -1;
@@ -658,7 +658,7 @@ void d2_UpdateWorkerOverlaySlots(int book_window, int current_building)
 				d2_EnterBuildingObjekt(
 					((D2_GUI_CONTROL*) d2_Controls)[d2_WorkerOverlay.buttons[i]].associated_object,
 					-1,
-					str_empty
+					""
 				);
 			}
 		}
@@ -1435,7 +1435,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		GUI(zeilen[i].selection_element).value_05c = 1;
 		GUI(zeilen[i].name_label).width = 0xa0;
 		GUI(zeilen[i].name_label).value_06c = 1;
-		zeilen[i].value_label = d2_ShowTxt(x - 0x36, y + 0x44, str_empty, d2_CurrentWindowId);
+		zeilen[i].value_label = d2_ShowTxt(x - 0x36, y + 0x44, "", d2_CurrentWindowId);
 		zeilen[i].entity_record = 0;
 		GUI(zeilen[i].value_label).width = 0xa0;
 		GUI(zeilen[i].value_label).value_06c = 1;
@@ -1605,7 +1605,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 				d2_SetLabelText(zeilen[i].name_label, default_text);
 				GUI(zeilen[i].name_label).width = 0xa0;
 				GUI(zeilen[i].name_label).height = 0x28;
-				d2_SetLabelText(zeilen[i].value_label, str_empty);
+				d2_SetLabelText(zeilen[i].value_label, "");
 			}
 		}
 
@@ -1941,7 +1941,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 		GUI(zeilen[i].selection_element).value_05c = 1;
 		GUI(zeilen[i].name_label).width = 0xa0;
 		GUI(zeilen[i].name_label).value_06c = 1;
-		zeilen[i].value_label = d2_ShowTxt(x - 0x36, y + 0x44, str_empty, d2_CurrentWindowId);
+		zeilen[i].value_label = d2_ShowTxt(x - 0x36, y + 0x44, "", d2_CurrentWindowId);
 		zeilen[i].entity_record = 0;
 		GUI(zeilen[i].value_label).width = 0xa0;
 		GUI(zeilen[i].value_label).value_06c = 1;
@@ -2214,7 +2214,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 				d2_SetLabelText(zeilen[i].name_label, default_text);
 				GUI(zeilen[i].name_label).width = 0xa0;
 				GUI(zeilen[i].name_label).height = 0x28;
-				d2_SetLabelText(zeilen[i].value_label, str_empty);
+				d2_SetLabelText(zeilen[i].value_label, "");
 			}
 		}
 
@@ -3662,7 +3662,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 						entity_slots[v24].trade_route_control_id = route_id;
 						GUI(icon_id).value_05c = 1;
 						GUI(icon_id).flags_1d0 = 0x43;
-						*(char*) &GUI(icon_id).payload.bytes[0x40] = *(char*) ((int) str_empty);
+						*(char*) &GUI(icon_id).payload.bytes[0x40] = ""[0];
 						GUI(route_id).value_05c = 1;
 						GUI(route_id).flags_1d0 = 0x43;
 						strcpy(
@@ -5126,7 +5126,7 @@ int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int
 		strcpy(ctx.text, name);
 	}
 	else {
-		ctx.text[0] = str_empty[0];
+		ctx.text[0] = ""[0];
 	}
 	d2_InitLandkarteDialog(&ctx);
 	d2_BuildCityScrollMap(&ctx);
