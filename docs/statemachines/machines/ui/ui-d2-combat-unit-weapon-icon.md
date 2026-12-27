@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 No icon | frame | `active && weapon != 0` | Icon element exists | First weapon record seen: add the icon element for weapon + 0xdf. | `shown_weapon = weapon`<br>`ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` | `d2_AddElementToWindow` `d2_SetElementScale` | `d2_UpdateCombatUnitHud:64` |
-| 1 | Icon element exists | frame | `active && weapon != 0 && weapon != shown_weapon` | Icon element exists | Weapon changed: destroy the old element and add a new one. | `shown_weapon = weapon`<br>`ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` | `d2_DestroyElement` `d2_AddElementToWindow` `d2_SetElementScale` | `d2_UpdateCombatUnitHud:56` |
-| 2 | Icon element exists | frame | `active && weapon != 0` | Icon element exists | The icon already shows this weapon. Only the count label is refreshed. | `ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` |  | `d2_UpdateCombatUnitHud:60` |
+| 0 | -1 No icon | frame | `active && weapon != 0` | Icon element exists | First weapon record seen: add the icon element for weapon + 0xdf. | `shown_weapon = weapon`<br>`ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` | `d2_AddElementToWindow` `d2_SetElementScale` | `d2_UpdateCombatUnitHud:81` |
+| 1 | Icon element exists | frame | `active && weapon != 0 && weapon != shown_weapon` | Icon element exists | Weapon changed: destroy the old element and add a new one. | `shown_weapon = weapon`<br>`ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` | `d2_DestroyElement` `d2_AddElementToWindow` `d2_SetElementScale` | `d2_UpdateCombatUnitHud:72` |
+| 2 | Icon element exists | frame | `active && weapon != 0` | Icon element exists | The icon already shows this weapon. Only the count label is refreshed. | `ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` |  | `d2_UpdateCombatUnitHud:76` |
 
 ## Events
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateCombatUnitHud` | C source | RELOC | GOLDTL `0x004d0a20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_UpdateCombatUnitHud` | C source | EXACT | GOLDTL `0x004d0a20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

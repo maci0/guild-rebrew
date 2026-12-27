@@ -184,14 +184,14 @@
       "from": "c-type",
       "to": "c-preset",
       "guard": "req_type == 4",
-      "src": "ai_StartRepairBuilding:44",
+      "src": "ai_StartRepairBuilding:46",
       "doc": "The caller named the building to repair."
     },
     {
       "from": "c-type",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartRepairBuilding:59",
+      "src": "ai_StartRepairBuilding:61",
       "doc": "The request is of a type this method does not serve."
     },
     {
@@ -199,7 +199,7 @@
       "to": "rejected",
       "guard": "worst >= rnd36 + 0x23",
       "returns": "0",
-      "src": "ai_StartRepairBuilding:59",
+      "src": "ai_StartRepairBuilding:61",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -211,7 +211,7 @@
         "gm_CalcBuildingRepairCost"
       ],
       "returns": "0",
-      "src": "ai_StartRepairBuilding:59",
+      "src": "ai_StartRepairBuilding:61",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -223,14 +223,14 @@
       ],
       "returns": "0xf",
       "doc": "The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}.",
-      "src": "ai_StartRepairBuilding:30"
+      "src": "ai_StartRepairBuilding:32"
     },
     {
       "from": "c-preset",
       "to": "rejected",
       "guard": "!preset_found",
       "returns": "0",
-      "src": "ai_StartRepairBuilding:59",
+      "src": "ai_StartRepairBuilding:61",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -238,7 +238,7 @@
       "to": "rejected",
       "guard": "preset_flags5",
       "returns": "0",
-      "src": "ai_StartRepairBuilding:48",
+      "src": "ai_StartRepairBuilding:50",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -249,7 +249,7 @@
         "gm_CalcBuildingRepairCost"
       ],
       "returns": "0",
-      "src": "ai_StartRepairBuilding:55",
+      "src": "ai_StartRepairBuilding:57",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -260,7 +260,7 @@
       ],
       "returns": "0xf",
       "doc": "Only request+0x14 (cost) is written.",
-      "src": "ai_StartRepairBuilding:52"
+      "src": "ai_StartRepairBuilding:54"
     }
   ],
   "notes": [

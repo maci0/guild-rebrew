@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPaymentTargetDialog` | native disassembly | RELOC | GOLDTL `0x005c02a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunPaymentTargetDialog` | native disassembly | EXACT | GOLDTL `0x005c02a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

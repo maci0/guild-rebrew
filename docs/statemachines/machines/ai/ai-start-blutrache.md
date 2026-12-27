@@ -56,7 +56,7 @@ stateDiagram-v2
 | Rival found? |  | choice | The target is the current feud target when it passes filter 0xf00500, otherwise the first entity in the candidate ring whose score lies between 0 and a random 25..56 and that passes the filter. |  |
 | Target cost + 2 within action points? |  | choice | Each participant costs points by office level. The target's cost plus 2 must fit the actor's points. |  |
 | Eligible allies? |  | choice | Entities whose favor value gm_CalcEntityFavor(candidate, actor) lies between 25 and 75 and whose office level is close enough to the actor's are collected as possible allies, at most four. |  |
-| Any ally selected? |  | choice | An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at ai_StartBlutrache:90). |  |
+| Any ally selected? |  | choice | An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at ai_StartBlutrache:93). |  |
 | Selected (returns 0x44) | `0x44` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions
@@ -76,8 +76,8 @@ stateDiagram-v2
 | 10 | Target cost + 2 within action points? | automatic |  | Eligible allies? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetRoleLevel` | `ai_StartBlutrache:70` |
 | 11 | Eligible allies? | automatic | `eligible == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_CollectEligibleEntities` | `ai_StartBlutrache:82` |
 | 12 | Eligible allies? | automatic |  | Any ally selected? | This test is passed and the evaluation moves on to the next question. |  | `ai_CollectEligibleEntities` | `ai_StartBlutrache:82` |
-| 13 | Any ally selected? | automatic | `joined == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache:95` |
-| 14 | Any ally selected? | automatic |  | Selected (returns 0x44) | The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4. | `participants = joined`<br>`ret = 0x44` | `amt_GetRoleLevel` | `ai_StartBlutrache:98` |
+| 13 | Any ally selected? | automatic | `joined == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache:99` |
+| 14 | Any ally selected? | automatic |  | Selected (returns 0x44) | The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4. | `participants = joined`<br>`ret = 0x44` | `amt_GetRoleLevel` | `ai_StartBlutrache:102` |
 
 ## Events
 
@@ -107,7 +107,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBlutrache` | C source | RELOC | GOLDTL `0x004ab500` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
+| `ai_StartBlutrache` | C source | EXACT | GOLDTL `0x004ab500` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 
 ## Notes
 

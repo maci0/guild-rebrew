@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_SetupDiceGame` | C source | RELOC | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `gm_SetupDiceGame` | C source | EXACT | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Notes
 

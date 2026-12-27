@@ -156,7 +156,7 @@
     "ret = value"
    ],
    "doc": "The player picks a building or object on the map.",
-   "src": "d2_RunCityScrollMapDialog:49"
+   "src": "d2_RunCityScrollMapDialog:51"
   },
   {
    "from": "map",
@@ -167,7 +167,7 @@
     "ret = value"
    ],
    "doc": "The player picks a list entry and the map closes with it.",
-   "src": "d2_RunCityScrollMapDialog:75"
+   "src": "d2_RunCityScrollMapDialog:78"
   },
   {
    "from": "map",
@@ -182,8 +182,8 @@
     "d2_SetSlotVisibility",
     "cb"
    ],
-   "doc": "With bit 2 also set the callback is skipped (d2_RunCityScrollMapDialog:78).",
-   "src": "d2_RunCityScrollMapDialog:83"
+   "doc": "With bit 2 also set the callback is skipped (d2_RunCityScrollMapDialog:81).",
+   "src": "d2_RunCityScrollMapDialog:86"
   },
   {
    "from": "map",
@@ -197,7 +197,7 @@
     "d2_DispatchLawTargetDialog"
    ],
    "doc": "The nested law dialog produced a target and the map closes with it.",
-   "src": "d2_RunCityScrollMapDialog:67"
+   "src": "d2_RunCityScrollMapDialog:70"
   },
   {
    "from": "map",
@@ -212,8 +212,8 @@
     "d2_SetSlotVisibility",
     "d2_DispatchLawTargetDialog"
    ],
-   "doc": "The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (d2_RunCityScrollMapDialog:78).",
-   "src": "d2_RunCityScrollMapDialog:67"
+   "doc": "The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (d2_RunCityScrollMapDialog:81).",
+   "src": "d2_RunCityScrollMapDialog:70"
   },
   {
    "from": "map",
@@ -226,7 +226,7 @@
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "The queue item loop runs in the same frame as the special and object tests, so one click can match in both.",
-  "A queue item click with neither mask 1 nor mask 2 set only resets v to 0 (d2_RunCityScrollMapDialog:57).",
+  "A queue item click with neither mask 1 nor mask 2 set only resets v to 0 (d2_RunCityScrollMapDialog:60).",
   "Loop flags 0x677c7. GoldTL and GoldDETL only."
  ]
 }

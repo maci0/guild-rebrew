@@ -220,7 +220,7 @@
         "d2_RunBeweiseDetailsTrialDialog"
       ],
       "doc": "The player clicks a person's card. The list of evidence against that person opens.",
-      "src": "d2_RunBeweiseSichtenDialog:85"
+      "src": "d2_RunBeweiseSichtenDialog:86"
     },
     {
       "from": "details",
@@ -230,7 +230,7 @@
         "result = trial_result"
       ],
       "doc": "The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result.",
-      "src": "d2_RunBeweiseSichtenDialog:86"
+      "src": "d2_RunBeweiseSichtenDialog:87"
     },
     {
       "from": "open",
@@ -240,7 +240,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunBeweiseSichtenDialog:74"
+      "src": "d2_RunBeweiseSichtenDialog:75"
     },
     {
       "from": "open",
@@ -250,11 +250,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The card list is removed from the screen and the handler returns its result.",
-      "src": "d2_RunBeweiseSichtenDialog:89"
+      "src": "d2_RunBeweiseSichtenDialog:90"
     }
   ],
   "notes": [
-    "d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:102-182) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:121), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:180).",
+    "d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:102-184) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:121), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:182).",
     "The details dialog sets d2_DialogCloseRequested to 3 when a trial starts, which also ends this loop on the next frame loop call.",
     "GOLD body of the Alt variant: 0x005ce2f0."
   ]

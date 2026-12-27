@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_Plot` | C source | RELOC | GOLDTL `0x00472960` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_Plot` | C source | EXACT | GOLDTL `0x00472960` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

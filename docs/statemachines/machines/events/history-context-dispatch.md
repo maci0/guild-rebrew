@@ -186,22 +186,22 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_ParseContext` | native disassembly | RELOC | GOLDTL `0x004b2300` | [`hst_ParseCommandline_1st_Pass.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c) |
-| `hst_HandleBuergermeister` | C source | RELOC | GOLDTL `0x004ae2a0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleBischof` | C source | RELOC | GOLDTL `0x004ae3c0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndGildenmeister` | C source | RELOC | GOLDTL `0x004ae4e0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndAmtstraegerin` | C source | RELOC | GOLDTL `0x004ae740` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndAmtstraeger` | C source | RELOC | GOLDTL `0x004aea40` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndAmtsperson` | C source | RELOC | GOLDTL `0x004aed40` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_SelectRichestPerson` | C source | RELOC | GOLDTL `0x004af050` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleBestesWirtshaus` | C source | RELOC | GOLDTL `0x004af1d0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleGeld` | C source | RELOC | GOLDTL `0x004af2f0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleStadtkasse` | C source | RELOC | GOLDTL `0x004af400` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndKirchenberuf` | C source | RELOC | GOLDTL `0x004af530` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndReich` | C source | RELOC | GOLDTL `0x004af800` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndNpcEinwohner` | C source | RELOC | GOLDTL `0x004afa10` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndHandelsherr` | C source | RELOC | GOLDTL `0x004afb60` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndSpieler` | C source | RELOC | GOLDTL `0x004afd70` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_ParseContext` | native disassembly | EXACT | GOLDTL `0x004b2300` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleBuergermeister` | C source | EXACT | GOLDTL `0x004ae2a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleBischof` | C source | EXACT | GOLDTL `0x004ae3c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndGildenmeister` | C source | EXACT | GOLDTL `0x004ae4e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndAmtstraegerin` | C source | EXACT | GOLDTL `0x004ae740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndAmtstraeger` | C source | EXACT | GOLDTL `0x004aea40` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndAmtsperson` | C source | EXACT | GOLDTL `0x004aed40` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_SelectRichestPerson` | C source | EXACT | GOLDTL `0x004af050` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleBestesWirtshaus` | C source | EXACT | GOLDTL `0x004af1d0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleGeld` | C source | EXACT | GOLDTL `0x004af2f0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleStadtkasse` | C source | EXACT | GOLDTL `0x004af400` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndKirchenberuf` | C source | EXACT | GOLDTL `0x004af530` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndReich` | C source | EXACT | GOLDTL `0x004af800` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndNpcEinwohner` | C source | EXACT | GOLDTL `0x004afa10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndHandelsherr` | C source | EXACT | GOLDTL `0x004afb60` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndSpieler` | C source | EXACT | GOLDTL `0x004afd70` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Sub-machines
 

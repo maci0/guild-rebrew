@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartAllocGeliebte` | C source | RELOC | GOLDTL `0x00556a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartAllocGeliebte` | C source | EXACT | GOLDTL `0x00556a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

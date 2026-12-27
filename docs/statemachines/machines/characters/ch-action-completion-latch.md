@@ -67,8 +67,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_AttachAni` | C source | RELOC | GOLDTL `0x00404dc0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_CheckAniMorph` | C source | RELOC | GOLDDETL `0x00403af0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_AttachAni` | C source | EXACT | GOLDTL `0x00404dc0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CheckAniMorph` | C source | EXACT | GOLDDETL `0x00403af0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

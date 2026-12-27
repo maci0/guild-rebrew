@@ -285,7 +285,7 @@ SOUND_SOURCE* d3snd_AttachSoundSource(char* voice, char* objekt, int volume, flo
 	return source;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int d3snd_AttachNamedObjectSound(int sample_name, int object_name, int volume, int range_bits)
 {
 	void* scene_object;
@@ -514,7 +514,7 @@ void d3_UpdateSoundSourceVolume(SOUND_SOURCE* source)
 			}
 		}
 		else {
-			source->voice = ((char* (*)(int, char*) ) sb_PrepareVoice)(0, (char*) source);
+			source->voice = sb_PrepareVoice(0, (char*) source);
 			if (source->voice != 0) {
 				d3snd_SetVoiceFlag0x10((int*) source->voice, 1);
 				*(int*) (source->voice + 0xc) = source->playbackControl;

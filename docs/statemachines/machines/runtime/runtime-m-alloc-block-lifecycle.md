@@ -90,9 +90,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `m_alloc` | C source | RELOC | GOLDTL `0x0041db70` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
-| `m_FreeTracked` | C source | RELOC | GOLDTL `0x0041ddd0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
-| `m_is_tracked` | C source | RELOC | GOLDTL `0x0041dd90` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_alloc` | C source | EXACT | GOLDTL `0x0041db70` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_FreeTracked` | C source | EXACT | GOLDTL `0x0041ddd0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_is_tracked` | C source | EXACT | GOLDTL `0x0041dd90` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
 
 ## Sub-machines
 

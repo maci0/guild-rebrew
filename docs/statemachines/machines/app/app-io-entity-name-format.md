@@ -86,21 +86,21 @@ stateDiagram-v2
 | 2 | Validate entity | format | `fmt == 1` | 1 First name | The caller asked for name layout 1. | `ret = 1` |  | `io_FormatEntityNameMarkup:29` |
 | 3 | Validate entity | format | `fmt == 2` | 2 Title and first name | The caller asked for name layout 2. | `ret = 1` |  | `io_FormatEntityNameMarkup:41` |
 | 4 | Validate entity | format | `fmt == 3` | 3 Office, first and family name | The caller asked for name layout 3. | `ret = 1` |  | `io_FormatEntityNameMarkup:54` |
-| 5 | Validate entity | format | `fmt == 4` | 4 Role and first name | The caller asked for name layout 4. | `ret = 1` |  | `io_FormatEntityNameMarkup:90` |
-| 6 | Validate entity | format | `fmt == 5` | 5 Office title only | The caller asked for name layout 5. | `ret = 1` |  | `io_FormatEntityNameMarkup:128` |
-| 7 | Validate entity | format | `fmt == 6` | 6 Family name | The caller asked for name layout 6. | `ret = 1` |  | `io_FormatEntityNameMarkup:131` |
-| 8 | Validate entity | format | `fmt == 7` | 7 First and family name | The caller asked for name layout 7. | `ret = 1` |  | `io_FormatEntityNameMarkup:149` |
-| 9 | Validate entity | format | `fmt == 8` | 8 Office or title with name | The caller asked for name layout 8. | `ret = 1` |  | `io_FormatEntityNameMarkup:173` |
-| 10 | Validate entity | format | `fmt == 9` | 9 Status title with name | The caller asked for name layout 9. | `ret = 1` |  | `io_FormatEntityNameMarkup:195` |
+| 5 | Validate entity | format | `fmt == 4` | 4 Role and first name | The caller asked for name layout 4. | `ret = 1` |  | `io_FormatEntityNameMarkup:98` |
+| 6 | Validate entity | format | `fmt == 5` | 5 Office title only | The caller asked for name layout 5. | `ret = 1` |  | `io_FormatEntityNameMarkup:136` |
+| 7 | Validate entity | format | `fmt == 6` | 6 Family name | The caller asked for name layout 6. | `ret = 1` |  | `io_FormatEntityNameMarkup:143` |
+| 8 | Validate entity | format | `fmt == 7` | 7 First and family name | The caller asked for name layout 7. | `ret = 1` |  | `io_FormatEntityNameMarkup:161` |
+| 9 | Validate entity | format | `fmt == 8` | 8 Office or title with name | The caller asked for name layout 8. | `ret = 1` |  | `io_FormatEntityNameMarkup:185` |
+| 10 | Validate entity | format | `fmt == 9` | 9 Status title with name | The caller asked for name layout 9. | `ret = 1` |  | `io_FormatEntityNameMarkup:213` |
 | 11 | 1 First name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:29` |
 | 12 | 2 Title and first name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:41` |
 | 13 | 3 Office, first and family name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:54` |
-| 14 | 4 Role and first name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:90` |
-| 15 | 5 Office title only | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:128` |
-| 16 | 6 Family name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:131` |
-| 17 | 7 First and family name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:149` |
-| 18 | 8 Office or title with name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:173` |
-| 19 | 9 Status title with name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:195` |
+| 14 | 4 Role and first name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:98` |
+| 15 | 5 Office title only | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:136` |
+| 16 | 6 Family name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:143` |
+| 17 | 7 First and family name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:161` |
+| 18 | 8 Office or title with name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:185` |
+| 19 | 9 Status title with name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:213` |
 | 20 | Validate entity | format |  | Name written | An unknown layout number writes nothing but still returns 1. | `ret = 1` |  | `io_FormatEntityNameMarkup:28` |
 
 ## Events
@@ -123,7 +123,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_FormatEntityNameMarkup` | C source | RELOC | GOLDTL `0x005186c0` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `io_FormatEntityNameMarkup` | C source | EXACT | GOLDTL `0x005186c0` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 
 ## Notes
 

@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowFriedhofGehilfenDialog` | C source | RELOC | GOLDTL `0x0058d3f0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_ShowFriedhofGehilfenDialog` | C source | EXACT | GOLDTL `0x0058d3f0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

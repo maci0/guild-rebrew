@@ -1,5 +1,7 @@
 /* clang-format off */
 #include <stdio.h>
+#include "Units/units_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -16,7 +18,6 @@
 #define GRAVE_ACTION_NAME(i) (*(int*) ((int) &he_GraveSlotTextIds + (i) * 4))
 #endif
 
-extern pos14_7f4c00 gm_GameTime;
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 int gm_RandomMod(int);
@@ -44,7 +45,7 @@ void he_NotifyAblassPurchase(void* entity, ENTITY_SLOT* recipient, int church, i
 			tag = 0x20b7;
 		}
 		else {
-			tag = ((*(int*) &gm_GameTime) >= 0x75) ? 0x20b9 : 0x20b8;
+			tag = ((*(int*) &gm_ClockTimestampNow) >= 0x75) ? 0x20b9 : 0x20b8;
 		}
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x20b6, *(unsigned short*) entity, church, cost, payout, tag);
 		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5ff, "");
@@ -154,9 +155,18 @@ void he_NotifyThemaPredigt(char* preacher, char* target, int topicBuilding)
 		*(unsigned short*) target
 	);
 	for (i = 0; i < 768; i++) {
-		if (gm_EntitySlotTable + i * 540 != preacher && gm_EntitySlotTable + i * 540 != target &&
-			(gm_EntitySlotTable[i * 540 + 2] == 6 || gm_EntitySlotTable[i * 540 + 2] == 7)) {
-			he_PostEntityMessage(*(int*) (gm_EntitySlotTable + i * 540 + 4), -1, io_MessageFormatBuf, 0, 0x5ec, "");
+		if (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 != preacher &&
+			((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 != target &&
+			(((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 6 ||
+			 ((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 7)) {
+			he_PostEntityMessage(
+				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 4),
+				-1,
+				io_MessageFormatBuf,
+				0,
+				0x5ec,
+				""
+			);
 		}
 	}
 }
@@ -176,7 +186,7 @@ void he_NotifyFeudEnded(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
 			(gm_RandomMod(3) & 0xffff) + (recipient->gender.c ? 0x1333 : 0x1330),
 			recipient->entity_index.u16,
 			(gm_RandomMod(3) & 0xffff) + 0x1336,
-			&((unsigned int*) gm_TownTable)[gm_ActiveTownIndex * 189]
+			&((unsigned int*) gm_TownBaseBlock.gm_TownTable)[gm_ActiveTownIndex * 189]
 		);
 		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5ec, (void*) 0);
 	}
@@ -233,7 +243,8 @@ void he_NotifyLawChange(ENTITY_SLOT* noticeEntity, int lawName)
 	if (noticeEntity->entity_index.u16 != *(unsigned short*) ((char*) &gm_LocalPlayerSlot)) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c5, noticeEntity->entity_index.u16, lawName);
 		he_PostEntityMessage(
-			*(int*) (gm_EntityIdField + 540 * *(unsigned short*) ((char*) &gm_LocalPlayerSlot)),
+			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+					 540 * *(unsigned short*) ((char*) &gm_LocalPlayerSlot)),
 			-1,
 			io_MessageFormatBuf,
 			0,
@@ -267,7 +278,9 @@ void he_BroadcastPlagueOutbreak(void)
 	id = ((unsigned short (*)(int)) gm_RandomMod)(3);
 	sprintf(buf, "_KATASTROPHE_PEST_HS_0%i", id);
 	io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20c7);
-	for (p = (int) gm_EntitySlotTable + 2; p < (int) gm_EntitySlotTable + 0x65402; p += 0x21c) {
+	for (p = (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2;
+		 p < (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x65402;
+		 p += 0x21c) {
 		if (*(char*) p == 6 || *(char*) p == 7) {
 			he_PostEntityMessage(*(int*) (p + 2), -1, io_MessageFormatBuf, 0, 0x600, buf);
 		}
@@ -302,7 +315,9 @@ void he_BroadcastReaperEvent(void)
 	id = ((unsigned short (*)(int)) gm_RandomMod)(2);
 	sprintf(buf, "_KATASTROPHE_PEST_HS_%i", id + 0x12);
 	io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20cd);
-	for (p = (int) gm_EntityIdField; p < (int) gm_EntityIdField + 0x65400; p += 0x21c) {
+	for (p = (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4);
+		 p < (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + 0x65400;
+		 p += 0x21c) {
 		if (*(char*) (p - 2) == 6) {
 			he_PostEntityMessage(*(int*) p, -1, io_MessageFormatBuf, 0, 0x600, buf);
 		}
@@ -332,7 +347,8 @@ void amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* 
 			third->entity_index.u16
 		);
 		he_PostEntityMessage(
-			*(int*) (gm_EntityIdField + 540 * *(unsigned short*) ((char*) &gm_LocalPlayerSlot)),
+			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+					 540 * *(unsigned short*) ((char*) &gm_LocalPlayerSlot)),
 			-1,
 			io_MessageFormatBuf,
 			0,
@@ -373,7 +389,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			he_PostEntityMessage(*(int*) (e + 4), -1, io_MessageFormatBuf, 1, 0x5fb, "_NACHRICHTEN_ZIGEUNER_06");
 		}
 	}
-	e = txt_TextEntries[16826];
+	e = txt_TextTable.txt_TextEntries[16826];
 	offset = (unsigned long) io_MessageFormatBuf - (unsigned long) e;
 	do {
 		ch = *e;
@@ -398,7 +414,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			strcat(io_MessageFormatBuf, buf);
 			found = 1;
 		}
-		strcat(io_MessageFormatBuf, txt_TextEntries[16830]);
+		strcat(io_MessageFormatBuf, txt_TextTable.txt_TextEntries[16830]);
 	}
 	else {
 		for (i = 0; i < 4; i++) {
@@ -408,7 +424,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			io_FormatTextBuffer(buf, 0x41bb, *(unsigned short*) arr[i]);
 			strcat(io_MessageFormatBuf, buf);
 		}
-		strcat(io_MessageFormatBuf, txt_TextEntries[16829]);
+		strcat(io_MessageFormatBuf, txt_TextTable.txt_TextEntries[16829]);
 	}
 	he_PostEntityMessage(senderEntity->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, "_NACHRICHTEN_ZIGEUNER_05");
 }

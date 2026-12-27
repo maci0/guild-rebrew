@@ -77,11 +77,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenJournalBook` | C source | RELOC | GOLD `0x0052f390` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdatePagedPanel` | C source | RELOC | GOLDTL `0x005350d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateDependencyDiagram` | native disassembly | RELOC | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `d2_RunMeisterListeDialog` | C source | RELOC | GOLDTL `0x005c89a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_OpenJournalBook` | C source | EXACT | GOLD `0x0052f390` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenJournalBook` | C source | EXACT | GOLDTL `0x00534c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdatePagedPanel` | C source | EXACT | GOLDTL `0x005350d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateDependencyDiagram` | native disassembly | EXACT | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `d2_RunMeisterListeDialog` | C source | EXACT | GOLDTL `0x005c89a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

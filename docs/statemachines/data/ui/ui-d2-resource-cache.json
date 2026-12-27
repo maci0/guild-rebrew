@@ -177,7 +177,7 @@
         "fclose"
       ],
       "doc": "A shape bank is read and converted into a surface bank; DXT5 textures are switched off for shapes listed in d2_ExcludedShapeNames. The raw bytes are freed and the size is counted.",
-      "src": "d2_Show:56"
+      "src": "d2_Show:57"
     },
     {
       "from": "unloaded",
@@ -196,7 +196,7 @@
         "fclose"
       ],
       "doc": "Any other resource is read as is and its size is counted.",
-      "src": "d2_Show:61"
+      "src": "d2_Show:62"
     },
     {
       "from": "loaded",
@@ -209,7 +209,7 @@
         "fclose"
       ],
       "doc": "The data is already there. d2_Show still calls fclose on the last resource file handle before returning 1.",
-      "src": "d2_Show:63"
+      "src": "d2_Show:64"
     },
     {
       "from": "allocated-unread",
@@ -222,7 +222,7 @@
         "fclose"
       ],
       "doc": "The entry has a buffer, so d2_Show treats it as present and returns 1 without reading it.",
-      "src": "d2_Show:63"
+      "src": "d2_Show:64"
     },
     {
       "from": "loaded",

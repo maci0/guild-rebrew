@@ -49,7 +49,7 @@ stateDiagram-v2
 | 0 | Not open | open |  | Anything to show? | The game calls the function, which starts this dialog. |  | `gm_RankPlayers` | `d2_RunCompareDialog:21` |
 | 1 | Anything to show? | automatic | `count == 0 \|\| !tutorial_ok` | Returned without dialog | No ranked houses or the tutorial blocks the view. |  |  | `d2_RunCompareDialog:22` |
 | 2 | Anything to show? | automatic |  | Ranking shown | The ranking list is built and shown. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_AddElementToWindow` `d2_AddWindowValueGauge` | `d2_RunCompareDialog:28` |
-| 3 | Ranking shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunCompareDialog:70` |
+| 3 | Ranking shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunCompareDialog:83` |
 
 ## Events
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCompareDialog` | C source | RELOC | GOLD `0x005c8440` | [`d2_RunCompareDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunCompareDialog.c) |
+| `d2_RunCompareDialog` | C source | RELOC | GOLD `0x005c8440` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

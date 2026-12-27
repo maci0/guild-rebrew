@@ -66,8 +66,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_HandleVermoegen` | C source | RELOC | GOLDTL `0x004b04a0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleAnsehenBeiAmtstraegern` | C source | RELOC | GOLDTL `0x004b05e0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleVermoegen` | C source | EXACT | GOLDTL `0x004b04a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleAnsehenBeiAmtstraegern` | C source | EXACT | GOLDTL `0x004b05e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Notes
 

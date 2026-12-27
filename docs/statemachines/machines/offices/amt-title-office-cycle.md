@@ -53,7 +53,7 @@ stateDiagram-v2
 | 4 | Title selected, nominees flagged | vacate |  | Old title holder removed | The title slot is already empty or the year has no title, so nothing is removed. |  |  | `amt_VacateSpecialOffice:7` |
 | 5 | Old title holder removed | assign | `!ruler_present` | No title selected | No ruler: the nomination bit is cleared on every nominee and index -1 is sent. | `sel = -1`<br>`nominees = 0` | `cm_RequestChangeBits` `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices:43` |
 | 6 | Old title holder removed | assign | `nominees > 0` | No title selected | The nominee with the highest score gets the title by a status 1 system command. If he has type 5, 6 or 7, message 0xa5 goes to him and to every player. The apply step clears the nomination bit on all characters. | `sel = -1`<br>`nominees = 0`<br>`appointed = 1` | `amt_ScoreOfficeCandidate` `amt_SendOfficeCommand` `cm_SendCopyEntityData` `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices:60` |
-| 7 | Old title holder removed | assign |  | No title selected | Nobody was nominated, so the title stays vacant and the selection is reset. | `sel = -1` | `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices:89` |
+| 7 | Old title holder removed | assign |  | No title selected | Nobody was nominated, so the title stays vacant and the selection is reset. | `sel = -1` | `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices:91` |
 | 8 | No title selected | assign |  | No title selected | Index 3 or above, read as unsigned, returns at once. This covers -1. |  |  | `amt_AssignSpecialOffices:16` |
 | 9 | No title selected | vacate |  | No title selected | No title is selected this year, so the vacate step does nothing. |  |  | `amt_VacateSpecialOffice:7` |
 
@@ -82,19 +82,19 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_NominateSpecialOfficeCandidates` | C source | RELOC | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_VacateSpecialOffice` | C source | RELOC | GOLDTL `0x004ad630` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_AssignSpecialOffices` | C source | RELOC | GOLDTL `0x004ad6a0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_SetSpecialOfficeIndex` | C source | RELOC | GOLDTL `0x004ad2d0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_GetSpecialOfficeId` | C source | RELOC | GOLDTL `0x004ad2b0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_SendSpecialOfficeSlot` | C source | RELOC | GOLDTL `0x004ad4d0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_ScoreOfficeCandidate` | C source | RELOC | GOLDTL `0x004ad500` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_GetOfficeOverlord` | C source | RELOC | GOLDTL `0x004e9110` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_NominateSpecialOfficeCandidates` | C source | EXACT | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_VacateSpecialOffice` | C source | EXACT | GOLDTL `0x004ad630` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_AssignSpecialOffices` | C source | EXACT | GOLDTL `0x004ad6a0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_SetSpecialOfficeIndex` | C source | EXACT | GOLDTL `0x004ad2d0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_GetSpecialOfficeId` | C source | EXACT | GOLDTL `0x004ad2b0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_SendSpecialOfficeSlot` | C source | EXACT | GOLDTL `0x004ad4d0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_ScoreOfficeCandidate` | C source | EXACT | GOLDTL `0x004ad500` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_GetOfficeOverlord` | C source | EXACT | GOLDTL `0x004e9110` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 
 - Tables read from the GoldTL data at 0x00664e0c: title by year modulo 4 is 0x23, 0x24, 0x25 for 1, 2, 3. Required bits are 0x40, 0x80, 0x100 (top city office of groups 4, 5, 6). The excluded mask is 0x3e00 for all three. Nomination bits are 0x4000, 0x8000, 0x10000.
-- The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (cm_ExSysMessage:161) calls amt_SetSpecialOfficeIndex on every machine.
+- The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (cm_ExSysMessage:162) calls amt_SetSpecialOfficeIndex on every machine.
 - he_RunSpecialOffices (actions slice) drives the cycle: its steps 0 and 1 handle the historical rulers, steps 2, 3, 4 call the three functions modelled here, with timed waits between them.
 - amt_VacateSpecialOffice derives the title from the year again and does not read the selected index.
 - amt_ScoreOfficeCandidate adds relation to the ruler times 0.01 (doubled in the assign step), 0.2 times (byte +0xd + 1), and for the held and the highest city office the average relation to the other holders of that group weighted by the office level divided by the level of role 0x1b.

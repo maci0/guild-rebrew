@@ -1,6 +1,11 @@
 /* clang-format off */
 #define gm_CheckMissionHoldDuration gm_CheckMissionHoldDuration_in_header
 #include "Develop/DieGildeAddOn/game/gm_mission_spec.h"
+#include "Units/units_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
+#include "DieGildeAddOn/ai/ai_storage.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -32,11 +37,11 @@
 #if defined(REBREW_GOLD)
 /* Value of d2_DialogButtonAction for the confirming button. */
 #define DIALOG_ACTION_CONFIRM 0
-#define MISSION_OBJECT(k) (*(int**) (*(char**) &d2_Controls + (k) * 0x2ec + 0x2e8))
+#define MISSION_OBJECT(k) (*(int**) (*(char**) &d2_GuiElementTable + (k) * 0x2ec + 0x2e8))
 #else
 /* Value of d2_DialogButtonAction for the confirming button. */
 #define DIALOG_ACTION_CONFIRM 2
-#define MISSION_OBJECT(k) (*(int**) &((D2_CONTROL_TL*) d2_Controls)[k].associated_object)
+#define MISSION_OBJECT(k) (*(int**) &((D2_CONTROL_TL*) d2_GuiElementTable)[k].associated_object)
 #endif
 
 /* SIZE 0xe */
@@ -196,7 +201,6 @@ char* gm_LookupEntityRecordById(int id);
 void main_ExitToFrameHandler(void* handler_fn);
 void main_RunGameLoop(int skipBuildingInit);
 #if defined(REBREW_GOLD)
-extern char io_LastKeyScancode;
 extern unsigned char gm_PlayerCount;
 #endif
 extern int d2_HistoryMissionVoiceBank;
@@ -246,12 +250,9 @@ GM_MISSION_SPEC gm_MissionSpecs[48] = {
 };
 int gm_MissionCheckTriggerFlag = 0;
 int d2_HistoryMissionVoiceBank = 0;
-char gm_MissionJobs[4];
-int gm_FirstMissionEntityId;
-int gm_FirstMissionSyncParams;
-char gm_FirstMissionStatusFlag;
+GM_MISSION_STORAGE gm_mission_Storage;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004b3b30 */
 void gm_SetMissionOverrideFlag(void)
 {
@@ -264,28 +265,26 @@ void gm_SetMissionOverrideFlag(void)
 /* ADDRESS: GOLDDETL 0x004a1e50 */
 int gm_ClearMissionTable(void)
 {
-	memset(gm_MissionJobs, 0, 0x1200);
+	memset(gm_mission_Storage.gm_MissionJobs, 0, 0x1200);
 	return 1;
 }
 
 #endif
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDDE 0x004b39f0 */
 int gm_ClearMissionJobs(void)
 {
-	memset(gm_MissionJobs, 0, 0x1200);
+	memset(gm_mission_Storage.gm_MissionJobs, 0, 0x1200);
 	return 1;
 }
 
-#endif
 /* ADDRESS: GOLDTL 0x004b3b80 */
 /* ADDRESS: GOLDDETL 0x004a1e70 */
 /* ADDRESS: GOLDDE 0x004b3a10 */
 unsigned int gm_MissionRandomMod(unsigned int n)
 {
-	gm_RandomSeed = gm_RandomSeed * 0x41c64e6d + 0x3039;
-	return *((unsigned short*) &gm_RandomSeed + 1) % 0x7fffu % n;
+	app_RuntimeRecords.gm_RandomSeed = app_RuntimeRecords.gm_RandomSeed * 0x41c64e6d + 0x3039;
+	return *((unsigned short*) &app_RuntimeRecords.gm_RandomSeed + 1) % 0x7fffu % n;
 }
 
 /* ADDRESS: GOLDDETL 0x004a1eb0 */
@@ -295,9 +294,9 @@ char* gm_FindMissionByEntityId(int* query)
 	int i;
 
 	for (i = 0; i < 128; i++) {
-		if (*(int*) ((int) gm_MissionJobs + i * 0x24) != 0 &&
-			*(int*) ((int) gm_MissionJobs + 4 + i * 0x24) == query[1]) {
-			return (char*) ((int) gm_MissionJobs + i * 0x24);
+		if (*(int*) ((int) gm_mission_Storage.gm_MissionJobs + i * 0x24) != 0 &&
+			*(int*) ((int) gm_mission_Storage.gm_MissionJobs + 4 + i * 0x24) == query[1]) {
+			return (char*) ((int) gm_mission_Storage.gm_MissionJobs + i * 0x24);
 		}
 	}
 	return 0;
@@ -313,7 +312,7 @@ MISSION_RECORD* gm_ResetMissionEntry(int a)
 
 	p = (MISSION_RECORD*) gm_FindMissionByEntityId((int*) a);
 	if (p != 0) {
-		p->when = (*&gm_GameTime);
+		p->when = (*&gm_ClockTimestampNow);
 		p->f18 = 0;
 		p->f1c = 0;
 		p->f20 = 0;
@@ -344,7 +343,8 @@ int gm_HasActiveMission(int key)
 {
 	int p;
 
-	for (p = (int) gm_MissionJobs + 4; p < (int) gm_MissionJobs + 0x1204; p += 0x24) {
+	for (p = (int) gm_mission_Storage.gm_MissionJobs + 4; p < (int) gm_mission_Storage.gm_MissionJobs + 0x1204;
+		 p += 0x24) {
 		if (*(int*) (p - 4) != 0) {
 			if (*(int*) p == key) {
 				return 1;
@@ -411,11 +411,11 @@ int* gm_FindNextMissionSpec(int key, int* previous)
 /* ADDRESS: GOLDDE 0x004b3bd0 */
 void gm_SetFirstMissionJob(int entityId, int missionOp)
 {
-	(*(int*) gm_MissionJobs) = missionOp;
-	gm_FirstMissionEntityId = entityId;
-	gm_FirstMissionSyncParams = 0;
-	((void (*)(void*, int, int, int)) sim_SetSyncParams)(&gm_FirstMissionSyncParams, 0, 0, 0);
-	gm_FirstMissionStatusFlag = 0;
+	(*(int*) gm_mission_Storage.gm_MissionJobs) = missionOp;
+	(*(int*) ((char*) gm_mission_Storage.gm_MissionJobs + 0x4)) = entityId;
+	(*(int*) ((char*) gm_mission_Storage.gm_MissionJobs + 0x8)) = 0;
+	((void (*)(void*, int, int, int)) sim_SetSyncParams)(((int*) (gm_mission_Storage.gm_MissionJobs + 0x8)), 0, 0, 0);
+	(*(char*) ((char*) gm_mission_Storage.gm_MissionJobs + 0x20)) = 0;
 }
 
 /* ADDRESS: GOLD 0x004b3c10 */
@@ -460,21 +460,23 @@ rec24* gm_AllocMissionJob(int entityId, int missionId)
 	int i;
 
 	if ((*(char*) &gm_SelectedMissionIndex) == 5) {
-		((rec24*) gm_MissionJobs)[0].f0 = missionId;
-		((rec24*) gm_MissionJobs)[0].f4 = entityId;
-		((rec24*) gm_MissionJobs)[0].f8 = 0;
-		((void (*)(int*, int, int, int)) sim_SetSyncParams)(&((rec24*) gm_MissionJobs)[0].f8, 0, 0, 0);
-		((rec24*) gm_MissionJobs)[0].f20 = 0;
-		return &((rec24*) gm_MissionJobs)[0];
+		((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f0 = missionId;
+		((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f4 = entityId;
+		((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f8 = 0;
+		((void (*)(int*, int, int, int))
+			 sim_SetSyncParams)(&((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f8, 0, 0, 0);
+		((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f20 = 0;
+		return &((rec24*) gm_mission_Storage.gm_MissionJobs)[0];
 	}
 	for (i = 0; i < 128; i++) {
-		if (((rec24*) gm_MissionJobs)[i].f0 == 0) {
-			((rec24*) gm_MissionJobs)[i].f0 = missionId;
-			((rec24*) gm_MissionJobs)[i].f4 = entityId;
-			((rec24*) gm_MissionJobs)[i].f8 = 0;
-			((void (*)(int*, int, int, int)) sim_SetSyncParams)(&((rec24*) gm_MissionJobs)[i].f8, 0, 0, 0);
-			((rec24*) gm_MissionJobs)[i].f20 = 0;
-			return &((rec24*) gm_MissionJobs)[i];
+		if (((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f0 == 0) {
+			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f0 = missionId;
+			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f4 = entityId;
+			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f8 = 0;
+			((void (*)(int*, int, int, int))
+				 sim_SetSyncParams)(&((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f8, 0, 0, 0);
+			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f20 = 0;
+			return &((rec24*) gm_mission_Storage.gm_MissionJobs)[i];
 		}
 	}
 	return 0;
@@ -505,10 +507,11 @@ int d2_ShowMissionBriefingDialog(int mission, int flags)
 	sprintf(text, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (spec + 0xc));
 	voice = d3snd_PlaySoundEffect(-7, 0, text, -1);
 	while (main_RunFrameLoop(d2_ShowMissionBriefingDialog, flags) != 0) {
-		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
+			d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
+		if (d2_MouseInputTables.d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
 			result = 1;
 			d2_DialogCloseRequested = 1;
 		}
@@ -553,15 +556,21 @@ int d2_ChooseMission(int missionKey)
 	}
 	while (main_RunFrameLoop(d2_ChooseMission, 0x1c6) != 0) {
 		d2_UpdateRadioGroup(lst);
-		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || d2_DialogButtonAction == 1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1 ||
+			d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction != -1 && ((struct list_4b3fe0*) d2_RadioGroupItems)[lst].sel != -1 &&
-			d2_CurrentElementId == ((struct list_4b3fe0*) d2_RadioGroupItems)[lst]
-									   .items[((struct list_4b3fe0*) d2_RadioGroupItems)[lst].sel]) {
-			e = MISSION_OBJECT(((struct list_4b3fe0*) d2_RadioGroupItems)[lst]
-								   .items[((struct list_4b3fe0*) d2_RadioGroupItems)[lst].sel]);
-			if (d2_ShowMissionBriefingDialog(*e, main_LoopFlags) != 0) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1 &&
+			((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst].sel != -1 &&
+			d2_CurrentElementId ==
+				((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
+					.items[((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
+							   .sel]) {
+			e = MISSION_OBJECT(
+				((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst].items
+					[((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst].sel]
+			);
+			if (d2_ShowMissionBriefingDialog(*e, hud_State.main_LoopFlags) != 0) {
 				result = *e;
 				d2_DialogCloseRequested = 1;
 			}
@@ -618,14 +627,15 @@ int d2_RunChooseMissionDialog(void)
 	back_control_or_frame_result = io_AppendText((char*) 0x7e);
 	back_control_or_frame_result = d2_GetWindowListItem(dialog, 0, back_control_or_frame_result);
 	d2_AddToRadioGroup(label_index_or_radio_group, back_control_or_frame_result);
-	back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags);
+	back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialog, hud_State.main_LoopFlags);
 	while (back_control_or_frame_result != 0) {
 		d2_UpdateRadioGroup(label_index_or_radio_group);
-		if (((io_RightButtonReleased != 0) || (io_LastKeyScancode == 1)) || (d2_DialogButtonAction == 1)) {
+		if ((((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) || (io_LastKeyCode == 1)) ||
+			(d2_MouseInputTables.d2_DialogButtonAction == 1)) {
 			selection_result = 0xff;
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 0) {
+		if (d2_MouseInputTables.d2_DialogButtonAction == 0) {
 			if (d2_CurrentElementId == default_mission_control) {
 				gm_SelectedMissionIndex = -1;
 				selection_result = 0;
@@ -658,7 +668,7 @@ int d2_RunChooseMissionDialog(void)
 			d2_DialogCloseRequested = 1;
 		}
 	next_frame:
-		back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags);
+		back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialog, hud_State.main_LoopFlags);
 	}
 	d2_ClearRadioGroup(label_index_or_radio_group);
 	d2_DestroyForm(dialog);
@@ -701,13 +711,14 @@ int d2_RunChooseMissionDialog(void)
 	lst = d2_CreateRadioGroup(6, b0, b1, b2, b3, b4, b5);
 	d2_SelectRadioGroup(lst, 0);
 	d2_AddToRadioGroup(lst, d2_GetWindowListItem(h, 0, io_AppendText((char*) (0x7e))));
-	while (main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags) != 0) {
+	while (main_RunFrameLoop(d2_RunChooseMissionDialog, hud_State.main_LoopFlags) != 0) {
 		d2_UpdateRadioGroup(lst);
-		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || d2_DialogButtonAction == 1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1 ||
+			d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			result = 0xff;
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_MouseInputTables.d2_DialogButtonAction == 2) {
 			x = d2_CurrentElementId;
 			if (x == b0) {
 				gm_SelectedMissionIndex = -1;
@@ -804,10 +815,10 @@ int d2_RunChooseHistoryLevelDialog(int n)
 		sel = 0;
 	}
 	d2_SelectRadioGroup(list, sel);
-	if (main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags) != 0) {
+	if (main_RunFrameLoop(d2_RunChooseMissionDialog, hud_State.main_LoopFlags) != 0) {
 		do {
 			d2_UpdateRadioGroup(list);
-			if (d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
+			if (d2_MouseInputTables.d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
 				if (d2_CurrentElementId == b6) {
 					gm_SelectedMissionIndex = -1;
 					r = 0xff;
@@ -841,7 +852,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 					}
 				}
 			}
-		} while (main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags) != 0);
+		} while (main_RunFrameLoop(d2_RunChooseMissionDialog, hud_State.main_LoopFlags) != 0);
 	}
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(dlg);
@@ -912,7 +923,7 @@ int ai_ExceedsEntityGoldThreshold(int id, char* thr)
 	if (p == 0) {
 		return 0;
 	}
-	return gm_AmountToUnits(p->f_38, (*(char*) &gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->f_38, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLDDETL 0x004a29f0 */
@@ -935,7 +946,7 @@ void ai_FilterRankCandidateLimit(char* entity, int holder, int* spec)
 /* ADDRESS: GOLDDE 0x004b45f0 */
 int gm_CheckMissionPersonWealthMin(short* e, char* thr)
 {
-	return gm_AmountToUnits(gm_CalcPersonWealth(*e), (*(char*) &gm_ActiveTownIndex)) >= *(int*) (thr + 0x14);
+	return gm_AmountToUnits(gm_CalcPersonWealth(*e), ((char) gm_ActiveTownIndex)) >= *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLDTL 0x004b47a0 */
@@ -943,10 +954,8 @@ int gm_CheckMissionPersonWealthMin(short* e, char* thr)
 /* ADDRESS: GOLDDE 0x004b4630 */
 int gm_HasMinEntityGold(int entity, char* spec)
 {
-	return gm_AmountToUnits(
-			   gm_GetSeasonTreasury(entity, (*(char*) &gm_ActiveTownIndex)),
-			   (*(char*) &gm_ActiveTownIndex)
-		   ) >= *(int*) (spec + 0x14);
+	return gm_AmountToUnits(gm_GetSeasonTreasury(entity, ((char) gm_ActiveTownIndex)), ((char) gm_ActiveTownIndex)) >=
+		   *(int*) (spec + 0x14);
 }
 
 /* ADDRESS: GOLDTL 0x004b47e0 */
@@ -983,7 +992,7 @@ int gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 	e = gm_StartFilteredEntitySearch(2, 4, key->entity_index.u16, 5, 2);
 	while (e != 0) {
 		if (*e >= 5 && ((BUILDING_RECORD*) e)->f_65.s32 == key->entity_id.s32 &&
-			gm_GetElapsedMinutes(e + 0x69, ((char*) &gm_GameTime)) > *(int*) (x + 0x18)) {
+			gm_GetElapsedMinutes(e + 0x69, ((char*) &gm_ClockTimestampNow)) > *(int*) (x + 0x18)) {
 			return 1;
 		}
 		e = gm_FindNextFilteredEntity();
@@ -1013,7 +1022,7 @@ int gm_HasThreeFullyEquippedBuildings(unsigned short* entity)
 	e = gm_StartFilteredEntitySearch(2, 4, entity[0], 5, x);
 	while (cnt < 3 && e != 0) {
 		ok = 1;
-		row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e];
+		row = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e];
 		for (j = 0; j < 0x40; j++) {
 			v = ((BUILDING_PROTOTYPE*) row)->components[j];
 			if (v == 0) {
@@ -1045,7 +1054,7 @@ int gm_CheckCombinedAmountThreshold(int id, char* thr)
 	if (p == 0) {
 		return 0;
 	}
-	return gm_AmountToUnits(p->f_34 + p->f_2c, (*(char*) &gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->f_34 + p->f_2c, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLD 0x004b4870 */
@@ -1060,7 +1069,7 @@ int gm_CheckPrimaryAmountThreshold(int id, char* thr)
 	if (p == 0) {
 		return 0;
 	}
-	return gm_AmountToUnits(p->f_30, (*(char*) &gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->f_30, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLD 0x004b48b0 */
@@ -1075,7 +1084,7 @@ int gm_CheckSecondaryAmountThreshold(int id, char* thr)
 	if (p == 0) {
 		return 0;
 	}
-	return gm_AmountToUnits(p->f_3c, (*(char*) &gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->f_3c, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLDDETL 0x004a2d50 */
@@ -1089,9 +1098,9 @@ int gm_CheckMissionSameFaithPercent(char* entity, char* spec)
 	total = 0;
 	match = 0;
 	for (i = 0; i < 0x300; i++) {
-		if ((unsigned char) gm_EntityIdField[i * 0x21c - 2] < 10) {
+		if ((unsigned char) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)[i * 0x21c - 2] < 10) {
 			total++;
-			if (gm_EntityIdField[i * 0x21c + 8] == entity[0xc]) {
+			if (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)[i * 0x21c + 8] == entity[0xc]) {
 				match++;
 			}
 		}
@@ -1263,7 +1272,7 @@ int gm_CheckEconomyCandidateLimit(int entity, int cmd, char* spec)
 {
 	float buf[10];
 
-	if ((*(int*) &gm_GameTime) < 10) {
+	if ((*(int*) &gm_ClockTimestampNow) < 10) {
 		return 0;
 	}
 	gm_GetCityStatsSummary(buf);
@@ -1304,7 +1313,8 @@ int gm_HasNoType5Owner(void)
 
 	for (entity = gm_StartFilteredEntitySearch(1, 6); entity != 0; entity = gm_FindNextFilteredEntity()) {
 		owner_slot = entity->slot_index.u16;
-		if (owner_slot != 0xffff && gm_SlotTableKindView[owner_slot].kind == 5) {
+		if (owner_slot != 0xffff &&
+			((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2))[owner_slot].kind == 5) {
 			return 0;
 		}
 	}
@@ -1415,22 +1425,22 @@ int gm_CheckMissionHoldDuration(holder* p, int flag, int limit)
 {
 	if (flag != 0) {
 		if (p->st.unit_0 == 0 && p->st.hour == 0 && p->st.minute == 0 && p->st.second == 0) {
-			p->st.unit_0 = (*(GAME_TIMESTAMP*) &gm_GameTime).unit_0;
+			p->st.unit_0 = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).unit_0;
 			((void (*)(GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned char)) sim_SetSyncParams)(
 				&p->st,
-				(*(GAME_TIMESTAMP*) &gm_GameTime).hour,
-				(*(GAME_TIMESTAMP*) &gm_GameTime).minute,
-				(*(GAME_TIMESTAMP*) &gm_GameTime).second
+				(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).hour,
+				(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).minute,
+				(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).second
 			);
 		}
-		return gm_GetElapsedMinutes(&p->st, &(*(GAME_TIMESTAMP*) &gm_GameTime)) >= limit;
+		return gm_GetElapsedMinutes(&p->st, ((GAME_TIMESTAMP*) &gm_ClockTimestampNow)) >= limit;
 	}
 	p->st.unit_0 = 0;
 	((void (*)(GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned char)) sim_SetSyncParams)(&p->st, 0, 0, 0);
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004b5360 */
 int gm_CountAllPlayerOwnedBuildings(int category)
 {
@@ -1446,7 +1456,7 @@ int gm_CountAllPlayerOwnedBuildings(int category)
 		if (ownerSlot == 0xffff) {
 			return -1;
 		}
-		kind = gm_SlotTableKindView[ownerSlot].kind;
+		kind = ((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2))[ownerSlot].kind;
 		if (kind != 6 && kind != 7) {
 			return -1;
 		}
@@ -1510,7 +1520,7 @@ void gm_SummarizeBuildingOwnership(int kind, stat12* out)
 	while (e != 0) {
 		k = e->slot_index.u16;
 		if (k != 0xffff) {
-			t = gm_EntityIdField[k * 0x21c - 2];
+			t = ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)[k * 0x21c - 2];
 			if (t == 6 || t == 7) {
 				match++;
 			}
@@ -1535,10 +1545,11 @@ void d2_ShowMissionForEntity(int key)
 	int i;
 	int flags;
 
-	flags = main_LoopFlags | 0x80;
+	flags = hud_State.main_LoopFlags | 0x80;
 	for (i = 0; i < 128; i++) {
-		if (((Entry24*) gm_MissionJobs)[i].handle != 0 && ((Entry24*) gm_MissionJobs)[i].key == key) {
-			d2_ShowMissionSpecDialog(((Entry24*) gm_MissionJobs)[i].handle, flags | 0x80);
+		if (((Entry24*) gm_mission_Storage.gm_MissionJobs)[i].handle != 0 &&
+			((Entry24*) gm_mission_Storage.gm_MissionJobs)[i].key == key) {
+			d2_ShowMissionSpecDialog(((Entry24*) gm_mission_Storage.gm_MissionJobs)[i].handle, flags | 0x80);
 		}
 	}
 }
@@ -1563,10 +1574,10 @@ void d2_ShowMissionSpecDialog(int mission, int flags)
 	sprintf(text, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (spec + 0xc));
 	voice = d3snd_PlaySoundEffect(-7, 0, text, -1);
 	while (main_RunFrameLoop(d2_ShowMissionSpecDialog, flags) != 0) {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
+		if (d2_MouseInputTables.d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
 			d2_DialogCloseRequested = 1;
 		}
 	}
@@ -1603,7 +1614,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
-				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
+				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_CheckVoicePlaying(node)) {
 						sb_StopVoice(node, 1);
 					}
@@ -1618,7 +1629,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		if (i > gm_GameTicks) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
-				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
+				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
 			} while (i > gm_GameTicks);
@@ -1631,7 +1642,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
-				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
+				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_CheckVoicePlaying(node)) {
 						sb_StopVoice(node, 1);
 					}
@@ -1646,7 +1657,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		if (i > gm_GameTicks) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
-				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
+				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
 			} while (i > gm_GameTicks);
@@ -1659,7 +1670,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
-				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
+				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_CheckVoicePlaying(node)) {
 						sb_StopVoice(node, 1);
 					}
@@ -1674,7 +1685,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		if (i > gm_GameTicks) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
-				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
+				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
 			} while (i > gm_GameTicks);
@@ -1688,7 +1699,8 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		sprintf(buf, "_AUFTRAEGE_ERFOLG_HS_%.2d", *(unsigned*) (mission + 0x10));
 		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 		if (sb_CheckVoicePlaying(node)) {
-			while (main_RunFrameLoop(0, loopFlags | 0x80), d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
+			while (main_RunFrameLoop(0, loopFlags | 0x80),
+				   d2_MouseInputTables.d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
 				if (!sb_CheckVoicePlaying(node)) {
 					d2_DestroyForm(obj);
 					return;
@@ -1705,7 +1717,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		if (i > gm_GameTicks) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
-				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
+				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
 			} while (i > gm_GameTicks);
@@ -1730,10 +1742,10 @@ void d2_RunSpecialMissionDialog(int flags)
 	flags |= 0x80;
 	while (main_RunFrameLoop(d2_RunSpecialMissionDialog, flags) != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
+		else if (d2_MouseInputTables.d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
 			d2_DialogCloseRequested = 1;
 		}
 	}
@@ -1778,10 +1790,10 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 	changed = 0;
 	arena_done = 0;
 	obj = 0;
-	slot = ((ENTITY_SLOT*) (gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c));
-	h = (int) gm_LookupMissionSpec(((int*) gm_MissionJobs)[0]);
+	slot = ((ENTITY_SLOT*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + (int) gm_LocalPlayerSlot * 0x21c));
+	h = (int) gm_LookupMissionSpec(((int*) gm_mission_Storage.gm_MissionJobs)[0]);
 	for (i = 0; i < 9; i++) {
-		((int*) gm_MissionJobs)[i] = 0;
+		((int*) gm_mission_Storage.gm_MissionJobs)[i] = 0;
 	}
 	flags = (mode & ~9) | 0x100;
 	d2_ShowMissionSuccessCongrats(h, flags);
@@ -1793,9 +1805,9 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 	r2 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b99));
 	r3 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b9a));
 
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == r1) {
 				obj = (int*) gm_AllocRandomMissionJob(slot->entity_id.s32, gm_SelectedMissionIndex, 1);
 				m1.id = slot->entity_id.s32;
@@ -1876,12 +1888,13 @@ void d2_RunMissionDialog(int flags)
 	s = 0;
 	done = 0;
 	cancel = 0;
-	ent = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
+	ent = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]);
 	for (i = 0; i < 128; i++) {
-		if (((Job*) gm_MissionJobs)[i].op != 0 && ((Job*) gm_MissionJobs)[i].id == ent->entity_id) {
-			s = gm_LookupMissionSpec(((Job*) gm_MissionJobs)[i].op);
+		if (((Job*) gm_mission_Storage.gm_MissionJobs)[i].op != 0 &&
+			((Job*) gm_mission_Storage.gm_MissionJobs)[i].id == ent->entity_id) {
+			s = gm_LookupMissionSpec(((Job*) gm_mission_Storage.gm_MissionJobs)[i].op);
 			level = s->level + 1;
-			memset(&((Job*) gm_MissionJobs)[i], 0, sizeof(Job));
+			memset(&((Job*) gm_mission_Storage.gm_MissionJobs)[i], 0, sizeof(Job));
 			break;
 		}
 	}
@@ -1896,10 +1909,10 @@ void d2_RunMissionDialog(int flags)
 	}
 	b_back = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b99));
 	b_quit = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b9a));
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	mode = flags | 0x80;
 	do {
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b_ok) {
 				done = 1;
 				d2_DialogCloseRequested = 1;
@@ -1971,8 +1984,9 @@ void d2_WaitHistoryMissionDialog(int flags)
 	int r;
 
 	r = 0;
-	tab = (unsigned short*) ((int) &gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
-	tag = (int) gm_LookupMissionSpec((*(int*) gm_MissionJobs));
+	tab = (unsigned short*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
+							 (unsigned int) gm_LocalPlayerSlot * 0x21c);
+	tag = (int) gm_LookupMissionSpec((*(int*) gm_mission_Storage.gm_MissionJobs));
 	obj = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
@@ -1980,7 +1994,7 @@ void d2_WaitHistoryMissionDialog(int flags)
 	d2_ShowMissionSuccessCongrats(tag, v);
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b95), *tab);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	for (;;) {
 		if (gm_ActiveMissionEntityId == -1) {
 			if (main_ExitGameLoopFlag != 0) {
@@ -1997,7 +2011,7 @@ void d2_WaitHistoryMissionDialog(int flags)
 	}
 	d2_DestroyForm(obj);
 	if (r == 1) {
-		d2_ShowMissionSpecDialog((*(int*) gm_MissionJobs), v);
+		d2_ShowMissionSpecDialog((*(int*) gm_mission_Storage.gm_MissionJobs), v);
 		return;
 	}
 	if (r == 2) {
@@ -2024,7 +2038,7 @@ void d2_ShowMissionDialog(int arg)
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1b97), *p, *p);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
 		if (gm_ActiveMissionEntityId == -1) {
 			mode = (main_ExitGameLoopFlag != 0) + 1;
@@ -2065,12 +2079,15 @@ int d2_FinishHistoryMissionDialog(int flags)
 
 	s = 0;
 	level = -1;
-	ent = &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
+	ent = &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot];
 	for (i = 0; i < 128; i++) {
-		if (((Job*) gm_MissionJobs)[i].op != 0 && ((Job*) gm_MissionJobs)[i].id == ent->entity_id) {
-			s = (Spec_d2_FinishHistoryMissionDialog*) gm_LookupMissionSpec(((Job*) gm_MissionJobs)[i].op);
+		if (((Job*) gm_mission_Storage.gm_MissionJobs)[i].op != 0 &&
+			((Job*) gm_mission_Storage.gm_MissionJobs)[i].id == ent->entity_id) {
+			s = (Spec_d2_FinishHistoryMissionDialog*) gm_LookupMissionSpec(
+				((Job*) gm_mission_Storage.gm_MissionJobs)[i].op
+			);
 			level = s->level + 1;
-			memset(&((Job*) gm_MissionJobs)[i], 0, sizeof(Job));
+			memset(&((Job*) gm_mission_Storage.gm_MissionJobs)[i], 0, sizeof(Job));
 			break;
 		}
 	}
@@ -2117,7 +2134,8 @@ int d2_FinishHistoryMissionDialog(int flags)
 int d2_ShowMissionDoneDialog(void)
 {
 	if (nt_ClientSocket != -1) {
-		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == gm_ActiveMissionEntityId) {
+		if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id ==
+			gm_ActiveMissionEntityId) {
 			return d2_DispatchMissionDialog();
 		}
 		return d2_DispatchMissionBriefing();
@@ -2140,22 +2158,22 @@ int ls_SaveMissionJobs(char* file)
 		return 0;
 	}
 	for (i = 0; i < 128; i++) {
-		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_MissionJobs)[i].f0, 4, 1, file) == -1) {
+		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_mission_Storage.gm_MissionJobs)[i].f0, 4, 1, file) == -1) {
 			return 0;
 		}
-		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_MissionJobs)[i].f4, 4, 1, file) == -1) {
+		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_mission_Storage.gm_MissionJobs)[i].f4, 4, 1, file) == -1) {
 			return 0;
 		}
-		if (vfs_fwrite(((rec24_ls_SaveMissionJobs*) gm_MissionJobs)[i].st, 0xe, 1, file) == -1) {
+		if (vfs_fwrite(((rec24_ls_SaveMissionJobs*) gm_mission_Storage.gm_MissionJobs)[i].st, 0xe, 1, file) == -1) {
 			return 0;
 		}
-		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_MissionJobs)[i].f18, 4, 1, file) == -1) {
+		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_mission_Storage.gm_MissionJobs)[i].f18, 4, 1, file) == -1) {
 			return 0;
 		}
-		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_MissionJobs)[i].f1c, 4, 1, file) == -1) {
+		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_mission_Storage.gm_MissionJobs)[i].f1c, 4, 1, file) == -1) {
 			return 0;
 		}
-		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_MissionJobs)[i].f20, 1, 1, file) == -1) {
+		if (vfs_fwrite(&((rec24_ls_SaveMissionJobs*) gm_mission_Storage.gm_MissionJobs)[i].f20, 1, 1, file) == -1) {
 			return 0;
 		}
 	}
@@ -2173,27 +2191,52 @@ int ls_LoadMissionJobs(void* stream)
 	if (stream == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&(*(char*) &gm_SelectedMissionIndex), 1, 1, stream)) {
+	if (!ls_ReadVfsDataChecked(((char*) &gm_SelectedMissionIndex), 1, 1, stream)) {
 		return 0;
 	}
 	for (jobIndex = 0; jobIndex < 128; jobIndex++) {
-		if (!ls_ReadVfsDataChecked(&((rec24_ls_LoadMissionJobs*) gm_MissionJobs)[jobIndex].mission_id, 4, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(&((rec24_ls_LoadMissionJobs*) gm_MissionJobs)[jobIndex].entity_id, 4, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(((rec24_ls_LoadMissionJobs*) gm_MissionJobs)[jobIndex].st, 0xe, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(&((rec24_ls_LoadMissionJobs*) gm_MissionJobs)[jobIndex].f18, 4, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(&((rec24_ls_LoadMissionJobs*) gm_MissionJobs)[jobIndex].f1c, 4, 1, stream)) {
+		if (!ls_ReadVfsDataChecked(
+				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].mission_id,
+				4,
+				1,
+				stream
+			)) {
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(
-				&((rec24_ls_LoadMissionJobs*) gm_MissionJobs)[jobIndex].condition_satisfied,
+				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].entity_id,
+				4,
+				1,
+				stream
+			)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(
+				((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].st,
+				0xe,
+				1,
+				stream
+			)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(
+				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].f18,
+				4,
+				1,
+				stream
+			)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(
+				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].f1c,
+				4,
+				1,
+				stream
+			)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(
+				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].condition_satisfied,
 				1,
 				1,
 				stream

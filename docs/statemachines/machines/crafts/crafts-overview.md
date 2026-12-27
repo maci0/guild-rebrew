@@ -84,12 +84,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_ExAllocAlchemist` | C source | RELOC | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `lc_UpdateBuildingVegetation` | C source | RELOC | GOLDTL `0x005983d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `ahm_GetCommandPayloadSize` | C source | RELOC | GOLDTL `0x004c3a50` | [`comlen.c`](../../../../src/Develop/DieGildeAddOn/command/comlen.c) |
-| `d2_PauseGameLoop` | C source | RELOC | GOLDTL `0x005e4c50` | [`credits.c`](../../../../src/Develop/DieGildeAddOn/windows/credits.c) |
-| `gv_UpdateGraveyardPlots` | native disassembly | RELOC | GOLDTL `0x004f3ef0` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
-| `d2_RunKerkerplanHotspot` | C source | RELOC | GOLDTL `0x005acf90` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `ahm_ExAllocAlchemist` | C source | EXACT | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `lc_UpdateBuildingVegetation` | C source | EXACT | GOLDTL `0x005983d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `ahm_GetCommandPayloadSize` | C source | EXACT | GOLDTL `0x004c3a50` | [`comlen.c`](../../../../src/Develop/DieGildeAddOn/command/comlen.c) |
+| `d2_PauseGameLoop` | C source | EXACT | GOLDTL `0x005e4c50` | [`credits.c`](../../../../src/Develop/DieGildeAddOn/windows/credits.c) |
+| `gv_UpdateGraveyardPlots` | native disassembly | EXACT | GOLDTL `0x004f3ef0` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
+| `d2_RunKerkerplanHotspot` | C source | EXACT | GOLDTL `0x005acf90` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

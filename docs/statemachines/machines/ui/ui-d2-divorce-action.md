@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDivorceAction` | C source | RELOC | GOLDTL `0x005d52d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunDivorceAction` | C source | EXACT | GOLDTL `0x005d52d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

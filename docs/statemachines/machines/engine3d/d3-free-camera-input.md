@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateFreeCameraInput` | native disassembly | RELOC | GOLDTL `0x00449130` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
-| `d3_StepObjectBasisTransform` | C source | RELOC | GOLDTL `0x00448cc0` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
+| `d3_UpdateFreeCameraInput` | native disassembly | EXACT | GOLDTL `0x00449130` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
+| `d3_StepObjectBasisTransform` | C source | EXACT | GOLDTL `0x00448cc0` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
 
 ## Notes
 

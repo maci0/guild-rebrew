@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowFestInvitation` | native disassembly | RELOC | GOLDTL `0x005c18e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_ShowFestInvitation` | native disassembly | EXACT | GOLDTL `0x005c18e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

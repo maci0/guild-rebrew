@@ -107,7 +107,7 @@
         "ret = 0"
       ],
       "doc": "The building is not a counted residence type, so there is no limit to enforce. Buildings of another class are not counted.",
-      "src": "cm_ExSetWohnsitz:52"
+      "src": "cm_ExSetWohnsitz:53"
     },
     {
       "from": "full",
@@ -128,7 +128,7 @@
       "actions": [
         "occ--"
       ],
-      "src": "cm_ExSetWohnsitz:49",
+      "src": "cm_ExSetWohnsitz:50",
       "doc": "A resident moves to another home, which frees a place."
     },
     {
@@ -139,14 +139,14 @@
       "actions": [
         "occ--"
       ],
-      "src": "cm_ExSetWohnsitz:49",
+      "src": "cm_ExSetWohnsitz:50",
       "doc": "A resident moves to another home."
     }
   ],
   "notes": [
     "Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', cm_ExSetWohnsitz:10-17) or the resident id is unknown and not -1 ('Could not find player_id', cm_ExSetWohnsitz:21-28). These failures are not modelled as transitions.",
-    "A character who moves into the residence he already has is counted in and then out again (cm_ExSetWohnsitz:43 and cm_ExSetWohnsitz:49), so the count does not change; when that house is full he is refused.",
-    "The old residence loses one occupant only if it is also class 1 and its count is above 0 (cm_ExSetWohnsitz:46-49).",
+    "A character who moves into the residence he already has is counted in and then out again (cm_ExSetWohnsitz:43 and cm_ExSetWohnsitz:50), so the count does not change; when that house is full he is refused.",
+    "The old residence loses one occupant only if it is also class 1 and its count is above 0 (cm_ExSetWohnsitz:46-50).",
     "The handler dereferences the resident record even when the id was -1 and no record was found (cm_ExSetWohnsitz:21 and cm_ExSetWohnsitz:46).",
     "Client handler: cm_ExAssignResidence in command.c (GOLDTL 0x004cb6f0), not a candidate of this slice."
   ]

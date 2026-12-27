@@ -120,7 +120,7 @@
         "gm_GetStorageSlotCapacity"
       ],
       "doc": "Refresh the stored amount and the capacity of the claimed type.",
-      "src": "d2_UpdateProduktionSlotGrid:49"
+      "src": "d2_UpdateProduktionSlotGrid:50"
     },
     {
       "from": "free",
@@ -136,7 +136,7 @@
         "gm_GetMsgField"
       ],
       "doc": "The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once.",
-      "src": "d2_SyncWareProduktionSlotGrid:36"
+      "src": "d2_SyncWareProduktionSlotGrid:37"
     },
     {
       "from": "claimed",
@@ -150,7 +150,7 @@
         "gm_QueryEntities"
       ],
       "doc": "The type is no longer in storage: x0 is cleared.",
-      "src": "d2_SyncWareProduktionSlotGrid:82"
+      "src": "d2_SyncWareProduktionSlotGrid:93"
     },
     {
       "from": "claimed",
@@ -166,7 +166,7 @@
         "gm_GetMsgField"
       ],
       "doc": "The type is still stored: the sync refreshes x2c, x30 and x34.",
-      "src": "d2_SyncWareProduktionSlotGrid:44"
+      "src": "d2_SyncWareProduktionSlotGrid:46"
     },
     {
       "from": "claimed",

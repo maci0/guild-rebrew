@@ -51,9 +51,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-waypoint | `yaw_mrad < 0` | Turning, yaw negative (+0x108 < 0) | Also the exact end retarget, which stores -1.0 (ch_UpdateWalkOnPath:147). |  |  | `ch_UpdateWalkOnPath:186` |
-| 1 | any state | new-waypoint | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The new waypoint lies on the positive side of the character's heading. |  |  | `ch_UpdateWalkOnPath:186` |
-| 2 | any state | new-waypoint |  | Straight (+0x108 == 0) | The new waypoint lies straight ahead. |  |  | `ch_UpdateWalkOnPath:186` |
+| 0 | any state | new-waypoint | `yaw_mrad < 0` | Turning, yaw negative (+0x108 < 0) | Also the exact end retarget, which stores -1.0 (ch_UpdateWalkOnPath:149). |  |  | `ch_UpdateWalkOnPath:188` |
+| 1 | any state | new-waypoint | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The new waypoint lies on the positive side of the character's heading. |  |  | `ch_UpdateWalkOnPath:188` |
+| 2 | any state | new-waypoint |  | Straight (+0x108 == 0) | The new waypoint lies straight ahead. |  |  | `ch_UpdateWalkOnPath:188` |
 | 3 | Turning, yaw negative (+0x108 < 0) | rotate | `abs(yaw_mrad) <= 40` | Straight (+0x108 == 0) | The remaining angle is small enough to snap the character onto the waypoint heading. |  | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:22` |
 | 4 | Turning, yaw negative (+0x108 < 0) | rotate | `clamped` | Straight (+0x108 == 0) | The turn step of this frame covers the rest of the angle, so the turn ends. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:55` |
 | 5 | Turning, yaw negative (+0x108 < 0) | rotate | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The fresh yaw overwrites +0x108, sign included. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:19` |
@@ -88,8 +88,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_WalkOnPathRotation` | C source | RELOC | GOLDTL `0x0040a200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_UpdateWalkOnPath` | C source | RELOC | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_WalkOnPathRotation` | C source | EXACT | GOLDTL `0x0040a200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateWalkOnPath` | C source | EXACT | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

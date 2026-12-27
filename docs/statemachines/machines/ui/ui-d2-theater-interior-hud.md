@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTheaterInteriorHud` | C source | RELOC | GOLDTL `0x005e6950` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_RunTheaterInteriorHud` | C source | EXACT | GOLDTL `0x005e6950` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 
 ## Notes
 

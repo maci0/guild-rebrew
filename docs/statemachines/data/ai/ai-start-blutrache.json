@@ -165,7 +165,7 @@
     {
       "id": "c-join",
       "label": "Any ally selected?",
-      "doc": "An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at ai_StartBlutrache:90).",
+      "doc": "An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at ai_StartBlutrache:93).",
       "kind": "choice"
     },
     {
@@ -315,7 +315,7 @@
         "amt_GetRoleLevel"
       ],
       "returns": "0",
-      "src": "ai_StartBlutrache:95",
+      "src": "ai_StartBlutrache:99",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -329,7 +329,7 @@
         "amt_GetRoleLevel"
       ],
       "doc": "The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4.",
-      "src": "ai_StartBlutrache:98"
+      "src": "ai_StartBlutrache:102"
     }
   ],
   "notes": [

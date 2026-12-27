@@ -58,10 +58,10 @@ stateDiagram-v2
 | 3 | Prechecks | automatic |  | Dialog loop | The confirmation question with the target's name appears. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunStadtwacheDispatchDialog:27` |
 | 4 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent to the game. | `close_requested = 1` |  | `d2_RunStadtwacheDispatchDialog:37` |
 | 5 | Dialog loop | confirm | `selected > 0` | Dialog loop | The guards are sent: up to six selected units get the order, a worker voice confirms it, and the player is warned when more than six were selected. Packet type 0x44, x36 = 2, x8 = local player entity id, x58 = the id read at param+1 (the target), x5c = the id read at d2_VisitedBuilding+1, ids = first 6 selected entity ids. | `sent = 1`<br>`msgbox = selected > 6 ? 2 : msgbox`<br>`close_requested = 2` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunStadtwacheDispatchDialog:52` |
-| 6 | Dialog loop | confirm |  | Dialog loop | The selection became empty while the question was open, so nothing is sent. No slot is selected any more. Nothing is sent but the dialog still closes with 2. | `close_requested = 2` |  | `d2_RunStadtwacheDispatchDialog:72` |
-| 7 | Dialog loop | cancel |  | Dialog loop | The player cancels the dispatch. | `close_requested = 1` |  | `d2_RunStadtwacheDispatchDialog:75` |
-| 8 | Dialog loop | frame | `close_requested != 0` | Closed | The question closes after confirm, cancel or right click. |  | `d2_DestroyForm` | `d2_RunStadtwacheDispatchDialog:79` |
-| 9 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `d2_RunStadtwacheDispatchDialog:78` |
+| 6 | Dialog loop | confirm |  | Dialog loop | The selection became empty while the question was open, so nothing is sent. No slot is selected any more. Nothing is sent but the dialog still closes with 2. | `close_requested = 2` |  | `d2_RunStadtwacheDispatchDialog:73` |
+| 7 | Dialog loop | cancel |  | Dialog loop | The player cancels the dispatch. | `close_requested = 1` |  | `d2_RunStadtwacheDispatchDialog:76` |
+| 8 | Dialog loop | frame | `close_requested != 0` | Closed | The question closes after confirm, cancel or right click. |  | `d2_DestroyForm` | `d2_RunStadtwacheDispatchDialog:80` |
+| 9 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `d2_RunStadtwacheDispatchDialog:79` |
 
 ## Events
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunStadtwacheDispatchDialog` | C source | RELOC | GOLDTL `0x005af550` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunStadtwacheDispatchDialog` | C source | EXACT | GOLDTL `0x005af550` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

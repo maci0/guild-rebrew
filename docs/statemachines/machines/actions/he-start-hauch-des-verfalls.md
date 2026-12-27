@@ -50,8 +50,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartHauchDesVerfalls:7` |
 | 1 | Record filled, action_state 0 | create | `duplicate` | Cancel sent and freed | A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately. | `requested_state = -1`<br>`freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls:12` |
-| 2 | Record filled, action_state 0 | create | `!f_b4_entity_found` | Freed: f_b4 entity missing | A required participant of the spell no longer exists. | `freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `he_FreeAction` | `he_StartHauchDesVerfalls:30` |
-| 3 | Record filled, action_state 0 | create |  | 0 Armed | The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute. | `requested_state = 0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls:34` |
+| 2 | Record filled, action_state 0 | create | `!f_b4_entity_found` | Freed: f_b4 entity missing | A required participant of the spell no longer exists. | `freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `he_FreeAction` | `he_StartHauchDesVerfalls:33` |
+| 3 | Record filled, action_state 0 | create |  | 0 Armed | The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute. | `requested_state = 0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls:37` |
 
 ## Events
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartHauchDesVerfalls` | C source | RELOC | GOLDTL `0x00578860` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartHauchDesVerfalls` | C source | EXACT | GOLDTL `0x00578860` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

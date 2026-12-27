@@ -50,7 +50,7 @@ stateDiagram-v2
 | 3 | Claim record and resources | automatic |  | Window in use | The record is filled, a kind 0x40 control is allocated for it, child storage is reserved and optional icons (flag 8, flag 0x20) and text storage (flag 0x10) are added. The window becomes the current window and the return value is its record index (the control id is kept in record +0x27c). | `ret = 1` | `d2_AllocateElement` `m_alloc` `d2_AddElementToWindow` | `0x0046eb0d` |
 | 4 | Window in use | close |  | Record unused | Destroying its control closes the window. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement:25 calls d2_DestroyWindow; GOLD GOLD.d2_DestroyElement:26 calls d2_DestroyElementWindow). | `ret = 1` | `d2_DestroyElement` `d2_DestroyWindow` | `d2_CloseWindow:6` |
 | 5 | Record unused | close |  | Record unused | Closing a window that is not in use does nothing and reports 0. | `ret = 0` |  | `d2_CloseWindow:10` |
-| 6 | Window in use | close-all |  | Record unused | Every used record is closed in index order, for example when a whole screen is torn down. |  | `d2_CloseWindow` | `d2_CloseAllWindows:8` |
+| 6 | Window in use | close-all |  | Record unused | Every used record is closed in index order, for example when a whole screen is torn down. |  | `d2_CloseWindow` | `d2_CloseAllWindows:10` |
 | 7 | Record unused | close-all |  | Record unused | All windows are being closed and this record is not in use, so it is skipped. |  |  | `d2_CloseAllWindows:7` |
 
 ## Events
@@ -75,10 +75,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_CreateWindow` | native disassembly | RELOC | GOLDTL `0x0046e940` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_CloseWindow` | C source | RELOC | GOLDTL `0x0046f280` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_CloseAllWindows` | C source | RELOC | GOLDTL `0x0046f490` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_DestroyElement` | C source | RELOC | GOLD `0x0046e700` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_CreateWindow` | native disassembly | EXACT | GOLDTL `0x0046e940` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_CloseWindow` | C source | EXACT | GOLDTL `0x0046f280` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_CloseAllWindows` | C source | EXACT | GOLDTL `0x0046f490` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_DestroyElement` | C source | EXACT | GOLD `0x0046e700` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Sub-machines
 

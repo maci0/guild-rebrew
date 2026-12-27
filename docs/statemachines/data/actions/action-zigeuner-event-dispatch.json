@@ -37,7 +37,7 @@
     {
       "id": "dispatch",
       "label": "he_DispatchZigeunerEvent(actor, target, effect)",
-      "doc": "Called from he_RunAction0x9d:25 or he_ChargeOrCurseZigeuner:30."
+      "doc": "Called from he_RunAction0x9d:27 or he_ChargeOrCurseZigeuner:30."
     },
     {
       "id": "done",

@@ -48,14 +48,12 @@ extern int nt_BroadcastSocket;
 void nt_CloseBroadcastSocket(void);
 void nt_CloseClientConnection(void);
 void nt_FormatPacketStats(void);
-extern char nt_IniHostName[128];
 void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived);
 void nt_LogWinsockError(int err_code);
 void nt_ResetPacketStats(void);
 extern int nt_WsaInitialized;
 #endif
 
-extern int cm_LastSyncCount;
 void nt_Disconnect(void);
 int nt_Send(void);
 
@@ -70,9 +68,6 @@ struct LB_SELECTED_SESSION;
 extern struct NT_SOCKADDR_IN nt_BroadcastBindAddress;
 extern int nt_LastRecvSequence;
 extern char nt_LocalIpString[];
-extern struct LB_SELECTED_SESSION d2_BrowserSelectedHost;
-extern int nt_ServerDllHandle;
-extern char nt_ServerDllPath[];
 #endif
 
 #endif

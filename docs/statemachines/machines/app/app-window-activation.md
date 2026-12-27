@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_WindowProc` | C source | RELOC | GOLDTL `0x00538250` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
+| `main_WindowProc` | C source | EXACT | GOLDTL `0x00538250` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

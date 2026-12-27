@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFortuneTellerHud` | C source | RELOC | GOLDTL `0x005e68e0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
-| `d2_RunFortuneTellerHud` | C source | RELOC | GOLD `0x005d9c70` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_RunFortuneTellerHud` | C source | EXACT | GOLDTL `0x005e68e0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_RunFortuneTellerHud` | C source | EXACT | GOLD `0x005d9c70` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 
 ## Notes
 

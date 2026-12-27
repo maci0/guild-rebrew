@@ -145,7 +145,7 @@
         "moved = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog:39",
+      "src": "d2_RunKreditFreigabeDialog:40",
       "calls": [
         "cm_RequestMoveCredits",
         "cm_BeginPacketFieldDelta",
@@ -162,7 +162,7 @@
         "moved = 2",
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog:48",
+      "src": "d2_RunKreditFreigabeDialog:49",
       "calls": [
         "cm_RequestMoveCredits",
         "cm_BeginPacketFieldDelta",
@@ -179,7 +179,7 @@
       "actions": [
         "pending_shown = 0"
       ],
-      "src": "d2_RunKreditFreigabeDialog:62",
+      "src": "d2_RunKreditFreigabeDialog:63",
       "calls": [
         "d2_DestroyForm"
       ],

@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view.h"
@@ -275,13 +276,13 @@ void d3_TransformDirectionToView(char* o, char* ref, Vec3* v, Vec3* out)
 	float t[4];
 
 	if ((o[0x210] & 0x80) == 0 && ref != 0) {
-		d3_TransformDirection(o, v, (Vec3*) t);
+		d3_TransformDirection((D3_XFORM_NODE*) o, (float*) v, t);
 		out->x = t[0] * *(float*) (ref + 0x18c) + t[1] * *(float*) (ref + 0x19c) + t[2] * *(float*) (ref + 0x1ac);
 		out->y = t[0] * *(float*) (ref + 0x190) + t[1] * *(float*) (ref + 0x1a0) + t[2] * *(float*) (ref + 0x1b0);
 		out->z = t[0] * *(float*) (ref + 0x194) + t[1] * *(float*) (ref + 0x1a4) + t[2] * *(float*) (ref + 0x1b4);
 	}
 	else {
-		d3_TransformDirection(o, v, out);
+		d3_TransformDirection((D3_XFORM_NODE*) o, (float*) v, (float*) out);
 	}
 }
 
@@ -292,13 +293,13 @@ void d3_TransformDirectionToRef(char* node, char* ref, Vec3* dir, Vec3* out)
 	float t[4];
 
 	if ((node[0x214] & 0x20) == 0 && ref != 0) {
-		d3_TransformDirection(node, dir, (Vec3*) t);
+		d3_TransformDirection((D3_DIR_XFORM_NODE*) node, (float*) dir, t);
 		out->x = t[0] * *(float*) (ref + 0x18c) + t[1] * *(float*) (ref + 0x19c) + t[2] * *(float*) (ref + 0x1ac);
 		out->y = t[0] * *(float*) (ref + 0x190) + t[1] * *(float*) (ref + 0x1a0) + t[2] * *(float*) (ref + 0x1b0);
 		out->z = t[0] * *(float*) (ref + 0x194) + t[1] * *(float*) (ref + 0x1a4) + t[2] * *(float*) (ref + 0x1b4);
 	}
 	else {
-		d3_TransformDirection(node, dir, out);
+		d3_TransformDirection((D3_DIR_XFORM_NODE*) node, (float*) dir, (float*) out);
 	}
 }
 
@@ -381,7 +382,11 @@ void d3_TransformPointToRef(char* node, char* ref, Vec3* point, Vec3* out)
 	float t[4];
 
 	if ((node[OBJECT_FLAGS_OFF] & OBJECT_WORLD_SPACE_FLAG) == 0 && ref != 0) {
-		d3_TransformPoint(node, point, (Vec3*) t);
+#if defined(REBREW_GOLD)
+		d3_TransformPoint((D3_OBJECT_VIEW_GOLD*) node, (const float*) point, t);
+#else
+		d3_TransformPoint(node, (float*) point, t);
+#endif
 		t[0] -= *(float*) (ref + 0x4c);
 		t[1] -= *(float*) (ref + 0x50);
 		t[2] -= *(float*) (ref + 0x54);
@@ -393,7 +398,11 @@ void d3_TransformPointToRef(char* node, char* ref, Vec3* point, Vec3* out)
 		out->z = t[0] * *(float*) (ref + 0x194) + t[1] * *(float*) (ref + 0x1a4) + t[2] * *(float*) (ref + 0x1b4);
 	}
 	else {
-		d3_TransformPoint(node, point, out);
+#if defined(REBREW_GOLD)
+		d3_TransformPoint((D3_OBJECT_VIEW_GOLD*) node, (const float*) point, (float*) out);
+#else
+		d3_TransformPoint(node, (float*) point, (float*) out);
+#endif
 	}
 }
 
@@ -418,7 +427,11 @@ void d3_TransformToWorldSpace(char* o, float* v, float* out)
 	t[0] += *(float*) (o + 0x4c);
 	t[1] += *(float*) (o + 0x50);
 	t[2] += *(float*) (o + 0x54);
-	d3_TransformPoint((struct Node*) o, t, out);
+#if defined(REBREW_GOLD)
+	d3_TransformPoint((D3_OBJECT_VIEW_GOLD*) o, t, out);
+#else
+	d3_TransformPoint(o, t, out);
+#endif
 }
 
 #if defined(REBREW_GOLD)
@@ -448,7 +461,7 @@ void d3_ComposeNodeMatrix(D3_OBJECT_VIEW_GOLD* o, int flags, float* m, float* ou
 	}
 	if (parent != 0) {
 		d3_MultiplyAffineMatrices(m, (float*) (((char*) o) + 0x18c), t);
-		d3_ComposeNodeMatrix(parent, flags, t, out);
+		d3_ComposeNodeMatrix((D3_OBJECT_VIEW_GOLD*) parent, flags, t, out);
 	}
 	else {
 		d3_MultiplyAffineMatrices(m, (float*) (((char*) o) + 0x18c), out);
@@ -457,7 +470,7 @@ void d3_ComposeNodeMatrix(D3_OBJECT_VIEW_GOLD* o, int flags, float* m, float* ou
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* point, float* out)
 {
 	float t[4];
@@ -528,7 +541,7 @@ void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* o
 	}
 	if (parent != 0) {
 		D3DXMatrixMultiply(tmp, mat, (float*) (((char*) node) + 0x18c));
-		d3_BuildViewMatrix(parent, flag, tmp, out);
+		d3_BuildViewMatrix((D3_OBJECT_VIEW_TL*) parent, flag, tmp, out);
 	}
 	else {
 		D3DXMatrixMultiply(out, mat, (float*) (((char*) node) + 0x18c));
@@ -572,7 +585,7 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	if (i >= count) {
 		return;
 	}
-	d3_BuildViewMatrix(object, (char*) (object[0x210] & 0x80 ? 0 : d3_ActiveCamera), 1, matrix);
+	d3_BuildViewMatrix((int) object, (char*) (object[0x210] & 0x80 ? 0 : d3_ActiveCamera), 1, matrix);
 	slot = d3_SelectBaseMorphSlot(mesh);
 	if (slot != 0) {
 		frame = *(char**) (*(char**) (slot + 0x68) + 0x15c) + *(int*) slot * 0xc0;
@@ -868,12 +881,12 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				tdepth += tx * matrix[2];
 				tdepth += matrix[14];
 				*(float*) (vertex + 8) = tdepth;
-				if (!(d3_FrameMinDepth < tdepth)) {
-					d3_FrameMinDepth = tdepth;
+				if (!(d3_FrameDepthBuffers.d3_FrameMinDepth < tdepth)) {
+					d3_FrameDepthBuffers.d3_FrameMinDepth = tdepth;
 				}
-				if (!(*(float*) (vertex + 8) < d3_FrameMaxDepth)) {
+				if (!(*(float*) (vertex + 8) < d3_FrameDepthBuffers.d3_FrameMaxDepth)) {
 					depthCopy = *(float*) (vertex + 8);
-					d3_FrameMaxDepth = depthCopy;
+					d3_FrameDepthBuffers.d3_FrameMaxDepth = depthCopy;
 				}
 			}
 		}
@@ -931,12 +944,12 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				depth += f * matrix[2];
 				depth += matrix[14];
 				*(float*) (vertex + 8) = depth;
-				if (!(d3_FrameMinDepth < depth)) {
-					d3_FrameMinDepth = depth;
+				if (!(d3_FrameDepthBuffers.d3_FrameMinDepth < depth)) {
+					d3_FrameDepthBuffers.d3_FrameMinDepth = depth;
 				}
-				if (!(*(float*) (vertex + 8) < d3_FrameMaxDepth)) {
+				if (!(*(float*) (vertex + 8) < d3_FrameDepthBuffers.d3_FrameMaxDepth)) {
 					depthCopy = *(float*) (vertex + 8);
-					d3_FrameMaxDepth = depthCopy;
+					d3_FrameDepthBuffers.d3_FrameMaxDepth = depthCopy;
 				}
 			}
 		}
@@ -983,7 +996,7 @@ void d3_TransformMeshNormalsToView(char* object, char* mesh)
 	float* source;
 	int i;
 
-	d3_BuildViewMatrix(object, (*(unsigned char*) (object + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0, matrix);
+	d3_BuildViewMatrix((int) object, (*(unsigned char*) (object + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0, matrix);
 	vertex = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 		source = *(float**) (vertex + 0x48);
@@ -1010,7 +1023,7 @@ void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame)
 		(*(void (**)(char*, char*))(*(char**) (mesh + 0x10) + 0x1ec))(object, mesh);
 		return;
 	}
-	d3_BuildViewMatrix(object, (object[0x210] & 0x80) ? 0 : d3_ActiveCamera, 1, m);
+	d3_BuildViewMatrix((int) object, (object[0x210] & 0x80) ? 0 : d3_ActiveCamera, 1, m);
 	vertex = *(D3_LIT_VERTEX**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++) {
 		x = ((*(unsigned char**) (morph_frame + 0xb8))[3 * i] - 128.0f) * (1.0f / 127.5f);
@@ -1138,7 +1151,7 @@ void d3_ComposeObserverMatrix(char* node, char* observer, int flag, D3_MAT4X4* o
 		tmp.m[3][0] -= *(float*) (observer + 0x78);
 		tmp.m[3][1] -= *(float*) (observer + 0x7c);
 		tmp.m[3][2] -= *(float*) (observer + 0x80);
-		D3DXMatrixMultiply(out, &tmp, (D3_MAT4X4*) (observer + 0x18c));
+		D3DXMatrixMultiply((float*) out, (float*) &tmp, (float*) (observer + 0x18c));
 	}
 	else {
 		((void (*)(char*, int, D3_MAT4X4*, D3_MAT4X4*)) d3_BuildViewMatrix)(node, flag, &id, out);

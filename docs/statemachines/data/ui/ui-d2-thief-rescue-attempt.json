@@ -117,7 +117,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player asks to break out. A yes/no box states the cost of the attempt.",
-      "src": "d2_AttemptThiefRescue:14"
+      "src": "d2_AttemptThiefRescue:16"
     },
     {
       "from": "confirm",
@@ -130,7 +130,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player answers no, so nothing is attempted.",
-      "src": "d2_AttemptThiefRescue:16"
+      "src": "d2_AttemptThiefRescue:18"
     },
     {
       "from": "confirm",
@@ -140,7 +140,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player answers yes and the cost check follows.",
-      "src": "d2_AttemptThiefRescue:19"
+      "src": "d2_AttemptThiefRescue:21"
     },
     {
       "from": "check",
@@ -153,7 +153,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player lacks the action points for the attempt, so it is dropped without a roll.",
-      "src": "d2_AttemptThiefRescue:19"
+      "src": "d2_AttemptThiefRescue:21"
     },
     {
       "from": "check",
@@ -164,7 +164,7 @@
         "gm_RandomFloat01"
       ],
       "doc": "The player can pay the action points. cm_RequestModifyHealth(player, -cost) is sent before the breakout roll, so the cost is paid on failure too.",
-      "src": "d2_AttemptThiefRescue:26"
+      "src": "d2_AttemptThiefRescue:28"
     },
     {
       "from": "roll",
@@ -183,7 +183,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The breakout works: the player's character is free and walks home. Field +0x65 of the building (the prisoner) is set to -1, the character is unblocked and the type 0x3d action (kidnapping) ends. The player gets message 0x3feb, the owner of the building 0x3fed.",
-      "src": "d2_AttemptThiefRescue:27"
+      "src": "d2_AttemptThiefRescue:29"
     },
     {
       "from": "roll",
@@ -196,7 +196,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The breakout fails and the player's character stays in the cell. The player gets message 0x3fec, the owner of the building 0x3fee.",
-      "src": "d2_AttemptThiefRescue:58"
+      "src": "d2_AttemptThiefRescue:60"
     }
   ],
   "notes": [

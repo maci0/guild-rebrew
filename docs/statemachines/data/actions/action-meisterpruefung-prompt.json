@@ -174,7 +174,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungPrompt:28",
+      "src": "he_RunMeisterpruefungPrompt:29",
       "doc": "The player pays 3 percent of the house wealth, computed again now (it can differ from the sum in the popup), to the city, and the office holders think better of the house."
     },
     {
@@ -190,14 +190,14 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungPrompt:40",
+      "src": "he_RunMeisterpruefungPrompt:44",
       "doc": "The player refuses and the office holders think worse of the house."
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunMeisterpruefungPrompt:45",
+      "src": "he_RunMeisterpruefungPrompt:49",
       "doc": "A button value this action does not know is ignored and the popup stays open."
     },
     {
@@ -208,7 +208,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungPrompt:52",
+      "src": "he_RunMeisterpruefungPrompt:56",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
     },
     {

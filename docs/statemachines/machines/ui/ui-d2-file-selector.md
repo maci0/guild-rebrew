@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Open, pick mode |  | normal | The player sees a list of files and picks one with a single click. Every caller uses this mode to pick a city INI file for a new game. |  |
-| Open, name field and OK |  | normal | The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (main_Menue:202,218, GOLD.main_Menue:203,219) pass mode 1 to pick a city INI file. |  |
+| Open, name field and OK |  | normal | The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (main_Menue:225,241, GOLD.main_Menue:218,234) pass mode 1 to pick a city INI file. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenFileSelector` | C source | RELOC | GOLDTL `0x005dfb40` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `d2_OpenFileSelector` | C source | EXACT | GOLDTL `0x005dfb40` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

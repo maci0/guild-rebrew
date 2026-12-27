@@ -119,7 +119,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRentAGraveMenu:15",
+      "src": "d2_RunRentAGraveMenu:22",
       "doc": "The player cancels the menu without choosing an action."
     },
     {
@@ -130,7 +130,7 @@
         "opened = 1",
         "close_requested = close_requested || sub_result"
       ],
-      "src": "d2_RunRentAGraveMenu:19",
+      "src": "d2_RunRentAGraveMenu:26",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowGraveyardConfirm"
@@ -146,7 +146,7 @@
         "opened = 2",
         "close_requested = close_requested || sub_result"
       ],
-      "src": "d2_RunRentAGraveMenu:26",
+      "src": "d2_RunRentAGraveMenu:33",
       "calls": [
         "d2_SetFormVisibility",
         "d2_RunRentGraveDialog"
@@ -158,14 +158,14 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunRentAGraveMenu:34",
+      "src": "d2_RunRentAGraveMenu:41",
       "doc": "A cancel or a completed sub dialog ends the menu and control returns to the graveyard screen."
     },
     {
       "from": "menu",
       "to": "menu",
       "event": "frame",
-      "src": "d2_RunRentAGraveMenu:34",
+      "src": "d2_RunRentAGraveMenu:41",
       "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
     }
   ],

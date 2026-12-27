@@ -121,7 +121,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
-      "src": "d2_StartLocalSessionSetup:31"
+      "src": "d2_StartLocalSessionSetup:36"
     },
     {
       "from": "city-local",
@@ -148,7 +148,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
-      "src": "d2_StartLocalSessionSetup:31"
+      "src": "d2_StartLocalSessionSetup:36"
     },
     {
       "from": "menu",

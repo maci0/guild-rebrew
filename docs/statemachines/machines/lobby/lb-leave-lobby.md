@@ -54,8 +54,8 @@ stateDiagram-v2
 | 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender may not make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lb_BroadcastStateChange:9` |
 | 2 | Validate | automatic |  | Marked and announced | The leave is accepted. The broadcast names the leaver and says whether the host is gone (lb_BroadcastStateChange:15-30). | `host_left = is_host`<br>`reply = 1` | `srv_PutConnSCommand` | `lb_BroadcastStateChange:13` |
 | 3 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_BroadcastStateChange:11` |
-| 4 | Marked and announced | loop | `!is_host` | Connection closed | The lobby loop closes the guest's connection. |  | `cm_ClosePlayerConnection` | `ServerMainThread:145` |
-| 5 | Marked and announced | loop | `is_host` | Session ended | The lobby loop sees that the host asked to leave and ends the whole session. |  |  | `ServerMainThread:140` |
+| 4 | Marked and announced | loop | `!is_host` | Connection closed | The lobby loop closes the guest's connection. |  | `cm_ClosePlayerConnection` | `ServerMainThread:146` |
+| 5 | Marked and announced | loop | `is_host` | Session ended | The lobby loop sees that the host asked to leave and ends the whole session. |  |  | `ServerMainThread:141` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `lb_BroadcastStateChange` | C source | EXACT | SERVER `0x10014a50` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_RequestLeaveLobby` | C source | RELOC | GOLDTL `0x004ce260` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_RequestLeaveLobby` | C source | EXACT | GOLDTL `0x004ce260` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 | `ServerMainThread` | C source | EXACT | SERVER `0x100093a0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 
 ## Notes

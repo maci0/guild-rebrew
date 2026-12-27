@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAhmBoostEssence` | C source | RELOC | GOLDTL `0x00576180` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
-| `he_StartAhmBoostEssence` | C source | RELOC | GOLDTL `0x00576070` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
+| `he_RunAhmBoostEssence` | C source | EXACT | GOLDTL `0x00576180` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
+| `he_StartAhmBoostEssence` | C source | EXACT | GOLDTL `0x00576070` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
 
 ## Notes
 

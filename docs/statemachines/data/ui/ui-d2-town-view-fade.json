@@ -125,7 +125,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The dirty rectangle is set to the whole screen.",
-      "src": "d2_EnterMenuScreen:11"
+      "src": "d2_EnterMenuScreen:19"
     },
     {
       "from": "town-view",
@@ -151,7 +151,7 @@
         "d2_ReleaseOverlaySprite"
       ],
       "doc": "The game is shutting down during the fade, so the HUD is not restored and six frames skip rendering.",
-      "src": "d2_RestoreHudAfterPause:9"
+      "src": "d2_RestoreHudAfterPause:17"
     },
     {
       "from": "fading-to-hud",
@@ -169,7 +169,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The dirty rectangle is set to the 3D viewport.",
-      "src": "d2_RestoreHudAfterPause:19"
+      "src": "d2_RestoreHudAfterPause:27"
     }
   ],
   "notes": [

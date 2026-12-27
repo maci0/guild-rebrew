@@ -151,7 +151,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "cm_RequestSellObjekt:87",
+      "src": "cm_RequestSellObjekt:90",
       "doc": "A cancelled plunder is freed without taking any wares."
     },
     {

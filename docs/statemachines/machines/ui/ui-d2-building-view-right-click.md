@@ -122,7 +122,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateBuildingCameraAndUi` | native disassembly | RELOC | GOLDTL `0x00533090` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateBuildingCameraAndUi` | native disassembly | EXACT | GOLDTL `0x00533090` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

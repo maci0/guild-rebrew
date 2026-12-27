@@ -55,7 +55,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `init` | nt_InitBroadcastSocket(0x3039) | Called when the client started the local server (main_RunGameLoop:86). |
 | `send` | nt_SendBroadcast(buf, len) | he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard:33). |
-| `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime:80). |
+| `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime:81). |
 
 ## Variables
 
@@ -68,9 +68,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_InitBroadcastSocket` | C source | RELOC | GOLDTL `0x00402220` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
-| `nt_SendBroadcast` | C source | RELOC | GOLDTL `0x00402340` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
-| `nt_CloseBroadcastSocket` | C source | RELOC | GOLDTL `0x00402320` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `nt_InitBroadcastSocket` | C source | EXACT | GOLDTL `0x00402220` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `nt_SendBroadcast` | C source | EXACT | GOLDTL `0x00402340` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
+| `nt_CloseBroadcastSocket` | C source | EXACT | GOLDTL `0x00402320` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 | `SendBroadcastPacket` | C source | EXACT | SERVER `0x10001130` | [`broadcast.c`](../../../../src/Develop/Units/net/broadcast.c) |
 
 ## Notes

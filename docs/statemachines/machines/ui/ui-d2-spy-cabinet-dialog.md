@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSpyCabinetDialog` | C source | RELOC | GOLDTL `0x0058a250` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
+| `d2_RunSpyCabinetDialog` | C source | EXACT | GOLDTL `0x0058a250` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
 
 ## Notes
 

@@ -135,16 +135,16 @@ stateDiagram-v2
 | 23 | Anything to send? | automatic | `abort_flag` | Cart loop | The global abort flag is set, so the prepared trip is not sent. |  |  | `0x0048b1a5` |
 | 24 | Anything to send? | automatic |  | Send kind 0x0b trade message | The trip is released; the message is filled in and sent. |  |  | `0x0048b1a7` |
 | 25 | Send kind 0x0b trade message | automatic |  | Cart loop | The trade trip (action 0x0b, HE_AI_WATCH_TRANSPORT) is ordered and counted; the next cart follows. |  | `cm_SendCopyEntityData` | `0x0048b1ac` |
-| 26 | Idle | call-lager-trade |  | Lager: pick trade routine | The warehouse master starts its trade. | `routine = 0` |  | `ai_CalcMeisterLager:75` |
-| 27 | Lager: pick trade routine | automatic | `lager_resource_count != 0 && lager_goods_count != 0 && lager_prefers_fern` | Fern-Einkauf (long distance purchase) | It needs goods and has surplus, and the comparison says buying is more urgent. |  | `ai_MeisterTradeFernEinkauf` | `ai_CalcMeisterLager:78` |
-| 28 | Lager: pick trade routine | automatic | `lager_resource_count != 0 && lager_goods_count != 0` | Rebalance city stock | It needs goods and has surplus, and the comparison says selling is worth more. |  | `ai_MeisterTradeFernEinkaufByRecipe` | `ai_CalcMeisterLager:81` |
-| 29 | Lager: pick trade routine | automatic | `lager_resource_count != 0` | Fern-Einkauf (long distance purchase) | The warehouse lacks goods and has no surplus, so its carts go out to buy. |  | `ai_MeisterTradeFernEinkauf` | `ai_CalcMeisterLager:85` |
-| 30 | Lager: pick trade routine | automatic | `lager_goods_count != 0` | Rebalance city stock | The warehouse lacks nothing but has too much of some goods, so its carts go out to sell them. |  | `ai_MeisterTradeFernEinkaufByRecipe` | `ai_CalcMeisterLager:89` |
-| 31 | Lager: pick trade routine | automatic |  | Idle | It neither needs nor has anything; no trade. |  |  | `ai_CalcMeisterLager:88` |
-| 32 | Fern-Einkauf (long distance purchase) | automatic |  | Idle | The purchase trips are handled. |  |  | `ai_CalcMeisterLager:78` |
-| 33 | Rebalance city stock | automatic |  | Idle | The sales trips are handled. |  |  | `ai_CalcMeisterLager:81` |
+| 26 | Idle | call-lager-trade |  | Lager: pick trade routine | The warehouse master starts its trade. | `routine = 0` |  | `ai_CalcMeisterLager:78` |
+| 27 | Lager: pick trade routine | automatic | `lager_resource_count != 0 && lager_goods_count != 0 && lager_prefers_fern` | Fern-Einkauf (long distance purchase) | It needs goods and has surplus, and the comparison says buying is more urgent. |  | `ai_MeisterTradeFernEinkauf` | `ai_CalcMeisterLager:84` |
+| 28 | Lager: pick trade routine | automatic | `lager_resource_count != 0 && lager_goods_count != 0` | Rebalance city stock | It needs goods and has surplus, and the comparison says selling is worth more. |  | `ai_MeisterTradeFernEinkaufByRecipe` | `ai_CalcMeisterLager:87` |
+| 29 | Lager: pick trade routine | automatic | `lager_resource_count != 0` | Fern-Einkauf (long distance purchase) | The warehouse lacks goods and has no surplus, so its carts go out to buy. |  | `ai_MeisterTradeFernEinkauf` | `ai_CalcMeisterLager:91` |
+| 30 | Lager: pick trade routine | automatic | `lager_goods_count != 0` | Rebalance city stock | The warehouse lacks nothing but has too much of some goods, so its carts go out to sell them. |  | `ai_MeisterTradeFernEinkaufByRecipe` | `ai_CalcMeisterLager:95` |
+| 31 | Lager: pick trade routine | automatic |  | Idle | It neither needs nor has anything; no trade. |  |  | `ai_CalcMeisterLager:94` |
+| 32 | Fern-Einkauf (long distance purchase) | automatic |  | Idle | The purchase trips are handled. |  |  | `ai_CalcMeisterLager:84` |
+| 33 | Rebalance city stock | automatic |  | Idle | The sales trips are handled. |  |  | `ai_CalcMeisterLager:87` |
 | 34 | Idle | call-buy-stall-goods |  | Building upkeep purchases | A building master checks repair and components during its pass. |  | `ai_UpgradeMasterBuilding` | `ai_UpgradeMasterBuilding:1` |
-| 35 | Building upkeep purchases | automatic |  | Idle | The building has been repaired and completed as far as the master's budget and the goods on sale permit. The master returns to other work. |  |  | `ai_UpgradeMasterBuilding:176` |
+| 35 | Building upkeep purchases | automatic |  | Idle | The building has been repaired and completed as far as the master's budget and the goods on sale permit. The master returns to other work. |  |  | `ai_UpgradeMasterBuilding:185` |
 
 ## Events
 
@@ -173,7 +173,7 @@ stateDiagram-v2
 | `abort_flag` | input | bool | 0 |  | ai_MeisterTradeAbortFlag (0x100b0a4). Nonzero suppresses the kind 0x0b message. |
 | `lager_resource_count` | input | int | 1 | 0..32 | ai_ResourceCount as seen by ai_CalcMeisterLager. |
 | `lager_goods_count` | input | int | 1 | 0..32 | ai_ProductionGoodsCount as seen by ai_CalcMeisterLager. |
-| `lager_prefers_fern` | input | bool | 1 |  | Result of the weighted comparison at ai_CalcMeisterLager:77 between the first resource request and the first goods plan. |
+| `lager_prefers_fern` | input | bool | 1 |  | Result of the weighted comparison at ai_CalcMeisterLager:80 between the first resource request and the first goods plan. |
 | `routine` | output | int | 0 | 0 = none, 1 = ai_MeisterTrade, 2 = ai_MeisterTradeAllgemein, 3 = ai_MeisterTradeFernEinkauf, 4 = ai_MeisterTradeFernEinkaufByRecipe, 5 = ai_UpgradeMasterBuilding | Trade routine that ran last. |
 | `priced` | output | bool | 0 |  | The pricing pass ran in this call. |
 | `msg_type` | output | int | 0 | 0 = none, 11 = 0x0b trade, 16 = 0x10 cart message | Byte +4 of the last 0xf8 byte message sent through cm_SendCopyEntityData for the current cart. |
@@ -185,9 +185,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_MeisterTrade` | native disassembly | RELOC | GOLDTL `0x00489a70` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
-| `ai_CalcMeisterLager` | C source | RELOC | GOLDTL `0x00482f20` | [`ai_CalcMeisterLager.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c) |
-| `ai_UpgradeMasterBuilding` | C source | RELOC | GOLDTL `0x00487470` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_MeisterTrade` | native disassembly | EXACT | GOLDTL `0x00489a70` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterLager` | C source | EXACT | GOLDTL `0x00482f20` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_UpgradeMasterBuilding` | C source | EXACT | GOLDTL `0x00487470` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Sub-machines
 

@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartAction0x90` | C source | RELOC | GOLDTL `0x0057a700` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartAction0x90` | C source | EXACT | GOLDTL `0x0057a700` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

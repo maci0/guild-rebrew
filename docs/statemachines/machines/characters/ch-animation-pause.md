@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_SetAnimationPaused` | C source | RELOC | GOLDTL `0x00405540` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_SetAnimationPaused` | C source | EXACT | GOLDTL `0x00405540` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

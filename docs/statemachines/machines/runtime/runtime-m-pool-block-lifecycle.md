@@ -112,9 +112,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `m_PoolAlloc` | C source | RELOC | GOLDTL `0x0041e1d0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
-| `m_pool_free` | C source | RELOC | GOLDTL `0x0041e2e0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
-| `m_pool_free_all` | C source | RELOC | GOLDTL `0x0041e410` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_PoolAlloc` | C source | EXACT | GOLDTL `0x0041e1d0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_pool_free` | C source | EXACT | GOLDTL `0x0041e2e0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_pool_free_all` | C source | EXACT | GOLDTL `0x0041e410` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
 | `m_pool_clear` | C source | EXACT | GOLDTL `0x0041e440` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
 
 ## Sub-machines

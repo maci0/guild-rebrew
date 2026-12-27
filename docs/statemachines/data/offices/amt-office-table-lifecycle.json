@@ -149,7 +149,7 @@
         "vfs_fwrite"
       ],
       "doc": "No file or a failed write: the save of the office section stops at that field and returns 0. The table itself is unchanged.",
-      "src": "amt_fio_SaveAemter:9"
+      "src": "amt_fio_SaveAemter:8"
     },
     {
       "from": "unset",
@@ -228,7 +228,7 @@
         "vfs_fwrite"
       ],
       "doc": "The offices are stored in the savegame: the count 42, then the six fields of every slot.",
-      "src": "amt_fio_SaveAemter:16"
+      "src": "amt_fio_SaveAemter:15"
     },
     {
       "from": "loaded",
@@ -241,7 +241,7 @@
         "vfs_fwrite"
       ],
       "doc": "Saving a loaded game writes all 42 offices with holder, applicants, status and challenger.",
-      "src": "amt_fio_SaveAemter:16"
+      "src": "amt_fio_SaveAemter:15"
     },
     {
       "from": "reset",
@@ -254,7 +254,7 @@
         "vfs_fwrite"
       ],
       "doc": "Saving before any holder was appointed writes 42 empty offices.",
-      "src": "amt_fio_SaveAemter:16"
+      "src": "amt_fio_SaveAemter:15"
     }
   ],
   "notes": [

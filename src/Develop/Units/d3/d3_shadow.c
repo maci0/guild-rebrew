@@ -5,6 +5,7 @@
 #endif
 
 #include <math.h>
+#include "Units/d3/d3_storage.h"
 #include <string.h>
 #include "Develop/Units/d3/d3_shadow_textures.h"
 
@@ -57,9 +58,9 @@
 #define SET_MODE(f)                                                                                                    \
 	(*(int(__stdcall**)(int, int, int, int, int, int, int))(*(int*) d3_Direct3D8 + 0x28))(                             \
 		(int) d3_Direct3D8,                                                                                            \
-		d3_ShadowModeWidth,                                                                                            \
-		d3_ShadowModeHeight,                                                                                           \
-		d3_RenderPixelFormat,                                                                                          \
+		d3d_DeviceCaps.AdapterOrdinal,                                                                                 \
+		d8_vesa_Storage.d3d_DeviceType,                                                                                \
+		d8_vesa_Globals.d3_RenderPixelFormat,                                                                          \
 		1,                                                                                                             \
 		3,                                                                                                             \
 		(f)                                                                                                            \
@@ -627,13 +628,8 @@ extern int* d3_InteriorSupermap;
 extern void* d3s_BuildingPointBuffer;
 extern void* g_633448;
 extern char d3s_ShadowsInitialized;
-extern int g_fb9240;
 
 #if !defined(REBREW_GOLD)
-extern int d3_ShadowModeWidth;
-extern int d3_ShadowModeHeight;
-
-extern unsigned long d3_LastReleaseRefCount;
 #endif
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 
@@ -644,7 +640,6 @@ void d3_DisposeObject(char*);
 void d3_TraverseSceneObjects(int, int, int, int);
 long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int, int, int, void**);
 
-extern float d3_ProjectionMatrix[16];
 #endif
 extern float d3_UnitAxisVectors[3];
 void d3_UpdateObjectCameraTransform(char*, char*, int);
@@ -751,17 +746,15 @@ int d3_ShadowTextureFormat = 0;
 unsigned char d3_ShadowFormatHasAlpha = 0;
 char d3_ShadowFormatSupported = 0;
 #endif
-char d3_ShadowMapEnabled[1];
-unsigned int d3_ShadowMaxTextureSize;
+D3_SHADOW_STORAGE d3_shadow_Storage;
+D3_SHADOW_GLOBALS d3_shadow_Globals;
 
 #if defined(REBREW_GOLD)
 char* d3_FlaggedObjects[8];
 char d3s_ShadowsInitialized;
 void* d3s_BuildingPolyBuffer;
 #else
-unsigned char d3_ShadowRenderEnabled;
 #endif
-char d3_ShadowFormatFlag[1];
 
 #if defined(REBREW_GOLD)
 int d3s_BuildingPointCount;
@@ -910,10 +903,11 @@ void d3_InitShadowSystem(
 	int gridParam
 )
 {
-	d3_ShadowMaxTextureSize = maxSize < d3d_UsedCard.info.maxTextureWidth ? maxSize : d3d_UsedCard.info.maxTextureWidth;
+	d3_shadow_Globals.d3_ShadowMaxTextureSize =
+		maxSize < d3d_UsedCard.info.maxTextureWidth ? maxSize : d3d_UsedCard.info.maxTextureWidth;
 	d3_ShadowTextureSize = minSize;
-	if (d3_ShadowTextureSize >= d3_ShadowMaxTextureSize) {
-		d3_ShadowTextureSize = d3_ShadowMaxTextureSize;
+	if (d3_ShadowTextureSize >= d3_shadow_Globals.d3_ShadowMaxTextureSize) {
+		d3_ShadowTextureSize = d3_shadow_Globals.d3_ShadowMaxTextureSize;
 	}
 	d3s_ShadowGridSize = gridSize;
 	d3s_ShadowCellCount = d3s_ShadowGridSize * d3s_ShadowGridSize;
@@ -923,20 +917,20 @@ void d3_InitShadowSystem(
 	d3s_BuildingPointBuffer = m_alloc((d3s_ShadowCellCount >> 4) * 600, "d3s:BuildingPointBuffer(Shadow)");
 	d3s_BuildingPointCount = 0;
 	d3s_ShadowsInitialized = 1;
-	d3_ShadowMapEnabled[0] = 1;
-	((float*) &d3_RasterHeightParam)[0] = 0.0f;
-	((float*) &d3_RasterHeightParam)[1] = 1.0f;
-	((float*) &d3_RasterHeightParam)[2] = 1.0f;
-	((float*) &d3_RasterHeightParam)[3] = 1.0f;
-	((float*) &d3_RasterHeightParam)[4] = 0.0f;
-	((float*) &d3_RasterHeightParam)[5] = 0.0f;
+	d3_shadow_Globals.d3_ShadowMapEnabled[0] = 1;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[0] = 0.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[1] = 1.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[2] = 1.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[3] = 1.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[4] = 0.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[5] = 0.0f;
 	d3s_ShadowDecalVectorB[0] = 1.0f;
 	d3s_ShadowDecalVectorB[1] = 1.0f;
 	d3s_ShadowDecalVectorB[2] = 1.0f;
 	d3s_ShadowDecalVectorB[3] = 0.0f;
 	d3s_ShadowDecalVectorB[4] = 0.0f;
 	d3s_ShadowDecalVectorB[5] = 0.0f;
-	d3_ShadowFormatFlag[0] = flag;
+	d3_shadow_Storage.d3_ShadowFormatFlag[0] = flag;
 	d3s_CreateCache(cacheCount, cacheAge);
 	d3_FlaggedObjectCount = 0;
 	memset(d3_FlaggedObjects, 0, 4 * sizeof(d3_FlaggedObjects[0]));
@@ -946,7 +940,7 @@ void d3_InitShadowSystem(
 /* ADDRESS: GOLDDE 0x0045aee0 */
 void d3_ShutdownShadowSystem(void)
 {
-	d3_ShadowMaxTextureSize = 0;
+	d3_shadow_Globals.d3_ShadowMaxTextureSize = 0;
 	d3_ShadowTextureSize = 0;
 	d3s_ShadowGridSize = 0;
 	d3s_ShadowCellCount = 0;
@@ -1347,9 +1341,9 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 			}
 			w = x1 - x0;
 			h = z1 - z0;
-			if (mesh->faceCount + (h << 1) * w < (unsigned int) d3s_ShadowCellCount * 2) {
+			if (mesh->faceCount + (h << 1) * w < d3s_ShadowCellCount * 2) {
 				vertNeed = (h + 1) * (w + 1);
-				vertMax = ((unsigned int) d3s_ShadowCellCount >> 4) * 25;
+				vertMax = (d3s_ShadowCellCount >> 4) * 25;
 				if (mesh->vertCount + vertNeed < vertMax) {
 					uv.u = u0;
 					uv.du = du;
@@ -1384,20 +1378,20 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 		}
 		return 0;
 	}
-	else if (mesh->faceCount < (unsigned int) d3s_ShadowCellCount * 2 - 2) {
+	else if (mesh->faceCount < d3s_ShadowCellCount * 2 - 2) {
 		face = &mesh->faces[mesh->faceCount];
 		vert = &mesh->verts[mesh->vertCount];
 		pos = &((ShadowDecalPos*) d3s_BuildingPointBuffer)[d3s_BuildingPointCount];
 		face->v[0] = vert;
 		face->v[1] = vert + 1;
 		face->v[2] = vert + 2;
-		face->uv = (ShadowDecalFaceUv*) &d3_RasterHeightParam;
+		face->uv = (ShadowDecalFaceUv*) &D3_RASTER_HEIGHT_PARAM;
 		face->tex = tex;
 		face++;
 		face->v[0] = vert + 1;
 		face->v[1] = vert + 3;
 		face->v[2] = vert + 2;
-		face->uv = (ShadowDecalFaceUv*) &g_fb9240;
+		face->uv = (ShadowDecalFaceUv*) &d3s_ShadowDecalVectorB;
 		face->tex = tex;
 		mesh->faceCount += 2;
 
@@ -1727,8 +1721,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 	rec = 0;
 	if (d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 && node->p1ec != 0 &&
 		(other->flags & NODE_CASTS_SHADOW) != 0 &&
-		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < (*(unsigned int*) &d3s_ShadowCellCount) * 2 - 2 &&
-		other->f94 != 0.0) {
+		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < d3s_ShadowCellCount * 2 - 2 && other->f94 != 0.0) {
 		m = node->p1ec;
 		i = 0;
 		do {
@@ -1779,7 +1772,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 				q = node->p1cc;
 				lim = d3_ShadowTextureSize;
 				e = q->p318;
-				if (e != 0 && *(char*) &d3_ShadowMapEnabled != 0) {
+				if (e != 0 && *(char*) &d3_shadow_Globals.d3_ShadowMapEnabled != 0) {
 					v = *(float*) ((char*) e + 0x1d8);
 					off = 0;
 					do {
@@ -1789,13 +1782,13 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 						off += 4;
 						lim += lim;
 					} while (off < 8);
-					if (lim >= d3_ShadowMaxTextureSize) {
-						lim = d3_ShadowMaxTextureSize;
+					if (lim >= d3_shadow_Globals.d3_ShadowMaxTextureSize) {
+						lim = d3_shadow_Globals.d3_ShadowMaxTextureSize;
 					}
 				}
 				rec->f0 = (D3_SHADOW_MAP_TEX*) d3_AcquireCachedShadowTexture(
 					(int) rec,
-					*(char*) &d3_ShadowFormatFlag,
+					*(char*) &d3_shadow_Storage.d3_ShadowFormatFlag,
 					lim,
 					(unsigned int) d3_CurrentTick,
 					(int) &rec->fc
@@ -1940,18 +1933,18 @@ void d3_SelectShadowTextureFormat(
 	unsigned int h;
 
 	h = maxSize;
-	if (h >= d3_MaxTextureWidth) {
-		maxSize = d3_MaxTextureWidth;
+	if (h >= d3d_DeviceCaps.MaxTextureWidth) {
+		maxSize = d3d_DeviceCaps.MaxTextureWidth;
 	}
-	d3_ShadowMaxTextureSize = maxSize;
+	d3_shadow_Globals.d3_ShadowMaxTextureSize = maxSize;
 	d3_ShadowTextureSize = minSize;
 	if (minSize >= maxSize) {
 		d3_ShadowTextureSize = maxSize;
 	}
 	d3_ShadowSupermapDepth = shadowDepth;
-	d3_ShadowRenderEnabled = 1;
-	d3_ShadowFormatFlag[0] = formatFlag;
-	d3_ShadowMapEnabled[0] = 1;
+	d3_shadow_Storage.d3_ShadowRenderEnabled = 1;
+	d3_shadow_Storage.d3_ShadowFormatFlag[0] = formatFlag;
+	d3_shadow_Globals.d3_ShadowMapEnabled[0] = 1;
 	d3s_AllocCache(unused2, unused3);
 	r = 0;
 	d3_ShadowTextureFormat = r;
@@ -2073,7 +2066,7 @@ chosen:
 	if (r != 0) {
 		goto second;
 	}
-	r = d3_RenderPixelFormat;
+	r = d8_vesa_Globals.d3_RenderPixelFormat;
 store:
 	d3_ShadowTextureFormat = r;
 second:
@@ -2101,11 +2094,11 @@ void d3_ReleaseMeshSlotTextures(void* s_ptr)
 		*(int**) (s + 0xc) = 0;
 	}
 	if (*(IUnk**) (s + 0x80) != 0) {
-		d3_LastReleaseRefCount = (*(IUnk**) (s + 0x80))->v->Release(*(IUnk**) (s + 0x80));
+		d8_vesa_Storage.d3_LastReleaseRefCount = (*(IUnk**) (s + 0x80))->v->Release(*(IUnk**) (s + 0x80));
 		*(IUnk**) (s + 0x80) = 0;
 	}
 	if (*(IUnk**) (s + 0x84) != 0) {
-		d3_LastReleaseRefCount = (*(IUnk**) (s + 0x84))->v->Release(*(IUnk**) (s + 0x84));
+		d8_vesa_Storage.d3_LastReleaseRefCount = (*(IUnk**) (s + 0x84))->v->Release(*(IUnk**) (s + 0x84));
 		*(IUnk**) (s + 0x84) = 0;
 	}
 	*(int*) (s + 0x8c) = 0;
@@ -2137,9 +2130,9 @@ void d3_ReleaseAllShadowTextures(void)
 	unsigned int i;
 	unsigned int s;
 
-	for (i = 0, s = d3_ShadowTextureSize; s <= d3_ShadowMaxTextureSize && i <= 2; i++, s += s) {
+	for (i = 0, s = d3_ShadowTextureSize; s <= d3_shadow_Globals.d3_ShadowMaxTextureSize && i <= 2; i++, s += s) {
 		if (d3_ShadowRenderToSurfaces[i] != 0) {
-			(*(int*) &d3_LastReleaseRefCount) =
+			(*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount) =
 				((Fn1) ((void**) *d3_ShadowRenderToSurfaces[i])[2])(d3_ShadowRenderToSurfaces[i]);
 			d3_ShadowRenderToSurfaces[i] = 0;
 		}
@@ -2159,8 +2152,8 @@ void d3_AllocShadowTextures(void)
 	unsigned int i;
 
 	s = d3_ShadowTextureSize;
-	if (s > 0 && d3_ShadowMaxTextureSize > 0) {
-		for (i = 0; s <= d3_ShadowMaxTextureSize; s += s) {
+	if (s > 0 && d3_shadow_Globals.d3_ShadowMaxTextureSize > 0) {
+		for (i = 0; s <= d3_shadow_Globals.d3_ShadowMaxTextureSize; s += s) {
 			if (i > 2) {
 				return;
 			}
@@ -2191,14 +2184,16 @@ void d3s_ReleaseCache(void)
 	int a;
 	void* o;
 
-	for (a = ((int) &d3_ShadowMaxTextureSize + 0x14); a <= ((int) &d3_ShadowMaxTextureSize + 0x1c); a += 4) {
+	for (a = ((int) &d3_shadow_Globals.d3_ShadowMaxTextureSize + 0x14);
+		 a <= ((int) &d3_shadow_Globals.d3_ShadowMaxTextureSize + 0x1c);
+		 a += 4) {
 		o = *(void**) a;
 		if (o != 0) {
-			(*(int*) &d3_LastReleaseRefCount) = (*(D3S_CACHE_VTBL**) o)->Release(o);
+			(*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount) = (*(D3S_CACHE_VTBL**) o)->Release(o);
 			*(void**) a = 0;
 		}
 	}
-	(*(int*) &d3_ShadowMaxTextureSize) = 0;
+	(*(int*) &d3_shadow_Globals.d3_ShadowMaxTextureSize) = 0;
 	(*(int*) &d3_ShadowTextureSize) = 0;
 	d3s_FreeCache();
 	if (((int*) d3_InteriorSupermap) != 0) {
@@ -2256,7 +2251,7 @@ void d3_BuildSceneShadows(void)
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 7, 0);
 	((D3_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
 		 ->vtbl->before_texture_stage_state[10])((d3_Direct3DDevice8), 0, 0);
-	if (d3_ShadowRenderEnabled != 0) {
+	if (d3_shadow_Storage.d3_ShadowRenderEnabled != 0) {
 		for (p = d3_VisibleObjectListHead; p != 0; p = *(char**) (p + 0x1f0)) {
 			d3_ProjectNodeShadows(p);
 		}
@@ -2265,7 +2260,7 @@ void d3_BuildSceneShadows(void)
 		}
 	}
 	((D3_SET_TRANSFORM_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
-		 ->vtbl->SetTransform)((d3_Direct3DDevice8), 3, ((char*) d3_ProjectionMatrix));
+		 ->vtbl->SetTransform)((d3_Direct3DDevice8), 3, ((char*) d3_d3d_Globals.d3_ProjectionMatrix));
 }
 
 #endif
@@ -2607,7 +2602,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 				q = node->p1cc;
 				lim = *(unsigned int*) ((int) &d3_ShadowTextureSize);
 				e = q->p318;
-				if (e != 0 && *(char*) &d3_ShadowMapEnabled != 0) {
+				if (e != 0 && *(char*) &d3_shadow_Globals.d3_ShadowMapEnabled != 0) {
 					v = *(float*) ((char*) e + 0x1d8);
 					off = 0;
 					do {
@@ -2617,13 +2612,13 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 						off += 4;
 						lim += lim;
 					} while (off < 8);
-					if (lim >= *&d3_ShadowMaxTextureSize) {
-						lim = *&d3_ShadowMaxTextureSize;
+					if (lim >= *&d3_shadow_Globals.d3_ShadowMaxTextureSize) {
+						lim = *&d3_shadow_Globals.d3_ShadowMaxTextureSize;
 					}
 				}
 				rec->f0 = (D3_SHADOW_MAP_TEX*) d3_AcquireCachedShadowTexture(
 					(int) rec,
-					*(char*) &d3_ShadowFormatFlag,
+					*(char*) &d3_shadow_Storage.d3_ShadowFormatFlag,
 					lim,
 					*(unsigned int*) ((int) &d3_CurrentTick),
 					(int) &rec->fc
@@ -2775,8 +2770,8 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 	((D3_SHADOW_PATCH*) s)->packed_color = color;
 	((D3_SHADOW_PATCH*) s)->triangle_count.s32 = 0;
 
-	if (d3_ShadowRenderEnabled != 0 && ((D3_SHADOW_PATCH*) s)->f10 != 0 && ((D3_SHADOW_PATCH*) s)->f14 != 0 &&
-		((D3_SHADOW_PATCH*) s)->f98 == 0) {
+	if (d3_shadow_Storage.d3_ShadowRenderEnabled != 0 && ((D3_SHADOW_PATCH*) s)->f10 != 0 &&
+		((D3_SHADOW_PATCH*) s)->f14 != 0 && ((D3_SHADOW_PATCH*) s)->f98 == 0) {
 		if (!(((D3_SHADOW_PATCH*) s)->grid_x0 < ((D3_SHADOW_PATCH*) s)->f14 && ((D3_SHADOW_PATCH*) s)->grid_x1 >= 0 &&
 			  ((D3_SHADOW_PATCH*) s)->grid_z0 < ((D3_SHADOW_PATCH*) s)->f14 && ((D3_SHADOW_PATCH*) s)->grid_z1 >= 0 &&
 			  ((D3_SHADOW_PATCH*) s)->grid_x1 - ((D3_SHADOW_PATCH*) s)->grid_x0 > 0 &&
@@ -2814,10 +2809,10 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 		ib = ((D3_SHADOW_PATCH*) s)->index_buffer;
 		if (ib != 0 && (((D3_SHADOW_PATCH*) s)->vertex_capacity < (h + 1) * (w + 1) ||
 						((D3_SHADOW_PATCH*) s)->triangle_capacity < h * w * 2)) {
-			d3_LastReleaseRefCount = (*(D3_BufferVtbl**) ib)->Release(ib);
+			d8_vesa_Storage.d3_LastReleaseRefCount = (*(D3_BufferVtbl**) ib)->Release(ib);
 			((D3_SHADOW_PATCH*) s)->index_buffer = 0;
 			vb = ((D3_SHADOW_PATCH*) s)->vertex_buffer;
-			d3_LastReleaseRefCount = (*(D3_BufferVtbl**) vb)->Release(vb);
+			d8_vesa_Storage.d3_LastReleaseRefCount = (*(D3_BufferVtbl**) vb)->Release(vb);
 			((D3_SHADOW_PATCH*) s)->vertex_buffer = 0;
 		}
 		if (((D3_SHADOW_PATCH*) s)->index_buffer == 0) {
@@ -2884,10 +2879,10 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 
 	ib = ((D3_SHADOW_PATCH*) s)->index_buffer;
 	if (ib != 0 && (((D3_SHADOW_PATCH*) s)->vertex_capacity < 4 || ((D3_SHADOW_PATCH*) s)->triangle_capacity < 2)) {
-		d3_LastReleaseRefCount = (*(D3_BufferVtbl**) ib)->Release(ib);
+		d8_vesa_Storage.d3_LastReleaseRefCount = (*(D3_BufferVtbl**) ib)->Release(ib);
 		((D3_SHADOW_PATCH*) s)->index_buffer = 0;
 		vb = ((D3_SHADOW_PATCH*) s)->vertex_buffer;
-		d3_LastReleaseRefCount = (*(D3_BufferVtbl**) vb)->Release(vb);
+		d8_vesa_Storage.d3_LastReleaseRefCount = (*(D3_BufferVtbl**) vb)->Release(vb);
 		((D3_SHADOW_PATCH*) s)->vertex_buffer = 0;
 	}
 	if (((D3_SHADOW_PATCH*) s)->index_buffer == 0) {
@@ -3340,7 +3335,7 @@ void d3_RenderProjectedShadow(
 	rec[0x1c] = -1;
 	rec[4] = 0;
 	rec[5] = 0;
-	if (d3_ShadowRenderEnabled != 0) {
+	if (d3_shadow_Storage.d3_ShadowRenderEnabled != 0) {
 		if (map != 0 && *(unsigned char*) &rec[0x26] == 0) {
 			rec[0x18] = ((minx - map->floorOriginX.f32) / map->cellXAxisX.f32);
 			rec[0x19] = ((maxx - map->floorOriginX.f32) / map->cellXAxisX.f32 + 1.0);
@@ -3498,7 +3493,7 @@ void d3_RenderProjectedShadow(
 				d3_ShadowRenderToSurfaces[idx]
 			);
 		}
-		d3_LastReleaseRefCount = (*(unsigned long(__stdcall**)(void*))(*(char**) surf + 8))(surf);
+		d8_vesa_Storage.d3_LastReleaseRefCount = (*(unsigned long(__stdcall**)(void*))(*(char**) surf + 8))(surf);
 		surf = 0;
 		if (*(unsigned char*) ((char*) rec[3] + 0x10) != 0) {
 			d3_FilterTextureMipMaps(*(int*) (tex + 0x50));
@@ -3513,8 +3508,8 @@ void d3_RenderShadowPatches(Ent* n)
 	Mat m;
 	Ent* e;
 
-	D3DXMatrixTranslation(&m, -n->x, -n->y, -n->z);
-	D3DXMatrixMultiply(&m, &m, &n->world);
+	D3DXMatrixTranslation((float*) &m, -n->x, -n->y, -n->z);
+	D3DXMatrixMultiply((float*) &m, (float*) &m, (float*) &n->world);
 	((Device*) d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, &m);
 	((Device*) d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x142);
 	d3_SetRenderMaterialState(0x7f, 0, 0, 1, 0);
@@ -3524,12 +3519,12 @@ void d3_RenderShadowPatches(Ent* n)
 	}
 	for (e = ((Ent*) d3_VisibleObjectListHead); e != 0; e = e->next) {
 		if (e->flags & 0x80) {
-			d3_DrawObjectShadowPatches(e);
+			d3_DrawObjectShadowPatches((char*) e);
 		}
 	}
 	for (e = ((Ent*) d3_CulledObjectListHead); e != 0; e = e->next) {
 		if (e->flags & 0x80) {
-			d3_DrawObjectShadowPatches(e);
+			d3_DrawObjectShadowPatches((char*) e);
 		}
 	}
 	if (!(*(char*) &d3_ShadowFormatHasAlpha)) {
@@ -3571,8 +3566,8 @@ void d3_DrawObjectShadowPatches(char* o)
 				0,
 				((D3_SHADOW_PATCH*) e)->triangle_count.u32
 			);
-			d3_RenderedVertexCount += ((D3_SHADOW_PATCH*) e)->vertex_count.s32;
-			d3_RenderedFaceCount += ((D3_SHADOW_PATCH*) e)->triangle_count.s32;
+			d3_SceneCtxData.d3_RenderedVertexCount += ((D3_SHADOW_PATCH*) e)->vertex_count.s32;
+			d3_ModelListTables.d3_RenderedFaceCount += ((D3_SHADOW_PATCH*) e)->triangle_count.s32;
 		}
 	}
 }

@@ -104,16 +104,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_InitScriptEngine` | native disassembly | RELOC | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RunGfxScript` | C source | RELOC | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_ExecuteStatements` | C source | RELOC | GOLDTL `0x004291c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_InvokeExternalCommand` | C source | RELOC | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_CloseAllScripts` | C source | RELOC | GOLDTL `0x004298e0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `ProcessActiveContexts` | C source | RELOC | GOLDTL `0x004297c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `StopScript` | C source | RELOC | GOLD `0x0040b6f0` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
-| `ecmd_Sleep` | C source | RELOC | GOLDTL `0x0040c630` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `evt_InitScriptEngine` | native disassembly | EXACT | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunScript` | C source | EXACT | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RequestScriptExit` | C source | EXACT | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunGfxScript` | C source | EXACT | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ExecuteStatements` | C source | EXACT | GOLDTL `0x004291c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_InvokeExternalCommand` | C source | EXACT | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_CloseAllScripts` | C source | EXACT | GOLDTL `0x004298e0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `ProcessActiveContexts` | C source | EXACT | GOLDTL `0x004297c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `StopScript` | C source | EXACT | GOLD `0x0040b6f0` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `ecmd_Sleep` | C source | EXACT | GOLDTL `0x0040c630` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
 
 ## Sub-machines
 

@@ -16,12 +16,10 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* Shared prototype-table pointer; declaration only, not a new allocation. */
-extern char* g_item_def_table;
 
 extern int gm_ActiveObjectCount;          /* 0x10035450, src/bss_layout/bss_head2.c */
 extern int gm_NextEntityId;               /* 0x10030b6c, spiel_data.c */
 extern int gm_ItemAmountPerTradeUnit[16]; /* 0x10030eac, spiel_data.c */
-extern int gm_CurrentYear;                /* 0x10035880, src/bss_layout/bss_late.c */
 extern int gm_ActiveCharacterCount;       /* 0x10035434, src/bss_layout/bss_head2.c */
 extern unsigned char gm_ActiveTownIndex;  /* 0x10035439, src/bss_layout/bss_head2.c */
 
@@ -42,12 +40,6 @@ extern float gm_ItemPriceResultMultiplier;
 /* ADDRESS: SERVER 0x10025fb4 */
 extern float gm_ItemPriceKind3CachedMultiplier;
 
-extern short io_ActiveCursorX;
-
-extern short io_ActiveCursorY;
-
-extern char io_RightShiftKeyDown;
-
 extern int d3_ActiveScene;
 
 extern short d2_CursorStateId;
@@ -57,10 +49,6 @@ extern unsigned short* cut_ActivePlayerEntity;
 extern char* d2_HoveredSceneObject;
 
 extern char* sv_HoveredCharacter;
-
-extern char* ch_ContextCharacters[32];
-
-extern int d2_DialogButtonAction;
 
 extern double dbl_10;
 
@@ -78,13 +66,7 @@ extern int nt_NetSyncFlags;
 
 extern unsigned short gm_LocalPlayerSlot;
 
-extern int main_LoopFlags;
-
 extern signed char d3_BuildingCategorySceneIndices[];
-
-extern char gm_EntityIdField[];
-
-extern unsigned char* lpGebaeudePROT;
 
 extern const float d3_ZeroVec4[4];
 
@@ -102,22 +84,6 @@ extern char* d2_VisitedBuilding;
 
 extern char* sv_SelectedBuilding;
 
-extern int d2_InsideBuildingActive;
-
-extern float d3_SavedCameraPos[3];
-
-extern float d3_SavedCameraPosY;
-
-extern float d3_SavedCameraPosZ;
-
-extern float d3_CameraTargetRotation[3];
-
-extern float d3_CameraTargetRotY;
-
-extern float d3_CameraTargetRotZ;
-
-extern int d2_SelectedPerson;
-
 extern char init_SceneContextIndices[];
 
 extern int d3_CurrentFloor;
@@ -130,26 +96,9 @@ extern int d3_ActiveCameraAnimation;
 
 extern int d2_CurrentWindowId;
 
-extern char gm_EntitySlotTable[];
-
-extern int io_PolledCursorState[];
-
-extern short io_PolledCursorY;
-
 #if !defined(REBREW_SERVER)
 /* Client globals declared with one type in every user; no storage here. */
-extern char hst_EventHistoryFlags[];
-extern char hst_HistoryGroups[];
-extern char d3_SceneRenderListTailSentinel[];
-extern char d3_SceneRootSentinel[];
-extern char d3_ModelListSentinel[];
-extern char d3_AnimListSentinel[];
 extern char d3_D3DViewport[];
-extern char txt_TextBanks[][0x74];
-extern char io_UpKeyDown;
-extern char io_LeftKeyDown;
-extern char io_RightKeyDown;
-extern char io_DownKeyDown;
 extern const char str_space[];
 extern char str_rb[];
 #ifdef str_fmt_s
@@ -172,20 +121,8 @@ extern char str_s_s[];
 extern char str_CZ_s[];
 extern char io_MessageFormatBuf[];
 extern char d3_GroupsPath[256];
-extern char d2_SelectedPlayerName[];
-extern char nt_IniHostName[];
-extern char ls_NetworkSavePath[];
-extern char gm_MarketStockTable[];
-extern char gm_TownRegionTable[];
 extern char cut_Cutscenes[];
-extern char cut_ParticipantSlots[];
 extern char* gm_CardGameState;
-extern char* d3_SceneRenderListTail;
-extern char* d3_SceneRenderListHead;
-extern char* d3_AnimListHead;
-extern char* d3_SceneRootSentinelTail;
-extern char* d3_ModelListHead;
-extern char* d3_ObjectListHead;
 /* Text table names below are unused. Their number decides operand order in cut_RunProzess and d3_CreateMorphAnimation. */
 extern char* g_14a5dbc[];
 extern char* gm_FemaleNames[];
@@ -203,7 +140,6 @@ extern int d2_PixelFormatCode;
 extern double dbl_0_4;
 extern int main_RenderElementsEnabled;
 extern int d3_ActiveSelectionSlot;
-extern float d3_ViewportCenterX;
 extern float ai_DifficultyRate;
 extern float flt_3_0;
 extern int cm_SessionQuitEntityId;
@@ -229,36 +165,9 @@ extern float d2_UiCenterScale;
 extern float d3_CameraMinHeight;
 extern float d3_CameraMaxHeight;
 extern float gm_CityPopulation;
-extern int ai_ResourceRequestCount;
-extern int ai_ProductionGoodsCount;
-extern int ai_MeisterHelperCount;
 extern int ai_TrackedGoodPlanCount;
-#if defined(REBREW_GOLD)
-extern short d2_MouseX;
-extern short d2_MouseY;
-#else
-extern int d2_MouseX;
-extern int d2_MouseY;
-#endif
-extern int he_ActivePromptActorId;
-extern int d2_HoveredWindow;
-extern int d2_FontHeight;
-extern int d2_DialogCenterY;
-extern int d2_CenterX;
-extern int d2_DirtyMaxX;
-extern int d2_DirtyMaxY;
-extern int d2_DirtyMinX;
-extern int d2_DirtyMinY;
-extern int d3_TextureCount;
 extern int d3_ObjectBasePathDir;
-extern int d3_ViewportLeft;
-extern int d3_ViewportTop;
-extern int d3_ViewportRight;
-extern int d3_ViewportBottom;
-extern int d3_RenderedFaceCount;
-extern int d3_RenderedVertexCount;
 extern int hst_CommandlineErrorFlag;
-extern int txt_EntryVariantKinds[];
 extern int d2_PersonalbuchTextId;
 extern int d2_MeisterbriefTextId;
 extern int g_14abc2c;
@@ -273,13 +182,6 @@ extern int nt_ConnectionClosed;
 struct NT_CONNECTION;
 extern struct NT_CONNECTION nt_Connection;
 #endif
-extern int io_LeftButtonClicked;
-extern int io_LeftButtonHeld;
-extern int io_LeftButtonDoubleClicked;
-extern int io_LeftButtonPressed;
-extern int io_RightButtonReleased;
-extern int io_RightButtonHeld;
-extern int io_MiddleButtonHeld;
 extern const int ai_SlotSearchStepTable[];
 extern const int ai_SmallCellSearchSteps[];
 extern int main_AmbientSoundEnabled;
@@ -289,7 +191,6 @@ extern int io_MouseRightBound;
 extern int io_MouseBottomBound;
 extern int CursorOsBypass;
 extern int str_gb_prefix;
-extern int d2_HistoryMenuSelection;
 extern int d2_CurrentElementId;
 extern int d2_CurrentFont;
 extern int d2_DefaultFontSpaceWidth;
@@ -372,12 +273,7 @@ extern int d3snd_SoundEnabled;
 extern int main_ExitGameLoopFlag;
 extern int he_LastEventSlot;
 extern int d2_TutorialActive;
-extern int d2_CityMapHeight;
-extern int d2_CityMapWidth;
 extern int d2_ActionPopupFormId;
-extern int main_Instance;
-extern int d3_SelectionBoxActive;
-extern int d2_DependencyNodeCount;
 extern int lb_LocalClientId;
 extern int* msx_WaveDrivers[16];
 extern int* msx_SampleHandles[16];
@@ -386,8 +282,6 @@ extern int* cut_ActiveCutscene;
 extern signed char d2_ResourceResolutionTier;
 extern unsigned int d3_ShadowTextureSize;
 extern unsigned short ls_SavePreviewPixels[];
-extern void* tp_d3_RenderVertexBuffer;
-extern void* ch_CharacterSlots[];
 /* Float constant read by ch_UpdateWalkOnPath and d2 HUD code (inferred role). */
 extern float flt_75_0;
 
@@ -398,24 +292,15 @@ extern float ai_DifficultyFactor;
 extern volatile int gm_GameTicks;
 #endif
 #if !defined(REBREW_SERVER)
-extern char* txt_TextEntries[];
-extern char io_LastKeyScancode;
 extern unsigned char gm_PlayerCount;
 extern char* d2_FileObjTable;
 extern int tp_d2_SelectedControl;
 extern int cut_SkipMode;
-extern unsigned short gm_GameTimeHour;
 #endif
 #if !defined(REBREW_SERVER) && defined(REBREW_GOLD)
 extern float flt_0_01;
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-extern char* d2_Controls;
-extern char d2_WindowElementIdView[];
-extern char d2_WindowActiveView[];
-extern int io_ActiveInputState[];
-extern short io_MouseY;
-extern int cm_StagedRawPacketLen;
 extern float flt_0_01;
 extern signed char gm_SelectedMissionIndex;
 extern unsigned short* cut_CombatDefenderEntity;
@@ -426,9 +311,6 @@ extern int cut_BombSampleBank;
 extern char* sv_HoveredObjekt;
 extern int gm_AllEntitiesControllable;
 extern char gm_InWorldHud;
-extern char d3_ActiveBombs[];
-extern unsigned char* lpGebaeudeINST;
-extern unsigned short* lpObjekteINST;
 extern char* lpObjektePROT;
 #endif
 
@@ -571,9 +453,7 @@ int ai_StartUseParfuem(int a1, int a2, int a3, unsigned char* a4);
 int ai_StartUseSeance(void);
 int ai_StartZunftLevel3(int a1, char* e, int a3, char* out);
 void ai_StepEntityTurns(void);
-extern int ai_TradeCartCount;
 extern void* ai_TradeCartList[16];
-extern int ai_TurnCarryAccumulator;
 void ai_UpdateAllEntityDrives(void);
 int am_InitMethods(void);
 extern char am_MethodIniPath[];
@@ -693,7 +573,6 @@ void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag);
 int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
 void cut_QueueHideCharacter(int* a);
 float cut_RandFloat(void);
-extern unsigned int cut_RandomSeed;
 void cut_RefreshCombatContextCharacters(void);
 int cut_ReleaseSceneContexts(int* scene);
 int cut_RemoveParticipant(int a, int b);
@@ -703,7 +582,6 @@ float cut_ScoreCombatUnitMode(void* obj, unsigned int mode);
 void cut_SendExitSlotCommand(char* ctx, char* entity);
 void cut_SetRandSeed(int seed);
 void cut_StartCombatAttack(int* p);
-extern char cut_TrialVerdicts[];
 void cut_UpdateCombatEffects(void);
 void cut_UpdateCombatHoverTarget(void);
 void cut_WaitForPendingScripts(void);
@@ -711,7 +589,6 @@ void cut_WaitTicks(int dur);
 void d2_EnterMenuScreen(void);
 void d2_ShowHistoryScrollDialog(int arg);
 extern int d3_RainEffect;
-extern int d3_SkyLayers[6];
 extern int d3_SnowEffect;
 void d3s_ReleaseCache(void);
 extern double dbl_1_5;
@@ -732,7 +609,6 @@ char* evt_FindLogicalOp(char* s, int unused, char* end);
 void* evt_FindSymbol(char* ctx, char* name);
 extern char* evt_GfxScriptStack[0x20];
 extern int evt_GfxScriptStackDepth;
-extern struct EVT_VARIABLE_TABLE evt_GlobalVariables;
 int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);
 void evt_IncludeScript(void);
 int evt_InvokeExternalCommand(char* ctx);
@@ -809,8 +685,6 @@ int gm_CheckEntityAgeLimit(unsigned short index);
 int gm_CheckPrimaryAmountThreshold(int id, char* thr);
 int gm_IsInRange(int a);
 int gm_CheckZunftPreismanipulation(char* entity);
-extern unsigned char gm_CitySkillAverages[16];
-extern char gm_CityStatsBuffer[];
 void gm_CollectCardGameAnte(void);
 void gm_CollectCardGameBets(void);
 int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k);
@@ -841,10 +715,6 @@ int gm_DecayServantHealth(char* entity);
 void gm_DispatchDebugSubsystemKeys(void);
 int gm_DrawCard(int owner);
 int gm_EntitiesDifferByOwnerPtr(char* a, char* b);
-extern char gm_EntityAgeField[];
-extern char gm_EntityAgeLimitField[];
-void gm_EntityMessageNoop(void);
-extern char gm_EntityNameField[];
 void gm_EquipDuelist(char* obj, unsigned char mode);
 int gm_EstimateEntityDeathAge(char* p);
 void gm_EvaluateCardGameBoard(void);
@@ -881,8 +751,6 @@ int gm_FindStraftatIndex(unsigned int key, int start);
 void gm_FreeHeadIconTable(void);
 int gm_FreeGebaeude(unsigned char* o);
 int gm_FreeHistoricalTable(void);
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 void gm_GetArtilleryLimits(char* p, int* a, int* b);
 int gm_GetBuildingCategorySlot(int buildingType, int* out);
 float gm_GetBuildingLevelRatio(void);
@@ -940,7 +808,6 @@ char* gm_LookupSpecialObjectRecord(int key, int* out);
 void gm_MaintainNpcPopulation(void);
 int gm_MapZunftToBuildingCategory(int zunft);
 int gm_MatchSlotEntryId(int* needle, int* list);
-extern char gm_MissionJobs[];
 int gm_NextCyclicShuffledIndex(int a);
 float gm_NextLCGFloat(int* rng);
 int gm_ObjAdjustSkills(char* subject);
@@ -1015,7 +882,6 @@ void gm_SetSlotCallback(int id, void* fn, void* ctx);
 void gm_SettleCardGameRound(void);
 void gm_ShutdownGameRuntime(void);
 void gm_SimulatePoliticians(struct job* job);
-extern char gm_SmallEntityTable[];
 int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h, void* i);
 void gm_SortEntitiesByName(int n, int* arr, int flag);
 int gm_AlwaysAllowSpecialObjectUse(void);
@@ -1029,7 +895,6 @@ int gm_SumStraftatSeverity(int entityId);
 extern float gm_TargetCityPopulation;
 extern const __int64 gm_TargetPersonTypeMask;
 void gm_TickStampedItems(void);
-extern char gm_TownTable[];
 int gm_TradeUnitsToAmount(int a, int b);
 int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity);
 int gm_TransferDynastyEstate(int sourceId, int targetId);
@@ -1200,25 +1065,12 @@ void io_ClearMouseAndKeyState(void);
 void io_CloseRegistryKey(int value);
 int io_CopyTrailingDigits(char* s, int end, char* out);
 void io_FormatInputError(int unused, int hr, char* fmt, ...);
-extern char io_GameIniPath[260];
 extern int io_InputSuspended;
 void io_LoadIniSettings(void);
 int io_OpenRegistryKey(const char* sub, int mode);
-extern unsigned char io_OptCameraSpeed;
-extern int io_OptGameSpeed;
-extern unsigned char io_OptHelpEvents;
-extern unsigned char io_OptHints;
-extern unsigned char io_OptInvertMouse;
-extern unsigned int io_OptMouseSpeed;
-extern unsigned char io_OptPanelHelp;
-extern unsigned char io_OptPanelMode;
-extern unsigned int io_OptScrollSpeed;
-extern unsigned char io_OptShowCursorTxt;
-extern unsigned char io_OptShowGebInfo;
 int io_ParseCsvIntList(char* s, int* out, int max);
 void io_PollKeyboardInput(void);
 void io_PollMouseInput(void);
-extern int io_PolledRightButtonReleased;
 void io_PopQueuedInputState(void);
 extern int io_RepeatKeyTick;
 void io_SaveIniSettings(void);
@@ -1234,7 +1086,6 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus);
 void lc_PlayerInJail(void);
 void lc_SetVegetationVisible(char* node, int flag);
 void ls_QuickSave(void);
-extern char main_AppInstance[];
 int main_CheckExistingInstance(void** mutexOut);
 extern char main_CitiesDataPath[128];
 void main_ClearStartupBuffer(void);
@@ -1250,7 +1101,6 @@ extern int main_IniTextureDivider;
 void main_InitFrameProfile(void);
 void main_InitFrameRateTimer(void);
 int main_IsScreensaverActive(void);
-extern int main_IsWindowsNT;
 void main_LoadMessageFilterMask(char* text);
 extern int main_MenuMusicTrack;
 void main_NoopCrashCallback(void);
@@ -1325,13 +1175,8 @@ extern int ahm_RecipePrototypeCount;
 extern int ahm_ReloadProtoFlag;
 extern int ahm_ReloadProtoParam;
 extern int ahm_ReloadProtoParam_2;
-extern int ai_ArmorGoodsIds[];
-extern char* ai_CurrentMeisterBuilding;
-extern int ai_EvaluatedMeisterBudget;
-extern int ai_MeisterAssignedEntityId;
 extern int ai_MeisterDebugProdCount;
 extern char ai_MeisterDebugProdRecords[];
-extern int ai_NextTurnEntityIndex;
 int ai_ScorePamphlete(
 	float* firstScore,
 	float* secondScore,
@@ -1352,10 +1197,8 @@ int ai_ScoreUseTrank(
 );
 extern int ai_MeisterTradeAbortFlag;
 extern const int ai_SmallPrimeSteps[];
-extern int ai_SysMessageRoundFlag;
 extern int ai_TickEnabled;
 extern char ai_TrackedMeisterGoodsPlans[];
-extern int ai_WeaponGoodsIds[];
 extern float am_MethodEffectValues[];
 extern char* am_MethodInitScriptBuffer;
 extern int amt_RoleCountsByLevel[10];
@@ -1365,14 +1208,9 @@ extern int ch_DirtyGridMaxX;
 extern int ch_DirtyGridMaxY;
 extern int ch_DirtyGridMinX;
 extern int ch_DirtyGridMinY;
-extern int ch_FadeSlots[0x30];
 extern int ch_FootstepVoicesThisFrame;
 extern float ch_GameWalkSpeedScale;
-extern int ch_GridBackupLayerA[];
-extern int ch_GridBackupLayerB[];
 extern int ch_MorphFrameValue;
-extern float* ch_PathCostTable;
-extern unsigned char ch_PathForwardFlag;
 extern unsigned short ch_PathGoalNode;
 extern void* ch_PathGridMap;
 extern int ch_PathGridMask;
@@ -1381,15 +1219,9 @@ extern int ch_PathGridShift;
 extern float ch_PathHeuristicScale;
 extern unsigned short ch_PathMeetNode;
 extern short ch_PathNeighborRowOffsets[8];
-extern unsigned char ch_PathReverseFlag;
-extern short ch_PathSearchMark;
-extern short ch_PathSearchSteps;
-extern unsigned short ch_PathStartNode;
-extern unsigned short ch_PathTargetNode;
 extern float ch_PathTerrainCostMatrix[][15];
 extern int ch_PathUseForwardSearch;
 extern char* ch_RenderContextSceneCache;
-extern char ch_SceneBusyTable[];
 extern int ch_SkipUpdateFlag;
 extern int ch_UpdateCharactersEnabled;
 extern char ch_WalkPathCells[];
@@ -1408,7 +1240,6 @@ extern char cut_CombatMoveMarkerObject[];
 extern char cut_CombatSampleBank[];
 extern char cut_CrossbowSampleBank[];
 extern int cut_CurrentTick;
-extern char* cut_CutsceneSpectators[];
 extern char cut_DaggerSampleBank[];
 extern int cut_DefenderAttackSampleBank;
 extern int cut_DefenderClickSampleBank;
@@ -1419,8 +1250,6 @@ extern char cut_DuelAccuracyBoostA;
 extern char cut_DuelAccuracyBoostB;
 extern char cut_DuelDamageReductionA;
 extern char cut_DuelDamageReductionB;
-extern char* cut_DuelFighterA;
-extern char* cut_DuelFighterB;
 extern unsigned char cut_DuelHitPointsDeltaA;
 extern unsigned char cut_DuelHitPointsDeltaB;
 extern int cut_DuelHudFormId;
@@ -1434,24 +1263,13 @@ extern char cut_ShufflePoolLimit[];
 extern int cut_ShufflePoolPos;
 extern char cut_SwordSampleBank[];
 extern int cut_TacticalCombatPaused;
-extern char cut_TrialVoteRecord1Field84[];
-extern char cut_TrialVoteRecord2Field84[];
 extern int cut_TurnDurationTicks;
 extern int d2_InventoryPanelWindowId;
-extern unsigned char d3_OptLodHandling;
-extern unsigned char d3_OptShadowDetail;
-extern unsigned char d3_OptTextureScale;
 extern int evt_BraceDepth;
 extern int* evt_CommandLineArgs;
-extern char evt_Delimiters[30][5];
-extern char evt_Keywords[9][16];
 extern int evt_LastTokenKind;
-extern int evt_LoadedScriptLen;
-extern int evt_NativeMathResultBits;
 extern int evt_NextScriptId;
-extern int evt_NormalizeDebugOffsets[2048];
 extern int evt_ScriptErrorCount;
-extern void* evt_ScriptErrorLog;
 extern char evt_ScriptPath[];
 extern int evt_ShopIntroScriptId;
 extern int evt_SoundVarHS;
@@ -1462,8 +1280,6 @@ extern int evt_SoundVarNone;
 extern int evt_SoundVarVar;
 extern int evt_SoundVarW1;
 extern int evt_SoundVarW2;
-extern char evt_StringArguments[8][0x60];
-extern char evt_StringResult[];
 extern char* evt_WaitingScriptTask;
 typedef double GM_PRICE_RATIO;
 extern int gm_ActiveAmbientAnimalCount;
@@ -1481,7 +1297,6 @@ extern int gm_BookSceneModelId;
 extern char gm_BuildingNameTable[];
 extern int gm_CachedCannonActorId;
 extern int gm_CachedDebugMode;
-extern int gm_CachedSeasonIndex;
 extern int gm_CannonAmmoKind;
 extern int gm_CannonFxIndex;
 extern float gm_CannonOriginX;
@@ -1496,25 +1311,18 @@ extern float gm_CannonSpreadAxisZ;
 extern int gm_CannonTrajectoryPtr;
 extern float gm_CityPopulationSlope;
 extern unsigned short gm_CollectedTradeItemCount;
-extern int gm_CollectedTradeItemIds[];
 #ifndef __clang__
 extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
 #endif
 extern const int gm_DaylightScheduleTable[][6];
 extern int gm_DebugSetupLogFlag;
 extern int gm_DomizilActionCounter;
-extern char gm_EntityRelationMatrix[0x300][0x300];
-extern char gm_EntitySlotTableEnd[];
 extern int gm_GameSessionRunning;
-extern int gm_GameTimeMinute;
 extern int gm_HeadIconAllocCursor;
 unsigned int gm_CanBuildBuildingType(int buildingType, int playerIndex);
-extern int gm_ItemSupplierCount;
 extern int gm_LastDomizilActionTick;
-extern unsigned short gm_LastGameTimeHour;
 extern int gm_LocalPrngState;
 extern char* gm_MarketEntity;
-extern int gm_MissingResidenceRate;
 extern int gm_MissionCheckTriggerFlag;
 extern const int gm_OfficeCandidateExcludeMasks[3];
 extern const int gm_OfficeCandidateIncludeMasks[3];
@@ -1525,7 +1333,6 @@ extern unsigned int gm_ProducerInitDataTable[2720];
 extern int gm_QueuedAnimalModelCount;
 extern char* gm_QueuedAnimalModels[];
 extern int gm_QueuedCommandCount;
-extern unsigned int gm_RandomSeed;
 extern float gm_ReferenceCityPopulation;
 extern const int gm_ResidenceBuildingMaskHi;
 extern const int gm_ResidenceBuildingMaskLo;
@@ -1533,20 +1340,15 @@ extern char* gm_RichterEvangelisch;
 extern char* gm_RichterKatholisch;
 extern char gm_RoundSkipPromptFlag;
 extern int gm_RoundSummaryShown;
-extern char gm_RoundTaxStatHistory[];
 extern int gm_ShapeBankIndex;
-extern char gm_SimCityStatsRecord[];
 extern int gm_SnowMode;
 extern int gm_StampedItemScanCursor;
 extern const int gm_TitleWealthThresholds[10];
-extern int gm_TownWeatherChance;
 extern int gm_TradeRouteInitGateFlag;
 extern int gm_TurnTickCounter;
 extern int gm_WeatherWave;
 extern unsigned char gm_WirtshausGuestScratch[];
 extern int he_ActionsTickEnabled;
-extern int he_ActiveActionCount;
-extern unsigned char* he_ActiveActions[];
 void he_ArrangeEntityMarkers(char* entity);
 #ifndef __clang__
 extern struct modelent he_BuildingSceneModels[];
@@ -1558,13 +1360,11 @@ extern unsigned char he_HandlungFilterKind;
 extern int he_HandlungFilterTarget;
 extern int he_HandlungSearchCounter;
 extern char he_HandlungSearchInitFlag;
-extern char he_HelpEvents[];
 extern int he_MaxActiveEventIndex;
 extern int he_NextEventSerial;
 extern char he_RumorMessageOrder[];
 void he_RunInvitation(char* action);
 extern int he_SalonSceneFlags;
-extern int he_StreifeTargetGroup;
 extern void* he_TradeCartSearchList;
 extern float cut_CombatDamageScale;
 extern int hst_DueEventEndOffset;
@@ -1572,20 +1372,12 @@ extern int hst_DueHistoryScrollActive;
 extern int hst_HistoricalEntryCount;
 extern int hst_HistoricalRulerEntryCount;
 /* Text entries with the prefixes of the numbers in a text directive, one per kind. */
-#define io_DirectivePrefixB (&txt_TextEntries[56])
-#define io_DirectivePrefixU (&txt_TextEntries[59])
-#define io_DirectivePrefixE (&txt_TextEntries[62])
-extern unsigned short io_KeyTranslateTable[];
-extern int io_LeftButtonDragLock;
+#define io_DirectivePrefixB (&txt_TextTable.txt_TextEntries[56])
+#define io_DirectivePrefixU (&txt_TextTable.txt_TextEntries[59])
+#define io_DirectivePrefixE (&txt_TextTable.txt_TextEntries[62])
 extern int io_MessageBoxClickPending;
 extern int io_MouseAcquireFlags;
 extern int io_MouseSensitivityLevel;
-extern short io_MouseWheelDelta;
-extern int io_MouseWheelDown;
-extern int io_MouseWheelUp;
-extern int io_PolledLeftButtonClicked;
-extern int io_PolledLeftButtonHeld;
-extern int io_PolledRightButtonHeld;
 extern char io_NetSyncMouseState0[];
 extern char io_NetSyncMouseState1[];
 extern char io_NetSyncMouseState2[];
@@ -1593,36 +1385,21 @@ extern char io_NetSyncMouseState3[];
 extern char io_NetSyncStateShort0[];
 extern char io_NetSyncStateShort2[];
 extern char io_NetSyncStateShort4[];
-extern unsigned char io_OptDifficultyLevel;
-extern float io_OptGfxGammaChannels[3];
-extern float io_OptGfxGammaMaster;
-extern float io_OptGfxOffsetChannels[3];
-extern float io_OptGfxOffsetMaster;
-extern float io_OptGfxScaleChannels[3];
-extern float io_OptGfxScaleMaster;
-extern char io_OptNightWatchman[];
-extern int io_RightButtonPressed;
 extern int io_SwapMouseButtonsFlag;
 extern char main_AdvanceDialogActive;
 extern int main_DebugHotkeysEnabled;
-extern char main_DemoRecordTriggerFlag;
 extern unsigned int main_FrameCountdownTicks;
-extern int main_FrameHandlerStack[];
 extern int main_FrameLoopArg0;
 extern int main_FrameSkipRenderFlag;
 extern char main_HudOverlayTriggered;
-extern char main_IniDirPath[];
 extern int main_IntroMovieHandle;
 extern int main_LanguageId;
 extern int main_MessageFilterMask;
 extern char main_MoviePath[];
-extern short main_MovieWindowClassAtom;
 extern int main_MultiplayerSyncGateFlag;
 extern int main_NetworkModeGateFlag;
-extern int main_NextVideoId;
 extern char main_PauseMenuOpen;
 extern int main_PostInitMenuFlag;
-extern int main_PreloadedSampleBanks[128];
 extern int main_QuitRequested;
 extern int main_RenderHudLayerFlag;
 extern int main_RenderSceneLayerFlag;
@@ -1631,16 +1408,6 @@ extern int main_ScreenHeight;
 extern int main_ScreenWidth;
 extern int main_SoundEnabledInitFlag;
 extern int main_WindowMinimized;
-extern char main_WindowMsg[];
-extern int rd_SupermapNodeKindA;
-extern int rd_SupermapNodeKindB;
-extern int rd_SupermapPathLength;
-extern char* rd_SupermapPathMap;
-extern unsigned char rd_SupermapPathOutputBuf[];
-extern int* rd_SupermapScenePtr;
-extern unsigned char rd_SupermapScratchBuf[];
-extern int rd_SupermapSubpathLength;
-extern char* sv_ActiveSceneCharacter;
 extern int sv_HoverBuildingSubstate;
 extern int sv_HoverCategoryFlag;
 extern int sv_HoverCharacterSubstate;
@@ -1653,8 +1420,6 @@ extern char* sv_PrevHoveredSceneObject;
 extern int sv_SceneHoverTimer;
 extern char* sv_SelectedCharacter;
 extern int sv_SelectedInteriorItem;
-extern unsigned short* sv_SelectedObjekt;
-extern int sv_SelectionClearedFlag;
 extern char sv_SelectionGuardFlag;
 extern char* txt_TargetBuildingPrompt;
 #endif

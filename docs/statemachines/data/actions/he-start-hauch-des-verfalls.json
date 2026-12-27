@@ -139,7 +139,7 @@
         "he_fn_Handlung",
         "he_FreeAction"
       ],
-      "src": "he_StartHauchDesVerfalls:30",
+      "src": "he_StartHauchDesVerfalls:33",
       "doc": "A required participant of the spell no longer exists."
     },
     {
@@ -157,7 +157,7 @@
         "gm_ModifyHealth",
         "gm_TryRecordCrime"
       ],
-      "src": "he_StartHauchDesVerfalls:34",
+      "src": "he_StartHauchDesVerfalls:37",
       "doc": "The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute."
     }
   ],

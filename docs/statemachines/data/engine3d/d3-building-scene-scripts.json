@@ -127,7 +127,7 @@
         "evt_RequestScriptExit"
       ],
       "doc": "Work is over (closing time, a new order, or the character is no longer employed here), so the work loop is asked to end.",
-      "src": "d3_UpdateBuildingSceneScripts:208"
+      "src": "d3_UpdateBuildingSceneScripts:209"
     },
     {
       "from": "running",

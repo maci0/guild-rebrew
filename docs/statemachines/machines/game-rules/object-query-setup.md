@@ -78,8 +78,8 @@ stateDiagram-v2
 | `tables_loaded` | input | bool | 1 |  | lpObjektePROT is loaded. |
 | `args_left` | internal | int | 1 | 0..8 | Filter arguments still to read. |
 | `op` | input | int | 0 | 0 = object type id (max id), 1 = owner id, 2 = no operation, 3 = type word, 4 = state byte, 5 = flag 3: every object matches unless a filter rejects it, 6 = flag 2: also descend into the contents of contained objects, 7 = flag 1: scan the global instance table as an array | Next filter opcode. |
-| `flag1` | internal | bool | 0 |  | Opcode 7 was given (gm_QueryFilterFlag1, the byte the server build names gm_ObjectQueryScanArray): the search walks lpObjekteINST in 0x43-byte steps instead of following the +0x3f next links. |
-| `flag2` | internal | bool | 0 |  | Opcode 6 was given (gm_QueryFilterFlag2, server name gm_ObjectQueryIncludeChildren): the search also pushes and visits the list at +0x14 of each object, so contents of contained objects are found. |
+| `flag1` | internal | bool | 0 |  | Opcode 7 was given (gm_ObjectQueryScanArray, the byte the server build names gm_ObjectQueryScanArray): the search walks lpObjekteINST in 0x43-byte steps instead of following the +0x3f next links. |
+| `flag2` | internal | bool | 0 |  | Opcode 6 was given (gm_ObjectQueryIncludeChildren, server name gm_ObjectQueryIncludeChildren): the search also pushes and visits the list at +0x14 of each object, so contents of contained objects are found. |
 | `has_list` | input | bool | 1 |  | The container argument is not null. |
 | `active` | output | bool | 0 |  | gm_QueryActive, the first-call flag of the query. gm_QueryEntities sets it to 1 once the object tables exist; gm_NextEntityQueryMatch clears it on its first call with a non-null cursor. It stays 1 when gm_QueryEntities returns null after the filters were read. |
 
@@ -87,10 +87,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_QueryEntities` | C source | RELOC | GOLDTL `0x00502cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_QueryEntities` | C source | EXACT | GOLDTL `0x00502cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
 - Callers in this file set use opcode 0 with a type id (market goods), 5 alone (timed objects in use), 7 with 4 and state 0x1d (graves), 4 with state 0x11 and 0 with 0xff.
-- The flag meanings come from gm_NextEntityQueryMatch (spiel.c, GoldTL 0x00502850 RELOC), whose server names for the three bytes are gm_ObjectQueryScanArray, gm_ObjectQueryIncludeChildren and gm_ObjectQueryAllowUnfilteredMatch (same order as gm_QueryFilterFlag1, 2, 3 in rebrew-data.toml).
+- The flag meanings come from gm_NextEntityQueryMatch (spiel.c, GoldTL 0x00502850 RELOC), whose server names for the three bytes are gm_ObjectQueryScanArray, gm_ObjectQueryIncludeChildren and gm_ObjectQueryAllowUnfilteredMatch (same order as gm_ObjectQueryScanArray, 2, 3 in rebrew-data.toml).
 - The server build is at 0x10016460; its log text names the function gm_ff_Objekt.

@@ -154,7 +154,7 @@ MSVCRT = ""
 
 # German v2.06 DirectDraw client: GOG DE GildeGold.exe (SHA-256 d6f20fda...), the German build of
 # Europa1400Gold.exe. Same section layout, code generator and runtime; shares src/ with it.
-# Inventory and EN->DE address map: docs/de/map-en-de-gold.csv (docs/de/decisions.md D21).
+# Inventory: db/inventory-GildeGold.exe.json (docs/de/decisions.md D21; onboarding map CSV retired).
 [targets."GildeGold.exe"]
 binsync_state_dir = "binsync-goldde"
 check_known_bindings = true

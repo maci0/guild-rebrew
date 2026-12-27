@@ -148,7 +148,7 @@
       "actions": [
         "outcome = 2"
       ],
-      "src": "d2_RunSeanceItemsDialog:86",
+      "src": "d2_RunSeanceItemsDialog:91",
       "calls": [
         "io_AppendText",
         "d3snd_PlaySoundEffect"
@@ -177,7 +177,7 @@
       "actions": [
         "outcome = 1"
       ],
-      "src": "d2_RunSeanceItemsDialog:75",
+      "src": "d2_RunSeanceItemsDialog:80",
       "calls": [
         "cm_RequestMoveCredits",
         "io_AppendText",
@@ -192,7 +192,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceItemsDialog:90",
+      "src": "d2_RunSeanceItemsDialog:95",
       "doc": "The player dismisses the result with the right mouse button."
     },
     {
@@ -200,7 +200,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested && script_running",
-      "src": "d2_RunSeanceItemsDialog:94",
+      "src": "d2_RunSeanceItemsDialog:99",
       "calls": [
         "d2_DestroyForm",
         "evt_RequestScriptExit"
@@ -212,7 +212,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSeanceItemsDialog:94",
+      "src": "d2_RunSeanceItemsDialog:99",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -222,7 +222,7 @@
       "from": "shown",
       "to": "shown",
       "event": "frame",
-      "src": "d2_RunSeanceItemsDialog:93",
+      "src": "d2_RunSeanceItemsDialog:98",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],

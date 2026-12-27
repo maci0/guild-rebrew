@@ -1,6 +1,6 @@
 [project]
 name = "guild-rebrew"
-version = "1.64.0"
+version = "1.66.0"
 description = "Europa 1400 (The Guild) decompilation project: byte-identical C89 source reconstruction"
 requires-python = ">=3.15"
 dependencies = [
@@ -144,9 +144,6 @@ max-returns = 18
 "tests/test_check_gate_configs.py" = ["PT018", "S603"]
 "tests/test_consolidate_decls.py" = ["S603", "E501"]
 "tests/test_cross_import_live.py" = ["PT018"]
-"tests/test_de_dedupe_anchors.py" = ["S603"]
-"tests/test_de_port_edits.py" = ["S603", "S607"]
-"tests/test_de_replay_usage.py" = ["S603", "S607", "E501"]
 "tests/test_drop_default_callconv.py" = ["S603"]
 "tests/test_drop_duplicate_decls.py" = ["S603"]
 "tests/test_drop_unused_externs.py" = ["S603"]
@@ -159,9 +156,6 @@ max-returns = 18
 "scripts/type_records.py" = ["PT018", "S101", "E501", "S603"]
 "scripts/type_messages.py" = ["S101", "E501"]
 "scripts/check_gate_configs.py" = ["S603"]
-"scripts/de_port_edits.py" = ["S603", "S607", "E501"]
-"scripts/de_replay_fixups.py" = ["S603", "S607", "E501"]
-"scripts/de_replay_map.py" = ["S603", "S607"]
 "scripts/drop_duplicate_decls.py" = ["S603", "S607", "E501"]
 "scripts/drop_unused_externs.py" = ["S603", "S607"]
 "scripts/link_worktree_original.py" = ["S607"]

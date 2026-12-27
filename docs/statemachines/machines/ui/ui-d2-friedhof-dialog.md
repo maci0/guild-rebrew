@@ -48,9 +48,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Question shown | A grave slot was picked and must be confirmed. | `ret = 0` | `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunFriedhofDialog:15` |
 | 1 | Question shown | click-ok | `!is_owner && !can_pay` | Question shown | The player cannot pay the 16000, so nothing happens. |  | `gm_CheckEntityStock` | `d2_RunFriedhofDialog:38` |
-| 2 | Question shown | click-ok | `server_ok` | Returned 1 | The server accepted the move. | `ret = 1` | `gv_SendMoveSlotEntry` `cm_GetCommandStatus` `main_RunFrameLoop` | `d2_RunFriedhofDialog:60` |
-| 3 | Question shown | click-ok |  | Question shown | The server rejected the move (status 2); text 0x411b tells the player and the question stays. |  | `gv_SendMoveSlotEntry` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunFriedhofDialog:56` |
-| 4 | Question shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunFriedhofDialog:65` |
+| 2 | Question shown | click-ok | `server_ok` | Returned 1 | The server accepted the move. | `ret = 1` | `gv_SendMoveSlotEntry` `cm_GetCommandStatus` `main_RunFrameLoop` | `d2_RunFriedhofDialog:64` |
+| 3 | Question shown | click-ok |  | Question shown | The server rejected the move (status 2); text 0x411b tells the player and the question stays. |  | `gv_SendMoveSlotEntry` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunFriedhofDialog:60` |
+| 4 | Question shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunFriedhofDialog:69` |
 | 5 | Question shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFriedhofDialog:33` |
 
 ## Events
@@ -75,9 +75,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFriedhofDialog` | C source | RELOC | GOLDTL `0x0058c890` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_RunFriedhofDialog` | C source | EXACT | GOLDTL `0x0058c890` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- While waiting for the server the dialog pumps main_RunFrameLoop with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (d2_RunFriedhofDialog:51-54).
+- While waiting for the server the dialog pumps main_RunFrameLoop with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (d2_RunFriedhofDialog:55-58).

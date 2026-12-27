@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_RunWalkToRandomDummy` | C source | RELOC | GOLDTL `0x0040b7f0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_RunWalkToRandomDummy` | C source | EXACT | GOLDTL `0x0040b7f0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

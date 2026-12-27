@@ -177,7 +177,7 @@
         "Release"
       ],
       "doc": "Device loss releases the blended mesh of every model; it is created again on the next animated draw.",
-      "src": "d3_ResetDeviceObjects:11"
+      "src": "d3_ResetDeviceObjects:12"
     },
     {
       "from": "created",
@@ -188,7 +188,7 @@
         "m_FreeTracked"
       ],
       "doc": "Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data.",
-      "src": "d3_ReleaseAGFMesh:38"
+      "src": "d3_ReleaseAGFMesh:39"
     },
     {
       "from": "none",
@@ -198,7 +198,7 @@
         "m_FreeTracked"
       ],
       "doc": "A model without a blended mesh is freed.",
-      "src": "d3_ReleaseAGFMesh:34"
+      "src": "d3_ReleaseAGFMesh:35"
     }
   ],
   "notes": [

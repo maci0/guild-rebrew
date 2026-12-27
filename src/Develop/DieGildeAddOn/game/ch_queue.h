@@ -20,11 +20,6 @@ int ch_ClearActionQueue(void* object);
 void ch_ValidateActionLinks(void* object, void* task);
 char* ch_InsertAction(char* object, char* position, int kind, ...);
 
-/* Native startup clears exactly 64 entries; declaration only, owner unresolved. */
-/* ADDRESS: GOLDTL 0x014d0c40 */
-/* ADDRESS: GOLD 0x01469700 */
-extern CH_ACTION_DECLARATION ch_ActionDefinitions[64];
-
 #ifndef REBREW_SERVER
 unsigned int ch_BuildWalkPath(int rec, int gridContext);
 #endif

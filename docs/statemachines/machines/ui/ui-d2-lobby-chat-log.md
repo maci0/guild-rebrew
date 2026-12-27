@@ -81,11 +81,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lb_GetFirstChatRecord` | C source | RELOC | GOLDTL `0x004ce000` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_GetNextChatRecord` | C source | RELOC | GOLDTL `0x004ce040` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_ResetChatLog` | C source | RELOC | GOLDTL `0x004ce080` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_AppendChatLog` | C source | RELOC | GOLDTL `0x004cdf40` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `d2_RefreshNetLobbyChatLog` | C source | RELOC | GOLDTL `0x005941e0` | [`lobby.c`](../../../../src/Develop/DieGildeAddOn/windows/lobby.c) |
+| `lb_GetFirstChatRecord` | C source | EXACT | GOLDTL `0x004ce000` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_GetNextChatRecord` | C source | EXACT | GOLDTL `0x004ce040` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_ResetChatLog` | C source | EXACT | GOLDTL `0x004ce080` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_AppendChatLog` | C source | EXACT | GOLDTL `0x004cdf40` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `d2_RefreshNetLobbyChatLog` | C source | EXACT | GOLDTL `0x005941e0` | [`lobby.c`](../../../../src/Develop/DieGildeAddOn/windows/lobby.c) |
 
 ## Notes
 

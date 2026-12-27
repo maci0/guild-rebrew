@@ -384,7 +384,6 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLDDETL)
 /* Inferred helper name; original operand-homed assembly is documented in
  * docs/msvc6-allocator.md and the target-scoped source evidence. */
 __inline static void fill0(char* dst, int size)
@@ -430,9 +429,8 @@ __inline static void fill0(char* dst, int size)
 	/* clang-format on */
 #endif
 }
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00401d10 */
 char SaveBMP8(char* path, int width, int height, unsigned char* pixels, unsigned char* palette)
 {
@@ -482,7 +480,6 @@ char SaveBMP8(char* path, int width, int height, unsigned char* pixels, unsigned
 
 #endif
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLD 0x00401b90 */
 /* ADDRESS: GOLDTL 0x00401ed0 */
 /* ADDRESS: GOLDDE 0x00401b90 */
@@ -536,9 +533,6 @@ char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* Averages the palette colour of an 8-bit image, weighted by pixel count. */
 /* ADDRESS: GOLDTL 0x00402090 */
 char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
@@ -632,5 +626,3 @@ char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 	m_FreeTracked(pix);
 	return r;
 }
-
-#endif

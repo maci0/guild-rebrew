@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/bard_event.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -159,7 +161,6 @@ void cm_RequestAllocSpieler(int, int, int, char*, int, int, int, int);
 void cm_RequestSysMessage(char, char*);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 float amt_GetOfficeAffinityScore(unsigned char*, int);
-extern unsigned char g_entity_base[];
 void cm_SendCopyEntityData(char* msg);
 int __ftol(void);
 int gm_GetRangeStatId(int, int);
@@ -270,7 +271,7 @@ unsigned short gm_PickRandomGedichtVariant(int id)
 	BARD_EVENT* p;
 
 	variantId = 0x1e2b;
-	p = gm_GetBardEventEntry(id);
+	p = (BARD_EVENT*) gm_GetBardEventEntry(id);
 	if (p != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (p->f_8 == 0) {
@@ -364,7 +365,7 @@ void gm_ApplyBardPoemEffect(unsigned char* entity, int cost, int event_id)
 	}
 	if (p->f_0 == 1) {
 		for (i = 0; i < 768; i++) {
-			rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
+			rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);
 			if (rec->entity_id.s32 != ((ENTITY_SLOT*) entity)->entity_id.s32 &&
 				gm_MapEntityStatRange(rec->occupation_code.u8) == p->f_4) {
 				cm_RequestCopyEntityData(
@@ -395,7 +396,7 @@ unsigned int hmt_CreateBinaryFile(void)
 
 	memset(&hist, 0, sizeof(hist));
 
-	GetModuleFileNameA((HMODULE) main_Instance, path, 0x104);
+	GetModuleFileNameA((HMODULE) (*(int*) (&app_RuntimeRecords.main_AppInstance)), path, 0x104);
 	p = strrchr(path, '\\');
 	p[1] = 0;
 	strcat(path, "historical.ini");
@@ -446,7 +447,7 @@ unsigned int hmt_CreateBinaryFile(void)
 		GetPrivateProfileStringA(key, "end", "-1", buf, 0x100, path);
 		hist.r0[i].end = atoi(buf);
 	}
-	if (hmt_WriteHistoricalDfn(&hist) != 0) {
+	if (hmt_WriteHistoricalDfn((struct hist_4ac9c0*) &hist) != 0) {
 		goto err;
 	}
 	m_FreeTracked(hist.r1);
@@ -543,7 +544,7 @@ int gm_LoadHistoricalTable(void)
 	gm_NextHistoricalOfficeId = -1;
 	gm_NextHistoricalRulerId = -1;
 	amt_SelectedSpecialOfficeIdx = -1;
-	r = ai_LoadHistoricalDfn(&hst_HistoricalEntryCount);
+	r = ai_LoadHistoricalDfn((Table*) &hst_HistoricalEntryCount);
 	if (r == 0) {
 		gm_NextHistoricalOfficeId = hst_HistoricalOfficeEntries->key;
 		gm_NextHistoricalRulerId = hst_HistoricalRulerEntries->key;
@@ -682,7 +683,7 @@ void amt_RetireExpiredRulers(void)
 	int lim;
 	int i;
 
-	lim = (*(int*) &gm_GameTime) + 0x578;
+	lim = (*(int*) &gm_ClockTimestampNow) + 0x578;
 	if (amt_FindOfficeSlotByType(0x26, &a) == 0) {
 		return;
 	}
@@ -692,16 +693,17 @@ void amt_RetireExpiredRulers(void)
 	e1 = gm_LookupEntityRecordById(a.id);
 	e2 = gm_LookupEntityRecordById(b.id);
 	if (a.id != -1 && gm_CurrentHistoricalRulerId != -1) {
-		r = gm_LookupHistoricalEntry(gm_CurrentHistoricalRulerId, &out);
+		r = (int*) gm_LookupHistoricalEntry(gm_CurrentHistoricalRulerId, &out);
 		if (r != 0 && r[2] <= lim) {
 			amt_SendOfficeCommand(a.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(a.id, 1);
 			if (e1 != 0) {
 				io_FormatTextBuffer(buf, 0x42b2, *e1);
 				for (i = 0; i < 768; i++) {
-					if (gm_EntitySlotTable[i * 540 + 2] == 6 || gm_EntitySlotTable[i * 540 + 2] == 7) {
+					if (((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 6 ||
+						((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 7) {
 						he_PostEntityMessage(
-							*(int*) (gm_EntitySlotTable + i * 540 + 4),
+							*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 4),
 							-1,
 							buf,
 							0,
@@ -714,16 +716,17 @@ void amt_RetireExpiredRulers(void)
 		}
 	}
 	if (b.id != -1 && gm_CurrentHistoricalOfficeId != -1) {
-		r = gm_LookupHistoricalEntry(gm_CurrentHistoricalOfficeId, &out);
+		r = (int*) gm_LookupHistoricalEntry(gm_CurrentHistoricalOfficeId, &out);
 		if (r != 0 && r[2] <= lim) {
 			amt_SendOfficeCommand(b.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(b.id, 1);
 			if (e2 != 0) {
 				io_FormatTextBuffer(buf, 0x42b4, *e2);
 				for (i = 0; i < 768; i++) {
-					if (gm_EntitySlotTable[i * 540 + 2] == 6 || gm_EntitySlotTable[i * 540 + 2] == 7) {
+					if (((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 6 ||
+						((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 7) {
 						he_PostEntityMessage(
-							*(int*) (gm_EntitySlotTable + i * 540 + 4),
+							*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 4),
 							-1,
 							buf,
 							0,
@@ -774,7 +777,7 @@ void amt_SpawnHistoricalOfficeHolders(void)
 	int limit;
 	char* p;
 
-	limit = (*(int*) &gm_GameTime) + 0x578;
+	limit = (*(int*) &gm_ClockTimestampNow) + 0x578;
 	if (amt_FindOfficeSlotByType(0x26, a) == 0) {
 		return;
 	}
@@ -839,10 +842,10 @@ void amt_NominateSpecialOfficeCandidates(void)
 	ENTITY_RECORD* rec;
 	float f;
 
-	if (gm_GameTime.a < 4) {
+	if (gm_ClockTimestampNow.a < 4) {
 		return;
 	}
-	idx = gm_GameTime.a % 4;
+	idx = gm_ClockTimestampNow.a % 4;
 	if (idx == 0) {
 		return;
 	}
@@ -858,7 +861,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 	}
 	memset(hits, 0, sizeof(hits));
 	count = 0;
-	p = (char*) ((int) gm_EntitySlotTable) + 2;
+	p = (char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable)) + 2;
 	do {
 		rec = (ENTITY_RECORD*) (p - 2);
 		if (!(excludedMask & *(int*) (p + 0x1ca)) && (requiredMask & *(int*) (p + 0x1ca)) &&
@@ -879,7 +882,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 			}
 		}
 		p += 0x21c;
-	} while ((int) p < ((int) gm_EntitySlotTable + 0x65402));
+	} while ((int) p < ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x65402));
 	if (count >= 4) {
 		count = 4;
 	}
@@ -948,7 +951,7 @@ void amt_VacateSpecialOffice(void)
 	int info[6];
 	int n;
 
-	n = (*(int*) &gm_GameTime);
+	n = (*(int*) &gm_ClockTimestampNow);
 	if (n >= 4) {
 		n = n % 4;
 		if (n != 0) {
@@ -991,7 +994,7 @@ void amt_AssignSpecialOffices(void)
 	}
 	memset(hits, 0, sizeof(hits));
 	count = 0;
-	rec = gm_EntitySlotTable;
+	rec = ((char*) spiel_ActorSlots.gm_EntitySlotTable);
 	do {
 		if (count >= 4) {
 			break;
@@ -1001,7 +1004,7 @@ void amt_AssignSpecialOffices(void)
 			count++;
 		}
 		rec += 0x21c;
-	} while ((int) rec < (int) g_entity_base);
+	} while ((int) rec < (int) spiel_ActorSlots.g_entity_base);
 	obj = amt_GetOfficeOverlord(id);
 	if (obj == 0) {
 		for (i = 0; i < count; i++) {
@@ -1030,14 +1033,14 @@ void amt_AssignSpecialOffices(void)
 			struct {
 				int year, hour, owner;
 			} selected;
-			selected.year = (*(int*) &gm_GameTime);
-			selected.hour = (*(int*) &gm_GameTimeHour);
+			selected.year = (*(int*) &gm_ClockTimestampNow);
+			selected.hour = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 			selected.owner = ((ENTITY_SLOT*) best)->entity_id.s32;
 			msg.timestamp.a = selected.year;
 			msg.timestamp.b = selected.hour;
 			selectedOwnerId = selected.owner;
-			msg.timestamp.c = gm_GameTimeSliceDword;
-			msg.timestamp.d = gm_GameTimeTailWord;
+			msg.timestamp.c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+			msg.timestamp.d = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 			msg.type = 0xa5;
 			msg.id = selectedOwnerId;
 			msg.building_id = -1;
@@ -1045,7 +1048,9 @@ void amt_AssignSpecialOffices(void)
 			msg.office_id = id;
 			msg.selected_owner_id = selectedOwnerId;
 			cm_SendCopyEntityData((char*) &msg);
-			for (rec = gm_EntitySlotTable + 2; (int) rec < (int) gm_EntitySlotTable + 0x65402; rec += 0x21c) {
+			for (rec = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2;
+				 (int) rec < (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x65402;
+				 rec += 0x21c) {
 				if (*(unsigned short*) (rec - 2) != 0xffff && rec - 2 != best && (*rec == 6 || *rec == 7)) {
 					msg.id = *(int*) (rec + 2);
 					cm_SendCopyEntityData((char*) &msg);
@@ -1104,7 +1109,7 @@ void gm_ReplenishOfficeCandidates(void)
 	kinds[1] = 21;
 	kinds[2] = 27;
 	for (i = 0; i < 768; i++) {
-		p = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
+		p = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);
 		if (p->mode >= 7 && (p->entity_state == 6 || p->entity_state == 7 || p->entity_state == 5 ||
 							 p->entity_state == 4 || p->entity_state == 3 || p->entity_state == 2)) {
 			k = 3;
@@ -1237,10 +1242,14 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	}
 	g->owner = owner;
 	g->bc = 0;
-	for (i = 0; i < 0x300; i++) {
-		for (j = 0; j < 0x300; j++) {
-			gm_EntityRelationMatrix[i][j] = (unsigned short) gm_RandomMod(0x40) - 0x20;
-			gm_RelationDeltaMatrix[i][j] = 0;
+	{
+		unsigned int ui;
+		for (ui = 0; ui < 0x300; ui++) {
+			for (j = 0; j < 0x300; j++) {
+				((char*) spiel_DiplomacyRecords.gm_EntityRelationMatrix)[ui * 0x300 + j] =
+					(unsigned short) gm_RandomMod(0x40) - 0x20;
+				((char*) spiel_DiplomacyDeltaStore.gm_RelationDeltaMatrix)[ui * 0x300 + j] = 0;
+			}
 		}
 	}
 	g->w50 = 0x7fff;
@@ -1260,10 +1269,14 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 		g->b80[i] = ((unsigned short) gm_RandomMod(0x2a) + 210.0f);
 	}
 	g->bd = 9;
-	gm_AddObjekt(g->handle, *(unsigned short*) (gm_TownRegionTable + gm_ActiveTownIndex * 0x2f4), 16000000);
+	gm_AddObjekt(
+		g->handle,
+		*(unsigned short*) (((char*) gm_TownBaseBlock.gm_TownTable + 0x54) + gm_ActiveTownIndex * 0x2f4),
+		16000000
+	);
 	k = 0xffff;
 	for (i = 0; i < 768 && k == 0xffff; i++) {
-		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6) {
+		if (((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_state == 6) {
 			k = i;
 		}
 	}
@@ -1280,10 +1293,10 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	strcpy(g->name, p + 0xc);
 	strcpy(g->title, p + 0x1c);
 	if (mode == 0x15) {
-		if ((*(int*) &gm_GameTime) > 0 && k != 0xffff) {
+		if ((*(int*) &gm_ClockTimestampNow) > 0 && k != 0xffff) {
 			io_FormatTextBuffer(buf, 0x42b3, g->id);
 			he_PostEntityMessage(
-				((ENTITY_RECORD*) gm_EntitySlotTable)[k].entity_id,
+				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k].entity_id,
 				-1,
 				buf,
 				0,
@@ -1295,10 +1308,10 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 		gm_AdvanceRulerHistoricalEntry();
 	}
 	else {
-		if ((*(int*) &gm_GameTime) > 0 && k != 0xffff) {
+		if ((*(int*) &gm_ClockTimestampNow) > 0 && k != 0xffff) {
 			io_FormatTextBuffer(buf, 0x42b5, g->id);
 			he_PostEntityMessage(
-				((ENTITY_RECORD*) gm_EntitySlotTable)[k].entity_id,
+				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k].entity_id,
 				-1,
 				buf,
 				0,
@@ -1371,7 +1384,6 @@ int gm_PickRandomType26HeadPortrait(void)
 
 #endif
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLD 0x004adf20 */
 /* ADDRESS: GOLDTL 0x004ae060 */
 /* ADDRESS: GOLDDE 0x004adf20 */
@@ -1379,5 +1391,3 @@ int gm_PickRandomHeadPortrait(void)
 {
 	return (gm_RandomMod(2) & 0xffff) + 0x639;
 }
-
-#endif

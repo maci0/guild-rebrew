@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateRouteMapControlStates` | C source | RELOC | GOLDTL `0x004bfca0` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
+| `d2_UpdateRouteMapControlStates` | C source | EXACT | GOLDTL `0x004bfca0` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
 
 ## Notes
 

@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateHeldObjectAttachment` | C source | RELOC | GOLDTL `0x004ce9e0` | [`gm_entity_lookup.c`](../../../../src/Develop/DieGildeAddOn/game/gm_entity_lookup.c) |
+| `ch_UpdateHeldObjectAttachment` | C source | EXACT | GOLDTL `0x004ce9e0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

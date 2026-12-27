@@ -95,7 +95,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `plt_SetPlantMapSlot` | C source | RELOC | GOLDTL `0x004bcda0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
+| `plt_SetPlantMapSlot` | C source | EXACT | GOLDTL `0x004bcda0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
 
 ## Notes
 

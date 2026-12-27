@@ -234,35 +234,35 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_ParseCommandline_2nd_Pass` | C source | RELOC | GOLDTL `0x004b2670` | [`hst_ParseCommandline_1st_Pass.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c) |
-| `hst_ParseCommandline_1st_Pass` | C source | RELOC | GOLDTL `0x004b24c0` | [`hst_ParseCommandline_1st_Pass.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c) |
-| `hst_HandleFest` | C source | RELOC | GOLDTL `0x004aff10` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleBelagerungStart` | C source | RELOC | GOLDTL `0x004affc0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleAufstand` | C source | RELOC | GOLDTL `0x004b0070` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_CmdBrand` | C source | RELOC | GOLDTL `0x004b0100` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleWirbelsturm` | C source | RELOC | GOLDTL `0x004b0190` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_CmdStadtkasse` | C source | RELOC | GOLDTL `0x004b0220` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleVermoegenSteuer` | C source | RELOC | GOLDTL `0x004b03e0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleVermoegen` | C source | RELOC | GOLDTL `0x004b04a0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleAnsehenBeiAmtstraegern` | C source | RELOC | GOLDTL `0x004b05e0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleKillPlayer` | C source | RELOC | GOLDTL `0x004b0720` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleStrafeHinrichtung` | C source | RELOC | GOLDTL `0x004b0780` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleStrafeKerker` | C source | RELOC | GOLDTL `0x004b0a20` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_CmdAmtstraegerInventarPlus` | C source | RELOC | GOLDTL `0x004b0a90` | [`hst_CmdAmtstraegerInventarPlus.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdAmtstraegerInventarPlus.c) |
-| `hst_HandleGesetz` | C source | RELOC | GOLDTL `0x004b0b30` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_HandleGesetzRel` | C source | RELOC | GOLDTL `0x004b0c90` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_HandleFaithChange` | C source | RELOC | GOLDTL `0x004b0e80` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_HandleAufruhr` | C source | RELOC | GOLDTL `0x004b1110` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_HandleGildensitzeBrach` | C source | RELOC | GOLDTL `0x004b11a0` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_AdjustMarketCategoryPrices` | C source | RELOC | GOLDTL `0x004b1320` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_HandleMercenaryPlunder` | C source | RELOC | GOLDTL `0x004b1740` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_CmdSoeldnerMarodieren` | C source | RELOC | GOLDTL `0x004b1820` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_CmdFernhandelRaubritter` | C source | RELOC | GOLDTL `0x004b1900` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_SendPlayerRoundNotice` | C source | RELOC | GOLDTL `0x004b19c0` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `gm_SendPlayerMorningEvents` | C source | RELOC | GOLDTL `0x004b1a90` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_TriggerDueEvent` | C source | RELOC | GOLDTL `0x004b1b60` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `gm_ParsePlagueCommand` | native disassembly | RELOC | GOLDTL `0x004b1d10` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_CmdInventarPlus` | C source | RELOC | GOLDTL `0x004b1dd0` | [`hst_scroll_cmds.c`](../../../../src/Develop/DieGildeAddOn/game/hst_scroll_cmds.c) |
+| `hst_ParseCommandline_2nd_Pass` | C source | EXACT | GOLDTL `0x004b2670` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_ParseCommandline_1st_Pass` | C source | EXACT | GOLDTL `0x004b24c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleFest` | C source | EXACT | GOLDTL `0x004aff10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleBelagerungStart` | C source | EXACT | GOLDTL `0x004affc0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleAufstand` | C source | EXACT | GOLDTL `0x004b0070` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_CmdBrand` | C source | EXACT | GOLDTL `0x004b0100` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleWirbelsturm` | C source | EXACT | GOLDTL `0x004b0190` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_CmdStadtkasse` | C source | EXACT | GOLDTL `0x004b0220` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleVermoegenSteuer` | C source | EXACT | GOLDTL `0x004b03e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleVermoegen` | C source | EXACT | GOLDTL `0x004b04a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleAnsehenBeiAmtstraegern` | C source | EXACT | GOLDTL `0x004b05e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleKillPlayer` | C source | EXACT | GOLDTL `0x004b0720` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleStrafeHinrichtung` | C source | EXACT | GOLDTL `0x004b0780` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleStrafeKerker` | C source | EXACT | GOLDTL `0x004b0a20` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_CmdAmtstraegerInventarPlus` | C source | EXACT | GOLDTL `0x004b0a90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleGesetz` | C source | EXACT | GOLDTL `0x004b0b30` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleGesetzRel` | C source | EXACT | GOLDTL `0x004b0c90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleFaithChange` | C source | EXACT | GOLDTL `0x004b0e80` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleAufruhr` | C source | EXACT | GOLDTL `0x004b1110` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleGildensitzeBrach` | C source | EXACT | GOLDTL `0x004b11a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_AdjustMarketCategoryPrices` | C source | EXACT | GOLDTL `0x004b1320` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleMercenaryPlunder` | C source | EXACT | GOLDTL `0x004b1740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_CmdSoeldnerMarodieren` | C source | EXACT | GOLDTL `0x004b1820` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_CmdFernhandelRaubritter` | C source | EXACT | GOLDTL `0x004b1900` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_SendPlayerRoundNotice` | C source | EXACT | GOLDTL `0x004b19c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `gm_SendPlayerMorningEvents` | C source | EXACT | GOLDTL `0x004b1a90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_TriggerDueEvent` | C source | EXACT | GOLDTL `0x004b1b60` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `gm_ParsePlagueCommand` | native disassembly | EXACT | GOLDTL `0x004b1d10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_CmdInventarPlus` | C source | EXACT | GOLDTL `0x004b1dd0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Sub-machines
 

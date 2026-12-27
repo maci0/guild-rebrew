@@ -58,16 +58,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not called | open |  | Eligible? | The player uses the privilege action. |  | `amt_CheckHighOfficeEligibility` | `d2_RunHighOfficePrivilegeDialog:7` |
-| 1 | Eligible? | automatic | `eligibility == -1` | Returned | The standard 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_RunHighOfficePrivilegeDialog:10` |
-| 2 | Eligible? | automatic | `eligibility != 1` | Returned | With fewer than 8 player points at +0x194, d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing. |  | `d2_CheckActionBlocker` | `d2_RunHighOfficePrivilegeDialog:13` |
-| 3 | Eligible? | automatic |  | Which title? | The player may use the privilege. The guild master title now decides which dialog opens. |  |  | `d2_RunHighOfficePrivilegeDialog:16` |
-| 4 | Which title? | automatic | `grade == 0x1e` | d2_OpenTargetPicker | This master may dismiss an office holder. |  | `d2_OpenTargetPicker` | `d2_RunHighOfficePrivilegeDialog:22` |
-| 5 | Which title? | automatic | `grade == 0x1f \|\| grade == 0x21` | d2_RunAmtChamberMenu (discord) | These masters may sow discord in an office chamber. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:25` |
-| 6 | Which title? | automatic | `grade == 0x20` | d2_RunAmtChamberMenu (feud) | This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:28` |
-| 7 | Which title? | automatic |  | Returned | Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:30` |
-| 8 | d2_OpenTargetPicker | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:30` |
-| 9 | d2_RunAmtChamberMenu (discord) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:30` |
-| 10 | d2_RunAmtChamberMenu (feud) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:30` |
+| 1 | Eligible? | automatic | `eligibility == -1` | Returned | The standard 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_RunHighOfficePrivilegeDialog:12` |
+| 2 | Eligible? | automatic | `eligibility != 1` | Returned | With fewer than 8 player points at +0x194, d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing. |  | `d2_CheckActionBlocker` | `d2_RunHighOfficePrivilegeDialog:16` |
+| 3 | Eligible? | automatic |  | Which title? | The player may use the privilege. The guild master title now decides which dialog opens. |  |  | `d2_RunHighOfficePrivilegeDialog:21` |
+| 4 | Which title? | automatic | `grade == 0x1e` | d2_OpenTargetPicker | This master may dismiss an office holder. |  | `d2_OpenTargetPicker` | `d2_RunHighOfficePrivilegeDialog:29` |
+| 5 | Which title? | automatic | `grade == 0x1f \|\| grade == 0x21` | d2_RunAmtChamberMenu (discord) | These masters may sow discord in an office chamber. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:35` |
+| 6 | Which title? | automatic | `grade == 0x20` | d2_RunAmtChamberMenu (feud) | This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:38` |
+| 7 | Which title? | automatic |  | Returned | Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 8 | d2_OpenTargetPicker | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 9 | d2_RunAmtChamberMenu (discord) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 10 | d2_RunAmtChamberMenu (feud) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
 
 ## Events
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunHighOfficePrivilegeDialog` | C source | RELOC | GOLDTL `0x005aac20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunHighOfficePrivilegeDialog` | C source | EXACT | GOLDTL `0x005aac20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

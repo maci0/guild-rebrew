@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | use |  | Effect running | The owner uses the object (outside this file). | `active = 1` |  | `gm_TickStampedItems:29` |
-| 1 | Effect running | sweep | `!has_duration` | Not running | The object type has no duration at all, so a stray active flag is cleared. | `active = 0` |  | `gm_TickStampedItems:72` |
-| 2 | Effect running | sweep | `left - elapsed < 0` | Expired | Time is up. An owner of kind 6 gets the message "the effect of ... has ended" (text 0x1bc9), object 0x178 (Stink Bomb) also clears mask 0x20 of the 2-byte field +0x5a of its target building, and the object is sold off (removed) only when the owner is simulated on this machine and is not of kind 7. | `left -= elapsed`<br>`active = 0` | `gm_GetElapsedMinutes` `io_FormatTextBuffer` `he_PostEntityMessage` `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `gm_IsLocalSimEntity` `cm_SendSellObjekt` | `gm_TickStampedItems:37` |
-| 3 | Effect running | sweep |  | Effect running | The elapsed minutes are subtracted and the stamp is set to now. | `left -= elapsed` | `gm_GetElapsedMinutes` | `gm_TickStampedItems:32` |
+| 0 | Not running | use |  | Effect running | The owner uses the object (outside this file). | `active = 1` |  | `gm_TickStampedItems:33` |
+| 1 | Effect running | sweep | `!has_duration` | Not running | The object type has no duration at all, so a stray active flag is cleared. | `active = 0` |  | `gm_TickStampedItems:89` |
+| 2 | Effect running | sweep | `left - elapsed < 0` | Expired | Time is up. An owner of kind 6 gets the message "the effect of ... has ended" (text 0x1bc9), object 0x178 (Stink Bomb) also clears mask 0x20 of the 2-byte field +0x5a of its target building, and the object is sold off (removed) only when the owner is simulated on this machine and is not of kind 7. | `left -= elapsed`<br>`active = 0` | `gm_GetElapsedMinutes` `io_FormatTextBuffer` `he_PostEntityMessage` `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `gm_IsLocalSimEntity` `cm_SendSellObjekt` | `gm_TickStampedItems:43` |
+| 3 | Effect running | sweep |  | Effect running | The elapsed minutes are subtracted and the stamp is set to now. | `left -= elapsed` | `gm_GetElapsedMinutes` | `gm_TickStampedItems:37` |
 
 ## Events
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_TickStampedItems` | C source | RELOC | GOLDTL `0x005c6310` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `gm_TickStampedItems` | C source | EXACT | GOLDTL `0x005c6310` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

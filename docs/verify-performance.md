@@ -37,6 +37,10 @@ The configured `unshare` backend runs inside pinned toolchain image filesystems.
 Docker prepares those images; there is no host compiler fallback. See the
 [build prerequisites](build.md#prerequisites) for backend requirements.
 
+Metadata reads from ignored `rebrew-metadata.sqlite3` first and writes to both
+SQLite and tracked TOML (`read_backends` / `write_backends = ["sqlite", "toml"]`).
+Use `uv run --frozen rebrew metadata reconcile` if a writer is interrupted.
+
 ## Diagnose a slow check
 
 Separate time waiting for compiler/metadata locks from actual compilation. Record

@@ -117,7 +117,7 @@
    "to": "closed",
    "event": "click-decline",
    "doc": "The player declines the pact.",
-   "src": "d2_RunDeathPactDialog:62"
+   "src": "d2_RunDeathPactDialog:63"
   },
   {
    "from": "offer",

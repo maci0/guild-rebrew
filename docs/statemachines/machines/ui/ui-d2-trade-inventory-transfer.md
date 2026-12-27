@@ -116,7 +116,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTradeInventoryPanel` | native disassembly | RELOC | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunTradeInventoryPanel` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

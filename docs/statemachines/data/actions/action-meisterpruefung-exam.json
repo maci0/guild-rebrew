@@ -205,7 +205,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungExam:47",
+      "src": "he_RunMeisterpruefungExam:48",
       "doc": "The player takes the share: the stake goes from the house to the city and a kind 0x56 action (HE_EVT_BETEILIGUNG, counter 4, code 0x11) is requested that pays out the result later."
     },
     {
@@ -217,7 +217,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungExam:67",
+      "src": "he_RunMeisterpruefungExam:70",
       "doc": "The player declines the offer. The popup closes and nothing else happens here."
     },
     {
@@ -225,7 +225,7 @@
       "to": "s1",
       "event": "tick",
       "doc": "Other button values are ignored.",
-      "src": "he_RunMeisterpruefungExam:72"
+      "src": "he_RunMeisterpruefungExam:75"
     },
     {
       "from": "cancelled",

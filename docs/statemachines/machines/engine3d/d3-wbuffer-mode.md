@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetZEnableMode` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
+| `d3_SetZEnableMode` | C source | EXACT | GOLDTL `0x00436f70` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3_SetZEnable` | C source | RELOC | GOLD `0x00437060` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3d_ReleaseRenderDevice` | C source | RELOC | GOLD `0x004370e0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3d_CreateRenderDevice` | native disassembly | RELOC | GOLD `0x00436160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
@@ -72,5 +72,5 @@ stateDiagram-v2
 
 - Gold d3_SetZEnable also stores the render state value at 0x00fe79a0 (d3_SetZEnable:6) and logs a device error at line 0x2bb of d3d.c when the call fails.
 - Gold d3d_CreateRenderDevice clears 0x0063342d at its start (d3d_CreateRenderDevice:7; the store was checked in native at 0x00436174).
-- TL d2_OpenJournalBook (d2_OpenJournalBook:94) and Gold d2_OpenJournalBook (GOLD.d2_OpenJournalBook:62) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
+- TL d2_OpenJournalBook (d2_OpenJournalBook:98) and Gold d2_OpenJournalBook (GOLD.d2_OpenJournalBook:62) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
 - The TL setter is named d3_SetZEnableMode in source, but it writes render state 7 (D3DRS_ZENABLE) and the flag it compares is d3_WBufferEnabled.

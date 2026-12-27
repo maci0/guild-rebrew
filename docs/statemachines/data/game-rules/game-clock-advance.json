@@ -81,14 +81,14 @@
         "gm_AddTime"
       ],
       "doc": "The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds.",
-      "src": "gm_AdvanceGameClock:11"
+      "src": "gm_AdvanceGameClock:13"
     },
     {
       "from": "running",
       "to": "day-over",
       "event": "tick",
       "doc": "The current or the previous hour is 23, so no more time is added today.",
-      "src": "gm_AdvanceGameClock:7"
+      "src": "gm_AdvanceGameClock:9"
     },
     {
       "from": "day-over",
@@ -99,14 +99,14 @@
         "gm_AddTime"
       ],
       "doc": "A new day has begun and both hour values are below 23 again, so the clock runs.",
-      "src": "gm_AdvanceGameClock:11"
+      "src": "gm_AdvanceGameClock:13"
     },
     {
       "from": "day-over",
       "to": "day-over",
       "event": "tick",
       "doc": "Still the end of the day. Nothing is added.",
-      "src": "gm_AdvanceGameClock:7"
+      "src": "gm_AdvanceGameClock:9"
     }
   ],
   "notes": [

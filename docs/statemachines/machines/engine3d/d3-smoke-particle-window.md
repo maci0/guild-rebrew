@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSmokeParticles` | C source | RELOC | GOLDTL `0x00417f00` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_UpdateSmokeParticles` | C source | EXACT | GOLDTL `0x00417f00` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 

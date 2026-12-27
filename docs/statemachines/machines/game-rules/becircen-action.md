@@ -58,10 +58,10 @@ stateDiagram-v2
 | 3 | NPC or player | automatic | `!is_player` | Returned | The AI person charms the target: the points are spent and the favor between the two rises by the computed amount (effective role level difference + 10, times the points). 0x10 is returned. The only caller, gm_HandleBecircenPrivilege:16,28, discards the value and returns 2 or 10. | `ap -= amount`<br>`ret = 0x10` | `gm_CalcBecircenFavor` `cm_RequestModifyHealth` `cm_RequestCopyEntityData` | `gm_HandleBecircen:19` |
 | 4 | NPC or player | automatic |  | Target picker open | The human player is shown the list of persons to pick a target. |  | `d2_OpenTargetPicker` | `gm_HandleBecircen:38` |
 | 5 | Target picker open | picked |  | Becircen dialog | The player chose a target and the picker calls d2_ShowBecircenDialog for it. gm_HandleBecircen returns 1 when the picker returns nonzero. | `ret = 1` | `d2_ShowBecircenDialog` | `gm_HandleBecircen:39` |
-| 6 | Becircen dialog | automatic | `same_gender` | Returned | The chosen person has the player's gender. A message box (text 0x1db1 with 0x1db2 or 0x1db3 by gender) refuses the charm and nothing is spent. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_ShowBecircenDialog:79` |
-| 7 | Becircen dialog | ok | `blocker_ok` | Returned | The player confirms: the chosen points are spent, the target's favor toward the player rises by the amount gm_CalcBecircenFavor computes, and a message (text 0x1db5) names the target. | `ap -= amount` | `gm_CalcBecircenFavor` `cm_RequestModifyHealth` `cm_RequestCopyEntityData` `d2_ShowModalMessageBox` | `d2_ShowBecircenDialog:98` |
-| 8 | Becircen dialog | cancel |  | Returned | The player backs out with the cancel button. Nothing is spent. |  |  | `d2_ShowBecircenDialog:125` |
-| 9 | Becircen dialog | right-click |  | Returned | A right click closes the dialog like cancel. Nothing is spent. |  |  | `d2_ShowBecircenDialog:129` |
+| 6 | Becircen dialog | automatic | `same_gender` | Returned | The chosen person has the player's gender. A message box (text 0x1db1 with 0x1db2 or 0x1db3 by gender) refuses the charm and nothing is spent. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_ShowBecircenDialog:85` |
+| 7 | Becircen dialog | ok | `blocker_ok` | Returned | The player confirms: the chosen points are spent, the target's favor toward the player rises by the amount gm_CalcBecircenFavor computes, and a message (text 0x1db5) names the target. | `ap -= amount` | `gm_CalcBecircenFavor` `cm_RequestModifyHealth` `cm_RequestCopyEntityData` `d2_ShowModalMessageBox` | `d2_ShowBecircenDialog:104` |
+| 8 | Becircen dialog | cancel |  | Returned | The player backs out with the cancel button. Nothing is spent. |  |  | `d2_ShowBecircenDialog:135` |
+| 9 | Becircen dialog | right-click |  | Returned | A right click closes the dialog like cancel. Nothing is spent. |  |  | `d2_ShowBecircenDialog:139` |
 | 10 | Target picker open | picker-cancelled |  | Returned | The player left the picker. Nothing happens. | `ret = 0` |  | `gm_HandleBecircen:42` |
 
 ## Events
@@ -91,9 +91,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleBecircen` | C source | RELOC | GOLDTL `0x005d70c0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `d2_ShowBecircenDialog` | C source | RELOC | GOLDTL `0x005d6ea0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `gm_HandleBecircen` | C source | EXACT | GOLDTL `0x005d70c0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_ShowBecircenDialog` | C source | EXACT | GOLDTL `0x005d6ea0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 
-- d2_ShowBecircenDialog (GoldTL 0x005d6ea0, RELOC) was read. OK with a failing d2_CheckActionBlocker leaves the dialog open (d2_ShowBecircenDialog:100). Whether d2_OpenTargetPicker passes the callback's result back as its return value was not traced, so ret = 1 is set when the picker reports a pick.
+- d2_ShowBecircenDialog (GoldTL 0x005d6ea0, RELOC) was read. OK with a failing d2_CheckActionBlocker leaves the dialog open (d2_ShowBecircenDialog:106). Whether d2_OpenTargetPicker passes the callback's result back as its return value was not traced, so ret = 1 is set when the picker reports a pick.

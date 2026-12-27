@@ -4,35 +4,53 @@
 #define d2_BlitRleShapePal16 d2_BlitRleShapePal16_in_header
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Units/d2.v1/d2_storage.h"
 
 #if defined(REBREW_GOLD)
 #undef d2_BlitRleShapePal16
 #endif
 /* clang-format on */
 
+#if defined(REBREW_GOLDDETL)
+#define shp_SuppressDraw shp_Storage.shp_SuppressDraw
+#define SHP_HALF_PIXEL_MASK16 shp_Storage.shp_HalfPixelMask16
+#elif defined(REBREW_GOLD)
+#define shp_SuppressDraw shp_Storage.shp_SuppressDraw
+#define d2_DarkenRectWidth shp_Storage.d2_DarkenRectWidth
+#define shp_FillColor32 shp_Storage.shp_FillColor32
+#define shp_BlitHeight shp_Storage.shp_BlitHeight
+#define shp_HalfPixelMask32 shp_Storage.shp_HalfPixelMask32
+#define shp_PaletteLookup16 shp_Storage.shp_PaletteLookup16
+#define shp_BlitMode shp_Storage.shp_BlitMode
+#define d2_RleClipStartX shp_blit_Data.d2_RleClipStartX
+#define SHP_HALF_PIXEL_MASK16 shp_blit_Data.shp_HalfPixelMask16
+#else
+#define SHP_HALF_PIXEL_MASK16 shp_blit_Data.shp_HalfPixelMask16
+#endif
+
 #if defined(REBREW_GOLD)
 /* A 6-byte `jz` to the next instruction. The MSVC 6 inline assembler shrinks
  * `jz LABEL` to 2 bytes but keeps `jz $+6` at full size. clang's inline
  * assembler parser (used only by clang-tidy) has no `$`, so it sees a nop. */
+#ifdef __clang__
+#define JZ_NEXT_LONG nop
+#else
 #define JZ_NEXT_LONG jz $ + 6
+#endif
 extern unsigned short* shp_ColorRemapTable16;
 void d2_DarkenRect16(unsigned int*, unsigned int, int);
 int d2_RleClipCurX;
 int d2_RleClipY;
-int d2_RleClipStartX;
 #endif
 
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
-extern unsigned int shp_HalfPixelMask32;
-int d2_RleSpriteRowSkip;
+SHP_BLIT_DATA shp_blit_Data;
 
 #if defined(REBREW_GOLD)
 int d2_RleSpriteDataOffset = 50;
 #else
-int d2_RleSpriteDataOffset;
 #endif
-int d2_RleSpriteRows;
 
 #if defined(REBREW_GOLD)
 unsigned short shp_ColorMask16;
@@ -40,13 +58,7 @@ unsigned short shp_ColorMask16;
 unsigned char shp_ActivePalette[1024];
 
 #if defined(REBREW_GOLD)
-int shp_SuppressDraw;
-int d2_DarkenRectWidth;
-unsigned int shp_FillColor32;
-unsigned int shp_BlitHeight;
 unsigned int shp_ColorMask32;
-unsigned short* shp_PaletteLookup16;
-unsigned char shp_BlitMode;
 
 /* ADDRESS: GOLD 0x0047ce50 */
 /* ADDRESS: GOLDDE 0x0047ce60 */
@@ -116,8 +128,8 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	dst = (unsigned int*) dst_bits;
 	rowStep = d2_RenderSurfaceWidth - ((short*) sprite)[3];
 	rowStep <<= 1;
-	d2_RleSpriteRowSkip = rowStep;
-	d2_RleSpriteRows = tmp;
+	shp_blit_Data.d2_RleSpriteRowSkip = rowStep;
+	shp_blit_Data.d2_RleSpriteRows = tmp;
 	d2_RleSpriteDataOffset = 0x32;
 	tmp = x;
 	tmp <<= 1;
@@ -131,15 +143,15 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		tmp <<= 2;
 		off += tmp;
 		d2_RleSpriteDataOffset = *(int*) ((char*) sprite + off);
-		d2_RleSpriteRows -= clipTop;
+		shp_blit_Data.d2_RleSpriteRows -= clipTop;
 		curY = d2_ClipTop;
 	}
 	over = y;
 	over += ((unsigned short*) sprite)[5];
 	over -= d2_ClipBottom;
 	if (over > 0) {
-		d2_RleSpriteRows -= over;
-		if (d2_RleSpriteRows <= 0) {
+		shp_blit_Data.d2_RleSpriteRows -= over;
+		if (shp_blit_Data.d2_RleSpriteRows <= 0) {
 			return;
 		}
 	}
@@ -147,7 +159,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	uoff <<= 1;
 	uoff *= (unsigned int) curY;
 	dst = (unsigned int*) ((char*) dst + uoff);
-	rows = d2_RleSpriteRows;
+	rows = shp_blit_Data.d2_RleSpriteRows;
 	if (rows == 0) {
 		return;
 	}
@@ -182,7 +194,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			rows--;
 		} while (rows != 0);
 		return;
@@ -214,7 +226,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			rows--;
 		} while (rows != 0);
 		return;
@@ -231,7 +243,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 					if (cnt & 1) {
 						tmpS = *(unsigned short*) dst;
 						tmpS >>= 1;
-						tmpS &= shp_HalfPixelMask16;
+						tmpS &= SHP_HALF_PIXEL_MASK16;
 						*(unsigned short*) dst = tmpS;
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
@@ -245,7 +257,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 				src = (unsigned short*) ((char*) src + cnt);
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			rows--;
 		} while (rows != 0);
 		return;
@@ -273,7 +285,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			rows--;
 		} while (rows != 0);
 		return;
@@ -303,7 +315,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 				src = (unsigned short*) ((char*) src + cnt);
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			rows--;
 		} while (rows != 0);
 		return;
@@ -366,11 +378,11 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		mov ebp, dword ptr d2_RenderSurfaceWidth  ; surface width in pixels
 		sub bp, word ptr [esi+6]                  ; minus shape width (16-bit)
 		shl ebp, 1                                ; in bytes
-		mov dword ptr d2_RleSpriteRowSkip, ebp    ; row skip after each drawn row
+		mov dword ptr [shp_blit_Data], ebp    ; row skip after each drawn row
 		xor ebx, ebx
 		mov bx, word ptr [esi+0ah]                ; ebx = shape height
-		mov dword ptr d2_RleSpriteRows, ebx       ; rows to draw = height
-		mov dword ptr d2_RleSpriteDataOffset, 32h ; first row data follows the 0x32-byte header
+		mov dword ptr [shp_blit_Data + 0x8], ebx       ; rows to draw = height
+		mov dword ptr [shp_blit_Data + 0x4], 32h ; first row data follows the 0x32-byte header
 		add edi, eax                              ; destination += x offset
 		mov ebx, edx
 		mov ecx, dword ptr d2_ClipTop
@@ -380,8 +392,8 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		mov eax, esi
 		add eax, dword ptr [esi+02ah]             ; eax = row offset table
 		mov edx, dword ptr [eax + ecx*4]          ; offset of the first visible row
-		mov dword ptr d2_RleSpriteDataOffset, edx
-		sub dword ptr d2_RleSpriteRows, ecx       ; drop the rows clipped at the top
+		mov dword ptr [shp_blit_Data + 0x4], edx
+		sub dword ptr [shp_blit_Data + 0x8], ecx       ; drop the rows clipped at the top
 		mov ebx, dword ptr d2_ClipTop             ; first visible row = clip top
 	L095:
 		mov ecx, dword ptr d2_ClipBottom
@@ -390,15 +402,15 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		add ax, word ptr [esi+0ah]                ; y + height (16-bit add)
 		sub eax, ecx                              ; eax = rows below the clip window
 		jle L0b9                                  ; no rows below the window
-		sub dword ptr d2_RleSpriteRows, eax       ; drop them
-		cmp dword ptr d2_RleSpriteRows, 0         ; nothing left?
+		sub dword ptr [shp_blit_Data + 0x8], eax       ; drop them
+		cmp dword ptr [shp_blit_Data + 0x8], 0         ; nothing left?
 		jle L2f8                                  ; all rows clipped
 	L0b9:
 		mov eax, dword ptr d2_RenderSurfaceWidth  ; surface pitch
 		shl eax, 1                                ; x in bytes (2 bytes per pixel)
 		mul ebx                                   ; pitch * first visible row
 		add edi, eax                              ; destination += x offset
-		mov ebx, dword ptr d2_RleSpriteRows       ; ebx = rows left
+		mov ebx, dword ptr [shp_blit_Data + 0x8]       ; ebx = rows left
 		cmp ebx, 0
 		jz L2f8                                   ; no rows left
 		mov ax, word ptr [esi+6]
@@ -407,7 +419,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		mov word ptr d2_LastDrawnShapeHeight, ax  ; and height
 		xor eax, eax
 		mov al, byte ptr [esi+0dh]                ; al = draw mode byte of the header
-		add esi, dword ptr d2_RleSpriteDataOffset ; esi = first visible row data
+		add esi, dword ptr [shp_blit_Data + 0x4] ; esi = first visible row data
 		cmp al, 0                                 ; mode dispatch
 		jz L11a                                   ; mode 0
 		cmp al, 1
@@ -474,7 +486,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	L180:
 		dec edx
 		jnz L15b                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data]    ; next surface row
 		dec ebx
 		jnz L156                                  ; more rows
 		jmp L2f8                                  ; done
@@ -517,7 +529,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	L1e0:
 		dec edx
 		jnz L198                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data]    ; next surface row
 		dec ebx
 		jnz L193                                  ; more rows
 		jmp L2f8                                  ; done
@@ -560,7 +572,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	L240:
 		dec edx
 		jnz L1f8                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data]    ; next surface row
 		dec ebx
 		jnz L1f3                                  ; more rows
 		jmp L2f8                                  ; done
@@ -581,7 +593,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		jnc L27e                                  ; even count: no single pixel
 		mov bp, word ptr [edi]                    ; bp = surface pixel
 		shr bp, 1                                 ; halve every channel
-		and bp, word ptr shp_HalfPixelMask16      ; drop the bits shifted across channels
+		and bp, word ptr [shp_blit_Data + 0xc]      ; drop the bits shifted across channels
 		mov word ptr [edi], bp
 		add edi, 2                                ; next destination pixel
 	L27e:
@@ -591,7 +603,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	L285:
 		mov ebp, dword ptr [edi]                  ; two surface pixels
 		shr ebp, 1                                ; halve every channel
-		and ebp, dword ptr shp_HalfPixelMask32    ; drop the bits shifted across channels
+		and ebp, dword ptr [shp_Storage + 0x10]    ; drop the bits shifted across channels
 		mov dword ptr [edi], ebp
 		add edi, 4                                ; next destination pair
 		dec ecx
@@ -602,7 +614,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		add esi, ecx                              ; skip the unread span pixels
 		dec edx
 		jnz L258                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data]    ; next surface row
 		dec ebx
 		jnz L253                                  ; more rows
 		jmp L2f8                                  ; done
@@ -639,7 +651,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		add esi, ecx                              ; skip the unread span pixels
 		dec edx
 		jnz L2ba                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data]    ; next surface row
 		dec ebx
 		jnz L2b5                                  ; more rows
 		jmp L2f8                                  ; done
@@ -670,23 +682,23 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		return;
 	}
 	top = y;
-	d2_RleSpriteRows = height;
+	shp_blit_Data.d2_RleSpriteRows = height;
 	d2_RleSpriteDataOffset = 0x32;
 	dst = (char*) dst_bits + x * 2;
-	d2_RleSpriteRowSkip = (d2_RenderSurfaceWidth - *(short*) (shape + 6)) * 2;
+	shp_blit_Data.d2_RleSpriteRowSkip = (d2_RenderSurfaceWidth - *(short*) (shape + 6)) * 2;
 	if (d2_ClipTop - y > 0) {
 		d2_RleSpriteDataOffset = *(int*) (shape + *(int*) (shape + 0x2a) + (d2_ClipTop - y) * 4);
-		d2_RleSpriteRows -= d2_ClipTop - y;
+		shp_blit_Data.d2_RleSpriteRows -= d2_ClipTop - y;
 		top = d2_ClipTop;
 	}
 	over = y + height - d2_ClipBottom;
 	if (over > 0) {
-		d2_RleSpriteRows -= over;
-		if (d2_RleSpriteRows <= 0) {
+		shp_blit_Data.d2_RleSpriteRows -= over;
+		if (shp_blit_Data.d2_RleSpriteRows <= 0) {
 			return;
 		}
 	}
-	rows = d2_RleSpriteRows;
+	rows = shp_blit_Data.d2_RleSpriteRows;
 	dst += (unsigned int) (d2_RenderSurfaceWidth * 2) * (unsigned int) top;
 	if (rows == 0) {
 		return;
@@ -714,7 +726,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 				}
 			}
 		} while (--spans != 0);
-		dst += d2_RleSpriteRowSkip;
+		dst += shp_blit_Data.d2_RleSpriteRowSkip;
 	} while (--rows != 0);
 #else
 	/* Whole-body blitter. Inputs: x, y, dst_bits (surface base), sprite (shape header). Outputs:
@@ -751,11 +763,11 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		mov ebp, d2_RenderSurfaceWidth
 		sub bp, word ptr [esi+6]          ; surface width - shape width
 		shl ebp, 1                        ; in bytes: row skip
-		mov d2_RleSpriteRowSkip, ebp ; row skip
+		mov dword ptr [shp_blit_Data], ebp ; row skip
 		xor ebx, ebx
 		mov bx, word ptr [esi+0ah]
-		mov d2_RleSpriteRows, ebx ; rows = height
-		mov d2_RleSpriteDataOffset, 32h   ; first row starts after the header
+		mov dword ptr [shp_blit_Data + 0x8], ebx ; rows = height
+		mov dword ptr [shp_blit_Data + 0x4], 32h   ; first row starts after the header
 		add edi, eax                      ; destination += x * 2
 		mov ebx, edx                      ; ebx = first visible row = y
 		mov ecx, d2_ClipTop
@@ -765,8 +777,8 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		mov eax, esi
 		add eax, dword ptr [esi+2ah]      ; row offset table
 		mov edx, dword ptr [eax+ecx*4]    ; offset of the first visible row
-		mov d2_RleSpriteDataOffset, edx
-		sub d2_RleSpriteRows, ecx ; drop the clipped rows
+		mov dword ptr [shp_blit_Data + 0x4], edx
+		sub dword ptr [shp_blit_Data + 0x8], ecx ; drop the clipped rows
 		mov ebx, d2_ClipTop               ; first visible row = clip top
 	no_top_clip:
 		mov ecx, d2_ClipBottom
@@ -775,15 +787,15 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		add ax, word ptr [esi+0ah]        ; y + height (16-bit add)
 		sub eax, ecx                      ; rows below the clip window
 		jle no_bottom_clip
-		sub d2_RleSpriteRows, eax
-		cmp d2_RleSpriteRows, 0   ; nothing left to draw
+		sub dword ptr [shp_blit_Data + 0x8], eax
+		cmp dword ptr [shp_blit_Data + 0x8], 0   ; nothing left to draw
 		jle done
 	no_bottom_clip:
 		mov eax, d2_RenderSurfaceWidth
 		shl eax, 1                        ; surface pitch in bytes
 		mul ebx                           ; pitch * first visible row
 		add edi, eax                      ; destination row start
-		mov ebx, d2_RleSpriteRows ; ebx = rows to draw
+		mov ebx, dword ptr [shp_blit_Data + 0x8] ; ebx = rows to draw
 		cmp ebx, 0
 		je done
 		mov ax, word ptr [esi+6]
@@ -791,7 +803,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		mov ax, word ptr [esi+0ah]
 		mov d2_LastDrawnShapeHeight, ax
 		mov al, byte ptr [esi+0dh]        ; blend mode byte, unused by the copy loop
-		add esi, d2_RleSpriteDataOffset   ; esi = first row data
+		add esi, dword ptr [shp_blit_Data + 0x4]   ; esi = first row data
 	copy_row:
 		mov edx, dword ptr [esi]          ; edx = spans in this row
 		add esi, 4
@@ -855,7 +867,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	blend_span_done:
 		dec edx
 		jnz blend_span
-		add edi, d2_RleSpriteRowSkip
+		add edi, dword ptr [shp_blit_Data]
 		dec ebx
 		jnz blend_row
 		jmp done
@@ -897,7 +909,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	blend2_span_done:
 		dec edx
 		jnz blend2_span
-		add edi, d2_RleSpriteRowSkip
+		add edi, dword ptr [shp_blit_Data]
 		dec ebx
 		jnz blend2_row
 		jmp done
@@ -918,7 +930,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		jnc shadow_pairs
 		mov bp, word ptr [edi]            ; darken one pixel
 		shr bp, 1
-		and bp, shp_HalfPixelMask16
+		and bp, word ptr [shp_blit_Data + 0xc]
 		mov word ptr [edi], bp
 		add edi, 2
 	shadow_pairs:
@@ -928,7 +940,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	shadow_pair:
 		mov ebp, dword ptr [edi]          ; darken two pixels
 		shr ebp, 1
-		and ebp, shp_HalfPixelMask32 ; two-pixel half mask
+		and ebp, dword ptr [shp_Storage + 0x10] ; two-pixel half mask
 		mov dword ptr [edi], ebp
 		add edi, 4
 		dec ecx
@@ -939,7 +951,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 		add esi, ecx                      ; skip the unread sprite pixels
 		dec edx
 		jnz shadow_span
-		add edi, d2_RleSpriteRowSkip
+		add edi, dword ptr [shp_blit_Data]
 		dec ebx
 		jnz shadow_row
 		jmp done
@@ -994,28 +1006,28 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	}
 	pitch = d2_RenderSurfaceWidth;
 	rowStep = ((short) (pitch - ((short*) shape)[3])) << 1;
-	d2_RleSpriteRowSkip = rowStep;
-	d2_RleSpriteRows = sh;
+	shp_blit_Data.d2_RleSpriteRowSkip = rowStep;
+	shp_blit_Data.d2_RleSpriteRows = sh;
 	d2_RleSpriteDataOffset = 0x32;
 	clipTop = d2_ClipTop - y;
 	curY = y;
 	if (clipTop > 0) {
 		d2_RleSpriteDataOffset = *(int*) ((char*) shape + clipTop * 4 + *(int*) ((char*) shape + 0x2a));
-		d2_RleSpriteRows = (unsigned int) sh - (unsigned int) clipTop;
+		shp_blit_Data.d2_RleSpriteRows = (unsigned int) sh - (unsigned int) clipTop;
 		curY = d2_ClipTop;
 	}
 	over = y + sh16[5];
 	over -= d2_ClipBottom;
 	if (over > 0) {
-		d2_RleSpriteRows -= over;
-		if (d2_RleSpriteRows <= 0) {
+		shp_blit_Data.d2_RleSpriteRows -= over;
+		if (shp_blit_Data.d2_RleSpriteRows <= 0) {
 			return;
 		}
 	}
 	over = pitch << 1;
 	dst = (unsigned int*) (dstBase + x * 2);
 	dst = (unsigned int*) ((char*) dst + over * (unsigned int) curY);
-	rows = d2_RleSpriteRows;
+	rows = shp_blit_Data.d2_RleSpriteRows;
 	if (rows == 0) {
 		return;
 	}
@@ -1081,7 +1093,7 @@ mode1:
 				}
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) ((char*) src - 4)) * 2);
 			} while (--spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			d2_RleClipCurX = d2_RleClipStartX;
 		} while (--rows != 0);
 	}
@@ -1110,7 +1122,7 @@ mode2:
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) &src[1]) * 2 + 8);
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			d2_RleClipCurX = d2_RleClipStartX;
 			rows--;
 		}
@@ -1185,7 +1197,7 @@ mode5:
 				}
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) &src[1]) * 2);
 			} while (--spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			d2_RleClipCurX = d2_RleClipStartX;
 		} while (--rows != 0);
 	}
@@ -1212,7 +1224,7 @@ mode5:
 		mov esi, ecx                              ; esi = shape header
 		mov dword ptr d2_RleClipCurX, eax         ; current pixel column = x
 		mov dword ptr d2_RleClipY, edx            ; remember y
-		mov dword ptr d2_RleClipStartX, eax       ; row start column = x
+		mov dword ptr [shp_blit_Data], eax       ; row start column = x
 		shl eax, 1                                ; x in bytes (2 bytes per pixel)
 		xor ecx, ecx
 		mov ebx, edx
@@ -1226,10 +1238,10 @@ mode5:
 		mov ebp, dword ptr d2_RenderSurfaceWidth  ; surface width in pixels
 		sub bp, word ptr [esi+6]                  ; minus shape width (16-bit)
 		shl ebp, 1                                ; in bytes
-		mov dword ptr d2_RleSpriteRowSkip, ebp    ; row skip after each drawn row
+		mov dword ptr [shp_blit_Data + 0x4], ebp    ; row skip after each drawn row
 		xor ebx, ebx
 		mov bx, word ptr [esi+0ah]                ; ebx = shape height
-		mov dword ptr d2_RleSpriteRows, ebx       ; rows to draw = height
+		mov dword ptr [shp_blit_Data + 0x8], ebx       ; rows to draw = height
 		mov dword ptr d2_RleSpriteDataOffset, 32h ; first row data follows the 0x32-byte header
 		add edi, eax                              ; destination += x offset
 		mov ebx, edx
@@ -1241,7 +1253,7 @@ mode5:
 		add eax, dword ptr [esi+02ah]             ; eax = row offset table
 		mov edx, dword ptr [eax + ecx*4]          ; offset of the first visible row
 		mov dword ptr d2_RleSpriteDataOffset, edx
-		sub dword ptr d2_RleSpriteRows, ecx       ; drop the rows clipped at the top
+		sub dword ptr [shp_blit_Data + 0x8], ecx       ; drop the rows clipped at the top
 		mov ebx, dword ptr d2_ClipTop             ; first visible row = clip top
 	L0a5:
 		mov ecx, dword ptr d2_ClipBottom
@@ -1250,15 +1262,15 @@ mode5:
 		add ax, word ptr [esi+0ah]                ; y + height (16-bit add)
 		sub eax, ecx                              ; eax = rows below the clip window
 		jle L0c9                                  ; no rows below the window
-		sub dword ptr d2_RleSpriteRows, eax       ; drop them
-		cmp dword ptr d2_RleSpriteRows, 0         ; nothing left?
+		sub dword ptr [shp_blit_Data + 0x8], eax       ; drop them
+		cmp dword ptr [shp_blit_Data + 0x8], 0         ; nothing left?
 		jle L3d6                                  ; all rows clipped
 	L0c9:
 		mov eax, dword ptr d2_RenderSurfaceWidth  ; surface pitch
 		shl eax, 1                                ; x in bytes (2 bytes per pixel)
 		mul ebx                                   ; pitch * first visible row
 		add edi, eax                              ; destination += x offset
-		mov ebx, dword ptr d2_RleSpriteRows       ; ebx = rows left
+		mov ebx, dword ptr [shp_blit_Data + 0x8]       ; ebx = rows left
 		cmp ebx, 0
 		jz L3d6                                   ; no rows left
 		mov ax, word ptr [esi+6]
@@ -1319,7 +1331,7 @@ mode5:
 		dec edx
 		jnz L135                                  ; more spans in this row
 		add edi, ebp                              ; next surface row
-		mov eax, dword ptr d2_RleClipStartX
+		mov eax, dword ptr [shp_blit_Data]
 		mov dword ptr d2_RleClipCurX, eax         ; current pixel column = x
 		dec ebx
 		jnz L130                                  ; more rows
@@ -1359,8 +1371,8 @@ mode5:
 	L1f1:
 		dec edx
 		jnz L19f                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
-		mov ebp, dword ptr d2_RleClipStartX
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
+		mov ebp, dword ptr [shp_blit_Data]
 		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
 		dec ebx
 		jnz L19a                                  ; more rows
@@ -1401,7 +1413,7 @@ mode5:
 	L25d:
 		dec edx
 		jnz L215                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L210                                  ; more rows
 		jmp L3d6                                  ; done
@@ -1441,7 +1453,7 @@ mode5:
 	L2bd:
 		dec edx
 		jnz L275                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L270                                  ; more rows
 		jmp L3d6                                  ; done
@@ -1465,7 +1477,7 @@ mode5:
 		jnc L305                                  ; even count: no single pixel
 		mov bp, word ptr [edi]                    ; bp = surface pixel
 		shr bp, 1                                 ; halve every channel
-		and bp, word ptr shp_HalfPixelMask16      ; drop the bits shifted across channels
+		and bp, word ptr [shp_blit_Data + 0xc]      ; drop the bits shifted across channels
 		mov word ptr [edi], bp
 		add edi, 2                                ; next destination pixel
 	L305:
@@ -1481,7 +1493,7 @@ mode5:
 		jge L334                                  ; outside the clip edge
 		mov ebp, dword ptr [edi]                  ; two surface pixels
 		shr ebp, 1                                ; halve every channel
-		and ebp, dword ptr shp_HalfPixelMask32    ; drop the bits shifted across channels
+		and ebp, dword ptr [shp_Storage + 0x10]    ; drop the bits shifted across channels
 		mov dword ptr [edi], ebp
 	L334:
 		add edi, 4                                ; next destination pair
@@ -1494,14 +1506,14 @@ mode5:
 		add esi, ecx                              ; skip the unread span pixels
 		dec edx
 		jnz L2d5                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
-		mov ebp, dword ptr d2_RleClipStartX
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
+		mov ebp, dword ptr [shp_blit_Data]
 		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
 		dec ebx
 		jnz L2d0                                  ; more rows
 		jmp L3d6                                  ; done
 		xor ebp, ebp
-		mov eax, dword ptr shp_FillColor32        ; eax = fill colour, two pixels
+		mov eax, dword ptr [shp_Storage + 0x8]        ; eax = fill colour, two pixels
 	L36e:
 		mov edx, dword ptr [esi]                  ; edx = spans in this row
 		add esi, 4
@@ -1533,8 +1545,8 @@ mode5:
 	L3be:
 		dec edx
 		jnz L373                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
-		mov ebp, dword ptr d2_RleClipStartX
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
+		mov ebp, dword ptr [shp_blit_Data]
 		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
 		dec ebx
 		jnz L36e                                  ; more rows
@@ -1579,22 +1591,22 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	}
 	pitch = d2_RenderSurfaceWidth;
 	adj = pitch - ((unsigned short*) src)[3];
-	d2_RleSpriteRows = ((unsigned short*) src)[5];
+	shp_blit_Data.d2_RleSpriteRows = ((unsigned short*) src)[5];
 	clipTop = d2_ClipTop - curY;
 	dst = (char*) dstBase + x;
 	d2_RleSpriteDataOffset = 0x32;
 	if (clipTop > 0) {
 		d2_RleSpriteDataOffset = *(int*) (src + ((unsigned short*) src)[0x15] + clipTop * 4);
-		d2_RleSpriteRows -= (unsigned int) clipTop;
+		shp_blit_Data.d2_RleSpriteRows -= (unsigned int) clipTop;
 		curY = d2_ClipTop;
 	}
 	bottom = curY + ((unsigned short*) src)[5];
 	over = bottom - d2_ClipBottom;
 	if (over > 0) {
-		d2_RleSpriteRows -= (unsigned int) over;
+		shp_blit_Data.d2_RleSpriteRows -= (unsigned int) over;
 	}
 	dst += (unsigned int) d2_RenderSurfaceWidth * (unsigned int) curY;
-	rows = d2_RleSpriteRows;
+	rows = shp_blit_Data.d2_RleSpriteRows;
 	if (rows == 0) {
 		return;
 	}
@@ -1657,8 +1669,8 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 		sub bp, word ptr [ecx+6]                  ; minus shape width (16-bit)
 		xor ebx, ebx
 		mov bx, word ptr [esi+0ah]                ; ebx = shape height
-		mov dword ptr d2_RleSpriteRows, ebx       ; rows to draw = height
-		mov dword ptr d2_RleSpriteDataOffset, 32h ; first row data follows the 0x32-byte header
+		mov dword ptr [shp_blit_Data + 0x8], ebx       ; rows to draw = height
+		mov dword ptr [shp_blit_Data + 0x4], 32h ; first row data follows the 0x32-byte header
 		add edi, eax                              ; destination += x offset
 		mov ebx, edx
 		mov ecx, dword ptr d2_ClipTop
@@ -1668,8 +1680,8 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 		mov eax, esi
 		add ax, word ptr [esi+02ah]               ; eax = row offset table (16-bit add)
 		mov edx, dword ptr [eax + ecx*4]          ; offset of the first visible row
-		mov dword ptr d2_RleSpriteDataOffset, edx
-		sub dword ptr d2_RleSpriteRows, ecx       ; drop the rows clipped at the top
+		mov dword ptr [shp_blit_Data + 0x4], edx
+		sub dword ptr [shp_blit_Data + 0x8], ecx       ; drop the rows clipped at the top
 		mov ebx, dword ptr d2_ClipTop             ; first visible row = clip top
 	L087:
 		mov ecx, dword ptr d2_ClipBottom
@@ -1677,19 +1689,19 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 		add ax, word ptr [esi+0ah]                ; y + height (16-bit add)
 		sub eax, ecx                              ; eax = rows below the clip window
 		jle L09d                                  ; no rows below the window
-		sub dword ptr d2_RleSpriteRows, eax       ; drop them
+		sub dword ptr [shp_blit_Data + 0x8], eax       ; drop them
 	L09d:
 		mov eax, dword ptr d2_RenderSurfaceWidth  ; surface pitch
 		mul ebx                                   ; pitch * first visible row
 		add edi, eax                              ; destination += x offset
-		mov ebx, dword ptr d2_RleSpriteRows       ; ebx = rows left
+		mov ebx, dword ptr [shp_blit_Data + 0x8]       ; ebx = rows left
 		cmp ebx, 0
 		jz L0f6                                   ; no rows left
 		mov ax, word ptr [esi+6]
 		mov word ptr d2_LastDrawnShapeWidth, ax   ; record the drawn shape width
 		mov ax, word ptr [esi+0ah]
 		mov word ptr d2_LastDrawnShapeHeight, ax  ; and height
-		add esi, dword ptr d2_RleSpriteDataOffset ; esi = first visible row data
+		add esi, dword ptr [shp_blit_Data + 0x4] ; esi = first visible row data
 	L0cb:
 		mov edx, dword ptr [esi]                  ; edx = spans in this row
 		add esi, 4
@@ -1752,21 +1764,21 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
-	d2_RleSpriteRowSkip = (pitch - ((short*) shape)[3]) << 1;
-	d2_RleSpriteRows = sh;
+	shp_blit_Data.d2_RleSpriteRowSkip = (pitch - ((short*) shape)[3]) << 1;
+	shp_blit_Data.d2_RleSpriteRows = sh;
 	d2_RleSpriteDataOffset = 0x32;
 	dst = (unsigned int*) (dstBase + (x << 1));
 	clipTop = d2_ClipTop - y;
 	if (clipTop > 0) {
 		d2_RleSpriteDataOffset = *(int*) ((char*) shape + clipTop * 4 + *(int*) ((char*) shape + 0x2a));
-		d2_RleSpriteRows -= clipTop;
+		shp_blit_Data.d2_RleSpriteRows -= clipTop;
 		y = d2_ClipTop;
 	}
 	over = y + sh - d2_ClipBottom;
 	if (over > 0) {
-		d2_RleSpriteRows -= over;
+		shp_blit_Data.d2_RleSpriteRows -= over;
 	}
-	rows = d2_RleSpriteRows;
+	rows = shp_blit_Data.d2_RleSpriteRows;
 	if (rows == 0) {
 		return;
 	}
@@ -1793,7 +1805,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			rows--;
 		}
 		break;
@@ -1819,7 +1831,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			rows--;
 		}
 		break;
@@ -1846,12 +1858,12 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
 			rows--;
 		}
 		break;
 	default:
-		while (d2_RleSpriteRows != 0) {
+		while (shp_blit_Data.d2_RleSpriteRows != 0) {
 			spans = *(int*) src;
 			src += 4;
 			do {
@@ -1864,8 +1876,8 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
-			(d2_RleSpriteRows)--;
+			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
+			(shp_blit_Data.d2_RleSpriteRows)--;
 		}
 		break;
 	}
@@ -1901,10 +1913,10 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		mov ebp, dword ptr d2_RenderSurfaceWidth  ; surface width in pixels
 		sub bp, word ptr [esi+6]                  ; minus shape width (16-bit)
 		shl ebp, 1                                ; in bytes
-		mov dword ptr d2_RleSpriteRowSkip, ebp    ; row skip after each drawn row
+		mov dword ptr [shp_blit_Data + 0x4], ebp    ; row skip after each drawn row
 		xor ebx, ebx
 		mov bx, word ptr [esi+0ah]                ; ebx = shape height
-		mov dword ptr d2_RleSpriteRows, ebx       ; rows to draw = height
+		mov dword ptr [shp_blit_Data + 0x8], ebx       ; rows to draw = height
 		mov dword ptr d2_RleSpriteDataOffset, 32h ; first row data follows the 0x32-byte header
 		add edi, eax                              ; destination += x offset
 		mov ebx, edx
@@ -1916,7 +1928,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		add eax, dword ptr [esi+02ah]             ; eax = row offset table
 		mov edx, dword ptr [eax + ecx*4]          ; offset of the first visible row
 		mov dword ptr d2_RleSpriteDataOffset, edx
-		sub dword ptr d2_RleSpriteRows, ecx       ; drop the rows clipped at the top
+		sub dword ptr [shp_blit_Data + 0x8], ecx       ; drop the rows clipped at the top
 		mov ebx, dword ptr d2_ClipTop             ; first visible row = clip top
 	L094:
 		mov ecx, dword ptr d2_ClipBottom
@@ -1924,13 +1936,13 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		add ax, word ptr [esi+0ah]                ; y + height (16-bit add)
 		sub eax, ecx                              ; eax = rows below the clip window
 		jle L0aa                                  ; no rows below the window
-		sub dword ptr d2_RleSpriteRows, eax       ; drop them
+		sub dword ptr [shp_blit_Data + 0x8], eax       ; drop them
 	L0aa:
 		mov eax, dword ptr d2_RenderSurfaceWidth  ; surface pitch
 		shl eax, 1                                ; x in bytes (2 bytes per pixel)
 		mul ebx                                   ; pitch * first visible row
 		add edi, eax                              ; destination += x offset
-		mov ebx, dword ptr d2_RleSpriteRows       ; ebx = rows left
+		mov ebx, dword ptr [shp_blit_Data + 0x8]       ; ebx = rows left
 		cmp ebx, 0
 		jz L23d                                   ; no rows left
 		mov ax, word ptr [esi+6]
@@ -1969,7 +1981,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		cmp ecx, 0
 		jz L131                                   ; empty span
 	L11b:
-		mov ebx, dword ptr shp_PaletteLookup16    ; ebx = 8-bit to 16-bit palette
+		mov ebx, dword ptr [shp_Storage + 0x14]    ; ebx = 8-bit to 16-bit palette
 		mov dl, byte ptr [esi]                    ; dl = palette index
 		mov bx, word ptr [ebx + edx*2]            ; bx = 16-bit colour
 		mov word ptr [edi], bx
@@ -1980,9 +1992,9 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	L131:
 		dec ebp
 		jnz L10a                                  ; more pixels
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
-		dec dword ptr d2_RleSpriteRows            ; one row done
-		cmp dword ptr d2_RleSpriteRows, 0         ; nothing left?
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
+		dec dword ptr [shp_blit_Data + 0x8]            ; one row done
+		cmp dword ptr [shp_blit_Data + 0x8], 0         ; nothing left?
 		jnz L105                                  ; all rows clipped
 		jmp L23d                                  ; done
 		xor ebp, ebp
@@ -2009,7 +2021,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	L17f:
 		dec edx
 		jnz L15a                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L155                                  ; more rows
 		jmp L23d                                  ; done
@@ -2047,7 +2059,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	L1da:
 		dec edx
 		jnz L197                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L192                                  ; more rows
 		jmp L23d                                  ; done
@@ -2088,7 +2100,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	L22f:
 		dec edx
 		jnz L1ef                                  ; more spans in this row
-		add edi, dword ptr d2_RleSpriteRowSkip    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L1ea                                  ; more rows
 		jmp L23d                                  ; done
@@ -2165,7 +2177,7 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 		push edx
 		push ecx
 		push ebp
-		mov dword ptr d2_DarkenRectWidth, edx    ; width comes in edx, not from the stack
+		mov dword ptr [shp_Storage + 0x4], edx    ; width comes in edx, not from the stack
 		mov eax, dst                             ; eax = destination
 		mov ecx, width                           ; ecx = width (overwritten below)
 		mov ebx, height                          ; ebx = rows left
@@ -2173,7 +2185,7 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 		xor ecx, ecx
 		xor edx, edx
 	L022:
-		mov ecx, dword ptr d2_DarkenRectWidth    ; ecx = pixels per row
+		mov ecx, dword ptr [shp_Storage + 0x4]    ; ecx = pixels per row
 		bt ecx, 0                                ; odd pixel count?
 		jnc L042                                 ; even count: no single pixel
 		mov dx, word ptr [esi]                   ; one pixel (esi is never loaded)
@@ -2192,7 +2204,7 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 		add edi, 4                               ; next destination pair
 		dec ecx
 		jnz L044                                 ; more pixels
-		mov ecx, dword ptr d2_DarkenRectWidth    ; ecx = pixels per row
+		mov ecx, dword ptr [shp_Storage + 0x4]    ; ecx = pixels per row
 		shl ecx, 1                               ; in bytes
 		mov edx, dword ptr d2_RenderSurfaceWidth
 		shl edx, 1                               ; surface pitch in bytes

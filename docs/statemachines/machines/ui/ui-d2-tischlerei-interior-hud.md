@@ -57,16 +57,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_TISCHLER while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 1` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_RunProduktionDialog` | `d2_RunTischlereiInteriorHud:28` |
-| 1 | In d2_RunProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:28` |
-| 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 2` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_OpenTransportPanel` | `d2_RunTischlereiInteriorHud:31` |
-| 3 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:31` |
-| 4 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0` | In d2_ShowPersonalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 3` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_ShowPersonalbuch` | `d2_RunTischlereiInteriorHud:34` |
-| 5 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:34` |
-| 6 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 4` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_ShowLagerOptions` | `d2_RunTischlereiInteriorHud:37` |
-| 7 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:37` |
-| 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x400) != 0` | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_OpenMeisterbriefDialog` | `d2_RunTischlereiInteriorHud:40` |
-| 9 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:40` |
+| 0 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_TISCHLER while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 1` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_RunProduktionDialog` | `d2_RunTischlereiInteriorHud:33` |
+| 1 | In d2_RunProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:33` |
+| 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 2` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_OpenTransportPanel` | `d2_RunTischlereiInteriorHud:36` |
+| 3 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:36` |
+| 4 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0` | In d2_ShowPersonalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 3` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_ShowPersonalbuch` | `d2_RunTischlereiInteriorHud:39` |
+| 5 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:39` |
+| 6 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 4` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_ShowLagerOptions` | `d2_RunTischlereiInteriorHud:42` |
+| 7 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:42` |
+| 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x400) != 0` | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `RegisterStatusText` `d2_OpenContactEinkaufPanel` `d2_OpenMeisterbriefDialog` | `d2_RunTischlereiInteriorHud:45` |
+| 9 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTischlereiInteriorHud:45` |
 | 10 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunTischlereiInteriorHud:15` |
 
 ## Events
@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTischlereiInteriorHud` | C source | RELOC | GOLDTL `0x0059e5f0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunTischlereiInteriorHud` | C source | EXACT | GOLDTL `0x0059e5f0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

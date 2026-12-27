@@ -63,4 +63,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunUpgradeTechTreeHud` | C source | RELOC | GOLDTL `0x0059b050` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunUpgradeTechTreeHud` | C source | EXACT | GOLDTL `0x0059b050` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

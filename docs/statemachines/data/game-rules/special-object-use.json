@@ -221,7 +221,7 @@
         "gm_TryRecordCrime",
         "d2_ShowUseObjDialog"
       ],
-      "src": "gm_UseSpecialObject:64",
+      "src": "gm_UseSpecialObject:74",
       "doc": "A single-use object is consumed: one unit leaves the user's inventory, the user gets the entry's flags, a crime is recorded if the entry has one, and the player sees the result text."
     }
   ],

@@ -73,16 +73,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cancel |  | -1 Cleanup | The transport is ended from outside or by one of its own steps. |  |  | `he_RunTransport:233` |
-| 1 | any state | abort |  | -2 Interrupted | The transport is interrupted from outside while it is under way. |  |  | `he_RunTransport:218` |
-| 2 | 1 Travel | enter-s2 |  | 2 Arrival message | Not reachable in the game: no code sets a transport record to state 2. Kept so the case 2 body can be simulated. |  |  | `he_RunTransport:150` |
+| 0 | any state | cancel |  | -1 Cleanup | The transport is ended from outside or by one of its own steps. |  |  | `he_RunTransport:247` |
+| 1 | any state | abort |  | -2 Interrupted | The transport is interrupted from outside while it is under way. |  |  | `he_RunTransport:232` |
+| 2 | 1 Travel | enter-s2 |  | 2 Arrival message | Not reachable in the game: no code sets a transport record to state 2. Kept so the case 2 body can be simulated. |  |  | `he_RunTransport:164` |
 | 3 | any state | step | `(!authority \|\| cmd_done) && !transport_found` | Freed | The cart or carrier record is missing, so the transport order is freed silently, without the -1 cleanup. | `result = 2` | `gm_FindRecordById` `he_FreeAction` | `0x0055eade` |
 | 4 | any state | step | `(!authority \|\| cmd_done) && !refs_ok` | Freed | The origin, the destination or one of the two special transit Gebaeude (buildings) is gone, so action_state is set to -1 and the -1 cleanup runs in the same call. | `result = 1` | `gm_QueryEntities` `gm_RandomMod` `gm_ChangeObjektZustand` `d2_CloseWindow` `he_FreeAction` | `0x0055eac4` |
 | 5 | 0 Start | step | `authority && cmd_done` | 1 Travel | The transport order becomes active one moment after it was created. +0xe8 = -1, due 1 second later, cm_SendSetHE(action_state + 1). | `ticks = 0` | `gm_AddTime` `cm_SendSetHE` | `0x0055eafa` |
 | 6 | 1 Travel | step | `authority && cmd_done && due && move_status == 2` | -1 Cleanup | The command at +0xec that booked the transporter out of a building failed, so the transport is abandoned: cm_SendSetHE(-1). |  | `cm_GetCommandStatus` `cm_SendSetHE` | `0x0055eb92` |
 | 7 | 1 Travel | step | `authority && cmd_done && due && move_status == 1` | Travel tick result | One travel tick: the stepper for transport type +0xc8 moves the journey forward and the tick counter goes up. +0xec = -1, +0xd4++, +0x60 = now, due = now + 5 minutes. | `ticks++` | `he_StepTransportCart` `he_StepTransportCarrier` `he_TransportStadtStadt` `he_StepTransportEntry` `gm_AddTime` | `0x0055eb98` |
 | 8 | Travel tick result | automatic | `ticks == 5 && lost_roll` | -1 Cleanup | Bad luck on tick 5: the transporter is destroyed and its owner gets message 0x1c46 about the loss; cm_SendKillTransporter, cm_SendSetHE(-1). This is sent after any state 3 request of the stepper. |  | `gm_ResolveEntityById` `gm_RandomMod` `he_PostEntityMessage` `cm_SendKillTransporter` `cm_SendSetHE` | `0x0055ec5a` |
-| 9 | Travel tick result | automatic | `arrived` | 3 Arrived | The stepper reported that the transporter reached the destination. A stepper called cm_SendSetHE(3). |  |  | `he_StepTransportCart:129` |
+| 9 | Travel tick result | automatic | `arrived` | 3 Arrived | The stepper reported that the transporter reached the destination. A stepper called cm_SendSetHE(3). |  |  | `he_StepTransportCart:139` |
 | 10 | Travel tick result | automatic |  | 1 Travel | The transporter is still on the road and the next tick is scheduled. The wear roll on +0xf1 runs here once ticks >= 5. |  |  | `0x0055ed06` |
 | 11 | 2 Arrival message | step | `(!authority \|\| cmd_done) && move_status != 0` | 3 Arrived | The destination is told that a delivery arrived, and a player looking at that building hears the cart rumble in. The authority test here is `(flags == 0) & 2`, which is never true, so state 2 runs without authority. Native code at 0x0055ee8c confirms it (sete dl, test dl, 2). |  | `gm_StartFilteredEntitySearch` `cm_RequestSysMessage` `sb_PlayVoice` `cm_SendSetHE` | `0x0055ee9f` |
 | 12 | 3 Arrived | step | `authority && cmd_done && on_route` | 4 Unload at stop | The transporter belongs to a trade route, so it goes on to unload and buy at this stop. |  | `cm_SendSetHE` | `0x0055ef99` |
@@ -127,9 +127,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTransport` | native disassembly | RELOC | GOLDTL `0x0055ea30` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_AllocTransport` | C source | RELOC | GOLDTL `0x0055d0d0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StepTransportCart` | C source | RELOC | GOLDTL `0x0055d770` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunTransport` | native disassembly | EXACT | GOLDTL `0x0055ea30` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocTransport` | C source | EXACT | GOLDTL `0x0055d0d0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StepTransportCart` | C source | EXACT | GOLDTL `0x0055d770` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Sub-machines
 
@@ -140,7 +140,7 @@ stateDiagram-v2
 
 - The whole control flow was compared with the native code at 0x0055ea30 (jump table at 0x0055f1c4, index action_state + 2) and agrees with the C body; transitions carry native addresses.
 - No code that requests state 2 was found in he_RunTransport, the four steppers or he_AllocTransport. The steppers go from 1 straight to 3.
-- Nothing in GOLDTL sets a transport record to state 2, so s2 is dead code. Checked: the 277 call sites of cm_SendSetHE (0x004c5620) by containing function, every literal `action_state = 2` or `+0x70 = 2` store in src/, and the two calls that pass a variable state (gm_HandleGegenspionage:32 resends the current state of a kind 0x18 record, he_RedirectStreifeSelection:127 that of its own patrol record). The kind 0x0f writers (cm_CompleteAction0x0f, gm_SabotageHandlungShipment, the trade panels, he_RunUeberfall) only write -1, he_RunTransport:51 adds 1 only in case 0, and the steppers request 3. The 'enter-s2' event is kept so the case 2 body (he_RunTransport:150) can still be simulated.
+- Nothing in GOLDTL sets a transport record to state 2, so s2 is dead code. Checked: the 277 call sites of cm_SendSetHE (0x004c5620) by containing function, every literal `action_state = 2` or `+0x70 = 2` store in src/, and the two calls that pass a variable state (gm_HandleGegenspionage:32 resends the current state of a kind 0x18 record, he_RedirectStreifeSelection:141 that of its own patrol record). The kind 0x0f writers (cm_CompleteAction0x0f, gm_SabotageHandlungShipment, the trade panels, he_RunUeberfall) only write -1, he_RunTransport:51 adds 1 only in case 0, and the steppers request 3. The 'enter-s2' event is kept so the case 2 body (he_RunTransport:164) can still be simulated.
 - In state -2 with +0xc4 equal to none of the three ids the function returns without a state change.
 - he_RunTransport: GOLD 0x00556850, GOLDDE 0x00556600, GOLDTL 0x0055ea30 and GOLDDETL 0x00544c40. The GOLD function at 0x00556850 was not used as evidence.
 - he_AllocTransport (handler pair registered for kind 0x0f in he_RegisterActionHandlers:12) frees the record at once when origin, transporter or destination do not resolve. Only its seeding of +0x52, +0xd0, +0xd4 and +0xe8 was used here; its route selection logic is not modeled.

@@ -1,5 +1,9 @@
 /* clang-format off */
 #include <ctype.h>
+#include "Units/units_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
+#include "DieGildeAddOn/ai/ai_storage.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -29,6 +33,12 @@
 #include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/Units/d2.v1/d2_gui_window.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/d2_window.h"
+#define HST_WIN_ELEM(w) (&((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[w])
+#else
+#define HST_WIN_ELEM(w) (&((D2_WIN*) d2_FramePool.d2_Windows)[w])
+#endif
 #include "Develop/Units/net/nt_connection.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 #include "Develop/Units/vfs/vfs.h"
@@ -232,8 +242,6 @@ typedef struct {
 	HST_GROUP_SLOT_PAIR e[8];
 } HST_GROUP_SLOT_DESC;
 
-extern char hst_HistoryGroups[272];
-
 /* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
@@ -375,12 +383,7 @@ typedef struct Parts {
 unsigned char hst_HistoryTextActive = 0;
 
 /* Inline assembly takes the address of a complete type only. */
-extern char hst_EventHistoryFlags[16];
-extern char gm_CityDisplayNames[];
 extern char* d2_CurrentWindow;
-extern char g_7f4e09[];
-extern unsigned char g_entity_base[];
-extern char* txt_TextEntries[];
 
 void* gm_LookupEntityRecordById(int);
 int gm_AmountToUnits(int, unsigned char);
@@ -459,7 +462,7 @@ int hst_IsCandidateUnlisted(int id)
 
 	for (j = 0; j < 4; j++) {
 		for (i = 0; i < 8; i++) {
-			if (((HST_GROUP_SLOT_DESC*) hst_HistoryGroups)[j].e[i].entity_id == id) {
+			if (((HST_GROUP_SLOT_DESC*) hst_text_Storage.hst_HistoryGroups)[j].e[i].entity_id == id) {
 				return 0;
 			}
 		}
@@ -479,8 +482,9 @@ int gm_IsSlotActivePerson(unsigned short slot)
 	int o;
 
 	o = (slot & 0xffff) * 540;
-	if (*(unsigned short*) (gm_EntitySlotTable + o) != 0xffff && *((unsigned char*) gm_EntitySlotTable + 8 + o) > 0 &&
-		*((unsigned char*) gm_EntitySlotTable + 2 + o) < 0xa) {
+	if (*(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + o) != 0xffff &&
+		*((unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 8 + o) > 0 &&
+		*((unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2 + o) < 0xa) {
 		return 1;
 	}
 	return 0;
@@ -498,10 +502,10 @@ int gm_IsSlotLivingPerson(int slot)
 	unsigned char f;
 
 	slot &= 0xffff;
-	if (*(unsigned short*) (((unsigned char*) gm_EntitySlotTable) + slot * 540) != 0xffff) {
-		c = (((unsigned char*) gm_EntitySlotTable) + 8)[slot * 540];
+	if (*(unsigned short*) (((unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)) + slot * 540) != 0xffff) {
+		c = (((unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)) + 8)[slot * 540];
 		if (c > 0) {
-			f = (((unsigned char*) gm_EntitySlotTable) + 2)[slot * 540];
+			f = (((unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)) + 2)[slot * 540];
 			if (f == 6 || f == 7 || f == 5) {
 				return 1;
 			}
@@ -520,14 +524,14 @@ int gm_IsSlotNpcPerson(int slot)
 	unsigned char f;
 
 	slot &= 0xffff;
-	if (*(unsigned short*) ((int) gm_EntitySlotTable + slot * 540) == 0xffff) {
+	if (*(unsigned short*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + slot * 540) == 0xffff) {
 		return 0;
 	}
-	c = *(unsigned char*) ((int) gm_EntitySlotTable + 8 + slot * 540);
+	c = *(unsigned char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 8 + slot * 540);
 	if (c <= 0) {
 		return 0;
 	}
-	f = *(unsigned char*) ((int) gm_EntitySlotTable + 2 + slot * 540);
+	f = *(unsigned char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2 + slot * 540);
 	if (f < 0xa && f != 6 && f != 7) {
 		return 1;
 	}
@@ -544,10 +548,10 @@ int gm_IsSlotPlayerPerson(int slot)
 	unsigned char f;
 
 	slot &= 0xffff;
-	if (*(unsigned short*) ((int) gm_EntitySlotTable + slot * 540) != 0xffff) {
-		c = *(unsigned char*) ((int) gm_EntitySlotTable + 8 + slot * 540);
+	if (*(unsigned short*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + slot * 540) != 0xffff) {
+		c = *(unsigned char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 8 + slot * 540);
 		if (c > 0) {
-			f = *(unsigned char*) ((int) gm_EntitySlotTable + 2 + slot * 540);
+			f = *(unsigned char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2 + slot * 540);
 			if (f == 6 || f == 7) {
 				return 1;
 			}
@@ -566,9 +570,9 @@ int gm_IsLivingPersonKind0(int slot)
 	int o;
 
 	o = (slot & 0xffff) * 540;
-	if (*(unsigned short*) ((int) gm_EntitySlotTable + o) != 0xffff &&
-		*(unsigned char*) ((int) gm_EntitySlotTable + 8 + o) > 0 &&
-		*(unsigned char*) ((int) gm_EntitySlotTable + 2 + o) == 0) {
+	if (*(unsigned short*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + o) != 0xffff &&
+		*(unsigned char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 8 + o) > 0 &&
+		*(unsigned char*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2 + o) == 0) {
 		return 1;
 	}
 	return 0;
@@ -596,11 +600,12 @@ int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* ou
 			if (i >= 768) {
 				return 0;
 			}
-			if (gm_IsSlotActivePerson(i) != 0 && ((Rec21c*) gm_EntitySlotTable)[i].kind == 0xf) {
+			if (gm_IsSlotActivePerson(i) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].kind == 0xf) {
 				break;
 			}
 		}
-		r = &((Rec21c*) gm_EntitySlotTable)[i];
+		r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 		if (mode == 0) {
 			pairs[idx * 2 + 1] = r->key;
 		}
@@ -673,12 +678,13 @@ int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
 			if (i >= 768) {
 				return 0;
 			}
-			if ((gm_IsSlotActivePerson(i) != 0 && ((Rec21c*) gm_EntitySlotTable)[i].kind == 0x1a) ||
-				((Rec21c*) gm_EntitySlotTable)[i].kind == 0x15) {
+			if ((gm_IsSlotActivePerson(i) != 0 &&
+				 ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].kind == 0x1a) ||
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].kind == 0x15) {
 				break;
 			}
 		}
-		r = &((Rec21c*) gm_EntitySlotTable)[i];
+		r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 		if (mode == 0) {
 			pairs[idx * 2 + 1] = r->key;
 		}
@@ -800,9 +806,10 @@ int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].grade >= 0x1e &&
-				((Rec21c*) gm_EntitySlotTable)[j].grade <= 0x21) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (gm_IsSlotActivePerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].grade >= 0x1e &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].grade <= 0x21) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			left--;
@@ -814,9 +821,10 @@ int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].grade >= 0x1e &&
-				((Rec21c*) gm_EntitySlotTable)[j].grade <= 0x21) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (gm_IsSlotNpcPerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].grade >= 0x1e &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].grade <= 0x21) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			left--;
@@ -829,15 +837,17 @@ int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].grade >= 0x1e &&
-				((Rec21c*) gm_EntitySlotTable)[j].grade <= 0x21) {
-				found = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].grade >= 0x1e &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].grade <= 0x21) {
+				found = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 			}
 			else if (
-				gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].grade >= 0x1e &&
-				((Rec21c*) gm_EntitySlotTable)[j].grade <= 0x21
+				gm_IsSlotPlayerPerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].grade >= 0x1e &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].grade <= 0x21
 			) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			left--;
@@ -931,11 +941,14 @@ int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*) gm_EntitySlotTable)[j].side == 1 && gm_IsSlotActivePerson(j) != 0 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0 &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].side == 1 &&
+				gm_IsSlotActivePerson(j) != 0 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -948,11 +961,13 @@ int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*) gm_EntitySlotTable)[j].side == 1 && gm_IsSlotNpcPerson(j) != 0 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0 &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].side == 1 && gm_IsSlotNpcPerson(j) != 0 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -966,21 +981,26 @@ int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*) gm_EntitySlotTable)[j].side == 1) {
-				if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
-					((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
-					((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
-					if (hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-						found = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].side == 1) {
+				if (found == 0 && gm_IsSlotNpcPerson(j) != 0 &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15) {
+					if (hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) !=
+						0) {
+						found = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 					}
 				}
 				else if (
 					gm_IsSlotPlayerPerson(j) != 0 &&
-					hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0 &&
-					((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
-					((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15
+					hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0 &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15
 				) {
-					r = &((Rec21c*) gm_EntitySlotTable)[j];
+					r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 					break;
 				}
 			}
@@ -1076,11 +1096,14 @@ int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* ou
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*) gm_EntitySlotTable)[j].side == 0 && gm_IsSlotActivePerson(j) != 0 &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].side == 0 &&
+				gm_IsSlotActivePerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -1093,11 +1116,13 @@ int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* ou
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*) gm_EntitySlotTable)[j].side == 0 && gm_IsSlotNpcPerson(j) != 0 &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].side == 0 && gm_IsSlotNpcPerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -1111,21 +1136,26 @@ int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* ou
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*) gm_EntitySlotTable)[j].side == 0) {
-				if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
-					((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
-					((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
-					if (hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-						found = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].side == 0) {
+				if (found == 0 && gm_IsSlotNpcPerson(j) != 0 &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15) {
+					if (hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) !=
+						0) {
+						found = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 					}
 				}
 				else if (
-					gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
-					((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
-					((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
-					hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0
+					gm_IsSlotPlayerPerson(j) != 0 &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+					((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15 &&
+					hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0
 				) {
-					r = &((Rec21c*) gm_EntitySlotTable)[j];
+					r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 					break;
 				}
 			}
@@ -1224,11 +1254,13 @@ int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (gm_IsSlotActivePerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -1241,11 +1273,12 @@ int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -1259,20 +1292,24 @@ int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
-				if (hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-					found = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15) {
+				if (hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0) {
+					found = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				}
 			}
 			else if (
-				gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
-				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0
+				gm_IsSlotPlayerPerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind > 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0xf &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x1a &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0
 			) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -1390,11 +1427,13 @@ int hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out
 	}
 	for (i = 0; i < 768; i++) {
 		if (gm_IsSlotActivePerson(i) != 0 &&
-			(n == 0 || (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].gender) == want)) {
+			(n == 0 || (*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].gender) == want)) {
 			v = gm_CalcPersonWealth(i);
-			if (v > best && hst_IsCandidateUnlisted((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id)) != 0) {
+			if (v > best && hst_IsCandidateUnlisted(
+								(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_id)
+							) != 0) {
 				best = v;
-				r = ((Rec21c*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
+				r = ((Rec21c*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);
 			}
 		}
 	}
@@ -1751,10 +1790,11 @@ int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* o
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].cls >= 0xd &&
-				((Rec21c*) gm_EntitySlotTable)[j].cls <= 0x12 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (gm_IsSlotActivePerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].cls >= 0xd &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].cls <= 0x12 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -1767,10 +1807,10 @@ int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* o
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].cls >= 0xd &&
-				((Rec21c*) gm_EntitySlotTable)[j].cls <= 0x12 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].cls >= 0xd &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].cls <= 0x12 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -1784,18 +1824,20 @@ int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* o
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].cls >= 0xd &&
-				((Rec21c*) gm_EntitySlotTable)[j].cls <= 0x12) {
-				if (hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
-					found = &((Rec21c*) gm_EntitySlotTable)[j];
+			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].cls >= 0xd &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].cls <= 0x12) {
+				if (hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0) {
+					found = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				}
 			}
 			else if (
-				gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].cls >= 0xd &&
-				((Rec21c*) gm_EntitySlotTable)[j].cls <= 0x12 &&
-				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0
+				gm_IsSlotPlayerPerson(j) != 0 &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].cls >= 0xd &&
+				((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].cls <= 0x12 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key) != 0
 			) {
-				r = &((Rec21c*) gm_EntitySlotTable)[j];
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -1924,11 +1966,12 @@ int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 	for (i = 0; i < 768; i++) {
 		if (test(i) != 0) {
 			v = gm_CalcPersonWealth(i);
-			if (v > score[4] &&
-				hst_IsCandidateUnlisted((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id)) != 0) {
+			if (v > score[4] && hst_IsCandidateUnlisted((
+									*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_id
+								)) != 0) {
 				score[4] = v;
 				found |= 1;
-				ids[4] = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index);
+				ids[4] = (*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_index);
 				for (k = 3; k >= 0; k--) {
 					if (score[k + 1] > score[k]) {
 						t = score[k];
@@ -1945,7 +1988,7 @@ int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 	if (found == 0) {
 		return 0;
 	}
-	r = (Rec21c*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[ids[gm_RandomMod(5)]];
+	r = (Rec21c*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[ids[gm_RandomMod(5)]];
 	if (mode == 0) {
 		pairs[idx * 2 + 1] = r->key;
 	}
@@ -2039,8 +2082,8 @@ int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text,
 	}
 	else {
 		i = 0;
-		slotCursor = gm_EntityIdField;
-		while ((int) slotCursor < (int) (gm_EntityIdField + 0x65400)) {
+		slotCursor = ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4);
+		while ((int) slotCursor < (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + 0x65400)) {
 			if (hst_IsCandidateUnlisted(*(int*) slotCursor) != 0) {
 				entityRecord = slotCursor - 4;
 				if (flag == 0 || *(unsigned char*) (slotCursor + 5) == wantGender) {
@@ -2155,16 +2198,21 @@ int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* ou
 		goto send;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Rec21c*) gm_EntitySlotTable)[i].cls >= 0x13 && ((Rec21c*) gm_EntitySlotTable)[i].cls <= 0x45 &&
-			(((Rec21c*) gm_EntitySlotTable)[i].cls < 0x1f || ((Rec21c*) gm_EntitySlotTable)[i].cls > 0x21) &&
-			(((Rec21c*) gm_EntitySlotTable)[i].cls < 0x28 || ((Rec21c*) gm_EntitySlotTable)[i].cls > 0x2d) &&
-			(((Rec21c*) gm_EntitySlotTable)[i].cls < 0x34 || ((Rec21c*) gm_EntitySlotTable)[i].cls > 0x39) &&
+		if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].cls >= 0x13 &&
+			((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].cls <= 0x45 &&
+			(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].cls < 0x1f ||
+			 ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].cls > 0x21) &&
+			(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].cls < 0x28 ||
+			 ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].cls > 0x2d) &&
+			(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].cls < 0x34 ||
+			 ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].cls > 0x39) &&
 			gm_IsSlotActivePerson(i) != 0) {
 			v = gm_CalcPersonWealth(i);
-			if (v > score[4] && hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[i].key) != 0) {
+			if (v > score[4] &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].key) != 0) {
 				score[4] = v;
 				found |= 1;
-				ids[4] = ((Rec21c*) gm_EntitySlotTable)[i].id;
+				ids[4] = ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id;
 				for (k = 3; k >= 0; k--) {
 					if (score[k + 1] > score[k]) {
 						t = score[k];
@@ -2181,7 +2229,7 @@ int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* ou
 	if (found == 0) {
 		return 0;
 	}
-	r = &((Rec21c*) gm_EntitySlotTable)[ids[gm_RandomMod(5)]];
+	r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[ids[gm_RandomMod(5)]];
 	if (mode == 0) {
 		pairs[idx * 2 + 1] = r->key;
 	}
@@ -2268,8 +2316,9 @@ int hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
 		i = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotPlayerPerson(i) != 0 && hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[i].key) != 0) {
-				r = &((Rec21c*) gm_EntitySlotTable)[i];
+			if (gm_IsSlotPlayerPerson(i) != 0 &&
+				hst_IsCandidateUnlisted(((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].key) != 0) {
+				r = &((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 				break;
 			}
 			next = (i + step) % 0x300;
@@ -2306,7 +2355,7 @@ int hst_HandleFest(int sel, int id, char* arg)
 		((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
 		m[0x36] = 1;
 		m[0x58] = 0;
-		*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
+		*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 0xc;
 		*(int*) (m + 0x2e) = 0;
 		cm_SendCopyEntityData(m);
@@ -2324,12 +2373,14 @@ int hst_HandleBelagerungStart(void)
 
 	memset(m, 0, sizeof(m));
 	m[4] = 0x7f;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
+	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
 	m[0x36] = 1;
-	for (p = gm_EntityIdField; (int) p < (int) (gm_EntityIdField + 0x65400); p += 0x21c) {
+	for (p = ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4);
+		 (int) p < (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + 0x65400);
+		 p += 0x21c) {
 		if (p[-2] == 6 || p[-2] == 7) {
 			((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) p;
 			*(int*) (m + 0x58) = *(int*) p;
@@ -2352,7 +2403,7 @@ int hst_HandleAufstand(void)
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = 1;
-	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
+	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s16 = 8;
 	*(int*) (msg + 0x2e) = 0;
 	cm_SendCopyEntityData(msg);
@@ -2373,7 +2424,7 @@ int hst_CmdBrand(void)
 	*(int*) (m + 0x58) = -1;
 	m[0x36] = 1;
 	*(int*) (m + 0x9c) = 1000;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
+	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 7;
 	cm_SendCopyEntityData(m);
 	return 1;
@@ -2393,7 +2444,7 @@ int hst_HandleWirbelsturm(void)
 	*(int*) (m + 0x58) = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x9c) = 1000;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
+	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 0x10;
 	cm_SendCopyEntityData(m);
 	return 1;
@@ -2506,9 +2557,11 @@ int hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 		if (gm_IsSlotActivePerson(i) != 0) {
 			cm_RequestTransferCurrencyNoKill(
 				obj->entity_id.s32,
-				*(int*) (gm_EntityIdField + i * 0x21c),
+				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + i * 0x21c),
 				0,
-				((float) gm_CalcPersonWealth(*(unsigned short*) (gm_EntityIdField + i * 0x21c - 4)) * scale)
+				((float) gm_CalcPersonWealth(*(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+																 i * 0x21c - 4)) *
+				 scale)
 			);
 		}
 	}
@@ -2606,9 +2659,14 @@ int hst_HandleAnsehenBeiAmtstraegern(int* record, int index, char* text)
 		n = atoi(text) * sign[i] * 2;
 	}
 	for (i = 0; i < 768; i++) {
-		if (gm_IsSlotActivePerson(i) != 0 &&
-			(gm_EntitySlotTable[i * 540 + 0x166] != 0 || gm_EntitySlotTable[i * 540 + 0x169] != 0)) {
-			cm_RequestCopyEntityData(e->entity_id.s32, *(int*) (gm_EntitySlotTable + i * 540 + 4), n, 1);
+		if (gm_IsSlotActivePerson(i) != 0 && (((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 0x166] != 0 ||
+											  ((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 0x169] != 0)) {
+			cm_RequestCopyEntityData(
+				e->entity_id.s32,
+				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 4),
+				n,
+				1
+			);
 		}
 	}
 	return 1;
@@ -2678,7 +2736,7 @@ int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 
 		msg.kind = 5;
 		msg.target = -1;
-		msg.owner = ((Rec21c*) gm_EntitySlotTable)[gm_LocalPlayerSlot].key;
+		msg.owner = ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].key;
 		msg.flags = 0;
 		msg.code = codes[i];
 		msg.one = 1;
@@ -2688,13 +2746,13 @@ int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 		list[0] = key;
 		list[3] = *(int*) (gm_RichterEvangelisch + 4);
 		for (j = 0; j < 0x300; j++) {
-			if (((Rec21c*) gm_EntitySlotTable)[j].key != key && gm_IsSlotNpcPerson(j) != 0) {
-				if (((Rec21c*) gm_EntitySlotTable)[j].kind != 0) {
-					list[1] = ((Rec21c*) gm_EntitySlotTable)[j].key;
+			if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key != key && gm_IsSlotNpcPerson(j) != 0) {
+				if (((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].kind != 0) {
+					list[1] = ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key;
 				}
 			}
 			else if (n < 16 && gm_IsSlotPlayerPerson(j) != 0) {
-				list[n] = ((Rec21c*) gm_EntitySlotTable)[j].key;
+				list[n] = ((Rec21c*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[j].key;
 				n++;
 			}
 		}
@@ -2710,7 +2768,7 @@ int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 		}
 		msg.count = n;
 		msg.flags = 0x22;
-		msg.when = (*(GAME_TIMESTAMP*) &gm_GameTime);
+		msg.when = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow);
 		gm_AddTime(&msg.when, 0x18, 0, 0);
 		msg.when.hour = 0xa;
 		cm_EnqueueStagedPacket(&msg);
@@ -2769,7 +2827,9 @@ int hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 	if (objId == 0) {
 		return 0;
 	}
-	for (i = 0, slot = (char*) &g_7f4e09; (int) slot < ((int) &g_7f4e09 + 0x65400); slot += 0x21c, i++) {
+	for (i = 0, slot = (char*) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x169));
+		 (int) slot < ((int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x169)) + 0x65400);
+		 slot += 0x21c, i++) {
 		if (gm_IsSlotActivePerson(i) != 0) {
 			if (*(slot - 3) != 0 || *slot != 0) {
 				cm_SendSellObjekt(*(int*) (slot - 0x165), -1, objId, 1, gm_ActiveTownIndex, 0);
@@ -2970,9 +3030,9 @@ int hst_HandleFaithChange(int unused_arg1, int unused_arg2, char* argumentText)
 	}
 	matching_population = 0;
 	for (scan_index = 0; scan_index < 0x300; scan_index++) {
-		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[scan_index].entity_index != 0xffff &&
-			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[scan_index].entity_type <= 4 &&
-			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[scan_index].side == faith) {
+		if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[scan_index].entity_index != 0xffff &&
+			((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[scan_index].entity_type <= 4 &&
+			((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[scan_index].side == faith) {
 			matching_population++;
 		}
 	}
@@ -2989,7 +3049,7 @@ int hst_HandleFaithChange(int unused_arg1, int unused_arg2, char* argumentText)
 	message_bytes[0x36] = 2;
 	((CHURCH_DEBUG_MSG*) message_bytes)->count = affected_count;
 	((CHURCH_DEBUG_MSG*) message_bytes)->batch = batch_size;
-	*(pos14_7f4c00*) (message_bytes + 0x28) = (*&gm_GameTime);
+	*(pos14_7f4c00*) (message_bytes + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) message_bytes)->game_time_hour.s16 = 8;
 	*(int*) (message_bytes + 0x2e) = 0;
 	cm_SendCopyEntityData(message_bytes);
@@ -3010,7 +3070,7 @@ int hst_HandleAufruhr(void)
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = 0;
-	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
+	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s16 = 8;
 	*(int*) (msg + 0x2e) = 0;
 	cm_SendCopyEntityData(msg);
@@ -3048,7 +3108,7 @@ int hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
 	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x58) = 4;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
+	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
 	cm_SendCopyEntityData(m);
@@ -3112,7 +3172,7 @@ int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 			switch (j) {
 			case 0: {
 				for (i = 0; i < 0x2a80; i += 0x80) {
-					row = gm_MarketStockTable + gm_ActiveTownIndex * 0x2a90 + i;
+					row = ((char*) spiel_MarketCoreArea.gm_SeasonTable + 0x10) + gm_ActiveTownIndex * 0x2a90 + i;
 					if (((MARKET_STOCK_SLOT*) row)->objekt_id == 0) {
 						continue;
 					}
@@ -3124,7 +3184,8 @@ int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 						continue;
 					}
 					f = factor + 1.0f;
-					copy = *(Ent80*) ((MARKET_STOCK_SLOT*) (gm_MarketStockTable + gm_ActiveTownIndex * 0x2a90 + i));
+					copy = *(Ent80*) ((MARKET_STOCK_SLOT*) (((char*) spiel_MarketCoreArea.gm_SeasonTable + 0x10) +
+															gm_ActiveTownIndex * 0x2a90 + i));
 					copy.price = copy.base * (factor + 1.0f);
 					copy.value = eval_ObjektPreis2Credits(((MARKET_STOCK_SLOT*) row)->objekt_id, 0x64) * f;
 					cm_SendUpdateSlot80((char*) &copy, gm_ActiveTownIndex);
@@ -3133,7 +3194,7 @@ int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 			}
 			case 1: {
 				for (i = 0; i < 0x2a80; i += 0x80) {
-					row = gm_MarketStockTable + gm_ActiveTownIndex * 0x2a90 + i;
+					row = ((char*) spiel_MarketCoreArea.gm_SeasonTable + 0x10) + gm_ActiveTownIndex * 0x2a90 + i;
 					if (((MARKET_STOCK_SLOT*) row)->objekt_id == 0) {
 						continue;
 					}
@@ -3154,7 +3215,7 @@ int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 			}
 			case 2: {
 				for (i = 0; i < 0x2a80; i += 0x80) {
-					row = gm_MarketStockTable + gm_ActiveTownIndex * 0x2a90 + i;
+					row = ((char*) spiel_MarketCoreArea.gm_SeasonTable + 0x10) + gm_ActiveTownIndex * 0x2a90 + i;
 					if (((MARKET_STOCK_SLOT*) row)->objekt_id == 0) {
 						continue;
 					}
@@ -3191,17 +3252,17 @@ int hst_HandleMercenaryPlunder(void)
 	int id;
 
 #if defined(REBREW_GOLDDETL)
-	*(int*) &stamp = *(int*) &gm_GameTime;
-	*((int*) &stamp + 1) = *(int*) &gm_GameTimeHour;
-	*((int*) &stamp + 2) = gm_GameTimeSliceDword;
-	*((short*) &stamp + 6) = gm_GameTimeTailWord;
+	*(int*) &stamp = *(int*) &gm_ClockTimestampNow;
+	*((int*) &stamp + 1) = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
+	*((int*) &stamp + 2) = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	*((short*) &stamp + 6) = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 #else
-	stamp = *(GAME_TIMESTAMP*) &gm_GameTime;
+	stamp = *(GAME_TIMESTAMP*) &gm_ClockTimestampNow;
 #endif
 	memset(msg, 0, sizeof(msg));
 	stamp.minute = 0;
 	i = 0;
-	rec = gm_EntityIdField;
+	rec = ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4);
 	do {
 		if (gm_IsSlotLivingPerson(i) != 0) {
 			memset(msg, 0, sizeof(msg));
@@ -3216,7 +3277,7 @@ int hst_HandleMercenaryPlunder(void)
 		}
 		rec += 0x21c;
 		i++;
-	} while ((int) rec < ((int) g_entity_base + 0x4));
+	} while ((int) rec < ((int) spiel_ActorSlots.g_entity_base + 0x4));
 	return 1;
 }
 
@@ -3230,7 +3291,7 @@ int hst_CmdSoeldnerMarodieren(void)
 	char m[0xf8];
 	int i;
 
-	st = (*(GAME_TIMESTAMP*) &gm_GameTime);
+	st = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow);
 	memset(m, 0, sizeof(m));
 	*(int*) ((char*) &st + 6) = 0;
 	for (i = 0; i < 0x300; i++) {
@@ -3238,8 +3299,10 @@ int hst_CmdSoeldnerMarodieren(void)
 			memset(m, 0, sizeof(m));
 			st.hour = i % 4 + 0xd;
 			m[4] = 0x58;
-			((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_EntityIdField + i * 0x21c);
-			((HE_MESSAGE_HEADER*) m)->f_c.s32 = *(int*) (gm_EntityIdField + i * 0x21c);
+			((HE_MESSAGE_HEADER*) m)->f_8.s32 =
+				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + i * 0x21c);
+			((HE_MESSAGE_HEADER*) m)->f_c.s32 =
+				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + i * 0x21c);
 			m[0x36] = 1;
 			*(GAME_TIMESTAMP*) (m + 0x28) = st;
 			cm_SendCopyEntityData(m);
@@ -3295,12 +3358,12 @@ int hst_SendPlayerRoundNotice(void)
 	int sent;
 	int id;
 
-	stamp = *(GAME_TIMESTAMP*) &gm_GameTime;
+	stamp = *(GAME_TIMESTAMP*) &gm_ClockTimestampNow;
 	stamp.hour = 0xc;
 	stamp.minute = 0;
 	sent = 0;
 	n = 0;
-	rec = (char*) &gm_EntityIdField;
+	rec = (char*) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 	do {
 		if (sent >= 8) {
 			break;
@@ -3318,7 +3381,7 @@ int hst_SendPlayerRoundNotice(void)
 		}
 		n++;
 		rec += 0x21c;
-	} while ((int) rec < (int) &gm_EntitySlotTableEnd);
+	} while ((int) rec < (int) ((char (*)[])((char*) &spiel_ActorSlots.g_entity_base + 0x4)));
 	return 1;
 }
 
@@ -3335,12 +3398,12 @@ int gm_SendPlayerMorningEvents(void)
 	int sent;
 	int id;
 
-	stamp = *(GAME_TIMESTAMP*) &gm_GameTime;
+	stamp = *(GAME_TIMESTAMP*) &gm_ClockTimestampNow;
 	stamp.hour = 0xa;
 	stamp.minute = 0;
 	sent = 0;
 	n = 0;
-	rec = (char*) &gm_EntityIdField;
+	rec = (char*) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 	do {
 		if (sent >= 8) {
 			break;
@@ -3358,7 +3421,7 @@ int gm_SendPlayerMorningEvents(void)
 		}
 		n++;
 		rec += 0x21c;
-	} while ((int) rec < (int) &gm_EntitySlotTableEnd);
+	} while ((int) rec < (int) ((char (*)[])((char*) &spiel_ActorSlots.g_entity_base + 0x4)));
 	return 1;
 }
 
@@ -3426,7 +3489,7 @@ int hst_TriggerDueEvent(void)
 		int len;
 		char* p;
 
-		len = strlen(hst_EventHistoryFlags);
+		len = strlen(hst_text_Storage.hst_EventHistoryFlags);
 		p = key;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
@@ -3450,7 +3513,7 @@ int hst_TriggerDueEvent(void)
 		/* clang-format off */
 		__asm {
 			mov edi, p                            ; edi = destination
-			mov esi, offset hst_EventHistoryFlags ; esi = source
+			mov esi, offset hst_text_Storage ; esi = source
 			mov ebx, len                          ; ebx = byte count
 			lea ecx, [edi+edi*2]                  ; ecx = 3 * destination
 			and ecx, 3                            ; low 2 bits: bytes up to the next 4-byte boundary
@@ -3526,7 +3589,7 @@ int hst_TriggerDueEvent(void)
 			cm_SendCopyEntityData(msg);
 			return 1;
 		}
-		if (v.x0 > (*(int*) &gm_GameTime)) {
+		if (v.x0 > (*(int*) &gm_ClockTimestampNow)) {
 			return 0;
 		}
 		pos += 6;
@@ -3560,7 +3623,7 @@ int gm_ParsePlagueCommand(int unused1, int unused2, char* s)
 	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
 	buf[0x36] = 2;
 	*(int*) (buf + 0x58) = v;
-	*(pos14_7f4c00*) (buf + 0x28) = gm_GameTime;
+	*(pos14_7f4c00*) (buf + 0x28) = gm_ClockTimestampNow;
 	((HE_MESSAGE_HEADER*) buf)->game_time_hour.s16 = 0xb;
 	cm_SendCopyEntityData(buf);
 	return 1;
@@ -3604,24 +3667,24 @@ void hst_LoadHistoryText(void)
 	int j;
 
 	for (i = 0; i < 4; i++) {
-		((Slot*) hst_HistoryGroups)[i].enabled = 0;
+		((Slot*) hst_text_Storage.hst_HistoryGroups)[i].enabled = 0;
 		for (j = 0; j < 4; j++) {
-			((Slot*) hst_HistoryGroups)[i].p[j].entity_id = -1;
-			((Slot*) hst_HistoryGroups)[i].p[j].context_index = 0xffff;
+			((Slot*) hst_text_Storage.hst_HistoryGroups)[i].p[j].entity_id = -1;
+			((Slot*) hst_text_Storage.hst_HistoryGroups)[i].p[j].context_index = 0xffff;
 		}
 	}
 	hst_HistoryTextBase = -1;
 	hst_HistoryTextSize = -1;
-	sprintf(buf, "historie\\text_H_%s", ((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex]);
-	if (((Text*) txt_TextBanks)[txt_FindTextBank(buf)].x68 == 0 && txt_ReloadTextFile(buf) == 0) {
+	sprintf(buf, "historie\\text_H_%s", ((char (*)[0x2f4]) gm_TownBaseBlock.gm_TownTable)[gm_ActiveTownIndex]);
+	if (((Text*) text_FullTables.txt_TextBanks)[txt_FindTextBank(buf)].x68 == 0 && txt_ReloadTextFile(buf) == 0) {
 		hst_HistoryTextActive = 0;
 		return;
 	}
 	i = txt_FindTextBank(buf);
 	n = 0x10;
-	hst_HistoryTextBase = ((Text*) txt_TextBanks)[i].x60;
-	hst_HistoryTextSize = ((Text*) txt_TextBanks)[i].x64;
-	hst_HistoryTextCursor = ((Text*) txt_TextBanks)[i].x60;
+	hst_HistoryTextBase = ((Text*) text_FullTables.txt_TextBanks)[i].x60;
+	hst_HistoryTextSize = ((Text*) text_FullTables.txt_TextBanks)[i].x64;
+	hst_HistoryTextCursor = ((Text*) text_FullTables.txt_TextBanks)[i].x60;
 	/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 	{
@@ -3640,7 +3703,7 @@ void hst_LoadHistoryText(void)
 	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, offset hst_EventHistoryFlags ; edi = destination
+		mov edi, offset hst_text_Storage ; edi = destination
 		mov ebx, n                            ; ebx = byte count
 		xor eax, eax                          ; fill value 0
 		lea ecx, [edi+edi*2]                  ; ecx = 3 * destination
@@ -3673,13 +3736,13 @@ void hst_ResetHistoryState(void)
 	int j;
 
 	for (i = 0; i < 4; i++) {
-		((rec44*) hst_HistoryGroups)[i].enabled = 1;
+		((rec44*) hst_text_Storage.hst_HistoryGroups)[i].enabled = 1;
 		for (j = 0; j < 4; j++) {
-			((rec44*) hst_HistoryGroups)[i].slot[j].entity_id = -1;
-			((rec44*) hst_HistoryGroups)[i].slot[j].context_index = 0xffff;
+			((rec44*) hst_text_Storage.hst_HistoryGroups)[i].slot[j].entity_id = -1;
+			((rec44*) hst_text_Storage.hst_HistoryGroups)[i].slot[j].context_index = 0xffff;
 		}
 	}
-	sprintf(buf, "historie\\text_H_%s", gm_TownTable + gm_ActiveTownIndex * 0x2f4);
+	sprintf(buf, "historie\\text_H_%s", gm_TownBaseBlock.gm_TownTable + gm_ActiveTownIndex * 0x2f4);
 	txt_ReleaseTextBank((int) buf);
 	hst_HistoryTextBase = -1;
 	hst_HistoryTextSize = -1;
@@ -3700,10 +3763,10 @@ int hst_ResetHistoryGroup(unsigned short g)
 	if (g >= 4) {
 		return 0;
 	}
-	((HST_GROUP_SLOT*) hst_HistoryGroups)[g].enabled = 1;
+	((HST_GROUP_SLOT*) hst_text_Storage.hst_HistoryGroups)[g].enabled = 1;
 	for (i = 0; i < 4; i++) {
-		((HST_GROUP_SLOT*) hst_HistoryGroups)[g].e[i].entity_id = -1;
-		((HST_GROUP_SLOT*) hst_HistoryGroups)[g].e[i].context_index = 0xffff;
+		((HST_GROUP_SLOT*) hst_text_Storage.hst_HistoryGroups)[g].e[i].entity_id = -1;
+		((HST_GROUP_SLOT*) hst_text_Storage.hst_HistoryGroups)[g].e[i].context_index = 0xffff;
 	}
 	return 1;
 }
@@ -3718,15 +3781,15 @@ void txt_ResetHistoryTextBanks(void)
 	int i;
 
 	for (j = 0; j < 4; j++) {
-		((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].enabled = 1;
+		((HISTORY_BANK_SLOT*) hst_text_Storage.hst_HistoryGroups)[j].enabled = 1;
 		for (i = 0; i < 4; i++) {
-			((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].e[i].entity_id = -1;
-			((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].e[i].context_index = 0xffff;
+			((HISTORY_BANK_SLOT*) hst_text_Storage.hst_HistoryGroups)[j].e[i].entity_id = -1;
+			((HISTORY_BANK_SLOT*) hst_text_Storage.hst_HistoryGroups)[j].e[i].context_index = 0xffff;
 		}
 	}
 	for (i = 0; i < 128; i++) {
-		if (strnicmp(((TXT_BANK_HEADER*) txt_TextBanks)[i].name, "historie\\", 9) == 0) {
-			txt_ReleaseTextBank((int) &((TXT_BANK_HEADER*) txt_TextBanks)[i]);
+		if (strnicmp(((TXT_BANK_HEADER*) text_FullTables.txt_TextBanks)[i].name, "historie\\", 9) == 0) {
+			txt_ReleaseTextBank((int) &((TXT_BANK_HEADER*) text_FullTables.txt_TextBanks)[i]);
 		}
 	}
 }
@@ -3797,7 +3860,7 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 	/* clang-format on */
 #endif
 	if (id < 0x4800) {
-		p = txt_TextEntries[id];
+		p = txt_TextTable.txt_TextEntries[id];
 		if (p == 0) {
 			return 0;
 		}
@@ -4073,7 +4136,7 @@ Slot* hst_ParseCommandline_1st_Pass(int id)
 #endif
 	}
 	if (id < 0x4800) {
-		s = txt_TextEntries[id];
+		s = txt_TextTable.txt_TextEntries[id];
 		if (s == 0) {
 			return 0;
 		}
@@ -4099,7 +4162,7 @@ Slot* hst_ParseCommandline_1st_Pass(int id)
 		return 0;
 	}
 	if (n > -1 && n < 4) {
-		slot = &((Slot*) hst_HistoryGroups)[n];
+		slot = &((Slot*) hst_text_Storage.hst_HistoryGroups)[n];
 		if (set) {
 			hst_ResetHistoryGroup(n);
 		}
@@ -4185,15 +4248,15 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 	fill0(buf, 0x100);
 
 	if (textRef < 0x4800) {
-		if (txt_TextEntries[textRef] == 0) {
+		if (txt_TextTable.txt_TextEntries[textRef] == 0) {
 			return 0;
 		}
-		len = strlen((char*) txt_TextEntries[textRef]);
+		len = strlen((char*) txt_TextTable.txt_TextEntries[textRef]);
 		if ((unsigned int) len > 0x17c0) {
 			sprintf(buf, "hst_ParseCommandline_2nd_Pass() failed: Label %i is too long", textRef);
 			return 0;
 		}
-		strncpy(label, (char*) txt_TextEntries[textRef], 0x17c0);
+		strncpy(label, (char*) txt_TextTable.txt_TextEntries[textRef], 0x17c0);
 	}
 	else {
 		strcpy(label, (char*) textRef);
@@ -4214,7 +4277,7 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 			);
 			return 0;
 		}
-		rec = i * 0x44 + (int) hst_HistoryGroups;
+		rec = i * 0x44 + (int) hst_text_Storage.hst_HistoryGroups;
 		if (*(int*) rec == 0) {
 			return 0;
 		}
@@ -4688,7 +4751,7 @@ void hst_ParseText_Real(int out, int src)
 	/* clang-format on */
 #endif
 	if (src < 0x4800) {
-		p = *(char**) (src * 4 + (int) &txt_TextEntries);
+		p = *(char**) (src * 4 + (int) &txt_TextTable.txt_TextEntries);
 		if (p == 0) {
 			return;
 		}
@@ -4803,8 +4866,8 @@ __inline static void copy0(char* d, char* s, int n)
 /* ADDRESS: GOLDDE 0x004b2ed0 */
 int hst_ParseDate(int key, int flags, int* out, char* text)
 {
-#define HST_DATE_CACHE_ADDRESS offset hst_EventHistoryFlags
-#define HST_DATE_CACHE_PTR ((char*) &hst_EventHistoryFlags)
+#define HST_DATE_CACHE_ADDRESS offset hst_text_Storage
+#define HST_DATE_CACHE_PTR ((char*) &hst_text_Storage.hst_EventHistoryFlags)
 	char buf[0x17d0];
 	Parts parts;
 	int mode;
@@ -4827,7 +4890,7 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 		fill0(buf, 0x17d0);
 		fill0((char*) tmp, 0x10);
 		if (key < 0x4800) {
-			src = txt_TextEntries[key];
+			src = txt_TextTable.txt_TextEntries[key];
 			if (src == 0) {
 				return 0;
 			}
@@ -4902,13 +4965,18 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 			else if ((flags & 2) != 0) {
 				switch (mode) {
 				case 2:
-					io_FormatTextBuffer(text, "%s, %i", gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, c);
+					io_FormatTextBuffer(
+						text,
+						"%s, %i",
+						((char*) gm_TownBaseBlock.gm_TownTable + 0x20) + gm_ActiveTownIndex * 0x2f4,
+						c
+					);
 					break;
 				case 1:
 					io_FormatTextBuffer(
 						text,
 						"%s, %s %i",
-						gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4,
+						((char*) gm_TownBaseBlock.gm_TownTable + 0x20) + gm_ActiveTownIndex * 0x2f4,
 						b + 0x4f,
 						c
 					);
@@ -4917,7 +4985,7 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 					io_FormatTextBuffer(
 						text,
 						"%s, %i %s %i",
-						gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4,
+						((char*) gm_TownBaseBlock.gm_TownTable + 0x20) + gm_ActiveTownIndex * 0x2f4,
 						a,
 						b + 0x4f,
 						c
@@ -5035,9 +5103,9 @@ int hst_ReadDueText(int date_text, char* textOut)
 			goto parse_err;
 		}
 #if defined(REBREW_GOLD)
-		diff = gm_CurrentYear - parsed_date[0];
+		diff = (*(int*) (&gm_ClockTimestampNow)) - parsed_date[0];
 #else
-		diff = gm_GameTime.a - parsed_date[0];
+		diff = gm_ClockTimestampNow.a - parsed_date[0];
 #endif
 		if (diff == 1) {
 			result = 1;
@@ -5173,15 +5241,15 @@ void hst_ShowDueTextScroll(void)
 	d2_SetForm(h, 2);
 	io_AppendText((char*) (0x10b0));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-	SCROLL_STEP(&d2_Windows[w]) = 0x18;
+	SCROLL_STEP(HST_WIN_ELEM(w)) = 0x18;
 	d2_SetForm(h, 1);
 	io_AppendText((char*) ((int) "$C%s"), text);
 	d2_SetForm(h, 3);
 	io_AppendText((char*) ((int) "$C$Z$[%s$]"), name);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
 		d2_UpdateScrollPerga();
-		if (d2_DialogButtonAction == D2_ACTION_CONFIRM) {
+		if (d2_MouseInputTables.d2_DialogButtonAction == D2_ACTION_CONFIRM) {
 			{
 				char* p;
 				int len;
@@ -5275,7 +5343,7 @@ void hst_ShowDueTextScroll(void)
 				d2_SetForm(h, 2);
 				io_AppendText((char*) (0x10b0));
 				d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-				SCROLL_STEP(&d2_Windows[w]) = 0x18;
+				SCROLL_STEP(HST_WIN_ELEM(w)) = 0x18;
 				d2_SetForm(h, 1);
 				io_AppendText((char*) ((int) "$C%s"), text);
 				SCROLL_TOP(d2_CurrentWindow) = 0;
@@ -5287,10 +5355,6 @@ void hst_ShowDueTextScroll(void)
 	} while (main_RunFrameLoop(hst_ShowDueTextScroll, 0x66087) != 0);
 	d2_DestroyScrollPerga();
 }
-
-#if defined(REBREW_GOLD)
-#define gm_GameTime (*(pos14_7f4c00*) &gm_CurrentYear)
-#endif
 
 /* ADDRESS: GOLDTL 0x004b3720 */
 /* ADDRESS: GOLDDETL 0x004a1a40 */
@@ -5307,7 +5371,7 @@ int hst_ReadNextChronicleEntry(char* text, char* outputText, int parse_commandli
 	do {
 		active = hst_HistoryTextActive;
 		if (active != 0 && hst_ParseDate(pos, 3, slot, text)) {
-			diff = gm_GameTime.a - slot[0];
+			diff = gm_ClockTimestampNow.a - slot[0];
 			if (diff == 1) {
 				result = 1;
 			}
@@ -5345,7 +5409,7 @@ int hst_ReadNextChronicleEntry(char* text, char* outputText, int parse_commandli
 }
 
 #if defined(REBREW_GOLD)
-#undef gm_GameTime
+#undef gm_ClockTimestampNow
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -5454,15 +5518,15 @@ void d2_ShowHistoryScrollDialog(int arg)
 	d2_SetForm(h, 2);
 	io_AppendText((char*) (0x10b0));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-	*(int*) &((D2_WIN*) d2_Windows)[w].pad3c[0x238] = 0x18;
+	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].pad3c[0x238] = 0x18;
 	d2_SetForm(h, 1);
 	io_AppendText((char*) ((int) "$C%s"), text);
 	d2_SetForm(h, 3);
 	io_AppendText((char*) ((int) "$C$Z$[%s$]"), name);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
 		d2_UpdateScrollPerga();
-		if (d2_DialogButtonAction == 2) {
+		if (d2_MouseInputTables.d2_DialogButtonAction == 2) {
 			{
 				char* p;
 				int len;
@@ -5556,7 +5620,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 				d2_SetForm(h, 2);
 				io_AppendText((char*) (0x10b0));
 				d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-				*(int*) &((D2_WIN*) d2_Windows)[w].pad3c[0x238] = 0x18;
+				*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].pad3c[0x238] = 0x18;
 				d2_SetForm(h, 1);
 				io_AppendText((char*) ((int) "$C%s"), text);
 				*(int*) &((D2_WIN*) d2_CurrentWindow)->pad3c[0x21c] = 0;
@@ -5674,16 +5738,16 @@ void d2_ShowHistoryScrollDialog(int arg)
 		d2_SetForm(h, 2);
 		io_AppendText((char*) 0x10b0);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-		q = (int*) (((int) d2_Windows + 0x264) + w * 0x3c4);
+		q = (int*) (((int) d2_FramePool.d2_Windows + 0x264) + w * 0x3c4);
 		*q = 0x18;
 		d2_SetForm(h, 1);
 		io_AppendText("$C%s", text);
 		d2_SetForm(h, 3);
 		io_AppendText("$C$Z$[%s$]", name);
-		d2_DialogButtonAction = -1;
+		d2_MouseInputTables.d2_DialogButtonAction = -1;
 		do {
 			d2_UpdateScrollPerga();
-			if (d2_DialogButtonAction == 0) {
+			if (d2_MouseInputTables.d2_DialogButtonAction == 0) {
 				{
 					char* p;
 					int len;
@@ -5817,3 +5881,5 @@ void hst_ShowDueHistoryScroll(int mode)
 		}
 	}
 }
+
+HST_TEXT_STORAGE hst_text_Storage;

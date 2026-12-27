@@ -638,7 +638,7 @@
         "resume = 11"
       ],
       "doc": "A lesson filter saw its completing event (a building of category 0xa selected, action 0x110 started, or room 0x74 entered) and ends the lesson.",
-      "src": "d2_UpdateTutCh1Cat0aStep:4"
+      "src": "d2_UpdateTutCh1Cat0aStep:5"
     },
     {
       "from": "s5",

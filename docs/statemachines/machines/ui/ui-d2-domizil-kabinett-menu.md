@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDomizilKabinettMenu` | C source | RELOC | GOLDTL `0x0058af00` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
+| `d2_RunDomizilKabinettMenu` | C source | EXACT | GOLDTL `0x0058af00` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
 
 ## Sub-machines
 

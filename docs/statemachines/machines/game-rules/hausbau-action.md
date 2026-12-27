@@ -129,8 +129,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleHausbau` | native disassembly | RELOC | GOLDTL `0x005744c0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `d3_AnimateBuildStage` | C source | RELOC | GOLDTL `0x00573d90` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `gm_HandleHausbau` | native disassembly | EXACT | GOLDTL `0x005744c0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `d3_AnimateBuildStage` | C source | EXACT | GOLDTL `0x00573d90` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 

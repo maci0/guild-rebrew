@@ -98,13 +98,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Create` | C source | RELOC | GOLDTL `0x00403200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_AllocateCharacterSlot` | C source | RELOC | GOLDTL `0x00403270` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_DestroyCharacter` | C source | RELOC | GOLDTL `0x004030e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_CreateAtPosition` | C source | RELOC | GOLDTL `0x00403b90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_SpawnEntityCharacter` | C source | RELOC | GOLDTL `0x004fe2e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `ch_ClearCharacters` | C source | RELOC | GOLDTL `0x0040c070` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_ShutdownCharacters` | C source | RELOC | GOLDTL `0x0040bfd0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Create` | C source | EXACT | GOLDTL `0x00403200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_AllocateCharacterSlot` | C source | EXACT | GOLDTL `0x00403270` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_DestroyCharacter` | C source | EXACT | GOLDTL `0x004030e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CreateAtPosition` | C source | EXACT | GOLDTL `0x00403b90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_SpawnEntityCharacter` | C source | EXACT | GOLDTL `0x004fe2e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `ch_ClearCharacters` | C source | EXACT | GOLDTL `0x0040c070` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ShutdownCharacters` | C source | EXACT | GOLDTL `0x0040bfd0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

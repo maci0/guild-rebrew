@@ -4,6 +4,10 @@
 #include "Develop/Units/d2.v1/d2_gauge_calls.h"
 #endif
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Units/units_storage.h"
+#include "Units/d3/d3_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/route_point.h"
@@ -30,24 +34,24 @@
 
 #if defined(REBREW_GOLDDETL)
 /* German twins GOLDDETL 0x4ad980: paired native operands (D18) */
-#define ADDR_102CBC8 ((int) d2_RadioGroups + 0x8)
+#define ADDR_102CBC8 ((int) d2_FramePool.d2_RadioGroups + 0x8)
 #else
-#define ADDR_102CBC8 ((int) d2_RadioGroupItems)
+#define ADDR_102CBC8 ((int) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))
 #endif
 
 #if defined(REBREW_GOLD)
-#define POINT_FIELD(index, field, offset) (*(int*) ((char*) &d2_Controls[index] + (offset)))
-#define POINT_WIDTH(index) (*(unsigned short*) &d2_Controls[index].w)
-#define ROUTE_NAME(entry) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[entry] + 0xbc)
-#define ROUTE_ENABLED(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].value_04c)
-#define ROUTE_STYLE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].flags_1c0)
-#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].overlay_sprite_resource_id)
+#define POINT_FIELD(index, field, offset) (*(int*) ((char*) &d2_GuiElementTable[index] + (offset)))
+#define POINT_WIDTH(index) (*(unsigned short*) &d2_GuiElementTable[index].w)
+#define ROUTE_NAME(entry) ((char*) &((D2_CONTROL_GOLD*) d2_GuiElementTable)[entry] + 0xbc)
+#define ROUTE_ENABLED(entry) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[entry].value_04c)
+#define ROUTE_STYLE(entry) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[entry].flags_1c0)
+#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[entry].overlay_sprite_resource_id)
 #else
-#define POINT_FIELD(index, field, offset) (((D2_CONTROL_TL*) d2_Controls)[index].field)
-#define POINT_WIDTH(index) (((D2_CONTROL_TL*) d2_Controls)[index].width)
+#define POINT_FIELD(index, field, offset) (((D2_CONTROL_TL*) d2_GuiElementTable)[index].field)
+#define POINT_WIDTH(index) (((D2_CONTROL_TL*) d2_GuiElementTable)[index].width)
 #define ROUTE_FIELD(entry, tl_offset, gold_offset)                                                                     \
-	(*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[entry] + (tl_offset)))
-#define ROUTE_NAME(entry) ((char*) &((D2_CONTROL_TL*) d2_Controls)[entry] + 0xcc)
+	(*(int*) ((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[entry] + (tl_offset)))
+#define ROUTE_NAME(entry) ((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[entry] + 0xcc)
 #define ROUTE_ENABLED(entry) ROUTE_FIELD(entry, 0x5c, 0x4c)
 #define ROUTE_STYLE(entry) ROUTE_FIELD(entry, 0x1d0, 0x1c0)
 #define ROUTE_VALUE(entry) ROUTE_FIELD(entry, 0x1e4, 0x1d4)
@@ -134,8 +138,12 @@ typedef struct LS_SAVED_ROUTE_POINT {
 
 /* Opt in only after verifying the current translation unit's declaration. */
 extern int d2_CityScrollMapDragEnabled;
+#if !defined(REBREW_GOLD)
 void cm_AppendCommandSyncField(int, int, int, char*);
+#endif
+#if !defined(REBREW_GOLD)
 void cm_SendSetObjektRoute(int, void*);
+#endif
 void cm_SendClearObjektResources(int);
 void d2_LayoutCenteredButtonRow(int, int, void*, int, int, int, int);
 void d2_BuildCityScrollMap(void*);
@@ -160,8 +168,6 @@ void d2_DestroyControlPanel(void* dialog);
 #endif
 int d2_CreateRadioGroup(int n, ...);
 int gm_CollectTradeItemsByKind(unsigned char* p);
-extern char g_86834c[];
-extern char* tp_ch_PathGrid;
 void d3_TransformPoint(char*, float*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 
@@ -402,11 +408,11 @@ int d2_AddRoutePointMarker(int* town, char* building, char* routeHead, char* poi
 
 	idx = gm_ActiveTownIndex;
 	idx = (idx << 6) - idx;
-	map = tp_ch_PathGrid;
+	map = (*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0));
 	rec = point;
 	idx = idx * 12;
-	a = *(int*) ((int) &g_86834c + idx);
-	b = *(int*) (((int) &g_86834c + 0x4) + idx);
+	a = *(int*) ((int) ((char (*)[])((char*) gm_TownBaseBlock.gm_TownTable + 0x2ec)) + idx);
+	b = *(int*) (((int) ((char (*)[])((char*) gm_TownBaseBlock.gm_TownTable + 0x2ec)) + 0x4) + idx);
 	obj = gm_SearchTable67(*(unsigned int*) (rec + 4));
 	if (obj == 0) {
 		return -1;
@@ -423,9 +429,9 @@ int d2_AddRoutePointMarker(int* town, char* building, char* routeHead, char* poi
 	n = d2_RouteRadioSlotCount;
 	d2_RadioSlots[n].id = v;
 #if defined(REBREW_GOLD)
-	d2_Controls[v].dirty = 1;
+	d2_GuiElementTable[v].dirty = 1;
 #else
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v].value_058)) = 1;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[v].value_058)) = 1;
 #endif
 	if (d2_RouteRadioGroupId == -1) {
 		d2_RouteRadioGroupId = d2_CreateRadioGroup(1, d2_RadioSlots[d2_RouteRadioSlotCount].id);
@@ -486,7 +492,8 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 
 	(void) unused;
 	ret = default_good;
-	src = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
+	src =
+		(unsigned char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[(unsigned char) building->type.c];
 	default_good = (int) d2_LoadForm(0, 0, "misc\\routing_choose_good_enhanced");
 	d2_CenterDialogWindows(default_good);
 	d2_SetForm(default_good, 4);
@@ -507,7 +514,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 					POINT_FIELD(t, value_05c, 0x4c) = 1;
 					POINT_FIELD(t, flags_1d0, 0x1c0) = 3;
 					POINT_FIELD(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
-					gm_CollectedTradeItemIds[n++] = e->type.u16;
+					spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n++] = e->type.u16;
 				}
 				e = gm_NextEntityQueryMatch();
 			}
@@ -528,7 +535,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 					POINT_FIELD(t, value_05c, 0x4c) = 1;
 					POINT_FIELD(t, flags_1d0, 0x1c0) = 3;
 					POINT_FIELD(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
-					gm_CollectedTradeItemIds[n] = e->type.u16;
+					spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n] = e->type.u16;
 					n++;
 				}
 				e = gm_NextEntityQueryMatch();
@@ -541,12 +548,13 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 		q = (OBJECT_INSTANCE*) gm_QueryEntities(building->object_list_head.s32, 2, 0, 0xff, 6);
 		n = 0;
 		for (i = 0; i < gm_CollectedTradeItemCount; i++) {
-			e = (OBJECT_INSTANCE*) gm_QueryEntities(q->children, 1, 0, gm_CollectedTradeItemIds[n]);
+			e = (OBJECT_INSTANCE*)
+				gm_QueryEntities(q->children, 1, 0, spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n]);
 			if (e && e->quantity > 1) {
 				t = ((int (*)(short, short, int, int)) d2_AddElementToWindow)(
 					(n % 4) * 0x40,
 					(n / 4) * 0x40,
-					gm_CollectedTradeItemIds[n] + 0xdf,
+					spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n] + 0xdf,
 					d2_CurrentWindowId
 				);
 				items[n] = t;
@@ -555,26 +563,31 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 				POINT_FIELD(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
 				POINT_FIELD(t, value_1dc, 0x1cc) = 4;
 				POINT_FIELD(t, value_1e0, 0x1d0) = 0xf;
-				sprintf(ROUTE_NAME(t), "%s", (int) txt_TextEntries[TXT_OBJEKT_NAMES + gm_CollectedTradeItemIds[n] * 2]);
+				sprintf(
+					ROUTE_NAME(t),
+					"%s",
+					(int) txt_TextTable
+						.txt_TextEntries[TXT_OBJEKT_NAMES + spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n] * 2]
+				);
 				n++;
 			}
 		}
 		gm_CollectedTradeItemCount = n;
 	}
-	gm_CollectedTradeItemIds[n] = 0;
+	spiel_DiplomacyRecords.gm_CollectedTradeItemIds[n] = 0;
 	t = ((int (*)(short, short, int, int))
 			 d2_AddElementToWindow)((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 	items[n] = t;
 	POINT_FIELD(t, value_05c, 0x4c) = 1;
 	POINT_FIELD(t, flags_1d0, 0x1c0) = 3;
-	while (main_RunFrameLoop((void*) d2_ShowRoutingChooseGoodDialog, 0x657c7)) {
-		if (io_RightButtonReleased) {
+	while (main_RunFrameLoop((int) d2_ShowRoutingChooseGoodDialog, 0x657c7)) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			for (t = 0; t < gm_CollectedTradeItemCount + 1; t++) {
 				if (d2_CurrentElementId == items[t]) {
-					ret = gm_CollectedTradeItemIds[t];
+					ret = spiel_DiplomacyRecords.gm_CollectedTradeItemIds[t];
 					d2_DialogCloseRequested = 1;
 					break;
 				}
@@ -639,13 +652,13 @@ int d2_RunChooseRoutingGoodDialog(char* ctx, D2_ROUTE_NODE* list)
 	ROUTE_ENABLED(entry) = 1;
 	ROUTE_STYLE(entry) = 3;
 
-	while (main_RunFrameLoop((void*) d2_RunChooseRoutingGoodDialog, 0x657c7) != 0) {
+	while (main_RunFrameLoop((int) d2_RunChooseRoutingGoodDialog, 0x657c7) != 0) {
 
-		if (io_RightButtonReleased != 0 || result != 0 ||
-			(d2_DialogButtonAction != -1 && d2_CurrentElementId == active)) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || result != 0 ||
+			(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == active)) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			for (i = 0; i < count + 1; i++) {
 				if (d2_CurrentElementId == entries[i]) {
 					result = values[i];
@@ -704,10 +717,11 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 	i = 0;
 	do {
 		control_id_or_category_object =
-			d2_CreateWindowTextButton(0, n, (int) txt_TextEntries[TXT_ROUTING_CATEGORY_LABELS + i]);
+			d2_CreateWindowTextButton(0, n, (int) txt_TextTable.txt_TextEntries[TXT_ROUTING_CATEGORY_LABELS + i]);
 		handles[i] = control_id_or_category_object;
 		category_entity = (unsigned int) gm_QueryEntities(route_building->object_list_head.s32, 2, 6, 0, ids[i]);
-		*(int*) (&((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].associated_object) = category_entity;
+		*(int*) (&((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object].associated_object) =
+			category_entity;
 		d2_AddToRadioGroup(k, control_id_or_category_object);
 		n += 0x1e;
 		i++;
@@ -715,18 +729,21 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 	d2_SelectRadioGroup(k, 0);
 	d2_ResetSelectionAndInput();
 	do {
-		if (io_RightButtonReleased != 0 || selection != 0 ||
-			(d2_DialogButtonAction != -1 && d2_CurrentElementId == closeButton)) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || selection != 0 ||
+			(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == closeButton)) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (((int*) d2_RadioGroupItems)[k * 0x23] != previous_radio_selection || refresh_selection_list != 0) {
+		if (((int*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23] !=
+				previous_radio_selection ||
+			refresh_selection_list != 0) {
 			d2_SetForm(g, 2);
 			d2_ClearWindowChildren(d2_GetFormWindow(g, 2), 0);
 			memset(list, 0xff, sizeof(list));
 			i = 0;
-			control_id_or_category_object =
-				*(int*) (&((D2_GUI_CONTROL*) (d2_Controls))[handles[((int*) d2_RadioGroupItems)[k * 0x23]]]
-							  .associated_object);
+			control_id_or_category_object = *(int*) (&(
+														  (D2_GUI_CONTROL*) (d2_GuiElementTable)
+			)[handles[((int*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23]]]
+														  .associated_object);
 			if (control_id_or_category_object) {
 				p = gm_QueryEntities(*(unsigned int*) (control_id_or_category_object + 0x14), 1, 0, 0xff);
 			}
@@ -744,10 +761,10 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 							d2_CurrentWindowId
 						);
 						list[i] = control_id_or_category_object;
-						((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].value_05c = 1;
-						((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].flags_1d0 = 3;
-						((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].overlay_sprite_resource_id =
-							0x525;
+						((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object].value_05c = 1;
+						((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object].flags_1d0 = 3;
+						((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object]
+							.overlay_sprite_resource_id = 0x525;
 						items[i] = p2->type.u16;
 						p2 = gm_NextEntityQueryMatch();
 						i++;
@@ -759,11 +776,12 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 				d2_AddElementToWindow((i % 4) * 0x40 + 7, (i / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 			list[i] = control_id_or_category_object;
 			refresh_selection_list = 0;
-			((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].value_05c = 1;
-			((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].flags_1d0 = 3;
-			previous_radio_selection = ((int*) d2_RadioGroupItems)[k * 0x23];
+			((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object].value_05c = 1;
+			((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object].flags_1d0 = 3;
+			previous_radio_selection =
+				((int*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23];
 		}
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			for (i = 0; i < 0x30; i++) {
 				if (d2_CurrentElementId == list[i]) {
 					selection = items[i];
@@ -771,7 +789,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 				}
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_ChooseRoutingGood, 0x657c7));
+	} while (main_RunFrameLoop((int) d2_ChooseRoutingGood, 0x657c7));
 	d2_ClearRadioGroup(k);
 	d2_DestroyForm(g);
 	io_ClearInputState();
@@ -809,22 +827,22 @@ int d2_CreateRouteWareSlot(
 	out[1] = id;
 	out[2] = r;
 #if defined(REBREW_GOLD)
-	((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0 = 0x22;
-	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1cc = 4;
-	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1d0 = 0xf;
+	((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].flags_1c0 = 0x22;
+	((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].value_1cc = 4;
+	((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].value_1d0 = 0xf;
 	sprintf(
-		((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc),
+		((char*) &((D2_CONTROL_GOLD*) d2_GuiElementTable)[id] + 0xbc),
 		"%s",
-		(&txt_TextEntries[TXT_OBJEKT_NAMES])[ware_id * 2]
+		(&txt_TextTable.txt_TextEntries[TXT_OBJEKT_NAMES])[ware_id * 2]
 	);
 #else
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)) = 0x22;
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1dc)) = 4;
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1e0)) = 0xf;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].flags_1d0)) = 0x22;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_1dc)) = 4;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_1e0)) = 0xf;
 	sprintf(
-		((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc),
+		((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id] + 0x0cc),
 		"%s",
-		(&txt_TextEntries[TXT_OBJEKT_NAMES])[ware_id * 2]
+		(&txt_TextTable.txt_TextEntries[TXT_OBJEKT_NAMES])[ware_id * 2]
 	);
 #endif
 	return id;
@@ -897,7 +915,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 		return;
 	}
 	d2_SetFormControlsEnabled(ui_context[0], 0);
-	types = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) tbl];
+	types = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) tbl];
 	h = d2_LoadForm(0, 0, "misc/routing_edit_point");
 	d2_CenterDialogWindows(h);
 	first = d2_GetFormWindow(h, 2);
@@ -910,8 +928,8 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 		0,
 		ids,
 		2,
-		txt_TextEntries[d2_TEXT_ROUTE_POINT_CLOSE],
-		txt_TextEntries[d2_TEXT_ROUTE_POINT_REMOVE]
+		txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_POINT_CLOSE],
+		txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_POINT_REMOVE]
 	);
 	selA = ids[0];
 	selB = ids[1];
@@ -926,11 +944,11 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 		d2_ResetElementTriple((char*) &nodeB[k][0]);
 	}
 	d2_AddElementToWindow(0x6e, 0x1a, *(unsigned short*) rec + 0x4ae, first);
-	i = d2_ShowTxt(0x6e, 2, txt_TextEntries[d2_TEXT_ROUTE_POINT_UPPER_LABEL], first);
+	i = d2_ShowTxt(0x6e, 2, txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_POINT_UPPER_LABEL], first);
 	POINT_FIELD(i, value_06c, 0x5c) = 1;
 	POINT_WIDTH(i) = 0xcd;
 	d2_AddElementToWindow(0x6e, 0x88, *(unsigned short*) rec + 0x4ae, first);
-	i = d2_ShowTxt(0x6e, 0x70, txt_TextEntries[d2_TEXT_ROUTE_POINT_LOWER_LABEL], first);
+	i = d2_ShowTxt(0x6e, 0x70, txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_POINT_LOWER_LABEL], first);
 	POINT_FIELD(i, value_06c, 0x5c) = 1;
 	POINT_WIDTH(i) = 0xcd;
 	if (n > 0) {
@@ -953,9 +971,10 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 			POINT_FIELD(labels[i], flags_1d0, 0x1c0) = 3;
 		}
 	}
-	if (main_RunFrameLoop(d2_EditRoutePointDialog, 0x657c7) != 0) {
+	if (main_RunFrameLoop((int) d2_EditRoutePointDialog, 0x657c7) != 0) {
 		do {
-			if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == selA)) {
+			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
+				(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == selA)) {
 				d2_DialogCloseRequested = 1;
 			}
 			if (d2_ActiveRouteListHead != 0 && selB != -1 && rt_CountRoutePoints((char*) d2_ActiveRouteListHead) <= 1) {
@@ -1014,7 +1033,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					d2_SetElementValue(nodeB[i][2], 0, value, d2_GetControlValue(nodeB[i][1]));
 				}
 			}
-			if (d2_DialogButtonAction != -1) {
+			if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 				kind = 0;
 				for (i = 0; i < 3; i++) {
 					if (icons[i] != -1 && icons[i] == d2_CurrentElementId) {
@@ -1078,7 +1097,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop(d2_EditRoutePointDialog, 0x657c7) != 0);
+		} while (main_RunFrameLoop((int) d2_EditRoutePointDialog, 0x657c7) != 0);
 	}
 	if (route_point != 0) {
 		for (i = 0; i < 3; i++) {
@@ -1095,6 +1114,10 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	d2_DestroyForm(h);
 	d2_SetFormControlsEnabled(ui_context[0], 1);
 }
+#if defined(REBREW_GOLD)
+void cm_AppendCommandSyncField(int, int, int, char*);
+void cm_SendSetObjektRoute(int, void*);
+#endif
 
 /* ADDRESS: GOLD 0x004bf080 */
 /* ADDRESS: GOLDTL 0x004bf8e0 */
@@ -1123,33 +1146,37 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 		0,
 		ids,
 		3,
-		(int) txt_TextEntries[d2_TEXT_ROUTE_POINT_CLOSE],
-		(int) txt_TextEntries[d2_TEXT_ROUTE_CLEAR],
-		(int) txt_TextEntries[d2_TEXT_ROUTE_SWITCH + *(unsigned char*) (p + 0x33)]
+		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_POINT_CLOSE],
+		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_CLEAR],
+		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_SWITCH + *(unsigned char*) (p + 0x33)]
 	);
 	ok = ids[0];
 	clear = ids[1];
 	flip = ids[2];
-	d2_SetControlText(flip, (int) txt_TextEntries[d2_TEXT_ROUTE_SWITCH + *(unsigned char*) (p + 0x33)]);
+	d2_SetControlText(flip, (int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_SWITCH + *(unsigned char*) (p + 0x33)]);
 	d2_SetElementValue(list, 0, 4, *(unsigned char*) (p + 0x31));
 	d2_SetValueGaugeFlags(list, 0x82);
 	d2_SetValueGaugeStepLabels(
 		list,
 		5,
-		(int) txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS],
-		(int) txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 1],
-		(int) txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 2],
-		(int) txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 3],
-		(int) txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 4]
+		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS],
+		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 1],
+		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 2],
+		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 3],
+		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 4]
 	);
-	while (main_RunFrameLoop(d2_RunRoutingSettingsDialog, 0x657c7) != 0) {
-		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == ok)) {
+	while (main_RunFrameLoop((int) d2_RunRoutingSettingsDialog, 0x657c7) != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
+			(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == ok)) {
 			d2_DialogCloseRequested = 1;
 		}
 		d2_SetForm(dlg, 4);
 		io_AppendText((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
-		d2_SetControlText(flip, (int) txt_TextEntries[d2_TEXT_ROUTE_SWITCH + *(unsigned char*) (p + 0x33)]);
-		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == clear) {
+		d2_SetControlText(
+			flip,
+			(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_SWITCH + *(unsigned char*) (p + 0x33)]
+		);
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == clear) {
 			if (d2_ActiveRouteListHead != 0) {
 				rt_FreeRoutePoints((char*) d2_ActiveRouteListHead);
 			}
@@ -1167,12 +1194,12 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 			d2_SelectRadioGroup(d2_RouteRadioGroupId, 0);
 			d2_DialogCloseRequested = 2;
 		}
-		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == flip) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == flip) {
 			unsigned char b;
 
 			b = *(unsigned char*) (p + 0x33) == 0;
 			cm_BeginPacketFieldDelta(p, *(int*) (p + 2));
-			cm_AppendCommandSyncField(1, 1, (p + 0x33 - cm_PacketDeltaBase), &b);
+			cm_AppendCommandSyncField(1, 1, (p + 0x33 - cm_AttrDeltaBase), &b);
 			cm_SendSetAttribute();
 		}
 	}
@@ -1181,7 +1208,7 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 
 		b = d2_GetControlValue(list);
 		cm_BeginPacketFieldDelta(p, *(int*) (p + 2));
-		cm_AppendCommandSyncField(1, 1, (p + 0x31 - cm_PacketDeltaBase), &b);
+		cm_AppendCommandSyncField(1, 1, (p + 0x31 - cm_AttrDeltaBase), &b);
 		cm_SendSetAttribute();
 	}
 	d2_DestroyForm(dlg);
@@ -1196,7 +1223,7 @@ void d2_UpdateRoutePointImage(D2_RADIO_SLOT* slot)
 	int n;
 
 	n = d2_FindLinkedRecordIndex((char*) d2_ActiveRouteListHead, (char*) slot->b);
-	if (((D2_GUI_ITEM*) d2_Controls)[slot->id].f08 != n + d2_ROUTE_POINT_IMAGE_BASE) {
+	if (((D2_GUI_ITEM*) d2_GuiElementTable)[slot->id].f08 != n + d2_ROUTE_POINT_IMAGE_BASE) {
 		d2_SetElementImage(slot->id, n + d2_ROUTE_POINT_IMAGE_BASE);
 	}
 }
@@ -1256,20 +1283,20 @@ void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
 		if (panel->slots[i].obj != 0) {
 			if (panel->slots[i].obj != d2_SelectedRoutePointObj) {
 #ifdef REBREW_GOLD
-				d2_Controls[panel->slots[i].id].flags |= 1;
-				d2_Controls[panel->slots[i].id].f2c = 0;
+				d2_GuiElementTable[panel->slots[i].id].flags |= 1;
+				d2_GuiElementTable[panel->slots[i].id].f2c = 0;
 #else
-				*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].flags_1d0)) |= 1;
-				*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].value_03c)) = 0;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].flags_1d0)) |= 1;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].value_03c)) = 0;
 #endif
 			}
 			else {
 #ifdef REBREW_GOLD
-				d2_Controls[panel->slots[i].id].flags &= ~1;
-				d2_Controls[panel->slots[i].id].f2c = 1;
+				d2_GuiElementTable[panel->slots[i].id].flags &= ~1;
+				d2_GuiElementTable[panel->slots[i].id].f2c = 1;
 #else
-				*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].flags_1d0)) &= ~1;
-				*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].value_03c)) = 1;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].flags_1d0)) &= ~1;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].value_03c)) = 1;
 #endif
 			}
 		}
@@ -1281,11 +1308,11 @@ void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
 			for (i = 0; i < panel->count; i++) {
 				if (panel->slots[i].obj != 0 && *(int*) (panel->slots[i].obj + 1) == *(int*) (n + 4)) {
 #ifdef REBREW_GOLD
-					d2_Controls[panel->slots[i].id].f2c = 1;
-					d2_Controls[panel->slots[i].id].flags &= ~1;
+					d2_GuiElementTable[panel->slots[i].id].f2c = 1;
+					d2_GuiElementTable[panel->slots[i].id].flags &= ~1;
 #else
-					*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].value_03c)) = 1;
-					*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].flags_1d0)) &= ~1;
+					*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].value_03c)) = 1;
+					*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].flags_1d0)) &= ~1;
 #endif
 					*p++ = panel->slots[i].obj;
 					break;
@@ -1320,7 +1347,7 @@ void d2_RunTradeRouteEditor(char* obj)
 	}
 	d2_ActiveRouteListHead = rt_CloneRoutePoints(*(void**) (obj + 0x29));
 	memset(town + 0xc, 0, 0x50);
-	p = *(char**) ((int) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME]);
+	p = *(char**) ((int) &txt_TextTable.txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME]);
 	*(int*) (town + 0x10) = 0x400;
 	*(int*) (town + 0x1c) = 0;
 	*(int*) (town + 0x18) = 0x40000001;
@@ -1341,7 +1368,7 @@ void d2_RunTradeRouteEditor(char* obj)
 	if (d2_ActiveRouteListHead == 0) {
 		changed = 1;
 		cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
-		cm_AppendCommandSyncField(1, 1, (obj - cm_PacketDeltaBase) + 0x33, &changed);
+		cm_AppendCommandSyncField(1, 1, (obj - cm_AttrDeltaBase) + 0x33, &changed);
 		cm_SendSetAttribute();
 		d2_ActiveRouteListHead = rt_AllocRoutePoint(0);
 		d2_ActiveRouteListHead->target_table_id = *(int*) (obj + 0x1c);
@@ -1358,19 +1385,19 @@ void d2_RunTradeRouteEditor(char* obj)
 		}
 	}
 	d2_SetForm(*(int*) town, 2);
-	n = *(int*) ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x14));
-	j = *(int*) ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x10));
-	i = *(int*) ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x0c));
+	n = *(int*) ((int) ((char*) &txt_TextTable.txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x14));
+	j = *(int*) ((int) ((char*) &txt_TextTable.txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x10));
+	i = *(int*) ((int) ((char*) &txt_TextTable.txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x0c));
 	d2_LayoutCenteredButtonRow(d2_CurrentWindowId, 5, forms, 3, i, j, n);
 	form0 = forms[0];
 	form1 = forms[1];
 	form2 = forms[2];
-	while (main_RunFrameLoop((void*) d2_RunTradeRouteEditor, 0x657c7) != 0) {
-		if (io_RightButtonReleased != 0) {
+	while (main_RunFrameLoop((int) d2_RunTradeRouteEditor, 0x657c7) != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		d2_CityScrollMapDragEnabled = (tp_d2_SelectedControl == 0);
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == form2) {
 				d2_RunRoutingSettingsDialog(obj, (int*) town);
 			}
@@ -1392,7 +1419,7 @@ void d2_RunTradeRouteEditor(char* obj)
 			}
 		}
 		d2_UpdateCityScrollMap(town);
-		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 && d2_CurrentElementId != -1) {
 			i = 0;
 			n = *(int*) (town + 0x27a4);
 			while (i < n) {
@@ -1431,7 +1458,7 @@ void d2_RunTradeRouteEditor(char* obj)
 		changed = 0;
 		cm_SendClearObjektResources((int) obj);
 		cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
-		cm_AppendCommandSyncField(1, 1, (obj - cm_PacketDeltaBase) + 0x33, &changed);
+		cm_AppendCommandSyncField(1, 1, (obj - cm_AttrDeltaBase) + 0x33, &changed);
 		cm_SendSetAttribute();
 	}
 #ifdef REBREW_GOLD
@@ -1494,7 +1521,7 @@ void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* transport, int town_index)
 	if (stop_building == 0) {
 		return;
 	}
-	building_prototype = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[stop_building->type.u8];
+	building_prototype = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[stop_building->type.u8];
 	if ((((char) (((BUILDING_PROTOTYPE*) building_prototype)->category)) != 0xa &&
 		 ((char) (((BUILDING_PROTOTYPE*) building_prototype)->category)) != 0x1c) &&
 		gm_CollectBuildingStock((char*) stop_building, &building_stock, 0) == 0) {
@@ -1587,7 +1614,7 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* transport, char town_index)
 	if (stop_building == 0) {
 		return;
 	}
-	building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[stop_building->type.u8];
+	building_prototype = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[stop_building->type.u8];
 	if (building_prototype->category != 10 && building_prototype->category != 0x1c) {
 		if (gm_CollectBuildingStock((char*) stop_building, &building_stock, 0) == 0) {
 			return;
@@ -1636,7 +1663,7 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* transport, char town_index)
 		}
 		if (fitting_quantity > 0) {
 			if (gm_GetSeasonTreasury((short*) transport_owner, town_index) < fitting_quantity * unit_price) {
-				txt_GetCitySelectInfo(gm_TownTable + town_index * 756, name);
+				txt_GetCitySelectInfo(gm_TownBaseBlock.gm_TownTable + town_index * 756, name);
 				io_FormatTextBuffer(text, 0x42f0, name, 0xc14, name, town_index);
 				he_PostEntityMessage(((ENTITY_SLOT*) transport_owner)->entity_id.s32, -1, text, 0, 0x5ef, "");
 			}

@@ -42,10 +42,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Below the limit | move-in | `counted && occ + 1 >= cap` | At the limit | A character moves in and takes the last free place. | `occ++`<br>`ret = 0` |  | `cm_ExSetWohnsitz:43` |
 | 1 | Below the limit | move-in | `counted` | Below the limit | A character moves in and places remain. | `occ++`<br>`ret = 0` |  | `cm_ExSetWohnsitz:43` |
-| 2 | Below the limit | move-in |  | Below the limit | The building is not a counted residence type, so there is no limit to enforce. Buildings of another class are not counted. | `ret = 0` |  | `cm_ExSetWohnsitz:52` |
+| 2 | Below the limit | move-in |  | Below the limit | The building is not a counted residence type, so there is no limit to enforce. Buildings of another class are not counted. | `ret = 0` |  | `cm_ExSetWohnsitz:53` |
 | 3 | At the limit | move-in | `counted` | At the limit | A character tries to move into a full house and is refused. Logs 'cm_ExSetWohnsitz(): Residence is full'. | `ret = 1` |  | `cm_ExSetWohnsitz:41` |
-| 4 | At the limit | move-out | `occ > 0` | Below the limit | A resident moves to another home, which frees a place. | `occ--` |  | `cm_ExSetWohnsitz:49` |
-| 5 | Below the limit | move-out | `occ > 0` | Below the limit | A resident moves to another home. | `occ--` |  | `cm_ExSetWohnsitz:49` |
+| 4 | At the limit | move-out | `occ > 0` | Below the limit | A resident moves to another home, which frees a place. | `occ--` |  | `cm_ExSetWohnsitz:50` |
+| 5 | Below the limit | move-out | `occ > 0` | Below the limit | A resident moves to another home. | `occ--` |  | `cm_ExSetWohnsitz:50` |
 
 ## Events
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 ## Notes
 
 - Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', cm_ExSetWohnsitz:10-17) or the resident id is unknown and not -1 ('Could not find player_id', cm_ExSetWohnsitz:21-28). These failures are not modelled as transitions.
-- A character who moves into the residence he already has is counted in and then out again (cm_ExSetWohnsitz:43 and cm_ExSetWohnsitz:49), so the count does not change; when that house is full he is refused.
-- The old residence loses one occupant only if it is also class 1 and its count is above 0 (cm_ExSetWohnsitz:46-49).
+- A character who moves into the residence he already has is counted in and then out again (cm_ExSetWohnsitz:43 and cm_ExSetWohnsitz:50), so the count does not change; when that house is full he is refused.
+- The old residence loses one occupant only if it is also class 1 and its count is above 0 (cm_ExSetWohnsitz:46-50).
 - The handler dereferences the resident record even when the id was -1 and no record was found (cm_ExSetWohnsitz:21 and cm_ExSetWohnsitz:46).
 - Client handler: cm_ExAssignResidence in command.c (GOLDTL 0x004cb6f0), not a candidate of this slice.

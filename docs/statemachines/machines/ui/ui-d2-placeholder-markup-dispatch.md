@@ -128,7 +128,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AppendPlaceholderMarkup` | native disassembly | RELOC | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `d2_AppendPlaceholderMarkup` | native disassembly | EXACT | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 
 ## Notes
 

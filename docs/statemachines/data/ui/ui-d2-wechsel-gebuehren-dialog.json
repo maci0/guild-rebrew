@@ -89,7 +89,7 @@
         "cm_RequestChangeAttribute",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog:23",
+      "src": "d2_RunWechselGebuehrenDialog:24",
       "doc": "The player accepts the two fee values and they are stored on the building."
     }
   ],

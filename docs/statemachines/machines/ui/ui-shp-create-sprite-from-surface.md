@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `shp_CreateSpriteFromSurface` | C source | RELOC | GOLDTL `0x004788b0` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_CreateSpriteFromSurface` | C source | EXACT | GOLDTL `0x004788b0` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `shp_CreateShapeFromSurface` | C source | RELOC | GOLD `0x0047b210` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 
 ## Notes

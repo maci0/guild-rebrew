@@ -83,8 +83,8 @@ stateDiagram-v2
 | 10 | any state | use-dynasty | `!owned` | Rejected | The character no longer owns the object, or it is not a special object. | `ret = 0`<br>`scale = 0`<br>returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseDynastyObject:8` |
 | 11 | any state | use-dynasty | `use_ok && direction == 1` | Object used | The character uses a dynasty object on a target and it works as intended. The object's strength scales the method's stored effect. | `ret = 0x20`<br>`scale = 2`<br>returns `0x20` | `gm_QueryEntities` `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunUseDynastyObject:17` |
 | 12 | any state | use-dynasty | `use_ok && direction == -1` | Effect negated (field -1) | Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code. | `ret = 0x20`<br>`scale = -1`<br>returns `0x20` | `gm_QueryEntities` `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunUseDynastyObject:22` |
-| 13 | any state | use-dynasty | `use_ok` | Object used | Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays and no result text is shown. | `ret = 0x20`<br>`scale = 0`<br>returns `0x20` | `gm_QueryEntities` `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunUseDynastyObject:26` |
-| 14 | any state | use-dynasty |  | Rejected | The dynasty object has no effect on the chosen person, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable). | `ret = 0`<br>`scale = 0`<br>returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunUseDynastyObject:29` |
+| 13 | any state | use-dynasty | `use_ok` | Object used | Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays and no result text is shown. | `ret = 0x20`<br>`scale = 0`<br>returns `0x20` | `gm_QueryEntities` `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunUseDynastyObject:27` |
+| 14 | any state | use-dynasty |  | Rejected | The dynasty object has no effect on the chosen person, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable). | `ret = 0`<br>`scale = 0`<br>returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunUseDynastyObject:30` |
 | 15 | any state | use-ansehen | `!owned` | Rejected | The character no longer owns the object, or it is not a special object. | `ret = 0`<br>`scale = 0`<br>returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAnsehen:8` |
 | 16 | any state | use-ansehen | `use_ok && direction == 1` | Object used | The character uses a reputation object (Ansehen) on a target and it works as intended. The object's strength scales the method's stored effect. | `ret = 0x1c`<br>`scale = 2`<br>returns `0x1c` | `gm_QueryEntities` `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunUseObjectAnsehen:19` |
 | 17 | any state | use-ansehen | `use_ok && direction == -1` | Effect negated (field -1) | Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code. | `ret = 0x1c`<br>`scale = -1`<br>returns `0x1c` | `gm_QueryEntities` `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunUseObjectAnsehen:24` |
@@ -126,12 +126,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunEducationObject` | C source | RELOC | GOLDTL `0x0049aa80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunSecurityObject` | C source | RELOC | GOLDTL `0x0049ba30` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUseDynastyObject` | C source | RELOC | GOLDTL `0x0049b120` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUseObjectAnsehen` | C source | RELOC | GOLDTL `0x0049a4b0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUseObjectGemeinheit` | C source | RELOC | GOLDTL `0x0049b680` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUseObjectMilitary` | C source | RELOC | GOLDTL `0x00499fe0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunEducationObject` | C source | EXACT | GOLDTL `0x0049aa80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunSecurityObject` | C source | EXACT | GOLDTL `0x0049ba30` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseDynastyObject` | C source | EXACT | GOLDTL `0x0049b120` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseObjectAnsehen` | C source | EXACT | GOLDTL `0x0049a4b0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseObjectGemeinheit` | C source | EXACT | GOLDTL `0x0049b680` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseObjectMilitary` | C source | EXACT | GOLDTL `0x00499fe0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

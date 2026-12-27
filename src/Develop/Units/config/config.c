@@ -83,12 +83,11 @@ int io_ReadRegistryString(HKEY key, const char* name, char* out)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 float io_ReadRegistryFloat(int key, int name)
 {
 	char buf[0x80];
 
-	if (io_ReadRegistryString(key, name, buf) != 0) {
+	if (io_ReadRegistryString((HKEY) key, (const char*) name, buf) != 0) {
 		return atof(buf);
 	}
 	return 0.0f;
@@ -109,14 +108,10 @@ int io_TryReadRegistryFloat(void* key, const char* name, float* out)
 	return 0;
 }
 
-#endif
-
-#if !defined(REBREW_GOLD)
 int io_WriteRegistryDword(int key, int value_name, int data)
 {
 	return RegSetValueExA((HKEY) key, (LPCSTR) value_name, 0, 4, (const BYTE*) &data, 4);
 }
-#endif
 /* ADDRESS: GOLD 0x004104b0 */
 /* ADDRESS: GOLDTL 0x00411520 */
 /* ADDRESS: GOLDDETL 0x004101c0 */
@@ -126,7 +121,7 @@ void io_WriteRegistryString(int key, int name, char* text)
 	RegSetValueExA((HKEY) key, (LPCSTR) name, 0, 1, (const BYTE*) text, strlen(text) + 1);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void io_WriteRegistryFloat(int key, int name, float value)
 {
 	char buf[0x80];

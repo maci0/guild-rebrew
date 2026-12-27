@@ -58,12 +58,12 @@ stateDiagram-v2
 | 2 | 0 Wait for opening hour | tick |  | 0 Wait for opening hour | Not the opening hour: due time = now, then gm_AddTime(gm_GameTime, 0, 0, 1). |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements:18` |
 | 3 | 1 Wait for closing hour | tick | `close_hour` | 2 Wait for night call | Evening lines chosen by the closing hour (19, 20 with a season 2 variant, 21). Due time = today 0x16:0x1e. | `announced += hud` | `gm_GetSeason` `d3snd_QueueSound` `gm_RandomMod` | `he_RunNightWatchmanAnnouncements:120` |
 | 4 | 1 Wait for closing hour | tick |  | 1 Wait for closing hour | It is not closing time yet. The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0. |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements:73` |
-| 5 | 2 Wait for night call | tick | `night_window` | Freed | Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE. | `announced += hud` | `d3snd_QueueSound` `gm_RandomMod` `he_FreeAction` | `he_RunNightWatchmanAnnouncements:133` |
-| 6 | 2 Wait for night call | tick |  | 2 Wait for night call | Outside the night window (hour 22 or later, minutes 30 to 49) the watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0. |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements:125` |
-| 7 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunNightWatchmanAnnouncements:137` |
-| 8 | 0 Wait for opening hour | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements:135` |
-| 9 | 1 Wait for closing hour | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements:135` |
-| 10 | 2 Wait for night call | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements:135` |
+| 5 | 2 Wait for night call | tick | `night_window` | Freed | Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE. | `announced += hud` | `d3snd_QueueSound` `gm_RandomMod` `he_FreeAction` | `he_RunNightWatchmanAnnouncements:135` |
+| 6 | 2 Wait for night call | tick |  | 2 Wait for night call | Outside the night window (hour 22 or later, minutes 30 to 49) the watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0. |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements:127` |
+| 7 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunNightWatchmanAnnouncements:139` |
+| 8 | 0 Wait for opening hour | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements:137` |
+| 9 | 1 Wait for closing hour | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements:137` |
+| 10 | 2 Wait for night call | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements:137` |
 
 ## Events
 
@@ -88,8 +88,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunNightWatchmanAnnouncements` | C source | RELOC | GOLDTL `0x0056e980` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartNightWatchmanAnnouncements` | C source | RELOC | GOLDTL `0x0056e8e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunNightWatchmanAnnouncements` | C source | EXACT | GOLDTL `0x0056e980` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartNightWatchmanAnnouncements` | C source | EXACT | GOLDTL `0x0056e8e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

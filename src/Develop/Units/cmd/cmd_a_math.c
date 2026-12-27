@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <math.h>
+#include "Units/units_storage.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
@@ -9,7 +10,7 @@ float sinus(float* value)
 	float result;
 
 	result = sin(*value);
-	evt_NativeMathResultBits = *(int*) (&result);
+	script_Storage.evt_NativeMathResultBits = *(int*) (&result);
 	return result;
 }
 

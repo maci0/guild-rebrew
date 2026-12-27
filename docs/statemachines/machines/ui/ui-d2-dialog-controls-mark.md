@@ -42,18 +42,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | mark | `visible_controls > 0` | Controls hidden | The list is restarted and every matching control is hidden and remembered. Controls already hidden are not remembered, so a restore leaves them hidden. | `marked = visible_controls` |  | `d2_MarkDialogFormControls:34` |
-| 1 | any state | mark | `visible_controls == 0` | Nothing remembered | No form control is visible; the list is emptied. A second mark before a restore also ends here when the first hid everything, which drops the ids it remembered. | `marked = 0` |  | `d2_MarkDialogFormControls:34` |
-| 2 | Controls hidden | restore |  | Controls shown again | Every remembered control's hide flag is cleared. |  |  | `d2_MarkDialogFormControls:50` |
-| 3 | Controls shown again | restore |  | Controls shown again | The same ids are shown again; ids that now belong to other controls are shown too. |  |  | `d2_MarkDialogFormControls:50` |
-| 4 | Nothing remembered | restore |  | Nothing remembered | Nothing is remembered. |  |  | `d2_MarkDialogFormControls:50` |
+| 0 | any state | mark | `visible_controls > 0` | Controls hidden | The list is restarted and every matching control is hidden and remembered. Controls already hidden are not remembered, so a restore leaves them hidden. | `marked = visible_controls` |  | `d2_MarkDialogFormControls:35` |
+| 1 | any state | mark | `visible_controls == 0` | Nothing remembered | No form control is visible; the list is emptied. A second mark before a restore also ends here when the first hid everything, which drops the ids it remembered. | `marked = 0` |  | `d2_MarkDialogFormControls:35` |
+| 2 | Controls hidden | restore |  | Controls shown again | Every remembered control's hide flag is cleared. |  |  | `d2_MarkDialogFormControls:51` |
+| 3 | Controls shown again | restore |  | Controls shown again | The same ids are shown again; ids that now belong to other controls are shown too. |  |  | `d2_MarkDialogFormControls:51` |
+| 4 | Nothing remembered | restore |  | Nothing remembered | Nothing is remembered. |  |  | `d2_MarkDialogFormControls:51` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `mark` | d2_MarkDialogFormControls(1) | Called from d2_UpdateProgressOverlay:58 and d2_EnterMenuScreen:16. |
-| `restore` | d2_MarkDialogFormControls(0) | Called from d2_UpdateProgressOverlay:81, d2_RestoreHudAfterPause:27 and d2_RestoreHudAfterPause:26. |
+| `mark` | d2_MarkDialogFormControls(1) | Called from d2_UpdateProgressOverlay:66 and d2_EnterMenuScreen:24. |
+| `restore` | d2_MarkDialogFormControls(0) | Called from d2_UpdateProgressOverlay:104, d2_RestoreHudAfterPause:35 and d2_RestoreHudAfterPause:34. |
 
 ## Variables
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_MarkDialogFormControls` | C source | RELOC | GOLDTL `0x00533cf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_MarkDialogFormControls` | C source | EXACT | GOLDTL `0x00533cf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

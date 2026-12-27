@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_anim.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/Units/d3/d3_building_anim_slot.h"
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
@@ -68,11 +69,6 @@ __inline static void _mm_empty(void)
 extern int d3_CurrentTick;
 extern unsigned int d3_FloorCacheCapacity;
 extern int d3_FloorCacheSlots;
-
-#define GOLD_D3_TICK_ADDRESS ((int) &d3_CurrentTick)
-#define GOLD_FLOOR_CACHE_CAPACITY (*(unsigned int*) ((int) &d3_FloorCacheCapacity))
-#define GOLD_FLOOR_CACHE_SLOTS_ADDRESS ((int) &d3_FloorCacheSlots)
-#define GOLD_FLOOR_CACHE_SLOTS (*(FLOOR_TILE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS)
 
 /* SIZE 0x44 */
 typedef struct {
@@ -172,20 +168,31 @@ typedef struct ColorKey {
 	floor->textureCoords[POINT(r, c)].v = JITTERED(y * floor->floorCellSpan + (r), v_jitter)
 #define D3_FLOOR_LIGHT_FLAG_OFFSET 0x215
 #define D3_FLOOR_LIGHT_FLAG_MASK 4
+#if defined(REBREW_GOLDDETL)
+#define FLOOR_AXIS_YX d3_floor_Globals.d3_FloorCellAxisYX
+#define FLOOR_AXIS_Z d3_floor_Globals.d3_FloorCellAxisZ
+#define FLOOR_ORIGIN_X d3_floor_Globals.d3_FloorCellOriginX[0]
+#define FLOOR_AXIS_XX d3_floor_Globals.d3_FloorCellAxisXX[0]
+#else
+#define FLOOR_AXIS_YX d3_FloorCellAxisYX
+#define FLOOR_AXIS_Z d3_floor_Globals.d3_FloorCellAxisZ
+#define FLOOR_ORIGIN_X d3_floor_Globals.d3_FloorCellOriginX
+#define FLOOR_AXIS_XX d3_floor_Globals.d3_FloorCellAxisXX
+#endif
 /* Project one corner of the cell box. */
 #define PROJECT_CORNER(out, xs, ys)                                                                                    \
-	q.x = d3_FloorCellAxisXX * (xs);                                                                                   \
-	q.x += d3_FloorCellOriginX;                                                                                        \
-	q.y = d3_FloorCellAxisXY * (xs);                                                                                   \
-	q.y += d3_FloorCellOriginY;                                                                                        \
-	q.z = d3_FloorCellAxisXZ * (xs);                                                                                   \
-	q.z += d3_FloorCellOriginZ;                                                                                        \
-	t.x = d3_FloorCellAxisYX * (ys) + q.x;                                                                             \
-	t.y = d3_FloorCellAxisYY * (ys) + q.y;                                                                             \
-	t.z = d3_FloorCellAxisYZ * (ys) + q.z;                                                                             \
-	(out)[0] = d3_FloorCellAxisZ[0] * z + t.x;                                                                         \
-	(out)[1] = d3_FloorCellAxisZ[1] * z + t.y;                                                                         \
-	(out)[2] = d3_FloorCellAxisZ[2] * z + t.z
+	q.x = FLOOR_AXIS_XX * (xs);                                                                                        \
+	q.x += FLOOR_ORIGIN_X;                                                                                             \
+	q.y = (*(float*) ((char*) &FLOOR_AXIS_XX + 0x4)) * (xs);                                                           \
+	q.y += (*(float*) ((char*) &FLOOR_ORIGIN_X + 0x4));                                                                \
+	q.z = (*(float*) ((char*) &FLOOR_AXIS_XX + 0x8)) * (xs);                                                           \
+	q.z += (*(float*) ((char*) &FLOOR_ORIGIN_X + 0x8));                                                                \
+	t.x = FLOOR_AXIS_YX[0] * (ys) + q.x;                                                                               \
+	t.y = FLOOR_AXIS_YX[1] * (ys) + q.y;                                                                               \
+	t.z = FLOOR_AXIS_YX[2] * (ys) + q.z;                                                                               \
+	(out)[0] = FLOOR_AXIS_Z[0] * z + t.x;                                                                              \
+	(out)[1] = FLOOR_AXIS_Z[1] * z + t.y;                                                                              \
+	(out)[2] = FLOOR_AXIS_Z[2] * z + t.z
 #define FLOOR_FRAME_COUNT(texture) (((D3_TEXTURE_TL*) (texture))->animation_frame_count)
 #define FLOOR_RATE_FLAGS(texture) (((D3_TEXTURE_TL*) (texture))->animation_rate_flags)
 #define FLOOR_TEXTURE_RECORD_SIZE ((int) sizeof(D3_TEXTURE_TL))
@@ -226,15 +233,12 @@ typedef struct Cell {
 
 #endif
 
-#if !defined(REBREW_GOLDDETL)
 /* SIZE 0x1 */
 typedef struct State {
 	unsigned char lo : 2;
 	unsigned char st : 3;
 	unsigned char hi : 3;
 } State;
-
-#endif
 
 #if !defined(REBREW_GOLD)
 typedef struct {
@@ -556,7 +560,6 @@ extern void d3_BlitWeightedFloorRows16NoMMX(
 	unsigned char** sources,
 	unsigned int size
 );
-extern char d3_Universes[64][992];
 char* d3_FindFloorTileCacheEntry(
 	unsigned char* grid,
 	unsigned int dimension,
@@ -576,7 +579,6 @@ int* d3_CreateHardwareTexture(
 );
 extern void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
 #endif
-extern unsigned long d3_LastReleaseRefCount;
 
 char* d3_FindTextureByName(const char* name);
 
@@ -605,7 +607,6 @@ extern int* d3_PolyListWritePtr;
 extern int d3_FrameSubmittedVertexCount;
 extern int d3_FrameSubmittedFaceCount;
 extern int d3_FrameVisibleVertexCount;
-extern int g_fe73f8;
 #endif
 extern VECTOR3 d3_SceneLightingVec;
 
@@ -616,7 +617,7 @@ void d3_InitFloorGrid(Grid*);
 int d3_ResolveTexturePath(char* name);
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int d3_LoadFloorTexture(D3_FLOOR_TL*, char* name, int slot);
 #endif
 
@@ -639,12 +640,10 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk);
 float* __stdcall D3DXMatrixTranslation(float*, float, float, float);
 /* forward decl removed: _ftol */
 
-extern float d3_ProjectionMatrix[16];
 float* __stdcall D3DXVec3Project(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
 #endif
-extern float d3_FrustumCornerRays[];
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n);
 #endif
 
@@ -716,16 +715,10 @@ int d3_FloorWeightPitch;
 #endif
 
 #if !defined(REBREW_GOLD)
-float d3_FloorCellAxisYX;
-float d3_FloorCellAxisYY;
-float d3_FloorCellAxisYZ;
-float d3_FloorCellAxisZ[3];
-float d3_FloorCellOriginX;
-float d3_FloorCellOriginY;
-float d3_FloorCellOriginZ;
-float d3_FloorCellAxisXX;
-float d3_FloorCellAxisXY;
-float d3_FloorCellAxisXZ;
+#if !defined(REBREW_GOLDDETL)
+float d3_FloorCellAxisYX[3];
+#endif
+D3_FLOOR_GLOBALS d3_floor_Globals;
 #endif
 
 #if defined(REBREW_GOLD)
@@ -1098,16 +1091,16 @@ void d3_InitFloorTileCache(unsigned int count)
 	unsigned int i;
 	unsigned char flag;
 
-	GOLD_FLOOR_CACHE_CAPACITY = count;
-	GOLD_FLOOR_CACHE_SLOTS = m_alloc(count * sizeof(FLOOR_TILE_SLOT), "d3_fl:TextureCache");
-	for (i = 0; i < GOLD_FLOOR_CACHE_CAPACITY; i++) {
-		GOLD_FLOOR_CACHE_SLOTS[i].texture = 0;
-		GOLD_FLOOR_CACHE_SLOTS[i].f40 = 0;
-		GOLD_FLOOR_CACHE_SLOTS[i].last_used_tick = 0;
-		GOLD_FLOOR_CACHE_SLOTS[i].extent = 0;
+	d3_FloorCacheCapacity = count;
+	d3_FloorCacheSlots = (int) m_alloc(count * sizeof(FLOOR_TILE_SLOT), "d3_fl:TextureCache");
+	for (i = 0; i < d3_FloorCacheCapacity; i++) {
+		((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].texture = 0;
+		((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].f40 = 0;
+		((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].last_used_tick = 0;
+		((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].extent = 0;
 		{
-			char* dst = GOLD_FLOOR_CACHE_SLOTS[i].patches;
-			int n = sizeof(GOLD_FLOOR_CACHE_SLOTS[i].patches);
+			char* dst = ((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].patches;
+			int n = sizeof(((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[i].patches);
 #ifdef NOASM
 			{
 				char* fill_dst_ = dst;
@@ -1161,8 +1154,8 @@ void d3_ShutdownFloorTileCache(void)
 	D3_FLOOR_CACHE_SLOT* table;
 	char* record;
 
-	count = GOLD_FLOOR_CACHE_CAPACITY;
-	table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+	count = d3_FloorCacheCapacity;
+	table = (D3_FLOOR_CACHE_SLOT*) d3_FloorCacheSlots;
 	slot_index = 0;
 	if (slot_index < count) {
 		do {
@@ -1171,22 +1164,22 @@ void d3_ShutdownFloorTileCache(void)
 				if (record[0] == 0x2a) {
 					while (*(int*) (record + 0x40) > 0) {
 						d3_ReleaseTexture((SCENE_RESOURCE*) record);
-						table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+						table = (D3_FLOOR_CACHE_SLOT*) d3_FloorCacheSlots;
 						record = table[slot_index].record;
 					}
 				}
 				table[slot_index].record = 0;
-				table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+				table = (D3_FLOOR_CACHE_SLOT*) d3_FloorCacheSlots;
 				table[slot_index].flag = 0;
-				table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+				table = (D3_FLOOR_CACHE_SLOT*) d3_FloorCacheSlots;
 			}
 			slot_index++;
-			count = GOLD_FLOOR_CACHE_CAPACITY;
+			count = d3_FloorCacheCapacity;
 		} while (slot_index < count);
 	}
-	GOLD_FLOOR_CACHE_CAPACITY = 0;
+	d3_FloorCacheCapacity = 0;
 	m_FreeTracked(table);
-	*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS = 0;
+	d3_FloorCacheSlots = 0;
 	*(int*) &d3_BlitWeightedFloorRowsProc = ((int) d3_BlitWeightedFloorRows16NoMMX);
 }
 
@@ -1397,7 +1390,9 @@ void d3_SetFloorTextureMode(unsigned char c)
 	if (p != 0) {
 		d3_RefreshFloorTexturesIfPresent(p);
 	}
-	for (s = ((int) d3_Universes + 0xac); s < ((int) &d3_Universes + 0xf8ac); s += 0x3e0) {
+	for (s = ((int) ((char (*)[992])(&d3_SceneCtxData.d3_Universes)) + 0xac);
+		 s < ((int) ((char (*)[64][992])(&d3_SceneCtxData.d3_Universes)) + 0xf8ac);
+		 s += 0x3e0) {
 		p = *(int*) s;
 		if (p != 0 && p != d3_CurrentFloor) {
 			d3_RefreshFloorTexturesIfPresent(p);
@@ -1416,27 +1411,27 @@ void d3_ResetFloorTileCache(void)
 	char* fillDst;
 	int fillCount;
 
-	for (slot_index = 0; slot_index < GOLD_FLOOR_CACHE_CAPACITY; slot_index++) {
+	for (slot_index = 0; slot_index < d3_FloorCacheCapacity; slot_index++) {
 		offset = slot_index * 0x44;
-		base = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+		base = (char*) d3_FloorCacheSlots;
 		resource = *(char**) (base + offset);
 		if (resource != 0) {
 			if (*resource == '*') {
 				while (*(int*) (resource + 0x40) > 0) {
 					d3_ReleaseTexture((SCENE_RESOURCE*) resource);
-					base = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+					base = (char*) d3_FloorCacheSlots;
 					resource = *(char**) (base + offset);
 				}
 			}
 			*(int*) (base + offset) = 0;
-			base = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+			base = (char*) d3_FloorCacheSlots;
 		}
 		*(base + offset + 0x40) = 0;
-		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 4) = 0;
-		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 8) = 0;
-		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 0xc) = 0;
+		*(int*) ((char*) d3_FloorCacheSlots + offset + 4) = 0;
+		*(int*) ((char*) d3_FloorCacheSlots + offset + 8) = 0;
+		*(int*) ((char*) d3_FloorCacheSlots + offset + 0xc) = 0;
 		fillCount = 0x19;
-		fillDst = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 0x24;
+		fillDst = (char*) d3_FloorCacheSlots + offset + 0x24;
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (fillDst);
@@ -1475,7 +1470,7 @@ void d3_ResetFloorTileCache(void)
 		d3_InvalidateFloorChunks((void*) d3_CurrentFloor);
 	}
 	for (offset = 0; offset < 0xf800; offset += 0x3e0) {
-		resource = *(char**) (((int) d3_Universes + 0xac) + offset);
+		resource = *(char**) (((int) ((char (*)[992])(&d3_SceneCtxData.d3_Universes)) + 0xac) + offset);
 		if (resource != 0 && resource != (char*) d3_CurrentFloor) {
 			d3_InvalidateFloorChunks(resource);
 		}
@@ -1493,9 +1488,9 @@ void* d3_AcquireFloorTextureCacheSlot(void)
 	unsigned int stamp;
 	unsigned int slot_index;
 
-	slot = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
-	count = GOLD_FLOOR_CACHE_CAPACITY;
-	now = *(unsigned int*) GOLD_D3_TICK_ADDRESS;
+	slot = (char*) d3_FloorCacheSlots;
+	count = d3_FloorCacheCapacity;
+	now = (unsigned int) d3_CurrentTick;
 	oldest = 0;
 	stamp = now;
 	for (slot_index = 0; slot_index < count; slot_index++, slot += 0x44) {
@@ -1585,11 +1580,11 @@ char* d3_FindFloorTileCacheEntry(
 	if (checksum) {
 		*checksum = key;
 	}
-	slot = GOLD_FLOOR_CACHE_SLOTS;
-	for (slot_index = 0; slot_index < GOLD_FLOOR_CACHE_CAPACITY; ++slot_index, ++slot) {
+	slot = (FLOOR_TILE_SLOT*) d3_FloorCacheSlots;
+	for (slot_index = 0; slot_index < d3_FloorCacheCapacity; ++slot_index, ++slot) {
 		if (slot->texture != 0 && slot->extent == extent && slot->checksum == key) {
-			GOLD_FLOOR_CACHE_SLOTS[slot_index].last_used_tick = *(unsigned int*) GOLD_D3_TICK_ADDRESS;
-			return (char*) &GOLD_FLOOR_CACHE_SLOTS[slot_index];
+			((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[slot_index].last_used_tick = (unsigned int) d3_CurrentTick;
+			return (char*) &((FLOOR_TILE_SLOT*) d3_FloorCacheSlots)[slot_index];
 		}
 	}
 	return 0;
@@ -1717,16 +1712,16 @@ void d3_ReleaseTerrainSurfaces(char* o)
 	for (a = 0; a < 8; a++) {
 		for (b = 0; b < 8; b++) {
 			if (cells[a][b].on != 0 && cells[a][b].main != 0) {
-				d3_LastReleaseRefCount = cells[a][b].main->v->Release(cells[a][b].main);
+				d8_vesa_Storage.d3_LastReleaseRefCount = cells[a][b].main->v->Release(cells[a][b].main);
 				cells[a][b].main = 0;
 			}
 			for (c = 0; c < 8; c++) {
 				if (cells[a][b].sub[c].a != 0) {
-					d3_LastReleaseRefCount = cells[a][b].sub[c].a->v->Release(cells[a][b].sub[c].a);
+					d8_vesa_Storage.d3_LastReleaseRefCount = cells[a][b].sub[c].a->v->Release(cells[a][b].sub[c].a);
 					cells[a][b].sub[c].a = 0;
 				}
 				if (cells[a][b].sub[c].b != 0) {
-					d3_LastReleaseRefCount = cells[a][b].sub[c].b->v->Release(cells[a][b].sub[c].b);
+					d8_vesa_Storage.d3_LastReleaseRefCount = cells[a][b].sub[c].b->v->Release(cells[a][b].sub[c].b);
 					cells[a][b].sub[c].b = 0;
 				}
 			}
@@ -1770,7 +1765,7 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 			do {
 				n = *(int*) q;
 				if (n != 0) {
-					d3_LastReleaseRefCount = (*(int(__stdcall**)(int))(*(int*) n + 8))(n);
+					d8_vesa_Storage.d3_LastReleaseRefCount = (*(int(__stdcall**)(int))(*(int*) n + 8))(n);
 					*(int*) q = 0;
 				}
 				n = *(int*) (q + 0x18);
@@ -1826,7 +1821,8 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 				}
 				srf2 = q + 4;
 				if (*(int*) srf2 != 0) {
-					d3_LastReleaseRefCount = (*(int(__stdcall**)(int))(*(int*) *(int*) srf2 + 8))(*(int*) srf2);
+					d8_vesa_Storage.d3_LastReleaseRefCount =
+						(*(int(__stdcall**)(int))(*(int*) *(int*) srf2 + 8))(*(int*) srf2);
 					*(int*) srf2 = 0;
 				}
 				n = *(int*) (q + 0x1c);
@@ -1947,7 +1943,7 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_ReloadFloorTextures(int floor)
 {
 	if (floor == 0) {
@@ -1976,7 +1972,7 @@ void d3_SetFloorRenderFlags(char a, char b)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043bc20 */
 void d3_ShutdownNoop(void)
 {
@@ -2025,7 +2021,7 @@ char d3_SelectFloorChunkLod(char* a, char* b, int unused, int n)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043bc30 */
 char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n)
 {
@@ -2173,12 +2169,12 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 				*(int*) (e - 4) = 0;
 				p = (int*) *(int*) (e - 0x18);
 				if (p != 0) {
-					d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
+					d8_vesa_Storage.d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
 					*(int*) (e - 0x18) = 0;
 				}
 				p = (int*) *(int*) (e - 0x14);
 				if (p != 0) {
-					d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
+					d8_vesa_Storage.d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
 					*(int*) (e - 0x14) = 0;
 				}
 			}
@@ -2186,12 +2182,12 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 			for (k = 0; k < 8; k++) {
 				p = (int*) *(int*) (s - 4);
 				if (p != 0) {
-					d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
+					d8_vesa_Storage.d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
 					*(int*) (s - 4) = 0;
 				}
 				p = (int*) *(int*) s;
 				if (p != 0) {
-					d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
+					d8_vesa_Storage.d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
 					*(int*) s = 0;
 				}
 				if (*(int*) (s - 0x14) != 0) {
@@ -2870,7 +2866,7 @@ char d3_IsFloorBlockUniform(int* img, int x, int y, int n)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_MarkFloorUniformBlocks(int* floor)
 {
 	unsigned char div[3];
@@ -3928,12 +3924,14 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 						}
 						strip->row = -1;
 						if (cell->vertexBuffer && cell->waterVertexCount != vertex_count) {
-							d3_LastReleaseRefCount = cell->vertexBuffer->vtbl->Release(cell->vertexBuffer);
+							d8_vesa_Storage.d3_LastReleaseRefCount =
+								cell->vertexBuffer->vtbl->Release(cell->vertexBuffer);
 							cell->vertexBuffer = 0;
 						}
 						cell->waterVertexCount = vertex_count;
 						if (cell->indexBuffer && cell->waterFaceCount != face_count) {
-							d3_LastReleaseRefCount = cell->indexBuffer->vtbl->Release(cell->indexBuffer);
+							d8_vesa_Storage.d3_LastReleaseRefCount =
+								cell->indexBuffer->vtbl->Release(cell->indexBuffer);
 							cell->indexBuffer = 0;
 						}
 						cell->waterFaceCount = face_count;
@@ -4087,11 +4085,11 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 					cell->waterDrawRecords = 0;
 				}
 				if (cell->indexBuffer) {
-					d3_LastReleaseRefCount = cell->indexBuffer->vtbl->Release(cell->indexBuffer);
+					d8_vesa_Storage.d3_LastReleaseRefCount = cell->indexBuffer->vtbl->Release(cell->indexBuffer);
 					cell->indexBuffer = 0;
 				}
 				if (cell->vertexBuffer) {
-					d3_LastReleaseRefCount = cell->vertexBuffer->vtbl->Release(cell->vertexBuffer);
+					d8_vesa_Storage.d3_LastReleaseRefCount = cell->vertexBuffer->vtbl->Release(cell->vertexBuffer);
 					cell->vertexBuffer = 0;
 				}
 			}
@@ -5246,7 +5244,7 @@ void d3_InitializeGridCell(char* a)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043f690 */
 void d3_UniverseCleanupNoop(int floor)
 {
@@ -5395,7 +5393,7 @@ int d3_ReloadFloorTextureSlot(char* floor, int name, int idx)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043f9d0 */
 void d3_ReloadFloorTextureSlots(void* o_ptr)
 {
@@ -5642,7 +5640,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x004400b0 */
 int* d3_CreateFloor(
@@ -5990,15 +5988,16 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 		for (i = 0; i < count; i++, vertex++) {
 			if (vertex->flags & 0x80) {
 				inverse = 1.0f / vertex->z;
-				vertex->screen_x = inverse * (vertex->x * d3_ProjectionDist) + d3_ViewportCenterX;
-				vertex->screen_y = inverse * (vertex->y * d3_ProjectionScaleY) + d3_ViewportCenterY;
+				vertex->screen_x =
+					inverse * (vertex->x * d3_FrameDepthBuffers.d3_ProjectionDist) + d3_SceneCtxData.d3_ViewportCenterX;
+				vertex->screen_y = inverse * (vertex->y * d3_ScanHeadStorage.d3_ProjectionScaleY) + d3_ViewportCenterY;
 				vertex->inverse_z = inverse;
 				fog = vertex->z;
 				scale = vertex->y;
 				intensity = vertex->x;
 				d3_FogVertexDistSquared = intensity * intensity + scale * scale + fog * fog;
-				if (d3_FogVertexDistSquared > d3_FogStartSquared) {
-					fog = (sqrt(d3_FogVertexDistSquared) - d3_FogStart) * d3_FogInvRange;
+				if (d3_FogVertexDistSquared > d3_FrameDepthBuffers.d3_FogStartSquared) {
+					fog = (sqrt(d3_FogVertexDistSquared) - D3_FOG_START) * d3_ScanHeadStorage.d3_FogInvRange;
 					if (255.0 < fog) {
 						fog = 255.0;
 					}
@@ -6016,8 +6015,9 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 		for (i = 0; i < count; i++, vertex++) {
 			if (vertex->flags & 0x80) {
 				inverse = 1.0f / vertex->z;
-				vertex->screen_x = inverse * (vertex->x * d3_ProjectionDist) + d3_ViewportCenterX;
-				vertex->screen_y = inverse * (vertex->y * d3_ProjectionScaleY) + d3_ViewportCenterY;
+				vertex->screen_x =
+					inverse * (vertex->x * d3_FrameDepthBuffers.d3_ProjectionDist) + d3_SceneCtxData.d3_ViewportCenterX;
+				vertex->screen_y = inverse * (vertex->y * d3_ScanHeadStorage.d3_ProjectionScaleY) + d3_ViewportCenterY;
 				vertex->inverse_z = inverse;
 			}
 		}
@@ -6025,7 +6025,10 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 	d3_FrameSubmittedFaceCount += face_count;
 	d3_FrameSubmittedVertexCount += count;
 	d3_FrameVisibleVertexCount += count;
-	limit = ((face_count) < (g_fe73f8 - d3_PolyListCount) ? (face_count) : (g_fe73f8 - d3_PolyListCount));
+	limit =
+		((face_count) < (*(int*) (d3_SceneCtxData.d3_InitConfig + 0x18) - d3_PolyListCount)
+			 ? (face_count)
+			 : (*(int*) (d3_SceneCtxData.d3_InitConfig + 0x18) - d3_PolyListCount));
 	face = chunk->water_faces;
 	for (i = 0; i < limit; i++, face++) {
 		if (face->flags & 0x80) {
@@ -6753,16 +6756,18 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 					for (i = 0; i < count; i++, vertex++) {
 						if (vertex->flags & 0x80) {
 							height = 1.0f / vertex->z;
-							vertex->screen_x = height * vertex->x * d3_ProjectionDist + d3_ViewportCenterX;
+							vertex->screen_x = height * vertex->x * d3_FrameDepthBuffers.d3_ProjectionDist +
+											   d3_SceneCtxData.d3_ViewportCenterX;
 							u = height * vertex->y;
-							u *= d3_ProjectionScaleY;
+							u *= d3_ScanHeadStorage.d3_ProjectionScaleY;
 							u += d3_ViewportCenterY;
 							vertex->screen_y = u;
 							vertex->inverse_z = height;
 							d3_FogVertexDistSquared =
 								vertex->x * vertex->x + vertex->y * vertex->y + vertex->z * vertex->z;
-							if (d3_FogVertexDistSquared > d3_FogStartSquared) {
-								fog = (sqrt(d3_FogVertexDistSquared) - d3_FogStart) * d3_FogInvRange;
+							if (d3_FogVertexDistSquared > d3_FrameDepthBuffers.d3_FogStartSquared) {
+								fog =
+									(sqrt(d3_FogVertexDistSquared) - D3_FOG_START) * d3_ScanHeadStorage.d3_FogInvRange;
 								if (255.0 < fog) {
 									fog = 255.0;
 								}
@@ -6780,8 +6785,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 					for (i = 0; i < count; i++, vertex++) {
 						if (vertex->flags & 0x80) {
 							height = 1.0f / vertex->z;
-							vertex->screen_x = height * vertex->x * d3_ProjectionDist + d3_ViewportCenterX;
-							vertex->screen_y = height * vertex->y * d3_ProjectionScaleY + d3_ViewportCenterY;
+							vertex->screen_x = height * vertex->x * d3_FrameDepthBuffers.d3_ProjectionDist +
+											   d3_SceneCtxData.d3_ViewportCenterX;
+							vertex->screen_y =
+								height * vertex->y * d3_ScanHeadStorage.d3_ProjectionScaleY + d3_ViewportCenterY;
 							vertex->inverse_z = height;
 						}
 					}
@@ -6823,15 +6830,19 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 			if (chunk->step == 0) {
 				continue;
 			}
-			d3_FrameMinDepth = ((chunk->min_depth) > (d3_FrameMinDepth) ? (d3_FrameMinDepth) : (chunk->min_depth));
-			d3_FrameMaxDepth = ((chunk->max_depth) < (d3_FrameMaxDepth) ? (d3_FrameMaxDepth) : (chunk->max_depth));
+			d3_FrameDepthBuffers.d3_FrameMinDepth =
+				((chunk->min_depth) > (d3_FrameDepthBuffers.d3_FrameMinDepth) ? (d3_FrameDepthBuffers.d3_FrameMinDepth)
+																			  : (chunk->min_depth));
+			d3_FrameDepthBuffers.d3_FrameMaxDepth =
+				((chunk->max_depth) < (d3_FrameDepthBuffers.d3_FrameMaxDepth) ? (d3_FrameDepthBuffers.d3_FrameMaxDepth)
+																			  : (chunk->max_depth));
 			clip_planes = (D3_CLIP_PLANE_SET*) &d3_FrustumPlaneSets[chunk->clip_mask & 0x3f];
 			face_count = chunk->face_count;
 			count = chunk->vertex_count;
 			d3_FrameSubmittedFaceCount += face_count;
 			d3_FrameSubmittedVertexCount += count;
 			d3_FrameVisibleVertexCount += count;
-			count = g_fe73f8 - d3_PolyListCount;
+			count = *(int*) (d3_SceneCtxData.d3_InitConfig + 0x18) - d3_PolyListCount;
 			if (face_count < count) {
 				count = face_count;
 			}
@@ -7014,9 +7025,9 @@ void d3_RenderFloorCellWater(char* floor, void* cellArg)
 		cell->vertexBuffer == 0) {
 		return;
 	}
-	cell_normal[0] = d3_FloorCellAxisZ[0];
-	cell_normal[1] = d3_FloorCellAxisZ[1];
-	cell_normal[2] = d3_FloorCellAxisZ[2];
+	cell_normal[0] = FLOOR_AXIS_Z[0];
+	cell_normal[1] = FLOOR_AXIS_Z[1];
+	cell_normal[2] = FLOOR_AXIS_Z[2];
 	d3_NormalizeVector(cell_normal);
 	height_map_stride = *(int*) floor;
 	height_map_mask = *(int*) (floor + 0xc);
@@ -7149,10 +7160,10 @@ void d3_RenderFloorCellWater(char* floor, void* cellArg)
 		} while (*span_row_field >= 0);
 	}
 	((IDev*) cell->vertexBuffer)->v->Unlock((IDev*) cell->vertexBuffer);
-	d3_FrameFaceCount += cell->waterFaceCount;
-	d3_RenderedFaceCount += cell->waterFaceCount;
-	d3_FrameVertexCount += cell->waterVertexCount;
-	d3_RenderedVertexCount += cell->waterVertexCount;
+	d3_FrameDepthBuffers.d3_FrameFaceCount += cell->waterFaceCount;
+	d3_ModelListTables.d3_RenderedFaceCount += cell->waterFaceCount;
+	D3_FRAME_VERTEX_COUNT += cell->waterVertexCount;
+	d3_SceneCtxData.d3_RenderedVertexCount += cell->waterVertexCount;
 	((IDev*) d3_Direct3DDevice8)->v->SetVertexShader(d3_Direct3DDevice8, 0x142);
 	((IDev*) d3_Direct3DDevice8)->v->SetStreamSource(d3_Direct3DDevice8, 0, cell->vertexBuffer, 0x18);
 	((IDev*) d3_Direct3DDevice8)->v->SetIndices(d3_Direct3DDevice8, cell->indexBuffer, 0);
@@ -7272,18 +7283,20 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 	center[1] = floor->floorOriginY.f32 - m[0x14];
 	center[2] = floor->floorOriginZ.f32 - m[0x15];
 	count = 0;
-	d3_FloorCellOriginX = center[1] * m[0x67] + center[2] * m[0x6b] + center[0] * m[0x63];
-	d3_FloorCellOriginY = center[0] * m[0x64] + center[1] * m[0x68] + center[2] * m[0x6c];
-	d3_FloorCellOriginZ = center[1] * m[0x69] + center[2] * m[0x6d] + center[0] * m[0x65];
-	d3_FloorCellAxisXX = floor->cellXAxisY * m[0x67] + floor->cellXAxisZ * m[0x6b] + m[0x63] * floor->cellXAxisX.f32;
-	d3_FloorCellAxisXY = m[0x64] * floor->cellXAxisX.f32 + m[0x68] * floor->cellXAxisY + m[0x6c] * floor->cellXAxisZ;
-	d3_FloorCellAxisXZ = floor->cellXAxisY * m[0x69] + floor->cellXAxisZ * m[0x6d] + m[0x65] * floor->cellXAxisX.f32;
-	d3_FloorCellAxisYX = floor->cellYAxisY * m[0x67] + floor->cellYAxisZ.f32 * m[0x6b] + m[0x63] * floor->cellYAxisX;
-	d3_FloorCellAxisYY = m[0x64] * floor->cellYAxisX + m[0x68] * floor->cellYAxisY + m[0x6c] * floor->cellYAxisZ.f32;
-	d3_FloorCellAxisYZ = floor->cellYAxisY * m[0x69] + floor->cellYAxisZ.f32 * m[0x6d] + m[0x65] * floor->cellYAxisX;
-	d3_FloorCellAxisZ[0] = floor->cellZAxisY.f32 * m[0x67] + floor->cellZAxisZ * m[0x6b] + m[0x63] * floor->cellZAxisX;
-	d3_FloorCellAxisZ[1] = m[0x64] * floor->cellZAxisX + m[0x68] * floor->cellZAxisY.f32 + m[0x6c] * floor->cellZAxisZ;
-	d3_FloorCellAxisZ[2] = floor->cellZAxisY.f32 * m[0x69] + floor->cellZAxisZ * m[0x6d] + m[0x65] * floor->cellZAxisX;
+	FLOOR_ORIGIN_X = center[1] * m[0x67] + center[2] * m[0x6b] + center[0] * m[0x63];
+	(*(float*) ((char*) &FLOOR_ORIGIN_X + 0x4)) = center[0] * m[0x64] + center[1] * m[0x68] + center[2] * m[0x6c];
+	(*(float*) ((char*) &FLOOR_ORIGIN_X + 0x8)) = center[1] * m[0x69] + center[2] * m[0x6d] + center[0] * m[0x65];
+	FLOOR_AXIS_XX = floor->cellXAxisY * m[0x67] + floor->cellXAxisZ * m[0x6b] + m[0x63] * floor->cellXAxisX.f32;
+	(*(float*) ((char*) &FLOOR_AXIS_XX + 0x4)) =
+		m[0x64] * floor->cellXAxisX.f32 + m[0x68] * floor->cellXAxisY + m[0x6c] * floor->cellXAxisZ;
+	(*(float*) ((char*) &FLOOR_AXIS_XX + 0x8)) =
+		floor->cellXAxisY * m[0x69] + floor->cellXAxisZ * m[0x6d] + m[0x65] * floor->cellXAxisX.f32;
+	FLOOR_AXIS_YX[0] = floor->cellYAxisY * m[0x67] + floor->cellYAxisZ.f32 * m[0x6b] + m[0x63] * floor->cellYAxisX;
+	FLOOR_AXIS_YX[1] = m[0x64] * floor->cellYAxisX + m[0x68] * floor->cellYAxisY + m[0x6c] * floor->cellYAxisZ.f32;
+	FLOOR_AXIS_YX[2] = floor->cellYAxisY * m[0x69] + floor->cellYAxisZ.f32 * m[0x6d] + m[0x65] * floor->cellYAxisX;
+	FLOOR_AXIS_Z[0] = floor->cellZAxisY.f32 * m[0x67] + floor->cellZAxisZ * m[0x6b] + m[0x63] * floor->cellZAxisX;
+	FLOOR_AXIS_Z[1] = m[0x64] * floor->cellZAxisX + m[0x68] * floor->cellZAxisY.f32 + m[0x6c] * floor->cellZAxisZ;
+	FLOOR_AXIS_Z[2] = floor->cellZAxisY.f32 * m[0x69] + floor->cellZAxisZ * m[0x6d] + m[0x65] * floor->cellZAxisX;
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 8; j++) {
 			cell = &((FloorCells*) floor)->cells[i][j];
@@ -7316,19 +7329,19 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 			for (k = 0; k < 8; k++) {
 				if (cell->parts[k].b != 0) {
 					if (cell->visible > 0) {
-						d3_RenderedVertexCount += cell->parts[k].b->v->getNumVertices(cell->parts[k].b);
-						d3_RenderedFaceCount += cell->parts[k].b->v->getNumFaces(cell->parts[k].b);
+						d3_SceneCtxData.d3_RenderedVertexCount += cell->parts[k].b->v->getNumVertices(cell->parts[k].b);
+						d3_ModelListTables.d3_RenderedFaceCount += cell->parts[k].b->v->getNumFaces(cell->parts[k].b);
 					}
-					d3_FrameFaceCount += cell->parts[k].b->v->getNumFaces(cell->parts[k].b);
-					d3_FrameVertexCount += cell->parts[k].b->v->getNumVertices(cell->parts[k].b);
+					d3_FrameDepthBuffers.d3_FrameFaceCount += cell->parts[k].b->v->getNumFaces(cell->parts[k].b);
+					D3_FRAME_VERTEX_COUNT += cell->parts[k].b->v->getNumVertices(cell->parts[k].b);
 				}
 				if (cell->parts[k].a != 0) {
 					if (cell->visible > 0) {
-						d3_RenderedVertexCount += cell->parts[k].a->v->getNumVertices(cell->parts[k].a);
-						d3_RenderedFaceCount += cell->parts[k].a->v->getNumFaces(cell->parts[k].a);
+						d3_SceneCtxData.d3_RenderedVertexCount += cell->parts[k].a->v->getNumVertices(cell->parts[k].a);
+						d3_ModelListTables.d3_RenderedFaceCount += cell->parts[k].a->v->getNumFaces(cell->parts[k].a);
 					}
-					d3_FrameFaceCount += cell->parts[k].a->v->getNumFaces(cell->parts[k].a);
-					d3_FrameVertexCount += cell->parts[k].a->v->getNumVertices(cell->parts[k].a);
+					d3_FrameDepthBuffers.d3_FrameFaceCount += cell->parts[k].a->v->getNumFaces(cell->parts[k].a);
+					D3_FRAME_VERTEX_COUNT += cell->parts[k].a->v->getNumVertices(cell->parts[k].a);
 				}
 			}
 		}
@@ -7441,7 +7454,7 @@ void d3_RenderFloorTerrain(Terrain* terrain)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004416e0 */
 void d3_SetFloorScale(char* floor, float scale)
 {
@@ -7633,8 +7646,8 @@ int d3_PickProjectedFloorPoint(char* floor, int mouseX, int mouseY, float radius
 						dy = (float) mouseY - *(float*) (vertex + 0x14);
 						distanceSquared = dy * dy + dx * dx;
 						if (distanceSquared < radiusSquared) {
-							score =
-								(float) sqrt(distanceSquared) / radius * (*(float*) (vertex + 8) / d3_FrameMaxDepth);
+							score = (float) sqrt(distanceSquared) / radius *
+									(*(float*) (vertex + 8) / d3_FrameDepthBuffers.d3_FrameMaxDepth);
 							if (score < best && (*(int*) (floor + 4) * b + (i / width) * lod) < *(int*) floor &&
 								(*(int*) (floor + 4) * a + (i % width) * lod) < *(int*) floor) {
 								best = score;
@@ -7725,7 +7738,14 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 					for (col = 0; col < floor->floorCellSpan; height++, col++) {
 						float v[3] = {cur[0], (float) *height * floor->cellZAxisY.f32 + cur[1], cur[2]};
 
-						D3DXVec3Project(p, v, (D3_PICK_VIEWPORT*) d3_D3DViewport, d3_ProjectionMatrix, view, world);
+						D3DXVec3Project(
+							p,
+							v,
+							(D3_PICK_VIEWPORT*) d3_D3DViewport,
+							d3_d3d_Globals.d3_ProjectionMatrix,
+							view,
+							world
+						);
 						if (p[0] >= (float) ((D3_PICK_VIEWPORT*) d3_D3DViewport)->x &&
 							p[0] <= (float) (((D3_PICK_VIEWPORT*) d3_D3DViewport)->x +
 											 ((D3_PICK_VIEWPORT*) d3_D3DViewport)->width) &&
@@ -7736,7 +7756,8 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 							dy = (float) my - p[1];
 							dx = (float) mx - p[0];
 							if (dx * dx + dy * dy < r2) {
-								z = (float) sqrt(dx * dx + dy * dy) / radius * (p[2] / d3_FrameMaxDepth);
+								z = (float) sqrt(dx * dx + dy * dy) / radius *
+									(p[2] / d3_FrameDepthBuffers.d3_FrameMaxDepth);
 								if (z < best && (floor->floorCellSpan * b + row) < floor->heightGridSide &&
 									(floor->floorCellSpan * a + col) < floor->heightGridSide) {
 									best = z;
@@ -7792,7 +7813,7 @@ int d3_GetFloorWaterType(int* floor, int x, int y)
 }
 #undef WATER_RUN_OFF
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00441f90 */
 void d3_ResampleHeightMapRegion(
 	unsigned char* pixels,
@@ -8047,7 +8068,7 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 					 ? (plane[1][3])
 					 : (((plane[2][3]) < (plane[3][3]) ? (plane[2][3]) : (plane[3][3]))))));
 	best = 1e10;
-	tp = (float*) d3_FrustumCornerRays;
+	tp = (float*) d3_ScanHeadStorage.d3_FrustumCornerRays;
 	for (j = 0; j < 5; j++) {
 		for (i = 0; i < 4; i++) {
 			d = plane[i][0];
@@ -8156,7 +8177,7 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 					 ? (plane[1][3])
 					 : (((plane[2][3]) < (plane[3][3]) ? (plane[2][3]) : (plane[3][3]))))));
 	best = 1e10;
-	tp = d3_FrustumCornerRays;
+	tp = d3_ScanHeadStorage.d3_FrustumCornerRays;
 	for (j = 0; j < 5; j++) {
 		for (i = 0; i < 4; i++) {
 			d = plane[i][0];

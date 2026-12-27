@@ -70,5 +70,5 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_PollCommandQueue` | C source | RELOC | GOLDTL `0x004c4940` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_EnqueueCommand` | C source | RELOC | GOLDTL `0x004c49f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_PollCommandQueue` | C source | EXACT | GOLDTL `0x004c4940` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_EnqueueCommand` | C source | EXACT | GOLDTL `0x004c49f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |

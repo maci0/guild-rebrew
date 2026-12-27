@@ -224,7 +224,7 @@ stateDiagram-v2
 | 9 | Route by opcode | automatic | `op == 0x02` | 0x02 Bribe from an office applicant | Event 0x02 is handled by gm_HandleMsg02PayOfficeHolder. An applicant for an office (the rank 3 holder of the entity's office group) gives the entity money and asks for its vote. |  |  | `0x006811c0` |
 | 10 | 0x02 Bribe from an office applicant | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg02PayOfficeHolder:18` |
 | 11 | 0x02 Bribe from an office applicant | automatic | `!cond` | Returned | The event does not fit this entity and is declined with code 0x400. It only happens when the entity holds an office of group 1 to 6 and a person of kind 3 or 4 holds a rank 3 office of that group. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg02PayOfficeHolder:21` |
-| 12 | 0x02 Bribe from an office applicant | automatic |  | Returned | The event happens. The rank 3 office holder of the entity's office group pays the entity (rand(4) + 2) percent of the holder's wealth. The entity is told by a message. | `ret = 0`<br>returns `0` | `amt_GetOfficeGroup` `amt_FindOfficeSlotsByKind` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_HandleMsg02PayOfficeHolder:71` |
+| 12 | 0x02 Bribe from an office applicant | automatic |  | Returned | The event happens. The rank 3 office holder of the entity's office group pays the entity (rand(4) + 2) percent of the holder's wealth. The entity is told by a message. | `ret = 0`<br>returns `0` | `amt_GetOfficeGroup` `amt_FindOfficeSlotsByKind` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_HandleMsg02PayOfficeHolder:74` |
 | 13 | Route by opcode | automatic | `op == 0x03` | 0x03 Card game win | Event 0x03 is handled by gm_HandleMsg03DebitWealth. A second money gain that holders of office 0x0e never get. |  |  | `0x006811c4` |
 | 14 | 0x03 Card game win | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg03DebitWealth:11` |
 | 15 | 0x03 Card game win | automatic | `!cond` | Returned | The event does not fit and is declined with code 0x400. It only happens when the entity does not hold office 0x0e. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg03DebitWealth:14` |
@@ -279,18 +279,18 @@ stateDiagram-v2
 | 64 | Route by opcode | automatic | `op == 0x18` | 0x18 Orphanage donation | Event 0x18 is handled by gm_HandleEntityMsg18. The entity donates to the orphanage and wins the favor of the clergy, the owners of all class 7 buildings (Church, Abbey, Cathedral). |  |  | `0x00681218` |
 | 65 | 0x18 Orphanage donation | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleEntityMsg18:17` |
 | 66 | 0x18 Orphanage donation | automatic | `shielded` | Returned | The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleEntityMsg18:20` |
-| 67 | 0x18 Orphanage donation | automatic | `!cond` | Returned | The event does not fit and is declined with code 0x400. It only happens when at least one church (class 7: Church, Abbey, Cathedral) has an owner. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleEntityMsg18:36` |
-| 68 | 0x18 Orphanage donation | automatic |  | Returned | The event happens. Favor with each distinct owner of a church (class 7) rises by rand(4) * 2 + 6; the entity pays (rand(4) + 2) percent of its wealth and is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestCopyEntityData` `he_PostEntityMessage` `cm_RequestTransferCurrencyNoKill` | `gm_HandleEntityMsg18:50` |
+| 67 | 0x18 Orphanage donation | automatic | `!cond` | Returned | The event does not fit and is declined with code 0x400. It only happens when at least one church (class 7: Church, Abbey, Cathedral) has an owner. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleEntityMsg18:37` |
+| 68 | 0x18 Orphanage donation | automatic |  | Returned | The event happens. Favor with each distinct owner of a church (class 7) rises by rand(4) * 2 + 6; the entity pays (rand(4) + 2) percent of its wealth and is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestCopyEntityData` `he_PostEntityMessage` `cm_RequestTransferCurrencyNoKill` | `gm_HandleEntityMsg18:51` |
 | 69 | Route by opcode | automatic | `op == 0x19` | 0x19 Fraternity exhibition | Event 0x19 is handled by gm_HandleMsg19GrantBonusAndFavor. A person of imperial rank spends money and wins favor with everyone of the same occupation group. |  |  | `0x0068121c` |
 | 70 | 0x19 Fraternity exhibition | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg19GrantBonusAndFavor:15` |
 | 71 | 0x19 Fraternity exhibition | automatic | `!cond` | Returned | The event does not fit and is declined with code 0x400. It only happens when byte +0x169 is in 0x1e to 0x21 (the range the imperial rank privilege tests) and the occupation maps to a stat range. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg19GrantBonusAndFavor:18` |
 | 72 | 0x19 Fraternity exhibition | automatic | `shielded` | Returned | The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg19GrantBonusAndFavor:25` |
-| 73 | 0x19 Fraternity exhibition | automatic |  | Returned | The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays (rand(4) + 1) percent of its wealth, 1 to 4 percent; the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestCopyEntityData` `he_PostEntityMessage` `cm_RequestTransferCurrencyNoKill` | `gm_HandleMsg19GrantBonusAndFavor:32` |
+| 73 | 0x19 Fraternity exhibition | automatic |  | Returned | The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays (rand(4) + 1) percent of its wealth, 1 to 4 percent; the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestCopyEntityData` `he_PostEntityMessage` `cm_RequestTransferCurrencyNoKill` | `gm_HandleMsg19GrantBonusAndFavor:34` |
 | 74 | Route by opcode | automatic | `op == 0x1a` | 0x1a Remark on clothes | Event 0x1a is handled by gm_HandleMsg1aDropFavor. A random person comes to like the entity less. |  |  | `0x00681220` |
 | 75 | 0x1a Remark on clothes | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg1aDropFavor:15` |
 | 76 | 0x1a Remark on clothes | automatic | `shielded` | Returned | The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg1aDropFavor:18` |
-| 77 | 0x1a Remark on clothes | automatic | `!cond` | Returned | The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg1aDropFavor:23` |
-| 78 | 0x1a Remark on clothes | automatic |  | Returned | The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. A message tells the entity. | `ret = 0`<br>returns `0` | `cm_RequestCopyEntityData` `he_PostEntityMessage` | `gm_HandleMsg1aDropFavor:30` |
+| 77 | 0x1a Remark on clothes | automatic | `!cond` | Returned | The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg1aDropFavor:22` |
+| 78 | 0x1a Remark on clothes | automatic |  | Returned | The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. A message tells the entity. | `ret = 0`<br>returns `0` | `cm_RequestCopyEntityData` `he_PostEntityMessage` | `gm_HandleMsg1aDropFavor:29` |
 | 79 | Route by opcode | automatic | `op == 0x1b` | 0x1b Cat's tail | Event 0x1b is handled by gm_HandleMsg1bDropFavor. A random person comes to like the entity much less. |  |  | `0x00681224` |
 | 80 | 0x1b Cat's tail | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg1bDropFavor:11` |
 | 81 | 0x1b Cat's tail | automatic | `shielded` | Returned | The entity owns the active special object 0x290, the Crystal Ball, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg1bDropFavor:14` |
@@ -351,35 +351,35 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchEntityMessage` | C source | RELOC | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg00DebitWealth` | C source | RELOC | GOLDTL `0x004b6650` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg01DebitWealth` | C source | RELOC | GOLDTL `0x004b6740` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg02PayOfficeHolder` | C source | RELOC | GOLDTL `0x004b6830` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg03DebitWealth` | C source | RELOC | GOLDTL `0x004b6a00` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg04DebitWealth` | C source | RELOC | GOLDTL `0x004b6af0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleDebitPercentMsg` | C source | RELOC | GOLDTL `0x004b6fe0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg0aGrantBonus` | C source | RELOC | GOLDTL `0x004b70c0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg0bGrantBonus` | C source | RELOC | GOLDTL `0x004b71a0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleEntityMsg0c` | C source | RELOC | GOLDTL `0x004b7280` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg0dGrantBonus` | C source | RELOC | GOLDTL `0x004b73b0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg0eGrantBonus` | C source | RELOC | GOLDTL `0x004b74b0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg11GrantBonus` | C source | RELOC | GOLDTL `0x004b7800` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg14FineEntity` | C source | RELOC | GOLDTL `0x004b7b60` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg15BoostFavor` | C source | RELOC | GOLDTL `0x004b7c70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg16BoostFavor` | C source | RELOC | GOLDTL `0x004b7d70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleEntityMsg17` | C source | RELOC | GOLDTL `0x004b7e70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleEntityMsg18` | C source | RELOC | GOLDTL `0x004b7f70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg19GrantBonusAndFavor` | C source | RELOC | GOLDTL `0x004b8130` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg1aDropFavor` | C source | RELOC | GOLDTL `0x004b82f0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg1bDropFavor` | C source | RELOC | GOLDTL `0x004b8410` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_ApplyEntityPercentDebit` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleEntityMsg06` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_ApplyType16PercentDebit` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleEntityMsg08` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_ApplyEntityPercentCredit` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_ApplyOfficePercentCredit` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_ApplyWealthPercentCredit` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_ApplyWealthPercentDebit` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_DispatchEntityMessage` | C source | EXACT | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg00DebitWealth` | C source | EXACT | GOLDTL `0x004b6650` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg01DebitWealth` | C source | EXACT | GOLDTL `0x004b6740` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg02PayOfficeHolder` | C source | EXACT | GOLDTL `0x004b6830` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg03DebitWealth` | C source | EXACT | GOLDTL `0x004b6a00` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg04DebitWealth` | C source | EXACT | GOLDTL `0x004b6af0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleDebitPercentMsg` | C source | EXACT | GOLDTL `0x004b6fe0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg0aGrantBonus` | C source | EXACT | GOLDTL `0x004b70c0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg0bGrantBonus` | C source | EXACT | GOLDTL `0x004b71a0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleEntityMsg0c` | C source | EXACT | GOLDTL `0x004b7280` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg0dGrantBonus` | C source | EXACT | GOLDTL `0x004b73b0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg0eGrantBonus` | C source | EXACT | GOLDTL `0x004b74b0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg11GrantBonus` | C source | EXACT | GOLDTL `0x004b7800` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg14FineEntity` | C source | EXACT | GOLDTL `0x004b7b60` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg15BoostFavor` | C source | EXACT | GOLDTL `0x004b7c70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg16BoostFavor` | C source | EXACT | GOLDTL `0x004b7d70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleEntityMsg17` | C source | EXACT | GOLDTL `0x004b7e70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleEntityMsg18` | C source | EXACT | GOLDTL `0x004b7f70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg19GrantBonusAndFavor` | C source | EXACT | GOLDTL `0x004b8130` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg1aDropFavor` | C source | EXACT | GOLDTL `0x004b82f0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg1bDropFavor` | C source | EXACT | GOLDTL `0x004b8410` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_ApplyEntityPercentDebit` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleEntityMsg06` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_ApplyType16PercentDebit` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleEntityMsg08` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_ApplyEntityPercentCredit` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_ApplyOfficePercentCredit` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_ApplyWealthPercentCredit` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_ApplyWealthPercentDebit` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `RandomMoneyTransfer` | C source | UNKNOWN |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 
 ## Notes

@@ -125,7 +125,7 @@
         "cm_SendAllocCharacter",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAssassinAction:25",
+      "src": "he_StartAssassinAction:26",
       "doc": "The contract is accepted and the game asks for the assassin character to be created."
     }
   ],

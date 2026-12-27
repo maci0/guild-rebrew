@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_StepToTargetPosition` | C source | RELOC | GOLDTL `0x00405760` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_BuildWalkPath` | C source | RELOC | GOLDTL `0x004094c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StepToTargetPosition` | C source | EXACT | GOLDTL `0x00405760` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_BuildWalkPath` | C source | EXACT | GOLDTL `0x004094c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

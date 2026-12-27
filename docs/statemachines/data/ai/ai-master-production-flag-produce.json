@@ -152,7 +152,7 @@
         "fetch_instead = 0",
         "action = 0"
       ],
-      "src": "ai_CollectBuildingGoodsPlan:31",
+      "src": "ai_CollectBuildingGoodsPlan:33",
       "doc": "Every pass starts from a fresh row without marks."
     },
     {

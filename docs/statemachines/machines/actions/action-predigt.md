@@ -118,8 +118,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPredigt` | C source | RELOC | GOLDTL `0x0054a6a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_AllocPredigt` | C source | RELOC | GOLDTL `0x0054a5a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunPredigt` | C source | EXACT | GOLDTL `0x0054a6a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocPredigt` | C source | EXACT | GOLDTL `0x0054a5a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

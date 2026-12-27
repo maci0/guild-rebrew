@@ -232,9 +232,7 @@ typedef struct {
 
 typedef int(__stdcall* Material450b20Fn)(D3D_DEVICE_VIEW*, Material*);
 
-#if !defined(REBREW_GOLDDETL)
 typedef int(__stdcall* Fn3)(void* self, int a, int b);
-#endif
 
 /* SIZE 0xc */
 typedef struct D3_LIGHT_SLOT {
@@ -319,10 +317,21 @@ void __stdcall D3DXVec3TransformNormal(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, flo
 extern float d3_UnitAxisVectors[3];
 
 #if defined(REBREW_GOLD)
+int d3_MaxGeometryUpdateVerts = 128;
+int d3_MaxLightingUpdateVerts = 512;
 float d3_SceneFogDistance = 200.0f;
-#endif
 D3_VECTOR4 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f, 0.0f};
-#if !defined(REBREW_GOLD)
+int d3_SceneRenderLock = 0;
+int d3_SineTableReady = 0;
+int d3_FrameUpdatedObjectCount = 0;
+int LightingUpdateCount = 0;
+unsigned char d3_LightingUpdatePending = 0;
+float d3_MorphLightRadius = 0;
+VECTOR3 d3_SceneLightingVec = {0};
+int d3_MirrorRenderFlags;
+float d3_FloorLightFalloffTable[1024];
+#else
+D3_VECTOR4 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_DefaultMaterialDiffuse = {1.0f, 1.0f, 1.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_LightAttenBase = {0.0f, 0.0f, 1.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_LightAttenScale = {0.0f, 0.0f, 1.0f, 0.0f};
@@ -330,20 +339,7 @@ float d3_DirLightPowerScale = 3.921569e-06f;
 float d3_PointLightPowerScale = 0.039215688f;
 char d3_DynamicLightSortEnabled = 1;
 D3_VECTOR4 d3_SceneLightingVec = {0};
-#else
-int d3_SineTableReady = 0;
-int LightingUpdateCount = 0;
-unsigned char d3_LightingUpdatePending = 0;
-float d3_MorphLightRadius = 0;
-VECTOR3 d3_SceneLightingVec = {0};
-#endif
 int d3_SceneRenderLock = 0;
-#if defined(REBREW_GOLD)
-int d3_MaxLightingUpdateVerts = 512;
-int d3_MaxGeometryUpdateVerts = 128;
-int d3_MirrorRenderFlags;
-float d3_FloorLightFalloffTable[1024];
-#else
 int d3_MaxLightingUpdateVerts = 0;
 int d3_MaxGeometryUpdateVerts = 0;
 char* d3_ShadowLightListHead = 0;
@@ -832,11 +828,11 @@ char d3_UpdateChildObjectLightCallback(char* light, char* obj)
 
 	ctx.light = light;
 	ctx.flag = (*(unsigned char*) (obj + 0x210) >> 5) & 1;
-	d3_FreeObjectLightNodes(light, obj);
+	d3_FreeObjectLightNodes(light, (int) obj);
 	if (*(float*) (light + 0x94) != 0.0) {
-		d3_TransformPointToRef(light, *(void**) &d3_ActiveCamera, light + 0x4c, light + 0x1d8);
+		d3_TransformPointToRef(light, *(void**) &d3_ActiveCamera, (float*) (light + 0x4c), (float*) (light + 0x1d8));
 		*(float*) (light + 0x1e4) = *(float*) (light + 0x90) * *(float*) (light + 0x90);
-		d3_CollectObjectPointLighting(obj, &ctx);
+		d3_CollectObjectPointLighting(obj, (char*) &ctx);
 	}
 	return 1;
 }
@@ -1135,7 +1131,7 @@ char d3_UpdateObjectLighting(char* o)
 		}
 	}
 	((void (*)(char*, char*, int, unsigned int)) d3_ApplyMaterialVertexColors)(o, mesh, 0, color.u);
-	d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 4, d3_UpdateChildObjectLightCallback, o);
+	d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 4, (char (*)(char*, void*)) d3_UpdateChildObjectLightCallback, o);
 	d3_MorphLightRadius = 0.0f;
 	o[0x210] |= 4;
 	*(int*) (o + 0x44) = gm_GameTicks;
@@ -1197,11 +1193,23 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 	query.list = 0;
 	query.ref = object;
 	query.flag = ((unsigned char) object[0x210] >> 5) & 1;
-	d3_VisitSceneObjects(*(char**) (object + 0x208), 0, 0xe, d3_CollectAffectingLights, &query);
+	d3_VisitSceneObjects(
+		*(char**) (object + 0x208),
+		0,
+		0xe,
+		(char (*)(char*, void*)) d3_CollectAffectingLights,
+		&query
+	);
 	if (query.count > 0) {
 		query.list = m_alloc(query.count * sizeof(char*), "d3_light:cache");
 		query.count = 0;
-		d3_VisitSceneObjects(*(char**) (object + 0x208), 0, 0xe, d3_CollectAffectingLights, &query);
+		d3_VisitSceneObjects(
+			*(char**) (object + 0x208),
+			0,
+			0xe,
+			(char (*)(char*, void*)) d3_CollectAffectingLights,
+			&query
+		);
 		d3_AccumulateObjectLights(object, &query);
 		m_FreeTracked(query.list);
 		query.list = 0;
@@ -1369,7 +1377,7 @@ void d3_UpdateSceneLightFlickers(void)
 
 	for (p = d3_SceneLightListHead; p != 0 && d3_LightSortCount < d3_MaxLightListCount; p = *(char**) (p + 0x1f0)) {
 		if (*(int*) (p + 0x218) == 6) {
-			d3_UpdateLightFlicker(p);
+			d3_UpdateLightFlicker((D3_FLICKER_OBJ*) p);
 		}
 	}
 }
@@ -1409,11 +1417,11 @@ void d3_ResetLightBuffers(void)
 {
 	d3_LightSortCount = 0;
 	d3_MaxLightListCount = 0;
-	m_FreeTracked((*(int*) &d3_LightSortList));
+	m_FreeTracked(d3_LightSortList);
 	(*(int*) &d3_LightSortList) = 0;
 	d3_LightBufferResetSlot = 0;
 	d3_MaxActiveLights = 0;
-	m_FreeTracked((*(int*) &d3_ActiveLights));
+	m_FreeTracked(d3_ActiveLights);
 	(*(int*) &d3_ActiveLights) = 0;
 	d3_SceneRenderLock = 0;
 }
@@ -1452,7 +1460,6 @@ void d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint)
 	);
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00450c70 */
 void d3_DisableAllLights(void)
 {
@@ -1464,7 +1471,6 @@ void d3_DisableAllLights(void)
 		*(int*) (((char*) d3_ActiveLights) + i * 0xc + 4) = 0;
 	}
 }
-#endif
 
 /* ADDRESS: GOLDDETL 0x00446890 */
 void d3_CollectSceneRenderLists(int ctx, unsigned char mask)

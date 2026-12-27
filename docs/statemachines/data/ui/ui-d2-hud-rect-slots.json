@@ -108,7 +108,7 @@
         "count++",
         "ret = count"
       ],
-      "src": "d2_AllocHudRectSlot:16",
+      "src": "d2_AllocHudRectSlot:19",
       "doc": "The rectangle goes into the next numbered slot, which may still hold a live rectangle if an earlier slot was freed out of order."
     },
     {
@@ -130,7 +130,7 @@
       "actions": [
         "count--"
       ],
-      "src": "d2_FreeHudRectSlot:4",
+      "src": "d2_FreeHudRectSlot:7",
       "doc": "The last rectangle is cleared, which happens when the HUD panels are destroyed."
     },
     {
@@ -141,7 +141,7 @@
       "actions": [
         "count--"
       ],
-      "src": "d2_FreeHudRectSlot:4",
+      "src": "d2_FreeHudRectSlot:7",
       "doc": "The given slot is zeroed and the count drops by one."
     },
     {
@@ -152,7 +152,7 @@
       "actions": [
         "count--"
       ],
-      "src": "d2_FreeHudRectSlot:4",
+      "src": "d2_FreeHudRectSlot:7",
       "doc": "Freeing brings the count back within the table."
     },
     {
@@ -163,7 +163,7 @@
       "actions": [
         "count--"
       ],
-      "src": "d2_FreeHudRectSlot:4",
+      "src": "d2_FreeHudRectSlot:7",
       "doc": "The given slot is zeroed; the count stays above the table size."
     },
     {
@@ -176,7 +176,7 @@
   ],
   "notes": [
     "Slot 0 is never handed out: the first allocation returns 1.",
-    "d2_ProcessMouseInput:116 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.",
+    "d2_ProcessMouseInput:134 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.",
     "The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:12). What that global means here is not established."
   ]
 }

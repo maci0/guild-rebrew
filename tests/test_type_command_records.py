@@ -47,6 +47,12 @@ def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
     assert index == "0"
     field_name = spec.get("field_names", {}).get("0x10", "f_10")
     (tmp_path / "rebrew-project.toml").write_text("[project]\nname = 'command-test'\n")
+    # Real records.toml sets existing_header = true after consolidating command_packets.h;
+    # test generation mode here by flipping existing_header off in a temp copy.
+    cfg_path = tmp_path / "records.toml"
+    cfg_path.write_text(
+        CONFIG.read_text().replace("existing_header = true", "existing_header = false")
+    )
     source = tmp_path / "src/command.c"
     source.parent.mkdir()
     original = (
@@ -59,7 +65,7 @@ def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
         sys.executable,
         str(ROOT / "scripts/type_records.py"),
         "--config",
-        str(CONFIG),
+        str(cfg_path),
         "--record",
         record_id,
         "--jobs",

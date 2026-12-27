@@ -56,12 +56,12 @@ stateDiagram-v2
 | 1 | Being created | create |  | Freed | The alchemist is missing, or the lab has no free recipe slot or no unknown recipe left, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `he_FreeAction` | `he_StartAhmUnlockRecipe:29` |
 | 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession. The order is abandoned. |  |  | `he_RunAhmUnlockRecipe:12` |
 | 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession before the result was applied. The work is lost. |  |  | `he_RunAhmUnlockRecipe:12` |
-| 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmUnlockRecipe:49` |
-| 5 | 0 Working | tick | `!open` | 0 Working | Closed: restamp and retry in 1 hour. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:46` |
-| 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:46` |
+| 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmUnlockRecipe:50` |
+| 5 | 0 Working | tick | `!open` | 0 Working | Closed: restamp and retry in 1 hour. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:47` |
+| 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:47` |
 | 7 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_QueryEntities` `he_NotifyDomizil01` `ahm_UnlockSlotRecipe` `he_AssignActionSlot` `he_FreeAction` | `he_RunAhmUnlockRecipe:23` |
 | 8 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:30` |
-| 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:41` |
+| 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:42` |
 | 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:36` |
 
 ## Events
@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAhmUnlockRecipe` | C source | RELOC | GOLDTL `0x00575ab0` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
-| `he_StartAhmUnlockRecipe` | C source | RELOC | GOLDTL `0x005759b0` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
+| `he_RunAhmUnlockRecipe` | C source | EXACT | GOLDTL `0x00575ab0` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
+| `he_StartAhmUnlockRecipe` | C source | EXACT | GOLDTL `0x005759b0` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
 
 ## Notes
 

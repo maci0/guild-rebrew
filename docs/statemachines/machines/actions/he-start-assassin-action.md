@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAssassinAction:6` |
 | 1 | Record filled, action_state 0 | create | `house_has_assassin` | Cancel sent and freed | Each house may have only one assassin contract at a time; the extra one is refused with a message. | `requested_state = -1`<br>`freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartAssassinAction:10` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested: assassin ordered | The contract is accepted and the game asks for the assassin character to be created. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction:25` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested: assassin ordered | The contract is accepted and the game asks for the assassin character to be created. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction:26` |
 
 ## Events
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartAssassinAction` | C source | RELOC | GOLDTL `0x00576b40` | [`he_assassin.c`](../../../../src/Develop/DieGildeAddOn/messages/he_assassin.c) |
+| `he_StartAssassinAction` | C source | EXACT | GOLDTL `0x00576b40` | [`he_assassin.c`](../../../../src/Develop/DieGildeAddOn/messages/he_assassin.c) |
 
 ## Notes
 

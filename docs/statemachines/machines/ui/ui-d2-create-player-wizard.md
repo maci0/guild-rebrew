@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCreatePlayerWizard` | C source | RELOC | GOLDTL `0x005144a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `d2_RunCreatePlayerWizard` | C source | EXACT | GOLDTL `0x005144a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

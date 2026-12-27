@@ -61,8 +61,8 @@ stateDiagram-v2
 | 5 | Filters set, first step pending | automatic | `!more` | End of walk | Nothing in the container passes the filters. | `active = 0`<br>`ret = 0` | `gm_NextEntityQueryMatch` | `SERVER.gm_QueryEntities:84` |
 | 6 | Armed on old cursor | next | `more` | Match returned | Continues from the previous query's cursor with the new filters. | `active = 0`<br>`ret = 1` |  | `gm_NextEntityQueryMatch:14` |
 | 7 | Armed on old cursor | next | `!more` | End of walk | Nothing passes the filters from the old position on. | `active = 0`<br>`ret = 0` |  | `gm_NextEntityQueryMatch:11` |
-| 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `gm_NextEntityQueryMatch:23` |
-| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `gm_NextEntityQueryMatch:113` |
+| 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `gm_NextEntityQueryMatch:22` |
+| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `gm_NextEntityQueryMatch:114` |
 | 10 | End of walk | next |  | End of walk | The search is over and finds no further object. | `ret = 0` |  | `gm_NextEntityQueryMatch:11` |
 | 11 | No query | next |  | No query | No lookup is running, so there is nothing to return. | `ret = 0` |  | `gm_NextEntityQueryMatch:11` |
 
@@ -89,8 +89,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_QueryEntities` | C source | RELOC | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_NextEntityQueryMatch` | C source | RELOC | GOLDTL `0x00502850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_QueryEntities` | C source | EXACT | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_NextEntityQueryMatch` | C source | EXACT | GOLDTL `0x00502850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_NextQueryItemMatch` | C source | UNKNOWN |  | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines
@@ -103,4 +103,4 @@ stateDiagram-v2
 - Filter order in gm_NextEntityQueryMatch: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.
 - The visited count is incremented only in array mode. In list mode the walk ends on a null sibling pointer with an empty traversal stack.
 - gm_NextQueryItemMatch (gm_NextQueryItemMatch:1) is a second iterator over the same globals that returns on the first match without advancing past it. No target has a row for it, and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.
-- gm_QueryEntities: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (SERVER.gm_QueryEntities:1): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_QueryResultCount and gm_QueryMatchCount for the visited count and traversal depth).
+- gm_QueryEntities: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (SERVER.gm_QueryEntities:1): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_ObjectQueryVisitedCount and gm_QueryMatchCount for the visited count and traversal depth).

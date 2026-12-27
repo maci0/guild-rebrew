@@ -63,8 +63,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_StepCardGameRound` | C source | RELOC | GOLDDETL `0x00495950` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
-| `gm_InitCardGame` | C source | RELOC | GOLDTL `0x004a6bb0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_StepCardGameRound` | C source | EXACT | GOLDDETL `0x00495950` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_InitCardGame` | C source | EXACT | GOLDTL `0x004a6bb0` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 | `gm_UpdateDiceGameState` | C source | EXACT | GOLDTL `0x00493000` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 
 ## Sub-machines

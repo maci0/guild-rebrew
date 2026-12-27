@@ -38,7 +38,7 @@ Machine: [Karren (cart) object setup](machines/game-core/gm-alloc-karren-spawn.m
 
 Creating a 17th dynasty fails only after a person slot has been claimed. By the time gm_AllocSpieler sees that the dynasty counter is already 16 and returns 0xffff, it has written the slot's index, id and traits and raised the character count, so a half-built person stays in the people table.
 
-Machine: [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) · Evidence: `gm_AllocSpieler:88`, `gm_AllocSpieler:366` · Basis: byte-verified C source
+Machine: [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) · Evidence: `gm_AllocSpieler:87`, `gm_AllocSpieler:368` · Basis: byte-verified C source
 
 ### A ransom cap that rolls again
 
@@ -50,13 +50,13 @@ Machine: [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) · Evidence: 
 
 One click in the equipment dialog can hand a worker two weapons. After handing out a weapon from the building's store, the same click also scans the trade cart slots and hands out a selected cart weapon, without the store path's "already armed" test.
 
-Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `d2_RunEquipmentDialog:80`, `d2_RunEquipmentDialog:113` · Basis: byte-verified C source
+Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `d2_RunEquipmentDialog:84`, `d2_RunEquipmentDialog:122` · Basis: byte-verified C source
 
 ### Twice the friendship at the regulars' table
 
 When a Stammtisch (regulars' table) meets, favour between the owner and each member rises by 3, but favour between two members rises by 6 in each direction. The member loop visits every ordered pair and sends both directions each time, so each direction gets two +3 updates.
 
-Machine: [Alliance command dispatch](machines/game-rules/alliance-command-dispatch.md) · Evidence: `gm_HandleAllianceCommand:174`, `cm_ExCopyEntityData:175` · Basis: byte-verified C source
+Machine: [Alliance command dispatch](machines/game-rules/alliance-command-dispatch.md) · Evidence: `gm_HandleAllianceCommand:136`, `cm_ExCopyEntityData:178` · Basis: byte-verified C source
 
 ### Control number -1
 
@@ -68,7 +68,7 @@ Machine: [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.m
 
 Releasing the last reference to an animation can free that animation in the middle of the release. The cache trim counts it as unused and may evict it as the oldest entry; when the trim then still cannot get under the budget it returns 0, and d3_ReleaseAnim goes on working with the freed record.
 
-Machine: [Animation cache](machines/engine3d/d3-anim-cache.md) · Evidence: `d3_ReleaseAnim:41`, `d3_ReleaseUnusedAnimations:14` · Basis: byte-verified C source
+Machine: [Animation cache](machines/engine3d/d3-anim-cache.md) · Evidence: `d3_ReleaseAnim:43`, `d3_ReleaseUnusedAnimations:22` · Basis: byte-verified C source
 
 ### "Show all improvements" opens something else
 
@@ -164,7 +164,7 @@ Machine: [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slot
 
 Dragging a slider in GoldTL immediately previews the music and effects levels. Cancel and Esc close the dialog without restoring those live levels. Only OK saves the settings.
 
-Machine: [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) · Evidence: `GOLDTL 0x005e3150`, `d2_ShowSoundOptions:73`, `d2_ShowSoundOptions:85`, `d2_ShowSoundOptions:97` · Basis: byte-verified C source
+Machine: [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) · Evidence: `GOLDTL 0x005e3150`, `d2_ShowSoundOptions:73`, `d2_ShowSoundOptions:86`, `d2_ShowSoundOptions:98` · Basis: byte-verified C source
 
 ### A cancelled hire still checks a command ticket
 
@@ -230,7 +230,7 @@ Machine: [Drohen (threaten), kind 0x2e (HE_DROHEN)](machines/actions/action-0x2e
 
 Accepting the master exam notice searches the current building for a study. If the building exists but the search fails, the handler tries to read the study ID from the empty result.
 
-Machine: [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) · Evidence: `GOLDTL 0x00565100`, `he_RunMeisterpruefungNotice:51` · Basis: byte-verified C source
+Machine: [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) · Evidence: `GOLDTL 0x00565100`, `he_RunMeisterpruefungNotice:52` · Basis: byte-verified C source
 
 ### A missed cannon shot can carry stale hit data
 
@@ -248,13 +248,13 @@ Machine: [Method selection for one entity](machines/ai/ai-method-selection.md) �
 
 When selected workers are assigned to a product, the dialog searches existing orders against a slot field initialized to zero. A running order for a nonzero product therefore fails the comparison, and the dialog can submit a new order for that product.
 
-Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `d2_ResetBuildingUiSlots:33`, `d2_RunMetalProduktionDialog:115`, `d2_RunMetalProduktionDialog:144` · Basis: byte-verified C source
+Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `d2_ResetBuildingUiSlots:33`, `d2_RunMetalProduktionDialog:117`, `d2_RunMetalProduktionDialog:146` · Basis: byte-verified C source
 
 ### The last rumor reads past the shuffled order
 
 The hints action uses index 26 after reading all 26 shuffled entries. It then parks in state 1, which has no handler branch.
 
-Machine: [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) · Evidence: `GOLDTL 0x00570250`, `GOLDTL 0x0077e020`, `he_InitEvent0x84Rumors:15`, `he_RunEvent0x84Rumors:13` · Basis: byte-verified C source
+Machine: [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) · Evidence: `GOLDTL 0x00570250`, `GOLDTL 0x0077e020`, `he_InitEvent0x84Rumors:15`, `he_RunEvent0x84Rumors:14` · Basis: byte-verified C source
 
 ### Some buildings can reach zero condition without collapsing
 
@@ -278,13 +278,13 @@ Machine: [Schutzgeld (protection money) action](machines/actions/action-schutzge
 
 Cancelling the prompt or losing its referenced action or building frees and clears its action record. The handler then switches on the cleared state and enters the dialog setup again.
 
-Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00546190`, `he_RunSchutzgeldDialog:15`, `he_RunSchutzgeldDialog:77`, `he_FreeAction:37` · Basis: byte-verified C source
+Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00546190`, `he_RunSchutzgeldDialog:15`, `he_RunSchutzgeldDialog:79`, `he_FreeAction:37` · Basis: byte-verified C source
 
 ### The protection demand formats text in only two languages
 
 The protection-money prompt formats the demand only for language indices 0 and 1. It opens the form for other indices and skips the text insertion.
 
-Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `he_RunSchutzgeldDialog:78`, `he_RunSchutzgeldDialog:84` · Basis: byte-verified C source
+Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `he_RunSchutzgeldDialog:80`, `he_RunSchutzgeldDialog:86` · Basis: byte-verified C source
 
 ### The sabotage charge has two argument orders
 
@@ -296,7 +296,7 @@ Machine: [Charge text by crime kind](machines/offices/gs-straftat-text-format.md
 
 The buy button checks whether the player has strictly more cash than the asking price. A player with exactly the asking price never reaches the confirmation prompt.
 
-Machine: [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md) · Evidence: `GOLDTL 0x005c3f10`, `d2_RunGebaeudeOptionenDialog:277` · Basis: byte-verified C source
+Machine: [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md) · Evidence: `GOLDTL 0x005c3f10`, `d2_RunGebaeudeOptionenDialog:283` · Basis: byte-verified C source
 
 ### The lender checks the same loan count against both limits
 
@@ -308,13 +308,13 @@ Machine: [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md
 
 The pact prompt can take payment from the local player and set the rescue flag on that character. The ageing routine only consumes the flag to restore health for characters outside player kinds 6 and 7.
 
-Machine: [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) · Evidence: `GOLDTL 0x00579460`, `GOLDTL 0x00579390`, `GOLDTL 0x004fe5f0`, `he_HandleDeathPactPrompt:49`, `he_AcceptDeathPactPayment:11`, `gm_AgeAndUpdateEntity:215` · Basis: byte-verified C source
+Machine: [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) · Evidence: `GOLDTL 0x00579460`, `GOLDTL 0x00579390`, `GOLDTL 0x004fe5f0`, `he_HandleDeathPactPrompt:55`, `he_AcceptDeathPactPayment:11`, `gm_AgeAndUpdateEntity:219` · Basis: byte-verified C source
 
 ### The progress overlay leaves a fade slot occupied
 
 When the progress overlay finishes, it starts a fade with flag 2 and discards the returned pointer. The sweep frees overlays marked with flag 8, so this path leaves its slot occupied. The fade allocator returns null when all 32 slots are in use.
 
-Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `d2_UpdateProgressOverlay:79`, `d2_StartScreenFade:19` · Basis: byte-verified C source
+Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `d2_UpdateProgressOverlay:94`, `d2_StartScreenFade:19` · Basis: byte-verified C source
 
 ### A trade order can pass the reserve check below reserve
 
@@ -332,7 +332,7 @@ Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action
 
 The haunting handler sets the due date to now and sends the transition to state 5. The packet copies the due date immediately, before the handler adds the extra rounds to its local record.
 
-Machine: [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) · Evidence: `GOLDTL 0x005784d0`, `GOLDTL 0x004c5620`, `he_RunHeimsuchung:96`, `cm_SendSetHE:8` · Basis: byte-verified C source
+Machine: [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) · Evidence: `GOLDTL 0x005784d0`, `GOLDTL 0x004c5620`, `he_RunHeimsuchung:98`, `cm_SendSetHE:8` · Basis: byte-verified C source
 
 ### A cancelled recipe refinement can stay active
 
@@ -350,25 +350,25 @@ Machine: [Rohstoffsuchen (raw material search) action](machines/actions/action-r
 
 When a condition loss would make an object's condition negative, the update sends a zero delta. A cart with less than ten condition therefore keeps its condition when the transport handler requests a loss of ten.
 
-Machine: [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) · Evidence: `GOLDTL 0x0050fef0`, `gm_ChangeObjektZustand:13`, `he_RunTransport:144` · Basis: byte-verified C source
+Machine: [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) · Evidence: `GOLDTL 0x0050fef0`, `gm_ChangeObjektZustand:13`, `he_RunTransport:158` · Basis: byte-verified C source
 
 ### An unknown inverse room name is treated as object type zero
 
 The prototype lookup returns 0 for an unknown name. The inverse visibility handler skips only -1, so it queries type 0 and shows the subtree if that query finds nothing.
 
-Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x00501490`, `GOLDTL 0x005156a0`, `gm_FindObjektPrototypeByName:10`, `d3_UpdateBuildingSlotVisibility:197` · Basis: byte-verified C source
+Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x00501490`, `GOLDTL 0x005156a0`, `gm_FindObjektPrototypeByName:10`, `d3_UpdateBuildingSlotVisibility:198` · Basis: byte-verified C source
 
 ### The sabotage prompt and receipt use different ownership fields
 
 The order prompt names the building's current holder from its field at +0x27. The confirmation receipt uses the field at +0x25, so it can name someone else when those fields differ.
 
-Machine: [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) · Evidence: `GOLDTL 0x005bf0d0`, `d2_RunSabotageDialog:86`, `d2_RunSabotageDialog:111` · Basis: byte-verified C source
+Machine: [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) · Evidence: `GOLDTL 0x005bf0d0`, `d2_RunSabotageDialog:93`, `d2_RunSabotageDialog:127` · Basis: byte-verified C source
 
 ### A secret-room cost tier compares wealth to action-point thresholds
 
 The planner derives three action-point thresholds from the target's rank. It also compares the participants' combined wealth against those same thresholds, then uses the lower of the wealth tier and the action-point tier to pick a price.
 
-Machine: [Secret room mode setup (modes 1 to 3)](machines/ai/ai-secret-room-mode-setup.md) · Evidence: `GOLDTL 0x0048ddd0`, `ai_SetupSecretRoomMode2:17`, `ai_SetupSecretRoomMode2:30` · Basis: byte-verified C source
+Machine: [Secret room mode setup (modes 1 to 3)](machines/ai/ai-secret-room-mode-setup.md) · Evidence: `GOLDTL 0x0048ddd0`, `ai_SetupSecretRoomMode2:19`, `ai_SetupSecretRoomMode2:32` · Basis: byte-verified C source
 
 ### An open office can move a higher-ranked seat down the list
 
@@ -380,7 +380,7 @@ Machine: [AI method 0xa Amtsbewerbung (pick)](machines/ai/ai-start-amtsbewerbung
 
 The panel records its opening tick and activity. Each update rebuilds the statistics page if the activity differs or more than 50 ticks have elapsed from opening. The rebuild keeps the original baseline, so the elapsed-time condition stays true.
 
-Machine: [Alchemist contract (workshop) dialog](machines/ui/ui-d2-alchemistry-workshop-dialog.md) · Evidence: `GOLDTL 0x00585910`, `d2_RunAlchemistryWorkshopDialog:37`, `d2_RunAlchemistryWorkshopDialog:173` · Basis: byte-verified C source
+Machine: [Alchemist contract (workshop) dialog](machines/ui/ui-d2-alchemistry-workshop-dialog.md) · Evidence: `GOLDTL 0x00585910`, `d2_RunAlchemistryWorkshopDialog:37`, `d2_RunAlchemistryWorkshopDialog:174` · Basis: byte-verified C source
 
 ### A missing town-to-town cart trips a breakpoint
 
@@ -392,7 +392,7 @@ Machine: [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transp
 
 The round update initializes the mask once before visiting type-3 NPCs. Each NPC can add flags to the mask, and the next NPC starts with all the flags already set.
 
-Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x00495890`, `ai_RollNpcActionFlags:6`, `ai_RollNpcActionFlags:11`, `gm_RunRoundUpdate:135` · Basis: byte-verified C source
+Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x00495890`, `ai_RollNpcActionFlags:6`, `ai_RollNpcActionFlags:11`, `gm_RunRoundUpdate:138` · Basis: byte-verified C source
 
 ### An existing church service can suppress later services
 
@@ -404,7 +404,7 @@ Machine: [Gottesdienst (church service) with Predigt (sermon)](machines/actions/
 
 When the interest update finds that the borrower is missing, it notifies the bank owner and queues state -1. On the next run the cleanup branch posts the same notice if the borrower is still missing, then frees the loan.
 
-Machine: [Kredit (loan) action](machines/actions/action-kredit.md) · Evidence: `GOLDTL 0x00564b90`, `he_RunKredit:30`, `he_RunKredit:120` · Basis: byte-verified C source
+Machine: [Kredit (loan) action](machines/actions/action-kredit.md) · Evidence: `GOLDTL 0x00564b90`, `he_RunKredit:31`, `he_RunKredit:123` · Basis: byte-verified C source
 
 ### The first illness writes into the fourth illness slot
 
@@ -440,7 +440,7 @@ Machine: [Side change of city entities](machines/actions/he-run-side-change.md) 
 
 The picker builds a list of eligible idle graveyard workers but returns empty if the list has fewer than two. One available worker therefore cannot satisfy callers of this picker.
 
-Machine: [AI method 0x3d Graveyard Owner (pick)](machines/ai/ai-start-graveyard-owner.md) · Evidence: `GOLDTL 0x0048f450`, `ai_PickIdleGraveyardWorker:19` · Basis: byte-verified C source
+Machine: [AI method 0x3d Graveyard Owner (pick)](machines/ai/ai-start-graveyard-owner.md) · Evidence: `GOLDTL 0x0048f450`, `ai_PickIdleGraveyardWorker:23` · Basis: byte-verified C source
 
 ### Combat target selection keeps the wrong comparison score
 
@@ -470,7 +470,7 @@ Machine: [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-pr
 
 The standard audio apply routine multiplies the effects volume by the master volume scale before applying it to ambient sound. The pause-menu exit sends the raw effects byte instead.
 
-Machine: [Pause options menu](machines/ui/ui-d2-pause-options-menu.md) · Evidence: `GOLDTL 0x005e2590`, `GOLDTL 0x005e43f0`, `msx_ApplyAudioSettings:5`, `d2_RunPauseOptionsMenu:137` · Basis: byte-verified C source
+Machine: [Pause options menu](machines/ui/ui-d2-pause-options-menu.md) · Evidence: `GOLDTL 0x005e2590`, `GOLDTL 0x005e43f0`, `msx_ApplyAudioSettings:6`, `d2_RunPauseOptionsMenu:138` · Basis: byte-verified C source
 
 ### The divorce confirmation closes as it is written
 
@@ -488,7 +488,7 @@ Machine: [AI method 0x35 Stammtisch (pick)](machines/ai/ai-start-stammtisch.md) 
 
 The lending reserve control starts at the money already held in the building, but its maximum comes from the current holder's cash. These are separate balances, so the initial value can be above the maximum.
 
-Machine: [Kreditfreigabe dialog](machines/ui/ui-d2-kredit-freigabe-dialog.md) · Evidence: `GOLDTL 0x005a4bb0`, `d2_RunKreditFreigabeDialog:17`, `d2_RunKreditFreigabeDialog:23` · Basis: byte-verified C source
+Machine: [Kreditfreigabe dialog](machines/ui/ui-d2-kredit-freigabe-dialog.md) · Evidence: `GOLDTL 0x005a4bb0`, `d2_RunKreditFreigabeDialog:17`, `d2_RunKreditFreigabeDialog:26` · Basis: byte-verified C source
 
 ### One finishing animation can suppress another slot's displayed frame
 
@@ -518,13 +518,13 @@ Machine: [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) · E
 
 The lobby formatter writes a private message only for its sender or recipient. It still appends the formatting buffer for a whisper between other players, so it can display the preceding line again.
 
-Machine: [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) · Evidence: `GOLDTL 0x005941e0`, `d2_RefreshNetLobbyChatLog:23`, `d2_RefreshNetLobbyChatLog:31` · Basis: byte-verified C source
+Machine: [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) · Evidence: `GOLDTL 0x005941e0`, `d2_RefreshNetLobbyChatLog:23`, `d2_RefreshNetLobbyChatLog:32` · Basis: byte-verified C source
 
 ### The séance can wait for a voice that never starts
 
 With a sound driver present, the séance takes the voiced path. If effects are disabled, the sound queue returns null and the first wait for playback keeps pumping frames without advancing the incantation.
 
-Machine: [Seance formula playback](machines/ui/ui-d2-seance.md) · Evidence: `GOLDTL 0x0058e220`, `GOLDTL 0x00423460`, `d2_RunSeance:40`, `d2_RunSeance:49`, `d3snd_QueueSound:5` · Basis: byte-verified C source
+Machine: [Seance formula playback](machines/ui/ui-d2-seance.md) · Evidence: `GOLDTL 0x0058e220`, `GOLDTL 0x00423460`, `d2_RunSeance:43`, `d2_RunSeance:52`, `d3snd_QueueSound:5` · Basis: byte-verified C source
 
 ### Without a sound driver the wedding waits for input
 
@@ -542,7 +542,7 @@ Machine: [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) 
 
 The fallback search resumes at the next building slot and examines only 255 of the 256 slots. With one qualifying shelter, one search finds it and the next scans every other slot and returns empty.
 
-Machine: [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) · Evidence: `GOLDTL 0x00500480`, `gm_FindFallbackPublicBuilding:8`, `gm_FindFallbackPublicBuilding:20`, `gm_FindFallbackPublicBuilding:33` · Basis: byte-verified C source
+Machine: [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) · Evidence: `GOLDTL 0x00500480`, `gm_FindFallbackPublicBuilding:8`, `gm_FindFallbackPublicBuilding:20`, `gm_FindFallbackPublicBuilding:36` · Basis: byte-verified C source
 
 ### A single-statement script block can consume its function's closing brace
 
@@ -626,7 +626,7 @@ Machine: [Neue Vorkommen suchen (search for new deposits) action](machines/actio
 
 The office allocator sends the appointment separately from the award announcement. The announcement requests an action with flag 1, but the popup allocator requires bit 8 and the title handler frees an announcement that has no popup.
 
-Machine: [Title award popup](machines/ui/ui-d2-title-award-popup.md) · Evidence: `GOLDTL 0x004ad6a0`, `GOLDTL 0x00545670`, `GOLDTL 0x0055b020`, `amt_AssignSpecialOffices:73`, `d2_CreateActionPopupSlot:7`, `d2_ShowTitleAward:71` · Basis: byte-verified C source
+Machine: [Title award popup](machines/ui/ui-d2-title-award-popup.md) · Evidence: `GOLDTL 0x004ad6a0`, `GOLDTL 0x00545670`, `GOLDTL 0x0055b020`, `amt_AssignSpecialOffices:73`, `d2_CreateActionPopupSlot:7`, `d2_ShowTitleAward:73` · Basis: byte-verified C source
 
 ### Room controls can keep an earlier set of rights
 
@@ -760,7 +760,7 @@ Machine: [Scene editor free camera input](machines/engine3d/d3-free-camera-input
 
 After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The loop already takes the cursor modulo 768, so that block never runs.
 
-Machine: [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) · Evidence: `ai_StepEntityTurns:57`, `ai_StepEntityTurns:60` · Basis: byte-verified C source
+Machine: [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) · Evidence: `ai_StepEntityTurns:65`, `ai_StepEntityTurns:68` · Basis: byte-verified C source
 
 ### A quick start switch nobody can flip
 
@@ -778,7 +778,7 @@ Machine: [Citizen creation by flags](machines/game-core/sim-create-citizen.md), 
 
 When the brawl resolves, the handler jumps to state 4. It has a walk-home branch for state 3, but its own transitions never enter it.
 
-Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel:78`, `he_RunPruegel:104`, `he_RunPruegel:141` · Basis: byte-verified C source
+Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel:80`, `he_RunPruegel:107`, `he_RunPruegel:144` · Basis: byte-verified C source
 
 ### The AI's séance method cannot start a séance
 
@@ -790,7 +790,7 @@ Machine: [Execute the stored method and book its effects](machines/ai/ai-run-sel
 
 The round host has a scroll and fanfare behind a one-byte flag. The shipped executable directly references the flag only to clear it at session initialization and to read it before showing the scroll.
 
-Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x0053f959`, `GOLDTL 0x005434ae`, `GOLDTL 0x00774965`, `gm_RunRoundUpdate:166` · Basis: read in the shipped program's code
+Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x0053f959`, `GOLDTL 0x005434ae`, `GOLDTL 0x00774965`, `gm_RunRoundUpdate:169` · Basis: read in the shipped program's code
 
 ### The script print commands return without printing
 
@@ -810,7 +810,7 @@ Machine: [Town chronicle reader](machines/events/history-text-reader.md) · Evid
 
 When a saved network game is started, the server receives the savegame from the host and then sends it to every player, the host included. The start phase marks every active connection as a download target, and nothing clears the host's mark before the relay.
 
-Machine: [ServerMainThread phases](machines/server/server-main-thread-phases.md) · Evidence: `ServerMainThread:156`, `ServerMainThread:221`, `ServerMainThread:301` · Basis: byte-verified C source
+Machine: [ServerMainThread phases](machines/server/server-main-thread-phases.md) · Evidence: `ServerMainThread:157`, `ServerMainThread:222`, `ServerMainThread:302` · Basis: byte-verified C source
 
 ### The stink bomb also halves production
 
@@ -828,7 +828,7 @@ Machine: [Server connection idle deadline](machines/server/server-connection-tim
 
 In a duel, the knockout test (health below 20 percent) runs before the current shot's damage is applied. A duellist brought below 20 percent stays up for that shot and collapses at the next one fired at him, even if it misses, and the shot that knocks him out takes no health.
 
-Machine: [Action of one duellist](machines/cutscenes/cut-duel-move.md) · Evidence: `cut_ResolveDuelShot:49`, `gm_CheckDuelKnockout:5` · Basis: byte-verified C source
+Machine: [Action of one duellist](machines/cutscenes/cut-duel-move.md) · Evidence: `cut_ResolveDuelShot:50`, `gm_CheckDuelKnockout:5` · Basis: byte-verified C source
 
 ### Cheating duellists and the doctor
 
@@ -864,7 +864,7 @@ Machine: [Script expression evaluator](machines/events/script-expression-eval.md
 
 The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow, because its comparison succeeds at the end of the keyword.
 
-Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00426680`, `evt_ReadToken:58`, `evt_MatchTokenPrefix:6` · Basis: byte-verified C source
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00426680`, `evt_ReadToken:61`, `evt_MatchTokenPrefix:6` · Basis: byte-verified C source
 
 ### Action points end at 50
 
@@ -876,7 +876,7 @@ Machine: [Action point change with clamp (command 0x5a)](machines/commands/cm-he
 
 The GoldTL cannon window's exit check listens for a right-button release or its exit button while the cannon is idle. Esc alone does not satisfy the check.
 
-Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00586c10`, `d2_RunKanoneUI:216` · Basis: byte-verified C source
+Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00586c10`, `d2_RunKanoneUI:236` · Basis: byte-verified C source
 
 ### Players and AI refuse captive release differently
 
@@ -906,7 +906,7 @@ Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) 
 
 Employee death and accident notices both use message category 0x60A. The same filter applies to notifications from both paths.
 
-Machine: [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) · Evidence: `GOLDTL 0x004fe5f0`, `GOLDTL 0x00549580`, `gm_AgeAndUpdateEntity:246`, `he_HandleAccidentOutcome:50` · Basis: byte-verified C source
+Machine: [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) · Evidence: `GOLDTL 0x004fe5f0`, `GOLDTL 0x00549580`, `gm_AgeAndUpdateEntity:251`, `he_HandleAccidentOutcome:51` · Basis: byte-verified C source
 
 ### Wealth uses the building's first ownership field
 
@@ -930,7 +930,7 @@ Machine: [Round loop of a session](machines/app/app-round-loop.md) · Evidence: 
 
 On the hiring step the handler pays the first wage and adds the same amount to the dynasty record's field at +0x4C. The credit to that field is part of the hire action.
 
-Machine: [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) · Evidence: `GOLDTL 0x0055c740`, `he_RunHireWorkerJob:153`, `he_RunHireWorkerJob:164` · Basis: byte-verified C source
+Machine: [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) · Evidence: `GOLDTL 0x0055c740`, `he_RunHireWorkerJob:162`, `he_RunHireWorkerJob:174` · Basis: byte-verified C source
 
 ### Essence boosting rechecks the existing essence strength
 
@@ -954,7 +954,7 @@ Machine: [Foreign town goods availability](machines/game-rules/market-foreign-sl
 
 Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action's owner from that total, independently of the amounts debited earlier.
 
-Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb:125`, `he_RunTaschendieb:200`, `he_RunTaschendieb:231` · Basis: byte-verified C source
+Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb:126`, `he_RunTaschendieb:201`, `he_RunTaschendieb:233` · Basis: byte-verified C source
 
 ### A visitor camera needs both an alternate position and rotation
 
@@ -1032,7 +1032,7 @@ Machine: [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he
 
 The control starts at the hidden-money balance in display units. Confirming always sends a transfer request for the difference, including a zero-credit request when the displayed amount converts back to the original balance.
 
-Machine: [Weinkeller (wine cellar) money dialog](machines/ui/ui-d2-weinkeller-dialog.md) · Evidence: `GOLDTL 0x005a3e10`, `d2_RunWeinkellerDialog:24`, `d2_RunWeinkellerDialog:31` · Basis: byte-verified C source
+Machine: [Weinkeller (wine cellar) money dialog](machines/ui/ui-d2-weinkeller-dialog.md) · Evidence: `GOLDTL 0x005a3e10`, `d2_RunWeinkellerDialog:26`, `d2_RunWeinkellerDialog:34` · Basis: byte-verified C source
 
 ### A figure's fade can finish before it starts drawing
 
@@ -1056,7 +1056,7 @@ Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Ev
 
 Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. This write is local, not a command.
 
-Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:87` · Basis: byte-verified C source
+Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:101` · Basis: byte-verified C source
 
 ### Skipping the birth scene can skip game random draws
 
@@ -1080,7 +1080,7 @@ Machine: [Title rank advance](machines/game-rules/title-rank-advance.md) · Evid
 
 If the borrower cannot cover the interest, the collection routine can liquidate goods. The loan handler sends its notice to the borrower only if the bank's owner is a player character.
 
-Machine: [Kredit (loan) action](machines/actions/action-kredit.md) · Evidence: `GOLDTL 0x00564b90`, `he_RunKredit:38`, `he_RunKredit:43` · Basis: byte-verified C source
+Machine: [Kredit (loan) action](machines/actions/action-kredit.md) · Evidence: `GOLDTL 0x00564b90`, `he_RunKredit:39`, `he_RunKredit:44` · Basis: byte-verified C source
 
 ### Character allocation sends the item ID as one byte
 
@@ -1098,13 +1098,13 @@ Machine: [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transp
 
 When the daylight stage changes, the frame update visits the lamps and draws their offsets from the game's random-float helper. It chooses a positive offset from 0.3 to 0.9 for one stage and a negative offset in the same range for the other.
 
-Machine: [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) · Evidence: `GOLDTL 0x0052a910`, `GOLDTL 0x0052a960`, `d3_ToggleSceneObjFlag:6`, `d3_UpdateDaylightPhase:75` · Basis: byte-verified C source
+Machine: [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) · Evidence: `GOLDTL 0x0052a910`, `GOLDTL 0x0052a960`, `d3_ToggleSceneObjFlag:6`, `d3_UpdateDaylightPhase:83` · Basis: byte-verified C source
 
 ### The mission continuation is picked outside the completion message
 
 The history mission dialog clears the completed mission and allocates the selected continuation on the local machine. Its follow-up system message carries the player ID and a stop flag, so that message alone does not identify the selected continuation.
 
-Machine: [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) · Evidence: `GOLDTL 0x004b6425`, `GOLDTL 0x004b643c`, `d2_FinishHistoryMissionDialog:45` · Basis: read in the shipped program's code
+Machine: [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) · Evidence: `GOLDTL 0x004b6425`, `GOLDTL 0x004b643c`, `d2_FinishHistoryMissionDialog:48` · Basis: read in the shipped program's code
 
 ### The patrol's caught-offender state travels as zero
 
@@ -1152,7 +1152,7 @@ Machine: [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) 
 
 The portrait selector chooses one of three head sets with a new game random draw each time it handles an espionage agent. Callers that query it again can get a different head set.
 
-Machine: [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) · Evidence: `GOLDTL 0x004fdb0d`, `GOLDTL 0x004fdb18`, `gm_SelectEntityHeadSet:42` · Basis: read in the shipped program's code
+Machine: [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) · Evidence: `GOLDTL 0x004fdb0d`, `GOLDTL 0x004fdb18`, `gm_SelectEntityHeadSet:44` · Basis: read in the shipped program's code
 
 ### Script logic evaluates both sides and combines the bits
 
@@ -1164,13 +1164,13 @@ Machine: [Script expression evaluator](machines/events/script-expression-eval.md
 
 Initializing a pope or emperor refills every cell in the 768-by-768 favour matrix with a random value from -32 to 31. It clears the entire favour-change matrix alongside it.
 
-Machine: [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) · Evidence: `GOLDTL 0x004adcd0`, `amt_InitRulerEntity:19` · Basis: byte-verified C source
+Machine: [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) · Evidence: `GOLDTL 0x004adcd0`, `amt_InitRulerEntity:21` · Basis: byte-verified C source
 
 ### The night watch option changes which random draws run
 
 Some night watch lines roll against the shared game generator only when the announcement option is enabled. Turning the option off skips those draws along with the speech.
 
-Machine: [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) · Evidence: `GOLDTL 0x0056e980`, `he_RunNightWatchmanAnnouncements:23`, `he_RunNightWatchmanAnnouncements:78`, `he_RunNightWatchmanAnnouncements:129` · Basis: byte-verified C source
+Machine: [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) · Evidence: `GOLDTL 0x0056e980`, `he_RunNightWatchmanAnnouncements:24`, `he_RunNightWatchmanAnnouncements:79`, `he_RunNightWatchmanAnnouncements:131` · Basis: byte-verified C source
 
 ### A full event bar may discard an action to make room
 
@@ -1182,13 +1182,13 @@ Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-reco
 
 After the visibility update binds an equipment slot, it clears two bits in the item's flags directly. That mask update is local to the binding routine and is not sent as a command.
 
-Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x005156a0`, `d3_UpdateBuildingSlotVisibility:194` · Basis: byte-verified C source
+Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x005156a0`, `d3_UpdateBuildingSlotVisibility:195` · Basis: byte-verified C source
 
 ### Watching the stage-play dialog can advance the game RNG
 
 The dialog draws a random hour when it opens. If no play is running, a timed refresh or a different choice can roll the hour again even without confirming an order.
 
-Machine: [Theaterstueck (theatre performance) booking dialog, action 0xa0](machines/ui/ui-d2-show-blutrache-dialog.md) · Evidence: `GOLDTL 0x005e5ea0`, `d2_ShowBlutracheDialog:18`, `d2_ShowBlutracheDialog:59`, `d2_ShowBlutracheDialog:77` · Basis: byte-verified C source
+Machine: [Theaterstueck (theatre performance) booking dialog, action 0xa0](machines/ui/ui-d2-show-blutrache-dialog.md) · Evidence: `GOLDTL 0x005e5ea0`, `d2_ShowBlutracheDialog:18`, `d2_ShowBlutracheDialog:66`, `d2_ShowBlutracheDialog:84` · Basis: byte-verified C source
 
 ### Graveyard chatter uses the game random generator
 
@@ -1206,7 +1206,7 @@ Machine: [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-tar
 
 The death handler clears the workplace reference before the figure finishes its animation. The person remains in the table until the later removal command.
 
-Machine: [Player character death animation, action 0x71](machines/actions/action-death-animation.md) · Evidence: `GOLDTL 0x0056e170`, `GOLDTL 0x0056e3c0`, `he_RunDeathAnimation:31`, `he_RunDeathAnimation:46`, `he_RunCharacterDeath:71` · Basis: byte-verified C source
+Machine: [Player character death animation, action 0x71](machines/actions/action-death-animation.md) · Evidence: `GOLDTL 0x0056e170`, `GOLDTL 0x0056e3c0`, `he_RunDeathAnimation:31`, `he_RunDeathAnimation:46`, `he_RunCharacterDeath:73` · Basis: byte-verified C source
 
 ### Message filters can change local action serials
 
@@ -1224,13 +1224,13 @@ Machine: [Object base price cache](machines/game-rules/objekt-price-cache.md) ·
 
 If a non-player prisoner lacks a figure, opening the cell menu creates one for the scene. Closing the menu destroys the figure that this visit created and clears the link.
 
-Machine: [Kerker cell menu loop](machines/ui/ui-d2-kerker-zelle-menu.md) · Evidence: `GOLDTL 0x005af140`, `d2_RunKerkerZelleMenu:18-20`, `d2_RunKerkerZelleMenu:59` · Basis: byte-verified C source
+Machine: [Kerker cell menu loop](machines/ui/ui-d2-kerker-zelle-menu.md) · Evidence: `GOLDTL 0x005af140`, `d2_RunKerkerZelleMenu:18-20`, `d2_RunKerkerZelleMenu:61` · Basis: byte-verified C source
 
 ### The animated dice faces spend game random draws
 
 The dice animation draws random face icons each time it refreshes. The refresh intervals grow during the roll, and each refresh consumes draws from the game generator.
 
-Machine: [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.md) · Evidence: `GOLDTL 0x005a0a40`, `GOLDTL 0x005a0ad0`, `GOLDTL 0x005a0cd0`, `d2_ShowWirtshausDiceStep:28`, `d2_RenderDiceRollIcons:23-28` · Basis: byte-verified C source
+Machine: [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.md) · Evidence: `GOLDTL 0x005a0a40`, `GOLDTL 0x005a0ad0`, `GOLDTL 0x005a0cd0`, `d2_ShowWirtshausDiceStep:29`, `d2_RenderDiceRollIcons:23-28` · Basis: byte-verified C source
 
 ### Dispatching a cart can finish its previous transport order
 

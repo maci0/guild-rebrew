@@ -60,9 +60,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_InitShufflePool` | C source | RELOC | GOLDTL `0x004dfef0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `gm_NextCyclicShuffledIndex` | C source | RELOC | GOLDTL `0x004dff20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_InitShufflePool` | C source | RELOC | GOLD `0x004de5e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_InitShufflePool` | C source | EXACT | GOLDTL `0x004dfef0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `gm_NextCyclicShuffledIndex` | C source | EXACT | GOLDTL `0x004dff20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_InitShufflePool` | C source | EXACT | GOLD `0x004de5e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

@@ -1,26 +1,8 @@
 /* clang-format off */
 #include <stdio.h>
+#include "Units/d2.v1/d2_storage.h"
 
-#if defined(REBREW_GOLD)
-void d2_BlitShape(int a, int b, int c, void* shape);
-
-/* ADDRESS: GOLD 0x0047c6e0 */
-/* ADDRESS: GOLDDE 0x0047c6f0 */
-int d2_DrawSpriteFromSet(int a, int b, int c, char* shape, unsigned char frame)
-{
-	char buf[0x80];
-
-	if (shape == 0) {
-		return 0;
-	}
-	if ((unsigned short) frame > *(unsigned short*) (shape + 0x2a)) {
-		sprintf(buf, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", shape + 0xa);
-		return 0;
-	}
-	d2_BlitShape(a, b, c, shape + *(int*) (shape + 0x45 + (unsigned int) frame * 4));
-	return 1;
-}
-#else
+#if !defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
@@ -421,9 +403,6 @@ typedef struct Tint {
 	unsigned char pad2_hi : 6;               /* 0x2 bits 2-7 */
 	unsigned char pad3;                      /* 0x3 */
 } Tint;
-
-extern RGB_COLOR shp_KeyColor;
-extern RGB_COLOR d2_ActiveTextColorRgb;
 
 void ReportMessage(char*);
 char* d2_CreateSurface(int*, int);
@@ -1124,14 +1103,16 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 		t = (Tex*) d2_CreateSurface((int*) &d, 0);
 		d2_TextureSurfaceCount++;
 		d2_BlitSurfaceToSurface(i % cols * tile + x, i / cols * tile + y, tile, tile, (int) img, 0, 0, (int) t);
-		if (shp_KeyColor.r || shp_KeyColor.g || shp_KeyColor.b) {
+		if (shp_Storage.shp_KeyColor.r || (unsigned char) (*(unsigned short*) &shp_Storage.shp_KeyColor.g) ||
+			shp_Storage.shp_KeyColor.b) {
 			RGB_COLOR px;
 
 			d2_LockSurface((char*) t);
 			for (px_y = 0; px_y < tile; px_y++) {
 				for (px_x = 0; px_x < tile; px_x++) {
 					d2_ReadSurfacePixel(px_x, px_y, t, &px);
-					if (px.r == shp_KeyColor.r && px.g == shp_KeyColor.g && px.b == shp_KeyColor.b) {
+					if (px.r == shp_Storage.shp_KeyColor.r && px.g == shp_Storage.shp_KeyColor.g &&
+						px.b == shp_Storage.shp_KeyColor.b) {
 						d2_WriteSurfacePixel(px_x, px_y, 0, 0, 0, t);
 					}
 				}
@@ -1618,14 +1599,11 @@ int d2_DestroyQuadVertexBuffer(void)
 	return d2_ReleaseQuadVertexBuffer();
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0047c4c0 */
 int d2_CompareRenderQuadTex(const void* a, const void* b)
 {
 	return *(int*) ((char*) b + 0xa8) - *(int*) ((char*) a + 0xa8);
 }
-
-#endif
 
 /* ADDRESS: GOLDTL 0x0047c4e0 */
 /* ADDRESS: GOLDDETL 0x0046b4b0 */
@@ -1916,9 +1894,9 @@ int d2_DrawBankSpriteColored(int x, int y, int surface, D2_SPRITE_BANK_SET* bank
 			   y,
 			   (D2_SPRITE*) bank->items[idx],
 			   1.0f,
-			   d2_ActiveTextColorRgb.r,
-			   d2_ActiveTextColorRgb.g,
-			   d2_ActiveTextColorRgb.b
+			   shp_Storage.d2_ActiveTextColorRgb.r,
+			   (unsigned char) (*(unsigned short*) &shp_Storage.d2_ActiveTextColorRgb.g),
+			   shp_Storage.d2_ActiveTextColorRgb.b
 		   ) != 0;
 }
 
@@ -1986,14 +1964,11 @@ void d3_SafeReleaseSceneResource(int resource)
 	d3_ReleaseTexture(resource);
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0047ce70 */
 int d2_ReleaseQuadVertexBufferThunk(void)
 {
 	return d2_ReleaseQuadVertexBuffer();
 }
-
-#endif
 
 /* ADDRESS: GOLDTL 0x0047ce80 */
 /* ADDRESS: GOLDDETL 0x0046be40 */

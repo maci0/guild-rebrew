@@ -89,7 +89,7 @@
         "reserved = 1"
       ],
       "doc": "The first suitable citizen in slot order is reserved and returned to the caller.",
-      "src": "gm_FindAndReserveEntity:44"
+      "src": "gm_FindAndReserveEntity:46"
     },
     {
       "from": "unreserved",
@@ -123,7 +123,7 @@
         "reserved = 0"
       ],
       "doc": "The whole flag word is cleared.",
-      "src": "gm_ChangePlayerIdentityImpl:150"
+      "src": "gm_ChangePlayerIdentityImpl:152"
     },
     {
       "from": "unreserved",

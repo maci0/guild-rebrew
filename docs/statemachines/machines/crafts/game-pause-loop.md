@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PauseGameLoop` | C source | RELOC | GOLDTL `0x005e4c50` | [`credits.c`](../../../../src/Develop/DieGildeAddOn/windows/credits.c) |
+| `d2_PauseGameLoop` | C source | EXACT | GOLDTL `0x005e4c50` | [`credits.c`](../../../../src/Develop/DieGildeAddOn/windows/credits.c) |
 
 ## Notes
 

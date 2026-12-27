@@ -101,7 +101,7 @@
       "to": "absent",
       "event": "init",
       "doc": "The form could not be loaded. The C body still writes control fields through the invalid id before this test.",
-      "src": "d2_InitPlayerBar:27"
+      "src": "d2_InitPlayerBar:41"
     },
     {
       "from": "shown",

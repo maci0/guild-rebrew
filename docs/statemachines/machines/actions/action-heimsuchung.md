@@ -74,8 +74,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `duplicate` | -1 / -2 Ending | Duplicate haunting: cm_SendSetHE(-1) and message 0x5fa with text 0x4096 to the house. |  | `he_StartHandlungSearch` `cm_SendSetHE` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_StartAction0x88:12` |
-| 1 | Created | start | `!duplicate && !haunter_found` | -1 / -2 Ending | No haunting character was chosen, so the haunting ends before it begins. +0xb4 is -1: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_StartAction0x88:28` |
-| 2 | Created | start | `!duplicate && haunter_found` | 0 Depart | First call at now + 1 minute, cm_SendSetHE(0), and the house entity pays action points: gm_ModifyHealth(house entity, -(+0xb8)). |  | `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88:31` |
+| 1 | Created | start | `!duplicate && !haunter_found` | -1 / -2 Ending | No haunting character was chosen, so the haunting ends before it begins. +0xb4 is -1: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_StartAction0x88:29` |
+| 2 | Created | start | `!duplicate && haunter_found` | 0 Depart | First call at now + 1 minute, cm_SendSetHE(0), and the house entity pays action points: gm_ModifyHealth(house entity, -(+0xb8)). |  | `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88:32` |
 | 3 | any state | tick | `!haunter_found` | Freed | Checked first on every call, in every state. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_RunHeimsuchung:10` |
 | 4 | -1 / -2 Ending | tick |  | Freed | The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter no longer assigned to it (released in state 4 or taken off the action) is assigned again just before he_FreeAction zeroes the record. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunHeimsuchung:16` |
 | 5 | 0 Depart | tick | `blocked` | 0 Depart | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung:20` |
@@ -86,14 +86,14 @@ stateDiagram-v2
 | 10 | 0 Depart | tick | `!target_found` | -1 / -2 Ending | The target building no longer exists, so the haunting is called off before the haunter leaves. | `slot_held = 1` | `he_AssignActionSlot` `gm_StartFilteredEntitySearch` `cm_SendSetHE` | `he_RunHeimsuchung:37` |
 | 11 | 0 Depart | tick | `target_found` | 2 Walking to target | Assign the haunter to the action, start the walk to the target (tag "HEIMSUCHUNG", movement id kept at +0xbc), cm_SendSetHE(2). The command id is not stored on this path. | `slot_held = 1` | `he_AssignActionSlot` `ch_StartMovement` `cm_SendSetHE` | `he_RunHeimsuchung:42` |
 | 12 | 2 Walking to target | tick | `moving` | 2 Walking to target | Still walking: retry in 4 minutes, cm_SendSetHE(2). |  | `gm_AddTime` `cm_SendSetHE` | `he_RunHeimsuchung:49` |
-| 13 | 2 Walking to target | tick | `!moving && target_found` | 3 Haunting | Arrived. With a victim: +0x52 = now + 24 hours and he_NotifyHeimsuchung(house slot, victim, end time). cm_SendSetHE(3). | `notified = victim_found` | `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` `he_NotifyHeimsuchung` `cm_SendSetHE` | `he_RunHeimsuchung:63` |
-| 14 | 2 Walking to target | tick | `!moving && !target_found` | -1 / -2 Ending | The haunter arrived but the target building is gone, so the haunting is called off. |  | `cm_SendSetHE` | `he_RunHeimsuchung:67` |
-| 15 | 3 Haunting | tick | `!has_home` | -1 / -2 Ending | The haunter has no home building to return to, so the action ends here. |  | `cm_SendSetHE` | `he_RunHeimsuchung:72` |
-| 16 | 3 Haunting | tick | `has_home` | 4 Walking home | Walk to the home building, cm_SendSetHE(4). |  | `ch_StartMovement` `cm_SendSetHE` | `he_RunHeimsuchung:83` |
-| 17 | 4 Walking home | tick | `!has_home` | -1 / -2 Ending | The haunter lost its home building while walking back, so the action ends. |  | `cm_SendSetHE` | `he_RunHeimsuchung:88` |
-| 18 | 4 Walking home | tick | `has_home && moving` | 4 Walking home | Still walking: retry in 4 minutes. |  | `gm_AddTime` | `he_RunHeimsuchung:93` |
-| 19 | 4 Walking home | tick | `has_home && !moving` | 5 Done | Release the haunter, cm_SendSetHE(5), and add max(1, (+0xb8) >> 1) + 1 to the day field of the +0x52 time. | `slot_held = 0` | `he_AssignActionSlot` `cm_SendSetHE` | `he_RunHeimsuchung:98` |
-| 20 | 5 Done | tick |  | -1 / -2 Ending | Nothing is left to do; the action asks to be ended. |  | `cm_SendSetHE` | `he_RunHeimsuchung:106` |
+| 13 | 2 Walking to target | tick | `!moving && target_found` | 3 Haunting | Arrived. With a victim: +0x52 = now + 24 hours and he_NotifyHeimsuchung(house slot, victim, end time). cm_SendSetHE(3). | `notified = victim_found` | `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` `he_NotifyHeimsuchung` `cm_SendSetHE` | `he_RunHeimsuchung:65` |
+| 14 | 2 Walking to target | tick | `!moving && !target_found` | -1 / -2 Ending | The haunter arrived but the target building is gone, so the haunting is called off. |  | `cm_SendSetHE` | `he_RunHeimsuchung:69` |
+| 15 | 3 Haunting | tick | `!has_home` | -1 / -2 Ending | The haunter has no home building to return to, so the action ends here. |  | `cm_SendSetHE` | `he_RunHeimsuchung:74` |
+| 16 | 3 Haunting | tick | `has_home` | 4 Walking home | Walk to the home building, cm_SendSetHE(4). |  | `ch_StartMovement` `cm_SendSetHE` | `he_RunHeimsuchung:85` |
+| 17 | 4 Walking home | tick | `!has_home` | -1 / -2 Ending | The haunter lost its home building while walking back, so the action ends. |  | `cm_SendSetHE` | `he_RunHeimsuchung:90` |
+| 18 | 4 Walking home | tick | `has_home && moving` | 4 Walking home | Still walking: retry in 4 minutes. |  | `gm_AddTime` | `he_RunHeimsuchung:95` |
+| 19 | 4 Walking home | tick | `has_home && !moving` | 5 Done | Release the haunter, cm_SendSetHE(5), and add max(1, (+0xb8) >> 1) + 1 to the day field of the +0x52 time. | `slot_held = 0` | `he_AssignActionSlot` `cm_SendSetHE` | `he_RunHeimsuchung:100` |
+| 20 | 5 Done | tick |  | -1 / -2 Ending | Nothing is left to do; the action asks to be ended. |  | `cm_SendSetHE` | `he_RunHeimsuchung:108` |
 | 21 | 0 Depart | cancel |  | -1 / -2 Ending | The haunting is called off before the haunter sets out. Outside code writes -1 or -2: he_AssignActionSlot sends -1 when the haunter is taken off the action, the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHeimsuchung:14` |
 | 22 | 2 Walking to target | cancel |  | -1 / -2 Ending | The haunting is called off while the haunter walks to the target building. Outside code writes -1 (haunter taken off the action) or -2 (acting house gone). |  |  | `he_RunHeimsuchung:14` |
 | 23 | 3 Haunting | cancel |  | -1 / -2 Ending | The haunting is cut short while under way. Outside code writes -1 (haunter taken off the action) or -2 (acting house gone). |  |  | `he_RunHeimsuchung:14` |
@@ -125,9 +125,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHeimsuchung` | C source | RELOC | GOLDTL `0x005784d0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_StartAction0x88` | C source | RELOC | GOLDTL `0x00578380` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_NotifyHeimsuchung` | C source | RELOC | GOLDTL `0x005b2ee0` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
+| `he_RunHeimsuchung` | C source | EXACT | GOLDTL `0x005784d0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartAction0x88` | C source | EXACT | GOLDTL `0x00578380` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_NotifyHeimsuchung` | C source | EXACT | GOLDTL `0x005b2ee0` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
 
 ## Sub-machines
 

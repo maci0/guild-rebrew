@@ -88,7 +88,7 @@
     {
       "from": "refresh",
       "to": "steady",
-      "src": "d3_SetFloorTextureMode:20",
+      "src": "d3_SetFloorTextureMode:22",
       "doc": "All floors have their textures in the new mode."
     }
   ],

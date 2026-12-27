@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `n` | input | int | 48 | 0..65535 | Requested number of slots. The engine start passes 0x30 (GOLD.main_OpenEngine:57). |
+| `n` | input | int | 48 | 0..65535 | Requested number of slots. The engine start passes 0x30 (GOLD.main_OpenEngine:64). |
 | `fail_alloc` | input | int | 0 | 0 = none, 1 = sine table, 2 = water id table, 3 = state table | Which of the three allocations fails. |
 | `slots` | internal | int | 0 |  | d3sndw_SlotCount. |
 | `ret` | output | int | 0 |  | Return value of d3sndw_Init. |
@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3sndw_Init` | C source | RELOC | GOLDTL `0x00419480` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
-| `d3sndw_Shutdown` | C source | RELOC | GOLDTL `0x004195f0` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_Init` | C source | EXACT | GOLDTL `0x00419480` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_Shutdown` | C source | EXACT | GOLDTL `0x004195f0` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
 
 ## Notes
 

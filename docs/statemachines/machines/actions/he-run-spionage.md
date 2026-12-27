@@ -88,10 +88,10 @@ stateDiagram-v2
 | 16 | 2 Walk to building | step | `!watched_ok` | -1/-2 Cancel requested | The watched house was destroyed or lost its owner; there is nobody to report on, so the job ends. |  | `cm_SendSetHE` | `he_RunSpionage:135` |
 | 17 | 2 Walk to building | step | `time_up` | 3 Walk to watched house | Job time over: walk to the watched house. The due time is 5 minutes after the previous one. |  | `gm_ResolveEntityById` `gm_AddTime` `gm_IsEntityAtBuilding` `gm_CompareGameTime` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_SendSetHE` | `he_RunSpionage:129` |
 | 18 | 2 Walk to building | step |  | 1 Pick next building | Time left: pick the next building, due 5 minutes after the previous due time. |  | `gm_ResolveEntityById` `gm_AddTime` `gm_IsEntityAtBuilding` `gm_CompareGameTime` `cm_SendSetHE` | `he_RunSpionage:132` |
-| 19 | 3 Walk to watched house | step | `!watched_ok` | -1/-2 Cancel requested | The watched house is gone before the spy got there; the job ends without a report. |  | `cm_SendSetHE` | `he_RunSpionage:161` |
+| 19 | 3 Walk to watched house | step | `!watched_ok` | -1/-2 Cancel requested | The watched house is gone before the spy got there; the job ends without a report. |  | `cm_SendSetHE` | `he_RunSpionage:162` |
 | 20 | 3 Walk to watched house | step | `spy_ok && !arrived` | 3 Walk to watched house | The spy is still walking to the watched house; look again 10 minutes after the previous due time (5 at the start of the step, 5 more here). |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:145` |
-| 21 | 3 Walk to watched house | step |  | -1/-2 Cancel requested | Report 0x1734 about the entity in f_c4 goes to the hiring house, then cm_SendSetHE(-1) ends the job. The message is skipped if f_c4 does not resolve. | `report = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunSpionage:161` |
-| 22 | 4 Spawn failed | step |  | -1/-2 Cancel requested | No spy could be created. The record idles until the job's end time and then ends without a fee or report. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:165` |
+| 21 | 3 Walk to watched house | step |  | -1/-2 Cancel requested | Report 0x1734 about the entity in f_c4 goes to the hiring house, then cm_SendSetHE(-1) ends the job. The message is skipped if f_c4 does not resolve. | `report = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunSpionage:162` |
+| 22 | 4 Spawn failed | step |  | -1/-2 Cancel requested | No spy could be created. The record idles until the job's end time and then ends without a fee or report. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:166` |
 
 ## Events
 
@@ -122,7 +122,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSpionage` | C source | RELOC | GOLDTL `0x005624a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunSpionage` | C source | EXACT | GOLDTL `0x005624a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

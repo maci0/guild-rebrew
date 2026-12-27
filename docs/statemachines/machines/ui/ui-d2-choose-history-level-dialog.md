@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseHistoryLevelDialog` | C source | RELOC | GOLDTL `0x004b43f0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_RunChooseHistoryLevelDialog` | C source | EXACT | GOLDTL `0x004b43f0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 
@@ -81,4 +81,4 @@ stateDiagram-v2
 - No right click, Esc or cancel handling exists in this loop.
 - The frame loop key is the address of d2_RunChooseMissionDialog, not of this function (d2_RunChooseHistoryLevelDialog:51,88).
 - The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled.
-- Addresses: GOLD 0x004b4280, GOLDDE 0x004b4280, GOLDTL 0x004b43f0 and GOLDDETL 0x004a26e0. The GOLD body has the same flow, with accept action 0 (test eax, eax at 0x004b43f4) and the loop key 0x4b4040 (d2_RunChooseMissionDialogGold).
+- Addresses: GOLD 0x004b4280, GOLDDE 0x004b4280, GOLDTL 0x004b43f0 and GOLDDETL 0x004a26e0. The GOLD body has the same flow, with accept action 0 (test eax, eax at 0x004b43f4) and the loop key 0x4b4040 (d2_RunChooseMissionDialog).

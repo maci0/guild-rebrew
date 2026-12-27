@@ -50,14 +50,25 @@ The model leaves out fields that point into libraries or the import table (3,730
 
 ### Objects
 
-Rich header counts compiler C objects (`48/9044`, `rebrew binary pe`), including `mss32.lib`'s `cleanup.obj`:
+Rich header counts compiler C objects (`48/9044`, `rebrew binary pe`), including `mss32.lib`'s `cleanup.obj`. All six targets build in pure C89 with zero `data-layout.s`, `symbol_stubs.c`, or `llvm-mc` inputs:
 
-| Client | Rich C objects | Our units (incl. zlib) |
+| Client | Reference Rich C objects | Built Rich C objects |
 |---|---:|---:|
-| GOLD, GOLDDE | 157 | 156 |
-| GOLDTL, GOLDDETL | 154 | 153 |
+| GOLD, GOLDDE | 157 | 149 |
+| GOLDTL | 154 | 154 |
+| GOLDDETL | 154 | 154 target (153 user + `cleanup.obj`) |
 
 Byte-identical clients require exact C file counts (each function in its original TU). Rich counts loaded objects pre-`/OPT:REF` (including 20 Miles functions called only from discarded functions, proving all clients compiled GOLDTL-only functions).
+
+### Rich header checksum padding
+
+LINK 6.00.8447 pads the space between the end of the `Rich` marker (`rich_off + 8`) and the PE signature with zero bytes using:
+
+```c
+pad_bytes = 8 * (1 + ((rich_key >> 5) % 3));
+```
+
+This yields 8, 16, or 24 bytes and matches all checked reference and built images (`server.dll` 16, `server_de.dll` 8, `GOLDTL`/`GOLDDETL` 16, `GOLD` 24, `GOLDDE` 8).
 
 ### Order of functions
 
@@ -72,7 +83,7 @@ Functions follow definition order, except `static` functions defined before thei
 | `const` vars (`.rdata`, incl. `const` zero) | Object order, then definition order |
 | Float constants (`__real` COMDATs) | Behind object's `const` vars (same rule as string literals) |
 
-Literal groups per object: file initializers first, then one group per function in function order; within each group, reverse codegen order (call args evaluate right-to-left). First mention wins; duplicate literals in later objects drop; dead-code literals (`if (0)`) are absent. `/OPT:REF` preserves first-mention order (an out-of-order literal in GOLD/GOLDDE/GOLDDETL signals a removed function; GOLDTL has none). A variable between two functions' literals proves an object boundary (80 proven across clients on GOLDTL functions, 69 in all four).
+Literal groups per object: file initializers first, then one group per function in function order; within each group, reverse codegen order (call args evaluate right-to-left). First mention wins; duplicate literals in later objects drop; dead-code literals (`if (0)`) are absent. Under `/OPT:REF` + `/GF`, string literals referenced only by discarded functions are dropped, while live string literals also referenced by a discarded function earlier in TU order stay at that first-occurrence offset. Thus guarding a dead-after-`/OPT:REF` function can displace a live string literal without changing code bytes. A variable between two functions' literals proves an object boundary (80 proven across clients on GOLDTL functions, 69 in all four).
 
 ### Order inside `.bss`
 
@@ -84,9 +95,9 @@ Literal groups per object: file initializers first, then one group per function 
 
 `.bss` starts at the next 16B boundary after initialized data in object order (raw data is page-padded, so early `.bss` zeroes sit inside raw `.data`; CRT `.bss` follows ours). A `static` referenced only by dead code (`if (0)`, `while (0)`, post-`return`, unread value/address, uncalled `static`) reserves unlabelled space; `sizeof x`, `0 && x`, or unreferenced drops it. Unused globals, initialized statics, and `const`s remain.
 
-### COMMON
+### COMMON and pure-C `*_storage.h` buckets
 
-Uninitialized non-`static` globals follow `.bss` in exact reverse object symbol-table order (last object first; multiply defined vars stand at first definition with largest size; `extern` has no effect):
+Uninitialized non-`static` globals follow `.bss` in exact reverse object symbol-table order (last object first; multiply defined vars stand at first definition with largest size; `extern` has no effect). All six targets reconstruct this layout in pure C89 using `*_storage.h` structs for contiguous native buckets (verified with compile-time `sizeof` and `offsetof` assertions), with no assembly layout files:
 
 | Client | First `.bss` | End raw `.data` | First COMMON |
 |---|---|---|---|
@@ -96,11 +107,13 @@ Uninitialized non-`static` globals follow `.bss` in exact reverse object symbol-
 
 First `.bss` is `vfs_ConfigLineBuffer` (first unit); at first COMMON, unit order reverses (below: ascending through units to CRT `_errno` `0x6f2fa4` in GOLD; above: starts at poker dialog, last `.text` unit). Thus below first COMMON = `static` or `= 0`; above = plain `int x;`.
 
+CL 6.0 also exhibits a `COMMON` size-emission quirk on some `>= 0x4000`-byte arrays: depending on TU order and neighboring symbols, `unsigned char x[16384]` can emit COFF `val=0x4020` (16,416 B) instead of `0x4000` (observed on `d3_FloorBlendWeights64` in `d3_floor.c.obj` and reproduced in a 5-line C file where an identical array emitted `0x4000` while another emitted `0x4020`).
+
 ### Alignment
 
 - Object scalars: `sizeof`
 - Object arrays/structs/literals: power-of-2 ceiling <= 4 (8 for >= 64B or containing `double`)
-- COMMON: power-of-2 ceiling <= 32
+- COMMON: power-of-2 ceiling <= 32 (`>= 17` B symbols align to 32 B; smaller scalars pack into preceding tails)
 
 ### `/ORDER`
 
@@ -188,10 +201,16 @@ excluded:
 Two GOLDTL functions can therefore share one address elsewhere, for example
 `d3_RecalculateMeshNormals` and `d3_CalculateMeshNormals`. Two names at one address
 in GOLD, GOLDDE or GOLDDETL are not evidence of a duplicate name: check whether
-GOLDTL has both before merging them. `cmake/clients.cmake` still passes
-`/OPT:NOREF` to all four, so the reconstructed links keep both copies. That agrees
-with GOLDTL; the other three references point to `/OPT:REF`. The reconstructed GOLDDETL
-link of 2026-12-23 is 2,805,760 bytes, 311,296 more than its reference.
+GOLDTL has both before merging them. `cmake/clients.cmake` now matches the original
+linker flags on all four clients: `/DEBUG` on `GOLDTL` (implying `/OPT:NOREF`), and
+`/OPT:REF /OPT:ICF` on `GOLD`, `GOLDDE` and `GOLDDETL`.
+
+Under `/OPT:ICF`, LINK 6.00.8447 keeps `static` and external COMDATs in separate
+equivalence handling and uses an unstable sort over the pre-`/OPT:REF` COMDAT array
+for `bucket[1]` ties. As a result, tiny differences in the pre-`/OPT:REF` COMDAT set
+(for example between localized `DE` and `EN` objects) can flip which object keeps a
+folded helper such as `_strncnt` (`LIBC:a_map.obj` vs `LIBC:a_cmp.obj`, shifting
+`GildeGold.exe` `.text` VSize by `-0x10` bytes through tail alignment).
 
 ### Size of the T&L clients
 
@@ -209,8 +228,7 @@ An inventory function is unreachable when no chain of calls, jumps or address
 constants leads to it from the entry point or from a dword in a data section. An
 unused vtable still makes its methods reachable, so the counts are lower bounds.
 
-None of the 593 game functions has a German twin in the T&L maps under
-[`docs/de/`](de/README.md). Many are debug and tool code, for example
+None of the 593 game functions has a German twin (see [`docs/de/README.md`](de/README.md)). Many are debug and tool code, for example
 `d2_DispatchDebugHotkey`, `d2_RunCharacterDebugDialog`, `d2_RunSceneChecker` and
 `shp_GrabBit24`. A GOLDTL function without a German twin may therefore be unused code
 that the German link removed.
@@ -233,18 +251,18 @@ are both 2,301,952 bytes.
 The 28-byte debug directory is at RVA 0x262480 in `.rdata`, after the IAT (which ends
 at 0x262478) and before the first constant, the zlib CRC table at 0x2624a0. With its
 padding it moves the constants by 32 bytes. In GOLDDETL the CRC table follows the IAT
-directly. The reconstructed GOLDTL link does not pass `/DEBUG`, so it has no debug
-directory and lacks this shift.
+directly.
 
-The no-postlink rule means LINK has to write the directory and the record. Two links
-of the control object to one PDB reproduced the original link timestamp, signature
-and age:
+`scripts/goldtl_link.py` performs the two-pass NB10 PDB link so LINK itself writes
+the exact debug directory and CodeView record with no postlink patching:
 
-1. `/DEBUG /PDB:<path>` with `SOURCE_DATE_EPOCH=1073554108`, the PDB signature.
-2. The same options with `SOURCE_DATE_EPOCH=1073664562`, the image's link timestamp.
+1. Seed the PDB (`/DEBUG /PDB:D:/develop/DieGildeAddOnVc/Release/Europa1400Exp_TL.pdb`)
+   with `SOURCE_DATE_EPOCH=1073554108`, the PDB signature.
+2. Re-link with the same options and `SOURCE_DATE_EPOCH=1073664562`, the image's link
+   timestamp.
 
-Passing the original PDB path failed with LNK1201 because the container has no `D:` drive.
-The full client link is untested.
+`Europa1400Gold_TL.exe` builds byte-identically (`2,850,888` bytes, `0 B` diff,
+including `.rdata`, `.data`, `.rsrc`, debug directory, and Rich header).
 
 ## Validate a layout change
 

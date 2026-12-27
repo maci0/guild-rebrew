@@ -44,8 +44,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Repairing | tick | `!building_found` | Freed | Building is gone: free at once. The repair bit is not cleared on this path. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunGebaeudeReparieren:19` |
 | 1 | 0 Repairing | tick | `building_found && work_left - step > 0` | 0 Repairing | Apply the points, store now in +0x60 and schedule the next call 10 minutes later. | `work_left -= step`<br>`repaired += step` | `gm_GetElapsedMinutes` `gm_AdjustGebaeudeCondition` `gm_AddTime` | `he_RunGebaeudeReparieren:27` |
-| 2 | 0 Repairing | tick | `building_found && work_left - step <= 0` | -1 / -2 Ending | The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1. | `work_left -= step`<br>`repaired += step`<br>`message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0` | `gm_AdjustGebaeudeCondition` `gm_FindBuildingOwner` `io_FormatTextBuffer` `he_MessageBoxQuickjump` | `he_RunGebaeudeReparieren:54` |
-| 3 | -1 / -2 Ending | tick |  | Freed | The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free. | `repair_bit = building_found ? 0 : repair_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunGebaeudeReparieren:61` |
+| 2 | 0 Repairing | tick | `building_found && work_left - step <= 0` | -1 / -2 Ending | The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1. | `work_left -= step`<br>`repaired += step`<br>`message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0` | `gm_AdjustGebaeudeCondition` `gm_FindBuildingOwner` `io_FormatTextBuffer` `he_MessageBoxQuickjump` | `he_RunGebaeudeReparieren:55` |
+| 3 | -1 / -2 Ending | tick |  | Freed | The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free. | `repair_bit = building_found ? 0 : repair_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunGebaeudeReparieren:62` |
 | 4 | 0 Repairing | cancel |  | -1 / -2 Ending | The repair is broken off; the condition gained so far stays. Other code writes -1 or -2. |  |  | `he_RunGebaeudeReparieren:13` |
 
 ## Events
@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGebaeudeReparieren` | C source | RELOC | GOLDTL `0x005639a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartGebaeudeReparieren` | C source | RELOC | GOLDTL `0x00563850` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunGebaeudeReparieren` | C source | EXACT | GOLDTL `0x005639a0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartGebaeudeReparieren` | C source | EXACT | GOLDTL `0x00563850` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

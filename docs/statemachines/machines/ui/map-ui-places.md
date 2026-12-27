@@ -147,21 +147,21 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenContactEinkaufPanel` | C source | RELOC | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunFortuneTellerHud` | C source | RELOC | GOLDTL `0x005e68e0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
-| `d2_RunGildeInfoHud` | C source | RELOC | GOLDTL `0x0059cd20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_StartZunftLevel2Action` | C source | RELOC | GOLDTL `0x005aa390` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_DrawMouseCursor` | C source | RELOC | GOLDTL `0x00473a10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_ShowWirtshausDiceStep` | C source | RELOC | GOLDTL `0x005a0cd0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunTheaterInteriorHud` | C source | RELOC | GOLDTL `0x005e6950` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
-| `d2_RunWirtshausContactMenu` | C source | RELOC | GOLDTL `0x005a2db0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunWirtshausTableMenu` | C source | RELOC | GOLDTL `0x005a3820` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunZigeunerInteriorHud` | C source | RELOC | GOLDTL `0x005e69f0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
-| `d2_RunContactMenu` | C source | RELOC | GOLDTL `0x005e6840` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
-| `d2_RunZollamtMenu` | C source | RELOC | GOLDTL `0x005afd20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunZunftLevel2Menu` | C source | RELOC | GOLDTL `0x005aad40` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunZunftMenu` | C source | RELOC | GOLDTL `0x005aadd0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunZunftPreismanipMenu` | C source | RELOC | GOLDTL `0x005aaed0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_OpenContactEinkaufPanel` | C source | EXACT | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunFortuneTellerHud` | C source | EXACT | GOLDTL `0x005e68e0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_RunGildeInfoHud` | C source | EXACT | GOLDTL `0x0059cd20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_StartZunftLevel2Action` | C source | EXACT | GOLDTL `0x005aa390` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_DrawMouseCursor` | C source | EXACT | GOLDTL `0x00473a10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_ShowWirtshausDiceStep` | C source | EXACT | GOLDTL `0x005a0cd0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunTheaterInteriorHud` | C source | EXACT | GOLDTL `0x005e6950` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_RunWirtshausContactMenu` | C source | EXACT | GOLDTL `0x005a2db0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunWirtshausTableMenu` | C source | EXACT | GOLDTL `0x005a3820` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunZigeunerInteriorHud` | C source | EXACT | GOLDTL `0x005e69f0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_RunContactMenu` | C source | EXACT | GOLDTL `0x005e6840` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_RunZollamtMenu` | C source | EXACT | GOLDTL `0x005afd20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunZunftLevel2Menu` | C source | EXACT | GOLDTL `0x005aad40` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunZunftMenu` | C source | EXACT | GOLDTL `0x005aadd0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunZunftPreismanipMenu` | C source | EXACT | GOLDTL `0x005aaed0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

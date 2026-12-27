@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenDependencyDiagram` | C source | RELOC | GOLDTL `0x0050f780` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `d2_OpenDependencyDiagram` | C source | EXACT | GOLDTL `0x0050f780` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

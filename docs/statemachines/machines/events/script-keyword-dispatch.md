@@ -89,11 +89,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_ExecuteStatements` | C source | RELOC | GOLDTL `0x004291c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_InitScriptEngine` | native disassembly | RELOC | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_ParseWhile` | C source | RELOC | GOLDTL `0x00427070` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_TrySkipIfFalseBlock` | C source | RELOC | GOLDTL `0x004275a0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_ReturnFromFunction` | C source | RELOC | GOLDTL `0x00427530` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ExecuteStatements` | C source | EXACT | GOLDTL `0x004291c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_InitScriptEngine` | native disassembly | EXACT | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ParseWhile` | C source | EXACT | GOLDTL `0x00427070` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_TrySkipIfFalseBlock` | C source | EXACT | GOLDTL `0x004275a0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ReturnFromFunction` | C source | EXACT | GOLDTL `0x00427530` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 
 ## Notes
 

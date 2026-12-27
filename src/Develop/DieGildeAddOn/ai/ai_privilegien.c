@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <stdlib.h>
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -156,11 +157,11 @@ struct BUY_GOOD_MSG {
 };
 
 /* SIZE 0x8 */
-int amt_GetRoleTemplate(int idx, Rec* out);
-Ent* gm_LookupEntityRecordById(int id);
+int amt_GetRoleTemplate(int idx, void* out);
+void* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
-int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
+int ai_SelectRankedCandidates(void* e, int a, int* b, int c, float r, void* out);
 extern char* ai_FeudTargetEntity;
 /* SIZE 0x8 */
 int ai_FindEntityInFavorRange(
@@ -177,10 +178,10 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int he_HasNoActiveEvent04b(char* e, ENTITY_RECORD* t);
 float gm_RandomFloat01(void);
-int gm_CheckPrivilege(int, char*, int);
+int gm_CheckPrivilege(int, void*, int);
 
 #if defined(REBREW_GOLDDETL)
-int CheckGameDisc();
+int gm_AlwaysAllowSpecialObjectUse();
 #endif
 int he_HasNoActiveAction0x88(ENTITY_RECORD* t, char* e);
 int he_HasNoActiveAction0x2e(char* a, char* b);
@@ -340,7 +341,8 @@ int ai_CheckAction01cPredicate(char* unused1, char* actor, char* ctx, char* unus
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx].entity_id;
+	*(int*) (out + 4) =
+		((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx].entity_id;
 	*(int*) (out + 8) = min(max(gm_RandomMod(*(int*) (actor + 0x194) / 2), 1), 5);
 	return 1;
 }
@@ -369,8 +371,9 @@ int ai_PrivilegeAction33AlwaysAllowed(void);
 /* ADDRESS: GOLDDE 0x004a8c20 */
 int ai_CheckUseTrankPredicate(int unused, char* entity)
 {
-	if (*(unsigned int*) (entity + 4) % 4 == (unsigned int) ((*(int*) &gm_GameTime) % 4) &&
-		*(unsigned int*) (entity + 4) % 8 == (unsigned int) ((unsigned short) (*(int*) &gm_GameTimeHour) % 8)) {
+	if (*(unsigned int*) (entity + 4) % 4 == (unsigned int) ((*(int*) &gm_ClockTimestampNow) % 4) &&
+		*(unsigned int*) (entity + 4) % 8 ==
+			(unsigned int) ((unsigned short) (*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) % 8)) {
 		return gm_RandomMod(4) == 0;
 	}
 	return 0;
@@ -387,12 +390,12 @@ int ai_CheckAction025Predicate(int unused1, int actor, int unused3, int unused4,
 
 	lim[0] = 0xf00500;
 	lim[1] = 0xf00500;
-	if (!ai_SelectRankedCandidates(actor, 2, lim, 0, gm_RandomMod(0x40), ids)) {
+	if (!ai_SelectRankedCandidates((void*) actor, 2, lim, 0, gm_RandomMod(0x40), ids)) {
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = ((ENTITY_RECORD*) gm_EntitySlotTable)[ids[0]].entity_id;
-	*(int*) (out + 8) = ((ENTITY_RECORD*) gm_EntitySlotTable)[ids[1]].entity_id;
+	*(int*) (out + 4) = ((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[ids[0]].entity_id;
+	*(int*) (out + 8) = ((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[ids[1]].entity_id;
 	return 1;
 }
 
@@ -409,12 +412,11 @@ int ai_CheckAction027Predicate(int unused1, char* e, int unused3, int unused4, c
 		return 0;
 	}
 	lim = 0xf00500;
-	if (!((int (*)(char*, int, int*, float, float, unsigned short*))
-			  ai_SelectRankedCandidates)(e, 1, &lim, 0.0f, (float) gm_RandomMod(0x12) + 32.0f, &id)) {
+	if (!ai_SelectRankedCandidates(e, 1, &lim, 0.0f, (float) gm_RandomMod(0x12) + 32.0f, &id)) {
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id;
+	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_id;
 	return 1;
 }
 
@@ -447,10 +449,10 @@ int ai_CheckAction028Predicate(char* unused1, char* actor, char* unused3, char* 
 	t = 0;
 	i = gm_RandomMod(0x300);
 	for (n = 0x300; n != 0;) {
-		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
-			((ENTITY_RECORD*) gm_EntitySlotTable)[i].home_building_ptr == q &&
-			((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 0) {
-			t = &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
+		if (((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_index != 0xffff &&
+			((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home_building_ptr == q &&
+			((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_state == 0) {
+			t = &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 			break;
 		}
 		n--;
@@ -495,8 +497,8 @@ int ai_CheckAction02aPredicate(char* unused1, char* e, char* ctx, char* unused2,
 	d2 = gm_CalcEntityFavor(idx[1], idx[0], 1);
 	if (!(d1 > 60.0f) || !(d2 > 60.0f)) {
 		out[0] = 7;
-		*(int*) (out + 4) = ((ENTITY_RECORD*) gm_EntitySlotTable)[idx[0]].entity_id;
-		*(int*) (out + 8) = ((ENTITY_RECORD*) gm_EntitySlotTable)[idx[1]].entity_id;
+		*(int*) (out + 4) = ((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx[0]].entity_id;
+		*(int*) (out + 8) = ((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx[1]].entity_id;
 		return 1;
 	}
 	return 0;
@@ -572,7 +574,8 @@ int ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int unused4, c
 int ai_CheckAction02dPredicate(int unused, char* actor)
 {
 	if (*(int*) (actor + 0x194) >= 8 &&
-		*(unsigned int*) (actor + 4) % 4 == (unsigned int) ((*(int*) &gm_GameTime) % 4) && gm_RandomMod(4) == 0) {
+		*(unsigned int*) (actor + 4) % 4 == (unsigned int) ((*(int*) &gm_ClockTimestampNow) % 4) &&
+		gm_RandomMod(4) == 0) {
 		return 1;
 	}
 	return 0;
@@ -589,17 +592,19 @@ int ai_PreparePrivWerbung(int unused1, char* actor, int ctx, int unused4, char* 
 	int n;
 	int kind;
 
-	if ((*(int*) &gm_GameTime) % 4 == (*(int*) (actor + 4) & 3) && !gm_LookupEntityRecordById(*(int*) (actor + 0x5c))) {
+	if ((*(int*) &gm_ClockTimestampNow) % 4 == (*(int*) (actor + 4) & 3) &&
+		!gm_LookupEntityRecordById(*(int*) (actor + 0x5c))) {
 		for (p = he_StartHandlungSearch(1, 0, 0x41); p; p = he_fn_Handlung()) {
 			if (p->f_b0 == *(int*) (actor + 4) || p->f_ac.s32 == *(int*) (actor + 4)) {
 				return 0;
 			}
 		}
 		kind = (actor[9] ? -1 : 0) + 0xc0140a;
-		n = gm_FindSimilarEntities(actor, 0xc, kind, 30.0f, 100.0f, ids);
+		n = gm_FindSimilarEntities((unsigned short*) actor, 0xc, kind, 30.0f, 100.0f, (unsigned short*) ids);
 		if (n) {
 			out[0] = 7;
-			*(int*) (out + 4) = ((ENTITY_RECORD*) gm_EntitySlotTable)[ids[gm_RandomMod(n)]].entity_id;
+			*(int*) (out + 4) =
+				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[ids[gm_RandomMod(n)]].entity_id;
 			return 1;
 		}
 	}
@@ -697,15 +702,17 @@ int ai_PreparePrivFurchtEinfloessen(int unused1, char* actor, int unused3, int u
 		return 0;
 	}
 	filterMask = 0xf00500;
-	if (!((int (*)(char*, int, int*, float, float, unsigned short*))
-			  ai_SelectRankedCandidates)(actor, 1, &filterMask, 0.0f, (float) gm_RandomMod(0x20) + 40.0f, &targetId)) {
+	if (!ai_SelectRankedCandidates(actor, 1, &filterMask, 0.0f, (float) gm_RandomMod(0x20) + 40.0f, &targetId)) {
 		return 0;
 	}
-	if (!he_HasNoActiveEvent04b(actor, ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[targetId]))) {
+	if (!he_HasNoActiveEvent04b(
+			actor,
+			((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[targetId])
+		)) {
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[targetId].entity_id;
+	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[targetId].entity_id;
 	return 1;
 }
 
@@ -720,15 +727,23 @@ int ai_PreparePrivBeleidigung(int unused1, char* actor, int unused3, int unused4
 
 	if (*(int*) (actor + 0x194) >= 3 && !(*(int*) (actor + 0x1c8) & 0x400)) {
 		mask = 0xf00500;
-		if (((int (*)(char*, int, int*, float, float, unsigned short*))
-				 ai_SelectRankedCandidates)(actor, 1, &mask, 0.0f, (float) gm_RandomMod(0x20) + 18.0f, &targetId) &&
-			!(((Ent_ai_PreparePrivWerbung*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[targetId])->flags & 0x400)) {
-			duelScore =
-				gm_CalcSkillDuelScore(actor, (char*) &((Ent_ai_PreparePrivWerbung*) gm_EntitySlotTable)[targetId], 3);
+		if (ai_SelectRankedCandidates(actor, 1, &mask, 0.0f, (float) gm_RandomMod(0x20) + 18.0f, &targetId) &&
+			!(((Ent_ai_PreparePrivWerbung*) &(
+				   (ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+			   )[targetId])
+				  ->flags &
+			  0x400)) {
+			duelScore = gm_CalcSkillDuelScore(
+				actor,
+				(char*) &((Ent_ai_PreparePrivWerbung*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[targetId],
+				3
+			);
 			if (gm_RandomFloat01() + duelScore >= 1.0f) {
 				out[0] = 7;
-				*(int*) (out + 4) =
-					((Ent_ai_PreparePrivWerbung*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[targetId])->seed;
+				*(int*) (out + 4) = ((Ent_ai_PreparePrivWerbung*) &(
+										 (ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+									 )[targetId])
+										->seed;
 				return 1;
 			}
 		}
@@ -754,7 +769,7 @@ int ai_CheckAction031Predicate(int unused1, char* e, int unused3, int unused4, c
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id;
+	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_id;
 	return 1;
 }
 
@@ -773,12 +788,11 @@ int ai_CheckDunkleEckePredicate(int unused1, char* entity, int unused3, int unus
 		return 0;
 	}
 	searchFilter = 0xf00d00;
-	if (!((int (*)(char*, int, int*, float, float, unsigned short*))
-			  ai_SelectRankedCandidates)(entity, 1, &searchFilter, 0.0f, (float) gm_RandomMod(0x10) + 18.0f, &id)) {
+	if (!ai_SelectRankedCandidates(entity, 1, &searchFilter, 0.0f, (float) gm_RandomMod(0x10) + 18.0f, &id)) {
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = (&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id])->entity_id;
+	*(int*) (out + 4) = (&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id])->entity_id;
 	return 1;
 }
 
@@ -918,7 +932,7 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 		e = he_StartHandlungSearch(1, 0, 0x45);
 		while (e != 0) {
 			if (e->f_ac.s32 == *(int*) (actorEntity + 4)) {
-				c.found = gm_LookupEntityRecordById(e->f_b0);
+				c.found = (int) gm_LookupEntityRecordById(e->f_b0);
 				break;
 			}
 			e = he_fn_Handlung();
@@ -995,14 +1009,15 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 	r = 0;
 	switch (id) {
 	case 0x12:
-		r = ai_CheckAction012Predicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ai_CheckAction012Predicate((int) unused0, (void*) actorEntity, (void*) &c, (int) ctx, (void*) unused4);
 		break;
 	case 0x13:
 	case 0x14:
-		r = ai_CheckLawActionPredicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ai_CheckLawActionPredicate((int) unused0, (int) actorEntity, (void*) &c, (int) ctx, (void*) unused4);
 		break;
 	case 0x1c:
-		r = ai_CheckAction01cPredicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckAction01cPredicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x1d:
 		r = ((int (*)(char*, char*, int, char*, int))
@@ -1010,7 +1025,8 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 		break;
 	case 0x21:
 #if defined(REBREW_GOLDDETL)
-		r = CheckGameDisc(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 gm_AlwaysAllowSpecialObjectUse)(unused0, actorEntity, (int) &c, ctx, unused4);
 #else
 		r = ((int (*)(char*, char*, int, char*, int))
 				 ai_PrivilegeAction33AlwaysAllowed)(unused0, actorEntity, (int) &c, ctx, unused4);
@@ -1021,43 +1037,52 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 				 ai_CheckUseTrankPredicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x25:
-		r = ai_CheckAction025Predicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckAction025Predicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x27:
-		r = ai_CheckAction027Predicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckAction027Predicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x28:
-		r = ai_CheckAction028Predicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckAction028Predicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x29:
 		r = ((int (*)(char*, char*, int, char*, int))
 				 ai_CheckAction029Predicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x2a:
-		r = ai_CheckAction02aPredicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckAction02aPredicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x2b:
 		r = ((int (*)(char*, char*, int, char*, int))
 				 ai_CheckAction02bPredicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x2c:
-		r = ai_CheckAction02cPredicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckAction02cPredicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x2d:
 		r = ((int (*)(char*, char*, int, char*, int))
 				 ai_CheckAction02dPredicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x31:
-		r = ai_CheckAction031Predicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckAction031Predicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x32:
-		r = ai_CheckDunkleEckePredicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckDunkleEckePredicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x35:
-		r = ai_CheckAction035Predicate(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_CheckAction035Predicate)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x37:
-		r = ai_SelectAction037Target(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ((int (*)(char*, char*, int, char*, int))
+				 ai_SelectAction037Target)(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	}
 	return r;
@@ -1128,7 +1153,7 @@ int ai_ExecuteAmtAction(char* entity, char* cmd, char* params)
 	default:
 		return 0;
 	}
-	return !(gm_CheckPrivilege(k, entity, &query) & 0x60);
+	return !(gm_CheckPrivilege(k, (void*) entity, (int) &query) & 0x60);
 }
 
 /* ADDRESS: GOLDTL 0x004aa240 */
@@ -1165,7 +1190,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 		rec.type = 1;
 		n1 = 0;
 		for (i = 0; i < 3; i++) {
-			if (gm_CheckPrivilege(ai_PrivTargetIds[i], entity, &rec) & 2) {
+			if (gm_CheckPrivilege(ai_PrivTargetIds[i], (void*) entity, (int) &rec) & 2) {
 				ids1[n1] = ai_PrivTargetIds[i];
 				n1++;
 			}
@@ -1174,7 +1199,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 			rec.type = 2;
 			n2 = 0;
 			for (i = 0; i < 3; i++) {
-				if (gm_CheckPrivilege(ai_PrivTargetIds[i], entity, &rec) & 2) {
+				if (gm_CheckPrivilege(ai_PrivTargetIds[i], (void*) entity, (int) &rec) & 2) {
 					ids2[n2] = ai_PrivTargetIds[i];
 					n2++;
 				}
@@ -1196,7 +1221,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 			rec.type = 1;
 			id = ids1[gm_RandomMod(n1)];
 			sel = 3;
-			if (!(gm_CheckPrivilege(id, entity, &rec) & 2)) {
+			if (!(gm_CheckPrivilege(id, (void*) entity, (int) &rec) & 2)) {
 				return 0;
 			}
 		}
@@ -1204,7 +1229,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 			rec.type = 2;
 			id = ids2[gm_RandomMod(n2)];
 			sel = 4;
-			if (!(gm_CheckPrivilege(id, entity, &rec) & 2)) {
+			if (!(gm_CheckPrivilege(id, (void*) entity, (int) &rec) & 2)) {
 				return 0;
 			}
 		}
@@ -1216,12 +1241,12 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 	else if (*request == 0x10) {
 		id = *(int*) (request + 4);
 		rec.type = 1;
-		if (gm_CheckPrivilege(id, entity, &rec) & 2) {
+		if (gm_CheckPrivilege(id, (void*) entity, (int) &rec) & 2) {
 			*(int*) (request + 8) = 3;
 		}
 		else {
 			rec.type = 2;
-			if (!(gm_CheckPrivilege(id, entity, &rec) & 2)) {
+			if (!(gm_CheckPrivilege(id, (void*) entity, (int) &rec) & 2)) {
 				return 0;
 			}
 			*(int*) (request + 8) = 4;
@@ -1235,13 +1260,13 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 		r = ai_PreparePrivWerbung(unused0, (char*) entity, (int) &rec, (int) request, (char*) extraOut);
 		break;
 	case 3:
-		r = ai_PreparePriv0x03(unused0, entity, &rec, request, extraOut);
+		r = ai_PreparePriv0x03(unused0, (char*) entity, (int) &rec, (int) request, (char*) extraOut);
 		break;
 	case 4:
-		r = ai_PreparePrivErpressung(unused0, entity, &rec, request, extraOut);
+		r = ai_PreparePrivErpressung(unused0, (char*) entity, (int) &rec, (int) request, (char*) extraOut);
 		break;
 	case 7:
-		r = ai_PreparePrivFurchtEinfloessen(unused0, entity, &rec, request, extraOut);
+		r = ai_PreparePrivFurchtEinfloessen(unused0, (char*) entity, (int) &rec, (int) request, (char*) extraOut);
 		break;
 	case 8:
 		r = ai_PreparePrivBeleidigung(unused0, (char*) entity, (int) &rec, (int) request, (char*) extraOut);
@@ -1271,7 +1296,7 @@ int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)
 		matching_action = he_StartHandlungSearch(1, 0, 0x45);
 		while (matching_action != 0) {
 			if (matching_action->f_ac.s32 == *(int*) ((char*) actor + 4)) {
-				*(int*) (privilege_query + 0x21c) = gm_LookupEntityRecordById(matching_action->f_b0);
+				*(int*) (privilege_query + 0x21c) = (int) gm_LookupEntityRecordById(matching_action->f_b0);
 				break;
 			}
 			matching_action = he_fn_Handlung();
@@ -1306,7 +1331,7 @@ int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)
 		return 0;
 	}
 	sprintf(npc_selection_text, "NPC %s <%i> w\xe4hlt %s", actor + 0x18, (int) *actor, privilege_label);
-	privilege_result = gm_CheckPrivilege(*(int*) (request + 4), actor, privilege_query);
+	privilege_result = gm_CheckPrivilege(*(int*) (request + 4), actor, (int) privilege_query);
 	return 0 == (privilege_result & 0x60);
 }
 
@@ -1328,13 +1353,16 @@ int ai_SelectPamphletTarget(char* actor, char* unused, char* out)
 	}
 	if (he_CountEntityActions(
 			(unsigned short*) actor,
-			(char*) ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx]),
+			(char*) ((ENTITY_RECORD*) &(
+				(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+			)[(unsigned short) idx]),
 			&cnt
 		) == 0) {
 		return 0;
 	}
 	if (he_HasNoActiveAction0x88(
-			((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx]),
+			((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*)
+														   spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx]),
 			actor
 		) == 0) {
 		return 0;
@@ -1346,7 +1374,8 @@ int ai_SelectPamphletTarget(char* actor, char* unused, char* out)
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx].entity_id;
+	*(int*) (out + 4) =
+		((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx].entity_id;
 	return 1;
 }
 
@@ -1429,12 +1458,18 @@ int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result)
 		return 0;
 	}
 	result[0] = 7;
-	*(int*) (result + 4) = *(int*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[src]) + 4);
-	f = gm_CalcSkillDuelScore((char*) entity, ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[src]), 4);
+	*(int*) (result + 4) =
+		*(int*) (((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[src]) + 4);
+	f = gm_CalcSkillDuelScore(
+		(char*) entity,
+		((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[src]),
+		4
+	);
 	if (!(gm_RandomFloat01() + f >= 1.0f)) {
 		return 0;
 	}
-	*(int*) (result + 8) = *(int*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[dst]) + 4);
+	*(int*) (result + 8) =
+		*(int*) (((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[dst]) + 4);
 	return 1;
 }
 
@@ -1460,10 +1495,10 @@ int aip_ExecPamphlet(char* actor, int unused, char* x)
 	msg[0x36] = 2;
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_35*) msg)->f_58 = (*(int*) &gm_GameTime);
-	((HE_MESSAGE_35*) msg)->f_5c = (*(int*) &gm_GameTimeHour);
-	((HE_MESSAGE_35*) msg)->f_60 = gm_GameTimeSliceDword;
-	((HE_MESSAGE_35*) msg)->f_64 = gm_GameTimeTailWord;
+	((HE_MESSAGE_35*) msg)->f_58 = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_35*) msg)->f_5c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_35*) msg)->f_60 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_35*) msg)->f_64 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x6d] = gm_RandomMod(0x1d);
 	((HE_MESSAGE_35*) msg)->f_68 = target->entity_id.s32;
 	cm_SendLogAction("aip_ExecPamphlet");
@@ -1519,13 +1554,13 @@ int aip_ExecAnschwaerzen(char* actor, int unused, char* x)
 	*(int*) (msg + 0x5c) = *(int*) (actor + 4);
 	*(int*) (msg + 0x58) = *(int*) (x + 4);
 	*(int*) (msg + 0x60) = *(int*) (x + 8);
-	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	msg[4] = 0x2f;
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	msg[0x36] = 1;
-	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	cm_SendLogAction("aip_ExecAnschwaerzen");
 	cm_SendCopyEntityData(msg);
 	cm_RequestModifyHealth(*(int*) (actor + 4), -3);
@@ -1666,7 +1701,7 @@ int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* first_out, 
 			 ((BUILDING_RECORD * (*)(int, int, int, int, int) ) gm_StartFilteredEntitySearch)(2, 4, *actor, 5, 0x16);
 		 building;
 		 building = gm_FindNextFilteredEntity()) {
-		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building->type.u8].level > 1) {
+		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[building->type.u8].level > 1) {
 			room = gm_QueryEntities(building->object_list_head.s32, 1, 0, 0x120);
 			if (room && gm_QueryEntities(room->children, 1, 0, 0x12c) &&
 				!((HE_ACTION_RECORD * (*)(int, int, int, int, int) )
@@ -1732,13 +1767,13 @@ int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 	m.mode = 2;
 	m.from = *(int*) (actor + 4);
 	m.to = *(int*) (target + 4);
-	m.stamp.a = (*(int*) &gm_GameTime);
-	m.stamp.b = (*(int*) &gm_GameTimeHour);
-	m.stamp.c = gm_GameTimeSliceDword;
-	m.stamp.d = gm_GameTimeTailWord;
+	m.stamp.a = (*(int*) &gm_ClockTimestampNow);
+	m.stamp.b = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	m.stamp.c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	m.stamp.d = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	m.to2 = *(int*) (target + 4);
 	m.with = *(int*) (secondary + 4);
-	cm_SendCopyEntityData(&m);
+	cm_SendCopyEntityData((char*) &m);
 	gm_ModifyHealth(*(int*) (actor + 4), -1);
 	return 1;
 }
@@ -1765,7 +1800,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 	unsigned char* obj;
 
 	if ((*(unsigned int*) ((char*) subject + 0x1cc) & 0x2000000) == 0) {
-		g = *(unsigned int*) &gm_GameTimeHour;
+		g = *(unsigned int*) ((char*) &gm_ClockTimestampNow + 0x4);
 		if ((unsigned short) g >= 0x15 && (g & 0xffff) % 3 == *(unsigned int*) ((char*) subject + 4) % 3) {
 			total = gm_AccumulateTyped2(subject);
 			for (k = 0; k < 16; k++) {
@@ -1776,14 +1811,14 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 			if (ent != 0) {
 				do {
 					if (*(unsigned short*) (ent + 0x27) != 0xffff && *(unsigned short*) (ent + 0x27) != *subject &&
-						((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*ent].level > 1 &&
-						(obj = gm_QueryEntities(*(unsigned int*) (ent + 0x5d), 1, 0, 0x120)) != 0 &&
-						(obj = gm_QueryEntities(*(unsigned int*) (obj + 0x14), 1, 0, 300)) != 0) {
+						((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*ent].level > 1 &&
+						(obj = (unsigned char*) gm_QueryEntities(*(unsigned int*) (ent + 0x5d), 1, 0, 0x120)) != 0 &&
+						(obj = (unsigned char*) gm_QueryEntities(*(unsigned int*) (obj + 0x14), 1, 0, 300)) != 0) {
 						found[n * 2] = (int) ent;
 						found[n * 2 + 1] = (int) obj;
 						n++;
 					}
-					ent = gm_FindNextFilteredEntity();
+					ent = (unsigned char*) gm_FindNextFilteredEntity();
 				} while (ent != 0);
 				if (n != 0) {
 					k = gm_RandomMod(n) & 0xffff;
@@ -1796,14 +1831,15 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 						if (gm_GetStraftatEvidenceOffer(
 								*(unsigned int*) (obj + 0x1c + i * 4),
 								(void*) ((unsigned int) *(unsigned short*) (ent + 0x27) * 0x21c +
-										 ((int) &gm_GameTimeHour + 0x9c)),
+										 ((int) ((char*) &gm_ClockTimestampNow + 0x4) + 0x9c)),
 								&val,
-								&out2,
+								(unsigned short*) &out2,
 								&out1
 							) != 0 &&
 							!((float) total * 0.05f < (float) val)) {
 							amt_GetRoleTemplate(
-								*(unsigned char*) ((out2 & 0xffff) * 0x21c + ((int) &gm_GameTimeHour + 0x202)),
+								*(unsigned char*) ((out2 & 0xffff) * 0x21c +
+												   ((int) ((char*) &gm_ClockTimestampNow + 0x4) + 0x202)),
 								&rec
 							);
 							if (gm_RandomMod(0xc) > (unsigned short) rec.x8) {
@@ -1848,11 +1884,11 @@ int ai_RequestBuyGood(char* actor, char* good, char* target)
 	if (found == 0) {
 		return 0;
 	}
-	entry = gm_QueryEntities(found->object_list_head.s32, 1, 0, 0x120);
+	entry = (char*) gm_QueryEntities(found->object_list_head.s32, 1, 0, 0x120);
 	if (entry == 0) {
 		return 0;
 	}
-	entry = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, 0x12c);
+	entry = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, 0x12c);
 	if (entry == 0) {
 		return 0;
 	}
@@ -1873,7 +1909,7 @@ int ai_RequestBuyGood(char* actor, char* good, char* target)
 	cm_RequestElectionOrTrade(&msg);
 	cm_RequestLinkEvidence(*(int*) (good + 4), *(int*) (actor + 4));
 	cm_RequestTransferCurrencyNoKill(
-		((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[found->slot_index.u16].entity_id,
+		((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[found->slot_index.u16].entity_id,
 		*(int*) (actor + 4),
 		0,
 		*(int*) (good + 0x10)
@@ -1883,7 +1919,6 @@ int ai_RequestBuyGood(char* actor, char* good, char* target)
 }
 
 #if defined(REBREW_GOLDDETL)
-/* ADDRESS: GOLDDETL 0x00529e60 */
 int ai_PrivilegeAction33AlwaysAllowed(void)
 {
 	return 1;

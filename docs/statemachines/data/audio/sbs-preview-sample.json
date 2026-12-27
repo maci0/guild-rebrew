@@ -144,7 +144,7 @@
         "msx_SetSampleData",
         "msx_StartSample"
       ],
-      "src": "sbs_PlaySample:49",
+      "src": "sbs_PlaySample:53",
       "doc": "The first preview allocates the handle, loads the file and starts it."
     },
     {
@@ -159,7 +159,7 @@
         "msx_AllocateSampleHandle",
         "msx_InitSample"
       ],
-      "src": "sbs_PlaySample:54",
+      "src": "sbs_PlaySample:59",
       "doc": "The handle is kept but the file could not be loaded; the loaded bytes are freed."
     },
     {
@@ -180,7 +180,7 @@
         "msx_SetSampleData",
         "msx_StartSample"
       ],
-      "src": "sbs_PlaySample:49",
+      "src": "sbs_PlaySample:53",
       "doc": "The old bytes are freed and the new file is loaded and started on the same handle."
     },
     {
@@ -212,7 +212,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_PlaySample:68",
+      "src": "sbs_PlaySample:73",
       "doc": "The file could not be loaded; nothing plays."
     },
     {
@@ -238,8 +238,8 @@
         "sbs_FindSet",
         "sbs_PlaySample"
       ],
-      "src": "sbs_PlaySample:73",
-      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample:87). A set with no entries divides by zero in rand() % size."
+      "src": "sbs_PlaySample:78",
+      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample:92). A set with no entries divides by zero in rand() % size."
     },
     {
       "from": "playing",

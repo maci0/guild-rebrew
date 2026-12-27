@@ -117,7 +117,7 @@
       "calls": [
         "d3_FindSceneObjectByName"
       ],
-      "src": "RegisterStatusText:32",
+      "src": "RegisterStatusText:34",
       "doc": "The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable."
     },
     {
@@ -125,7 +125,7 @@
       "to": "empty",
       "event": "register",
       "guard": "!free_slot || !found",
-      "src": "RegisterStatusText:20",
+      "src": "RegisterStatusText:21",
       "doc": "With all 32 slots taken, or no object of that name in the scene, the call formats a debug message that is never shown and returns 0."
     },
     {
@@ -135,14 +135,14 @@
       "actions": [
         "pickable = 0"
       ],
-      "src": "d2_ClearStatusTextSlots:7",
+      "src": "d2_ClearStatusTextSlots:9",
       "doc": "Leaving the interior makes the object inert again and frees the slot."
     },
     {
       "from": "bound",
       "to": "empty",
       "event": "clear-cache",
-      "src": "d3_ClearSceneObjectCache:6",
+      "src": "d3_ClearSceneObjectCache:8",
       "doc": "The slot is emptied together with the scene; the object's pick mask is not reset."
     }
   ],

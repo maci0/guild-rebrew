@@ -134,7 +134,7 @@
         "d2_SetElementValue",
         "d2_GetControlValue"
       ],
-      "src": "d2_EditRoutePointDialog:95",
+      "src": "d2_EditRoutePointDialog:96",
       "doc": "Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1."
     },
     {
@@ -145,7 +145,7 @@
       "actions": [
         "write_back = 1"
       ],
-      "src": "d2_EditRoutePointDialog:92",
+      "src": "d2_EditRoutePointDialog:93",
       "doc": "Close button or right click."
     },
     {
@@ -156,7 +156,7 @@
       "calls": [
         "d2_SetFormControlsEnabled"
       ],
-      "src": "d2_EditRoutePointDialog:169",
+      "src": "d2_EditRoutePointDialog:170",
       "doc": "An upper slot icon was clicked."
     },
     {
@@ -167,7 +167,7 @@
         "d2_DestroyElementTriple",
         "d2_SetFormControlsEnabled"
       ],
-      "src": "d2_EditRoutePointDialog:178",
+      "src": "d2_EditRoutePointDialog:179",
       "doc": "The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware."
     },
     {
@@ -177,7 +177,7 @@
       "calls": [
         "d2_SetFormControlsEnabled"
       ],
-      "src": "d2_EditRoutePointDialog:177",
+      "src": "d2_EditRoutePointDialog:178",
       "doc": "The same ware was picked; the slot is left as it was."
     },
     {
@@ -188,7 +188,7 @@
       "calls": [
         "d2_SetFormControlsEnabled"
       ],
-      "src": "d2_EditRoutePointDialog:168",
+      "src": "d2_EditRoutePointDialog:169",
       "doc": "A lower slot icon was clicked."
     },
     {
@@ -197,7 +197,7 @@
       "calls": [
         "d2_SetFormControlsEnabled"
       ],
-      "src": "d2_EditRoutePointDialog:183",
+      "src": "d2_EditRoutePointDialog:184",
       "doc": "The chosen ware is stored in the lower slot. The slot widgets are not destroyed, so a slot that already had widgets keeps them for the old ware until the dialog is reopened."
     },
     {
@@ -217,7 +217,7 @@
         "d2_AddRoutePointMarker",
         "d2_SelectRadioGroup"
       ],
-      "src": "d2_EditRoutePointDialog:188",
+      "src": "d2_EditRoutePointDialog:189",
       "doc": "The stop's radio slot is cleared, the list head moves on when the stop was the head, the node is freed, all radio slots are cleared and the markers are rebuilt for the remaining stops; the first one is selected."
     },
     {
@@ -230,7 +230,7 @@
         "d2_DestroyForm",
         "d2_SetFormControlsEnabled"
       ],
-      "src": "d2_EditRoutePointDialog:217",
+      "src": "d2_EditRoutePointDialog:218",
       "doc": "Every slot with widgets copies its slider value into the stop's quantity, then the form is destroyed."
     },
     {
@@ -241,7 +241,7 @@
         "d2_DestroyForm",
         "d2_SetFormControlsEnabled"
       ],
-      "src": "d2_EditRoutePointDialog:229",
+      "src": "d2_EditRoutePointDialog:230",
       "doc": "The freed stop is not written to because route_point is 0 after the marker rebuild loop."
     }
   ],

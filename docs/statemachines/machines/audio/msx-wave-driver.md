@@ -86,11 +86,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_OpenDigOutput` | native disassembly | RELOC | GOLDTL `0x0042a120` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_ReleaseWaveDriver` | C source | RELOC | GOLDTL `0x0042a2d0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_CloseAllWaveDrivers` | C source | RELOC | GOLDTL `0x0042a350` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_ReleaseDigitalHandle` | C source | RELOC | GOLDTL `0x0042a390` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_ReacquireWaveDriver` | C source | RELOC | GOLDTL `0x0042a410` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_OpenDigOutput` | native disassembly | EXACT | GOLDTL `0x0042a120` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_ReleaseWaveDriver` | C source | EXACT | GOLDTL `0x0042a2d0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_CloseAllWaveDrivers` | C source | EXACT | GOLDTL `0x0042a350` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_ReleaseDigitalHandle` | C source | EXACT | GOLDTL `0x0042a390` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_ReacquireWaveDriver` | C source | EXACT | GOLDTL `0x0042a410` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
 
 ## Sub-machines
 

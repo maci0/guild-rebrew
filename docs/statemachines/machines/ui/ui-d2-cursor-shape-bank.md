@@ -50,7 +50,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `init` | d2_InitOverlayState() | Display setup in main_CreateGameWindowAndDevice and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id. |
-| `draw` | d2_DrawMouseCursor(x, y) | Called once per rendered frame from d2_RenderAllElements:372 with the cursor hotspot offsets. |
+| `draw` | d2_DrawMouseCursor(x, y) | Called once per rendered frame from d2_RenderAllElements:381 with the cursor hotspot offsets. |
 
 ## Variables
 
@@ -63,9 +63,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_DrawMouseCursor` | C source | RELOC | GOLDTL `0x00473a10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_InitOverlayState` | C source | RELOC | GOLDTL `0x00473df0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_DrawCursorAndCounters` | C source | RELOC |  | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_DrawMouseCursor` | C source | EXACT | GOLDTL `0x00473a10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_InitOverlayState` | C source | EXACT | GOLDTL `0x00473df0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_DrawCursorAndCounters` | C source | EXACT |  | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_DrawSpriteGridSlot` | C source | RELOC | GOLD `0x00476ca0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes

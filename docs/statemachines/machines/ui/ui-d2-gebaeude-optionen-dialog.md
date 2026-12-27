@@ -176,7 +176,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunGebaeudeOptionenDialog` | C source | RELOC | GOLDTL `0x005c3f10` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunGebaeudeOptionenDialog` | C source | EXACT | GOLDTL `0x005c3f10` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChoosePlayerDialog` | native disassembly | RELOC | GOLDTL `0x0053d490` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
+| `d2_RunChoosePlayerDialog` | native disassembly | EXACT | GOLDTL `0x0053d490` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

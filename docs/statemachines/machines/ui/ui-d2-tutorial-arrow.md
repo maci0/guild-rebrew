@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateTutorialArrow` | C source | RELOC | GOLDTL `0x00584160` | [`d2_tutorial_ch4_5.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c) |
+| `d2_UpdateTutorialArrow` | C source | EXACT | GOLDTL `0x00584160` | [`d2_tutorial_ch4_5.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c) |
 
 ## Notes
 

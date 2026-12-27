@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3sm_GetCellMaterial` | C source | RELOC | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
+| `d3sm_GetCellMaterial` | C source | EXACT | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 | `d3_GetTerrainSurfaceType` | C source | RELOC | GOLD `0x0045db30` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
 
 ## Notes

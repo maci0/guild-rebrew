@@ -90,7 +90,7 @@
         "active = 1"
       ],
       "doc": "The owner uses the object (outside this file).",
-      "src": "gm_TickStampedItems:29"
+      "src": "gm_TickStampedItems:33"
     },
     {
       "from": "running",
@@ -101,7 +101,7 @@
         "active = 0"
       ],
       "doc": "The object type has no duration at all, so a stray active flag is cleared.",
-      "src": "gm_TickStampedItems:78"
+      "src": "gm_TickStampedItems:89"
     },
     {
       "from": "running",
@@ -122,7 +122,7 @@
         "cm_SendSellObjekt"
       ],
       "doc": "Time is up. An owner of kind 6 gets the message \"the effect of ... has ended\" (text 0x1bc9), object 0x178 (Stink Bomb) also clears mask 0x20 of the 2-byte field +0x5a of its target building, and the object is sold off (removed) only when the owner is simulated on this machine and is not of kind 7.",
-      "src": "gm_TickStampedItems:37"
+      "src": "gm_TickStampedItems:43"
     },
     {
       "from": "running",
@@ -132,7 +132,7 @@
         "left -= elapsed"
       ],
       "doc": "The elapsed minutes are subtracted and the stamp is set to now.",
-      "src": "gm_TickStampedItems:32",
+      "src": "gm_TickStampedItems:37",
       "calls": [
         "gm_GetElapsedMinutes"
       ]

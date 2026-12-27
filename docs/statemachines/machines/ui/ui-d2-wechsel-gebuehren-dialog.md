@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Form open with two value controls | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog:20` |
 | 1 | Form open with two value controls | btn-cancel |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog:20` |
-| 2 | Form open with two value controls | btn-accept |  | Form destroyed | The player accepts the two fee values and they are stored on the building. | `sent = 1` | `d2_GetControlValue` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog:23` |
+| 2 | Form open with two value controls | btn-accept |  | Form destroyed | The player accepts the two fee values and they are stored on the building. | `sent = 1` | `d2_GetControlValue` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog:24` |
 
 ## Events
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunWechselGebuehrenDialog` | C source | RELOC | GOLDTL `0x005a6570` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunWechselGebuehrenDialog` | C source | EXACT | GOLDTL `0x005a6570` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

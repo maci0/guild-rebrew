@@ -74,8 +74,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunDunkleEcke` | C source | RELOC | GOLDTL `0x0049e860` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_DispatchDunkleEcke` | C source | RELOC | GOLDTL `0x004ab0d0` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
+| `ai_RunDunkleEcke` | C source | EXACT | GOLDTL `0x0049e860` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_DispatchDunkleEcke` | C source | EXACT | GOLDTL `0x004ab0d0` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
 
 ## Notes
 

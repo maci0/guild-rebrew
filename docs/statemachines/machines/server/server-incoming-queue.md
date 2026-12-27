@@ -42,8 +42,8 @@ stateDiagram-v2
 | 0 | Queue empty | queue |  | Commands queued | The first received command is stored for execution. | `free_nodes--`<br>`queued = 1`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `srv_QueueCommandForProcessing:24` |
 | 1 | Commands queued | queue | `free_nodes > 0` | Commands queued | Another received command is appended behind the waiting ones. | `free_nodes--`<br>`queued++`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `srv_QueueCommandForProcessing:15` |
 | 2 | Commands queued | queue |  | Commands queued | Log "Commandbuffer full!". srv_LoadBuf returns -1. | `ret = -1` |  | `srv_QueueCommandForProcessing:7` |
-| 3 | Commands queued | process | `queued == 1` | Queue empty | The last waiting command is executed and the queue is empty again. | `queued = 0`<br>`free_nodes++` |  | `cm_ProcessCommandQueue:55` |
-| 4 | Commands queued | process |  | Commands queued | One waiting command is executed and its node is reused. | `queued--`<br>`free_nodes++` |  | `cm_ProcessCommandQueue:55` |
+| 3 | Commands queued | process | `queued == 1` | Queue empty | The last waiting command is executed and the queue is empty again. | `queued = 0`<br>`free_nodes++` |  | `cm_ProcessCommandQueue:54` |
+| 4 | Commands queued | process |  | Commands queued | One waiting command is executed and its node is reused. | `queued--`<br>`free_nodes++` |  | `cm_ProcessCommandQueue:54` |
 
 ## Events
 

@@ -94,7 +94,7 @@
         "moves = 0"
       ],
       "doc": "The player pressed the mouse button in the 3D view: both corners are set to the cursor position clamped into the viewport.",
-      "src": "d3_BeginSelectionBox:10"
+      "src": "d3_BeginSelectionBox:13"
     },
     {
       "from": "dragging",

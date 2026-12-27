@@ -31,7 +31,4 @@ struct LB_SAVED_PLAYER {
 };
 /* SIZE 0x30 */
 
-extern struct LB_SELECTED_SESSION d2_BrowserSelectedHost;
-extern struct LB_SAVED_PLAYER lb_SavedPlayerConfig;
-
 #endif

@@ -80,10 +80,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_RenderScene` | native disassembly | RELOC | GOLDTL `0x0043ad20` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_RenderSceneCameras` | C source | RELOC | GOLDTL `0x004441c0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_UpdateAndRenderSky` | C source | RELOC | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_RenderScene` | native disassembly | EXACT | GOLDTL `0x0043ad20` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_RenderSceneCameras` | C source | EXACT | GOLDTL `0x004441c0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_UpdateAndRenderSky` | C source | EXACT | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_UpdateAndRenderSky` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 | `d3_UpdateObjectLighting` | native disassembly | RELOC | GOLD `0x00453270` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 
 ## Notes

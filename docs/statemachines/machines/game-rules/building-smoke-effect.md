@@ -66,12 +66,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateBuildingSmokeEffect` | C source | RELOC | GOLDTL `0x0052db70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `cm_ExDestroyBuilding` | C source | RELOC | GOLDTL `0x004cbc90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `gm_UpdateBuildingSmokeEffect` | C source | EXACT | GOLDTL `0x0052db70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `cm_ExDestroyBuilding` | C source | EXACT | GOLDTL `0x004cbc90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
 - Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.
 - The same field +0x95 gates the workshop ambience track in interior-ambient-track.
 - The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4.
-- +0x95 is also set to -1 when a building record is initialised (gm_AllocGebaeude:317) and after loading a save (ls_LoadBuildingEntityState:220), so smoke always restarts from off.
+- +0x95 is also set to -1 when a building record is initialised (gm_AllocGebaeude:323) and after loading a save (ls_LoadBuildingEntityState:220), so smoke always restarts from off.

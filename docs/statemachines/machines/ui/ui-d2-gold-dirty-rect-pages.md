@@ -45,9 +45,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Drawing page 0 | note | `count_a >= 768 \|\| empty_rect \|\| inside_view` | Drawing page 0 | The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted. |  |  | `GOLD.d2_AddDirtyRect:11` |
-| 1 | Drawing page 0 | note |  | Drawing page 0 | The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair. | `count_a++` |  | `GOLD.d2_AddDirtyRect:41` |
+| 1 | Drawing page 0 | note |  | Drawing page 0 | The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair. | `count_a++` |  | `GOLD.d2_AddDirtyRect:43` |
 | 2 | Drawing page 1 | note | `count_b >= 768 \|\| empty_rect \|\| inside_view` | Drawing page 1 | The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted. |  |  | `GOLD.d2_AddDirtyRect:11` |
-| 3 | Drawing page 1 | note |  | Drawing page 1 | The rectangle is stored for the second page. | `count_b++` |  | `GOLD.d2_AddDirtyRect:41` |
+| 3 | Drawing page 1 | note |  | Drawing page 1 | The rectangle is stored for the second page. | `count_b++` |  | `GOLD.d2_AddDirtyRect:43` |
 | 4 | Drawing page 0 | repair |  | Drawing page 0 | Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty. | `repaired = count_a`<br>`count_a = 0` | `d2_BlitSurfaceToSurface` | `d2_FlushDirtyRects:10` |
 | 5 | Drawing page 1 | repair |  | Drawing page 1 | The second page is repaired from the same clean picture and its list starts empty. | `repaired = count_b`<br>`count_b = 0` | `d2_BlitSurfaceToSurface` | `d2_FlushDirtyRects:10` |
 | 6 | Drawing page 0 | present | `flips` | Drawing page 1 | The page just drawn becomes visible and the game goes on with the other one. Its list still holds what was painted there two frames ago. |  |  | `0x0041e558` |
@@ -77,8 +77,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AddDirtyRect` | C source | RELOC | GOLD `0x00468ea0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_FlushDirtyRects` | C source | RELOC | GOLD `0x00468e20` | [`d2_FlushDirtyRects.c`](../../../../src/Develop/Units/d2.v1/d2_FlushDirtyRects.c) |
+| `d2_AddDirtyRect` | C source | EXACT | GOLD `0x00468ea0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_FlushDirtyRects` | C source | RELOC | GOLD `0x00468e20` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `dd_PresentDrawingBuffer` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes

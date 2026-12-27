@@ -96,12 +96,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_GetSubDir` | C source | RELOC | GOLDTL `0x0042e5a0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
-| `vfs_FindFile` | C source | RELOC | GOLDTL `0x0042e690` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
-| `vfs_AddFile` | native disassembly | RELOC | GOLDTL `0x0042e740` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
-| `vfs_FinishFiles` | C source | RELOC | GOLDTL `0x0042ee50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
-| `vfs_RemoveFile` | C source | RELOC | GOLDTL `0x0042fe60` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
-| `vfs_FreeDirs` | C source | RELOC | GOLDTL `0x0042fc50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_GetSubDir` | C source | EXACT | GOLDTL `0x0042e5a0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_FindFile` | C source | EXACT | GOLDTL `0x0042e690` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_AddFile` | native disassembly | EXACT | GOLDTL `0x0042e740` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_FinishFiles` | C source | EXACT | GOLDTL `0x0042ee50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_RemoveFile` | C source | EXACT | GOLDTL `0x0042fe60` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_FreeDirs` | C source | EXACT | GOLDTL `0x0042fc50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 
 ## Sub-machines
 

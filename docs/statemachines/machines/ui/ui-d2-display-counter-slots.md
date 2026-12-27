@@ -74,12 +74,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AddDisplayCounter` | C source | RELOC | GOLDTL `0x00473690` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_SubDisplayCounter` | C source | RELOC | GOLDTL `0x00473700` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_SetDisplayCounter` | C source | RELOC | GOLDTL `0x00473750` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `ResetDisplayCounters` | C source | RELOC | GOLDTL `0x004737c0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `CountDisplayCounters` | C source | RELOC | GOLDTL `0x004737e0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_DrawCursorAndCounters` | C source | RELOC | GOLDTL `0x00473800` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_AddDisplayCounter` | C source | EXACT | GOLDTL `0x00473690` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_SubDisplayCounter` | C source | EXACT | GOLDTL `0x00473700` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_SetDisplayCounter` | C source | EXACT | GOLDTL `0x00473750` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `ResetDisplayCounters` | C source | EXACT | GOLDTL `0x004737c0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `CountDisplayCounters` | C source | EXACT | GOLDTL `0x004737e0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_DrawCursorAndCounters` | C source | EXACT | GOLDTL `0x00473800` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

@@ -60,5 +60,5 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_BindQuadVertexBuffer` | C source | RELOC | GOLDTL `0x0047c4e0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
-| `d2_ResetQuadDeviceState` | C source | RELOC | GOLDTL `0x0047c520` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
+| `d2_BindQuadVertexBuffer` | C source | EXACT | GOLDTL `0x0047c4e0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
+| `d2_ResetQuadDeviceState` | C source | EXACT | GOLDTL `0x0047c520` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |

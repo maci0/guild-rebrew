@@ -73,9 +73,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartGrabpflege` | native disassembly | RELOC | GOLDTL `0x004831f0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_StartGrabpflege` | native disassembly | EXACT | GOLDTL `0x004831f0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 
-- The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege:11-70.
-- Despite its name this routine is not a method pick callback. Its only caller is ai_PlanMasterProduction:239.
+- The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege:11-71.
+- Despite its name this routine is not a method pick callback. Its only caller is ai_PlanMasterProduction:277.

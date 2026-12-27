@@ -62,10 +62,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateBloodSprayParticles` | C source | RELOC | GOLDTL `0x00417870` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_UpdateBloodSprayParticles` | C source | EXACT | GOLDTL `0x00417870` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 
 - GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3_SpawnBlutEffect has one (GOLD 0x00415e90).
 - A drop is killed when its next y is below -10.0 (d3_UpdateBloodSprayParticles:33).
-- No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:52, cut_TriggerUnitCollapse:7, cut_HandleUnitDefeat:9).
+- No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:53, cut_TriggerUnitCollapse:7, cut_HandleUnitDefeat:9).

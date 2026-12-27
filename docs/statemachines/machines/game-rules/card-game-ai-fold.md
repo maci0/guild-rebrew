@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_EvaluateCardGameFold` | C source | RELOC | GOLDTL `0x004a7d40` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
-| `gm_FindCardRankGroup` | C source | RELOC | GOLDTL `0x004a7770` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `ai_EvaluateCardGameFold` | C source | EXACT | GOLDTL `0x004a7d40` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_FindCardRankGroup` | C source | EXACT | GOLDTL `0x004a7770` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 
 ## Notes
 

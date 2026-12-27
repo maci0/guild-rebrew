@@ -289,7 +289,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung:33",
+      "src": "ai_StartBestechung:32",
       "doc": "Flag 0x400 at +0x1e8 is set (meaning not established) and the one in eight roll failed."
     },
     {
@@ -297,7 +297,7 @@
       "to": "rejected",
       "guard": "kind3 && !flag_2",
       "returns": "0",
-      "src": "ai_StartBestechung:37",
+      "src": "ai_StartBestechung:36",
       "doc": "A kind 3 entity without mask 2 at +0x1e8 cannot bribe."
     },
     {
@@ -308,7 +308,7 @@
         "gm_QueryEntities"
       ],
       "doc": "Buy request {type 2, object 0x14, 1, f 0.22 (0x3e6147ae)} for the residence {type 4, building id}.",
-      "src": "ai_StartBestechung:51"
+      "src": "ai_StartBestechung:50"
     },
     {
       "from": "c-home",
@@ -318,7 +318,7 @@
         "gm_RandomMod",
         "gm_QueryEntities"
       ],
-      "src": "ai_StartBestechung:54",
+      "src": "ai_StartBestechung:53",
       "doc": "The actor is equipped. A third of its treasury is the most it will offer."
     },
     {
@@ -370,7 +370,7 @@
         "amt_CollectOfficeCandidates",
         "gm_CalcEntityFavor"
       ],
-      "src": "ai_StartBestechung:60",
+      "src": "ai_StartBestechung:59",
       "doc": "The actor is applying for an office and looks at its competitors."
     },
     {
@@ -378,7 +378,7 @@
       "to": "rejected",
       "guard": "flags_1c000",
       "returns": "0",
-      "src": "ai_StartBestechung:83",
+      "src": "ai_StartBestechung:82",
       "doc": "Flag bits 0x1c000 at +0x1cc are set (meaning not established), which forbids a free bribe."
     },
     {
@@ -388,7 +388,7 @@
         "ai_SelectRankedCandidates",
         "gm_RandomMod"
       ],
-      "src": "ai_StartBestechung:86",
+      "src": "ai_StartBestechung:85",
       "doc": "No application is running. A candidate is chosen from the actor's relations."
     },
     {
@@ -396,7 +396,7 @@
       "to": "rejected",
       "guard": "!rival_found",
       "returns": "0",
-      "src": "ai_StartBestechung:75",
+      "src": "ai_StartBestechung:74",
       "doc": "amt_CollectOfficeCandidates returned no candidate, or every candidate is the feud target or has a favor value of 100 or more, so the plan is dropped."
     },
     {
@@ -410,7 +410,7 @@
       "to": "rejected",
       "guard": "!ranked_found",
       "returns": "0",
-      "src": "ai_StartBestechung:94",
+      "src": "ai_StartBestechung:93",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {

@@ -126,7 +126,7 @@
         "count_a++"
       ],
       "doc": "The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair.",
-      "src": "GOLD.d2_AddDirtyRect:41"
+      "src": "GOLD.d2_AddDirtyRect:43"
     },
     {
       "from": "page-b",
@@ -144,7 +144,7 @@
         "count_b++"
       ],
       "doc": "The rectangle is stored for the second page.",
-      "src": "GOLD.d2_AddDirtyRect:41"
+      "src": "GOLD.d2_AddDirtyRect:43"
     },
     {
       "from": "page-a",

@@ -81,12 +81,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBildung` | C source | RELOC | GOLDTL `0x00495f80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunBildungBeruf` | C source | RELOC | GOLDTL `0x00496480` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunRepairBuilding` | C source | RELOC | GOLDTL `0x004978d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunTheater` | C source | RELOC | GOLDTL `0x004abd80` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
+| `ai_RunBildung` | C source | EXACT | GOLDTL `0x00495f80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunBildungBeruf` | C source | EXACT | GOLDTL `0x00496480` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunRepairBuilding` | C source | EXACT | GOLDTL `0x004978d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunTheater` | C source | EXACT | GOLDTL `0x004abd80` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 | `ai_RunDummyVergnuegen` | C source | EXACT | GOLDTL `0x00495a70` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunEhrerbietung` | C source | RELOC | GOLDTL `0x004abf80` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
+| `ai_RunEhrerbietung` | C source | EXACT | GOLDTL `0x004abf80` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 | `ai_RunBetriebUpgraden` | C source | EXACT | GOLDTL `0x00498f40` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunBetriebUpgradenAP` | C source | EXACT | GOLDTL `0x00498e10` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 

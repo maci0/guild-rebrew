@@ -82,8 +82,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMarktSupervisor` | native disassembly | RELOC | GOLDTL `0x00568060` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartMarktSupervisor` | C source | RELOC | GOLDTL `0x00567ff0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunMarktSupervisor` | native disassembly | EXACT | GOLDTL `0x00568060` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartMarktSupervisor` | C source | EXACT | GOLDTL `0x00567ff0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Sub-machines
 

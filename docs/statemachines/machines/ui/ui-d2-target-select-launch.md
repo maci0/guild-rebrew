@@ -82,11 +82,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StartEinbruchTargetSelect` | C source | RELOC | GOLDTL `0x005ad5a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_StartRaubzugTargetSelect` | C source | RELOC | GOLDTL `0x0059dc50` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_StartThievesGuildSpyPicker` | C source | RELOC | GOLDTL `0x005ad950` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_StartZollkasseTargetSelect` | C source | RELOC | GOLDTL `0x005afca0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_StartGrabpflege` | C source | RELOC | GOLDTL `0x0058fb60` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_StartEinbruchTargetSelect` | C source | EXACT | GOLDTL `0x005ad5a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_StartRaubzugTargetSelect` | C source | EXACT | GOLDTL `0x0059dc50` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_StartThievesGuildSpyPicker` | C source | EXACT | GOLDTL `0x005ad950` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_StartZollkasseTargetSelect` | C source | EXACT | GOLDTL `0x005afca0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_StartGrabpflege` | C source | EXACT | GOLDTL `0x0058fb60` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

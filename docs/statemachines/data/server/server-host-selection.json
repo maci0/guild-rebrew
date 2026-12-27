@@ -112,7 +112,7 @@
     {
       "id": "no-host-start",
       "label": "Started without host",
-      "doc": "No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets runs at ServerMainThread:171: it closes every client socket and the listen socket, calls WSACleanup, frees the entities and shuts down the allocator and the log. ServerMainThread then still sends the start commands (payload 2) into the slot buffers; their sockets are closed, and what follows was not traced further.",
+      "doc": "No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets runs at ServerMainThread:172: it closes every client socket and the listen socket, calls WSACleanup, frees the entities and shuts down the allocator and the log. ServerMainThread then still sends the start commands (payload 2) into the slot buffers; their sockets are closed, and what follows was not traced further.",
       "kind": "final"
     }
   ],
@@ -162,7 +162,7 @@
       "from": "host",
       "to": "session-ended",
       "event": "leave",
-      "src": "ServerMainThread:136",
+      "src": "ServerMainThread:137",
       "doc": "The host left the lobby, so the server shuts the session down."
     },
     {
@@ -172,7 +172,7 @@
       "actions": [
         "start_payload = 9"
       ],
-      "src": "ServerMainThread:221",
+      "src": "ServerMainThread:222",
       "doc": "The lobby is over and the host is told to send the savegame."
     },
     {
@@ -186,12 +186,12 @@
         "srv_CleanupSockets",
         "srv_PutConnSCommand"
       ],
-      "src": "ServerMainThread:171",
+      "src": "ServerMainThread:172",
       "doc": "No host exists when the lobby ends. Instead of asking for a savegame the server tears down its sockets and game state with srv_CleanupSockets."
     }
   ],
   "notes": [
-    "A leave request from a non host slot only closes that slot (ServerMainThread:145).",
+    "A leave request from a non host slot only closes that slot (ServerMainThread:146).",
     "The reply to command 3 carries the connection id at +0x14 and 1 for the host or 2 for other clients at +0x18 (srv_LoadBuf:54).",
     "SERVERDE writes the same two reply fields with an if and else instead of a conditional expression (srv_LoadBuf:45)."
   ]

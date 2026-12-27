@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The reference point of its bounds is in front of the camera and projects inside the box. The code means to average the eight bound corners but adds the first corner eight times (d3_UpdateCharacterBoxSelection:55-62, the pointer is never advanced), so the point is the first corner, not the centre."
+      "doc": "The reference point of its bounds is in front of the camera and projects inside the box. The code means to average the eight bound corners but adds the first corner eight times (d3_UpdateCharacterBoxSelection:61-68, the pointer is never advanced), so the point is the first corner, not the centre."
     }
   ],
   "events": [
@@ -71,7 +71,7 @@
         "D3DXVec3Project"
       ],
       "doc": "The box covers the character on screen, so it is marked.",
-      "src": "d3_UpdateCharacterBoxSelection:69"
+      "src": "d3_UpdateCharacterBoxSelection:75"
     },
     {
       "from": "*",
@@ -82,7 +82,7 @@
         "gm_GetEntityUiFlags"
       ],
       "doc": "The mark is cleared for every live character in the list and stays cleared when the box does not cover it or it is not the player's to command. Empty list entries and entries whose byte +8 is 0 are skipped and keep their old mark.",
-      "src": "d3_UpdateCharacterBoxSelection:31"
+      "src": "d3_UpdateCharacterBoxSelection:37"
     },
     {
       "from": "*",
@@ -93,7 +93,7 @@
     }
   ],
   "notes": [
-    "The box end corner is the cursor position clamped to the viewport (d3_UpdateCharacterBoxSelection:19,20).",
+    "The box end corner is the cursor position clamped to the viewport (d3_UpdateCharacterBoxSelection:19,23).",
     "d3_SelectionBoxActive also pauses camera control in d3-camera-controller.",
     "GOLDDETL twin at 0x0051cea0. No GOLD address is listed. The code that starts the box and applies the marks is not covered by this machine."
   ]

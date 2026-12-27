@@ -117,7 +117,7 @@
       "to": "closed",
       "event": "click-no",
       "doc": "The player declines, so the action is not started.",
-      "src": "d2_RunDomizilSkillConfirmDialog:53"
+      "src": "d2_RunDomizilSkillConfirmDialog:56"
     },
     {
       "from": "ask",

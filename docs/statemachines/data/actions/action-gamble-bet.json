@@ -104,7 +104,7 @@
       "actions": [
         "payout_x2 = 4"
       ],
-      "doc": "The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (he_RunGambleBet:52).",
+      "doc": "The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (he_RunGambleBet:61).",
       "calls": [
         "gm_RandomMod",
         "io_FormatTextBuffer",
@@ -112,7 +112,7 @@
         "cm_RequestMoveCredits",
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet:18"
+      "src": "he_RunGambleBet:21"
     },
     {
       "from": "s0",
@@ -122,7 +122,7 @@
       "actions": [
         "payout_x2 = 1"
       ],
-      "doc": "The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (he_RunGambleBet:52).",
+      "doc": "The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (he_RunGambleBet:61).",
       "calls": [
         "gm_RandomMod",
         "io_FormatTextBuffer",
@@ -130,7 +130,7 @@
         "cm_RequestMoveCredits",
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet:35"
+      "src": "he_RunGambleBet:41"
     },
     {
       "from": "cancelled",
@@ -139,7 +139,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet:52",
+      "src": "he_RunGambleBet:61",
       "doc": "The cancelled share is released without a payout or a message."
     },
     {

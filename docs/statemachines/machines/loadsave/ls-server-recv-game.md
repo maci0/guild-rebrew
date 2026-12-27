@@ -111,7 +111,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | srv_RecvGame() | ServerMainThread calls it after the receive loop (ServerMainThread:251). |
+| `call` | srv_RecvGame() | ServerMainThread calls it after the receive loop (ServerMainThread:252). |
 | `step` | Next block | The next loader function runs. |
 
 ## Variables
@@ -130,11 +130,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `srv_RecvGame` | C source | EXACT | SERVER `0x10014260` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `ls_ID2Ptr` | C source | EXACT | SERVER `0x10014070` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `ls_LoadSavegameHeader` | C source | RELOC | SERVER `0x10012470` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadSavegameHeader` | C source | EXACT | SERVER `0x10012470` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes
 
-- The failure paths free g_recv_game_buffer (0x101de560), not srv_DownloadState.buffer. ServerMainThread frees the download buffer later (ServerMainThread:345).
-- ls_ID2Ptr logs "ls_ID2Ptr(): Houston, wir haben ein Problem..." for an object whose owner id cannot be resolved and continues (ls_ID2Ptr:68).
+- The failure paths free g_recv_game_buffer (0x101de560), not srv_DownloadState.buffer. ServerMainThread frees the download buffer later (ServerMainThread:346).
+- ls_ID2Ptr logs "ls_ID2Ptr(): Houston, wir haben ein Problem..." for an object whose owner id cannot be resolved and continues (ls_ID2Ptr:69).
 - SERVERDE 0x10012f20 has no log calls (srv_RecvGame:12). Its status is RELOC.
 - The client counterpart for a joining player is ls_WaitAndLoadNetSave (src/Develop/DieGildeAddOn/loadsave/loadsave.c), which reads the same blocks from cm_LoadBuf and belongs to the runtime slice.

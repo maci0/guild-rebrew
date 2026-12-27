@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunQueuedActions` | C source | EXACT | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

@@ -152,7 +152,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowModalMessageBox:92",
+   "src": "d2_ShowModalMessageBox:94",
    "doc": "The player cancels with the cancel button or Escape; the caller gets 0, meaning no."
   },
   {
@@ -167,7 +167,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The result keeps its value, 0 unless a button fired in the same frame.",
-   "src": "d2_ShowModalMessageBox:96"
+   "src": "d2_ShowModalMessageBox:100"
   },
   {
    "from": "open",
@@ -181,7 +181,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowModalMessageBox:106",
+   "src": "d2_ShowModalMessageBox:110",
    "doc": "The box was opened with the auto close flag and closes itself because its 500 game ticks are over."
   }
  ],

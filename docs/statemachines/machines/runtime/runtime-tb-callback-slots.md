@@ -93,11 +93,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `tb_OpenFunction` | C source | RELOC | GOLDTL `0x0042de90` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_CloseFunction` | C source | RELOC | GOLDTL `0x0042def0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_SetCallbackPaused` | C source | RELOC | GOLDTL `0x0042df30` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_IsCallbackPaused` | C source | RELOC | GOLDTL `0x0042df70` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_TimerCallback` | C source | RELOC | GOLDTL `0x0042dcd0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_OpenFunction` | C source | EXACT | GOLDTL `0x0042de90` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_CloseFunction` | C source | EXACT | GOLDTL `0x0042def0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_SetCallbackPaused` | C source | EXACT | GOLDTL `0x0042df30` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_IsCallbackPaused` | C source | EXACT | GOLDTL `0x0042df70` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_TimerCallback` | C source | EXACT | GOLDTL `0x0042dcd0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
 
 ## Notes
 

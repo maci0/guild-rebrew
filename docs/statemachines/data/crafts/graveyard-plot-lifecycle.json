@@ -165,7 +165,7 @@
       "event": "set-holder",
       "guard": "valid",
       "doc": "The plot gets a holder. The holder's id and a word copied from the holder's record (+0x50) are stored in the plot.",
-      "src": "gv_SetGraveHolder:44"
+      "src": "gv_SetGraveHolder:47"
     },
     {
       "from": "held",
@@ -173,7 +173,7 @@
       "event": "set-holder",
       "guard": "valid",
       "doc": "The plot passes to another holder.",
-      "src": "gv_SetGraveHolder:44"
+      "src": "gv_SetGraveHolder:47"
     },
     {
       "from": "held",
@@ -181,7 +181,7 @@
       "event": "clear-holder",
       "guard": "valid",
       "doc": "The plot is released: holder id -1 and holder word 0xffff. The upkeep pass does this for abandoned empty plots and for holders who cannot pay.",
-      "src": "gv_SetGraveHolder:44"
+      "src": "gv_SetGraveHolder:47"
     },
     {
       "from": "free",
@@ -189,7 +189,7 @@
       "event": "clear-holder",
       "guard": "valid",
       "doc": "Releasing a free plot changes nothing.",
-      "src": "gv_SetGraveHolder:44"
+      "src": "gv_SetGraveHolder:47"
     },
     {
       "from": "held",
@@ -258,7 +258,7 @@
         "he_NotifyFriedhofEvent08"
       ],
       "doc": "The first free plot of the section (gv_eval_SlotFrei) gets the renter's id and word +0x50, a paid-until year of now plus the term, condition 255 and empty burial records. A price above 0 is taken from the renter and the share gv_GraveOwnerShare[plot type] goes to the graveyard owner, who is told when he is a human player and not the renter. Plot types above 3 return -5, no free plot -7.",
-      "src": "gv_RentGravePlot:41"
+      "src": "gv_RentGravePlot:42"
     },
     {
       "from": "held",
@@ -266,14 +266,14 @@
       "event": "bury",
       "guard": "valid && same_family",
       "doc": "The dead person goes into the first empty burial record of the plot, or replaces the record with the oldest burial year (+0x40) when all are used. The record takes the id, both names, the 5 talent bytes, bytes +0x167, +0xd, +0x164, +9, the field +0x18c and the current year.",
-      "src": "gv_BuryInGrave:60"
+      "src": "gv_BuryInGrave:61"
     },
     {
       "from": "held",
       "to": "held",
       "event": "bury",
       "doc": "The checks fail or the plot belongs to another family (-7): nothing is stored.",
-      "src": "gv_BuryInGrave:38"
+      "src": "gv_BuryInGrave:39"
     }
   ],
   "notes": [

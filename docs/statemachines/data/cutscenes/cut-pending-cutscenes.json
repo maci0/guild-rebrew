@@ -97,7 +97,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute"
       ],
-      "src": "cut_RunPendingCutscenes:20",
+      "src": "cut_RunPendingCutscenes:23",
       "doc": "Nothing is left to show."
     },
     {
@@ -122,7 +122,7 @@
         "cut_FreeCutscene",
         "cut_FindLowestIdFlaggedCutscene"
       ],
-      "src": "cut_RunPendingCutscenes:17",
+      "src": "cut_RunPendingCutscenes:20",
       "doc": "The event concerns somebody else and is deleted unseen."
     },
     {
@@ -137,7 +137,7 @@
         "cut_FreeCutscene",
         "cut_FindLowestIdFlaggedCutscene"
       ],
-      "src": "cut_RunPendingCutscenes:15",
+      "src": "cut_RunPendingCutscenes:18",
       "doc": "The event is over, its entry is released and the next one follows."
     }
   ]

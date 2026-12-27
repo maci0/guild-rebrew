@@ -96,7 +96,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `PrepareFloorWater` | native disassembly | RELOC | GOLDTL `0x0043db70` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `PrepareFloorWater` | native disassembly | EXACT | GOLDTL `0x0043db70` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Notes
 

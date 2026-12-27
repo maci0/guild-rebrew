@@ -134,7 +134,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lc_GebaeudeAusrichten` | native disassembly | RELOC | GOLDTL `0x005988b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_GebaeudeAusrichten` | native disassembly | EXACT | GOLDTL `0x005988b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

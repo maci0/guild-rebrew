@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_HandleGesetz` | C source | RELOC | GOLDTL `0x004b0b30` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
-| `hst_HandleGesetzRel` | C source | RELOC | GOLDTL `0x004b0c90` | [`hst_event_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_event_handlers.c) |
+| `hst_HandleGesetz` | C source | EXACT | GOLDTL `0x004b0b30` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleGesetzRel` | C source | EXACT | GOLDTL `0x004b0c90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Notes
 

@@ -26,7 +26,6 @@ typedef struct D2_BILD_GROESSE {
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gui_legacy.h"
 typedef GuiEnt D2_GUI_ITEM;
-extern GuiEnt* d2_Controls;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 #else
@@ -133,7 +132,6 @@ typedef struct D2_GUI_ITEM {
 	int bild_offset;
 	char pad8c[0x2f4 - 0x8c];
 } D2_GUI_ITEM;
-extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 #endif
@@ -144,10 +142,6 @@ extern int d2_ResourceOffset;
 extern int g_14b5730;
 
 /* Inferred argument-slot view; complete backing allocation and owner unknown. */
-/* ADDRESS: GOLD 0x00fa6038 */
-/* ADDRESS: GOLDTL 0x0102d158 */
-extern char d2_BildArgument2[];
-
 void* d2_GetResourceData(int bild);
 void d2_SubRefcount(int bild);
 void d2_AddRefcount(int bild);
@@ -326,7 +320,6 @@ void d2_CenterElement(int slot);
 void d2_CenterDialogWindows(int k);
 void d2_CenterWindow(int idx, int flags);
 void d2_CenterWindowAxes(int index, unsigned char flags);
-extern int d2_CenterX;
 int d2_CheckTutMsg1aNotCat12Node74(int* msg);
 int d2_CheckTutorialCueClicked(void);
 unsigned int d2_ChooseCharacterModel(int jobCode);
@@ -409,11 +402,7 @@ void d2_DestroyMapDialog(int* obj);
 void d2_DestroyScrollPerga(void);
 void d2_DestroySelectionPanel(void);
 int d2_DestroyWindow(int win);
-extern int d2_DialogButtonAction;
-extern int d2_DialogCenterY;
 extern int d2_DialogCloseRequested;
-extern int d2_DirtyMaxX;
-extern int d2_DirtyMinY;
 int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4);
 int d2_DispatchTutorialEvent(int a, int b, int c, int d);
 void d2_DrawAllSprites(void);
@@ -451,7 +440,6 @@ void d2_EvalCubicBezier2D(float* a, float* b, float* c, float* d, float t, float
 int d2_FindFreeElementSlot(void);
 int d2_FindLinkedRecordIndex(char* p, char* target);
 void d2_FocusBookmarkSlot(void);
-extern int d2_FontHeight;
 void d2_FormatCandidateRolePair(char* o, char* buf);
 void d2_FormatPriceText(int price, int output);
 void d2_FormatWorkerFullName(void* record, void* output);
@@ -479,7 +467,6 @@ void d2_HandleTextInput(void);
 void d2_HideTutorialHint(void);
 void d2_HideTutorialPrompt(void);
 int d2_HitTestGui(int x, int y);
-extern int d2_HoveredWindow;
 void d2_InitCombatUnitCards(void);
 void d2_InitDefaultBookmarks(void);
 void d2_InitDefaultMenueProfile(void);
@@ -488,7 +475,6 @@ void d2_InitOverlayState(void);
 void d2_InitWorkerOverlaySlots(char* window_context, char* building);
 int d2_IsTutorialActionAllowed(int mask);
 int d2_IsTutorialInactive(void);
-extern char d2_KanoneHitTable[];
 void d2_SetBackgroundTexture(char* name, int index);
 void d2_LoadBuildingGroundplan(void);
 void d2_LoadingScreenTimerCallback(void);
@@ -496,13 +482,6 @@ void d2_MarkDialogFormControls(int mark);
 extern int io_MouseBottomBound;
 extern int io_MouseRightBound;
 extern int io_MouseTopBound;
-#if defined(REBREW_GOLD)
-extern short d2_MouseX;
-extern short d2_MouseY;
-#else
-extern int d2_MouseX;
-extern int d2_MouseY;
-#endif
 extern int d2_NetLobbyForm;
 int d2_NextPowerOfTwo(int n);
 char* lb_GetNextChatRecord(void);
@@ -528,7 +507,6 @@ void d2_OpenTransporterInfoPanel(unsigned short* e);
 int d2_OpenTutorialMainDialog(void);
 void d2_OpenTutorialProgress(void);
 void d2_OpenUeberfallDialog(char* a);
-extern char* d2_OverlaySprites[];
 void d2_PauseTutorialUpdates(void);
 extern int d2_PlayerStatsActiveTab;
 #include "d2_plot_radius.h"
@@ -549,7 +527,6 @@ int d2_QueryElementResourceSize(int id, int* out, int* out2);
 int d2_QuerySurfaceDesc(char* parent, int* out);
 extern int d2_QueuedQuadCount;
 extern int d2_QuickChatLastTick;
-extern char d2_RadioGroups[];
 int d2_ReadBmp24Dimensions(const char* name);
 void d2_RebuildQuadVertexBuffer(void);
 void d2_RefreshNetLobbyChatLog(void);
@@ -785,21 +762,16 @@ void d2_UpdateViewportCenter(int flags);
 void d2_UpdateVoteTallyIcons(int a1, int reset, int row);
 void d2_UpdateWindowScroll(int win);
 void d2_UpdateWorkerOverlaySlots(int book_window, int current_building);
-extern char d2_WindowActiveView[];
 extern int d2_WorkerOverlayCartCount;
 void d2_WritePixelRgb(char* pixel, char r, char g, char b);
 extern int d3_ActiveCameraAnimation;
-extern char d2_HoverTextBuffer[];
-extern unsigned char gm_EntityBlockedField[];
 extern short io_CursorXGold;
 extern short io_CursorYGold;
 extern short io_PolledCursorX;
 extern char str_d2_fadeinfo[];
-extern unsigned short shp_HalfPixelMask16;
 int shp_InitRenderState(int suppressDraw, int blendMode);
 extern unsigned char shp_KeyColorBlue[3];
 extern unsigned int shp_KeyColorRedMask;
-extern int shp_ShapeBlendMode;
 extern int shp_SuppressDraw;
 void shp_WriteFrameOffsets(const void* src, char* hdr);
 #ifdef str_dollar_C

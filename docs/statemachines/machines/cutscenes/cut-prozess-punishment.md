@@ -70,9 +70,9 @@ stateDiagram-v2
 | 4 | Which sentence? | automatic | `sentence == 4 \|\| sentence == 6 \|\| sentence == 8` | Locked up | Locked up for a short, middle or long term. | `block_term = sentence / 2 - 1` | `cm_SendBlockCharacter` | `cut_ExecuteProzessPunishment:72` |
 | 5 | Which sentence? | automatic | `sentence == 5` | Office lost | The office is taken away. |  | `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment:75` |
 | 6 | Which sentence? | automatic | `sentence == 7` | Lower title | The title is lowered. |  | `cm_RequestChangeAttribute` | `cut_ExecuteProzessPunishment:81` |
-| 7 | Which sentence? | automatic | `sentence == 9 && has_office` | Condemned to death | The office falls vacant and the execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment:126` |
-| 8 | Which sentence? | automatic | `sentence == 9` | Condemned to death | The execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` | `cut_ExecuteProzessPunishment:122` |
-| 9 | Which sentence? | automatic |  | Awaiting the sentence | An unknown sentence has no effect. |  |  | `cut_ExecuteProzessPunishment:128` |
+| 7 | Which sentence? | automatic | `sentence == 9 && has_office` | Condemned to death | The office falls vacant and the execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment:129` |
+| 8 | Which sentence? | automatic | `sentence == 9` | Condemned to death | The execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` | `cut_ExecuteProzessPunishment:125` |
+| 9 | Which sentence? | automatic |  | Awaiting the sentence | An unknown sentence has no effect. |  |  | `cut_ExecuteProzessPunishment:131` |
 
 ## Events
 
@@ -96,9 +96,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_ExecuteProzessPunishment` | C source | RELOC | GOLDTL `0x004f6850` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
-| `cut_FormatProzessPunishment` | C source | RELOC | GOLDTL `0x004f6ce0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cut_ExecuteProzessPunishment` | C source | EXACT | GOLDTL `0x004f6850` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `cut_FormatProzessPunishment` | C source | EXACT | GOLDTL `0x004f6ce0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 
 ## Notes
 
-- The execution time is set near cut_ExecuteProzessPunishment:111 (one day later, at 10:00). The method is random among five (cut_ExecuteProzessPunishment:116).
+- The execution time is set near cut_ExecuteProzessPunishment:114 (one day later, at 10:00). The method is random among five (cut_ExecuteProzessPunishment:119).

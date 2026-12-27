@@ -72,13 +72,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_RunScriptLine` | C source | RELOC | GOLDTL `0x004284d0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_CallScriptFunction` | native disassembly | RELOC | GOLDTL `0x00428340` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_StartGfxScript` | C source | RELOC | GOLDTL `0x004e44b0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `ecmd_RunScriptInt` | C source | RELOC | GOLDTL `0x0040c4c0` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
-| `evt_RunScriptLine` | C source | RELOC | GOLD `0x00429c40` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `ecmd_RunScriptInt` | C source | RELOC | GOLD `0x0040b680` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `evt_RunScriptLine` | C source | EXACT | GOLDTL `0x004284d0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunScript` | C source | EXACT | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_CallScriptFunction` | native disassembly | EXACT | GOLDTL `0x00428340` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_StartGfxScript` | C source | EXACT | GOLDTL `0x004e44b0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `ecmd_RunScriptInt` | C source | EXACT | GOLDTL `0x0040c4c0` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `evt_RunScriptLine` | C source | EXACT | GOLD `0x00429c40` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `ecmd_RunScriptInt` | C source | EXACT | GOLD `0x0040b680` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
 
 ## Notes
 

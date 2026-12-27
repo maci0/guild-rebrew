@@ -105,15 +105,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunAuction` | native disassembly | RELOC | GOLDTL `0x004e33a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_RunPleiteCutscene` | C source | RELOC | GOLDTL `0x004e3020` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_RunCombatCutscene` | C source | RELOC | GOLDTL `0x004d77e0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `cut_RunProzess` | native disassembly | RELOC | GOLDTL `0x004dcf50` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_UpdateCutscenes` | C source | RELOC | GOLDTL `0x004e6650` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_PlayDeathCutscene` | C source | RELOC | GOLDTL `0x004e2b70` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_MainDuell` | C source | RELOC | GOLDTL `0x004e0620` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_PlayHinrichtung` | C source | RELOC | GOLDTL `0x004e1b00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_RunTobyCutscene` | C source | RELOC | GOLDTL `0x004e1920` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunAuction` | native disassembly | EXACT | GOLDTL `0x004e33a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunPleiteCutscene` | C source | EXACT | GOLDTL `0x004e3020` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunCombatCutscene` | C source | EXACT | GOLDTL `0x004d77e0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_RunProzess` | native disassembly | EXACT | GOLDTL `0x004dcf50` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_UpdateCutscenes` | C source | EXACT | GOLDTL `0x004e6650` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_PlayDeathCutscene` | C source | EXACT | GOLDTL `0x004e2b70` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_MainDuell` | C source | EXACT | GOLDTL `0x004e0620` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_PlayHinrichtung` | C source | EXACT | GOLDTL `0x004e1b00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunTobyCutscene` | C source | EXACT | GOLDTL `0x004e1920` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 

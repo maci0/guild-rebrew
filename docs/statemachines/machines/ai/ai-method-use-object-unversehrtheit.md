@@ -139,8 +139,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectUnversehrtheit` | C source | RELOC | GOLDTL `0x0049ab50` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUseObjectUnversehrtheit` | C source | RELOC | GOLDTL `0x0049ace0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_StartUseObjectUnversehrtheit` | C source | EXACT | GOLDTL `0x0049ab50` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUseObjectUnversehrtheit` | C source | EXACT | GOLDTL `0x0049ace0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

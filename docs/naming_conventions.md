@@ -28,11 +28,11 @@ Prefix witnesses in the current source tree:
 | Prefix | Witness |
 | --- | --- |
 | `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
-| `ecmd_` | `src/Develop/DieGildeAddOn/game/ecmd_LoadScene.c`, diagnostic naming `ecmd_LoadScene` |
-| `hst_` | `src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` |
+| `ecmd_` | `src/Develop/Units/cmd/cmd_d3.c`, diagnostic naming `ecmd_LoadScene` |
+| `hst_` | `src/Develop/DieGildeAddOn/game/hst_text.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` (`hst_ParseCommandline_1st_Pass`) |
 | `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |
-| `sbs_` | `docs/name-ledger.tsv`, `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/Msx/sbs_CreateSB.c` |
-| `d3snd_` | GOLDTL diagnostic strings `d3snd_Init` and `d3sndw_Init` (file offsets 0x277750, 0x27779c); attests the prefix for the D3 sound unit |
+| `sbs_` | `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/sb/sb.c` |
+| `d3snd_` | `src/Develop/Units/d3_tools/d3snd.c`, allocation tags `d3snd_Init` and `d3sndw_Init` |
 
 ## Function naming
 
@@ -75,14 +75,9 @@ spelling is ambiguous. Preview scope, providers, callers and linker anchors;
 apply the reviewed digest, then verify affected targets. Naming does not earn a
 byte verdict. [Source layout](source-layout.md) owns placement guidance.
 
-[`name-ledger.tsv`](name-ledger.tsv) records reviewed naming
-batches: old and new name, `attested` or `inferred`, confidence, TL/GOLD/server twins
-and the evidence. An `attested` name comes from a string, script command or twin
-symbol in the binary; an `inferred` name is a description of the verified body and
-may change when better evidence appears.
-
-Recheck the current managed binding before using a recorded name or address.
+Recheck the current managed binding in `rebrew-functions.toml` before using a
+recorded name or address.
 
 ## Source file names
 
-Single-function files take their function's name (`src/Develop/DieGildeAddOn/game/ch_SetVisible.c`). Client builds select sources via metadata (`rebrew build cmake-sources`), so filenames carry no target. `fcn_XXXXXXXX.c` (with/without `GOLD.`/`GOLDTL.` prefix) marks unnamed functions, multi-function files, or unmerged Gold/GoldTL twins. Rename via `git mv`, then `rebrew source rehome --from OLD --to NEW` (repoints function/data rows), and `rebrew types bind` for any type entry naming the file.
+Sources are consolidated into original subsystem/unit translation units under `src/Develop/DieGildeAddOn/...` and `src/Develop/Units/...` (for example `src/Develop/Units/ch/ch.c` and `src/Develop/Units/d2.v1/d2_dialogs.c`). Builds select sources via metadata (`rebrew build cmake-sources`), so filenames carry no target suffix. When renaming or moving a file, use `git mv`, then `rebrew source rehome --from OLD --to NEW` (repoints function and data rows) and `rebrew types bind` for any type entry naming the file.

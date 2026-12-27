@@ -146,10 +146,20 @@ test("a reference as an editor shows it becomes one to the function", () => {
   expect(r.errors.map((e) => e.split(": ")[2].split(";")[0])).toEqual(["not inside one definition", "no such file", "not inside one definition"]);
 });
 
+test("a long name in parentheses does not slow the comparison", () => {
+  const line = `f(${"a".repeat(30)});`;
+  expect(similarity(line, line)).toBe(1);
+}, 1000);
+
 test("times, addresses and other colons are no references", () => {
   const text = "At 18:00, 0x00401000:4, http://x:80, note:3 and a ratio of 1:2.";
   expect(moveText("page", text, apart, new Map(), new Map(), none())).toBe(text);
   expect(checkRefs(new Map([["page", text]]), apart, new Map())).toEqual({ errors: [], warnings: [] });
+});
+
+test("the check counts the references without a line in the pages it is given", () => {
+  const texts = new Map([["a", "gm_Open:4 and gm_Open:?"], ["b", "GOLD.gm_Close:?, open?"]]);
+  expect(checkRefs(texts, apart, lockOf(texts.values(), apart)).warnings).toEqual(["2 references lost their line, see refs-open.json"]);
 });
 
 test("the check names references that cannot be right", () => {

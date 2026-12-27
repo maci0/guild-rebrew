@@ -124,7 +124,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `txt_OpenText` | native disassembly | RELOC | GOLDTL `0x0042bf20` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
+| `txt_OpenText` | native disassembly | EXACT | GOLDTL `0x0042bf20` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 
 ## Notes
 

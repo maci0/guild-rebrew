@@ -124,7 +124,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateMeisterBuilding` | native disassembly | RELOC | GOLDTL `0x0047e270` | [`ai_meister_core.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_core.c) |
+| `ai_UpdateMeisterBuilding` | native disassembly | EXACT | GOLDTL `0x0047e270` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Sub-machines
 

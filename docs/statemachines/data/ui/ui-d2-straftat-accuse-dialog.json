@@ -171,7 +171,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunStraftatAccuseDialog:37",
+      "src": "d2_RunStraftatAccuseDialog:40",
       "doc": "The player holds no evidence for any crime of this person."
     },
     {
@@ -182,8 +182,8 @@
         "d2_LoadForm",
         "d2_DrawLawCandidateStatus"
       ],
-      "doc": "d2_CheckActionBlocker is tested a second time at d2_RunStraftatAccuseDialog:42 and returns 0 on failure.",
-      "src": "d2_RunStraftatAccuseDialog:46"
+      "doc": "d2_CheckActionBlocker is tested a second time at d2_RunStraftatAccuseDialog:45 and returns 0 on failure.",
+      "src": "d2_RunStraftatAccuseDialog:49"
     },
     {
       "from": "msg-busy",
@@ -192,7 +192,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_RunStraftatAccuseDialog:31",
+      "src": "d2_RunStraftatAccuseDialog:34",
       "doc": "The player closes the notice."
     },
     {
@@ -202,7 +202,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_RunStraftatAccuseDialog:40",
+      "src": "d2_RunStraftatAccuseDialog:43",
       "doc": "The player closes the notice."
     },
     {
@@ -212,7 +212,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStraftatAccuseDialog:63",
+      "src": "d2_RunStraftatAccuseDialog:66",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -230,7 +230,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "Sends command type 0x2e with flag 2 against the target.",
-      "src": "d2_RunStraftatAccuseDialog:70"
+      "src": "d2_RunStraftatAccuseDialog:73"
     },
     {
       "from": "open",
@@ -245,7 +245,7 @@
         "cm_RequestModifyHealth",
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunStraftatAccuseDialog:81",
+      "src": "d2_RunStraftatAccuseDialog:84",
       "doc": "The player accuses but loses the skill duel on skill 4 (gm_CalcSkillDuelScore kind 4, its name is not shown in the code), so no accusation is sent. The action points are spent anyway."
     },
     {
@@ -255,7 +255,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStraftatAccuseDialog:88",
+      "src": "d2_RunStraftatAccuseDialog:91",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -265,12 +265,12 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStraftatAccuseDialog:84",
+      "src": "d2_RunStraftatAccuseDialog:87",
       "doc": "The player closes the result message and the scroll disappears."
     }
   ],
   "notes": [
     "cm_RequestModifyHealth(me, -2) runs before the roll, so the 2 action points are spent on both outcomes.",
-    "A right click wins over a list click in the same frame (else-if at d2_RunStraftatAccuseDialog:66)."
+    "A right click wins over a list click in the same frame (else-if at d2_RunStraftatAccuseDialog:69)."
   ]
 }

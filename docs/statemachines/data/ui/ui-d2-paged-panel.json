@@ -95,7 +95,7 @@
         "d2_RenderFormToTextures"
       ],
       "doc": "The left page is rendered to its texture and the toggle flips.",
-      "src": "d2_UpdatePagedPanel:23"
+      "src": "d2_UpdatePagedPanel:25"
     },
     {
       "from": "right-next",
@@ -106,7 +106,7 @@
         "d2_RenderFormToTextures"
       ],
       "doc": "The right page is rendered, if it exists, and the toggle flips.",
-      "src": "d2_UpdatePagedPanel:23"
+      "src": "d2_UpdatePagedPanel:25"
     },
     {
       "from": "*",

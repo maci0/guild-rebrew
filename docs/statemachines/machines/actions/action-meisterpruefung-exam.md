@@ -59,9 +59,9 @@ stateDiagram-v2
 | 4 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer within three hours. The offer is withdrawn and nothing is paid. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:35` |
 | 5 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The offer popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened. |  |  | `he_RunMeisterpruefungExam:41` |
 | 6 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungExam:44` |
-| 7 | 1 Wait for answer | tick | `button == 2` | Freed | The player takes the share: the stake goes from the house to the city and a kind 0x56 action (HE_EVT_BETEILIGUNG, counter 4, code 0x11) is requested that pays out the result later. | `paid = 1` | `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:47` |
-| 8 | 1 Wait for answer | tick | `button == 1` | Freed | The player declines the offer. The popup closes and nothing else happens here. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:67` |
-| 9 | 1 Wait for answer | tick |  | 1 Wait for answer | Other button values are ignored. |  |  | `he_RunMeisterpruefungExam:72` |
+| 7 | 1 Wait for answer | tick | `button == 2` | Freed | The player takes the share: the stake goes from the house to the city and a kind 0x56 action (HE_EVT_BETEILIGUNG, counter 4, code 0x11) is requested that pays out the result later. | `paid = 1` | `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:48` |
+| 8 | 1 Wait for answer | tick | `button == 1` | Freed | The player declines the offer. The popup closes and nothing else happens here. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:70` |
+| 9 | 1 Wait for answer | tick |  | 1 Wait for answer | Other button values are ignored. |  |  | `he_RunMeisterpruefungExam:75` |
 | 10 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:7` |
 | 11 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungExam:7` |
 | 12 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungExam:7` |
@@ -89,8 +89,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungExam` | C source | RELOC | GOLDTL `0x00550980` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_InitMeisterpruefDialog` | C source | RELOC | GOLDTL `0x00550940` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunMeisterpruefungExam` | C source | EXACT | GOLDTL `0x00550980` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitMeisterpruefDialog` | C source | EXACT | GOLDTL `0x00550940` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

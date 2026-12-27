@@ -123,7 +123,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunRazziaWacheMenu:29",
+      "src": "d2_RunRazziaWacheMenu:37",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -137,7 +137,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunRazziaWacheMenu:32",
+      "src": "d2_RunRazziaWacheMenu:40",
       "calls": [
         "d2_RunEquipmentDialog"
       ],
@@ -151,7 +151,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunRazziaWacheMenu:35",
+      "src": "d2_RunRazziaWacheMenu:43",
       "calls": [
         "d2_OpenRazziaDialog"
       ],
@@ -165,7 +165,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunRazziaWacheMenu:38",
+      "src": "d2_RunRazziaWacheMenu:46",
       "calls": [
         "d2_StartThievesGuildSpyPicker"
       ],
@@ -179,7 +179,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunRazziaWacheMenu:41",
+      "src": "d2_RunRazziaWacheMenu:49",
       "calls": [
         "d2_RunDiebesgildeInfoDialog"
       ],
@@ -193,7 +193,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunRazziaWacheMenu:44",
+      "src": "d2_RunRazziaWacheMenu:52",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -203,7 +203,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunRazziaWacheMenu:47",
+      "src": "d2_RunRazziaWacheMenu:55",
       "doc": "The player leaves the guard house."
     }
   ],

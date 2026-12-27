@@ -77,10 +77,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenRentAGraveDialog` | C source | RELOC | GOLDTL `0x0058d020` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
-| `d2_RunRentGraveDialog` | C source | RELOC | GOLDTL `0x0058cae0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
-| `d2_RefreshRentAGraveOptions` | C source | RELOC | GOLDTL `0x0058c4f0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
-| `d2_UpdateRentGraveOptions` | C source | RELOC | GOLDTL `0x0058c780` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_OpenRentAGraveDialog` | C source | EXACT | GOLDTL `0x0058d020` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_RunRentGraveDialog` | C source | EXACT | GOLDTL `0x0058cae0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_RefreshRentAGraveOptions` | C source | EXACT | GOLDTL `0x0058c4f0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_UpdateRentGraveOptions` | C source | EXACT | GOLDTL `0x0058c780` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

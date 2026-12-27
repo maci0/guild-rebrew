@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAlchemyDialog` | native disassembly | RELOC | GOLDTL `0x005848b0` | [`alchemy.c`](../../../../src/Develop/DieGildeAddOn/windows/alchemy.c) |
+| `d2_RunAlchemyDialog` | native disassembly | EXACT | GOLDTL `0x005848b0` | [`alchemy.c`](../../../../src/Develop/DieGildeAddOn/windows/alchemy.c) |
 
 ## Notes
 

@@ -76,4 +76,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRathausMenu` | C source | RELOC | GOLDTL `0x005a91b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunRathausMenu` | C source | EXACT | GOLDTL `0x005a91b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

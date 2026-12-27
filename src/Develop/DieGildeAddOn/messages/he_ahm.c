@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -77,8 +78,8 @@ void he_StartAhmUnlockRecipe(char* u)
 			r = ahm_CalcUnlockDuration((char*) h, p);
 			((HE_ACTION_RECORD*) u)->f_b4.s32 = r;
 			((HE_ACTION_RECORD*) u)->f_b8 = r;
-			*(pos14_7f4c00*) (u + 0xbc) = gm_GameTime;
-			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
+			*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
+			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) u)->action_state = 0;
 			((void (*)(char*, int, int, char*)) he_AssignActionSlot)(
@@ -104,13 +105,13 @@ void he_RunAhmUnlockRecipe(char* u)
 	int q;
 	int t;
 
-	k = gm_GetSeason(&gm_GameTime);
+	k = gm_GetSeason(&gm_ClockTimestampNow);
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0) {
 		((HE_ACTION_RECORD*) u)->action_state = -2;
 	}
 	if (((HE_ACTION_RECORD*) u)->action_state != -2 && ((HE_ACTION_RECORD*) u)->action_state != -1) {
-		t = (unsigned short) gm_GameTime.b;
+		t = (unsigned short) gm_ClockTimestampNow.b;
 		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
 			if (((HE_ACTION_RECORD*) u)->action_state == 1) {
 				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
@@ -124,23 +125,24 @@ void he_RunAhmUnlockRecipe(char* u)
 				return;
 			}
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
-				*(pos14_7f4c00*) (u + 0xbc) = gm_GameTime;
+				*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b4.s32 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xbc), &gm_GameTime);
-			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
+			((HE_ACTION_RECORD*) u)->f_b4.s32 -=
+				gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xbc), &gm_ClockTimestampNow);
+			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
-			*(pos14_7f4c00*) (u + 0xbc) = gm_GameTime;
+			*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
 			if (((HE_ACTION_RECORD*) u)->f_b4.s32 <= 0) {
 				((HE_ACTION_RECORD*) u)->action_state = 1;
 			}
 			return;
 		}
-		*(pos14_7f4c00*) (u + 0xbc) = gm_GameTime;
+		*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
 		return;
 	}
@@ -161,8 +163,8 @@ void he_StartAhmRefineRecipe(char* u)
 			((HE_ACTION_RECORD*) u)->f_b4.f32 = ahm_CalcResearchStep((char*) h, p, (int*) (u + 0xbc));
 			if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= 0.0f)) {
 				((HE_ACTION_RECORD*) u)->f_b8 = ((HE_ACTION_RECORD*) u)->f_bc;
-				*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
-				*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
+				*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
+				*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 				((HE_ACTION_RECORD*) u)->action_state = 0;
 				he_AssignActionSlot(
@@ -190,17 +192,17 @@ void he_RunAhmRefineRecipe(char* u)
 	int q;
 	int t;
 
-	k = gm_GetSeason(&gm_GameTime);
+	k = gm_GetSeason(&gm_ClockTimestampNow);
 	s = 0;
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0 || (s = ahm_FindRecipeSlot(h, ((HE_ACTION_RECORD*) u)->f_b0)) == 0) {
 		((HE_ACTION_RECORD*) u)->action_state = -2;
 	}
 	if (((HE_ACTION_RECORD*) u)->action_state != -2) {
-		t = (unsigned short) gm_GameTime.b;
+		t = (unsigned short) gm_ClockTimestampNow.b;
 		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
-				*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
+				*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
@@ -222,16 +224,16 @@ void he_RunAhmRefineRecipe(char* u)
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_GameTime);
-			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
+			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
-			*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
+			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
 			if (((HE_ACTION_RECORD*) u)->f_b8 <= 0) {
 				((HE_ACTION_RECORD*) u)->action_state = 1;
 			}
 			return;
 		}
-		*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
+		*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
 		return;
 	}
@@ -250,8 +252,8 @@ void he_StartAhmBoostEssence(char* u)
 			ahm_ConsumeEssenceCapacity((char*) h, ((HE_ACTION_RECORD*) u)->f_b0, (int*) (u + 0xbc));
 		if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= 0.0f)) {
 			((HE_ACTION_RECORD*) u)->f_b8 = ((HE_ACTION_RECORD*) u)->f_bc;
-			*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
-			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
+			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
+			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) u)->action_state = 0;
 			he_AssignActionSlot(
@@ -278,14 +280,14 @@ void he_RunAhmBoostEssence(char* u)
 	int t;
 	float f;
 
-	k = gm_GetSeason(&gm_GameTime);
+	k = gm_GetSeason(&gm_ClockTimestampNow);
 	f = 0.0f;
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0 || (f = ahm_GetEssenceValue(h, ((HE_ACTION_RECORD*) u)->f_b0)) <= 0.0f) {
 		((HE_ACTION_RECORD*) u)->action_state = -2;
 	}
 	if (((HE_ACTION_RECORD*) u)->action_state != -2 && ((HE_ACTION_RECORD*) u)->action_state != -1) {
-		t = (unsigned short) gm_GameTime.b;
+		t = (unsigned short) gm_ClockTimestampNow.b;
 		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
 			if (((HE_ACTION_RECORD*) u)->action_state == 1) {
 				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
@@ -299,23 +301,23 @@ void he_RunAhmBoostEssence(char* u)
 				return;
 			}
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
-				*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
+				*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_GameTime);
-			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
+			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
-			*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
+			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
 			if (((HE_ACTION_RECORD*) u)->f_b8 <= 0) {
 				((HE_ACTION_RECORD*) u)->action_state = 1;
 			}
 			return;
 		}
-		*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
+		*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
 		return;
 	}
@@ -332,7 +334,7 @@ void he_StartAhmAction0x98(char* o)
 		return;
 	}
 	p = (pos14_7f4c00*) (o + 0x52);
-	*p = gm_GameTime;
+	*p = gm_ClockTimestampNow;
 	if (((HE_ACTION_RECORD*) o)->due_hour.u16 > 0x13) {
 		((pos14_7f4c00*) (o + 0x52))->a++;
 		((HE_ACTION_RECORD*) o)->due_hour.s16 = 0xd;
@@ -373,7 +375,7 @@ void he_RunAhmAction0x98(char* e)
 	int s;
 	float v;
 
-	k = (gm_GetSeason(&gm_GameTime) + 1) % 4;
+	k = (gm_GetSeason(&gm_ClockTimestampNow) + 1) % 4;
 	o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->owner);
 	if (((HE_ACTION_RECORD*) e)->action_state == -1 || ((HE_ACTION_RECORD*) e)->action_state == -2) {
 		he_FreeAction(e);
@@ -388,7 +390,7 @@ void he_RunAhmAction0x98(char* e)
 		return;
 	}
 	sp = *(char**) (((ENTITY_SLOT*) o)->home_building.p + 0x65);
-	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
+	*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
 	((pos14_7f4c00*) (e + 0x52))->a++;
 	((HE_ACTION_RECORD*) e)->due_hour.s16 =
 		gm_RandomMod((gm_BuildingCloseHours[k] - gm_BuildingOpenHours[k])) + (int) gm_BuildingOpenHours[k];
@@ -440,7 +442,7 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 	char byte;
 
 	selected = 0;
-	record = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[((BUILDING_RECORD*) object)->type.u8];
+	record = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[((BUILDING_RECORD*) object)->type.u8];
 	if (((char) (((BUILDING_PROTOTYPE*) record)->category)) != 0x1e) {
 		return;
 	}
@@ -493,7 +495,8 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 				cm_AppendPacketFieldDelta(4, 1, 0x20, &amount);
 				cm_RequestChangeAttribute();
 				he_NotifyAlchemistDiscovery(
-					(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
+					(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c +
+							 (int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 					(void*) city,
 					object,
 					found[index]
@@ -517,7 +520,8 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 		cm_AppendPacketFieldValue(1, 1, 0x5c, &byte);
 		cm_RequestChangeAttribute();
 		he_NotifyDomizilAccident(
-			(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
+			(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c +
+					 (int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 			city,
 			object
 		);
@@ -525,7 +529,8 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 	case 3:
 		gm_IncreaseEntityStat(city, gm_RandomMod(3) + 1);
 		he_NotifyDomizilEvent(
-			(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
+			(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c +
+					 (int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 			city,
 			object
 		);
@@ -539,7 +544,8 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 				f = *(float*) (vertices + 0x10 + index * 8) - (gm_RandomFloat01() * 0.1f + 0.05f);
 				ahm_RequestSetMatchingSlotValue(city, *(int*) (vertices + 0xc + index * 8), f);
 				he_NotifyDomizilSkillGain(
-					(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
+					(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c +
+							 (int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 					city,
 					object,
 					*(int*) (vertices + 0xc + index * 8)

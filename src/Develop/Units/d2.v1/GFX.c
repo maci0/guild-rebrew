@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <windows.h>
+#include "Units/d3/d3_storage.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -248,8 +249,6 @@ void gfx_UnpackPixelRgb(int color, unsigned char* red, unsigned char* green, uns
 int d3_UnlockSurface(void* surface);
 
 #else
-extern int d3_RenderPixelFormat;
-extern unsigned long d3_LastReleaseRefCount;
 extern void* tp_d2_QuadVertexBuffer;
 short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 void d3_SetRenderMaterialState(int alpha, int flags, int color, int test, int cull);
@@ -2173,7 +2172,7 @@ GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* src, int flags)
 	}
 	format = tex->format;
 	if (flags & 1) {
-		format = d3_RenderPixelFormat;
+		format = d8_vesa_Globals.d3_RenderPixelFormat;
 		tex->bpp = 0;
 	}
 	else {
@@ -2354,7 +2353,7 @@ int d2_CreateRenderToSurface(void)
 		*(int*) &d3_Direct3DDevice8,
 		0x100,
 		0x100,
-		*&d3_RenderPixelFormat,
+		*&d8_vesa_Globals.d3_RenderPixelFormat,
 		0,
 		0,
 		(int) &d2_RenderToSurface
@@ -2369,7 +2368,7 @@ void d2_ReleaseRenderToSurface(void)
 
 	p = d2_RenderToSurface;
 	if (p != 0) {
-		*(int*) &d3_LastReleaseRefCount = ((D2_COM_RELEASE_FN) ((int*) *(int*) p)[2])(p);
+		*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount = ((D2_COM_RELEASE_FN) ((int*) *(int*) p)[2])(p);
 		*(int*) &d2_RenderToSurface = 0;
 	}
 }

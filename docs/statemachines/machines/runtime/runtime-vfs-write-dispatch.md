@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_fwrite` | C source | RELOC | GOLDTL `0x00430910` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_fwrite` | C source | EXACT | GOLDTL `0x00430910` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 
 ## Notes
 

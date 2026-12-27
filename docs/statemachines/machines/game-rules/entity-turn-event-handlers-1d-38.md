@@ -277,27 +277,27 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchEntityMessage` | C source | RELOC | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleDrainWorkerHealthMsg` | C source | RELOC | GOLDTL `0x004b8670` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg1eDamageWorker` | C source | RELOC | GOLDTL `0x004b8860` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg1fDrainHealth` | C source | RELOC | GOLDTL `0x004b8a70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg20SpendActionPts` | C source | RELOC | GOLDTL `0x004b8c20` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg21ModifyHealth` | C source | RELOC | GOLDTL `0x004b8d00` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg24PostHandlungNews` | C source | RELOC | GOLDTL `0x004b9320` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg24FineWorkshop` | C source | RELOC | GOLDTL `0x004b9530` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleEntityMsg26` | C source | RELOC | GOLDTL `0x004b97d0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg27PostTradeNews` | C source | RELOC | GOLDTL `0x004b99e0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleLostLongDistanceTransport` | C source | RELOC | GOLDTL `0x004b9bd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg2aSendAction31` | C source | RELOC | GOLDTL `0x004ba080` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg2cPostWorkerNews` | C source | RELOC | GOLDTL `0x004ba2e0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_DamageRandomBuilding` | C source | RELOC | GOLDTL `0x004ba9f0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleEntityMsg38` | C source | RELOC | GOLDTL `0x004bb0b0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_DispatchEntityMessage` | C source | EXACT | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleDrainWorkerHealthMsg` | C source | EXACT | GOLDTL `0x004b8670` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg1eDamageWorker` | C source | EXACT | GOLDTL `0x004b8860` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg1fDrainHealth` | C source | EXACT | GOLDTL `0x004b8a70` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg20SpendActionPts` | C source | EXACT | GOLDTL `0x004b8c20` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg21ModifyHealth` | C source | EXACT | GOLDTL `0x004b8d00` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg24PostHandlungNews` | C source | EXACT | GOLDTL `0x004b9320` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg24FineWorkshop` | C source | EXACT | GOLDTL `0x004b9530` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleEntityMsg26` | C source | EXACT | GOLDTL `0x004b97d0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg27PostTradeNews` | C source | EXACT | GOLDTL `0x004b99e0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleLostLongDistanceTransport` | C source | EXACT | GOLDTL `0x004b9bd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg2aSendAction31` | C source | EXACT | GOLDTL `0x004ba080` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg2cPostWorkerNews` | C source | EXACT | GOLDTL `0x004ba2e0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_DamageRandomBuilding` | C source | EXACT | GOLDTL `0x004ba9f0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleEntityMsg38` | C source | EXACT | GOLDTL `0x004bb0b0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `gm_HandleLocalTransportTheft` | C source | EXACT | GOLDTL `0x004b9bc0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `gm_HandleLeisureBuildingStockEvent` | C source | EXACT | GOLDTL `0x004bb090` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `gm_HandleBuildingFireEvent` | C source | EXACT | GOLDTL `0x004bb0a0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_SabotageHandlungItem` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_SabotageHandlungShipment` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_PostRepairBuildingMessage` | C source | RELOC |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_SabotageHandlungItem` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_SabotageHandlungShipment` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_PostRepairBuildingMessage` | C source | EXACT |  | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 
 ## Notes
 

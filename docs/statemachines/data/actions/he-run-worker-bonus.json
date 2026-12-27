@@ -92,7 +92,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerBonus:51",
+      "src": "he_RunWorkerBonus:58",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -121,7 +121,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerBonus:51",
+      "src": "he_RunWorkerBonus:58",
       "doc": "The business no longer exists, so the feast has no effect."
     }
   ],

@@ -91,10 +91,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AllocObjekt` | C source | RELOC | SERVER `0x10016760` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AllocObjekt` | native disassembly | RELOC | GOLDTL `0x00502fe0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocObjekt` | C source | EXACT | SERVER `0x10016760` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocObjekt` | native disassembly | EXACT | GOLDTL `0x00502fe0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
-- The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at gm_AllocObjekt:203-297. The exact flag bits set on the cart model (gm_AllocObjekt:258-264, different for GOLD) were not rechecked against the bytes.
+- The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at gm_AllocObjekt:203-298. The exact flag bits set on the cart model (gm_AllocObjekt:258-264, different for GOLD) were not rechecked against the bytes.
 - GOLD uses d3_FindSceneObject and d3_CreateSceneModelObject and binds through a raw function address (the OBJ_ macros above gm_AllocKarren).

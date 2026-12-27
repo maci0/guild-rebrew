@@ -87,7 +87,7 @@ stateDiagram-v2
 | 2 | Waiting to repeat | alloc |  | Allocated | A voice that waits for its repeat is not playing, so the pool may reuse it. | `flags = 0`<br>`repeat_interval = 0`<br>`loop_count = 1` | `msx_InitSample` | `sb_AllocVoice:27` |
 | 3 | Allocated | start | `!start_ok` | Allocated | The sample could not be loaded or prepared. No sound is heard and the caller gets -1. | returns `-1` |  | `sb_StartVoice:26` |
 | 4 | Allocated | start | `fade_in` | Fading in | The sound starts silent and rises to its loudness over the sample fade time. | `flags = (flags \| 1) & ~8`<br>`repeat_interval = (flags & 4) == 0 ? interval : 0` | `msx_SetSampleData` `msx_SetSampleVolume` `msx_StartSample` | `sb_StartVoice:71` |
-| 5 | Allocated | start |  | Playing | The sound starts at its set loudness. | `flags = flags & ~8`<br>`repeat_interval = (flags & 4) == 0 ? interval : 0` | `msx_SetSampleData` `msx_SetSampleVolume` `msx_StartSample` | `sb_StartVoice:91` |
+| 5 | Allocated | start |  | Playing | The sound starts at its set loudness. | `flags = flags & ~8`<br>`repeat_interval = (flags & 4) == 0 ? interval : 0` | `msx_SetSampleData` `msx_SetSampleVolume` `msx_StartSample` | `sb_StartVoice:92` |
 | 6 | Playing | stop-fade |  | Fading out | The game asks the sound to fade away, for example an ambience loop when the player leaves. | `flags \|= 2` |  | `sb_StopVoice:7` |
 | 7 | Fading in | stop-fade |  | Fading out | A fade out is requested while the sound is still fading in. It ends when the fade time is over. | `flags \|= 2` |  | `sb_StopVoice:7` |
 | 8 | Playing | stop-now |  | Ended | The sound is cut off at once. | `flags \|= 8` | `msx_EndSample` | `sb_StopVoice:12` |
@@ -157,18 +157,18 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sb_AllocVoice` | C source | RELOC | GOLDTL `0x004229b0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_StartVoice` | C source | RELOC | GOLDTL `0x00423670` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_StopVoice` | C source | RELOC | GOLDTL `0x004237f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_UpdateVoices` | C source | RELOC | GOLDTL `0x00422150` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_ResetVoice` | C source | RELOC | GOLDTL `0x004224f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_ResumeOrStartVoice` | C source | RELOC | GOLDTL `0x00423550` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_CheckVoicePlaying` | C source | RELOC | GOLDTL `0x00423460` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_SetVoiceVolume` | C source | RELOC | GOLDTL `0x00423890` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_SetVoicePan` | C source | RELOC | GOLDTL `0x00423850` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_SetVoiceLoopCount` | C source | RELOC | GOLDTL `0x004238f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_SetVoiceCallback` | C source | RELOC | GOLDTL `0x00423590` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_StopAllVoices` | C source | RELOC | GOLDTL `0x00423010` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_AllocVoice` | C source | EXACT | GOLDTL `0x004229b0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_StartVoice` | C source | EXACT | GOLDTL `0x00423670` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_StopVoice` | C source | EXACT | GOLDTL `0x004237f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_UpdateVoices` | C source | EXACT | GOLDTL `0x00422150` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_ResetVoice` | C source | EXACT | GOLDTL `0x004224f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_ResumeOrStartVoice` | C source | EXACT | GOLDTL `0x00423550` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_CheckVoicePlaying` | C source | EXACT | GOLDTL `0x00423460` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SetVoiceVolume` | C source | EXACT | GOLDTL `0x00423890` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SetVoicePan` | C source | EXACT | GOLDTL `0x00423850` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SetVoiceLoopCount` | C source | EXACT | GOLDTL `0x004238f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SetVoiceCallback` | C source | EXACT | GOLDTL `0x00423590` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_StopAllVoices` | C source | EXACT | GOLDTL `0x00423010` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Sub-machines
 

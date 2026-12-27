@@ -1,5 +1,7 @@
 /* clang-format off */
 #include <math.h>
+#include "DieGildeAddOn/game/game_storage.h"
+#include "DieGildeAddOn/ai/ai_storage.h"
 #include "Develop/DieGildeAddOn/game/entity_candidate.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -178,14 +180,13 @@ void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
 void ReportMessage(const char*);
 int d3_SelectSceneContext(int, int);
-int d3_TransformPoint(char*, char*, int*);
+int d3_TransformPoint(char*, char*, void*);
 int amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
 void amt_NotifyOfficeAppointed(void*, unsigned int);
 void amt_NotifyOfficeLost(void*, unsigned int);
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
-int d3_CollectUnusedSceneObjects(char*, int*);
-extern AM_METHOD am_Methods[];
+int d3_CollectUnusedSceneObjects(char*, void*);
 int gm_CalculateGebaeudeValue(int, int);
 float gm_RandomFloat01(void);
 /* SIZE 0x220 */
@@ -197,9 +198,8 @@ Def* gm_LookupSpecialObject(int id);
 int gm_HasActiveSpecialObject(char* e, int id);
 /* SIZE 0x50 */
 extern char* ai_FeudTargetEntity;
-int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, void*, int);
 ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
-extern unsigned char* g_entity_ptr;
 int __ftol(void);
 int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2);
 int gm_SumQueryEntryValues(int, unsigned char);
@@ -564,20 +564,20 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			int flags;
 
 			flags = 0;
-			q = (char*) &((ENTITY_SLOT*) gm_EntitySlotTable)[i];
-			if (subjekt == &((ENTITY_SLOT*) gm_EntitySlotTable)[i]) {
+			q = (char*) &((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i];
+			if (subjekt == &((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i]) {
 				continue;
 			}
 			if (((ENTITY_SLOT*) q)->entity_index.u16 == 0xffff) {
 				continue;
 			}
-			if ((((ENTITY_SLOT*) gm_EntitySlotTable)[i].entity_state.u8 == 6 ||
-				 ((ENTITY_SLOT*) gm_EntitySlotTable)[i].entity_state.u8 == 7 ||
-				 ((ENTITY_SLOT*) gm_EntitySlotTable)[i].entity_state.u8 == 5) &&
+			if ((((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].entity_state.u8 == 6 ||
+				 ((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].entity_state.u8 == 7 ||
+				 ((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].entity_state.u8 == 5) &&
 				subjekt->entity_state.u8 == 5) {
 				flags = 1;
 			}
-			if (((ENTITY_SLOT*) gm_EntitySlotTable)[i].f_168 == subjekt->f_168) {
+			if (((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].f_168 == subjekt->f_168) {
 				flags |= 4;
 			}
 			if (!flags) {
@@ -671,7 +671,7 @@ int ai_EvalRecipePriceRatios(Calc* price_calculation)
 	ratio_sum = 0;
 	for (goods_index = 0; goods_index < price_calculation->count; goods_index++) {
 		price_calculation->price[goods_index] =
-			gm_GetSeasonPrice(price_calculation->goods[goods_index], (*(char*) &gm_ActiveTownIndex));
+			gm_GetSeasonPrice(price_calculation->goods[goods_index], ((char) gm_ActiveTownIndex));
 		price_calculation->need[goods_index] = eval_ObjektPreis2Credits(price_calculation->goods[goods_index], 100);
 		price_calculation->ratio[goods_index] =
 			(float) price_calculation->price[goods_index] / price_calculation->need[goods_index];
@@ -741,19 +741,16 @@ int amt_GetDesireByName(char* name)
 	return -1;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004a43e0 */
 char* am_GetMethodName(int index)
 {
 	static char none[] = "Keine Methode";
 
 	if (index != 0 && index < 0x49) {
-		return (char*) (((int) am_Methods + 0x1) + index * 148);
+		return (char*) (((int) ai_method_Tables.am_Methods + 0x1) + index * 148);
 	}
 	return none;
 }
-
-#endif
 /* ADDRESS: GOLDTL 0x004a4410 */
 /* ADDRESS: GOLDDETL 0x00492e10 */
 /* ADDRESS: GOLD 0x004a49a0 */
@@ -777,7 +774,7 @@ int ai_ComputeBaseActionScore(
 
 	*first_score = 0;
 	*second_score = 0;
-	method = &am_Methods[method_index];
+	method = &ai_method_Tables.am_Methods[method_index];
 	if (method->flags & entity->method_eligibility_mask) {
 		matching_divisor = 40.0f;
 		other_divisor = 50.0f;
@@ -834,7 +831,7 @@ int ai_CalculateMatchingMethodEffects(
 
 	*first_score = 0;
 	*second_score = 0;
-	method = &am_Methods[method_index];
+	method = &ai_method_Tables.am_Methods[method_index];
 	if (method->flags & entity->method_eligibility_mask) {
 		matching_divisor = 40.0f;
 		has_relevant_effect = 1;
@@ -907,7 +904,7 @@ int ai_ComputeActionScore(
 	}
 	*first_score = 0.0f;
 	*second_score = 0.0f;
-	method = &am_Methods[method_index];
+	method = &ai_method_Tables.am_Methods[method_index];
 	if (((unsigned char) method->flags) & (((const ENTITY_RECORD*) actor)->method_eligibility_mask)) {
 		matching_effect_divisor = 40.0f;
 		if (0) {
@@ -1121,10 +1118,12 @@ int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out,
 		return 0;
 	}
 	k = *(int*) (cmd + 4);
-	t = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[k]);
+	t = ((unsigned char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[k]);
 	if (t[0] == 2) {
 		if (*(unsigned char**) (e + 0x170) != 0) {
-			t2 = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[**(unsigned char**) (e + 0x170)]);
+			t2 = ((unsigned char*) &(
+				(BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT
+			)[**(unsigned char**) (e + 0x170)]);
 			if (t2[0x247] >= t[0x247] && t2[0] == 2) {
 				return 0;
 			}
@@ -1173,7 +1172,7 @@ int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out,
 /* Stamps the message with the current game time. */
 __inline static void amt_SetMessageTime(char* event)
 {
-	*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
+	*(pos14_7f4c00*) (event + 0x28) = gm_ClockTimestampNow;
 	event[0x36] = 2;
 }
 
@@ -1199,7 +1198,10 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 	}
 	site_object = *(unsigned int*) (site_spec + 4);
 	strcpy(buildingName, "gb_");
-	strcat(buildingName, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1));
+	strcat(
+		buildingName,
+		((char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1)
+	);
 	strupr(buildingName + 2);
 	group_variant = 0;
 	while (1) {
@@ -1232,7 +1234,7 @@ no_group:
 	sprintf(
 		buildingName,
 		"amt_ExecGebaeudeBauen(): Keine Group f\xfcr %s gefunden",
-		((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1)
+		((char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1)
 	);
 	return 0;
 }
@@ -1257,7 +1259,7 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 	int idx;
 
 	container = *(int*) (building + 0x5d);
-	rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
+	rec = (unsigned char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*building];
 	parentItem = 0;
 	idx = 0;
 	if (idx >= (int) ((BUILDING_PROTOTYPE*) rec)->component_count) {
@@ -1686,9 +1688,9 @@ unsigned int gm_FindSimilarEntities(
 	cnt = 0;
 	i = gm_RandomMod(0x300);
 	while (cnt < max && tries != 0) {
-		t = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state;
+		t = ((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[i].entity_state;
 		if (t != 8 && t != 7 && t != 5 && t != 9 && t != 0x14) {
-			job = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].stat_category;
+			job = ((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[i].stat_category;
 			if (job != 0 && job != 0x52 && gm_MatchesTargetFilter(*e, i, (unsigned char*) &q, 0) != 0 &&
 				abs(flagsOrRank - gm_GetEntityOfficeRank(i, 0)) < 6) {
 				if (!ranged || (f = gm_CalcEntityFavor(i, *e, 1), !(f < lo) && !(f > hi))) {
@@ -1702,9 +1704,9 @@ unsigned int gm_FindSimilarEntities(
 	tries = 0x300;
 	i = gm_RandomMod(0x300);
 	while (cnt < max && tries != 0) {
-		t = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state;
+		t = ((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[i].entity_state;
 		if (t != 8 && t != 7 && t != 5 && t != 9 && t != 0x14) {
-			if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].stat_category == 0 &&
+			if (((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[i].stat_category == 0 &&
 				gm_MatchesTargetFilter(*e, i, (unsigned char*) &q, 0) != 0 &&
 				abs(flagsOrRank - gm_GetEntityOfficeRank(i, 0)) < 6) {
 				if (!ranged || (f = gm_CalcEntityFavor(i, *e, 1), !(f < lo) && !(f > hi))) {
@@ -1784,8 +1786,10 @@ unsigned int ai_CollectEligibleEntities(
 						}
 					}
 					diff =
-						abs(base -
-							amt_GetRoleLevel(*(unsigned char*) (cand * 0x21c + (int) (gm_EntitySlotTable + 0x166))));
+						abs(base - amt_GetRoleLevel(
+									   *(unsigned char*) (cand * 0x21c +
+														  (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x166))
+								   ));
 					if (diff <= range) {
 						hit = 1;
 						out[have] = cand;
@@ -1838,8 +1842,8 @@ int ai_FindEntityInFavorRange(
 	i = 0x100;
 	idx = gm_RandomMod(0x100);
 	while (found == 0 && i != 0) {
-		ent = (BUILDING_RECORD*) &g_entity_ptr[idx * 169];
-		if (ent->type.c != 0 && ai_MatchesBuildingFilter(entity, buf, (int) ent) != 0) {
+		ent = (BUILDING_RECORD*) &spiel_BuildingStateData.lpGebaeudeINST[idx * 169];
+		if (ent->type.c != 0 && ai_MatchesBuildingFilter(entity, buf, (void*) ent) != 0) {
 			if (flag != 0) {
 				f = gm_CalcEntityFavor(ent->slot_index.u16, *entity, 1);
 				if (f < *(float*) (buf + 17) || f > *(float*) (buf + 17)) {
@@ -1901,11 +1905,11 @@ int ai_CollectMatchingBuildings(
 			if (i == 0) {
 				break;
 			}
-			bldEntry = (BUILDING_RECORD*) &g_entity_ptr[idx * 169];
+			bldEntry = (BUILDING_RECORD*) &spiel_BuildingStateData.lpGebaeudeINST[idx * 169];
 			if (bldEntry->type.c == 0) {
 				goto next;
 			}
-			if (ai_MatchesBuildingFilter(actor, buf, (int) bldEntry) == 0) {
+			if (ai_MatchesBuildingFilter(actor, buf, (void*) bldEntry) == 0) {
 				goto next;
 			}
 			if (flag != 0) {

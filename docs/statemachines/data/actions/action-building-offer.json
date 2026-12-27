@@ -163,7 +163,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartGebVerkaufen:52",
+      "src": "he_StartGebVerkaufen:53",
       "doc": "The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened."
     },
     {
@@ -183,7 +183,7 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner.",
-      "src": "he_StartGebVerkaufen:48"
+      "src": "he_StartGebVerkaufen:49"
     },
     {
       "from": "*",
@@ -236,7 +236,7 @@
         "he_FreeAction"
       ],
       "doc": "The building is no longer for sale. Clears bit 2 at building+0x5a when the building still exists, then frees the record.",
-      "src": "he_RunBuildingOfferAction:70"
+      "src": "he_RunBuildingOfferAction:73"
     },
     {
       "from": "sm2",
@@ -250,7 +250,7 @@
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingOfferAction:70",
+      "src": "he_RunBuildingOfferAction:73",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -294,7 +294,7 @@
         "gm_AddTime"
       ],
       "doc": "Builds a 0xf8 byte request: kind 0x6e, owner = entity id of the record's house slot, flags 1, params building id and price. +0x84 = cm_SendSetHE(-1). Clears bit 2 at building+0x5a. The retry counter and due time are still updated.",
-      "src": "he_RunBuildingOfferAction:52"
+      "src": "he_RunBuildingOfferAction:55"
     },
     {
       "from": "s0",
@@ -308,7 +308,7 @@
         "gm_AddTime"
       ],
       "doc": "Due time = now + gm_RandomMod(3) + 4 hours.",
-      "src": "he_RunBuildingOfferAction:58"
+      "src": "he_RunBuildingOfferAction:61"
     }
   ],
   "notes": [

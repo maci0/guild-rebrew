@@ -84,8 +84,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_FlushCommandQueue` | C source | RELOC | GOLDTL `0x004c3ff0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_EnqueueCommand` | C source | RELOC | GOLDTL `0x004c49f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_FlushCommandQueue` | C source | EXACT | GOLDTL `0x004c3ff0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_EnqueueCommand` | C source | EXACT | GOLDTL `0x004c49f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

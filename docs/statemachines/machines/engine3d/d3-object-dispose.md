@@ -83,9 +83,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DisposeObject` | C source | RELOC | GOLDTL `0x004398d0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_CleanupObjectDrawData` | C source | RELOC | GOLDTL `0x00439d80` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_ReleaseObjectResources` | C source | RELOC | GOLD `0x0043cc90` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_DisposeObject` | C source | EXACT | GOLDTL `0x004398d0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_CleanupObjectDrawData` | C source | EXACT | GOLDTL `0x00439d80` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_ReleaseObjectResources` | C source | EXACT | GOLD `0x0043cc90` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

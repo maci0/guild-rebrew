@@ -81,8 +81,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SpawnObject` | C source | RELOC | GOLDTL `0x00439750` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_CreateSceneModelObject` | C source | RELOC | GOLD `0x00446e10` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_SpawnObject` | C source | EXACT | GOLDTL `0x00439750` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_CreateSceneModelObject` | C source | EXACT | GOLD `0x00446e10` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Sub-machines
 

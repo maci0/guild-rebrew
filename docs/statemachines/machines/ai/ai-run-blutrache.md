@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBlutrache` | C source | RELOC | GOLDTL `0x004ab7d0` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
+| `ai_RunBlutrache` | C source | EXACT | GOLDTL `0x004ab7d0` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 
 ## Notes
 

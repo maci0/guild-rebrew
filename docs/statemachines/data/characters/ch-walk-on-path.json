@@ -112,7 +112,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Flag 0x10 of +0x160 is still set. ch_UpdateWalkOnPath clears it in the city after more than 4 retargets (ch_UpdateWalkOnPath:127) and still enters the final approach."
+      "doc": "Flag 0x10 of +0x160 is still set. ch_UpdateWalkOnPath clears it in the city after more than 4 retargets (ch_UpdateWalkOnPath:129) and still enters the final approach."
     },
     {
       "name": "morph_running",
@@ -381,7 +381,7 @@
         "ch_ReplanBlockedPath"
       ],
       "doc": "Animation speed drops to 0.01 and +0x154 takes ch_UpdateTime.",
-      "src": "ch_UpdateWalkOnPath:82"
+      "src": "ch_UpdateWalkOnPath:83"
     },
     {
       "from": "walking",
@@ -392,7 +392,7 @@
         "ch_FinishAni",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_UpdateWalkOnPath:170",
+      "src": "ch_UpdateWalkOnPath:172",
       "doc": "The waypoint step reported that the path is finished, so the animation is ended and the action removed."
     },
     {
@@ -405,7 +405,7 @@
         "m_FreeTracked",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_UpdateWalkOnPath:94",
+      "src": "ch_UpdateWalkOnPath:95",
       "doc": "The waypoint step reported a dead end, so the path buffer is freed and the action removed."
     },
     {
@@ -414,7 +414,7 @@
       "event": "tick",
       "guard": "step_result == 3",
       "doc": "The waypoint buffer is freed and the animation is aimed at the exact end position (+0x144).",
-      "src": "ch_UpdateWalkOnPath:161"
+      "src": "ch_UpdateWalkOnPath:163"
     },
     {
       "from": "walking",

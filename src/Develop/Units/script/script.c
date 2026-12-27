@@ -2,6 +2,7 @@
 #define evt_ParseVariableAssignment evt_ParseVariableAssignment_in_header
 #define evt_PopCallFrame evt_PopCallFrame_in_header
 #include <stdarg.h>
+#include "Units/units_storage.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/game_structs.h"
 #include "Develop/Units/Error/error.h"
@@ -175,16 +176,8 @@ int evt_BraceDepth = 0;
 int evt_GfxScriptStackDepth = 0;
 /* COMMON: LINK places these by the hash of their names. */
 char* evt_GfxScriptStack[32];
-int evt_NormalizeDebugOffsets[2048];
-char evt_Keywords[9][16];
-int evt_LoadedScriptLen;
-char evt_StringResult[256];
-char evt_StringArguments[8][0x60];
-char evt_Delimiters[30][5];
+SCRIPT_STORAGE script_Storage;
 /* the lexer counts from 1 */
-struct EVT_VARIABLE_TABLE evt_GlobalVariables;
-int evt_NativeMathResultBits;
-void* evt_ScriptErrorLog;
 
 /* Reports a script error: logs the message with its source line. */
 /* ADDRESS: GOLDTL 0x00425bf0 */
@@ -215,8 +208,8 @@ void evt_LogScriptError(char* s, unsigned int pos, const char* msg)
 		}
 		sprintf(buf, "%s", msg);
 	log:
-		strncpy(((EVT_LOG_LINE*) evt_ScriptErrorLog)[evt_ScriptErrorCount].text, buf, 0x7f);
-		((EVT_LOG_LINE*) evt_ScriptErrorLog)[evt_ScriptErrorCount].line = line;
+		strncpy(((EVT_LOG_LINE*) script_Storage.evt_ScriptErrorLog)[evt_ScriptErrorCount].text, buf, 0x7f);
+		((EVT_LOG_LINE*) script_Storage.evt_ScriptErrorLog)[evt_ScriptErrorCount].line = line;
 		evt_ScriptErrorCount++;
 		if (evt_ScriptErrorCount > 0x1e) {
 			evt_ScriptErrorCount = 0;
@@ -225,8 +218,8 @@ void evt_LogScriptError(char* s, unsigned int pos, const char* msg)
 	}
 	else {
 		sprintf(buf, "%s", msg);
-		strncpy(((EVT_LOG_LINE*) evt_ScriptErrorLog)[evt_ScriptErrorCount].text, buf, 0x7f);
-		((EVT_LOG_LINE*) evt_ScriptErrorLog)[evt_ScriptErrorCount].line = 0;
+		strncpy(((EVT_LOG_LINE*) script_Storage.evt_ScriptErrorLog)[evt_ScriptErrorCount].text, buf, 0x7f);
+		((EVT_LOG_LINE*) script_Storage.evt_ScriptErrorLog)[evt_ScriptErrorCount].line = 0;
 		evt_ScriptErrorCount++;
 		if (evt_ScriptErrorCount > 0x1e) {
 			evt_ScriptErrorCount = 0;
@@ -244,26 +237,48 @@ EVT_VARIABLE* evt_RegisterVariable(char* name, void* ptr, int type)
 {
 	EVT_VARIABLE* vars;
 
-	if (evt_GlobalVariables.capacity < (unsigned int) (evt_GlobalVariables.count + 0x30)) {
-		vars = m_alloc((evt_GlobalVariables.count + 0x10) * sizeof(EVT_VARIABLE), "evt:t");
-		if (((EVT_VARIABLE*) evt_GlobalVariables.variables) != 0) {
+	if ((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).capacity <
+		(unsigned int) ((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count + 0x30)) {
+		vars = m_alloc(
+			((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count + 0x10) * sizeof(EVT_VARIABLE),
+			"evt:t"
+		);
+		if (((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables) != 0) {
 			memcpy(
 				vars,
-				((EVT_VARIABLE*) evt_GlobalVariables.variables),
-				evt_GlobalVariables.count * sizeof(EVT_VARIABLE)
+				((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables),
+				(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count * sizeof(EVT_VARIABLE)
 			);
-			m_FreeTracked(((EVT_VARIABLE*) evt_GlobalVariables.variables));
+			m_FreeTracked(
+				((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables)
+			);
 		}
-		evt_GlobalVariables.variables = vars;
-		evt_GlobalVariables.capacity += 0x300;
+		(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables = vars;
+		(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).capacity += 0x300;
 	}
-	strcpy(((EVT_VARIABLE*) evt_GlobalVariables.variables)[evt_GlobalVariables.count].name, name);
-	((EVT_VARIABLE*) evt_GlobalVariables.variables)[evt_GlobalVariables.count].type = type;
-	((EVT_VARIABLE*) evt_GlobalVariables.variables)[evt_GlobalVariables.count].flags = 0;
-	((EVT_VARIABLE*) evt_GlobalVariables.variables)[evt_GlobalVariables.count].data = ptr;
-	((EVT_VARIABLE*) evt_GlobalVariables.variables)[evt_GlobalVariables.count].count = 1;
-	evt_GlobalVariables.count++;
-	return &((EVT_VARIABLE*) evt_GlobalVariables.variables)[evt_GlobalVariables.count - 1];
+	strcpy(
+		(
+			(EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables
+		)[(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count]
+			.name,
+		name
+	);
+	((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables))
+		 .variables)[(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count]
+		.type = type;
+	((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables))
+		 .variables)[(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count]
+		.flags = 0;
+	((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables))
+		 .variables)[(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count]
+		.data = ptr;
+	((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables))
+		 .variables)[(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count]
+		.count = 1;
+	(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count++;
+	return &(
+		(EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables
+	)[(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count - 1];
 }
 
 /* ADDRESS: GOLDTL 0x00425ec0 */
@@ -414,9 +429,15 @@ void* evt_FindSymbol(char* ctx, char* name)
 			return &(*(EVT_VARIABLE**) (scope + 0x108))[i];
 		}
 	}
-	for (i = 0; i < evt_GlobalVariables.count; i++) {
-		if (strcmp(((EVT_VARIABLE*) evt_GlobalVariables.variables)[i].name, name) == 0) {
-			return &((EVT_VARIABLE*) evt_GlobalVariables.variables)[i];
+	for (i = 0; i < (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count; i++) {
+		if (strcmp(
+				((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables)[i]
+					.name,
+				name
+			) == 0) {
+			return &(
+				(EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables
+			)[i];
 		}
 	}
 	return 0;
@@ -659,7 +680,7 @@ void evt_ReadToken(char* source_text, void* token_out)
 			break;
 		}
 		for (table_index = 1; table_index < 0x1e; table_index++) {
-			if (source_text[scan_offset] == evt_Delimiters[table_index][0]) {
+			if (source_text[scan_offset] == script_Storage.evt_Delimiters[table_index][0]) {
 				if (table_index == 0x1d) {
 					if (isdigit(source_text[scan_offset - 1])) {
 						continue;
@@ -667,8 +688,11 @@ void evt_ReadToken(char* source_text, void* token_out)
 				}
 				if (scan_offset - token_start == 0) {
 					for (table_index = 1; table_index < 0x1e; table_index++) {
-						if (evt_MatchTokenPrefix(source_text + scan_offset, evt_Delimiters[table_index])) {
-							scan_offset += (int) strlen(evt_Delimiters[table_index]);
+						if (evt_MatchTokenPrefix(
+								source_text + scan_offset,
+								script_Storage.evt_Delimiters[table_index]
+							)) {
+							scan_offset += (int) strlen(script_Storage.evt_Delimiters[table_index]);
 							break;
 						}
 					}
@@ -685,16 +709,16 @@ void evt_ReadToken(char* source_text, void* token_out)
 
 	first_char = token_text[0];
 	for (table_index = 1; table_index < 9; table_index++) {
-		if (first_char == evt_Keywords[table_index][0] &&
-			evt_MatchTokenPrefix(token_text, evt_Keywords[table_index]) != 0) {
+		if (first_char == script_Storage.evt_Keywords[table_index][0] &&
+			evt_MatchTokenPrefix(token_text, script_Storage.evt_Keywords[table_index]) != 0) {
 			token->type = evt_TOKEN_KEYWORD;
 			token->u.num = table_index;
 			return;
 		}
 	}
 	for (table_index = 1; table_index < 0x1e; table_index++) {
-		if (first_char == evt_Delimiters[table_index][0] &&
-			evt_MatchTokenPrefix(token_text, evt_Delimiters[table_index]) != 0) {
+		if (first_char == script_Storage.evt_Delimiters[table_index][0] &&
+			evt_MatchTokenPrefix(token_text, script_Storage.evt_Delimiters[table_index]) != 0) {
 			token->type = evt_TOKEN_DELIMITER;
 			token->u.num = table_index;
 			if (table_index == 0xe) {
@@ -903,7 +927,7 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 		CloseVfsStream(f);
 		return 0;
 	}
-	evt_LoadedScriptLen = i;
+	script_Storage.evt_LoadedScriptLen = i;
 	sc = &sc[i];
 	tmp = m_alloc(0xfa01, "ect_LoadScript:tmp");
 	out = m_alloc(0xfa01, "ect_LoadScript:output");
@@ -911,14 +935,14 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 	memset(tmp, 0, 0xfa01);
 	vfs_ReadData(tmp, 0xfa00, 1, f);
 	CloseVfsStream(f);
-	len = evt_NormalizeScriptSource(tmp, out, evt_NormalizeDebugOffsets);
+	len = evt_NormalizeScriptSource(tmp, out, script_Storage.evt_NormalizeDebugOffsets);
 	for (sc->line_count = 0; sc->line_count < 0x800; sc->line_count++) {
-		if (evt_NormalizeDebugOffsets[sc->line_count] == -1) {
+		if (script_Storage.evt_NormalizeDebugOffsets[sc->line_count] == -1) {
 			break;
 		}
 	}
 	sc->line_offsets = (int*) m_alloc(sc->line_count * 4, "evt:debuginfo");
-	memcpy(sc->line_offsets, evt_NormalizeDebugOffsets, sc->line_count * 4);
+	memcpy(sc->line_offsets, script_Storage.evt_NormalizeDebugOffsets, sc->line_count * 4);
 	sc->skript_text_basis = m_alloc(len + 1, "evt_LoadScript:sc->SourceCode");
 	sc->skript_text_laenge = len + 1;
 	sc->anzahl_variablen = 0;
@@ -991,7 +1015,7 @@ int evt_ParseWhile(void)
 	char* pos;
 	int cond;
 
-	pos = POS - strlen(evt_Keywords[1]);
+	pos = POS - strlen(script_Storage.evt_Keywords[1]);
 	evt_ReadToken(POS, &t);
 	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
 		evt_LogScriptError(evt_CurrentScript, LEX, "Syntax error: '(' missing!");
@@ -1044,7 +1068,7 @@ int evt_ParseIfHead(void)
 	int type;
 	int num;
 
-	pos = POS - strlen(evt_Keywords[2]);
+	pos = POS - strlen(script_Storage.evt_Keywords[2]);
 	evt_ReadToken(POS, (void*) &t);
 	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
 		evt_LogScriptError(evt_CurrentScript, LEX, "Syntax error: '(' missing!");
@@ -1504,7 +1528,7 @@ void evt_EnterFunction(EVT_SCRIPT* context, EVT_FUNCTION* script_function)
 	else {
 		for (argumentIndex = 0; argumentIndex < script_function->argc; argumentIndex++) {
 			if (script_function->types[argumentIndex] == 6) {
-				strcpy(storage[argumentIndex], evt_StringArguments[argumentIndex]);
+				strcpy(storage[argumentIndex], script_Storage.evt_StringArguments[argumentIndex]);
 			}
 			else {
 				args[argumentIndex] = evt_CommandLineArgs[argumentIndex];
@@ -1684,8 +1708,8 @@ int evt_RunScript(char* script)
 	*(int*) (script + 0xc84) = 0;
 	*(char**) (script + 0xc28) = script + 0x128;
 	sprintf(msg, "Run script: %s", script);
-	strncpy(((EVT_LOG_LINE*) evt_ScriptErrorLog)[evt_ScriptErrorCount].text, msg, 0x7f);
-	((EVT_LOG_LINE*) evt_ScriptErrorLog)[evt_ScriptErrorCount].line = 0;
+	strncpy(((EVT_LOG_LINE*) script_Storage.evt_ScriptErrorLog)[evt_ScriptErrorCount].text, msg, 0x7f);
+	((EVT_LOG_LINE*) script_Storage.evt_ScriptErrorLog)[evt_ScriptErrorCount].line = 0;
 	evt_ScriptErrorCount++;
 	if (evt_ScriptErrorCount > 0x1e) {
 		evt_ScriptErrorCount = 0;
@@ -1726,7 +1750,7 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		argp = &argCount;
 		for (; i < *(char*) (obj + 0x24); i++) {
 			if (((int*) (obj + 0x28))[i] == 6) {
-				strcpy(evt_StringArguments[i], (char*) *++argp);
+				strcpy(script_Storage.evt_StringArguments[i], (char*) *++argp);
 			}
 			else if (((int*) (obj + 0x28))[i] == 1) {
 				evt_CommandLineArgs[i] = *++argp;
@@ -1742,9 +1766,13 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	*(int*) (scriptCtx + 0x124) = flags;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
 	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
-	sprintf((char*) ((char*) (*(int**) &evt_ScriptErrorLog) + (logIndex << 2)) + 4, "Run script: %s", scriptCtx);
+	sprintf(
+		(char*) ((char*) (*(int**) &script_Storage.evt_ScriptErrorLog) + (logIndex << 2)) + 4,
+		"Run script: %s",
+		scriptCtx
+	);
 	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
-	*(int*) ((char*) (*(int**) &evt_ScriptErrorLog) + (logIndex << 2)) = 0;
+	*(int*) ((char*) (*(int**) &script_Storage.evt_ScriptErrorLog) + (logIndex << 2)) = 0;
 	evt_ScriptErrorCount = evt_ScriptErrorCount + 1;
 	if (evt_ScriptErrorCount > 0x1e) {
 		evt_ScriptErrorCount = 0;
@@ -1981,7 +2009,7 @@ int evt_EvaluateExpression(char* pEnd)
 					n = (int) (sym->data + index * 0x60);
 					{
 						char* src = sym->data + index * 0x60;
-						char* dst = evt_StringResult;
+						char* dst = script_Storage.evt_StringResult;
 						char c;
 						do {
 							c = *src++;
@@ -2006,9 +2034,9 @@ int evt_EvaluateExpression(char* pEnd)
 				{
 					int i = 0;
 					do {
-						evt_StringResult[i] = t.u.text[i];
+						script_Storage.evt_StringResult[i] = t.u.text[i];
 					} while (t.u.text[i++]);
-					n = (int) evt_StringResult;
+					n = (int) script_Storage.evt_StringResult;
 				}
 			}
 			else if (t.type == evt_TOKEN_TEXT) {
@@ -2130,7 +2158,7 @@ int evt_ParseVariableAssignment(EVT_VARIABLE* v)
 		}
 		else if (v->type == evt_TYPE_STRING) {
 			if (evt_EvaluateExpression(0) != 0) {
-				strcpy(v->data + idx * 0x60, evt_StringResult);
+				strcpy(v->data + idx * 0x60, script_Storage.evt_StringResult);
 			}
 		}
 		break;
@@ -2189,7 +2217,7 @@ int evt_ExecuteCommand(EVT_COMMAND* c)
 			args[i] = u.i;
 		}
 		else if (c->types[i] == evt_TYPE_STRING) {
-			strcpy(strs[i], evt_StringResult);
+			strcpy(strs[i], script_Storage.evt_StringResult);
 			args[i] = (int) strs[i];
 		}
 	}
@@ -2232,7 +2260,7 @@ int evt_ExecuteCommand(EVT_COMMAND* c)
 		break;
 	}
 	if (c->return_type == 7) {
-		result = evt_NativeMathResultBits;
+		result = script_Storage.evt_NativeMathResultBits;
 	}
 	if ((((EVT_SCRIPT*) evt_CurrentScript)->flow_state == 1 && ((EVT_SCRIPT*) evt_CurrentScript)->wait != 0) ||
 		((EVT_SCRIPT*) evt_CurrentScript)->wait == ecmd_Sleep) {
@@ -2514,9 +2542,9 @@ void evt_ShutdownScripts(void)
 	for (i = 0; i < 0x100; i++) {
 		(*(EVT_COMMAND**) &evt_CommandEntryTable)[i].name[0] = 0;
 	}
-	if (evt_GlobalVariables.variables != 0) {
-		m_FreeTracked(evt_GlobalVariables.variables);
-		evt_GlobalVariables.variables = 0;
+	if ((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables != 0) {
+		m_FreeTracked((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables);
+		(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables = 0;
 	}
 	if ((*(EVT_COMMAND**) &evt_CommandEntryTable) != 0) {
 		m_FreeTracked((*(EVT_COMMAND**) &evt_CommandEntryTable));
@@ -2530,9 +2558,9 @@ void evt_ShutdownScripts(void)
 		m_FreeTracked(evt_ConsoleBuffer);
 		evt_ConsoleBuffer = 0;
 	}
-	if (evt_ScriptErrorLog != 0) {
-		m_FreeTracked(evt_ScriptErrorLog);
-		evt_ScriptErrorLog = 0;
+	if (script_Storage.evt_ScriptErrorLog != 0) {
+		m_FreeTracked(script_Storage.evt_ScriptErrorLog);
+		script_Storage.evt_ScriptErrorLog = 0;
 	}
 	if ((*(EVT_SCRIPT**) &evt_ScriptSlots) != 0) {
 		m_FreeTracked((*(EVT_SCRIPT**) &evt_ScriptSlots));
@@ -2568,7 +2596,7 @@ int evt_InitScriptEngine(void)
 	evt_CommandEntryTable = m_alloc(0x4c00, "evt:command_entry");
 	evt_CommandLineArgs = m_alloc(0x20, "evt:commandLine");
 	evt_ConsoleBuffer = m_alloc(0x400, "evt:console");
-	evt_ScriptErrorLog = m_alloc(0x1080, "evt:errorline");
+	script_Storage.evt_ScriptErrorLog = m_alloc(0x1080, "evt:errorline");
 	*(void**) &evt_ScriptSlots = m_alloc(0x64c00, "evt:script");
 	p = *(unsigned long**) &evt_ScriptSlots;
 	memset(p, 0, 0x19300 * 4);
@@ -2577,45 +2605,49 @@ int evt_InitScriptEngine(void)
 		*(int*) (evt_ScriptSlots + i * 0xc98 + 0x100) = n;
 	}
 	*(unsigned long*) evt_CommandEntryTable = 0;
-	strcpy(evt_Delimiters[26], " ");
-	strcpy(evt_Delimiters[29], ".");
-	strcpy(evt_Delimiters[6], "-");
-	strcpy(evt_Delimiters[4], "+");
-	strcpy(evt_Delimiters[5], "--");
-	strcpy(evt_Delimiters[3], "++");
-	strcpy(evt_Delimiters[2], "=");
-	strcpy(evt_Delimiters[1], "==");
-	strcpy(evt_Delimiters[7], "!=");
-	strcpy(evt_Delimiters[8], "{");
-	strcpy(evt_Delimiters[9], "}");
-	strcpy(evt_Delimiters[27], "[");
-	strcpy(evt_Delimiters[28], "]");
-	strcpy(evt_Delimiters[12], "(");
-	strcpy(evt_Delimiters[13], ")");
-	strcpy(evt_Delimiters[14], "\"");
-	strcpy(evt_Delimiters[10], ";");
-	strcpy(evt_Delimiters[11], ",");
-	strcpy(evt_Delimiters[15], "//");
-	strcpy(evt_Delimiters[17], "<");
-	strcpy(evt_Delimiters[24], "|");
-	strcpy(evt_Delimiters[25], "&");
-	strcpy(evt_Delimiters[22], "||");
-	strcpy(evt_Delimiters[23], "&&");
-	strcpy(evt_Delimiters[16], "<=");
-	strcpy(evt_Delimiters[19], ">");
-	strcpy(evt_Delimiters[18], ">=");
-	strcpy(evt_Delimiters[20], "/");
-	strcpy(evt_Delimiters[21], "*");
-	strcpy(evt_Keywords[1], "while");
-	strcpy(evt_Keywords[0], "do");
-	strcpy(evt_Keywords[2], "if");
-	strcpy(evt_Keywords[3], "return");
-	strcpy(evt_Keywords[4], "else");
-	strcpy(evt_Keywords[5], "#include");
-	strcpy(evt_Keywords[6], "#singlestep");
-	strcpy(evt_Keywords[7], "#normalstep");
-	strcpy(evt_Keywords[8], "#multistep");
-	memset(&evt_GlobalVariables, 0, sizeof(evt_GlobalVariables));
+	strcpy(script_Storage.evt_Delimiters[26], " ");
+	strcpy(script_Storage.evt_Delimiters[29], ".");
+	strcpy(script_Storage.evt_Delimiters[6], "-");
+	strcpy(script_Storage.evt_Delimiters[4], "+");
+	strcpy(script_Storage.evt_Delimiters[5], "--");
+	strcpy(script_Storage.evt_Delimiters[3], "++");
+	strcpy(script_Storage.evt_Delimiters[2], "=");
+	strcpy(script_Storage.evt_Delimiters[1], "==");
+	strcpy(script_Storage.evt_Delimiters[7], "!=");
+	strcpy(script_Storage.evt_Delimiters[8], "{");
+	strcpy(script_Storage.evt_Delimiters[9], "}");
+	strcpy(script_Storage.evt_Delimiters[27], "[");
+	strcpy(script_Storage.evt_Delimiters[28], "]");
+	strcpy(script_Storage.evt_Delimiters[12], "(");
+	strcpy(script_Storage.evt_Delimiters[13], ")");
+	strcpy(script_Storage.evt_Delimiters[14], "\"");
+	strcpy(script_Storage.evt_Delimiters[10], ";");
+	strcpy(script_Storage.evt_Delimiters[11], ",");
+	strcpy(script_Storage.evt_Delimiters[15], "//");
+	strcpy(script_Storage.evt_Delimiters[17], "<");
+	strcpy(script_Storage.evt_Delimiters[24], "|");
+	strcpy(script_Storage.evt_Delimiters[25], "&");
+	strcpy(script_Storage.evt_Delimiters[22], "||");
+	strcpy(script_Storage.evt_Delimiters[23], "&&");
+	strcpy(script_Storage.evt_Delimiters[16], "<=");
+	strcpy(script_Storage.evt_Delimiters[19], ">");
+	strcpy(script_Storage.evt_Delimiters[18], ">=");
+	strcpy(script_Storage.evt_Delimiters[20], "/");
+	strcpy(script_Storage.evt_Delimiters[21], "*");
+	strcpy(script_Storage.evt_Keywords[1], "while");
+	strcpy(script_Storage.evt_Keywords[0], "do");
+	strcpy(script_Storage.evt_Keywords[2], "if");
+	strcpy(script_Storage.evt_Keywords[3], "return");
+	strcpy(script_Storage.evt_Keywords[4], "else");
+	strcpy(script_Storage.evt_Keywords[5], "#include");
+	strcpy(script_Storage.evt_Keywords[6], "#singlestep");
+	strcpy(script_Storage.evt_Keywords[7], "#normalstep");
+	strcpy(script_Storage.evt_Keywords[8], "#multistep");
+	memset(
+		&(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)),
+		0,
+		sizeof((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)))
+	);
 	return 1;
 }
 

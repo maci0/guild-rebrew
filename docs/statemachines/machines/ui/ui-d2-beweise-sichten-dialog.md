@@ -61,10 +61,10 @@ stateDiagram-v2
 | 4 | AI path | automatic | `!target_ok` | Returned | The requested target does not exist or is in state 0xd. There is no case. | `result = 0x60` | `gm_LookupEntityRecordById` | `d2_RunBeweiseSichtenDialog:22` |
 | 5 | AI path | automatic | `evidence_count == 0` | Returned | The computer character holds no evidence against the target. There is no case. | `result = 0x60` | `gs_CollectEvidenceIndicesForTarget` | `d2_RunBeweiseSichtenDialog:26` |
 | 6 | AI path | automatic |  | Returned | The computer character has evidence. The court trial against the target starts at once. | `result = trial_result` | `gs_StartCourtTrial` | `d2_RunBeweiseSichtenDialog:30` |
-| 7 | Card list open | card-click |  | Evidence details | The player clicks a person's card. The list of evidence against that person opens. |  | `d2_RunBeweiseDetailsTrialDialog` | `d2_RunBeweiseSichtenDialog:85` |
-| 8 | Evidence details | details-closed |  | Card list open | The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result. | `result = trial_result` |  | `d2_RunBeweiseSichtenDialog:86` |
-| 9 | Card list open | right-click |  | Card list open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseSichtenDialog:74` |
-| 10 | Card list open | automatic | `close_requested` | Returned | The card list is removed from the screen and the handler returns its result. |  | `d2_DestroyForm` | `d2_RunBeweiseSichtenDialog:89` |
+| 7 | Card list open | card-click |  | Evidence details | The player clicks a person's card. The list of evidence against that person opens. |  | `d2_RunBeweiseDetailsTrialDialog` | `d2_RunBeweiseSichtenDialog:86` |
+| 8 | Evidence details | details-closed |  | Card list open | The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result. | `result = trial_result` |  | `d2_RunBeweiseSichtenDialog:87` |
+| 9 | Card list open | right-click |  | Card list open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseSichtenDialog:75` |
+| 10 | Card list open | automatic | `close_requested` | Returned | The card list is removed from the screen and the handler returns its result. |  | `d2_DestroyForm` | `d2_RunBeweiseSichtenDialog:90` |
 
 ## Events
 
@@ -91,8 +91,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBeweiseSichtenDialog` | C source | RELOC | GOLDTL `0x005da250` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `d2_RunBeweiseSichtenAltDialog` | C source | RELOC | GOLDTL `0x005da820` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunBeweiseSichtenDialog` | C source | EXACT | GOLDTL `0x005da250` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunBeweiseSichtenAltDialog` | C source | EXACT | GOLDTL `0x005da820` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Sub-machines
 
@@ -100,6 +100,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:102-182) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:121), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:180).
+- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:102-184) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:121), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:182).
 - The details dialog sets d2_DialogCloseRequested to 3 when a trial starts, which also ends this loop on the next frame loop call.
 - GOLD body of the Alt variant: 0x005ce2f0.

@@ -79,7 +79,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_RouteCommand` | C source | EXACT | SERVER `0x10014ca0` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_AppendChatLog` | C source | RELOC | GOLDTL `0x004cdf40` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_AppendChatLog` | C source | EXACT | GOLDTL `0x004cdf40` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 
 ## Notes
 

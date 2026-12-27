@@ -16,9 +16,8 @@ Both servers build as `server.dll` (German target `server_de.dll`).
 
 ## Priorities
 
-1. Preserve the English server's byte-identical raw link while finishing source recovery; recover the German server from the same definitions, including discarded/intermediate contributions when object/link evidence shows image impact.
-2. Recover English GoldTL as the baseline for shared client code.
-3. Validate those definitions against English Gold and German GoldTL, recovering edition-specific code, data, and build settings.
+1. Keep English server (`server.dll`), German server (`server_de.dll`), and English GoldTL (`Europa1400Gold_TL.exe`) byte-identical from clean pure-C89 links while finishing source recovery.
+2. Reach byte identity for German GoldTL (`GildeGold_TL.exe`), English Gold (`Europa1400Gold.exe`), and German Gold (`GildeGold.exe`) from the same shared tree, recovering edition-specific code, data, and build settings.
 
 ## Acceptance criteria
 
@@ -33,4 +32,4 @@ Both servers build as `server.dll` (German target `server_de.dll`).
 1. Confirm current measurement of the highest-priority open [work item](docs/TODO.md).
 2. Make the smallest faithful change backed by the binary, known library, or confirmed source using evidenced whole-TU compiler/flags. Preserve attested spellings; mark inferred names ([naming conventions](docs/naming_conventions.md)).
 3. Keep all six targets buildable and reverify every affected edition. Report raw-file agreement, accounted `.text`, game C recovery, and data verification separately per target (libraries/padding count in `.text`, not game C; exclude whole-function assembly from game C; report `RELOC` as masked and `PROVEN` as bounded semantic equivalence; [measurement rules](docs/measure-traps.md)).
-4. Log change, reason, evidence, owner, and verification in [docs/provenance.md](docs/provenance.md). Commit and push to `main` when both English clients link, the English server gate passes, all six targets pass lint with zero errors/warnings, and no stored status falls; repeat until all six targets meet acceptance criteria ([project rules](AGENTS.md#commits)).
+4. Log change, reason, evidence, owner, and verification in [docs/provenance.md](docs/provenance.md). Commit and push to `main` when `Europa1400Gold.exe` links, raw-link byte identity holds for `server.dll`, `server_de.dll`, and `Europa1400Gold_TL.exe`, all six targets pass lint with zero errors/warnings, and no stored status falls; repeat until all six targets meet acceptance criteria ([project rules](AGENTS.md#commits)).

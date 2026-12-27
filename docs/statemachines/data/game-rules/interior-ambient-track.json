@@ -99,7 +99,7 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters the tavern guest room and the tavern track starts quietly.",
-      "src": "gm_UpdateAmbientAudio:285"
+      "src": "gm_UpdateAmbientAudio:287"
     },
     {
       "from": "off",
@@ -113,7 +113,7 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters the scriptorium room and its track starts.",
-      "src": "gm_UpdateAmbientAudio:300"
+      "src": "gm_UpdateAmbientAudio:302"
     },
     {
       "from": "off",
@@ -127,14 +127,14 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters a working workshop and the craft noise starts.",
-      "src": "gm_UpdateAmbientAudio:312"
+      "src": "gm_UpdateAmbientAudio:314"
     },
     {
       "from": "off",
       "to": "off",
       "event": "frame",
       "doc": "Outdoors, in a room without ambience, or in an idle workshop.",
-      "src": "gm_UpdateAmbientAudio:324"
+      "src": "gm_UpdateAmbientAudio:326"
     },
     {
       "from": "playing",
@@ -148,7 +148,7 @@
         "msx_StopAmbientTrack"
       ],
       "doc": "The player left the room: the track stops.",
-      "src": "gm_UpdateAmbientAudio:327"
+      "src": "gm_UpdateAmbientAudio:329"
     },
     {
       "from": "playing",
@@ -162,7 +162,7 @@
         "msx_StopAmbientTrack"
       ],
       "doc": "Work in the workshop stopped, so the craft noise stops too.",
-      "src": "gm_UpdateAmbientAudio:316"
+      "src": "gm_UpdateAmbientAudio:318"
     },
     {
       "from": "playing",
@@ -176,7 +176,7 @@
         "msx_SetTrackVolume"
       ],
       "doc": "A fuller tavern is louder: 9 volume steps per guest.",
-      "src": "gm_UpdateAmbientAudio:288"
+      "src": "gm_UpdateAmbientAudio:290"
     },
     {
       "from": "playing",
@@ -189,7 +189,7 @@
         "msx_SetTrackVolume"
       ],
       "doc": "Scriptorium and workshops: 6 volume steps per person.",
-      "src": "gm_UpdateAmbientAudio:320"
+      "src": "gm_UpdateAmbientAudio:322"
     }
   ],
   "notes": [

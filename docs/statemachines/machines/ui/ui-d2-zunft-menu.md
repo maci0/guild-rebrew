@@ -45,10 +45,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-kasse |  | In d2_RunGildenkasseDialog | The player clicked ob_ZUNFTKASSE (guild cash box) while it is offered, so the game opens d2_RunGildenkasseDialog on top of the room view. | `opened = 1` | `d2_RunGildenkasseDialog` | `d2_RunZunftMenu:30` |
-| 1 | In d2_RunGildenkasseDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZunftMenu:30` |
-| 2 | Frame loop: hotspots registered | click-level3 | `eligible && (lvl >= 0x1e && lvl <= 0x21)` | In d2_RunHighOfficePrivilegeDialog | The player clicked contact_ZUNFTLEVEL3 while it is offered, so the game opens d2_RunHighOfficePrivilegeDialog on top of the room view. | `opened = 2` | `d2_RunHighOfficePrivilegeDialog` | `d2_RunZunftMenu:33` |
-| 3 | In d2_RunHighOfficePrivilegeDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZunftMenu:33` |
+| 0 | Frame loop: hotspots registered | click-kasse |  | In d2_RunGildenkasseDialog | The player clicked ob_ZUNFTKASSE (guild cash box) while it is offered, so the game opens d2_RunGildenkasseDialog on top of the room view. | `opened = 1` | `d2_RunGildenkasseDialog` | `d2_RunZunftMenu:31` |
+| 1 | In d2_RunGildenkasseDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZunftMenu:31` |
+| 2 | Frame loop: hotspots registered | click-level3 | `eligible && (lvl >= 0x1e && lvl <= 0x21)` | In d2_RunHighOfficePrivilegeDialog | The player clicked contact_ZUNFTLEVEL3 while it is offered, so the game opens d2_RunHighOfficePrivilegeDialog on top of the room view. | `opened = 2` | `d2_RunHighOfficePrivilegeDialog` | `d2_RunZunftMenu:34` |
+| 3 | In d2_RunHighOfficePrivilegeDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZunftMenu:34` |
 | 4 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunZunftMenu:21` |
 
 ## Events
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunZunftMenu` | C source | RELOC | GOLDTL `0x005aadd0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunZunftMenu` | C source | EXACT | GOLDTL `0x005aadd0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

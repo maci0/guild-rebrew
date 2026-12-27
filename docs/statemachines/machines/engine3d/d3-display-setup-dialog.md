@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DisplaySetupDlgProc` | native disassembly | RELOC | GOLDTL `0x0041adc0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_DisplaySetupDlgProc` | native disassembly | EXACT | GOLDTL `0x0041adc0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 
 ## Notes
 

@@ -37,12 +37,12 @@
     {
       "id": "mark",
       "label": "d2_MarkDialogFormControls(1)",
-      "doc": "Called from d2_UpdateProgressOverlay:58 and d2_EnterMenuScreen:16."
+      "doc": "Called from d2_UpdateProgressOverlay:66 and d2_EnterMenuScreen:24."
     },
     {
       "id": "restore",
       "label": "d2_MarkDialogFormControls(0)",
-      "doc": "Called from d2_UpdateProgressOverlay:81, d2_RestoreHudAfterPause:27 and d2_RestoreHudAfterPause:26."
+      "doc": "Called from d2_UpdateProgressOverlay:104, d2_RestoreHudAfterPause:35 and d2_RestoreHudAfterPause:34."
     }
   ],
   "initial": "none",
@@ -73,7 +73,7 @@
       "actions": [
         "marked = visible_controls"
       ],
-      "src": "d2_MarkDialogFormControls:34",
+      "src": "d2_MarkDialogFormControls:35",
       "doc": "The list is restarted and every matching control is hidden and remembered. Controls already hidden are not remembered, so a restore leaves them hidden."
     },
     {
@@ -84,28 +84,28 @@
       "actions": [
         "marked = 0"
       ],
-      "src": "d2_MarkDialogFormControls:34",
+      "src": "d2_MarkDialogFormControls:35",
       "doc": "No form control is visible; the list is emptied. A second mark before a restore also ends here when the first hid everything, which drops the ids it remembered."
     },
     {
       "from": "hidden",
       "to": "restored",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls:50",
+      "src": "d2_MarkDialogFormControls:51",
       "doc": "Every remembered control's hide flag is cleared."
     },
     {
       "from": "restored",
       "to": "restored",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls:50",
+      "src": "d2_MarkDialogFormControls:51",
       "doc": "The same ids are shown again; ids that now belong to other controls are shown too."
     },
     {
       "from": "none",
       "to": "none",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls:50",
+      "src": "d2_MarkDialogFormControls:51",
       "doc": "Nothing is remembered."
     }
   ],

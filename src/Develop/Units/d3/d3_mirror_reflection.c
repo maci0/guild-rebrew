@@ -3,6 +3,7 @@
 #include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+#include "Units/d3/d3_storage.h"
 
 typedef struct {
 	float m[4][4];
@@ -101,9 +102,16 @@ void d3_RenderPlanarReflections(Ent* e)
 	D3DXMatrixInverse(&m, 0, &e->xf->b);
 	D3DXMatrixTranspose(&m, &m);
 	D3DXPlaneTransform(&p, &e->inst->model->plane, &m);
-	D3DXMatrixReflect((Mat*) d3_ReflectionMatrix, &p);
-	D3DXMatrixInverse((Mat*) d3_ReflectionNormalMatrix, 0, (Mat*) d3_ReflectionMatrix);
-	D3DXMatrixTranspose((Mat*) d3_ReflectionNormalMatrix, (Mat*) d3_ReflectionNormalMatrix);
+	D3DXMatrixReflect((Mat*) d3_mirror_reflection_Storage.d3_ReflectionMatrix, &p);
+	D3DXMatrixInverse(
+		(Mat*) d3_mirror_reflection_Storage.d3_ReflectionNormalMatrix,
+		0,
+		(Mat*) d3_mirror_reflection_Storage.d3_ReflectionMatrix
+	);
+	D3DXMatrixTranspose(
+		(Mat*) d3_mirror_reflection_Storage.d3_ReflectionNormalMatrix,
+		(Mat*) d3_mirror_reflection_Storage.d3_ReflectionNormalMatrix
+	);
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
 	d3_ReflectionPassActive = 1;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &big);
@@ -181,8 +189,8 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 							f,
 							g,
 							o + 0x280,
-							(SceneMatrix*) d3_ReflectionMatrix,
-							(SceneMatrix*) d3_ReflectionNormalMatrix
+							(SceneMatrix*) d3_mirror_reflection_Storage.d3_ReflectionMatrix,
+							(SceneMatrix*) d3_mirror_reflection_Storage.d3_ReflectionNormalMatrix
 						);
 						((SetTransformFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
 							 ->vtbl->SetTransform)(d3_Direct3DDevice8, 0x100, *(char**) (e + 0x1ec) + 0x15fc);
@@ -202,7 +210,9 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 			}
 		}
 	}
-	d3_RenderedVertexCount += *(int*) (o + 0x310);
-	d3_RenderedFaceCount += *(int*) (o + 0x314);
+	d3_SceneCtxData.d3_RenderedVertexCount += *(int*) (o + 0x310);
+	d3_ModelListTables.d3_RenderedFaceCount += *(int*) (o + 0x314);
 	return 1;
 }
+
+D3_MIRROR_REFLECTION_STORAGE d3_mirror_reflection_Storage;

@@ -71,9 +71,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_CreateSnowEffect` | C source | RELOC | GOLDTL `0x00416060` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_SetSnowEffectOptions` | C source | RELOC | GOLDTL `0x00416300` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_UpdateSnowFlakes` | native disassembly | RELOC | GOLDTL `0x00416540` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_CreateSnowEffect` | C source | EXACT | GOLDTL `0x00416060` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_SetSnowEffectOptions` | C source | EXACT | GOLDTL `0x00416300` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_UpdateSnowFlakes` | native disassembly | EXACT | GOLDTL `0x00416540` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Sub-machines
 

@@ -105,7 +105,7 @@
       "to": "freed",
       "event": "tick",
       "guard": "!enabled",
-      "doc": "The automatic tour was switched off and stops at once. Writes action_state = -1 (he_RunEvent0x85:10) and falls into the -1 case, which frees the record (he_RunEvent0x85:49). The slot type is not restored on this path.",
+      "doc": "The automatic tour was switched off and stops at once. Writes action_state = -1 (he_RunEvent0x85:10) and falls into the -1 case, which frees the record (he_RunEvent0x85:52). The slot type is not restored on this path.",
       "calls": [
         "he_FreeAction"
       ],
@@ -127,7 +127,7 @@
       "actions": [
         "slot_type = 5"
       ],
-      "src": "he_RunEvent0x85:16",
+      "src": "he_RunEvent0x85:18",
       "doc": "The world view is up: the dynasty slot is switched to kind 5 (computer dynasty) and the tour of buildings begins."
     },
     {
@@ -135,7 +135,7 @@
       "to": "s2",
       "event": "tick",
       "guard": "enabled && hour >= 0x16",
-      "src": "he_RunEvent0x85:21",
+      "src": "he_RunEvent0x85:23",
       "doc": "It is hour 0x16 or later, so no more buildings are visited today."
     },
     {
@@ -155,7 +155,7 @@
         "gm_SetupEntityQuery",
         "d2_EnterBuildingObjekt"
       ],
-      "src": "he_RunEvent0x85:41"
+      "src": "he_RunEvent0x85:43"
     },
     {
       "from": "s2",
@@ -168,14 +168,14 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEvent0x85:46",
+      "src": "he_RunEvent0x85:48",
       "doc": "The tour ends: the dynasty slot is switched back to kind 6 (local human player) and the record is released."
     }
   ],
   "notes": [
     "GOLD 0x00568000, GOLDTL 0x005703b0 and GOLDDETL 0x00556370 are RELOC with the same size.",
-    "The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_PlayBirthCutscene, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn:110 and cut_PlayBirthCutscene:74.",
-    "Externally written -1 or -2 also free the record (he_RunEvent0x85:47); no writer was found in this slice.",
+    "The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_PlayBirthCutscene, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn:126 and cut_PlayBirthCutscene:74.",
+    "Externally written -1 or -2 also free the record (he_RunEvent0x85:50); no writer was found in this slice.",
     "he_StartEvent0x85 sets +0x52 to gm_GameTime with the short at +0x56 = 7 and +0x58 = 0 (he_StartEvent0x85:4)."
   ]
 }

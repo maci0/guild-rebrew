@@ -85,10 +85,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_SelectBestMethod` | C source | RELOC | GOLDTL `0x00495400` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
-| `ai_IsMethodActive` | C source | RELOC | GOLDTL `0x00495150` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
-| `ai_PushActiveMethod` | C source | RELOC | GOLDTL `0x00495120` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
-| `ai_PopActiveMethod` | C source | RELOC | GOLDTL `0x00495140` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
+| `ai_SelectBestMethod` | C source | EXACT | GOLDTL `0x00495400` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
+| `ai_IsMethodActive` | C source | EXACT | GOLDTL `0x00495150` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
+| `ai_PushActiveMethod` | C source | EXACT | GOLDTL `0x00495120` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
+| `ai_PopActiveMethod` | C source | EXACT | GOLDTL `0x00495140` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 
 ## Sub-machines
 

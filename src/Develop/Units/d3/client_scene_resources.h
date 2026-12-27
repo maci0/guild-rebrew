@@ -1,6 +1,10 @@
 #ifndef CLIENT_SCENE_RESOURCES_H
 #define CLIENT_SCENE_RESOURCES_H
 
+#if defined(REBREW_GOLDDETL)
+#include "Units/d3/d3_storage.h"
+#endif
+
 /* Inferred Gold record and field names; native array stride is 0x80. */
 typedef struct SCENE_RESOURCE {
 	char name[0x40];
@@ -29,10 +33,12 @@ typedef struct SCENE_RESOURCE {
 } SCENE_RESOURCE;
 
 /* Declaration views; allocation and storage owners are unknown. */
+#if defined(REBREW_GOLDDETL)
+#define d3_TextureBank (*(SCENE_RESOURCE**) &d3_TextureBankState.bank)
+#else
 /* ADDRESS: GOLD 0x00fb9074 */
 extern SCENE_RESOURCE* d3_TextureBank;
-/* ADDRESS: GOLD 0x00fb9084 */
-extern unsigned int d3_TextureBankCount;
+#endif
 /* ADDRESS: GOLD 0x00633f00 */
 extern int d3_TextureReloadResetState;
 

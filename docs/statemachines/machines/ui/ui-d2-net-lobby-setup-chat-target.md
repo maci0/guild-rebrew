@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunNetLobbySetup` | native disassembly | RELOC | GOLDTL `0x005926f0` | [`lobby.c`](../../../../src/Develop/DieGildeAddOn/windows/lobby.c) |
+| `d2_RunNetLobbySetup` | native disassembly | EXACT | GOLDTL `0x005926f0` | [`lobby.c`](../../../../src/Develop/DieGildeAddOn/windows/lobby.c) |
 
 ## Notes
 

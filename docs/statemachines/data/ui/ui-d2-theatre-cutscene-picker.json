@@ -123,7 +123,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker:77",
+      "src": "d2_RunTheatreCutscenePicker:82",
       "doc": "Plays the wedding cutscene with the player."
     },
     {
@@ -137,7 +137,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker:98",
+      "src": "d2_RunTheatreCutscenePicker:109",
       "doc": "Plays the death cutscene of the player character."
     },
     {
@@ -151,7 +151,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker:89",
+      "src": "d2_RunTheatreCutscenePicker:98",
       "doc": "Plays the bankruptcy cutscene."
     },
     {
@@ -179,7 +179,7 @@
       "calls": [
         "cm_EnqueueStagedPacket"
       ],
-      "src": "d2_RunTheatreCutscenePicker:121",
+      "src": "d2_RunTheatreCutscenePicker:137",
       "doc": "Schedules a lease auction for a random free business half an hour ahead."
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker:108",
+      "src": "d2_RunTheatreCutscenePicker:121",
       "doc": "Plays the birth cutscene."
     },
     {
@@ -207,7 +207,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker:149",
+      "src": "d2_RunTheatreCutscenePicker:166",
       "doc": "Orders a plague outbreak in the town."
     },
     {
@@ -221,7 +221,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker:166",
+      "src": "d2_RunTheatreCutscenePicker:183",
       "doc": "Orders a fire in the town."
     },
     {
@@ -235,7 +235,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker:183",
+      "src": "d2_RunTheatreCutscenePicker:200",
       "doc": "Orders a storm over the town."
     },
     {
@@ -250,7 +250,7 @@
         "cm_EnqueueStagedPacket",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTheatreCutscenePicker:199",
+      "src": "d2_RunTheatreCutscenePicker:216",
       "doc": "Schedules a duel between the player and another character and closes the list."
     }
   ],

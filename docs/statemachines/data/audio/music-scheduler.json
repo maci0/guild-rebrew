@@ -239,7 +239,7 @@
       "actions": [
         "paused = 0"
       ],
-      "src": "msx_StopOutdoorTrackOnSeason:145",
+      "src": "msx_StopOutdoorTrackOnSeason:148",
       "doc": "The silent pause is over, so the next piece is chosen."
     },
     {
@@ -248,14 +248,14 @@
       "event": "location-change",
       "guard": "enabled && roll < score && !covered",
       "doc": "The player has moved and a random decision interrupts the running track. msx_LastLocationCheckTick = now.",
-      "src": "msx_StopOutdoorTrackOnSeason:134"
+      "src": "msx_StopOutdoorTrackOnSeason:137"
     },
     {
       "from": "outdoor",
       "to": "pick",
       "event": "location-change",
       "guard": "enabled && roll < score && !covered",
-      "src": "msx_StopOutdoorTrackOnSeason:134",
+      "src": "msx_StopOutdoorTrackOnSeason:137",
       "doc": "The player entered a building while outdoor music plays and the random roll decided to interrupt it with fitting music."
     },
     {
@@ -264,14 +264,14 @@
       "event": "location-change",
       "guard": "enabled",
       "doc": "Roll failed: the next check is allowed 15000 ms earlier. When the roll passed but the group covers the location the check tick is not written. In every case msx_LastVisitedBuilding and msx_LastSelectedBuilding were already updated before the roll.",
-      "src": "msx_StopOutdoorTrackOnSeason:138"
+      "src": "msx_StopOutdoorTrackOnSeason:141"
     },
     {
       "from": "outdoor",
       "to": "outdoor",
       "event": "location-change",
       "guard": "enabled",
-      "src": "msx_StopOutdoorTrackOnSeason:138",
+      "src": "msx_StopOutdoorTrackOnSeason:141",
       "doc": "The player changed location but the roll kept the outdoor piece. The next check comes 15 seconds earlier than the normal 40 second spacing."
     },
     {
@@ -281,7 +281,7 @@
       "calls": [
         "msx_StartLocationTrack"
       ],
-      "src": "msx_StopOutdoorTrackOnSeason:153",
+      "src": "msx_StopOutdoorTrackOnSeason:156",
       "doc": "The player is inside a building, so that building's music is started."
     },
     {
@@ -290,7 +290,7 @@
       "calls": [
         "msx_SelectOutdoorTrack"
       ],
-      "src": "msx_StopOutdoorTrackOnSeason:156",
+      "src": "msx_StopOutdoorTrackOnSeason:159",
       "doc": "The player is in the open town, so seasonal outdoor music is started."
     }
   ],
@@ -300,7 +300,7 @@
     "On a season change with a running track that is not the outdoor track the code only logs \"Track still running after seasonchange is %s\".",
     "msx_PauseStartTime = 1 after a season stop makes the pause test compare 1 + msx_PauseLengthMs with the current time, so the old pause length still applies from time 1.",
     "A season change is ignored entirely when no group with key 0x2694 exists (msx_StopOutdoorTrackOnSeason:26); the season is still recorded.",
-    "The second location test (selected building changed and the last visited building has category 2) is not gated by the 40000 ms spacing or by the override track test (msx_StopOutdoorTrackOnSeason:95-106).",
+    "The second location test (selected building changed and the last visited building has category 2) is not gated by the 40000 ms spacing or by the override track test (msx_StopOutdoorTrackOnSeason:95-107).",
     "The interrupt score is read from msx_LocationTrackGroups[msx_FindActiveGroup()] without a check for -1."
   ]
 }

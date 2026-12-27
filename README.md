@@ -9,16 +9,16 @@ C89 reconstruction of Europa 1400: The Guild: one shared source tree reproducing
 
 - Install [build prerequisites](docs/build.md#prerequisites), run `make setup`, and supply target [SDK inputs](docs/build.md#sdk-inputs).
 - Build and compare [English server.dll](docs/build.md#build-the-server) or [German v2.06 server.dll](docs/build.md#build-the-german-server) against your game copy.
-- [Build client comparison scaffolds](stubs/README.md).
+- [Build and compare the clients](stubs/README.md).
 - Pick work in [docs/TODO.md](docs/TODO.md) and read [AGENTS.md](AGENTS.md).
 - Explore game logic in the [state machine atlas](https://maci0.github.io/guild-rebrew/) ([usage & updates](#state-machine-index)).
-- Guides, research, and release notes: [docs/README.md](docs/README.md).
+- Guides and research: [docs/README.md](docs/README.md).
 
 ## Reconstruction status
 
-English and German server references are 286,720 and 266,240 bytes; the German link reproduces its 61,236-byte virtual `.reloc` section directly ([details](docs/de/decisions.md#german-server-file-identity)).
+English server (`server.dll`, 286,720 bytes), German server (`server_de.dll`, 266,240 bytes), and English GoldTL (`Europa1400Gold_TL.exe`, 2,850,888 bytes) reproduce their reference binaries byte for byte from pure C89 and stock SDK/CRT libraries ([German server details](docs/de/decisions.md#german-server-file-identity)).
 
-English client scaffolds still use placeholders. Raw-file scores compare configured build artifacts at original offsets ([current work](docs/TODO.md)). Code accounting includes libraries and padding; C matches count object `EXACT`, linked `EXACT`, and `RELOC`, excluding whole-function assembly.
+German GoldTL (`GildeGold_TL.exe`), English Gold (`Europa1400Gold.exe`), and German Gold (`GildeGold.exe`) also link in pure C89 with no `data-layout.s` or `symbol_stubs.c` files remaining, closing the last layout and linker diffs toward byte identity. Raw-file scores compare configured build artifacts at original offsets ([current work](docs/TODO.md)). Code accounting includes libraries and padding; C matches count object `EXACT`, linked `EXACT`, and `RELOC`, excluding whole-function assembly.
 
 ### Reconstruction metrics
 
@@ -104,7 +104,7 @@ Commit definitions with regenerated files. Pushing to `main` publishes the site;
 | Path | Purpose |
 | --- | --- |
 | [src/Develop/](src/README.md) | Shared C sources |
-| [stubs/](stubs/README.md) | Client comparison placeholders |
+| [stubs/](stubs/README.md) | Client resource inputs (`client.rc`, `client.ico`) and build notes |
 | `references/` | Vendor sources, patches and dependency inputs |
 | `db/inventory-*.json` | Native function inventories |
 | `layout/` | Link order and layout inputs |

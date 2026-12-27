@@ -179,7 +179,7 @@
         "he_FreeAction"
       ],
       "doc": "The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building.",
-      "src": "he_HandleEntlassen:43"
+      "src": "he_HandleEntlassen:44"
     },
     {
       "from": "sm1",
@@ -188,7 +188,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleEntlassen:57",
+      "src": "he_HandleEntlassen:58",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     },
     {
@@ -198,7 +198,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleEntlassen:57",
+      "src": "he_HandleEntlassen:58",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     }
   ],

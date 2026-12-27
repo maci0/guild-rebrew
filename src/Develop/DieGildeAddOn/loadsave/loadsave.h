@@ -48,7 +48,6 @@ void ls_LoadSavePreview(char* name);
 int ls_LoadCameraBookmarks(void* fh);
 int ls_LoadTabAndWeatherState(void* x);
 int ls_LoadWeatherState(void* fh);
-extern int ls_LoadedDifficultyLevel;
 void ls_PrepareSavedSceneRefs(void);
 void ls_RebindSavedSceneRefs(void);
 extern unsigned short ls_SavePreviewPixels[];
@@ -60,9 +59,7 @@ extern char str_ls_tmp[];
 
 #ifndef REBREW_SERVER
 extern char gm_InWorldHud;
-extern char ls_CurrentSaveTitle[];
 int ls_LoadAvatarStates(void* file);
-extern char ls_NetworkSavePath[];
 #endif
 
 #endif /* LOADSAVE_H */

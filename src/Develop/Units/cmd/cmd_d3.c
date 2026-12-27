@@ -494,9 +494,6 @@ void CreateObject(int* x, int* y, int* z, int* nameRef)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define d3_UpdateObjectLighting ((void (*)(int)) d3_UpdateObjectLighting)
-#endif
 /* ADDRESS: GOLDDETL 0x0040d660 */
 /* ADDRESS: GOLDDE 0x0040d940 */
 int CreateObjectAtDummy(int* name, char** dummy)
@@ -514,16 +511,13 @@ int CreateObjectAtDummy(int* name, char** dummy)
 	createdObject =
 		((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *name);
 	if (createdObject != 0) {
-		d3_UpdateObjectLighting(createdObject);
+		((void (*)(int)) d3_UpdateObjectLighting)(createdObject);
 	}
 	return createdObject;
 #else
 	return ((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *name);
 #endif
 }
-#if defined(REBREW_GOLD)
-#undef d3_UpdateObjectLighting
-#endif
 
 /* ADDRESS: GOLDDETL 0x0040d6b0 */
 /* ADDRESS: GOLD 0x0040d9a0 */
@@ -1907,9 +1901,6 @@ int SetEmitterVelocity(char** obj, int* x, int* y, int* z)
 }
 
 #endif
-#if !defined(REBREW_GOLD)
-#define evt_CurrentScript (*(char (*)[1]) & evt_CurrentScript)
-#endif
 /* ADDRESS: GOLDTL 0x004102a0 */
 /* ADDRESS: GOLDDETL 0x0040f0a0 */
 /* ADDRESS: GOLD 0x0040f390 */
@@ -1922,8 +1913,8 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 	p = *emitter;
 	if (!m_is_tracked(p)) {
 		evt_LogScriptError(
-			*(void**) &evt_CurrentScript,
-			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
 			"SetEmitterAcceleration: invalid handle..."
 		);
 		return 0;
@@ -1936,9 +1927,6 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 	*(float*) (p + EMITTER_ACCELERATION_OFFSET + 8) = scaledZ;
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef evt_CurrentScript
-#endif
 #if defined(REBREW_GOLD)
 #undef m_is_tracked
 #endif

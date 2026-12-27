@@ -70,8 +70,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `InitializeLogAndErrorHandler` | C source | RELOC | GOLDTL `0x0041d6b0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
-| `ShutdownClientLogAndErrorHandler` | C source | RELOC | GOLDTL `0x0041d850` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `InitializeLogAndErrorHandler` | C source | EXACT | GOLDTL `0x0041d6b0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `ShutdownClientLogAndErrorHandler` | C source | EXACT | GOLDTL `0x0041d850` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 
 ## Sub-machines
 

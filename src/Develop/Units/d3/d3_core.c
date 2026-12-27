@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_anim.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/Units/d3/d3_building_anim_slot.h"
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
@@ -13,17 +14,16 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_input.h"
 #include "Develop/Units/d3/d3_d3d.h"
-#include <stdio.h>
 #if !defined(REBREW_GOLD)
 #include "Develop/Units/Error/error_message.h"
 #endif
 #include "Develop/Units/d3/client_d3_dialog.h"
 #include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_texture_formats.h"
-#include "Develop/Units/dd_vesa/dd_device.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
+#if !defined(REBREW_GOLD)
 #include "Develop/Units/vfs/vfs.h"
-#include <stdlib.h>
+#endif
 #include <windows.h>
 #include "Develop/Units/d3/d3_sorted_triangles.h"
 /* clang-format on */
@@ -49,14 +49,13 @@ typedef struct D3_SCREEN_VERTEX {
 
 typedef int(__stdcall* D3D_SET_TEXTURE)(void*, unsigned int, void*);
 
-extern float g_fc5338;
-extern unsigned int g_6334a0;
-extern int d3_FrameTextureBytes;
+extern int d3_FogColor;
+int d3_FrameTextureBytes;
 extern unsigned char d3_TexturingDisabled;
-extern float d3_DepthScale;
-extern float d3_TriangleDepthOffset;
-extern float d3_TriangleOffsetU;
-extern float d3_TriangleOffsetV;
+float d3_DepthScale;
+float d3_TriangleDepthOffset;
+float d3_TriangleOffsetU;
+float d3_TriangleOffsetV;
 
 /* Writes one screen vertex with the texture coordinates at uv. Clobbers eax, edx, esi and edi. Asm because the original
  * is (docs/handwritten-asm.md). */
@@ -184,15 +183,19 @@ void d3_RenderSortedTrianglesHW(void)
 	texture = 0;
 	d3_FrameTextureBytes = 0;
 	d3_TextureSwitchCount = 0;
-	near_depth = d3_FrameMinDepth > 0.0f ? d3_FrameMinDepth : 0.0f;
-	d3_DepthScale = 1.0f / (g_fc5338 + 50.0f - near_depth);
-	d3d_BeginScene(d3_FogEnabled, g_6334a0, 1);
+	near_depth = d3_FrameDepthBuffers.d3_FrameMinDepth > 0.0f ? d3_FrameDepthBuffers.d3_FrameMinDepth : 0.0f;
+	d3_DepthScale = 1.0f / (d3_FrameDepthBuffers.d3_FrameMaxDepth + 50.0f - near_depth);
+	d3d_BeginScene(d3_FogEnabled, d3_FogColor, 1);
 	storage = d3d_GetVertexBufferStorage(&buffer, &limit);
 	limit -= 0x80;
 	next = (D3_SCREEN_VERTEX*) buffer;
 	count = 0;
 	for (i = 0; i < d3_PolyListCount; i++) {
+#if defined(REBREW_GOLD)
+		triangle = ((D3_QUEUE_ENTRY*) d3_PolyList1)[i].triangle;
+#else
 		triangle = g_fc2de0[i].triangle;
+#endif
 		planes = triangle->planes;
 		triangle_uv = triangle->uv;
 		if (texture != triangle->texture) {
@@ -235,8 +238,9 @@ void d3_RenderSortedTrianglesHW(void)
 		if (texture != 0) {
 			float scroll;
 
-			d3_TriangleOffsetU = d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
-			scroll = d3_TextureScrollUOffsets[texture->scroll_v & 0x1f];
+			d3_TriangleOffsetU =
+				ts_texture_Globals.d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
+			scroll = ts_texture_Globals.d3_TextureScrollUOffsets[texture->scroll_v & 0x1f];
 			d3_TriangleOffsetV = scroll + triangle->offset_v;
 		}
 		else {
@@ -295,8 +299,10 @@ void d3_RenderSortedTrianglesHW(void)
 					vertex = list[k];
 					if ((vertex->status.clip_flags & 0x80) == 0) {
 						reciprocal = 1.0f / vertex->z;
-						vertex->screen_x = d3_ProjectionDist * vertex->x * reciprocal + d3_ViewportCenterX;
-						vertex->screen_y = d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
+						vertex->screen_x = d3_FrameDepthBuffers.d3_ProjectionDist * vertex->x * reciprocal +
+										   d3_SceneCtxData.d3_ViewportCenterX;
+						vertex->screen_y =
+							d3_ScanHeadStorage.d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
 					}
 				}
 				vertex = list[0];
@@ -628,7 +634,9 @@ typedef struct PoseState {
 
 /* forward decl removed: d3_SetNodePosition defined below */
 /* forward decl removed: d3_SetObjectRotation defined below */
+#if defined(REBREW_GOLDTL) || defined(REBREW_GOLD)
 int strcmp(const char* a, const char* b);
+#endif
 char* strcpy(char* a, const char* b);
 
 #pragma optimize("y", off)
@@ -1038,8 +1046,7 @@ void d3_EvalAnimSlotPosition(D3_ANIMATION_CAMERA_STATE* cam, D3_ANIMATION_PATH_S
 			acc[2] += d[2];
 		}
 		if (cur == key) {
-			t -= curt;
-			f = (float) t / (float) keylen;
+			f = (float) (t - curt) / (float) keylen;
 		}
 		else {
 			f = (float) t / (float) keylen;
@@ -2294,6 +2301,7 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 
 /* --- d3_FindAnimByName.c --- */
 #if defined(REBREW_GOLD)
+extern char d3_AnimListTailSentinel[360];
 
 /* ADDRESS: GOLD 0x00433f40 */
 /* ADDRESS: GOLDDE 0x00433f40 */
@@ -2301,8 +2309,8 @@ char* d3_FindAnimByName(const char* name)
 {
 	char* node;
 
-	node = d3_AnimListHead;
-	while (node != (char*) d3_AnimListSentinel) {
+	node = (*(char**) (d3_AnimListTailSentinel + 0x160));
+	while (node != (char*) d3_SceneCtxData.d3_AnimListSentinel) {
 		if (stricmp(name, node) == 0) {
 			return node;
 		}
@@ -2318,7 +2326,8 @@ char* d3_FindAnimByName(const char* name)
 {
 	char* p;
 
-	for (p = d3_AnimListHead; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
+	for (p = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)); p != d3_SceneCtxData.d3_AnimListSentinel;
+		 p = *(char**) (p + 0x160)) {
 		if (strcmpi(name, p) == 0) {
 			return p;
 		}
@@ -2729,9 +2738,9 @@ char* d3_CreateMorphAnimation(
 				*(int*) (*(int*) (animation + 0x15c) + 0xdc) = *(int*) (target_frame + 0x1c);
 			}
 		}
-		((D3_ANIM*) animation)->previous = d3_AnimListTail;
-		d3_AnimListTail = animation;
-		((D3_ANIM*) animation)->next = d3_AnimListSentinel;
+		((D3_ANIM*) animation)->previous = (*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164));
+		(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164)) = animation;
+		((D3_ANIM*) animation)->next = d3_SceneCtxData.d3_AnimListSentinel;
 		*(char**) (((D3_ANIM*) animation)->previous + 0x160) = animation;
 	}
 	return animation;
@@ -2743,12 +2752,14 @@ unsigned int d3_AnimCacheBudget = 0x400000;
 
 /* --- d3_CreateMorphAnimation.c --- */
 #if !defined(REBREW_GOLD)
-
 #pragma intrinsic(memcpy, strcpy, strcmp)
 
 /* forward decl removed: m_alloc from m_alloc.h */
 void m_FreeTracked(void* p);
 int _ftol(void);
+#if defined(REBREW_GOLDDETL)
+void m_FreeTracked(void* p);
+#endif
 
 /* Native 3D morph vertex record (SIZE 0xc). */
 struct D3_MORPH_POINT {
@@ -3120,9 +3131,9 @@ char* d3_CreateMorphAnimation(
 				*(int*) (*(int*) (p + 0x15c) + 0xdc) = *(int*) (target_frame + 0x1c);
 			}
 		}
-		*(char**) (p + 0x164) = d3_AnimListTail;
-		d3_AnimListTail = p;
-		*(char**) (p + 0x160) = d3_AnimListSentinel;
+		*(char**) (p + 0x164) = (*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164));
+		(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164)) = p;
+		*(char**) (p + 0x160) = d3_SceneCtxData.d3_AnimListSentinel;
 		*(char**) (*(char**) (p + 0x164) + 0x160) = p;
 	}
 	return p;
@@ -3192,7 +3203,9 @@ void d3_ReleaseAnim(char* a, char force)
 			return;
 		}
 		((D3_ANIM*) a)->reference_count = 0;
-		for (e = *(char**) ((char*) &d3_AnimListHead); e != d3_AnimListSentinel; e = *(char**) (e + 0x160)) {
+		for (e = *(char**) ((char*) &(*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)));
+			 e != d3_SceneCtxData.d3_AnimListSentinel;
+			 e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
 				n += d3_GetAnimSize(e);
 			}
@@ -3227,7 +3240,15 @@ char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
 	while (cached_bytes > cache_budget) {
 		oldest_unused = 0;
 		oldest_tick = (*(unsigned int*) &d3_CurrentTick);
-		for (animation = d3_AnimListHead; animation != d3_AnimListSentinel; animation = ((D3_ANIM*) animation)->next) {
+#if defined(REBREW_GOLD)
+		for (animation = (*(char**) (d3_AnimListTailSentinel + 0x160));
+			 animation != d3_SceneCtxData.d3_AnimListSentinel;
+			 animation = ((D3_ANIM*) animation)->next) {
+#else
+		for (animation = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160));
+			 animation != d3_SceneCtxData.d3_AnimListSentinel;
+			 animation = ((D3_ANIM*) animation)->next) {
+#endif
 			if (((D3_ANIM*) animation)->reference_count == 0 &&
 				(unsigned int) ((D3_ANIM*) animation)->last_used_tick <= oldest_tick) {
 				oldest_tick = (unsigned int) ((D3_ANIM*) animation)->last_used_tick;
@@ -3278,7 +3299,8 @@ void d3_ReleaseAnim(char* a, char force)
 			return;
 		}
 		((D3_ANIM*) a)->reference_count = 0;
-		for (e = d3_AnimListHead; e != (char*) d3_AnimListSentinel; e = *(char**) (e + 0x160)) {
+		for (e = (*(char**) (d3_AnimListTailSentinel + 0x160)); e != (char*) d3_SceneCtxData.d3_AnimListSentinel;
+			 e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
 				n += d3_GetAnimSize(e);
 			}

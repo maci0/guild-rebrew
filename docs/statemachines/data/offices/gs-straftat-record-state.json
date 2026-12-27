@@ -196,14 +196,14 @@
       "to": "held",
       "event": "hold",
       "doc": "A trial starts: the crimes of the accused for which the accuser holds evidence are reserved for this trial.",
-      "src": "cm_UpdateStraftatState:16"
+      "src": "cm_UpdateStraftatState:17"
     },
     {
       "from": "held",
       "to": "active",
       "event": "unhold",
       "doc": "The trial released the crime without a verdict on it, so it is on file again.",
-      "src": "cm_UpdateStraftatState:28"
+      "src": "cm_UpdateStraftatState:29"
     },
     {
       "from": "active",
@@ -232,7 +232,7 @@
       ],
       "returns": "0",
       "doc": "The crime expired or the removal was forced. It is erased: the neighbourhood's crime level drops, all evidence for it is destroyed, and a local player who held evidence is told that it expired unless the removal was forced.",
-      "src": "gs_RemoveStraftat:37"
+      "src": "gs_RemoveStraftat:44"
     },
     {
       "from": "held",
@@ -258,7 +258,7 @@
       ],
       "returns": "1",
       "doc": "The crime has run out of life but a trial holds it, so ageing cannot erase it. Only a forced removal can.",
-      "src": "gs_RemoveStraftat:18"
+      "src": "gs_RemoveStraftat:19"
     },
     {
       "from": "held",
@@ -273,7 +273,7 @@
       ],
       "returns": "0",
       "doc": "A forced removal erases the crime and all evidence for it, even during its trial. Nobody is notified.",
-      "src": "gs_RemoveStraftat:37"
+      "src": "gs_RemoveStraftat:44"
     },
     {
       "from": "free",

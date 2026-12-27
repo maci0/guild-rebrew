@@ -145,7 +145,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat0aBuildGate:9",
+      "src": "d2_CheckTutCh3Cat0aBuildGate:10",
       "doc": "The player placed the asked-for building."
     },
     {
@@ -156,7 +156,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat0aBuildGate:9",
+      "src": "d2_CheckTutCh3Cat0aBuildGate:10",
       "doc": "Another building of the right category keeps the step at 2."
     },
     {
@@ -211,7 +211,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat12BuyGate:14",
+      "src": "d2_CheckTutCh3Cat12BuyGate:15",
       "doc": "The player bought a category 0x12 building of their own."
     },
     {
@@ -222,7 +222,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat12BuyGate:14",
+      "src": "d2_CheckTutCh3Cat12BuyGate:15",
       "doc": "A further purchase of a category 0x12 building of their own is accepted and keeps the step at 3."
     },
     {

@@ -73,9 +73,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ReloadAllTextures` | C source | RELOC | GOLDTL `0x0045cfa0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
-| `d3_ReloadAllTextures` | C source | RELOC | GOLD `0x00461080` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
-| `d3_ShutdownTextures` | C source | RELOC | GOLDTL `0x0045c110` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ReloadAllTextures` | C source | EXACT | GOLDTL `0x0045cfa0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ReloadAllTextures` | C source | EXACT | GOLD `0x00461080` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ShutdownTextures` | C source | EXACT | GOLDTL `0x0045c110` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Sub-machines
 

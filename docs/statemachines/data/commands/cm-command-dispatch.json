@@ -131,7 +131,7 @@
       "to": "out-of-range",
       "event": "exec",
       "guard": "cmd >= 0x6a",
-      "doc": "The id is not a known command, which only happens with a corrupt or foreign packet. It is thrown away. Server twin: cm_ProcessCommandQueue:67 and cm_ProcessCommandQueue:123.",
+      "doc": "The id is not a known command, which only happens with a corrupt or foreign packet. It is thrown away. Server twin: cm_ProcessCommandQueue:66 and cm_ProcessCommandQueue:122.",
       "src": "cm_ExecCommand:76"
     },
     {

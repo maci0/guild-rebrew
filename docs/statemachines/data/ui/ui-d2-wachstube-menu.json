@@ -110,14 +110,14 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
-      "src": "d2_RunWachstubeMenu:24"
+      "src": "d2_RunWachstubeMenu:28"
     },
     {
       "from": "in-lager",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeMenu:24"
+      "src": "d2_RunWachstubeMenu:28"
     },
     {
       "from": "idle",
@@ -131,14 +131,14 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
-      "src": "d2_RunWachstubeMenu:27"
+      "src": "d2_RunWachstubeMenu:31"
     },
     {
       "from": "in-transport",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeMenu:27"
+      "src": "d2_RunWachstubeMenu:31"
     },
     {
       "from": "idle",
@@ -152,14 +152,14 @@
         "d2_RunEquipmentDialog"
       ],
       "doc": "The player clicked contact_AUSRUESTEN (equip) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view.",
-      "src": "d2_RunWachstubeMenu:30"
+      "src": "d2_RunWachstubeMenu:34"
     },
     {
       "from": "in-ausruesten",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeMenu:30"
+      "src": "d2_RunWachstubeMenu:34"
     },
     {
       "from": "idle",
@@ -173,14 +173,14 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicked contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
-      "src": "d2_RunWachstubeMenu:33"
+      "src": "d2_RunWachstubeMenu:37"
     },
     {
       "from": "in-regen",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeMenu:33"
+      "src": "d2_RunWachstubeMenu:37"
     },
     {
       "from": "idle",

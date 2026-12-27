@@ -96,7 +96,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_WriteSceneNodeTree` | C source | RELOC | GOLDTL `0x00446540` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
+| `d3_WriteSceneNodeTree` | C source | EXACT | GOLDTL `0x00446540` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 | `wr_object` | C source | RELOC | GOLD `0x0044a2c0` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 
 ## Notes

@@ -127,7 +127,7 @@
         "counted = 0"
       ],
       "doc": "A new pass clears the mark of every model, animation or texture slot whose kind is not kept.",
-      "src": "d3_ResetMemoryCountFlags:9"
+      "src": "d3_ResetMemoryCountFlags:11"
     },
     {
       "from": "marked",

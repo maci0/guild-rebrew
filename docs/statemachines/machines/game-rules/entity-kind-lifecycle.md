@@ -86,9 +86,9 @@ stateDiagram-v2
 | 14 | 3 or 9 Adult citizen or replaced record | inherit | `got_buildings` | 4 Immigrant | Same rule for kinds 3 and 9: inherited buildings make the heir kind 4. | `kind = 4` | `cm_RequestMoveCredits` `cm_RequestChangeAttribute` | `0x00509c4d` |
 | 15 | 8 Child of a family | succeed |  | 9 Replaced record | Succession: the heir's data moves into the dead player's slot (which keeps id, kind and slot index, so the player goes on as the heir). The old heir slot gets the deceased's data, kind 9, and is killed. | `kind = 9` | `gm_LookupEntityRecordById` `gm_ResetMissionEntry` `gm_AssignBuildingOwner` `gm_CalcPersonWealth` `he_FreeActionsByKind` `he_ClearEntityActions` `amt_ClearEntityOffices` `gm_KillSpieler` | `0x00509891` |
 | 16 | 6 or 7 Human player | succeed |  | 6 or 7 Human player | Seen from the player slot: it now holds the heir, with 4 action points, cleared per round flags and the deceased's wealth figure and kind 9 objects (heirlooms). |  | `gm_CalcPersonWealth` `gm_AddObjekt` | `0x005099b0` |
-| 17 | 6 or 7 Human player | dynasty-lost | `kind == 6 && !alive && players_left` | 5 Computer dynasty | A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here. | `kind = 5` | `he_FreeAction` `cut_FreeCutscene` | `gm_ResetDynastySlot:59` |
-| 18 | 6 or 7 Human player | dynasty-lost | `!players_left` | Game over | No living human player is left, so the game ends. | `game_over = 1` |  | `gm_ResetDynastySlot:37` |
-| 19 | 6 or 7 Human player | dynasty-lost |  | 6 or 7 Human player | The slot is alive or is of kind 7; nothing changes. |  |  | `gm_ResetDynastySlot:40` |
+| 17 | 6 or 7 Human player | dynasty-lost | `kind == 6 && !alive && players_left` | 5 Computer dynasty | A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here. | `kind = 5` | `he_FreeAction` `cut_FreeCutscene` | `gm_ResetDynastySlot:61` |
+| 18 | 6 or 7 Human player | dynasty-lost | `!players_left` | Game over | No living human player is left, so the game ends. | `game_over = 1` |  | `gm_ResetDynastySlot:38` |
+| 19 | 6 or 7 Human player | dynasty-lost |  | 6 or 7 Human player | The slot is alive or is of kind 7; nothing changes. |  |  | `gm_ResetDynastySlot:41` |
 
 ## Events
 
@@ -119,13 +119,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateActiveEntities` | native disassembly | RELOC | GOLDTL `0x004ff0f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `gm_TransferEntityBuildings` | native disassembly | RELOC | GOLDTL `0x005099e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_TransferDynastyEstate` | native disassembly | RELOC | GOLDTL `0x00509620` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_ResetDynastySlot` | C source | RELOC | GOLDTL `0x005413d0` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
-| `gm_UpdateEntityPregnancy` | C source | RELOC | GOLDTL `0x004ff490` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_UpdateActiveEntities` | native disassembly | EXACT | GOLDTL `0x004ff0f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_TransferEntityBuildings` | native disassembly | EXACT | GOLDTL `0x005099e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_TransferDynastyEstate` | native disassembly | EXACT | GOLDTL `0x00509620` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ResetDynastySlot` | C source | EXACT | GOLDTL `0x005413d0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `gm_UpdateEntityPregnancy` | C source | EXACT | GOLDTL `0x004ff490` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_IsNpcEntityState` | C source | EXACT | GOLDTL `0x0047d220` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
-| `gm_AllocClientSpieler` | native disassembly | RELOC | GOLD `0x00507690` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocClientSpieler` | native disassembly | EXACT | GOLD `0x00507690` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines
 

@@ -40,7 +40,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Bit clear | call |  | Bit clear | The call did not find anything to decide about; the master may try again. | `skipped = 0` |  | `ai_UpgradeMasterBuilding:24` |
-| 1 | Bit clear | pass-complete |  | Bit set | The master bought a component, or decided it could not. | `skipped = 0` |  | `ai_UpgradeMasterBuilding:176` |
+| 1 | Bit clear | pass-complete |  | Bit set | The master bought a component, or decided it could not. | `skipped = 0` |  | `ai_UpgradeMasterBuilding:185` |
 | 2 | Bit set | call |  | Bit set | The master is done for this round; the call returns at once. | `skipped = 1` |  | `ai_UpgradeMasterBuilding:24` |
 | 3 | Bit set | pass-complete |  | Bit set | Cannot be reached in the game: the call returns at the bit test first. | `skipped = 1` |  | `ai_UpgradeMasterBuilding:24` |
 | 4 | Bit set | round-change |  | Bit clear | The new round clears the bit; the master may buy again. | `skipped = 0` |  | `gm_RunRoundUpdate:21` |
@@ -63,10 +63,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpgradeMasterBuilding` | C source | RELOC | GOLDTL `0x00487470` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
-| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
+| `ai_UpgradeMasterBuilding` | C source | EXACT | GOLDTL `0x00487470` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- The same bit is set by ai_CalcMeisterBank:144, ai_MeisterCollectTrans:147,180,236, ai_RequestAusbauUpgrade:43 and gm_TryAutoUpgradeBuildingSlots:95, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:119,151,208, ai_RequestAusbauUpgrade:8 and gm_TryAutoUpgradeBuildingSlots:17. ai_ManageMeisterWorkers:93 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
+- The same bit is set by ai_CalcMeisterBank:150, ai_MeisterCollectTrans:151,185,247, ai_RequestAusbauUpgrade:44 and gm_TryAutoUpgradeBuildingSlots:97, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:122,155,218, ai_RequestAusbauUpgrade:8 and gm_TryAutoUpgradeBuildingSlots:17. ai_ManageMeisterWorkers:99 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
 - gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round.

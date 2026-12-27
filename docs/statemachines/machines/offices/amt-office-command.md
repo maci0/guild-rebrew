@@ -94,13 +94,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_SendOfficeCommand` | C source | RELOC | GOLDTL `0x004e8240` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_VacateOfficeSlot` | C source | RELOC | GOLDTL `0x004e81a0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_AssignEntityOfficeDefault` | C source | RELOC | GOLDTL `0x004e81c0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_AssignOfficeHolder` | C source | RELOC | GOLDTL `0x004e8210` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeRequest` | C source | RELOC | GOLDTL `0x004e82d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_SendOfficeCommand` | C source | EXACT | GOLDTL `0x004e8240` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_VacateOfficeSlot` | C source | EXACT | GOLDTL `0x004e81a0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_AssignEntityOfficeDefault` | C source | EXACT | GOLDTL `0x004e81c0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_AssignOfficeHolder` | C source | EXACT | GOLDTL `0x004e8210` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ValidateOfficeRequest` | C source | EXACT | GOLDTL `0x004e82d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateCommand` | C source | EXACT | SERVER `0x1000b440` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `cm_ClientExExecuteOffice` | C source | RELOC | GOLDTL `0x004cc450` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ClientExExecuteOffice` | C source | EXACT | GOLDTL `0x004cc450` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

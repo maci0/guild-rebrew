@@ -81,25 +81,25 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleResidence3Privilege` | C source | RELOC | GOLDTL `0x004f77b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleSkill3Rank4Privilege` | C source | RELOC | GOLDTL `0x004f7890` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleRank5DomizilPrivilege` | C source | RELOC | GOLDTL `0x004f7a50` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleSkill3Rank5Privilege` | C source | RELOC | GOLDTL `0x004f7b20` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleOfficeIncomePrivilege` | C source | RELOC | GOLDTL `0x004f7e70` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleOffice0x0bPrivilege` | C source | RELOC | GOLDTL `0x004f84a0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleTrialImmunityPrivilege` | C source | RELOC | GOLDTL `0x004f8570` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilegeSlot23` | C source | RELOC | GOLDTL `0x004f8660` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilege24` | C source | RELOC | GOLDTL `0x004f8730` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilege25` | C source | RELOC | GOLDTL `0x004f8800` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleOfficeAppealPrivilege` | C source | RELOC | GOLDTL `0x004f89b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilegeSlot32` | C source | RELOC | GOLDTL `0x004f8e60` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleSpionageDurationPrivilege` | C source | RELOC | GOLDTL `0x004f93f0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleRank8Privilege` | C source | RELOC | GOLDTL `0x004f9ca0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleRank9Privilege` | C source | RELOC | GOLDTL `0x004f9d80` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilege51` | C source | RELOC | GOLDTL `0x004fa090` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilege52` | C source | RELOC | GOLDTL `0x004fa160` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandlePrivilegeSlot56` | C source | RELOC | GOLDTL `0x004fa460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `gm_HandleRankBelow3Privilege` | native disassembly | RELOC | GOLDTL `0x004f7310` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleResidence3Privilege` | C source | EXACT | GOLDTL `0x004f77b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleSkill3Rank4Privilege` | C source | EXACT | GOLDTL `0x004f7890` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleRank5DomizilPrivilege` | C source | EXACT | GOLDTL `0x004f7a50` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleSkill3Rank5Privilege` | C source | EXACT | GOLDTL `0x004f7b20` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleOfficeIncomePrivilege` | C source | EXACT | GOLDTL `0x004f7e70` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleOffice0x0bPrivilege` | C source | EXACT | GOLDTL `0x004f84a0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleTrialImmunityPrivilege` | C source | EXACT | GOLDTL `0x004f8570` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandlePrivilegeSlot23` | C source | EXACT | GOLDTL `0x004f8660` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandlePrivilege24` | C source | EXACT | GOLDTL `0x004f8730` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandlePrivilege25` | C source | EXACT | GOLDTL `0x004f8800` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleOfficeAppealPrivilege` | C source | EXACT | GOLDTL `0x004f89b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandlePrivilegeSlot32` | C source | EXACT | GOLDTL `0x004f8e60` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleSpionageDurationPrivilege` | C source | EXACT | GOLDTL `0x004f93f0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleRank8Privilege` | C source | EXACT | GOLDTL `0x004f9ca0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleRank9Privilege` | C source | EXACT | GOLDTL `0x004f9d80` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandlePrivilege51` | C source | EXACT | GOLDTL `0x004fa090` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandlePrivilege52` | C source | EXACT | GOLDTL `0x004fa160` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandlePrivilegeSlot56` | C source | EXACT | GOLDTL `0x004fa460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_HandleRankBelow3Privilege` | native disassembly | EXACT | GOLDTL `0x004f7310` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Notes
 

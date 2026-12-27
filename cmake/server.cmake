@@ -33,6 +33,10 @@ endfunction()
 function(rebrew_add_server target bss_target source_var)
   add_library(${target} SHARED ${${source_var}})
   add_library(${bss_target} STATIC "${PROJECT_SOURCE_DIR}/src/bss_layout/bss_late.c")
+  target_include_directories(${bss_target} PRIVATE
+    "${PROJECT_SOURCE_DIR}/src/Develop"
+    "${PROJECT_SOURCE_DIR}/src")
+  target_compile_definitions(${bss_target} PRIVATE REBREW_SERVER)
   target_include_directories(${target} PRIVATE
     # src/Develop mirrors the original source tree. src/ also holds build scaffolding.
     "${PROJECT_SOURCE_DIR}/src/Develop"

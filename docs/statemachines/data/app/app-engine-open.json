@@ -190,7 +190,7 @@
         "eval_ObjektPreis2Credits"
       ],
       "doc": "Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown.",
-      "src": "main_OpenEngine:35"
+      "src": "main_OpenEngine:42"
     },
     {
       "from": "sound",
@@ -210,7 +210,7 @@
         "main_PreloadSound"
       ],
       "doc": "A failed sb_Init switches sound and music off but the remaining sound setup still runs.",
-      "src": "main_OpenEngine:52"
+      "src": "main_OpenEngine:59"
     },
     {
       "from": "sound",
@@ -230,7 +230,7 @@
         "main_PreloadSound"
       ],
       "doc": "Sound is enabled and the sound bank started, so effects and the system sample bank are loaded.",
-      "src": "main_OpenEngine:50"
+      "src": "main_OpenEngine:57"
     },
     {
       "from": "sound",
@@ -240,7 +240,7 @@
         "music_on = music_enabled"
       ],
       "doc": "Sound is switched off in game.INI; no sound system is started.",
-      "src": "main_OpenEngine:50"
+      "src": "main_OpenEngine:57"
     },
     {
       "from": "music",
@@ -252,7 +252,7 @@
         "msx_ApplyAudioSettings"
       ],
       "doc": "Music is enabled; the music drivers start and the track path is set.",
-      "src": "main_OpenEngine:64"
+      "src": "main_OpenEngine:71"
     },
     {
       "from": "music",
@@ -261,7 +261,7 @@
         "msx_ApplyAudioSettings"
       ],
       "doc": "No music; only the stored volume settings are applied.",
-      "src": "main_OpenEngine:69"
+      "src": "main_OpenEngine:76"
     },
     {
       "from": "subsystems",
@@ -281,7 +281,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared.",
-      "src": "main_OpenEngine:70"
+      "src": "main_OpenEngine:77"
     },
     {
       "from": "fade",
@@ -292,7 +292,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The loading picture is still fading to black; another frame is drawn.",
-      "src": "main_OpenEngine:85"
+      "src": "main_OpenEngine:100"
     },
     {
       "from": "fade",
@@ -303,7 +303,7 @@
         "d2_ReleaseOverlaySprite"
       ],
       "doc": "The screen is black; the fade sprite is released.",
-      "src": "main_OpenEngine:87"
+      "src": "main_OpenEngine:102"
     },
     {
       "from": "scripts",
@@ -322,7 +322,7 @@
         "main_PumpWindowMessages"
       ],
       "doc": "Script commands are registered and settings applied; the function reports success.",
-      "src": "main_OpenEngine:129"
+      "src": "main_OpenEngine:144"
     }
   ],
   "notes": [

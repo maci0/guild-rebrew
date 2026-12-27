@@ -103,22 +103,22 @@
       "to": "turn-neg",
       "event": "new-waypoint",
       "guard": "yaw_mrad < 0",
-      "doc": "Also the exact end retarget, which stores -1.0 (ch_UpdateWalkOnPath:147).",
-      "src": "ch_UpdateWalkOnPath:186"
+      "doc": "Also the exact end retarget, which stores -1.0 (ch_UpdateWalkOnPath:149).",
+      "src": "ch_UpdateWalkOnPath:188"
     },
     {
       "from": "*",
       "to": "turn-pos",
       "event": "new-waypoint",
       "guard": "yaw_mrad > 0",
-      "src": "ch_UpdateWalkOnPath:186",
+      "src": "ch_UpdateWalkOnPath:188",
       "doc": "The new waypoint lies on the positive side of the character's heading."
     },
     {
       "from": "*",
       "to": "straight",
       "event": "new-waypoint",
-      "src": "ch_UpdateWalkOnPath:186",
+      "src": "ch_UpdateWalkOnPath:188",
       "doc": "The new waypoint lies straight ahead."
     },
     {

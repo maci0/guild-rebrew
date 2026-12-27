@@ -63,7 +63,7 @@
         "step = 0"
       ],
       "doc": "The cross fade starts with the old background visible.",
-      "src": "d2_StepFadeOverlay:5"
+      "src": "d2_StepFadeOverlay:6"
     },
     {
       "from": "blending",
@@ -77,7 +77,7 @@
         "d2_SetBlitParams"
       ],
       "doc": "The picture is drawn a little stronger over the old background.",
-      "src": "d2_StepFadeOverlay:9"
+      "src": "d2_StepFadeOverlay:10"
     },
     {
       "from": "blending",
@@ -87,7 +87,7 @@
         "step += 8"
       ],
       "doc": "The blend is complete, so the picture is copied as it is.",
-      "src": "d2_StepFadeOverlay:19"
+      "src": "d2_StepFadeOverlay:20"
     },
     {
       "from": "holding",
@@ -102,7 +102,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The hold time is over. The element and both pictures are freed and the dword at 0xf8abc8 is cleared.",
-      "src": "d2_StepFadeOverlay:28"
+      "src": "d2_StepFadeOverlay:29"
     },
     {
       "from": "holding",
@@ -112,7 +112,7 @@
         "step += 8"
       ],
       "doc": "The finished picture stays on screen.",
-      "src": "d2_StepFadeOverlay:20"
+      "src": "d2_StepFadeOverlay:21"
     }
   ],
   "notes": [

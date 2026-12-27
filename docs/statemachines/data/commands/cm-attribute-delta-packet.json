@@ -151,7 +151,7 @@
         "count++",
         "err = 0"
       ],
-      "src": "cm_AppendPacketFieldDelta:21",
+      "src": "cm_AppendPacketFieldDelta:23",
       "doc": "One more field is added to the list."
     },
     {
@@ -161,8 +161,8 @@
       "actions": [
         "err = 1"
       ],
-      "doc": "The field does not fit into the packet (payload would reach 0x77 bytes) or has an unsupported width (cm_AppendPacketFieldDelta:14). It is left out and the caller is told.",
-      "src": "cm_AppendPacketFieldDelta:18"
+      "doc": "The field does not fit into the packet (payload would reach 0x77 bytes) or has an unsupported width (cm_AppendPacketFieldDelta:15). It is left out and the caller is told.",
+      "src": "cm_AppendPacketFieldDelta:19"
     },
     {
       "from": "building",

@@ -112,16 +112,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateCannonProjectiles` | C source | RELOC | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
-| `d3_UpdateAndRenderEffect` | native disassembly | RELOC | GOLDTL `0x00452740` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_CreateParticleEmitter` | C source | RELOC | GOLDTL `0x00454460` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_InitRenderVertexBuffer` | C source | RELOC | GOLDDETL `0x00447b30` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_UpdateMineExplosions` | native disassembly | RELOC | GOLDTL `0x004cf6b0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `d3_UpdateRockDebrisParticles` | C source | RELOC | GOLDTL `0x00418210` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `EvtSensenmann` | C source | RELOC | GOLDTL `0x00558e80` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `d3_UpdateSmokeParticles` | C source | RELOC | GOLDTL `0x00417f00` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_CreateSnowEffect` | C source | RELOC | GOLDTL `0x00416060` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `cut_UpdateActiveBombs` | C source | RELOC | GOLDTL `0x004cf180` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d3_UpdateCannonProjectiles` | C source | EXACT | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
+| `d3_UpdateAndRenderEffect` | native disassembly | EXACT | GOLDTL `0x00452740` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_CreateParticleEmitter` | C source | EXACT | GOLDTL `0x00454460` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_InitRenderVertexBuffer` | C source | EXACT | GOLDDETL `0x00447b30` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_UpdateMineExplosions` | native disassembly | EXACT | GOLDTL `0x004cf6b0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d3_UpdateRockDebrisParticles` | C source | EXACT | GOLDTL `0x00418210` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `EvtSensenmann` | C source | EXACT | GOLDTL `0x00558e80` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `d3_UpdateSmokeParticles` | C source | EXACT | GOLDTL `0x00417f00` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_CreateSnowEffect` | C source | EXACT | GOLDTL `0x00416060` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `cut_UpdateActiveBombs` | C source | EXACT | GOLDTL `0x004cf180` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Sub-machines
 

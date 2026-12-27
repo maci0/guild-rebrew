@@ -108,8 +108,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lb_ExLobbyClientCommand` | C source | RELOC | GOLDTL `0x004ce430` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_DispatchLobbyCommand` | C source | RELOC | GOLDTL `0x004cd980` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `lb_ExLobbyClientCommand` | C source | EXACT | GOLDTL `0x004ce430` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_DispatchLobbyCommand` | C source | EXACT | GOLDTL `0x004cd980` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

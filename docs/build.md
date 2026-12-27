@@ -9,7 +9,7 @@ Linux x86_64 packages (Debian/Ubuntu):
 
 ```sh
 sudo apt-get install git cmake make build-essential util-linux pkg-config libjson-c-dev
-sudo apt-get install llvm p7zip-full cabextract curl                       # clients + SDK extraction
+sudo apt-get install p7zip-full cabextract curl                            # SDK extraction
 sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck   # pre-commit hooks
 ```
 
@@ -22,7 +22,7 @@ unshare --user --map-root-user true
 
 `unshare` also requires rootless overlayfs, `openat2`, `pidfd_open`, and `close_range` ([toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend)). The optional Wine loader check requires `wine` and `i686-w64-mingw32-gcc` when the configured runner is Wine. Missing pre-commit hook executables fail commits.
 
-CMake runs pinned tools through `unshare` (`rebrew-project.toml`). The configured PE runner handles compilation/archives (`REBREW_PE_RUNNER` initializes from `REBREW_RUNNER`, defaulting to `wibo`; change an existing build via `-DREBREW_PE_RUNNER=<runner>`). Client links and server export generation/linking use the image's Wine so timestamps match the originals (pinned `wibo` uses current clock, which breaks raw server timestamp comparison). `RC.EXE` in the Processor Pack image compiles client resources; `llvm-mc` assembles client [data layout](../stubs/README.md#placeholder-stubs).
+CMake runs pinned tools through `unshare` (`rebrew-project.toml`). The configured PE runner handles compilation/archives (`REBREW_PE_RUNNER` initializes from `REBREW_RUNNER`, defaulting to `wibo`; change an existing build via `-DREBREW_PE_RUNNER=<runner>`). Client links and server export generation/linking use the image's Wine so timestamps match the originals (pinned `wibo` uses current clock, which breaks raw server timestamp comparison). `Europa1400Gold_TL.exe` runs a two-pass `LINK.EXE` link via [scripts/goldtl_link.py](../scripts/goldtl_link.py) inside a dedicated Rebrew warm session to reproduce its NB10 debug record and PE timestamp natively. `RC.EXE` in the Processor Pack image compiles client resources.
 
 ## Project environment
 
@@ -35,7 +35,7 @@ make setup-python   # Python loop only: dev sync + cmake-lint cache warm + git h
 make setup          # full native setup
 ```
 
-`make setup` verifies `uv`, `pre-commit`, `git`, `clang-format`, `clang-tidy`, `shellcheck`, `cmake` 3.21+ (reports older parsed versions), `crane`, `unshare`, `llvm-mc`, `7z`, `cabextract`, `wine`, and `i686-w64-mingw32-gcc` (`apt-get install wine gcc-mingw-w64-i686`; see [server gate](#run-the-server-gate)), then runs `uv sync --frozen --extra dev`, checks `rebrew --version`, imports pinned images, warms `cmake-lint` cache online (hook runs `uvx --offline`), and installs both git hooks. `make setup-python` skips native and clang tool probes.
+`make setup` verifies `uv`, `pre-commit`, `git`, `clang-format`, `clang-tidy`, `shellcheck`, `cmake` 3.21+ (reports older parsed versions), `crane`, `unshare`, `7z`, `cabextract`, `wine`, and `i686-w64-mingw32-gcc` (`apt-get install wine gcc-mingw-w64-i686`; see [server gate](#run-the-server-gate)), then runs `uv sync --frozen --extra dev`, checks `rebrew --version`, imports pinned images, warms `cmake-lint` cache online (hook runs `uvx --offline`), and installs both git hooks. `make setup-python` skips native and clang tool probes.
 
 ## Run the Python tests
 
@@ -153,7 +153,7 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build/golddetl \
 uv run --frozen cmake --build build/golddetl --config Release --target gildegold_tl --parallel "$(nproc)"
 ```
 
-The comparison link writes `GildeGold_TL.exe` and `GildeGold_TL.map` to `build/golddetl/`. Its unresolved game providers use the German comparison scaffold.
+The pure-C link (`/OPT:REF /OPT:ICF`, zero `.s` layout files) writes `GildeGold_TL.exe` and `GildeGold_TL.map` to `build/golddetl/`. CMake also appends the five `/OPT:REF`-stripped shared client TUs listed in `cmake/clients.cmake` (`debug.c`, `cmd_a_math.c`, `shp_blit.c`, `d3_memory.c`, `evt_world.c`) so `LINK.EXE` matches the reference pre-`/OPT:REF` library resolution and TU count.
 
 ## Link the German Gold client
 
@@ -167,8 +167,7 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build/goldde \
 uv run --frozen cmake --build build/goldde --config Release --target gildegold --parallel "$(nproc)"
 ```
 
-The comparison link writes `GildeGold.exe` and `GildeGold.map` to `build/goldde/`, using the
-placeholders in `stubs/goldde/`.
+The pure-C link (`/OPT:REF /OPT:ICF`, zero `.s` layout files) writes `GildeGold.exe` and `GildeGold.map` to `build/goldde/`. All four clients share only the PE resource files in `stubs/res/`.
 
 ## Build the server
 
@@ -211,7 +210,7 @@ Requires `wine` and `i686-w64-mingw32-gcc` (`sudo apt-get install wine gcc-mingw
 
 [scripts/gate.sh](../scripts/gate.sh) rebuilds `build/server.dll` and checks: build-tree integrity, functions, lint (Rebrew, Python, shell, C89 hygiene), toolchain alignment/pins, Wine load/exports, raw `cmp` equality, PE geometry (`.text` VirtualSize `0x22846`, 100 imports via `verify --whole-binary` and `rebrew binary pe`), and `d3dx8.lib` screening for GoldTL/GoldDETL when `references/dxsdk8/lib/d3dx8.lib` exists (skipped if absent).
 
-When both `original/Europa1400Gold_TL.exe` and `references/dxsdk8/lib/d3dx8.lib` exist, `scripts/gate.sh` also runs the `Europa1400Gold_TL.exe` raw-link gate in `build/consolidation-baseline-pp/` (override with `GOLDTL_BUILD_DIR`): rebuilds `europa1400gold_tl` in `Release`, requires full-file `cmp` byte identity against `original/Europa1400Gold_TL.exe` (2,850,888 bytes), checks `rebrew build check-tu-data` (0 flagged), checks `scripts/client_data_layout.py check goldtl` while `stubs/goldtl/data-layout.s` exists, and verifies `.text` placement and linked bytes with `rebrew verify --target Europa1400Gold_TL.exe --text --raw-link`. Skipped when either input is absent.
+When both `original/Europa1400Gold_TL.exe` and `references/dxsdk8/lib/d3dx8.lib` exist, `scripts/gate.sh` also runs the `Europa1400Gold_TL.exe` raw-link gate in `build/consolidation-baseline-pp/` (override with `GOLDTL_BUILD_DIR`): rebuilds `europa1400gold_tl` in `Release` (pure C89, zero `.s` layout files, two-pass NB10 PDB link via `scripts/goldtl_link.py`), requires full-file `cmp` byte identity against `original/Europa1400Gold_TL.exe` (2,850,888 bytes), checks `rebrew build check-tu-data` (0 flagged), verifies pure-C `COMMON` storage, and verifies `.text` placement and linked bytes with `rebrew verify --target Europa1400Gold_TL.exe --text --raw-link`. Skipped when either input is absent.
 
 The gate writes server and GoldTL verdicts to metadata; run only on stable sources:
 

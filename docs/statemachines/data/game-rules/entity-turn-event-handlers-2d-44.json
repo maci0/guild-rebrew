@@ -490,7 +490,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Sends action 0x4a (HE_RANDOM_GESELLE) for the chosen building with text id request.f4 + 0x12e7.",
-      "src": "gm_HandleMsg2eSendAction4a:61"
+      "src": "gm_HandleMsg2eSendAction4a:62"
     },
     {
       "from": "route",
@@ -534,7 +534,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Raises skill 1 of that worker by a second rand(10) + 5 roll unless 0xfc - skill is below the first roll, in which case by 0xfc - skill.",
-      "src": "gm_BoostRandomBuildingLevel:43"
+      "src": "gm_BoostRandomBuildingLevel:45"
     },
     {
       "from": "route",
@@ -574,7 +574,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0.",
-      "src": "gm_HandleMsg30DamageWorker:78"
+      "src": "gm_HandleMsg30DamageWorker:79"
     },
     {
       "from": "op-30",
@@ -589,7 +589,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Lowers skill 1 of that worker by the whole skill when it is below a first rand(10) + 5 roll, else by a second roll.",
-      "src": "gm_HandleMsg30DamageWorker:55"
+      "src": "gm_HandleMsg30DamageWorker:56"
     },
     {
       "from": "route",

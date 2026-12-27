@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Units/units_storage.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/sb_bank_sample_slot.h"
 #include "Develop/Units/Msx/sb_sample_bank.h"
@@ -9,10 +10,8 @@
 #include "Develop/Units/Msx/msx_handle_ops.h"
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include "Develop/Units/Msx/sbs_sample_entry.h"
 #include "Develop/Units/Msx/sbs_set_record.h"
-#endif
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,31 +26,28 @@ typedef SOUND_VOICE Voice;
 
 typedef SOUND_VOICE VOICE_ENTRY;
 
-extern char* sb_DummyVoice_sample;
 int msx_AllocateSampleHandle(int h, char* slot);
 
 Voice* sb_AllocVoice(void);
 
+int msx_SetSampleVolume(int sampleHandle, int volume);
+int msx_SetSamplePan(int sample_handle, int value);
+int msx_SetSampleLoopCount(int sample_handle, int value);
+int msx_InitSample(int sample_handle);
 #if defined(REBREW_GOLD)
-void msx_StartSamplePlayback(int sampleHandle);
+int msx_StartSamplePlayback(int sampleHandle);
 #else
-extern void msx_SetSampleVolume(int sampleHandle, int volume);
-void msx_SetSamplePan(int sample_handle, int value);
-void msx_SetSampleLoopCount(int sample_handle, int value);
-void msx_InitSample(int sample_handle);
 void msx_StartSample(int sampleHandle);
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 char* sbs_FindRootSample(char* sample_name);
 int sbs_DestroySB(void);
 char* sbs_FindSet(char*);
 long sbs_GetFileSize(char* path);
 int* sbs_GetLastRootSample(void);
-int sbs_GetAudioFormat(char*);
+int sbs_GetAudioFormat(const char*);
 int sbs_FreeSampleBank(char* set_name);
 int sbs_UnloadSoundBanks(char* sample_name);
-#endif
 SB_BANK_SAMPLE_SLOT* sb_FindSampleByName(SB_SAMPLE_BANK* bank, const char* name);
 int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot);
 int sb_StartVoice(int* voice, int fadeIn, int loopLimit);
@@ -60,27 +56,21 @@ void sb_StopVoice(int* voice, int fade);
 int sb_SampleFadeDuration = 3000;
 int sb_StopAllFadeDuration = 3000;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 char* sbs_BankManager = 0;
 int sbs_BankCount = 0;
-#endif
 int sb_MaxSampleMemory = 0;
 int MemUsed = 0;
 char* sb_BankListHead = 0;
 int sb_WaveDriver = 0;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void* sbs_ActivePreviewSample = 0;
 void* sbs_PreviewSampleData = 0;
-#endif
 char sb_SampleBasePath[256] = {0};
 char* sb_Voices = 0;
 int sb_VoiceCount = 0;
 int sb_VoicesFadingOut = 0;
-char sb_NullSampleBank[324];
-char sb_LogBuffer[256];
+SB_STORAGE sb_Storage;
 SOUND_VOICE sb_DummyVoice;
-char* sb_DummyVoice_sample;
 char sb_VoicePoolBase[64];
 
 /* ADDRESS: GOLD 0x00425bc0 */
@@ -97,7 +87,7 @@ int sb_Init(int id, int count, int channels, int bits, int rate)
 	if (sb_WaveDriver != 0) {
 		goto fail;
 	}
-	sb_DummyVoice_sample = sb_VoicePoolBase;
+	sb_DummyVoice.sample = sb_VoicePoolBase;
 	if (msx_OpenDigOutput(&sb_WaveDriver, channels, bits, rate) != 0) {
 		goto fail;
 	}
@@ -150,7 +140,7 @@ int sb_Init(int id, int count, int channels, int bits, int rate)
 			}
 		}
 		srand(time(0));
-		sprintf(sb_LogBuffer, "sblib successfully initialzied ! May use %d bytes of memory", id);
+		sprintf(sb_Storage.sb_LogBuffer, "sblib successfully initialzied ! May use %d bytes of memory", id);
 		return r;
 	}
 fail:
@@ -163,7 +153,7 @@ void d3snd_Shutdown(void)
 {
 	snd_ReleaseAllSampleBanks();
 	if ((*(int*) &sb_Voices) != 0) {
-		m_FreeTracked((*(int*) &sb_Voices));
+		m_FreeTracked((void*) (*(int*) &sb_Voices));
 		(*(int*) &sb_Voices) = 0;
 	}
 	if (sb_WaveDriver != 0) {
@@ -172,16 +162,13 @@ void d3snd_Shutdown(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00422140 */
 void msx_SetSampleFadeDuration(int value)
 {
 	sb_SampleFadeDuration = value;
 }
 
-#endif
-#if defined(REBREW_GOLD)
-#define msx_SetSampleVolume ((void (*)(int, int)) msx_SetSampleVolume)
 #endif
 /* ADDRESS: GOLDTL 0x00422150 */
 /* ADDRESS: GOLDDETL 0x0041f010 */
@@ -257,7 +244,7 @@ void sb_UpdateVoices(void)
 							if (voice_state->loop_count != 0) {
 								voice_state->loop_count--;
 							}
-							sb_StartVoice(voice_state, 0, voice_state->repeat_interval);
+							sb_StartVoice((int*) voice_state, 0, voice_state->repeat_interval);
 						}
 					}
 					else {
@@ -291,7 +278,7 @@ void sb_UpdateVoices(void)
 						);
 					}
 					else {
-						sb_StopVoice(voice_state, 0);
+						sb_StopVoice((int*) voice_state, 0);
 					}
 				}
 				voice_index++;
@@ -300,10 +287,6 @@ void sb_UpdateVoices(void)
 		sb_VoicesFadingOut = value == 0 ? 1 : 0;
 	}
 }
-#if defined(REBREW_GOLD)
-#define msx_SetSamplePan ((void (*)(int, int)) msx_SetSamplePan)
-#define msx_SetSampleLoopCount ((void (*)(int, int)) msx_SetSampleLoopCount)
-#endif
 /* ADDRESS: GOLDDETL 0x0041f320 */
 /* ADDRESS: GOLD 0x00426030 */
 /* ADDRESS: GOLDTL 0x00422460 */
@@ -315,7 +298,8 @@ Voice* sb_PrepareVoice(int bank_address, int sample_name_address)
 	if (sb_WaveDriver != 0) {
 		voice = sb_AllocVoice();
 		if (voice != 0) {
-			voice->sample = sb_FindSampleByName(bank_address, sample_name_address);
+			voice->sample =
+				(char*) sb_FindSampleByName((SB_SAMPLE_BANK*) bank_address, (const char*) sample_name_address);
 			if (voice->sample != 0) {
 				voice->callback = 0;
 				voice->loop_count = 1;
@@ -333,13 +317,8 @@ Voice* sb_PrepareVoice(int bank_address, int sample_name_address)
 	}
 	return &sb_DummyVoice;
 }
-#if defined(REBREW_GOLD)
-#undef msx_SetSampleLoopCount
-#undef msx_SetSamplePan
-#undef msx_SetSampleVolume
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004224f0 */
 void sb_ResetVoice(int* voice)
 {
@@ -422,14 +401,14 @@ Voice* sb_PreparePrioritizedVoice(char* bank, const char* name, int variation_in
 	}
 	voice = sb_AllocVoice();
 	if (voice != 0) {
-		voice->sample = sb_FindSampleByName(bank, name);
+		voice->sample = (char*) sb_FindSampleByName((SB_SAMPLE_BANK*) bank, name);
 		if (voice->sample != 0) {
 			if (bank == 0) {
 				bank = sb_FindSampleBank(voice->sample);
 			}
 			if (bank != 0 && ((SB_BANK_SAMPLE_SLOT*) voice->sample)->sample_type == 2) {
 				if (((SB_BANK_SAMPLE_SLOT*) voice->sample)->loaded_payload == 0) {
-					sb_LoadEntry(bank, voice->sample);
+					sb_LoadEntry(bank, (SB_BANK_SAMPLE_SLOT*) voice->sample);
 				}
 				if (((SB_BANK_SAMPLE_SLOT*) voice->sample)->loaded_payload != 0 &&
 					variation_index <
@@ -603,7 +582,7 @@ char* sb_FindSampleBank(char* sample_slot)
 
 	bank = (SB_SAMPLE_BANK*) sb_BankListHead;
 	if (sb_WaveDriver == 0) {
-		return sb_NullSampleBank;
+		return sb_Storage.sb_NullSampleBank;
 	}
 	for (; bank != 0; bank = bank->next_bank) {
 		for (sample_index = 0; sample_index < bank->sample_count; sample_index++) {
@@ -647,9 +626,6 @@ int sb_EnsureSampleMemory(int required_bytes)
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
-#define msx_InitSample ((void (*)(int)) msx_InitSample)
-#endif
 /* ADDRESS: GOLDDETL 0x0041f830 */
 /* ADDRESS: GOLD 0x00426540 */
 /* ADDRESS: GOLDTL 0x004229b0 */
@@ -687,9 +663,6 @@ Voice* sb_AllocVoice(void)
 	}
 	return oldest_available_voice;
 }
-#if defined(REBREW_GOLD)
-#undef msx_InitSample
-#endif
 
 /* ADDRESS: GOLD 0x00426630 */
 /* ADDRESS: GOLDTL 0x00422aa0 */
@@ -701,7 +674,7 @@ char* sb_GetLastBank(void)
 
 	bank = (SB_SAMPLE_BANK*) sb_BankListHead;
 	if (sb_WaveDriver == 0) {
-		return sb_NullSampleBank;
+		return sb_Storage.sb_NullSampleBank;
 	}
 	if (bank != 0) {
 		while (bank->next_bank != 0) {
@@ -770,7 +743,7 @@ int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 						}
 						else {
 							sprintf(
-								sb_LogBuffer,
+								sb_Storage.sb_LogBuffer,
 								"sb_LoadEntry: m_alloc schlug fehl f\xfcr %s",
 								sample_slot->sample_name
 							);
@@ -822,7 +795,7 @@ int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 									   (int) sizeof(SB_SAMPLE_BLOCK_HEADER);
 							sample_slot->last_play_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 							sprintf(
-								sb_LogBuffer,
+								sb_Storage.sb_LogBuffer,
 								"Variation %s loaded ! MemUsed is now %d bytes.",
 								sample_slot->sample_name,
 								MemUsed
@@ -873,7 +846,7 @@ SB_SAMPLE_BANK* sb_LoadSampleBank(char* bank_name, int preload_samples)
 	int sample_index;
 
 	if (sb_WaveDriver == 0) {
-		return (SB_SAMPLE_BANK*) sb_NullSampleBank;
+		return (SB_SAMPLE_BANK*) sb_Storage.sb_NullSampleBank;
 	}
 	bank = (SB_SAMPLE_BANK*) sb_FindBankByPath((int) bank_name);
 	if (bank == 0) {
@@ -903,11 +876,16 @@ SB_SAMPLE_BANK* sb_LoadSampleBank(char* bank_name, int preload_samples)
 						}
 						MemUsed = MemUsed + file_header.sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT) +
 								  (int) sizeof(SB_SAMPLE_BANK);
-						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", bank_name, MemUsed);
+						sprintf(
+							sb_Storage.sb_LogBuffer,
+							"Samplebank %s loaded. MemUsed is now %d bytes.",
+							bank_name,
+							MemUsed
+						);
 						bank->reference_count = 1;
 						if (preload_samples != 0) {
 							for (sample_index = 0; sample_index < file_header.sample_count; sample_index++) {
-								sb_LoadEntry(bank, &bank->sample_slots[sample_index]);
+								sb_LoadEntry((char*) bank, &bank->sample_slots[sample_index]);
 							}
 						}
 					}
@@ -929,7 +907,7 @@ SB_SAMPLE_BANK* sb_LoadSampleBank(char* bank_name, int preload_samples)
 	return bank;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00423010 */
 void sb_StopAllVoices(int fade_duration)
 {
@@ -944,7 +922,7 @@ void sb_StopAllVoices(int fade_duration)
 		for (voice_index = 0; voice_index < sb_VoiceCount; voice_index++) {
 			voice = &((Voice*) sb_Voices)[voice_index];
 			if (voice->sample != 0 && msx_GetSampleStatus(voice->sample_handle) == 4) {
-				sb_StopVoice(voice, 0);
+				sb_StopVoice((int*) voice, 0);
 			}
 		}
 		return;
@@ -1013,7 +991,12 @@ found:
 		sb_BankListHead = (char*) bank->next_bank;
 	}
 	release.file_path = ((SB_SAMPLE_BANK*) bank_to_release)->file_path;
-	sprintf(sb_LogBuffer, "Unloading Samplebank %s ... MemUsed before unloading %d bytes.", release.file_path, MemUsed);
+	sprintf(
+		sb_Storage.sb_LogBuffer,
+		"Unloading Samplebank %s ... MemUsed before unloading %d bytes.",
+		release.file_path,
+		MemUsed
+	);
 	release.sample_index = 0;
 	if (bank->sample_count > 0) {
 		do {
@@ -1023,7 +1006,7 @@ found:
 				voice_index = 0;
 				voice = sb_FindVoiceBySample((int) sample_slot, &voice_index);
 				while (voice != 0) {
-					sb_StopVoice(voice, 0);
+					sb_StopVoice((int*) voice, 0);
 					voice->sample = 0;
 					voice_index++;
 					voice = sb_FindVoiceBySample((int) &bank->sample_slots[release.sample_index], &voice_index);
@@ -1036,7 +1019,7 @@ found:
 					MemUsed += -(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
 							   bank->sample_slots[release.sample_index].loaded_payload->sample_data_or_group_size.s32;
 				}
-				m_FreeTracked((int) bank->sample_slots[release.sample_index].loaded_payload);
+				m_FreeTracked((void*) (int) bank->sample_slots[release.sample_index].loaded_payload);
 				bank->sample_slots[release.sample_index].loaded_payload = 0;
 				bank->sample_slots[release.sample_index].loaded_payload = 0;
 			}
@@ -1045,12 +1028,12 @@ found:
 	}
 	MemUsed -= (int) sizeof(SB_SAMPLE_BANK) + bank->sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT);
 	sprintf(
-		sb_LogBuffer,
+		sb_Storage.sb_LogBuffer,
 		"Finished unloading Samplebank %s ... MemUsed after unloading %d bytes.",
 		release.file_path,
 		MemUsed
 	);
-	m_FreeTracked((int) bank);
+	m_FreeTracked((void*) (int) bank);
 done:
 	return result;
 }
@@ -1085,7 +1068,7 @@ void snd_ReleaseAllSampleBanks(void)
 					voice_index = 0;
 					voice = sb_FindVoiceBySample((int) sample_slot, &voice_index);
 					while (voice != 0) {
-						sb_StopVoice(voice, 0);
+						sb_StopVoice((int*) voice, 0);
 						voice_index++;
 						voice->sample = 0;
 						voice = sb_FindVoiceBySample((int) &bank->sample_slots[sample_index], &voice_index);
@@ -1098,7 +1081,7 @@ void snd_ReleaseAllSampleBanks(void)
 						MemUsed += -(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
 								   bank->sample_slots[sample_index].loaded_payload->sample_data_or_group_size.s32;
 					}
-					m_FreeTracked((int) bank->sample_slots[sample_index].loaded_payload);
+					m_FreeTracked((void*) (int) bank->sample_slots[sample_index].loaded_payload);
 					bank->sample_slots[sample_index].loaded_payload = 0;
 					bank->sample_slots[sample_index].loaded_payload = 0;
 				}
@@ -1107,7 +1090,7 @@ void snd_ReleaseAllSampleBanks(void)
 		}
 		next_bank = bank->next_bank;
 		MemUsed += -(int) sizeof(SB_SAMPLE_BANK) - bank->sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT);
-		m_FreeTracked((int) bank);
+		m_FreeTracked((void*) (int) bank);
 		bank = next_bank;
 	}
 	sb_BankListHead = 0;
@@ -1144,7 +1127,7 @@ int sb_IsSampleType2(int bank, int name)
 	if (sb_WaveDriver == 0) {
 		return 1;
 	}
-	sample_slot = (SB_BANK_SAMPLE_SLOT*) sb_FindSampleByName(bank, name);
+	sample_slot = (SB_BANK_SAMPLE_SLOT*) sb_FindSampleByName((SB_SAMPLE_BANK*) bank, (const char*) name);
 	if (sample_slot != 0 && sample_slot->sample_type == 2) {
 		return 1;
 	}
@@ -1164,12 +1147,12 @@ Voice* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, in
 	}
 	voice = sb_AllocVoice();
 	if (voice != 0) {
-		voice->sample = sb_FindSampleByName(bank, name);
+		voice->sample = (char*) sb_FindSampleByName((SB_SAMPLE_BANK*) bank, name);
 		if (voice->sample != 0) {
 			voice->loop_count = loop;
 			voice->pan = pan;
 			voice->vol = vol;
-			sb_StartVoice(voice, fade_in, repeat_interval);
+			sb_StartVoice((int*) voice, fade_in, repeat_interval);
 		}
 		else {
 			voice = 0;
@@ -1195,7 +1178,7 @@ void sb_ResumeOrStartVoice(int* voice)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00423590 */
 void sb_SetVoiceCallback(int voice_address, int callback_address)
 {
@@ -1229,7 +1212,7 @@ Voice* sb_PlayPrioritizedVoice(
 	}
 	voice = sb_AllocVoice();
 	if (voice != 0) {
-		sample_slot = (SB_BANK_SAMPLE_SLOT*) sb_FindSampleByName(bank, name);
+		sample_slot = (SB_BANK_SAMPLE_SLOT*) sb_FindSampleByName((SB_SAMPLE_BANK*) bank, (const char*) name);
 		voice->sample = (char*) sample_slot;
 		if (sample_slot != 0 && bank == 0) {
 			bank = sb_FindSampleBank((char*) sample_slot);
@@ -1239,7 +1222,7 @@ Voice* sb_PlayPrioritizedVoice(
 		}
 		else {
 			if (sample_slot->loaded_payload == 0) {
-				sb_LoadEntry(bank, (char*) sample_slot);
+				sb_LoadEntry(bank, (SB_BANK_SAMPLE_SLOT*) (char*) sample_slot);
 			}
 			if (((SB_BANK_SAMPLE_SLOT*) voice->sample)->loaded_payload != 0 &&
 				variation_index < ((SB_BANK_SAMPLE_SLOT*) voice->sample)->loaded_payload->type_or_variation_count.s32) {
@@ -1248,7 +1231,7 @@ Voice* sb_PlayPrioritizedVoice(
 				voice->vol = vol;
 				voice->playback_flags |= 4;
 				voice->priority = variation_index;
-				sb_StartVoice(voice, fade_in, 0);
+				sb_StartVoice((int*) voice, fade_in, 0);
 			}
 			else {
 				voice = 0;
@@ -1258,10 +1241,6 @@ Voice* sb_PlayPrioritizedVoice(
 	return voice;
 }
 
-#if defined(REBREW_GOLD)
-#define msx_StartSample msx_StartSamplePlayback
-#define msx_StartSamplePlayback ((int (*)(int)) msx_StartSamplePlayback)
-#endif
 /* Inferred name: configures and starts an allocated voice. */
 /* ADDRESS: GOLD 0x00427110 */
 /* ADDRESS: GOLDDE 0x00427110 */
@@ -1289,7 +1268,7 @@ int sb_StartVoice(int* voice, int fadeIn, int loopLimit)
 	if (sample_slot->loaded_payload == 0) {
 		bankHandle = (int) sb_FindSampleBank((char*) sample_slot);
 		if (bankHandle != 0) {
-			result = sb_LoadEntry(bankHandle, (int*) sample_slot);
+			result = sb_LoadEntry((char*) bankHandle, (SB_BANK_SAMPLE_SLOT*) (int*) sample_slot);
 		}
 		else {
 			result = -1;
@@ -1357,17 +1336,17 @@ int sb_StartVoice(int* voice, int fadeIn, int loopLimit)
 					((SB_BANK_SAMPLE_SLOT*) voiceState->sample)->last_play_tick = voiceState->last_start_tick =
 						startTick;
 					voiceState->playback_flags &= ~8;
+#if defined(REBREW_GOLD)
+					msx_StartSamplePlayback(voiceState->sample_handle);
+#else
 					msx_StartSample(voiceState->sample_handle);
+#endif
 				}
 			}
 		}
 	}
 	return result;
 }
-#if defined(REBREW_GOLD)
-#undef msx_StartSamplePlayback
-#undef msx_StartSample
-#endif
 
 /* ADDRESS: GOLDDETL 0x00420580 */
 /* ADDRESS: GOLD 0x00427290 */
@@ -1388,9 +1367,6 @@ void sb_StopVoice(int* voice, int fade)
 	}
 }
 
-#if !defined(REBREW_GOLD)
-#define msx_SetSamplePan ((int (*)(int, int)) msx_SetSamplePan)
-#endif
 /* ADDRESS: GOLDDETL 0x004205e0 */
 /* ADDRESS: GOLD 0x004272f0 */
 /* ADDRESS: GOLDTL 0x00423850 */
@@ -1416,10 +1392,6 @@ int sb_SetVoicePan(int* voice, int pan)
 	}
 	return driverStatus;
 }
-#if !defined(REBREW_GOLD)
-#undef msx_SetSamplePan
-#define msx_SetSampleVolume ((int (*)(int, int)) msx_SetSampleVolume)
-#endif
 /* ADDRESS: GOLDDETL 0x00420620 */
 /* ADDRESS: GOLD 0x00427330 */
 /* ADDRESS: GOLDTL 0x00423890 */
@@ -1445,9 +1417,6 @@ int sb_SetVoiceVolume(int* voice, int volume)
 	}
 	return driverStatus;
 }
-#if !defined(REBREW_GOLD)
-#undef msx_SetSampleVolume
-#endif
 
 /* ADDRESS: GOLDDETL 0x00420660 */
 /* ADDRESS: GOLD 0x00427370 */
@@ -1458,13 +1427,10 @@ void sb_SetMasterVolume(int volume)
 	int driver_handle;
 	driver_handle = *&sb_WaveDriver;
 	if (driver_handle != 0) {
-		msx_SetMasterVolume(driver_handle, volume);
+		msx_SetMasterVolume((int*) driver_handle, volume);
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define msx_SetSampleLoopCount ((void (*)(int, int)) msx_SetSampleLoopCount)
-#endif
 /* ADDRESS: GOLDDETL 0x00420680 */
 /* ADDRESS: GOLD 0x00427390 */
 /* ADDRESS: GOLDTL 0x004238f0 */
@@ -1482,11 +1448,7 @@ void sb_SetVoiceLoopCount(int* voice, int loopCount)
 	voiceState->loop_count = loopCount;
 	msx_SetSampleLoopCount(voiceState->sample_handle, loopCount);
 }
-#if defined(REBREW_GOLD)
-#undef msx_SetSampleLoopCount
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00423920 */
 long sbs_GetFileSize(char* path)
 {
@@ -1567,7 +1529,7 @@ char* sbs_GetLastSetSample(int setNameAddress)
 	char* sampleEntry;
 
 	sampleEntry = 0;
-	setRecord = sbs_FindSet(setNameAddress);
+	setRecord = sbs_FindSet((char*) setNameAddress);
 	if (setRecord != 0) {
 		sampleEntry = ((SBS_SET_RECORD*) setRecord)->first_sample.p;
 		if (sampleEntry != 0) {
@@ -1688,7 +1650,7 @@ char* sbs_FindSetSample(int set_name_address, const char* sample_name)
 	char* sample_set;
 
 	sample_entry = 0;
-	sample_set = sbs_FindSet(set_name_address);
+	sample_set = sbs_FindSet((char*) set_name_address);
 	if (sample_set != 0) {
 		for (sample_entry = ((SBS_SET_RECORD*) sample_set)->first_sample.p; sample_entry != 0;
 			 sample_entry = ((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample) {
@@ -1720,9 +1682,9 @@ int sbs_CalcSetDataSize(int set_id)
 	int result;
 
 	result = 0;
-	set_record = sbs_FindSet(set_id);
+	set_record = (SBS_SET_RECORD*) sbs_FindSet((char*) set_id);
 	if (set_record != 0) {
-		result = set_record->total_sample_file_bytes + sbs_CountSetEntries(set_id) * 12;
+		result = set_record->total_sample_file_bytes + sbs_CountSetEntries((char*) set_id) * 12;
 	}
 	return result;
 }
@@ -1941,7 +1903,7 @@ int sbs_RenameRootSample(int sampleNameAddress, char* new_sample_name)
 {
 	char* dest;
 
-	dest = sbs_FindRootSample(sampleNameAddress);
+	dest = sbs_FindRootSample((char*) sampleNameAddress);
 	if (dest != 0) {
 		strcpy(dest, new_sample_name);
 		return 0;
@@ -2075,7 +2037,7 @@ unsigned int sbs_AddSampleToSet(unsigned int set_name_address, char* sample_path
 	char* last_sample;
 	char* sample_set;
 
-	sample_set = sbs_FindSet(set_name_address);
+	sample_set = sbs_FindSet((char*) set_name_address);
 	if (sample_set) {
 		if (!sbs_FindSetSample(set_name_address, (const char*) sample_path)) {
 			last_sample = sbs_GetLastSetSample(set_name_address);
@@ -2417,7 +2379,7 @@ int sbs_CountSetEntries(char* setName)
 
 	entryCount = 0;
 	if (setName != 0) {
-		setRecord = sbs_FindSet(setName);
+		setRecord = (SBS_SET_RECORD*) sbs_FindSet(setName);
 		if (setRecord != 0) {
 			for (currentNode = setRecord->first_sample.p; currentNode != 0;
 				 currentNode = ((SBS_SAMPLE_ENTRY*) currentNode)->next_sample) {
@@ -2446,7 +2408,7 @@ int* sbs_GetFirstRootSample(int outputNameBuffer, int bufferSize)
 	if (bankManager != 0) {
 		firstSample = (int*) ((SBS_SET_RECORD*) bankManager)->first_sample.p;
 		if (firstSample != 0) {
-			strncpy(outputNameBuffer, (int) firstSample, bufferSize);
+			strncpy((char*) outputNameBuffer, (const char*) (int) firstSample, bufferSize);
 			result = firstSample;
 		}
 	}
@@ -2473,7 +2435,7 @@ char* sbs_GetFirstSetSample(char* setName, char* outputBuffer, int bufferSize)
 	char* sampleEntry;
 
 	if (sbs_BankManager != 0) {
-		setRecord = sbs_FindSet(setName);
+		setRecord = (SBS_SET_RECORD*) sbs_FindSet(setName);
 		if (setRecord != 0) {
 			sampleEntry = setRecord->first_sample.p;
 			if (sampleEntry != 0) {
@@ -2497,7 +2459,7 @@ int* sbs_GetFirstSet(int outputNameBuffer, int bufferSize)
 	if (bankManager != 0) {
 		firstSet = (int*) ((SBS_SET_RECORD*) bankManager)->next_set.p;
 		if (firstSet != 0) {
-			strncpy(outputNameBuffer, (int) firstSet, bufferSize);
+			strncpy((char*) outputNameBuffer, (const char*) (int) firstSet, bufferSize);
 			result = firstSet;
 		}
 	}
@@ -2522,7 +2484,7 @@ int sbs_GetRootSetName(int name_buffer, int buffer_size)
 	int result = 0;
 
 	if ((int) sbs_BankManager != 0) {
-		strncpy(name_buffer, (int) sbs_BankManager, buffer_size);
+		strncpy((char*) name_buffer, (const char*) (int) sbs_BankManager, buffer_size);
 	}
 	else {
 		result = -1;
@@ -2562,8 +2524,8 @@ int sbs_Compile(char* name)
 		if (sbs_UpdateSampleSizes(name) == -1) {
 			return -1;
 		}
-		text = sbs_CalcCompiledSize();
-		root = m_alloc(text, "sbs_Compile");
+		text = (char*) sbs_CalcCompiledSize();
+		root = m_alloc((unsigned int) text, "sbs_Compile");
 		if (root != 0) {
 			sb_BankListHead = root;
 			MemUsed += (int) text;
@@ -2632,7 +2594,7 @@ int sbs_Compile(char* name)
 								strcat(buf, name);
 								strcat(buf, node + (m - buf) + 5);
 							}
-							result = sbs_ReadSampleFile(buf, (char*) p);
+							result = sbs_ReadSampleFile(buf, (int*) (char*) p);
 							if (result == 0) {
 								offset += *(int*) (node + 0x100) + 0xc;
 							}
@@ -2654,7 +2616,7 @@ int sbs_Compile(char* name)
 					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].last_play_tick = 0;
 					group = (SB_SAMPLE_BLOCK_HEADER*) (root + offset);
 					group->type_or_variation_count.s32 = sbs_CountSetEntries(set);
-					group->sample_data_or_group_size.s32 = sbs_CalcSetDataSize(set);
+					group->sample_data_or_group_size.s32 = sbs_CalcSetDataSize((int) set);
 					strncpy(((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].sample_name, set, 0x32);
 					offset += 0xc;
 					if (group->type_or_variation_count.s32 != 0) {
@@ -2681,7 +2643,7 @@ int sbs_Compile(char* name)
 								}
 								result = sbs_ReadSampleFile(
 									buf,
-									(char*) &((SB_SAMPLE_BLOCK_HEADER*) group->sample_size_or_entries.p)[index]
+									(int*) (char*) &((SB_SAMPLE_BLOCK_HEADER*) group->sample_size_or_entries.p)[index]
 								);
 							}
 							else {
@@ -3122,7 +3084,7 @@ int sbs_PlaySample(char* name, char* ext)
 	file = strstr(name, ".");
 	if (file != 0) {
 		if ((int) sbs_ActivePreviewSample == 0) {
-			if (msx_AllocateSampleHandle(sb_WaveDriver, &sbs_ActivePreviewSample) == -1) {
+			if (msx_AllocateSampleHandle(sb_WaveDriver, (char*) &sbs_ActivePreviewSample) == -1) {
 				goto fail;
 			}
 		}
@@ -3146,17 +3108,22 @@ int sbs_PlaySample(char* name, char* ext)
 		if (sbs_PreviewSampleData == 0) {
 			goto fail;
 		}
-		file = fopen(path, "rb");
+		file = (char*) fopen(path, "rb");
 		if (file != 0) {
-			if (fread(sbs_PreviewSampleData, size, 1, file) == 1) {
+			if (fread(sbs_PreviewSampleData, size, 1, (FILE*) file) == 1) {
 				if (sbs_GetAudioFormat(name) == 1) {
 					found = ".wav";
 				}
 				else {
 					found = ".mp3";
 				}
-				if (msx_SetSampleData((int) sbs_ActivePreviewSample, found, sbs_PreviewSampleData, size) == 0) {
+				if (msx_SetSampleData((int) sbs_ActivePreviewSample, (int) found, (int) sbs_PreviewSampleData, size) ==
+					0) {
+#if defined(REBREW_GOLD)
+					msx_StartSamplePlayback((int) sbs_ActivePreviewSample);
+#else
 					msx_StartSample((int) sbs_ActivePreviewSample);
+#endif
 				}
 				else {
 					m_FreeTracked(sbs_PreviewSampleData);
@@ -3169,7 +3136,7 @@ int sbs_PlaySample(char* name, char* ext)
 				sbs_PreviewSampleData = 0;
 				result = -1;
 			}
-			fclose(file);
+			fclose((FILE*) file);
 			return result;
 		}
 		m_FreeTracked(sbs_PreviewSampleData);
@@ -3181,7 +3148,7 @@ int sbs_PlaySample(char* name, char* ext)
 	else {
 		size = sbs_CountSetEntries(name);
 		index = rand() % size;
-		data = sbs_FindSet(name);
+		data = (SBS_SET_RECORD*) sbs_FindSet(name);
 		if (data != 0) {
 			found = data->first_sample.p;
 			while (found != 0 && index-- != 0) {
@@ -3307,7 +3274,6 @@ int sb_CountFlaggedVoices(void)
 	return count;
 }
 
-#endif
 /* ADDRESS: GOLDDETL 0x004206b0 */
 /* ADDRESS: GOLD 0x004273c0 */
 /* ADDRESS: GOLDTL 0x00425970 */
@@ -3317,7 +3283,6 @@ int sbs_IsReady(void)
 	return sb_WaveDriver != 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* Loads every sample of the bank, substituting the language for "%lang". */
 /* ADDRESS: GOLDTL 0x00425980 */
 int sbs_UpdateSampleSizes(char* lang)
@@ -3346,7 +3311,7 @@ int sbs_UpdateSampleSizes(char* lang)
 				((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes;
 			sample_entry = sbs_GetNextSample(sample_entry, sample_path, 0x100);
 		}
-		for (sample_set = sbs_GetFirstSet(set_name, 0x100); sample_set != 0;
+		for (sample_set = (char*) sbs_GetFirstSet((int) set_name, 0x100); sample_set != 0;
 			 sample_set = sbs_GetNextSet(sample_set, set_name, 0x100)) {
 			sample_entry = sbs_GetFirstSetSample(set_name, sample_path, 0x100);
 			((SBS_SET_RECORD*) sample_set)->total_sample_file_bytes = 0;
@@ -3372,5 +3337,3 @@ int sbs_UpdateSampleSizes(char* lang)
 	}
 	return -1;
 }
-
-#endif

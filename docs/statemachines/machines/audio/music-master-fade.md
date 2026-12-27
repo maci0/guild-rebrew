@@ -74,10 +74,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_UpdateTracks` | native disassembly | RELOC | GOLDTL `0x00420210` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `SetMasterVolume` | C source | RELOC | GOLDTL `0x0041fc80` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_FadeMasterVolumeIfTrackActive` | C source | RELOC | GOLDTL `0x004c2d90` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `FadeMasterVolume` | C source | EXACT | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_UpdateTracks` | native disassembly | EXACT | GOLDTL `0x00420210` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `SetMasterVolume` | C source | EXACT | GOLDTL `0x0041fc80` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_FadeMasterVolumeIfTrackActive` | C source | EXACT | GOLDTL `0x004c2d90` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

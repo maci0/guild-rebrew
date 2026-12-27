@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | save | `!write_ok` | same state | No file or a failed write: the save of the office section stops at that field and returns 0. The table itself is unchanged. | `ret = 0` | `vfs_fwrite` | `amt_fio_SaveAemter:9` |
+| 0 | any state | save | `!write_ok` | same state | No file or a failed write: the save of the office section stops at that field and returns 0. The table itself is unchanged. | `ret = 0` | `vfs_fwrite` | `amt_fio_SaveAemter:8` |
 | 1 | Table not initialised | reset-table |  | Reset: 42 empty slots | Town setup or savegame loading wipes the office table so that every office is empty and unassigned. |  | `srv_InitBuildingTypeTable` | `srv_InitBuildingTypeTable:1` |
 | 2 | Reset: 42 empty slots | populate |  | Filling the 30 city offices | A new game starts: the town gets its first generation of office holders. |  | `amt_InitOfficeHolders` | `amt_InitOfficeHolders:1` |
 | 3 | Filling the 30 city offices | automatic |  | Populated (new game) | All 30 city offices have a holder. amt_InitOfficeHolders returns 1. |  |  | `amt_InitOfficeHolders:343` |
@@ -64,9 +64,9 @@ stateDiagram-v2
 | 5 | Checking savegame slot count | automatic | `file_count != (version >= 0x10051 ? 42 : 37)` | Load failed | Count mismatch. The message text always names 42 as the expected count. | `ret = 0` |  | `amt_fio_LoadAemter:16` |
 | 6 | Checking savegame slot count | automatic | `!read_ok` | Load failed | The savegame ends early or is damaged, so the offices cannot be restored. | `ret = 0` |  | `amt_fio_LoadAemter:21` |
 | 7 | Checking savegame slot count | automatic |  | Loaded from savegame | Per slot the fields are read in the order id (1 byte), holder (4), role (1), applicant count (4), status (1), setter (4). | `ret = 1` |  | `amt_fio_LoadAemter:40` |
-| 8 | Populated (new game) | save |  | Populated (new game) | The offices are stored in the savegame: the count 42, then the six fields of every slot. | `ret = 1` | `vfs_fwrite` | `amt_fio_SaveAemter:16` |
-| 9 | Loaded from savegame | save |  | Loaded from savegame | Saving a loaded game writes all 42 offices with holder, applicants, status and challenger. | `ret = 1` | `vfs_fwrite` | `amt_fio_SaveAemter:16` |
-| 10 | Reset: 42 empty slots | save |  | Reset: 42 empty slots | Saving before any holder was appointed writes 42 empty offices. | `ret = 1` | `vfs_fwrite` | `amt_fio_SaveAemter:16` |
+| 8 | Populated (new game) | save |  | Populated (new game) | The offices are stored in the savegame: the count 42, then the six fields of every slot. | `ret = 1` | `vfs_fwrite` | `amt_fio_SaveAemter:15` |
+| 9 | Loaded from savegame | save |  | Loaded from savegame | Saving a loaded game writes all 42 offices with holder, applicants, status and challenger. | `ret = 1` | `vfs_fwrite` | `amt_fio_SaveAemter:15` |
+| 10 | Reset: 42 empty slots | save |  | Reset: 42 empty slots | Saving before any holder was appointed writes 42 empty offices. | `ret = 1` | `vfs_fwrite` | `amt_fio_SaveAemter:15` |
 
 ## Events
 
@@ -91,10 +91,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_fio_LoadAemter` | C source | RELOC | GOLDTL `0x004ec520` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_fio_SaveAemter` | C source | RELOC | GOLDTL `0x004ec410` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `srv_InitBuildingTypeTable` | C source | RELOC | GOLDTL `0x004e7810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_fio_LoadAemter` | C source | RELOC | SERVER `0x1000baf0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_fio_LoadAemter` | C source | EXACT | GOLDTL `0x004ec520` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_fio_SaveAemter` | C source | EXACT | GOLDTL `0x004ec410` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `srv_InitBuildingTypeTable` | C source | EXACT | GOLDTL `0x004e7810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_fio_LoadAemter` | C source | EXACT | SERVER `0x1000baf0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Sub-machines
 

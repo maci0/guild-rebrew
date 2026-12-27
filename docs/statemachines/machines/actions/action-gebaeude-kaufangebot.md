@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGebaeudeKaufangebot` | C source | RELOC | GOLDTL `0x00564460` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartGebaeudeKaufangebot` | C source | RELOC | GOLDTL `0x005643e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunGebaeudeKaufangebot` | C source | EXACT | GOLDTL `0x00564460` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartGebaeudeKaufangebot` | C source | EXACT | GOLDTL `0x005643e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

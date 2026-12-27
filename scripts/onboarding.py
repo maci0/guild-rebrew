@@ -110,7 +110,6 @@ def main() -> int:
             "unshare",
             "cmake",
             "pkg-config",
-            "llvm-mc",
             "7z",
             "cabextract",
             "wine",

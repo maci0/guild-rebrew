@@ -101,7 +101,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "Hidden card of a selected unit: both card elements are hidden and the unit is not counted.",
-      "src": "d2_UpdateCombatUnitHud:30"
+      "src": "d2_UpdateCombatUnitHud:32"
     },
     {
       "from": "on",
@@ -116,7 +116,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The unit stays in the selected group and its card is marked. Its portrait is added to the display counters, the icon value is set to 1 and the unit is counted.",
-      "src": "d2_UpdateCombatUnitHud:35"
+      "src": "d2_UpdateCombatUnitHud:45"
     },
     {
       "from": "off",
@@ -130,7 +130,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "Hidden card: both card elements are hidden and nothing else is drawn.",
-      "src": "d2_UpdateCombatUnitHud:30"
+      "src": "d2_UpdateCombatUnitHud:32"
     },
     {
       "from": "off",
@@ -144,13 +144,13 @@
         "d2_SetElementValue"
       ],
       "doc": "The unit stays out of the selected group and its card is shown unmarked. The icon value is 0 and the unit is not counted.",
-      "src": "d2_UpdateCombatUnitHud:40"
+      "src": "d2_UpdateCombatUnitHud:53"
     }
   ],
   "notes": [
     "Six cards in g_9b4840 (GOLDTL name, d2_CombatUnitCards in the GOLD body), 0x20 bytes each. References are for the GOLDTL and GOLDDETL body.",
     "GOLD keeps the same logic with other control offsets (selection at +0x28) and window stride 0x3c4.",
     "The cards are built by d2_InitCombatUnitCards and closed by d2_ClearCombatHudSlots. Those functions were not modelled here.",
-    "Byte +0x188 has other writers in a fight: d2_SelectClickedCombatWorker sets it for a unit clicked in the scene (d2_SelectClickedCombatWorker:27) and cut_UpdateCombatSelectionBox clears and sets it for the drag box (cut_UpdateCombatSelectionBox:55). The card follows those changes on the next frame; the model shows only the card's own click."
+    "Byte +0x188 has other writers in a fight: d2_SelectClickedCombatWorker sets it for a unit clicked in the scene (d2_SelectClickedCombatWorker:28) and cut_UpdateCombatSelectionBox clears and sets it for the drag box (cut_UpdateCombatSelectionBox:56). The card follows those changes on the next frame; the model shows only the card's own click."
   ]
 }

@@ -192,7 +192,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunRaeuberlagerMenu:51",
+      "src": "d2_RunRaeuberlagerMenu:59",
       "calls": [
         "d2_StartEinbruchTargetSelect"
       ],
@@ -206,7 +206,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunRaeuberlagerMenu:54",
+      "src": "d2_RunRaeuberlagerMenu:62",
       "calls": [
         "d2_StartThievesGuildSpyPicker"
       ],
@@ -220,7 +220,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunRaeuberlagerMenu:57",
+      "src": "d2_RunRaeuberlagerMenu:65",
       "calls": [
         "d2_OpenAngriffDialog"
       ],
@@ -234,7 +234,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunRaeuberlagerMenu:60",
+      "src": "d2_RunRaeuberlagerMenu:68",
       "calls": [
         "d2_ShowTaschendiebstahlDialog"
       ],
@@ -248,7 +248,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunRaeuberlagerMenu:63",
+      "src": "d2_RunRaeuberlagerMenu:71",
       "calls": [
         "d2_ShowPersonalbuch"
       ],
@@ -262,7 +262,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunRaeuberlagerMenu:66",
+      "src": "d2_RunRaeuberlagerMenu:74",
       "calls": [
         "d2_RunDiebesgildeInfoDialog"
       ],
@@ -276,7 +276,7 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunRaeuberlagerMenu:69",
+      "src": "d2_RunRaeuberlagerMenu:77",
       "calls": [
         "d2_OpenMeisterbriefDialog"
       ],
@@ -286,7 +286,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunRaeuberlagerMenu:72",
+      "src": "d2_RunRaeuberlagerMenu:80",
       "doc": "The player leaves the room and the menu ends."
     }
   ],

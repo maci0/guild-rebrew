@@ -391,7 +391,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage:161",
+      "src": "he_RunSpionage:162",
       "doc": "The watched house is gone before the spy got there; the job ends without a report."
     },
     {
@@ -419,7 +419,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Report 0x1734 about the entity in f_c4 goes to the hiring house, then cm_SendSetHE(-1) ends the job. The message is skipped if f_c4 does not resolve.",
-      "src": "he_RunSpionage:161"
+      "src": "he_RunSpionage:162"
     },
     {
       "from": "s4",
@@ -429,7 +429,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage:165",
+      "src": "he_RunSpionage:166",
       "doc": "No spy could be created. The record idles until the job's end time and then ends without a fee or report."
     }
   ],

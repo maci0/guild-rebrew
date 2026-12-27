@@ -52,7 +52,7 @@ stateDiagram-v2
 | 1 | Before the duel | compute |  | No change | One of them is gone. |  |  | `cut_HandleDuellOfficeLoss:14` |
 | 2 | Comparing skills | automatic | `skill_a > skill_b` | Consequences | The first duellist is better and the second one loses. | `loser = 2` |  | `cut_HandleDuellOfficeLoss:15` |
 | 3 | Comparing skills | automatic |  | Consequences | The first duellist loses. | `loser = 1` |  | `cut_HandleDuellOfficeLoss:17` |
-| 4 | Consequences | automatic | `loser_office && is_host` | Office lost | The loser has to give up his office. |  | `amt_SendOfficeCommand` `he_PostEntityMessage` | `cut_HandleDuellOfficeLoss:22` |
+| 4 | Consequences | automatic | `loser_office && is_host` | Office lost | The loser has to give up his office. |  | `amt_SendOfficeCommand` `he_PostEntityMessage` | `cut_HandleDuellOfficeLoss:29` |
 | 5 | Consequences | automatic |  | No change | The loser has no office, or another machine takes care of it. |  |  | `cut_HandleDuellOfficeLoss:19` |
 
 ## Events
@@ -76,4 +76,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_HandleDuellOfficeLoss` | C source | RELOC | GOLDTL `0x004e04f0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_HandleDuellOfficeLoss` | C source | EXACT | GOLDTL `0x004e04f0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

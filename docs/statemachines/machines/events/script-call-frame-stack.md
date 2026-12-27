@@ -81,10 +81,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_EnterFunction` | C source | RELOC | GOLDTL `0x00427c40` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_PopCallFrame` | C source | RELOC | GOLDTL `0x00427b40` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_ReturnFromFunction` | C source | RELOC | GOLDTL `0x00427530` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_EnterFunction` | C source | RELOC | GOLD `0x004293b0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_EnterFunction` | C source | EXACT | GOLDTL `0x00427c40` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_PopCallFrame` | C source | EXACT | GOLDTL `0x00427b40` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ReturnFromFunction` | C source | EXACT | GOLDTL `0x00427530` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_EnterFunction` | C source | EXACT | GOLD `0x004293b0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 
 ## Notes
 

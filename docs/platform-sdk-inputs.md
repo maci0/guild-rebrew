@@ -9,8 +9,11 @@ These are Microsoft files. Supply them locally under `references/vs2003-psdk/lib
 (ignored by git); they are not release assets. The T&L clients need all of them. The
 German server link (`server_de_dll`, in `cmake/server.cmake`) selects the import
 libraries when `references/vs2003-psdk/lib/kernel32.lib` exists (a `BEFORE`
-link-directory override); without the local copies it keeps VC6's. The Gold pair still
-resolves them through the toolchain image. `cmake/verify-sdk-inputs.cmake` checks every
+link-directory override); without the local copies it keeps VC6's. Gold and German
+Gold (`rebrew_gold_libraries`, in `cmake/clients.cmake`) likewise prefer any matching
+archive present under `references/vs2003-psdk/lib/` (and define
+`REBREW_GOLD_PSDK_DXGUID` when `dxguid.lib` exists), falling back to VC6 libs such as
+`DINPUT.lib` and `LIBC.lib` when absent. `cmake/verify-sdk-inputs.cmake` checks every
 present archive at configure (hash and size).
 
 ## Local files

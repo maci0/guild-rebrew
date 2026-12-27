@@ -79,8 +79,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ParseTextBlock` | C source | RELOC | GOLDTL `0x0044cdb0` | [`d3_io_a.c`](../../../../src/Develop/Units/d3/d3_io_a.c) |
-| `d3_ParseMatBlendMode` | C source | RELOC | GOLDTL `0x0044d080` | [`d3_io_a.c`](../../../../src/Develop/Units/d3/d3_io_a.c) |
+| `d3_ParseTextBlock` | C source | EXACT | GOLDTL `0x0044cdb0` | [`d3_io_a.c`](../../../../src/Develop/Units/d3/d3_io_a.c) |
+| `d3_ParseMatBlendMode` | C source | EXACT | GOLDTL `0x0044d080` | [`d3_io_a.c`](../../../../src/Develop/Units/d3/d3_io_a.c) |
 | `d3_FinalizeMeshSection` | C source | EXACT | GOLDTL `0x0044d550` | [`d3_io_a.c`](../../../../src/Develop/Units/d3/d3_io_a.c) |
 
 ## Notes

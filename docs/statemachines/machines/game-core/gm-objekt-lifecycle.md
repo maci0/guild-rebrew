@@ -59,7 +59,7 @@ stateDiagram-v2
 | 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_ResolveEntityById` `gm_AllocateObjectSlot` | `gm_AllocObjekt:114` |
 | 3 | Free | add | `parent_found && slot_free` | Linked | No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `SERVER.gm_AddObjekt:32` |
 | 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `gm_SubObjectNoKill:33` |
-| 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `gm_AllocObjekt:321` |
+| 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `gm_AllocObjekt:322` |
 | 6 | Linked | add |  | Linked | The stock of an existing entry grows by the given amount. | `amount += req`<br>`ret = 1` |  | `SERVER.gm_AddObjekt:34` |
 | 7 | Linked | sub | `amount < req` | Linked | Not enough stock: nothing is taken and the caller is told so. | `ret = 0` |  | `SERVER.gm_SubObjekt:28` |
 | 8 | Linked | sub | `amount - req > 0` | Linked | The stock shrinks and some is left. | `amount -= req`<br>`ret = 1` |  | `SERVER.gm_SubObjekt:31` |
@@ -68,8 +68,8 @@ stateDiagram-v2
 | 11 | Linked | sub-no-kill |  | Linked | No lower bound test. The entry survives with a negative amount. | `amount -= req`<br>`ret = 1` |  | `gm_SubObjectNoKill:36` |
 | 12 | Linked | remove |  | Free | Children are unlinked first. Returns -1 for an empty list and -2 when the type or id is not in the list. | `amount = 0`<br>`count--` | `gm_FreeObjectListRecursive` `gm_ClearObjektResources` | `gm_RemoveObjectByType:35` |
 | 13 | Linked | free-list |  | Unlinked, type kept | The parent's whole inventory is dropped. The record is unlinked but not yet marked free. |  | `gm_ClearObjektResources` | `gm_FreeObjectListRecursive:12` |
-| 14 | Linked | wipe |  | Free | The world reset deletes the object. | `amount = 0`<br>`count--` |  | `gm_CleanupObjectEntities:25` |
-| 15 | Unlinked, type kept | wipe |  | Free | A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case. | `amount = 0`<br>`count--` |  | `gm_CleanupObjectEntities:28` |
+| 14 | Linked | wipe |  | Free | The world reset deletes the object. | `amount = 0`<br>`count--` |  | `gm_CleanupObjectEntities:30` |
+| 15 | Unlinked, type kept | wipe |  | Free | A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case. | `amount = 0`<br>`count--` |  | `gm_CleanupObjectEntities:36` |
 
 ## Events
 
@@ -98,16 +98,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AllocObjekt` | C source | RELOC | SERVER `0x10016760` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AllocObjekt` | native disassembly | RELOC | GOLDTL `0x00502fe0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AllocateObjectSlot` | C source | RELOC | GOLDTL `0x00502e00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AddObjekt` | C source | RELOC | GOLDTL `0x005037c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_SubObjekt` | C source | RELOC | SERVER `0x10016de0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_SubObjectNoKill` | C source | RELOC | GOLDTL `0x00503930` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_RemoveObjectByType` | C source | RELOC | GOLDTL `0x00502e30` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_RemoveLinkedNodeById` | C source | RELOC | GOLDTL `0x00502f00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_FreeObjectListRecursive` | C source | RELOC | GOLDTL `0x00502f80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_CleanupObjectEntities` | C source | RELOC | GOLDTL `0x005012f0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocObjekt` | C source | EXACT | SERVER `0x10016760` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocObjekt` | native disassembly | EXACT | GOLDTL `0x00502fe0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocateObjectSlot` | C source | EXACT | GOLDTL `0x00502e00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AddObjekt` | C source | EXACT | GOLDTL `0x005037c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_SubObjekt` | C source | EXACT | SERVER `0x10016de0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_SubObjectNoKill` | C source | EXACT | GOLDTL `0x00503930` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_RemoveObjectByType` | C source | EXACT | GOLDTL `0x00502e30` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_RemoveLinkedNodeById` | C source | EXACT | GOLDTL `0x00502f00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_FreeObjectListRecursive` | C source | EXACT | GOLDTL `0x00502f80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_CleanupObjectEntities` | C source | EXACT | GOLDTL `0x005012f0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines
 

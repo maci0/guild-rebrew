@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_UpdateEvent09e` | C source | RELOC | GOLDTL `0x0057c7b0` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_UpdateEvent09e` | C source | EXACT | GOLDTL `0x0057c7b0` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
 
 ## Notes
 

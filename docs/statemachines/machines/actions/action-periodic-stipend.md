@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPeriodicStipend` | C source | RELOC | GOLDTL `0x00551250` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartPeriodicStipend` | C source | RELOC | GOLDTL `0x00551210` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunPeriodicStipend` | C source | EXACT | GOLDTL `0x00551250` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartPeriodicStipend` | C source | EXACT | GOLDTL `0x00551210` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

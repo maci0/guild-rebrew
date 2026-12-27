@@ -1,5 +1,7 @@
 /* clang-format off */
 #include <string.h>
+#include "Units/units_storage.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/Error/error_message.h"
@@ -62,7 +64,6 @@ char* ch_RenderContextSceneCache = 0;
 void* ch_PathGridMap = 0;
 
 /* --- d3sm_supermaps.c --- */
-extern char d3_Universes[];
 int d3_GetContextIndex(void* obj);
 void d3_SelectSceneContext(int a, int b);
 void d3_InitUniverse(int flags);
@@ -100,7 +101,7 @@ int d3sm_GetObjectSuperMap(void* obj_arg)
 			(int) d3sm_CreateMap((int*) d3_CurrentFloor, *(int*) (*(char**) (obj + 0x88) + 0xb4), 2);
 		scene = *(char**) (obj + 0x88);
 		supermap = *(int*) (scene + 0xb0);
-		if (scene != d3_Universes && (*(char**) &d3_ActiveScene) == scene && supermap != 0) {
+		if (scene != d3_SceneCtxData.d3_Universes && (*(char**) &d3_ActiveScene) == scene && supermap != 0) {
 			ch_BackupGrid((struct Grid*) supermap);
 		}
 		if (flags != 0) {
@@ -137,7 +138,7 @@ int d3sm_GetSceneSuperMap(char* scene)
 		}
 		supermap = (int) d3sm_CreateMap((int*) d3_CurrentFloor, *(int*) (scene + 0xb4), 2);
 		*(int*) (scene + 0xb0) = supermap;
-		if (scene != d3_Universes && (*(char**) &d3_ActiveScene) == scene && supermap != 0) {
+		if (scene != d3_SceneCtxData.d3_Universes && (*(char**) &d3_ActiveScene) == scene && supermap != 0) {
 			ch_BackupGrid((struct Grid*) supermap);
 		}
 		if (flags != 0) {
@@ -194,10 +195,10 @@ void ch_UpdateFades(void)
 	int i;
 
 	for (i = 0; i < 16; i++) {
-		obj = ((Fade_4027b0*) ch_FadeSlots)[i].obj;
+		obj = ((Fade_4027b0*) ch_Storage.ch_FadeSlots)[i].obj;
 		if (obj != 0) {
-			t = ((float) ch_UpdateTime - ((Fade_4027b0*) ch_FadeSlots)[i].start) * 0.02f;
-			if (!((Fade_4027b0*) ch_FadeSlots)[i].fade_in) {
+			t = ((float) ch_UpdateTime - ((Fade_4027b0*) ch_Storage.ch_FadeSlots)[i].start) * 0.02f;
+			if (!((Fade_4027b0*) ch_Storage.ch_FadeSlots)[i].fade_in) {
 				t = 1.0f - t;
 			}
 			if (!(t > 0.0f)) {
@@ -237,7 +238,7 @@ void ch_UpdateFades(void)
 				else if (a == 255.0f) {
 					ch_SetVisible(obj, 1);
 				}
-				((Fade_4027b0*) ch_FadeSlots)[i].obj = 0;
+				((Fade_4027b0*) ch_Storage.ch_FadeSlots)[i].obj = 0;
 			}
 		}
 	}
@@ -270,16 +271,16 @@ void ch_StartFade(char* e, char b)
 	char* o;
 
 	for (i = 0; i < 16; i++) {
-		if (((E402950*) ch_FadeSlots)[i].e == 0) {
+		if (((E402950*) ch_Storage.ch_FadeSlots)[i].e == 0) {
 			break;
 		}
 	}
 	if (i >= 16) {
 		return;
 	}
-	((E402950*) ch_FadeSlots)[i].e = e;
-	((E402950*) ch_FadeSlots)[i].b = b;
-	((E402950*) ch_FadeSlots)[i].c = ch_UpdateTime - 1;
+	((E402950*) ch_Storage.ch_FadeSlots)[i].e = e;
+	((E402950*) ch_Storage.ch_FadeSlots)[i].b = b;
+	((E402950*) ch_Storage.ch_FadeSlots)[i].c = ch_UpdateTime - 1;
 	ch_SetVisible(e, 1);
 	*(int*) &v = 0;
 	v.r = 0xff;
@@ -405,7 +406,6 @@ void ch_EnsureCharacterMeshes(char* character)
 /* --- ch_SetPosition.c --- */
 void d3_SetNodePosition(void* obj, void* pos);
 
-int d3_GetContextIndex(void* obj);
 char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
 void evt_LogScriptError(char*, int, const char*);
 
@@ -503,7 +503,6 @@ int ch_CountOccupiedQueueSlots(void)
 #endif
 
 /* --- ch_CountCharacters.c --- */
-extern char d3_Universes[];
 
 /* ADDRESS: GOLDTL 0x00402ba0 */
 /* ADDRESS: GOLDDETL 0x00402430 */
@@ -516,19 +515,19 @@ int ch_CountCharacters(int contextIndexArg, int includeTypeOne)
 	void* e;
 
 	count = 0;
-	p = ch_CharacterSlots;
+	p = ch_Storage.ch_CharacterSlots;
 	do {
 		e = *p;
 		if (e != 0) {
-			if (contextIndexArg == -1 ||
-				*(int*) ((char*) e + 0x88) == (int) (d3_Universes + contextIndexArg * ch_UNIVERSE_STRIDE)) {
+			if (contextIndexArg == -1 || *(int*) ((char*) e + 0x88) == (int) (d3_SceneCtxData.d3_Universes +
+																			  contextIndexArg * ch_UNIVERSE_STRIDE)) {
 				if (includeTypeOne != 0 || *(int*) (*(int*) ((char*) e + 0x34) + 0x218) != 1) {
 					count++;
 				}
 			}
 		}
 		p++;
-	} while ((int) p < ((int) &ch_CharacterSlots + 0xc00));
+	} while ((int) p < ((int) &ch_Storage.ch_CharacterSlots + 0xc00));
 	return count;
 }
 
@@ -544,11 +543,12 @@ int ch_CountCharactersNear(int universe_index, int include_stationary, float* po
 	void* e;
 
 	count = 0;
-	p = ch_CharacterSlots;
+	p = ch_Storage.ch_CharacterSlots;
 	do {
 		e = *p;
 		if (e != 0) {
-			if (universe_index == -1 || *(int*) ((char*) e + 0x88) == (int) (d3_Universes + universe_index * 0x3e0)) {
+			if (universe_index == -1 ||
+				*(int*) ((char*) e + 0x88) == (int) (d3_SceneCtxData.d3_Universes + universe_index * 0x3e0)) {
 				if (include_stationary != 0 || *(int*) (*(int*) ((char*) e + 0x34) + 0x218) != 1) {
 					if (CompareVector3WithinTolerance(
 							(float*) (*(char**) ((char*) e + 0x34) + 0x4c),
@@ -561,7 +561,7 @@ int ch_CountCharactersNear(int universe_index, int include_stationary, float* po
 			}
 		}
 		p++;
-	} while ((int) p < ((int) ch_CharacterSlots + 0xc00));
+	} while ((int) p < ((int) ch_Storage.ch_CharacterSlots + 0xc00));
 	return count;
 }
 #else
@@ -574,11 +574,12 @@ int ch_CountCharactersNear(int universe_index, int include_stationary, float* po
 	void* obj;
 
 	count = 0;
-	cursor = ch_CharacterSlots;
+	cursor = ch_Storage.ch_CharacterSlots;
 	do {
 		obj = *cursor;
 		if (obj != 0) {
-			if (universe_index == -1 || *(int*) ((char*) obj + 0x88) == (int) (d3_Universes + universe_index * 0x3dc)) {
+			if (universe_index == -1 ||
+				*(int*) ((char*) obj + 0x88) == (int) (d3_SceneCtxData.d3_Universes + universe_index * 0x3dc)) {
 				if (include_stationary != 0 || *(int*) (*(int*) ((char*) obj + 0x34) + 0x218) != 1) {
 					if (CompareVector3WithinTolerance(
 							(float*) (*(char**) ((char*) obj + 0x34) + 0x4c),
@@ -591,7 +592,7 @@ int ch_CountCharactersNear(int universe_index, int include_stationary, float* po
 			}
 		}
 		cursor++;
-	} while ((int) cursor < ((int) &ch_CharacterSlots + 0xc00));
+	} while ((int) cursor < ((int) &ch_Storage.ch_CharacterSlots + 0xc00));
 	return count;
 }
 #endif
@@ -607,7 +608,7 @@ int ch_CountActiveCharacters(int context, int includeHidden)
 	void* e;
 
 	count = 0;
-	p = ch_CharacterSlots;
+	p = ch_Storage.ch_CharacterSlots;
 	do {
 		e = *p;
 		if (e != 0 && *(int*) ((char*) e + 0x124) != 0) {
@@ -619,7 +620,7 @@ int ch_CountActiveCharacters(int context, int includeHidden)
 			}
 		}
 		p++;
-	} while ((int) p < ((int) ch_CharacterSlots + 0xc00));
+	} while ((int) p < ((int) ch_Storage.ch_CharacterSlots + 0xc00));
 	return count;
 }
 #endif
@@ -665,7 +666,7 @@ void ch_ApplyCharacterSeparation(char* character)
 		if (i >= 0xf) {
 			break;
 		}
-		e = ((char**) ch_CharacterSlots)[j];
+		e = ((char**) ch_Storage.ch_CharacterSlots)[j];
 		if (e != 0 && character != e && *(int*) (character + 0x2c) == *(int*) (e + 0x2c) &&
 			*(int*) (character + 0x30) == *(int*) (e + 0x30) && (*(unsigned short*) (character + 0x8c) & 8) == 0 &&
 			(*(unsigned short*) (character + 0x8c) & 0x10) == 0 && *(int*) (character + 0x124) == 0) {
@@ -683,7 +684,7 @@ void ch_ApplyCharacterSeparation(char* character)
 					(float*) (s + 0x4c),
 					limit
 				) != 0) {
-				list[i] = (int) ((char**) ch_CharacterSlots)[j];
+				list[i] = (int) ((char**) ch_Storage.ch_CharacterSlots)[j];
 				i++;
 			}
 		}
@@ -743,14 +744,14 @@ void ch_UpdateCharacterObjectPositions(void)
 	void** p;
 	void* e;
 
-	p = ch_CharacterSlots;
+	p = ch_Storage.ch_CharacterSlots;
 	do {
 		e = *p;
 		if (e != 0 && (*(unsigned char*) ((char*) e + 0x8c) & 1) != 0 && *(int*) ((char*) e + 0x88) == d3_ActiveScene) {
 			d3_SetObjectOffset((char*) *(int*) ((char*) e + 0x34), (int*) ((char*) e + 0x54));
 		}
 		p++;
-	} while ((int) p < (int) (ch_CharacterSlots + 0x300));
+	} while ((int) p < (int) (ch_Storage.ch_CharacterSlots + 0x300));
 }
 
 /* --- ch_UpdatePendingPositions.c --- */
@@ -767,7 +768,7 @@ void ch_UpdatePendingPositions(void)
 	float position[4];
 	float value;
 
-	p = (char**) ch_CharacterSlots;
+	p = (char**) ch_Storage.ch_CharacterSlots;
 	do {
 		obj = *p;
 		if (obj != 0 && (obj[0x8c] & 1) != 0 && *(int*) (obj + 0x88) == d3_ActiveScene) {
@@ -789,12 +790,10 @@ void ch_UpdatePendingPositions(void)
 			obj[0x8c] &= ~1;
 		}
 		p++;
-	} while ((int) p < (int) ((char**) ch_CharacterSlots + 0x300));
+	} while ((int) p < (int) ((char**) ch_Storage.ch_CharacterSlots + 0x300));
 }
 
 /* --- ch_DestroyCharacter.c --- */
-
-void d3_SelectSceneContext(int, int);
 
 void ch_FreeAuxData(char*);
 
@@ -809,11 +808,11 @@ int ch_DestroyCharacter(char* obj)
 	int saved;
 
 	if (obj != 0) {
-		while (((char**) ch_CharacterSlots)[i] != obj && i < 0x300) {
+		while (((char**) ch_Storage.ch_CharacterSlots)[i] != obj && i < 0x300) {
 			i++;
 		}
 		if (i < 0x300) {
-			((char**) ch_CharacterSlots)[i] = 0;
+			((char**) ch_Storage.ch_CharacterSlots)[i] = 0;
 			*(int*) obj = -1;
 			ch_ClearActionQueue(obj);
 			if (*(int*) (obj + 0x34) != 0) {
@@ -861,12 +860,12 @@ void* ch_Create(void)
 
 	p = m_alloc(0x244, "ch:Create:Character");
 	memset(p, 0, 0x244);
-	if (ch_CharacterSlots[i] != 0) {
-		while (i < 0x300 && ch_CharacterSlots[++i] != 0) {
+	if (ch_Storage.ch_CharacterSlots[i] != 0) {
+		while (i < 0x300 && ch_Storage.ch_CharacterSlots[++i] != 0) {
 		}
 	}
 	if (i < 0x300) {
-		ch_CharacterSlots[i] = p;
+		ch_Storage.ch_CharacterSlots[i] = p;
 		((CH_CHARACTER_RECORD*) p)->f_0 = i;
 		return p;
 	}
@@ -887,10 +886,10 @@ void* ch_AllocateCharacterSlot(int index)
 
 	p = (void*) m_alloc(0x244, "ch:Create:Character");
 	memset(p, 0, 0x244);
-	if (ch_CharacterSlots[index] != 0) {
+	if (ch_Storage.ch_CharacterSlots[index] != 0) {
 		return 0;
 	}
-	ch_CharacterSlots[index] = p;
+	ch_Storage.ch_CharacterSlots[index] = p;
 	*(int*) p = index;
 	return p;
 }
@@ -910,7 +909,7 @@ void* ch_FindCharacterByName(int name)
 
 	i = 0;
 	do {
-		e = ch_CharacterSlots[i];
+		e = ch_Storage.ch_CharacterSlots[i];
 		if (e != 0) {
 			if (strcmpi((char*) *(int*) ((char*) e + 0x34), (char*) name) == 0) {
 				break;
@@ -919,7 +918,7 @@ void* ch_FindCharacterByName(int name)
 		i++;
 	} while (i < 0x300);
 	if (i < 0x300) {
-		return ch_CharacterSlots[i];
+		return ch_Storage.ch_CharacterSlots[i];
 	}
 	return 0;
 }
@@ -934,17 +933,15 @@ void* ch_FindCharacterByKey(int key)
 	void* p;
 
 	for (i = 0; i < 0x300; i++) {
-		p = ch_CharacterSlots[i];
+		p = ch_Storage.ch_CharacterSlots[i];
 		if (p != 0 && *(int*) ((char*) p + 0x34) == key) {
-			return ch_CharacterSlots[i];
+			return ch_Storage.ch_CharacterSlots[i];
 		}
 	}
 	return 0;
 }
 
 /* --- ch_SetLowPolyMode.c --- */
-
-void d3_SelectSceneContext(int a, int b);
 
 int ch_LeaveLowPolyUnchanged();
 
@@ -962,7 +959,7 @@ void ch_SetLowPolyMode(unsigned char mode)
 	char* e;
 
 	saved = d3_CurrentContextIndex;
-	p = ((char**) ch_CharacterSlots);
+	p = ((char**) ch_Storage.ch_CharacterSlots);
 	do {
 		e = *p;
 		if (e != 0) {
@@ -980,7 +977,7 @@ void ch_SetLowPolyMode(unsigned char mode)
 			}
 		}
 		p++;
-	} while ((int) p < (int) (((char**) ch_CharacterSlots) + 0x300));
+	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300));
 	ch_LowPolyMode = 2 - mode;
 	d3_SelectSceneContext(saved, 1);
 }
@@ -1033,7 +1030,7 @@ void ch_Updatelowpoly(char* character)
 			}
 			return;
 		}
-		if (I32(character + 0x88) == (int) d3_Universes) {
+		if (I32(character + 0x88) == (int) d3_SceneCtxData.d3_Universes) {
 			if (I32(((int) &ch_LowPolyMode)) != 1 || !I32(((int) &d3_ActiveCamera))) {
 				goto lowpoly_model;
 			}
@@ -1195,7 +1192,7 @@ void ch_Updatelowpoly(char* obj)
 			}
 			return;
 		}
-		if (*(char**) (obj + 0x88) == d3_Universes) {
+		if (*(char**) (obj + 0x88) == d3_SceneCtxData.d3_Universes) {
 			if (ch_LowPolyMode != 1) {
 				goto lowpoly_model;
 			}
@@ -1679,10 +1676,10 @@ char* ch_AttachMotion(char* obj, int kind)
 		path,
 		"character/%s/%s_%s.baf",
 		obj + 0x130,
-		((struct kind_404150*) ch_ActionDefinitions)[kind].name,
+		((struct kind_404150*) ch_Storage.ch_ActionDefinitions)[kind].name,
 		obj + 0x130
 	);
-	sprintf(ani, "%s_%s", ((struct kind_404150*) ch_ActionDefinitions)[kind].name, obj + 0x130);
+	sprintf(ani, "%s_%s", ((struct kind_404150*) ch_Storage.ch_ActionDefinitions)[kind].name, obj + 0x130);
 	vfs_ToSlashes(ani);
 	if (path[0] != 0) {
 		memset(&opt, 0, sizeof(opt));
@@ -2435,7 +2432,7 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 	if (position == 0) {
 		return 0;
 	}
-	if (ch_ActionDefinitions[kind].handler == 0) {
+	if (ch_Storage.ch_ActionDefinitions[kind].handler == 0) {
 		original_kind = kind;
 		kind = 0;
 	}
@@ -2454,12 +2451,12 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 	else {
 		*(char**) (*(char**) (position + 0x14) + 0x128) = (char*) action;
 	}
-	action->ausfuehren.s32 = ch_ActionDefinitions[kind].handler;
+	action->ausfuehren.s32 = ch_Storage.ch_ActionDefinitions[kind].handler;
 	action->besitzer = object;
 	action->art.c = kind;
 	action->zustand = 0;
 	va_start(arguments, kind);
-	for (i = 0; i < ch_ActionDefinitions[(unsigned char) action->art.c].param; i++) {
+	for (i = 0; i < ch_Storage.ch_ActionDefinitions[(unsigned char) action->art.c].param; i++) {
 		((int*) (((char*) action) + 0x30))[i] = va_arg(arguments, int);
 	}
 	va_end(arguments);
@@ -2479,13 +2476,13 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 
 		if ((x = action->parameter) < 0 || x > 256 || (y = action->unbekannt_034) < 0 || y > 256 ||
 			(universe = action->unbekannt_038) < 0 || universe > 64 ||
-			d3_Universes[universe * ch_UNIVERSE_STRIDE + 0x3d5] != 0) {
+			d3_SceneCtxData.d3_Universes[universe * ch_UNIVERSE_STRIDE + 0x3d5] != 0) {
 			ch_RemoveQueueEntry((char*) action);
 			return 0;
 		}
 		if (*(int*) (*(char**) (object + 0x88) + 0xb0) != 0 &&
-			(x > *(int*) (d3_Universes + universe * ch_UNIVERSE_STRIDE + 0xb4) ||
-			 y > *(int*) (d3_Universes + universe * ch_UNIVERSE_STRIDE + 0xb4))) {
+			(x > *(int*) (d3_SceneCtxData.d3_Universes + universe * ch_UNIVERSE_STRIDE + 0xb4) ||
+			 y > *(int*) (d3_SceneCtxData.d3_Universes + universe * ch_UNIVERSE_STRIDE + 0xb4))) {
 			ch_RemoveQueueEntry(position);
 			return 0;
 		}
@@ -2775,8 +2772,6 @@ typedef struct Grid {
 	Cell* cells;
 } Grid;
 
-extern char tp_ch_PathGrid[];
-
 /* ADDRESS: GOLDDETL 0x00404b90 */
 /* ADDRESS: GOLDDE 0x00404e60 */
 void ch_BackupGrid(Grid* grid_view)
@@ -2785,11 +2780,11 @@ void ch_BackupGrid(Grid* grid_view)
 	int column;
 	int row;
 
-	if ((*(Grid**) tp_ch_PathGrid) == grid_view) {
-		backup_layer = ch_GridBackupLayerA;
+	if ((*(Grid**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0)) == grid_view) {
+		backup_layer = ch_Storage.ch_GridBackupLayerA;
 	}
 	else if (*(Grid**) (((char*) d3_ActiveScene) + 0xb0) == grid_view) {
-		backup_layer = ch_GridBackupLayerB;
+		backup_layer = ch_Storage.ch_GridBackupLayerB;
 	}
 	else {
 		return;
@@ -2812,11 +2807,11 @@ void ch_RestoreGridRegion(Grid* grid_view)
 	int column;
 	int row;
 
-	if ((*(Grid**) tp_ch_PathGrid) == grid_view) {
-		backup_layer = ch_GridBackupLayerA;
+	if ((*(Grid**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0)) == grid_view) {
+		backup_layer = ch_Storage.ch_GridBackupLayerA;
 	}
 	else if (*(Grid**) (((char*) d3_ActiveScene) + 0xb0) == grid_view) {
-		backup_layer = ch_GridBackupLayerB;
+		backup_layer = ch_Storage.ch_GridBackupLayerB;
 	}
 	else {
 		return;
@@ -2864,8 +2859,10 @@ int ch_MarkGridDiamond(int center_x, int center_y, int scene_index, int cell_typ
 	int row_distance;
 	int column_half_span;
 
-	grid_view = ((Grid**) tp_ch_PathGrid)[(scene_index & 0xff) * GRID_CONTEXT_POINTER_STRIDE];
-	if (((Grid**) tp_ch_PathGrid)[0] != grid_view && *(Grid**) (d3_ActiveScene + 0xb0) != grid_view) {
+	grid_view =
+		((Grid**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[(scene_index & 0xff) * GRID_CONTEXT_POINTER_STRIDE];
+	if (((Grid**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[0] != grid_view &&
+		*(Grid**) (d3_ActiveScene + 0xb0) != grid_view) {
 		return 0;
 	}
 	if (grid_view == 0) {
@@ -2920,7 +2917,7 @@ int ch_MarkGridDiamondAtPos(int key, unsigned char id, int x, int y)
 	int c;
 	int rec;
 
-	rec = ((int*) tp_ch_PathGrid)[id * 247];
+	rec = ((int*) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[id * 247];
 	if (rec != 0 && d3sm_3D2SuperMap((void*) rec, (void*) key, &a, &b, (float*) &c)) {
 		return ((int (*)(int, int, unsigned char, int, int)) ch_MarkGridDiamond)(a, b, id, x, y);
 	}
@@ -2988,7 +2985,7 @@ int ch_FindNearbyCharacters(char* self, char** out, float range)
 	char* n;
 
 	count = 0;
-	p = ((char**) ch_CharacterSlots);
+	p = ((char**) ch_Storage.ch_CharacterSlots);
 	do {
 		if (count >= 16) {
 			break;
@@ -3013,7 +3010,7 @@ int ch_FindNearbyCharacters(char* self, char** out, float range)
 			}
 		}
 		p++;
-	} while ((int) p < (int) (((char**) ch_CharacterSlots) + 0x300));
+	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300));
 	return count;
 }
 
@@ -3040,8 +3037,9 @@ int ch_Update(void)
 		return 0;
 	}
 	if (ch_PathGridSceneCache != (char*) d3_ActiveScene || ch_RenderContextSceneCache != (char*) d3_ActiveScene) {
-		if (*(char**) tp_ch_PathGrid != 0 && ch_PathGridSceneCache != (char*) d3_ActiveScene) {
-			ch_BackupGrid(*(Grid**) tp_ch_PathGrid);
+		if (*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) != 0 &&
+			ch_PathGridSceneCache != (char*) d3_ActiveScene) {
+			ch_BackupGrid(*(Grid**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0));
 			ch_PathGridSceneCache = (char*) d3_ActiveScene;
 		}
 		if (d3_ActiveScene != 0 && d3_CurrentContextIndex != 0 && *(char**) ((char*) d3_ActiveScene + 0xb0) != 0 &&
@@ -3050,7 +3048,7 @@ int ch_Update(void)
 			ch_RenderContextSceneCache = (char*) d3_ActiveScene;
 		}
 	}
-	for (p = (char**) ch_CharacterSlots; (int) p < (int) (ch_CharacterSlots + 0x300); p++) {
+	for (p = (char**) ch_Storage.ch_CharacterSlots; (int) p < (int) (ch_Storage.ch_CharacterSlots + 0x300); p++) {
 		if (*p == 0 || (*(*p + 0x8c) & 4) != 0) {
 			continue;
 		}
@@ -3199,14 +3197,14 @@ int ch_DeclareAction(int idx, void* handler, unsigned char kind, const char* nam
 	if (idx > 0x3f) {
 		return 0;
 	}
-	if (ch_ActionDefinitions[idx].handler != 0) {
+	if (ch_Storage.ch_ActionDefinitions[idx].handler != 0) {
 		ReportMessage("ch_DeclareAction:Function already declared!");
 		return 0;
 	}
-	ch_ActionDefinitions[idx].handler = (int) handler;
-	ch_ActionDefinitions[idx].kind = kind;
-	ch_ActionDefinitions[idx].param = param;
-	strcpy(ch_ActionDefinitions[idx].name, name);
+	ch_Storage.ch_ActionDefinitions[idx].handler = (int) handler;
+	ch_Storage.ch_ActionDefinitions[idx].kind = kind;
+	ch_Storage.ch_ActionDefinitions[idx].param = param;
+	strcpy(ch_Storage.ch_ActionDefinitions[idx].name, name);
 	return 1;
 }
 
@@ -3486,10 +3484,11 @@ void d3_TransformPoint(char*, char*, float*);
 
 #if defined(REBREW_GOLD)
 /* Native405bb0..405bbd select the 992-byte Gold scene record. */
-#define GATE_SCENE_MAP(room) (((char**) tp_ch_PathGrid)[(room) * 248])
+#define GATE_SCENE_MAP(room) (((char**) ((char*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0)))[(room) * 248])
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 #else
-#define GATE_SCENE_MAP(room) (((struct room_4066d0*) tp_ch_PathGrid)[room].map)
+#define GATE_SCENE_MAP(room)                                                                                           \
+	(((struct room_4066d0*) ((char*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0)))[room].map)
 #endif
 
 /* Steps a change-room event: puts the character's exit object into the new
@@ -4012,7 +4011,10 @@ void ch_Move2Universe(char* handlung_rec)
 		ch_RemoveQueueEntry(action);
 		return;
 	}
-	move_result = ch_MoveCharacter2Universe(character, &d3_Universes[*(int*) (action + 0x30) * ch_UNIVERSE_STRIDE]);
+	move_result = ch_MoveCharacter2Universe(
+		character,
+		&d3_SceneCtxData.d3_Universes[*(int*) (action + 0x30) * ch_UNIVERSE_STRIDE]
+	);
 	if (move_result == 0) {
 		ReportMessage("ch_Move2Universe(): Could not change universe...");
 		ch_RemoveQueueEntry(action);
@@ -4438,7 +4440,7 @@ int ch_FindNearbyWalkers(char* self, char** out)
 	char* n;
 
 	count = 0;
-	p = ((char**) ch_CharacterSlots);
+	p = ((char**) ch_Storage.ch_CharacterSlots);
 	do {
 		if (count >= 16) {
 			break;
@@ -4460,7 +4462,7 @@ int ch_FindNearbyWalkers(char* self, char** out)
 			}
 		}
 		p++;
-	} while ((int) p < (int) (((char**) ch_CharacterSlots) + 0x300));
+	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterSlots) + 0x300));
 	return count;
 }
 
@@ -5143,7 +5145,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				x = walk->points[last].x;
 				y = walk->points[last].y;
 				/* From here on blocked holds the factor of the search range, as in the native code. */
-				if (self->universe == d3_Universes || d3_CurrentFloor) {
+				if (self->universe == d3_SceneCtxData.d3_Universes || d3_CurrentFloor) {
 					blocked = 5;
 				}
 				else {
@@ -5165,10 +5167,10 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				}
 				x = free_x;
 				y = free_y;
-				ch_WalkPathState.cells = (unsigned char*) ch_WalkPathCells;
-				ch_WalkPathState.max = 0x200;
+				ch_Storage.ch_WalkPathState.cells = (unsigned char*) ch_WalkPathCells;
+				ch_Storage.ch_WalkPathState.max = 0x200;
 				if (map->cells[map->size * goal_y + goal_x].type == 0xd) {
-					if (self->universe == d3_Universes || d3_CurrentFloor) {
+					if (self->universe == d3_SceneCtxData.d3_Universes || d3_CurrentFloor) {
 						blocked = 5;
 					}
 					else {
@@ -5189,18 +5191,23 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 						goal_y = free_y;
 					}
 				}
-				if (FindPath(&ch_WalkPathState, (char*) map, goal_x, goal_y, x, y, self->path_flags) == 0xffff) {
+				if (FindPath(&ch_Storage.ch_WalkPathState, (char*) map, goal_x, goal_y, x, y, self->path_flags) ==
+					0xffff) {
 					ch_RestoreGridRegion((Grid*) map);
 					return -1;
 				}
-				k = ch_WalkPathState.n;
+				k = ch_Storage.ch_WalkPathState.n;
 				if (walk->points) {
 					m_FreeTracked(walk->points);
 					walk->points = 0;
 				}
 				walk->points = m_alloc((k + tail_count) * sizeof(PATH_POINT), "ch:GetNewPath");
-				count =
-					ch_DownsamplePath((char*) self, (PairRun*) &ch_WalkPathState, (PathPt*) walk->points, (char*) map);
+				count = ch_DownsamplePath(
+					(char*) self,
+					(PairRun*) &ch_Storage.ch_WalkPathState,
+					(PathPt*) walk->points,
+					(char*) map
+				);
 				for (j = 0; j < tail_count; j++) {
 					walk->points[count + j].x = tail[j].x;
 					walk->points[count + j].y = tail[j].y;
@@ -5340,16 +5347,17 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	);
 	destX = tempX;
 	destY = tempY;
-	ch_WalkPathState.cells = (unsigned char*) ch_WalkPathCells;
-	ch_WalkPathState.max = 0x200;
-	if (FindPath(&ch_WalkPathState, tex, startX, startY, destX, destY, *(unsigned char*) (obj + 0x240)) == 0xffff) {
+	ch_Storage.ch_WalkPathState.cells = (unsigned char*) ch_WalkPathCells;
+	ch_Storage.ch_WalkPathState.max = 0x200;
+	if (FindPath(&ch_Storage.ch_WalkPathState, tex, startX, startY, destX, destY, *(unsigned char*) (obj + 0x240)) ==
+		0xffff) {
 		return 0;
 	}
 	if (*(int*) (walk_action + 0xf4)) {
 		m_FreeTracked((void*) *(int*) (walk_action + 0xf4));
 		*(int*) (walk_action + 0xf4) = 0;
 	}
-	if ((*(int*) (walk_action + 0xf4) = (int) m_alloc(ch_WalkPathState.n * 2, "ch_t:waypoints")) == 0) {
+	if ((*(int*) (walk_action + 0xf4) = (int) m_alloc(ch_Storage.ch_WalkPathState.n * 2, "ch_t:waypoints")) == 0) {
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -5365,7 +5373,7 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 #endif
 	}
 	*(int*) (walk_action + 0xf0) =
-		ch_DownsamplePath(obj, (PairRun*) &ch_WalkPathState, (PathPt*) *(int*) (walk_action + 0xf4), tex);
+		ch_DownsamplePath(obj, (PairRun*) &ch_Storage.ch_WalkPathState, (PathPt*) *(int*) (walk_action + 0xf4), tex);
 	*(int*) (walk_action + 0xf8) = 0;
 	*(int*) (walk_action + 0xfc) = -1;
 	*(int*) (walk_action + 0x134) = *(int*) (*(int*) (*(int*) (walk_action + 0x110) + 0x34) + 0x4c);
@@ -5457,7 +5465,7 @@ int ch_StartTurn90Animation(char* owner, float angle)
 /* Path start offset vector, VA_6B5C38..0x6b5c44. */
 extern char ch_SceneDebugSwitch;
 /* Scratch path of the walk orders. */
-struct path_421350 ch_WalkPathState;
+CH_STORAGE ch_Storage;
 
 typedef struct {
 	unsigned int x;
@@ -5572,10 +5580,10 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 				*(unsigned int*) (rec + 0x160)
 			);
 		}
-		ch_WalkPathState.cells = (unsigned char*) &ch_WalkPathCells;
-		ch_WalkPathState.max = 0x200;
+		ch_Storage.ch_WalkPathState.cells = (unsigned char*) &ch_WalkPathCells;
+		ch_Storage.ch_WalkPathState.max = 0x200;
 		if ((short) FindPath(
-				(void*) &ch_WalkPathState,
+				(void*) &ch_Storage.ch_WalkPathState,
 				(char*) gridContext,
 				start_column,
 				start_row,
@@ -5598,10 +5606,10 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 			ch_RemoveQueueEntry((char*) rec);
 			return 0;
 		}
-		*(int*) (rec + 0xf4) = (int) m_alloc(ch_WalkPathState.n * 2, "ch_t:waypoints");
+		*(int*) (rec + 0xf4) = (int) m_alloc(ch_Storage.ch_WalkPathState.n * 2, "ch_t:waypoints");
 		*(int*) (rec + 0xf0) = ch_DownsamplePath(
 			(char*) obj,
-			(void*) &ch_WalkPathState,
+			(void*) &ch_Storage.ch_WalkPathState,
 			(void*) *(int*) (rec + 0xf4),
 			(char*) gridContext
 		);
@@ -5836,7 +5844,8 @@ unsigned int ch_UpdateWalkOnPath(int walk_action, int supermap)
 	if (*(int*) (character + 0x70) != 0 && (*(unsigned char*) (*(int*) (character + 0x70) + 0x74) & 8)) {
 		goto Lafter;
 	}
-	if (*(int*) &d3_ActiveScene != *(int*) (character + 0x88) && *(int*) (character + 0x88) != (int) &d3_Universes) {
+	if (*(int*) &d3_ActiveScene != *(int*) (character + 0x88) &&
+		*(int*) (character + 0x88) != (int) &d3_SceneCtxData.d3_Universes) {
 		goto Lafter;
 	}
 	nearby_count_or_replan_result_or_scene_object = ch_FindNearbyWalkers(character, (char**) buffer);
@@ -5935,7 +5944,8 @@ Lafter:
 			*(int*) (eventEntry + 0xf4) = 0;
 		}
 		if (*(unsigned int*) (eventEntry + 0x160) & 0x10) {
-			if (*(int*) (character + 0x88) == (int) &d3_Universes && *(unsigned char*) (eventEntry + 0x158) > 4) {
+			if (*(int*) (character + 0x88) == (int) &d3_SceneCtxData.d3_Universes &&
+				*(unsigned char*) (eventEntry + 0x158) > 4) {
 				*(unsigned int*) (eventEntry + 0x160) = *(unsigned int*) (eventEntry + 0x160) & 0xffffffef;
 			}
 			if (!CompareVector3WithinTolerance(
@@ -7156,8 +7166,8 @@ int ch_InitActionQueue(void)
 	if (ch_ActionQueuePool == 0) {
 		return 0;
 	}
-	memset(((int*) ch_ActionDefinitions), 0, sizeof(int[0x4c0]));
-	memset(((int*) ch_CharacterSlots), 0, sizeof(int[0x300]));
+	memset(((int*) ch_Storage.ch_ActionDefinitions), 0, sizeof(int[0x4c0]));
+	memset(((int*) ch_Storage.ch_CharacterSlots), 0, sizeof(int[0x300]));
 	ch_DeclareAction(7, ch_ExecuteTurn90, 1, "bewegung/dreh_90_rechts", 2);
 	ch_DeclareAction(0, ch_ExecFinishAnimation, 1, "", 0);
 	ch_DeclareAction(23, ch_ExecPlayAnimation, 1, "", 0);
@@ -7176,7 +7186,7 @@ int ch_InitActionQueue(void)
 	ch_DeclareAction(56, ch_UpdateFade, 1, "", 1);
 	ch_DeclareAction(59, ch_UpdateWait, 1, "", 1);
 	ch_DeclareAction(52, UsingGate, 1, "", 5);
-	memset(ch_FadeSlots, 0, sizeof(ch_FadeSlots));
+	memset(ch_Storage.ch_FadeSlots, 0, sizeof(ch_Storage.ch_FadeSlots));
 	(*(int*) &ch_PathGridMap) = ch_AllocMap(60.0f);
 	return 1;
 }
@@ -7211,13 +7221,13 @@ void ch_ShutdownCharacters(void)
 			}
 		}
 	}
-	p = ((char**) ch_CharacterSlots);
+	p = ((char**) ch_Storage.ch_CharacterSlots);
 	do {
 		if (*p != 0) {
 			ch_DestroyCharacter(*p);
 		}
 		p++;
-	} while ((int) p < (int) &((char**) ch_CharacterSlots)[0x300]);
+	} while ((int) p < (int) &((char**) ch_Storage.ch_CharacterSlots)[0x300]);
 	if ((*(Slot**) &ch_ActionQueuePool) != 0) {
 		m_FreeTracked((*(Slot**) &ch_ActionQueuePool));
 		(*(Slot**) &ch_ActionQueuePool) = 0;
@@ -7233,7 +7243,7 @@ void ch_ClearCharacters(void)
 	int a;
 	int v;
 
-	for (a = (int) &ch_CharacterSlots; a < ((int) &ch_CharacterSlots + 0xc00); a += 4) {
+	for (a = (int) &ch_Storage.ch_CharacterSlots; a < ((int) &ch_Storage.ch_CharacterSlots + 0xc00); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
 			ch_DestroyCharacter((char*) v);
@@ -7302,19 +7312,19 @@ char* ch_CreateAction(char* e, int kind, ...)
 	if (e == 0) {
 		return 0;
 	}
-	if (((ChActionEntry*) ch_ActionDefinitions)[kind].handler == 0) {
+	if (((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[kind].handler == 0) {
 		kind = 0;
 	}
 	t = ch_NewAction(e);
 	if (t == 0) {
 		return 0;
 	}
-	t->ausfuehren = ((ChActionEntry*) ch_ActionDefinitions)[kind].handler;
+	t->ausfuehren = ((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[kind].handler;
 	t->art = kind;
 	t->besitzer = e;
 	t->zustand = 0;
 	va_start(ap, kind);
-	for (i = 0; i < ((ChActionEntry*) ch_ActionDefinitions)[(unsigned char) t->art].nargs; i++) {
+	for (i = 0; i < ((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[(unsigned char) t->art].nargs; i++) {
 		(&t->parameter)[i] = va_arg(ap, int);
 	}
 	va_end(ap);
@@ -7367,19 +7377,19 @@ char* ch_CreateQueuedAction(char* e, void (*done)(CH_ACTION* t), unsigned char l
 	if (e == 0) {
 		return 0;
 	}
-	if (((ChActionEntry*) ch_ActionDefinitions)[kind].handler == 0) {
+	if (((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[kind].handler == 0) {
 		kind = 0;
 	}
 	t = ch_NewAction(e);
 	if (t == 0) {
 		return 0;
 	}
-	t->ausfuehren = ((ChActionEntry*) ch_ActionDefinitions)[kind].handler;
+	t->ausfuehren = ((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[kind].handler;
 	t->art = kind;
 	t->besitzer = e;
 	t->zustand = 0;
 	va_start(ap, kind);
-	for (i = 0; i < ((ChActionEntry*) ch_ActionDefinitions)[(unsigned char) t->art].nargs; i++) {
+	for (i = 0; i < ((ChActionEntry*) ch_Storage.ch_ActionDefinitions)[(unsigned char) t->art].nargs; i++) {
 		(&t->parameter)[i] = va_arg(ap, int);
 	}
 	va_end(ap);

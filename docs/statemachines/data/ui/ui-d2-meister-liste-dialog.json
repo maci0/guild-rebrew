@@ -97,7 +97,7 @@
       "from": "built",
       "to": "empty",
       "guard": "rows == 0",
-      "src": "d2_RunMeisterListeDialog:68",
+      "src": "d2_RunMeisterListeDialog:75",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -109,7 +109,7 @@
       "actions": [
         "ret_valid = 1"
       ],
-      "src": "d2_RunMeisterListeDialog:72",
+      "src": "d2_RunMeisterListeDialog:79",
       "doc": "At least one master is listed and the panel stays open."
     }
   ],

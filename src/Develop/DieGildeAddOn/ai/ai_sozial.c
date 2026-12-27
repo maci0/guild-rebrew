@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <string.h>
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
@@ -13,9 +14,7 @@
 #include "Develop/DieGildeAddOn/game/aemter.h"
 /* clang-format on */
 
-extern pos14_7f4c00 gm_GameTime;
 #if defined(REBREW_GOLD)
-extern unsigned char* lpGebaeudeINST;
 #endif
 
 int gm_RandomMod(unsigned short);
@@ -79,10 +78,10 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 		!actor_skill_level || actor[2] == 3) {
 		return 0;
 	}
-	building_entry = lpGebaeudeINST;
+	building_entry = spiel_BuildingStateData.lpGebaeudeINST;
 	for (i = 0x100; i != 0; i--, building_entry += 0xa9) {
 		if (*building_entry && *(unsigned short*) (building_entry + 0x27) == *(unsigned short*) actor &&
-			((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building_entry].category == 0x1f &&
+			((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*building_entry].category == 0x1f &&
 			gm_QueryEntities(*(int*) (building_entry + 0x5d), 2, 6, 0, 0x27c)) {
 			if (!host_building) {
 				host_building = building_entry;
@@ -111,7 +110,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 		)) {
 		return 0;
 	}
-	revenge_target = gm_EntitySlotTable + target_entity_id * 0x21c;
+	revenge_target = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + target_entity_id * 0x21c;
 	health_costs.total_health_cost = amt_GetRoleLevel((unsigned char) revenge_target[0x166]) / 3 + 2;
 	if (health_costs.total_health_cost + 2 > *(int*) (actor + 0x194)) {
 		return 0;
@@ -132,9 +131,13 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 	selected_participant_count = 0;
 	for (; i < eligible_entity_count; i++) {
 		health_costs.participant_health_cost =
-			amt_GetRoleLevel((unsigned char) gm_EntitySlotTable[eligible_entity_ids[i] * 0x21c + 0x166]) / 3 + 2;
+			amt_GetRoleLevel(
+				(unsigned char) ((char*) spiel_ActorSlots.gm_EntitySlotTable)[eligible_entity_ids[i] * 0x21c + 0x166]
+			) / 3 +
+			2;
 		if (health_costs.participant_health_cost + health_costs.total_health_cost >= *(int*) (actor + 0x194)) {
-			selected_participants[selected_participant_count++] = gm_EntitySlotTable + eligible_entity_ids[i] * 0x21c;
+			selected_participants[selected_participant_count++] =
+				((char*) spiel_ActorSlots.gm_EntitySlotTable) + eligible_entity_ids[i] * 0x21c;
 			health_costs.total_health_cost += health_costs.participant_health_cost;
 		}
 	}
@@ -242,10 +245,10 @@ int ai_StartVerfluchen(int action, unsigned short* entity, int busy, char* out)
 	if (busy != 0 || lvl == 0 || *((unsigned char*) entity + 2) == 3) {
 		return 0;
 	}
-	e = lpGebaeudeINST;
+	e = spiel_BuildingStateData.lpGebaeudeINST;
 	for (i = 0; i < 0x100; i++, e += 0xa9) {
 		if (e[0] != 0 && *(unsigned short*) (e + 0x27) == *entity &&
-			((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e[0]].category == 0x1f &&
+			((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[e[0]].category == 0x1f &&
 			gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x28a) != 0) {
 			if (best == 0) {
 				best = e;
@@ -267,8 +270,8 @@ int ai_StartVerfluchen(int action, unsigned short* entity, int busy, char* out)
 	if (ai_SelectRankedCandidates(entity, 1, &lim, 0.0f, (unsigned short) gm_RandomMod(0x20) + 25.0f, &id) == 0) {
 		return 0;
 	}
-	p = &((ENTITY_SLOT*) gm_EntitySlotTable)[id];
-	money = (gm_SumQueryEntryValues(*(int*) ((char*) entity + 0x178), (*(char*) &gm_ActiveTownIndex)) * 0.25f);
+	p = &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id];
+	money = (gm_SumQueryEntryValues(*(int*) ((char*) entity + 0x178), ((char) gm_ActiveTownIndex)) * 0.25f);
 	gm_CalcPersonWealth(*entity);
 	for (n = best_v - 1; n > 0; n--) {
 		if (money > (n > 1 ? n : 1) * 32000) {
@@ -295,15 +298,15 @@ int ai_RunVerfluchen(char* actor, char* action)
 	char msg[0xf8];
 
 	cm_RequestChangeBits(*(int*) (actor + 4), 0x1cc, 4, 0x10, 0);
-	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), (*(char*) &gm_ActiveTownIndex), -*(int*) (action + 0x10));
+	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), ((char) gm_ActiveTownIndex), -*(int*) (action + 0x10));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x9d;
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
-	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
 	*(int*) (msg + 0x58) = *(int*) (action + 0xc);
 	*(int*) (msg + 0x5c) = *(int*) (action + 4);
@@ -332,13 +335,13 @@ int ai_StartTheater(int action, unsigned short* entity, int busy, char* out)
 		*(int*) ((char*) entity + 0x194) < 2) {
 		return 0;
 	}
-	e = lpGebaeudeINST;
+	e = spiel_BuildingStateData.lpGebaeudeINST;
 	found = 0;
 	for (action = 0x100; action != 0; action--, e += 0xa9) {
 		if (e[0] == 0 || *(unsigned short*) (e + 0x27) != *entity) {
 			continue;
 		}
-		kind = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e[0]];
+		kind = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[e[0]];
 		if (kind->category != 0x1f) {
 			continue;
 		}
@@ -403,10 +406,10 @@ int ai_RunTheater(char* actor, char* x)
 	msg[4] = 0xa0;
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (x + 4);
-	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
 	*(int*) (msg + 0x58) = *(int*) (x + 0xc);
 	cm_SendCopyEntityData(msg);
@@ -441,17 +444,17 @@ int ai_StartEhrerbietung(int action, unsigned short* entity, int busy, char* res
 	if (busy != 0 || lvl == 0 || *((unsigned char*) entity + 2) == 3) {
 		return 0;
 	}
-	e = lpGebaeudeINST;
+	e = spiel_BuildingStateData.lpGebaeudeINST;
 	for (i = 0; i < 0x100; i++, e += 0xa9) {
 		if (e[0] != 0 && *(unsigned short*) (e + 0x27) == *entity &&
-			((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e[0]].category == 0x1f &&
+			((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[e[0]].category == 0x1f &&
 			gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x276) != 0) {
 			lim = 0xf00500;
 			if (ai_SelectRankedCandidates(entity, 1, &lim, 0.0f, (unsigned short) gm_RandomMod(0x20) + 25.0f, &id) ==
 				0) {
 				return 0;
 			}
-			p = gm_EntitySlotTable + id * 540;
+			p = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + id * 540;
 			n = *(int*) ((char*) entity + 0x194);
 			if (n >= 8) {
 				n = 8;

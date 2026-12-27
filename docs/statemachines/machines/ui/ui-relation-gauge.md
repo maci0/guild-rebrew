@@ -84,9 +84,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_CreateGauge` | C source | RELOC | GOLDTL `0x005b58a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
-| `d2_UpdateGauge` | C source | RELOC | GOLDTL `0x005b59c0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
-| `d2_ClearGauge` | C source | RELOC | GOLDTL `0x005b5c70` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_CreateGauge` | C source | EXACT | GOLDTL `0x005b58a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_UpdateGauge` | C source | EXACT | GOLDTL `0x005b59c0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_ClearGauge` | C source | EXACT | GOLDTL `0x005b5c70` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

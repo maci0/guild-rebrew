@@ -67,8 +67,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_InitSimulateWirtshaus` | C source | RELOC | GOLDTL `0x00555440` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `gm_SimulateWirtshaus` | native disassembly | RELOC | GOLDTL `0x00555510` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitSimulateWirtshaus` | C source | EXACT | GOLDTL `0x00555440` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `gm_SimulateWirtshaus` | native disassembly | EXACT | GOLDTL `0x00555510` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

@@ -87,7 +87,7 @@ stateDiagram-v2
 | 0 | -2 Cancelled | tick | `!driver` | Freed | An instance that does not drive the cancelled raid drops it; the driving instance handles the actors. |  | `he_FreeAction` | `he_RunRazzia:12` |
 | 1 | -2 Cancelled | tick | `driver && cmd_pending` | -2 Cancelled | The raid was cancelled while a command was still open, so the clean-up has to wait. The code writes action_state = 1 before the pending-command test, so the record sits in state 1 with the local n lost; see notes. | `freed_after_cancel = 1` |  | `he_RunRazzia:20` |
 | 2 | -2 Cancelled | tick | `driver && !cmd_pending && home_found` | Freed | The cancelled raid sends its men home and ends. The state is forced to 1, and the record is freed in the same call. |  | `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `he_FreeAction` | `he_RunRazzia:110` |
-| 3 | -2 Cancelled | tick | `driver && !cmd_pending && !home_found` | -1 Finish | The raid was cancelled but the men have no home building to return to. The state is forced to 1; +0x52 = now + 1 minute, SetHE(-1). |  | `cm_SendSetHE` | `he_RunRazzia:368` |
+| 3 | -2 Cancelled | tick | `driver && !cmd_pending && !home_found` | -1 Finish | The raid was cancelled but the men have no home building to return to. The state is forced to 1; +0x52 = now + 1 minute, SetHE(-1). |  | `cm_SendSetHE` | `he_RunRazzia:383` |
 | 4 | 0 March out | tick | `cmd_pending` | 0 March out | A command is still in flight: nothing happens. |  | `cm_GetCommandStatus` | `he_RunRazzia:20` |
 | 5 | 1 Return home | tick | `cmd_pending` | 1 Return home | A command is still in flight: nothing happens. |  | `cm_GetCommandStatus` | `he_RunRazzia:20` |
 | 6 | 2 Marching | tick | `cmd_pending` | 2 Marching | A command is still in flight: nothing happens. |  | `cm_GetCommandStatus` | `he_RunRazzia:20` |
@@ -103,15 +103,15 @@ stateDiagram-v2
 | 16 | 2 Marching | tick | `actor_moving` | 2 Marching | Some of the men are still marching to the target. +0x52 = now + 2 minutes, SetHE(2). |  | `gm_AddTime` `cm_SendSetHE` | `he_RunRazzia:150` |
 | 17 | 2 Marching | tick | `!actor_moving` | 3 Entry roll | Everyone arrived: +0x52 = now + 2 minutes, SetHE(3). |  | `gm_AddTime` `cm_SendSetHE` | `he_RunRazzia:147` |
 | 18 | 3 Entry roll | tick | `!driver` | 3 Entry roll | Only the driving instance rolls for the raid; other instances wait for its result. |  |  | `he_RunRazzia:155` |
-| 19 | 3 Entry roll | tick | `driver && roll_passes && has_attackers && has_defenders` | 4 Wait for fight packet | The men get in and meet defenders, so a fight is arranged. A staged packet (type 3, code 0xa2) with up to 6 attackers and up to 6 defenders is due in 30 minutes. Its command id goes to +0xb4, +0x52 = now + 1 second and action_state = 4 is written directly. | `result = 1` | `cm_EnqueueStagedPacket` `gm_AddTime` | `he_RunRazzia:235` |
-| 20 | 3 Entry roll | tick | `driver && roll_passes && !(has_attackers && has_defenders)` | 1 Return home | Nobody to fight: gm_TransferAndSellAssets moves the target's goods, text 0x1c54 goes to the target's owner and 0x1c55 to the raiding house (player types 6 and 7 only). Direct write of state 1, +0x52 = now + 1 second. | `result = 2` | `gm_TransferAndSellAssets` `he_MessageBoxQuickjump` `he_PostEntityMessage` | `he_RunRazzia:275` |
-| 21 | 3 Entry roll | tick | `driver && !roll_passes` | -1 Finish | Raid fails: text 0x114b to the raiding house, 0x1c56 to the target's owner. Direct write of state -1. | `result = 3` | `cut_GetBuildingCombatType` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunRazzia:304` |
-| 22 | 4 Wait for fight packet | tick | `!fight_cmd_done` | 4 Wait for fight packet | The fight has not been created yet; the action keeps waiting. |  |  | `he_RunRazzia:314` |
-| 23 | 4 Wait for fight packet | tick | `fight_cmd_done` | 5 Fight cutscene running | The fight at the target building has been created and is now watched until it ends. The command result (cutscene id) goes to +0xb8, +0x52 = now + 1 minute. |  | `cm_GetCommandStatus` `cm_GetCommandResult` `gm_AddTime` | `he_RunRazzia:312` |
-| 24 | 5 Fight cutscene running | tick | `cutscene_alive` | 5 Fight cutscene running | Raiders and defenders are still fighting. The next check is 5 minutes from now (+0x52). |  | `cut_FindCutsceneById` `gm_AddTime` | `he_RunRazzia:319` |
-| 25 | 5 Fight cutscene running | tick | `!cutscene_alive` | 1 Return home | Fight over: +0x52 = now + 1 second, direct write of state 1. |  |  | `he_RunRazzia:323` |
-| 26 | -1 Finish | tick | `!driver` | Freed | The raid has ended on an instance that does not drive it, so the record is released without moving anyone. |  | `he_FreeAction` | `he_RunRazzia:363` |
-| 27 | -1 Finish | tick | `driver` | Freed | Every listed actor that still exists is sent to the home building and unbound from the action slot, then the record is freed. |  | `gm_SetupEntityQuery` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `he_FreeAction` | `he_RunRazzia:363` |
+| 19 | 3 Entry roll | tick | `driver && roll_passes && has_attackers && has_defenders` | 4 Wait for fight packet | The men get in and meet defenders, so a fight is arranged. A staged packet (type 3, code 0xa2) with up to 6 attackers and up to 6 defenders is due in 30 minutes. Its command id goes to +0xb4, +0x52 = now + 1 second and action_state = 4 is written directly. | `result = 1` | `cm_EnqueueStagedPacket` `gm_AddTime` | `he_RunRazzia:240` |
+| 20 | 3 Entry roll | tick | `driver && roll_passes && !(has_attackers && has_defenders)` | 1 Return home | Nobody to fight: gm_TransferAndSellAssets moves the target's goods, text 0x1c54 goes to the target's owner and 0x1c55 to the raiding house (player types 6 and 7 only). Direct write of state 1, +0x52 = now + 1 second. | `result = 2` | `gm_TransferAndSellAssets` `he_MessageBoxQuickjump` `he_PostEntityMessage` | `he_RunRazzia:287` |
+| 21 | 3 Entry roll | tick | `driver && !roll_passes` | -1 Finish | Raid fails: text 0x114b to the raiding house, 0x1c56 to the target's owner. Direct write of state -1. | `result = 3` | `cut_GetBuildingCombatType` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunRazzia:319` |
+| 22 | 4 Wait for fight packet | tick | `!fight_cmd_done` | 4 Wait for fight packet | The fight has not been created yet; the action keeps waiting. |  |  | `he_RunRazzia:329` |
+| 23 | 4 Wait for fight packet | tick | `fight_cmd_done` | 5 Fight cutscene running | The fight at the target building has been created and is now watched until it ends. The command result (cutscene id) goes to +0xb8, +0x52 = now + 1 minute. |  | `cm_GetCommandStatus` `cm_GetCommandResult` `gm_AddTime` | `he_RunRazzia:327` |
+| 24 | 5 Fight cutscene running | tick | `cutscene_alive` | 5 Fight cutscene running | Raiders and defenders are still fighting. The next check is 5 minutes from now (+0x52). |  | `cut_FindCutsceneById` `gm_AddTime` | `he_RunRazzia:334` |
+| 25 | 5 Fight cutscene running | tick | `!cutscene_alive` | 1 Return home | Fight over: +0x52 = now + 1 second, direct write of state 1. |  |  | `he_RunRazzia:338` |
+| 26 | -1 Finish | tick | `!driver` | Freed | The raid has ended on an instance that does not drive it, so the record is released without moving anyone. |  | `he_FreeAction` | `he_RunRazzia:378` |
+| 27 | -1 Finish | tick | `driver` | Freed | Every listed actor that still exists is sent to the home building and unbound from the action slot, then the record is freed. |  | `gm_SetupEntityQuery` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `he_FreeAction` | `he_RunRazzia:378` |
 | 28 | 0 March out | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 29 | 1 Return home | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 30 | 2 Marching | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
@@ -148,10 +148,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunRazzia` | C source | RELOC | GOLDTL `0x0054e390` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartRazzia` | C source | RELOC | GOLDTL `0x0054e2d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `cm_SendSetHE` | C source | RELOC | GOLDTL `0x004c5620` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunRazzia` | C source | EXACT | GOLDTL `0x0054e390` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartRazzia` | C source | EXACT | GOLDTL `0x0054e2d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `cm_SendSetHE` | C source | EXACT | GOLDTL `0x004c5620` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 
@@ -163,7 +163,7 @@ stateDiagram-v2
 - Cases 0 and 2 test `!e[0x78] & 2`, which is always 0, so non-driver instances also run those cases. Cases 1, 3 and -1 test `!(e[0x78] & 2)` correctly. This matches the native code (status RELOC).
 - On a cancelled driver record the code overwrites -2 with 1 before the pending-command test. If a command is pending, that call returns with state 1 stored and the local n lost, so the later state 1 call sends SetHE(-1) instead of freeing directly. The sm2 self loop approximates this.
 - States 4 and 5 are not guarded by the driver flag.
-- he_RunDueActions (he_RunDueActions:9) calls a handler only when gm_GameTime is past the due time at +0x52; the +0x52 writes listed in the transitions are the delays until the next tick. That gate is not modelled here.
+- he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past the due time at +0x52; the +0x52 writes listed in the transitions are the delays until the next tick. That gate is not modelled here.
 - he_StartRazzia (creation handler): on the driver, when the target building is missing it sends SetHE(-1) and then still sends SetHE(0); pending_command_id keeps only the second command id.
 - In state 3 the target building pointer is used without a null check.
 - GOLD 0x00546410 and GOLDDETL 0x00534830 have the same size (2676) and status RELOC. The C reads gm_AllEntitiesControllable in all editions.

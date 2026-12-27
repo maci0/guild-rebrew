@@ -130,6 +130,7 @@ void SendBroadcastPacket(int port, char* buf)
 	bind_addr.sin_family = AF_INET;
 	bind_addr.sin_addr.s_addr = htonl(0);
 	bind_addr.sin_port = htons(0);
+	/* NOLINTNEXTLINE(bugprone-unused-return-value): native code ignores bind result. */
 	bind(s, (struct sockaddr*) &bind_addr, 16);
 
 	broadcast_addr.sin_family = AF_INET;

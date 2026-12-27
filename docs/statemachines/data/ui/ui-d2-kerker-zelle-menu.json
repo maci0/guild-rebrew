@@ -172,7 +172,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKerkerZelleMenu:47",
+      "src": "d2_RunKerkerZelleMenu:49",
       "calls": [
         "d2_StartEntfuehrungDialog"
       ],
@@ -186,7 +186,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKerkerZelleMenu:51",
+      "src": "d2_RunKerkerZelleMenu:53",
       "calls": [
         "d2_RunLoesegeldDialog"
       ],
@@ -200,7 +200,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKerkerZelleMenu:54",
+      "src": "d2_RunKerkerZelleMenu:56",
       "calls": [
         "d2_AttemptThiefRescue"
       ],
@@ -213,7 +213,7 @@
       "actions": [
         "destroyed = spawned && has_prisoner"
       ],
-      "src": "d2_RunKerkerZelleMenu:60",
+      "src": "d2_RunKerkerZelleMenu:62",
       "calls": [
         "ch_DestroyCharacter"
       ],

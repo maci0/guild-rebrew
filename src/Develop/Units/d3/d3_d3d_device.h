@@ -55,7 +55,7 @@ extern float d3d_ViewportX;
 extern float d3d_ViewportY;
 extern float d3d_ViewportNearClip;
 extern float d3d_ViewportFarClip;
-#else
+#endif
 /* Render options of the Transform and Lighting version. SIZE 0x8 */
 typedef struct D3_DISPLAY_CONFIG {
 	unsigned char mirrors : 1;
@@ -65,9 +65,5 @@ typedef struct D3_DISPLAY_CONFIG {
 	char pad1[3];
 	int fill;
 } D3_DISPLAY_CONFIG;
-
-/* Options last sent to the device. */
-extern D3_DISPLAY_CONFIG d3_RenderQualityFlags;
-#endif
 
 #endif /* D3_D3D_DEVICE_H */

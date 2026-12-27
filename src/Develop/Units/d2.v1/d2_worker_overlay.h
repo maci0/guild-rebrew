@@ -13,6 +13,4 @@ typedef struct D2_WORKER_OVERLAY {
 	int labels[3];
 } D2_WORKER_OVERLAY;
 
-extern D2_WORKER_OVERLAY d2_WorkerOverlay;
-
 #endif

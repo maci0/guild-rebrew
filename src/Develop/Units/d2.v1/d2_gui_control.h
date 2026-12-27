@@ -82,8 +82,7 @@ typedef char D2_GUI_CONTROL_size_check[(sizeof(D2_GUI_CONTROL) == 0x2ec) ? 1 : -
 #define D2_WINDOW_SIZE 0x3c4
 #define D2_FORM_SIZE 0x2ac
 #define D2_WINDOW_MARGINS 0x398
-#define D2_WINDOW_FRAME_IDS d2_GoldWindowElementIdView
-extern char d2_GoldWindowElementIdView[];
+#define D2_WINDOW_FRAME_IDS ((char*) ((char*) &d2_FramePool.d2_Windows + 0x26c))
 
 /* Screen coordinates in the parameters of the GUI functions. */
 typedef short D2_COORD;
@@ -91,7 +90,7 @@ typedef short D2_COORD;
 #define D2_WINDOW_SIZE 0x3cc
 #define D2_FORM_SIZE 0x2bc
 #define D2_WINDOW_MARGINS 0x3a8
-#define D2_WINDOW_FRAME_IDS d2_WindowElementIdView
+#define D2_WINDOW_FRAME_IDS ((char*) ((char*) &d2_FramePool.d2_Windows + 0x27c))
 
 typedef int D2_COORD;
 #define D2_GUI_CONTROL D2_CONTROL_TL

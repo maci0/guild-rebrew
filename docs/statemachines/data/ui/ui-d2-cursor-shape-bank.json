@@ -57,7 +57,7 @@
     {
       "id": "draw",
       "label": "d2_DrawMouseCursor(x, y)",
-      "doc": "Called once per rendered frame from d2_RenderAllElements:372 with the cursor hotspot offsets."
+      "doc": "Called once per rendered frame from d2_RenderAllElements:381 with the cursor hotspot offsets."
     }
   ],
   "initial": "unloaded",

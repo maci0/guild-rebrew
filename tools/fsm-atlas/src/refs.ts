@@ -14,6 +14,8 @@ const NAME = `(?:(?:${MODULES.join("|")})\\.)?[A-Za-z_]\\w*`;
 const REF = new RegExp(`(?<![\\w.:/])(${NAME}):(\\d+(?:-\\d+)?(?:,\\d+(?:-\\d+)?)*)(?![\\w%]|:\\d|\\.\\d)`, "g");
 // `file.c:12` or `src/game/file.c:12-20,31` as an author reads it in an editor.
 const FILE_REF = /(?<![\w./])(?:\w+\/)*(\w+\.[ch]):(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)/g;
+// The mark `bun run refs` leaves in place of a line it could not follow.
+const LOST = new RegExp(`(?<![\\w.:/])${NAME}:\\?`, "g");
 const GAME_NAME = /^[a-z][a-z0-9]*_[A-Z]\w*$/;
 
 // What refs.json keeps of a name: the address that identifies it, and of a cited body one
@@ -38,7 +40,7 @@ export const hashBody = (lines: string[]): string => lines.map(hashLine).join(""
 export function similarity(a: string, b: string): number {
   const bag = (s: string): Map<string, number> => {
     const out = new Map<string, number>();
-    const plain = s.replace(/\(\s*(?:\w+\s*)+\*+\s*\)/g, " ").replace(/\*\s*&/g, " ");
+    const plain = s.replace(/\(\s*\w[\w\s]*\*+\s*\)/g, " ").replace(/\*\s*&/g, " ");
     for (const t of plain.match(/"[^"]*"|\w+|[^\s\w]+/g) ?? []) out.set(t, (out.get(t) ?? 0) + 1);
     return out;
   };
@@ -377,7 +379,7 @@ export function checkRefs(texts: Map<string, string>, sources: Sources, lock: Lo
     return body && lock.get(key)?.body !== hashBody(sources.text(body));
   });
   const warnings = changed.length ? [`${changed.length} cited definitions changed since \`bun run refs\` last ran: ${changed.slice(0, 5).join(", ")}${changed.length > 5 ? ", ..." : ""}`] : [];
-  const open = loadOpen().length;
+  const open = [...texts.values()].reduce((n, text) => n + (text.match(LOST)?.length ?? 0), 0);
   if (open) warnings.push(`${open} references lost their line, see refs-open.json`);
   return { errors, warnings };
 }

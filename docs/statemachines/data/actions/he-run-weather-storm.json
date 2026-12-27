@@ -112,7 +112,7 @@
       "from": "*",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWeatherStorm:32",
+      "src": "he_RunWeatherStorm:36",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -122,7 +122,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWeatherStorm:34",
+      "src": "he_RunWeatherStorm:38",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -147,7 +147,7 @@
         "he_FreeAction"
       ],
       "doc": "In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared.",
-      "src": "he_RunWeatherStorm:18"
+      "src": "he_RunWeatherStorm:22"
     },
     {
       "from": "s1",
@@ -156,7 +156,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWeatherStorm:30",
+      "src": "he_RunWeatherStorm:34",
       "doc": "The storm ends without damage, because this machine does not apply it or the damage was already applied."
     }
   ],

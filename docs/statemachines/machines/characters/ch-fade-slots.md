@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_StartFade` | C source | RELOC | GOLDTL `0x00402950` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_UpdateFades` | C source | RELOC | GOLDTL `0x004027b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartFade` | C source | EXACT | GOLDTL `0x00402950` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateFades` | C source | EXACT | GOLDTL `0x004027b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

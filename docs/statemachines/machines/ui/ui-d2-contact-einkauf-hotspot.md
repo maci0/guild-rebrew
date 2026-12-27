@@ -63,4 +63,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenContactEinkaufPanel` | C source | RELOC | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_OpenContactEinkaufPanel` | C source | EXACT | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

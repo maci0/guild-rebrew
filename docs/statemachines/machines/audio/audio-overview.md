@@ -91,13 +91,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StopOutdoorTrackOnSeason` | C source | RELOC | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
-| `msx_InitAIL` | C source | RELOC | GOLDTL `0x0042a080` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_InitDrivers` | C source | RELOC | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_StartTrack` | C source | RELOC | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `sb_AllocVoice` | C source | RELOC | GOLDTL `0x004229b0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `msx_StopOutdoorTrackOnSeason` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `msx_InitAIL` | C source | EXACT | GOLDTL `0x0042a080` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_InitDrivers` | C source | EXACT | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `FadeMasterVolume` | C source | EXACT | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_StartTrack` | C source | EXACT | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `sb_AllocVoice` | C source | EXACT | GOLDTL `0x004229b0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_LoadSampleBank` | C source | EXACT | GOLDTL `0x00422dc0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Sub-machines
 

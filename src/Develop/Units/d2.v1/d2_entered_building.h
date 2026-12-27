@@ -13,6 +13,11 @@ typedef struct D2_ENTERED_BUILDING {
 	char name[64];
 } D2_ENTERED_BUILDING;
 
-extern D2_ENTERED_BUILDING d2_EnteredBuilding;
+typedef struct D2_INSIDE_BUILDING_STATE {
+	int active;
+	D2_ENTERED_BUILDING entered;
+} D2_INSIDE_BUILDING_STATE;
+
+extern D2_INSIDE_BUILDING_STATE d2_InsideBuildingActive;
 
 #endif

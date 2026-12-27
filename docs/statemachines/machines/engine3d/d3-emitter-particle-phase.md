@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | spawn |  | Advancing | A new particle starts each of its waves at a random point, so particles do not pulse in step. | `phase = rnd` |  | `d3_UpdateDirectedEmitter:50` |
+| 0 | any state | spawn |  | Advancing | A new particle starts each of its waves at a random point, so particles do not pulse in step. | `phase = rnd` |  | `d3_UpdateDirectedEmitter:49` |
 | 1 | any state | update | `phase + elapsed * rate >= 6283 \|\| phase + elapsed * rate <= -6283` | Wrapped | The wave completed a cycle and continues from the start of the next one. | `phase = (phase + elapsed * rate) % 6283` |  | `d3_UpdateDirectedEmitter:124` |
 | 2 | any state | update |  | Advancing | Time passed, so the wave moves on. | `phase = phase + elapsed * rate` |  | `d3_UpdateDirectedEmitter:120` |
 
@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateDirectedEmitter` | C source | RELOC | GOLDTL `0x00452c60` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_UpdateDriftEmitter` | C source | RELOC | GOLDTL `0x00453470` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_UpdateDirectedEmitter` | C source | EXACT | GOLDTL `0x00452c60` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_UpdateDriftEmitter` | C source | EXACT | GOLDTL `0x00453470` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
 
 ## Notes
 

@@ -130,7 +130,7 @@
         "ret = 1"
       ],
       "doc": "A public building is found and the character is sent there. *sub = -1, *id = building id.",
-      "src": "gm_FindFallbackPublicBuilding:26"
+      "src": "gm_FindFallbackPublicBuilding:29"
     },
     {
       "from": "scanning",
@@ -141,7 +141,7 @@
         "ret = 0"
       ],
       "doc": "255 probes without a hit. The stored cursor is unchanged.",
-      "src": "gm_FindFallbackPublicBuilding:33"
+      "src": "gm_FindFallbackPublicBuilding:36"
     },
     {
       "from": "scanning",
@@ -152,7 +152,7 @@
         "tries--"
       ],
       "doc": "This record is empty or not a public building, try the next one.",
-      "src": "gm_FindFallbackPublicBuilding:32"
+      "src": "gm_FindFallbackPublicBuilding:35"
     }
   ],
   "notes": [

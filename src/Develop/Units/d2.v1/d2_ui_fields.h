@@ -3,6 +3,4 @@
 
 #include "Develop/client_types.h"
 
-extern UI_FIELD d2_UiFields[];
-
 #endif

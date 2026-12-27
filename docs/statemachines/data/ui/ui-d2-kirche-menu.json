@@ -145,7 +145,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKircheMenu:31",
+      "src": "d2_RunKircheMenu:32",
       "calls": [
         "d2_RunChurchSermonDialog"
       ],
@@ -159,11 +159,11 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKircheMenu:34",
+      "src": "d2_RunKircheMenu:35",
       "calls": [
         "d2_RunTaufeDialog"
       ],
-      "doc": "The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true it is called from d2_RunKircheMenu:34 and again from d2_RunKircheMenu:45."
+      "doc": "The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true it is called from d2_RunKircheMenu:35 and again from d2_RunKircheMenu:46."
     },
     {
       "from": "menu",
@@ -173,7 +173,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKircheMenu:39",
+      "src": "d2_RunKircheMenu:40",
       "calls": [
         "d2_OpenBeichteDialog"
       ],
@@ -187,7 +187,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunKircheMenu:42",
+      "src": "d2_RunKircheMenu:43",
       "calls": [
         "d2_RunKircheSpendenDialog"
       ],
@@ -201,7 +201,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKircheMenu:50",
+      "src": "d2_RunKircheMenu:51",
       "calls": [
         "d2_OpenBeichteDialog"
       ],
@@ -216,7 +216,7 @@
     }
   ],
   "notes": [
-    "The click dispatch at d2_RunKircheMenu:37 only tests e+0x27 against gm_LocalPlayerSlot, while registration at d2_RunKircheMenu:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.",
+    "The click dispatch at d2_RunKircheMenu:38 only tests e+0x27 against gm_LocalPlayerSlot, while registration at d2_RunKircheMenu:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.",
     "Addresses: GOLD 0x005a3960, GOLDDE 0x005a3810, GOLDTL 0x005acc80 and GOLDDETL 0x00591790."
   ]
 }

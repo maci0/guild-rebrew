@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <stdlib.h>
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -39,11 +40,10 @@ struct BUF_490c10 {
 
 int gm_RandomMod(int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-int gm_GetGuildHall(int);
-int gm_QueryEntities(int, int, int, int, int);
+void* gm_GetGuildHall(int);
+void* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int, char);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
-extern unsigned char* lpGebaeudeINST;
 
 /* ADDRESS: GOLDTL 0x004903c0 */
 /* ADDRESS: GOLDDETL 0x0047f270 */
@@ -364,7 +364,7 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 	int rangeSpan;
 
 	mode = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
-	if (*(int*) &gm_GameTime >= 4) {
+	if (*(int*) &gm_ClockTimestampNow >= 4) {
 		gm_GetLawEntry(9, &law);
 		levelRatio = gm_GetBuildingLevelRatio();
 		rangeSpan = law.maximum - law.minimum;
@@ -381,9 +381,9 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 		if (mode != 1 && mode != 2 && mode != 3 && mode != 5) {
 			targetVal--;
 		}
-		guildItem = gm_GetGuildHall(1);
-		guildItem = gm_QueryEntities(*(int*) ((char*) guildItem + 0x5d), 2, 6, 0, 0x115);
-		treasuryStock = gm_SumQueryEntryValues(*(int*) ((char*) guildItem + 0x14), (*(char*) &gm_ActiveTownIndex));
+		guildItem = (int) gm_GetGuildHall(1);
+		guildItem = (int) gm_QueryEntities(*(int*) ((char*) guildItem + 0x5d), 2, 6, 0, 0x115);
+		treasuryStock = gm_SumQueryEntryValues(*(int*) ((char*) guildItem + 0x14), ((char) gm_ActiveTownIndex));
 		if (treasuryStock < 3 * (int) ((float) amt_CalcTotalOfficeSalaries() * 0.25f)) {
 			targetVal = targetVal + 1 + (gm_RandomMod(3) & 0xffff);
 		}
@@ -419,7 +419,7 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 
 	mode = gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164));
 	cnt = 0;
-	if (*(int*) &gm_GameTime >= 10) {
+	if (*(int*) &gm_ClockTimestampNow >= 10) {
 		if (gm_StartFilteredEntitySearch(1, 5, 0x17)) {
 			cnt = 1;
 		}
@@ -448,9 +448,9 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 			if (mode == 1 || mode == 2 || mode == 3 || mode == 5) {
 				r--;
 			}
-			owner = gm_GetGuildHall(1);
+			owner = (int) gm_GetGuildHall(1);
 			p = gm_QueryEntities(((BUILDING_RECORD*) owner)->object_list_head.s32, 2, 6, 0, 0x115);
-			cur = gm_SumQueryEntryValues(p->children, (*(char*) &gm_ActiveTownIndex));
+			cur = gm_SumQueryEntryValues(p->children, ((char) gm_ActiveTownIndex));
 			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);
 			}
@@ -513,7 +513,7 @@ int ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
 	int difference;
 
 	range = gm_MapEntityStatRange(entity->job);
-	if ((*(int*) &gm_GameTime) < 4) {
+	if ((*(int*) &gm_ClockTimestampNow) < 4) {
 		return 0;
 	}
 	gm_GetLawEntry(0xc, &st);
@@ -566,7 +566,7 @@ int ai_EvaluateLaw0x0e(Ent* entity, int unused, int* out)
 	int d;
 
 	r = gm_MapEntityStatRange(entity->job);
-	if ((*(int*) &gm_GameTime) < 4) {
+	if ((*(int*) &gm_ClockTimestampNow) < 4) {
 		return 0;
 	}
 	gm_GetLawEntry(0xe, &st);
@@ -596,14 +596,14 @@ int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 	int t;
 	int lvl;
 
-	if ((*(int*) &gm_GameTime) < 4) {
+	if ((*(int*) &gm_ClockTimestampNow) < 4) {
 		return 0;
 	}
 	gm_GetLawEntry(0xf, &info);
 	gm_GetBuildingLevelRatio();
 	p = gm_GetGuildHall(1);
 	p = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
-	v = gm_SumQueryEntryValues(*(int*) (p + 0x14), (*(char*) &gm_ActiveTownIndex));
+	v = gm_SumQueryEntryValues(*(int*) (p + 0x14), ((char) gm_ActiveTownIndex));
 	t = amt_CalcTotalOfficeSalaries();
 	if (v < t * 3) {
 		lvl = 4;
@@ -1068,7 +1068,7 @@ int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
 	cnt = 0;
 	owned = 0;
-	rec = lpGebaeudeINST;
+	rec = spiel_BuildingStateData.lpGebaeudeINST;
 	for (i = 0; i < 0x100; i++, rec += 0xa9) {
 		if (rec[0] == 0x4b || rec[0] == 0x4c || rec[0] == 0x4d) {
 			cnt++;

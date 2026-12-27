@@ -170,7 +170,7 @@
         "hst_IsCandidateUnlisted"
       ],
       "doc": "The person enters the list, the poorest of the five drops out and the list is sorted again.",
-      "src": "hst_HandleRndReich:105"
+      "src": "hst_HandleRndReich:106"
     },
     {
       "from": "collect",
@@ -186,7 +186,7 @@
       "guard": "listed == 0",
       "returns": "0",
       "doc": "Nobody in town qualifies.",
-      "src": "hst_HandleRndReich:121"
+      "src": "hst_HandleRndReich:122"
     },
     {
       "from": "collect",
@@ -201,7 +201,7 @@
       ],
       "returns": "1",
       "doc": "One of the five places is drawn at random and that person named, so it is not always the richest.",
-      "src": "hst_HandleRndReich:124"
+      "src": "hst_HandleRndReich:125"
     }
   ],
   "notes": [

@@ -2866,10 +2866,6 @@ int vfs_init(char* name, char flag)
 /* ADDRESS: GOLDDE 0x00431510 */
 void vfs_exit(char verbose)
 {
-
-#ifndef __clang__
-	extern void m_pool_free_all(void* head);
-#endif
 	int it[3];
 	char buf[0x100];
 	char* s;

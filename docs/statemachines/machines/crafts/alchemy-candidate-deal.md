@@ -79,11 +79,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_DealPlayerPrototypes` | C source | RELOC | GOLDTL `0x004ec9e0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_ResetAlchemyState` | C source | RELOC | GOLDTL `0x004ecaa0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_ShufflePlayerPrototypes` | C source | RELOC | GOLDTL `0x004ecb40` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_ClearDrawSlot` | C source | RELOC | GOLDTL `0x004ee080` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_DispatchAlchemistCommand` | C source | RELOC | GOLDTL `0x004ee220` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_DealPlayerPrototypes` | C source | EXACT | GOLDTL `0x004ec9e0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ResetAlchemyState` | C source | EXACT | GOLDTL `0x004ecaa0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ShufflePlayerPrototypes` | C source | EXACT | GOLDTL `0x004ecb40` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ClearDrawSlot` | C source | EXACT | GOLDTL `0x004ee080` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_DispatchAlchemistCommand` | C source | EXACT | GOLDTL `0x004ee220` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 
 ## Notes
 

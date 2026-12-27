@@ -202,7 +202,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPersonalbuchDialog` | native disassembly | RELOC | GOLDTL `0x005b88b0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunPersonalbuchDialog` | native disassembly | EXACT | GOLDTL `0x005b88b0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

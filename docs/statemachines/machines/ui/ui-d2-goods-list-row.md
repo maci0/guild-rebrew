@@ -45,11 +45,11 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free | populate | `new_type` | Shown | The row is claimed for the goods type: an icon field (image key + 0xdf) and a label are created at row height 76, the icon is disabled in selection mode until the enable pass, and the list is re-sorted. | `key = 1` | `d2_AddWindowField` `d2_ShowTxt` `d2_SetElementFont` `d2_LayoutEntityList` | `d2_PopulateInventoryGrid:26` |
 | 1 | Shown | populate | `in_store != 0 && ent == 0` | Shown | The slider range is set to 0 to the stored amount and the label to amount and goods name. |  | `d2_SetElementValue` `d2_SetLabelText` | `d2_PopulateInventoryGrid:73` |
-| 2 | Shown | populate | `in_store != 0 && ent != 0` | Amount chosen | The player moved the slider. In selection mode the goods are shown at the cursor with the chosen amount and all other rows are disabled. |  | `d2_SetElementValue` `d2_SetLabelText` `d2_AddDisplayCounter` `d2_SetElementEnabled` | `d2_PopulateInventoryGrid:90` |
-| 3 | Amount chosen | populate | `in_store != 0 && ent != 0` | Amount chosen | The chosen amount stays; in selection mode the other rows stay disabled after the enable pass at the start re-enabled them. |  |  | `d2_PopulateInventoryGrid:90` |
+| 2 | Shown | populate | `in_store != 0 && ent != 0` | Amount chosen | The player moved the slider. In selection mode the goods are shown at the cursor with the chosen amount and all other rows are disabled. |  | `d2_SetElementValue` `d2_SetLabelText` `d2_AddDisplayCounter` `d2_SetElementEnabled` | `d2_PopulateInventoryGrid:95` |
+| 3 | Amount chosen | populate | `in_store != 0 && ent != 0` | Amount chosen | The chosen amount stays; in selection mode the other rows stay disabled after the enable pass at the start re-enabled them. |  |  | `d2_PopulateInventoryGrid:95` |
 | 4 | Amount chosen | populate | `in_store != 0 && ent == 0` | Shown | The slider is back at 0; in selection mode every row is enabled again. |  | `d2_SetElementEnabled` | `d2_PopulateInventoryGrid:59` |
-| 5 | Shown | populate | `in_store == 0` | Free | The goods are gone from the store: label and icon are destroyed, the row is cleared and the list is re-sorted. | `key = 0` | `d2_DestroyElement` `d2_LayoutEntityList` | `d2_PopulateInventoryGrid:82` |
-| 6 | Amount chosen | populate | `in_store == 0` | Free | The row is freed, but the slider value read before the destroy is still used: in selection mode a counter with image 0xdf (key 0) and the old amount is added and the freed row's index is returned. | `key = 0` | `d2_DestroyElement` `d2_AddDisplayCounter` `d2_LayoutEntityList` | `d2_PopulateInventoryGrid:82` |
+| 5 | Shown | populate | `in_store == 0` | Free | The goods are gone from the store: label and icon are destroyed, the row is cleared and the list is re-sorted. | `key = 0` | `d2_DestroyElement` `d2_LayoutEntityList` | `d2_PopulateInventoryGrid:87` |
+| 6 | Amount chosen | populate | `in_store == 0` | Free | The row is freed, but the slider value read before the destroy is still used: in selection mode a counter with image 0xdf (key 0) and the old amount is added and the freed row's index is returned. | `key = 0` | `d2_DestroyElement` `d2_AddDisplayCounter` `d2_LayoutEntityList` | `d2_PopulateInventoryGrid:87` |
 
 ## Events
 
@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PopulateInventoryGrid` | C source | RELOC | GOLDTL `0x005a5440` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_LayoutEntityList` | C source | RELOC | GOLDTL `0x005a51c0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_PopulateInventoryGrid` | C source | EXACT | GOLDTL `0x005a5440` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_LayoutEntityList` | C source | EXACT | GOLDTL `0x005a51c0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

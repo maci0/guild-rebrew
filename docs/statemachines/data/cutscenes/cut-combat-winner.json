@@ -121,7 +121,7 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_ResolveCombatWinner:63",
+      "src": "cut_ResolveCombatWinner:67",
       "doc": "The aggressor has taken every conquest point. The building falls, whoever is still standing."
     },
     {
@@ -153,7 +153,7 @@
     {
       "from": "count",
       "to": "open",
-      "src": "cut_ResolveCombatWinner:68",
+      "src": "cut_ResolveCombatWinner:72",
       "doc": "Both sides can go on fighting."
     },
     {

@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `EmitCrashModuleLine` | C source | RELOC | GOLDTL `0x0041d350` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `EmitCrashModuleLine` | C source | EXACT | GOLDTL `0x0041d350` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 | `GetDebugRecordByIndex` | C source | EXACT | GOLDTL `0x0041d4d0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 
 ## Notes

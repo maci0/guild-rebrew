@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Units/units_storage.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/display_adapter_info.h"
@@ -16,7 +18,7 @@
 #define MODES ((int*) (*(int*) (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x504)))
 #define MODECOUNT (*(unsigned int*) (((char*) d3_DisplayAdapterTable) + i * 0x508 + 0x500))
 #define MODEAT(k) ((unsigned int*) ((char*) MODES + (k) * 0x10))
-#define PRESENT ((PRESENT_PARAMETERS_VIEW*) d3d_PresentParams)
+#define PRESENT ((PRESENT_PARAMETERS_VIEW*) d8_vesa_Globals.d3d_PresentParams)
 #define ADAPTER_CAPS(n) ((DEVICE_CAPS_VIEW*) (d3_DisplayAdapterTable[n].pad428 + 4))
 
 /* SIZE 0x10 */
@@ -168,10 +170,8 @@ typedef struct {
 
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 extern HWND d3_DisplaySetupModeCombo;
-extern int d3d_DeviceType;
 extern int d3d_PresentWindow;
-extern int d3d_DeviceCaps[53];
-extern unsigned long d3_LastReleaseRefCount;
+extern D3D_DEVICE_CAPS d3d_DeviceCaps;
 void* __stdcall Direct3DCreate8(unsigned int version);
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
 int io_ReadRegistryString(int, const char*, char*);
@@ -213,20 +213,10 @@ unsigned char d3_WindowedModeFlag = 0;
 void* dd_LineVertexData = 0;
 void* d3_LineVertexBuffer = 0;
 float d3_GammaBrightness[3] = {0};
-unsigned long d3_LastReleaseRefCount;
-int d3d_DeviceType;
+D8_VESA_GLOBALS d8_vesa_Globals;
+D8_VESA_STORAGE d8_vesa_Storage;
 int d3d_PresentWindow;
-int d3d_DeviceCaps[53];
-int d3d_CapsRasterCaps;
-unsigned int d3_MaxTextureWidth;
-unsigned int d3_CapsMaxTextureDim;
-int d3d_CapsMaxAnisotropy;
-unsigned int d3d_CapsFVFCaps;
-unsigned int d3d_CapsMaxActiveLights;
-char d3d_PresentParams[52];
-int d3_ScreenWidth;
-int d3_ScreenHeight;
-int d3_RenderPixelFormat;
+D3D_DEVICE_CAPS d3d_DeviceCaps;
 
 /* ADDRESS: GOLDTL 0x0041a2a0 */
 /* ADDRESS: GOLDDETL 0x00417fe0 */
@@ -481,7 +471,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 				1,
 				hwnd,
 				0x50,
-				d3d_PresentParams,
+				d8_vesa_Globals.d3d_PresentParams,
 				(int*) &d3_Direct3DDevice8
 			);
 			if (d3_Direct3DDevice8 != 0) {
@@ -494,7 +484,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 					1,
 					hwnd,
 					0x50,
-					d3d_PresentParams,
+					d8_vesa_Globals.d3d_PresentParams,
 					(int*) &d3_Direct3DDevice8
 				);
 				if (d3_Direct3DDevice8 != 0) {
@@ -508,7 +498,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 				1,
 				hwnd,
 				0x40,
-				d3d_PresentParams,
+				d8_vesa_Globals.d3d_PresentParams,
 				(int*) &d3_Direct3DDevice8
 			);
 			if (d3_Direct3DDevice8 != 0) {
@@ -521,7 +511,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 					1,
 					hwnd,
 					0x40,
-					d3d_PresentParams,
+					d8_vesa_Globals.d3d_PresentParams,
 					(int*) &d3_Direct3DDevice8
 				);
 				if (d3_Direct3DDevice8 != 0) {
@@ -530,8 +520,15 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 			}
 		}
 		PRESENT->bufferCount = triple_buffer + 1;
-		(*(CREATE_DEVICE_FN*) (*(int*) d3_Direct3D8 +
-							   0x3c))(d3_Direct3D8, slot, 1, hwnd, 0x20, d3d_PresentParams, (int*) &d3_Direct3DDevice8);
+		(*(CREATE_DEVICE_FN*) (*(int*) d3_Direct3D8 + 0x3c))(
+			d3_Direct3D8,
+			slot,
+			1,
+			hwnd,
+			0x20,
+			d8_vesa_Globals.d3d_PresentParams,
+			(int*) &d3_Direct3DDevice8
+		);
 		if (d3_Direct3DDevice8 != 0) {
 			goto success;
 		}
@@ -542,7 +539,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 				1,
 				hwnd,
 				0x20,
-				d3d_PresentParams,
+				d8_vesa_Globals.d3d_PresentParams,
 				(int*) &d3_Direct3DDevice8
 			);
 			if (d3_Direct3DDevice8 != 0) {
@@ -555,7 +552,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 		csrc = (char*) ADAPTER_CAPS(slot);
 #ifdef NOASM
 		{
-			char* copy_dst_ = (char*) d3d_DeviceCaps;
+			char* copy_dst_ = (char*) &d3d_DeviceCaps;
 			const char* copy_src_ = csrc;
 			int copy_len_ = ccnt;
 
@@ -588,8 +585,8 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 		}
 		/* clang-format on */
 #endif
-		if (d3d_CapsMaxActiveLights < 8) {
-			d3d_CapsMaxActiveLights = 8;
+		if (d3d_DeviceCaps.MaxActiveLights < 8) {
+			d3d_DeviceCaps.MaxActiveLights = 8;
 		}
 		ccnt = 0x10;
 		csrc = (char*) &mode;
@@ -610,7 +607,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 		 * copy macro, and no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, offset d3_ScreenWidth ; edi = destination
+			mov edi, offset d8_vesa_Globals + 0x40 ; edi = destination
 			mov esi, csrc                     ; esi = source
 			mov ebx, ccnt                     ; ebx = byte count
 			lea ecx, [edi+edi*2]              ; ecx = 3 * destination
@@ -628,7 +625,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 		}
 		/* clang-format on */
 #endif
-		d3d_DeviceType = 1;
+		d8_vesa_Storage.d3d_DeviceType = 1;
 		d3_RestoreDeviceResources();
 	}
 done:
@@ -701,9 +698,9 @@ BOOL CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 	case 0x110:
 		*(HWND*) d3_DisplaySetupAdapterCombo = GetDlgItem(hwnd, 0x66);
 		d3_DisplaySetupModeCombo = GetDlgItem(hwnd, 0x67);
-		SetWindowTextA(hwnd, *(char**) ((char*) txt_TextEntries + 0xe1fc));
-		SetDlgItemTextA(hwnd, 0x68, *(char**) ((char*) txt_TextEntries + 0xe200));
-		SetDlgItemTextA(hwnd, 0x69, *(char**) ((char*) txt_TextEntries + 0xe208));
+		SetWindowTextA(hwnd, *(char**) ((char*) txt_TextTable.txt_TextEntries + 0xe1fc));
+		SetDlgItemTextA(hwnd, 0x68, *(char**) ((char*) txt_TextTable.txt_TextEntries + 0xe200));
+		SetDlgItemTextA(hwnd, 0x69, *(char**) ((char*) txt_TextTable.txt_TextEntries + 0xe208));
 		while (ShowCursor(1) < 1) {
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14b, 0, 0);
@@ -904,23 +901,22 @@ void d3_ReleaseGraphicsInterfaces(void)
 {
 	d3_InvalidateDeviceResources();
 	if ((*(struct D3DComObject**) &d3_OverlayFont) != 0) {
-		d3_LastReleaseRefCount =
+		d8_vesa_Storage.d3_LastReleaseRefCount =
 			(*(struct D3DComObject**) &d3_OverlayFont)->vtbl->Release((*(struct D3DComObject**) &d3_OverlayFont));
 		(*(struct D3DComObject**) &d3_OverlayFont) = 0;
 	}
 	if ((*(struct D3DComObject**) &d3_Direct3DDevice8) != 0) {
-		d3_LastReleaseRefCount = (*(struct D3DComObject**) &d3_Direct3DDevice8)
-									 ->vtbl->Release((*(struct D3DComObject**) &d3_Direct3DDevice8));
+		d8_vesa_Storage.d3_LastReleaseRefCount = (*(struct D3DComObject**) &d3_Direct3DDevice8)
+													 ->vtbl->Release((*(struct D3DComObject**) &d3_Direct3DDevice8));
 		(*(struct D3DComObject**) &d3_Direct3DDevice8) = 0;
 	}
 	if ((*(struct D3DComObject**) &d3_Direct3D8) != 0) {
-		d3_LastReleaseRefCount =
+		d8_vesa_Storage.d3_LastReleaseRefCount =
 			(*(struct D3DComObject**) &d3_Direct3D8)->vtbl->Release((*(struct D3DComObject**) &d3_Direct3D8));
 		(*(struct D3DComObject**) &d3_Direct3D8) = 0;
 	}
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0041b510 */
 void d3_DrawOverlayText(int viewportX, int viewportY, int text, int red, int green, int blue)
 {
@@ -934,8 +930,8 @@ void d3_DrawOverlayText(int viewportX, int viewportY, int text, int red, int gre
 	}
 	text_rect[0] = viewportX;
 	text_rect[1] = viewportY;
-	text_rect[2] = d3_ScreenWidth - 1;
-	text_rect[3] = d3_ScreenHeight - 1;
+	text_rect[2] = d8_vesa_Globals.d3_ScreenWidth - 1;
+	text_rect[3] = d8_vesa_Globals.d3_ScreenHeight - 1;
 	obj = d3_Direct3DDevice8;
 	vtbl = (void**) ((D3D_DEVICE_VIEW*) obj)->vtbl;
 	((void(__stdcall*)(void*)) vtbl[0x88 / 4])(obj);
@@ -953,7 +949,6 @@ void d3_DrawOverlayText(int viewportX, int viewportY, int text, int red, int gre
 	((void(__stdcall*)(void*)) vtbl[0x8c / 4])(obj);
 }
 
-#endif
 /* ADDRESS: GOLDTL 0x0041b5b0 */
 /* ADDRESS: GOLDDETL 0x00419250 */
 void dd_BeginLines(void)
@@ -1027,7 +1022,7 @@ void d3_InvalidateDeviceResources(void)
 	}
 	p = *(void**) &d3_LineVertexBuffer;
 	if (p != 0) {
-		*(int*) &d3_LastReleaseRefCount = ((D3_COM_RELEASE_FN) ((int*) *(int*) p)[2])(p);
+		*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount = ((D3_COM_RELEASE_FN) ((int*) *(int*) p)[2])(p);
 		*(int*) &d3_LineVertexBuffer = 0;
 	}
 }
@@ -1040,7 +1035,8 @@ char d3_ResetGraphicsDevice(void)
 
 	hr = 0x80004005;
 	if (d3_Direct3DDevice8 != 0) {
-		hr = ((Device*) d3_Direct3DDevice8)->vtbl->Reset((Device*) d3_Direct3DDevice8, d3d_PresentParams);
+		hr = ((Device*) d3_Direct3DDevice8)
+				 ->vtbl->Reset((Device*) d3_Direct3DDevice8, d8_vesa_Globals.d3d_PresentParams);
 	}
 	return hr == 0;
 }
@@ -1129,16 +1125,16 @@ unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned
 	unsigned int c;
 
 	c = 0xffffffff;
-	if (d3_RenderPixelFormat == 0x17) {
+	if (d8_vesa_Globals.d3_RenderPixelFormat == 0x17) {
 		c = (((r & 0xf8) << 5 | (g & 0xfc)) << 3) | ((unsigned char) b >> 3);
 	}
-	else if (d3_RenderPixelFormat == 0x18) {
+	else if (d8_vesa_Globals.d3_RenderPixelFormat == 0x18) {
 		c = (((r & 0xf8) << 5 | (g & 0xf8)) << 2) | ((unsigned char) b >> 3);
 	}
-	else if (d3_RenderPixelFormat == 0x15) {
+	else if (d8_vesa_Globals.d3_RenderPixelFormat == 0x15) {
 		c = (((((unsigned char) b << 8) | (unsigned char) g) << 8 | (r & 0xff)) << 8) | 0xff;
 	}
-	else if (d3_RenderPixelFormat == 0x16) {
+	else if (d8_vesa_Globals.d3_RenderPixelFormat == 0x16) {
 		c = ((((unsigned char) b << 8) | (unsigned char) g) << 8 | (r & 0xff)) << 8;
 	}
 	return c;
@@ -1177,7 +1173,7 @@ void gfx_UnpackPixelRgb(int pixel, unsigned char* out1, unsigned char* out2, uns
 		*out1 = (unsigned char) ((unsigned int) pixel >> 8);
 	}
 #else
-	int format = d3_RenderPixelFormat;
+	int format = d8_vesa_Globals.d3_RenderPixelFormat;
 
 	if (format == 0x17) {
 		int bits;

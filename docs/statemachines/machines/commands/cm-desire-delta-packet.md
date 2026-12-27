@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_BeginSecondaryPacketDelta` | C source | RELOC | GOLDTL `0x004c47e0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_AppendDesireDelta` | C source | RELOC | GOLDTL `0x004c4820` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_SendChangeDesire` | C source | RELOC | GOLDTL `0x004c53e0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_BeginSecondaryPacketDelta` | C source | EXACT | GOLDTL `0x004c47e0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_AppendDesireDelta` | C source | EXACT | GOLDTL `0x004c4820` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_SendChangeDesire` | C source | EXACT | GOLDTL `0x004c53e0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

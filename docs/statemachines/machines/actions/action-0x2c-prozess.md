@@ -62,7 +62,7 @@ stateDiagram-v2
 | 4 | 0 Charge filed | tick | `charge_status == 1` | 1 Trial announced | The court accepts the charge and sets the trial date (due_time). Each party that is a player (entity_state 6 or 7) gets a message with the date. | `announced = 1` | `gm_LookupEntityRecordById` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunAction0x2c:95` |
 | 5 | 0 Charge filed | tick | `charge_status == 2` | -1 Finished or cancelled | The court does not accept the charge. The accuser is told and the lawsuit is dropped. | `rejected_msg = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunAction0x2c:107` |
 | 6 | 1 Trial announced | tick | `replica \|\| !cmd_done` | 1 Trial announced | The trial date has not come yet, or this peer is not in charge. |  |  | `he_RunAction0x2c:19` |
-| 7 | 1 Trial announced | tick |  | -1 Finished or cancelled | The trial day has come. The lawsuit books the court trial cutscene (type 2, flags 0xa2) with the parties, due in 45 minutes, and schedules its own removal 2 minutes later. cm_EnqueueStagedPacket sends the 0x114 byte entry as command 0x27 (cmdt_ALLOC_CUTSCENE) and cut_AllocCutscene copies it into the cutscene table. | `session_requested = 1` | `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x2c:130` |
+| 7 | 1 Trial announced | tick |  | -1 Finished or cancelled | The trial day has come. The lawsuit books the court trial cutscene (type 2, flags 0xa2) with the parties, due in 45 minutes, and schedules its own removal 2 minutes later. cm_EnqueueStagedPacket sends the 0x114 byte entry as command 0x27 (cmdt_ALLOC_CUTSCENE) and cut_AllocCutscene copies it into the cutscene table. | `session_requested = 1` | `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x2c:131` |
 | 8 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x2c is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 9 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x2c:16` |
 | 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x2c:16` |
@@ -92,9 +92,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAction0x2c` | C source | RELOC | GOLDTL `0x0054ac70` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartCourtTrial` | C source | RELOC | GOLDTL `0x0054aa70` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunAction0x2c` | C source | EXACT | GOLDTL `0x0054ac70` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartCourtTrial` | C source | EXACT | GOLDTL `0x0054aa70` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 
@@ -103,4 +103,4 @@ stateDiagram-v2
 ## Notes
 
 - he_RunAction0x2c:54,101 test b->entity_state == 6 || a->entity_state == 7 (accuser and accused mixed). This is the matched code, not a transcription error.
-- The staged packet at he_RunAction0x2c:111-128 is a cutscene entry: cm_EnqueueStagedPacket:5 sends it as cmdt_ALLOC_CUTSCENE (0x27) and cut_AllocCutscene:7 copies its 0x114 bytes into the cutscene table. Byte +8 = 2 is the cutscene type court trial (cut_ExecuteCutscene, see cut-prozess-trial), +0x26 = 0xa2 is the cutscene flag byte (0x80 human participants may not be struck off, cut_CutsceneReady:9; 0x20 widescreen; 0x02 run even when nobody watches), +0x30 is the participant count (5, or 6 when a torturer +0xc0 is named), +0x34 to +0x48 the participant ids from +0xac to +0xc0, +0x74 the court and +0x7c the serial of this lawsuit. The value 0xa2 is not an action kind. cut_ExecuteProzessPunishment:120 builds the same flags for a follow-up scene.
+- The staged packet at he_RunAction0x2c:111-129 is a cutscene entry: cm_EnqueueStagedPacket:5 sends it as cmdt_ALLOC_CUTSCENE (0x27) and cut_AllocCutscene:7 copies its 0x114 bytes into the cutscene table. Byte +8 = 2 is the cutscene type court trial (cut_ExecuteCutscene, see cut-prozess-trial), +0x26 = 0xa2 is the cutscene flag byte (0x80 human participants may not be struck off, cut_CutsceneReady:9; 0x20 widescreen; 0x02 run even when nobody watches), +0x30 is the participant count (5, or 6 when a torturer +0xc0 is named), +0x34 to +0x48 the participant ids from +0xac to +0xc0, +0x74 the court and +0x7c the serial of this lawsuit. The value 0xa2 is not an action kind. cut_ExecuteProzessPunishment:123 builds the same flags for a follow-up scene.

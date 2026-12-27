@@ -31,7 +31,7 @@ linked public wiki. Links below pin Git evidence to the revision reviewed.
 
 ## Identify the build first
 
-All five local references match database SHA-256 records: English GOG uses `Europa1400Gold_TL.exe` (D3D8) and `Europa1400Gold.exe` (DirectDraw); German GOG uses `GildeGold_TL.exe` (`GOLDDETL`) and `GildeGold.exe`; German Steam reverses the English filenames/renderer roles. One German 2.06 server hash serves both GOG and Steam. German GOG DirectDraw and both German Steam EXEs are catalogued external builds ([game_file.yml](https://github.com/europa1400-community/europa1400-database/blob/f048b8b7476c33ed230ccf134bf4ed14a87a89ea/data/game_file.yml), [de/README.md](de/README.md)).
+All five local references reviewed on 2026-12-06 match database SHA-256 records: English GOG uses `Europa1400Gold_TL.exe` (D3D8) and `Europa1400Gold.exe` (DirectDraw); German GOG uses `GildeGold_TL.exe` (`GOLDDETL`); German Steam reverses the English filenames/renderer roles. One German 2.06 server hash serves both GOG and Steam. German GOG DirectDraw (`GildeGold.exe`) was subsequently added as the sixth local target; both German Steam EXEs remain catalogued external builds ([game_file.yml](https://github.com/europa1400-community/europa1400-database/blob/f048b8b7476c33ed230ccf134bf4ed14a87a89ea/data/game_file.yml), [de/README.md](de/README.md)).
 
 The database maps edition/language/version/DRM to hashes, patch compatibility, and settings; the manager tracks patch conflicts (standalone `networkfix` vs loader `netfix`, competing `d3d8.dll` wrappers); older wiki MD5s match the four English/server local files ([patches.md](https://github.com/europa1400-community/europa1400-manager/blob/cd56b3d06f47955eb054e20e38655067b8ff4bf2/docs/patches.md), [versions](https://europa1400-wiki.eulenet.io/s/wiki/doc/versions-VaGZ3sbkt4), [release history](https://europa1400-wiki.eulenet.io/s/wiki/doc/release-history-ZdHPVz1JCg)).
 
@@ -121,18 +121,17 @@ has none of these strings. [Naming](naming_conventions.md) owns adoption rules.
 
 - Both client images contain `ch_SetVisible(): invalid character`. GoldTL
   `0x00402a00` and Gold `0x00402480` are both bound to `ch_SetVisible` in the
-  shared `src/Develop/DieGildeAddOn/game/ch_SetVisible.c`.
+  shared `src/Develop/Units/ch/ch.c`.
 - Both client images contain `ch_Create:Too many characters!`. Keep that
   spelling, including the missing space, when reviewing the GoldTL `0x00403200`
-  name. The current definition is `ch_Create` in
-  `src/Develop/DieGildeAddOn/game/ch_Create.c` and reports the string through
-  `ReportMessage`.
+  name. The current definition is `ch_Create` in `src/Develop/Units/ch/ch.c`
+  and reports the string through `ReportMessage`.
 - GoldTL `0x004050c0` and Gold `0x004047a0` are named `ch_RemoveQueueEntry`.
   That name describes the body. No original spelling is attested for it.
 - Both client images contain
   `gs_AddBeweis(): Executed---- owner = %i, st_id = %i, slot = %i`. Keep
   `Beweis`. The shared definition is `gs_AddBeweis` in
-  `src/Develop/DieGildeAddOn/game/gs_AddBeweis.c` (GoldTL `0x004f5770`, Gold
+  `src/Develop/DieGildeAddOn/game/gesetz.c` (GoldTL `0x004f5770`, Gold
   `0x004f3640`).
 
 ## Reuse research carefully

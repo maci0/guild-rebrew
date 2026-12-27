@@ -73,9 +73,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAmtChamberMenu` | C source | RELOC | GOLDTL `0x005cde50` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `d2_RunAmtCandidatesMenu` | C source | RELOC | GOLDTL `0x005cde30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `d2_OpenTagesordnungDialog` | C source | RELOC | GOLDTL `0x005ce0f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunAmtChamberMenu` | C source | EXACT | GOLDTL `0x005cde50` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunAmtCandidatesMenu` | C source | EXACT | GOLDTL `0x005cde30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_OpenTagesordnungDialog` | C source | EXACT | GOLDTL `0x005ce0f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Sub-machines
 
@@ -83,6 +83,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Button 0 gets its clickable fields only when enableFirst is nonzero (d2_RunAmtChamberMenu:34). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog and d2_ShowAmtInfo pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog:25-28). The title text is the second argument, or text 0xa2 when it is 0 (d2_RunAmtChamberMenu:19).
+- Button 0 gets its clickable fields only when enableFirst is nonzero (d2_RunAmtChamberMenu:34). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog and d2_ShowAmtInfo pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog:35-38). The title text is the second argument, or text 0xa2 when it is 0 (d2_RunAmtChamberMenu:19).
 - d2_RunAmtCandidatesMenu (d2_RunAmtCandidatesMenu:3) and d2_OpenTagesordnungDialog (d2_OpenTagesordnungDialog:3) call d3_EndCameraAndUiMode after the menu returns.
 - The callback state links to the candidates dialog. With d2_RunTagesordnungDialog as callback another dialog runs in that state.

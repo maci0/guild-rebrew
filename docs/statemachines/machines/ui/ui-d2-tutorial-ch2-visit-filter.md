@@ -39,8 +39,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 4 Waiting for the visit | enter | `match` | 10 Inside, countdown | The player entered the place the lesson asks for. | `ret = 1` |  | `d2_UpdateTutCh2Cat0dStep:5` |
-| 1 | any state | leave | `match` | 11 Lesson finished | The player left the place. This ends the lesson from any state. | `ret = 1` |  | `d2_UpdateTutCh2Cat0dStep:15` |
+| 0 | 4 Waiting for the visit | enter | `match` | 10 Inside, countdown | The player entered the place the lesson asks for. | `ret = 1` |  | `d2_UpdateTutCh2Cat0dStep:6` |
+| 1 | any state | leave | `match` | 11 Lesson finished | The player left the place. This ends the lesson from any state. | `ret = 1` |  | `d2_UpdateTutCh2Cat0dStep:16` |
 
 ## Events
 
@@ -60,8 +60,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateTutCh2Cat0dStep` | C source | RELOC | GOLDTL `0x0057f220` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_UpdateTutCh2Node13Step` | C source | RELOC | GOLDTL `0x0057f310` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_UpdateTutCh2Cat0dStep` | C source | EXACT | GOLDTL `0x0057f220` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_UpdateTutCh2Node13Step` | C source | EXACT | GOLDTL `0x0057f310` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
 
 ## Notes
 

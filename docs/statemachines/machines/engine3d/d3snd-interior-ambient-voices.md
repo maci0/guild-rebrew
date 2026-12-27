@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_PlayAmbientVoice` | C source | RELOC | GOLDDETL `0x005009d0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `d3snd_StopAllAmbientVoices` | C source | RELOC | GOLDDETL `0x00500a70` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `d3snd_PlayAmbientVoice` | C source | EXACT | GOLDDETL `0x005009d0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `d3snd_StopAllAmbientVoices` | C source | EXACT | GOLDDETL `0x00500a70` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

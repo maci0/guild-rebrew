@@ -44,11 +44,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Dialog open | The player clicked the begging contact point. The HUD switches to the player bar and the two button scroll appears. |  | `d2_InitPlayerBar` `d2_LoadForm` `d2_CreateButtonRow` | `d2_OpenBlutracheDialog:10` |
-| 1 | Dialog open | confirm | `selected_count != 0` | Dialog open | The player confirms with at least one character selected. The order for up to four characters is sent to the game server and the dialog closes. | `sent = 1`<br>`close_requested = 1` | `cm_SendCopyEntityData` | `d2_OpenBlutracheDialog:37` |
-| 2 | Dialog open | confirm |  | Dialog open | The player confirms without any character selected. A message box says so and the dialog stays open for a selection. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenBlutracheDialog:50` |
-| 3 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBlutracheDialog:54` |
-| 4 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBlutracheDialog:22` |
-| 5 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` `d3_EndCameraAndUiMode` | `d2_OpenBlutracheDialog:58` |
+| 1 | Dialog open | confirm | `selected_count != 0` | Dialog open | The player confirms with at least one character selected. The order for up to four characters is sent to the game server and the dialog closes. | `sent = 1`<br>`close_requested = 1` | `cm_SendCopyEntityData` | `d2_OpenBlutracheDialog:44` |
+| 2 | Dialog open | confirm |  | Dialog open | The player confirms without any character selected. A message box says so and the dialog stays open for a selection. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenBlutracheDialog:59` |
+| 3 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBlutracheDialog:63` |
+| 4 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBlutracheDialog:29` |
+| 5 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` `d3_EndCameraAndUiMode` | `d2_OpenBlutracheDialog:67` |
 
 ## Events
 
@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenBlutracheDialog` | C source | RELOC | GOLDTL `0x005e6650` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_OpenBlutracheDialog` | C source | EXACT | GOLDTL `0x005e6650` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 
 ## Notes
 
-- A right click wins over a button press in the same frame (else-if at d2_OpenBlutracheDialog:25).
+- A right click wins over a button press in the same frame (else-if at d2_OpenBlutracheDialog:32).

@@ -59,15 +59,15 @@ stateDiagram-v2
 | 1 | Rejected (returns 0) | start |  | Request type | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRepairBuilding:1` |
 | 2 | Selected (returns 0xf) | start |  | Request type | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRepairBuilding:1` |
 | 3 | Request type | automatic | `req_type == 0` | Building below rnd + 0x23? | No building is named, so the actor inspects its own. |  | `gm_RandomMod` | `ai_StartRepairBuilding:12` |
-| 4 | Request type | automatic | `req_type == 4` | Preset building repairable? | The caller named the building to repair. |  |  | `ai_StartRepairBuilding:44` |
-| 5 | Request type | automatic |  | Rejected (returns 0) | The request is of a type this method does not serve. | returns `0` |  | `ai_StartRepairBuilding:59` |
-| 6 | Building below rnd + 0x23? | automatic | `worst >= rnd36 + 0x23` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:59` |
-| 7 | Building below rnd + 0x23? | automatic | `cost == 0 \|\| cost > treasury * 95 / 100` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding:59` |
-| 8 | Building below rnd + 0x23? | automatic |  | Selected (returns 0xf) | The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}. | `percent = worst < 50 ? 50 : 30`<br>`ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding:30` |
-| 9 | Preset building repairable? | automatic | `!preset_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:59` |
-| 10 | Preset building repairable? | automatic | `preset_flags5` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:48` |
-| 11 | Preset building repairable? | automatic | `cost == 0 \|\| cost > budget` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding:55` |
-| 12 | Preset building repairable? | automatic |  | Selected (returns 0xf) | Only request+0x14 (cost) is written. | `ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding:52` |
+| 4 | Request type | automatic | `req_type == 4` | Preset building repairable? | The caller named the building to repair. |  |  | `ai_StartRepairBuilding:46` |
+| 5 | Request type | automatic |  | Rejected (returns 0) | The request is of a type this method does not serve. | returns `0` |  | `ai_StartRepairBuilding:61` |
+| 6 | Building below rnd + 0x23? | automatic | `worst >= rnd36 + 0x23` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:61` |
+| 7 | Building below rnd + 0x23? | automatic | `cost == 0 \|\| cost > treasury * 95 / 100` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding:61` |
+| 8 | Building below rnd + 0x23? | automatic |  | Selected (returns 0xf) | The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}. | `percent = worst < 50 ? 50 : 30`<br>`ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding:32` |
+| 9 | Preset building repairable? | automatic | `!preset_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:61` |
+| 10 | Preset building repairable? | automatic | `preset_flags5` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding:50` |
+| 11 | Preset building repairable? | automatic | `cost == 0 \|\| cost > budget` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding:57` |
+| 12 | Preset building repairable? | automatic |  | Selected (returns 0xf) | Only request+0x14 (cost) is written. | `ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding:54` |
 
 ## Events
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartRepairBuilding` | C source | RELOC | GOLDTL `0x004976e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_StartRepairBuilding` | C source | EXACT | GOLDTL `0x004976e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

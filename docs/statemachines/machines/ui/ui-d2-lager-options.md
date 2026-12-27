@@ -97,7 +97,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowLagerOptions` | native disassembly | RELOC | GOLDTL `0x005be140` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_ShowLagerOptions` | native disassembly | EXACT | GOLDTL `0x005be140` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunScrollPerga` | C source | RELOC | GOLDTL `0x005b4460` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `d2_RunScrollPerga` | C source | EXACT | GOLDTL `0x005b4460` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

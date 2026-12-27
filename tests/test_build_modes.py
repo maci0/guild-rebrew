@@ -1275,17 +1275,17 @@ def test_setup_rejects_cmake_below_3_21_before_sync(tmp_path: Path) -> None:
 
 
 def test_setup_names_native_tools_when_absent() -> None:
-    # The client links need llvm-mc and gate.sh needs wine+mingw; setup must
+    # SDK extraction needs 7z+cabextract and gate.sh needs wine+mingw; setup must
     # probe them, or the first failure comes at configure/gate time without
     # naming a remedy.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-    assert "for tool in llvm-mc 7z cabextract" in makefile
-    assert "sudo apt-get install llvm p7zip-full cabextract" in makefile
-    assert makefile.index("llvm-mc") < makefile.index("sync --frozen --extra dev")
+    assert "for tool in 7z cabextract" in makefile
+    assert "sudo apt-get install p7zip-full cabextract" in makefile
+    assert makefile.index("7z") < makefile.index("sync --frozen --extra dev")
     # The Python-only target must stay free of the native probes.
     python_target = makefile.split("setup-python:")[1].split("\n\n")[0]
     recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
-    assert "llvm-mc" not in recipe
+    assert "7z" not in recipe
     assert "wine" not in recipe
 
 

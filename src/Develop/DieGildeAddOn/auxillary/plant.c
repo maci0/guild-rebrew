@@ -4,6 +4,9 @@
 #include <stdlib.h>
 #endif
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
+#include "Units/d3/d3_storage.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/ai/ai_storage.h"
 #include "Develop/Units/Error/error.h"
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 
@@ -34,7 +37,7 @@
 /* Loads the 3D object named by the plant info record, appends the caller's object name and places
  * it on the placement cell's two axes. */
 #define ADDR_6B8300 ((int) &d3_CurrentFloor)
-#define SUPERMAP ((SupermapContext*) &rd_SupermapScenePtr)
+#define SUPERMAP ((SupermapContext*) &rd_SupermapState.rd_SupermapScenePtr)
 #endif
 
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
@@ -99,7 +102,7 @@ typedef struct {
 
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_SERVER)
 /* SIZE 0x60 */
 /* SIZE 0x50 */
 typedef struct BoxVtx {
@@ -145,8 +148,6 @@ typedef struct {
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(void*, float*);
 void d3_SetSubtreeVisible(void*, int);
-extern int* rd_SupermapSceneSource;
-extern char d3_Universes[];
 char* d3sm_CreateMap(int* floor, int n, int mode);
 int lc_GetBauplatzPrefix(int key, char* out);
 int d3_TransformPoint(char* object, char* pos, float* result);
@@ -165,17 +166,12 @@ PLANT_INFO plt_PlantInfo[4] = {
 #if !defined(REBREW_SERVER)
 int plt_NextPlantSlotId = 0;
 BK_BOX* gm_AuxEntityBuffer;
-int* rd_SupermapScenePtr;
+#if !defined(REBREW_SERVER)
+RD_SUPERMAP_STATE rd_SupermapState;
+#endif
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-char* rd_SupermapPathMap;
-int rd_SupermapNodeKindB;
-int rd_SupermapNodeKindA;
-unsigned char rd_SupermapScratchBuf[2048];
-int rd_SupermapPathLength;
-unsigned char rd_SupermapPathOutputBuf[2048];
-int rd_SupermapSubpathLength;
 #endif
 
 /* Finds the record with matching type1/type2 bytes in a linked table, starting at the base pointer.
@@ -441,11 +437,12 @@ set_xy:
 }
 
 /* Adds the box of a building-site object (name "bk_..." or "!bk_...") to the cache once. */
+int strnicmp(const char* a, const char* b, unsigned int n);
+int strcmpi(const char* a, const char* b);
+void* realloc(void* p, unsigned int size);
+int sprintf(char* buf, const char* fmt, ...);
 char rd_AddBKBox(char* name)
 {
-	extern int strnicmp(const char* a, const char* b, unsigned int n);
-	extern int strcmpi(const char* a, const char* b);
-	extern void* realloc(void* p, unsigned int size);
 	float m[16];
 	BK_VERTEX* v;
 	char* d;
@@ -509,8 +506,6 @@ char rd_AddBKBox(char* name)
 /* Returns the cached box of a building site, or 0 (TL 0x4bdf40). */
 BK_BOX* plt_LookupBauplatzBox(char* name)
 {
-	extern int strcmpi(const char* a, const char* b);
-	extern int sprintf(char* buf, const char* fmt, ...);
 	char buf[0x40];
 	int i;
 
@@ -746,7 +741,6 @@ void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004bd1e0 */
 char d3_CollectBkBoundingBox(char* name)
 {
@@ -807,8 +801,6 @@ char d3_CollectBkBoundingBox(char* name)
 	return 1;
 }
 
-#endif
-
 /* ADDRESS: GOLDTL 0x004bd4e0 */
 /* ADDRESS: GOLDDETL 0x004ab060 */
 /* ADDRESS: GOLDDE 0x004bcc20 */
@@ -841,11 +833,15 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	int n;
 	int d;
 
-	SUPERMAP->scene = rd_SupermapSceneSource;
-	if (rd_SupermapSceneSource == 0) {
+	SUPERMAP->scene = (*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac));
+	if ((*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)) == 0) {
 		return 0;
 	}
-	SUPERMAP->map = d3sm_CreateMap(rd_SupermapSceneSource, *rd_SupermapSceneSource, 2);
+	SUPERMAP->map = d3sm_CreateMap(
+		(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
+		*(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
+		2
+	);
 	if (SUPERMAP->map == 0) {
 		return 0;
 	}
@@ -867,7 +863,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	if (SUPERMAP->nodeKindB == -1) {
 		SUPERMAP->nodeKindB = 2;
 	}
-	rd_AddUnusedBauplatzToSupermap((int) &rd_SupermapScenePtr);
+	rd_AddUnusedBauplatzToSupermap((int) &rd_SupermapState.rd_SupermapScenePtr);
 	if (lc_GetBauplatzPrefix(typeIdArg, ctx) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
@@ -893,21 +889,21 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[1] = t;
 	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_Z) + *(float*) (box + 0x48);
 	pos[2] = t;
-	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
+	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapState.rd_SupermapScenePtr);
 	t = *(float*) (box + 0x50) - *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_X);
 	pos[0] = t;
 	t = *(float*) (box + 0x44);
 	pos[1] = t;
 	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_Z) + *(float*) (box + 0x48);
 	pos[2] = t;
-	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
+	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapState.rd_SupermapScenePtr);
+	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	memcpy(SUPERMAP->path, SUPERMAP->subpath, 0x800);
 	SUPERMAP->pathLength = SUPERMAP->subpathLength;
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy2, ox2, -1, -1) == 0) {
+	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, oy2, ox2, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
@@ -964,13 +960,13 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, i, j, -1, -1) == 0) {
+	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, i, j, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	{
 		d3sm_Destroy(SUPERMAP->map);
-		if (d2_CityMapWidth >= 0x780) {
+		if (citymap_Storage.d2_CityMapWidth >= 0x780) {
 			for (n = 0; n < SUPERMAP->pathLength; n++) {
 				*(*(char**) (SUPERMAP->scene + 5) + (unsigned int) SUPERMAP->path[n * 2 + 1] * *SUPERMAP->scene +
 				  (unsigned int) SUPERMAP->path[n * 2]) = (unsigned char) SUPERMAP->nodeKindB;
@@ -1013,11 +1009,11 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 			}
 		}
 #if defined(REBREW_GOLD)
-		if ((d3_Universes[0x3d8] & 2) == 0) {
+		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
 			d3_BuildFloorGeometry((int*) SUPERMAP->scene);
 		}
 #else
-		if ((d3_Universes[0x3d8] & 2) == 0) {
+		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
 			d3_FloorGeometryDirty = 1;
 		}
 #endif

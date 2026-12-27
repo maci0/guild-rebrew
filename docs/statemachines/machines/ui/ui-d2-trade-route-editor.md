@@ -114,7 +114,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTradeRouteEditor` | C source | RELOC | GOLDTL `0x004bfe00` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
+| `d2_RunTradeRouteEditor` | C source | EXACT | GOLDTL `0x004bfe00` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
 
 ## Sub-machines
 

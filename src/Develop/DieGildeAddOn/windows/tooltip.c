@@ -1,5 +1,9 @@
 /* clang-format off */
 #include <string.h>
+#include "Units/units_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -18,8 +22,8 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#define TOOLTIP_MOUSE_X d2_MouseX
-#define TOOLTIP_MOUSE_Y d2_MouseY
+#define TOOLTIP_MOUSE_X d2_CursorScreenX
+#define TOOLTIP_MOUSE_Y d2_CursorScreenY
 
 typedef struct D2_WIN {
 	char pad00[4];
@@ -32,8 +36,8 @@ typedef struct D2_WIN {
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
 #else
-#define TOOLTIP_MOUSE_X d2_MouseX
-#define TOOLTIP_MOUSE_Y d2_MouseY
+#define TOOLTIP_MOUSE_X d2_CursorScreenX
+#define TOOLTIP_MOUSE_Y d2_CursorScreenY
 #endif
 /* 0x007e2aa0 */
 typedef struct TOOLTIP_ENTITY {
@@ -50,12 +54,9 @@ struct sel {
 };
 
 extern char d2_InteractionScratchTable[16384];
-extern int d2_HoverLatchedFlag;
 extern int d2_TooltipHoveredObject;
 extern int d2_SceneTooltipVisible;
 
-extern unsigned char g_entity_base[];
-extern unsigned char* lpGebaeudeINST;
 void io_SetMouseCursorPos(int, int);
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
@@ -63,7 +64,6 @@ int io_AppendText(char*, ...);
 void d2_AddElementToWindow(int, int, int, int);
 int gm_CalcBuildingCost(void*, int);
 /* 0x007746c8 */
-extern int d2_SelectedBuilding;
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 int* gm_LookupWeaponSpec(int);
 void d2_PositionControl(D2_COORD, D2_COORD, int);
@@ -72,7 +72,6 @@ float gm_GetSeasonPrice(int, unsigned char);
 int gm_GetBuildingTechEffect(int, int, int);
 int gm_FindBuildingOwner(int);
 float gm_CalcBuildingProductivity(int, int, int*);
-extern D2_FORM_RECORD d2_Forms[];
 int txt_FindEntryIndex(char*);
 int d2_BuildPersonStatusDesc(struct sel*);
 float gm_GetEntityAge(unsigned short);
@@ -85,11 +84,6 @@ int d2_ShowContactTooltip(char* name);
 
 #if defined(REBREW_GOLD)
 extern unsigned short* sv_HoveredObjekt;
-extern unsigned char* lpObjekteINST;
-#if defined(REBREW_GOLD)
-extern short d2_MouseX;
-extern short d2_MouseY;
-#endif
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_CreatePersonTooltip(ENTITY_SLOT* entity);
 #else
@@ -110,7 +104,7 @@ char d2_InteractionScratchTable[16384];
 /* ADDRESS: GOLDDE 0x00587de0 */
 void main_ClearStartupBuffer(void)
 {
-	memset((void*) d2_InteractionScratchTable, 0, 0x4000);
+	memset(d2_InteractionScratchTable, 0, 0x4000);
 }
 
 /* ADDRESS: GOLDTL 0x00590670 */
@@ -129,8 +123,9 @@ void d2_UpdateSceneTooltip(void)
 	p = 0;
 	contact_id = 0;
 	object_id = 0;
-	if ((d2_HoverLatchedFlag == -1 && d2_SceneTooltipEntityId != -1) ||
-		(d2_TooltipHoveredObject != 0 && io_MiddleButtonHeld == 0 && d2_SceneTooltipFormId != -1)) {
+	if ((d2_mouse_TailRegistry.d2_HoverLatchedFlag == -1 && d2_SceneTooltipEntityId != -1) ||
+		(d2_TooltipHoveredObject != 0 && (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28)) == 0 &&
+		 d2_SceneTooltipFormId != -1)) {
 		d2_DestroyForm(d2_SceneTooltipFormId);
 		d2_SceneTooltipFormId = -1;
 		d2_SceneTooltipWindowId = -1;
@@ -141,31 +136,28 @@ void d2_UpdateSceneTooltip(void)
 		io_SetMouseCursorPos(TOOLTIP_MOUSE_X, TOOLTIP_MOUSE_Y);
 	}
 	if (((int) d2_HoveredSceneObject) != 0 && d2_TooltipHoveredObject != ((int) d2_HoveredSceneObject) &&
-		io_MiddleButtonHeld != 0) {
-#if defined(REBREW_GOLD)
-		object_id = sv_HoveredObjekt != 0 ? *sv_HoveredObjekt : 0;
-#else
+		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28)) != 0) {
 		object_id = (*(unsigned short**) &sv_HoveredObjekt) != 0 ? *(*(unsigned short**) &sv_HoveredObjekt) : 0;
-#endif
 		if (object_id == 0) {
 			contact_id = ((int) d2_HoveredSceneObject);
 		}
 		d2_TooltipHoveredObject = ((int) d2_HoveredSceneObject);
 		d2_SceneTooltipEntityId = -1;
 	}
-	if (d2_HoverLatchedFlag != -1 && d2_HoverLatchedFlag != d2_SceneTooltipEntityId) {
-		q = ((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId].associated_object;
+	if (d2_mouse_TailRegistry.d2_HoverLatchedFlag != -1 &&
+		d2_mouse_TailRegistry.d2_HoverLatchedFlag != d2_SceneTooltipEntityId) {
+		q = ((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId].associated_object;
 		if (q != 0) {
-			if ((unsigned int) q >= (unsigned int) gm_EntitySlotTable &&
-				(unsigned int) q < (unsigned int) g_entity_base) {
+			if ((unsigned int) q >= (unsigned int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) &&
+				(unsigned int) q < (unsigned int) spiel_ActorSlots.g_entity_base) {
 				p = q;
 				if (*q == 0xffff) {
 					p = 0;
 				}
 			}
 			else if (
-				(unsigned int) q >= (unsigned int) lpGebaeudeINST &&
-				(unsigned int) q < (unsigned int) lpGebaeudeINST + 0xa900
+				(unsigned int) q >= (unsigned int) spiel_BuildingStateData.lpGebaeudeINST &&
+				(unsigned int) q < (unsigned int) spiel_BuildingStateData.lpGebaeudeINST + 0xa900
 			) {
 				building_id = *(unsigned char*) q;
 				if (building_id >= 0x58) {
@@ -173,18 +165,18 @@ void d2_UpdateSceneTooltip(void)
 				}
 			}
 			else if (
-				(unsigned int) q >= (unsigned int) lpGebaeudePROT &&
-				(unsigned int) q < (unsigned int) lpGebaeudePROT + 0xca78
+				(unsigned int) q >= (unsigned int) gm_QueryBaseRegistry.lpGebaeudePROT &&
+				(unsigned int) q < (unsigned int) gm_QueryBaseRegistry.lpGebaeudePROT + 0xca78
 			) {
-				building_id = ((int) q - (int) lpGebaeudePROT) / 0x24d;
+				building_id = ((int) q - (int) gm_QueryBaseRegistry.lpGebaeudePROT) / 0x24d;
 			}
 			else if (
 #if defined(REBREW_GOLD)
-				(unsigned int) q >= (unsigned int) lpObjekteINST &&
-				(unsigned int) q < (unsigned int) lpObjekteINST + 0x14f218
+				(unsigned int) q >= (unsigned int) (*(unsigned char**) (&gm_QueryBaseRegistry.lpObjekteINST)) &&
+				(unsigned int) q < (unsigned int) (*(unsigned char**) (&gm_QueryBaseRegistry.lpObjekteINST)) + 0x14f218
 #else
-				(unsigned int) q >= (unsigned int) (*(unsigned char**) &lpObjekteINST) &&
-				(unsigned int) q < (unsigned int) (*(unsigned char**) &lpObjekteINST) + 0x14f218
+				(unsigned int) q >= (unsigned int) (*(unsigned char**) &gm_QueryBaseRegistry.lpObjekteINST) &&
+				(unsigned int) q < (unsigned int) (*(unsigned char**) &gm_QueryBaseRegistry.lpObjekteINST) + 0x14f218
 #endif
 			) {
 				object_id = *q;
@@ -199,11 +191,15 @@ void d2_UpdateSceneTooltip(void)
 				object_id = ((int) q - (int) ((unsigned char*) lpObjektePROT)) / 0x41;
 			}
 		}
-		else if (d2_HoverLatchedFlag >= 0xdf && d2_HoverLatchedFlag < 0x427) {
-			object_id = d2_HoverLatchedFlag - 0xdf;
+		else if (
+			d2_mouse_TailRegistry.d2_HoverLatchedFlag >= 0xdf && d2_mouse_TailRegistry.d2_HoverLatchedFlag < 0x427
+		) {
+			object_id = d2_mouse_TailRegistry.d2_HoverLatchedFlag - 0xdf;
 		}
-		else if (d2_HoverLatchedFlag >= 0x427 && d2_HoverLatchedFlag < 0x47f) {
-			building_id = d2_HoverLatchedFlag - 0x427;
+		else if (
+			d2_mouse_TailRegistry.d2_HoverLatchedFlag >= 0x427 && d2_mouse_TailRegistry.d2_HoverLatchedFlag < 0x47f
+		) {
+			building_id = d2_mouse_TailRegistry.d2_HoverLatchedFlag - 0x427;
 		}
 		d2_TooltipHoveredObject = 0;
 	}
@@ -236,9 +232,10 @@ void d2_UpdateSceneTooltip(void)
 #endif
 		}
 		if (d2_SceneTooltipFormId != -1) {
-			d2_SceneTooltipEntityId = d2_HoverLatchedFlag;
-			d2_SceneTooltipWindowId = *(int*) (((char*) d2_FormPageWindows) + d2_SceneTooltipFormId * D2_FORM_SIZE);
-			if (io_MiddleButtonHeld != 0) {
+			d2_SceneTooltipEntityId = d2_mouse_TailRegistry.d2_HoverLatchedFlag;
+			d2_SceneTooltipWindowId = *(int*) (((char*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4))) +
+											   d2_SceneTooltipFormId * D2_FORM_SIZE);
+			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28)) != 0) {
 				CursorOsBypass = 0;
 			}
 		}
@@ -267,7 +264,7 @@ int d2_CreateGebaeudeTooltip(int i)
 	char* rec;
 	int dlg;
 
-	rec = ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[i]);
+	rec = ((char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[i]);
 	dlg = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Gebaeude");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(0, 1);
@@ -285,7 +282,10 @@ int d2_CreateGebaeudeTooltip(int i)
 		io_AppendText((char*) (0x2a), roman[(unsigned char) rec[0x247]]);
 		io_AppendText(
 			(char*) (0x28),
-			gm_CalcBuildingCost(((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), i)
+			gm_CalcBuildingCost(
+				((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]),
+				i
+			)
 		);
 		io_AppendText((char*) (0x29), *(int*) (rec + 0x243));
 	}
@@ -325,7 +325,9 @@ int d2_ShowObjectTooltip(int itemId)
 		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Handelsgut");
 	}
 	d2_CenterDialogWindows(win);
-	w = &((D2_WIN*) d2_Windows)[*(int*) ((char*) d2_FormPageWindows + win * D2_FORM_SIZE)];
+	w = &(
+		(D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+	)[*(int*) ((char*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4)) + win * D2_FORM_SIZE)];
 	if (w->left + w->width > d2_ViewportWidth - 16) {
 		d2_PositionControl(d2_ViewportWidth - w->width - 16, w->top, w->slot);
 	}
@@ -347,7 +349,7 @@ int d2_ShowObjectTooltip(int itemId)
 	}
 	ent = (int*) (((int) d2_VisitedBuilding)    ? ((int) d2_VisitedBuilding)
 				  : ((int) d2_InteriorBuilding) ? ((int) d2_InteriorBuilding)
-												: d2_SelectedBuilding);
+												: (*(int*) (&hud_State.d2_SelectedBuilding)));
 	d2_SetForm(win, 4);
 	if (ent == 0) {
 		io_AppendText((char*) (0x20), *(int*) (def + 0x22));
@@ -357,15 +359,15 @@ int d2_ShowObjectTooltip(int itemId)
 		gm_GetBuildingTechEffect((int) ent, 1, 1);
 		p = (char*) gm_FindBuildingOwner((int) ent);
 		for (k = 0; k < 0x300; k++) {
-			if (((TOOLTIP_ENTITY*) gm_EntitySlotTable)[k].home == (int) ent &&
-				&((TOOLTIP_ENTITY*) gm_EntitySlotTable)[k] != (TOOLTIP_ENTITY*) p) {
-				arr[slot++] = ((TOOLTIP_ENTITY*) gm_EntitySlotTable)[k].id;
+			if (((TOOLTIP_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k].home == (int) ent &&
+				&((TOOLTIP_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k] != (TOOLTIP_ENTITY*) p) {
+				arr[slot++] = ((TOOLTIP_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k].id;
 			}
 		}
 		quality = gm_CalcBuildingProductivity((int) ent, slot, arr);
 		p = (char*) gm_FindBuildingOwner((int) ent);
 		if (p == 0) {
-			p = gm_EntitySlotTable + *(unsigned short*) ((char*) ent + 0x27) * 0x21c;
+			p = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + *(unsigned short*) ((char*) ent + 0x27) * 0x21c;
 		}
 		bonus = *(unsigned char*) (p + 0x81) * 0.000992063492063492;
 		io_AppendText(
@@ -476,7 +478,9 @@ int d2_OpenObjektUpgradeTooltip(int id)
 	}
 	dlg = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Upgrades");
 	d2_CenterDialogWindows(dlg);
-	p = &((D2_WIN*) d2_Windows)[*(int*) (((char*) d2_Forms) + dlg * D2_FORM_SIZE + 4)];
+	p = &(
+		(D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+	)[*(int*) (((char*) d2_TemplatePool.d2_Forms) + dlg * D2_FORM_SIZE + 4)];
 	if (p->left + p->width > d2_ViewportWidth - 16) {
 		d2_PositionControl(d2_ViewportWidth - p->width - 16, p->top, p->slot);
 	}
@@ -500,10 +504,10 @@ int d2_OpenObjektUpgradeTooltip(int id)
 		sel = d2_InteriorBuilding;
 	}
 	if (sel == 0) {
-		sel = ((unsigned char*) ((char*) d2_SelectedBuilding));
+		sel = ((unsigned char*) ((char*) (*(int*) (&hud_State.d2_SelectedBuilding))));
 	}
 	if (sel != 0 && rec[0] != 2 && rec[0] != 6) {
-		r = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*sel];
+		r = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*sel];
 		for (k = 0; k < 64; k++) {
 			if ((((BUILDING_PROTOTYPE*) r)->components[k] & 0x7fff) == id) {
 				a = ((BUILDING_PROTOTYPE*) r)->component_kind[k];
@@ -773,7 +777,7 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 		d2_DrawSkillBar(0x64, i * 15 + 2, (char*) w, i, 0x4df);
 	}
 	do {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(ShowPersonTooltip, 0x677c7) != 0);
@@ -1003,7 +1007,7 @@ void d2_RunPersonDialog(ENTITY_SLOT* w)
 		d2_DrawSkillBar(0x64, y + 2, (char*) w, i, 0x4df);
 	}
 	do {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(d2_RunPersonDialog, 0x677c7) != 0);

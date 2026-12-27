@@ -70,9 +70,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ResetPacketStats` | C source | RELOC | GOLDTL `0x00420b70` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `nt_RecordPacketStats` | C source | RELOC | GOLDTL `0x00420ba0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `nt_FormatPacketStats` | C source | RELOC | GOLDTL `0x00420bf0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_ResetPacketStats` | C source | EXACT | GOLDTL `0x00420b70` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_RecordPacketStats` | C source | EXACT | GOLDTL `0x00420ba0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_FormatPacketStats` | C source | EXACT | GOLDTL `0x00420bf0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 
 ## Notes
 

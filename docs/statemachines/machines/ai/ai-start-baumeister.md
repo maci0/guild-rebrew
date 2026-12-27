@@ -71,13 +71,13 @@ stateDiagram-v2
 | 6 | Hall found? | automatic |  | Funds >= (rnd + 1000) * 32? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetGuildHall` | `ai_StartBaumeister:19` |
 | 7 | Funds >= (rnd + 1000) * 32? | automatic | `funds < (rnd3000 + 1000) * 32` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_RandomMod` | `ai_StartBaumeister:25` |
 | 8 | Funds >= (rnd + 1000) * 32? | automatic |  | Scan 0x100 buildings | The funds are sufficient. The town buildings are inspected. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_RandomMod` | `ai_StartBaumeister:29` |
-| 9 | Scan 0x100 buildings | automatic | `damaged && sub_ret != 0` | Selected (returns 0x2f or sub-method id) | First building whose repair sub-method is accepted ends the scan. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBaumeister:49` |
-| 10 | Scan 0x100 buildings | automatic |  | 1 in 8 roll | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `ai_SelectBestMethod` | `ai_StartBaumeister:73` |
-| 11 | 1 in 8 roll | automatic | `rnd8 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBaumeister:74` |
-| 12 | 1 in 8 roll | automatic | `free_other` | Selected (returns 0x2f or sub-method id) | The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found. | `upgrade_to = 9`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister:77` |
-| 13 | 1 in 8 roll | automatic | `free_type9` | Selected (returns 0x2f or sub-method id) | No other building is free but a type 9 building is: it is upgraded to type 10. | `upgrade_to = 10`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister:86` |
-| 14 | 1 in 8 roll | automatic | `site_ok` | Selected (returns 0x2f or sub-method id) | Nothing can be upgraded, but a site for a new type 8 building was found. | `upgrade_to = 8`<br>`ret = 0x2f`<br>returns `0x2f` | `ai_PrepareBuildSite` | `ai_StartBaumeister:103` |
-| 15 | 1 in 8 roll | automatic |  | Rejected (returns 0) | Nothing to upgrade and no site for a new building. | returns `0` |  | `ai_StartBaumeister:109` |
+| 9 | Scan 0x100 buildings | automatic | `damaged && sub_ret != 0` | Selected (returns 0x2f or sub-method id) | First building whose repair sub-method is accepted ends the scan. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBaumeister:50` |
+| 10 | Scan 0x100 buildings | automatic |  | 1 in 8 roll | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `ai_SelectBestMethod` | `ai_StartBaumeister:74` |
+| 11 | 1 in 8 roll | automatic | `rnd8 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBaumeister:75` |
+| 12 | 1 in 8 roll | automatic | `free_other` | Selected (returns 0x2f or sub-method id) | The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found. | `upgrade_to = 9`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister:78` |
+| 13 | 1 in 8 roll | automatic | `free_type9` | Selected (returns 0x2f or sub-method id) | No other building is free but a type 9 building is: it is upgraded to type 10. | `upgrade_to = 10`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister:87` |
+| 14 | 1 in 8 roll | automatic | `site_ok` | Selected (returns 0x2f or sub-method id) | Nothing can be upgraded, but a site for a new type 8 building was found. | `upgrade_to = 8`<br>`ret = 0x2f`<br>returns `0x2f` | `ai_PrepareBuildSite` | `ai_StartBaumeister:104` |
+| 15 | 1 in 8 roll | automatic |  | Rejected (returns 0) | Nothing to upgrade and no site for a new building. | returns `0` |  | `ai_StartBaumeister:110` |
 
 ## Events
 
@@ -109,7 +109,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBaumeister` | C source | RELOC | GOLDTL `0x0049e1e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_StartBaumeister` | C source | EXACT | GOLDTL `0x0049e1e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

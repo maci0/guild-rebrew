@@ -268,13 +268,13 @@
       "to": "rejected",
       "guard": "out1_kind != 0x12",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:105",
+      "src": "ai_StartKreditNehmen:106",
       "doc": "The caller did not pass a money shortfall record (type 0x12)."
     },
     {
       "from": "c-path",
       "to": "c-lender2",
-      "src": "ai_StartKreditNehmen:107",
+      "src": "ai_StartKreditNehmen:108",
       "doc": "The caller named a shortfall to be covered by a loan."
     },
     {
@@ -282,13 +282,13 @@
       "to": "rejected",
       "guard": "!needy_building",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:55",
+      "src": "ai_StartKreditNehmen:56",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-needy",
       "to": "c-lender1",
-      "src": "ai_StartKreditNehmen:58",
+      "src": "ai_StartKreditNehmen:59",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -296,7 +296,7 @@
       "to": "rejected",
       "guard": "!lender_found",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:69",
+      "src": "ai_StartKreditNehmen:70",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -307,7 +307,7 @@
         "gm_GenerateLoanOffers"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen:74",
+      "src": "ai_StartKreditNehmen:75",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -321,15 +321,15 @@
         "gm_GetLawEntry"
       ],
       "returns": "0x33",
-      "doc": "Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at ai_StartKreditNehmen:90-94 never rejects.",
-      "src": "ai_StartKreditNehmen:95"
+      "doc": "Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at ai_StartKreditNehmen:91-95 never rejects.",
+      "src": "ai_StartKreditNehmen:96"
     },
     {
       "from": "c-lender2",
       "to": "rejected",
       "guard": "!lender_found",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:118",
+      "src": "ai_StartKreditNehmen:119",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -340,7 +340,7 @@
         "gm_GenerateLoanOffers"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen:123",
+      "src": "ai_StartKreditNehmen:124",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -352,7 +352,7 @@
       ],
       "returns": "0",
       "doc": "Offers whose principal does not exceed the shortfall score -1.",
-      "src": "ai_StartKreditNehmen:142"
+      "src": "ai_StartKreditNehmen:143"
     },
     {
       "from": "c-lender2",
@@ -362,12 +362,12 @@
         "ret = 0x33"
       ],
       "returns": "0x33",
-      "src": "ai_StartKreditNehmen:144",
+      "src": "ai_StartKreditNehmen:145",
       "doc": "An offer covers the shortfall. The loan is requested without a target building."
     }
   ],
   "notes": [
     "ai_StartKreditNehmen: GOLD 0x0049eec0, GOLDDE 0x0049eec0, GOLDTL 0x0049e900 and GOLDDETL 0x0048d330.",
-    "On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (ai_StartKreditNehmen:90-101)."
+    "On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (ai_StartKreditNehmen:91-102)."
   ]
 }

@@ -17,8 +17,6 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0x2d */
 
-extern STRAFTAT_RECORD cm_CrimeRecords[512];
-
 int cm_SendAddStraftat(void* crimeRecord);
 
 #endif

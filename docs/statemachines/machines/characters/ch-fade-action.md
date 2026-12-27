@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateFade` | C source | RELOC | GOLDTL `0x0040ba30` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateFade` | C source | EXACT | GOLDTL `0x0040ba30` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

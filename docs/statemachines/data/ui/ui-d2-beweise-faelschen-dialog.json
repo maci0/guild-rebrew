@@ -176,7 +176,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an ai_FindEntityInFavorRange search around the player.",
-      "src": "d2_RunBeweiseFaelschenDialog:80"
+      "src": "d2_RunBeweiseFaelschenDialog:81"
     },
     {
       "from": "waiting",
@@ -189,7 +189,7 @@
         "d3snd_PlaySoundEffect"
       ],
       "doc": "The server processed the order. A sound confirms it and the dialog closes.",
-      "src": "d2_RunBeweiseFaelschenDialog:147"
+      "src": "d2_RunBeweiseFaelschenDialog:159"
     },
     {
       "from": "open",
@@ -199,7 +199,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_RunBeweiseFaelschenDialog:151"
+      "src": "d2_RunBeweiseFaelschenDialog:163"
     },
     {
       "from": "open",
@@ -209,7 +209,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunBeweiseFaelschenDialog:72"
+      "src": "d2_RunBeweiseFaelschenDialog:73"
     },
     {
       "from": "open",
@@ -220,7 +220,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The dialog is removed and the camera returns to the cabinet room.",
-      "src": "d2_RunBeweiseFaelschenDialog:155"
+      "src": "d2_RunBeweiseFaelschenDialog:167"
     }
   ],
   "notes": [

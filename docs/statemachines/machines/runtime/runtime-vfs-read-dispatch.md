@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_ReadData` | C source | RELOC | GOLDTL `0x004306b0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_ReadData` | C source | EXACT | GOLDTL `0x004306b0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 
 ## Notes
 

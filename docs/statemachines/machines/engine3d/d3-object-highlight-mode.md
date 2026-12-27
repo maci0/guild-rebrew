@@ -62,10 +62,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetHighlightMode` | C source | RELOC | GOLDTL `0x0043ace0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_ToggleObjectHighlightCallback` | C source | RELOC | GOLDTL `0x0043ac80` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_SetHighlightMode` | C source | EXACT | GOLDTL `0x0043ace0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_ToggleObjectHighlightCallback` | C source | EXACT | GOLDTL `0x0043ac80` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 
-- The function name comes from the reconstruction. d3_ApplyGraphicsOptions:66-70 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d3_ApplyGraphicsOptions also calls it.
+- The function name comes from the reconstruction. d3_ApplyGraphicsOptions:73-77 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d3_ApplyGraphicsOptions also calls it.
 - GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectHighlightCallback:14).

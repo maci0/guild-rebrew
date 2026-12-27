@@ -77,8 +77,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Updatelowpoly` | C source | RELOC | GOLDTL `0x004033e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_SetVisible` | C source | RELOC | GOLDTL `0x00402a00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Updatelowpoly` | C source | EXACT | GOLDTL `0x004033e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_SetVisible` | C source | EXACT | GOLDTL `0x00402a00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 | `ch_LeaveLowPolyUnchanged` | C source | EXACT | GOLDTL `0x00403870` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines

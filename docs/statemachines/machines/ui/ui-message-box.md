@@ -66,16 +66,16 @@ stateDiagram-v2
 | 6 | Pick form | automatic | `flags & 0x100` | 1 Open, frame loop | Flag 0x100: load misc\Messagebox_NONE_PERGA and select it with d2_SetForm(h, 1). | `form = 5`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `d2_SetForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:31` |
 | 7 | Pick form | automatic |  | 1 Open, frame loop | Default form. In every branch: the text is appended, the windows are centered, every control of the form that is not of kind 0x40 (window) joins a new radio group, and entry 0 is selected. | `form = 1`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:35` |
 | 8 | 1 Open, frame loop | frame | `action == 2 && overBox` | Close requested | Confirm: the result is the selected button index plus 1. | `result = selIndex + 1`<br>`closeRequested = 1` | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_ShowMessageBox:91` |
-| 9 | 1 Open, frame loop | frame | `action == 1 && overBox` | Close requested | Cancel button over the box: result 0 and close. | `result = 0`<br>`closeRequested = 1` | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_ShowMessageBox:95` |
-| 10 | 1 Open, frame loop | frame | `(flags & 4) && elapsed > 500` | Close requested | Timeout. The result keeps its value (0 unless a confirm came first). | `closeRequested = 1` | `d2_UpdateRadioGroup` `d2_SetElementValue` | `d2_ShowMessageBox:109` |
+| 9 | 1 Open, frame loop | frame | `action == 1 && overBox` | Close requested | Cancel button over the box: result 0 and close. | `result = 0`<br>`closeRequested = 1` | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_ShowMessageBox:98` |
+| 10 | 1 Open, frame loop | frame | `(flags & 4) && elapsed > 500` | Close requested | Timeout. The result keeps its value (0 unless a confirm came first). | `closeRequested = 1` | `d2_UpdateRadioGroup` `d2_SetElementValue` | `d2_ShowMessageBox:112` |
 | 11 | 1 Open, frame loop | frame |  | 1 Open, frame loop | Nothing decided. With flag 0x40 the form is raised each frame. With flag 0x80 the gauge shows the elapsed ticks out of 500. |  | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_ShowMessageBox:82` |
-| 12 | 1 Open, frame loop | key-escape |  | Close requested | The player presses Escape (last scancode 1): the result is 0 and the message box closes. The test is skipped in a frame that has a confirm over the box. | `result = 0`<br>`closeRequested = 1` |  | `d2_ShowMessageBox:94` |
-| 13 | 1 Open, frame loop | right-click |  | Close requested | A right button release closes without changing the result. | `closeRequested = 1` |  | `d2_ShowMessageBox:99` |
+| 12 | 1 Open, frame loop | key-escape |  | Close requested | The player presses Escape (last scancode 1): the result is 0 and the message box closes. The test is skipped in a frame that has a confirm over the box. | `result = 0`<br>`closeRequested = 1` |  | `d2_ShowMessageBox:95` |
+| 13 | 1 Open, frame loop | right-click |  | Close requested | A right button release closes without changing the result. | `closeRequested = 1` |  | `d2_ShowMessageBox:102` |
 | 14 | Close requested | frame | `action == 2 && overBox` | Close requested | A confirm on a later pass still overwrites the result. | `result = selIndex + 1` |  | `d2_ShowMessageBox:91` |
-| 15 | Close requested | frame | `action == 1 && overBox` | Close requested | A cancel on a later pass sets the result back to 0. | `result = 0` |  | `d2_ShowMessageBox:94` |
-| 16 | Close requested | key-escape |  | Close requested | Escape on a later pass also sets the result back to 0. | `result = 0` |  | `d2_ShowMessageBox:94` |
-| 17 | Close requested | loop-end |  | 0 No message box | The loop ended: clear the lock, clear the radio group and destroy the form. | `locked = 0`<br>`form = 0`<br>`gauge = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowMessageBox:112` |
-| 18 | 1 Open, frame loop | loop-end |  | 0 No message box | The frame loop can also end for reasons outside this function. | `locked = 0`<br>`form = 0`<br>`gauge = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowMessageBox:112` |
+| 15 | Close requested | frame | `action == 1 && overBox` | Close requested | A cancel on a later pass sets the result back to 0. | `result = 0` |  | `d2_ShowMessageBox:95` |
+| 16 | Close requested | key-escape |  | Close requested | Escape on a later pass also sets the result back to 0. | `result = 0` |  | `d2_ShowMessageBox:95` |
+| 17 | Close requested | loop-end |  | 0 No message box | The loop ended: clear the lock, clear the radio group and destroy the form. | `locked = 0`<br>`form = 0`<br>`gauge = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowMessageBox:115` |
+| 18 | 1 Open, frame loop | loop-end |  | 0 No message box | The frame loop can also end for reasons outside this function. | `locked = 0`<br>`form = 0`<br>`gauge = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowMessageBox:115` |
 
 ## Events
 
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowMessageBox` | C source | RELOC | GOLDTL `0x004e6eb0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `d2_ShowMessageBox` | C source | EXACT | GOLDTL `0x004e6eb0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

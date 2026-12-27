@@ -80,8 +80,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateTerrainSeasonTextures` | C source | RELOC | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `d3_UpdateSeasonTextures` | C source | RELOC | GOLDTL `0x004e4ec0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `d3_UpdateTerrainSeasonTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `d3_UpdateSeasonTextures` | C source | EXACT | GOLDTL `0x004e4ec0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

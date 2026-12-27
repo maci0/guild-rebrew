@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `init_SetPflanzenMap` | native disassembly | RELOC | GOLDTL `0x004bcf20` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
+| `init_SetPflanzenMap` | native disassembly | EXACT | GOLDTL `0x004bcf20` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
 
 ## Notes
 

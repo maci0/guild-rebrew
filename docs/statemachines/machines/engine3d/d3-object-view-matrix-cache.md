@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateObjectCameraTransform` | C source | RELOC | GOLDTL `0x00438100` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_UpdateObjectCameraTransform` | C source | EXACT | GOLDTL `0x00438100` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_InvalidateNodeRenderCacheCallback` | C source | EXACT | GOLDTL `0x00438a80` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes

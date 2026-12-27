@@ -96,7 +96,7 @@ stateDiagram-v2
 | 19 | Tier 2: unrest | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftAufruhr refused the target (no building, own or ownerless building), so nothing is marked. |  |  | `gm_ExecZunftAufruhr:10` |
 | 20 | Tier 3: office intrigue | finished | `!executed` | Idle | The dialog was closed or amt_HandleOfficeAction refused the target, so nothing is marked. |  |  | `amt_HandleOfficeAction:22` |
 | 21 | Tier 1: price manipulation | finished |  | Privilege marked as used | Price manipulation ran and set its used mark. |  |  | `gm_ExecZunftPreismanipulation:111` |
-| 22 | Tier 2: unrest | finished |  | Privilege marked as used | The unrest ran and set its used mark. |  |  | `gm_ExecZunftAufruhr:51` |
+| 22 | Tier 2: unrest | finished |  | Privilege marked as used | The unrest ran and set its used mark. |  |  | `gm_ExecZunftAufruhr:54` |
 | 23 | Tier 3: office intrigue | finished |  | Privilege marked as used | The office intrigue ran and set its used mark. |  |  | `amt_HandleOfficeAction:43` |
 | 24 | Privilege marked as used | automatic |  | Idle | Control returns to the caller. The mark stays on the character. |  |  | `gm_ExecZunftPreismanipulation:111` |
 
@@ -125,8 +125,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_CanUpgradeBuildingTier2` | C source | RELOC | GOLDTL `0x004eb260` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_CheckHighOfficeEligibility` | C source | RELOC | GOLDTL `0x004eb320` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_CanUpgradeBuildingTier2` | C source | EXACT | GOLDTL `0x004eb260` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_CheckHighOfficeEligibility` | C source | EXACT | GOLDTL `0x004eb320` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Sub-machines
 
@@ -139,5 +139,5 @@ stateDiagram-v2
 
 - The source has server-only bodies amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (in aemter.c); the client names are gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2 and amt_CheckHighOfficeEligibility. Tier 1 and tier 3 carry no address and are absent from both server binaries: the test dword [reg+0x1c8], 0x4000000 encoding (f7 81 c8 01 00 00 00 00 00 04, GoldTL 0x004eb232) does not occur there, and the displacement 0x169 occurs only in amt_ApplyOfficeAssignment, amt_ClearEntityOffices, amt_ReleaseEntityOffices and ls_LoadEntities (SERVER 0x1000b58a to 0x10013681). No transition here cites them.
 - Which execution function follows which check is taken from the used bit each sets: gm_ExecZunftPreismanipulation 0x4000000, gm_ExecZunftAufruhr 0x8000000, amt_HandleOfficeAction 0x10000000. The checks do not start the execution; the dialogs and AI methods of the ui and ai slices do.
-- The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (gm_ExecZunftPreismanipulation:112, gm_ExecZunftAufruhr:50, amt_HandleOfficeAction:42).
+- The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (gm_ExecZunftPreismanipulation:112, gm_ExecZunftAufruhr:53, amt_HandleOfficeAction:42).
 - Callers: d2_RunZunftPreismanipMenu, d2_RunZunftPreismanipulationDialog, ai_StartZunftPreismanipulation (tier 1). d2_StartZunftLevel2Action, d2_RunZunftLevel2Menu, ai_StartZunftAufruhr (tier 2). d2_RunZunftMenu, d2_RunHighOfficePrivilegeDialog, ai_StartZunftLevel3 (tier 3).

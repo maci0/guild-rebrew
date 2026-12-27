@@ -192,11 +192,11 @@ void vfs_WriteInt(int a, int b)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void bio_wr_buffer(int stream, int size, int buf)
 {
 	vfs_WriteInt(stream, size);
-	vfs_fwrite(buf, size, 1, stream);
+	vfs_fwrite((void*) buf, size, 1, (char*) stream);
 }
 
 /* ADDRESS: GOLDTL 0x004013b0 */
@@ -277,7 +277,7 @@ __inline static void vfs_FillBytes(char* dst, int value, int n)
 #endif
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00401470 */
 int bio_rd_array_debug(void* stream, int expected_count, void** array_out, const char* tag)
 {

@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateTextureScrollOffsets` | C source | RELOC | GOLDTL `0x0045ccf0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_UpdateTextureScrollOffsets` | C source | EXACT | GOLDTL `0x0045ccf0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Notes
 

@@ -113,7 +113,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The unrest privilege is marked as used for this character.",
-      "src": "gm_ExecZunftAufruhr:51"
+      "src": "gm_ExecZunftAufruhr:54"
     },
     {
       "from": "*",

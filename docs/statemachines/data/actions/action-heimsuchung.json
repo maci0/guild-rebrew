@@ -183,7 +183,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No haunting character was chosen, so the haunting ends before it begins. +0xb4 is -1: cm_SendSetHE(-1).",
-      "src": "he_StartAction0x88:28"
+      "src": "he_StartAction0x88:29"
     },
     {
       "from": "created",
@@ -196,7 +196,7 @@
         "gm_ModifyHealth"
       ],
       "doc": "First call at now + 1 minute, cm_SendSetHE(0), and the house entity pays action points: gm_ModifyHealth(house entity, -(+0xb8)).",
-      "src": "he_StartAction0x88:31"
+      "src": "he_StartAction0x88:32"
     },
     {
       "from": "*",
@@ -321,7 +321,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Arrived. With a victim: +0x52 = now + 24 hours and he_NotifyHeimsuchung(house slot, victim, end time). cm_SendSetHE(3).",
-      "src": "he_RunHeimsuchung:63"
+      "src": "he_RunHeimsuchung:65"
     },
     {
       "from": "s2",
@@ -332,7 +332,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The haunter arrived but the target building is gone, so the haunting is called off.",
-      "src": "he_RunHeimsuchung:67"
+      "src": "he_RunHeimsuchung:69"
     },
     {
       "from": "s3",
@@ -343,7 +343,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The haunter has no home building to return to, so the action ends here.",
-      "src": "he_RunHeimsuchung:72"
+      "src": "he_RunHeimsuchung:74"
     },
     {
       "from": "s3",
@@ -355,7 +355,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Walk to the home building, cm_SendSetHE(4).",
-      "src": "he_RunHeimsuchung:83"
+      "src": "he_RunHeimsuchung:85"
     },
     {
       "from": "s4",
@@ -366,7 +366,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The haunter lost its home building while walking back, so the action ends.",
-      "src": "he_RunHeimsuchung:88"
+      "src": "he_RunHeimsuchung:90"
     },
     {
       "from": "s4",
@@ -377,7 +377,7 @@
         "gm_AddTime"
       ],
       "doc": "Still walking: retry in 4 minutes.",
-      "src": "he_RunHeimsuchung:93"
+      "src": "he_RunHeimsuchung:95"
     },
     {
       "from": "s4",
@@ -392,7 +392,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Release the haunter, cm_SendSetHE(5), and add max(1, (+0xb8) >> 1) + 1 to the day field of the +0x52 time.",
-      "src": "he_RunHeimsuchung:98"
+      "src": "he_RunHeimsuchung:100"
     },
     {
       "from": "s5",
@@ -402,7 +402,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Nothing is left to do; the action asks to be ended.",
-      "src": "he_RunHeimsuchung:106"
+      "src": "he_RunHeimsuchung:108"
     },
     {
       "from": "s0",

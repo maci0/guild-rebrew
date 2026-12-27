@@ -151,7 +151,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud:32"
+      "src": "d2_RunHolzfaellerInteriorHud:36"
     },
     {
       "from": "menu",
@@ -162,7 +162,7 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud:35"
+      "src": "d2_RunHolzfaellerInteriorHud:39"
     },
     {
       "from": "menu",
@@ -173,7 +173,7 @@
         "d2_RunMetalProduktionDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud:38"
+      "src": "d2_RunHolzfaellerInteriorHud:42"
     },
     {
       "from": "menu",
@@ -184,7 +184,7 @@
         "d2_RunGelageDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud:41"
+      "src": "d2_RunHolzfaellerInteriorHud:45"
     },
     {
       "from": "menu",
@@ -195,7 +195,7 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud:45"
+      "src": "d2_RunHolzfaellerInteriorHud:49"
     },
     {
       "from": "menu",
@@ -206,7 +206,7 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud:48"
+      "src": "d2_RunHolzfaellerInteriorHud:52"
     },
     {
       "from": "menu",
@@ -216,7 +216,7 @@
         "ob_HandleBepflanzung"
       ],
       "doc": "The player presses the planting button.",
-      "src": "d2_RunHolzfaellerInteriorHud:52"
+      "src": "d2_RunHolzfaellerInteriorHud:56"
     },
     {
       "from": "in-transport",

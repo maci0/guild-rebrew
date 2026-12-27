@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <math.h>
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
@@ -125,19 +126,19 @@ void gm_UpdateWeatherWave(void)
 	ts.hour = gm_WeatherWave.hour;
 	ts.minute = gm_WeatherWave.minute;
 	ts.second = 0;
-	elapsedMinutes = gm_GetElapsedMinutes(&ts, &(*(GAME_TIMESTAMP*) &gm_GameTime));
+	elapsedMinutes = gm_GetElapsedMinutes(&ts, ((GAME_TIMESTAMP*) &gm_ClockTimestampNow));
 	elapsedHours = elapsedMinutes * (1.0f / 60.0f);
 	if (!(elapsedHours < 0.0f)) {
-		hour = (*(GAME_TIMESTAMP*) &gm_GameTime).hour;
+		hour = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).hour;
 		d3_DefaultParticleColor[1] = 0;
 		gm_WeatherWave.phase += elapsedHours * gm_WeatherWave.speed[hour];
 		d3_DefaultParticleColor[0] = gm_WeatherWave.directionX.v[hour];
 		d3_DefaultParticleColor[2] = gm_WeatherWave.directionZ.v[hour];
 		d3_DefaultParticleColor[3] =
 			((float) sin(gm_WeatherWave.phase) + 1.0f) * gm_WeatherWave.swing[hour] * 0.5f + gm_WeatherWave.base[hour];
-		gm_WeatherWave.day = (*(GAME_TIMESTAMP*) &gm_GameTime).unit_0;
+		gm_WeatherWave.day = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).unit_0;
 		gm_WeatherWave.hour = hour;
-		gm_WeatherWave.minute = (*(GAME_TIMESTAMP*) &gm_GameTime).minute;
+		gm_WeatherWave.minute = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).minute;
 	}
 }
 

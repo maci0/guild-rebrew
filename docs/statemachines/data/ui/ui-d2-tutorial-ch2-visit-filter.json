@@ -80,7 +80,7 @@
         "ret = 1"
       ],
       "doc": "The player entered the place the lesson asks for.",
-      "src": "d2_UpdateTutCh2Cat0dStep:5"
+      "src": "d2_UpdateTutCh2Cat0dStep:6"
     },
     {
       "from": "*",
@@ -91,7 +91,7 @@
         "ret = 1"
       ],
       "doc": "The player left the place. This ends the lesson from any state.",
-      "src": "d2_UpdateTutCh2Cat0dStep:15"
+      "src": "d2_UpdateTutCh2Cat0dStep:16"
     }
   ],
   "notes": [

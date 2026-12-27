@@ -66,8 +66,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_OpenRegistryKey` | C source | RELOC | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
-| `io_CloseRegistryKey` | C source | RELOC | GOLDTL `0x00411340` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
+| `io_OpenRegistryKey` | C source | EXACT | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
+| `io_CloseRegistryKey` | C source | EXACT | GOLDTL `0x00411340` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
 
 ## Notes
 

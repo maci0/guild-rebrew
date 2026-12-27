@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Armed | update | `(hour == 7 \|\| hour == 12 \|\| hour == 18) && servant_found && lucky` | Handled this hour | At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. Its script, not read here, decides what it then does. | `latched = 1`<br>`triggers++` | `he_SetEntityScriptFlag` | `ai_ClearWorkerAiFlag:27` |
-| 1 | Armed | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | A shift hour without an idle helper or without luck still sets the latch. | `latched = 1` |  | `ai_ClearWorkerAiFlag:15` |
-| 2 | Armed | update |  | Armed | No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00. |  |  | `ai_ClearWorkerAiFlag:9` |
-| 3 | Handled this hour | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | Same hour again: nothing happens. |  |  | `ai_ClearWorkerAiFlag:12` |
-| 4 | Handled this hour | update |  | Armed | The hour has passed and the latch is cleared for the next shift hour. | `latched = 0` |  | `ai_ClearWorkerAiFlag:9` |
+| 0 | Armed | update | `(hour == 7 \|\| hour == 12 \|\| hour == 18) && servant_found && lucky` | Handled this hour | At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. Its script, not read here, decides what it then does. | `latched = 1`<br>`triggers++` | `he_SetEntityScriptFlag` | `ai_ClearWorkerAiFlag:30` |
+| 1 | Armed | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | A shift hour without an idle helper or without luck still sets the latch. | `latched = 1` |  | `ai_ClearWorkerAiFlag:16` |
+| 2 | Armed | update |  | Armed | No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00. |  |  | `ai_ClearWorkerAiFlag:10` |
+| 3 | Handled this hour | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | Same hour again: nothing happens. |  |  | `ai_ClearWorkerAiFlag:13` |
+| 4 | Handled this hour | update |  | Armed | The hour has passed and the latch is cleared for the next shift hour. | `latched = 0` |  | `ai_ClearWorkerAiFlag:10` |
 
 ## Events
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_ClearWorkerAiFlag` | C source | RELOC | GOLDTL `0x004833a0` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_ClearWorkerAiFlag` | C source | EXACT | GOLDTL `0x004833a0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 

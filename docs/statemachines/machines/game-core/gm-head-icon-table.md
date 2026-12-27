@@ -63,9 +63,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `init_LoadCharacterNames` | C source | RELOC | GOLDTL `0x00500900` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `gm_FreeHeadIconTable` | C source | RELOC | GOLDTL `0x00500a20` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `sim_LoadBmpShape` | C source | RELOC | GOLDTL `0x00500830` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `init_LoadCharacterNames` | C source | EXACT | GOLDTL `0x00500900` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_FreeHeadIconTable` | C source | EXACT | GOLDTL `0x00500a20` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_LoadBmpShape` | C source | EXACT | GOLDTL `0x00500830` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Sub-machines
 

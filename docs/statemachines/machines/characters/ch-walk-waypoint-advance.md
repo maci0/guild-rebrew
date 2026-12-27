@@ -49,14 +49,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waypoints left | step | `cooldown == 0 && walkers_near && replan == -1` | Waypoints left | Animation speed is set to 0.01 and +0x154 to ch_UpdateTime. | `ret = 0`<br>`blocked = 1` | `ch_FindNearbyWalkers` `ch_ReplanBlockedPath` | `ch_UpdateWalkOnPath:78` |
-| 1 | Waypoints left | step | `cooldown == 0 && walkers_near && replan == -2` | Replan failed, entry removed | Other walkers block the way and the detour search found the character already on the detour goal, so the walk ends here. | `ret = 0` | `ch_FinishAni` `m_FreeTracked` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:85` |
-| 2 | Waypoints left | step | `cooldown == 0 && walkers_near && replan > 0` | Waypoints left | The replan stored a new buffer with index 0 and cooldown 4. The same call then advances to waypoint 1 and counts the cooldown down once. | `count = replan`<br>`index = 1`<br>`cooldown = 3`<br>`ret = 1`<br>`blocked = 0` | `ch_ReplanBlockedPath` | `ch_UpdateWalkOnPath:36` |
-| 3 | Waypoints left | step | `index != 0 && !anim_arrived` | Waypoints left | Still moving to the current waypoint. | `ret = 1`<br>`blocked = 0` |  | `ch_UpdateWalkOnPath:98` |
-| 4 | Waypoints left | step | `follow && index % 4 == 0 && target_moved && rebuild_ok && new_count > 1` | Waypoints left | The followed character moved, so the path to it is rebuilt: a new waypoint buffer, count from ch_DownsamplePath, index 0 then advanced to 1, and its position stored at +0x134..+0x13c. | `count = new_count`<br>`index = 1`<br>`cooldown = max(cooldown - 1, 0)`<br>`ret = 1`<br>`blocked = 0` | `CompareVector3WithinTolerance` `ch_BuildWalkPathBuffer` `d3_GridPointToWorld` `d3_ComputeYawToTarget` | `ch_UpdateWalkOnPath:102` |
-| 5 | Waypoints left | step | `index + 1 >= count && exact_end && !near_end` | Buffer freed, aiming at exact end | The last waypoint is reached but the character is more than 5 units from the exact end position, so it walks straight at it. Yaw target (+0x108) is set to -1.0 and the animation speed to 5.0. In the city after more than 4 retargets flag 0x10 is cleared first, but this call still retargets; ch_WalkOnPath then never finishes the walk on its own (see ch-walk-on-path). | `exact_end = (in_city && retargets > 4) ? 0 : exact_end`<br>`index++`<br>`retargets++`<br>`ret = 0` | `m_FreeTracked` | `ch_UpdateWalkOnPath:129` |
-| 6 | Waypoints left | step | `index + 1 >= count` | Path finished, entry removed | With flag 0x10 and the character near the end position it is snapped there. | `index++`<br>`ret = 0` | `m_FreeTracked` `d3_SetNodePosition` `ch_PlaceOnGround` `ch_FinishAni` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:166` |
-| 7 | Waypoints left | step |  | Waypoints left | Loads the next waypoint into +0x124, the yaw into +0x108 and the segment length into +0x10c. | `index++`<br>`cooldown = max(cooldown - 1, 0)`<br>`ret = 1`<br>`blocked = 0` | `d3_GridPointToWorld` `d3_ComputeYawToTarget` | `ch_UpdateWalkOnPath:113` |
+| 0 | Waypoints left | step | `cooldown == 0 && walkers_near && replan == -1` | Waypoints left | Animation speed is set to 0.01 and +0x154 to ch_UpdateTime. | `ret = 0`<br>`blocked = 1` | `ch_FindNearbyWalkers` `ch_ReplanBlockedPath` | `ch_UpdateWalkOnPath:79` |
+| 1 | Waypoints left | step | `cooldown == 0 && walkers_near && replan == -2` | Replan failed, entry removed | Other walkers block the way and the detour search found the character already on the detour goal, so the walk ends here. | `ret = 0` | `ch_FinishAni` `m_FreeTracked` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:86` |
+| 2 | Waypoints left | step | `cooldown == 0 && walkers_near && replan > 0` | Waypoints left | The replan stored a new buffer with index 0 and cooldown 4. The same call then advances to waypoint 1 and counts the cooldown down once. | `count = replan`<br>`index = 1`<br>`cooldown = 3`<br>`ret = 1`<br>`blocked = 0` | `ch_ReplanBlockedPath` | `ch_UpdateWalkOnPath:37` |
+| 3 | Waypoints left | step | `index != 0 && !anim_arrived` | Waypoints left | Still moving to the current waypoint. | `ret = 1`<br>`blocked = 0` |  | `ch_UpdateWalkOnPath:99` |
+| 4 | Waypoints left | step | `follow && index % 4 == 0 && target_moved && rebuild_ok && new_count > 1` | Waypoints left | The followed character moved, so the path to it is rebuilt: a new waypoint buffer, count from ch_DownsamplePath, index 0 then advanced to 1, and its position stored at +0x134..+0x13c. | `count = new_count`<br>`index = 1`<br>`cooldown = max(cooldown - 1, 0)`<br>`ret = 1`<br>`blocked = 0` | `CompareVector3WithinTolerance` `ch_BuildWalkPathBuffer` `d3_GridPointToWorld` `d3_ComputeYawToTarget` | `ch_UpdateWalkOnPath:103` |
+| 5 | Waypoints left | step | `index + 1 >= count && exact_end && !near_end` | Buffer freed, aiming at exact end | The last waypoint is reached but the character is more than 5 units from the exact end position, so it walks straight at it. Yaw target (+0x108) is set to -1.0 and the animation speed to 5.0. In the city after more than 4 retargets flag 0x10 is cleared first, but this call still retargets; ch_WalkOnPath then never finishes the walk on its own (see ch-walk-on-path). | `exact_end = (in_city && retargets > 4) ? 0 : exact_end`<br>`index++`<br>`retargets++`<br>`ret = 0` | `m_FreeTracked` | `ch_UpdateWalkOnPath:131` |
+| 6 | Waypoints left | step | `index + 1 >= count` | Path finished, entry removed | With flag 0x10 and the character near the end position it is snapped there. | `index++`<br>`ret = 0` | `m_FreeTracked` `d3_SetNodePosition` `ch_PlaceOnGround` `ch_FinishAni` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:168` |
+| 7 | Waypoints left | step |  | Waypoints left | Loads the next waypoint into +0x124, the yaw into +0x108 and the segment length into +0x10c. | `index++`<br>`cooldown = max(cooldown - 1, 0)`<br>`ret = 1`<br>`blocked = 0` | `d3_GridPointToWorld` `d3_ComputeYawToTarget` | `ch_UpdateWalkOnPath:114` |
 
 ## Events
 
@@ -89,8 +89,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateWalkOnPath` | C source | RELOC | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_DownsamplePath` | C source | RELOC | GOLDTL `0x00407760` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateWalkOnPath` | C source | EXACT | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_DownsamplePath` | C source | EXACT | GOLDTL `0x00407760` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 
@@ -98,8 +98,8 @@ stateDiagram-v2
 
 ## Notes
 
-- With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_UpdateWalkOnPath:102). The native code of ch_BuildWalkPathBuffer (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_DownsamplePath count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_BuildWalkPathBuffer:66-91. The caller then advances the index to 1. The model leaves out a rebuilt or replanned path of 1 waypoint, which ends the walk in the same step.
-- When the cooldown byte reaches 0 the blocker cache (+0x90, 0x80 bytes) is cleared (ch_UpdateWalkOnPath:116).
-- In the city (scene d3_Universes) more than 4 retargets clear flag 0x10 (ch_UpdateWalkOnPath:126).
+- With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_UpdateWalkOnPath:103). The native code of ch_BuildWalkPathBuffer (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_DownsamplePath count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_BuildWalkPathBuffer:67-92. The caller then advances the index to 1. The model leaves out a rebuilt or replanned path of 1 waypoint, which ends the walk in the same step.
+- When the cooldown byte reaches 0 the blocker cache (+0x90, 0x80 bytes) is cleared (ch_UpdateWalkOnPath:117).
+- In the city (scene d3_Universes) more than 4 retargets clear flag 0x10 (ch_UpdateWalkOnPath:127).
 - Target speed (+0x5c) per waypoint: 45 or 75 or 15 by walker class, and for the last waypoint 24 or 64 or 8; tripled when the scene has a floor object (+0xac).
 - ch_DownsamplePath keeps every n-th grid point, n = 2 for cart pullers (flag 0x10 at +4), otherwise 12 / cell size rounded, and always appends the last point.

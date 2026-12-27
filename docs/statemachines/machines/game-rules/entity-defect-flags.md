@@ -58,10 +58,10 @@ stateDiagram-v2
 | 6 | All four defects | cure |  | Some defects | One defect is cured completely; three remain. | `defects = 3` |  | `gm_ConsumeRandomEntitySlotBit:41` |
 | 7 | Some defects | cure | `defects == 1` | No defect | The last defect is cured. The person is unimpaired again. | `defects = 0` |  | `gm_ConsumeRandomEntitySlotBit:41` |
 | 8 | Some defects | cure |  | Some defects | One of several defects is cured completely. | `defects--` |  | `gm_ConsumeRandomEntitySlotBit:41` |
-| 9 | Some defects | age | `defects - faded <= 0` | No defect | Every remaining defect was at level 1 and fades with age. | `defects = 0` |  | `gm_AgeAndUpdateEntity:62` |
-| 10 | Some defects | age |  | Some defects | Each defect loses half its level; those at level 1 disappear. | `defects -= faded` |  | `gm_AgeAndUpdateEntity:62` |
-| 11 | All four defects | age | `faded >= 4` | No defect | All four defects were at level 1 and fade with age. | `defects = 0` |  | `gm_AgeAndUpdateEntity:62` |
-| 12 | All four defects | age | `faded > 0` | Some defects | Each defect loses half its level; those at level 1 disappear. | `defects -= faded` |  | `gm_AgeAndUpdateEntity:62` |
+| 9 | Some defects | age | `defects - faded <= 0` | No defect | Every remaining defect was at level 1 and fades with age. | `defects = 0` |  | `gm_AgeAndUpdateEntity:64` |
+| 10 | Some defects | age |  | Some defects | Each defect loses half its level; those at level 1 disappear. | `defects -= faded` |  | `gm_AgeAndUpdateEntity:64` |
+| 11 | All four defects | age | `faded >= 4` | No defect | All four defects were at level 1 and fade with age. | `defects = 0` |  | `gm_AgeAndUpdateEntity:64` |
+| 12 | All four defects | age | `faded > 0` | Some defects | Each defect loses half its level; those at level 1 disappear. | `defects -= faded` |  | `gm_AgeAndUpdateEntity:64` |
 
 ## Events
 
@@ -85,14 +85,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ApplyRandomEntityDefect` | C source | RELOC | GOLDTL `0x00508540` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_GetEntitySkill` | C source | RELOC | GOLDTL `0x00507f10` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_ConsumeRandomEntitySlotBit` | C source | RELOC | GOLDTL `0x00508a20` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AgeAndUpdateEntity` | C source | RELOC | GOLDTL `0x004fe5f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_ApplyRandomEntityDefect` | C source | EXACT | GOLDTL `0x00508540` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_GetEntitySkill` | C source | EXACT | GOLDTL `0x00507f10` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ConsumeRandomEntitySlotBit` | C source | EXACT | GOLDTL `0x00508a20` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AgeAndUpdateEntity` | C source | EXACT | GOLDTL `0x004fe5f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes
 
 - The kind is chosen with gm_RandomMod(4) and then the next free one in the order 2, 3, 4, 5 with wrap around (gm_ApplyRandomEntityDefect:34-45).
-- Names: the person info dialog shows one text per nonzero field of +0x2c (d2_ShowSpielerInfoDialog:196-254, GoldTL RELOC), read from the game's text data (keys _GESUNDHEIT_KRANKHEITEN_*): bits 0..3 0x161e Plague, 4..7 0x161f Dysentery, 8..11 0x1620 Pneumonia, 12..13 0x1621 Cough, 14..16 0x1622 Hair Loss, 17..19 0x1623 Fear of the Dark, 20..22 0x1624 Forgetfulness, 23..24 0x1625 Laughing Fits, 25..28 0x1626 Bone Fracture. The modes index gm_SeasonKindRecords (kind, health factor, maximum level; gm_SeasonKindRecords:1). gm_GetEntitySkill subtracts per level 1/30 for bits 4..7, 8..11 and 25..28, 1/6 for bits 12..13 and 0.0555 for bits 17..19 and 20..22, each from particular skills (gm_GetEntitySkill:34-54); Hair Loss (bits 14..16) costs no skill. Bits 20..22 belong to the second group of four fields at +0x2c (bits 17 to 28), which gm_ApplyRandomAffliction fills.
-- Healing: gm_ConsumeRandomEntitySlotBit (GoldTL 0x00508a20, RELOC) clears one random nonzero field of these four and returns its mode (gm_ConsumeRandomEntitySlotBit:41-60); gm_CureRandomAffliction (GoldTL 0x00508890) does the same over all eight fields for the Medicus dialog (d2_ShowMedicusDialog:26,49); gm_ObjCureFirstAffliction (object 0x17e, gm_SpecialObjectOffers:78) clears the high bits of the first nonzero field; gm_AgeAndUpdateEntity halves every field (gm_AgeAndUpdateEntity:62-144). The trigger of gm_AgeAndUpdateEntity was not traced here, so the age event is modelled without its period.
+- Names: the person info dialog shows one text per nonzero field of +0x2c (d2_ShowSpielerInfoDialog:207-265, GoldTL RELOC), read from the game's text data (keys _GESUNDHEIT_KRANKHEITEN_*): bits 0..3 0x161e Plague, 4..7 0x161f Dysentery, 8..11 0x1620 Pneumonia, 12..13 0x1621 Cough, 14..16 0x1622 Hair Loss, 17..19 0x1623 Fear of the Dark, 20..22 0x1624 Forgetfulness, 23..24 0x1625 Laughing Fits, 25..28 0x1626 Bone Fracture. The modes index gm_SeasonKindRecords (kind, health factor, maximum level; gm_SeasonKindRecords:1). gm_GetEntitySkill subtracts per level 1/30 for bits 4..7, 8..11 and 25..28, 1/6 for bits 12..13 and 0.0555 for bits 17..19 and 20..22, each from particular skills (gm_GetEntitySkill:34-54); Hair Loss (bits 14..16) costs no skill. Bits 20..22 belong to the second group of four fields at +0x2c (bits 17 to 28), which gm_ApplyRandomAffliction fills.
+- Healing: gm_ConsumeRandomEntitySlotBit (GoldTL 0x00508a20, RELOC) clears one random nonzero field of these four and returns its mode (gm_ConsumeRandomEntitySlotBit:41-60); gm_CureRandomAffliction (GoldTL 0x00508890) does the same over all eight fields for the Medicus dialog (d2_ShowMedicusDialog:26,49); gm_ObjCureFirstAffliction (object 0x17e, gm_SpecialObjectOffers:78) clears the high bits of the first nonzero field; gm_AgeAndUpdateEntity halves every field (gm_AgeAndUpdateEntity:64-146). The trigger of gm_AgeAndUpdateEntity was not traced here, so the age event is modelled without its period.
 - gm_ApplyRandomEntityDefect: GOLD 0x005054f0, GOLDDE 0x005054f0, GOLDTL 0x00508540 and GOLDDETL 0x004f36c0.

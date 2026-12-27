@@ -46,10 +46,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | turn | `strategy == 0` | Card replaced | Strategy 0 replaces a random position (0, 1 or 2). | `move = rnd3` | `gm_RandomMod` `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn:59` |
 | 1 | any state | turn | `((strategy == 1 && (pairs == 1 \|\| pairs == 2)) \|\| strategy == 2) && !first_fits` | Card replaced | Strategy 1 or 2: the first hand card does not help, it goes. | `move = 0` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn:63` |
-| 2 | any state | turn | `((strategy == 1 && (pairs == 1 \|\| pairs == 2)) \|\| strategy == 2) && !second_fits` | Card replaced | Strategy 1 or 2: the first card helps, the second does not. | `move = 1` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn:70` |
-| 3 | any state | turn | `strategy == 3 && pairs == 1 && first_fits` | Card replaced | Strategy 3 with one pair throws away a card of the pair: the first if it belongs to it. | `move = 0` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn:100` |
-| 4 | any state | turn | `strategy == 3 && pairs == 1 && !second_fits` | Card replaced | Strategy 3 with one pair: neither hand card is in the pair, the second is replaced. | `move = 1` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn:103` |
-| 5 | any state | turn |  | Hand kept | The player is content with both hand cards or its strategy knows no better swap, so no card is replaced and move is -1. | `move = -1` |  | `ai_PlayCardGameTurn:109` |
+| 2 | any state | turn | `((strategy == 1 && (pairs == 1 \|\| pairs == 2)) \|\| strategy == 2) && !second_fits` | Card replaced | Strategy 1 or 2: the first card helps, the second does not. | `move = 1` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn:72` |
+| 3 | any state | turn | `strategy == 3 && pairs == 1 && first_fits` | Card replaced | Strategy 3 with one pair throws away a card of the pair: the first if it belongs to it. | `move = 0` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn:104` |
+| 4 | any state | turn | `strategy == 3 && pairs == 1 && !second_fits` | Card replaced | Strategy 3 with one pair: neither hand card is in the pair, the second is replaced. | `move = 1` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn:108` |
+| 5 | any state | turn |  | Hand kept | The player is content with both hand cards or its strategy knows no better swap, so no card is replaced and move is -1. | `move = -1` |  | `ai_PlayCardGameTurn:115` |
 
 ## Events
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_PlayCardGameTurn` | C source | RELOC | GOLDTL `0x004a7900` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `ai_PlayCardGameTurn` | C source | EXACT | GOLDTL `0x004a7900` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 
 ## Notes
 

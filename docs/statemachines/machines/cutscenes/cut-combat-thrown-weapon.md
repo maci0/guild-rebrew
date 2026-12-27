@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_FinishBombThrow` | C source | RELOC | GOLDTL `0x004d4d80` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `cut_FinishPotThrow` | C source | RELOC | GOLDTL `0x004d4e30` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_FinishBombThrow` | C source | EXACT | GOLDTL `0x004d4d80` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_FinishPotThrow` | C source | EXACT | GOLDTL `0x004d4e30` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

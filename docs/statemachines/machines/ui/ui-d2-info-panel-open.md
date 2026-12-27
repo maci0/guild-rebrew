@@ -107,10 +107,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenBuildingInfoPanel` | C source | RELOC | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_OpenPersonInfoPanel` | C source | RELOC | GOLDTL `0x0052e7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_OpenTransporterInfoPanel` | C source | RELOC | GOLDTL `0x0052e450` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_DestroySelectionPanel` | C source | RELOC | GOLDTL `0x0052f710` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenBuildingInfoPanel` | C source | EXACT | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenPersonInfoPanel` | C source | EXACT | GOLDTL `0x0052e7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenTransporterInfoPanel` | C source | EXACT | GOLDTL `0x0052e450` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_DestroySelectionPanel` | C source | EXACT | GOLDTL `0x0052f710` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

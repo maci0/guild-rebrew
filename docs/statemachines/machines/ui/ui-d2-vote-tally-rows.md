@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateVoteTallyIcons` | C source | RELOC | GOLDTL `0x004da510` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `d2_UpdateVoteTallyMarkers` | C source | RELOC | GOLD `0x004d8cb0` | [`d2_UpdateVoteTallyMarkers.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateVoteTallyMarkers.c) |
+| `d2_UpdateVoteTallyIcons` | C source | EXACT | GOLDTL `0x004da510` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `d2_UpdateVoteTallyMarkers` | C source | RELOC | GOLD `0x004d8cb0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

@@ -226,7 +226,7 @@
         "ret = 1"
       ],
       "doc": "The next matching object is handed to the caller.",
-      "src": "gm_NextEntityQueryMatch:23"
+      "src": "gm_NextEntityQueryMatch:22"
     },
     {
       "from": "matched",
@@ -237,7 +237,7 @@
         "ret = 0"
       ],
       "doc": "No further object matches, the lookup is over.",
-      "src": "gm_NextEntityQueryMatch:113"
+      "src": "gm_NextEntityQueryMatch:114"
     },
     {
       "from": "exhausted",

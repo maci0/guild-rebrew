@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_ExecuteAmtAction` | C source | RELOC | GOLDTL `0x004aa0c0` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
+| `ai_ExecuteAmtAction` | C source | EXACT | GOLDTL `0x004aa0c0` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
 
 ## Notes
 

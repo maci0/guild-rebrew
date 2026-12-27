@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCharacterDebugDialog` | C source | RELOC | GOLDTL `0x005b4660` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `d2_RunCharacterDebugDialog` | C source | EXACT | GOLDTL `0x005b4660` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

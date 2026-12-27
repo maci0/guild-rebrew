@@ -166,7 +166,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1.",
-      "src": "he_RunGebaeudeReparieren:54"
+      "src": "he_RunGebaeudeReparieren:55"
     },
     {
       "from": "ending",
@@ -181,7 +181,7 @@
         "he_FreeAction"
       ],
       "doc": "The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free.",
-      "src": "he_RunGebaeudeReparieren:61"
+      "src": "he_RunGebaeudeReparieren:62"
     },
     {
       "from": "s0",

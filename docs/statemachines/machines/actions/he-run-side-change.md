@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSideChange` | C source | RELOC | GOLDTL `0x0055a920` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartSideChange` | C source | RELOC | GOLDTL `0x0055a8e0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSideChange` | C source | EXACT | GOLDTL `0x0055a920` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartSideChange` | C source | EXACT | GOLDTL `0x0055a8e0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

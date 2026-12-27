@@ -204,7 +204,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 4.",
-      "src": "io_FormatEntityNameMarkup:90"
+      "src": "io_FormatEntityNameMarkup:98"
     },
     {
       "from": "check",
@@ -215,7 +215,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 5.",
-      "src": "io_FormatEntityNameMarkup:128"
+      "src": "io_FormatEntityNameMarkup:136"
     },
     {
       "from": "check",
@@ -226,7 +226,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 6.",
-      "src": "io_FormatEntityNameMarkup:131"
+      "src": "io_FormatEntityNameMarkup:143"
     },
     {
       "from": "check",
@@ -237,7 +237,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 7.",
-      "src": "io_FormatEntityNameMarkup:149"
+      "src": "io_FormatEntityNameMarkup:161"
     },
     {
       "from": "check",
@@ -248,7 +248,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 8.",
-      "src": "io_FormatEntityNameMarkup:173"
+      "src": "io_FormatEntityNameMarkup:185"
     },
     {
       "from": "check",
@@ -259,7 +259,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 9.",
-      "src": "io_FormatEntityNameMarkup:195"
+      "src": "io_FormatEntityNameMarkup:213"
     },
     {
       "from": "first-name",
@@ -287,42 +287,42 @@
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:90"
+      "src": "io_FormatEntityNameMarkup:98"
     },
     {
       "from": "office-only",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:128"
+      "src": "io_FormatEntityNameMarkup:136"
     },
     {
       "from": "family-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:131"
+      "src": "io_FormatEntityNameMarkup:143"
     },
     {
       "from": "full-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:149"
+      "src": "io_FormatEntityNameMarkup:161"
     },
     {
       "from": "titled-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:173"
+      "src": "io_FormatEntityNameMarkup:185"
     },
     {
       "from": "status-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:195"
+      "src": "io_FormatEntityNameMarkup:213"
     },
     {
       "from": "check",

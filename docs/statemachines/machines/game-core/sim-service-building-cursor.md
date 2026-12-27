@@ -41,9 +41,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Between calls | request | `has_home` | Between calls | The character has a home and is sent there. Returns the home building. *sub is the id of the building's main object from sim_StartEntityQueryByType, or -1. | `ret = 1` | `sim_StartEntityQueryByType` | `gm_FindFallbackPublicBuilding:9` |
 | 1 | Between calls | request |  | Scanning records | A homeless character is sent to a public building, so the scan starts after the last one handed out. | `idx = cursor & 0xff`<br>`tries = 0xff` |  | `gm_FindFallbackPublicBuilding:20` |
-| 2 | Scanning records | probe | `hit` | Between calls | A public building is found and the character is sent there. *sub = -1, *id = building id. | `cursor = idx + 1`<br>`ret = 1` |  | `gm_FindFallbackPublicBuilding:26` |
-| 3 | Scanning records | probe | `tries <= 1` | Between calls | 255 probes without a hit. The stored cursor is unchanged. | `ret = 0` |  | `gm_FindFallbackPublicBuilding:33` |
-| 4 | Scanning records | probe |  | Scanning records | This record is empty or not a public building, try the next one. | `idx = (idx + 1) % 256`<br>`tries--` |  | `gm_FindFallbackPublicBuilding:32` |
+| 2 | Scanning records | probe | `hit` | Between calls | A public building is found and the character is sent there. *sub = -1, *id = building id. | `cursor = idx + 1`<br>`ret = 1` |  | `gm_FindFallbackPublicBuilding:29` |
+| 3 | Scanning records | probe | `tries <= 1` | Between calls | 255 probes without a hit. The stored cursor is unchanged. | `ret = 0` |  | `gm_FindFallbackPublicBuilding:36` |
+| 4 | Scanning records | probe |  | Scanning records | This record is empty or not a public building, try the next one. | `idx = (idx + 1) % 256`<br>`tries--` |  | `gm_FindFallbackPublicBuilding:35` |
 
 ## Events
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_FindFallbackPublicBuilding` | C source | RELOC | GOLDTL `0x00500480` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_FindFallbackPublicBuilding` | C source | EXACT | GOLDTL `0x00500480` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `sim_NextServiceBuilding` | C source | UNKNOWN |  | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes

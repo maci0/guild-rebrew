@@ -42,9 +42,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Bit clear | call | `done` | Bit clear | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_UpgradeMasterBuilding:24` |
 | 1 | Bit set | call | `done` | Bit set | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_UpgradeMasterBuilding:24` |
-| 2 | any state | call | `hour != 7 && hour != 0xc && hour != 0x12` | Bit clear | Outside 07:00, 12:00 and 18:00 the latch is released. | `ran = 0` |  | `ai_UpgradeMasterBuilding:29` |
-| 3 | Bit set | call |  | Bit set | The check already ran in this hour. | `ran = 0` |  | `ai_UpgradeMasterBuilding:32` |
-| 4 | Bit clear | call |  | Bit set | The first call in a purchase hour runs the check and sets the latch. | `ran = 1` |  | `ai_UpgradeMasterBuilding:36` |
+| 2 | any state | call | `hour != 7 && hour != 0xc && hour != 0x12` | Bit clear | Outside 07:00, 12:00 and 18:00 the latch is released. | `ran = 0` |  | `ai_UpgradeMasterBuilding:30` |
+| 3 | Bit set | call |  | Bit set | The check already ran in this hour. | `ran = 0` |  | `ai_UpgradeMasterBuilding:33` |
+| 4 | Bit clear | call |  | Bit set | The first call in a purchase hour runs the check and sets the latch. | `ran = 1` |  | `ai_UpgradeMasterBuilding:37` |
 
 ## Events
 
@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpgradeMasterBuilding` | C source | RELOC | GOLDTL `0x00487470` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_UpgradeMasterBuilding` | C source | EXACT | GOLDTL `0x00487470` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 
-- The bit is set before the owner state and bit 8 checks at ai_UpgradeMasterBuilding:38,41, so a call that fails those checks still uses up the hour.
+- The bit is set before the owner state and bit 8 checks at ai_UpgradeMasterBuilding:39,42, so a call that fails those checks still uses up the hour.

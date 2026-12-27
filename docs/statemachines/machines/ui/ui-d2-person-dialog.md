@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPersonDialog` | C source | RELOC | GOLDTL `0x005918f0` | [`tooltip.c`](../../../../src/Develop/DieGildeAddOn/windows/tooltip.c) |
+| `d2_RunPersonDialog` | C source | EXACT | GOLDTL `0x005918f0` | [`tooltip.c`](../../../../src/Develop/DieGildeAddOn/windows/tooltip.c) |
 
 ## Notes
 

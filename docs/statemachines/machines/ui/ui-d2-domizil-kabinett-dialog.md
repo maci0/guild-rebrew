@@ -45,7 +45,7 @@ stateDiagram-v2
 | 0 | Not open | open |  | Question shown | The player clicked something in the room while the cabinet was busy. | `cleared = 0` | `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunDomizilKabinettDialog:12` |
 | 1 | Question shown | click-ok | `can_pay` | Closed | The player pays the cost and the pending cabinet entry is removed. The dialog waits for the server before closing. | `cleared = 1` | `d2_CheckActionBlocker` `gm_ModifyHealth` `cm_RequestChangeAttribute` | `d2_RunDomizilKabinettDialog:30` |
 | 2 | Question shown | click-ok |  | Question shown | The player cannot pay the cost, so the question stays. |  |  | `d2_RunDomizilKabinettDialog:30` |
-| 3 | Question shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunDomizilKabinettDialog:46` |
+| 3 | Question shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunDomizilKabinettDialog:52` |
 | 4 | Question shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilKabinettDialog:25` |
 
 ## Events
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDomizilKabinettDialog` | C source | RELOC | GOLDTL `0x0058acb0` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
+| `d2_RunDomizilKabinettDialog` | C source | EXACT | GOLDTL `0x0058acb0` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
 
 ## Notes
 

@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No marker | frame | `in_town && !hidden && !in_vehicle && house_kind >= 5 && house_kind <= 7` | Marker shown | A visible character in town whose employer (the related object's field +0x16c) is a house of kind 5, 6 or 7 gets that house's emblem on the map. |  | `d3_TransformPoint` `d2_CreateElement` | `d2_UpdateCityScrollMap:107` |
-| 1 | No marker | frame | `in_town && in_vehicle && house_kind >= 5 && house_kind <= 7` | Marker shown | A figure that stands for something else (field +0x124 set) is shown, hidden or not, when gm_ResolveParentEntity finds an owner of kind 5, 6 or 7; that owner's emblem is used. |  | `d3_TransformPoint` `gm_ResolveParentEntity` `d2_CreateElement` | `d2_UpdateCityScrollMap:125` |
-| 2 | Marker shown | frame | `(hidden \|\| !in_town) && !in_vehicle` | No marker | The person went into a building or is hidden, so the emblem is removed. |  | `d2_DestroyElement` | `d2_UpdateCityScrollMap:160` |
-| 3 | Marker shown | frame | `in_town` | Marker shown | The emblem follows the person and the scrolled map. |  | `d3_TransformPoint` `d2_PositionControl` | `d2_UpdateCityScrollMap:152` |
-| 4 | Marker shown | frame |  | Marker shown | The figure's owner left the town scene in a way that keeps the emblem at its last place. |  |  | `d2_UpdateCityScrollMap:63` |
-| 5 | No marker | frame |  | No marker | The character is not in town, is hidden or belongs to nobody who is shown. |  |  | `d2_UpdateCityScrollMap:65` |
+| 0 | No marker | frame | `in_town && !hidden && !in_vehicle && house_kind >= 5 && house_kind <= 7` | Marker shown | A visible character in town whose employer (the related object's field +0x16c) is a house of kind 5, 6 or 7 gets that house's emblem on the map. |  | `d3_TransformPoint` `d2_CreateElement` | `d2_UpdateCityScrollMap:111` |
+| 1 | No marker | frame | `in_town && in_vehicle && house_kind >= 5 && house_kind <= 7` | Marker shown | A figure that stands for something else (field +0x124 set) is shown, hidden or not, when gm_ResolveParentEntity finds an owner of kind 5, 6 or 7; that owner's emblem is used. |  | `d3_TransformPoint` `gm_ResolveParentEntity` `d2_CreateElement` | `d2_UpdateCityScrollMap:129` |
+| 2 | Marker shown | frame | `(hidden \|\| !in_town) && !in_vehicle` | No marker | The person went into a building or is hidden, so the emblem is removed. |  | `d2_DestroyElement` | `d2_UpdateCityScrollMap:164` |
+| 3 | Marker shown | frame | `in_town` | Marker shown | The emblem follows the person and the scrolled map. |  | `d3_TransformPoint` `d2_PositionControl` | `d2_UpdateCityScrollMap:156` |
+| 4 | Marker shown | frame |  | Marker shown | The figure's owner left the town scene in a way that keeps the emblem at its last place. |  |  | `d2_UpdateCityScrollMap:67` |
+| 5 | No marker | frame |  | No marker | The character is not in town, is hidden or belongs to nobody who is shown. |  |  | `d2_UpdateCityScrollMap:69` |
 
 ## Events
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateCityScrollMap` | C source | RELOC | GOLDTL `0x005b11f0` | [`citymap.c`](../../../../src/Develop/DieGildeAddOn/windows/citymap.c) |
+| `d2_UpdateCityScrollMap` | C source | EXACT | GOLDTL `0x005b11f0` | [`citymap.c`](../../../../src/Develop/DieGildeAddOn/windows/citymap.c) |
 
 ## Notes
 

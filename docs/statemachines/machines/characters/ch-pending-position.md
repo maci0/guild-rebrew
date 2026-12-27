@@ -81,9 +81,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ApplyCharacterSeparation` | native disassembly | RELOC | GOLDTL `0x00402d00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_UpdatePendingPositions` | C source | RELOC | GOLDTL `0x00403040` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_UpdateCharacterObjectPositions` | C source | RELOC | GOLDTL `0x00402ff0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ApplyCharacterSeparation` | native disassembly | EXACT | GOLDTL `0x00402d00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdatePendingPositions` | C source | EXACT | GOLDTL `0x00403040` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateCharacterObjectPositions` | C source | EXACT | GOLDTL `0x00402ff0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

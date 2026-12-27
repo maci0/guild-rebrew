@@ -154,7 +154,6 @@ typedef struct D2_CONTROL_GOLD {
 typedef char D2_CONTROL_GOLD_size_check[(sizeof(D2_CONTROL_GOLD) == 0x2ec) ? 1 : -1];
 
 /* Existing GOLD table pointer; this declaration does not allocate storage. */
-extern GuiEnt* d2_Controls;
 #endif /* REBREW_GOLD */
 
 #endif

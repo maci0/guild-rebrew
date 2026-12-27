@@ -131,7 +131,7 @@
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu:28"
+      "src": "d2_RunBrauenMenu:34"
     },
     {
       "from": "menu",
@@ -142,7 +142,7 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu:31"
+      "src": "d2_RunBrauenMenu:37"
     },
     {
       "from": "menu",
@@ -153,7 +153,7 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu:34"
+      "src": "d2_RunBrauenMenu:40"
     },
     {
       "from": "menu",
@@ -164,7 +164,7 @@
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu:37"
+      "src": "d2_RunBrauenMenu:43"
     },
     {
       "from": "menu",
@@ -175,7 +175,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu:40"
+      "src": "d2_RunBrauenMenu:46"
     },
     {
       "from": "in-personalbuch",
@@ -221,7 +221,7 @@
     }
   ],
   "notes": [
-    "d2_OpenContactEinkaufPanel runs every frame before the click test (d2_RunBrauenMenu:25).",
+    "d2_OpenContactEinkaufPanel runs every frame before the click test (d2_RunBrauenMenu:31).",
     "A contact never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask clears; the guards model only the current flags."
   ]
 }

@@ -6,6 +6,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "Units/units_storage.h"
 
 #include <string.h>
 
@@ -20,14 +23,6 @@ typedef struct {
 } Name5;
 
 extern int* const d2_TutorialState;
-extern char d2_MenuPlayerSetup[];
-extern char d2_PlayerProfession;
-extern int d2_PlayerCoatOfArms;
-extern char d2_PlayerGender;
-extern char d2_PlayerFaith;
-extern char d2_PlayerFirstName[];
-extern char d2_PlayerFamilyName[];
-extern int d2_PlayerHeadIcon;
 extern int d2_CompletedTutorialFlags[5];
 
 #pragma intrinsic(strcpy)
@@ -1297,18 +1292,18 @@ void d2_InitDefaultMenueProfile(void)
 {
 	Name6 r;
 
-	(*(unsigned char*) d2_MenuPlayerSetup) = 0x4b;
-	d2_MenuPlayerSetup[1] = 0x18;
-	(*(unsigned char*) &d2_PlayerProfession) = 0x33;
-	d2_MenuPlayerSetup[2] = 0x10;
-	d2_PlayerCoatOfArms = 0x59a;
-	(*(unsigned char*) &d2_PlayerGender) = 0;
-	(*(unsigned char*) &d2_PlayerFaith) = 0;
-	d2_PlayerHeadIcon = gm_FindHeadIconIndex("patrizier_MANN2") + 0x639;
-	strcpy(d2_PlayerFirstName, txt_TextEntries[16162]);
-	strcpy(d2_PlayerFamilyName, txt_TextEntries[16163]);
-	r = gm_GetStatRecord((*(unsigned char*) &d2_PlayerProfession));
-	*(Name5*) (d2_MenuPlayerSetup + 0x50) = *(Name5*) &r;
+	(*(unsigned char*) d2_NewGameSlots.d2_MenuPlayerSetup) = 0x4b;
+	d2_NewGameSlots.d2_MenuPlayerSetup[1] = 0x18;
+	(*(unsigned char*) &(*(char*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x3))) = 0x33;
+	d2_NewGameSlots.d2_MenuPlayerSetup[2] = 0x10;
+	(*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x4)) = 0x59a;
+	(*(unsigned char*) &(*(char*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x8))) = 0;
+	(*(unsigned char*) &(*(char*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x9))) = 0;
+	(*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x88)) = gm_FindHeadIconIndex("patrizier_MANN2") + 0x639;
+	strcpy(((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0xa), txt_TextTable.txt_TextEntries[16162]);
+	strcpy(((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x2a), txt_TextTable.txt_TextEntries[16163]);
+	r = gm_GetStatRecord((*(unsigned char*) &(*(char*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x3))));
+	*(Name5*) (d2_NewGameSlots.d2_MenuPlayerSetup + 0x50) = *(Name5*) &r;
 }
 
 #ifdef REBREW_GOLD
@@ -1351,9 +1346,9 @@ int d2_ChooseTutorial(void)
 		item = (char*) d2_GetWindowListItem((int) menu, 2, (int) item);
 		ids[i] = (int) item;
 		index = (int) item;
-		(*&((D2_CONTROL_TL*) ((char*) d2_Controls))[index].value_058) = 1;
-		(*&((D2_CONTROL_TL*) ((char*) d2_Controls))[index].value_038) = d2_CompletedTutorialFlags[i];
-		(*&((D2_CONTROL_TL*) ((char*) d2_Controls))[index].flags_1d0) &= -3;
+		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].value_058) = 1;
+		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].value_038) = d2_CompletedTutorialFlags[i];
+		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].flags_1d0) &= -3;
 	}
 	item = (char*) io_AppendText("%ia[%s]$N", 0x3f20);
 	result = d2_GetWindowListItem((int) menu, 2, (int) item);
@@ -1372,7 +1367,7 @@ int d2_ChooseTutorial(void)
 				index = index * 0x40 - index;
 				index = index * 0xc;
 #endif
-				if (*&((D2_CONTROL_TL*) (((char*) d2_Controls) + index))->value_038 != 0) {
+				if (*&((D2_CONTROL_TL*) (((char*) d2_GuiElementTable) + index))->value_038 != 0) {
 					d2_SetElementEnabled(result, 1);
 					break;
 				}
@@ -1381,10 +1376,11 @@ int d2_ChooseTutorial(void)
 			if (n == 5) {
 				d2_SetElementEnabled(result, 0);
 			}
-			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || d2_DialogButtonAction == 1) {
+			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1 ||
+				d2_MouseInputTables.d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
 			}
-			if (d2_DialogButtonAction != -1) {
+			if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == result2) {
 					d2_DialogCloseRequested = 1;
 				}
@@ -1399,7 +1395,7 @@ int d2_ChooseTutorial(void)
 						index = index * 0x40 - index;
 						index = index * 0xc;
 #endif
-						if (*&((D2_CONTROL_TL*) (((char*) d2_Controls) + index))->value_038 != 0) {
+						if (*&((D2_CONTROL_TL*) (((char*) d2_GuiElementTable) + index))->value_038 != 0) {
 							n++;
 							d2_CompletedTutorialFlags[k] = 1;
 						}

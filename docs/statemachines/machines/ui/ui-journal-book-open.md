@@ -61,11 +61,11 @@ stateDiagram-v2
 | 4 | Find scene object | automatic | `createInstance` | Page loop test | Hide the scene object, keep it in +0x04, and create a model object from its model (+0x1fc), position (+0x4c) and rotation (+0x84). Bit 0x08 of the object's byte +0x215 is cleared. |  | `d3_SetObjectVisible` `d3_CreateSceneModelObject` | `d2_OpenJournalBook:22` |
 | 5 | Find scene object | automatic |  | Page loop test | The pages use the book already standing in the scene, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared. |  |  | `d2_OpenJournalBook:34` |
 | 6 | Page loop test | automatic | `page < pageCount` | Create page form | Create the renderable form for the next page name and store its handle at +0x228 + page * 4. |  | `d2_CreateRenderableForm` | `d2_OpenJournalBook:47` |
-| 7 | Page loop test | automatic |  | Fog and sound | All pages of the book are ready, so the opening is finished with fog and sound. |  |  | `d2_OpenJournalBook:93` |
+| 7 | Page loop test | automatic |  | Fog and sound | All pages of the book are ready, so the opening is finished with fog and sound. |  |  | `d2_OpenJournalBook:97` |
 | 8 | Create page form | automatic | `!formOk` | No book record | Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene. |  | `m_FreeTracked` | `d2_OpenJournalBook:50` |
 | 9 | Create page form | automatic |  | Page loop test | Texture names use page number index + 1. Each material of the book model whose name equals the top or bottom name has its texture (+0x50) saved into the form record (+0x110 or +0x114, stride 700) and replaced by the form's render texture. The form is rendered. Forms with loop index above 2 are hidden. | `hiddenPages += page > 2`<br>`page++` | `sprintf` `d2_CaptureFormPageTextures` `strcmpi` `d2_RenderFormToTextures` `d2_SetFormControlsEnabled` | `d2_OpenJournalBook:54` |
-| 10 | Fog and sound | automatic | `wBuffer` | Book record ready | W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound. | `fogDisabled = 1`<br>`ret = 1` | `d3_SetZEnableMode` `sb_PlayVoice` | `d2_OpenJournalBook:94` |
-| 11 | Fog and sound | automatic |  | Book record ready | Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f. | `ret = 1` | `sb_PlayVoice` | `d2_OpenJournalBook:98` |
+| 10 | Fog and sound | automatic | `wBuffer` | Book record ready | W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound. | `fogDisabled = 1`<br>`ret = 1` | `d3_SetZEnableMode` `sb_PlayVoice` | `d2_OpenJournalBook:98` |
+| 11 | Fog and sound | automatic |  | Book record ready | Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f. | `ret = 1` | `sb_PlayVoice` | `d2_OpenJournalBook:102` |
 
 ## Events
 
@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenJournalBook` | C source | EXACT | GOLDTL `0x00534c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

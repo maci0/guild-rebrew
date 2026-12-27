@@ -4,6 +4,9 @@
 #define timeGetTime timeGetTime_in_header
 #endif
 #include <string.h>
+#include "Units/units_storage.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -50,13 +53,7 @@
 #define gm_CharacterStatScale 252.0f
 #endif
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#define AHM_BUILDING_PROTOTYPES g_entity_type_table
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#define AHM_BUILDING_PROTOTYPES ((char*) lpGebaeudePROT)
-#endif
+#define AHM_BUILDING_PROTOTYPES ((char*) gm_QueryBaseRegistry.lpGebaeudePROT)
 
 #if defined(REBREW_SERVERDE)
 /* Offset of the first avatar record: the German server's table has no leading zero dword. */
@@ -128,7 +125,6 @@ typedef struct {
 /* SIZE 0x24d */
 void* gm_LookupEntityRecordById(int);
 #endif
-extern char* txt_TextEntries[];
 extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 #if defined(REBREW_SERVER)
@@ -204,7 +200,7 @@ void* ahm_GetWorkshopOwner(BUILDING_RECORD* building)
 {
 	int* idPtr;
 
-	if (((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building->type.u8].category)) == 0x1e) {
+	if (((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[building->type.u8].category)) == 0x1e) {
 		idPtr = building->f_65.ip;
 		if (idPtr != 0) {
 			return gm_LookupEntityRecordById(*idPtr);
@@ -606,7 +602,7 @@ void he_CancelErforschenActions(char* object)
 
 	for (p = he_StartHandlungSearch(1, 3, *(int*) (object + 1)); p != 0; p = he_fn_Handlung()) {
 		if (p->kind.u8 >= 0x95 && p->kind.u8 <= 0x97) {
-			*(pos14_7f4c00*) &p->due_year = gm_GameTime;
+			*(pos14_7f4c00*) &p->due_year = gm_ClockTimestampNow;
 			cm_SendSetHE(-2, (unsigned char*) p);
 		}
 	}
@@ -646,7 +642,7 @@ int ahm_LoadAlchemyDataIni(void)
 	int v;
 	double f;
 
-	GetModuleFileNameA(*(HMODULE*) main_AppInstance, path, 0x104);
+	GetModuleFileNameA(*(HMODULE*) app_RuntimeRecords.main_AppInstance, path, 0x104);
 	p = strrchr(path, 0x5c);
 	p[1] = 0;
 	strcat(path, "alchemy_data.ini");
@@ -1252,13 +1248,13 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	}
 
 	for (slot_index = 0; slot_index < 0x300; slot_index++) {
-		if (*(unsigned short*) (g_slot_table + slot_index * 0x21c) == 0xffff) {
+		if (*(unsigned short*) (spiel_ActorSlots.gm_EntitySlotTable + slot_index * 0x21c) == 0xffff) {
 			break;
 		}
 	}
 	if (slot_index == 0x300) {
 		for (slot_index = 0; slot_index < 0x300; slot_index++) {
-			if (*(char*) (g_slot_table + slot_index * 0x21c + 2) == 0xf) {
+			if (*(char*) (spiel_ActorSlots.gm_EntitySlotTable + slot_index * 0x21c + 2) == 0xf) {
 				break;
 			}
 		}
@@ -1276,11 +1272,11 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		}
 	}
 
-	if (*(char*) (g_slot_table + slot_index * 0x21c + 2) == 0xf) {
+	if (*(char*) (spiel_ActorSlots.gm_EntitySlotTable + slot_index * 0x21c + 2) == 0xf) {
 		gm_ActiveCharacterCount = gm_ActiveCharacterCount - 1;
 	}
 
-	memset((void*) (g_slot_table + slot_index * 0x21c), 0, 0x21c);
+	memset((void*) (spiel_ActorSlots.gm_EntitySlotTable + slot_index * 0x21c), 0, 0x21c);
 	/* The 0xffff and +4 stores go through the symbol.  Through `slot`, c2
 	 * drops the 0xffff store as overwritten by the slot-index store below
 	 * (the named gm_ActiveCharacterCount read between them cannot alias it).  The
@@ -1289,12 +1285,12 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	 * 0x1000bee6.  The +0x5c fill is a loop, not memset: the destination
 	 * stays its own register, `lea edx,[edx+..]; mov edi,edx` as at
 	 * 0x1000bef4 (shapes 197). */
-	slot = (char*) (g_slot_table + slot_index * 0x21c);
+	slot = (char*) (spiel_ActorSlots.gm_EntitySlotTable + slot_index * 0x21c);
 	minus_one = -1;
-	*(unsigned short*) (g_slot_table + slot_index * 0x21c) = 0xffff;
-	*(int*) (g_slot_table + slot_index * 0x21c + 4) = minus_one;
+	*(unsigned short*) (spiel_ActorSlots.gm_EntitySlotTable + slot_index * 0x21c) = 0xffff;
+	*(int*) (spiel_ActorSlots.gm_EntitySlotTable + slot_index * 0x21c + 4) = minus_one;
 	for (i = 0; i < 8; i++) {
-		((int*) (g_slot_table + slot_index * 0x21c + 0x5c))[i] = minus_one;
+		((int*) (spiel_ActorSlots.gm_EntitySlotTable + slot_index * 0x21c + 0x5c))[i] = minus_one;
 	}
 
 	/* Both counters are read into a local ahead of their stores and written
@@ -1381,13 +1377,13 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		char* dst;
 		char c;
 
-		src = *(char**) (((int) txt_TextEntries + 0x105e8) + *(int*) (cmd_payload + 0x18) * 4);
+		src = *(char**) (((int) txt_TextTable.txt_TextEntries + 0x105e8) + *(int*) (cmd_payload + 0x18) * 4);
 		dst = slot + 0x30;
 		do {
 			c = *src++;
 			*dst++ = c;
 		} while (c != 0);
-		src = *(char**) (((int) txt_TextEntries + 0x1064c) + *(int*) (cmd_payload + 0x1c) * 4);
+		src = *(char**) (((int) txt_TextTable.txt_TextEntries + 0x1064c) + *(int*) (cmd_payload + 0x1c) * 4);
 		dst = slot + 0x40;
 		do {
 			c = *src++;
@@ -1439,12 +1435,14 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	 * registers.  A hand-written 0x300-stride pointer counter swapped the edi
 	 * and ebp roles. */
 	for (rand_value = 0; rand_value < 0x300; rand_value++) {
-		*(char*) (g_relationship_matrix_primary + rand_value * 0x300 + *(unsigned short*) slot) =
-			(char) (gm_RandomMod(0x40) - 0x20);
-		*(char*) (g_relationship_matrix_secondary + rand_value * 0x300 + *(unsigned short*) slot) = 0;
-		*(char*) (g_relationship_matrix_primary + *(unsigned short*) slot * 0x300 + rand_value) =
-			(char) (gm_RandomMod(0x40) - 0x20);
-		*(char*) (g_relationship_matrix_secondary + *(unsigned short*) slot * 0x300 + rand_value) = 0;
+		*(char*) ((char*) spiel_DiplomacyRecords.gm_EntityRelationMatrix + rand_value * 0x300 +
+				  *(unsigned short*) slot) = (char) (gm_RandomMod(0x40) - 0x20);
+		*(char*) ((char*) spiel_DiplomacyDeltaStore.gm_RelationDeltaMatrix + rand_value * 0x300 +
+				  *(unsigned short*) slot) = 0;
+		*(char*) ((char*) spiel_DiplomacyRecords.gm_EntityRelationMatrix + *(unsigned short*) slot * 0x300 +
+				  rand_value) = (char) (gm_RandomMod(0x40) - 0x20);
+		*(char*) ((char*) spiel_DiplomacyDeltaStore.gm_RelationDeltaMatrix + *(unsigned short*) slot * 0x300 +
+				  rand_value) = 0;
 	}
 
 #if !defined(REBREW_SERVER)
@@ -1494,6 +1492,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	found_record = (int) query_result;
 
 	if (found_record != 0) {
+		/* NOLINTNEXTLINE(bugprone-infinite-loop): gm_RemoveObjectByType mutates *(int*)(found_record + 0x14) */
 		while (*(int*) (found_record + 0x14) != 0) {
 			item_type = *(short*) *(int*) (found_record + 0x14);
 			gm_RemoveObjectByType((int*) (found_record + 0x14), (int) (unsigned short) item_type);

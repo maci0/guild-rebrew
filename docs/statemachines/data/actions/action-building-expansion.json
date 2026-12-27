@@ -173,7 +173,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingExpansion:105",
+      "src": "he_RunBuildingExpansion:107",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -183,7 +183,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingExpansion:105",
+      "src": "he_RunBuildingExpansion:107",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -259,7 +259,7 @@
         "he_FreeAction"
       ],
       "doc": "Last step of the first counter with nothing left in the second: the last unit is added to object+0x1c (when below the limit), then the owner gets text 0x1bba as in the final transition below and the record is freed.",
-      "src": "he_RunBuildingExpansion:100"
+      "src": "he_RunBuildingExpansion:102"
     },
     {
       "from": "s1",
@@ -296,7 +296,7 @@
         "he_FreeAction"
       ],
       "doc": "Both counters are 0: text 0x1bba to the owner, message type 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set (master runs the business, see character-script-flag). Then he_FreeAction.",
-      "src": "he_RunBuildingExpansion:100"
+      "src": "he_RunBuildingExpansion:102"
     }
   ],
   "notes": [

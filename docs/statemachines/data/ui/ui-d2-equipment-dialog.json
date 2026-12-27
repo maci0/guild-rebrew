@@ -183,7 +183,7 @@
         "d2_UpdateTrainingRows"
       ],
       "doc": "The player ticks something else as well.",
-      "src": "d2_RunEquipmentDialog:161"
+      "src": "d2_RunEquipmentDialog:185"
     },
     {
       "from": "marked",
@@ -194,7 +194,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The ticked item is not a weapon; message txt_TextEntries[0x19dd].",
-      "src": "d2_RunEquipmentDialog:108"
+      "src": "d2_RunEquipmentDialog:117"
     },
     {
       "from": "marked",
@@ -205,7 +205,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The worker already carries a weapon; message txt_TextEntries[0x19df]. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned.",
-      "src": "d2_RunEquipmentDialog:81"
+      "src": "d2_RunEquipmentDialog:85"
     },
     {
       "from": "marked",
@@ -216,7 +216,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "This kind of worker may not carry the item; message txt_TextEntries[0x19e0].",
-      "src": "d2_RunEquipmentDialog:104"
+      "src": "d2_RunEquipmentDialog:113"
     },
     {
       "from": "marked",
@@ -233,7 +233,7 @@
         "ch_UpdateHeldObjectAttachment"
       ],
       "doc": "One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered.",
-      "src": "d2_RunEquipmentDialog:87"
+      "src": "d2_RunEquipmentDialog:92"
     },
     {
       "from": "marked",
@@ -249,7 +249,7 @@
         "ch_UpdateHeldObjectAttachment"
       ],
       "doc": "Every ticked gear slot of every worker goes back to the store.",
-      "src": "d2_RunEquipmentDialog:162"
+      "src": "d2_RunEquipmentDialog:187"
     },
     {
       "from": "marked",
@@ -261,7 +261,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The first right click only clears all ticks.",
-      "src": "d2_RunEquipmentDialog:211"
+      "src": "d2_RunEquipmentDialog:236"
     },
     {
       "from": "clean",
@@ -272,13 +272,13 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "With nothing ticked the right click closes the dialog.",
-      "src": "d2_RunEquipmentDialog:207"
+      "src": "d2_RunEquipmentDialog:232"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).",
-    "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (d2_RunEquipmentDialog:113-145).",
+    "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (d2_RunEquipmentDialog:122-169).",
     "Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (d2_RunEquipmentDialog:57-66).",
     "Loop flags are 0x7d6c6 when mask 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only."
   ]

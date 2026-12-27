@@ -3,7 +3,10 @@
 The T&L clients link `d3dx8.lib` of the DirectX 8.1 SDK and the import and GUID
 libraries of the Visual Studio .NET 2003 Platform SDK
 ([download](platform-sdk-inputs.md)). `rebrew-project.toml` names them in
-`external_libs`, in the original's order. Gold and German Gold select only
+`external_libs`, in the original's order. Gold and German Gold also prefer
+`references/vs2003-psdk/lib/` when present (`rebrew_gold_libraries` in
+`cmake/clients.cmake`, falling back to VC6 libs such as `DINPUT.lib` and
+`LIBC.lib` when absent), and explicitly select
 `references/dxsdk8/lib/ddraw.lib` (`DDRAW`): the `DDRAW.lib` of the compiler image
 lacks `DirectDrawEnumerateExA`, which both originals import. The original German Gold
 also took `dinput.lib` from the [DirectX 7.0 SDK](#directinput-of-german-gold).
@@ -94,11 +97,11 @@ Both T&L originals link:
 
 `kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 winmm ws2_32 mss32 d3d8 d3dx8 dxguid ddraw strmiids dinput8`
 
-followed by default `LIBCMT` and `OLDNAMES` (first 12 are VC6 defaults). Verified 2026-12-25:
+followed by default `LIBCMT` and `OLDNAMES` (first 12 are VC6 defaults). Verified:
 
 | Image part | Evidence | Our link |
 | --- | --- | --- |
-| Import directory | DLL order KERNEL32..DINPUT8 follows first ref | GOLDTL: 11 DLLs, 275 names, order/hints equal |
+| Import directory | DLL order KERNEL32..DINPUT8 follows first ref | `Europa1400Gold_TL.exe`: 11 DLLs, 275 names, order/hints equal (full image byte-identical) |
 | Rich header | Single `0x5f/2179` (`uuid.lib`) precedes Miles -> `uuid` before `mss32` | Same records/order (except C object count) |
 | `.text` | Import thunks in lib order (`d3dx8` -> DDRAW -> `dinput8`) | All 1,379 constrained `d3dx8.lib` parts in native order |
 | `.rdata` | GUID order `dxguid` -> `strmiids` -> `dinput8` | Equal distances `dxguid`..LIBCMT |

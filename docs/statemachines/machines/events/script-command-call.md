@@ -76,9 +76,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_ExecuteCommand` | C source | RELOC | GOLDTL `0x00428ef0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_InvokeExternalCommand` | C source | RELOC | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `ecmd_Sleep` | C source | RELOC | GOLDTL `0x0040c630` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `evt_ExecuteCommand` | C source | EXACT | GOLDTL `0x00428ef0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_InvokeExternalCommand` | C source | EXACT | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `ecmd_Sleep` | C source | EXACT | GOLDTL `0x0040c630` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
 
 ## Notes
 

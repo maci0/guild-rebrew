@@ -45,10 +45,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Normal play | round-update |  | Choosing the next one | The round ends and waiting events are looked for. |  | `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes:9` |
-| 1 | Choosing the next one | automatic | `pending <= 0` | Queue empty | Nothing is left to show. |  | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `cut_RunPendingCutscenes:20` |
+| 1 | Choosing the next one | automatic | `pending <= 0` | Queue empty | Nothing is left to show. |  | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `cut_RunPendingCutscenes:23` |
 | 2 | Choosing the next one | automatic | `takes_part` | Playing | The player takes part in this event, so it is shown. |  | `cut_IsParticipant` `cut_ExecuteCutscene` | `cut_RunPendingCutscenes:11` |
-| 3 | Choosing the next one | automatic |  | Choosing the next one | The event concerns somebody else and is deleted unseen. | `pending = pending - 1` | `cut_IsParticipant` `cut_FreeCutscene` `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes:17` |
-| 4 | Playing | played |  | Choosing the next one | The event is over, its entry is released and the next one follows. | `shown = 1`<br>`pending = pending - 1` | `cut_FreeCutscene` `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes:15` |
+| 3 | Choosing the next one | automatic |  | Choosing the next one | The event concerns somebody else and is deleted unseen. | `pending = pending - 1` | `cut_IsParticipant` `cut_FreeCutscene` `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes:20` |
+| 4 | Playing | played |  | Choosing the next one | The event is over, its entry is released and the next one follows. | `shown = 1`<br>`pending = pending - 1` | `cut_FreeCutscene` `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes:18` |
 
 ## Events
 
@@ -69,4 +69,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunPendingCutscenes` | C source | RELOC | GOLDTL `0x004e6910` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunPendingCutscenes` | C source | EXACT | GOLDTL `0x004e6910` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

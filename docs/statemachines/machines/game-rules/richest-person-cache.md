@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `query` | gm_FindRichestEntity(&id, &value) | Called at the start of a player turn (gm_BeginPlayerTurn:49), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by gm_CalcBardPoemCost. |
+| `query` | gm_FindRichestEntity(&id, &value) | Called at the start of a player turn (gm_BeginPlayerTurn:65), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by gm_CalcBardPoemCost. |
 
 ## Variables
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_FindRichestEntity` | native disassembly | RELOC | GOLDTL `0x004fd400` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_FindRichestEntity` | native disassembly | EXACT | GOLDTL `0x004fd400` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes
 

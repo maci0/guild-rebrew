@@ -6,6 +6,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
+#include "DieGildeAddOn/game/game_storage.h"
+#include "Units/units_storage.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -136,7 +138,8 @@ void ch_ValidateAllCharacterAllocations(void)
 {
 	int* entry;
 
-	for (entry = (int*) ch_CharacterSlots; (int) entry < (int) (ch_CharacterSlots + 0x300); entry++) {
+	for (entry = (int*) ch_Storage.ch_CharacterSlots; (int) entry < (int) (ch_Storage.ch_CharacterSlots + 0x300);
+		 entry++) {
 		if (*entry != 0) {
 			ch_AssertValidCharacterSlot((char*) *entry);
 		}
@@ -147,7 +150,7 @@ void srv_FormatStatDumpBegin(void)
 {
 	char buf[0x400];
 
-	sprintf(buf, "++++++++++ Begin statistic dump in round %i +++++++++", gm_CurrentYear);
+	sprintf(buf, "++++++++++ Begin statistic dump in round %i +++++++++", (*(int*) (&gm_ClockTimestampNow)));
 }
 
 /* ADDRESS: GOLDDETL 0x004d3ab0 */
@@ -165,18 +168,18 @@ void srv_FormatStatIdentity(unsigned char* entity, char* out)
 	sprintf(
 		out,
 		"%i\t%i\t%i\t%s\t%s\t%i\t%s\t%i\t%s\t%s\t%s\t%s\t",
-		gm_CurrentYear,
+		(*(int*) (&gm_ClockTimestampNow)),
 		*(int*) (entity + 4),
 		*(unsigned short*) entity,
 		name,
 		entity + 0x30,
 		entity[8],
-		txt_TextEntries[1161 + entity[9]],
+		txt_TextTable.txt_TextEntries[1161 + entity[9]],
 		*(unsigned short*) (entity + 0xa),
-		txt_TextEntries[1158 + entity[0xc]],
-		txt_TextEntries[276 + entity[0xd]],
-		txt_TextEntries[304 + entity[0x164]],
-		txt_TextEntries[525 + entity[0x165]]
+		txt_TextTable.txt_TextEntries[1158 + entity[0xc]],
+		txt_TextTable.txt_TextEntries[276 + entity[0xd]],
+		txt_TextTable.txt_TextEntries[304 + entity[0x164]],
+		txt_TextTable.txt_TextEntries[525 + entity[0x165]]
 	);
 }
 
@@ -227,10 +230,10 @@ void srv_FormatStatAemter(unsigned char* entity, char* out)
 	sprintf(
 		out,
 		"%s\t%s\t%s\t%s\t",
-		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x166]],
-		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x167]],
-		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x168]],
-		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x169]]
+		txt_TextTable.txt_TextEntries[TXT_OFFICE_NAMES + entity[0x166]],
+		txt_TextTable.txt_TextEntries[TXT_OFFICE_NAMES + entity[0x167]],
+		txt_TextTable.txt_TextEntries[TXT_OFFICE_NAMES + entity[0x168]],
+		txt_TextTable.txt_TextEntries[TXT_OFFICE_NAMES + entity[0x169]]
 	);
 }
 
@@ -270,7 +273,7 @@ void srv_FormatStatFamily(char* x, char* out)
 			sprintf(buf, "%i\t%s", *(int*) (e + 4), e + 0x30);
 		}
 		else {
-			sprintf(buf, "%i\t%s", -1, txt_TextEntries[1165]);
+			sprintf(buf, "%i\t%s", -1, txt_TextTable.txt_TextEntries[1165]);
 		}
 		strcat(out, buf);
 	}
@@ -298,5 +301,5 @@ void srv_FormatStatDumpEnd(void)
 {
 	char buf[0x400];
 
-	sprintf(buf, "++++++++++ End statistic dump in round %i +++++++++", gm_CurrentYear);
+	sprintf(buf, "++++++++++ End statistic dump in round %i +++++++++", (*(int*) (&gm_ClockTimestampNow)));
 }

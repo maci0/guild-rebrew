@@ -1,5 +1,8 @@
 /* clang-format off */
 #include <windows.h>
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
+#include "DieGildeAddOn/ai/ai_storage.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,7 +56,7 @@ unsigned int vfs_ReadData(char* buf, int size, int count, char* f);
 void CloseVfsStream(char* f);
 extern char* ai_FeudTargetEntity;
 void cm_BeginSecondaryPacketDelta(void* entity);
-void cm_BeginPacketFieldDelta(void*, int);
+void cm_BeginPacketFieldDelta(char* base, int entity_id);
 void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
 void cm_SendChangeDesire(void);
@@ -61,8 +64,7 @@ void cm_AppendDesireDelta(int, float);
 
 char am_MethodIniPath[260];
 int ai_ActiveMethodCount;
-AM_METHOD am_Methods[73];
-int ai_ActiveMethodStack[73];
+AI_METHOD_TABLES ai_method_Tables;
 
 /* ADDRESS: GOLDTL 0x00494820 */
 /* ADDRESS: GOLDDETL 0x004832e0 */
@@ -80,11 +82,11 @@ int am_InitMethods(void)
 	unsigned int n;
 
 	count = 0x49;
-	memset(am_Methods, 0, sizeof(AM_METHOD) * 0x49);
+	memset(ai_method_Tables.am_Methods, 0, sizeof(AM_METHOD) * 0x49);
 	sig = 0x6144466e;
 	if (am_MethodInitScriptBuffer != 0) {
 		nmeth = 0x49;
-		GetModuleFileNameA(*(HMODULE*) main_AppInstance, am_MethodIniPath, 0x104);
+		GetModuleFileNameA(*(HMODULE*) app_RuntimeRecords.main_AppInstance, am_MethodIniPath, 0x104);
 		strrchr(am_MethodIniPath, '\\')[1] = 0;
 		strcat(am_MethodIniPath, "ai_method_addon.ini");
 		if (am_RegisterGameMethods(am_MethodInitScriptBuffer) == 0) {
@@ -112,75 +114,75 @@ int am_InitMethods(void)
 			goto bad;
 		}
 		for (i = 0; i < 0x49; i++) {
-			if (vfs_fwrite(&am_Methods[i].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(am_Methods[i].name, 0x20, 1, f) <= 0) {
+			if (vfs_fwrite(ai_method_Tables.am_Methods[i].name, 0x20, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].effects[0].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].effects[0].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].effects[0].value, 4, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].effects[0].value, 4, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].effects[1].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].effects[1].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].effects[1].value, 4, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].effects[1].value, 4, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].effects[2].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].effects[2].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].effects[2].value, 4, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].effects[2].value, 4, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].effects[3].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].effects[3].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].effects[3].value, 4, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].effects[3].value, 4, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].other_effects[0].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].other_effects[0].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].other_effects[0].value, 4, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].other_effects[0].value, 4, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].other_effects[1].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].other_effects[1].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].other_effects[1].value, 4, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].other_effects[1].value, 4, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].other_effects[2].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].other_effects[2].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].other_effects[2].value, 4, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].other_effects[2].value, 4, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].other_effects[3].type, 1, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].other_effects[3].type, 1, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
-			if (vfs_fwrite(&am_Methods[i].other_effects[3].value, 4, 1, f) <= 0) {
+			if (vfs_fwrite(&ai_method_Tables.am_Methods[i].other_effects[3].value, 4, 1, f) <= 0) {
 				CloseVfsStream(f);
 				goto bad;
 			}
@@ -285,11 +287,11 @@ int am_InitMethods(void)
 		}
 		memmove(tmp.saved_effects, tmp.effects, 0x20);
 		if (tmp.type < 0x49) {
-			am_Methods[tmp.type].type = tmp.type;
-			strcpy(am_Methods[tmp.type].name, tmp.name);
-			*(AM_EFFECTS*) am_Methods[tmp.type].effects = *(AM_EFFECTS*) tmp.effects;
-			*(AM_EFFECTS*) am_Methods[tmp.type].other_effects = *(AM_EFFECTS*) tmp.other_effects;
-			*(AM_EFFECTS*) am_Methods[tmp.type].saved_effects = *(AM_EFFECTS*) tmp.saved_effects;
+			ai_method_Tables.am_Methods[tmp.type].type = tmp.type;
+			strcpy(ai_method_Tables.am_Methods[tmp.type].name, tmp.name);
+			*(AM_EFFECTS*) ai_method_Tables.am_Methods[tmp.type].effects = *(AM_EFFECTS*) tmp.effects;
+			*(AM_EFFECTS*) ai_method_Tables.am_Methods[tmp.type].other_effects = *(AM_EFFECTS*) tmp.other_effects;
+			*(AM_EFFECTS*) ai_method_Tables.am_Methods[tmp.type].saved_effects = *(AM_EFFECTS*) tmp.saved_effects;
 		}
 	}
 	CloseVfsStream(in);
@@ -360,7 +362,7 @@ int am_RegisterMethod(AM_METHOD* d, char* ini)
 				d->saved_effects[i].value = 0;
 			}
 		}
-		am_Methods[d->type] = *d;
+		ai_method_Tables.am_Methods[d->type] = *d;
 	}
 	return 1;
 }
@@ -374,7 +376,7 @@ void ai_PushActiveMethod(int methodType)
 	int i;
 
 	i = ai_ActiveMethodCount;
-	ai_ActiveMethodStack[i] = methodType;
+	ai_method_Tables.ai_ActiveMethodStack[i] = methodType;
 	ai_ActiveMethodCount = i + 1;
 }
 
@@ -397,7 +399,7 @@ int ai_IsMethodActive(int value)
 
 	n = ai_ActiveMethodCount;
 	for (i = 0; i < n; i++) {
-		if (ai_ActiveMethodStack[i] == value) {
+		if (ai_method_Tables.ai_ActiveMethodStack[i] == value) {
 			return 1;
 		}
 	}
@@ -428,7 +430,7 @@ int ai_SelectEntityMethod(int entityId)
 	Method* method;
 	int result;
 
-	entity = (unsigned char*) gm_EntitySlotTable + entityId * 0x21c;
+	entity = (unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + entityId * 0x21c;
 	firstScore = -1.0e30f;
 	secondScore = -1.0e30f;
 	firstKind = 0;
@@ -440,7 +442,7 @@ int ai_SelectEntityMethod(int entityId)
 	firstOther.name = 0;
 	secondOther.name = 0;
 	index = 0;
-	method = (Method*) am_Methods;
+	method = (Method*) ai_method_Tables.am_Methods;
 
 	do {
 		if (method->kind == 0) {
@@ -492,7 +494,8 @@ int ai_SelectEntityMethod(int entityId)
 		}
 	} while (++index,
 			 (int) ((unsigned int) ++method + offsetof(Method, pick)) <
-				 (int) ((unsigned int) am_Methods + METHOD_COUNT * sizeof(AM_METHOD) + offsetof(AM_METHOD, start)));
+				 (int) ((unsigned int) ai_method_Tables.am_Methods + METHOD_COUNT * sizeof(AM_METHOD) +
+						offsetof(AM_METHOD, start)));
 
 	if (firstScore != 0.0f && firstScore >= secondScore) {
 		((ENTITY_RECORD*) entity)->current_method = (unsigned char) firstKind;
@@ -541,7 +544,7 @@ int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 	res2 = 0;
 	primaryFirst.type = 0;
 	secondaryFirst.type = 0;
-	me = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx]);
+	me = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]);
 	primarySecond.type = 0;
 	secondarySecond.type = 0;
 	if (ai_IsMethodActive(who) != 0) {
@@ -551,11 +554,11 @@ int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 		me->method_eligibility_mask = 1;
 	}
 	for (i = 0; i < 73; i++) {
-		pl = &am_Methods[i];
+		pl = &ai_method_Tables.am_Methods[i];
 		if (pl->type == am_METHOD_NONE || pl->type == me->saved_method || ai_IsMethodActive(pl->type) != 0) {
 			continue;
 		}
-		ai_PushActiveMethod(am_Methods[i].type);
+		ai_PushActiveMethod(ai_method_Tables.am_Methods[i].type);
 		p1 = *out1;
 		p2 = *out2;
 		if (pl->score != 0) {
@@ -603,25 +606,25 @@ int ai_RunSelectedMethod(int entity_idx)
 	void* run_method;
 	int i;
 
-	entity = &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx];
+	entity = &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[entity_idx];
 	if (entity->saved_method) {
-		run_method = am_Methods[entity->saved_method].run;
+		run_method = ai_method_Tables.am_Methods[entity->saved_method].run;
 		if (run_method &&
 			((int (*)(void*, void*, void*)) run_method)(entity, (char*) entity + 0x134, (char*) entity + 0x14c)) {
 			cm_BeginSecondaryPacketDelta(entity);
 			for (i = 0; i < 4; i++) {
-				if (am_Methods[entity->current_method].effects[i].type < 0xe) {
+				if (ai_method_Tables.am_Methods[entity->current_method].effects[i].type < 0xe) {
 					cm_AppendDesireDelta(
-						am_Methods[entity->current_method].effects[i].type,
-						am_Methods[entity->current_method].effects[i].value * -0.5f
+						ai_method_Tables.am_Methods[entity->current_method].effects[i].type,
+						ai_method_Tables.am_Methods[entity->current_method].effects[i].value * -0.5f
 					);
 				}
 			}
 			for (i = 0; i < 4; i++) {
-				if (am_Methods[entity->saved_method].effects[i].type < 0xe) {
+				if (ai_method_Tables.am_Methods[entity->saved_method].effects[i].type < 0xe) {
 					cm_AppendDesireDelta(
-						am_Methods[entity->saved_method].saved_effects[i].type,
-						am_Methods[entity->saved_method].saved_effects[i].value * -0.5f
+						ai_method_Tables.am_Methods[entity->saved_method].saved_effects[i].type,
+						ai_method_Tables.am_Methods[entity->saved_method].saved_effects[i].value * -0.5f
 					);
 				}
 			}
@@ -629,7 +632,7 @@ int ai_RunSelectedMethod(int entity_idx)
 				cm_AppendDesireDelta(0xd, 500.0f);
 				if (ai_FeudTargetEntity && *(int*) (ai_FeudTargetEntity + 4) == entity->relationship_id) {
 					*(unsigned char*) &entity_idx = 2;
-					cm_BeginPacketFieldDelta(entity, entity->entity_id);
+					cm_BeginPacketFieldDelta((char*) entity, entity->entity_id);
 					cm_AppendPacketFieldValue(1, 1, 0x215, &entity_idx);
 					cm_RequestChangeAttribute();
 				}
@@ -638,19 +641,23 @@ int ai_RunSelectedMethod(int entity_idx)
 				cm_AppendDesireDelta(0xd, 250.0f);
 				if (ai_FeudTargetEntity && *(int*) (ai_FeudTargetEntity + 4) == entity->relationship_id) {
 					*(unsigned char*) &entity_idx = 1;
-					cm_BeginPacketFieldDelta(entity, entity->entity_id);
+					cm_BeginPacketFieldDelta((char*) entity, entity->entity_id);
 					cm_AppendPacketFieldValue(1, 1, 0x215, &entity_idx);
 					cm_RequestChangeAttribute();
 				}
 			}
 			cm_SendChangeDesire();
-			memmove(am_Methods[entity->saved_method].saved_effects, am_Methods[entity->saved_method].effects, 0x20);
+			memmove(
+				ai_method_Tables.am_Methods[entity->saved_method].saved_effects,
+				ai_method_Tables.am_Methods[entity->saved_method].effects,
+				0x20
+			);
 			return 1;
 		}
 	}
 	if (ai_FeudTargetEntity && *(int*) (ai_FeudTargetEntity + 4) == entity->relationship_id) {
 		*(unsigned char*) &entity_idx = 3;
-		cm_BeginPacketFieldDelta(entity, entity->entity_id);
+		cm_BeginPacketFieldDelta((char*) entity, entity->entity_id);
 		cm_AppendPacketFieldValue(1, 1, 0x215, &entity_idx);
 		cm_RequestChangeAttribute();
 	}

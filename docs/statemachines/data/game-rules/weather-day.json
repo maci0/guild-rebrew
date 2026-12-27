@@ -115,21 +115,21 @@
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day without snow, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky:16"
+      "src": "gm_UpdateWeatherAndSky:17"
     },
     {
       "from": "snow",
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day of snow, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky:16"
+      "src": "gm_UpdateWeatherAndSky:17"
     },
     {
       "from": "snow-rain",
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day of snow mixed with rain, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky:16"
+      "src": "gm_UpdateWeatherAndSky:17"
     },
     {
       "from": "roll",
@@ -145,7 +145,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Winter, and the roll falls under half the weather chance of the town: snow mixed with rain.",
-      "src": "gm_UpdateWeatherAndSky:18"
+      "src": "gm_UpdateWeatherAndSky:20"
     },
     {
       "from": "roll",
@@ -161,7 +161,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Winter otherwise: plain snow.",
-      "src": "gm_UpdateWeatherAndSky:78"
+      "src": "gm_UpdateWeatherAndSky:112"
     },
     {
       "from": "roll",
@@ -176,7 +176,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths.",
-      "src": "gm_UpdateWeatherAndSky:21"
+      "src": "gm_UpdateWeatherAndSky:23"
     },
     {
       "from": "rain-weather",
@@ -192,7 +192,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored day is applied again: effects, the three sky layers and every loaded scene's lighting are rebuilt.",
-      "src": "gm_UpdateWeatherAndSky:93"
+      "src": "gm_UpdateWeatherAndSky:143"
     },
     {
       "from": "snow",
@@ -208,7 +208,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored snow day is applied again.",
-      "src": "gm_UpdateWeatherAndSky:78"
+      "src": "gm_UpdateWeatherAndSky:112"
     },
     {
       "from": "snow-rain",
@@ -225,7 +225,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored mixed day is applied again.",
-      "src": "gm_UpdateWeatherAndSky:84"
+      "src": "gm_UpdateWeatherAndSky:120"
     }
   ],
   "notes": [

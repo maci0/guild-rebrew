@@ -52,10 +52,10 @@ stateDiagram-v2
 | 1 | No search | start | `mode == 1 && saved_ok` | Name written | The person remembered earlier is named again. | returns `1` | `gm_LookupEntityRecordById` | `hst_HandleRndReich:98` |
 | 2 | No search | start | `mode == 1` | Nobody found | The remembered person no longer exists. | returns `0` |  | `hst_HandleRndReich:95` |
 | 3 | No search | start |  | Collecting the richest | The list starts empty, with fortunes of -10000000 as place holders. | `listed = 0` |  | `hst_HandleRndReich:100` |
-| 4 | Collecting the richest | person | `eligible && richer` | Collecting the richest | The person enters the list, the poorest of the five drops out and the list is sorted again. | `listed = min(listed + 1, 5)` | `gm_CalcPersonWealth` `hst_IsCandidateUnlisted` | `hst_HandleRndReich:105` |
+| 4 | Collecting the richest | person | `eligible && richer` | Collecting the richest | The person enters the list, the poorest of the five drops out and the list is sorted again. | `listed = min(listed + 1, 5)` | `gm_CalcPersonWealth` `hst_IsCandidateUnlisted` | `hst_HandleRndReich:106` |
 | 5 | Collecting the richest | person |  | Collecting the richest | The person is too poor, has the wrong profession or already plays a part in an entry. |  |  | `hst_HandleRndReich:103` |
-| 6 | Collecting the richest | end | `listed == 0` | Nobody found | Nobody in town qualifies. | returns `0` |  | `hst_HandleRndReich:121` |
-| 7 | Collecting the richest | end |  | Name written | One of the five places is drawn at random and that person named, so it is not always the richest. | `saved = mode == 0`<br>returns `1` | `gm_RandomMod` `io_FormatTextBuffer` | `hst_HandleRndReich:124` |
+| 6 | Collecting the richest | end | `listed == 0` | Nobody found | Nobody in town qualifies. | returns `0` |  | `hst_HandleRndReich:122` |
+| 7 | Collecting the richest | end |  | Name written | One of the five places is drawn at random and that person named, so it is not always the richest. | `saved = mode == 0`<br>returns `1` | `gm_RandomMod` `io_FormatTextBuffer` | `hst_HandleRndReich:125` |
 
 ## Events
 
@@ -80,8 +80,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_HandleRndReich` | C source | RELOC | GOLDTL `0x004af800` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
-| `hst_HandleRndHandelsherr` | C source | RELOC | GOLDTL `0x004afb60` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
+| `hst_HandleRndReich` | C source | EXACT | GOLDTL `0x004af800` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_HandleRndHandelsherr` | C source | EXACT | GOLDTL `0x004afb60` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Notes
 

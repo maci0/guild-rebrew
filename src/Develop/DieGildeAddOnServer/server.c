@@ -2,6 +2,7 @@
 /* Preserve the native compiler declaration order. */
 /* clang-format off */
 #include "../Units/Error/error.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "../Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
@@ -254,6 +255,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 
 	memcpy(startup_cfg_words, lpThreadParameter, 0x6a);
 
+	/* NOLINTNEXTLINE(bugprone-branch-clone): keep native branch layout. */
 	if (*(unsigned short*) ((char*) startup_cfg_words + 2) == 1) {
 		*((unsigned char*) startup_cfg_words + 0x27) = 0;
 		*(unsigned int*) &srv_MaxPlayers = *(unsigned int*) ((char*) startup_cfg_words + 0x26) & 0xff;
@@ -700,7 +702,7 @@ send_start_commands:
 			goto game_loop_network_io;
 		}
 
-		sim_AdvanceGameClock((int*) &gm_CurrentYear, 0, 1, 0);
+		sim_AdvanceGameClock((int*) &gm_ClockTimestampNow, 0, 1, 0);
 		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if (*player_slot != 0) {
@@ -708,10 +710,10 @@ send_start_commands:
 				 * at cmd+0x10, so the 0x10035888 word lands at cmd+0x18.
 				 * Target writes it as [esp+0x30]; the buffer base is
 				 * esp+0x18 after the two argument pushes. */
-				sync_hour_dword = *(unsigned int*) &gm_CurrentHour;
-				sync_year_dword = *(unsigned int*) &gm_CurrentYear;
-				sync_clock_tail_word = *(unsigned short*) &gm_ClockSecondHighWord;
-				sync_clock_middle_dword = *(unsigned int*) &gm_ClockMinuteSecondSlice;
+				sync_hour_dword = *(unsigned int*) ((char*) &gm_ClockTimestampNow + 0x4);
+				sync_year_dword = *(unsigned int*) &gm_ClockTimestampNow;
+				sync_clock_tail_word = *(unsigned short*) ((char*) &gm_ClockTimestampNow + 0xc);
+				sync_clock_middle_dword = *(unsigned int*) ((char*) &gm_ClockTimestampNow + 0x8);
 				*(unsigned int*) (cmd_buffer_primary + 0x10) = sync_year_dword;
 				*(unsigned int*) (cmd_buffer_primary + 0x14) = sync_hour_dword;
 				cmd_buffer_primary[0] = 0x1e;
@@ -727,7 +729,7 @@ send_start_commands:
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
-		if (*(unsigned short*) &gm_CurrentHour >= 0x17) {
+		if (*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4) >= 0x17) {
 			phase_complete = 1;
 			player_slot = (unsigned int*) srv_ConnectionSlots;
 			do {
@@ -752,9 +754,9 @@ send_start_commands:
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 			} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
-			sent_bytes = *(unsigned int*) &gm_CurrentYear + 1;
-			*(unsigned int*) &gm_CurrentYear = sent_bytes;
-			sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0);
+			sent_bytes = *(unsigned int*) &gm_ClockTimestampNow + 1;
+			*(unsigned int*) &gm_ClockTimestampNow = sent_bytes;
+			sim_SetSyncParams((int) &gm_ClockTimestampNow, 6, 0, 0);
 		}
 
 		*(unsigned int*) &srv_NextSimulationTickTime += *(unsigned int*) &cm_SimulationTickIntervalMs;
@@ -886,7 +888,7 @@ int srv_CreateListenSocket(int port)
 
 	/* FIONBIO */
 	optval = 1;
-	if (ioctlsocket(sock, 0x8004667E, (unsigned int*) &optval) == -1) {
+	if (ioctlsocket(sock, 0x8004667E, (u_long*) &optval) == -1) {
 		goto close_sock;
 	}
 
@@ -1571,7 +1573,7 @@ extern int (*cm_CommandDispatchTable[106])(unsigned char*, int); /* 0x1002c3f8 *
 int cm_CheckCommandGroup(char* cmd_payload);
 
 /* ADDRESS: SERVERDE 0x1000a1b0 */
-int cm_ProcessCommandQueue(void* a)
+int cm_ProcessCommandQueue(void)
 {
 	char* tab;
 	char* pkt;
@@ -1587,7 +1589,6 @@ int cm_ProcessCommandQueue(void* a)
 	int tab_slot;
 #endif
 
-	(void) a;
 #if defined(REBREW_SERVERDE)
 	/* The German build indexes the per-slot queue tables by slot number. */
 #define PQ_TAB(off) ((char*) srv_ConnectionSlots + tab_slot * 0x264264 + 0x2641f0 + (off))
@@ -1781,7 +1782,7 @@ void srv_FormatStatDumpBegin(void)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1749, "srv_FormatStatDumpBegin(): enter", 1);
 #endif
-	sprintf(buf, "++++++++++ Begin statistic dump in round %i +++++++++", gm_CurrentYear);
+	sprintf(buf, "++++++++++ Begin statistic dump in round %i +++++++++", *(int*) &gm_ClockTimestampNow);
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1752, buf, 1);
@@ -1861,7 +1862,7 @@ void srv_FormatStatDumpEnd(void)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1782, "srv_FormatStatDumpEnd(): enter", 1);
 #endif
-	sprintf(buf, "++++++++++ End statistic dump in round %i +++++++++", gm_CurrentYear);
+	sprintf(buf, "++++++++++ End statistic dump in round %i +++++++++", *(int*) &gm_ClockTimestampNow);
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1785, buf, 1);

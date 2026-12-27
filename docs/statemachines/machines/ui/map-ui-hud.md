@@ -217,31 +217,31 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateActionPopupFocus` | C source | RELOC | GOLDTL `0x00545aa0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `d2_EnterBuildingObjekt` | native disassembly | RELOC | GOLDTL `0x00526920` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateBuildingGroundplan` | native disassembly | RELOC | GOLDTL `0x005279f0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_EnterGebaeudeInterior` | native disassembly | RELOC | GOLDTL `0x005a80d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_HandleEntityChooser` | C source | RELOC | GOLDTL `0x00599f90` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_OpenEntityStatusPopup` | C source | RELOC | GOLDTL `0x004cfab0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `d2_RefreshTownView` | native disassembly | RELOC | GOLDTL `0x00527f60` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLDTL `0x004cfca0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `d2_AllocHudRectSlot` | C source | RELOC | GOLDTL `0x00475290` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_UpdateHudVisibility` | C source | RELOC | GOLDTL `0x005270c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_OpenBuildingInfoPanel` | C source | RELOC | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateActiveItemSlots` | C source | RELOC | GOLDTL `0x005c5e70` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
-| `d2_UpdateProgressOverlay` | C source | RELOC | GOLDTL `0x00526bf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_HandleMarketSquareObjects` | C source | RELOC | GOLD `0x0059a950` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_HandleMarketSquareObjects` | C source | RELOC | GOLDTL `0x005a3b30` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_EnterMenuScreen` | C source | RELOC | GOLD `0x005d70f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
-| `d2_InitPlayerBar` | C source | RELOC | GOLDTL `0x0052a0c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_InitPlayerBar` | C source | RELOC | GOLD `0x00525260` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateQuickChatOverlay` | C source | RELOC | GOLDTL `0x00536b10` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateBuildingCameraAndUi` | native disassembly | RELOC | GOLDTL `0x00533090` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateSceneTooltip` | native disassembly | RELOC | GOLDTL `0x00590670` | [`tooltip.c`](../../../../src/Develop/DieGildeAddOn/windows/tooltip.c) |
-| `d2_UpdateSelectionPanels` | native disassembly | RELOC | GOLDTL `0x0052f7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_ShowStatusBanner` | C source | RELOC | GOLDTL `0x00533a40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateHoverTooltip` | C source | RELOC | GOLDTL `0x00531d20` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_RunWorldHudLoop` | C source | RELOC | GOLDTL `0x0059a340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_UpdateActionPopupFocus` | C source | EXACT | GOLDTL `0x00545aa0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `d2_EnterBuildingObjekt` | native disassembly | EXACT | GOLDTL `0x00526920` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateBuildingGroundplan` | native disassembly | EXACT | GOLDTL `0x005279f0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_EnterGebaeudeInterior` | native disassembly | EXACT | GOLDTL `0x005a80d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_HandleEntityChooser` | C source | EXACT | GOLDTL `0x00599f90` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_OpenEntityStatusPopup` | C source | EXACT | GOLDTL `0x004cfab0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_RefreshTownView` | native disassembly | EXACT | GOLDTL `0x00527f60` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateFloatingStatTexts` | C source | EXACT | GOLDTL `0x004cfca0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `d2_AllocHudRectSlot` | C source | EXACT | GOLDTL `0x00475290` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_UpdateHudVisibility` | C source | EXACT | GOLDTL `0x005270c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_OpenBuildingInfoPanel` | C source | EXACT | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateActiveItemSlots` | C source | EXACT | GOLDTL `0x005c5e70` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_UpdateProgressOverlay` | C source | EXACT | GOLDTL `0x00526bf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_HandleMarketSquareObjects` | C source | EXACT | GOLD `0x0059a950` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_HandleMarketSquareObjects` | C source | EXACT | GOLDTL `0x005a3b30` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_EnterMenuScreen` | C source | EXACT | GOLD `0x005d70f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `d2_InitPlayerBar` | C source | EXACT | GOLDTL `0x0052a0c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_InitPlayerBar` | C source | EXACT | GOLD `0x00525260` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateQuickChatOverlay` | C source | EXACT | GOLDTL `0x00536b10` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateBuildingCameraAndUi` | native disassembly | EXACT | GOLDTL `0x00533090` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateSceneTooltip` | native disassembly | EXACT | GOLDTL `0x00590670` | [`tooltip.c`](../../../../src/Develop/DieGildeAddOn/windows/tooltip.c) |
+| `d2_UpdateSelectionPanels` | native disassembly | EXACT | GOLDTL `0x0052f7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_ShowStatusBanner` | C source | EXACT | GOLDTL `0x00533a40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateHoverTooltip` | C source | EXACT | GOLDTL `0x00531d20` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_RunWorldHudLoop` | C source | EXACT | GOLDTL `0x0059a340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

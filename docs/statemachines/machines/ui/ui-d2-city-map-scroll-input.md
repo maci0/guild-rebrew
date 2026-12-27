@@ -41,10 +41,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Map shown | drag | `drag_enabled` | Map shown | The map moves with the mouse and the time of the movement is remembered. | `rested = 0` | `d2_UpdateWindowDrag` `d2_ScrollMapViewport` | `d2_UpdateCityScrollMap:31` |
-| 1 | Map shown | hold-right | `rested && owner_ok` | Person sheet open | The player asks who owns the building, and the owner's sheet opens. |  | `d2_RunPersonDialog` | `d2_UpdateCityScrollMap:39` |
-| 2 | Map shown | hold-right |  | Map shown | The map was just moved or the building has no owner to show. |  |  | `d2_UpdateCityScrollMap:39` |
-| 3 | Map shown | arrow-key |  | Map shown | The map scrolls 4 pixels in the key's direction. Only one direction counts per frame, in the order up, down, left, right. |  | `d2_ScrollWindow` | `d2_UpdateCityScrollMap:168` |
-| 4 | Person sheet open | sheet-closed |  | Map shown | The player is back on the map. |  |  | `d2_UpdateCityScrollMap:49` |
+| 1 | Map shown | hold-right | `rested && owner_ok` | Person sheet open | The player asks who owns the building, and the owner's sheet opens. |  | `d2_RunPersonDialog` | `d2_UpdateCityScrollMap:42` |
+| 2 | Map shown | hold-right |  | Map shown | The map was just moved or the building has no owner to show. |  |  | `d2_UpdateCityScrollMap:42` |
+| 3 | Map shown | arrow-key |  | Map shown | The map scrolls 4 pixels in the key's direction. Only one direction counts per frame, in the order up, down, left, right. |  | `d2_ScrollWindow` | `d2_UpdateCityScrollMap:173` |
+| 4 | Person sheet open | sheet-closed |  | Map shown | The player is back on the map. |  |  | `d2_UpdateCityScrollMap:53` |
 
 ## Events
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateCityScrollMap` | C source | RELOC | GOLDTL `0x005b11f0` | [`citymap.c`](../../../../src/Develop/DieGildeAddOn/windows/citymap.c) |
+| `d2_UpdateCityScrollMap` | C source | EXACT | GOLDTL `0x005b11f0` | [`citymap.c`](../../../../src/Develop/DieGildeAddOn/windows/citymap.c) |
 
 ## Notes
 

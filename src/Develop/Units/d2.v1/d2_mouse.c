@@ -1,5 +1,7 @@
 /* clang-format off */
 #include <stdio.h>
+#include "Units/units_storage.h"
+#include "Units/d2.v1/d2_storage.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -23,7 +25,7 @@
 
 typedef DISPLAY_COUNTER Pair0c;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 struct D2_DISPLAY_COUNTER_SLOT {
 	int key;
 	int count;
@@ -344,9 +346,6 @@ int d2_FindResourceByName(const char* name);
 int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
 extern int d2_HoverWheelWindow;
 void d2_ReleaseSurface(void* p);
-extern int d2_SliderCaptureX;
-extern int d2_SliderCaptureY;
-extern char d2_MouseRects[];
 extern int d2_HitWindowResult;
 #ifdef REBREW_GOLD
 void d2_PositionControl(short x, short y, int id);
@@ -358,23 +357,13 @@ int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
 int d2_UnlockSurface(void*);
 int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
-extern short d2_MouseX;
-extern short d2_MouseY;
 extern int tb_AnimationTicks;
-extern Control* d2_GoldControlTable;
 int d2_CreateSurface(int* descriptor, int flags);
 int d2_GetResourceBankEntry(int bank, unsigned int index);
-extern char io_ShiftKeyDown[];
-extern char g_14681f6;
 extern char* d2_MouseSoundBank;
 void d2_NoOp(int);
 int d2_UpdateSelectedControl(void);
 SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
-extern D2_RADIO_GROUP g_00fa5aa4[8];
-extern int tp_d2_SelectedControl;
-extern int d2_SavedMouseBottomBound;
-extern int d2_SavedMouseTopBound;
-extern GoldHudRectSlot d2_HudRectSlots[];
 #else
 void d2_PositionControl(int x, int y, int slot);
 void d2_SetFieldTextId(int a, int b);
@@ -386,16 +375,11 @@ void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
 extern volatile int tb_AnimationTicks;
 void* d2_CreateSurface(TexDesc* d, int fmt);
 Glyph* d2_GetBankEntry(char* font, int c);
-extern unsigned char io_ShiftKeyDown;
-extern D2_RADIO_GROUP g_102cbc4[8];
 extern int d2_MouseSoundBank;
 void sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
 void d2_WindowScrollChangedNoop(int index);
 #endif
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-char str_ellipsis[4] = "...";
-#endif
 int d2_OverlayAnimSlotId = -1;
 
 #if defined(REBREW_GOLD)
@@ -433,11 +417,7 @@ int d2_SuppressOverlay = 0;
 /* No code names these 4 bytes of .bss in any client. */
 int d2_MouseUnused1 = 0;
 
-#ifdef REBREW_GOLD
-int tp_d2_GoldSelectedControl = 0;
-#else
 int tp_d2_SelectedControl = 0;
-#endif
 /* No code names these 4 bytes of .bss in any client. */
 int d2_MouseUnused2 = 0;
 int d2_HoverPendingFlag = 0;
@@ -446,63 +426,18 @@ int d2_SliderDragStartMouseY = 0;
 int d2_ActiveButtonLatch = 0;
 int d2_ActiveDragState = 0;
 
-#ifdef REBREW_GOLD
-short d2_HoverPreviousX;
-#else
-int d2_HoverPreviousX;
+#if !defined(REBREW_GOLDDETL)
+D2_MOUSEINPUTTABLES d2_MouseInputTables;
 #endif
-
-#ifdef REBREW_GOLD
-short d2_HoverPreviousY;
-#else
-int d2_HoverPreviousY;
-#endif
-int d2_HoverStartTime;
-int d2_ComboCycleIndex;
-int d2_MousePressedChildId;
-int d2_ActiveSliderOffsetY;
-
-#ifdef REBREW_GOLD
-int d2_GoldSavedMouseBottomBound;
-#else
-int d2_SavedMouseBottomBound;
-#endif
-int d2_DialogButtonAction;
-
-#ifdef REBREW_GOLD
-int d2_GoldSavedMouseTopBound;
-#else
-int d2_SavedMouseTopBound;
-#endif
-int tp_d2_HoveredControl;
 #if defined(REBREW_GOLD)
-short d2_MouseX;
-short d2_MouseY;
+short d2_CursorScreenX;
+short d2_CursorScreenY;
 #else
-int d2_MouseX;
-int d2_MouseY;
+int d2_CursorScreenX;
+int d2_CursorScreenY;
 #endif
+D2_MOUSE_TAILREGISTRY d2_mouse_TailRegistry;
 
-#if !defined(REBREW_GOLD)
-D2_HUD_RECT_SLOT d2_HudRectSlots[64];
-#endif
-int d2_MouseChildIndex;
-int d2_HudRectSlotCount;
-TexSlot d2_OverlayLargeTexSlot;
-int d2_MousePreviousButton;
-TexSlot d2_OverlayTexSlots[3];
-
-int he_ActivePromptActorId;
-int d2_HoverLatchedFlag;
-int d2_HoveredControlId;
-int d2_HoveredWindow;
-int d2_EditCursorPosX;
-int d2_EditCursorPosY;
-void* d2_OverlayCursorSurface;
-char d2_HoverTextBuffer[128];
-int d2_ActiveControlMaxLen;
-int d2_HoverPreviousControlId;
-int d2_ActiveControlIdleState;
 DISPLAY_COUNTER d2_DisplayCounters[6];
 
 #ifdef REBREW_GOLD
@@ -510,9 +445,9 @@ DISPLAY_COUNTER d2_DisplayCounters[6];
 /* ADDRESS: GOLDDE 0x00476b70 */
 void d2_ResetSelectionAndInput(void)
 {
-	d2_DialogButtonAction = 0xffffffff;
+	d2_MouseInputTables.d2_DialogButtonAction = 0xffffffff;
 	io_ClearInputState();
-	io_LastKeyScancode = 0;
+	io_LastKeyCode = 0;
 }
 
 #else
@@ -520,14 +455,14 @@ void d2_ResetSelectionAndInput(void)
 /* ADDRESS: GOLDDETL 0x004663c0 */
 void d2_ResetSelectionAndInput(void)
 {
-	*&d2_DialogButtonAction = 0xffffffff;
+	*&d2_MouseInputTables.d2_DialogButtonAction = 0xffffffff;
 	io_ClearInputState();
-	*(char*) &io_LastKeyScancode = 0;
+	*(char*) &io_LastKeyCode = 0;
 }
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00473680 */
 void d2_SetMouseCursor(short cursor)
 {
@@ -566,7 +501,7 @@ void d2_AddDisplayCounter(int key, int amt)
 	d2_DisplayCounters[i].val += amt;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00473700 */
 void d2_SubDisplayCounter(int key, int n)
 {
@@ -677,7 +612,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	old_height = d2_ClipBottom;
 	d2_SetClipRect(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
 	if (d2_OverlayAnimSlotId == -1) {
-		d2_DrawSpriteFromSet(x, y, (int) obj, (char*) d2_CursorShapeBank, (unsigned char) d2_CursorStateId);
+		d2_DrawSpriteFromSet(x, y, (int) obj, d2_CursorShapeBank, (unsigned char) d2_CursorStateId);
 	}
 	else {
 		d2_AnimationSlots[d2_OverlayAnimSlotId].x = x;
@@ -692,7 +627,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		entry = (int*) cur;
 		if (*entry != -1) {
 			px = x + *(short*) (d2_FileObjTable + d2_MouseCursorResourceId * 84 + 80) + index % 3 * 26;
-			py = (d2_FontHeight + 26) * (index / 3) + y;
+			py = (d2_LineMetricSpan + 26) * (index / 3) + y;
 			resource = (char*) d2_GetResourceData(*entry);
 			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, d2_ResourceOffset, -2, 0)) {
 				font = entry[1];
@@ -704,7 +639,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 						char* src;
 						char* s;
 						char c;
-						src = txt_TextEntries[215];
+						src = txt_TextTable.txt_TextEntries[215];
 						s = src;
 						do {
 							c = *s;
@@ -716,7 +651,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 				else {
 					sprintf(label, "%i", font);
 				}
-				d2_DrawWordWrappedText(px - 8, py + 24, 40, d2_FontHeight, obj, label, 8);
+				d2_DrawWordWrappedText(px - 8, py + 24, 40, d2_LineMetricSpan, obj, label, 8);
 			}
 			index++;
 		}
@@ -776,7 +711,7 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 		p = &((Item*) d2_DisplayCounters)[i];
 		if (p->id != -1) {
 			px = x + ((Cls*) d2_FileObjTable)[d2_MouseCursorResourceId].x50 + k % 3 * 0x1a;
-			py = (d2_FontHeight + 0x1a) * (k / 3) + y;
+			py = (d2_LineMetricSpan + 0x1a) * (k / 3) + y;
 			h = (int) d2_GetResourceData(p->id);
 			if (d2_DrawScaledSpriteQuad(px, py, (int) c, (void*) h, d2_ResourceOffset, 0.5f, 0)) {
 				v = p->value;
@@ -786,13 +721,13 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 						sprintf(buf, "%i", v);
 					}
 					else {
-						strcpy(buf, txt_TextEntries[215]);
+						strcpy(buf, txt_TextTable.txt_TextEntries[215]);
 					}
 				}
 				else {
 					sprintf(buf, "%i", v);
 				}
-				d2_DrawWordWrappedText(px - 8, py + 0x18, 0x28, d2_FontHeight, c, buf, 8);
+				d2_DrawWordWrappedText(px - 8, py + 0x18, 0x28, d2_LineMetricSpan, c, buf, 8);
 			}
 			k++;
 		}
@@ -815,19 +750,19 @@ int d2_DrawMouseCursor(int x, int y)
 	a = 6;
 	b = 6;
 #ifdef REBREW_GOLD
-	px = (*(short*) &d2_MouseX) + x;
-	py = (*(short*) ((char*) &d2_MouseX + 0x2)) + y;
+	px = d2_CursorScreenX + x;
+	py = d2_CursorScreenY + y;
 	if (!((char*) d2_CursorShapeBank)) {
 		d2_CursorShapeBank = (char*) ((int (*)(int)) d2_GetResourceData)(d2_FindResourceByName("_MOUSE_CURSOR"));
 	}
 #else
-	px = d2_MouseX + x;
-	py = d2_MouseY + y;
+	px = d2_CursorScreenX + x;
+	py = d2_CursorScreenY + y;
 	if (!d2_CursorShapeBank) {
 		d2_CursorShapeBank = ((char* (*)(int) ) d2_GetResourceData)(d2_FindResourceByName("_MOUSE_CURSOR"));
 	}
 #endif
-	if (io_LeftButtonHeld) {
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 		px--;
 		py++;
 		a = 7;
@@ -851,7 +786,8 @@ void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 			d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
 			d2_OverlayAnimSlotId = -1;
 		}
-		d2_OverlayAnimSlotId = d2_AllocAnimationSlot(d2_MouseX, d2_MouseY, d2_GetResourceData(resource_id), 0);
+		d2_OverlayAnimSlotId =
+			d2_AllocAnimationSlot(d2_CursorScreenX, d2_CursorScreenY, d2_GetResourceData(resource_id), 0);
 	}
 	else {
 		if (d2_OverlayAnimSlotId != -1) {
@@ -874,71 +810,84 @@ void d2_UpdateMouseHoverAndScroll(void)
 	int i;
 
 	sel = -1;
-	if (d2_HoveredControlId != d2_HoverPreviousControlId || d2_MouseX < d2_GoldHoverAnchorX - 5 ||
-		d2_MouseY < (ay = d2_GoldHoverAnchorY) - 5 || d2_MouseX > d2_GoldHoverAnchorX + 5 || d2_MouseY > ay + 5 ||
-		io_LeftButtonHeld != 0) {
-		d2_HoverLatchedFlag = -1;
-		d2_HoverStartTime = tb_AnimationTicks;
+	if (d2_mouse_TailRegistry.d2_HoveredControlId != d2_mouse_TailRegistry.d2_HoverPreviousControlId ||
+		d2_CursorScreenX < d2_GoldHoverAnchorX - 5 || d2_CursorScreenY < (ay = d2_GoldHoverAnchorY) - 5 ||
+		d2_CursorScreenX > d2_GoldHoverAnchorX + 5 || d2_CursorScreenY > ay + 5 ||
+		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0) {
+		d2_mouse_TailRegistry.d2_HoverLatchedFlag = -1;
+		d2_MouseInputTables.d2_HoverStartTime = tb_AnimationTicks;
 		d2_HoverPendingFlag = 0;
-		d2_GoldHoverAnchorX = d2_MouseX;
-		d2_GoldHoverAnchorY = d2_MouseY;
+		d2_GoldHoverAnchorX = d2_CursorScreenX;
+		d2_GoldHoverAnchorY = d2_CursorScreenY;
 	}
-	if (d2_HoverLatchedFlag == -1) {
-		if (d2_HoveredControlId == -1 || io_MiddleButtonHeld == 0) {
+	if (d2_mouse_TailRegistry.d2_HoverLatchedFlag == -1) {
+		if (d2_mouse_TailRegistry.d2_HoveredControlId == -1 ||
+			(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28)) == 0) {
 			goto done;
 		}
-		d2_HoverLatchedFlag = d2_HoveredControlId;
-		d2_GoldHoverAnchorX = d2_MouseX;
-		d2_GoldHoverAnchorY = d2_MouseY;
+		d2_mouse_TailRegistry.d2_HoverLatchedFlag = d2_mouse_TailRegistry.d2_HoveredControlId;
+		d2_GoldHoverAnchorX = d2_CursorScreenX;
+		d2_GoldHoverAnchorY = d2_CursorScreenY;
 		d2_HoverPendingFlag = 1;
 	}
 	else if (d2_HoverPendingFlag == 0) {
 		goto done;
 	}
-	if (io_MiddleButtonHeld == 0) {
-		d2_HoverLatchedFlag = -1;
-		d2_HoverStartTime = tb_AnimationTicks;
-		d2_GoldHoverAnchorX = d2_MouseX;
-		d2_GoldHoverAnchorY = d2_MouseY;
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28)) == 0) {
+		d2_mouse_TailRegistry.d2_HoverLatchedFlag = -1;
+		d2_MouseInputTables.d2_HoverStartTime = tb_AnimationTicks;
+		d2_GoldHoverAnchorX = d2_CursorScreenX;
+		d2_GoldHoverAnchorY = d2_CursorScreenY;
 		d2_HoverPendingFlag = 0;
 		io_ClearInputButtonFlags(0x10);
 	}
 done:
-	d2_HoverPreviousControlId = d2_HoveredControlId;
-	d2_HoverPreviousX = d2_MouseX;
-	d2_HoverPreviousY = d2_MouseY;
+	d2_mouse_TailRegistry.d2_HoverPreviousControlId = d2_mouse_TailRegistry.d2_HoveredControlId;
+	d2_MouseInputTables.d2_HoverPreviousX = d2_CursorScreenX;
+	d2_MouseInputTables.d2_HoverPreviousY = d2_CursorScreenY;
 	if (d2_CurrentFont != -1) {
 		sel = d2_CurrentFont;
 	}
 	for (i = 0; i < 0x60; i++) {
-		if ((((Win*) d2_Windows)[i].window_flags & 0x200) != 0 && ((Win*) d2_Windows)[i].active == 1 &&
-			((Win*) d2_Windows)[i].font != 0) {
-			d2_SelectFont(((Win*) d2_Windows)[i].font);
+		if ((((Win*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[i].window_flags & 0x200) != 0 &&
+			((Win*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[i].active == 1 &&
+			((Win*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[i].font != 0) {
+			d2_SelectFont(((Win*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[i].font);
 		}
 	}
-	if (d2_HoveredWindow != -1 && (w = &((Win*) d2_Windows)[d2_HoveredWindow]) != 0 && io_LeftButtonHeld != 0 &&
-		w->up_btn != -1 && w->down_btn != -1 && tp_d2_GoldSelectedControl == 0) {
+	if (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
+		(w = &((Win*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]) != 0 &&
+		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0 && w->up_btn != -1 && w->down_btn != -1 &&
+		tp_d2_SelectedControl == 0) {
 		if (d2_CurrentElementId == w->up_btn) {
-			w = &((Win*) d2_Windows)[d2_GoldControlTable[w->up_btn].value_1e0];
+			w = &(
+				(Win*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)
+			)[((Control*) d2_GuiElementTable)[w->up_btn].value_1e0];
 			if (w->scroll == w->scroll_limit || w->scroll == 0) {
 				d = w->step;
 				d2_ScrollWindow(0, d, w->id);
 			}
 		}
 		else if (d2_CurrentElementId == w->down_btn) {
-			w = &((Win*) d2_Windows)[d2_GoldControlTable[w->down_btn].value_1e0];
+			w = &(
+				(Win*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)
+			)[((Control*) d2_GuiElementTable)[w->down_btn].value_1e0];
 			if (w->scroll == w->scroll_limit || w->scroll == 0) {
 				d = -w->step;
 				d2_ScrollWindow(0, d, w->id);
 			}
 		}
 	}
-	if (d2_HoverWheelWindow != -1 && (w = &((Win*) d2_Windows)[d2_HoverWheelWindow]) != 0 &&
-		io_MouseWheelDown - io_MouseWheelUp != 0 && (d = w->step) != 0 && tp_d2_GoldSelectedControl == 0) {
-		if (io_MouseWheelDown != 0) {
+	if (d2_HoverWheelWindow != -1 &&
+		(w = &((Win*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[d2_HoverWheelWindow]) != 0 &&
+		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x44)) -
+				(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x40)) !=
+			0 &&
+		(d = w->step) != 0 && tp_d2_SelectedControl == 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x44)) != 0) {
 			d2_ScrollWindow(0, -d, w->id);
 		}
-		else if (io_MouseWheelUp != 0) {
+		else if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x40)) != 0) {
 			d2_ScrollWindow(0, d, w->id);
 		}
 	}
@@ -957,73 +906,85 @@ void d2_UpdateMouseHoverAndScroll(void)
 	int d;
 	int i;
 
-	btn = io_MiddleButtonHeld;
+	btn = (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28));
 	sel = -1;
-	if (d2_HoveredControlId != d2_HoverPreviousControlId || d2_MouseX < d2_HoverAnchorX - 5 ||
-		d2_MouseY < d2_HoverAnchorY - 5 || d2_MouseX > d2_HoverAnchorX + 5 || d2_MouseY > d2_HoverAnchorY + 5 ||
-		io_LeftButtonHeld != 0) {
-		d2_HoverLatchedFlag = -1;
-		d2_HoverStartTime = (*(int*) &tb_AnimationTicks);
-		d2_HoverAnchorX = d2_MouseX;
-		d2_HoverAnchorY = d2_MouseY;
+	if (d2_mouse_TailRegistry.d2_HoveredControlId != d2_mouse_TailRegistry.d2_HoverPreviousControlId ||
+		d2_CursorScreenX < d2_HoverAnchorX - 5 || d2_CursorScreenY < d2_HoverAnchorY - 5 ||
+		d2_CursorScreenX > d2_HoverAnchorX + 5 || d2_CursorScreenY > d2_HoverAnchorY + 5 ||
+		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0) {
+		d2_mouse_TailRegistry.d2_HoverLatchedFlag = -1;
+		d2_MouseInputTables.d2_HoverStartTime = (*(int*) &tb_AnimationTicks);
+		d2_HoverAnchorX = d2_CursorScreenX;
+		d2_HoverAnchorY = d2_CursorScreenY;
 		d2_HoverPendingFlag = 0;
 	}
-	if (d2_HoverLatchedFlag == -1) {
-		if (d2_HoveredControlId == -1 || btn == 0) {
+	if (d2_mouse_TailRegistry.d2_HoverLatchedFlag == -1) {
+		if (d2_mouse_TailRegistry.d2_HoveredControlId == -1 || btn == 0) {
 			goto done;
 		}
-		d2_HoverLatchedFlag = d2_HoveredControlId;
-		d2_HoverAnchorX = d2_MouseX;
-		d2_HoverAnchorY = d2_MouseY;
+		d2_mouse_TailRegistry.d2_HoverLatchedFlag = d2_mouse_TailRegistry.d2_HoveredControlId;
+		d2_HoverAnchorX = d2_CursorScreenX;
+		d2_HoverAnchorY = d2_CursorScreenY;
 		d2_HoverPendingFlag = 1;
 	}
 	else if (d2_HoverPendingFlag == 0) {
 		goto done;
 	}
 	if (btn == 0) {
-		d2_HoverLatchedFlag = -1;
-		d2_HoverStartTime = (*(int*) &tb_AnimationTicks);
-		d2_HoverAnchorX = d2_MouseX;
-		d2_HoverAnchorY = d2_MouseY;
+		d2_mouse_TailRegistry.d2_HoverLatchedFlag = -1;
+		d2_MouseInputTables.d2_HoverStartTime = (*(int*) &tb_AnimationTicks);
+		d2_HoverAnchorX = d2_CursorScreenX;
+		d2_HoverAnchorY = d2_CursorScreenY;
 		d2_HoverPendingFlag = 0;
 		io_ClearInputButtonFlags(0x10);
 	}
 done:
-	d2_HoverPreviousX = d2_MouseX;
-	d2_HoverPreviousControlId = d2_HoveredControlId;
-	d2_HoverPreviousY = d2_MouseY;
+	d2_MouseInputTables.d2_HoverPreviousX = d2_CursorScreenX;
+	d2_mouse_TailRegistry.d2_HoverPreviousControlId = d2_mouse_TailRegistry.d2_HoveredControlId;
+	d2_MouseInputTables.d2_HoverPreviousY = d2_CursorScreenY;
 	if (d2_CurrentFont != -1) {
 		sel = d2_CurrentFont;
 	}
 	for (i = 0; i < 0x60; i++) {
-		if ((((&(((Win*) d2_Windows)[i]))->style) & 0x200) != 0 && ((&(((Win*) d2_Windows)[i]))->tip_on) == 1 &&
-			((&(((Win*) d2_Windows)[i]))->tip) != 0) {
-			((char* (*)(int) ) d2_SelectFont)(((&(((Win*) d2_Windows)[i]))->tip));
+		if ((((&(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i]))->style) & 0x200) != 0 &&
+			((&(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i]))->tip_on) == 1 &&
+			((&(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i]))->tip) != 0) {
+			((char* (*)(int) ) d2_SelectFont)(((&(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i]))->tip));
 		}
 	}
-	if (d2_HoveredWindow != -1 && (w = &(((Win*) d2_Windows)[d2_HoveredWindow])) != 0 && io_LeftButtonHeld != 0 &&
-		((w)->up_btn) != -1 && ((w)->down_btn) != -1 && tp_d2_SelectedControl == 0) {
+	if (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
+		(w = &(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow])) != 0 &&
+		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0 && ((w)->up_btn) != -1 &&
+		((w)->down_btn) != -1 && tp_d2_SelectedControl == 0) {
 		if (d2_CurrentElementId == ((w)->up_btn)) {
-			w = &(((Win*) d2_Windows)[(*(int*) &((D2_CONTROL_TL*) d2_Controls)[((w)->up_btn)].value_1f0)]);
+			w = &((
+				(Win*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+			)[(*(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[((w)->up_btn)].value_1f0)]);
 			if (((w)->scroll) == ((w)->scroll_max) || ((w)->scroll) == 0) {
 				d = w->step;
 				d2_ScrollWindow(0, d, ((w)->id));
 			}
 		}
 		else if (d2_CurrentElementId == ((w)->down_btn)) {
-			w = &(((Win*) d2_Windows)[(*(int*) &((D2_CONTROL_TL*) d2_Controls)[((w)->down_btn)].value_1f0)]);
+			w = &((
+				(Win*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+			)[(*(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[((w)->down_btn)].value_1f0)]);
 			if (((w)->scroll) == ((w)->scroll_max) || ((w)->scroll) == 0) {
 				d = -w->step;
 				d2_ScrollWindow(0, d, ((w)->id));
 			}
 		}
 	}
-	if (d2_HoverWheelWindow != -1 && (w = &(((Win*) d2_Windows)[d2_HoverWheelWindow])) != 0 &&
-		io_MouseWheelDown - io_MouseWheelUp != 0 && (d = w->step) != 0 && tp_d2_SelectedControl == 0) {
-		if (io_MouseWheelDown != 0) {
+	if (d2_HoverWheelWindow != -1 &&
+		(w = &(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_HoverWheelWindow])) != 0 &&
+		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x44)) -
+				(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x40)) !=
+			0 &&
+		(d = w->step) != 0 && tp_d2_SelectedControl == 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x44)) != 0) {
 			d2_ScrollWindow(0, -d, ((w)->id));
 		}
-		else if (io_MouseWheelUp != 0) {
+		else if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x40)) != 0) {
 			d2_ScrollWindow(0, d, ((w)->id));
 		}
 	}
@@ -1052,31 +1013,31 @@ void d2_InitOverlayState(void)
 	d.w = 0x40;
 	d.h = 0x40;
 #ifdef REBREW_GOLD
-	d2_OverlayCursorSurface = (void*) d2_CreateSurface((int*) &d, 1);
+	d2_mouse_TailRegistry.d2_OverlayCursorSurface = (void*) d2_CreateSurface((int*) &d, 1);
 #else
-	d2_OverlayCursorSurface = d2_CreateSurface(&d, 1);
+	d2_mouse_TailRegistry.d2_OverlayCursorSurface = d2_CreateSurface(&d, 1);
 #endif
 	for (i = 0; i < 3; i++) {
 		memset(&d, 0, sizeof(d));
-		d2_OverlayTexSlots[i].a = -1;
-		d2_OverlayTexSlots[i].b = -1;
+		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].a = -1;
+		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].b = -1;
 		d.w = 0x80;
 		d.h = 0x80;
 #ifdef REBREW_GOLD
-		d2_OverlayTexSlots[i].tex = (void*) d2_CreateSurface((int*) &d, 3);
+		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = (void*) d2_CreateSurface((int*) &d, 3);
 #else
-		d2_OverlayTexSlots[i].tex = d2_CreateSurface(&d, 3);
+		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = d2_CreateSurface(&d, 3);
 #endif
 	}
 	memset(&d, 0, sizeof(d));
-	d2_OverlayLargeTexSlot.a = -1;
-	d2_OverlayLargeTexSlot.b = -1;
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).a = -1;
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).b = -1;
 	d.w = 0x100;
 	d.h = 0x100;
 #ifdef REBREW_GOLD
-	d2_OverlayLargeTexSlot.tex = (void*) d2_CreateSurface((int*) &d, 3);
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = (void*) d2_CreateSurface((int*) &d, 3);
 #else
-	d2_OverlayLargeTexSlot.tex = d2_CreateSurface(&d, 3);
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = d2_CreateSurface(&d, 3);
 #endif
 	for (i = 0; i < 6; i++) {
 		((Tag*) d2_DisplayCounters)[i].id = -1;
@@ -1092,22 +1053,22 @@ void d2_ShutdownOverlayState(void)
 {
 	int i;
 
-	if (d2_OverlayCursorSurface) {
-		d2_ReleaseSurface(d2_OverlayCursorSurface);
-		d2_OverlayCursorSurface = 0;
+	if (d2_mouse_TailRegistry.d2_OverlayCursorSurface) {
+		d2_ReleaseSurface(d2_mouse_TailRegistry.d2_OverlayCursorSurface);
+		d2_mouse_TailRegistry.d2_OverlayCursorSurface = 0;
 	}
 	for (i = 0; i < 3; i++) {
-		if (d2_OverlayTexSlots[i].tex) {
-			d2_ReleaseSurface(d2_OverlayTexSlots[i].tex);
-			d2_OverlayTexSlots[i].tex = 0;
-			d2_OverlayTexSlots[i].a = -1;
-			d2_OverlayTexSlots[i].b = -1;
+		if (((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex) {
+			d2_ReleaseSurface(((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex);
+			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = 0;
+			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].a = -1;
+			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].b = -1;
 		}
 	}
-	d2_ReleaseSurface(d2_OverlayLargeTexSlot.tex);
-	d2_OverlayLargeTexSlot.a = -1;
-	d2_OverlayLargeTexSlot.b = -1;
-	d2_OverlayLargeTexSlot.tex = 0;
+	d2_ReleaseSurface((*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex);
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).a = -1;
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).b = -1;
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = 0;
 }
 
 /* ADDRESS: GOLDTL 0x00473f50 */
@@ -1140,14 +1101,14 @@ void d2_ResetSelectedControl(void)
 {
 	int control_index;
 
-	if (((void*) tp_d2_GoldSelectedControl) != 0) {
-		control_index = *(int*) ((char*) ((void*) tp_d2_GoldSelectedControl) + 0x134);
-		*(int*) (((char*) d2_GoldControlTable) + control_index * 187 * 4 + 0x2c) = 0;
-		(*(void**) &tp_d2_GoldSelectedControl) = 0;
+	if (((void*) tp_d2_SelectedControl) != 0) {
+		control_index = *(int*) ((char*) ((void*) tp_d2_SelectedControl) + 0x134);
+		*(int*) (((char*) d2_GuiElementTable) + control_index * 187 * 4 + 0x2c) = 0;
+		(*(void**) &tp_d2_SelectedControl) = 0;
 		if (d2_GoldSelectionHoverAnchorY != -1) {
 			d2_GoldSelectionHoverAnchorY = -1;
-			io_MouseBottomBound = d2_GoldSavedMouseBottomBound;
-			io_MouseTopBound = d2_GoldSavedMouseTopBound;
+			io_MouseBottomBound = d2_MouseInputTables.d2_SavedMouseBottomBound;
+			io_MouseTopBound = d2_MouseInputTables.d2_SavedMouseTopBound;
 		}
 	}
 }
@@ -1158,12 +1119,12 @@ void d2_ResetSelectedControl(void)
 void d2_ClearSelectedControl(void)
 {
 	if ((*(char**) &tp_d2_SelectedControl) != 0) {
-		((D2_CONTROL_TL*) d2_Controls)[*(int*) ((*(char**) &tp_d2_SelectedControl) + 0x134)].value_03c = 0;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[*(int*) ((*(char**) &tp_d2_SelectedControl) + 0x134)].value_03c = 0;
 		(*(char**) &tp_d2_SelectedControl) = 0;
 		if (d2_SelectedControlMouseClip != -1) {
 			d2_SelectedControlMouseClip = -1;
-			io_MouseBottomBound = d2_SavedMouseBottomBound;
-			io_MouseTopBound = d2_SavedMouseTopBound;
+			io_MouseBottomBound = d2_MouseInputTables.d2_SavedMouseBottomBound;
+			io_MouseTopBound = d2_MouseInputTables.d2_SavedMouseTopBound;
 		}
 	}
 }
@@ -1178,10 +1139,10 @@ void d2_HandleTextInput(void)
 	int saved;
 
 	saved = io_CursorYGold;
-	if (io_LastKeyScancode == 0) {
+	if (io_LastKeyCode == 0) {
 		return;
 	}
-	switch ((unsigned char) io_LastKeyScancode) {
+	switch ((unsigned char) io_LastKeyCode) {
 	case 14: {
 		int len;
 
@@ -1189,11 +1150,11 @@ void d2_HandleTextInput(void)
 		if (len > 0) {
 			((char*) (*(Combo**) &tp_d2_SelectedControl))[len + 0x2b] = 0;
 		}
-		io_LastKeyScancode = 0;
+		io_LastKeyCode = 0;
 		goto common_tail;
 	}
 	case 28:
-		((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+		((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = 0;
 		d2_ActiveButtonLatch = 0;
 		if (d2_TextCaretElementId != -1) {
@@ -1221,55 +1182,60 @@ void d2_HandleTextInput(void)
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
 		}
-		d2_EditCursorPosX = d2_MeasureTextWidth(
-								(*(Combo**) &tp_d2_SelectedControl)->text,
-								(*(Combo**) &tp_d2_SelectedControl)->text_px
-							) +
-							(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
+		d2_mouse_TailRegistry.d2_EditCursorPosX = d2_MeasureTextWidth(
+													  (*(Combo**) &tp_d2_SelectedControl)->text,
+													  (*(Combo**) &tp_d2_SelectedControl)->text_px
+												  ) +
+												  (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
 		if (d2_TextCaretElementId != -1) {
-			d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
+			d2_PositionControl(
+				d2_mouse_TailRegistry.d2_EditCursorPosX,
+				d2_mouse_TailRegistry.d2_EditCursorPosY - 7,
+				d2_TextCaretElementId
+			);
 		}
 		return;
 	case 15: {
 		ComboList* list;
 		int i;
 
-		list =
-			(ComboList*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
-		if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
-			if (d2_ComboCycleIndex >= list->count - 1) {
-				d2_ComboCycleIndex = -1;
+		list = (ComboList*) *(int*) (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel]
+										  .parent);
+		if (((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
+			((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
+			if (d2_MouseInputTables.d2_ComboCycleIndex >= list->count - 1) {
+				d2_MouseInputTables.d2_ComboCycleIndex = -1;
 			}
-			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
-				if (((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].value_038 == 0) {
-					d2_ComboCycleIndex = i;
-					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+			for (i = d2_MouseInputTables.d2_ComboCycleIndex + 1; i < list->count; i++) {
+				if (((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].value_038 == 0) {
+					d2_MouseInputTables.d2_ComboCycleIndex = i;
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
 					(*(Combo**) &tp_d2_SelectedControl) =
-						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].data);
-					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
-					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
-					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-					d2_ActiveControlIdleState = 0;
+						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].data);
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
+					d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
+					d2_mouse_TailRegistry.d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
+					d2_mouse_TailRegistry.d2_ActiveControlIdleState = 0;
 					break;
 				}
 			}
 		}
 		else {
-			if (d2_ComboCycleIndex == 0) {
-				d2_ComboCycleIndex = list->count;
+			if (d2_MouseInputTables.d2_ComboCycleIndex == 0) {
+				d2_MouseInputTables.d2_ComboCycleIndex = list->count;
 			}
-			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
-				if (((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].value_038 == 0) {
-					d2_ComboCycleIndex = i;
-					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+			for (i = d2_MouseInputTables.d2_ComboCycleIndex - 1; i >= 0; i--) {
+				if (((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].value_038 == 0) {
+					d2_MouseInputTables.d2_ComboCycleIndex = i;
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
 					(*(Combo**) &tp_d2_SelectedControl) =
-						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[list->items[i]].data);
-					((D2_CONTROL_GOLD*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
-					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
-					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-					d2_ActiveControlIdleState = 0;
+						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].data);
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
+					d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
+					d2_mouse_TailRegistry.d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
+					d2_mouse_TailRegistry.d2_ActiveControlIdleState = 0;
 					break;
 				}
 			}
@@ -1279,28 +1245,36 @@ void d2_HandleTextInput(void)
 			d2_TextCaretElementId = -1;
 		}
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
-			d2_EditCursorPosX = d2_MeasureTextWidth(
-									(*(Combo**) &tp_d2_SelectedControl)->text,
-									(*(Combo**) &tp_d2_SelectedControl)->text_px
-								) +
-								(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
-			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->caret_y;
+			d2_mouse_TailRegistry.d2_EditCursorPosX = d2_MeasureTextWidth(
+														  (*(Combo**) &tp_d2_SelectedControl)->text,
+														  (*(Combo**) &tp_d2_SelectedControl)->text_px
+													  ) +
+													  (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
+			d2_mouse_TailRegistry.d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->caret_y;
 			if (d2_TextCaretElementId == -1) {
-				d2_TextCaretElementId =
-					d2_CreateElement(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_ExtraSymbolsResourceId + 8);
+				d2_TextCaretElementId = d2_CreateElement(
+					d2_mouse_TailRegistry.d2_EditCursorPosX,
+					d2_mouse_TailRegistry.d2_EditCursorPosY - 7,
+					d2_ExtraSymbolsResourceId + 8
+				);
 			}
 			else {
-				d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
+				d2_PositionControl(
+					d2_mouse_TailRegistry.d2_EditCursorPosX,
+					d2_mouse_TailRegistry.d2_EditCursorPosY - 7,
+					d2_TextCaretElementId
+				);
 			}
 		}
-		io_LastKeyScancode = 0;
+		io_LastKeyCode = 0;
 	}
 		goto common_tail;
 	default: {
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
-			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
-				g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
+			if ((unsigned char) io_LastKeyCode >= 2 && (unsigned char) io_LastKeyCode <= 0xb &&
+				((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
+				((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
@@ -1312,18 +1286,19 @@ void d2_HandleTextInput(void)
 					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
 					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->non_text_max_length)) {
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
-				d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
-										 (*(Combo**) &tp_d2_SelectedControl)->scroll) {
-				if (g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyScancode);
+				d2_mouse_TailRegistry.d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
+															   (*(Combo**) &tp_d2_SelectedControl)->scroll) {
+				if (((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
+					((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyCode);
 				}
 				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyScancode);
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyCode);
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
 		}
-		io_LastKeyScancode = 0;
+		io_LastKeyCode = 0;
 	}
 		goto common_tail;
 	}
@@ -1339,18 +1314,19 @@ void d2_HandleSliderDrag(void)
 	if (((D2_SLIDER_STATE*) tp_d2_SelectedControl) == 0 || !(((D2_SLIDER_STATE*) tp_d2_SelectedControl)->flags & 2)) {
 		return;
 	}
-	if (io_LeftButtonDragLock != 0 &&
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x1c)) != 0 &&
 		((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value < ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->max) {
 		((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value = ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->max;
 	}
-	if (io_LeftButtonHeld == 0 || ((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value == -1) {
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) == 0 ||
+		((D2_SLIDER_STATE*) tp_d2_SelectedControl)->value == -1) {
 		return;
 	}
 	if (d2_ActiveDragState == 0) {
 		step = d2_GetValueStep((char*) ((D2_SLIDER_STATE*) tp_d2_SelectedControl));
 		d2_ActiveDragState = 1;
-		d2_SavedMouseBottomBound = io_MouseBottomBound;
-		d2_SavedMouseTopBound = io_MouseTopBound;
+		d2_MouseInputTables.d2_SavedMouseBottomBound = io_MouseBottomBound;
+		d2_MouseInputTables.d2_SavedMouseTopBound = io_MouseTopBound;
 		spin = ((D2_SLIDER_STATE*) tp_d2_SelectedControl);
 		d2_SliderDragStartValue = spin->value;
 		d2_SliderDragStartMouseX = io_CursorXGold;
@@ -1392,7 +1368,7 @@ void d2_HandleSliderInput(void)
 #if defined(REBREW_GOLD)
 	int held;
 
-	held = io_LeftButtonHeld;
+	held = (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10));
 	if (held && d2_DraggedSliderId != -1) {
 		d2_CurrentElementId = d2_DraggedSliderId;
 	}
@@ -1403,27 +1379,27 @@ void d2_HandleSliderInput(void)
 	if (d2_CurrentElementId == -1) {
 		return;
 	}
-	s = &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+	s = &(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]);
 	if (s->kind != 0x45 || (((s)->payload.fields.value_098) & 0x40) != 0) {
 		return;
 	}
 	if (((Owner*) (s)->value_050) != 0 && ((Owner*) (s)->value_050)->captured != 0) {
-		mx = d2_SliderCaptureX;
-		my = d2_SliderCaptureY;
+		mx = d2_CaptureOfs.d2_SliderCaptureX;
+		my = d2_CaptureOfs.d2_SliderCaptureY;
 	}
 	else {
 #ifdef REBREW_GOLD
 		mx = io_CursorXGold;
 		my = io_CursorYGold;
 #else
-		mx = io_ActiveCursorX;
-		my = io_ActiveCursorY;
+		mx = io_MouseTable.io_ActiveCursorX;
+		my = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
 #endif
 	}
 #if defined(REBREW_GOLD)
 	if (held != 0) {
 #else
-	if (io_LeftButtonHeld != 0) {
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0) {
 #endif
 		font = (*(char**) &s->data);
 #ifdef REBREW_GOLD
@@ -1437,7 +1413,7 @@ void d2_HandleSliderInput(void)
 		d2_GetBankEntry(font, 3);
 		bar = d2_GetBankEntry(font, 6);
 #endif
-		s = &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+		s = &(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]);
 		flags = ((s)->payload.fields.value_098);
 		max = ((s)->payload.fields.value_094);
 		min = ((s)->payload.fields.value_090);
@@ -1455,13 +1431,13 @@ void d2_HandleSliderInput(void)
 				pos = ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
 			}
 			else if (
-				(flags & 1) != 0 && my > (((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).y + bar->h &&
-				my < (((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).y +
-						 (((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).height - bar->h
+				(flags & 1) != 0 && my > (((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]).y + bar->h &&
+				my < (((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]).y +
+						 (((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]).height - bar->h
 			) {
 				pos =
-					(((((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).y +
-					  (((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]).height - g->h - my) *
+					(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]).y +
+					  (((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]).height - g->h - my) *
 						 ((double) range / page) +
 					 min + 0.5);
 			}
@@ -1486,16 +1462,16 @@ void d2_HandleSliderInput(void)
 				pos = max;
 			}
 			((s)->value_074) = 1;
-			((&(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]))->payload.fields.value_08c) = pos;
+			((&(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]))->payload.fields.value_08c) = pos;
 		}
 	}
 #if defined(REBREW_GOLD)
 keyboard:;
 #endif
-	if (io_LeftButtonPressed != 0 ||
-		(io_LeftButtonDoubleClicked != 0 &&
-		 ((&(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]))->payload.fields.value_094) >= 100)) {
-		s = &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 ||
+		((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x14)) != 0 &&
+		 ((&(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]))->payload.fields.value_094) >= 100)) {
+		s = &(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]);
 		pos = ((s)->payload.fields.value_08c);
 		max = ((s)->payload.fields.value_094);
 		min = ((s)->payload.fields.value_090);
@@ -1534,7 +1510,7 @@ keyboard:;
 			pos = max;
 		}
 		((s)->value_074) = 1;
-		((&(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]))->payload.fields.value_08c) = pos;
+		((&(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]))->payload.fields.value_08c) = pos;
 	}
 }
 
@@ -1545,11 +1521,11 @@ void d2_HandleTextInput(void)
 {
 	int saved;
 
-	saved = io_ActiveCursorY;
-	if (io_LastKeyScancode == 0) {
+	saved = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
+	if (io_LastKeyCode == 0) {
 		return;
 	}
-	switch ((unsigned char) io_LastKeyScancode) {
+	switch ((unsigned char) io_LastKeyCode) {
 	case 14: {
 		int len;
 
@@ -1557,11 +1533,11 @@ void d2_HandleTextInput(void)
 		if (len > 0) {
 			((char*) (*(Combo**) &tp_d2_SelectedControl))[len + 0x2b] = 0;
 		}
-		io_LastKeyScancode = 0;
+		io_LastKeyCode = 0;
 		goto common_tail;
 	}
 	case 28:
-		((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = 0;
 		d2_ActiveButtonLatch = 0;
 		if (d2_TextCaretElementId != -1) {
@@ -1589,13 +1565,17 @@ void d2_HandleTextInput(void)
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
 		}
-		d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(
-								(*(Combo**) &tp_d2_SelectedControl)->text,
-								(*(Combo**) &tp_d2_SelectedControl)->text_px
-							) +
-							(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
+		d2_mouse_TailRegistry.d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(
+													  (*(Combo**) &tp_d2_SelectedControl)->text,
+													  (*(Combo**) &tp_d2_SelectedControl)->text_px
+												  ) +
+												  (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
 		if (d2_TextCaretElementId != -1) {
-			d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
+			d2_PositionControl(
+				d2_mouse_TailRegistry.d2_EditCursorPosX,
+				d2_mouse_TailRegistry.d2_EditCursorPosY - 7,
+				d2_TextCaretElementId
+			);
 		}
 		return;
 	case 15: {
@@ -1603,41 +1583,43 @@ void d2_HandleTextInput(void)
 		int i;
 		D2_CONTROL_TL* controls;
 
-		list = (ComboList*) *(int*) (&((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
-		if (io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
-			if (d2_ComboCycleIndex >= list->count - 1) {
-				d2_ComboCycleIndex = -1;
+		list = (ComboList*) *(int*) (&((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel]
+										  .parent);
+		if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
+			(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+			if (d2_MouseInputTables.d2_ComboCycleIndex >= list->count - 1) {
+				d2_MouseInputTables.d2_ComboCycleIndex = -1;
 			}
-			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
-				if (((D2_CONTROL_TL*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_TL*) d2_Controls)[list->items[i]].value_048 == 0) {
-					d2_ComboCycleIndex = i;
-					((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
-					controls = (D2_CONTROL_TL*) d2_Controls;
+			for (i = d2_MouseInputTables.d2_ComboCycleIndex + 1; i < list->count; i++) {
+				if (((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].value_048 == 0) {
+					d2_MouseInputTables.d2_ComboCycleIndex = i;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+					controls = (D2_CONTROL_TL*) d2_GuiElementTable;
 					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
 					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 1;
-					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
-					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-					d2_ActiveControlIdleState = 0;
+					d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
+					d2_mouse_TailRegistry.d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
+					d2_mouse_TailRegistry.d2_ActiveControlIdleState = 0;
 					break;
 				}
 			}
 		}
 		else {
-			if (d2_ComboCycleIndex == 0) {
-				d2_ComboCycleIndex = list->count;
+			if (d2_MouseInputTables.d2_ComboCycleIndex == 0) {
+				d2_MouseInputTables.d2_ComboCycleIndex = list->count;
 			}
-			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
-				if (((D2_CONTROL_TL*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_TL*) d2_Controls)[list->items[i]].value_048 == 0) {
-					d2_ComboCycleIndex = i;
-					((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
-					controls = (D2_CONTROL_TL*) d2_Controls;
+			for (i = d2_MouseInputTables.d2_ComboCycleIndex - 1; i >= 0; i--) {
+				if (((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].kind == 0x41 &&
+					((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].value_048 == 0) {
+					d2_MouseInputTables.d2_ComboCycleIndex = i;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+					controls = (D2_CONTROL_TL*) d2_GuiElementTable;
 					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
 					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 1;
-					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
-					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-					d2_ActiveControlIdleState = 0;
+					d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
+					d2_mouse_TailRegistry.d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
+					d2_mouse_TailRegistry.d2_ActiveControlIdleState = 0;
 					break;
 				}
 			}
@@ -1647,31 +1629,36 @@ void d2_HandleTextInput(void)
 			d2_TextCaretElementId = -1;
 		}
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
-			d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(
-									(*(Combo**) &tp_d2_SelectedControl)->text,
-									(*(Combo**) &tp_d2_SelectedControl)->text_px
-								) +
-								(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
-			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->caret_y;
+			d2_mouse_TailRegistry.d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(
+														  (*(Combo**) &tp_d2_SelectedControl)->text,
+														  (*(Combo**) &tp_d2_SelectedControl)->text_px
+													  ) +
+													  (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
+			d2_mouse_TailRegistry.d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->caret_y;
 			if (d2_TextCaretElementId == -1) {
 				d2_TextCaretElementId = d2_CreateElement(
-					(short) d2_EditCursorPosX,
-					(short) (d2_EditCursorPosY - 7),
+					(short) d2_mouse_TailRegistry.d2_EditCursorPosX,
+					(short) (d2_mouse_TailRegistry.d2_EditCursorPosY - 7),
 					d2_ExtraSymbolsResourceId + 8
 				);
 			}
 			else {
-				d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
+				d2_PositionControl(
+					d2_mouse_TailRegistry.d2_EditCursorPosX,
+					d2_mouse_TailRegistry.d2_EditCursorPosY - 7,
+					d2_TextCaretElementId
+				);
 			}
 		}
-		io_LastKeyScancode = 0;
+		io_LastKeyCode = 0;
 	}
 		goto common_tail;
 	default: {
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
-			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
-				io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
+			if ((unsigned char) io_LastKeyCode >= 2 && (unsigned char) io_LastKeyCode <= 0xb &&
+				(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
+				(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
@@ -1683,18 +1670,19 @@ void d2_HandleTextInput(void)
 					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
 					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->non_text_max_length)) {
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
-				d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
-										 (*(Combo**) &tp_d2_SelectedControl)->scroll) {
-				if (io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyScancode);
+				d2_mouse_TailRegistry.d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
+															   (*(Combo**) &tp_d2_SelectedControl)->scroll) {
+				if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
+					(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyCode);
 				}
 				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyScancode);
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyCode);
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
 		}
-		io_LastKeyScancode = 0;
+		io_LastKeyCode = 0;
 	}
 		goto common_tail;
 	}
@@ -1713,23 +1701,25 @@ int d2_UpdateSelectedControlDrag(void)
 		!((*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->flags & 2)) {
 		return 0;
 	}
-	if (io_LeftButtonDragLock != 0 && (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->value <
-										  (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->max) {
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x1c)) != 0 &&
+		(*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->value <
+			(*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->max) {
 		(*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->value =
 			(*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->max;
 	}
-	if (io_LeftButtonHeld == 0 || (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->value == -1) {
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) == 0 ||
+		(*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl)->value == -1) {
 		return 0;
 	}
 	if (d2_ActiveDragState == 0) {
 		step = d2_GetValueStep((char*) (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl));
 		d2_ActiveDragState = 1;
-		d2_SavedMouseBottomBound = io_MouseBottomBound;
-		d2_SavedMouseTopBound = io_MouseTopBound;
+		d2_MouseInputTables.d2_SavedMouseBottomBound = io_MouseBottomBound;
+		d2_MouseInputTables.d2_SavedMouseTopBound = io_MouseTopBound;
 		p = (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl);
 		d2_SliderDragStartValue = p->value;
-		d2_SliderDragStartMouseX = io_ActiveCursorX;
-		d2_SliderDragStartMouseY = io_ActiveCursorY;
+		d2_SliderDragStartMouseX = io_MouseTable.io_ActiveCursorX;
+		d2_SliderDragStartMouseY = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
 		if (p->flags & 0x80) {
 			io_MouseBottomBound = (d2_SliderDragStartValue - p->min) * 4 / step + d2_SliderDragStartMouseY;
 			io_MouseTopBound = (d2_SliderDragStartValue - p->max) * 4 / step + d2_SliderDragStartMouseY;
@@ -1740,7 +1730,7 @@ int d2_UpdateSelectedControlDrag(void)
 		(Spin*) (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl),
 		d2_SliderDragStartValue,
 		d2_SliderDragStartMouseY,
-		io_ActiveCursorY
+		(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2))
 	);
 	return 1;
 }
@@ -1760,8 +1750,8 @@ int d2_UpdateSelectedControl(void)
 	int ctrlPtr;
 	unsigned int* candidateControl;
 	zero = 0;
-	if (d2_ActiveDragState && !io_LeftButtonDragLock) {
-		if (!io_LeftButtonHeld) {
+	if (d2_ActiveDragState && !(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x1c))) {
+		if (!(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 			goto resetDrag;
 		}
 		if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
@@ -1772,8 +1762,8 @@ int d2_UpdateSelectedControl(void)
 		}
 	resetDrag:
 		d2_ActiveDragState = zero;
-		io_MouseBottomBound = d2_SavedMouseBottomBound;
-		io_MouseTopBound = d2_SavedMouseTopBound;
+		io_MouseBottomBound = d2_MouseInputTables.d2_SavedMouseBottomBound;
+		io_MouseTopBound = d2_MouseInputTables.d2_SavedMouseTopBound;
 #ifdef REBREW_GOLD
 		d2_ResetSelectedControl();
 #else
@@ -1781,8 +1771,8 @@ int d2_UpdateSelectedControl(void)
 #endif
 	}
 haveSelection:
-	mouseYOrCtrl = ((short) *(short*) &io_ActiveCursorY);
-	if (!io_LeftButtonHeld) {
+	mouseYOrCtrl = ((short) *(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
+	if (!(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 		d2_ActiveButtonLatch = zero;
 	}
 	minusOne = -1;
@@ -1792,27 +1782,28 @@ haveSelection:
 	}
 	one = 1;
 	if (d2_CurrentElementId != minusOne) {
-		ctrlPtr = (int) &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+		ctrlPtr = (int) &(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]);
 		if (((D2_GUI_CONTROL*) ctrlPtr)->kind == 0x41) {
 			candidateControl = *(unsigned int**) (ctrlPtr + 0xc);
 			if (d2_CurrentElementId == (int) candidateControl[0x4d]) {
-				if (!io_LeftButtonHeld) {
+				if (!(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 					goto update_repeating_selection;
 				}
 				if ((*(unsigned int**) &tp_d2_SelectedControl) == candidateControl || d2_ActiveButtonLatch) {
 					goto check_button_latch;
 				}
 				if ((*(unsigned int**) &tp_d2_SelectedControl) != zero) {
-					(((D2_GUI_CONTROL*) d2_Controls)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]].value_03c) =
-						zero;
+					(((D2_GUI_CONTROL*) d2_GuiElementTable)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]]
+						 .value_03c) = zero;
 				}
 				(*(unsigned int**) &tp_d2_SelectedControl) = candidateControl;
-				(((D2_GUI_CONTROL*) d2_Controls)[candidateControl[0x4d]].value_03c) = one;
-				d2_ActiveSliderOffsetY = io_MouseBottomBound - mouseYOrCtrl;
-				d2_ActiveControlMaxLen = candidateControl[0x4b];
-				d2_ActiveControlIdleState = zero;
+				(((D2_GUI_CONTROL*) d2_GuiElementTable)[candidateControl[0x4d]].value_03c) = one;
+				d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - mouseYOrCtrl;
+				d2_mouse_TailRegistry.d2_ActiveControlMaxLen = candidateControl[0x4b];
+				d2_mouse_TailRegistry.d2_ActiveControlIdleState = zero;
 				ctrlPtr =
-					*(int*) &(((D2_GUI_CONTROL*) d2_Controls)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]]).parent;
+					*(int*) &(((D2_GUI_CONTROL*) d2_GuiElementTable)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]])
+						 .parent;
 				i = zero;
 				if (ctrlPtr != zero) {
 					while (1) {
@@ -1828,7 +1819,7 @@ haveSelection:
 #else
 						if ((int) (one = (*(int**) (ctrlPtr + 0x28))[i]) == (int) candidateControl[0x4d]) {
 #endif
-							d2_ComboCycleIndex = i;
+							d2_MouseInputTables.d2_ComboCycleIndex = i;
 						}
 						i++;
 						one = 1;
@@ -1845,26 +1836,30 @@ haveSelection:
 						(*(unsigned int**) &tp_d2_SelectedControl)[0x4e]
 					);
 					ctrlPtr += (*(unsigned int**) &tp_d2_SelectedControl)[1];
-					d2_EditCursorPosX = ctrlPtr;
-					d2_EditCursorPosY = (*(unsigned int**) &tp_d2_SelectedControl)[2];
+					d2_mouse_TailRegistry.d2_EditCursorPosX = ctrlPtr;
+					d2_mouse_TailRegistry.d2_EditCursorPosY = (*(unsigned int**) &tp_d2_SelectedControl)[2];
 					if (d2_TextCaretElementId == minusOne) {
 #ifdef REBREW_GOLD
 						d2_TextCaretElementId = d2_CreateElement(
 							ctrlPtr,
-							d2_EditCursorPosY - d2_TextCursorOffsetY,
+							d2_mouse_TailRegistry.d2_EditCursorPosY - d2_TextCursorOffsetY,
 							d2_HeadlineGoldBigResourceId
 						);
 #else
-						mouseYOrCtrl = d2_EditCursorPosY - 7;
+						mouseYOrCtrl = d2_mouse_TailRegistry.d2_EditCursorPosY - 7;
 						d2_TextCaretElementId =
 							d2_CreateElement((short) ctrlPtr, (short) mouseYOrCtrl, d2_ExtraSymbolsResourceId + 8);
 #endif
 					}
 					else {
 #ifdef REBREW_GOLD
-						d2_PositionControl(ctrlPtr, d2_EditCursorPosY - d2_TextCursorOffsetY, d2_TextCaretElementId);
+						d2_PositionControl(
+							ctrlPtr,
+							d2_mouse_TailRegistry.d2_EditCursorPosY - d2_TextCursorOffsetY,
+							d2_TextCaretElementId
+						);
 #else
-						mouseYOrCtrl = d2_EditCursorPosY - 7;
+						mouseYOrCtrl = d2_mouse_TailRegistry.d2_EditCursorPosY - 7;
 						d2_PositionControl(ctrlPtr, mouseYOrCtrl, d2_TextCaretElementId);
 #endif
 					}
@@ -1877,7 +1872,7 @@ haveSelection:
 		}
 	}
 check_button_latch:
-	if (!io_LeftButtonHeld) {
+	if (!(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 		goto update_repeating_selection;
 	}
 	if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
@@ -1887,7 +1882,8 @@ check_button_latch:
 update_repeating_selection:
 	if ((*(unsigned int**) &tp_d2_SelectedControl) != zero &&
 		d2_CurrentElementId == (int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4d] &&
-		(*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 2) && io_LeftButtonPressed) {
+		(*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 2) &&
+		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18))) {
 		if ((int) (*(unsigned int**) &tp_d2_SelectedControl)[6] >
 				(int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4b] &&
 			(*(unsigned int**) &tp_d2_SelectedControl)[0x4b] != minusOne &&
@@ -1902,14 +1898,14 @@ update_repeating_selection:
 		}
 	}
 handle_selection_release:
-	if (io_RightButtonReleased) {
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 		if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
 			goto handle_slider_and_tooltip;
 		}
 		if (*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & one) {
 			io_ClearInputButtonFlags(0x10);
 		}
-		(((D2_GUI_CONTROL*) d2_Controls)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]].value_03c) = zero;
+		(((D2_GUI_CONTROL*) d2_GuiElementTable)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]].value_03c) = zero;
 		(*(unsigned int**) &tp_d2_SelectedControl) = (unsigned int*) zero;
 		d2_ActiveButtonLatch = zero;
 		if (d2_TextCaretElementId == minusOne) {
@@ -1919,9 +1915,9 @@ handle_selection_release:
 		d2_TextCaretElementId = minusOne;
 	}
 	if ((*(unsigned int**) &tp_d2_SelectedControl) != zero) {
-		if (!io_LeftButtonHeld) {
-			d2_ActiveControlIdleState = one;
-			io_LeftButtonPressed = zero;
+		if (!(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
+			d2_mouse_TailRegistry.d2_ActiveControlIdleState = one;
+			(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) = zero;
 		}
 		d2_HandleTextInput();
 #if defined(REBREW_GOLD)
@@ -1933,7 +1929,8 @@ handle_selection_release:
 #endif
 		if ((*(unsigned int**) &tp_d2_SelectedControl) != zero &&
 			(*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 0x10) &&
-			d2_CurrentElementId == (int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4d] && io_LeftButtonPressed) {
+			d2_CurrentElementId == (int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4d] &&
+			(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18))) {
 			mouseYOrCtrl = (*(unsigned int**) &tp_d2_SelectedControl)[0x53] + 1;
 			(*(unsigned int**) &tp_d2_SelectedControl)[0x53] = mouseYOrCtrl;
 			if ((int) (*(unsigned int**) &tp_d2_SelectedControl)[0x53] >
@@ -1957,7 +1954,7 @@ handle_selection_release:
 handle_slider_and_tooltip:
 	d2_HandleSliderInput();
 	if (d2_CurrentElementId != minusOne) {
-		mouseYOrCtrl = (int) &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+		mouseYOrCtrl = (int) &(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]);
 #ifdef REBREW_GOLD
 		if (*(unsigned char*) (mouseYOrCtrl + 0x1c0) & 0x40) {
 			d2_SetMouseTooltip((char*) (mouseYOrCtrl + 0xbc));
@@ -1982,17 +1979,17 @@ void d2_SelectControl(int slot)
 	Pair pair;
 	int i;
 
-	it = (*(Slot**) &d2_Controls)[slot].item;
+	it = (*(Slot**) &d2_GuiElementTable)[slot].item;
 	if ((*(Item**) &tp_d2_SelectedControl) == it) {
 		return;
 	}
 	if ((*(Item**) &tp_d2_SelectedControl) != 0) {
-		(*(Slot**) &d2_Controls)[(*(Item**) &tp_d2_SelectedControl)->slot].active = 0;
+		(*(Slot**) &d2_GuiElementTable)[(*(Item**) &tp_d2_SelectedControl)->slot].active = 0;
 	}
 	(*(Item**) &tp_d2_SelectedControl) = it;
-	(*(Slot**) &d2_Controls)[it->slot].active = 1;
+	(*(Slot**) &d2_GuiElementTable)[it->slot].active = 1;
 	cur = (*(Item**) &tp_d2_SelectedControl);
-	list = (*(Slot**) &d2_Controls)[cur->slot].parent;
+	list = (*(Slot**) &d2_GuiElementTable)[cur->slot].parent;
 	i = 0;
 	if (list != 0) {
 		while (1) {
@@ -2000,7 +1997,7 @@ void d2_SelectControl(int slot)
 				break;
 			}
 			if (list->ids[i] == it->slot) {
-				d2_ComboCycleIndex = i;
+				d2_MouseInputTables.d2_ComboCycleIndex = i;
 			}
 			i++;
 		}
@@ -2018,18 +2015,22 @@ void d2_SelectControl(int slot)
 		cur = (*(Item**) &tp_d2_SelectedControl);
 	}
 	if (cur->flags & 1) {
-		d2_EditCursorPosX = d2_MeasureTextWidth(cur->text, cur->font) + (*(Item**) &tp_d2_SelectedControl)->x;
-		d2_EditCursorPosY = (*(Item**) &tp_d2_SelectedControl)->y;
+		d2_mouse_TailRegistry.d2_EditCursorPosX =
+			d2_MeasureTextWidth(cur->text, cur->font) + (*(Item**) &tp_d2_SelectedControl)->x;
+		d2_mouse_TailRegistry.d2_EditCursorPosY = (*(Item**) &tp_d2_SelectedControl)->y;
 		if (d2_TextCaretElementId == -1) {
 			d2_TextCaretElementId = ((int (*)(int, int, int)) d2_CreateElement)(
-				d2_EditCursorPosX,
-				d2_EditCursorPosY - d2_TextCursorOffsetY,
+				d2_mouse_TailRegistry.d2_EditCursorPosX,
+				d2_mouse_TailRegistry.d2_EditCursorPosY - d2_TextCursorOffsetY,
 				d2_HeadlineGoldBigResourceId
 			);
 			return;
 		}
-		((void (*)(int, int, int))
-			 d2_PositionControl)(d2_EditCursorPosX, d2_EditCursorPosY - d2_TextCursorOffsetY, d2_TextCaretElementId);
+		((void (*)(int, int, int)) d2_PositionControl)(
+			d2_mouse_TailRegistry.d2_EditCursorPosX,
+			d2_mouse_TailRegistry.d2_EditCursorPosY - d2_TextCursorOffsetY,
+			d2_TextCaretElementId
+		);
 		return;
 	}
 	if (d2_TextCaretElementId != -1) {
@@ -2050,21 +2051,21 @@ void d2_SelectControl(int slot)
 	int i;
 	Pair0474cf0 pair;
 
-	it = (((*(Slot0474cf0**) &d2_Controls)[slot]).item);
+	it = (((*(Slot0474cf0**) &d2_GuiElementTable)[slot]).item);
 	if ((*(Item0474cf0**) &tp_d2_SelectedControl) == it) {
 		return;
 	}
 	if ((*(Item0474cf0**) &tp_d2_SelectedControl) != 0) {
-		(((*(Slot0474cf0**) &d2_Controls)[(*(Item0474cf0**) &tp_d2_SelectedControl)->slot]).active) = 0;
+		(((*(Slot0474cf0**) &d2_GuiElementTable)[(*(Item0474cf0**) &tp_d2_SelectedControl)->slot]).active) = 0;
 	}
 	(*(Item0474cf0**) &tp_d2_SelectedControl) = it;
-	(((*(Slot0474cf0**) &d2_Controls)[it->slot]).active) = 1;
+	(((*(Slot0474cf0**) &d2_GuiElementTable)[it->slot]).active) = 1;
 	p = (*(Item0474cf0**) &tp_d2_SelectedControl);
-	list = (((*(Slot0474cf0**) &d2_Controls)[p->slot]).list);
+	list = (((*(Slot0474cf0**) &d2_GuiElementTable)[p->slot]).list);
 	i = 0;
 	while (list != 0 && i < list->count) {
 		if (list->ids[i] == it->slot) {
-			d2_ComboCycleIndex = i;
+			d2_MouseInputTables.d2_ComboCycleIndex = i;
 		}
 		i++;
 	}
@@ -2081,18 +2082,22 @@ void d2_SelectControl(int slot)
 		p = (*(Item0474cf0**) &tp_d2_SelectedControl);
 	}
 	if ((p->flags & 1) != 0) {
-		d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(p->text, p->font) +
-							(*(Item0474cf0**) &tp_d2_SelectedControl)->x;
-		d2_EditCursorPosY = (*(Item0474cf0**) &tp_d2_SelectedControl)->y;
+		d2_mouse_TailRegistry.d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(p->text, p->font) +
+												  (*(Item0474cf0**) &tp_d2_SelectedControl)->x;
+		d2_mouse_TailRegistry.d2_EditCursorPosY = (*(Item0474cf0**) &tp_d2_SelectedControl)->y;
 		if (d2_TextCaretElementId == -1) {
 			d2_TextCaretElementId = d2_CreateElement(
-				(short) d2_EditCursorPosX,
-				(short) (d2_EditCursorPosY - 7),
+				(short) d2_mouse_TailRegistry.d2_EditCursorPosX,
+				(short) (d2_mouse_TailRegistry.d2_EditCursorPosY - 7),
 				(d2_ExtraSymbolsResourceId + 8)
 			);
 			return;
 		}
-		d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
+		d2_PositionControl(
+			d2_mouse_TailRegistry.d2_EditCursorPosX,
+			d2_mouse_TailRegistry.d2_EditCursorPosY - 7,
+			d2_TextCaretElementId
+		);
 		return;
 	}
 	if (d2_TextCaretElementId != -1) {
@@ -2106,22 +2111,22 @@ void d2_SelectControl(int slot)
 #define M_OFF(g, t) (g)
 typedef short M_DIM_T;
 typedef GOLD_GUI_WINDOW M_WIN_T;
-#define M_RECTS ((MouseRect*) d2_MouseRects)
-#define M_RADIO g_00fa5aa4
+#define M_RECTS ((MouseRect*) d2_mouse_TailRegistry.d2_HudRectSlots)
+#define M_RADIO ((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))
 #define M_SCROLL_CB d2_NoOp
-#define M_FORM_ID he_ActivePromptActorId
-#define M_X d2_MouseX
-#define M_Y d2_MouseY
+#define M_FORM_ID d2_mouse_TailRegistry.he_ActivePromptActorId
+#define M_X d2_CursorScreenX
+#define M_Y d2_CursorScreenY
 #else
 #define M_OFF(g, t) (t)
 typedef int M_DIM_T;
 typedef D2_WIN M_WIN_T;
-#define M_RECTS d2_HudRectSlots
-#define M_RADIO g_102cbc4
+#define M_RECTS d2_mouse_TailRegistry.d2_HudRectSlots
+#define M_RADIO ((D2_RADIO_GROUP*) ((char*) &d2_FramePool.d2_RadioGroups + 0x4))
 #define M_SCROLL_CB d2_WindowScrollChangedNoop
-#define M_FORM_ID he_ActivePromptActorId
-#define M_X d2_MouseX
-#define M_Y d2_MouseY
+#define M_FORM_ID d2_mouse_TailRegistry.he_ActivePromptActorId
+#define M_X d2_CursorScreenX
+#define M_Y d2_CursorScreenY
 #endif
 /* ADDRESS: GOLDTL 0x00474e80 */
 /* ADDRESS: GOLDDETL 0x00467b80 */
@@ -2141,14 +2146,15 @@ void d2_ProcessMouseInput(void)
 
 #if !defined(REBREW_GOLD)
 	if (CursorOsBypass != 0) {
-		M_X = *(short*) io_PolledCursorState;
-		M_Y = io_PolledCursorY;
+		M_X = *(short*) control_QueueBuffers.io_PolledCursorState;
+		M_Y = (*(short*) ((char*) control_QueueBuffers.io_PolledCursorState + 0x2));
 	}
 #endif
 #ifdef REBREW_GOLD
-	d2_HoveredControlId = ((int (*)(short, short)) d2_HitTestGui)(d2_MouseX, d2_MouseY);
+	d2_mouse_TailRegistry.d2_HoveredControlId =
+		((int (*)(short, short)) d2_HitTestGui)(d2_CursorScreenX, d2_CursorScreenY);
 #else
-	d2_HoveredControlId = d2_HitTestGui(d2_MouseX, d2_MouseY);
+	d2_mouse_TailRegistry.d2_HoveredControlId = d2_HitTestGui(d2_CursorScreenX, d2_CursorScreenY);
 #endif
 #ifdef REBREW_GOLD
 	d2_UpdateSelectedControl();
@@ -2156,28 +2162,28 @@ void d2_ProcessMouseInput(void)
 	((void (*)(void)) d2_UpdateSelectedControl)();
 #endif
 	if (d2_HitWindowResult != -1) {
-		d2_HoveredWindow = d2_HitWindowResult;
-		d2_MouseChildIndex = -1;
-		hitWindow = (int*) &(((M_WIN_T*) d2_Windows)[d2_HitWindowResult]);
+		d2_mouse_TailRegistry.d2_HoveredWindow = d2_HitWindowResult;
+		d2_mouse_TailRegistry.d2_MouseChildIndex = -1;
+		hitWindow = (int*) &(((M_WIN_T*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_HitWindowResult]);
 		for (idxOrCtrl = 0; idxOrCtrl < (*(M_DIM_T*) (((int) hitWindow) + (M_OFF(0x1c, 0x2c)))); idxOrCtrl++) {
 			if (((int*) (*(int*) (((int) hitWindow) + (M_OFF(0x18, 0x28)))))[idxOrCtrl] == d2_CurrentElementId) {
-				d2_MouseChildIndex = idxOrCtrl;
+				d2_mouse_TailRegistry.d2_MouseChildIndex = idxOrCtrl;
 				break;
 			}
 		}
 	}
 	else {
-		d2_HoveredWindow = -1;
+		d2_mouse_TailRegistry.d2_HoveredWindow = -1;
 	}
 	d2_UpdateMouseHoverAndScroll();
-	if (io_LeftButtonPressed != 0) {
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 		ctrlId = d2_CurrentElementId;
-		if (d2_HoveredControlId != -1) {
-			idxOrCtrl = (int) &(((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId]);
+		if (d2_mouse_TailRegistry.d2_HoveredControlId != -1) {
+			idxOrCtrl = (int) &(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]);
 			if (((*(int*) ((idxOrCtrl) + (M_OFF(0x48, 0x58)))) != 0 ||
 				 (*(int*) ((idxOrCtrl) + (M_OFF(0x4c, 0x5c)))) != 0) &&
 				(*(int*) ((idxOrCtrl) + (M_OFF(0x18, 0x20)))) != 0x45) {
-				d2_DialogButtonAction = d2_HoveredControlId;
+				d2_MouseInputTables.d2_DialogButtonAction = d2_mouse_TailRegistry.d2_HoveredControlId;
 				io_MessageBoxClickPending = 1;
 				form_record = (unsigned int*) (*(int*) ((idxOrCtrl) + (M_OFF(0x40, 0x50))));
 				if (form_record != 0) {
@@ -2190,11 +2196,11 @@ void d2_ProcessMouseInput(void)
 				}
 				if ((*(int*) ((idxOrCtrl) + (M_OFF(0x48, 0x58)))) != 0) {
 					(*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) = (*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) ^ 1;
-					(((((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId])).value_03c) =
-						(((((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId])).value_038);
+					(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).value_03c) =
+						(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).value_038);
 					sb_PlayVoice(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
-				else if (d2_HoveredControlId == 1) {
+				else if (d2_mouse_TailRegistry.d2_HoveredControlId == 1) {
 					sb_PlayVoice(d2_MouseSoundBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				else {
@@ -2225,38 +2231,57 @@ void d2_ProcessMouseInput(void)
 					}
 					idxOrCtrl += 1;
 				} while (idxOrCtrl < 8);
-				if (d2_DialogButtonAction != d2_MousePreviousButton) {
-					d2_MousePreviousButton = d2_DialogButtonAction;
+				if (d2_MouseInputTables.d2_DialogButtonAction != d2_mouse_TailRegistry.d2_MousePreviousButton) {
+					d2_mouse_TailRegistry.d2_MousePreviousButton = d2_MouseInputTables.d2_DialogButtonAction;
 				}
-				d2_MousePressedChildId = d2_MouseChildIndex;
+				d2_MouseInputTables.d2_MousePressedChildId = d2_mouse_TailRegistry.d2_MouseChildIndex;
 			}
 		}
 		if (ctrlId != -1) {
-			tp_d2_HoveredControl = (int) &(((D2_GUI_CONTROL*) d2_Controls)[ctrlId]);
+			d2_MouseInputTables.tp_d2_HoveredControl = (int) &(((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId]);
 		}
 	}
 	else {
-		d2_DialogButtonAction = -1;
-		tp_d2_HoveredControl = 0;
-		d2_MousePressedChildId = -1;
+		d2_MouseInputTables.d2_DialogButtonAction = -1;
+		d2_MouseInputTables.tp_d2_HoveredControl = 0;
+		d2_MouseInputTables.d2_MousePressedChildId = -1;
 	}
 	d2_MousePressedRectId = -1;
 	sv_ActiveSceneDialogId = -1;
+#if !defined(REBREW_GOLD)
+	{
+		int mx = M_X;
+		int my = M_Y;
+		for (ctrlId = 0; ctrlId < 32; ctrlId++) {
+			rect = &M_RECTS[ctrlId];
+			if (mx >= rect->a && mx <= rect->a + rect->c && my >= rect->b && my <= rect->b + rect->d &&
+				rect->used != 0) {
+				sv_ActiveSceneDialogId = ctrlId;
+				if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
+					d2_MousePressedRectId = ctrlId;
+				}
+				break;
+			}
+		}
+	}
+#else
 	for (ctrlId = 0; ctrlId < 32; ctrlId++) {
 		rect = &M_RECTS[ctrlId];
 		if (M_X >= rect->a && M_X <= rect->a + rect->c && M_Y >= rect->b && M_Y <= rect->b + rect->d &&
 			rect->used != 0) {
 			sv_ActiveSceneDialogId = ctrlId;
-			if (io_LeftButtonPressed != 0) {
+			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 				d2_MousePressedRectId = ctrlId;
 			}
 			break;
 		}
 	}
-	radioIdxOrWin = d2_HoveredWindow;
+#endif
+	radioIdxOrWin = d2_mouse_TailRegistry.d2_HoveredWindow;
 	if (radioIdxOrWin != -1) {
-		idxOrCtrl = (int) &(((M_WIN_T*) d2_Windows)[radioIdxOrWin]);
-		if (io_LeftButtonHeld != 0 && (((unsigned char) (*(int*) ((idxOrCtrl) + (M_OFF(0xc, 0x14))))) & 0x20) != 0 &&
+		idxOrCtrl = (int) &(((M_WIN_T*) ((Win_1015f40*) d2_FramePool.d2_Windows))[radioIdxOrWin]);
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0 &&
+			(((unsigned char) (*(int*) ((idxOrCtrl) + (M_OFF(0xc, 0x14))))) & 0x20) != 0 &&
 			M_X > (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(8, 0xc)))) + (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(4, 4)))) - 0xc) {
 			radioOrTop = (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(6, 8))));
 			if (M_Y > radioOrTop + 0xa) {
@@ -2266,7 +2291,7 @@ void d2_ProcessMouseInput(void)
 						((M_Y - radioOrTop - 0xc) * (*(int*) ((idxOrCtrl) + (M_OFF(0x244, 0x254))))) / innerIdxOrSpan;
 					(*(int*) ((idxOrCtrl) + (M_OFF(0x248, 0x258)))) = ctrlId + 4;
 					ctrlId += 4;
-					radioOrTop = ctrlId / d2_FontHeight;
+					radioOrTop = ctrlId / d2_LineMetricSpan;
 					(*(int*) ((idxOrCtrl) + (M_OFF(0x238, 0x248)))) = radioOrTop;
 					(*(int*) ((idxOrCtrl) + (M_OFF(0x34, 0x44)))) =
 						(*(int*) ((idxOrCtrl) + (M_OFF(0x38 + radioOrTop * 4, 0x48 + radioOrTop * 4))));
@@ -2292,22 +2317,22 @@ void d2_ProcessMouseInput(void)
 /* ADDRESS: GOLDDE 0x00478870 */
 void d2_SetMouseTooltip(char* text)
 {
-	strcpy(d2_HoverTextBuffer, text);
+	strcpy(d2_mouse_TailRegistry.d2_HoverTextBuffer, text);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00475240 */
 void d2_DrawHoverText(int fontId)
 {
-	if (d2_HoverTextBuffer[0] != 0 && d2_HoverTextEnabled != 0) {
+	if (d2_mouse_TailRegistry.d2_HoverTextBuffer[0] != 0 && d2_HoverTextEnabled != 0) {
 		d2_SelectFont(fontId);
 		d2_DrawWordWrappedText(
-			d2_MouseX - 0x36,
-			d2_MouseY + 0x34,
+			d2_CursorScreenX - 0x36,
+			d2_CursorScreenY + 0x34,
 			0xa0,
 			0x60,
 			(Ctx*) d2_ScreenSurface,
-			d2_HoverTextBuffer,
+			d2_mouse_TailRegistry.d2_HoverTextBuffer,
 			0xa8
 		);
 	}
@@ -2327,13 +2352,17 @@ int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 	D2_HUD_RECT_SLOT* p;
 #endif
 
-	n = d2_HudRectSlotCount + 1;
-	d2_HudRectSlotCount = n;
+	n = d2_mouse_TailRegistry.d2_HudRectSlotCount + 1;
+	d2_mouse_TailRegistry.d2_HudRectSlotCount = n;
 	sv_ActiveSceneDialogId = n;
 	if (n > 0x40) {
 		return 0;
 	}
-	p = &d2_HudRectSlots[n];
+#ifdef REBREW_GOLD
+	p = &((GoldHudRectSlot*) d2_mouse_TailRegistry.d2_HudRectSlots)[n];
+#else
+	p = &d2_mouse_TailRegistry.d2_HudRectSlots[n];
+#endif
 	p->a = a;
 	p->b = b;
 	p->c = c;
@@ -2349,8 +2378,12 @@ int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 /* ADDRESS: GOLDDE 0x004788f0 */
 void d2_FreeHudRectSlot(int i)
 {
-	if (d2_HudRectSlotCount >= 1 && i >= 0) {
-		memset(&d2_HudRectSlots[i], 0, sizeof(d2_HudRectSlots[i]));
-		d2_HudRectSlotCount--;
+	if (d2_mouse_TailRegistry.d2_HudRectSlotCount >= 1 && i >= 0) {
+#ifdef REBREW_GOLD
+		memset(&((GoldHudRectSlot*) d2_mouse_TailRegistry.d2_HudRectSlots)[i], 0, sizeof(GoldHudRectSlot));
+#else
+		memset(&d2_mouse_TailRegistry.d2_HudRectSlots[i], 0, sizeof(d2_mouse_TailRegistry.d2_HudRectSlots[i]));
+#endif
+		d2_mouse_TailRegistry.d2_HudRectSlotCount--;
 	}
 }

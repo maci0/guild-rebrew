@@ -1,6 +1,7 @@
 /* The sky: a dome of 8 by 6 screen samples with a list of moving texture layers. Attested file name. */
 /* clang-format off */
 #include <math.h>
+#include "Units/d3/d3_storage.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -109,7 +110,6 @@ int d3_ActiveSky = 0;
 int d3_SceneLightingColors[6];
 
 extern const float d3_UnitAxisVectors[3];
-extern float d3_FrustumCornerRays[];
 void d3_LerpVec3(float* start, float* end, float t, float* out);
 void d3_NormalizeVector(float* v);
 
@@ -228,7 +228,6 @@ char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 	return 1;
 }
 #else
-extern unsigned long d3_LastReleaseRefCount;
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 void d3_SetRenderMaterialState(
 	unsigned char alpha,
@@ -320,13 +319,13 @@ char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 		else {
 			*(unsigned int*) col = (((layer->alpha << 8 | dome->color[2]) << 8) | dome->color[1]) << 8 | dome->color[0];
 		}
-		xstep = (float) (d3_ViewportRect[2] - d3_ViewportRect[0]);
+		xstep = (float) (d3_RootData.d3_ViewportRect[2] - d3_RootData.d3_ViewportRect[0]);
 		xstep *= 0.1428571492433548f;
-		ystep = (float) (d3_ViewportRect[3] - d3_ViewportRect[1]) * 0.2f;
+		ystep = (float) (d3_RootData.d3_ViewportRect[3] - d3_RootData.d3_ViewportRect[1]) * 0.2f;
 		dome->vertex_buffer->vtbl->Lock(dome->vertex_buffer, 0, dome->vertex_count << 5, (void**) &buf, 0x2000);
-		y = d3_ViewportRect[1];
+		y = d3_RootData.d3_ViewportRect[1];
 		for (row = 0; row < SKY_ROWS; row++) {
-			x = d3_ViewportRect[0];
+			x = d3_RootData.d3_ViewportRect[0];
 			for (column = 0; column < SKY_COLUMNS; column++) {
 				i = row * SKY_COLUMNS + column;
 				if (dome->visible[i] != 0) {
@@ -410,19 +409,42 @@ void d3_RebuildSkyDomeMesh(SKY_DOME* dome)
 	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 #endif
 
-	corners[0][0] = d3_FrustumCornerRays[12] * m[0] + d3_FrustumCornerRays[13] * m[4] + d3_FrustumCornerRays[14] * m[8];
-	corners[0][1] = d3_FrustumCornerRays[12] * m[1] + d3_FrustumCornerRays[13] * m[5] + d3_FrustumCornerRays[14] * m[9];
-	corners[0][2] =
-		d3_FrustumCornerRays[12] * m[2] + d3_FrustumCornerRays[13] * m[6] + d3_FrustumCornerRays[14] * m[10];
-	corners[1][0] = d3_FrustumCornerRays[8] * m[0] + d3_FrustumCornerRays[9] * m[4] + d3_FrustumCornerRays[10] * m[8];
-	corners[1][1] = d3_FrustumCornerRays[8] * m[1] + d3_FrustumCornerRays[9] * m[5] + d3_FrustumCornerRays[10] * m[9];
-	corners[1][2] = d3_FrustumCornerRays[8] * m[2] + d3_FrustumCornerRays[9] * m[6] + d3_FrustumCornerRays[10] * m[10];
-	corners[2][0] = d3_FrustumCornerRays[4] * m[0] + d3_FrustumCornerRays[5] * m[4] + d3_FrustumCornerRays[6] * m[8];
-	corners[2][1] = d3_FrustumCornerRays[4] * m[1] + d3_FrustumCornerRays[5] * m[5] + d3_FrustumCornerRays[6] * m[9];
-	corners[2][2] = d3_FrustumCornerRays[4] * m[2] + d3_FrustumCornerRays[5] * m[6] + d3_FrustumCornerRays[6] * m[10];
-	corners[3][0] = d3_FrustumCornerRays[0] * m[0] + d3_FrustumCornerRays[1] * m[4] + d3_FrustumCornerRays[2] * m[8];
-	corners[3][1] = d3_FrustumCornerRays[0] * m[1] + d3_FrustumCornerRays[1] * m[5] + d3_FrustumCornerRays[2] * m[9];
-	corners[3][2] = d3_FrustumCornerRays[0] * m[2] + d3_FrustumCornerRays[1] * m[6] + d3_FrustumCornerRays[2] * m[10];
+	corners[0][0] = d3_ScanHeadStorage.d3_FrustumCornerRays[12] * m[0] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[13] * m[4] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[14] * m[8];
+	corners[0][1] = d3_ScanHeadStorage.d3_FrustumCornerRays[12] * m[1] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[13] * m[5] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[14] * m[9];
+	corners[0][2] = d3_ScanHeadStorage.d3_FrustumCornerRays[12] * m[2] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[13] * m[6] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[14] * m[10];
+	corners[1][0] = d3_ScanHeadStorage.d3_FrustumCornerRays[8] * m[0] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[9] * m[4] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[10] * m[8];
+	corners[1][1] = d3_ScanHeadStorage.d3_FrustumCornerRays[8] * m[1] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[9] * m[5] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[10] * m[9];
+	corners[1][2] = d3_ScanHeadStorage.d3_FrustumCornerRays[8] * m[2] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[9] * m[6] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[10] * m[10];
+	corners[2][0] = d3_ScanHeadStorage.d3_FrustumCornerRays[4] * m[0] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[5] * m[4] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[6] * m[8];
+	corners[2][1] = d3_ScanHeadStorage.d3_FrustumCornerRays[4] * m[1] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[5] * m[5] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[6] * m[9];
+	corners[2][2] = d3_ScanHeadStorage.d3_FrustumCornerRays[4] * m[2] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[5] * m[6] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[6] * m[10];
+	corners[3][0] = d3_ScanHeadStorage.d3_FrustumCornerRays[0] * m[0] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[1] * m[4] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[2] * m[8];
+	corners[3][1] = d3_ScanHeadStorage.d3_FrustumCornerRays[0] * m[1] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[1] * m[5] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[2] * m[9];
+	corners[3][2] = d3_ScanHeadStorage.d3_FrustumCornerRays[0] * m[2] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[1] * m[6] +
+					d3_ScanHeadStorage.d3_FrustumCornerRays[2] * m[10];
 
 	for (r = 0; r < SKY_ROWS; r++) {
 		t = (float) r * 0.2f;
@@ -555,16 +577,26 @@ void d3_InvalidateSkyGrid(char* sky, char flags)
 	if (flags == 0) {
 		return;
 	}
-	viewport_width = d3_ViewportRect[2] - d3_ViewportRect[0];
-	viewport_height = d3_ViewportRect[3] - d3_ViewportRect[1];
+	viewport_width = d3_RootData.d3_ViewportRect[2] - d3_RootData.d3_ViewportRect[0];
+	viewport_height = d3_RootData.d3_ViewportRect[3] - d3_RootData.d3_ViewportRect[1];
 	column_step = (float) viewport_width * 0.14285715f;
 	row_step = (float) viewport_height * 0.2f;
-	screen_y = d3_ViewportRect[1];
+	screen_y = d3_RootData.d3_ViewportRect[1];
 	for (row = 0; row < SKY_ROWS; row++) {
 		row_fraction = (float) row * 0.2f;
-		d3_LerpVec3(&d3_FrustumCornerRays[12], &d3_FrustumCornerRays[4], row_fraction, edges[0]);
-		d3_LerpVec3(&d3_FrustumCornerRays[8], d3_FrustumCornerRays, row_fraction, edges[1]);
-		screen_x = d3_ViewportRect[0];
+		d3_LerpVec3(
+			&d3_ScanHeadStorage.d3_FrustumCornerRays[12],
+			&d3_ScanHeadStorage.d3_FrustumCornerRays[4],
+			row_fraction,
+			edges[0]
+		);
+		d3_LerpVec3(
+			&d3_ScanHeadStorage.d3_FrustumCornerRays[8],
+			d3_ScanHeadStorage.d3_FrustumCornerRays,
+			row_fraction,
+			edges[1]
+		);
+		screen_x = d3_RootData.d3_ViewportRect[0];
 		for (column = 0; column < SKY_COLUMNS; column++) {
 			d3_LerpVec3(edges[0], edges[1], (float) column * 0.14285715f, direction);
 			d3_NormalizeVector(direction);
@@ -667,8 +699,18 @@ void d3_InvalidateSkyGrid(char* sky, char flags)
 	}
 	for (row = 0; row < SKY_ROWS; row++) {
 		row_fraction = row * 0.2f;
-		d3_LerpVec3(&d3_FrustumCornerRays[12], &d3_FrustumCornerRays[4], row_fraction, edges[0]);
-		d3_LerpVec3(&d3_FrustumCornerRays[8], d3_FrustumCornerRays, row_fraction, edges[1]);
+		d3_LerpVec3(
+			&d3_ScanHeadStorage.d3_FrustumCornerRays[12],
+			&d3_ScanHeadStorage.d3_FrustumCornerRays[4],
+			row_fraction,
+			edges[0]
+		);
+		d3_LerpVec3(
+			&d3_ScanHeadStorage.d3_FrustumCornerRays[8],
+			d3_ScanHeadStorage.d3_FrustumCornerRays,
+			row_fraction,
+			edges[1]
+		);
 		for (column = 0; column < SKY_COLUMNS; column++) {
 			d3_LerpVec3(edges[0], edges[1], column * 0.14285715f, direction);
 			d3_NormalizeVector(direction);
@@ -835,14 +877,14 @@ void d3_CreateSkyDomeBuffers(SKY_DOME* dome)
 		return;
 	}
 	if (dome->vertex_buffer != 0) {
-		d3_LastReleaseRefCount = dome->vertex_buffer->vtbl->Release(dome->vertex_buffer);
+		d8_vesa_Storage.d3_LastReleaseRefCount = dome->vertex_buffer->vtbl->Release(dome->vertex_buffer);
 		dome->vertex_buffer = 0;
 	}
 	SKY_DEVICE8->vtbl
 		->CreateVertexBuffer(SKY_DEVICE8, SKY_SAMPLES * sizeof(SKY_VERTEX), 0x228, 0x1c4, 0, &dome->vertex_buffer);
 	ib = &dome->index_buffer;
 	if (*ib != 0) {
-		d3_LastReleaseRefCount = (*ib)->vtbl->Release(*ib);
+		d8_vesa_Storage.d3_LastReleaseRefCount = (*ib)->vtbl->Release(*ib);
 		*ib = 0;
 	}
 	SKY_DEVICE8->vtbl->CreateIndexBuffer(SKY_DEVICE8, 0x1a4, 0x228, 0x65, 0, ib);
@@ -860,12 +902,12 @@ void d3_ReleaseSkyDomeBuffers(SKY_DOME* dome)
 	}
 	q = dome->index_buffer;
 	if (q != 0) {
-		d3_LastReleaseRefCount = q->vtbl->Release(q);
+		d8_vesa_Storage.d3_LastReleaseRefCount = q->vtbl->Release(q);
 		dome->index_buffer = 0;
 	}
 	q = dome->vertex_buffer;
 	if (q != 0) {
-		d3_LastReleaseRefCount = q->vtbl->Release(q);
+		d8_vesa_Storage.d3_LastReleaseRefCount = q->vtbl->Release(q);
 		dome->vertex_buffer = 0;
 	}
 	dome->vertex_count = -1;

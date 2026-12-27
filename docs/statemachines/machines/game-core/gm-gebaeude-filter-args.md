@@ -105,7 +105,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_StartFilteredEntitySearch` | C source | RELOC | GOLDTL `0x00503fe0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_StartFilteredEntitySearch` | C source | EXACT | GOLDTL `0x00503fe0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

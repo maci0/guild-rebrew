@@ -48,11 +48,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 rounds | round | `payer_found` | 1 round | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
-| 1 | 1 round | round | `payer_found` | 2 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
-| 2 | 2 rounds | round | `payer_found` | 3 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
-| 3 | 3 rounds | round | `payer_found` | 4 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
-| 4 | 4 rounds | round | `payer_found` | 5 rounds, action_state = 1 | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
+| 0 | 0 rounds | round | `payer_found` | 1 round | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
+| 1 | 1 round | round | `payer_found` | 2 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
+| 2 | 2 rounds | round | `payer_found` | 3 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
+| 3 | 3 rounds | round | `payer_found` | 4 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
+| 4 | 4 rounds | round | `payer_found` | 5 rounds, action_state = 1 | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:34` |
 
 ## Events
 
@@ -70,8 +70,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunApTraitAction` | C source | RELOC | GOLDTL `0x00551a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_AllocApTraitAction` | C source | RELOC | GOLDTL `0x005519a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunApTraitAction` | C source | EXACT | GOLDTL `0x00551a20` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocApTraitAction` | C source | EXACT | GOLDTL `0x005519a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

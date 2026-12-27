@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <string.h>
+#include "DieGildeAddOn/windows/windows_storage.h"
 #include <stdio.h>
 /* clang-format on */
 
@@ -8,16 +9,16 @@ __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, cons
 
 int main_MessageFilterMask = 0;
 /* The tutorial state is reached through the pointer only; its size is the distance to the next variable. */
-int d2_TutorialStateData[32];
-char main_MessageFilterIniPath[256];
+MESSAGE_FILTER_STORAGE message_filter_Storage;
 
 /* ADDRESS: GOLDDETL 0x00563bf0 */
 /* ADDRESS: GOLD 0x00575880 */
 /* ADDRESS: GOLDDE 0x005755c0 */
 void main_LoadMessageFilterMask(char* text)
 {
-	strcpy(main_MessageFilterIniPath, text);
-	main_MessageFilterMask = GetPrivateProfileIntA("Game", "message_filter_mask", 0, main_MessageFilterIniPath);
+	strcpy(message_filter_Storage.main_MessageFilterIniPath, text);
+	main_MessageFilterMask =
+		GetPrivateProfileIntA("Game", "message_filter_mask", 0, message_filter_Storage.main_MessageFilterIniPath);
 }
 
 /* ADDRESS: GOLDDETL 0x00563c30 */
@@ -27,10 +28,10 @@ void io_SaveMessageFilterMask(void)
 	char buf[12];
 
 	sprintf(buf, "%d", main_MessageFilterMask);
-	WritePrivateProfileStringA("Game", "message_filter_mask", buf, main_MessageFilterIniPath);
+	WritePrivateProfileStringA("Game", "message_filter_mask", buf, message_filter_Storage.main_MessageFilterIniPath);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0057de40 */
 int io_TestMessageFilterMask(int v)
 {

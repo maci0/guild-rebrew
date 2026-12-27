@@ -42,9 +42,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Pending | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunWorkerBonus:15` |
-| 1 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWorkerBonus:51` |
+| 1 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWorkerBonus:58` |
 | 2 | 0 Pending | step | `building_found` | Freed | Every worker of the business likes the paying house more, the more so the more was spent, and a human player gets a confirmation. step = (+0xac / gm_ConvertUnitsToAmount(1000, active town)) * 20. cm_RequestCopyEntityData(house id, worker id, step, 0) for each of the 768 slots whose +0x16c is the Gebaeude. | `applied = 1`<br>`notified = player_house` | `gm_ConvertUnitsToAmount` `cm_RequestCopyEntityData` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunWorkerBonus:20` |
-| 3 | 0 Pending | step |  | Freed | The business no longer exists, so the feast has no effect. |  | `he_FreeAction` | `he_RunWorkerBonus:51` |
+| 3 | 0 Pending | step |  | Freed | The business no longer exists, so the feast has no effect. |  | `he_FreeAction` | `he_RunWorkerBonus:58` |
 
 ## Events
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunWorkerBonus` | C source | RELOC | GOLDTL `0x00566b80` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunWorkerBonus` | C source | EXACT | GOLDTL `0x00566b80` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

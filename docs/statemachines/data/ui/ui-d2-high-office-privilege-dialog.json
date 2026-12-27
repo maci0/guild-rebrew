@@ -115,7 +115,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The standard 'action failed' message is shown.",
-      "src": "d2_RunHighOfficePrivilegeDialog:10"
+      "src": "d2_RunHighOfficePrivilegeDialog:12"
     },
     {
       "from": "c-elig",
@@ -125,13 +125,13 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "With fewer than 8 player points at +0x194, d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing.",
-      "src": "d2_RunHighOfficePrivilegeDialog:13"
+      "src": "d2_RunHighOfficePrivilegeDialog:16"
     },
     {
       "from": "c-elig",
       "to": "c-grade",
       "doc": "The player may use the privilege. The guild master title now decides which dialog opens.",
-      "src": "d2_RunHighOfficePrivilegeDialog:16"
+      "src": "d2_RunHighOfficePrivilegeDialog:21"
     },
     {
       "from": "c-grade",
@@ -141,7 +141,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "This master may dismiss an office holder.",
-      "src": "d2_RunHighOfficePrivilegeDialog:22"
+      "src": "d2_RunHighOfficePrivilegeDialog:29"
     },
     {
       "from": "c-grade",
@@ -151,7 +151,7 @@
         "d2_RunAmtChamberMenu"
       ],
       "doc": "These masters may sow discord in an office chamber.",
-      "src": "d2_RunHighOfficePrivilegeDialog:25"
+      "src": "d2_RunHighOfficePrivilegeDialog:35"
     },
     {
       "from": "c-grade",
@@ -161,7 +161,7 @@
         "d2_RunAmtChamberMenu"
       ],
       "doc": "This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations.",
-      "src": "d2_RunHighOfficePrivilegeDialog:28"
+      "src": "d2_RunHighOfficePrivilegeDialog:38"
     },
     {
       "from": "c-grade",
@@ -170,7 +170,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21.",
-      "src": "d2_RunHighOfficePrivilegeDialog:30"
+      "src": "d2_RunHighOfficePrivilegeDialog:40"
     },
     {
       "from": "in-dismissal",
@@ -180,7 +180,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
-      "src": "d2_RunHighOfficePrivilegeDialog:30"
+      "src": "d2_RunHighOfficePrivilegeDialog:40"
     },
     {
       "from": "in-discord",
@@ -190,7 +190,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
-      "src": "d2_RunHighOfficePrivilegeDialog:30"
+      "src": "d2_RunHighOfficePrivilegeDialog:40"
     },
     {
       "from": "in-feud",
@@ -200,7 +200,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
-      "src": "d2_RunHighOfficePrivilegeDialog:30"
+      "src": "d2_RunHighOfficePrivilegeDialog:40"
     }
   ],
   "notes": [

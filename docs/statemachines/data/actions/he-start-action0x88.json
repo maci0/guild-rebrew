@@ -123,7 +123,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x88:27",
+      "src": "he_StartAction0x88:28",
       "doc": "The request carries no f_b4 reference (what it identifies is unknown), so the cast is cancelled."
     },
     {
@@ -140,7 +140,7 @@
         "cm_SendSetHE",
         "gm_ModifyHealth"
       ],
-      "src": "he_StartAction0x88:31",
+      "src": "he_StartAction0x88:32",
       "doc": "The haunting begins: the caster pays f_b8 action points and the first step is due in a minute."
     }
   ],

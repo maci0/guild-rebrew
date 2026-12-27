@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No overlay (slot id -1) | set |  | Overlay slot allocated | Game code attaches an animation to the mouse pointer. |  | `d2_GetResourceData` `d2_AllocAnimationSlot` | `d2_SetOverlayAnimation:8` |
+| 0 | No overlay (slot id -1) | set |  | Overlay slot allocated | Game code attaches an animation to the mouse pointer. |  | `d2_GetResourceData` `d2_AllocAnimationSlot` | `d2_SetOverlayAnimation:9` |
 | 1 | Overlay slot allocated | set |  | Overlay slot allocated | The old slot is cleared first. |  | `d2_ClearAnimationSlot` `d2_AllocAnimationSlot` | `d2_SetOverlayAnimation:4` |
-| 2 | Overlay slot allocated | clear |  | No overlay (slot id -1) | The pointer animation is removed and the pointer returns to the normal cursor. | `cursor = 0` | `d2_ClearAnimationSlot` | `d2_SetOverlayAnimation:11` |
-| 3 | No overlay (slot id -1) | clear |  | No overlay (slot id -1) | There was nothing to remove; the cursor is still reset to the normal one. | `cursor = 0` |  | `d2_SetOverlayAnimation:15` |
+| 2 | Overlay slot allocated | clear |  | No overlay (slot id -1) | The pointer animation is removed and the pointer returns to the normal cursor. | `cursor = 0` | `d2_ClearAnimationSlot` | `d2_SetOverlayAnimation:12` |
+| 3 | No overlay (slot id -1) | clear |  | No overlay (slot id -1) | There was nothing to remove; the cursor is still reset to the normal one. | `cursor = 0` |  | `d2_SetOverlayAnimation:16` |
 | 4 | No overlay (slot id -1) | cursor |  | No overlay (slot id -1) | Game code selects a different mouse cursor shape. | `cursor = newCursor` |  | `d2_SetMouseCursor:3` |
 | 5 | Overlay slot allocated | cursor |  | Overlay slot allocated | Game code selects a different mouse cursor shape while the overlay stays. | `cursor = newCursor` |  | `d2_SetMouseCursor:3` |
 
@@ -66,8 +66,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_SetOverlayAnimation` | C source | RELOC | GOLDTL `0x00473a90` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_SetMouseCursor` | C source | RELOC | GOLDTL `0x00473680` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_SetOverlayAnimation` | C source | EXACT | GOLDTL `0x00473a90` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_SetMouseCursor` | C source | EXACT | GOLDTL `0x00473680` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

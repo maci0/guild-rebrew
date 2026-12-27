@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_fseek` | C source | RELOC | GOLDTL `0x00430a80` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_fseek` | C source | EXACT | GOLDTL `0x00430a80` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 
 ## Notes
 

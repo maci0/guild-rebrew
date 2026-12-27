@@ -145,7 +145,7 @@
         "warned = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunMeisterpruefungDialog:15",
+      "src": "d2_RunMeisterpruefungDialog:17",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -161,7 +161,7 @@
       "actions": [
         "page = 1"
       ],
-      "src": "d2_RunMeisterpruefungDialog:24",
+      "src": "d2_RunMeisterpruefungDialog:26",
       "doc": "The player has enough experience for the next title and may take the examination. Text 0x15c0 is added when the rank is odd."
     },
     {
@@ -171,7 +171,7 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_RunMeisterpruefungDialog:37",
+      "src": "d2_RunMeisterpruefungDialog:39",
       "doc": "An examination is already scheduled. The dialog only reminds the player."
     },
     {
@@ -181,7 +181,7 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_RunMeisterpruefungDialog:50",
+      "src": "d2_RunMeisterpruefungDialog:52",
       "doc": "The player already holds the highest title. The dialog says no further examination exists."
     },
     {
@@ -190,7 +190,7 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_RunMeisterpruefungDialog:57",
+      "src": "d2_RunMeisterpruefungDialog:59",
       "calls": [
         "d2_AddWindowValueGauge",
         "d2_SetElementValue"
@@ -205,7 +205,7 @@
       "actions": [
         "warned = 1"
       ],
-      "src": "d2_RunMeisterpruefungDialog:77",
+      "src": "d2_RunMeisterpruefungDialog:79",
       "calls": [
         "d2_ShowModalMessageBox"
       ],
@@ -220,7 +220,7 @@
         "sent = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunMeisterpruefungDialog:82",
+      "src": "d2_RunMeisterpruefungDialog:84",
       "calls": [
         "gm_ModifyHealth",
         "gm_AddTime",
@@ -232,7 +232,7 @@
       "from": "open",
       "to": "open",
       "event": "confirm",
-      "src": "d2_RunMeisterpruefungDialog:75",
+      "src": "d2_RunMeisterpruefungDialog:77",
       "doc": "The confirm button does nothing because the player is not ready. Ignored while the grade is below 1.0."
     },
     {
@@ -243,14 +243,14 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunMeisterpruefungDialog:95",
+      "src": "d2_RunMeisterpruefungDialog:97",
       "doc": "The player declines the examination."
     },
     {
       "from": "open",
       "to": "open",
       "event": "cancel",
-      "src": "d2_RunMeisterpruefungDialog:75",
+      "src": "d2_RunMeisterpruefungDialog:77",
       "doc": "The cancel button does nothing because the player is not ready. Only a right click closes. Ignored while the grade is below 1.0."
     },
     {
@@ -260,7 +260,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunMeisterpruefungDialog:99",
+      "src": "d2_RunMeisterpruefungDialog:101",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -268,7 +268,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunMeisterpruefungDialog:103",
+      "src": "d2_RunMeisterpruefungDialog:105",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -279,7 +279,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunMeisterpruefungDialog:74",
+      "src": "d2_RunMeisterpruefungDialog:76",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowGraphicsOptions` | native disassembly | RELOC | GOLDTL `0x005e2b60` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `d2_ShowGraphicsOptions` | native disassembly | EXACT | GOLDTL `0x005e2b60` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

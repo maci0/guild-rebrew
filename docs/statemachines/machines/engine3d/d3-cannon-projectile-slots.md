@@ -72,9 +72,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateCannonProjectiles` | C source | RELOC | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
-| `d3_ReleaseLightSlot` | C source | RELOC | GOLDTL `0x004efd70` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
-| `d3_AcquireSlot170` | C source | RELOC | GOLDTL `0x004f0960` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
+| `d3_UpdateCannonProjectiles` | C source | EXACT | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
+| `d3_ReleaseLightSlot` | C source | EXACT | GOLDTL `0x004efd70` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
+| `d3_AcquireSlot170` | C source | EXACT | GOLDTL `0x004f0960` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
 
 ## Sub-machines
 
