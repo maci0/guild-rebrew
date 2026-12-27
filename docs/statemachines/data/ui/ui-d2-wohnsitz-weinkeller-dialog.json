@@ -95,7 +95,7 @@
         "d2_DestroyForm"
       ],
       "doc": "Not allowed: a message box shows text 0x42d3 when the count is nonzero or 0x42d2 when it is zero, then the dialog closes.",
-      "src": "d2_ShowWeinkellerDialog:28"
+      "src": "d2_ShowWeinkellerDialog:29"
     },
     {
       "from": "open",
@@ -105,7 +105,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player leaves the wine cellar dialog.",
-      "src": "d2_ShowWeinkellerDialog:16"
+      "src": "d2_ShowWeinkellerDialog:?"
     }
   ],
   "notes": [

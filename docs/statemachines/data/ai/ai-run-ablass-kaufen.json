@@ -137,7 +137,7 @@
       ],
       "returns": "0x26",
       "doc": "The character confesses to the priest instead of paying.",
-      "src": "ai_RunAblassKaufen:55"
+      "src": "ai_RunAblassKaufen:56"
     },
     {
       "from": "*",
@@ -148,7 +148,7 @@
       ],
       "returns": "0",
       "doc": "Unknown second order, or confession without a priest.",
-      "src": "ai_RunAblassKaufen:62"
+      "src": "ai_RunAblassKaufen:71"
     }
   ],
   "notes": [

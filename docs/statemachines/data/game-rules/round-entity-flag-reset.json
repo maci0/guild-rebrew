@@ -85,7 +85,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The interrogation privilege is marked as used for this round.",
-      "src": "gm_HandleVerhoer:33"
+      "src": "gm_HandleVerhoer:39"
     },
     {
       "from": "latched",
@@ -98,7 +98,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "Another latch was already set; the Verhoer bit is added.",
-      "src": "gm_HandleVerhoer:33"
+      "src": "gm_HandleVerhoer:39"
     },
     {
       "from": "clear",
@@ -108,7 +108,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "An AI dynasty bought building slots and may not do so again this round.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:95"
+      "src": "gm_TryAutoUpgradeBuildingSlots:97"
     },
     {
       "from": "latched",
@@ -118,7 +118,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "Another latch was already set; the slot upgrade bit is added.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:95"
+      "src": "gm_TryAutoUpgradeBuildingSlots:97"
     },
     {
       "from": "latched",
@@ -140,7 +140,7 @@
         "flags_1cc &= 0x3d31ffc7"
       ],
       "doc": "Nothing was latched; the masks still run.",
-      "src": "gm_RunRoundUpdate:22"
+      "src": "gm_RunRoundUpdate:23"
     }
   ],
   "notes": [

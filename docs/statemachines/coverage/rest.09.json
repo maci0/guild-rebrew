@@ -746,7 +746,7 @@
   {
     "functions": ["d3_CollectBkBoundingBox"],
     "verdict": "stateless",
-    "reason": "Scene visitor that appends the bounding box of each bk_ object not yet listed to the growing g_aux_entity_buffer."
+    "reason": "Scene visitor that appends the bounding box of each bk_ object not yet listed to the growing gm_AuxEntityBuffer."
   },
   {
     "functions": ["d3_CollectCombatArenaMarkers"],

@@ -115,14 +115,14 @@
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunDomizilKabinettDialog:46"
+      "src": "d2_RunDomizilKabinettDialog:52"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDomizilKabinettDialog:25"
+      "src": "d2_RunDomizilKabinettDialog:?"
     }
   ],
   "notes": [

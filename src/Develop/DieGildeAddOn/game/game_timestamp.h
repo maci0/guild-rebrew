@@ -13,6 +13,4 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0x0e */
 
-extern pos14_7f4c00 gm_GameTime;
-
 #endif

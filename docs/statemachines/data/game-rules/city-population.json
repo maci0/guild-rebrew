@@ -151,7 +151,7 @@
         "population = max(population, target / 4)"
       ],
       "doc": "During the day people arrive or leave in proportion to the minutes that passed.",
-      "src": "gm_StepCityPopulation:12"
+      "src": "gm_StepCityPopulation:13"
     },
     {
       "from": "drift",

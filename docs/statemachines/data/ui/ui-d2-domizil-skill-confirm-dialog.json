@@ -117,14 +117,14 @@
       "to": "closed",
       "event": "click-no",
       "doc": "The player declines, so the action is not started.",
-      "src": "d2_RunDomizilSkillConfirmDialog:53"
+      "src": "d2_RunDomizilSkillConfirmDialog:56"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDomizilSkillConfirmDialog:36"
+      "src": "d2_RunDomizilSkillConfirmDialog:?"
     }
   ],
   "notes": [

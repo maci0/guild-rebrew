@@ -12,10 +12,7 @@ extern unsigned short* gm_CityEntity;
 #else
 extern char* gm_CityEntity;
 #endif
-extern unsigned char g_slot_table[];
 extern int vfs_OpenStreamCount;
-extern char g_relationship_matrix_primary[];
-extern char g_relationship_matrix_secondary[];
 extern const float gv_GraveOwnerShare[];
 extern const int g_field_worker_count_wt0[4];
 extern const float g_const_1_0f;
@@ -23,7 +20,6 @@ extern float g_const_neg_1_0;
 extern int gm_NextNonHumanFamilyId;
 extern int gm_CurrentHumanFamilyCount;             /* 0x10035430, attested in the gm_AllocSpieler overflow log */
 extern BuildingDefaults gm_DefaultBuildingItems[]; /* spiel_data.c */
-extern unsigned char g_entity_base[];
 
 /* SIZE 0x21c: 768 entries at g_slot_table (0x100358a0). */
 /* */
@@ -105,11 +101,8 @@ extern int gm_ResolveEntityById(void** dynamic, void** existing, void** static_p
 
 /* State Reset */
 extern void gm_ResetAllEntities(void);
-extern char gm_SeasonalMarketTables[];
 extern unsigned int g_entity_records[768];
-extern unsigned int g_entity_slot_table[];
 extern char gm_EntitySlotKind[2];
-extern unsigned char gm_EntityOccupationCode[1];
 
 /* Client only: in server builds even this unused typedef
  * changes code generation in an existing server translation unit. */

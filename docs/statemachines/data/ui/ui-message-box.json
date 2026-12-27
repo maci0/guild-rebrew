@@ -324,7 +324,7 @@
         "d2_SetElementValue"
       ],
       "doc": "Cancel button over the box: result 0 and close.",
-      "src": "d2_ShowMessageBox:95"
+      "src": "d2_ShowMessageBox:98"
     },
     {
       "from": "open",
@@ -339,7 +339,7 @@
         "d2_SetElementValue"
       ],
       "doc": "Timeout. The result keeps its value (0 unless a confirm came first).",
-      "src": "d2_ShowMessageBox:109"
+      "src": "d2_ShowMessageBox:112"
     },
     {
       "from": "open",
@@ -361,7 +361,7 @@
         "result = 0",
         "closeRequested = 1"
       ],
-      "src": "d2_ShowMessageBox:94",
+      "src": "d2_ShowMessageBox:95",
       "doc": "The player presses Escape (last scancode 1): the result is 0 and the message box closes. The test is skipped in a frame that has a confirm over the box."
     },
     {
@@ -372,7 +372,7 @@
         "closeRequested = 1"
       ],
       "doc": "A right button release closes without changing the result.",
-      "src": "d2_ShowMessageBox:99"
+      "src": "d2_ShowMessageBox:102"
     },
     {
       "from": "closing",
@@ -393,7 +393,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_ShowMessageBox:94",
+      "src": "d2_ShowMessageBox:95",
       "doc": "A cancel on a later pass sets the result back to 0."
     },
     {
@@ -403,7 +403,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_ShowMessageBox:94",
+      "src": "d2_ShowMessageBox:95",
       "doc": "Escape on a later pass also sets the result back to 0."
     },
     {
@@ -419,7 +419,7 @@
         "d2_ClearRadioGroup",
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowMessageBox:112",
+      "src": "d2_ShowMessageBox:115",
       "doc": "The loop ended: clear the lock, clear the radio group and destroy the form."
     },
     {
@@ -436,7 +436,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop can also end for reasons outside this function.",
-      "src": "d2_ShowMessageBox:112"
+      "src": "d2_ShowMessageBox:115"
     }
   ],
   "notes": [

@@ -114,7 +114,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player confirms with at least one character selected. The order for up to four characters is sent to the game server and the dialog closes.",
-      "src": "d2_OpenBlutracheDialog:37"
+      "src": "d2_OpenBlutracheDialog:44"
     },
     {
       "from": "open",
@@ -127,7 +127,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms without any character selected. A message box says so and the dialog stays open for a selection.",
-      "src": "d2_OpenBlutracheDialog:50"
+      "src": "d2_OpenBlutracheDialog:59"
     },
     {
       "from": "open",
@@ -137,7 +137,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenBlutracheDialog:54"
+      "src": "d2_OpenBlutracheDialog:63"
     },
     {
       "from": "open",
@@ -147,7 +147,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenBlutracheDialog:22"
+      "src": "d2_OpenBlutracheDialog:?"
     },
     {
       "from": "open",
@@ -160,10 +160,10 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenBlutracheDialog:58"
+      "src": "d2_OpenBlutracheDialog:67"
     }
   ],
   "notes": [
-    "A right click wins over a button press in the same frame (else-if at d2_OpenBlutracheDialog:25)."
+    "A right click wins over a button press in the same frame (else-if at d2_OpenBlutracheDialog:32)."
   ]
 }

@@ -132,7 +132,7 @@
     "main_RunFrameLoop"
    ],
    "doc": "The server accepted the move.",
-   "src": "d2_RunFriedhofDialog:60"
+   "src": "d2_RunFriedhofDialog:64"
   },
   {
    "from": "ask",
@@ -144,25 +144,25 @@
     "d2_ShowModalMessageBox"
    ],
    "doc": "The server rejected the move (status 2); text 0x411b tells the player and the question stays.",
-   "src": "d2_RunFriedhofDialog:56"
+   "src": "d2_RunFriedhofDialog:60"
   },
   {
    "from": "ask",
    "to": "none",
    "event": "click-cancel",
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunFriedhofDialog:65"
+   "src": "d2_RunFriedhofDialog:69"
   },
   {
    "from": "ask",
    "to": "none",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunFriedhofDialog:33"
+   "src": "d2_RunFriedhofDialog:?"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "While waiting for the server the dialog pumps main_RunFrameLoop with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (d2_RunFriedhofDialog:51-54)."
+  "While waiting for the server the dialog pumps main_RunFrameLoop with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (d2_RunFriedhofDialog:55-58)."
  ]
 }

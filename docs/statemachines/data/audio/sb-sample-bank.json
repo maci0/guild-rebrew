@@ -156,7 +156,7 @@
       "id": "loaded",
       "label": "Loaded",
       "doc": "The bank record with all sample names, types and file offsets is in the list and counts toward MemUsed. Sound data of single samples comes and goes independently.",
-      "src": "sb_LoadSampleBank:43"
+      "src": "sb_LoadSampleBank:48"
     }
   ],
   "transitions": [
@@ -197,7 +197,7 @@
         "sb_LoadEntry"
       ],
       "doc": "The bank is appended to the end of the list with one reference. With preload every sample's sound data is read at once.",
-      "src": "sb_LoadSampleBank:43"
+      "src": "sb_LoadSampleBank:48"
     },
     {
       "from": "loaded",
@@ -211,7 +211,7 @@
         "sb_FindBankByPath"
       ],
       "doc": "A bank whose stored path contains the requested name is already loaded; it gains a reference and the file is not read again.",
-      "src": "sb_LoadSampleBank:63"
+      "src": "sb_LoadSampleBank:68"
     },
     {
       "from": "absent",

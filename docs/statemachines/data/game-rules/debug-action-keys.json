@@ -135,7 +135,7 @@
         "gm_ApplyEntityHealthDelta"
       ],
       "doc": "Key K takes 1000 health from the person whose id is in field +0x60 of the local player's record. gm_AllocClientSpieler writes a parent's id there (+0x60 and +0x64 hold the two parents), so the key kills one parent of the player character.",
-      "src": "gm_DispatchDebugActionKeys:41"
+      "src": "gm_DispatchDebugActionKeys:42"
     },
     {
       "from": "key",
@@ -145,7 +145,7 @@
         "ai_StartGraveyardOwner"
       ],
       "doc": "Key T starts the graveyard owner AI routine for the local player.",
-      "src": "gm_DispatchDebugActionKeys:56"
+      "src": "gm_DispatchDebugActionKeys:?"
     },
     {
       "from": "key",
@@ -157,7 +157,7 @@
         "ai_FireCannonVolley"
       ],
       "doc": "Key U fires a cannon volley from the selected building at the first building of category 0x0f, if a shot solution exists.",
-      "src": "gm_DispatchDebugActionKeys:70"
+      "src": "gm_DispatchDebugActionKeys:83"
     },
     {
       "from": "key",
@@ -167,7 +167,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_ComputeCannonShot"
       ],
-      "src": "gm_DispatchDebugActionKeys:67",
+      "src": "gm_DispatchDebugActionKeys:?",
       "doc": "Key U finds no shot. If a category 0x0f building exists, gm_ComputeCannonShot still ran and discarded any stored firing solution; nothing is fired."
     },
     {
@@ -178,13 +178,13 @@
         "d2_RunKanoneUI"
       ],
       "doc": "Key V opens the Kanone (cannon) interface for the selected building.",
-      "src": "gm_DispatchDebugActionKeys:75"
+      "src": "gm_DispatchDebugActionKeys:90"
     },
     {
       "from": "key",
       "to": "idle",
       "doc": "Other keys, or a key whose selection is missing, do nothing.",
-      "src": "gm_DispatchDebugActionKeys:79"
+      "src": "gm_DispatchDebugActionKeys:94"
     }
   ],
   "notes": [

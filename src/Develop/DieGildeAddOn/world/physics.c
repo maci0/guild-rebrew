@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <math.h>
+#include "Units/d3/d3_storage.h"
 #include <stdlib.h>
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -40,7 +41,6 @@ typedef struct {
 
 /* SIZE 0x68 */
 extern int gm_GameTicks;
-extern int tp_ch_PathGrid;
 extern float d3_UnitAxisVectors[3];
 float gm_RandomFloat01(void);
 int d3_TraceTerrainSegment(void* map, VECTOR3* from, VECTOR3* to, int gx, int gy, int* ox, int* oy);
@@ -71,14 +71,6 @@ const GUID IID_IDirect3D3 = {0xbb223240, 0xe72b, 0x11d0, {0xa9, 0xb4, 0x00, 0xaa
 /* DirectX 6 */
 const GUID IID_IDirectDraw4 = {0x9c59509a, 0x39bd, 0x11d1, {0x8c, 0x4a, 0x00, 0xc0, 0x4f, 0xd9, 0x30, 0xc5}};
 #endif
-/* DirectShow */
-const GUID IID_IGraphBuilder = {0x56a868a9, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
-const GUID IID_IBasicVideo = {0x56a868b5, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
-const GUID IID_IVideoWindow = {0x56a868b4, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
-const GUID IID_IBasicAudio = {0x56a868b3, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
-const GUID IID_IMediaEventEx = {0x56a868c0, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
-const GUID IID_IMediaControl = {0x56a868b1, 0x0ad4, 0x11ce, {0xb0, 0x3a, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
-const GUID CLSID_FilterGraph = {0xe436ebb3, 0x524f, 0x11ce, {0x9f, 0x53, 0x00, 0x20, 0xaf, 0x0b, 0xa7, 0x70}};
 #endif
 
 /* ADDRESS: GOLDTL 0x005e8de0 */
@@ -186,7 +178,7 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 	float gx, gy, gz;
 	int map, remain, n, x, y, nx, ny, hit;
 	gravity = flt_9_81 * flt_inv_74;
-	map = tp_ch_PathGrid;
+	map = (*(int*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0));
 	if (obj->f_5c != 1) {
 		return 0;
 	}
@@ -277,7 +269,7 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 	float gx, gy, gz;
 	int map, remain, n, x, y, nx, ny, hit;
 	gravity = flt_9_81 * flt_inv_148;
-	map = tp_ch_PathGrid;
+	map = (*(int*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0));
 	if (obj->f_5c != 1) {
 		return 0;
 	}
@@ -384,7 +376,7 @@ int d3_StepBallisticProjectile(D3_PROJECTILE_ENTRY* entry)
 	int map;
 
 	obj = (D3_PROJECTILE_ENTRY*) entry;
-	map = tp_ch_PathGrid;
+	map = (*(int*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0));
 	step = flt_9_81 * flt_inv_74;
 	inv = flt_inv_74 / obj->f_54;
 	if (obj->f_5c != 1) {
@@ -493,7 +485,7 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 	int ny;
 	int map;
 
-	map = tp_ch_PathGrid;
+	map = (*(int*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0));
 	step = flt_9_81 * flt_inv_148;
 	inv = flt_inv_148 / obj->f_54;
 	if (obj->f_5c != 1) {

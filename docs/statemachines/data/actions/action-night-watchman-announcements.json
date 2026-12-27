@@ -197,7 +197,7 @@
         "he_FreeAction"
       ],
       "doc": "Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE.",
-      "src": "he_RunNightWatchmanAnnouncements:133"
+      "src": "he_RunNightWatchmanAnnouncements:135"
     },
     {
       "from": "s2",
@@ -206,7 +206,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunNightWatchmanAnnouncements:125",
+      "src": "he_RunNightWatchmanAnnouncements:127",
       "doc": "Outside the night window (hour 22 or later, minutes 30 to 49) the watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
@@ -216,28 +216,28 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunNightWatchmanAnnouncements:137",
+      "src": "he_RunNightWatchmanAnnouncements:139",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements:135",
+      "src": "he_RunNightWatchmanAnnouncements:137",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements:135",
+      "src": "he_RunNightWatchmanAnnouncements:137",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements:135",
+      "src": "he_RunNightWatchmanAnnouncements:137",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

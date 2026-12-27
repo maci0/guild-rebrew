@@ -858,7 +858,6 @@ void d3_AllocBgiPolyBuffer(void* stream, char* object)
 #endif
 
 #if !defined(REBREW_GOLD)
-#define m_alloc ((void* (*)(int, char*) ) m_alloc)
 /* ADDRESS: GOLDTL 0x0044dfb0 */
 /* ADDRESS: GOLDDETL 0x00443cc0 */
 void d3_AllocBgiPolyBuffer(void* a, char* s)
@@ -873,7 +872,6 @@ void d3_AllocBgiPolyBuffer(void* a, char* s)
 		*(void**) (s + 0x20) = m_alloc(0xe0000, "d3_io_b:BGIPolyBuffer");
 	}
 }
-#undef m_alloc
 
 #endif
 /* ADDRESS: GOLDDETL 0x00443d10 */

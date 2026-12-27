@@ -105,7 +105,7 @@
         "d2_RenderPlayerDiceIcons"
       ],
       "doc": "Fast display, or mode 3 or 4: the result dice are drawn once.",
-      "src": "d2_ShowWirtshausDiceStep:53"
+      "src": "d2_ShowWirtshausDiceStep:55"
     },
     {
       "from": "pick",
@@ -122,7 +122,7 @@
       "to": "rolling-dice",
       "guard": "mode == 2",
       "doc": "The dice roll on the table. Mode 2, text 0x1884.",
-      "src": "d2_ShowWirtshausDiceStep:37",
+      "src": "d2_ShowWirtshausDiceStep:38",
       "calls": [
         "io_FormatTextBuffer"
       ]
@@ -151,7 +151,7 @@
         "d2_RenderDialogIconsAndText"
       ],
       "doc": "When the current interval has passed the text is redrawn and the interval grows by half.",
-      "src": "d2_ShowWirtshausDiceStep:28"
+      "src": "d2_ShowWirtshausDiceStep:29"
     },
     {
       "from": "rolling-dice",
@@ -159,7 +159,7 @@
       "event": "frame",
       "guard": "time_up || player_gone",
       "doc": "The time is over or the player left the game.",
-      "src": "d2_ShowWirtshausDiceStep:40"
+      "src": "d2_ShowWirtshausDiceStep:41"
     },
     {
       "from": "rolling-dice",
@@ -171,7 +171,7 @@
         "d2_RenderDiceRollIcons"
       ],
       "doc": "When the current interval has passed the dice are redrawn and the interval grows by half.",
-      "src": "d2_ShowWirtshausDiceStep:45"
+      "src": "d2_ShowWirtshausDiceStep:47"
     },
     {
       "from": "still",
@@ -179,14 +179,14 @@
       "event": "frame",
       "guard": "time_up || player_gone",
       "doc": "The time is over or the player left the game.",
-      "src": "d2_ShowWirtshausDiceStep:59"
+      "src": "d2_ShowWirtshausDiceStep:61"
     },
     {
       "from": "still",
       "to": "still",
       "event": "frame",
       "doc": "The result stays on screen while frames run.",
-      "src": "d2_ShowWirtshausDiceStep:63",
+      "src": "d2_ShowWirtshausDiceStep:66",
       "calls": [
         "main_RunFrameLoop"
       ]

@@ -40,17 +40,12 @@ extern unsigned char ahm_CombatActionRecords[920];
 extern int cm_SimulationTickIntervalMs;
 
 #if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
-extern char* cm_CommandQueueFreeHead;
-extern char* cm_CommandQueueHead;
-extern unsigned char cm_RawPacketPayloadBuf[1024];
 #endif
 
 #ifndef REBREW_SERVER
 int cm_AreQueuedCommandsDone(void);
 void cm_BeginCommandSync(void);
 void cm_BeginSecondaryPacketDelta(int* entity);
-extern unsigned int cm_CommandSyncEnd;
-extern unsigned int cm_CommandSyncStart;
 int cm_CountOccupiedBuildingStats(char* building);
 void cm_DistributeStartingWares(int count, int size, int* faces);
 void cm_EndCommandSync(void);
@@ -67,8 +62,6 @@ extern int cm_LastBuildingId;
 extern int cm_LastCrimeId;
 extern int cm_LastEntityId;
 extern int cm_LastObjectId;
-extern char* cm_LoadBuf;
-extern unsigned int cm_LoadBufOffset;
 int cm_RecvSceneInitPacket(void);
 void cm_RecycleCommandQueueNode(char* node);
 void cm_RequestCancelEntityEvent(int entity_id);

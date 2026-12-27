@@ -181,7 +181,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The person who pays no longer exists, so the training is called off: due time = now, cm_SendSetHE(-1).",
-      "src": "he_RunLevelTraining:51"
+      "src": "he_RunLevelTraining:55"
     },
     {
       "from": "s0",
@@ -198,7 +198,7 @@
         "he_RegisterApEvent"
       ],
       "doc": "The character finishes the third and last day of training, so the new level comes next. cm_SendSetHE((unsigned char) t[0xb8] >= 3) sends state 1. he_RegisterApEvent books -f_b4 as a money entry for the payer with text 0x1a9b.",
-      "src": "he_RunLevelTraining:57"
+      "src": "he_RunLevelTraining:61"
     },
     {
       "from": "s0",
@@ -215,7 +215,7 @@
         "he_RegisterApEvent"
       ],
       "doc": "The character finishes the first or second day of training and returns tomorrow. cm_SendSetHE(0), due hour += 0x18. he_RegisterApEvent books -f_b4 as a money entry for the payer with text 0x1a9b.",
-      "src": "he_RunLevelTraining:57"
+      "src": "he_RunLevelTraining:61"
     },
     {
       "from": "s1",
@@ -237,7 +237,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The trainee's two job attributes and the new rank are sent, the payer gets message 0x1a9c (icon 0x5f4), cm_SendSetHE(-1).",
-      "src": "he_RunLevelTraining:44"
+      "src": "he_RunLevelTraining:46"
     },
     {
       "from": "s1",
@@ -257,7 +257,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The new rank and the two attributes are still set, but the payer at +0xac is gone, so nobody is told. The due time is set to now and cm_SendSetHE(-1) ends the action.",
-      "src": "he_RunLevelTraining:37"
+      "src": "he_RunLevelTraining:39"
     },
     {
       "from": "cancelled",

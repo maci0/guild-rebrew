@@ -1,6 +1,8 @@
 /* clang-format off */
 #define gm_CalcProzessBasePenalty gm_CalcProzessBasePenalty_in_header
 #include <string.h>
+#include "Units/units_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
@@ -271,12 +273,16 @@ int gm_PickWirtshausGuest(int kind)
 	sex = gm_RandomMod(2);
 	gm_WirtshausGuestScratch[9] = sex;
 	if (sex == 0) {
-		strncpy((char*) (gm_WirtshausGuestScratch + 0x30), txt_TextEntries[679 + (gm_RandomMod(0xbf) & 0xffff)], 0xf);
+		strncpy(
+			(char*) (gm_WirtshausGuestScratch + 0x30),
+			txt_TextTable.txt_TextEntries[679 + (gm_RandomMod(0xbf) & 0xffff)],
+			0xf
+		);
 	}
 	else {
 		strncpy(
 			(char*) (gm_WirtshausGuestScratch + 0x30),
-			txt_TextEntries[TXT_FEMALE_NAMES + (gm_RandomMod(0x70) & 0xffff)],
+			txt_TextTable.txt_TextEntries[TXT_FEMALE_NAMES + (gm_RandomMod(0x70) & 0xffff)],
 			0xf
 		);
 	}
@@ -880,7 +886,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 			) == 0) {
 			goto other;
 		}
-		pick = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(pos & 0xffff)]);
+		pick = ((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(pos & 0xffff)]);
 	}
 	if (pick != 0) {
 		b = 1;
@@ -1441,20 +1447,24 @@ void ai_ScheduleLevelTraining(void)
 		if (flags[slot]) {
 			continue;
 		}
-		if (((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_index.u16 != 0xffff &&
-			((ENTITY_SLOT*) gm_EntitySlotTable)[slot].health.u8 &&
-			((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_state.u8 < 10 &&
-			((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_state.u8 != 6 &&
-			((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_state.u8 != 7) {
-			parent = &((ENTITY_SLOT*) gm_EntitySlotTable)[slot];
-			related_entity = gm_LookupEntityRecordById(((ENTITY_SLOT*) gm_EntitySlotTable)[slot].spouse_entity_id);
+		if (((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot].entity_index.u16 != 0xffff &&
+			((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot].health.u8 &&
+			((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot].entity_state.u8 < 10 &&
+			((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot].entity_state.u8 != 6 &&
+			((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot].entity_state.u8 != 7) {
+			parent = &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot];
+			related_entity = gm_LookupEntityRecordById(
+				((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot].spouse_entity_id
+			);
 			training_blocked = 0;
 			if (related_entity->entity_state.u8 == 6 || related_entity->entity_state.u8 == 7) {
 				training_blocked = 1;
 			}
 			candidate_count = 0;
 			for (i = 0; i < 5; i++) {
-				candidate = gm_LookupEntityRecordById(((int*) ((ENTITY_SLOT*) gm_EntitySlotTable)[slot].pad_68)[i]);
+				candidate = gm_LookupEntityRecordById(
+					((int*) ((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot].pad_68)[i]
+				);
 				if (!candidate) {
 					continue;
 				}
@@ -1535,7 +1545,7 @@ void ai_ScheduleLevelTraining(void)
 				cm_SendCopyEntityData(&msg);
 			}
 			flags[related_entity->entity_index.u16] = 1;
-			flags[((ENTITY_SLOT*) gm_EntitySlotTable)[slot].entity_index.u16] = 1;
+			flags[((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot].entity_index.u16] = 1;
 		}
 		else {
 			flags[slot] = 1;
@@ -1573,10 +1583,10 @@ void gm_CalcStudiumOffers(unsigned short* entity_id, STUDIUM_OFFER* offers)
 	max = 0;
 	for (i = 0; i < 3; i++) {
 		dist[i] = gm_GetTileDistance(
-			((Player*) gm_TownTable)[0].x,
-			((Player*) gm_TownTable)[0].y,
-			((Player*) gm_TownTable)[i + 1].x,
-			((Player*) gm_TownTable)[i + 1].y
+			((Player*) gm_TownBaseBlock.gm_TownTable)[0].x,
+			((Player*) gm_TownBaseBlock.gm_TownTable)[0].y,
+			((Player*) gm_TownBaseBlock.gm_TownTable)[i + 1].x,
+			((Player*) gm_TownBaseBlock.gm_TownTable)[i + 1].y
 		);
 		if (dist[i] > max) {
 			max = dist[i];

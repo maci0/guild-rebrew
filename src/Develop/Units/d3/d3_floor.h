@@ -10,8 +10,6 @@ void d3_FillWaterRegion(
 	unsigned char neue_region
 );
 
-extern float d3_FloorCellAxisZ[3];
-
 #include "Develop/Units/d3/d3_floor_chunk.h"
 
 #if defined(REBREW_GOLD)

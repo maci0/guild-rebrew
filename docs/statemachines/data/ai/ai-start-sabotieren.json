@@ -296,7 +296,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "doc": "The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at ai_StartSabotieren:28,51,99.",
+      "doc": "The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at ai_StartSabotieren:28,51,101.",
       "src": "ai_StartSabotieren:27"
     },
     {
@@ -366,7 +366,7 @@
         "gm_CheckPrivilege"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren:88",
+      "src": "ai_StartSabotieren:90",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -376,7 +376,7 @@
         "gm_CalcSkillDuelScore",
         "gm_RandomFloat01"
       ],
-      "src": "ai_StartSabotieren:89",
+      "src": "ai_StartSabotieren:91",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -384,7 +384,7 @@
       "to": "c-sub",
       "guard": "!roll_ok",
       "doc": "Request {type 0xe, a 2, b 1, f 0}, request code 0.",
-      "src": "ai_StartSabotieren:97"
+      "src": "ai_StartSabotieren:99"
     },
     {
       "from": "c-roll",
@@ -397,7 +397,7 @@
         "he_HasNoActiveAction0x88"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren:104",
+      "src": "ai_StartSabotieren:106",
       "doc": "Another event or action already affects the target, so sabotage is pointless now."
     },
     {
@@ -408,7 +408,7 @@
       ],
       "returns": "0x17",
       "doc": "The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}.",
-      "src": "ai_StartSabotieren:118"
+      "src": "ai_StartSabotieren:122"
     }
   ],
   "notes": [

@@ -249,7 +249,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunLoesegeldDialog:88",
+      "src": "d2_RunLoesegeldDialog:?",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {

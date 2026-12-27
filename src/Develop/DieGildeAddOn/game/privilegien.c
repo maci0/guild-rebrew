@@ -1,6 +1,9 @@
 /* clang-format off */
 #define gm_PrivilegeHandlers gm_PrivilegeHandlers_in_header
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Units/units_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -204,7 +207,8 @@ int gm_HandleCourtshipCommand(int entity, int* command)
 		}
 		else if (*command == 1 && *(char*) (entity + 2) == 6) {
 			for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
-				if (e->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) &gm_EntityIdField)) {
+				if (e->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c +
+											(int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)))) {
 					p = gm_LookupEntityRecordById(e->f_b0);
 					io_FormatTextBuffer((char*) command + 0x14, 0x1ce2, p->entity_index.u16);
 					goto done;
@@ -565,9 +569,9 @@ int he_HandleDivorceRequest(unsigned char* entity, int* request)
 		return 1;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
-			(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].class_166 != 0x12 ||
-			 ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].class_166 <= 0x15)) {
+		if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_index != 0xffff &&
+			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].class_166 != 0x12 ||
+			 ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].class_166 <= 0x15)) {
 			break;
 		}
 	}
@@ -2121,9 +2125,9 @@ void d2_ShowPrivilegMessage(char* x, int mode, int y)
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText(x);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	while (main_RunFrameLoop((void*) d2_ShowPrivilegMessage, y)) {
-		if (io_RightButtonReleased) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

@@ -20,6 +20,7 @@
 #define TranslateMessage TranslateMessage_in_header
 #define UpdateWindow UpdateWindow_in_header
 #include <stdlib.h>
+#include "Units/units_storage.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 #include <string.h>
@@ -56,7 +57,7 @@ extern struct Node* tp_VideoListHead;
 	((*(long(__stdcall**)(Com*, void*, void**)) VCOM(off)->vt)(VCOM(off), (void*) (iid), (void**) &VCOM(out)))
 #define VIDEO_FAIL()                                                                                                   \
 	ReleaseVideoInterfaces((char*) v);                                                                                 \
-	FreeVideoListNode((char*) v);                                                                                      \
+	FreeVideoListNode((struct Node*) v);                                                                               \
 	return 0
 
 typedef struct VIDEO_CONTROL VIDEO_CONTROL;
@@ -96,7 +97,7 @@ typedef struct {
 	Com* com[11]; /* interface pointers, 0x11c..0x144 */
 } MovieClient;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* SIZE 0x10 */
 typedef struct {
 	int left;
@@ -290,7 +291,7 @@ extern const GUID IID_IMediaEventEx;
 extern const GUID IID_IMediaControl;
 extern const GUID CLSID_FilterGraph;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 extern char CLSID_OverlayMixer[];
 extern char IID_IDDrawExclModeVideo[];
 extern char IID_IDirectDraw7[];
@@ -317,8 +318,7 @@ Node* AllocVideoListNode(void);
 char* FindVideoByWindow(void* hwnd);
 
 struct Node* tp_VideoListHead = 0;
-short main_MovieWindowClassAtom;
-int main_NextVideoId;
+MOVIE_STORAGE movie_Storage;
 
 /* ADDRESS: GOLDTL 0x0041e530 */
 /* ADDRESS: GOLD 0x00422c90 */
@@ -334,14 +334,14 @@ LRESULT CALLBACK VideoWindowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 
 	switch (msg) {
 	case WM_DESTROY:
-		video = FindVideoByWindow(hwnd);
+		video = (VIDEO_LIST_NODE*) FindVideoByWindow(hwnd);
 		if (video != 0) {
 			CloseVideo(video->video_id);
 		}
 		break;
 	case WM_KEYDOWN:
 		if (wp == VK_SPACE || wp == VK_ESCAPE) {
-			video = FindVideoByWindow(hwnd);
+			video = (VIDEO_LIST_NODE*) FindVideoByWindow(hwnd);
 			if (video != 0) {
 				ctrl = *(VIDEO_CONTROL**) (((char*) video) + 0x120);
 				((void(__stdcall*)(VIDEO_CONTROL*)) ctrl->vt->fn[9])(ctrl);
@@ -384,8 +384,8 @@ void main_LeaveMovieStateUnchanged(void)
 int main_InitComMovieState(void)
 {
 	CoInitialize(0);
-	main_NextVideoId = 0x29a;
-	main_MovieWindowClassAtom = 0;
+	movie_Storage.main_NextVideoId = 0x29a;
+	movie_Storage.main_MovieWindowClassAtom = 0;
 	return 1;
 }
 
@@ -408,7 +408,6 @@ void ShutdownVideo(void)
 	CoUninitialize();
 }
 
-#define FreeVideoListNode ((void (*)(char*)) FreeVideoListNode)
 /* ADDRESS: GOLDTL 0x0041e680 */
 /* ADDRESS: GOLD 0x00422dc0 */
 /* ADDRESS: GOLDDE 0x00422dc0 */
@@ -432,7 +431,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 	if (fp != 0) {
 		fclose(fp);
 		if (hwnd == 0) {
-			if (main_MovieWindowClassAtom == 0) {
+			if (movie_Storage.main_MovieWindowClassAtom == 0) {
 				memset((char*) &wc + 4, 0, 0x2c);
 				wc.cbSize = 0x30;
 				wc.hbrBackground = 0;
@@ -440,7 +439,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 				wc.lpfnWndProc = VideoWindowProc;
 				wc.lpszClassName = "MOVIEWNDCLASS";
 				wc.hInstance = (HINSTANCE) inst;
-				main_MovieWindowClassAtom = RegisterClassExA(&wc);
+				movie_Storage.main_MovieWindowClassAtom = RegisterClassExA(&wc);
 			}
 			if (flags & 0x80) {
 				hwnd = CreateWindowExA(
@@ -588,8 +587,8 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 					) < 0) {
 					VIDEO_FAIL();
 				}
-				v->id = main_NextVideoId;
-				result = main_NextVideoId++;
+				v->id = movie_Storage.main_NextVideoId;
+				result = movie_Storage.main_NextVideoId++;
 				if (flags & 8) {
 					(*(long(__stdcall**)(Com*, void*, int, int))(VCOM(0x124)->vt + 0x34 / 4))(
 						VCOM(0x124),
@@ -608,10 +607,8 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 	}
 	return result;
 }
-#undef FreeVideoListNode
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define FreeVideoListNode ((void (*)(char*)) FreeVideoListNode)
+#if !defined(REBREW_GOLD)
 /* Starts playback of a video file: opens the DirectDraw surface and the
    DirectShow filter graph, then places the video window. Returns the new
    client id, or 0 on failure. */
@@ -745,7 +742,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					VIDEO_FAIL();
 				}
 				if (flags & 2) {
-					GetClientRect(hwnd, &rc);
+					GetClientRect(hwnd, (MOVIE_RECT*) &rc);
 					if (flags & 4) {
 						if ((*(long(__stdcall**)(Com*, int*, int*))(VCOM(0x128)->vt + 0x88 / 4))(
 								VCOM(0x128),
@@ -766,7 +763,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 						rc.right = x + w;
 						rc.bottom = y + h;
 						if (flags & 1) {
-							GetClientRect(hwnd, &client);
+							GetClientRect(hwnd, (MOVIE_RECT*) &client);
 							rc.left = ((client.right - client.left) >> 1) - ((rc.right - rc.left) >> 1);
 							rc.top = ((client.bottom - client.top) >> 1) - ((rc.bottom - rc.top) >> 1);
 						}
@@ -781,7 +778,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 						}
 						h = (double) (vid_h * w) / (double) vid_w;
 						if (flags & 1) {
-							GetClientRect(hwnd, &client);
+							GetClientRect(hwnd, (MOVIE_RECT*) &client);
 							rc.left = ((client.right - client.left) >> 1) - (w >> 1);
 							rc.top = ((client.bottom - client.top) >> 1) - (h >> 1);
 							rc.right = rc.left + w;
@@ -796,7 +793,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					}
 				}
 				else {
-					GetClientRect(hwnd, &rc);
+					GetClientRect(hwnd, (MOVIE_RECT*) &rc);
 					if ((*(long(__stdcall**)(Com*, int*, int*))(VCOM(0x128)->vt + 0x88 / 4))(
 							VCOM(0x128),
 							&vid_w,
@@ -818,8 +815,8 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					) < 0) {
 					VIDEO_FAIL();
 				}
-				v->id = main_NextVideoId;
-				id = main_NextVideoId++;
+				v->id = movie_Storage.main_NextVideoId;
+				id = movie_Storage.main_NextVideoId++;
 				if (flags & 8) {
 					(*(long(__stdcall**)(Com*, void*, int, int))(VCOM(0x124)->vt + 0x34 / 4))(
 						VCOM(0x124),
@@ -836,7 +833,6 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 	}
 	return id;
 }
-#undef FreeVideoListNode
 
 int IsVideoWindowed(int videoId)
 {
@@ -874,7 +870,7 @@ int GetVideoWindow(int id)
 {
 	VIDEO_LIST_NODE* videoNode;
 
-	videoNode = FindVideoById(id);
+	videoNode = (VIDEO_LIST_NODE*) FindVideoById(id);
 	if (videoNode != 0) {
 		return (int) videoNode->window_handle;
 	}
@@ -894,7 +890,7 @@ int PlayVideo(int id)
 	long hr;
 	struct VIDEO_PUMP_MSG msg;
 
-	v = FindVideoById(id);
+	v = (VIDEO_LIST_NODE*) FindVideoById(id);
 	if (v != 0) {
 		ShowWindow(v->window_handle, 5);
 		BringWindowToTop(v->window_handle);
@@ -935,7 +931,7 @@ int PauseVideo(int* videoId)
 	int* video;
 	int* iface;
 
-	video = FindVideoById(videoId);
+	video = (int*) FindVideoById((int) videoId);
 	if (video != 0) {
 		iface = (int*) video[0x120 / 4];
 		return (*(VIDEO_PAUSE_FN*) (*iface + 0x20))(iface) >= 0;
@@ -948,7 +944,7 @@ int StopVideo(int videoId)
 	VIDEO_LIST_NODE* node;
 	void* obj;
 
-	node = FindVideoById(videoId);
+	node = (VIDEO_LIST_NODE*) FindVideoById(videoId);
 	if (node != 0) {
 		obj = node->media_control;
 		return ((VIDEO_STOP_FN) ((int*) *(int*) obj)[9])(obj) == 0;
@@ -1001,7 +997,7 @@ int SetVideoUserData(int id, int data)
 {
 	VIDEO_LIST_NODE* node;
 
-	node = FindVideoById(id);
+	node = (VIDEO_LIST_NODE*) FindVideoById(id);
 	if (node != 0) {
 		node->user_data = data;
 		return 1;
@@ -1063,7 +1059,7 @@ int FitVideoToWindow(int id)
 	v = FindVideoById(id);
 	if (v != 0) {
 		if (*(int*) (v + 0xc) & 2) {
-			GetClientRect(*(void**) (v + 0x114), &rc);
+			GetClientRect(*(void**) (v + 0x114), (MOVIE_RECT*) &rc);
 			if (*(int*) (v + 0xc) & 4) {
 				hr = (*(struct VIDEO_WIN_OBJ**) (v + 0x128))
 						 ->vtbl->GetVideoSize(*(struct VIDEO_WIN_OBJ**) (v + 0x128), &x, &w);
@@ -1091,7 +1087,7 @@ int FitVideoToWindow(int id)
 			if (hr < 0) {
 				return 0;
 			}
-			GetClientRect(*(void**) (v + 0x114), &rc);
+			GetClientRect(*(void**) (v + 0x114), (MOVIE_RECT*) &rc);
 			win = *(struct VIDEO_WIN_OBJ**) (v + 0x130);
 			x = ((rc.right - rc.left) >> 1) - (w >> 1);
 			y = ((rc.bottom - rc.top) >> 1) - (h >> 1);

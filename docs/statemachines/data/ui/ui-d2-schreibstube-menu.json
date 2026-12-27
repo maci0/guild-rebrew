@@ -117,7 +117,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSchreibstubeMenu:26",
+      "src": "d2_RunSchreibstubeMenu:31",
       "calls": [
         "d2_ShowPersonalbuch"
       ],
@@ -131,7 +131,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSchreibstubeMenu:29",
+      "src": "d2_RunSchreibstubeMenu:34",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -145,7 +145,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSchreibstubeMenu:32",
+      "src": "d2_RunSchreibstubeMenu:37",
       "calls": [
         "d2_RunProduktionDialog"
       ],
@@ -159,7 +159,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSchreibstubeMenu:35",
+      "src": "d2_RunSchreibstubeMenu:40",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -173,7 +173,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchreibstubeMenu:38",
+      "src": "d2_RunSchreibstubeMenu:43",
       "calls": [
         "d2_OpenMeisterbriefDialog"
       ],

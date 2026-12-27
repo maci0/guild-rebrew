@@ -148,7 +148,7 @@
     "d3_EndCameraAndUiMode"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGesetzbuchDialog:90"
+   "src": "d2_RunGesetzbuchDialog:?"
   }
  ],
  "notes": [

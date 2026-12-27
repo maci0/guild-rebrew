@@ -250,14 +250,14 @@
       "from": "reset",
       "to": "disc-check",
       "doc": "Flagged events are dispatched and the disc check decides how to go on.",
-      "src": "gm_RunRoundUpdate:29"
+      "src": "gm_RunRoundUpdate:30"
     },
     {
       "from": "disc-check",
       "to": "disc-prompt",
       "guard": "!multiplayer && disc_roll > 6 && !disc_ok",
       "doc": "The disc is missing, so the player is asked to insert it.",
-      "src": "gm_RunRoundUpdate:31",
+      "src": "gm_RunRoundUpdate:32",
       "calls": [
         "CheckGameDisc",
         "io_FormatTextBuffer",
@@ -281,7 +281,7 @@
         "d2_DestroyForm"
       ],
       "doc": "No check this round, or the disc is present. In a network game the machines wait for each other first (sync 0x24087). The round start form is shown only when the round forms may be shown.",
-      "src": "gm_RunRoundUpdate:50"
+      "src": "gm_RunRoundUpdate:51"
     },
     {
       "from": "disc-prompt",
@@ -295,7 +295,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "The player cancelled the prompt and the game quits to the menu.",
-      "src": "gm_RunRoundUpdate:37"
+      "src": "gm_RunRoundUpdate:38"
     },
     {
       "from": "disc-prompt",
@@ -303,14 +303,14 @@
       "event": "box-closed",
       "guard": "disc_ok",
       "doc": "The disc was found on the retry.",
-      "src": "gm_RunRoundUpdate:43"
+      "src": "gm_RunRoundUpdate:44"
     },
     {
       "from": "disc-prompt",
       "to": "disc-prompt",
       "event": "box-closed",
       "doc": "Still no disc: wait one second and ask again.",
-      "src": "gm_RunRoundUpdate:42"
+      "src": "gm_RunRoundUpdate:43"
     },
     {
       "from": "season-prices",
@@ -319,7 +319,7 @@
         "gm_PushCityHistorySample"
       ],
       "doc": "A sample of the city figures is stored for the history charts.",
-      "src": "gm_RunRoundUpdate:99"
+      "src": "gm_RunRoundUpdate:102"
     },
     {
       "from": "cutscenes",
@@ -335,7 +335,7 @@
         "gm_UpdateAllTownSeasonPrices"
       ],
       "doc": "The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season.",
-      "src": "gm_RunRoundUpdate:74"
+      "src": "gm_RunRoundUpdate:75"
     },
     {
       "from": "owner-pass",
@@ -345,7 +345,7 @@
         "gm_RefreshEntityChainStats"
       ],
       "doc": "All owners are settled; now the characters themselves are updated.",
-      "src": "gm_RunRoundUpdate:114"
+      "src": "gm_RunRoundUpdate:117"
     },
     {
       "from": "people-pass",
@@ -354,7 +354,7 @@
         "gm_AdvanceRoundCounters"
       ],
       "doc": "The yearly statistics are closed after ageing is done.",
-      "src": "gm_RunRoundUpdate:120"
+      "src": "gm_RunRoundUpdate:123"
     },
     {
       "from": "counters",
@@ -369,7 +369,7 @@
         "gm_UpdateEconomyStats"
       ],
       "doc": "With the counters advanced, money, offices and titles are settled.",
-      "src": "gm_RunRoundUpdate:121"
+      "src": "gm_RunRoundUpdate:124"
     },
     {
       "from": "host-check",
@@ -380,7 +380,7 @@
         "gm_UpdateOwnerBuildings"
       ],
       "doc": "The host starts the yearly passes. Settled Straftaten (crimes) are pruned first.",
-      "src": "gm_RunRoundUpdate:101"
+      "src": "gm_RunRoundUpdate:104"
     },
     {
       "from": "host-check",
@@ -389,13 +389,13 @@
         "gm_AdvanceRoundCounters"
       ],
       "doc": "A client only advances its round counters (mode 2) and waits for the data of the host.",
-      "src": "gm_RunRoundUpdate:158"
+      "src": "gm_RunRoundUpdate:161"
     },
     {
       "from": "client-counters",
       "to": "wrapup",
       "doc": "The client has nothing more to compute.",
-      "src": "gm_RunRoundUpdate:158"
+      "src": "gm_RunRoundUpdate:161"
     },
     {
       "from": "host-passes",
@@ -404,7 +404,7 @@
         "gm_GetDisasterState"
       ],
       "doc": "After the economy pass the disaster scheduler gets its turn.",
-      "src": "gm_RunRoundUpdate:139"
+      "src": "gm_RunRoundUpdate:142"
     },
     {
       "from": "disaster",
@@ -415,13 +415,13 @@
         "gm_ReplenishOfficeCandidates"
       ],
       "doc": "Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker).",
-      "src": "gm_RunRoundUpdate:146"
+      "src": "gm_RunRoundUpdate:149"
     },
     {
       "from": "sync",
       "to": "wrapup",
       "doc": "The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up.",
-      "src": "gm_RunRoundUpdate:155"
+      "src": "gm_RunRoundUpdate:158"
     },
     {
       "from": "wrapup",
@@ -432,7 +432,7 @@
         "d3snd_QueueSound"
       ],
       "doc": "The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang.",
-      "src": "gm_RunRoundUpdate:172"
+      "src": "gm_RunRoundUpdate:175"
     },
     {
       "from": "wrapup",
@@ -442,7 +442,7 @@
         "gm_ApplyHourlyEntityUpdates"
       ],
       "doc": "When the round forms may be shown, any history scroll due this year is shown (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts.",
-      "src": "gm_RunRoundUpdate:190"
+      "src": "gm_RunRoundUpdate:193"
     },
     {
       "from": "final-scroll",
@@ -457,7 +457,7 @@
         "gm_ApplyHourlyEntityUpdates"
       ],
       "doc": "The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before returning.",
-      "src": "gm_RunRoundUpdate:187"
+      "src": "gm_RunRoundUpdate:190"
     }
   ],
   "notes": [

@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <string.h>
+#include "Units/units_storage.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include "Develop/Units/vfs/txt_text_entries.h"
@@ -12,14 +13,15 @@
 
 char main_IniLanguage[64] = "german";
 
-extern char txt_TextSourceDir[0x100];
-
 /* ADDRESS: GOLD 0x0143a1c0 */
+char txt_OutputRootDir[256];
+char txt_InputPath[256];
+TEXT_RECORDTABLES text_RecordTables;
+TEXT_FULLTABLES text_FullTables;
 /* ADDRESS: GOLDTL 0x014a5320 */
 /* ADDRESS: GOLDDETL 0x0144a280 */
-char* txt_TextEntries[txt_TEXT_ENTRY_COUNT];
+TEXT_ENTRY_TABLE txt_TextTable;
 int hst_CommandlineErrorFlag;
-int txt_LabelEntryIndices[txt_TEXT_ENTRY_COUNT];
 
 /* --- io_SelectDelimitedString.c --- */
 /* ADDRESS: GOLDTL 0x0042b2f0 */
@@ -81,9 +83,9 @@ int txt_FindLabelIndex(const char* name)
 {
 	int i;
 
-	for (i = 0; txt_LabelNames[i] != 0 && i < 0x47ff; i++) {
-		if (strcmpi(txt_LabelNames[i], name) == 0) {
-			return txt_LabelEntryIndices[i];
+	for (i = 0; text_RecordTables.txt_LabelNames[i] != 0 && i < 0x47ff; i++) {
+		if (strcmpi(text_RecordTables.txt_LabelNames[i], name) == 0) {
+			return txt_TextTable.txt_LabelEntryIndices[i];
 		}
 	}
 	return -1;
@@ -107,7 +109,7 @@ void txt_GenerateTextIndexHeader(void)
 
 	i = 0;
 	do {
-		c = txt_TextSourceDir[i];
+		c = txt_InputPath[i];
 		path[i] = c;
 		i++;
 	} while (c != 0);
@@ -115,7 +117,7 @@ void txt_GenerateTextIndexHeader(void)
 	out = fopen(path, "wt");
 	i = 0;
 	do {
-		c = txt_TextSourceDir[i];
+		c = txt_InputPath[i];
 		path[i] = c;
 		i++;
 	} while (c != 0);
@@ -152,7 +154,7 @@ void txt_GenerateTextIndexHeader(void)
 	fclose(in);
 	i = 0;
 	do {
-		c = txt_TextSourceDir[i];
+		c = txt_InputPath[i];
 		path[i] = c;
 		i++;
 	} while (c != 0);
@@ -349,12 +351,12 @@ int txt_ParseTextVariants(char* text, int index)
 		strcat((char*) ((int) txt_TextBuffer + (txt_EntryCount << 12)), secondVariantEntries[i]);
 		txt_TextBufferSize = txt_TextBufferSize + strlen(secondVariantEntries[i]);
 	}
-	txt_EntryVariantKinds[txt_EntryCount] = kind;
+	text_RecordTables.txt_EntryVariantKinds[txt_EntryCount] = kind;
 	sprintf(
-		txt_TextRecords[txt_EntryCount],
+		text_RecordTables.txt_TextRecords[txt_EntryCount],
 		"%s+%i",
-		txt_FullLabelNames[index - 1],
-		txt_EntryCount - txt_LabelEntryIndices[index - 1]
+		text_FullTables.txt_FullLabelNames[index - 1],
+		txt_EntryCount - txt_TextTable.txt_LabelEntryIndices[index - 1]
 	);
 	txt_TextBufferSize = txt_TextBufferSize + 1;
 	txt_EntryCount = txt_EntryCount + 1;
@@ -379,13 +381,12 @@ void txt_ParseRandomText(char* s)
 			ReportMessage("txt_ParseRandomText(): Syntax error...");
 		}
 	}
-	txt_EntryVariantKinds[txt_EntryCount] = kind;
+	text_RecordTables.txt_EntryVariantKinds[txt_EntryCount] = kind;
 }
 
 #if defined(REBREW_GOLD)
 /* --- txt_LoadTextDefinitionList.c --- */
 extern int txt_EntryCount;
-extern char txt_TextSourceDir[];
 
 int txt_LoadTextPointerTable(const char*);
 
@@ -406,11 +407,11 @@ int txt_LoadTextDefinitionList(const char* path)
 	txt_EntryCount = 0;
 	slash = strrchr(path, '\\');
 	if (slash != 0) {
-		memcpy((void*) txt_TextSourceDir, path, slash - path + 1);
-		txt_TextSourceDir[slash - path + 1] = 0;
+		memcpy((void*) txt_InputPath, path, slash - path + 1);
+		txt_InputPath[slash - path + 1] = 0;
 	}
 	else {
-		txt_TextSourceDir[0] = ""[0];
+		txt_InputPath[0] = ""[0];
 	}
 	stream = fopen(path, "rt");
 	if (stream == 0) {
@@ -469,9 +470,6 @@ typedef struct {
 	char pad6c[8];
 } TextBank_42bf20;
 
-extern char txt_ResourceOutputDir[0x100];
-extern char txt_HeaderFileName[0x100];
-extern char txt_TextRecords[][0x50];
 extern int txt_LabelCount;
 
 void m_FreeTracked(void* p);
@@ -481,7 +479,7 @@ char* itoa(int value, char* buf, int radix);
 /* The scratch buffer holds 0x4800 texts of 0x1000 bytes each. */
 #define TEXT_TABLE ((char (*)[0x4800][0x1000]) txt_TextBuffer)
 
-#define BANK(i) ((TextBank_42bf20*) txt_TextBanks)[i]
+#define BANK(i) ((TextBank_42bf20*) text_FullTables.txt_TextBanks)[i]
 
 /* Inferred name: compiles text definitions, resources and their C header. */
 
@@ -549,41 +547,41 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		MessageBoxA((HWND) 0, "Konnte speicher nicht reservieren!", "txt_OpenText", 0x30);
 		return 0;
 	}
-	memset(txt_FullLabelNames, 0, 0x168000);
+	memset(text_FullTables.txt_FullLabelNames, 0, 0x168000);
 	memset(txt_TextBuffer, 0, 0x4800000);
-	memset(txt_TextRecords, 0, 0x168000);
-	memset(txt_LabelNames, 0, 0x168000);
-	memset(txt_TextEntries, 0, 0x12000);
-	memset(txt_TextBanks, 0, 0x3a00);
-	memset(txt_EntryVariantKinds, 0, 0x12000);
+	memset(text_RecordTables.txt_TextRecords, 0, 0x168000);
+	memset(text_RecordTables.txt_LabelNames, 0, 0x168000);
+	memset(txt_TextTable.txt_TextEntries, 0, 0x12000);
+	memset(text_FullTables.txt_TextBanks, 0, 0x3a00);
+	memset(text_RecordTables.txt_EntryVariantKinds, 0, 0x12000);
 	txt_EntryCount = 0;
 	txt_TextBufferSize = 0;
 	for (scan_index = 0; scan_index < 0x4800; scan_index++) {
-		txt_EntryVariantKinds[scan_index] = 0xff;
+		text_RecordTables.txt_EntryVariantKinds[scan_index] = 0xff;
 	}
 
 	p = strrchr(definitionPath, '\\');
 	if (p != 0) {
-		memset(txt_ResourceOutputDir, 0, 0x100);
+		memset(txt_OutputRootDir, 0, 0x100);
 		memset(path, 0, 0x104);
 		memcpy(path, definitionPath, p - definitionPath + 1);
-		strcpy(txt_TextSourceDir, path);
-		strcat(txt_TextSourceDir, "text\\");
-		strcpy(txt_ResourceOutputDir, definitionPath);
-		p = strrchr(txt_ResourceOutputDir, '\\');
+		strcpy(txt_InputPath, path);
+		strcat(txt_InputPath, "text\\");
+		strcpy(txt_OutputRootDir, definitionPath);
+		p = strrchr(txt_OutputRootDir, '\\');
 		if (p != 0) {
 			*p = 0;
 		}
-		p = strrchr(txt_ResourceOutputDir, '\\');
+		p = strrchr(txt_OutputRootDir, '\\');
 		if (p != 0) {
 			*p = 0;
 		}
 		sprintf(path, "%s\\resources\\textbin_%s\\", main_IniLanguage);
-		strcpy(txt_ResourceOutputDir, path);
+		strcpy(txt_OutputRootDir, path);
 	}
 	else {
-		strcpy(txt_TextSourceDir, "text\\");
-		strcpy(txt_ResourceOutputDir, "\\project\\DieGilde\\gfx\\textbin\\");
+		strcpy(txt_InputPath, "text\\");
+		strcpy(txt_OutputRootDir, "\\project\\DieGilde\\gfx\\textbin\\");
 	}
 
 	fp = (FILE*) fopen(definitionPath, "rt");
@@ -616,7 +614,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*finish = 0;
-			strcpy(txt_ResourceOutputDir, start);
+			strcpy(txt_OutputRootDir, start);
 		}
 		start = strstr(line, "#headerfile");
 		if (start != 0) {
@@ -633,7 +631,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*finish = 0;
-			strcpy(txt_HeaderFileName, start);
+			strcpy(text_RecordTables.txt_HeaderFileName, start);
 		}
 		start = strstr(line, "#include");
 		if (start != 0) {
@@ -662,7 +660,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 
 	/* Pass 2: compile every listed text file into its binary resource. */
 	for (source_file_index = 0; source_file_index < source_file_count; source_file_index++) {
-		strcpy(line, txt_TextSourceDir);
+		strcpy(line, txt_InputPath);
 		fileName = included_source_paths[source_file_index];
 		strcat(line, fileName);
 		fp = (FILE*) fopen(line, "rt");
@@ -747,7 +745,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 						fclose(fp);
 						return 0;
 					}
-					txt_LabelEntryIndices[label_count] = txt_EntryCount;
+					txt_TextTable.txt_LabelEntryIndices[label_count] = txt_EntryCount;
 					label_end = scan_index;
 					if (txt_EntryCount == 0x71b) {
 						label_end = scan_index;
@@ -756,14 +754,14 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 						   line[label_end] != 0x20 && line[label_end] != 9) {
 						label_end++;
 					}
-					memset(txt_LabelNames[label_count], 0, 0x50);
-					strncpy(txt_LabelNames[label_count], line + scan_index, label_end - scan_index);
+					memset(text_RecordTables.txt_LabelNames[label_count], 0, 0x50);
+					strncpy(text_RecordTables.txt_LabelNames[label_count], line + scan_index, label_end - scan_index);
 					for (k = 0; k < 8; k++) {
 						if ((int) column_or_offset <= indentation_limits[k]) {
-							txt_LabelDepths[label_count] = k;
+							text_FullTables.txt_LabelDepths[label_count] = k;
 							memset(label_paths_by_depth[k], 0, 0x80);
 							indentation_limits[k] = column_or_offset;
-							memset(txt_FullLabelNames[label_count], 0, 0x50);
+							memset(text_FullTables.txt_FullLabelNames[label_count], 0, 0x50);
 							indentation_limits[k + 1] = column_or_offset + 0xa;
 							if (k == 0) {
 								strncpy(label_paths_by_depth[0], line + scan_index, label_end - scan_index);
@@ -778,7 +776,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 								strcpy(label_path_scratch, label_paths_by_depth[k - 1]);
 								strcat(label_path_scratch, label_paths_by_depth[k]);
 							}
-							strcpy(txt_FullLabelNames[label_count], label_paths_by_depth[k]);
+							strcpy(text_FullTables.txt_FullLabelNames[label_count], label_paths_by_depth[k]);
 							label_count++;
 							if (label_count > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", lineNo);
@@ -898,10 +896,13 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					column_or_offset--;
 					break;
 				case ';':
-					strcpy(txt_TextRecords[txt_EntryCount], txt_FullLabelNames[label_count - 1]);
-					strcat(txt_TextRecords[txt_EntryCount], "+");
-					itoa(txt_EntryCount - txt_LabelEntryIndices[label_count - 1], decimal_index_text, 10);
-					strcat(txt_TextRecords[txt_EntryCount], decimal_index_text);
+					strcpy(
+						text_RecordTables.txt_TextRecords[txt_EntryCount],
+						text_FullTables.txt_FullLabelNames[label_count - 1]
+					);
+					strcat(text_RecordTables.txt_TextRecords[txt_EntryCount], "+");
+					itoa(txt_EntryCount - txt_TextTable.txt_LabelEntryIndices[label_count - 1], decimal_index_text, 10);
+					strcat(text_RecordTables.txt_TextRecords[txt_EntryCount], decimal_index_text);
 					txt_TextBufferSize++;
 					if (++txt_EntryCount > 0x4800) {
 						MessageBoxA((HWND) 0, "Zuviele Textenums!", "txt_OpenText", 0x30);
@@ -935,19 +936,19 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				(*TEXT_TABLE)[scan_index],
 				strlen((*TEXT_TABLE)[scan_index]) + 1
 			);
-			txt_TextEntries[scan_index] = BANK(source_file_index).text + text_offset;
+			txt_TextTable.txt_TextEntries[scan_index] = BANK(source_file_index).text + text_offset;
 			text_offset += strlen((*TEXT_TABLE)[scan_index]) + 1;
 			if (text_offset > txt_TextBufferSize) {
 				ReportMessage("txt_OpenText():Zugriffsverletzung!");
 			}
 			text_length = strlen((*TEXT_TABLE)[scan_index]);
 			for (k = 0; k < text_length; k++) {
-				if (txt_TextEntries[scan_index][k] == '|') {
-					txt_TextEntries[scan_index][k] = 0;
+				if (txt_TextTable.txt_TextEntries[scan_index][k] == '|') {
+					txt_TextTable.txt_TextEntries[scan_index][k] = 0;
 				}
 			}
 		}
-		strcpy(line, txt_ResourceOutputDir);
+		strcpy(line, txt_OutputRootDir);
 		strcat(line, fileName);
 		q = strrchr(line, '.');
 		if (q != 0) {
@@ -974,14 +975,14 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		fwrite(&BANK(source_file_index).first, 4, 1, fp);
 		fwrite(&BANK(source_file_index).count, 4, 1, fp);
 		for (scan_index = first_source_entry; scan_index < txt_EntryCount; scan_index++) {
-			text_offset = txt_TextEntries[scan_index] - BANK(source_file_index).text;
+			text_offset = txt_TextTable.txt_TextEntries[scan_index] - BANK(source_file_index).text;
 			fwrite(&text_offset, 4, 1, fp);
 		}
 		for (scan_index = first_source_entry; scan_index < txt_EntryCount; scan_index++) {
-			fwrite(txt_TextRecords[scan_index], 0x50, 1, fp);
+			fwrite(text_RecordTables.txt_TextRecords[scan_index], 0x50, 1, fp);
 		}
 		for (scan_index = first_source_entry; scan_index < txt_EntryCount; scan_index++) {
-			fwrite(&txt_EntryVariantKinds[scan_index], 1, 1, fp);
+			fwrite(&text_RecordTables.txt_EntryVariantKinds[scan_index], 1, 1, fp);
 		}
 		fwrite(&txt_TextBufferSize, 4, 1, fp);
 		fwrite(BANK(source_file_index).text, txt_TextBufferSize, 1, fp);
@@ -993,8 +994,8 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 
 	/* Pass 3: write the C header for the compiled resources. */
 	if (writeHeader != 0) {
-		strcpy(line, txt_TextSourceDir);
-		strcat(line, txt_HeaderFileName);
+		strcpy(line, txt_InputPath);
+		strcat(line, text_RecordTables.txt_HeaderFileName);
 		fp = (FILE*) fopen(line, "wt");
 		if (fp == 0) {
 			MessageBoxA((HWND) 0, "Could not write HeaderFile!", "txt_OpenText", 0x30);
@@ -1007,9 +1008,9 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			for (scan_index = 0; scan_index < label_count; scan_index++) {
 				memset(line, 0, 0xc8);
 				strcpy(line, "#define ");
-				strcat(line, txt_FullLabelNames[scan_index]);
+				strcat(line, text_FullTables.txt_FullLabelNames[scan_index]);
 				strcat(line, "  ");
-				itoa(txt_LabelEntryIndices[scan_index], decimal_index_text, 10);
+				itoa(txt_TextTable.txt_LabelEntryIndices[scan_index], decimal_index_text, 10);
 				strcat(line, decimal_index_text);
 				strcat(line, "\n");
 				fputs(line, fp);
@@ -1053,11 +1054,11 @@ int txt_LoadTextFileDefinition(char* path)
 	p = strrchr(path, '\\');
 	if (p) {
 		len = (p - path);
-		memcpy(txt_TextSourceDir, path, len + 1);
-		txt_TextSourceDir[len + 1] = 0;
+		memcpy(txt_InputPath, path, len + 1);
+		txt_InputPath[len + 1] = 0;
 	}
 	else {
-		txt_TextSourceDir[0] = ""[0];
+		txt_InputPath[0] = ""[0];
 	}
 	f = (char*) fopen(path, "rt");
 	n = 0;
@@ -1120,8 +1121,6 @@ typedef struct {
 	char pad6c[8];
 } TextBank_42bf20;
 
-extern char txt_ResourceOutputDir[0x100];
-extern char txt_HeaderFileName[0x100];
 extern int txt_LabelCount;
 
 void m_FreeTracked(void* p);
@@ -1129,7 +1128,7 @@ void m_FreeTracked(void* p);
 /* Reads the stdio EOF flag at FILE+0xc. */
 #define STREAM_FLAG(f) (*(int*) ((char*) (f) + 0xc))
 
-#define BANK(i) ((TextBank_42bf20*) txt_TextBanks)[i]
+#define BANK(i) ((TextBank_42bf20*) text_FullTables.txt_TextBanks)[i]
 
 /* The text buffer holds 0x4800 rows of 0x1000 bytes. */
 #define TEXT_ROWS ((char (*)[0x4800][0x1000]) txt_TextBuffer)
@@ -1189,43 +1188,43 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		MessageBoxA((HWND) 0, "Konnte speicher nicht reservieren!", "txt_OpenText", 0x30);
 		return 0;
 	}
-	memset(txt_FullLabelNames, 0, 0x168000);
+	memset(text_FullTables.txt_FullLabelNames, 0, 0x168000);
 	for (j = 0; j < 0x1200000; j++) {
 		((int*) cursor)[j] = 0;
 	}
-	memset(txt_TextRecords, 0, 0x168000);
-	memset(txt_LabelNames, 0, 0x168000);
+	memset(text_RecordTables.txt_TextRecords, 0, 0x168000);
+	memset(text_RecordTables.txt_LabelNames, 0, 0x168000);
 	for (j = 0; j < 0x4800; j++) {
-		txt_TextEntries[j] = 0;
+		txt_TextTable.txt_TextEntries[j] = 0;
 	}
 	for (j = 0; j < 0xe80; j++) {
-		((int*) txt_TextBanks)[j] = 0;
+		((int*) text_FullTables.txt_TextBanks)[j] = 0;
 	}
 #if defined(REBREW_GOLDDETL)
 	for (j = 0; j < 0x4800; j++) {
-		txt_EntryVariantKinds[j] = 0;
+		text_RecordTables.txt_EntryVariantKinds[j] = 0;
 	}
 #endif
 	txt_EntryCount = 0;
 	txt_TextBufferSize = 0;
 	for (zeilen_pos = 0; zeilen_pos < 0x4800; zeilen_pos++) {
-		txt_EntryVariantKinds[zeilen_pos] = 0xff;
+		text_RecordTables.txt_EntryVariantKinds[zeilen_pos] = 0xff;
 	}
 
 	cursor = strrchr(definitionPath, '\\');
 	if (cursor != 0) {
-		memset(txt_ResourceOutputDir, 0, 0x100);
+		memset(txt_OutputRootDir, 0, 0x100);
 		memset(path, 0, 0x104);
 		memcpy(path, definitionPath, cursor - definitionPath + 1);
-		strcpy(txt_TextSourceDir, path);
-		strcat(txt_TextSourceDir, "text\\");
+		strcpy(txt_InputPath, path);
+		strcat(txt_InputPath, "text\\");
 #if defined(REBREW_GOLDDETL)
 		{
 			char* src;
 			int off;
 			char c;
 			src = definitionPath;
-			off = txt_ResourceOutputDir - definitionPath;
+			off = txt_OutputRootDir - definitionPath;
 			do {
 				c = *src;
 				*(off + src) = c;
@@ -1233,22 +1232,22 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 			} while (c != 0);
 		}
 #else
-		strcpy(txt_ResourceOutputDir, definitionPath);
+		strcpy(txt_OutputRootDir, definitionPath);
 #endif
-		cursor = strrchr(txt_ResourceOutputDir, '\\');
+		cursor = strrchr(txt_OutputRootDir, '\\');
 		if (cursor != 0) {
 			*cursor = 0;
 		}
-		cursor = strrchr(txt_ResourceOutputDir, '\\');
+		cursor = strrchr(txt_OutputRootDir, '\\');
 		if (cursor != 0) {
 			*cursor = 0;
 		}
 		sprintf(path, "%s\\resources\\textbin_%s\\", main_IniLanguage);
-		strcpy(txt_ResourceOutputDir, path);
+		strcpy(txt_OutputRootDir, path);
 	}
 	else {
-		strcpy(txt_TextSourceDir, "text\\");
-		strcpy(txt_ResourceOutputDir, "\\project\\DieGilde\\gfx\\textbin\\");
+		strcpy(txt_InputPath, "text\\");
+		strcpy(txt_OutputRootDir, "\\project\\DieGilde\\gfx\\textbin\\");
 	}
 
 	fp = (FILE*) fopen(definitionPath, "rt");
@@ -1282,7 +1281,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*name_end = 0;
-			strcpy(txt_ResourceOutputDir, name_start);
+			strcpy(txt_OutputRootDir, name_start);
 		}
 		directive = strstr(line, "#headerfile");
 		if (directive != 0) {
@@ -1300,7 +1299,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*name_end = 0;
-			strcpy(txt_HeaderFileName, name_start);
+			strcpy(text_RecordTables.txt_HeaderFileName, name_start);
 		}
 		directive = strstr(line, "#include");
 		if (directive != 0) {
@@ -1331,7 +1330,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 
 	/* Pass 2: compile every listed text file into its binary resource. */
 	for (datei_index = 0; datei_index < datei_zahl; datei_index++) {
-		strcpy(line, txt_TextSourceDir);
+		strcpy(line, txt_InputPath);
 		datei_name = included_source_paths[datei_index];
 		strcat(line, datei_name);
 		fp = (FILE*) fopen(line, "rt");
@@ -1421,7 +1420,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 						fclose(fp);
 						return 0;
 					}
-					txt_LabelEntryIndices[label_count] = txt_EntryCount;
+					txt_TextTable.txt_LabelEntryIndices[label_count] = txt_EntryCount;
 					ende_pos = zeilen_pos;
 					if (txt_EntryCount == 0x71b) {
 						ende_pos = zeilen_pos;
@@ -1430,15 +1429,15 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 						   line[ende_pos] != 9) {
 						ende_pos++;
 					}
-					memset(txt_LabelNames[label_count], 0, 0x50);
+					memset(text_RecordTables.txt_LabelNames[label_count], 0, 0x50);
 					name_laenge = ende_pos - zeilen_pos;
-					strncpy(txt_LabelNames[label_count], line + zeilen_pos, name_laenge);
+					strncpy(text_RecordTables.txt_LabelNames[label_count], line + zeilen_pos, name_laenge);
 					for (k = 0; k < 8; k++) {
 						if (spalten_pos <= indentation_limits[k]) {
-							txt_LabelDepths[label_count] = k;
+							text_FullTables.txt_LabelDepths[label_count] = k;
 							memset(label_paths_by_depth[k], 0, 0x80);
 							indentation_limits[k] = spalten_pos;
-							memset(txt_FullLabelNames[label_count], 0, 0x50);
+							memset(text_FullTables.txt_FullLabelNames[label_count], 0, 0x50);
 							indentation_limits[k + 1] = spalten_pos + 0xa;
 							if (k == 0) {
 								strncpy(label_paths_by_depth[0], line + zeilen_pos, ende_pos - zeilen_pos);
@@ -1453,7 +1452,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 								strcpy(label_pfad, label_paths_by_depth[k - 1]);
 								strcat(label_pfad, label_paths_by_depth[k]);
 							}
-							strcpy(txt_FullLabelNames[label_count], label_paths_by_depth[k]);
+							strcpy(text_FullTables.txt_FullLabelNames[label_count], label_paths_by_depth[k]);
 							label_count++;
 							if (label_count > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", zeilen_nr);
@@ -1573,10 +1572,13 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 					spalten_pos--;
 					break;
 				case ';':
-					strcpy(txt_TextRecords[txt_EntryCount], txt_FullLabelNames[label_count - 1]);
-					strcat(txt_TextRecords[txt_EntryCount], "+");
-					itoa(txt_EntryCount - txt_LabelEntryIndices[label_count - 1], decimal_index_text, 10);
-					strcat(txt_TextRecords[txt_EntryCount], decimal_index_text);
+					strcpy(
+						text_RecordTables.txt_TextRecords[txt_EntryCount],
+						text_FullTables.txt_FullLabelNames[label_count - 1]
+					);
+					strcat(text_RecordTables.txt_TextRecords[txt_EntryCount], "+");
+					itoa(txt_EntryCount - txt_TextTable.txt_LabelEntryIndices[label_count - 1], decimal_index_text, 10);
+					strcat(text_RecordTables.txt_TextRecords[txt_EntryCount], decimal_index_text);
 					txt_TextBufferSize = txt_TextBufferSize + 1;
 					txt_EntryCount = txt_EntryCount + 1;
 					if (txt_EntryCount > 0x4800) {
@@ -1609,19 +1611,19 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		offset = 0;
 		for (zeilen_pos = start_eintrag; zeilen_pos < txt_EntryCount; zeilen_pos++) {
 			memcpy(BANK(datei_index).text + offset, TEXT_ROWS[0][zeilen_pos], strlen(TEXT_ROWS[0][zeilen_pos]) + 1);
-			txt_TextEntries[zeilen_pos] = BANK(datei_index).text + offset;
+			txt_TextTable.txt_TextEntries[zeilen_pos] = BANK(datei_index).text + offset;
 			offset += strlen(TEXT_ROWS[0][zeilen_pos]) + 1;
 			if (offset > txt_TextBufferSize) {
 				ReportMessage("txt_OpenText():Zugriffsverletzung!");
 			}
 			len = (int) strlen(TEXT_ROWS[0][zeilen_pos]);
 			for (k = 0; k < len; k++) {
-				if (txt_TextEntries[zeilen_pos][k] == '|') {
-					txt_TextEntries[zeilen_pos][k] = 0;
+				if (txt_TextTable.txt_TextEntries[zeilen_pos][k] == '|') {
+					txt_TextTable.txt_TextEntries[zeilen_pos][k] = 0;
 				}
 			}
 		}
-		strcpy(line, txt_ResourceOutputDir);
+		strcpy(line, txt_OutputRootDir);
 		strcat(line, datei_name);
 		cursor_b = strrchr(line, '.');
 		if (cursor_b != 0) {
@@ -1648,14 +1650,14 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		fwrite(&BANK(datei_index).first, 4, 1, fp);
 		fwrite(&BANK(datei_index).count, 4, 1, fp);
 		for (zeilen_pos = start_eintrag; zeilen_pos < txt_EntryCount; zeilen_pos++) {
-			offset = (txt_TextEntries[zeilen_pos] - BANK(datei_index).text);
+			offset = (txt_TextTable.txt_TextEntries[zeilen_pos] - BANK(datei_index).text);
 			fwrite(&offset, 4, 1, fp);
 		}
 		for (zeilen_pos = start_eintrag; zeilen_pos < txt_EntryCount; zeilen_pos++) {
-			fwrite(txt_TextRecords[zeilen_pos], 0x50, 1, fp);
+			fwrite(text_RecordTables.txt_TextRecords[zeilen_pos], 0x50, 1, fp);
 		}
 		for (zeilen_pos = start_eintrag; zeilen_pos < txt_EntryCount; zeilen_pos++) {
-			fwrite(&txt_EntryVariantKinds[zeilen_pos], 1, 1, fp);
+			fwrite(&text_RecordTables.txt_EntryVariantKinds[zeilen_pos], 1, 1, fp);
 		}
 		fwrite(&txt_TextBufferSize, 4, 1, fp);
 		fwrite(BANK(datei_index).text, txt_TextBufferSize, 1, fp);
@@ -1669,8 +1671,8 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	if (writeHeader == 0) {
 		goto success;
 	}
-	strcpy(line, txt_TextSourceDir);
-	strcat(line, txt_HeaderFileName);
+	strcpy(line, txt_InputPath);
+	strcat(line, text_RecordTables.txt_HeaderFileName);
 	fp = (FILE*) fopen(line, "wt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not write HeaderFile!", "txt_OpenText", 0x30);
@@ -1682,9 +1684,9 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	for (zeilen_pos = 0; zeilen_pos < label_count; zeilen_pos++) {
 		memset(line, 0, 0xc8);
 		strcpy(line, "#define ");
-		strcat(line, txt_FullLabelNames[zeilen_pos]);
+		strcat(line, text_FullTables.txt_FullLabelNames[zeilen_pos]);
 		strcat(line, "  ");
-		itoa(txt_LabelEntryIndices[zeilen_pos], decimal_index_text, 10);
+		itoa(txt_TextTable.txt_LabelEntryIndices[zeilen_pos], decimal_index_text, 10);
 		strcat(line, decimal_index_text);
 		strcat(line, "\n");
 		fputs(line, fp);
@@ -1716,10 +1718,10 @@ void txt_ReleaseTextBanks(void)
 	int i;
 
 	for (i = 0; i < 128; i++) {
-		if (*(void**) (txt_TextBanks[i] + 0x68) != 0) {
-			m_FreeTracked(*(void**) (txt_TextBanks[i] + 0x68));
-			*(void**) (txt_TextBanks[i] + 0x68) = 0;
-			memset(txt_TextBanks[i], 0, 0x74);
+		if (*(void**) (text_FullTables.txt_TextBanks[i] + 0x68) != 0) {
+			m_FreeTracked(*(void**) (text_FullTables.txt_TextBanks[i] + 0x68));
+			*(void**) (text_FullTables.txt_TextBanks[i] + 0x68) = 0;
+			memset(text_FullTables.txt_TextBanks[i], 0, 0x74);
 		}
 	}
 }
@@ -1747,7 +1749,7 @@ int txt_FindTextBank(const char* name)
 	int i;
 
 	for (i = 0; i < 128; i++) {
-		if (strcmpi(txt_TextBanks[i], name) == 0 && txt_TextBanks[i][0] != 0) {
+		if (strcmpi(text_FullTables.txt_TextBanks[i], name) == 0 && text_FullTables.txt_TextBanks[i][0] != 0) {
 			return i;
 		}
 	}
@@ -1755,7 +1757,6 @@ int txt_FindTextBank(const char* name)
 }
 
 /* --- txt_ReleaseTextBank.c --- */
-extern int txt_TextBankBuffers[];
 
 /* ADDRESS: GOLDDETL 0x00427610 */
 /* ADDRESS: GOLDDE 0x0042e320 */
@@ -1767,9 +1768,9 @@ void txt_ReleaseTextBank(int bankName)
 	if (i == -1) {
 		return;
 	}
-	x = txt_TextBankBuffers[i * 29];
+	x = ((int*) ((char*) &text_FullTables.txt_TextBanks + 0x68))[i * 29];
 	m_FreeTracked((void*) x);
-	txt_TextBankBuffers[i * 29] = 0;
+	((int*) ((char*) &text_FullTables.txt_TextBanks + 0x68))[i * 29] = 0;
 }
 
 /* Reloads a text bank from its language resource file. */
@@ -1791,29 +1792,49 @@ int txt_ReloadTextFile(const char* name)
 	if (idx == -1) {
 		return 0;
 	}
-	sprintf(path, "textbin_%s\\%s.res", main_IniLanguage, ((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].name);
+	sprintf(path, "textbin_%s\\%s.res", main_IniLanguage, ((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].name);
 	f = vfs_Tfopen(path, "rb", vfs_RootDir);
 	if (f == 0) {
 		return 0;
 	}
 	vfs_fseek(f, 0, 0);
 	vfs_ReadData((char*) &n, 4, 1, f);
-	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first, 4, 1, f);
-	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].count, 4, 1, f);
+	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].first, 4, 1, f);
+	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].count, 4, 1, f);
 	ofs = m_alloc(n * 4, "txt_txt:txt_ReloadTextFile:PointerTable");
 	vfs_ReadData((char*) ofs, n * 4, 1, f);
 	for (i = 0; i < n; i++) {
-		vfs_ReadData(txt_TextRecords[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i], 0x50, 1, f);
+		vfs_ReadData(
+			text_RecordTables.txt_TextRecords[((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].first + i],
+			0x50,
+			1,
+			f
+		);
 	}
 	for (i = 0; i < n; i++) {
-		vfs_ReadData((char*) &txt_EntryVariantKinds[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i], 1, 1, f);
+		vfs_ReadData(
+			(char*) &text_RecordTables
+				.txt_EntryVariantKinds[((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].first + i],
+			1,
+			1,
+			f
+		);
 	}
 	vfs_ReadData((char*) &size, 4, 1, f);
-	((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text = (char*) m_alloc(size, "txt_txt:txt_ReloadTextFile:Pointer");
-	vfs_ReadData(((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text, size, 1, f);
-	for (i = 0; i < n; i++) {
-		txt_TextEntries[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i] =
-			((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text + ofs[i];
+	((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].text =
+		(char*) m_alloc(size, "txt_txt:txt_ReloadTextFile:Pointer");
+	vfs_ReadData(((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].text, size, 1, f);
+	i = 0;
+	if (n > 0) {
+		char** dst;
+		char* textBase;
+
+		dst = &txt_TextTable.txt_TextEntries[((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].first];
+		textBase = ((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].text;
+		do {
+			*dst++ = textBase + ofs[i];
+			i++;
+		} while (i < n);
 	}
 	CloseVfsStream(f);
 	m_FreeTracked(ofs);
@@ -1830,7 +1851,7 @@ extern int vfs_ReadData(char* buf, int size, int count, char* stream);
 /* Loader of one text table set: finds the next free name slot, opens the
  * record file for it, then reads counts, pointer tables and record payloads
  * into the slot. Native body ends at 0x42dabe (extent 0x240). */
-#define TEXT_FILE_SLOTS ((int) txt_TextBanks)
+#define TEXT_FILE_SLOTS ((int) text_FullTables.txt_TextBanks)
 
 /* ADDRESS: GOLDTL 0x0042d880 */
 /* ADDRESS: GOLDDETL 0x00427820 */
@@ -1863,7 +1884,7 @@ unsigned int txt_loadTextFile(char* name)
 		}
 		rec += 0x74;
 		i++;
-		if ((int) rec >= (int) txt_TextBanks + 0x3a00) {
+		if ((int) rec >= (int) text_FullTables.txt_TextBanks + 0x3a00) {
 			return 0;
 		}
 	}
@@ -1895,10 +1916,10 @@ unsigned int txt_loadTextFile(char* name)
 		table = m_alloc(a * 4, "txt_txt:txt_loadTextFile:PointerTable");
 		vfs_ReadData(table, 4, a, stream);
 		for (count = 0; count < a; count++) {
-			vfs_ReadData((char*) &txt_TextRecords[*(volatile int*) rec + count], 0x50, 1, stream);
+			vfs_ReadData((char*) &text_RecordTables.txt_TextRecords[*(volatile int*) rec + count], 0x50, 1, stream);
 		}
 		for (count = 0; count < a; count++) {
-			vfs_ReadData((char*) &txt_EntryVariantKinds[*(volatile int*) rec + count], 1, 1, stream);
+			vfs_ReadData((char*) &text_RecordTables.txt_EntryVariantKinds[*(volatile int*) rec + count], 1, 1, stream);
 		}
 		vfs_ReadData((char*) &b, 4, 1, stream);
 		*(int*) (TEXT_FILE_SLOTS + i + 0x68) = (int) m_alloc(b, "txt_txt:txt_loadTextFile:Pointer");
@@ -1906,7 +1927,7 @@ unsigned int txt_loadTextFile(char* name)
 		limit = a;
 		count = 0;
 		if (limit > 0) {
-			dst = (int*) (txt_TextEntries + *(volatile int*) rec);
+			dst = (int*) (txt_TextTable.txt_TextEntries + *(volatile int*) rec);
 			base = *(volatile int*) (TEXT_FILE_SLOTS + i + 0x68);
 			for (; limit > count; count++) {
 				*dst = ((int*) table)[count] + base;
@@ -1924,7 +1945,6 @@ unsigned int txt_loadTextFile(char* name)
 }
 
 /* --- txt_SaveTextFile.c --- */
-extern char txt_TextRecords[][0x50];
 
 /* ADDRESS: GOLDTL 0x0042dac0 */
 int txt_SaveTextFile(int a)
@@ -1937,9 +1957,9 @@ int txt_SaveTextFile(int a)
 	sprintf(
 		buf,
 		"%s\\german\\textbin_%s\\%s.res",
-		(unsigned long) txt_TextSourceDir,
+		(unsigned long) txt_InputPath,
 		(unsigned long) main_IniLanguage,
-		txt_TextBanks[a]
+		text_FullTables.txt_TextBanks[a]
 	);
 	f = fopen(buf, "wb");
 	if (f == 0) {
@@ -1949,25 +1969,30 @@ int txt_SaveTextFile(int a)
 		return 0;
 	}
 	fseek(f, 0, 0);
-	first = (int*) (txt_TextBanks[a] + 0x60);
-	last = (int*) (txt_TextBanks[a] + 0x64);
+	first = (int*) (text_FullTables.txt_TextBanks[a] + 0x60);
+	last = (int*) (text_FullTables.txt_TextBanks[a] + 0x64);
 	n = *last - *first + 1;
 	fwrite(&n, 4, 1, f);
 	fwrite(first, 4, 1, f);
 	fwrite(last, 4, 1, f);
 	for (n = *first; n < *last + 1; n++) {
-		v = (int) txt_TextEntries[n] - *(int*) (txt_TextBanks[a] + 0x68);
+		v = (int) txt_TextTable.txt_TextEntries[n] - *(int*) (text_FullTables.txt_TextBanks[a] + 0x68);
 		fwrite(&v, 4, 1, f);
 	}
 	for (n = *first; n < *last + 1; n++) {
-		fwrite(txt_TextRecords[n], 0x50, 1, f);
+		fwrite(text_RecordTables.txt_TextRecords[n], 0x50, 1, f);
 	}
 	for (n = *first; n < *last + 1; n++) {
-		fwrite(txt_EntryVariantKinds + n, 1, 1, f);
+		fwrite(text_RecordTables.txt_EntryVariantKinds + n, 1, 1, f);
 	}
 
-	fwrite(txt_TextBanks[a] + 0x6c, 4, 1, f);
-	fwrite(*(void**) (txt_TextBanks[a] + 0x68), *(int*) (txt_TextBanks[a] + 0x6c), 1, f);
+	fwrite(text_FullTables.txt_TextBanks[a] + 0x6c, 4, 1, f);
+	fwrite(
+		*(void**) (text_FullTables.txt_TextBanks[a] + 0x68),
+		*(int*) (text_FullTables.txt_TextBanks[a] + 0x6c),
+		1,
+		f
+	);
 	fclose((FILE*) f);
 	return 1;
 }
@@ -1975,7 +2000,6 @@ int txt_SaveTextFile(int a)
 
 #if defined(REBREW_GOLD)
 /* --- txt_LoadTextPointerTable.c --- */
-extern char* txt_TextEntries[];
 
 int vfs_ReadData(char* buffer, int size, int count, char* file);
 struct VFS_DIR;
@@ -1986,60 +2010,91 @@ struct VFS_DIR;
 /* ADDRESS: GOLDDE 0x0042e530 */
 int txt_LoadTextPointerTable(const char* name)
 {
-	int i;
-	int idx;
-	int n;
-	int size;
-	char* f;
-	int* ofs;
+	register int i;
+	int a;
+	int b;
+	void* table;
+	int* pcount;
 	char path[0x104];
 	char msg[0x100];
+	char* rec;
+	void* stream;
+	int count;
+	const char* q;
+	char ch;
+	int* dst;
+	int base;
+	int limit;
 
 	i = 0;
-	idx = 0;
-	n = 0;
-	size = 0;
-	for (idx = 0; idx < 0x80; idx++) {
-		if (((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].name[0] == 0) {
+	count = 0;
+	a = count;
+	b = count;
+	rec = (char*) text_FullTables.txt_TextBanks;
+	while (1) {
+		if (*rec == 0) {
 			break;
 		}
+		rec += 0x74;
+		i++;
+		if ((int) rec >= (int) text_FullTables.txt_TextBanks + 0x3a00) {
+			return 0;
+		}
 	}
-	if (idx >= 0x80) {
+	if (i >= 0x80) {
 		return 0;
 	}
-	sprintf(path, "textbin_%s\\%s.res", main_IniLanguage, name);
-	f = vfs_Tfopen(path, "rb", vfs_RootDir);
-	if (f == 0) {
-		sprintf(msg, "Could not open textfile:%s", path);
-		ReportMessage(msg);
-		return 0;
+	{
+		sprintf(path, "textbin_%s\\%s.res", main_IniLanguage, name);
+		stream = vfs_Tfopen(path, "rb", vfs_RootDir);
+		if (!stream) {
+			sprintf(msg, "Could not open textfile:%s", path);
+			ReportMessage(msg);
+			return 0;
+		}
+		vfs_fseek(stream, 0, 0);
+		q = name;
+		i *= 0x74;
+		rec = (char*) ((int) text_FullTables.txt_TextBanks + i);
+		do {
+			ch = *q;
+			rec[q - name] = ch;
+			q++;
+		} while (ch);
+		vfs_ReadData((char*) &a, 4, 1, stream);
+		rec = (char*) ((int) text_FullTables.txt_TextBanks + i + 0x60);
+		vfs_ReadData((char*) rec, 4, 1, stream);
+		pcount = (int*) ((int) text_FullTables.txt_TextBanks + i + 0x64);
+		vfs_ReadData((char*) pcount, 4, 1, stream);
+		table = m_alloc(a * 4, "txt_txt:txt_loadTextFile:PointerTable");
+		vfs_ReadData(table, 4, a, stream);
+		for (count = 0; count < a; count++) {
+			vfs_ReadData((char*) &text_RecordTables.txt_TextRecords[*(volatile int*) rec + count], 0x50, 1, stream);
+		}
+		for (count = 0; count < a; count++) {
+			vfs_ReadData((char*) &text_RecordTables.txt_EntryVariantKinds[*(volatile int*) rec + count], 1, 1, stream);
+		}
+		vfs_ReadData((char*) &b, 4, 1, stream);
+		*(int*) ((int) text_FullTables.txt_TextBanks + i + 0x68) = (int) m_alloc(b, "txt_txt:txt_loadTextFile:Pointer");
+		vfs_ReadData((char*) *(int*) ((int) text_FullTables.txt_TextBanks + i + 0x68), b, 1, stream);
+		limit = a;
+		count = 0;
+		if (limit > 0) {
+			dst = (int*) (txt_TextTable.txt_TextEntries + *(volatile int*) rec);
+			base = *(volatile int*) ((int) text_FullTables.txt_TextBanks + i + 0x68);
+			for (; limit > count; count++) {
+				*dst = ((int*) table)[count] + base;
+				dst++;
+			}
+		}
+		if (*pcount > txt_EntryCount + 1) {
+			txt_EntryCount = *pcount + 1;
+		}
+		CloseVfsStream(stream);
+		m_FreeTracked(table);
+		return 1;
 	}
-	vfs_fseek(f, i, i);
-	strcpy(((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].name, name);
-	vfs_ReadData((char*) &n, 4, 1, f);
-	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first, 4, 1, f);
-	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].count, 4, 1, f);
-	ofs = m_alloc(n * 4, "txt_txt:txt_loadTextFile:PointerTable");
-	vfs_ReadData((char*) ofs, 4, n, f);
-	for (i = 0; i < n; i++) {
-		vfs_ReadData(txt_TextRecords[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i], 0x50, 1, f);
-	}
-	for (i = 0; i < n; i++) {
-		vfs_ReadData((char*) &txt_EntryVariantKinds[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i], 1, 1, f);
-	}
-	vfs_ReadData((char*) &size, 4, 1, f);
-	((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text = (char*) m_alloc(size, "txt_txt:txt_loadTextFile:Pointer");
-	vfs_ReadData(((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text, size, 1, f);
-	for (i = 0; i < n; i++) {
-		txt_TextEntries[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i] =
-			((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text + ofs[i];
-	}
-	if (((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].count > txt_EntryCount + 1) {
-		txt_EntryCount = ((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].count + 1;
-	}
-	CloseVfsStream(f);
-	m_FreeTracked(ofs);
-	return 1;
+	return 0;
 }
 
 #endif
@@ -2055,14 +2110,14 @@ int txt_FindEntryIndex(char* name)
 	int i;
 
 	i = 0;
-	e = (char*) txt_TextRecords;
+	e = (char*) text_RecordTables.txt_TextRecords;
 	do {
 		if (strcmpi(name, e) == 0) {
 			return i;
 		}
 		e += 0x50;
 		i++;
-	} while ((int) e < ((int) txt_TextRecords + 0x168000));
+	} while ((int) e < ((int) text_RecordTables.txt_TextRecords + 0x168000));
 	return -1;
 }
 #else
@@ -2074,7 +2129,7 @@ int txt_FindEntryIndex(const char* name)
 	int i;
 
 	for (i = 0; i < 0x4800; i++) {
-		if (strcmpi(name, txt_TextRecords[i]) == 0) {
+		if (strcmpi(name, text_RecordTables.txt_TextRecords[i]) == 0) {
 			return i;
 		}
 	}

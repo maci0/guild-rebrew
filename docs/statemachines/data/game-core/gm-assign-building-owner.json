@@ -163,7 +163,7 @@
         "hp_AddProdSetting"
       ],
       "doc": "A building leaving the local player's hands drops out of the production overview, one coming in is added.",
-      "src": "gm_AssignBuildingOwner:25"
+      "src": "gm_AssignBuildingOwner:?"
     },
     {
       "from": "unlink-old",
@@ -171,7 +171,7 @@
       "event": "step",
       "guard": "is_residence",
       "doc": "The building is a residence, so it may become the owner's main residence.",
-      "src": "gm_AssignBuildingOwner:29"
+      "src": "gm_AssignBuildingOwner:31"
     },
     {
       "from": "unlink-old",
@@ -179,7 +179,7 @@
       "event": "step",
       "guard": "!is_residence",
       "doc": "Workshops and other buildings do not affect the owner's residence.",
-      "src": "gm_AssignBuildingOwner:38"
+      "src": "gm_AssignBuildingOwner:?"
     },
     {
       "from": "residence",
@@ -192,7 +192,7 @@
         "gm_UpdateResidenceOwnerDecor"
       ],
       "doc": "The owner's main residence is the residence with the highest prototype index, so a better house replaces a worse one.",
-      "src": "gm_AssignBuildingOwner:32"
+      "src": "gm_AssignBuildingOwner:34"
     },
     {
       "from": "release-master",
@@ -203,7 +203,7 @@
         "gm_FindEntityByOwner"
       ],
       "doc": "The master who ran the building is released from duty when a player dynasty takes over.",
-      "src": "gm_AssignBuildingOwner:49"
+      "src": "gm_AssignBuildingOwner:53"
     },
     {
       "from": "retag-carts",
@@ -216,7 +216,7 @@
         "SelectTextureSet"
       ],
       "doc": "Carts based at this building now belong to the new owner and are repainted in the owner's colour.",
-      "src": "gm_AssignBuildingOwner:76"
+      "src": "gm_AssignBuildingOwner:81"
     },
     {
       "from": "retag-carts",
@@ -238,10 +238,10 @@
         "d3_CreateEntityFlagPennant"
       ],
       "doc": "The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test.",
-      "src": "gm_AssignBuildingOwner:77"
+      "src": "gm_AssignBuildingOwner:82"
     }
   ],
   "notes": [
-    "Server body: SERVER.gm_AssignBuildingOwner:1-51. Client body: gm_AssignBuildingOwner:1-90. The server has no production setting, texture or pennant step."
+    "Server body: SERVER.gm_AssignBuildingOwner:1-51. Client body: gm_AssignBuildingOwner:1-95. The server has no production setting, texture or pennant step."
   ]
 }

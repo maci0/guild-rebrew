@@ -159,7 +159,7 @@
         "d2_StartEntfuehrungDialog"
       ],
       "doc": "The player clicks the object that starts a new abduction. The abduction planning dialog opens on top.",
-      "src": "d2_RunKerkerZelleMenu:47"
+      "src": "d2_RunKerkerZelleMenu:49"
     },
     {
       "from": "open",
@@ -173,7 +173,7 @@
         "d2_RunLoesegeldDialog"
       ],
       "doc": "The player clicks the object for ransom. The Loesegeld (ransom) dialog opens on top.",
-      "src": "d2_RunKerkerZelleMenu:50"
+      "src": "d2_RunKerkerZelleMenu:52"
     },
     {
       "from": "open",
@@ -187,7 +187,7 @@
         "d2_AttemptThiefRescue"
       ],
       "doc": "The player clicks the rescue object, offered only while the local player's own character is held. The rescue attempt runs.",
-      "src": "d2_RunKerkerZelleMenu:53"
+      "src": "d2_RunKerkerZelleMenu:55"
     },
     {
       "from": "open",
@@ -228,13 +228,13 @@
         "ch_DestroyCharacter"
       ],
       "doc": "The captive had no visible character, so a temporary one was created for the scene. It is destroyed again.",
-      "src": "d2_RunKerkerZelleMenu:59"
+      "src": "d2_RunKerkerZelleMenu:61"
     },
     {
       "from": "cleanup",
       "to": "closed",
       "doc": "No temporary character was created, nothing to remove.",
-      "src": "d2_RunKerkerZelleMenu:63"
+      "src": "d2_RunKerkerZelleMenu:65"
     }
   ],
   "notes": [

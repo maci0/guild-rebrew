@@ -180,7 +180,7 @@
       "to": "idle",
       "event": "frame",
       "doc": "The mouse is on the slider but neither drags nor clicks an arrow.",
-      "src": "d2_HandleSliderInput:119"
+      "src": "d2_HandleSliderInput:?"
     }
   ],
   "notes": [

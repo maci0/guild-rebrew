@@ -46,11 +46,6 @@ struct INPUT_SYSTEM {
 };
 
 extern HWND io_InputHwnd;
-extern HANDLE io_MouseEventHandle;
-
-extern INPUT_DEVICE* io_MouseDevice;
-extern INPUT_DEVICE* io_KeyboardDevice;
-extern INPUT_SYSTEM* io_DirectInput;
 
 int io_AcquireKeyboard(int acquire);
 int io_AcquireMouse(int acquire);

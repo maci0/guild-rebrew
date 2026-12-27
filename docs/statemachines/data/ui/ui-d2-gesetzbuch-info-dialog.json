@@ -68,7 +68,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGesetzbuchInfoDialog:12"
+   "src": "d2_RunGesetzbuchInfoDialog:?"
   }
  ],
  "notes": [

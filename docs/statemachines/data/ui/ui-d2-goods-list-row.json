@@ -128,7 +128,7 @@
         "d2_AddDisplayCounter",
         "d2_SetElementEnabled"
       ],
-      "src": "d2_PopulateInventoryGrid:90",
+      "src": "d2_PopulateInventoryGrid:95",
       "doc": "The player moved the slider. In selection mode the goods are shown at the cursor with the chosen amount and all other rows are disabled."
     },
     {
@@ -136,7 +136,7 @@
       "to": "selected",
       "event": "populate",
       "guard": "in_store != 0 && ent != 0",
-      "src": "d2_PopulateInventoryGrid:90",
+      "src": "d2_PopulateInventoryGrid:95",
       "doc": "The chosen amount stays; in selection mode the other rows stay disabled after the enable pass at the start re-enabled them."
     },
     {
@@ -162,7 +162,7 @@
         "d2_DestroyElement",
         "d2_LayoutEntityList"
       ],
-      "src": "d2_PopulateInventoryGrid:82",
+      "src": "d2_PopulateInventoryGrid:87",
       "doc": "The goods are gone from the store: label and icon are destroyed, the row is cleared and the list is re-sorted."
     },
     {
@@ -178,7 +178,7 @@
         "d2_AddDisplayCounter",
         "d2_LayoutEntityList"
       ],
-      "src": "d2_PopulateInventoryGrid:82",
+      "src": "d2_PopulateInventoryGrid:87",
       "doc": "The row is freed, but the slider value read before the destroy is still used: in selection mode a counter with image 0xdf (key 0) and the old amount is added and the freed row's index is returned."
     }
   ],

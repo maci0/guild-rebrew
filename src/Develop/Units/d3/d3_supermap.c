@@ -1,6 +1,7 @@
 /* clang-format off */
 
 #include <string.h>
+#include "Units/d3/d3_storage.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -229,7 +230,11 @@ float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy);
 #endif
 
+#if defined(REBREW_GOLD)
+char d3_TerrainSurfaceNames[15][9] = {
+#else
 const char d3_TerrainSurfaceNames[15][9] = {
+#endif
 	"_ill*",
 	"_unk*",
 	"SAND",
@@ -1718,8 +1723,8 @@ char d3sm_RaycastScreenPoint(float* smap, int sx, int sy, int* outX, int* outY)
 	o.x = o.x / smap[4];
 	o.y = o.y / smap[5];
 	o.z = o.z / smap[6];
-	uv.x = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
-	uv.y = ((float) sy - d3_ViewportCenterY) / d3_ProjectionScaleY;
+	uv.x = ((float) sx - d3_SceneCtxData.d3_ViewportCenterX) / d3_FrameDepthBuffers.d3_ProjectionDist;
+	uv.y = ((float) sy - d3_ViewportCenterY) / d3_ScanHeadStorage.d3_ProjectionScaleY;
 	((void (*)(float*, float*)) d3_TransposeMatrix4x4)((float*) (cam + 0x18c), m);
 	p.x = m[4] * uv.y + m[0] * uv.x + m[8];
 	p.y = m[5] * uv.y + m[1] * uv.x + m[9];
@@ -1784,8 +1789,8 @@ char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 	o.x = o.x / *(float*) (e + 0x10);
 	o.y = o.y / *(float*) (e + 0x14);
 	o.z = o.z / *(float*) (e + 0x18);
-	uv.x = ((float) gx - d3_ViewportCenterX) / d3_ProjectionDist;
-	uv.y = ((float) gy - d3_ViewportCenterY) / d3_ProjectionScaleY;
+	uv.x = ((float) gx - d3_SceneCtxData.d3_ViewportCenterX) / d3_FrameDepthBuffers.d3_ProjectionDist;
+	uv.y = ((float) gy - d3_ViewportCenterY) / d3_ScanHeadStorage.d3_ProjectionScaleY;
 	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 	p.x = m[4] * uv.y + m[0] * uv.x + m[8];
 	p.y = m[5] * uv.y + m[1] * uv.x + m[9];

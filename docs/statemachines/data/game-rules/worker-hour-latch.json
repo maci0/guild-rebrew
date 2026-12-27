@@ -90,7 +90,7 @@
         "he_SetEntityScriptFlag"
       ],
       "doc": "At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. Its script, not read here, decides what it then does.",
-      "src": "ai_ClearWorkerAiFlag:27"
+      "src": "ai_ClearWorkerAiFlag:30"
     },
     {
       "from": "armed",
@@ -101,14 +101,14 @@
         "latched = 1"
       ],
       "doc": "A shift hour without an idle helper or without luck still sets the latch.",
-      "src": "ai_ClearWorkerAiFlag:15"
+      "src": "ai_ClearWorkerAiFlag:16"
     },
     {
       "from": "armed",
       "to": "armed",
       "event": "update",
       "doc": "No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00.",
-      "src": "ai_ClearWorkerAiFlag:9"
+      "src": "ai_ClearWorkerAiFlag:10"
     },
     {
       "from": "done",
@@ -116,7 +116,7 @@
       "event": "update",
       "guard": "hour == 7 || hour == 12 || hour == 18",
       "doc": "Same hour again: nothing happens.",
-      "src": "ai_ClearWorkerAiFlag:12"
+      "src": "ai_ClearWorkerAiFlag:13"
     },
     {
       "from": "done",
@@ -126,7 +126,7 @@
         "latched = 0"
       ],
       "doc": "The hour has passed and the latch is cleared for the next shift hour.",
-      "src": "ai_ClearWorkerAiFlag:9"
+      "src": "ai_ClearWorkerAiFlag:10"
     }
   ],
   "notes": [

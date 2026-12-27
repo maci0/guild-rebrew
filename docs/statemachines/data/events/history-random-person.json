@@ -198,7 +198,7 @@
       "event": "next-person",
       "guard": "fits && who == 0",
       "doc": "Anybody may be picked and this person fits.",
-      "src": "hst_HandleRndGildenmeister:69"
+      "src": "hst_HandleRndGildenmeister:?"
     },
     {
       "from": "search",
@@ -206,7 +206,7 @@
       "event": "next-person",
       "guard": "fits && who == 1 && !is_player",
       "doc": "Only computer characters are wanted and this one fits.",
-      "src": "hst_HandleRndGildenmeister:83"
+      "src": "hst_HandleRndGildenmeister:?"
     },
     {
       "from": "search",
@@ -214,7 +214,7 @@
       "event": "next-person",
       "guard": "fits && who == 2 && is_player",
       "doc": "A player with the wanted office was found; players are preferred here.",
-      "src": "hst_HandleRndGildenmeister:103"
+      "src": "hst_HandleRndGildenmeister:?"
     },
     {
       "from": "search",
@@ -226,7 +226,7 @@
         "left = left - 1"
       ],
       "doc": "A suitable computer character is kept in reserve in case no player fits.",
-      "src": "hst_HandleRndGildenmeister:100"
+      "src": "hst_HandleRndGildenmeister:103"
     },
     {
       "from": "search",
@@ -237,7 +237,7 @@
         "left = left - 1"
       ],
       "doc": "This person does not fit and the search goes on.",
-      "src": "hst_HandleRndGildenmeister:74"
+      "src": "hst_HandleRndGildenmeister:75"
     },
     {
       "from": "search",
@@ -248,7 +248,7 @@
         "left = 0"
       ],
       "doc": "The whole list was searched without a fitting player, so the reserve computer character is used.",
-      "src": "hst_HandleRndGildenmeister:113"
+      "src": "hst_HandleRndGildenmeister:117"
     },
     {
       "from": "search",
@@ -259,7 +259,7 @@
       ],
       "returns": "0",
       "doc": "Nobody in town fits the placeholder.",
-      "src": "hst_HandleRndGildenmeister:116"
+      "src": "hst_HandleRndGildenmeister:120"
     },
     {
       "from": "picked",
@@ -273,7 +273,7 @@
       ],
       "returns": "1",
       "doc": "The person is remembered in the slot so that later text and commands can refer to him.",
-      "src": "hst_HandleRndGildenmeister:120"
+      "src": "hst_HandleRndGildenmeister:124"
     },
     {
       "from": "picked",
@@ -283,7 +283,7 @@
       ],
       "returns": "1",
       "doc": "The person is named once and not remembered.",
-      "src": "hst_HandleRndGildenmeister:123"
+      "src": "hst_HandleRndGildenmeister:127"
     }
   ],
   "notes": [

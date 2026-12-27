@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view.h"
@@ -868,12 +869,12 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				tdepth += tx * matrix[2];
 				tdepth += matrix[14];
 				*(float*) (vertex + 8) = tdepth;
-				if (!(d3_FrameMinDepth < tdepth)) {
-					d3_FrameMinDepth = tdepth;
+				if (!(d3_FrameDepthBuffers.d3_FrameMinDepth < tdepth)) {
+					d3_FrameDepthBuffers.d3_FrameMinDepth = tdepth;
 				}
-				if (!(*(float*) (vertex + 8) < d3_FrameMaxDepth)) {
+				if (!(*(float*) (vertex + 8) < d3_FrameDepthBuffers.d3_FrameMaxDepth)) {
 					depthCopy = *(float*) (vertex + 8);
-					d3_FrameMaxDepth = depthCopy;
+					d3_FrameDepthBuffers.d3_FrameMaxDepth = depthCopy;
 				}
 			}
 		}
@@ -931,12 +932,12 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				depth += f * matrix[2];
 				depth += matrix[14];
 				*(float*) (vertex + 8) = depth;
-				if (!(d3_FrameMinDepth < depth)) {
-					d3_FrameMinDepth = depth;
+				if (!(d3_FrameDepthBuffers.d3_FrameMinDepth < depth)) {
+					d3_FrameDepthBuffers.d3_FrameMinDepth = depth;
 				}
-				if (!(*(float*) (vertex + 8) < d3_FrameMaxDepth)) {
+				if (!(*(float*) (vertex + 8) < d3_FrameDepthBuffers.d3_FrameMaxDepth)) {
 					depthCopy = *(float*) (vertex + 8);
-					d3_FrameMaxDepth = depthCopy;
+					d3_FrameDepthBuffers.d3_FrameMaxDepth = depthCopy;
 				}
 			}
 		}

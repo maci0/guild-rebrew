@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "DieGildeAddOn/game/game_storage.h"
+#include "DieGildeAddOn/ai/ai_storage.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -123,7 +125,6 @@ int __ftol(void);
 extern char* ai_FeudTargetEntity;
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 /* SIZE 0x14 */
-extern AM_METHOD am_Methods[];
 float* gm_LookupSpecialObject(int id);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 int ai_PrepareSecretRoomAction0(char* actor, char* action_out, char* target_out);
@@ -143,16 +144,16 @@ int gm_CheckDomizilActionState(ENTITY_RECORD* entity, int* out)
 	int i;
 	int r;
 
-	if (gm_LastDomizilActionTick < (*(int*) &gm_GameTime)) {
+	if (gm_LastDomizilActionTick < (*(int*) &gm_ClockTimestampNow)) {
 		gm_DomizilActionCounter = 0;
 		for (i = 0; i < 768; i++) {
-			if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 6 ||
-				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 7 ||
-				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 5) {
+			if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 6 ||
+				((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 7 ||
+				((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 5) {
 				gm_DomizilActionCounter++;
 			}
 		}
-		gm_LastDomizilActionTick = (*(int*) &gm_GameTime);
+		gm_LastDomizilActionTick = (*(int*) &gm_ClockTimestampNow);
 	}
 	if (entity->entity_state == 3) {
 		return 0;
@@ -197,7 +198,8 @@ int ai_StartDomizil(
 		(action_code == 0x40 || action_code == 0) &&
 		he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entity) == 0) {
 		if (actor_or_home != 0) {
-			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) actor_or_home].level < 3 &&
+			if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) actor_or_home].level <
+					3 &&
 				!(actor_or_home[0x5a] & 0x41)) {
 				build.f1 = *(unsigned char*) actor_or_home + 1;
 				build.f2 = 1;
@@ -270,16 +272,16 @@ int ai_RunDomizil(char* kontext, char* ziel, char* aktion)
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (kontext + 4);
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (aktion + 4);
 		msg[0x36] = 1;
-		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 		*(int*) (msg + 0x58) = *(int*) (aktion + 4);
 		cm_SendLogAction("building_upgrade");
 		cm_RequestMoveCredits(
 			-1,
 			*(int*) (kontext + 4),
-			(*(char*) &gm_ActiveTownIndex),
+			((char) gm_ActiveTownIndex),
 			(gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
@@ -367,8 +369,8 @@ int ai_PrepareSecretRoomAction0(char* actor, char* action_out, char* target_out)
 	if (ai_SelectRankedCandidates(actor, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
 		return 0;
 	}
-	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx]);
-	have = (gm_SumQueryEntryValues(*(int*) (actor + 0x178), (*(char*) &gm_ActiveTownIndex)) * 0.25f);
+	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx]);
+	have = (gm_SumQueryEntryValues(*(int*) (actor + 0x178), ((char) gm_ActiveTownIndex)) * 0.25f);
 	need = gm_CalcPersonWealth(*(unsigned short*) actor);
 	need = ((gm_CalcPersonWealth(t->entity_index) + need) * 0.02f);
 	if (have < need) {
@@ -397,7 +399,7 @@ int ai_SetupSecretRoomMode1(char* e, char* action, char* target)
 	if (ai_SelectRankedCandidates(e, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
 		return 0;
 	}
-	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx]);
+	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx]);
 	n = amt_GetRoleLevel(t->role_flags[1]) / 3 + 2;
 	thr[0] = n + 3;
 	thr[1] = n + 5;
@@ -441,7 +443,9 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 		if (ai_SelectRankedCandidates(actor, 1, &mask, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
 			return 0;
 		}
-		target = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx]);
+		target = ((ENTITY_RECORD*) &(
+			(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+		)[(unsigned short) idx]);
 	}
 	n = amt_GetRoleLevel(target->role_flags[1]) / 3 + 2;
 	thr[0] = (float) n;
@@ -558,16 +562,16 @@ int ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 	if (p == 0) {
 		return 0;
 	}
-	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), (*(char*) &gm_ActiveTownIndex), *(int*) (entry + 8));
+	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), ((char) gm_ActiveTownIndex), *(int*) (entry + 8));
 	gm_ModifyHealth(*(int*) (actor + 4), -16);
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x99;
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (ctx + 0xc);
-	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
 	((HE_MESSAGE_99*) msg)->f_60 = p->entity_id.s32;
 	((HE_MESSAGE_99*) msg)->f_64 = -1;
@@ -612,10 +616,10 @@ int ai_RunSecretRoomMode1(char* entity, char* request, char* params)
 	msg[4] = 0x99;
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (request + 0xc);
-	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
 	((HE_MESSAGE_99*) msg)->f_60 = p->entity_id.s32;
 	((HE_MESSAGE_99*) msg)->f_5c = *(int*) (request + 0xc);
@@ -655,16 +659,16 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params)
 	if (p == 0) {
 		return 0;
 	}
-	cm_RequestTransferCurrencyNoKill(-1, *(int*) (entity + 4), (*(char*) &gm_ActiveTownIndex), *(int*) (params + 8));
+	cm_RequestTransferCurrencyNoKill(-1, *(int*) (entity + 4), ((char) gm_ActiveTownIndex), *(int*) (params + 8));
 	gm_ModifyHealth(*(int*) (entity + 4), -*(int*) (request + 8));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x99;
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (request + 0xc);
-	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
 	((HE_MESSAGE_99*) msg)->f_60 = p->entity_id.s32;
 	((HE_MESSAGE_99*) msg)->f_5c = *(int*) (request + 0xc);
@@ -699,15 +703,15 @@ int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 	char msg[0xf8];
 	F8 filter;
 
-	cm_RequestTransferCurrencyNoKill(-1, *(int*) (entity + 4), (*(char*) &gm_ActiveTownIndex), *(int*) (params + 8));
+	cm_RequestTransferCurrencyNoKill(-1, *(int*) (entity + 4), ((char) gm_ActiveTownIndex), *(int*) (params + 8));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x99;
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (request + 0xc);
-	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
 	((HE_MESSAGE_99*) msg)->f_5c = *(int*) (request + 0xc);
 	((HE_MESSAGE_99*) msg)->f_60 = -1;
@@ -863,7 +867,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 			if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) e) == 0) {
 				if (ent != 0) {
 					c = *(unsigned char*) ent;
-					if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[c].level < 3 &&
+					if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[c].level < 3 &&
 						(*(unsigned char*) (ent + 0x5a) & 0x41) == 0) {
 						*(rec2.v + 1) = c + 1;
 						*(rec2.v + 2) = 1;
@@ -941,16 +945,16 @@ int ai_RunSculpture(char* actor, char* ctx, char* entry)
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entry + 4);
 		msg[0x36] = 1;
-		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 		*(int*) (msg + 0x58) = *(int*) (entry + 4);
 		cm_SendLogAction("building_upgrade");
 		cm_RequestMoveCredits(
 			-1,
 			*(int*) (actor + 4),
-			(*(char*) &gm_ActiveTownIndex),
+			((char) gm_ActiveTownIndex),
 			(gm_GetTypeProductValue(*(int*) (ctx + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
@@ -1001,13 +1005,13 @@ int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 	if ((cnt.total != 6 || cnt.free != 0) && cnt.blocked != 0xf) {
 		if (cnt.total < 6) {
 			if (cnt.free == 0) {
-				if (*(int*) &gm_GameTime < 0x14) {
+				if (*(int*) &gm_ClockTimestampNow < 0x14) {
 					return 0;
 				}
 				if (*(unsigned char*) (e + 0xd) <= 4) {
 					return 0;
 				}
-				if (*(int*) &gm_GameTime % 8 != (*(unsigned int*) (e + 4) & 7)) {
+				if (*(int*) &gm_ClockTimestampNow % 8 != (*(unsigned int*) (e + 4) & 7)) {
 					return 0;
 				}
 				if (*(unsigned int*) (e + 0x1cc) & 0x40000000) {
@@ -1047,7 +1051,7 @@ int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 			mask = 0xf00500;
 			if (ai_SelectRankedCandidates(e, 1, &mask, 0, (float) gm_RandomMod(0x20) + 10.0f, &picked)) {
 				b->type = 7;
-				b->a = *(int*) (gm_EntityIdField + (picked & 0xffff) * 0x21c);
+				b->a = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + (picked & 0xffff) * 0x21c);
 				b->b = -1;
 				b->d = 0x48;
 				return 0x48;
@@ -1137,13 +1141,13 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 		request.pad = 0;
 		if (gm_UseSpecialObject(e, &request) == 1) {
 			if (request.dir == 1) {
-				am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
-					am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3];
+				ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
+					ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3];
 				return 0x1c;
 			}
 			if (request.dir == -1) {
-				am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
-					am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3] * -0.5f;
+				ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
+					ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3] * -0.5f;
 			}
 			return 0x1c;
 		}

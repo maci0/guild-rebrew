@@ -1,8 +1,10 @@
+/* clang-format off */
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 extern int* const d2_TutorialState;
 extern char* d2_TutorialNodeList;

@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -84,19 +85,23 @@ void d3_ResetMemoryCountFlags(unsigned int flags)
 	unsigned int i;
 
 	if ((flags & 4) == 0) {
-		for (p = d3_ModelListHead; p != d3_ModelListSentinel; p = *(char**) (p + 0x1f8)) {
+		for (p = (*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8));
+			 p != d3_ModelListTables.d3_ModelListSentinel;
+			 p = *(char**) (p + 0x1f8)) {
 			p[0x2a1] &= 0xfe;
 		}
 	}
 	i = 0;
 	if ((flags & 0x10) == 0) {
-		for (p = d3_AnimListHead; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
+		for (p = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160));
+			 p != d3_SceneCtxData.d3_AnimListSentinel;
+			 p = *(char**) (p + 0x160)) {
 			p[0x16a] = 0;
 		}
 	}
 	if ((flags & 0x100) == 0) {
 		it = ((Item*) d3_TextureBank);
-		for (; i < d3_TextureBankCount; i++) {
+		for (; i < ts_texture_Globals.d3_TextureBankCount; i++) {
 			it[i].flags &= 0xbf;
 		}
 	}
@@ -323,7 +328,9 @@ int d3_GetAllMeshesMemorySize(void)
 
 	n = 0;
 	d3_ResetMemoryCountFlags(0x110);
-	for (p = d3_ModelListHead; p != d3_ModelListSentinel; p = *(char**) (p + 0x1f8)) {
+	for (p = (*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8));
+		 p != d3_ModelListTables.d3_ModelListSentinel;
+		 p = *(char**) (p + 0x1f8)) {
 		n += d3_GetMeshMemorySize(p);
 	}
 	return n;
@@ -340,7 +347,7 @@ int d3_GetAllTexturesMemorySize(void)
 	texture_bytes = 0;
 	d3_ResetMemoryCountFlags(0x14);
 	texture = (D3_TEXTURE_TL*) d3_TextureBank;
-	for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++, texture++) {
+	for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++, texture++) {
 		if (texture->reference_count > 0) {
 			texture_bytes += d3_GetTextureMemorySize((char*) texture, 0);
 		}
@@ -357,7 +364,8 @@ int d3_GetAllAnimsMemorySize(void)
 
 	n = 0;
 	d3_ResetMemoryCountFlags(0x104);
-	for (p = d3_AnimListHead; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
+	for (p = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)); p != d3_SceneCtxData.d3_AnimListSentinel;
+		 p = *(char**) (p + 0x160)) {
 		n += d3_GetAnimMemorySize(p);
 	}
 	return n;

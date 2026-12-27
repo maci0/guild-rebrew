@@ -184,7 +184,7 @@
       "from": "msg-used",
       "to": "rejected",
       "event": "ok",
-      "src": "d2_RunZigeunerBlutracheDialog:23",
+      "src": "d2_RunZigeunerBlutracheDialog:27",
       "doc": "The player closes the notice."
     },
     {
@@ -198,7 +198,7 @@
         "d2_LoadForm",
         "d2_CreateButtonRow"
       ],
-      "src": "d2_RunZigeunerBlutracheDialog:25",
+      "src": "d2_RunZigeunerBlutracheDialog:29",
       "doc": "The dialog opens with empty person cards."
     },
     {
@@ -217,7 +217,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "Cards at index >= slots are emptied. Cost is the sum over helper cards of role level / 3 + 2.",
-      "src": "d2_RunZigeunerBlutracheDialog:50"
+      "src": "d2_RunZigeunerBlutracheDialog:61"
     },
     {
       "from": "open",
@@ -227,7 +227,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZigeunerBlutracheDialog:92",
+      "src": "d2_RunZigeunerBlutracheDialog:?",
       "doc": "The player right clicks to leave."
     },
     {
@@ -246,7 +246,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "For each helper a relation change of -(50 + 50 * duel score) toward the victim is requested. Sets bit 8 in player field 0x1cc.",
-      "src": "d2_RunZigeunerBlutracheDialog:96"
+      "src": "d2_RunZigeunerBlutracheDialog:108"
     },
     {
       "from": "msg-done",
@@ -256,7 +256,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZigeunerBlutracheDialog:133",
+      "src": "d2_RunZigeunerBlutracheDialog:150",
       "doc": "The player closes the confirmation and leaves the camp dialog."
     },
     {
@@ -267,7 +267,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZigeunerBlutracheDialog:136",
+      "src": "d2_RunZigeunerBlutracheDialog:153",
       "doc": "The player cancels, so no Blutrache (blood feud) is started."
     },
     {
@@ -277,7 +277,7 @@
       "calls": [
         "d2_OpenTargetPicker"
       ],
-      "src": "d2_RunZigeunerBlutracheDialog:141",
+      "src": "d2_RunZigeunerBlutracheDialog:158",
       "doc": "The player clicks the victim card to choose who the feud is aimed at."
     },
     {
@@ -288,7 +288,7 @@
       "calls": [
         "d2_OpenTargetPicker"
       ],
-      "src": "d2_RunZigeunerBlutracheDialog:141",
+      "src": "d2_RunZigeunerBlutracheDialog:158",
       "doc": "The player clicks a helper card to choose someone to turn against the victim."
     },
     {
@@ -298,7 +298,7 @@
       "actions": [
         "refresh = 1"
       ],
-      "src": "d2_RunZigeunerBlutracheDialog:156",
+      "src": "d2_RunZigeunerBlutracheDialog:174",
       "doc": "The chosen person (or nobody) is put on the card and the cost is recalculated."
     },
     {
@@ -309,7 +309,7 @@
         "refresh = 1"
       ],
       "doc": "Cards whose person slot was freed or reused (id differs from the cached id) are emptied first.",
-      "src": "d2_RunZigeunerBlutracheDialog:164"
+      "src": "d2_RunZigeunerBlutracheDialog:182"
     }
   ],
   "notes": [

@@ -12,6 +12,4 @@ typedef struct CM_COMMAND_STATUS_SLOT {
 } CM_COMMAND_STATUS_SLOT;
 #pragma pack(pop)
 
-extern CM_COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
-
 #endif

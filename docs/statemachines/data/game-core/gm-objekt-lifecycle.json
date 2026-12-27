@@ -252,7 +252,7 @@
       "from": "initializing",
       "to": "live",
       "doc": "The object is fully set up and usable.",
-      "src": "gm_AllocObjekt:321"
+      "src": "gm_AllocObjekt:322"
     },
     {
       "from": "live",
@@ -364,7 +364,7 @@
         "count--"
       ],
       "doc": "The world reset deletes the object.",
-      "src": "gm_CleanupObjectEntities:25"
+      "src": "gm_CleanupObjectEntities:?"
     },
     {
       "from": "orphaned",
@@ -375,7 +375,7 @@
         "count--"
       ],
       "doc": "A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case.",
-      "src": "gm_CleanupObjectEntities:28"
+      "src": "gm_CleanupObjectEntities:36"
     }
   ],
   "notes": [

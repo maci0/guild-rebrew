@@ -220,7 +220,7 @@
     {
       "from": "page-loop",
       "to": "finish",
-      "src": "d2_OpenJournalBook:93",
+      "src": "d2_OpenJournalBook:97",
       "doc": "All pages of the book are ready, so the opening is finished with fog and sound."
     },
     {
@@ -262,7 +262,7 @@
         "d3_SetZEnableMode",
         "sb_PlayVoice"
       ],
-      "src": "d2_OpenJournalBook:94",
+      "src": "d2_OpenJournalBook:98",
       "doc": "W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound."
     },
     {
@@ -275,7 +275,7 @@
         "sb_PlayVoice"
       ],
       "doc": "Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f.",
-      "src": "d2_OpenJournalBook:98"
+      "src": "d2_OpenJournalBook:102"
     }
   ],
   "notes": [

@@ -125,7 +125,7 @@
         "gm_AddTime"
       ],
       "doc": "For each of the 768 entity slots whose +0x16c points at the building: cancels its running event when it has one, and when gm_FindFallbackPublicBuilding returns a place starts a movement named GebAbreissen to it (an occupant without a fallback stays where it is). Next call after 5 minutes.",
-      "src": "he_UpdateGebAbreissen:32"
+      "src": "he_UpdateGebAbreissen:52"
     },
     {
       "from": "s1",
@@ -142,7 +142,7 @@
         "he_FreeAction"
       ],
       "doc": "Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf.",
-      "src": "he_UpdateGebAbreissen:54"
+      "src": "he_UpdateGebAbreissen:74"
     },
     {
       "from": "end",
@@ -151,14 +151,14 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateGebAbreissen:58",
+      "src": "he_UpdateGebAbreissen:78",
       "doc": "The demolition was called off; the record is removed and the building stays."
     },
     {
       "from": "*",
       "to": "end",
       "event": "cancel",
-      "src": "he_UpdateGebAbreissen:56",
+      "src": "he_UpdateGebAbreissen:76",
       "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2."
     }
   ],

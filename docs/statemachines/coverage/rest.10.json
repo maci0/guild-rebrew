@@ -840,7 +840,7 @@
   {
     "functions": ["d3_PlaceBuildingProxyBoxes"],
     "verdict": "stateless",
-    "reason": "City load step: for bk_ names records the bounding box once in the append-only g_aux_entity_buffer list, then replaces every matching scene object with a freshly spawned proxy object that takes over its parent, pose and children."
+    "reason": "City load step: for bk_ names records the bounding box once in the append-only gm_AuxEntityBuffer list, then replaces every matching scene object with a freshly spawned proxy object that takes over its parent, pose and children."
   },
   {
     "functions": ["d3_PopulateQuadtreeNode"],

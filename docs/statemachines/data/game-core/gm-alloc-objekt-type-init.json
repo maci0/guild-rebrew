@@ -220,7 +220,7 @@
         "f20 = 0xf"
       ],
       "doc": "The object is of type 0x15e or 0x160.",
-      "src": "gm_AllocObjekt:300"
+      "src": "gm_AllocObjekt:301"
     },
     {
       "from": "entry",
@@ -231,7 +231,7 @@
         "f20 = 6"
       ],
       "doc": "The object is of type 0x174 or 0x176.",
-      "src": "gm_AllocObjekt:304"
+      "src": "gm_AllocObjekt:305"
     },
     {
       "from": "entry",
@@ -243,14 +243,14 @@
         "f20 = 0"
       ],
       "doc": "The object is of type 0x24b, 0x256 or 0x266.",
-      "src": "gm_AllocObjekt:308"
+      "src": "gm_AllocObjekt:309"
     },
     {
       "from": "entry",
       "to": "c-default",
       "event": "dispatch",
       "doc": "No special setup for this type.",
-      "src": "gm_AllocObjekt:314"
+      "src": "gm_AllocObjekt:315"
     },
     {
       "from": "c-12c",
@@ -274,31 +274,31 @@
       "from": "c-cart",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:299"
+      "src": "gm_AllocObjekt:300"
     },
     {
       "from": "c-15e",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:303"
+      "src": "gm_AllocObjekt:304"
     },
     {
       "from": "c-174",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:307"
+      "src": "gm_AllocObjekt:308"
     },
     {
       "from": "c-24b",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:313"
+      "src": "gm_AllocObjekt:314"
     },
     {
       "from": "c-default",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "gm_AllocObjekt:315"
+      "src": "gm_AllocObjekt:316"
     },
     {
       "from": "kind-check",
@@ -308,13 +308,13 @@
         "f1c = 0"
       ],
       "doc": "Objects of kind 0x17, 0x20 and 0x25 always start with a zero first data field, overriding the switch. Kinds 0x17 and 0x25 are the ones the storage code counts as products.",
-      "src": "gm_AllocObjekt:318"
+      "src": "gm_AllocObjekt:319"
     },
     {
       "from": "kind-check",
       "to": "done",
       "doc": "Other kinds keep what the switch set.",
-      "src": "gm_AllocObjekt:321"
+      "src": "gm_AllocObjekt:322"
     }
   ],
   "notes": [

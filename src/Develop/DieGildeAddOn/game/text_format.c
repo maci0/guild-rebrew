@@ -1,5 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Units/units_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOnServer/server_internal.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
@@ -88,7 +91,6 @@ typedef struct TEXT_PERSON {
 int sprintf(char*, const char*, ...);
 char* io_SelectDelimitedString(char*, int, int);
 #ifndef REBREW_GOLD
-extern Win_1015f40 d2_Windows[0x60];
 #endif
 void ReportMessage(char*);
 int gm_RandomMod(int);
@@ -97,7 +99,7 @@ int d2_ClearWindowChildren(int, int);
 int gm_PackGameTime(int, void*);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int toupper(int);
-long atoi(char*);
+int atoi(const char*);
 extern int d2_SuppressTextOutput;
 char* itoa(int, char*, int);
 int printf(const char*, ...);
@@ -132,19 +134,19 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 	char* p;
 	int i;
 	if (entityIndex < 0 || entityIndex == 0xffff) {
-		strcpy(nameOut, txt_TextEntries[TXT_NO_ENTITY_NAME]);
+		strcpy(nameOut, txt_TextTable.txt_TextEntries[TXT_NO_ENTITY_NAME]);
 		return 0;
 	}
 	if (entityIndex != 0xfffe) {
-		p = gm_EntitySlotTable + entityIndex * 0x21c;
+		p = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + entityIndex * 0x21c;
 	}
 	else {
 		memset(loc, 0, 0x21c);
 		p = (char*) loc;
-		strcpy(p + 0x30, txt_TextEntries[278]);
+		strcpy(p + 0x30, txt_TextTable.txt_TextEntries[278]);
 	}
 	if (p == gm_CityEntity) {
-		strcpy(nameOut, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
+		strcpy(nameOut, gm_TownBaseBlock.gm_TownTable + gm_ActiveTownIndex * 0x2f4);
 		if (name_variant == 2) {
 			strcat(nameOut, "'s");
 		}
@@ -171,7 +173,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 					nameOut,
 					"%s %s",
 					io_SelectDelimitedString(
-						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
+						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 						1,
 						4
 					),
@@ -183,7 +185,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 					nameOut,
 					"%s %s %s",
 					io_SelectDelimitedString(
-						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
+						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 						1,
 						4
 					),
@@ -203,7 +205,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 					nameOut,
 					"%s %s %s",
 					io_SelectDelimitedString(
-						txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
+						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 						1,
 						4
 					),
@@ -216,7 +218,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 					nameOut,
 					"%s %s",
 					io_SelectDelimitedString(
-						txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
+						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 						1,
 						4
 					),
@@ -244,14 +246,14 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		if (((ENTITY_SLOT*) p)->occupation_code.u8) {
 			i = ((ENTITY_SLOT*) p)->occupation_code.u8;
 			i += p[9] != 0 ? 0x18f : 0x130;
-			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[i], 1, 4), p + 0x30);
+			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextTable.txt_TextEntries[i], 1, 4), p + 0x30);
 		}
 		else if (((ENTITY_SLOT*) p)->role_id.u8) {
 			sprintf(
 				nameOut,
 				"%s %s",
 				io_SelectDelimitedString(
-					txt_TextEntries[((ENTITY_SLOT*) p)->role_id.u8 + (p[9] != 0 ? 0x230 : 0x20d)],
+					txt_TextTable.txt_TextEntries[((ENTITY_SLOT*) p)->role_id.u8 + (p[9] != 0 ? 0x230 : 0x20d)],
 					1,
 					4
 				),
@@ -275,7 +277,11 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		sprintf(
 			nameOut,
 			"%s",
-			io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4)
+			io_SelectDelimitedString(
+				txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
+				1,
+				4
+			)
 		);
 		break;
 	case 6:
@@ -335,7 +341,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 			strcpy(
 				(char*) b3,
 				io_SelectDelimitedString(
-					txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
+					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 					name_variant,
 					4
 				)
@@ -345,7 +351,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 			strcpy(
 				(char*) b2,
 				io_SelectDelimitedString(
-					txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
+					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 					name_variant,
 					4
 				)
@@ -394,7 +400,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 			strcpy(
 				(char*) b3,
 				io_SelectDelimitedString(
-					txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
+					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 					name_variant,
 					4
 				)
@@ -403,7 +409,11 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		if (i != 0) {
 			strcpy(
 				(char*) b2,
-				io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], name_variant, 4)
+				io_SelectDelimitedString(
+					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i],
+					name_variant,
+					4
+				)
 			);
 		}
 		if (name_variant == 2) {
@@ -440,19 +450,19 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 	unsigned char* p;
 	int i;
 	if (entityIndex < 0 || entityIndex >= 0x300) {
-		strcpy(out, txt_TextEntries[1165]);
+		strcpy(out, txt_TextTable.txt_TextEntries[1165]);
 		return 0;
 	}
 	if (entityIndex != 0xfffe) {
-		p = (unsigned char*) gm_EntitySlotTable + entityIndex * 0x21c;
+		p = (unsigned char*) spiel_ActorSlots.gm_EntitySlotTable + entityIndex * 0x21c;
 	}
 	else {
 		memset(loc, 0, 0x21c);
 		p = loc;
-		strcpy((char*) p + 0x30, txt_TextEntries[278]);
+		strcpy((char*) p + 0x30, txt_TextTable.txt_TextEntries[278]);
 	}
 	if (p == (unsigned char*) gm_CityEntity) {
-		strcpy(out, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
+		strcpy(out, gm_TownBaseBlock.gm_TownTable + gm_ActiveTownIndex * 0x2f4);
 		if (name_variant == 2) {
 			strcat(out, "s");
 		}
@@ -476,7 +486,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 			sprintf(
 				out,
 				"%s$A%s",
-				io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], 1, 4),
+				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], 1, 4),
 				(char*) p + 0x30
 			);
 		}
@@ -490,7 +500,11 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 				sprintf(
 					out,
 					"%s %s %s",
-					io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4),
+					io_SelectDelimitedString(
+						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]],
+						1,
+						4
+					),
 					(char*) p + 0x30,
 					(char*) p + 0x40
 				);
@@ -499,7 +513,11 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 				sprintf(
 					out,
 					"%s %s",
-					io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4),
+					io_SelectDelimitedString(
+						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]],
+						1,
+						4
+					),
 					(char*) p + 0x30
 				);
 			}
@@ -525,7 +543,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 			sprintf(
 				out,
 				"%s$A%s",
-				io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + p[0x164]], 1, 4),
+				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + p[0x164]], 1, 4),
 				(char*) p + 0x30
 			);
 		}
@@ -533,7 +551,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 			sprintf(
 				out,
 				"%s$A%s",
-				io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + p[0x165]], 1, 4),
+				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + p[0x165]], 1, 4),
 				(char*) p + 0x30
 			);
 		}
@@ -559,7 +577,11 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 		}
 		break;
 	case 5:
-		sprintf(out, "%s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4));
+		sprintf(
+			out,
+			"%s",
+			io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4)
+		);
 		break;
 	case 6:
 		if (p[0x40]) {
@@ -605,10 +627,16 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 		break;
 	case 8:
 		if (p[0xd]) {
-			strcpy((char*) b3, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], 1, 4));
+			strcpy(
+				(char*) b3,
+				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], 1, 4)
+			);
 		}
 		if (p[0x166]) {
-			strcpy((char*) b2, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4));
+			strcpy(
+				(char*) b2,
+				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4)
+			);
 		}
 		if (name_variant == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
@@ -649,13 +677,21 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 		if (p[0xd]) {
 			strcpy(
 				(char*) b3,
-				io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], name_variant, 4)
+				io_SelectDelimitedString(
+					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]],
+					name_variant,
+					4
+				)
 			);
 		}
 		if (i != 0) {
 			strcpy(
 				(char*) b2,
-				io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], name_variant, 4)
+				io_SelectDelimitedString(
+					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i],
+					name_variant,
+					4
+				)
 			);
 		}
 		if (name_variant == 2) {
@@ -730,7 +766,7 @@ int io_AppendText(char* format_selector, ...)
 	if (hst_CommandlineErrorFlag == 0) {
 		return -1;
 	}
-	windows = (char*) d2_Windows;
+	windows = (char*) ((Win_1015f40*) d2_FramePool.d2_Windows);
 	window_offset = d2_CurrentWindowId * IO_WINDOW_SIZE;
 	if ((*(int*) (windows + window_offset + (IO_WINDOW_ACTIVE))) == 0) {
 		return -1;
@@ -738,7 +774,7 @@ int io_AppendText(char* format_selector, ...)
 	arg_cursor = (char*) &format_selector + 4;
 	memset(text, 0, 0x17d0);
 	if ((unsigned) format_selector < 0x4800) {
-		source = txt_TextEntries[(int) format_selector];
+		source = txt_TextTable.txt_TextEntries[(int) format_selector];
 		if (source == 0) {
 			return -1;
 		}
@@ -804,8 +840,8 @@ int io_AppendText(char* format_selector, ...)
 					source = (char*) value;
 				}
 				else {
-					source = txt_TextEntries[value];
-					variant = txt_EntryVariantKinds[value];
+					source = txt_TextTable.txt_TextEntries[value];
+					variant = text_RecordTables.txt_EntryVariantKinds[value];
 				}
 				directive_length = (digit != -1) + 2;
 				if (variant != 0xff) {
@@ -820,7 +856,7 @@ int io_AppendText(char* format_selector, ...)
 					}
 				}
 				else if (source == 0) {
-					source = txt_TextEntries[value];
+					source = txt_TextTable.txt_TextEntries[value];
 				}
 				if (inflection_mode == 0) {
 					if (strlen(source) + text_index > 0x17cb) {
@@ -843,10 +879,12 @@ int io_AppendText(char* format_selector, ...)
 					}
 					if (inflection_mode == 1 || inflection_mode == 2) {
 						if (text[text_index - 1] == 's' && plural == 0) {
-							result = (int) io_SelectDelimitedString((txt_TextEntries + 0x3b)[variant], digit, 4);
+							result = (int)
+								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 4);
 						}
 						else {
-							result = (int) io_SelectDelimitedString((txt_TextEntries + 0x3b)[variant], digit, 8);
+							result = (int)
+								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 8);
 						}
 						if (e <= -1) {
 							sprintf(work, "%s %s", result, source);
@@ -862,10 +900,12 @@ int io_AppendText(char* format_selector, ...)
 					}
 					if (inflection_mode == 3 || inflection_mode == 4) {
 						if (text[text_index - 1] == 's' && plural == 0) {
-							result = (int) io_SelectDelimitedString((txt_TextEntries + 0x38)[variant], digit, 4);
+							result = (int)
+								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 4);
 						}
 						else {
-							result = (int) io_SelectDelimitedString((txt_TextEntries + 0x38)[variant], digit, 8);
+							result = (int)
+								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 8);
 						}
 						if (e <= -1) {
 							sprintf(work, "%s %s", result, source);
@@ -881,10 +921,12 @@ int io_AppendText(char* format_selector, ...)
 					}
 					if (inflection_mode == 5 || inflection_mode == 6) {
 						if (text[text_index - 1] == 's' && plural == 0) {
-							result = (int) io_SelectDelimitedString((txt_TextEntries + 0x3e)[variant], digit, 4);
+							result = (int)
+								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 4);
 						}
 						else {
-							result = (int) io_SelectDelimitedString((txt_TextEntries + 0x3e)[variant], digit, 8);
+							result = (int)
+								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 8);
 						}
 						if (e <= -1) {
 							sprintf(work, "%s %s", result, source);
@@ -949,7 +991,8 @@ int io_AppendText(char* format_selector, ...)
 				strcpy(
 					work,
 					io_SelectDelimitedString(
-						(txt_TextEntries + 0x9a8)[*(unsigned short*) (gm_TownTable + 0x54 + value * 0x2f4) * 2],
+						(txt_TextTable.txt_TextEntries +
+						 0x9a8)[*(unsigned short*) (gm_TownBaseBlock.gm_TownTable + 0x54 + value * 0x2f4) * 2],
 						1,
 						8
 					)
@@ -1026,10 +1069,10 @@ int io_AppendText(char* format_selector, ...)
 				/* Gold keeps one copy of the 'a' and 'n' arms, the first (0x516516); the early exits select it. */
 				do {
 					if (text[text_index + 1] == 'a') {
-						if ((*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
-												  (IO_WINDOW_FONT))) == 0x53 ||
-							(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
-												  (IO_WINDOW_FONT))) == 0x55) {
+						if ((*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x53 ||
+							(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x55) {
 							(&(
 								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
 							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = -1;
@@ -1045,10 +1088,10 @@ int io_AppendText(char* format_selector, ...)
 						}
 					}
 					else if (text[text_index + 1] == 'n') {
-						if ((*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
-												  (IO_WINDOW_FONT))) == 0x53 ||
-							(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
-												  (IO_WINDOW_FONT))) == 0x55) {
+						if ((*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x53 ||
+							(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x55) {
 							(&(
 								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
 							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = -1;
@@ -1067,10 +1110,10 @@ int io_AppendText(char* format_selector, ...)
 #endif
 					}
 					else if (text[text_index + 1] == 't') {
-						if ((*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
-												  (IO_WINDOW_FONT))) == 0x53 ||
-							(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
-												  (IO_WINDOW_FONT))) == 0x55) {
+						if ((*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x53 ||
+							(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x55) {
 							(&(
 								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
 							))[(*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT)))] = IO_SMALL_FONT_ICON;
@@ -1212,15 +1255,17 @@ int io_AppendText(char* format_selector, ...)
 				if (result <= 0 || result >= 9) {
 					result = -1;
 				}
-				window_text = (*(char**) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT)));
+				window_text = (*(char**) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+										  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT)));
 				if (strlen(window_text) + strlen(text) < 0x17cf) {
 					strncat(window_text, text, text_index);
 					strcat(
-						(*(char**) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT))),
+						(*(char**) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+									d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT))),
 						" "
 					);
-					(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE +
-										  (IO_WINDOW_STATE))) = 2;
+					(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+										  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_STATE))) = 2;
 				}
 				memmove(text, text + text_index + 2, strlen(text) - text_index);
 				text[strlen(text) - text_index] = 0;
@@ -1347,12 +1392,12 @@ int io_AppendText(char* format_selector, ...)
 					strncpy(random_count, text + text_index + 3, result);
 					value = atoi(random_count);
 					for (k = (int) format_selector; k < txt_EntryCount; k++) {
-						if (txt_EntryVariantKinds[k] == category) {
+						if (text_RecordTables.txt_EntryVariantKinds[k] == category) {
 							break;
 						}
 					}
 					if (k < txt_EntryCount) {
-						random_text = txt_TextEntries[(gm_RandomMod(value) & 0xffff) + k];
+						random_text = txt_TextTable.txt_TextEntries[(gm_RandomMod(value) & 0xffff) + k];
 						if (random_text != 0) {
 							memmove(
 								text + strlen(random_text) + (text_index - result - 5),
@@ -1368,7 +1413,12 @@ int io_AppendText(char* format_selector, ...)
 				break;
 			case 'D':
 				gm_PackGameTime((*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), date);
-				sprintf(work, "%s %i", (txt_TextEntries + 0x4c)[gm_GetSeasonFromDate((char*) date)], date[1]);
+				sprintf(
+					work,
+					"%s %i",
+					(txt_TextTable.txt_TextEntries + 0x4c)[gm_GetSeasonFromDate((char*) date)],
+					date[1]
+				);
 				memmove(text + text_index - 2 + strlen(work), text + text_index, strlen(text) + 2 - text_index);
 				memcpy(text + text_index - 1, work, strlen(work));
 				break;
@@ -1380,15 +1430,15 @@ int io_AppendText(char* format_selector, ...)
 					source = (char*) value;
 				}
 				else {
-					source = txt_TextEntries[value];
-					variant = txt_EntryVariantKinds[value];
+					source = txt_TextTable.txt_TextEntries[value];
+					variant = text_RecordTables.txt_EntryVariantKinds[value];
 				}
 				if (digit != -1) {
 					source = io_SelectDelimitedString(source, digit, 4);
 					text_index--;
 				}
 				if (source == 0) {
-					source = txt_TextEntries[value];
+					source = txt_TextTable.txt_TextEntries[value];
 				}
 				if (person[5] != 0) {
 					sprintf(name_buf, "%s >%s<", source, person + 5);
@@ -1419,21 +1469,21 @@ int io_AppendText(char* format_selector, ...)
 				}
 				else {
 					if (inflection_mode == 1 || inflection_mode == 2) {
-						article = io_SelectDelimitedString((txt_TextEntries + 0x3b)[variant], digit, 4);
+						article = io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 4);
 						sprintf(work, "%s %s", article, name_buf);
 						if (main_GetLanguage() == 0 && inflection_mode == 2) {
 							work[0] = toupper(work[0]);
 						}
 					}
 					if (inflection_mode == 3 || inflection_mode == 4) {
-						article = io_SelectDelimitedString((txt_TextEntries + 0x38)[variant], digit, 4);
+						article = io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 4);
 						sprintf(work, "%s %s", article, name_buf);
 						if (main_GetLanguage() == 0 && inflection_mode == 4) {
 							work[0] = toupper(work[0]);
 						}
 					}
 					if (inflection_mode == 5 || inflection_mode == 6) {
-						article = io_SelectDelimitedString((txt_TextEntries + 0x3e)[variant], digit, 4);
+						article = io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 4);
 						sprintf(work, "%s %s", article, name_buf);
 						if (main_GetLanguage() == 0 && inflection_mode == 6) {
 							work[0] = toupper(work[0]);
@@ -1465,18 +1515,22 @@ int io_AppendText(char* format_selector, ...)
 			}
 		}
 	}
-	source = (*(char**) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT)));
+	source = (*(char**) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + d2_CurrentWindowId * IO_WINDOW_SIZE +
+						 (IO_WINDOW_TEXT)));
 	if (strlen(source) + strlen(text) > 0x17cf) {
 		return -1;
 	}
 	strcat(source, text);
-	(*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_STATE))) = 2;
-	result = (*(IO_WINDOW_FIELD*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_LINES)));
+	(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + d2_CurrentWindowId * IO_WINDOW_SIZE +
+						  (IO_WINDOW_STATE))) = 2;
+	result = (*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+								   d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_LINES)));
 	if (redraw && !present_frame) {
 		saved = d2_SuppressTextOutput;
 		d2_SuppressTextOutput = 1;
-		form = *(int**) ((char*) d2_Controls +
-						 (*(int*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_ELEMENT_ID))) *
+		form = *(int**) ((char*) d2_GuiElementTable +
+						 (*(int*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+								   d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_ELEMENT_ID))) *
 							 IO_ELEMENT_SIZE +
 						 IO_ELEMENT_FORM);
 		if (form != 0) {
@@ -1547,7 +1601,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 	arg_cursor = (char*) &format_selector + 4;
 	memset(haupt_buf, 0, 0x17d0);
 	if (format_selector < 0x4800) {
-		vorlage = txt_TextEntries[format_selector];
+		vorlage = txt_TextTable.txt_TextEntries[format_selector];
 		if (vorlage == 0) {
 			return;
 		}
@@ -1591,8 +1645,8 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					eingabe_zeiger = (char*) j;
 				}
 				else {
-					art = txt_EntryVariantKinds[j];
-					eingabe_zeiger = txt_TextEntries[j];
+					art = text_RecordTables.txt_EntryVariantKinds[j];
+					eingabe_zeiger = txt_TextTable.txt_TextEntries[j];
 				}
 				k = (r != -1) + 2;
 				if (art != 0xff) {
@@ -1607,7 +1661,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 				}
 				else if (eingabe_zeiger == 0) {
-					eingabe_zeiger = txt_TextEntries[j];
+					eingabe_zeiger = txt_TextTable.txt_TextEntries[j];
 				}
 				if (grammatik_zustand == 0) {
 					if (strlen(eingabe_zeiger) + i > 0x17cb) {
@@ -1799,8 +1853,9 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				strcpy(
 					zwischen_buf,
 					io_SelectDelimitedString(
-						((char**) ((char*) txt_TextEntries +
-								   0x26a0))[*(unsigned short*) (((int) gm_TownTable + 0x54) + entity * 189 * 4) * 2],
+						(
+							(char**) ((char*) txt_TextTable.txt_TextEntries + 0x26a0)
+						)[*(unsigned short*) (((int) gm_TownBaseBlock.gm_TownTable + 0x54) + entity * 189 * 4) * 2],
 						1,
 						8
 					)
@@ -1929,7 +1984,12 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				break;
 			case 'D':
 				gm_PackGameTime((*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), datum);
-				sprintf(zwischen_buf, "%s %i", (&txt_TextEntries[76])[gm_GetSeasonFromDate((char*) datum)], datum[1]);
+				sprintf(
+					zwischen_buf,
+					"%s %i",
+					(&txt_TextTable.txt_TextEntries[76])[gm_GetSeasonFromDate((char*) datum)],
+					datum[1]
+				);
 				memmove(haupt_buf + i - 2 + strlen(zwischen_buf), haupt_buf + i, strlen(haupt_buf) + 2 - i);
 				memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 				break;
@@ -1941,8 +2001,8 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					wort = (char*) j;
 				}
 				else {
-					wort = txt_TextEntries[j];
-					art = txt_EntryVariantKinds[j];
+					wort = txt_TextTable.txt_TextEntries[j];
+					art = text_RecordTables.txt_EntryVariantKinds[j];
 				}
 				if (r == -1) {
 					k = 2;
@@ -1953,7 +2013,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 				wort = io_SelectDelimitedString(wort, r, 4);
 				if (wort == 0) {
-					wort = txt_TextEntries[j];
+					wort = txt_TextTable.txt_TextEntries[j];
 				}
 				if (((char*) eintrag)[5] != 0) {
 					sprintf(slot98, "%s >%s<", wort, (char*) eintrag + 5);
@@ -2047,12 +2107,12 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					strncpy(tab78, haupt_buf + i + 3, r);
 					j = atoi(tab78);
 					for (e = format_selector; e < txt_EntryCount; e++) {
-						if (txt_EntryVariantKinds[e] == zufall) {
+						if (text_RecordTables.txt_EntryVariantKinds[e] == zufall) {
 							break;
 						}
 					}
 					if (e < txt_EntryCount) {
-						zufall = (int) txt_TextEntries[(gm_RandomMod(j) & 0xffff) + e];
+						zufall = (int) txt_TextTable.txt_TextEntries[(gm_RandomMod(j) & 0xffff) + e];
 						if (zufall != 0) {
 							memmove(
 								haupt_buf + strlen((char*) zufall) + (i - r - 5),
@@ -2126,12 +2186,12 @@ int d2_AppendPlaceholderMarkup(int text_id)
 		return -1;
 	}
 	window_offset = d2_CurrentWindowId * sizeof(TEXT_WINDOW);
-	if ((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).active == 0) {
+	if ((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).active == 0) {
 		return -1;
 	}
 	memset(haupt_buf, 0, 0x17d0);
 	if ((unsigned) text_id < 0x4800) {
-		vorlage = txt_TextEntries[text_id];
+		vorlage = txt_TextTable.txt_TextEntries[text_id];
 		if (vorlage == 0) {
 			return -1;
 		}
@@ -2160,14 +2220,23 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				switch (haupt_buf[i]) {
 				case 'C':
 					i++;
-					memset((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).text, 0, 0x80);
-					(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count = 0;
 					memset(
-						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icons,
+						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).text,
 						0,
-						sizeof((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icons)
+						0x80
 					);
-					d2_ClearWindowChildren((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).id, 0);
+					(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icon_count = 0;
+					memset(
+						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icons,
+						0,
+						sizeof(
+							(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icons
+						)
+					);
+					d2_ClearWindowChildren(
+						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).id,
+						0
+					);
 					break;
 				case 'S':
 				case 's':
@@ -2273,15 +2342,17 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					break;
 				/* NOLINTNEXTLINE(bugprone-branch-clone): native has both copies */
 				case 't':
-					((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-						 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (0x1c70));
-					(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
+					((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+									.icon_count] = (0x1c70));
+					(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icon_count++;
 					i++;
 					break;
 				case 'l':
-					((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-						 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (0x1c70));
-					(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
+					((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+									.icon_count] = (0x1c70));
+					(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icon_count++;
 					i++;
 					break;
 				case 'T':
@@ -2298,61 +2369,84 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					i++;
 					break;
 				case 'w':
-					strcpy(zwischen_buf, io_SelectDelimitedString(txt_TextEntries[2596], 1, 8));
+					strcpy(zwischen_buf, io_SelectDelimitedString(txt_TextTable.txt_TextEntries[2596], 1, 8));
 					memmove((haupt_buf + (i + strlen(zwischen_buf) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					break;
 				case 'i':
 					c = haupt_buf[i + 1];
 					if (c == 'i' || c == 'c' || c == 'b' || c == 'a' || c == 'n' || c == 't') {
-						if ((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count > 0x40) {
+						if ((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+								.icon_count > 0x40) {
 							ReportMessage("io_Text(): too many icons before redraw!");
 							i += 2;
 							break;
 						}
-						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
+						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+										.icon_count] = (-1));
 						wort = haupt_buf + i + 1;
 						/* NOLINTBEGIN(bugprone-branch-clone): native has these equal branches */
 						if (*wort == 'a') {
-							if ((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x53 ||
-								(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x55) {
-								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
+							if ((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
+									0x53 ||
+								(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
+									0x55) {
+								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+															  window_offset))
+												.icon_count] = (-1));
 							}
 							else {
-								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
+								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+															  window_offset))
+												.icon_count] = (-1));
 							}
 						}
 						else if (*wort == 'n') {
-							if ((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x53 ||
-								(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x55) {
-								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
+							if ((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
+									0x53 ||
+								(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
+									0x55) {
+								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+															  window_offset))
+												.icon_count] = (-1));
 							}
 							else {
-								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
+								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+															  window_offset))
+												.icon_count] = (-1));
 							}
 						}
 						else if (*wort == 't') {
-							if ((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x53 ||
-								(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).kind == 0x55) {
-								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (2));
+							if ((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
+									0x53 ||
+								(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
+									0x55) {
+								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+															  window_offset))
+												.icon_count] = (2));
 							}
 							else {
-								((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (5));
+								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+															  window_offset))
+												.icon_count] = (5));
 							}
 						}
 						else {
-							((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-								 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (2));
+							((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+								 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+														  window_offset))
+											.icon_count] = (2));
 						}
 						/* NOLINTEND(bugprone-branch-clone) */
-						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
+						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							.icon_count++;
 						i += 2;
 						break;
 					}
@@ -2419,24 +2513,32 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				case 'm':
 					i++;
 					if (haupt_buf[i] == 't') {
-						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (0x1c70));
-						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
-						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (0x1c70));
-						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
+						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+										.icon_count] = (0x1c70));
+						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							.icon_count++;
+						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+										.icon_count] = (0x1c70));
+						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							.icon_count++;
 						i++;
 					}
 					else if (haupt_buf[i] == 'b') {
-						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
-						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
+						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+										.icon_count] = (-1));
+						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							.icon_count++;
 						i++;
 					}
 					else {
-						((*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count] = (-1));
-						(*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset)).icon_count++;
+						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+										.icon_count] = (-1));
+						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+							.icon_count++;
 					}
 					break;
 				case 'W':
@@ -2447,10 +2549,19 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					if (e <= 0 || e >= 9) {
 						e = -1;
 					}
-					if (strlen((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text) + strlen(haupt_buf) < 0x17cf) {
-						strncat((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text, haupt_buf, i);
-						strcat((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text, " ");
-						(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).redraw = 2;
+					if (strlen((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text) +
+							strlen(haupt_buf) <
+						0x17cf) {
+						strncat(
+							(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text,
+							haupt_buf,
+							i
+						);
+						strcat(
+							(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text,
+							" "
+						);
+						(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).redraw = 2;
 					}
 					memmove(haupt_buf, haupt_buf + i + 2, strlen(haupt_buf) - i);
 					haupt_buf[strlen(haupt_buf) - i] = 0;
@@ -2561,12 +2672,12 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						strncpy(tab78, haupt_buf + i + 3, r);
 						j = atoi(tab78);
 						for (e = text_id; e < txt_EntryCount; e++) {
-							if (txt_EntryVariantKinds[e] == zufall) {
+							if (text_RecordTables.txt_EntryVariantKinds[e] == zufall) {
 								break;
 							}
 						}
 						if (e < txt_EntryCount) {
-							zufall = (int) txt_TextEntries[(gm_RandomMod(j) & 0xffff) + e];
+							zufall = (int) txt_TextTable.txt_TextEntries[(gm_RandomMod(j) & 0xffff) + e];
 							if (zufall != 0) {
 								memmove(
 									haupt_buf + strlen((char*) zufall) + (i - r - 5),
@@ -2586,7 +2697,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					sprintf(
 						zwischen_buf,
 						"%s %i",
-						(&txt_TextEntries[76])[gm_GetSeasonFromDate((char*) datum)],
+						(&txt_TextTable.txt_TextEntries[76])[gm_GetSeasonFromDate((char*) datum)],
 						datum[1]
 					);
 					memmove(haupt_buf + i - 2 + strlen(zwischen_buf), haupt_buf + i, strlen(haupt_buf) + 2 - i);
@@ -2599,15 +2710,15 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						wort = (char*) j;
 					}
 					else {
-						wort = txt_TextEntries[j];
-						art = txt_EntryVariantKinds[j];
+						wort = txt_TextTable.txt_TextEntries[j];
+						art = text_RecordTables.txt_EntryVariantKinds[j];
 					}
 					if (r != -1) {
 						wort = io_SelectDelimitedString(wort, r, 4);
 						i--;
 					}
 					if (wort == 0) {
-						wort = txt_TextEntries[j];
+						wort = txt_TextTable.txt_TextEntries[j];
 					}
 					if (person.name[0] != 0) {
 						sprintf(name, "%s >%s<", wort, person.name);
@@ -2679,10 +2790,12 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			break;
 		}
 	}
-	if (strlen((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text) + strlen(haupt_buf) > 0x17cf) {
+	if (strlen((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text) +
+			strlen(haupt_buf) >
+		0x17cf) {
 		return -1;
 	}
-	strcat((((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).text, haupt_buf);
-	(((TEXT_WINDOW*) d2_Windows)[d2_CurrentWindowId]).redraw = 2;
+	strcat((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text, haupt_buf);
+	(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).redraw = 2;
 	return 0;
 }

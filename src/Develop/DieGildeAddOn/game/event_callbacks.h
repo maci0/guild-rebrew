@@ -48,10 +48,6 @@ int cut_CheckDeathCutscene(char* event);
 int cut_BroadcastCutsceneNotice(char* event);
 
 /* Declaration only: complete allocation extent and storage owner remain unresolved. */
-/* ADDRESS: GOLDTL 0x009b0840 */
-/* ADDRESS: GOLD 0x0092c500 */
-extern char he_EventCallbacks[];
-
 void EvtSensenmann(char* e);
 
 #ifndef REBREW_SERVER

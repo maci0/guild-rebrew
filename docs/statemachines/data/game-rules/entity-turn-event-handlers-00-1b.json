@@ -554,7 +554,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The rank 3 office holder of the entity's office group pays the entity (rand(4) + 2) percent of the holder's wealth. The entity is told by a message.",
-      "src": "gm_HandleMsg02PayOfficeHolder:71"
+      "src": "gm_HandleMsg02PayOfficeHolder:74"
     },
     {
       "from": "route",
@@ -1142,7 +1142,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when at least one church (class 7: Church, Abbey, Cathedral) has an owner.",
-      "src": "gm_HandleEntityMsg18:36"
+      "src": "gm_HandleEntityMsg18:37"
     },
     {
       "from": "op-18",
@@ -1157,7 +1157,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. Favor with each distinct owner of a church (class 7) rises by rand(4) * 2 + 6; the entity pays (rand(4) + 2) percent of its wealth and is told by a message.",
-      "src": "gm_HandleEntityMsg18:50"
+      "src": "gm_HandleEntityMsg18:51"
     },
     {
       "from": "route",
@@ -1212,7 +1212,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays (rand(4) + 1) percent of its wealth, 1 to 4 percent; the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor:32"
+      "src": "gm_HandleMsg19GrantBonusAndFavor:34"
     },
     {
       "from": "route",

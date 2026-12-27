@@ -277,7 +277,7 @@
         "ret = 1"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGegenspionageDialog:93"
+      "src": "d2_RunGegenspionageDialog:?"
     }
   ],
   "notes": [

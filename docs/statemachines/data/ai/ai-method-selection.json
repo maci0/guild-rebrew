@@ -232,7 +232,7 @@
       ],
       "returns": "saved_method",
       "doc": "The direct effect channel has a real winner; the character commits to it.",
-      "src": "ai_SelectEntityMethod:88"
+      "src": "ai_SelectEntityMethod:89"
     },
     {
       "from": "scanning",
@@ -244,7 +244,7 @@
       ],
       "returns": "saved_method",
       "doc": "Otherwise the character commits to the best 'other effects' plan, or to nothing.",
-      "src": "ai_SelectEntityMethod:94"
+      "src": "ai_SelectEntityMethod:95"
     },
     {
       "from": "stored-primary",

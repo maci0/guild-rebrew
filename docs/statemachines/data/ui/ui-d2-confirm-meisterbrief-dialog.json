@@ -164,7 +164,7 @@
         "close_requested = 1"
       ],
       "doc": "A right click leaves the dialog without a request.",
-      "src": "d2_ConfirmMeisterbrief:34"
+      "src": "d2_ConfirmMeisterbrief:?"
     },
     {
       "from": "open",
@@ -198,7 +198,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "A request for this building is already pending, so the dialog closes without a second packet and without the notice.",
-      "src": "d2_ConfirmMeisterbrief:69"
+      "src": "d2_ConfirmMeisterbrief:71"
     },
     {
       "from": "open",
@@ -209,7 +209,7 @@
         "close_requested = 1"
       ],
       "doc": "The player chooses the decline entry, which exists only in the two entry layout.",
-      "src": "d2_ConfirmMeisterbrief:71"
+      "src": "d2_ConfirmMeisterbrief:73"
     },
     {
       "from": "open",
@@ -220,7 +220,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The request window is removed.",
-      "src": "d2_ConfirmMeisterbrief:76"
+      "src": "d2_ConfirmMeisterbrief:78"
     }
   ],
   "notes": [

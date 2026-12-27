@@ -16,6 +16,11 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/client_types.h"
+#include "DieGildeAddOn/game/game_storage.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "Units/d3/d3_storage.h"
+#include "Units/units_storage.h"
 
 #include <math.h>
 
@@ -156,28 +161,14 @@ int d2_DealSummaryDirty = 0;
 int d2_KanoneUnused1 = 0;
 extern int d2_DialogButtonAction, d2_DirtyMaxX, d2_DirtyMaxY, d2_DirtyMinX, d2_DirtyMinY, io_RightButtonReleased,
 	d2_CurrentElementId, d3_ViewportLeft_2, d3_ViewportTop_2, d3_ViewportRight_2, d3_ViewportBottom_2,
-	d3_CurrentContextIndex, d3_ActiveSky, d2_ScreenSurface, d2_DialogCloseRequested, d2_InsideBuildingActive,
-	main_LoopFlags;
+	d3_CurrentContextIndex, d3_ActiveSky, d2_ScreenSurface, d2_DialogCloseRequested, main_LoopFlags;
 extern int d2_ActiveCannonUiState[8];
-extern unsigned char io_KeyDownTable[256];
-extern char d2_KanoneState[64];
 extern const float d2_CannonBarrelBasePos[3];
-extern D2_FORM_RECORD d2_Forms[];
 extern const char d3_ZeroRotationVec4[];
-extern float d3_ProjectionDist;
 extern float d3_ViewportZFar;
-extern float d3_ViewportZNear;
-extern char d2_KanoneShiftSpeedKey;
-extern char d2_KanoneFireKeyPending;
 extern const float d3_UnitAxisVectors[8];
 extern const float d3_BasisUpX;
 extern char* gm_CityEntity;
-extern char g_9a9214[];
-extern char g_9a9218[];
-extern char g_9a921c[];
-extern char g_9a9208[];
-extern char g_9a920c[];
-extern char g_9a9210[];
 extern const float gm_CannonShotParameters[5][3];
 
 void* memset(void*, int, unsigned int);
@@ -276,7 +267,7 @@ static const float d3_CannonPitchMax = 0.78539819f;
 static const float d3_CannonPitchRest = 0.0f;
 extern const float flt_7874_0;
 
-#define KANONE_TBL_START ((int) d2_Forms + 0x1a0)
+#define KANONE_TBL_START ((int) d2_TemplatePool.d2_Forms + 0x1a0)
 #define KANONE_TBL_END (KANONE_TBL_START + 48 * KANONE_TBL_STRIDE)
 #if defined(REBREW_GOLD)
 #define KANONE_TBL_STRIDE 0x2ac
@@ -323,7 +314,7 @@ int d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz)
 	if (datensatz->index < 0 || datensatz->index >= 3) {
 		return 0;
 	}
-	((struct DATENSATZ_KOPIE*) d2_KanoneHitTable)[datensatz->index] = *datensatz;
+	((struct DATENSATZ_KOPIE*) d2_kanone_Storage.d2_KanoneHitTable)[datensatz->index] = *datensatz;
 	d2_DealSummaryDirty = 1;
 	return 1;
 }
@@ -353,8 +344,8 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	int* g;
 	float dt;
 
-	flags = main_LoopFlags;
-	*(u8*) ((int) &io_KeyDownTable + 0x2f) = 0;
+	flags = hud_State.main_LoopFlags;
+	*(u8*) ((int) &control_QueueBuffers.io_KeyDownTable + 0x2f) = 0;
 	memset(S, 0, sizeof(S));
 	flags |= 0x80;
 	S_record->f_68.s32 = gm_GameTicks;
@@ -379,7 +370,11 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		}
 	}
 
-	gm_SetSlotCallback(obj->entity_id.s32, (void*) d2_OnKanoneSlotUpdate, (void*) ((int) d2_KanoneState));
+	gm_SetSlotCallback(
+		obj->entity_id.s32,
+		(void*) d2_OnKanoneSlotUpdate,
+		(void*) ((int) d2_kanone_Storage.d2_KanoneState)
+	);
 	flags = (flags & 0xffffdef7) | 0x10000;
 	g = (int*) d3_ActiveCamera;
 	p[0] = *(float*) ((char*) g + 0x4c);
@@ -388,19 +383,27 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	v[0] = *(float*) ((char*) g + 0x84);
 	v[1] = *(float*) ((char*) g + 0x88);
 	v[2] = *(float*) ((char*) g + 0x8c);
-	saved[2] = d2_DirtyMinX;
-	saved[0] = d2_DirtyMaxX;
-	saved[1] = d2_DirtyMaxY;
-	saved[3] = d2_DirtyMinY;
+	saved[2] = d2_BoundsBlock.d2_DirtyMinX;
+	saved[0] = d2_BoundsBlock.d2_DirtyMaxX;
+	saved[1] = d2_BoundsBlock.d2_DirtyMaxY;
+	saved[3] = d2_BoundsBlock.d2_DirtyMinY;
 	g28 = d3_CurrentContextIndex;
 
 	d2_SetOverlayAnimation(0, 0);
 	sv_ClearObjectSelection();
 	ResetDisplayCounters();
 	d2_ResetUiInputAndBounds();
-	d2_InsideBuildingActive = 0;
-	d2_HoverTextBuffer[0] = 0;
-	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 1);
+	d2_InsideBuildingActive.active = 0;
+	d2_mouse_TailRegistry.d2_HoverTextBuffer[0] = 0;
+	sp = d2_StartScreenFade(
+		0,
+		0,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		((int) "BLACK"),
+		0x5a,
+		1
+	);
 	while (!(*(u8*) sp & 4)) {
 		main_RunFrameLoop(0, flags | 0x100);
 	}
@@ -414,36 +417,36 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 			continue;
 		}
 		for (id = 0; id < KANONE_ELEM_CAP; id++) {
-			if (((D2_CONTROL_TL*) d2_Controls)[id].kind == 0) {
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].kind == 0) {
 				continue;
 			}
-			if (((D2_CONTROL_TL*) d2_Controls)[id].value_050 != tbl - 0x1a0) {
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_050 != tbl - 0x1a0) {
 				continue;
 			}
-			if (((D2_CONTROL_TL*) d2_Controls)[id].value_048 != 0) {
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_048 != 0) {
 				continue;
 			}
 			idx[count++] = id;
-			((D2_CONTROL_TL*) d2_Controls)[id].value_048 = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_048 = 1;
 		}
 	}
 
 	d3_SetViewport(
 		d2_ViewportWidth,
-		(float) d2_ScreenHeight - 150.0f,
+		(float) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 150.0f,
 		0.0f,
 		75.0f,
-		d3_ViewportZNear,
+		d3_SceneCtxData.d3_ViewportZNear,
 		d3_ViewportZFar,
-		d3_ProjectionDist,
+		d3_FrameDepthBuffers.d3_ProjectionDist,
 		d2_ViewportWidth,
-		d2_ScreenHeight
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight))
 	);
 	i = 0;
-	d2_DirtyMinX = 0;
-	d2_DirtyMaxX = d2_ViewportWidth;
-	d2_DirtyMaxY = 0x4b;
-	d2_DirtyMinY = d2_ScreenHeight - 0x4b;
+	d2_BoundsBlock.d2_DirtyMinX = 0;
+	d2_BoundsBlock.d2_DirtyMaxX = d2_ViewportWidth;
+	d2_BoundsBlock.d2_DirtyMaxY = 0x4b;
+	d2_BoundsBlock.d2_DirtyMinY = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 0x4b;
 	d2_UpdateHudVisibility(0);
 	g = (int*) d3_ActiveCamera;
 	p[0] = *(float*) ((char*) g + 0x4c);
@@ -524,7 +527,15 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d2_ClearSurface((void*) d2_ScreenSurface);
 	d2_ReleaseOverlaySprite(sp);
 
-	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 0xa);
+	sp = d2_StartScreenFade(
+		0,
+		0,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		((int) "BLACK"),
+		0x5a,
+		0xa
+	);
 	d2_CreateCannonControls(S_record, (int) res);
 	d2_UpdateKanoneDialog((char*) obj, S_record, res);
 	if (S_record->f_a0 > S_record->f_dc) {
@@ -536,18 +547,19 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + S_record->f_a0 * 4), 1);
 	d3_SetSubtreeVisible(obj->scene_object.s32, 0);
 	he_SetGfxInfoEnabledByKey(obj->scene_object.s32, 0);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	d3_UpdateCannonAimMatrices((char*) S);
-	*(int*) (d2_KanoneHitTable + 0x70) = -1;
-	*(int*) (d2_KanoneHitTable + 0x38) = -1;
-	*(int*) (d2_KanoneHitTable + 0x0) = -1;
+	*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x70) = -1;
+	*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x38) = -1;
+	*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x0) = -1;
 	while (main_RunFrameLoop((int) d2_RunKanoneUI, 0x2656c7)) {
 		d2_UpdateHudVisibility(0);
 		S_record->f_6c.u32 = gm_GameTicks;
 		elapsedTicks = S_record->f_6c.u32 - S_record->f_68.u32;
 		dt = (float) elapsedTicks * 0.013513514f;
 		if (*(int*) (res + 4) == 0 &&
-			(io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == S_record->f_bc))) {
+			((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
+			 (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == S_record->f_bc))) {
 			d2_DialogCloseRequested = 1;
 		}
 		else {
@@ -556,7 +568,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 			d2_UpdateKanoneDialog((char*) obj, S_record, res);
 			d2_UpdateDealSummaryLog((char*) S);
 			if (*(int*) (res + 4) == 0) {
-				if (d2_DialogButtonAction != -1) {
+				if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 					if (d2_CurrentElementId == S_record->f_c8) {
 						d2_SwitchKanoneMode((int) obj, S_record, (int) res, 0, 0x2656c7);
 					}
@@ -569,9 +581,9 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 				}
 				if (*(int*) (res + 4) == 0 && d2_CheckKanoneFireInput(S_record)) {
 					d2_FireKanone((Emitter*) S, (char*) obj);
-					*(int*) (d2_KanoneHitTable + 0x70) = -1;
-					*(int*) (d2_KanoneHitTable + 0x38) = -1;
-					*(int*) (d2_KanoneHitTable + 0x0) = -1;
+					*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x70) = -1;
+					*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x38) = -1;
+					*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x0) = -1;
 				}
 			}
 		}
@@ -579,7 +591,15 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	}
 
 	d2_ShowStatusBanner("");
-	sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 1);
+	sp = d2_StartScreenFade(
+		0,
+		0,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		((int) "BLACK"),
+		0x5a,
+		1
+	);
 	while (!(*(u8*) sp & 4)) {
 		main_RunFrameLoop(0, flags);
 	}
@@ -606,23 +626,23 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d3_SetSubtreeVisible(obj->scene_object.s32, 1);
 	he_SetGfxInfoEnabledByKey(obj->scene_object.s32, 1);
 	for (i = 0; i < count; i++) {
-		((D2_CONTROL_TL*) d2_Controls)[idx[i]].value_048 = 0;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[idx[i]].value_048 = 0;
 	}
 	d3_SetViewport(
 		(d3_ViewportRight_2 - d3_ViewportLeft_2),
 		(d3_ViewportBottom_2 - d3_ViewportTop_2),
 		d3_ViewportLeft_2,
 		d3_ViewportTop_2,
-		d3_ViewportZNear,
+		d3_SceneCtxData.d3_ViewportZNear,
 		d3_ViewportZFar,
-		d3_ProjectionDist,
+		d3_FrameDepthBuffers.d3_ProjectionDist,
 		d2_ViewportWidth,
-		d2_ScreenHeight
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight))
 	);
-	d2_DirtyMinX = saved[2];
-	d2_DirtyMaxX = saved[0];
-	d2_DirtyMaxY = saved[1];
-	d2_DirtyMinY = saved[3];
+	d2_BoundsBlock.d2_DirtyMinX = saved[2];
+	d2_BoundsBlock.d2_DirtyMaxX = saved[0];
+	d2_BoundsBlock.d2_DirtyMaxY = saved[1];
+	d2_BoundsBlock.d2_DirtyMinY = saved[3];
 	d2_UpdateHudVisibility(1);
 	d2_RestoreHudPanels();
 	d3_SelectSceneContext(g28, 0);
@@ -634,7 +654,15 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d3_UpdateSceneDetailLevel((int) d3_CurrentFloor, 0);
 	d3_PrecacheAllSceneTextures(1);
 	d2_ReleaseOverlaySprite(sp);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, ((int) "BLACK"), 0x5a, 0xa);
+	d2_StartScreenFade(
+		0,
+		0,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		((int) "BLACK"),
+		0x5a,
+		0xa
+	);
 	gm_SetSlotCallback(obj->entity_id.s32, 0, 0);
 }
 
@@ -648,13 +676,17 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 	int v;
 	int h;
 	float pitch;
+#ifdef REBREW_GOLD
+	short cursor_y;
+	short screen_h;
+#endif
 
 	v = 0;
 	h = 0;
 	if (*(int*) (o + 0x7c) != 0) {
 		return;
 	}
-	if (d2_KanoneShiftSpeedKey != 0) {
+	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x18)) != 0) {
 		*(float*) (o + 0x20) = *(float*) (o + 0x20) + dt * 0.8f;
 	}
 	else {
@@ -663,18 +695,29 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 	*(float*) (o + 0x20) = (*(float*) (o + 0x20) > 1.0f ? 1.0f : *(float*) (o + 0x20)) > 0.0f
 							   ? (*(float*) (o + 0x20) > 1.0f ? 1.0f : *(float*) (o + 0x20))
 							   : 0.0f;
-	if (io_LeftButtonHeld != 0) {
-		if (io_ActiveCursorY < 0x50) {
+#ifdef REBREW_GOLD
+	cursor_y = *(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2);
+	screen_h = *(volatile short*) (&d2_BoundsBlock.d2_ScreenHeight);
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0) {
+		if (cursor_y < 0x50) {
 			goto reset_drag;
 		}
-		if (io_ActiveCursorY > d2_ScreenHeight - 0x50) {
+		if (cursor_y > screen_h - 0x50) {
+#else
+	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0) {
+		if ((*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) < 0x50) {
+			goto reset_drag;
+		}
+		if ((*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) >
+			(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 0x50) {
+#endif
 		reset_drag:
 			*(int*) (o + 0x88) = 0;
 			goto tail;
 		}
 		if (*(int*) (o + 0x88) == 0) {
-			*(int*) (o + 0x80) = io_ActiveCursorX;
-			*(int*) (o + 0x84) = io_ActiveCursorY;
+			*(int*) (o + 0x80) = io_MouseTable.io_ActiveCursorX;
+			*(int*) (o + 0x84) = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
 			*(int*) (o + 0x88) = 1;
 			*(float*) (o + 0x60) = 0;
 			*(float*) (o + 0x5c) = 0;
@@ -688,26 +731,37 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 		goto tail;
 	}
 	if (*(int*) (o + 0x88) == 1) {
-		drow = io_ActiveCursorX - *(int*) (o + 0x80);
-		dcol = io_ActiveCursorY - *(int*) (o + 0x84);
-		*(int*) (o + 0x80) = io_ActiveCursorX;
+		drow = io_MouseTable.io_ActiveCursorX - *(int*) (o + 0x80);
+		dcol = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) - *(int*) (o + 0x84);
+		*(int*) (o + 0x80) = io_MouseTable.io_ActiveCursorX;
 		pitch = *(float*) (o + 0x10) - (float) dcol * 0.008333334f;
-		*(int*) (o + 0x84) = io_ActiveCursorY;
+		*(int*) (o + 0x84) = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
 		*(float*) (o + 0x10) = pitch;
 		*(float*) (o + 0x14) = *(float*) (o + 0x14) - (float) drow * 0.011111111f;
 		goto tail;
 	}
 
-	if (io_UpKeyDown != 0 || io_ActiveCursorY <= 5) {
+#ifdef REBREW_GOLD
+	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8)) != 0 || cursor_y <= 5) {
 		v = 1;
 	}
-	if (io_DownKeyDown != 0 || io_ActiveCursorY >= d2_ScreenHeight - 5) {
+	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0)) != 0 || cursor_y >= screen_h - 5) {
+#else
+	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8)) != 0 ||
+		(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) <= 5) {
+		v = 1;
+	}
+	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0)) != 0 ||
+		(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) >=
+			(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 5) {
+#endif
 		v--;
 	}
-	if (io_LeftKeyDown != 0 || io_ActiveCursorX <= 5) {
+	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcb)) != 0 || io_MouseTable.io_ActiveCursorX <= 5) {
 		h = 1;
 	}
-	if (io_RightKeyDown != 0 || io_ActiveCursorX >= d2_ViewportWidth - 10) {
+	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcd)) != 0 ||
+		io_MouseTable.io_ActiveCursorX >= d2_ViewportWidth - 10) {
 		h--;
 	}
 	if (*(float*) (o + 0x54) != 0.0f) {
@@ -953,14 +1007,14 @@ void d3_UpdateCannonAimMatrices(char* obj)
 int d2_CheckKanoneFireInput(D2_CANNON_STATE* o)
 {
 	if (o->f_7c == 0 && !(o->f_20 > 0.01f)) {
-		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == o->f_b8) {
-			d2_KanoneFireKeyPending = 0;
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == o->f_b8) {
+			(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x32)) = 0;
 			o->f_78.s32 = o->f_6c.s32;
 			o->f_7c = 1;
 			return 1;
 		}
-		if (d2_KanoneFireKeyPending != 0) {
-			d2_KanoneFireKeyPending = 0;
+		if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x32)) != 0) {
+			(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x32)) = 0;
 			o->f_78.s32 = o->f_6c.s32;
 			o->f_7c = 1;
 			return 1;
@@ -986,19 +1040,19 @@ void d2_UpdateDealSummaryLog(char* w)
 	*(unsigned int*) (w + 0x70) = gm_GameTicks;
 	d2_SetForm(*(int*) (w + 0x74), 0);
 	for (i = 0; i < 3; i++) {
-		if (((struct deal*) d2_KanoneHitTable)[i].state != i) {
+		if (((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].state != i) {
 			continue;
 		}
 		d2_DealSummaryDirty = 1;
 		for (j = 0; j < 3; j++) {
-			gm_ResolveEntityById((void**) (&o), 0, 0, ((struct deal*) d2_KanoneHitTable)[i].e[j].id);
+			gm_ResolveEntityById((void**) (&o), 0, 0, ((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].e[j].id);
 			if (o == 0) {
 				break;
 			}
 			msg = 0x4071;
-			if (((struct deal*) d2_KanoneHitTable)[i].e[j].kind == 1) {
+			if (((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].e[j].kind == 1) {
 				msg = 0x4073;
-				if (!(((struct deal*) d2_KanoneHitTable)[i].e[j].val > 25.0f)) {
+				if (!(((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].e[j].val > 25.0f)) {
 					msg = 0x4072;
 				}
 			}
@@ -1009,7 +1063,8 @@ void d2_UpdateDealSummaryLog(char* w)
 				io_AppendText((char*) ((int) "$C"));
 			}
 			if (o->slot_index.u16 != 0xffff &&
-				&((ENTITY_RECORD*) gm_EntitySlotTable)[o->slot_index.u16] != ((ENTITY_RECORD*) gm_CityEntity)) {
+				&((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[o->slot_index.u16] !=
+					((ENTITY_RECORD*) gm_CityEntity)) {
 				io_AppendText((char*) (0x406d), o->slot_index.u16, o, msg);
 			}
 			else {
@@ -1019,13 +1074,13 @@ void d2_UpdateDealSummaryLog(char* w)
 		}
 		if (cnt != 0) {
 			d2_DealSummaryDirty = 0;
-			((struct deal*) d2_KanoneHitTable)[i].state = -1;
+			((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].state = -1;
 			d2_SetFormVisibility(*(int*) (w + 0x74), 1);
 			return;
 		}
 		if (d2_DealSummaryDirty != 0) {
 			d2_DealSummaryDirty = 0;
-			((struct deal*) d2_KanoneHitTable)[i].state = -1;
+			((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].state = -1;
 			io_AppendText((char*) ((int) "$C"));
 			io_AppendText((char*) (0x406e));
 			d2_SetFormVisibility(*(int*) (w + 0x74), 1);
@@ -1064,14 +1119,14 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementValue(panel->f_b0, 0, max, level);
 	d2_SetElementEnabled(panel->f_cc, 1 <= panel->f_dc);
 	d2_SetElementEnabled(panel->f_d0, 2 <= panel->f_dc);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_c8].value_03c = panel->f_a0 == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_cc].value_03c = panel->f_a0 == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_d0].value_03c = panel->f_a0 == 2;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_c8].value_038 = panel->f_a0 == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_cc].value_038 = panel->f_a0 == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_d0].value_038 = panel->f_a0 == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_c8].value_03c = panel->f_a0 == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_cc].value_03c = panel->f_a0 == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_d0].value_03c = panel->f_a0 == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_c8].value_038 = panel->f_a0 == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_cc].value_038 = panel->f_a0 == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_d0].value_038 = panel->f_a0 == 2;
 	rec = gm_CanFireCannonShot(
-		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntitySlotTable),
+		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 		level,
 		percent,
 		panel->f_a0 + 1,
@@ -1087,52 +1142,66 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (cannon + 8 + panel->f_a0 * 4) * 100.0f), 1);
 	d2_SetForm(panel->f_c0, 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
-	rec = d2_ShowTxt(0, 0xf, txt_TextEntries[16488], *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2;
+	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
+		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
+				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+		2;
 	d2_SetElementFont(rec, 0x54);
 	io_FormatTextBuffer(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
+		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
+				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+		2;
 	d2_SetElementFont(rec, 0x54);
 	rec = d2_ShowTxt(
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2,
+		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
+				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+			2,
 		0xf,
-		txt_TextEntries[16489],
+		txt_TextTable.txt_TextEntries[16489],
 		*&d2_CurrentWindowId
 	);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
+		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
+				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+		2;
 	d2_SetElementFont(rec, 0x54);
 	io_FormatTextBuffer(
 		text,
 		"%T %a",
 		gm_GetSeasonTreasury(
-			(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntitySlotTable),
+			(char*) (*&gm_LocalPlayerSlot * 0x21c +
+					 (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 			*&gm_ActiveTownIndex
 		),
-		*(int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntitySlotTable + 0x194)
+		*(int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
+				 0x194)
 	);
 	rec = d2_ShowTxt(
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2,
+		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
+				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+			2,
 		0x23,
 		text,
 		*&d2_CurrentWindowId
 	);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
+		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
+				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+		2;
 	d2_SetElementFont(rec, 0x54);
-	*(int*) &g_9a9214 = level;
-	*(int*) &g_9a9218 = percent;
-	*(int*) &g_9a921c = panel->f_a0;
-	*(int*) &g_9a9208 = panel->f_10.s32;
-	*(int*) &g_9a920c = panel->f_14.s32;
-	*(int*) &g_9a9210 = panel->f_18.s32;
+	d2_ActiveCannonUiState[5] = level;
+	d2_ActiveCannonUiState[6] = percent;
+	d2_ActiveCannonUiState[7] = panel->f_a0;
+	d2_ActiveCannonUiState[2] = panel->f_10.s32;
+	d2_ActiveCannonUiState[3] = panel->f_14.s32;
+	d2_ActiveCannonUiState[4] = panel->f_18.s32;
 }
 #else
 /* Refreshes the portrait graphics of one animation object: three slot frames,
@@ -1162,14 +1231,14 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementValue(panel->f_b0, 0, max, level);
 	d2_SetElementEnabled(panel->f_cc, 1 <= panel->f_dc);
 	d2_SetElementEnabled(panel->f_d0, 2 <= panel->f_dc);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_c8].value_03c = panel->f_a0 == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_cc].value_03c = panel->f_a0 == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_d0].value_03c = panel->f_a0 == 2;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_c8].value_038 = panel->f_a0 == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_cc].value_038 = panel->f_a0 == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_d0].value_038 = panel->f_a0 == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_c8].value_03c = panel->f_a0 == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_cc].value_03c = panel->f_a0 == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_d0].value_03c = panel->f_a0 == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_c8].value_038 = panel->f_a0 == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_cc].value_038 = panel->f_a0 == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_d0].value_038 = panel->f_a0 == 2;
 	rec = gm_CanFireCannonShot(
-		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntitySlotTable),
+		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 		level,
 		percent,
 		panel->f_a0 + 1,
@@ -1185,52 +1254,66 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (cannon + 8 + panel->f_a0 * 4) * 100.0f), 1);
 	d2_SetForm(panel->f_c0, 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
-	rec = d2_ShowTxt(0, 0xf, txt_TextEntries[16488], *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2;
+	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
+		*(int*) (*&d2_CurrentWindowId * 0x3cc +
+				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+		2;
 	d2_SetElementFont(rec, 0x54);
 	io_FormatTextBuffer(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
+		*(int*) (*&d2_CurrentWindowId * 0x3cc +
+				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+		2;
 	d2_SetElementFont(rec, 0x54);
 	rec = d2_ShowTxt(
-		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2,
+		*(int*) (*&d2_CurrentWindowId * 0x3cc +
+				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+			2,
 		0xf,
-		txt_TextEntries[16489],
+		txt_TextTable.txt_TextEntries[16489],
 		*&d2_CurrentWindowId
 	);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
+		*(int*) (*&d2_CurrentWindowId * 0x3cc +
+				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+		2;
 	d2_SetElementFont(rec, 0x54);
 	io_FormatTextBuffer(
 		text,
 		"%T %a",
 		gm_GetSeasonTreasury(
-			(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntitySlotTable),
+			(char*) (*&gm_LocalPlayerSlot * 0x21c +
+					 (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 			*&gm_ActiveTownIndex
 		),
-		*(int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntitySlotTable + 0x194)
+		*(int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
+				 0x194)
 	);
 	rec = d2_ShowTxt(
-		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2,
+		*(int*) (*&d2_CurrentWindowId * 0x3cc +
+				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+			2,
 		0x23,
 		text,
 		*&d2_CurrentWindowId
 	);
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
+		*(int*) (*&d2_CurrentWindowId * 0x3cc +
+				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+		2;
 	d2_SetElementFont(rec, 0x54);
-	*(int*) &g_9a9214 = level;
-	*(int*) &g_9a9218 = percent;
-	*(int*) &g_9a921c = panel->f_a0;
-	*(int*) &g_9a9208 = panel->f_10.s32;
-	*(int*) &g_9a920c = panel->f_14.s32;
-	*(int*) &g_9a9210 = panel->f_18.s32;
+	d2_ActiveCannonUiState[5] = level;
+	d2_ActiveCannonUiState[6] = percent;
+	d2_ActiveCannonUiState[7] = panel->f_a0;
+	d2_ActiveCannonUiState[2] = panel->f_10.s32;
+	d2_ActiveCannonUiState[3] = panel->f_14.s32;
+	d2_ActiveCannonUiState[4] = panel->f_18.s32;
 }
 #endif
 
@@ -1391,7 +1474,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 	slot0 = d2_GetControlValue(emitter->slot0);
 	slot1 = d2_GetControlValue(emitter->slot1);
 	if (!gm_CanFireCannonShot(
-			(char*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+			(char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 			slot0,
 			slot1,
 			emitter->mode + 1,
@@ -1431,7 +1514,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		);
 		h = gm_SendCannonVolleys(
 			building,
-			(char*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+			(char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 			(unsigned int*) &p0,
 			0,
 			0,
@@ -1478,7 +1561,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		);
 		h = gm_SendCannonVolleys(
 			building,
-			(char*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+			(char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 			(unsigned int*) &p1,
 			(unsigned int*) &p0,
 			0,
@@ -1546,7 +1629,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		);
 		h = gm_SendCannonVolleys(
 			building,
-			(char*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+			(char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 			(unsigned int*) &p2,
 			(unsigned int*) &p0,
 			(unsigned int*) &p1,
@@ -1605,7 +1688,7 @@ void d2_ResetKanoneHitTable(void)
 	int i;
 	int j;
 
-	base = (KANONE_HIT_GROUP*) d2_KanoneHitTable;
+	base = (KANONE_HIT_GROUP*) d2_kanone_Storage.d2_KanoneHitTable;
 	for (i = 0; i < 3; i++) {
 		base[i].head0 = -1;
 		for (j = 0; j < 3; j++) {
@@ -1631,7 +1714,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 	int id2;
 	D2_WIN* win;
 
-	height = d2_ScreenHeight;
+	height = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 	half = (height - (d2_ViewportWidth >> 4) * 9) >> 1;
 	v = height - half;
 	if (d2_ViewportWidth == 0x320) {
@@ -1648,67 +1731,76 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 	}
 #if defined(REBREW_GOLD)
 	w->f_d4 = d2_CreateElement(0, 0, id);
-	w->f_d8 = ((int (*)(short, short, int))
-				   d2_CreateElement)(0, d2_ScreenHeight - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe, id2);
+	w->f_d8 = ((int (*)(short, short, int)) d2_CreateElement)(
+		0,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe,
+		id2
+	);
 #else
 	w->f_d4 = d2_CreateElement(0, 0, id);
-	w->f_d8 = d2_CreateElement(0, d2_ScreenHeight - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe, id2);
+	w->f_d8 = d2_CreateElement(
+		0,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe,
+		id2
+	);
 #endif
 	w->f_a4 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_bottom");
 	one = 1;
 	d2_CenterForm(w->f_a4, one);
 	d2_SetForm(w->f_a4, 0);
-	win = &((D2_WIN*) d2_Windows)[d2_CurrentWindowId];
+	win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	d2_PositionControl(win->left, v - 0x19, win->slot);
 	d2_SetForm(w->f_a4, 2);
 	w->f_b8 = d2_AddElementToWindow(0x59, 0xf, 0x7d5, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_b8].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_b8].flags_1d0) = 3;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_b8].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_b8].flags_1d0) = 3;
 	w->f_bc = d2_AddElementToWindow(0x9b, 0xf, 0x7d4, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_bc].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_bc].flags_1d0) = 3;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_bc].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_bc].flags_1d0) = 3;
 	d2_SetForm(w->f_a4, one);
 	w->f_b0 = d2_AddWindowValueGauge(0x140, 0x14, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_b0, 0, 4, *(int*) ((int) d2_ActiveCannonUiState + 0x14), one);
-	d2_SetValueGaugeLabel(w->f_b0, *(int*) ((int) txt_TextEntries + 0x10184));
+	d2_SetValueGaugeLabel(w->f_b0, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10184));
 	d2_SetValueGaugeStepLabels(
 		w->f_b0,
 		5,
-		*(int*) ((int) txt_TextEntries + 0x1018c),
-		*(int*) ((int) txt_TextEntries + 0x10190),
-		*(int*) ((int) txt_TextEntries + 0x10194),
-		*(int*) ((int) txt_TextEntries + 0x10198),
-		*(int*) ((int) txt_TextEntries + 0x1019c)
+		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x1018c),
+		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x10190),
+		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x10194),
+		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x10198),
+		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x1019c)
 	);
 	w->f_b4 = d2_AddWindowValueGauge(0x140, 0x32, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_b4, 0, 100, *(int*) ((int) d2_ActiveCannonUiState + 0x18), one);
-	d2_SetValueGaugeLabel(w->f_b4, *(int*) ((int) txt_TextEntries + 0x10188));
+	d2_SetValueGaugeLabel(w->f_b4, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10188));
 	w->f_c8 = d2_AddElementToWindow(0x14, 0x17, 0x7d3, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_c8].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_c8].flags_1d0) = 3;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_c8].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_c8].flags_1d0) = 3;
 	w->f_cc = d2_AddElementToWindow(0x56, 0x17, 0x7d1, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_cc].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_cc].flags_1d0) = 3;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_cc].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_cc].flags_1d0) = 3;
 	w->f_d0 = d2_AddElementToWindow(0x98, 0x17, 0x7d2, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_d0].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_d0].flags_1d0) = 3;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_d0].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_d0].flags_1d0) = 3;
 	w->f_c0 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_top");
 	d2_CenterForm(w->f_c0, one);
 	d2_SetForm(w->f_c0, 0);
-	win = &((D2_WIN*) d2_Windows)[d2_CurrentWindowId];
+	win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	d2_PositionControl(win->left, half - 0x4b, win->slot);
 	d2_SetForm(w->f_c0, one);
 	w->f_a8 = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_a8, *(int*) ((int) txt_TextEntries + 0x10178));
+	d2_SetValueGaugeLabel(w->f_a8, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10178));
 	w->f_ac = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_ac, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_ac, *(int*) ((int) txt_TextEntries + 0x1017c));
+	d2_SetValueGaugeLabel(w->f_ac, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x1017c));
 	w->f_c4 = d2_AddWindowValueGauge(0x96, 0x33, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_c4, 0, 100, (int) (*(float*) (cannon + w->f_a0 * 4 + 8) * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_c4, *(int*) ((int) txt_TextEntries + 0x10180));
+	d2_SetValueGaugeLabel(w->f_c4, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10180));
 	w->f_74 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_res");
 	d2_CenterForm(w->f_74, 3);
 	d2_SetFormVisibility(w->f_74, 0);
 	w->f_70 = *&gm_GameTicks;
 }
+
+D2_KANONE_STORAGE d2_kanone_Storage;

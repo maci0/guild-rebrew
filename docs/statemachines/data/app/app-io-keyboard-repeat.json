@@ -132,7 +132,7 @@
         "last_key = 0"
       ],
       "doc": "The key was released before it repeated.",
-      "src": "io_PollKeyboardInput:54"
+      "src": "io_PollKeyboardInput:55"
     },
     {
       "from": "repeating",
@@ -145,7 +145,7 @@
         "last_key = 0"
       ],
       "doc": "The key was released; repeating stops.",
-      "src": "io_PollKeyboardInput:54"
+      "src": "io_PollKeyboardInput:55"
     },
     {
       "from": "delay",
@@ -157,7 +157,7 @@
         "stamp = now"
       ],
       "doc": "The key was held long enough: it is reported again and the fast repeat begins.",
-      "src": "io_PollKeyboardInput:49"
+      "src": "io_PollKeyboardInput:50"
     },
     {
       "from": "repeating",
@@ -169,7 +169,7 @@
         "stamp = now"
       ],
       "doc": "Another repeat of the held key.",
-      "src": "io_PollKeyboardInput:49"
+      "src": "io_PollKeyboardInput:50"
     },
     {
       "from": "delay",

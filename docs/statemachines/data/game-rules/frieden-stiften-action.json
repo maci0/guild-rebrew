@@ -276,7 +276,7 @@
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften:92"
+      "src": "gm_HandleFriedenStiften:?"
     },
     {
       "from": "closed",

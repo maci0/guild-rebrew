@@ -50,7 +50,6 @@ extern double dbl_0_0;
 extern float k_neg_one_f;
 
 /* Current screen or menu mode, compared against 0x15..0x18. */
-extern int d3_RenderPixelFormat;
 
 /* Dialog busy flag written while a modal dialog runs.
  * Used by d2_RunKreditFreigabeDialog and row 0x00589d00. */
@@ -60,20 +59,14 @@ extern int d3_RenderPixelFormat;
 extern unsigned char gm_ActiveTownIndex;
 
 /* Entity table base, walked with a 0x21c stride. */
-extern char gm_EntitySlotTable[];
 
 /* Current cursor or selection triple. Seen in row 0x00589d00. */
-extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
 
 /* Unit type table, indexed by the type byte of an entity record and
  * walked with a 0x24d stride. GOLDTL.ai_PrepareBuildSite.c. */
-extern unsigned char* lpGebaeudePROT;
 
 /* Entity record array walked with a 0xa9 stride (0xa900 bytes total).
  * GOLDTL.ai_StartWohnsitzKaufen.c and row 0x00498670. */
-extern unsigned char* lpGebaeudeINST;
 
 /* Graph and frame drawing. d2_DrawLine draws one line segment.
  * Matched sibling 0x005d3c20. */

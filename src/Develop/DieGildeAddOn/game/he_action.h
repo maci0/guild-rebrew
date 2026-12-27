@@ -30,7 +30,6 @@ typedef struct HE_ACTION {
 	char request_payload[0xa0];
 } HE_ACTION;
 
-extern HE_ACTION he_ActionSlots[1024];
 void he_AllocBetriebsPruefung(char* e);
 void he_AllocKillPlayer(char* e);
 void he_AllocPlagueEvent(char* o);

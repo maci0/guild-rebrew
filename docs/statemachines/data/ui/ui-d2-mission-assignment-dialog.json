@@ -115,7 +115,7 @@
         "close_requested = 1"
       ],
       "doc": "The player accepts the mission order.",
-      "src": "d2_ShowMissionBriefingDialog:25"
+      "src": "d2_ShowMissionBriefingDialog:26"
     },
     {
       "from": "open",
@@ -125,7 +125,7 @@
         "close_requested = 1"
       ],
       "doc": "The player refuses the mission order.",
-      "src": "d2_ShowMissionBriefingDialog:22"
+      "src": "d2_ShowMissionBriefingDialog:?"
     },
     {
       "from": "open",
@@ -141,7 +141,7 @@
         "sb_StopVoice"
       ],
       "doc": "The sheet is removed. If the spoken briefing is still playing it is faded out.",
-      "src": "d2_ShowMissionBriefingDialog:30"
+      "src": "d2_ShowMissionBriefingDialog:31"
     }
   ],
   "notes": [

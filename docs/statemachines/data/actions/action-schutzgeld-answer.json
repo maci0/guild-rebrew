@@ -169,7 +169,7 @@
       "to": "b0",
       "event": "dialog-refuse",
       "doc": "The human owner pressed the refuse button in the Schutzgeld dialog.",
-      "src": "he_RunSchutzgeldDialog:70"
+      "src": "he_RunSchutzgeldDialog:72"
     }
   ],
   "notes": [

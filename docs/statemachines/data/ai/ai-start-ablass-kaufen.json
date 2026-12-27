@@ -59,7 +59,7 @@
       "type": "int",
       "init": 1,
       "min": 0,
-      "doc": "Number of category 7 buildings with an owner other than the entity and without flag bit 1 at +0x5a. They are stored in an 8 entry stack array with no bound check (ai_StartAblassKaufen:25), so a ninth eligible church writes past it."
+      "doc": "Number of category 7 buildings with an owner other than the entity and without flag bit 1 at +0x5a. They are stored in an 8 entry stack array with no bound check (ai_StartAblassKaufen:26), so a ninth eligible church writes past it."
     },
     {
       "name": "x194",
@@ -226,13 +226,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartAblassKaufen:18",
+      "src": "ai_StartAblassKaufen:19",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-severity",
       "to": "c-church",
-      "src": "ai_StartAblassKaufen:18",
+      "src": "ai_StartAblassKaufen:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -244,7 +244,7 @@
         "gm_FindNextFilteredEntity"
       ],
       "returns": "0",
-      "src": "ai_StartAblassKaufen:30",
+      "src": "ai_StartAblassKaufen:31",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -254,7 +254,7 @@
         "gm_RandomMod"
       ],
       "doc": "A random church from the list becomes the target.",
-      "src": "ai_StartAblassKaufen:31"
+      "src": "ai_StartAblassKaufen:32"
     },
     {
       "from": "c-path",
@@ -266,7 +266,7 @@
         "gm_CalcEntityFavor",
         "gm_HasActiveSpecialObject"
       ],
-      "src": "ai_StartAblassKaufen:33",
+      "src": "ai_StartAblassKaufen:34",
       "doc": "The actor is short of points and has to pay with money."
     },
     {
@@ -280,14 +280,14 @@
       ],
       "returns": "0x26",
       "doc": "h = action points (+0x194) / 2 rounded up to even; clears h / 2 crimes, capped at the crime count.",
-      "src": "ai_StartAblassKaufen:57"
+      "src": "ai_StartAblassKaufen:58"
     },
     {
       "from": "c-afford",
       "to": "rejected",
       "guard": "amount > funds * 44 / 100",
       "returns": "0",
-      "src": "ai_StartAblassKaufen:44",
+      "src": "ai_StartAblassKaufen:45",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -300,7 +300,7 @@
         "ret = 0x26"
       ],
       "returns": "0x26",
-      "src": "ai_StartAblassKaufen:48",
+      "src": "ai_StartAblassKaufen:49",
       "doc": "The price is acceptable: the actor will buy the indulgence with money and have its crimes cleared."
     }
   ],

@@ -1,10 +1,9 @@
-#include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-#include <string.h>
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <windows.h>
 #else
 #include "Develop/Units/d2.v1/d2_surface.h"
 #endif
@@ -37,6 +36,10 @@ extern int d2_IsTutorialStepAllowed(int* step);
 extern void d2_FocusTutorialBuilding0x12(int a);
 extern int d2_AdvanceTutCh3BookCue(void);
 #else
+extern void d2_FocusTutorialBuilding0x12(int a);
+extern int d2_IsTutorialStepAllowed(int* step);
+extern int d2_CheckTutCh3Action155Gate(int* m);
+void d2_FreeTutorialNodes(int*);
 extern int d2_AdvanceTutCh3BookCue(void);
 extern int d2_CheckTutCh3Cat0aBuildGate(int* m);
 extern int d2_CheckTutCh3Cat12BuyGate(int* m);
@@ -44,10 +47,6 @@ extern int d2_CheckTutCh3Msg26Node1d0Gate(int* msg);
 extern int d2_GetTutCh3SubStep(void);
 extern int d2_GetTutSubStepIndex(void);
 extern void cm_SendPlayerReturnToBuilding(int unused);
-extern void d2_FocusTutorialBuilding0x12(int a);
-extern int d2_IsTutorialStepAllowed(int* step);
-extern int d2_CheckTutCh3Action155Gate(int* m);
-void d2_FreeTutorialNodes(int*);
 #endif
 
 #pragma optimize("y", off)

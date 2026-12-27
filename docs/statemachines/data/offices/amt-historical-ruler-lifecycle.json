@@ -191,7 +191,7 @@
         "gm_AdvanceHistoricalEntry"
       ],
       "doc": "The historical ruler takes office under his real name and title, and the first character of type 6 (the local player) is told. Mode 0x15 sets bit 0x1000 and writes the handle into the slot with role 0x26, any other mode sets 0x2000 and uses role 0x27. Name and title come from the historical entry. Message 0x42b3 or 0x42b5 is sent to that one character only, when the year counter is above 0. The historical entry pointer is advanced.",
-      "src": "amt_InitRulerEntity:91"
+      "src": "amt_InitRulerEntity:99"
     },
     {
       "from": "reigning",
@@ -243,7 +243,7 @@
   ],
   "notes": [
     "amt_SetType26OfficeHolder and amt_SetOfficeType0x27Handle write the slot holder directly, scanning slots 41 down to 1. They do not change the slot status, which stays at its reset value 0 until a command touches the slot.",
-    "amt_InitRulerEntity also fills the whole 768 by 768 relation matrix with random values from -32 to 31 and zeroes the relation delta matrix every time a ruler is created (amt_InitRulerEntity:21).",
+    "amt_InitRulerEntity also fills the whole 768 by 768 relation matrix with random values from -32 to 31 and zeroes the relation delta matrix every time a ruler is created (amt_InitRulerEntity:24).",
     "It gives the ruler 16000000 units of the town's currency object, fixed stats and five random bytes of 210 to 251.",
     "The retire step compares gm_CurrentHistoricalRulerId and gm_CurrentHistoricalOfficeId entries. Both steps need both ruler slots to exist and return early otherwise.",
     "The office command in the retire step passes the first byte of the slot copy as slot id."

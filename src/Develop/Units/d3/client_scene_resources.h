@@ -31,8 +31,6 @@ typedef struct SCENE_RESOURCE {
 /* Declaration views; allocation and storage owners are unknown. */
 /* ADDRESS: GOLD 0x00fb9074 */
 extern SCENE_RESOURCE* d3_TextureBank;
-/* ADDRESS: GOLD 0x00fb9084 */
-extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00633f00 */
 extern int d3_TextureReloadResetState;
 

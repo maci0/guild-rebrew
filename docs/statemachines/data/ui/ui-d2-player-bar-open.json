@@ -90,7 +90,7 @@
       "to": "closed",
       "event": "open",
       "doc": "The form could not be loaded. The filter is stored and control fields are written through the invalid id before the test, but the info panel stays and no slot is touched.",
-      "src": "d2_InitPlayerBar:27"
+      "src": "d2_InitPlayerBar:41"
     },
     {
       "from": "open",

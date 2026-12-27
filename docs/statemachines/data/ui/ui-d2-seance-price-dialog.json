@@ -148,7 +148,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The seance is possible. The price list appears.",
-      "src": "d2_OpenSeanceDialog:30"
+      "src": "d2_OpenSeanceDialog:34"
     },
     {
       "from": "open",
@@ -165,7 +165,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player picks the cheapest seance and has the 4 action points. Level 1 is recorded for the caller and the dialog closes.",
-      "src": "d2_OpenSeanceDialog:52"
+      "src": "d2_OpenSeanceDialog:56"
     },
     {
       "from": "open",
@@ -182,7 +182,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player picks the middle seance and has the 6 action points. Level 2 is recorded for the caller and the dialog closes.",
-      "src": "d2_OpenSeanceDialog:55"
+      "src": "d2_OpenSeanceDialog:62"
     },
     {
       "from": "open",
@@ -199,7 +199,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player picks the most expensive seance and has the 8 action points. Level 3 is recorded for the caller and the dialog closes.",
-      "src": "d2_OpenSeanceDialog:58"
+      "src": "d2_OpenSeanceDialog:69"
     },
     {
       "from": "open",
@@ -209,7 +209,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player has fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open.",
-      "src": "d2_OpenSeanceDialog:64"
+      "src": "d2_OpenSeanceDialog:79"
     },
     {
       "from": "open",
@@ -219,7 +219,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player has fewer than 6 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open.",
-      "src": "d2_OpenSeanceDialog:64"
+      "src": "d2_OpenSeanceDialog:79"
     },
     {
       "from": "open",
@@ -229,7 +229,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player has fewer than 8 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open.",
-      "src": "d2_OpenSeanceDialog:64"
+      "src": "d2_OpenSeanceDialog:79"
     },
     {
       "from": "open",
@@ -239,7 +239,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenSeanceDialog:48"
+      "src": "d2_OpenSeanceDialog:52"
     },
     {
       "from": "open",
@@ -249,7 +249,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenSeanceDialog:44"
+      "src": "d2_OpenSeanceDialog:?"
     },
     {
       "from": "open",
@@ -259,7 +259,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenSeanceDialog:72"
+      "src": "d2_OpenSeanceDialog:87"
     }
   ]
 }

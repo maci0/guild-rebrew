@@ -117,14 +117,14 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunLoadNetworkGameDialog:36",
+      "src": "d2_RunLoadNetworkGameDialog:?",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
       "from": "open",
       "to": "confirm",
       "event": "click-slot",
-      "src": "d2_RunLoadNetworkGameDialog:39",
+      "src": "d2_RunLoadNetworkGameDialog:?",
       "doc": "The player clicks a save game entry."
     },
     {
@@ -135,7 +135,7 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunLoadNetworkGameDialog:56",
+      "src": "d2_RunLoadNetworkGameDialog:64",
       "calls": [
         "d2_ConfirmTextIdMessageBox",
         "strcpy"
@@ -145,7 +145,7 @@
     {
       "from": "confirm",
       "to": "open",
-      "src": "d2_RunLoadNetworkGameDialog:56",
+      "src": "d2_RunLoadNetworkGameDialog:64",
       "doc": "The player declined to abandon the running game. Confirmation declined. The list stays open."
     },
     {
@@ -153,7 +153,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunLoadNetworkGameDialog:63",
+      "src": "d2_RunLoadNetworkGameDialog:71",
       "calls": [
         "d2_DestroyForm"
       ],

@@ -178,7 +178,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunRaeuberInteriorHud:54",
+      "src": "d2_RunRaeuberInteriorHud:58",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -192,7 +192,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunRaeuberInteriorHud:57",
+      "src": "d2_RunRaeuberInteriorHud:61",
       "calls": [
         "d2_RunGelageDialog"
       ],
@@ -206,7 +206,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunRaeuberInteriorHud:60",
+      "src": "d2_RunRaeuberInteriorHud:64",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -220,7 +220,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunRaeuberInteriorHud:63",
+      "src": "d2_RunRaeuberInteriorHud:67",
       "calls": [
         "d2_RunEquipmentDialog"
       ],
@@ -234,7 +234,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunRaeuberInteriorHud:66",
+      "src": "d2_RunRaeuberInteriorHud:70",
       "calls": [
         "d2_RunWorkerTrainingDialog"
       ],
@@ -248,7 +248,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunRaeuberInteriorHud:66",
+      "src": "d2_RunRaeuberInteriorHud:70",
       "calls": [
         "d2_RunWorkerTrainingDialog"
       ],
@@ -262,7 +262,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunRaeuberInteriorHud:66",
+      "src": "d2_RunRaeuberInteriorHud:70",
       "calls": [
         "d2_RunWorkerTrainingDialog"
       ],
@@ -276,7 +276,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunRaeuberInteriorHud:69",
+      "src": "d2_RunRaeuberInteriorHud:73",
       "calls": [
         "d2_OpenUeberfallDialog"
       ],
@@ -290,7 +290,7 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunRaeuberInteriorHud:72",
+      "src": "d2_RunRaeuberInteriorHud:76",
       "calls": [
         "d2_SelectPickpocketTarget"
       ],
@@ -304,7 +304,7 @@
       "actions": [
         "opened = 8"
       ],
-      "src": "d2_RunRaeuberInteriorHud:75",
+      "src": "d2_RunRaeuberInteriorHud:79",
       "calls": [
         "d2_SelectSchutzgeldTarget"
       ],
@@ -318,7 +318,7 @@
       "actions": [
         "opened = 9"
       ],
-      "src": "d2_RunRaeuberInteriorHud:78",
+      "src": "d2_RunRaeuberInteriorHud:82",
       "calls": [
         "d2_SelectBriberyTarget"
       ],
@@ -332,7 +332,7 @@
       "actions": [
         "opened = 10"
       ],
-      "src": "d2_RunRaeuberInteriorHud:81",
+      "src": "d2_RunRaeuberInteriorHud:85",
       "calls": [
         "d2_StartRaubzugTargetSelect"
       ],
@@ -342,7 +342,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunRaeuberInteriorHud:84",
+      "src": "d2_RunRaeuberInteriorHud:88",
       "doc": "The player leaves the robber building. Nothing needs to be cleaned up."
     }
   ],

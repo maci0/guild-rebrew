@@ -464,7 +464,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_RunUseObjectAps:27",
+      "src": "ai_RunUseObjectAps:28",
       "doc": "Branch for a flag value of -1, which no known writer sets, so the recovered handlers do not reach it; it would store a negative half value."
     },
     {
@@ -478,12 +478,12 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_RunUseObjectAps:31",
+      "src": "ai_RunUseObjectAps:33",
       "doc": "The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed."
     }
   ],
   "notes": [
     "ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.",
-    "The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:29)."
+    "The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:31)."
   ]
 }

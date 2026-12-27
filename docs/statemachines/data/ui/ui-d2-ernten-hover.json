@@ -128,7 +128,7 @@
         "d2_SetMouseTooltip"
       ],
       "doc": "The mouse rests on a grown plant.",
-      "src": "d2_HandleErnten:44"
+      "src": "d2_HandleErnten:47"
     },
     {
       "from": "*",
@@ -138,7 +138,7 @@
         "d2_SetMouseTooltip"
       ],
       "doc": "The mouse rests on a plant that is still growing.",
-      "src": "d2_HandleErnten:52"
+      "src": "d2_HandleErnten:55"
     }
   ],
   "notes": [

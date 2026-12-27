@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_anim.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/Units/d3/d3_building_anim_slot.h"
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
@@ -46,8 +47,7 @@
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 /* clang-format on */
 
-extern char d3_Universes[64][992];
-int d3_ActiveScene = (int) d3_Universes;
+int d3_ActiveScene = (int) ((char (*)[992])(&d3_SceneCtxData.d3_Universes));
 float d3_ViewportZFar;
 float d3_ViewportCenterY;
 
@@ -248,12 +248,15 @@ char(d3_VisitSceneObjects)(char* scene, char* node, unsigned int flags, char (*c
 	}
 	else {
 		if (scene == (char*) d3_ActiveScene) {
-			*(int*) (scene + 0x80) = *(int*) &d3_ObjectListHead;
-			*(int*) (scene + 0x84) = *(int*) &d3_SceneRootSentinelTail;
-			*(int*) (scene + 0xa4) = *(int*) &d3_SceneRenderListHead;
-			*(int*) (scene + 0xa8) = *(int*) &d3_SceneRenderListTail;
+			*(int*) (scene + 0x80) =
+				*(int*) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
+			*(int*) (scene + 0x84) = *(int*) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8));
+			*(int*) (scene + 0xa4) = *(int*) &d3_SceneRenderListHeadSentinel.next;
+			*(int*) (scene + 0xa8) =
+				*(int*) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318));
 		}
-		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_SceneRootSentinel; n = *(char**) (n + OBJECT_NEXT)) {
+		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_RootData.d3_SceneRootSentinel;
+			 n = *(char**) (n + OBJECT_NEXT)) {
 			if (!d3_VisitSceneObjects(scene, n, flags, cb, ctx)) {
 				return 0;
 			}
@@ -294,12 +297,15 @@ char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (
 	}
 	else {
 		if (scene == ((char*) d3_ActiveScene)) {
-			*(int*) (scene + 0x80) = (*(int*) &d3_ObjectListHead);
-			*(int*) (scene + 0x84) = (*(int*) &d3_SceneRootSentinelTail);
-			*(int*) (scene + 0xa4) = (*(int*) &d3_SceneRenderListHead);
-			*(int*) (scene + 0xa8) = (*(int*) &d3_SceneRenderListTail);
+			*(int*) (scene + 0x80) =
+				(*(int*) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
+			*(int*) (scene + 0x84) = (*(int*) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)));
+			*(int*) (scene + 0xa4) = (*(int*) &d3_SceneRenderListHeadSentinel.next);
+			*(int*) (scene + 0xa8) =
+				(*(int*) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)));
 		}
-		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_SceneRootSentinel; n = *(char**) (n + OBJECT_NEXT)) {
+		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_RootData.d3_SceneRootSentinel;
+			 n = *(char**) (n + OBJECT_NEXT)) {
 			d3_TraverseSceneObjects(scene, n, flags, cb);
 		}
 	}
@@ -311,11 +317,6 @@ char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (
 extern char d3_FogEnabled;
 extern unsigned char d3_HardwareRendering;
 extern volatile float d3_FogVertexDistSquared;
-extern float d3_FogInvRange;
-extern float d3_FogStart;
-extern float d3_FogStartSquared;
-extern float d3_FrustumCornerRays[20];
-extern float d3_FrustumPlanes[24];
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 extern char d3_MirrorClipContext[];
 extern void* d3_PolyList1;
@@ -349,16 +350,19 @@ void d3_ProjectObjectVertices(char* object)
 					continue;
 				}
 				inverse = 1.0f / *(float*) (vertex + 8);
-				*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+				*(float*) (vertex + 0x10) = d3_FrameDepthBuffers.d3_ProjectionDist * *(float*) vertex * inverse +
+											d3_SceneCtxData.d3_ViewportCenterX;
 				*(float*) (vertex + 0x14) =
-					*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+					*(volatile float*) &d3_ScanHeadStorage.d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse +
+					d3_ViewportCenterY;
 				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
 				*(float*) (vertex + 0x1c) = inverse;
 				fog = *(float*) (vertex + 8);
 				d3_FogVertexDistSquared =
 					*(float*) (vertex + 4) * *(float*) (vertex + 4) + *(float*) vertex * *(float*) vertex + fog * fog;
-				if (d3_FogVertexDistSquared > d3_FogStartSquared) {
-					fog = (sqrt(d3_FogVertexDistSquared) - d3_FogStart) * *(float*) &d3_FogInvRange;
+				if (d3_FogVertexDistSquared > d3_FrameDepthBuffers.d3_FogStartSquared) {
+					fog = (sqrt(d3_FogVertexDistSquared) - d3_ModelListTables.d3_FogStart) *
+						  *(float*) &d3_ScanHeadStorage.d3_FogInvRange;
 					if (255.0 < fog) {
 						fog = 255.0;
 					}
@@ -377,9 +381,11 @@ void d3_ProjectObjectVertices(char* object)
 					continue;
 				}
 				inverse = 1.0f / *(float*) (vertex + 8);
-				*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+				*(float*) (vertex + 0x10) = d3_FrameDepthBuffers.d3_ProjectionDist * *(float*) vertex * inverse +
+											d3_SceneCtxData.d3_ViewportCenterX;
 				*(float*) (vertex + 0x14) =
-					*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+					*(volatile float*) &d3_ScanHeadStorage.d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse +
+					d3_ViewportCenterY;
 				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
 				*(float*) (vertex + 0x1c) = inverse;
 			}
@@ -408,9 +414,11 @@ void d3_ProjectObjectVertices(char* object)
 			}
 			inverse = 1.0f / *(float*) (vertex + 8);
 			vertex[0x42] = (unsigned char) vertex[0x46] >> 2;
-			*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+			*(float*) (vertex + 0x10) = d3_FrameDepthBuffers.d3_ProjectionDist * *(float*) vertex * inverse +
+										d3_SceneCtxData.d3_ViewportCenterX;
 			*(float*) (vertex + 0x14) =
-				*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+				*(volatile float*) &d3_ScanHeadStorage.d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse +
+				d3_ViewportCenterY;
 			*(float*) (vertex + 0x1c) = inverse;
 		}
 	}
@@ -468,74 +476,74 @@ void d3_UpdateViewFrustum(void)
 	int n;
 	FrustumPlaneSet* entry;
 
-	angle_x = atan2((d3_ViewportHalfWidth), (d3_ProjectionDist));
-	(d3_FrustumHalfFovX) = angle_x;
+	angle_x = atan2((d3_SceneCtxData.d3_ViewportHalfWidth), (d3_FrameDepthBuffers.d3_ProjectionDist));
+	(d3_ModelListTables.d3_FrustumHalfFovX) = angle_x;
 	D3C_27_s = sin(angle_x);
 	c = cos(angle_x);
 	fc = c;
-	d3_FrustumPlanes[0] = fc;
-	d3_FrustumPlanes[1] = 0.0f;
-	d3_FrustumPlanes[2] = D3C_27_s;
-	d3_FrustumPlanes[3] = (-2e-6f);
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[0] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[1] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[2] = D3C_27_s;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[3] = (-2e-6f);
 	fc = -c;
-	d3_FrustumPlanes[4] = fc;
-	d3_FrustumPlanes[5] = 0.0f;
-	d3_FrustumPlanes[6] = D3C_27_s;
-	d3_FrustumPlanes[7] = 2e-6f;
-	angle_y = atan2((d3_ViewportHalfHeight), -(d3_ProjectionScaleY));
-	(d3_FrustumHalfFovY) = angle_y;
-	d3_FrustumPlanes[8] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[4] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[5] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[6] = D3C_27_s;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[7] = 2e-6f;
+	angle_y = atan2((d3_SceneCtxData.d3_ViewportHalfHeight), -(d3_ScanHeadStorage.d3_ProjectionScaleY));
+	(d3_ModelListTables.d3_FrustumHalfFovY) = angle_y;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[8] = 0.0f;
 	D3C_27_s = sin(angle_y);
 	c = cos(angle_y);
 	fc = c;
-	d3_FrustumPlanes[9] = fc;
-	d3_FrustumPlanes[10] = D3C_27_s;
-	d3_FrustumPlanes[11] = 2e-6f;
-	d3_FrustumPlanes[12] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[9] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[10] = D3C_27_s;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[11] = 2e-6f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[12] = 0.0f;
 	fc = -c;
-	d3_FrustumPlanes[13] = fc;
-	d3_FrustumPlanes[14] = D3C_27_s;
-	d3_FrustumPlanes[15] = (-2e-6f);
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[13] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[14] = D3C_27_s;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[15] = (-2e-6f);
 	a[0] = -angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[0] = m[0] * 0.0f + m[4] * 0.0f + m[8];
-	d3_FrustumCornerRays[1] = m[1] * 0.0f + m[5] * 0.0f + m[9];
-	d3_FrustumCornerRays[2] = m[2] * 0.0f + m[6] * 0.0f + m[10];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[0] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[1] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[2] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = -angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[4] = m[0] * 0.0f + m[4] * 0.0f + m[8];
-	d3_FrustumCornerRays[5] = m[1] * 0.0f + m[5] * 0.0f + m[9];
-	d3_FrustumCornerRays[6] = m[2] * 0.0f + m[6] * 0.0f + m[10];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[4] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[5] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[6] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[8] = m[0] * 0.0f + m[4] * 0.0f + m[8];
-	d3_FrustumCornerRays[9] = m[1] * 0.0f + m[5] * 0.0f + m[9];
-	d3_FrustumCornerRays[10] = m[2] * 0.0f + m[6] * 0.0f + m[10];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[8] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[9] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[10] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[12] = m[0] * 0.0f + m[4] * 0.0f + m[8];
-	d3_FrustumCornerRays[13] = m[1] * 0.0f + m[5] * 0.0f + m[9];
-	d3_FrustumCornerRays[14] = m[2] * 0.0f + m[6] * 0.0f + m[10];
-	d3_FrustumCornerRays[16] = 0.0f;
-	d3_FrustumCornerRays[17] = 0.0f;
-	d3_FrustumCornerRays[18] = 1.0f;
-	d3_FrustumPlanes[16] = 0.0f;
-	d3_FrustumPlanes[17] = 0.0f;
-	d3_FrustumPlanes[18] = 1.0f;
-	d3_FrustumPlanes[19] = (d3_ViewportZNear);
+	d3_ScanHeadStorage.d3_FrustumCornerRays[12] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[13] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[14] = m[2] * 0.0f + m[6] * 0.0f + m[10];
+	d3_ScanHeadStorage.d3_FrustumCornerRays[16] = 0.0f;
+	d3_ScanHeadStorage.d3_FrustumCornerRays[17] = 0.0f;
+	d3_ScanHeadStorage.d3_FrustumCornerRays[18] = 1.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[16] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[17] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[18] = 1.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[19] = (d3_SceneCtxData.d3_ViewportZNear);
 	fc = -d3_ViewportZFar;
-	d3_FrustumPlanes[20] = 0.0f;
-	d3_FrustumPlanes[21] = 0.0f;
-	d3_FrustumPlanes[22] = -1.0f;
-	d3_FrustumPlanes[23] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[20] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[21] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[22] = -1.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[23] = fc;
 
 	for (mask = 0; mask < 64; ++mask) {
 		entry = (FrustumPlaneSet*) &d3_FrustumPlaneSets[mask];
@@ -549,45 +557,45 @@ void d3_UpdateViewFrustum(void)
 		entry->flag = 0;
 		n = 0;
 		if (mask & 1) {
-			entry->planes[n][0] = d3_FrustumPlanes[0];
-			entry->planes[n][1] = d3_FrustumPlanes[1];
-			entry->planes[n][2] = d3_FrustumPlanes[2];
-			entry->planes[n][3] = d3_FrustumPlanes[3];
+			entry->planes[n][0] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[0];
+			entry->planes[n][1] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[1];
+			entry->planes[n][2] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[2];
+			entry->planes[n][3] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[3];
 			++n;
 		}
 		if (mask & 2) {
-			entry->planes[n][0] = d3_FrustumPlanes[4];
-			entry->planes[n][1] = d3_FrustumPlanes[5];
-			entry->planes[n][2] = d3_FrustumPlanes[6];
-			entry->planes[n][3] = d3_FrustumPlanes[7];
+			entry->planes[n][0] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[4];
+			entry->planes[n][1] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[5];
+			entry->planes[n][2] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[6];
+			entry->planes[n][3] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[7];
 			++n;
 		}
 		if (mask & 4) {
-			entry->planes[n][0] = d3_FrustumPlanes[8];
-			entry->planes[n][1] = d3_FrustumPlanes[9];
-			entry->planes[n][2] = d3_FrustumPlanes[10];
-			entry->planes[n][3] = d3_FrustumPlanes[11];
+			entry->planes[n][0] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[8];
+			entry->planes[n][1] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[9];
+			entry->planes[n][2] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[10];
+			entry->planes[n][3] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[11];
 			++n;
 		}
 		if (mask & 8) {
-			entry->planes[n][0] = d3_FrustumPlanes[12];
-			entry->planes[n][1] = d3_FrustumPlanes[13];
-			entry->planes[n][2] = d3_FrustumPlanes[14];
-			entry->planes[n][3] = d3_FrustumPlanes[15];
+			entry->planes[n][0] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[12];
+			entry->planes[n][1] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[13];
+			entry->planes[n][2] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[14];
+			entry->planes[n][3] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[15];
 			++n;
 		}
 		if (mask & 16) {
-			entry->planes[n][0] = d3_FrustumPlanes[16];
-			entry->planes[n][1] = d3_FrustumPlanes[17];
-			entry->planes[n][2] = d3_FrustumPlanes[18];
-			entry->planes[n][3] = d3_FrustumPlanes[19];
+			entry->planes[n][0] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[16];
+			entry->planes[n][1] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[17];
+			entry->planes[n][2] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[18];
+			entry->planes[n][3] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[19];
 			++n;
 		}
 		if (mask & 32) {
-			entry->planes[n][0] = d3_FrustumPlanes[20];
-			entry->planes[n][1] = d3_FrustumPlanes[21];
-			entry->planes[n][2] = d3_FrustumPlanes[22];
-			entry->planes[n][3] = d3_FrustumPlanes[23];
+			entry->planes[n][0] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[20];
+			entry->planes[n][1] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[21];
+			entry->planes[n][2] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[22];
+			entry->planes[n][3] = ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[23];
 			++n;
 		}
 	}
@@ -645,16 +653,24 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 	common.b = 0x3f;
 	q = p + 2;
 	for (i = 8; i != 0; --i) {
-		f.b = (q[0] * d3_FrustumPlanes[2] + q[-2] * d3_FrustumPlanes[0] + q[-1] * d3_FrustumPlanes[1] <
-			   d3_FrustumPlanes[3]) &
+		f.b = (q[0] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[2] +
+				   q[-2] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[0] +
+				   q[-1] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[1] <
+			   ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[3]) &
 			  1;
-		f.D3C_27_s.b1 = q[0] * d3_FrustumPlanes[6] + q[-2] * d3_FrustumPlanes[4] + q[-1] * d3_FrustumPlanes[5] <
-						d3_FrustumPlanes[7];
-		f.D3C_27_s.b2 = q[0] * d3_FrustumPlanes[10] + q[-2] * d3_FrustumPlanes[8] + q[-1] * d3_FrustumPlanes[9] <
-						d3_FrustumPlanes[11];
-		f.D3C_27_s.b3 = q[0] * d3_FrustumPlanes[14] + q[-2] * d3_FrustumPlanes[12] + q[-1] * d3_FrustumPlanes[13] <
-						d3_FrustumPlanes[15];
-		f.D3C_27_s.b4 = (q[0] < d3_ViewportZNear);
+		f.D3C_27_s.b1 = q[0] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[6] +
+							q[-2] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[4] +
+							q[-1] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[5] <
+						((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[7];
+		f.D3C_27_s.b2 = q[0] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[10] +
+							q[-2] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[8] +
+							q[-1] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[9] <
+						((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[11];
+		f.D3C_27_s.b3 = q[0] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[14] +
+							q[-2] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[12] +
+							q[-1] * ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[13] <
+						((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[15];
+		f.D3C_27_s.b4 = (q[0] < d3_SceneCtxData.d3_ViewportZNear);
 		f.D3C_27_s.b5 = (q[0] > d3_ViewportZFar);
 		flags.b |= f.b;
 		common.b &= f.b;
@@ -677,13 +693,14 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		}
 		if (pmin) {
 			*pmin = lo;
-			if (!(d3_FrameMinDepth < lo)) {
-				d3_FrameMinDepth = lo;
+			if (!(d3_FrameDepthBuffers.d3_FrameMinDepth < lo)) {
+				d3_FrameDepthBuffers.d3_FrameMinDepth = lo;
 			}
 		}
 		if (pmax) {
 			*pmax = hi;
-			d3_FrameMaxDepth = d3_FrameMaxDepth > hi ? d3_FrameMaxDepth : hi;
+			d3_FrameDepthBuffers.d3_FrameMaxDepth =
+				d3_FrameDepthBuffers.d3_FrameMaxDepth > hi ? d3_FrameDepthBuffers.d3_FrameMaxDepth : hi;
 		}
 	}
 	return flags.b;
@@ -693,8 +710,6 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 double atan2(double, double);
 double sin(double);
 double cos(double);
-
-extern float d3_FrustumCornerRays[19];
 
 typedef struct {
 	unsigned char b0 : 1;
@@ -726,73 +741,73 @@ void d3_UpdateViewFrustum(void)
 	float a[3];
 	float m[16];
 
-	angle_x = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
-	d3_FrustumHalfFovX = angle_x;
+	angle_x = atan2(d3_SceneCtxData.d3_ViewportHalfWidth, d3_FrameDepthBuffers.d3_ProjectionDist);
+	d3_ModelListTables.d3_FrustumHalfFovX = angle_x;
 	D3C_27_s = sin(angle_x);
 	c = cos(angle_x);
 	fc = c;
-	d3_FrustumPlanes[0] = fc;
-	d3_FrustumPlanes[1] = 0.0f;
-	d3_FrustumPlanes[2] = D3C_27_s;
-	d3_FrustumPlanes[3] = -1e-7f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[0] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[1] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[2] = D3C_27_s;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[3] = -1e-7f;
 	fc = -c;
-	d3_FrustumPlanes[4] = fc;
-	d3_FrustumPlanes[5] = 0.0f;
-	d3_FrustumPlanes[6] = D3C_27_s;
-	d3_FrustumPlanes[7] = 1e-7f;
-	angle_y = atan2(d3_ViewportHalfHeight, -d3_ProjectionScaleY);
-	d3_FrustumHalfFovY = angle_y;
-	d3_FrustumPlanes[8] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[4] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[5] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[6] = D3C_27_s;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[7] = 1e-7f;
+	angle_y = atan2(d3_SceneCtxData.d3_ViewportHalfHeight, -d3_ScanHeadStorage.d3_ProjectionScaleY);
+	d3_ModelListTables.d3_FrustumHalfFovY = angle_y;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[8] = 0.0f;
 	D3C_27_s = sin(angle_y);
 	c = cos(angle_y);
 	fc = c;
-	d3_FrustumPlanes[9] = fc;
-	d3_FrustumPlanes[10] = D3C_27_s;
-	d3_FrustumPlanes[11] = 1e-7f;
-	d3_FrustumPlanes[12] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[9] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[10] = D3C_27_s;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[11] = 1e-7f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[12] = 0.0f;
 	fc = -c;
-	d3_FrustumPlanes[13] = fc;
-	d3_FrustumPlanes[14] = D3C_27_s;
-	d3_FrustumPlanes[15] = -1e-7f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[13] = fc;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[14] = D3C_27_s;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[15] = -1e-7f;
 	a[0] = -angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[0] = m[0] * 0.0f + m[4] * 0.0f + m[8];
-	d3_FrustumCornerRays[1] = m[1] * 0.0f + m[5] * 0.0f + m[9];
-	d3_FrustumCornerRays[2] = m[2] * 0.0f + m[6] * 0.0f + m[10];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[0] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[1] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[2] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = -angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[4] = m[0] * 0.0f + m[4] * 0.0f + m[8];
-	d3_FrustumCornerRays[5] = m[1] * 0.0f + m[5] * 0.0f + m[9];
-	d3_FrustumCornerRays[6] = m[2] * 0.0f + m[6] * 0.0f + m[10];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[4] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[5] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[6] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[8] = m[0] * 0.0f + m[4] * 0.0f + m[8];
-	d3_FrustumCornerRays[9] = m[1] * 0.0f + m[5] * 0.0f + m[9];
-	d3_FrustumCornerRays[10] = m[2] * 0.0f + m[6] * 0.0f + m[10];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[8] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[9] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[10] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[16] = 0.0f;
-	d3_FrustumCornerRays[17] = 0.0f;
-	d3_FrustumCornerRays[18] = 1.0f;
-	d3_FrustumPlanes[16] = 0.0f;
-	d3_FrustumPlanes[17] = 0.0f;
-	d3_FrustumPlanes[18] = 1.0f;
-	d3_FrustumPlanes[19] = d3_ViewportZNear;
-	d3_FrustumPlanes[20] = 0.0f;
-	d3_FrustumCornerRays[12] = m[0] * 0.0f + m[4] * 0.0f + m[8];
-	d3_FrustumCornerRays[13] = m[1] * 0.0f + m[5] * 0.0f + m[9];
-	d3_FrustumCornerRays[14] = m[2] * 0.0f + m[6] * 0.0f + m[10];
-	d3_FrustumPlanes[23] = -d3_ViewportZFar;
-	d3_FrustumPlanes[21] = 0.0f;
-	d3_FrustumPlanes[22] = -1.0f;
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[16] = 0.0f;
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[17] = 0.0f;
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[18] = 1.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[16] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[17] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[18] = 1.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[19] = d3_SceneCtxData.d3_ViewportZNear;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[20] = 0.0f;
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[12] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[13] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[14] = m[2] * 0.0f + m[6] * 0.0f + m[10];
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[23] = -d3_ViewportZFar;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[21] = 0.0f;
+	((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[22] = -1.0f;
 }
 
 /* Tests the eight corner rays against the four side planes and the near/far
@@ -814,19 +829,27 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 	common.b = 0x3f;
 	q = p + 2;
 	for (i = 0; i < 8; i++) {
-		f.b = (d3_FrustumPlanes[0] * q[-2] + d3_FrustumPlanes[1] * q[-1] + d3_FrustumPlanes[2] * q[0] <
-			   d3_FrustumPlanes[3]) &
+		f.b = (((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[0] * q[-2] +
+				   ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[1] * q[-1] +
+				   ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[2] * q[0] <
+			   ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[3]) &
 			  1;
 		f.D3C_27_s.b1 =
-			(d3_FrustumPlanes[4] * q[-2] + d3_FrustumPlanes[5] * q[-1] + d3_FrustumPlanes[6] * q[0] <
-			 d3_FrustumPlanes[7]);
+			(((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[4] * q[-2] +
+				 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[5] * q[-1] +
+				 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[6] * q[0] <
+			 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[7]);
 		f.D3C_27_s.b2 =
-			(d3_FrustumPlanes[8] * q[-2] + d3_FrustumPlanes[9] * q[-1] + d3_FrustumPlanes[10] * q[0] <
-			 d3_FrustumPlanes[11]);
+			(((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[8] * q[-2] +
+				 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[9] * q[-1] +
+				 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[10] * q[0] <
+			 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[11]);
 		f.D3C_27_s.b3 =
-			(d3_FrustumPlanes[12] * q[-2] + d3_FrustumPlanes[13] * q[-1] + d3_FrustumPlanes[14] * q[0] <
-			 d3_FrustumPlanes[15]);
-		f.D3C_27_s.b4 = (q[0] < d3_ViewportZNear);
+			(((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[12] * q[-2] +
+				 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[13] * q[-1] +
+				 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[14] * q[0] <
+			 ((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[15]);
+		f.D3C_27_s.b4 = (q[0] < d3_SceneCtxData.d3_ViewportZNear);
 		f.D3C_27_s.b5 = (q[0] > d3_ViewportZFar);
 		flags.b |= f.b;
 		common.b &= f.b;
@@ -849,13 +872,14 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		}
 		if (pmin) {
 			*pmin = lo;
-			if (!(d3_FrameMinDepth < lo)) {
-				d3_FrameMinDepth = lo;
+			if (!(d3_FrameDepthBuffers.d3_FrameMinDepth < lo)) {
+				d3_FrameDepthBuffers.d3_FrameMinDepth = lo;
 			}
 		}
 		if (pmax) {
 			*pmax = hi;
-			d3_FrameMaxDepth = d3_FrameMaxDepth > hi ? d3_FrameMaxDepth : hi;
+			d3_FrameDepthBuffers.d3_FrameMaxDepth =
+				d3_FrameDepthBuffers.d3_FrameMaxDepth > hi ? d3_FrameDepthBuffers.d3_FrameMaxDepth : hi;
 		}
 	}
 	return flags.b;
@@ -1244,22 +1268,30 @@ void d3_ClassifyMeshClipFlags(unsigned char mask, char* vertices, int vertex_cou
 		*((char*) vertex + 0x4c) = 0;
 		if (mask & 1) {
 			vertex->outside_left =
-				d3_FrustumPlanes[0] * vertex->x + d3_FrustumPlanes[2] * vertex->z < d3_FrustumPlanes[3];
+				((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[0] * vertex->x +
+					((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[2] * vertex->z <
+				((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[3];
 		}
 		if ((mask >> 1) & 1) {
 			vertex->outside_right =
-				d3_FrustumPlanes[4] * vertex->x + d3_FrustumPlanes[6] * vertex->z < d3_FrustumPlanes[7];
+				((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[4] * vertex->x +
+					((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[6] * vertex->z <
+				((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[7];
 		}
 		if ((mask >> 2) & 1) {
 			vertex->outside_negative_y =
-				d3_FrustumPlanes[9] * vertex->y + d3_FrustumPlanes[10] * vertex->z < d3_FrustumPlanes[11];
+				((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[9] * vertex->y +
+					((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[10] * vertex->z <
+				((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[11];
 		}
 		if ((mask >> 3) & 1) {
 			vertex->outside_positive_y =
-				d3_FrustumPlanes[13] * vertex->y + d3_FrustumPlanes[14] * vertex->z < d3_FrustumPlanes[15];
+				((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[13] * vertex->y +
+					((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[14] * vertex->z <
+				((float*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x8))[15];
 		}
 		if ((mask >> 4) & 1) {
-			vertex->outside_near = vertex->z < d3_ViewportZNear;
+			vertex->outside_near = vertex->z < d3_SceneCtxData.d3_ViewportZNear;
 		}
 		if ((mask >> 5) & 1) {
 			vertex->outside_far = vertex->z > d3_ViewportZFar;
@@ -1428,7 +1460,7 @@ char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 				D3C_30_delta.z * D3C_30_delta.z + D3C_30_delta.y * D3C_30_delta.y + D3C_30_delta.x * D3C_30_delta.x
 			);
 			level *= lod_count;
-			level *= d3_InvViewportZFar;
+			level *= d3_ModelListTables.d3_InvViewportZFar;
 			index = (int) level;
 			if (index >= count) {
 				level = lod_count - 1.0f;
@@ -1493,7 +1525,7 @@ int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 			lod_count = (float) count;
 			dist = sqrt(vec.z * vec.z + vec.y * vec.y + vec.x * vec.x);
 			dist *= lod_count;
-			dist *= d3_InvViewportZFar;
+			dist *= d3_ModelListTables.d3_InvViewportZFar;
 			idx = (int) dist;
 			if (idx >= count) {
 				dist = lod_count - 1.0f;
@@ -1593,7 +1625,7 @@ char d3_RenderSceneObject(char* object, void* context)
 				*(char**) (object + 0x1cc) = mesh;
 				lod_changed = 1;
 				((OBJECT_STATE_BITS*) (object + 0x210))->dirty = lod_changed;
-				if (*(int*) (object + 0x218) == 4 && object != (char*) d3_FrameVertexCount &&
+				if (*(int*) (object + 0x218) == 4 && object != (char*) d3_ModelListTables.d3_FrameVertexCount &&
 					(*(unsigned int*) (*(char**) (object + 0x1ec) + 0x95c) < (unsigned int) LightingUpdateCount ||
 					 d3_LightingUpdatePending)) {
 					d3_UpdateObjectLighting(object);
@@ -1601,13 +1633,13 @@ char d3_RenderSceneObject(char* object, void* context)
 				((OBJECT_STATE_BITS*) (object + 0x210))->lod_switched = 0;
 			}
 			else if (!((OBJECT_STATE_BITS*) (object + 0x210))->dirty) {
-				if (!(*(float*) (bounds + 0x88) > d3_FrameMinDepth)) {
+				if (!(*(float*) (bounds + 0x88) > d3_FrameDepthBuffers.d3_FrameMinDepth)) {
 					depth = *(float*) (bounds + 0x88);
-					d3_FrameMinDepth = depth;
+					d3_FrameDepthBuffers.d3_FrameMinDepth = depth;
 				}
-				if (!(*(float*) (bounds + 0x8c) < d3_FrameMaxDepth)) {
+				if (!(*(float*) (bounds + 0x8c) < d3_FrameDepthBuffers.d3_FrameMaxDepth)) {
 					depth = *(float*) (bounds + 0x8c);
-					d3_FrameMaxDepth = depth;
+					d3_FrameDepthBuffers.d3_FrameMaxDepth = depth;
 				}
 			}
 			if (((unsigned char) object[0x211] >> 2) & d3_HardwareRendering & d3d_AppliedOptions.shadows & 1) {
@@ -1634,14 +1666,15 @@ char d3_RenderSceneObject(char* object, void* context)
 				);
 				d3_ProjectObjectVertices(object);
 			}
-			if (object != (char*) d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
+			if (object != (char*) d3_ModelListTables.d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
 				*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
 				(unsigned int) d3_FrameUpdatedObjectCount < (unsigned int) d3_MaxLightingUpdateVerts) {
 				d3_FrameUpdatedObjectCount += *(int*) (mesh + 8);
 				d3_UpdateObjectLighting(object);
 			}
 			d3_PrepareObjectMaterialClipPlane(object, d3_MirrorClipContext);
-			if (object == (char*) d3_FrameVertexCount || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
+			if (object == (char*) d3_ModelListTables.d3_FrameVertexCount || (unsigned char) mesh[0x190] < 0xff ||
+				(mesh[0x192] & 1)) {
 				sort_base = 0x4000;
 			}
 			count = g_fe73f8 - d3_PolyListCount;
@@ -1682,7 +1715,7 @@ char d3_RenderSceneObject(char* object, void* context)
 					if (depth < *(float*) (*(char**) (face + 8) + 8)) {
 						depth = *(float*) (*(char**) (face + 8) + 8);
 					}
-					scale = d3_InvViewportZFar * 16777216.0f;
+					scale = d3_ModelListTables.d3_InvViewportZFar * 16777216.0f;
 					d3_FloatToInt(d3_PolyListWritePtr, scale * depth * 3.0f);
 					resource = *(char**) (face + 0x14);
 					if (resource) {
@@ -1705,7 +1738,7 @@ char d3_RenderSceneObject(char* object, void* context)
 				d3_UpdateObjectShadowMaps(object);
 			}
 		}
-		if (object != (char*) d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
+		if (object != (char*) d3_ModelListTables.d3_FrameVertexCount && *(int*) (object + 0x218) == 4 &&
 			*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
 			(unsigned int) d3_SineTableReady < (unsigned int) d3_MaxGeometryUpdateVerts) {
 			d3_SineTableReady += *(int*) (mesh + 8);
@@ -1748,8 +1781,10 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 	transformObject = d3_SelectObjectLod((D3_OBJECT_VIEW_TL*) o);
 	if (transformObject != 0) {
 		p = *(int*) (o + 0x1ec);
-		d3_FrameFaceCount = d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->f_314;
-		d3_FrameVertexCount = d3_FrameVertexCount + ((D3_DRAW_PART_TL*) transformObject)->f_310;
+		d3_FrameDepthBuffers.d3_FrameFaceCount =
+			d3_FrameDepthBuffers.d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->f_314;
+		d3_ModelListTables.d3_FrameVertexCount =
+			d3_ModelListTables.d3_FrameVertexCount + ((D3_DRAW_PART_TL*) transformObject)->f_310;
 		sel = ((ObjFlags214*) (o + 0x214))->moved;
 		*(int*) (o + 0x1cc) = transformObject;
 		((ObjFlags214*) (o + 0x214))->moved_last = sel;
@@ -1801,7 +1836,6 @@ struct D3_DEVICE_VIEW {
 };
 
 extern int d3_RenderedRootObjectCount;
-extern void* d3_PlanarReflectionTarget;
 typedef struct {
 	char pad0[0x1dc];
 	float f1dc;
@@ -1864,7 +1898,7 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 	alpha_chain_anchor = 0;
 	flag = 0;
 	if (render_object->mesh->f2a1 & 4) {
-		*(int*) &d3_PlanarReflectionTarget = scene_object;
+		*(int*) &d3_ModelListTables.d3_PlanarReflectionTarget = scene_object;
 	}
 	m = render_object->mesh;
 	light_radius = light_radius + m->f1dc;
@@ -1921,8 +1955,8 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 		}
 	}
 tail:
-	d3_RenderedVertexCount += render_object->f310;
-	d3_RenderedFaceCount += render_object->f314;
+	d3_SceneCtxData.d3_RenderedVertexCount += render_object->f310;
+	d3_ModelListTables.d3_RenderedFaceCount += render_object->f314;
 	d3_RenderedRootObjectCount++;
 	return 1;
 }
@@ -1942,31 +1976,31 @@ void d3_SetFogRange(float a, float b)
 {
 	float lim;
 
-	if (d3_FogStart == a && d3_FogEnd == b) {
+	if (d3_ModelListTables.d3_FogStart == a && d3_ModelListTables.d3_FogEnd == b) {
 		return;
 	}
-	d3_FogInvRange = 255.0f / (b - a);
-	d3_FogStart = a;
-	d3_FogEnd = b;
-	d3_FogStartSquared = a * a;
+	d3_ScanHeadStorage.d3_FogInvRange = 255.0f / (b - a);
+	d3_ModelListTables.d3_FogStart = a;
+	d3_ModelListTables.d3_FogEnd = b;
+	d3_FrameDepthBuffers.d3_FogStartSquared = a * a;
 	if (d3_FogEnabled != 0) {
-		lim = d3_FogCutoffZ;
+		lim = d3_SceneCtxData.d3_FogCutoffZ;
 	}
 	else {
-		d3_FogCutoffZ = d3_ViewportZFar;
+		d3_SceneCtxData.d3_FogCutoffZ = d3_ViewportZFar;
 		lim = d3_ViewportZFar;
 	}
 	if (b < lim) {
 		d3_SetViewport(
-			d3_ViewportWidthF,
-			d3_ViewportHeightF,
-			d3_ViewportX,
-			d3_ViewportY,
-			d3_ViewportZNear,
+			d3_SceneCtxData.d3_ViewportWidthF,
+			d3_SceneCtxData.d3_ViewportHeightF,
+			d3_SceneCtxData.d3_ViewportX,
+			d3_FrameDepthBuffers.d3_ViewportY,
+			d3_SceneCtxData.d3_ViewportZNear,
 			b,
-			d3_ProjectionDist,
-			*(int*) &d3_ViewportScreenWidth,
-			*(int*) &d3_ViewportScreenHeight
+			d3_FrameDepthBuffers.d3_ProjectionDist,
+			*(int*) &d3_ModelListTables.d3_ViewportScreenWidth,
+			*(int*) &d3_ModelListTables.d3_ViewportScreenHeight
 		);
 	}
 	d3_InvalidateSceneRenderCache(0);
@@ -1985,26 +2019,26 @@ void d3_SetFog(float fog_start, float fog_end, int fog_color)
 	if (fog_start < fog_end) {
 		on = 1;
 		d3_SetFogRange(fog_start, fog_end);
-		d3_SceneFogStart = fog_start;
-		d3_SceneFogEnd = fog_end;
+		d3_ScanHeadStorage.d3_SceneFogStart = fog_start;
+		d3_FrameDepthBuffers.d3_SceneFogEnd = fog_end;
 	}
 	else {
 		on = 0;
 		if (d3_FogEnabled != 0) {
 			d3_SetViewport(
-				d3_ViewportWidthF,
-				d3_ViewportHeightF,
-				d3_ViewportX,
-				d3_ViewportY,
-				d3_ViewportZNear,
-				d3_FogCutoffZ,
-				d3_ProjectionDist,
-				*(int*) &d3_ViewportScreenWidth,
-				*(int*) &d3_ViewportScreenHeight
+				d3_SceneCtxData.d3_ViewportWidthF,
+				d3_SceneCtxData.d3_ViewportHeightF,
+				d3_SceneCtxData.d3_ViewportX,
+				d3_FrameDepthBuffers.d3_ViewportY,
+				d3_SceneCtxData.d3_ViewportZNear,
+				d3_SceneCtxData.d3_FogCutoffZ,
+				d3_FrameDepthBuffers.d3_ProjectionDist,
+				*(int*) &d3_ModelListTables.d3_ViewportScreenWidth,
+				*(int*) &d3_ModelListTables.d3_ViewportScreenHeight
 			);
 		}
-		d3_SceneFogStart = fog_start;
-		d3_SceneFogEnd = fog_end;
+		d3_ScanHeadStorage.d3_SceneFogStart = fog_start;
+		d3_FrameDepthBuffers.d3_SceneFogEnd = fog_end;
 	}
 	d3_FogEnabled = on;
 	d3_FogColor = fog_color;
@@ -2020,30 +2054,30 @@ void d3_SetFog(float fog_start, float fog_end, int fog_color)
 	if (fog_start < fog_end) {
 		on = 1;
 		d3_SetFogRange(fog_start, fog_end);
-		d3_SceneFogStart = fog_start;
-		d3_SceneFogEnd = fog_end;
+		d3_ScanHeadStorage.d3_SceneFogStart = fog_start;
+		d3_FrameDepthBuffers.d3_SceneFogEnd = fog_end;
 		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
-			 ->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x24, d3_FogStart);
+			 ->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x24, d3_ModelListTables.d3_FogStart);
 		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
-			 ->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x25, d3_FogEnd);
+			 ->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x25, d3_ModelListTables.d3_FogEnd);
 	}
 	else {
 		on = 0;
 		if (d3_FogEnabled != 0) {
 			d3_SetViewport(
-				d3_ViewportWidthF,
-				d3_ViewportHeightF,
-				d3_ViewportX,
-				d3_ViewportY,
-				d3_ViewportZNear,
-				d3_FogCutoffZ,
-				d3_ProjectionDist,
-				*(int*) &d3_ViewportScreenWidth,
-				*(int*) &d3_ViewportScreenHeight
+				d3_SceneCtxData.d3_ViewportWidthF,
+				d3_SceneCtxData.d3_ViewportHeightF,
+				d3_SceneCtxData.d3_ViewportX,
+				d3_FrameDepthBuffers.d3_ViewportY,
+				d3_SceneCtxData.d3_ViewportZNear,
+				d3_SceneCtxData.d3_FogCutoffZ,
+				d3_FrameDepthBuffers.d3_ProjectionDist,
+				*(int*) &d3_ModelListTables.d3_ViewportScreenWidth,
+				*(int*) &d3_ModelListTables.d3_ViewportScreenHeight
 			);
 		}
-		d3_SceneFogStart = fog_start;
-		d3_SceneFogEnd = fog_end;
+		d3_ScanHeadStorage.d3_SceneFogStart = fog_start;
+		d3_FrameDepthBuffers.d3_SceneFogEnd = fog_end;
 	}
 	d3_FogEnabled = on;
 	d3_FogColor = fog_color;
@@ -2145,8 +2179,9 @@ void d3_RenderSortedTrianglesSW(void)
 			vertex = list[k];
 			if ((vertex->status.clip_flags & 0x80) == 0) {
 				reciprocal = 1.0f / vertex->z;
-				vertex->screen_x = vertex->x * (d3_ProjectionDist * reciprocal) + d3_ViewportCenterX;
-				vertex->screen_y = d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
+				vertex->screen_x = vertex->x * (d3_FrameDepthBuffers.d3_ProjectionDist * reciprocal) +
+								   d3_SceneCtxData.d3_ViewportCenterX;
+				vertex->screen_y = d3_ScanHeadStorage.d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
 			}
 		}
 		{
@@ -2807,11 +2842,12 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
 	if (*(char**) &d3_CurrentFloor != 0) {
 		(*(D3_FLOOR_GOLD**) &d3_CurrentFloor)->renderFlags.c |= 1;
 	}
-	if (*(char**) &d3_FrameVertexCount != 0 && *(char**) (*(char**) &d3_FrameVertexCount + 0x1ec) != 0) {
-		*(int*) (*(char**) (*(char**) &d3_FrameVertexCount + 0x1ec) + 0x100) = 0;
-		*(int*) (*(char**) (*(char**) &d3_FrameVertexCount + 0x1ec) + 0xfc) = 0;
-		(*(unsigned char**) &d3_FrameVertexCount)[0x210] |= 4;
-		(*(unsigned char**) &d3_FrameVertexCount)[0x213] &= 0xfe;
+	if (*(char**) &d3_ModelListTables.d3_FrameVertexCount != 0 &&
+		*(char**) (*(char**) &d3_ModelListTables.d3_FrameVertexCount + 0x1ec) != 0) {
+		*(int*) (*(char**) (*(char**) &d3_ModelListTables.d3_FrameVertexCount + 0x1ec) + 0x100) = 0;
+		*(int*) (*(char**) (*(char**) &d3_ModelListTables.d3_FrameVertexCount + 0x1ec) + 0xfc) = 0;
+		(*(unsigned char**) &d3_ModelListTables.d3_FrameVertexCount)[0x210] |= 4;
+		(*(unsigned char**) &d3_ModelListTables.d3_FrameVertexCount)[0x213] &= 0xfe;
 		d3s_BuildingPolyCount = 0;
 		d3s_BuildingPointCount = 0;
 	}
@@ -2998,8 +3034,6 @@ void d3_SetObjectEulerRotation(int object, int x, int y, int z)
 /* --- d3_SetViewport.c --- */
 #ifdef REBREW_GOLD
 extern int d3_ViewportBottomFixed16;
-extern char g_631222;
-extern char g_631223;
 extern float d3_ViewportAspectScale;
 
 void d3d_SetViewportProjection(float, float, float, float, float, float);
@@ -3014,9 +3048,11 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	int right;
 	int bottom;
 
-	if (d3_ViewportWidthF == w && d3_ViewportHeightF == h && d3_ViewportRect[0] == x && d3_ViewportRect[1] == y &&
-		d3_ProjectionDist == dist && d3_ViewportZNear == znear && d3_ViewportZFar == zfar &&
-		*(int*) &d3_ViewportScreenWidth == sw && *(int*) &d3_ViewportScreenHeight == sh) {
+	if (d3_SceneCtxData.d3_ViewportWidthF == w && d3_SceneCtxData.d3_ViewportHeightF == h &&
+		d3_RootData.d3_ViewportRect[0] == x && d3_RootData.d3_ViewportRect[1] == y &&
+		d3_FrameDepthBuffers.d3_ProjectionDist == dist && d3_SceneCtxData.d3_ViewportZNear == znear &&
+		d3_ViewportZFar == zfar && *(int*) &d3_ModelListTables.d3_ViewportScreenWidth == sw &&
+		*(int*) &d3_ModelListTables.d3_ViewportScreenHeight == sh) {
 		return;
 	}
 
@@ -3024,34 +3060,34 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 		d3d_SetViewportProjection(w, h, x, y, znear, zfar);
 	}
 
-	*(int*) &d3_ViewportScreenWidth = sw;
-	*(int*) &d3_ViewportScreenHeight = sh;
-	d3_ViewportWidthF = w;
-	d3_ViewportHeightF = h;
-	d3_ViewportCenterX = (d3_ViewportHalfWidth = w * 0.5f) + x;
+	*(int*) &d3_ModelListTables.d3_ViewportScreenWidth = sw;
+	*(int*) &d3_ModelListTables.d3_ViewportScreenHeight = sh;
+	d3_SceneCtxData.d3_ViewportWidthF = w;
+	d3_SceneCtxData.d3_ViewportHeightF = h;
+	d3_SceneCtxData.d3_ViewportCenterX = (d3_SceneCtxData.d3_ViewportHalfWidth = w * 0.5f) + x;
 	d3_ViewportBottomFixed16 = (int) ((h + y) * 65536.0f);
-	d3_ViewportZNear = znear;
+	d3_SceneCtxData.d3_ViewportZNear = znear;
 	d3_ViewportZFar = zfar;
-	d3_ViewportCenterY = (d3_ViewportHalfHeight = h * 0.5f) + y;
-	d3_InvViewportZFar = 1.0f / zfar;
+	d3_ViewportCenterY = (d3_SceneCtxData.d3_ViewportHalfHeight = h * 0.5f) + y;
+	d3_ModelListTables.d3_InvViewportZFar = 1.0f / zfar;
 	left = (int) (x + 0.5f);
 	top = (int) (y + 0.5f);
 	right = (int) (w + x);
 	bottom = (int) (h + y);
-	if (left != d3_ViewportRect[0] || right != d3_ViewportRect[2] || top != d3_ViewportRect[1] ||
-		bottom != d3_ViewportRect[3]) {
-		d3_ViewportRect[0] = left;
-		d3_ViewportRect[1] = top;
-		d3_ViewportRect[2] = right;
-		d3_ViewportRect[3] = bottom;
-		g_631222 = 0;
-		g_631223 = 0;
+	if (left != d3_RootData.d3_ViewportRect[0] || right != d3_RootData.d3_ViewportRect[2] ||
+		top != d3_RootData.d3_ViewportRect[1] || bottom != d3_RootData.d3_ViewportRect[3]) {
+		d3_RootData.d3_ViewportRect[0] = left;
+		d3_RootData.d3_ViewportRect[1] = top;
+		d3_RootData.d3_ViewportRect[2] = right;
+		d3_RootData.d3_ViewportRect[3] = bottom;
+		dd_BackBufferCleared = 0;
+		dd_BackBufferPresented = 0;
 	}
-	d3_ViewportX = x;
-	d3_ViewportY = y;
+	d3_SceneCtxData.d3_ViewportX = x;
+	d3_FrameDepthBuffers.d3_ViewportY = y;
 	d3_ViewportAspectScale = 1.0f;
-	d3_ProjectionScaleY = dist * -1.0f;
-	d3_ProjectionDist = dist;
+	d3_ScanHeadStorage.d3_ProjectionScaleY = dist * -1.0f;
+	d3_FrameDepthBuffers.d3_ProjectionDist = dist;
 	d3_UpdateViewFrustum();
 	d3_InvalidateSceneRenderCache(0);
 }
@@ -3067,38 +3103,49 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	int right;
 	int bottom;
 
-	if (d3_ViewportWidthF == w && d3_ViewportHeightF == h && d3_ViewportRect[0] == x && d3_ViewportRect[1] == y &&
-		d3_ProjectionDist == dist && d3_ViewportZNear == znear && d3_ViewportZFar == zfar &&
-		(*(int*) &d3_ViewportScreenWidth) == sw && (*(int*) &d3_ViewportScreenHeight) == sh) {
+	if (d3_SceneCtxData.d3_ViewportWidthF == w && d3_SceneCtxData.d3_ViewportHeightF == h &&
+		d3_RootData.d3_ViewportRect[0] == x && d3_RootData.d3_ViewportRect[1] == y &&
+		d3_FrameDepthBuffers.d3_ProjectionDist == dist && d3_SceneCtxData.d3_ViewportZNear == znear &&
+		d3_ViewportZFar == zfar && (*(int*) &d3_ModelListTables.d3_ViewportScreenWidth) == sw &&
+		(*(int*) &d3_ModelListTables.d3_ViewportScreenHeight) == sh) {
 		return;
 	}
-	(*(int*) &d3_ViewportScreenWidth) = sw;
-	(*(int*) &d3_ViewportScreenHeight) = sh;
-	d3_ViewportWidthF = w;
-	d3_ViewportHeightF = h;
-	d3_ViewportZNear = znear;
+	(*(int*) &d3_ModelListTables.d3_ViewportScreenWidth) = sw;
+	(*(int*) &d3_ModelListTables.d3_ViewportScreenHeight) = sh;
+	d3_SceneCtxData.d3_ViewportWidthF = w;
+	d3_SceneCtxData.d3_ViewportHeightF = h;
+	d3_SceneCtxData.d3_ViewportZNear = znear;
 	d3_ViewportZFar = zfar;
-	d3_ViewportCenterX = (d3_ViewportHalfWidth = w * 0.5f) + x;
-	d3_ViewportX = x;
-	d3_ViewportY = y;
-	d3_ViewportCenterY = (d3_ViewportHalfHeight = h * 0.5f) + y;
-	d3_InvViewportZFar = 1.0f / zfar;
-	d3_ViewportAspectRatio = sh * 4.0f / (sw * 3.0f);
-	d3_ProjectionDist = dist;
-	d3_ProjectionScaleY = d3_ViewportAspectRatio * dist * -1.0f;
+	d3_SceneCtxData.d3_ViewportCenterX = (d3_SceneCtxData.d3_ViewportHalfWidth = w * 0.5f) + x;
+	d3_SceneCtxData.d3_ViewportX = x;
+	d3_FrameDepthBuffers.d3_ViewportY = y;
+	d3_ViewportCenterY = (d3_SceneCtxData.d3_ViewportHalfHeight = h * 0.5f) + y;
+	d3_ModelListTables.d3_InvViewportZFar = 1.0f / zfar;
+	d3_ModelListTables.d3_ViewportAspectRatio = sh * 4.0f / (sw * 3.0f);
+	d3_FrameDepthBuffers.d3_ProjectionDist = dist;
+	d3_ScanHeadStorage.d3_ProjectionScaleY = d3_ModelListTables.d3_ViewportAspectRatio * dist * -1.0f;
 	left = (x + 0.5f);
 	top = (y + 0.5f);
 	right = (w + x);
 	bottom = (h + y);
-	if (left != d3_ViewportRect[0] || right != d3_ViewportRect[2] || top != d3_ViewportRect[1] ||
-		bottom != d3_ViewportRect[3]) {
-		d3_ViewportRect[0] = left;
-		d3_ViewportRect[1] = top;
-		d3_ViewportRect[2] = right;
-		d3_ViewportRect[3] = bottom;
+	if (left != d3_RootData.d3_ViewportRect[0] || right != d3_RootData.d3_ViewportRect[2] ||
+		top != d3_RootData.d3_ViewportRect[1] || bottom != d3_RootData.d3_ViewportRect[3]) {
+		d3_RootData.d3_ViewportRect[0] = left;
+		d3_RootData.d3_ViewportRect[1] = top;
+		d3_RootData.d3_ViewportRect[2] = right;
+		d3_RootData.d3_ViewportRect[3] = bottom;
 	}
 	d3_UpdateViewFrustum();
-	d3_SetViewportAndProjection(d3_FrustumHalfFovY + d3_FrustumHalfFovY, w / h, w, h, x, y, znear, zfar);
+	d3_SetViewportAndProjection(
+		d3_ModelListTables.d3_FrustumHalfFovY + d3_ModelListTables.d3_FrustumHalfFovY,
+		w / h,
+		w,
+		h,
+		x,
+		y,
+		znear,
+		zfar
+	);
 	d3_InvalidateSceneRenderCache(0);
 }
 #endif
@@ -3115,13 +3162,13 @@ void d3_SetProjectionDistance(float v)
 	if (!(v > 0.0)) {
 		return;
 	}
-	if (v == d3_ProjectionDist) {
+	if (v == d3_FrameDepthBuffers.d3_ProjectionDist) {
 		return;
 	}
-	t = d3_ViewportAspectRatio;
-	d3_ProjectionDist = v;
+	t = d3_ModelListTables.d3_ViewportAspectRatio;
+	d3_FrameDepthBuffers.d3_ProjectionDist = v;
 	t *= v;
-	d3_ProjectionScaleY = t * -1.0f;
+	d3_ScanHeadStorage.d3_ProjectionScaleY = t * -1.0f;
 	d3_UpdateViewFrustum();
 	d3_InvalidateSceneRenderCache(0);
 }
@@ -3208,8 +3255,6 @@ typedef struct {
 } D3C_52_D3_INIT_CONFIG;
 /* SIZE 0x60 */
 
-extern D3C_52_D3_INIT_CONFIG d3_InitConfig;
-
 void d2_NoOp(void);
 int rand(void);
 char dd_SelectDirectDrawDriver(int mode, int driver, int a2, int a3);
@@ -3251,18 +3296,6 @@ typedef struct {
 	float f54;
 } D3C_52_D3_INIT_CONFIG;
 /* SIZE 0x58 */
-
-extern D3C_52_D3_INIT_CONFIG d3_InitConfig;
-extern char g_1042fc4;
-extern char g_1042fc5;
-extern unsigned char g_1043277;
-extern int g_1042ef8;
-extern int g_1042c3c;
-extern char* d3_ModelListTail;
-extern char d3_ModelListEndSentinel[];
-extern int g_1052ba0;
-extern int g_1042324;
-extern char d3_AnimListEndSentinel[];
 
 void d3_SetZEnableMode(char on);
 void d3_SetViewport(float, float, float, float, float, float, float, int, int);
@@ -3311,7 +3344,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
 		 * asm.md). */
 		__asm {
-			mov edi, offset d3_InitConfig    ; edi = destination
+			mov edi, offset d3_SceneCtxData + 0xf720    ; edi = destination
 			mov esi, cfg               ; esi = source
 			mov ebx, len         ; ebx = byte count
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -3329,34 +3362,54 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		}
 #endif
 	}
-	if (d3_InitConfig.x + d3_InitConfig.cw > d3_InitConfig.w) {
-		d3_InitConfig.x = d3_InitConfig.w - d3_InitConfig.cw;
+	if ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).x +
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw >
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).w) {
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).x =
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).w -
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw;
 	}
-	if (d3_InitConfig.y + d3_InitConfig.ch > d3_InitConfig.h) {
-		d3_InitConfig.y = d3_InitConfig.h - d3_InitConfig.ch;
+	if ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).y +
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch >
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).h) {
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).y =
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).h -
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch;
 	}
-	if ((d3_InitConfig.mode == 0 || d3_InitConfig.mode == 2 || d3_InitConfig.mode == 4) && d3_InitConfig.useD3D != 0) {
-		d3_InitConfig.useD3D = 0;
+	if (((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).mode == 0 ||
+		 (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).mode == 2 ||
+		 (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).mode == 4) &&
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).useD3D != 0) {
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).useD3D = 0;
 	}
-	if (d3_InitConfig.mode != 0) {
-		if (!dd_SelectDirectDrawDriver(d3_InitConfig.mode, d3_InitConfig.driver, window, instance)) {
+	if ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).mode != 0) {
+		if (!dd_SelectDirectDrawDriver(
+				(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).mode,
+				(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).driver,
+				window,
+				instance
+			)) {
 			return 0;
 		}
-		if (!(!d3_InitConfig.useD3D)) {
-			d3_HardwareAvailable = d3d_SelectRenderDevice(d3_InitConfig.driver, (HWND) window, instance);
+		if (!(!(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).useD3D)) {
+			d3_HardwareAvailable = d3d_SelectRenderDevice(
+				(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).driver,
+				(HWND) window,
+				instance
+			);
 		}
 		else {
 			d3_HardwareAvailable = 0;
 		}
 	}
 	if (!dd_InitDisplayMode(
-			d3_InitConfig.w,
-			d3_InitConfig.h,
-			d3_InitConfig.driver,
-			d3_InitConfig.mode,
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).w,
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).h,
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).driver,
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).mode,
 			window,
 			instance,
-			d3_InitConfig.b14
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b14
 		)) {
 		return 0;
 	}
@@ -3364,14 +3417,16 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		 p += 0x50) {
 		*p &= 0x7f;
 	}
-	d3_DefaultEffectMaterial = 6;
-	*(char*) ((char*) &d3_DefaultEffectMaterial + 0x4) = 0;
-	*(char*) ((char*) &d3_DefaultEffectMaterial + 0x5) = 0;
+	d3_ModelListTables.d3_DefaultEffectMaterial = 6;
+	*(char*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x4) = 0;
+	*(char*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x5) = 0;
 	dd_SetSoftwareClipRect(
-		(int) d3_InitConfig.cw,
-		(int) d3_InitConfig.ch,
-		(int) (d3_InitConfig.cw + d3_InitConfig.x - 1.0f),
-		(int) (d3_InitConfig.ch + d3_InitConfig.y - 1.0f)
+		(int) (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw,
+		(int) (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch,
+		(int) ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw +
+			   (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).x - 1.0f),
+		(int) ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch +
+			   (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).y - 1.0f)
 	);
 	*(void**) d3_SoftwareRasterizers = (void*) d2_NoOp;
 	*(void**) ((char*) d3_SoftwareRasterizers + 0x4) = (void*) d2_NoOp;
@@ -3379,71 +3434,102 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	*(void**) ((char*) d3_SoftwareRasterizers + 0x8) = (void*) d2_NoOp;
 	*(void**) ((char*) d3_SoftwareRasterizers + 0x10) = (void*) d2_NoOp;
 	*(void**) ((char*) d3_SoftwareRasterizers + 0x14) = (void*) d2_NoOp;
-	d3_PolyList1 = m_alloc(d3_InitConfig.polyCount * 8, "d3:PolyList1");
-	d3_PolyList2 = m_alloc(d3_InitConfig.polyCount * 8, "d3:PolyList2");
+	d3_PolyList1 = m_alloc((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).polyCount * 8, "d3:PolyList1");
+	d3_PolyList2 = m_alloc((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).polyCount * 8, "d3:PolyList2");
 	*(void**) &d3_PolyListWritePtr = d3_PolyList1;
 	d3_PolyListCount = 0;
-	*(unsigned char*) ((char*) d3_SceneRootSentinel + 0x213) |= 8;
-	*(unsigned char*) ((char*) &d3_SceneObjectHeadSentinel + 0x213) |= 8;
-	d3_InitSceneObject((char*) &d3_SceneObjectHeadSentinel);
-	d3_InitSceneObject((char*) d3_SceneRootSentinel);
-	*(int*) ((char*) &d3_SceneObjectHeadSentinel + 0x1f0) = (int) d3_SceneRootSentinel;
-	*(int*) ((char*) d3_SceneRootSentinel + 0x1f4) = ((int) &d3_SceneObjectHeadSentinel);
+	*(unsigned char*) ((char*) d3_RootData.d3_SceneRootSentinel + 0x213) |= 8;
+	*(unsigned char*) ((char*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)) + 0x213) |= 8;
+	d3_InitSceneObject((char*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)));
+	d3_InitSceneObject((char*) d3_RootData.d3_SceneRootSentinel);
+	*(int*) ((char*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)) + 0x1f0) =
+		(int) d3_RootData.d3_SceneRootSentinel;
+	*(int*) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f4) =
+		((int) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)));
 	*(int*) &d3_ActiveCamera = 0;
-	*(int*) &d3_ModelListHead = (int) d3_ModelListSentinel;
-	*(int*) ((char*) d3_ModelListSentinel + 0x1fc) = 0;
+	*(int*) &(*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8)) =
+		(int) d3_ModelListTables.d3_ModelListSentinel;
+	*(int*) ((char*) d3_ModelListTables.d3_ModelListSentinel + 0x1fc) = 0;
 	*(int*) (d3_ModelListTailSentinel + 0x200) = 0;
-	*(int*) ((char*) d3_ModelListSentinel + 0x200) = (int) d3_ModelListTailSentinel;
-	*(int*) ((char*) d3_AnimListSentinel + 0x160) = 0;
+	*(int*) ((char*) d3_ModelListTables.d3_ModelListSentinel + 0x200) = (int) d3_ModelListTailSentinel;
+	*(int*) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x160) = 0;
 	*(int*) ((int) &d3_AnimListTailSentinel + 0x164) = 0;
-	*(int*) &d3_AnimListHead = (int) d3_AnimListSentinel;
-	*(int*) &d3_AnimListTail = ((int) d3_AnimListTailSentinel);
+	*(int*) &(*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) =
+		(int) d3_SceneCtxData.d3_AnimListSentinel;
+	*(int*) &(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164)) = ((int) d3_AnimListTailSentinel);
 	d3_ObjectBasePathDir = 0;
 	d3_InitSineTable(0x200, 1);
 	d3_CurrentTick = 0;
-	d3_InitConfig.f20 = 0;
-	d3_InitTextures(d3_InitConfig.texA, 0, d3_InitConfig.texB, 0x40);
+	(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f20 = 0;
+	d3_InitTextures(
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).texA,
+		0,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).texB,
+		0x40
+	);
 	if (d3_HardwareAvailable) {
-		d3_HardwareAvailable =
-			d3d_CreateRenderDevice(8, d3_InitConfig.f2c, dd_RedBits + dd_GreenBits + dd_BlueBits, d3_InitConfig.f28);
+		d3_HardwareAvailable = d3d_CreateRenderDevice(
+			8,
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f2c,
+			dd_RedBits + dd_GreenBits + dd_BlueBits,
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f28
+		);
 		if (d3_HardwareAvailable) {
 			d3d_ApplyRenderOptions((D3D_RENDER_OPTIONS*) d3_DefaultRenderStateFlags);
 			d3_SetZEnable(1);
 			d3_SceneBackgroundColor = 0;
-			d3_TextureMipSkip = d3_InitConfig.b3c;
+			d3_TextureMipSkip = (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b3c;
 		}
 	}
-	d3_InitFloorTileRenderer(0x400, 0x40 >> d3_InitConfig.tileShift, d3_InitConfig.b38, d3_InitConfig.b30);
-	d3_InitShadowSystem(d3_InitConfig.shadowBpp, 0x80, 0x40, 0x20, 0, 0x40, 0x20);
+	d3_InitFloorTileRenderer(
+		0x400,
+		0x40 >> (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).tileShift,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b38,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b30
+	);
+	d3_InitShadowSystem(
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).shadowBpp,
+		0x80,
+		0x40,
+		0x20,
+		0,
+		0x40,
+		0x20
+	);
 	InitColorTable();
-	(*(char**) &d3_FrameVertexCount) = d3_SpawnObject(4, "shadow_fake");
-	*(int*) ((*(char**) &d3_FrameVertexCount) + 0x214) = 3;
-	*(unsigned char*) ((*(char**) &d3_FrameVertexCount) + 0x211) |= 0x20;
-	d3_AddObjectDrawData((void*) (*(char**) &d3_FrameVertexCount));
-	*(unsigned char*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1ec) + 0x96c) = 1;
-	*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) = *(char**) ((*(char**) &d3_FrameVertexCount) + 0x1ec) + 0xf4;
-	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 0x10) = 0;
-	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 8) = (d3s_ShadowCellCount >> 4) * 25;
-	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 0xc) = *(int*) &d3s_ShadowCellCount * 2;
-	d3_AllocObjectGeometry(*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc));
-	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 8) = 0;
-	*(int*) (*(char**) ((*(char**) &d3_FrameVertexCount) + 0x1cc) + 0xc) = 0;
+	(*(char**) &d3_ModelListTables.d3_FrameVertexCount) = d3_SpawnObject(4, "shadow_fake");
+	*(int*) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x214) = 3;
+	*(unsigned char*) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x211) |= 0x20;
+	d3_AddObjectDrawData((void*) (*(char**) &d3_ModelListTables.d3_FrameVertexCount));
+	*(unsigned char*) (*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1ec) + 0x96c) = 1;
+	*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1cc) =
+		*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1ec) + 0xf4;
+	*(int*) (*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1cc) + 0x10) = 0;
+	*(int*) (*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1cc) + 8) =
+		(d3s_ShadowCellCount >> 4) * 25;
+	*(int*) (*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1cc) + 0xc) =
+		*(int*) &d3s_ShadowCellCount * 2;
+	d3_AllocObjectGeometry(*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1cc));
+	*(int*) (*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1cc) + 8) = 0;
+	*(int*) (*(char**) ((*(char**) &d3_ModelListTables.d3_FrameVertexCount) + 0x1cc) + 0xc) = 0;
 	d3_SetHardwareRendering(*(int*) &d3_HardwareAvailable & 0xff);
 	d3_Initialized = 1;
 	d3_SetViewport(
-		d3_InitConfig.x,
-		d3_InitConfig.y,
-		d3_InitConfig.cw,
-		d3_InitConfig.ch,
-		d3_InitConfig.f54,
-		d3_InitConfig.f58,
-		d3_InitConfig.f5c,
-		d3_InitConfig.w,
-		d3_InitConfig.h
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).x,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).y,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f54,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f58,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f5c,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).w,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).h
 	);
 	d3_CurrentContextIndex = 0;
-	d3_ViewportHalfFovX = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
-	d3_ViewportHalfFovY = atan2(d3_ViewportHalfHeight, d3_ProjectionScaleY);
+	d3_SceneCtxData.d3_ViewportHalfFovX =
+		atan2(d3_SceneCtxData.d3_ViewportHalfWidth, d3_FrameDepthBuffers.d3_ProjectionDist);
+	d3_SceneCtxData.d3_ViewportHalfFovY =
+		atan2(d3_SceneCtxData.d3_ViewportHalfHeight, d3_ScanHeadStorage.d3_ProjectionScaleY);
 	{
 		int len;
 
@@ -3464,7 +3550,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		__asm {
-			mov edi, offset d3_Universes    ; edi = destination
+			mov edi, offset d3_SceneCtxData    ; edi = destination
 			mov ebx, len         ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -3527,7 +3613,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
 		 * asm.md). */
 		__asm {
-			mov edi, offset d3_InitConfig ; edi = destination
+			mov edi, offset d3_SceneCtxData + 0xf720 ; edi = destination
 			mov esi, cfg                  ; esi = source
 			mov ebx, len                  ; ebx = byte count
 			lea ecx, [edi+edi*2]          ; ecx = 3 * destination
@@ -3545,61 +3631,86 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		}
 #endif
 	}
-	if (d3_InitConfig.x + d3_InitConfig.cw > d3_InitConfig.w) {
-		d3_InitConfig.x = d3_InitConfig.w - d3_InitConfig.cw;
+	if ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).x +
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw >
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).w) {
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).x =
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).w -
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw;
 	}
-	if (d3_InitConfig.y + d3_InitConfig.ch > d3_InitConfig.h) {
-		d3_InitConfig.y = d3_InitConfig.h - d3_InitConfig.ch;
+	if ((*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).y +
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch >
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).h) {
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).y =
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).h -
+			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch;
 	}
-	g_1042fc4 = 0;
-	g_1042fc5 = 0;
-	d3_RenderedFaceCount = 0;
-	d3_DefaultEffectMaterial = 6;
-	d3_SceneObjectTailSentinelFlags |= 2;
-	g_1043277 |= 2;
-	d3_InitSceneObject((&d3_SceneObjectHeadSentinel));
-	d3_InitSceneObject(d3_SceneRootSentinel);
-	n = d3d_CapsMaxActiveLights;
-	d3_ObjectListHead = d3_SceneRootSentinel;
-	d3_SceneRootSentinelTail = (&d3_SceneObjectHeadSentinel);
+	(*(char*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x4)) = 0;
+	(*(char*) ((char*) &d3_ModelListTables.d3_DefaultEffectMaterial + 0x5)) = 0;
+	d3_ModelListTables.d3_RenderedFaceCount = 0;
+	d3_ModelListTables.d3_DefaultEffectMaterial = 6;
+	(*(unsigned char*) ((char*) d3_RootData.d3_SceneRootSentinel + 0x217)) |= 2;
+	(*(unsigned char*) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x217)) |= 2;
+	d3_InitSceneObject((&(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel))));
+	d3_InitSceneObject(d3_RootData.d3_SceneRootSentinel);
+	n = d3d_DeviceCaps.MaxActiveLights;
+	(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) = d3_RootData.d3_SceneRootSentinel;
+	(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)) =
+		(&(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)));
 	d3_ActiveCamera = 0;
-	d3_ModelListHead = d3_ModelListSentinel;
-	g_1042ef8 = 0;
-	g_1042c3c = 0;
-	d3_ModelListTail = d3_ModelListEndSentinel;
-	g_1052ba0 = 0;
-	g_1042324 = 0;
-	d3_AnimListHead = d3_AnimListSentinel;
-	d3_AnimListTail = d3_AnimListEndSentinel;
+	(*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8)) = d3_ModelListTables.d3_ModelListSentinel;
+	(*(int*) ((char*) d3_ModelListTables.d3_ModelListSentinel + 0x1f8)) = 0;
+	(*(int*) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1fc)) = 0;
+	(*(char**) ((char*) d3_ModelListTables.d3_ModelListSentinel + 0x1fc)) = d3_ModelListTables.d3_ModelListEndSentinel;
+	(*(int*) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x160)) = 0;
+	(*(int*) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x164)) = 0;
+	(*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) = d3_SceneCtxData.d3_AnimListSentinel;
+	(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164)) = d3_RootData.d3_AnimListEndSentinel;
 	d3_ObjectBasePathDir = 0;
 	if (n > 8) {
 		n = 8;
 	}
 	d3_InitLightBuffers(0x200, n);
 	d3_CurrentTick = 0;
-	d3_InitTextures(d3_InitConfig.a18, d3_InitConfig.a1c);
+	d3_InitTextures(
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).a18,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).a1c
+	);
 	d3_ResetRenderStates((unsigned char*) d3_DefaultRenderStateFlags);
 	d3_SetZEnableMode(1);
 	d3_FogColor = 0;
-	d3_TextureMipSkip = d3_InitConfig.b34;
-	d3_SetFloorRenderFlags(d3_InitConfig.b30, d3_InitConfig.b28);
-	d3_SelectShadowTextureFormat(d3_InitConfig.bpp, 0x80, 0x100, 0x20, 0, 1, 0x20);
+	d3_TextureMipSkip = (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b34;
+	d3_SetFloorRenderFlags(
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b30,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b28
+	);
+	d3_SelectShadowTextureFormat(
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).bpp,
+		0x80,
+		0x100,
+		0x20,
+		0,
+		1,
+		0x20
+	);
 	InitColorTable();
 	d3_Initialized = 1;
 	d3_SetViewport(
-		d3_InitConfig.x,
-		d3_InitConfig.y,
-		d3_InitConfig.cw,
-		d3_InitConfig.ch,
-		d3_InitConfig.f4c,
-		d3_InitConfig.f50,
-		d3_InitConfig.f54,
-		d3_InitConfig.w,
-		d3_InitConfig.h
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).x,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).y,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).cw,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).ch,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f4c,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f50,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f54,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).w,
+		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).h
 	);
 	d3_CurrentContextIndex = 0;
-	d3_ViewportHalfFovX = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
-	d3_ViewportHalfFovY = atan2(d3_ViewportHalfHeight, d3_ProjectionScaleY);
+	d3_SceneCtxData.d3_ViewportHalfFovX =
+		atan2(d3_SceneCtxData.d3_ViewportHalfWidth, d3_FrameDepthBuffers.d3_ProjectionDist);
+	d3_SceneCtxData.d3_ViewportHalfFovY =
+		atan2(d3_SceneCtxData.d3_ViewportHalfHeight, d3_ScanHeadStorage.d3_ProjectionScaleY);
 	{
 		int len;
 
@@ -3620,7 +3731,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		 * used an inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
 		__asm {
-			mov edi, offset d3_Universes ; edi = destination
+			mov edi, offset d3_SceneCtxData ; edi = destination
 			mov ebx, len                 ; ebx = byte count
 			xor eax, eax                 ; fill value 0
 			lea ecx, [edi+edi*2]         ; ecx = 3 * destination
@@ -3648,7 +3759,6 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 
 typedef void (*D3_NODE_CLEANUP_FN)(char* node);
 
-extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern char* d3_MegaCamera;
 
 void d3_SelectSceneContext(int a, int b);
@@ -3673,14 +3783,15 @@ void d3_ResetScene(void)
 	}
 	saved = d3_CurrentContextIndex;
 	for (i = 0; i < 64; i++) {
-		if (i != saved && d3_SceneContextSlots[i].used != 0) {
+		if (i != saved && ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80))[i].used != 0) {
 			d3_SelectSceneContext(i, 1);
-			while (d3_ObjectListHead != d3_SceneRootSentinel) {
-				d3_DisposeObject((void*) d3_ObjectListHead);
+			while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
+				   d3_RootData.d3_SceneRootSentinel) {
+				d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 			}
 			d3_MegaCamera = 0;
-			while (d3_SceneRenderListHead != d3_SceneRenderListTailSentinel) {
-				d3_FreeMeshObject(d3_SceneRenderListHead);
+			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+				d3_FreeMeshObject(d3_SceneRenderListHeadSentinel.next);
 			}
 			if (d3_CurrentFloor != 0) {
 				d3_ReleaseRenderDeviceContext((void*) d3_CurrentFloor);
@@ -3699,8 +3810,9 @@ void d3_ResetScene(void)
 	if (saved != d3_CurrentContextIndex) {
 		d3_SelectSceneContext(saved, 1);
 	}
-	while (d3_ObjectListHead != d3_SceneRootSentinel) {
-		d3_DisposeObject((void*) d3_ObjectListHead);
+	while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
+		   d3_RootData.d3_SceneRootSentinel) {
+		d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 	}
 	if (d3_CurrentFloor != 0) {
 		d3_ReleaseRenderDeviceContext((void*) d3_CurrentFloor);
@@ -3716,11 +3828,13 @@ void d3_ResetScene(void)
 	}
 	d3_ReleaseRenderVertexBuffer();
 	d3_InitRenderVertexBuffer();
-	while (d3_ModelListHead != d3_ModelListSentinel) {
-		(*(D3_NODE_CLEANUP_FN*) (d3_ModelListHead + 0x1ec))(d3_ModelListHead);
+	while ((*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8)) !=
+		   d3_ModelListTables.d3_ModelListSentinel) {
+		(*(D3_NODE_CLEANUP_FN*) ((*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8)) +
+								 0x1ec))((*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8)));
 	}
-	while (d3_AnimListHead != d3_AnimListSentinel) {
-		d3_ReleaseAnim(d3_AnimListHead, 1);
+	while ((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) != d3_SceneCtxData.d3_AnimListSentinel) {
+		d3_ReleaseAnim((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
 	}
 	d3_ShutdownTextures();
 }
@@ -3729,14 +3843,11 @@ void d3_ResetScene(void)
 /* --- d3_Shutdown.c --- */
 void d3_ShutdownShadowSystem(void);
 extern char d3_GoldInitialized;
-extern unsigned int g_633dc4;
 extern char g_fd7c20;
 extern char g_fe7420;
 extern char g_fc2700;
-extern char* g_fb98f4;
+extern char* d3_SceneRenderListHead;
 extern char g_fb9280[];
-extern int g_6338c4;
-extern char* g_633738;
 extern char* g_fc2ffc;
 extern char g_fc4a40;
 extern char* g_fc26e0;
@@ -3744,7 +3855,6 @@ extern char g_fe7440;
 extern int g_fb9904;
 extern void* g_fb9908;
 extern void* g_fe75c0;
-extern void* g_fba940;
 #ifdef REBREW_GOLD
 void d3_SelectSceneContext(int, int);
 void d3_FreeMeshObject(char*);
@@ -3771,8 +3881,8 @@ void d3_Shutdown(void)
 	}
 	d3_GoldInitialized = 0;
 	saved = d3_CurrentContextIndex;
-	(*(int**) ((char*) g_633448 + 0x1ec))[0x3f] = (g_633dc4 >> 4) * 25;
-	(*(int**) ((char*) g_633448 + 0x1ec))[0x40] = g_633dc4 * 2;
+	(*(int**) ((char*) g_633448 + 0x1ec))[0x3f] = (d3s_ShadowCellCount >> 4) * 25;
+	(*(int**) ((char*) g_633448 + 0x1ec))[0x40] = d3s_ShadowCellCount * 2;
 	d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) g_633448);
 	g_633448 = 0;
 	i = 0;
@@ -3780,17 +3890,18 @@ void d3_Shutdown(void)
 	do {
 		if (i != saved && *(int*) context != 0) {
 			d3_SelectSceneContext(i, 1);
-			while ((temp = d3_ObjectListHead) != &g_fc2700) {
+			while ((temp = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))) !=
+				   &g_fc2700) {
 				d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) temp);
 			}
-			g_6338c4 = 0;
-			while ((temp = g_fb98f4) != g_fb9280) {
+			d3_MegaCamera = 0;
+			while ((temp = d3_SceneRenderListHead) != g_fb9280) {
 				d3_FreeMeshObject(temp);
 			}
-			temp = g_633738;
+			temp = (char*) d3_CurrentFloor;
 			if (temp != 0) {
 				d3_DestroyFloor(temp);
-				g_633738 = 0;
+				d3_CurrentFloor = 0;
 			}
 			temp = (char*) d3_ActiveSky;
 			if (temp != 0) {
@@ -3809,13 +3920,13 @@ void d3_Shutdown(void)
 	if (saved != d3_CurrentContextIndex) {
 		d3_SelectSceneContext(saved, 1);
 	}
-	while ((temp = d3_ObjectListHead) != &g_fc2700) {
+	while ((temp = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))) != &g_fc2700) {
 		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) temp);
 	}
-	temp = g_633738;
+	temp = (char*) d3_CurrentFloor;
 	if (temp != 0) {
 		d3_DestroyFloor(temp);
-		g_633738 = 0;
+		d3_CurrentFloor = 0;
 	}
 	temp = (char*) d3_ActiveSky;
 	if (temp != 0) {
@@ -3849,7 +3960,7 @@ void d3_Shutdown(void)
 	d3_ShutdownFloorTiles();
 	d3_ReleaseAllRenderTextures();
 	d3_ResetGeometryScratchState();
-	g_fba940 = 0;
+	d3_ObjectBasePathDir = 0;
 	if (d3_HardwareAvailable != 0) {
 		d3d_ReleaseRenderDevice();
 	}
@@ -3887,14 +3998,16 @@ void d3_Shutdown(void)
 	saved = d3_CurrentContextIndex;
 	d3_Initialized = 0;
 	for (i = 0; i < 64; i++) {
-		if (i != saved && ((Slot_439490*) d3_SceneContextSlots)[i].used != 0) {
+		if (i != saved &&
+			((Slot_439490*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80)))[i].used != 0) {
 			d3_SelectSceneContext(i, 1);
-			while (d3_ObjectListHead != d3_SceneRootSentinel) {
-				d3_DisposeObject((void*) d3_ObjectListHead);
+			while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
+				   d3_RootData.d3_SceneRootSentinel) {
+				d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 			}
 			d3_MegaCamera = 0;
-			while (d3_SceneRenderListHead != d3_SceneRenderListTailSentinel) {
-				d3_FreeMeshObject(d3_SceneRenderListHead);
+			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+				d3_FreeMeshObject(d3_SceneRenderListHeadSentinel.next);
 			}
 			if (d3_CurrentFloor != 0) {
 				d3_ReleaseRenderDeviceContext((void*) d3_CurrentFloor);
@@ -3913,8 +4026,9 @@ void d3_Shutdown(void)
 	if (saved != d3_CurrentContextIndex) {
 		d3_SelectSceneContext(saved, 1);
 	}
-	while (d3_ObjectListHead != d3_SceneRootSentinel) {
-		d3_DisposeObject((void*) d3_ObjectListHead);
+	while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
+		   d3_RootData.d3_SceneRootSentinel) {
+		d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 	}
 	if (d3_CurrentFloor != 0) {
 		d3_ReleaseRenderDeviceContext((void*) d3_CurrentFloor);
@@ -3929,11 +4043,13 @@ void d3_Shutdown(void)
 		m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
 		*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 	}
-	while (d3_ModelListHead != d3_ModelListSentinel) {
-		(*(node_fn_439490*) (d3_ModelListHead + 0x1ec))(d3_ModelListHead);
+	while ((*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8)) !=
+		   d3_ModelListTables.d3_ModelListSentinel) {
+		(*(node_fn_439490*) ((*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8)) +
+							 0x1ec))((*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8)));
 	}
-	while (d3_AnimListHead != d3_AnimListSentinel) {
-		d3_ReleaseAnim(d3_AnimListHead, 1);
+	while ((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) != d3_SceneCtxData.d3_AnimListSentinel) {
+		d3_ReleaseAnim((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
 	}
 	m_pool_free_all((void*) &d3_RenderNodePool);
 	d3_DestroySkySystem();
@@ -4046,15 +4162,16 @@ void d3_ConfigureSceneRenderQuality(
 	d3_ResetSceneAuxSlots();
 	for (context_index = 0; context_index < 64; context_index++) {
 		if (context_index != (unsigned int) previous_context &&
-			((Player*) d3_SceneContextSlots)[context_index].active != 0) {
+			((Player*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80)))[context_index]
+					.active != 0) {
 			d3_SelectSceneContext(context_index, 1);
 			d3_ResetSceneAuxSlots();
 		}
 	}
 	d3_SelectSceneContext(previous_context, 1);
-	max_shadow_texture_size = d3_ShadowMaxTextureSize;
+	max_shadow_texture_size = d3_shadow_Globals.d3_ShadowMaxTextureSize;
 	d3_ReleaseAllShadowTextures();
-	d3_RenderQualityFlags.shadows = requested_shadow_texture_size > 0;
+	d3_d3d_Storage.d3_RenderQualityFlags.shadows = requested_shadow_texture_size > 0;
 	d3_ShadowTextureSize = max_shadow_texture_size < requested_shadow_texture_size ? max_shadow_texture_size
 																				   : requested_shadow_texture_size;
 	d3_AllocShadowTextures();
@@ -4226,7 +4343,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	idx = -1;
 	if (*(char**) &d3_ActiveScene != u) {
 		sprintf(msg, "d3_DisposeObject(): invalid universe by object %s", obj);
-		idx = (unsigned int) (u - (char*) d3_Universes) / 0x3e0;
+		idx = (unsigned int) (u - (char*) ((char (*)[992])(&d3_SceneCtxData.d3_Universes))) / 0x3e0;
 		d3_SelectSceneContext(idx, 1);
 	}
 	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
@@ -4248,7 +4365,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		*(void**) d3_MirrorClipContext = 0;
 		*(void**) &d3_SceneResourceCount = 0;
 	}
-	for (p = *(char**) (u + 0xa4); p != (char*) d3_SceneRenderListTailSentinel; p = next) {
+	for (p = *(char**) (u + 0xa4); p != (char*) d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e0) == ((char*) obj)) {
 			d3_FreeMeshObject(p);
@@ -4319,7 +4436,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	idx = -1;
 	if (((char*) d3_ActiveScene) != u) {
 		sprintf(msg, "d3_DisposeObject(): invalid universe by object %s", obj);
-		idx = (unsigned int) (u - (char*) d3_Universes) / 0x3dc;
+		idx = (unsigned int) (u - (char*) ((char (*)[992])(&d3_SceneCtxData.d3_Universes))) / 0x3dc;
 		d3_SelectSceneContext(idx, 1);
 	}
 	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
@@ -4332,7 +4449,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (obj->flags2.s32 == 1 && obj->art != d3_OBJECT_HIDDEN) {
 		obj->flags2.s32 = obj->art;
 	}
-	for (p = *(char**) (u + 0xa4); p != d3_SceneRenderListTailSentinel; p = next) {
+	for (p = *(char**) (u + 0xa4); p != d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e4) == ((char*) obj)) {
 			d3_FreeMeshObject(p);
@@ -4381,10 +4498,10 @@ void d3_RegisterSceneObject(char* object)
 		d3_SetObjectRotation(object, (int*) (object + 0x84));
 	}
 	if (*(int*) (object + 0x218) != 0) {
-		*(char**) (object + OBJECT_PREVIOUS) = d3_SceneRootSentinelTail;
-		*(char**) (object + OBJECT_NEXT) = d3_SceneRootSentinel;
-		*(char**) (d3_SceneRootSentinelTail + OBJECT_NEXT) = object;
-		d3_SceneRootSentinelTail = object;
+		*(char**) (object + OBJECT_PREVIOUS) = (*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8));
+		*(char**) (object + OBJECT_NEXT) = d3_RootData.d3_SceneRootSentinel;
+		*(char**) ((*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)) + OBJECT_NEXT) = object;
+		(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)) = object;
 		object[OBJECT_LIST_FLAGS] |= 3;
 	}
 	*(int*) (object + OBJECT_SCENE) = d3_ActiveScene;
@@ -5756,9 +5873,9 @@ void d3_InflateObject(char* object)
 				bank->vertices[i].specular = color.u32;
 			}
 		}
-		mapping = m_alloc(d3_TextureBankCount * 4, "d3:!InflateObject(mat)");
+		mapping = m_alloc(ts_texture_Globals.d3_TextureBankCount * 4, "d3:!InflateObject(mat)");
 		fill = -1;
-		len = d3_TextureBankCount * 4;
+		len = ts_texture_Globals.d3_TextureBankCount * 4;
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (mapping);
@@ -6111,10 +6228,6 @@ typedef struct ResetOwner {
 	ResetState* state;
 } ResetOwner;
 
-extern unsigned char g_633b14;
-extern unsigned int g_fb925c;
-extern unsigned int g_fb9220;
-
 /* ADDRESS: GOLD 0x0043e1b0 */
 /* ADDRESS: GOLDDE 0x0043e1b0 */
 void d3_ResetSceneState(char increment)
@@ -6122,11 +6235,11 @@ void d3_ResetSceneState(char increment)
 	if (increment != 0) {
 		++d3_CurrentTick;
 	}
-	g_633b14 = 0;
+	d3_LightingUpdatePending = 0;
 	((ResetOwner*) g_633448)->state->face_count = 0;
 	((ResetOwner*) g_633448)->state->vert_count = 0;
-	g_fb925c = 0;
-	g_fb9220 = 0;
+	d3s_BuildingPolyCount = 0;
+	d3s_BuildingPointCount = 0;
 }
 #else
 /* ADDRESS: GOLDTL 0x0043ad10 */
@@ -6145,7 +6258,6 @@ void d3_SetFogRange(float, float);
 
 typedef void (*MaterialStateFn)(unsigned char, unsigned char, int, unsigned char, unsigned char);
 typedef void (*BeginPassFn)(unsigned char, int, char);
-extern int d3_CurrentSceneStat, d3_CurrentSceneAuxStat;
 #ifdef REBREW_GOLD
 
 void d3_ClearViewport(void);
@@ -6162,8 +6274,6 @@ void d3_FlushRenderQueues(void);
 
 extern unsigned char d3_MirrorRenderFlags;
 extern void* d3_MirrorObject;
-extern unsigned int g_6334a0;
-extern int g_633b08;
 extern float g_fc5338;
 extern int d3_LastFrameVisibleVertexCount, d3_LastFrameShadowFaceCount, d3_LastFrameTextureBytes;
 extern int d3_FrameTextureBytes;
@@ -6186,16 +6296,21 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	hardware = d3_HardwareRendering;
 	d3_SceneRenderLock = 1;
 	if (hardware) {
-		((void (*)(void*)) d3_ClearViewport)(d3_ViewportRect);
+		((void (*)(void*)) d3_ClearViewport)(d3_RootData.d3_ViewportRect);
 	}
 	else {
-		d3_ClearSoftwareViewport(d3_ViewportRect, (g_6334a0 >> 16) & 0xff, (g_6334a0 >> 8) & 0xff, g_6334a0 & 0xff);
+		d3_ClearSoftwareViewport(
+			d3_RootData.d3_ViewportRect,
+			((unsigned int) d3_FogColor >> 16) & 0xff,
+			((unsigned int) d3_FogColor >> 8) & 0xff,
+			d3_FogColor & 0xff
+		);
 	}
 	object = g_633448;
-	g_633b08 = 0;
+	d3_SineTableReady = 0;
 	d3_FrameUpdatedObjectCount = 0;
 	g_fc5338 = 0.0f;
-	d3_FrameMinDepth = 10000000000.0f;
+	d3_FrameDepthBuffers.d3_FrameMinDepth = 10000000000.0f;
 	*(int*) (*(char**) (object + 0x1ec) + 0x100) = 0;
 	object = g_633448;
 	*(int*) (*(char**) (object + 0x1ec) + 0xfc) = 0;
@@ -6203,12 +6318,14 @@ void d3_RenderScene(unsigned int pass, int overlay)
 		if (d3_FogEnabled && d3_FloorFogClampEnabled) {
 			object = d3_ActiveCamera;
 			distance = d3_CalcFloorFogDistance((void*) d3_CurrentFloor, object + 0x4c, object + 0x18c);
-			if (distance < d3_SceneFogEnd) {
-				density = (1.0f - (d3_SceneFogEnd - distance) / d3_SceneFogEnd) * d3_SceneFogStart;
+			if (distance < d3_FrameDepthBuffers.d3_SceneFogEnd) {
+				density =
+					(1.0f - (d3_FrameDepthBuffers.d3_SceneFogEnd - distance) / d3_FrameDepthBuffers.d3_SceneFogEnd) *
+					d3_ScanHeadStorage.d3_SceneFogStart;
 				d3_SetFogRange(density, distance);
 			}
 			else {
-				d3_SetFogRange(d3_SceneFogStart, d3_SceneFogEnd);
+				d3_SetFogRange(d3_ScanHeadStorage.d3_SceneFogStart, d3_FrameDepthBuffers.d3_SceneFogEnd);
 			}
 		}
 		d3_RenderFloor((FLOOR*) d3_CurrentFloor, overlay);
@@ -6222,13 +6339,13 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	if (*(int*) (*(char**) (object + 0x1ec) + 0x100) > 0 && d3d_AppliedOptions.shadows) {
 		d3_RenderSceneObject(object, 0);
 	}
-	p = d3_SceneRenderListHead;
-	if (p != d3_SceneRenderListTailSentinel) {
+	p = d3_SceneRenderListHeadSentinel.next;
+	if (p != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
 		do {
 			next = *(char**) (p + 0x314);
 			d3_UpdateAndRenderEffect(p);
 			p = next;
-		} while (next != d3_SceneRenderListTailSentinel);
+		} while (next != d3_particle_Storage.d3_SceneRenderListTailSentinel);
 	}
 	if (d3_ActiveSky) {
 		d3_UpdateAndRenderSky((void*) d3_ActiveSky);
@@ -6239,8 +6356,8 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	if (d3d_AppliedOptions.mirrors == 1 && d3_MirrorObject && g_fb9904 && g_fb9908 && (d3_MirrorRenderFlags & 1)) {
 		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderMirroredObject, d3_MirrorClipContext);
 	}
-	if (d3_FrameMinDepth == 10000000000.0f) {
-		d3_FrameMinDepth = 0.0f;
+	if (d3_FrameDepthBuffers.d3_FrameMinDepth == 10000000000.0f) {
+		d3_FrameDepthBuffers.d3_FrameMinDepth = 0.0f;
 	}
 	d3_LastRenderedFaceCount = d3_PolyListCount;
 	d3_LastFrameVisibleVertexCount = d3_FrameVisibleVertexCount;
@@ -6321,18 +6438,19 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		cull_mode = 3;
 		d3_SceneRenderLock = 1;
 		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
-			->vtbl->Clear((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 1, d3_ViewportRect, 3, d3_FogColor, 1.0f, 0);
-		d3_FrameMaxDepth = 0.0f;
-		d3_FrameMinDepth = 10000000000.0f;
+			->vtbl
+			->Clear((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 1, d3_RootData.d3_ViewportRect, 3, d3_FogColor, 1.0f, 0);
+		d3_FrameDepthBuffers.d3_FrameMaxDepth = 0.0f;
+		d3_FrameDepthBuffers.d3_FrameMinDepth = 10000000000.0f;
 		if (*(int*) &d3_CurrentFloor) {
 			d3_UpdateFloorVisibility(*(int*) &d3_CurrentFloor);
 		}
-		*(int*) &d3_PlanarReflectionTarget = 0;
-		d3_CollectSceneRenderLists(*(int*) &d3_ActiveCamera, d3_RenderQualityFlags.shadows != 0);
+		*(int*) &d3_ModelListTables.d3_PlanarReflectionTarget = 0;
+		d3_CollectSceneRenderLists(*(int*) &d3_ActiveCamera, d3_d3d_Storage.d3_RenderQualityFlags.shadows != 0);
 		if ((char) update_animated_materials) {
 			d3_UpdateSceneLightFlickers();
 		}
-		if (d3_RenderQualityFlags.shadows) {
+		if (d3_d3d_Storage.d3_RenderQualityFlags.shadows) {
 			d3_BuildSceneShadows();
 		}
 		if (*(int*) &d3_CurrentFloor) {
@@ -6342,20 +6460,24 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 					*(int*) &d3_ActiveCamera + 0x4c,
 					*(int*) &d3_ActiveCamera + 0x18c
 				);
-				if (fogDistance < d3_SceneFogEnd) {
+				if (fogDistance < d3_FrameDepthBuffers.d3_SceneFogEnd) {
 					d3_SetFogRange(
-						(1.0f - (d3_SceneFogEnd - fogDistance) / d3_SceneFogEnd) * d3_SceneFogStart,
+						(1.0f -
+						 (d3_FrameDepthBuffers.d3_SceneFogEnd - fogDistance) / d3_FrameDepthBuffers.d3_SceneFogEnd) *
+							d3_ScanHeadStorage.d3_SceneFogStart,
 						fogDistance
 					);
 				}
 				else {
-					d3_SetFogRange(d3_SceneFogStart, d3_SceneFogEnd);
+					d3_SetFogRange(d3_ScanHeadStorage.d3_SceneFogStart, d3_FrameDepthBuffers.d3_SceneFogEnd);
 				}
 			}
 			((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
-				->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x24, *(int*) &d3_FogStart);
+				->vtbl
+				->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x24, *(int*) &d3_ModelListTables.d3_FogStart);
 			((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
-				->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x25, *(int*) &d3_FogEnd);
+				->vtbl
+				->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x25, *(int*) &d3_ModelListTables.d3_FogEnd);
 		}
 		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x8b, -1);
 		((BeginPassFn) d3_BeginScenePass)(d3_FogEnabled, d3_FogColor, 1);
@@ -6373,8 +6495,8 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 			((unsigned char (*)(int, int)) d3_RenderRootSceneObjects)(node, 0);
 			node = *(int*) (node + 0x1f0);
 		}
-		if (*(int*) &d3_PlanarReflectionTarget) {
-			d3_RenderPlanarReflections(*(int*) &d3_PlanarReflectionTarget);
+		if (*(int*) &d3_ModelListTables.d3_PlanarReflectionTarget) {
+			d3_RenderPlanarReflections(*(int*) &d3_ModelListTables.d3_PlanarReflectionTarget);
 		}
 		for (outer = d3_AlphaRenderListHead; outer; outer = (int*) outer[10]) {
 			((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
@@ -6384,8 +6506,8 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 					*(float*) &outer[4],
 					*(float*) &outer[5],
 					(char*) (*(int*) (*outer + 0x1cc) + 0x280),
-					(void*) d3_ReflectionMatrix,
-					(void*) d3_ReflectionNormalMatrix
+					(void*) d3_mirror_reflection_Storage.d3_ReflectionMatrix,
+					(void*) d3_mirror_reflection_Storage.d3_ReflectionNormalMatrix
 				);
 			}
 			else {
@@ -6422,7 +6544,7 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
 			->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x16, (d3_CullDisabled == 0) * 2 + 1);
 		((D3_SCENE_DEVICE*) d3_Direct3DDevice8)->vtbl->SetRenderState((D3_SCENE_DEVICE*) d3_Direct3DDevice8, 0x89, 0);
-		if (d3_RenderQualityFlags.shadows) {
+		if (d3_d3d_Storage.d3_RenderQualityFlags.shadows) {
 			d3_RenderShadowPatches(*(int*) &d3_ActiveCamera);
 		}
 		if (*(int*) &d3_CurrentFloor) {
@@ -6432,17 +6554,17 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		d3_AlphaRenderListHead = 0;
 		d3_RenderSceneList();
 		d3_EndScenePass();
-		if (d3_FrameMinDepth == 1.0e10f) {
-			d3_FrameMinDepth = 0.0f;
+		if (d3_FrameDepthBuffers.d3_FrameMinDepth == 1.0e10f) {
+			d3_FrameDepthBuffers.d3_FrameMinDepth = 0.0f;
 		}
 
-		d3_LastRenderedFaceCount = d3_RenderedFaceCount;
-		d3_LastRenderedVertexCount = d3_RenderedVertexCount;
-		d3_LastFrameFaceCount = d3_FrameFaceCount;
-		d3_LastFramePolyCount = d3_FrameVertexCount;
-		d3_LastSceneStat = d3_CurrentSceneStat;
+		d3_LastRenderedFaceCount = d3_ModelListTables.d3_RenderedFaceCount;
+		d3_LastRenderedVertexCount = d3_SceneCtxData.d3_RenderedVertexCount;
+		d3_LastFrameFaceCount = d3_FrameDepthBuffers.d3_FrameFaceCount;
+		d3_LastFramePolyCount = d3_ModelListTables.d3_FrameVertexCount;
+		d3_LastSceneStat = d3_ModelListTables.d3_CurrentSceneStat;
 		d3_AuxiliaryFrameStat = 0;
-		d3_LastSceneAuxStat = d3_CurrentSceneAuxStat;
+		d3_LastSceneAuxStat = d3_SceneCtxData.d3_CurrentSceneAuxStat;
 		d3_SceneRenderLock--;
 	}
 }
@@ -6496,11 +6618,11 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, fl, d3_UpdateSceneObjectAnimCallback, (void*) now);
 		if (deep) {
 			i = 0;
-			entry = (D3_SCENE_CTX_ENTRY*) ((int) d3_Universes + 0x80);
+			entry = (D3_SCENE_CTX_ENTRY*) ((int) ((char (*)[992])(&d3_SceneCtxData.d3_Universes)) + 0x80);
 			do {
 				if (i != d3_CurrentContextIndex) {
 					node = entry->node;
-					if (node != 0 && node != d3_SceneRootSentinel) {
+					if (node != 0 && node != d3_RootData.d3_SceneRootSentinel) {
 						do {
 							d3_VisitSceneObjects(
 								(char*) d3_ActiveScene,
@@ -6510,15 +6632,15 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 								(void*) (now | 0x80000000)
 							);
 							node = *(char**) (node + OBJECT_NEXT);
-						} while (node != d3_SceneRootSentinel);
+						} while (node != d3_RootData.d3_SceneRootSentinel);
 					}
 				}
 				i++;
 				entry++;
 #ifdef REBREW_GOLD
-			} while ((int) entry < ((int) &d3_Universes + 0xf880));
+			} while ((int) entry < ((int) ((char (*)[64][992])(&d3_SceneCtxData.d3_Universes)) + 0xf880));
 #else
-			} while ((int) entry < (int) d3_AnimListSentinel);
+			} while ((int) entry < (int) d3_SceneCtxData.d3_AnimListSentinel);
 #endif
 		}
 		frames = ++d3_SceneFrameCount;
@@ -6564,10 +6686,10 @@ void d3_RenderFrame(int pass, int overlay, int mode)
 void d3_RenderFrame(void* renderPass, void* overlay, int mode)
 {
 	d3_RenderScene((unsigned int) renderPass, (int) overlay);
-	d3_RenderedFaceCount = 0;
-	d3_FrameFaceCount = 0;
-	d3_FrameVertexCount = 0;
-	d3_RenderedVertexCount = 0;
+	d3_ModelListTables.d3_RenderedFaceCount = 0;
+	d3_FrameDepthBuffers.d3_FrameFaceCount = 0;
+	d3_ModelListTables.d3_FrameVertexCount = 0;
+	d3_SceneCtxData.d3_RenderedVertexCount = 0;
 	d3_UpdateScene((unsigned int) renderPass, (int) overlay, mode, 1);
 }
 #endif
@@ -6585,8 +6707,6 @@ struct IRes {
 	IResVtbl* v;
 };
 
-extern unsigned long d3_LastReleaseRefCount;
-
 void d3_ReleaseSkyDomeBuffers(int a);
 void d3_SelectSceneContext(int a, int b);
 /* forward decl removed: d3_RebuildFloorMeshes defined above */
@@ -6603,9 +6723,11 @@ char d3_ResetDeviceObjects(void)
 
 	r = 0;
 	d3_ReleaseVertexBufferPtr();
-	for (o = d3_ModelListHead; o != d3_ModelListSentinel; o = *(char**) (o + 0x1f8)) {
+	for (o = (*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8));
+		 o != d3_ModelListTables.d3_ModelListSentinel;
+		 o = *(char**) (o + 0x1f8)) {
 		if (((D3_MESH*) o)->blendedMesh != 0) {
-			d3_LastReleaseRefCount =
+			d8_vesa_Storage.d3_LastReleaseRefCount =
 				((IRes*) ((D3_MESH*) o)->blendedMesh)->v->Release((IRes*) ((D3_MESH*) o)->blendedMesh);
 			((D3_MESH*) o)->blendedMesh = 0;
 		}
@@ -6664,3 +6786,11 @@ char d3_ResetDeviceObjects(void)
 	return r;
 }
 #endif
+
+D3_ROOTDATA d3_RootData;
+D3_SCANHEADSTORAGE d3_ScanHeadStorage;
+D3_MODELLISTTABLES d3_ModelListTables;
+int d3_ScanVertexX[3];
+int d3_ScanVertexY[3];
+D3_FRAMEDEPTHBUFFERS d3_FrameDepthBuffers;
+D3_SCENECTXDATA d3_SceneCtxData;

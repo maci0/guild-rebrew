@@ -12,7 +12,6 @@
 /* clang-format on */
 #elif !defined(REBREW_SERVER)
 /* Client-only storage (TL/GOLDDETL); server.dll has no d2_Windows. */
-extern Win_1015f40 d2_Windows[0x60];
 #endif
 
 #endif

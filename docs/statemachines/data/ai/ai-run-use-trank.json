@@ -169,7 +169,7 @@
         "effect_scale_x2 = -1"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank:24",
+      "src": "ai_RunUseTrank:28",
       "doc": "Field +0xc reads -1 and minus half the effect value is recorded. No known writer produces -1, so this branch is not reached through recovered code."
     },
     {
@@ -180,7 +180,7 @@
         "effect_scale_x2 = 0"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank:34",
+      "src": "ai_RunUseTrank:38",
       "doc": "Object 0x175 was used but its 0.66 roll failed (field +0xc is 0). The effect globals stay unchanged and the action still counts as executed."
     },
     {

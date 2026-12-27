@@ -70,22 +70,14 @@ extern char gm_ObjectQueryScanArray;            /* 0x1003545C */
 extern char gm_ObjectQueryIncludeChildren;      /* 0x1003545D */
 extern char gm_ObjectQueryAllowUnfilteredMatch; /* 0x1003545E */
 extern unsigned short* gm_QueryCursor;          /* 0x10035468 */
-extern int gm_CurrentYear;                      /* 0x10035880 */
 /* ADDRESS: SERVER 0x10035884 */
 
 extern unsigned short gm_CurrentHour; /* 0x10035884 */
 /* ADDRESS: SERVER 0x10035888 */
 extern int gm_ClockMinuteSecondSlice; /* 0x10035888 */
 /* ADDRESS: SERVER 0x1003588c */
-extern short gm_ClockSecondHighWord; /* 0x1003588C */
-/* ADDRESS: SERVER 0x1009aca0 */
-extern unsigned char g_entity_base[]; /* 0x1009ACA0 */
-/* ADDRESS: SERVER 0x100a8c30 */
-extern char* g_entity_type_table;                   /* 0x100A8C30 */
-extern unsigned short* g_query_base;                /* 0x100A8C34 */
-extern int gm_ObjectQueryTraversalDepth;            /* 0x100A8C38 */
-extern unsigned char* g_entity_ptr;                 /* 0x1014D8C0 */
-extern char* g_item_def_table;                      /* 0x101DE450 */
+extern short gm_ClockSecondHighWord;                /* 0x1003588C */
+extern char* lpObjektePROT;                         /* 0x101DE450 */
 extern char g_office_slots[0x3f0];                  /* 0x101DE5A0 */
 extern int srv_ListenSocket;                        /* 0x101DEAEC, listen socket */
 extern unsigned char srv_ConnectionSlots[22566276]; /* 0x101DEB00, 9 slots, stride 0x264264, end 0x11764084 */
@@ -178,14 +170,11 @@ extern int g_cmdline_parsed;                                               /* 0x
 
 /* ADDRESS: SERVER 0x10034638 */
 extern int m_AllocationBalance;
-extern int g_entity_id_field;       /* 0x100358A4 */
 extern int g_entity_ref_table;      /* 0x100358FC */
 extern char gm_EntityKindScanEnd[]; /* 0x1009ACA2 */
 #if !defined(REBREW_SERVERDE)
 extern int gm_EntityReferenceScanEnd; /* 0x1009ACFC */
 #endif
-extern char* gm_MarketSlots;               /* 0x1009B770 */
-extern unsigned int g_entity_slot_table[]; /* 0x100A8C94 */
 /* Download fields are views of srv_DownloadState (download_state.h);
  * declare the backing object there, not these alias names here. */
 /* MSVC 6 /O2 orders instructions in spiel.c's gm_ObjectsAvailble and gm_AllocSpieler differently

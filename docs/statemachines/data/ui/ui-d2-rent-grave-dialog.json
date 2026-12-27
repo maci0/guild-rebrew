@@ -130,7 +130,7 @@
       "to": "closing",
       "event": "frame",
       "guard": "right_click",
-      "src": "d2_RunRentGraveDialog:25",
+      "src": "d2_RunRentGraveDialog:?",
       "doc": "Right click closes without a choice."
     },
     {

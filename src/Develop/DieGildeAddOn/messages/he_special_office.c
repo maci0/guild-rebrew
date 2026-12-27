@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/client_types.h"
@@ -30,7 +31,7 @@ void he_InitSpecialOffices(void* self)
 	char* rec;
 
 	rec = self;
-	if ((*(unsigned char*) (rec + 0x78) & 4) == 0 && *(unsigned short*) &gm_GameTimeHour > 0xa) {
+	if ((*(unsigned char*) (rec + 0x78) & 4) == 0 && *(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4) > 0xa) {
 		gm_AddTime(rec + 0x52, 0x18, 0, 0);
 		*(unsigned short*) (rec + 0x56) = 0xa;
 		*(int*) (rec + 0x58) = 0;

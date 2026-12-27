@@ -4,6 +4,9 @@
 #include <stdlib.h>
 #endif
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
+#include "Units/d3/d3_storage.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/ai/ai_storage.h"
 #include "Develop/Units/Error/error.h"
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 
@@ -34,7 +37,7 @@
 /* Loads the 3D object named by the plant info record, appends the caller's object name and places
  * it on the placement cell's two axes. */
 #define ADDR_6B8300 ((int) &d3_CurrentFloor)
-#define SUPERMAP ((SupermapContext*) &rd_SupermapScenePtr)
+#define SUPERMAP ((SupermapContext*) &rd_SupermapState.rd_SupermapScenePtr)
 #endif
 
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
@@ -50,7 +53,7 @@ typedef struct {
 } PLANT_INFO;
 
 /* Client-only building-site boxes (TL 0x4bd1e0, after plt_SetPlantMap; discarded). The
- * boxes are the 0x60-byte records ls_LoadBuildingEntityState reads into g_aux_entity_buffer, counted
+ * boxes are the 0x60-byte records ls_LoadBuildingEntityState reads into gm_AuxEntityBuffer, counted
  * by g_aux_entity_count: a site name and the bounding box of its 3D object. */
 /* SIZE 0x50 */
 typedef struct BK_VERTEX {
@@ -145,8 +148,6 @@ typedef struct {
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(void*, float*);
 void d3_SetSubtreeVisible(void*, int);
-extern int* rd_SupermapSceneSource;
-extern char d3_Universes[];
 char* d3sm_CreateMap(int* floor, int n, int mode);
 int lc_GetBauplatzPrefix(int key, char* out);
 int d3_TransformPoint(char* object, char* pos, float* result);
@@ -164,18 +165,13 @@ PLANT_INFO plt_PlantInfo[4] = {
 
 #if !defined(REBREW_SERVER)
 int plt_NextPlantSlotId = 0;
-BK_BOX* g_aux_entity_buffer;
-int* rd_SupermapScenePtr;
+BK_BOX* gm_AuxEntityBuffer;
+#if !defined(REBREW_SERVER)
+RD_SUPERMAP_STATE rd_SupermapState;
+#endif
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-char* rd_SupermapPathMap;
-int rd_SupermapNodeKindB;
-int rd_SupermapNodeKindA;
-unsigned char rd_SupermapScratchBuf[2048];
-int rd_SupermapPathLength;
-unsigned char rd_SupermapPathOutputBuf[2048];
-int rd_SupermapSubpathLength;
 #endif
 
 /* Finds the record with matching type1/type2 bytes in a linked table, starting at the base pointer.
@@ -441,11 +437,12 @@ set_xy:
 }
 
 /* Adds the box of a building-site object (name "bk_..." or "!bk_...") to the cache once. */
+int strnicmp(const char* a, const char* b, unsigned int n);
+int strcmpi(const char* a, const char* b);
+void* realloc(void* p, unsigned int size);
+int sprintf(char* buf, const char* fmt, ...);
 char rd_AddBKBox(char* name)
 {
-	extern int strnicmp(const char* a, const char* b, unsigned int n);
-	extern int strcmpi(const char* a, const char* b);
-	extern void* realloc(void* p, unsigned int size);
 	float m[16];
 	BK_VERTEX* v;
 	char* d;
@@ -458,7 +455,7 @@ char rd_AddBKBox(char* name)
 		return 1;
 	}
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
+		if (strcmpi(name, ((BK_BOX*) gm_AuxEntityBuffer)[i].name) == 0) {
 			return 1;
 		}
 	}
@@ -466,41 +463,41 @@ char rd_AddBKBox(char* name)
 	m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 	m[0] = m[5] = m[10] = m[15] = 1.0f;
 	v = (*(BK_GET_VERTICES*) (*(char**) (obj + 0x318) + 0x1f0))(name, obj, m);
-	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
-	d = ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].name;
+	gm_AuxEntityBuffer = realloc((void*) gm_AuxEntityBuffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+	d = ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].name;
 	while ((*d++ = *name++) != 0) {
 	}
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0] = v->p[0];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1] = v->p[1];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2] = v->p[2];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0] = v->p[0];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1] = v->p[1];
-	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2] = v->p[2];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[0] = v->p[0];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[1] = v->p[1];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[2] = v->p[2];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[0] = v->p[0];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[1] = v->p[1];
+	((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[2] = v->p[2];
 	for (i = 1; i < 8; i++) {
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0] =
-			v[i].p[0] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0]
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[0] =
+			v[i].p[0] < ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[0]
 				? v[i].p[0]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1] =
-			v[i].p[1] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[0];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[1] =
+			v[i].p[1] < ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[1]
 				? v[i].p[1]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2] =
-			v[i].p[2] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[1];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[2] =
+			v[i].p[2] < ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[2]
 				? v[i].p[2]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0] =
-			v[i].p[0] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].lo[2];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[0] =
+			v[i].p[0] > ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[0]
 				? v[i].p[0]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1] =
-			v[i].p[1] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[0];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[1] =
+			v[i].p[1] > ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[1]
 				? v[i].p[1]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1];
-		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2] =
-			v[i].p[2] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2]
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[1];
+		((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[2] =
+			v[i].p[2] > ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[2]
 				? v[i].p[2]
-				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2];
+				: ((BK_BOX*) gm_AuxEntityBuffer)[g_aux_entity_count].hi[2];
 	}
 	g_aux_entity_count++;
 	return 1;
@@ -509,14 +506,12 @@ char rd_AddBKBox(char* name)
 /* Returns the cached box of a building site, or 0 (TL 0x4bdf40). */
 BK_BOX* plt_LookupBauplatzBox(char* name)
 {
-	extern int strcmpi(const char* a, const char* b);
-	extern int sprintf(char* buf, const char* fmt, ...);
 	char buf[0x40];
 	int i;
 
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
-			return &((BK_BOX*) g_aux_entity_buffer)[i];
+		if (strcmpi(name, ((BK_BOX*) gm_AuxEntityBuffer)[i].name) == 0) {
+			return &((BK_BOX*) gm_AuxEntityBuffer)[i];
 		}
 	}
 	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);
@@ -760,7 +755,7 @@ char d3_CollectBkBoundingBox(char* name)
 		return 1;
 	}
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, g_aux_entity_buffer[i].name) == 0) {
+		if (strcmpi(name, gm_AuxEntityBuffer[i].name) == 0) {
 			return 1;
 		}
 	}
@@ -768,40 +763,40 @@ char d3_CollectBkBoundingBox(char* name)
 	m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 	m[0] = m[5] = m[10] = m[15] = 1.0f;
 	v = (*(BoxFn*) (*(char**) (obj + 0x318) + 0x1f0))(name, obj, m);
-	g_aux_entity_buffer = realloc(g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
-	d = g_aux_entity_buffer[g_aux_entity_count].name;
+	gm_AuxEntityBuffer = realloc(gm_AuxEntityBuffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+	d = gm_AuxEntityBuffer[g_aux_entity_count].name;
 	strcpy(d, name);
-	g_aux_entity_buffer[g_aux_entity_count].lo[0] = v->p[0];
-	g_aux_entity_buffer[g_aux_entity_count].lo[1] = v->p[1];
-	g_aux_entity_buffer[g_aux_entity_count].lo[2] = v->p[2];
-	g_aux_entity_buffer[g_aux_entity_count].hi[0] = v->p[0];
-	g_aux_entity_buffer[g_aux_entity_count].hi[1] = v->p[1];
-	g_aux_entity_buffer[g_aux_entity_count].hi[2] = v->p[2];
+	gm_AuxEntityBuffer[g_aux_entity_count].lo[0] = v->p[0];
+	gm_AuxEntityBuffer[g_aux_entity_count].lo[1] = v->p[1];
+	gm_AuxEntityBuffer[g_aux_entity_count].lo[2] = v->p[2];
+	gm_AuxEntityBuffer[g_aux_entity_count].hi[0] = v->p[0];
+	gm_AuxEntityBuffer[g_aux_entity_count].hi[1] = v->p[1];
+	gm_AuxEntityBuffer[g_aux_entity_count].hi[2] = v->p[2];
 	for (i = 1; i < 8; i++) {
-		g_aux_entity_buffer[g_aux_entity_count].lo[0] =
-			(double) v[i].p[0] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[0]
+		gm_AuxEntityBuffer[g_aux_entity_count].lo[0] =
+			(double) v[i].p[0] < (double) gm_AuxEntityBuffer[g_aux_entity_count].lo[0]
 				? v[i].p[0]
-				: g_aux_entity_buffer[g_aux_entity_count].lo[0];
-		g_aux_entity_buffer[g_aux_entity_count].lo[1] =
-			(double) v[i].p[1] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[1]
+				: gm_AuxEntityBuffer[g_aux_entity_count].lo[0];
+		gm_AuxEntityBuffer[g_aux_entity_count].lo[1] =
+			(double) v[i].p[1] < (double) gm_AuxEntityBuffer[g_aux_entity_count].lo[1]
 				? v[i].p[1]
-				: g_aux_entity_buffer[g_aux_entity_count].lo[1];
-		g_aux_entity_buffer[g_aux_entity_count].lo[2] =
-			(double) v[i].p[2] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[2]
+				: gm_AuxEntityBuffer[g_aux_entity_count].lo[1];
+		gm_AuxEntityBuffer[g_aux_entity_count].lo[2] =
+			(double) v[i].p[2] < (double) gm_AuxEntityBuffer[g_aux_entity_count].lo[2]
 				? v[i].p[2]
-				: g_aux_entity_buffer[g_aux_entity_count].lo[2];
-		g_aux_entity_buffer[g_aux_entity_count].hi[0] =
-			(double) v[i].p[0] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[0]
+				: gm_AuxEntityBuffer[g_aux_entity_count].lo[2];
+		gm_AuxEntityBuffer[g_aux_entity_count].hi[0] =
+			(double) v[i].p[0] > (double) gm_AuxEntityBuffer[g_aux_entity_count].hi[0]
 				? v[i].p[0]
-				: g_aux_entity_buffer[g_aux_entity_count].hi[0];
-		g_aux_entity_buffer[g_aux_entity_count].hi[1] =
-			(double) v[i].p[1] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[1]
+				: gm_AuxEntityBuffer[g_aux_entity_count].hi[0];
+		gm_AuxEntityBuffer[g_aux_entity_count].hi[1] =
+			(double) v[i].p[1] > (double) gm_AuxEntityBuffer[g_aux_entity_count].hi[1]
 				? v[i].p[1]
-				: g_aux_entity_buffer[g_aux_entity_count].hi[1];
-		g_aux_entity_buffer[g_aux_entity_count].hi[2] =
-			(double) v[i].p[2] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[2]
+				: gm_AuxEntityBuffer[g_aux_entity_count].hi[1];
+		gm_AuxEntityBuffer[g_aux_entity_count].hi[2] =
+			(double) v[i].p[2] > (double) gm_AuxEntityBuffer[g_aux_entity_count].hi[2]
 				? (*(2 + v[i].p))
-				: (*(2 + g_aux_entity_buffer[g_aux_entity_count].hi));
+				: (*(2 + gm_AuxEntityBuffer[g_aux_entity_count].hi));
 	}
 	g_aux_entity_count++;
 	return 1;
@@ -841,11 +836,15 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	int n;
 	int d;
 
-	SUPERMAP->scene = rd_SupermapSceneSource;
-	if (rd_SupermapSceneSource == 0) {
+	SUPERMAP->scene = (*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac));
+	if ((*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)) == 0) {
 		return 0;
 	}
-	SUPERMAP->map = d3sm_CreateMap(rd_SupermapSceneSource, *rd_SupermapSceneSource, 2);
+	SUPERMAP->map = d3sm_CreateMap(
+		(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
+		*(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
+		2
+	);
 	if (SUPERMAP->map == 0) {
 		return 0;
 	}
@@ -867,7 +866,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	if (SUPERMAP->nodeKindB == -1) {
 		SUPERMAP->nodeKindB = 2;
 	}
-	rd_AddUnusedBauplatzToSupermap((int) &rd_SupermapScenePtr);
+	rd_AddUnusedBauplatzToSupermap((int) &rd_SupermapState.rd_SupermapScenePtr);
 	if (lc_GetBauplatzPrefix(typeIdArg, ctx) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
@@ -893,21 +892,21 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[1] = t;
 	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_Z) + *(float*) (box + 0x48);
 	pos[2] = t;
-	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
+	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapState.rd_SupermapScenePtr);
 	t = *(float*) (box + 0x50) - *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_X);
 	pos[0] = t;
 	t = *(float*) (box + 0x44);
 	pos[1] = t;
 	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_Z) + *(float*) (box + 0x48);
 	pos[2] = t;
-	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
+	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapState.rd_SupermapScenePtr);
+	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	memcpy(SUPERMAP->path, SUPERMAP->subpath, 0x800);
 	SUPERMAP->pathLength = SUPERMAP->subpathLength;
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy2, ox2, -1, -1) == 0) {
+	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, oy2, ox2, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
@@ -964,13 +963,13 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, i, j, -1, -1) == 0) {
+	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, i, j, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	{
 		d3sm_Destroy(SUPERMAP->map);
-		if (d2_CityMapWidth >= 0x780) {
+		if (citymap_Storage.d2_CityMapWidth >= 0x780) {
 			for (n = 0; n < SUPERMAP->pathLength; n++) {
 				*(*(char**) (SUPERMAP->scene + 5) + (unsigned int) SUPERMAP->path[n * 2 + 1] * *SUPERMAP->scene +
 				  (unsigned int) SUPERMAP->path[n * 2]) = (unsigned char) SUPERMAP->nodeKindB;
@@ -1013,11 +1012,11 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 			}
 		}
 #if defined(REBREW_GOLD)
-		if ((d3_Universes[0x3d8] & 2) == 0) {
+		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
 			d3_BuildFloorGeometry((int*) SUPERMAP->scene);
 		}
 #else
-		if ((d3_Universes[0x3d8] & 2) == 0) {
+		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
 			d3_FloorGeometryDirty = 1;
 		}
 #endif
@@ -1158,8 +1157,8 @@ char* rd_GetBKSize(char* name)
 	int i;
 
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, (char*) g_aux_entity_buffer + i * 0x60) == 0) {
-			return (char*) g_aux_entity_buffer + i * 0x60;
+		if (strcmpi(name, (char*) gm_AuxEntityBuffer + i * 0x60) == 0) {
+			return (char*) gm_AuxEntityBuffer + i * 0x60;
 		}
 	}
 	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);

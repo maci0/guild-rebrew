@@ -210,7 +210,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to go back to the evidence overview without accusing.",
-      "src": "d2_RunBeweiseDetailsTrialDialog:72"
+      "src": "d2_RunBeweiseDetailsTrialDialog:?"
     },
     {
       "from": "open",

@@ -124,7 +124,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTagesordnungDialog:132",
+      "src": "d2_RunTagesordnungDialog:?",
       "doc": "The player right clicks to put the agenda away."
     }
   ],

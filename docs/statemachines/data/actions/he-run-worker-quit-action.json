@@ -116,7 +116,7 @@
       "from": "s0",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWorkerQuitAction:82",
+      "src": "he_RunWorkerQuitAction:89",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -126,7 +126,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerQuitAction:85",
+      "src": "he_RunWorkerQuitAction:92",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -166,7 +166,7 @@
     }
   ],
   "notes": [
-    "Editions: GOLD 0x0055e450 and GOLDTL 0x00566700 are 531 bytes and fall back to he_PostEntityMessage when the workplace has no primary slot. GOLDDETL 0x0054c810 is 458 bytes and always calls he_MessageBoxQuickjump with the primary slot (he_RunWorkerQuitAction:40)."
+    "Editions: GOLD 0x0055e450 and GOLDTL 0x00566700 are 531 bytes and fall back to he_PostEntityMessage when the workplace has no primary slot. GOLDDETL 0x0054c810 is 458 bytes and always calls he_MessageBoxQuickjump with the primary slot (he_RunWorkerQuitAction:43)."
   ],
   "subsystem": "actions"
 }

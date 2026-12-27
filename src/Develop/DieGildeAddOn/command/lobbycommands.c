@@ -1,3 +1,4 @@
+#include "DieGildeAddOn/ai/ai_storage.h"
 #if defined(REBREW_SERVER)
 extern unsigned char
 	srv_ConnectionSlots[22566276]; /* 9 slots of stride 0x264264; owner bss_late.c, ends at srv_MaxPlayers */
@@ -561,13 +562,11 @@ typedef struct {
 int lb_ChatLogCount = 0;
 int lb_ChatLogReadCursor = 0;
 
-TEXT_LOG_RECORD lb_ChatLogRecords[15];
-int lb_ChatLogWriteIndex;
-struct LB_SESSION_STATE lb_SessionState;
-LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
-struct LB_SELECTED_SESSION d2_BrowserSelectedHost;
-char lb_PlayerRecords[8 * sizeof(LB_PLAYER_RECORD)];
-struct LB_SAVED_PLAYER lb_SavedPlayerConfig;
+#if !defined(REBREW_SERVER)
+LOBBY_CHATLINESTORAGE lobby_ChatLineStorage;
+int lb_ChatWriteIndex;
+LOBBYCOMMANDS_MAINSTATE lobbycommands_MainState;
+#endif
 int lb_LocalClientId;
 int lb_LobbySessionParam;
 
@@ -580,9 +579,11 @@ char* lb_FindFreePlayerRecord(void)
 	int i;
 	int a;
 
-	for (i = 0, a = (int) lb_PlayerRecords; a < (int) lb_PlayerRecords + 0x2b8; a += 0x57, i++) {
+	for (i = 0, a = (int) lobbycommands_MainState.lb_PlayerRecords;
+		 a < (int) lobbycommands_MainState.lb_PlayerRecords + 0x2b8;
+		 a += 0x57, i++) {
 		if (*(int*) a == 0) {
-			return (char*) ((int) lb_PlayerRecords + i * 87);
+			return (char*) ((int) lobbycommands_MainState.lb_PlayerRecords + i * 87);
 		}
 	}
 	return 0;
@@ -600,9 +601,11 @@ char* lb_FindPlayerRecord(int id)
 	if (id == 0) {
 		return 0;
 	}
-	for (i = 0, address = (int) lb_PlayerRecords; address < (int) (lb_PlayerRecords + 0x2b8); address += 0x57, i++) {
+	for (i = 0, address = (int) lobbycommands_MainState.lb_PlayerRecords;
+		 address < (int) (lobbycommands_MainState.lb_PlayerRecords + 0x2b8);
+		 address += 0x57, i++) {
 		if (*(int*) address == id) {
-			return lb_PlayerRecords + i * 87;
+			return lobbycommands_MainState.lb_PlayerRecords + i * 87;
 		}
 	}
 	return lb_FindFreePlayerRecord();
@@ -618,17 +621,17 @@ void lb_AppendChatLog(int a, int b, char* s)
 
 	r = lb_GetPlayerRecord(a);
 	if (r != 0) {
-		sprintf(lb_ChatLogRecords[lb_ChatLogWriteIndex].text, "%s %s", r + 0x12, r + 0x22);
+		sprintf(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].text, "%s %s", r + 0x12, r + 0x22);
 	}
 	else {
-		strcpy(lb_ChatLogRecords[lb_ChatLogWriteIndex].text, "???????");
+		strcpy(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].text, "???????");
 	}
-	lb_ChatLogRecords[lb_ChatLogWriteIndex].scene_entry_id = a;
-	lb_ChatLogRecords[lb_ChatLogWriteIndex].b = b;
-	strcpy(lb_ChatLogRecords[lb_ChatLogWriteIndex].name, s);
-	lb_ChatLogWriteIndex++;
-	if (lb_ChatLogWriteIndex >= 15) {
-		lb_ChatLogWriteIndex = 0;
+	lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].scene_entry_id = a;
+	lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].b = b;
+	strcpy(lobby_ChatLineStorage.lb_ChatLogRecords[lb_ChatWriteIndex].name, s);
+	lb_ChatWriteIndex++;
+	if (lb_ChatWriteIndex >= 15) {
+		lb_ChatWriteIndex = 0;
 	}
 	if (lb_ChatLogCount < 15) {
 		lb_ChatLogCount++;
@@ -642,11 +645,11 @@ void lb_AppendChatLog(int a, int b, char* s)
 char* lb_GetFirstChatRecord(void)
 {
 	if (lb_ChatLogCount != 0) {
-		lb_ChatLogReadCursor = lb_ChatLogWriteIndex - lb_ChatLogCount;
+		lb_ChatLogReadCursor = lb_ChatWriteIndex - lb_ChatLogCount;
 		if (lb_ChatLogReadCursor < 0) {
-			lb_ChatLogReadCursor = lb_ChatLogWriteIndex + 1;
+			lb_ChatLogReadCursor = lb_ChatWriteIndex + 1;
 		}
-		return (char*) lb_ChatLogRecords + lb_ChatLogReadCursor * 0x6c;
+		return (char*) lobby_ChatLineStorage.lb_ChatLogRecords + lb_ChatLogReadCursor * 0x6c;
 	}
 	return 0;
 }
@@ -661,7 +664,7 @@ char* lb_GetNextChatRecord(void)
 	int m;
 
 	n = lb_ChatLogReadCursor;
-	m = lb_ChatLogWriteIndex;
+	m = lb_ChatWriteIndex;
 	if (n == m) {
 		return 0;
 	}
@@ -674,7 +677,7 @@ char* lb_GetNextChatRecord(void)
 		n = 0;
 		lb_ChatLogReadCursor = n;
 	}
-	return (char*) lb_ChatLogRecords + n * 108;
+	return (char*) lobby_ChatLineStorage.lb_ChatLogRecords + n * 108;
 }
 
 /* ADDRESS: GOLD 0x004cd500 */
@@ -683,7 +686,7 @@ char* lb_GetNextChatRecord(void)
 /* ADDRESS: GOLDDE 0x004cd500 */
 void lb_ResetChatLog(void)
 {
-	lb_ChatLogWriteIndex = 0;
+	lb_ChatWriteIndex = 0;
 	lb_ChatLogCount = 0;
 }
 
@@ -699,19 +702,19 @@ int lb_AreAllPlayersReady(void)
 	char* r;
 
 	/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-	if (d2_BrowserSelectedHost.slot_state == 0x3f) {
-		need = d2_BrowserSelectedHost.info.player_count;
+	if (lobbycommands_MainState.d2_BrowserSelectedHost.slot_state == 0x3f) {
+		need = lobbycommands_MainState.d2_BrowserSelectedHost.info.player_count;
 	}
 	else {
-		need = d2_BrowserSelectedHost.info.player_count;
+		need = lobbycommands_MainState.d2_BrowserSelectedHost.info.player_count;
 	}
-	if (lb_LobbyPlayerIdTable.count < need) {
+	if (lobbycommands_MainState.lb_LobbyPlayerIdTable.count < need) {
 		return 0;
 	}
 	cnt = 0;
 	for (i = 0; i < 8; i++) {
-		if (lb_LobbyPlayerIdTable.ids[i] != 0) {
-			r = lb_GetPlayerRecord(lb_LobbyPlayerIdTable.ids[i]);
+		if (lobbycommands_MainState.lb_LobbyPlayerIdTable.ids[i] != 0) {
+			r = lb_GetPlayerRecord(lobbycommands_MainState.lb_LobbyPlayerIdTable.ids[i]);
 			if (r == 0) {
 				return 0;
 			}
@@ -729,20 +732,20 @@ int lb_AreAllPlayersReady(void)
 /* ADDRESS: GOLDDE 0x004cd580 */
 void lb_InitLobby(int clientId, int sessionParam)
 {
-	memset(&lb_LobbyPlayerIdTable, 0, 0x24);
-	memset(lb_PlayerRecords, 0, 0x2b8);
-	lb_SessionState.active = 1;
+	memset(&lobbycommands_MainState.lb_LobbyPlayerIdTable, 0, 0x24);
+	memset(lobbycommands_MainState.lb_PlayerRecords, 0, 0x2b8);
+	lobbycommands_MainState.lb_SessionState.active = 1;
 	lb_LocalClientId = clientId;
 	lb_LobbySessionParam = sessionParam;
-	lb_SessionState.left = 0;
+	lobbycommands_MainState.lb_SessionState.left = 0;
 }
 
 /* ADDRESS: GOLDTL 0x004ce150 */
 void lb_ResetLobby(void)
 {
-	memset((void*) &lb_LobbyPlayerIdTable, 0, 36);
-	memset(lb_PlayerRecords, 0, 0x2b8);
-	lb_SessionState.active = 0;
+	memset((void*) &lobbycommands_MainState.lb_LobbyPlayerIdTable, 0, 36);
+	memset(lobbycommands_MainState.lb_PlayerRecords, 0, 0x2b8);
+	lobbycommands_MainState.lb_SessionState.active = 0;
 	lb_LocalClientId = 0;
 	lb_LobbySessionParam = 0;
 }
@@ -753,7 +756,7 @@ void lb_ResetLobby(void)
 /* ADDRESS: GOLDDE 0x004cd5d0 */
 LB_LOBBY_PLAYER_ID_TABLE* lb_GetPlayerList(void)
 {
-	return &lb_LobbyPlayerIdTable;
+	return &lobbycommands_MainState.lb_LobbyPlayerIdTable;
 }
 
 /* ADDRESS: GOLD 0x004cd5e0 */
@@ -777,7 +780,7 @@ char* lb_GetLocalPlayerRecord(void)
 /* ADDRESS: GOLDTL 0x004ce1b0 */
 void lb_ClearChangedFlag(void)
 {
-	lb_SessionState.changed = 0;
+	lobbycommands_MainState.lb_SessionState.changed = 0;
 }
 
 /* ADDRESS: GOLD 0x004cd600 */
@@ -786,7 +789,7 @@ void lb_ClearChangedFlag(void)
 /* ADDRESS: GOLDDE 0x004cd600 */
 void* lb_GetSessionState(void)
 {
-	return (void*) &lb_SessionState;
+	return (void*) &lobbycommands_MainState.lb_SessionState;
 }
 
 /* ADDRESS: GOLD 0x004cd610 */
@@ -917,7 +920,7 @@ int lb_ExLobbyClientCommand(char* rec, char* out)
 	}
 	switch (*(int*) (rec + 0x10)) {
 	case 0:
-		lb_LobbyPlayerIdTable = *(LB_LOBBY_PLAYER_ID_TABLE*) (rec + 0x14);
+		lobbycommands_MainState.lb_LobbyPlayerIdTable = *(LB_LOBBY_PLAYER_ID_TABLE*) (rec + 0x14);
 		break;
 	case 1:
 		r = (int*) lb_FindPlayerRecord(*(int*) (rec + 0x14));
@@ -939,7 +942,7 @@ int lb_ExLobbyClientCommand(char* rec, char* out)
 			return -2;
 		}
 		if (*(int*) (rec + 0x18) == 1) {
-			lb_SessionState.left = 1;
+			lobbycommands_MainState.lb_SessionState.left = 1;
 		}
 		memset(r, 0, sizeof(LB_PLAYER_RECORD));
 		break;
@@ -968,7 +971,7 @@ int lb_ExLobbyClientCommand(char* rec, char* out)
 	if (out != 0) {
 		out[0] = 1;
 	}
-	lb_SessionState.changed = 1;
+	lobbycommands_MainState.lb_SessionState.changed = 1;
 	return 0;
 }
 

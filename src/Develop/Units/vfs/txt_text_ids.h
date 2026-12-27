@@ -2,7 +2,6 @@
 #define TXT_TEXT_IDS_H
 
 /* Pointers to the loaded texts, by text number. */
-extern char* txt_TextEntries[];
 
 /* Inferred names of text numbers. A plural name is the first entry of a table. */
 #define TXT_HOVER_ENTER_BUILDING_HINT 131

@@ -352,7 +352,7 @@
       "actions": [
         "answer = 0"
       ],
-      "src": "cut_RunCombatStartDialog:201",
+      "src": "cut_RunCombatStartDialog:?",
       "doc": "The page is closed by right click without a choice. The return value is 0, but cut_CombatResolved stays clear, so the battle is fought."
     },
     {

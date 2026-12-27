@@ -20,8 +20,6 @@ typedef struct {
 	GOODS_PLAN_ENTRY entries[32]; /* +0x300 */
 } MEISTER_DEBUG_BLOCK;
 
-extern MEISTER_DEBUG_BLOCK ai_MeisterDebugState;
-
 /* g_1007ce0 */
 typedef struct {
 	int rank;
@@ -343,7 +341,7 @@ typedef struct {
 	float b;
 	float missing_residence_rate;
 	float d;
-	float city_population;
+	int city_population;
 } GRAPH_SAMPLE;
 
 /* g_99ec2c */

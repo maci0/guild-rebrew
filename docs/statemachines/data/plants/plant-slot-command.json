@@ -157,7 +157,7 @@
         "ret = 0"
       ],
       "doc": "The building whose garden the command names does not exist, so the command fails.",
-      "src": "plt_ExecutePlantSlotCommand:96"
+      "src": "plt_ExecutePlantSlotCommand:98"
     },
     {
       "from": "route",
@@ -181,12 +181,12 @@
         "init_SetPflanzenMap"
       ],
       "doc": "A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards.",
-      "src": "plt_ExecutePlantSlotCommand:64"
+      "src": "plt_ExecutePlantSlotCommand:65"
     },
     {
       "from": "route",
       "to": "create",
-      "src": "plt_ExecutePlantSlotCommand:69",
+      "src": "plt_ExecutePlantSlotCommand:70",
       "doc": "Neither a blocked claim nor a release: the command plants, removes or claims the plant at the cell."
     },
     {
@@ -200,7 +200,7 @@
         "plt_SetPlantMapSlot"
       ],
       "doc": "The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner.",
-      "src": "plt_ExecutePlantSlotCommand:86"
+      "src": "plt_ExecutePlantSlotCommand:88"
     },
     {
       "from": "create",
@@ -209,7 +209,7 @@
         "status = 2"
       ],
       "doc": "Cell not available for a known plant type, or the table is full.",
-      "src": "plt_ExecutePlantSlotCommand:96"
+      "src": "plt_ExecutePlantSlotCommand:98"
     }
   ],
   "notes": [

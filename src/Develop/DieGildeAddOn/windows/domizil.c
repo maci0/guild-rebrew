@@ -1,5 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Units/units_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -25,7 +28,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 /* clang-format on */
 
-/* The start of a d2_Windows record. */
+/* The start of a d2_FramePool.d2_Windows record. */
 typedef struct {
 	int value_00;
 	D2_COORD left;
@@ -165,9 +168,7 @@ typedef struct {
 void d2_ShowModalMessageBox(int, int);
 
 #if !defined(REBREW_GOLD)
-extern char d2_Windows[];
 #endif
-extern pos14_7f4c00 gm_GameTime;
 int gm_CalcPersonWealth(unsigned short);
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -186,7 +187,6 @@ int main_RunFrameLoop(void*, int);
 void d3snd_PlaySoundEffect(int, int, char*, int);
 int d2_CheckActionBlocker(char*, int);
 void gm_ModifyHealth(int, int);
-extern int d2_WindowMetricsView[1];
 void* d2_OpenTargetPicker(void*, void*, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 extern int d2_SelectedEntityUiFlags;
@@ -207,9 +207,9 @@ int he_HasNoActiveAssassinAction(void* entry)
 {
 	void* match;
 
-	match = he_HasActiveAction0x99(*(int*) ((char*) entry + 1));
+	match = (void*) he_HasActiveAction0x99(*(int*) ((char*) entry + 1));
 	if (match != 0) {
-		d2_ShowModalMessageBox((int) txt_TextEntries[TXT_ASSASSIN_ACTION_ACTIVE_MESSAGE], 0);
+		d2_ShowModalMessageBox((int) txt_TextTable.txt_TextEntries[TXT_ASSASSIN_ACTION_ACTIVE_MESSAGE], 0);
 	}
 	return match == 0;
 }
@@ -247,14 +247,16 @@ void d2_ShowCabinetSpyDialog(char* building)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	i = d2_ShowTxt(0, 3, txt_TextEntries[0x4020], d2_CurrentWindowId);
-	((D2_GUI_CONTROL*) d2_Controls)[i].value_06c = 1;
+	i = d2_ShowTxt(0, 3, txt_TextTable.txt_TextEntries[0x4020], d2_CurrentWindowId);
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[i].value_06c = 1;
 #if defined(REBREW_GOLD)
-	((D2_GUI_CONTROL*) d2_Controls)[i].width =
-		(((WINDOW_BOUNDS*) ((char*) (*(char (*)[1]) d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))->width);
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[i].width =
+		(((WINDOW_BOUNDS*) ((char*) (*(char (*)[1])((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)) +
+							(d2_CurrentWindowId) *D2_WINDOW_SIZE))
+			 ->width);
 #else
-	((D2_GUI_CONTROL*) d2_Controls)[i].width =
-		(((WINDOW_BOUNDS*) ((char*) d2_Windows + (d2_CurrentWindowId) *D2_WINDOW_SIZE))->width);
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[i].width =
+		(((WINDOW_BOUNDS*) ((char*) d2_FramePool.d2_Windows + (d2_CurrentWindowId) *D2_WINDOW_SIZE))->width);
 #endif
 	d2_SetElementFont(i, 0x54);
 	lst = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
@@ -262,15 +264,15 @@ void d2_ShowCabinetSpyDialog(char* building)
 	d2_SetValueGaugeStepLabels(
 		lst,
 		3,
-		(int) txt_TextEntries[0x4021],
-		(int) txt_TextEntries[0x4022],
-		(int) txt_TextEntries[0x4023]
+		(int) txt_TextTable.txt_TextEntries[0x4021],
+		(int) txt_TextTable.txt_TextEntries[0x4022],
+		(int) txt_TextTable.txt_TextEntries[0x4023]
 	);
 	d2_SetForm(dlg, 3);
 	btn = io_AppendText((char*) 0x4024);
 	button = d2_GetWindowListItem(dlg, 3, btn);
 	dismiss = d2_GetWindowListItem(dlg, 3, btn + 1);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
 		j = d2_GetControlValue(lst);
 		d2_SetForm(dlg, 1);
@@ -278,27 +280,32 @@ void d2_ShowCabinetSpyDialog(char* building)
 		io_AppendText((char*) 0x401e, 0x401c);
 		amt = amounts[j];
 		io_AppendText((char*) 0x401f, amt);
-		if (io_RightButtonReleased) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (d2_DialogButtonAction != -1) {
+		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == button) {
 				if (gm_CheckEntityStock(
-						(char*) &((ENTITY_RECORD_d2_ShowCabinetSpyDialog*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+						(char*) &(
+							(ENTITY_RECORD_d2_ShowCabinetSpyDialog*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+						)[gm_LocalPlayerSlot],
 						amt,
-						(*(char*) &gm_ActiveTownIndex)
+						((char) gm_ActiveTownIndex)
 					) &&
 					he_HasNoActiveAssassinAction(building)) {
-					p = gm_GetEntityTableEntry(
-						(char*) &((ENTITY_RECORD_d2_ShowCabinetSpyDialog*) gm_EntitySlotTable)[gm_LocalPlayerSlot]
-					);
+					p = gm_GetEntityTableEntry((char*) &(
+						(ENTITY_RECORD_d2_ShowCabinetSpyDialog*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+					)[gm_LocalPlayerSlot]);
 					if (p) {
 						p->f28 += amt;
 					}
 					cm_RequestTransferCurrencyNoKill(
 						-1,
-						((ENTITY_RECORD_d2_ShowCabinetSpyDialog*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
-						(*(char*) &gm_ActiveTownIndex),
+						(
+							(ENTITY_RECORD_d2_ShowCabinetSpyDialog*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+						)[gm_LocalPlayerSlot]
+							.entity_id,
+						((char) gm_ActiveTownIndex),
 						amt
 					);
 					memset(&m, 0, sizeof(m));
@@ -309,21 +316,22 @@ void d2_ShowCabinetSpyDialog(char* building)
 					m.f68 = 3;
 					m.selected = j;
 					count = -1;
-					m.owner = ((ENTITY_RECORD_d2_ShowCabinetSpyDialog*)
-								   gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)]
+					m.owner = ((ENTITY_RECORD_d2_ShowCabinetSpyDialog*) ((
+																			 char*
+					) spiel_ActorSlots.gm_EntitySlotTable))[*(unsigned short*) (building + 0x27)]
 								  .entity_id;
-					m.when_b = (*(int*) &gm_GameTimeHour);
+					m.when_b = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 					target = *(int*) (building + 1);
-					m.when_a = *(int*) &gm_GameTime;
-					m.when_d = (*(unsigned short*) &gm_GameTimeTailWord);
-					m.when_c = gm_GameTimeSliceDword;
+					m.when_a = *(int*) &gm_ClockTimestampNow;
+					m.when_d = (*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0xc));
+					m.when_c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 					m.target = target;
 					m.target_copy = target;
 					filter.mask = 0x7b4c4a0;
 					filter.b = 0;
 					((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*)) ai_FindEntityInFavorRange)(
 						(unsigned short*) &(
-							(ENTITY_RECORD_d2_ShowCabinetSpyDialog*) gm_EntitySlotTable
+							(ENTITY_RECORD_d2_ShowCabinetSpyDialog*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 						)[gm_LocalPlayerSlot],
 						0,
 						filter,
@@ -377,7 +385,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	q.f0 = 1;
 	q.f4 = 0x400;
 	q.f10 = 6;
-	selectedEntity = d2_OpenTargetPicker(&q, (void*) txt_TextEntries[0x400d], 0, 0);
+	selectedEntity = d2_OpenTargetPicker(&q, (void*) txt_TextTable.txt_TextEntries[0x400d], 0, 0);
 	if (selectedEntity == 0) {
 		return;
 	}
@@ -395,13 +403,14 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	elem = d2_ShowTxt(0, 3, txt_TextEntries[0x4010], d2_CurrentWindowId);
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[elem].value_06c)) = 1;
+	elem = d2_ShowTxt(0, 3, txt_TextTable.txt_TextEntries[0x4010], d2_CurrentWindowId);
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[elem].value_06c)) = 1;
 #if defined(REBREW_GOLD)
-	((D2_CONTROL_TL*) d2_Controls)[elem].width = *(short*) (d2_CurrentWindowId * 0x3c4 + (int) d2_WindowMetricsView);
+	((D2_CONTROL_TL*) d2_GuiElementTable)[elem].width =
+		*(short*) (d2_CurrentWindowId * 0x3c4 + (int) ((int*) ((char*) d2_FramePool.d2_Windows + 0xc)));
 #else
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[elem].width)) =
-		*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView);
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[elem].width)) =
+		*(int*) (d2_CurrentWindowId * 0x3cc + (int) ((int*) ((char*) d2_FramePool.d2_Windows + 0xc)));
 #endif
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
@@ -409,48 +418,57 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	d2_SetValueGaugeStepLabels(
 		elem,
 		3,
-		(int) txt_TextEntries[0x4011],
-		(int) txt_TextEntries[0x4012],
-		(int) txt_TextEntries[0x4013]
+		(int) txt_TextTable.txt_TextEntries[0x4011],
+		(int) txt_TextTable.txt_TextEntries[0x4012],
+		(int) txt_TextTable.txt_TextEntries[0x4013]
 	);
 	d2_SetForm(dlg, 3);
 	btn = io_AppendText((char*) (0x4014));
 	no = d2_GetWindowListItem(dlg, 3, btn);
 	yes = d2_GetWindowListItem(dlg, 3, btn + 1);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
 		sel = d2_GetControlValue(elem);
 		d2_SetForm(dlg, 1);
 		io_AppendText(str_dollar_C);
 		io_AppendText((char*) (0x400e), 0x400c, selectedEntity->slot);
 		io_AppendText((char*) (0x400f), amt[sel], ids[sel]);
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (d2_DialogButtonAction != -1) {
+		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			pick = d2_CurrentElementId;
 			if (pick == no) {
 				ENTITY_TABLE_ENTRY* p;
 
 				if (gm_CheckEntityStock(
-						(gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+						(((char*) spiel_ActorSlots.gm_EntitySlotTable) + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 						ids[sel],
 						gm_ActiveTownIndex
 					) != 0 &&
-					d2_CheckActionBlocker((gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c), amt[sel]) ==
-						1 &&
+					d2_CheckActionBlocker(
+						(((char*) spiel_ActorSlots.gm_EntitySlotTable) + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+						amt[sel]
+					) == 1 &&
 					he_HasNoActiveAssassinAction(building) != 0) {
-					p = gm_GetEntityTableEntry((gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c));
+					p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(
+						(((char*) spiel_ActorSlots.gm_EntitySlotTable) + (unsigned int) gm_LocalPlayerSlot * 0x21c)
+					);
 					if (p != 0) {
 						p->f_28 += ids[sel];
 					}
 					cm_RequestTransferCurrencyNoKill(
 						-1,
-						*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+								 (unsigned int) gm_LocalPlayerSlot * 0x21c),
 						gm_ActiveTownIndex,
 						ids[sel]
 					);
-					gm_ModifyHealth(*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c), -amt[sel]);
+					gm_ModifyHealth(
+						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+								 (unsigned int) gm_LocalPlayerSlot * 0x21c),
+						-amt[sel]
+					);
 					{
 						FORGE_EVIDENCE_REQ req;
 						memset(&req, 0, sizeof(req));
@@ -459,10 +477,11 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 						req.f64 = -1;
 						req.f68 = 2;
 						req.f6c = sel;
-						req.owner = *(int*) (gm_EntityIdField + (unsigned int) building->owner * 0x21c);
+						req.owner = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+											 (unsigned int) building->owner * 0x21c);
 						id = building->id;
 						req.target = id;
-						req.when = gm_GameTime;
+						req.when = gm_ClockTimestampNow;
 						req.f5c = id;
 						{
 							int p170 = selectedEntity->f170;
@@ -479,7 +498,8 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 								f.b = 0;
 								((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*))
 									 ai_FindEntityInFavorRange)(
-									(unsigned short*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+									(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
+													   (unsigned int) gm_LocalPlayerSlot * 0x21c),
 									0,
 									f,
 									0,
@@ -546,7 +566,7 @@ void d2_RunSpyCabinetDialog(int building)
 	q[0] = 1;
 	q[1] = 0x400;
 	q[4] = 6;
-	targetEntity = d2_OpenTargetPicker(q, txt_TextEntries[0x3ffc], 0, 0);
+	targetEntity = d2_OpenTargetPicker(q, txt_TextTable.txt_TextEntries[0x3ffc], 0, 0);
 	if (targetEntity == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -561,24 +581,31 @@ void d2_RunSpyCabinetDialog(int building)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	elem = d2_ShowTxt(0, 3, txt_TextEntries[0x3fff], d2_CurrentWindowId);
+	elem = d2_ShowTxt(0, 3, txt_TextTable.txt_TextEntries[0x3fff], d2_CurrentWindowId);
 #if defined(REBREW_GOLD)
-	*(int*) ((char*) d2_Controls + elem * 0x2ec + 0x5c) = 1;
-	*(short*) ((char*) d2_Controls + elem * 0x2ec + 0x14) = *((short*) &d2_Windows[d2_CurrentWindowId] + 4);
+	*(int*) ((char*) d2_GuiElementTable + elem * 0x2ec + 0x5c) = 1;
+	*(short*) ((char*) d2_GuiElementTable + elem * 0x2ec + 0x14) =
+		*((short*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + 4);
 #else
-	*(int*) (elem * 0x2f4 + (int) d2_Controls + 0x6c) = 1;
-	*(int*) (elem * 0x2f4 + (int) d2_Controls + 0x18) =
-		*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView);
+	*(int*) (elem * 0x2f4 + (int) d2_GuiElementTable + 0x6c) = 1;
+	*(int*) (elem * 0x2f4 + (int) d2_GuiElementTable + 0x18) =
+		*(int*) (d2_CurrentWindowId * 0x3cc + (int) ((int*) ((char*) d2_FramePool.d2_Windows + 0xc)));
 #endif
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(elem, 0, 2, 0, 1);
-	d2_SetValueGaugeStepLabels(elem, 3, txt_TextEntries[0x4000], txt_TextEntries[0x4001], txt_TextEntries[0x4002]);
+	d2_SetValueGaugeStepLabels(
+		elem,
+		3,
+		txt_TextTable.txt_TextEntries[0x4000],
+		txt_TextTable.txt_TextEntries[0x4001],
+		txt_TextTable.txt_TextEntries[0x4002]
+	);
 	d2_SetForm(dlg, 3);
 	tmp = io_AppendText((char*) (0x4003));
 	confirmButton = d2_GetWindowListItem(dlg, 3, tmp);
 	cancelButton = d2_GetWindowListItem(dlg, 3, tmp + 1);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
 		sel = d2_GetControlValue(elem);
 		tmp = sel;
@@ -587,14 +614,20 @@ void d2_RunSpyCabinetDialog(int building)
 		io_AppendText((char*) (0x3ffd), 0x3ffb, ((ENTITY_SLOT*) targetEntity)->entity_index.u16, n);
 		cost = ids[sel];
 		io_AppendText((char*) (0x3ffe), cost);
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (d2_DialogButtonAction != -1) {
+		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == confirmButton) {
-				if (d2_CheckActionBlocker(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c, cost) == 1 &&
+				if (d2_CheckActionBlocker(
+						((char*) spiel_ActorSlots.gm_EntitySlotTable) + gm_LocalPlayerSlot * 0x21c,
+						cost
+					) == 1 &&
 					he_HasNoActiveAssassinAction((void*) building) != 0) {
-					gm_ModifyHealth(*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4), -cost);
+					gm_ModifyHealth(
+						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + gm_LocalPlayerSlot * 0x21c + 4),
+						-cost
+					);
 					{
 						struct msg req;
 						memset(&req, 0, sizeof(req));
@@ -602,9 +635,10 @@ void d2_RunSpyCabinetDialog(int building)
 						req.code = 2;
 						req.f64 = -1;
 						req.f68 = 1;
-						req.owner = *(int*) (*(unsigned short*) (building + 0x27) * 0x21c + (int) gm_EntityIdField);
+						req.owner = *(int*) (*(unsigned short*) (building + 0x27) * 0x21c +
+											 (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 						req.target = *(int*) (building + 1);
-						req.when = gm_GameTime;
+						req.when = gm_ClockTimestampNow;
 						req.f5c = *(int*) (building + 1);
 						linkedObject = ((ENTITY_SLOT*) targetEntity)->current_building.p;
 						req.f60 = ((ENTITY_SLOT*) targetEntity)->entity_id.s32;
@@ -620,7 +654,8 @@ void d2_RunSpyCabinetDialog(int building)
 							f.mask = 0x7b4c4a0;
 							f.b = 0;
 							((int (*)(unsigned short*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(
-								(unsigned short*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
+								(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
+												   gm_LocalPlayerSlot * 0x21c),
 								0,
 								f,
 								0,
@@ -678,10 +713,10 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 	query.kind = 1;
 	query.mask = 0x400;
 	query.mode = 6;
-	sel = d2_OpenTargetPicker(&query.kind, (void*) ((int) txt_TextEntries[16428]), 0, 0);
+	sel = d2_OpenTargetPicker(&query.kind, (void*) ((int) txt_TextTable.txt_TextEntries[16428]), 0, 0);
 	if (he_HasNoActiveAction0x9b(sel) == 0) {
 		io_FormatTextBuffer(text, 0x4030, ((ENTITY_SLOT*) sel)->entity_index.u16);
-		d2_ShowModalMessageBox(text, 0);
+		d2_ShowModalMessageBox((int) text, 0);
 		return;
 	}
 	if (sel == 0) {
@@ -700,43 +735,58 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 	h2 = io_AppendText((char*) (0x402f));
 	h1 = d2_GetWindowListItem(dlg, 2, h2);
 	h2 = d2_GetWindowListItem(dlg, 2, h2 + 1);
-	d2_DialogButtonAction = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (d2_DialogButtonAction != -1) {
+		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == h1) {
 				if (gm_CheckEntityStock(
-						&((KABINETT_ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+						(char*) &(
+							(KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+						)[gm_LocalPlayerSlot],
 						price,
 						gm_ActiveTownIndex
 					) != 0 &&
-					d2_CheckActionBlocker(&((KABINETT_ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 0x10) ==
-						1 &&
+					d2_CheckActionBlocker(
+						(char*) &(
+							(KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+						)[gm_LocalPlayerSlot],
+						0x10
+					) == 1 &&
 					he_HasNoActiveAssassinAction(gebaeude) != 0) {
-					rec = gm_GetEntityTableEntry(&((KABINETT_ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
+					rec = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) &(
+						(KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+					)[gm_LocalPlayerSlot]);
 					if (rec != 0) {
 						rec->f_28 += price;
 					}
 					cm_RequestTransferCurrencyNoKill(
 						-1,
-						((KABINETT_ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f4,
+						((KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].f4,
 						gm_ActiveTownIndex,
 						price
 					);
-					gm_ModifyHealth(((KABINETT_ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f4, -0x10);
+					gm_ModifyHealth(
+						((KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].f4,
+						-0x10
+					);
 					{
 						char msg[0xf8];
 
 						memset(msg, 0, sizeof(msg));
-						((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
-							((KABINETT_ENTITY_SLOT*) gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)].f4;
+						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((KABINETT_ENTITY_SLOT*) ((
+																							char*
+						) spiel_ActorSlots.gm_EntitySlotTable))[*(unsigned short*) (gebaeude + 0x27)]
+																  .f4;
 						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = id = *(int*) (gebaeude + 1);
-						((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
-						((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
-						((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
-						((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
+						((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+						((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 =
+							(*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+						((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+						((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 =
+							(*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 						msg[4] = 0x99;
 						msg[0x36] = 2;
 						((HE_MESSAGE_99*) msg)->f_60 = ((ENTITY_SLOT*) sel)->entity_id.s32;
@@ -757,7 +807,9 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 							f.b = 0;
 							((int (*)(KABINETT_ENTITY_SLOT* p, int kind, F8 f, int c, float r, int* out))
 								 ai_FindEntityInFavorRange)(
-								&((KABINETT_ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+								&(
+									(KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+								)[gm_LocalPlayerSlot],
 								0,
 								f,
 								0,
@@ -806,18 +858,23 @@ void d2_RunAlchemistMenu(char* a, char* b)
 	alch = 0;
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunAlchemistMenu, 0x67fff) != 0) {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			alch = RegisterStatusText("contact_REZEPTBUCH", (int) txt_TextEntries[16462], 0x16);
-			book = RegisterStatusText("contact_PRODUKTION_ALCHIMIST", (int) txt_TextEntries[8054], 0x13);
+			alch = RegisterStatusText("contact_REZEPTBUCH", (int) txt_TextTable.txt_TextEntries[16462], 0x16);
+			book = RegisterStatusText("contact_PRODUKTION_ALCHIMIST", (int) txt_TextTable.txt_TextEntries[8054], 0x13);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			contract = RegisterStatusText("contact_CONTRACT", (int) txt_TextEntries[16440], 0xe);
-			store = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
-			alchcontract = RegisterStatusText("contact_ALCHIMISTENVERTRAG", (int) txt_TextEntries[16439], 0x16);
+			contract = RegisterStatusText("contact_CONTRACT", (int) txt_TextTable.txt_TextEntries[16440], 0xe);
+			store = RegisterStatusText("contact_LAGER", (int) txt_TextTable.txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			transport = RegisterStatusText(
+				"contact_TRANSPORT",
+				(int) txt_TextTable.txt_TextEntries[TXT_CONTACT_TRANSPORT],
+				0x15
+			);
+			alchcontract =
+				RegisterStatusText("contact_ALCHIMISTENVERTRAG", (int) txt_TextTable.txt_TextEntries[16439], 0x16);
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == transport) {
@@ -827,12 +884,12 @@ void d2_RunAlchemistMenu(char* a, char* b)
 				d2_ShowLagerOptions(a, *(int*) (a + 0x5d));
 			}
 			else if (*(int*) (b + 0x1c) != 0) {
-				d2_RunDomizilKabinettDialog(a, b);
+				d2_RunDomizilKabinettDialog((int) a, b);
 			}
 			else if (sv_ClickedObjekt == book) {
 				r = he_GetActionProgress(a, &y, (float*) &x, 0);
 				if (r != 0) {
-					d2_ShowModalMessageBox((int) txt_TextEntries[16812 + r], 0x100);
+					d2_ShowModalMessageBox((int) txt_TextTable.txt_TextEntries[16812 + r], 0x100);
 				}
 				else {
 					d2_RunProduktionDialog(a);
@@ -877,17 +934,23 @@ void d2_RunDomizilKabinettDialog(int unused, char* p)
 	ok = d2_GetWindowListItem(h, 2, s);
 	cancel = d2_GetWindowListItem(h, 2, s + 1);
 	do {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (d2_DialogButtonAction != -1) {
+		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				if (d2_CheckActionBlocker(
-						((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+						(char*) ((ENTITY_RECORD*) &(
+							(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+						)[gm_LocalPlayerSlot]),
 						b
 					) == 1) {
 					v = 0;
-					gm_ModifyHealth(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -b);
+					gm_ModifyHealth(
+						((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
+							.entity_id,
+						-b
+					);
 					cm_BeginPacketFieldDelta(p, *(int*) (p + 2));
 					cm_AppendPacketFieldDelta(4, 1, 0x1c, &v);
 					cm_AppendPacketFieldDelta(4, 1, 0x20, &v);
@@ -922,9 +985,9 @@ void d2_RunDomizilKanoneMenu(int dlg, char* msg)
 	}
 	do {
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			control = RegisterStatusText("contact_KANONE", txt_TextEntries[16477], 0x16);
+			control = (char*) RegisterStatusText("contact_KANONE", (int) txt_TextTable.txt_TextEntries[16477], 0x16);
 		}
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (((char*) sv_ClickedObjekt) != 0) {
@@ -954,12 +1017,12 @@ void d2_RunDomizilKabinettMenu(int entityId, char* msg)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunDomizilKabinettMenu, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			k1 = RegisterStatusText("contact_VERGIFTEN", (int) txt_TextEntries[16378], 0x16);
-			k2 = RegisterStatusText("contact_SPIONE_AUSSCHALTEN", (int) txt_TextEntries[16411], 0x16);
-			k3 = RegisterStatusText("contact_SCHLEICHENDE_LAEHMUNG", (int) txt_TextEntries[16426], 0x16);
-			k4 = RegisterStatusText("contact_BEWEISE_FAELSCHEN", (int) txt_TextEntries[16395], 0x16);
+			k1 = RegisterStatusText("contact_VERGIFTEN", (int) txt_TextTable.txt_TextEntries[16378], 0x16);
+			k2 = RegisterStatusText("contact_SPIONE_AUSSCHALTEN", (int) txt_TextTable.txt_TextEntries[16411], 0x16);
+			k3 = RegisterStatusText("contact_SCHLEICHENDE_LAEHMUNG", (int) txt_TextTable.txt_TextEntries[16426], 0x16);
+			k4 = RegisterStatusText("contact_BEWEISE_FAELSCHEN", (int) txt_TextTable.txt_TextEntries[16395], 0x16);
 		}
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (sv_ClickedObjekt != 0) {
@@ -976,7 +1039,7 @@ void d2_RunDomizilKabinettMenu(int entityId, char* msg)
 				d2_RunSchleichendeLaehmungDialog(entityId);
 			}
 			else if (sv_ClickedObjekt == k4) {
-				d2_RunBeweiseFaelschenDialog(entityId);
+				d2_RunBeweiseFaelschenDialog((FORGE_BUILDING*) entityId);
 			}
 		}
 	}

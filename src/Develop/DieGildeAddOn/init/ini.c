@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Units/units_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,7 +11,6 @@
 /* clang-format on */
 
 extern char main_GfxPath[260];
-extern char* txt_TextEntries[];
 int sprintf(char*, const char*, ...);
 int txt_FindEntryIndex(char*);
 
@@ -60,9 +61,9 @@ int gm_LoadCityIniData(char* name, int idx)
 	char* q;
 
 	if (idx == 0) {
-		memset((void*) &gm_TownTable, 0, 0xbd0);
+		memset(&gm_TownBaseBlock.gm_TownTable, 0, 0xbd0);
 	}
-	p = (unsigned char*) (((int) &gm_TownTable) + idx * 0x2f4);
+	p = (unsigned char*) (((int) &gm_TownBaseBlock.gm_TownTable) + idx * 0x2f4);
 	sprintf(datei, "%s%s/%s.ini", main_GfxPath, main_CitiesDataPath, name);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Stadtname", "Unknown", buf, 0x100, datei);
 	strcpy(p, buf);
@@ -216,7 +217,7 @@ int txt_GetCitySelectInfo(char* key, char* out)
 	strupr(buf);
 	r = txt_FindEntryIndex(buf);
 	if (r != -1) {
-		strcpy(out, txt_TextEntries[r]);
+		strcpy(out, txt_TextTable.txt_TextEntries[r]);
 		return 1;
 	}
 	strcpy(out, key);

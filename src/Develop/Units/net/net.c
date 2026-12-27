@@ -13,6 +13,7 @@
 /* The shared network reporter calls the external logger in all three clients. */
 #undef LogMessageInternal
 #include "../Error/error.h"
+#include "DieGildeAddOn/game/game_storage.h"
 
 #include <winsock2.h>
 
@@ -514,13 +515,21 @@ int nt_Recv(void)
 			if (*(int*) (cmd + 8) == nt_LastRequCount + 1) {
 				nt_LastRequCount = *(int*) (cmd + 8);
 			}
+#if defined(REBREW_SERVER)
 			else if (*(int*) (cmd + 8) == cm_LastSyncCount) {
+#else
+			else if (*(int*) (cmd + 8) == command_FrontStore.cm_LastSyncCount) {
+#endif
 				sprintf(
 					buf,
 					"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is "
 					"%li",
 					*(int*) (cmd + 8),
+#if defined(REBREW_SERVER)
 					cm_LastSyncCount
+#else
+					command_FrontStore.cm_LastSyncCount
+#endif
 				);
 				/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 				NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
@@ -874,13 +883,21 @@ int nt_Recv(void)
 	}
 	if (*(int*) (packet + 4) != -1) {
 		if (*(int*) (packet + 8) != nt_LastRecvSequence + 1) {
+#if defined(REBREW_SERVER)
 			if (*(int*) (packet + 8) == cm_LastSyncCount) {
+#else
+			if (*(int*) (packet + 8) == command_FrontStore.cm_LastSyncCount) {
+#endif
 				sprintf(
 					sequenceMessage,
 					"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is "
 					"%li",
 					*(int*) (nt_RecvBuffer + 8),
+#if defined(REBREW_SERVER)
 					cm_LastSyncCount
+#else
+					command_FrontStore.cm_LastSyncCount
+#endif
 				);
 				goto purge;
 			}

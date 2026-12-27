@@ -123,7 +123,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceMenu:9",
+      "src": "d2_RunSeanceMenu:?",
       "doc": "The player backs out of the seance with the right mouse button."
     },
     {

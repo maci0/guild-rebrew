@@ -89,7 +89,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSpecialMissionDialog:15",
+      "src": "d2_RunSpecialMissionDialog:?",
       "doc": "The player dismisses the notice with the right mouse button."
     },
     {

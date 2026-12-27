@@ -179,20 +179,20 @@
       "to": "held",
       "guard": "mode == 0",
       "doc": "The dead person stays on record for the family tree.",
-      "src": "gm_KillSpieler:108"
+      "src": "gm_KillSpieler:109"
     },
     {
       "from": "mode-check",
       "to": "unlink-refs",
       "doc": "The person is to be erased, together with every reference to him or her.",
-      "src": "gm_KillSpieler:76"
+      "src": "gm_KillSpieler:77"
     },
     {
       "from": "unlink-refs",
       "to": "wipe-slot",
       "event": "step",
       "doc": "Relatives no longer point at the person.",
-      "src": "gm_KillSpieler:80"
+      "src": "gm_KillSpieler:81"
     },
     {
       "from": "wipe-slot",
@@ -202,11 +202,11 @@
         "erased = 1"
       ],
       "doc": "The slot can hold a new person.",
-      "src": "gm_KillSpieler:93"
+      "src": "gm_KillSpieler:94"
     }
   ],
   "notes": [
-    "Server body: SERVER.gm_KillSpieler:1-59. Client body: gm_KillSpieler:1-109. Rows: GOLDDE 0x00503c60, GOLDTL 0x00506ab0, GOLDDETL 0x004f1e30, SERVER 0x10017fb0 and SERVERDE 0x100166c0. GOLD has the client body at 0x00503c60 (540 bytes); its row there carries no name.",
+    "Server body: SERVER.gm_KillSpieler:1-63. Client body: gm_KillSpieler:1-110. Rows: GOLDDE 0x00503c60, GOLDTL 0x00506ab0, GOLDDETL 0x004f1e30, SERVER 0x10017fb0 and SERVERDE 0x100166c0. GOLD has the client body at 0x00503c60 (540 bytes); its row there carries no name.",
     "The 'permanently' and 'holding data' messages are formatted into a local buffer and never output."
   ]
 }

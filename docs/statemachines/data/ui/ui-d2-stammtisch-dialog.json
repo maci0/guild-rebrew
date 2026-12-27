@@ -145,7 +145,7 @@
     {
       "from": "scan",
       "to": "open",
-      "src": "d2_RunStammtischDialog:75",
+      "src": "d2_RunStammtischDialog:?",
       "doc": "The same persons sit at the table as before; the picture is kept."
     },
     {

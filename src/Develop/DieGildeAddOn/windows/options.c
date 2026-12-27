@@ -6,6 +6,11 @@
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
 #endif
 #include "Develop/Units/d2.v1/control_kinds.h"
+#include "Units/units_storage.h"
+#include "Units/d3/d3_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
@@ -272,9 +277,7 @@ extern int g_14673a0;
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_SetLabelText(int index, char* text);
 void d2_SetElementFont(int id, int value);
-extern int g_6333fc;
-extern char* g_6ed980;
-extern int g_6ed938;
+extern char* d2_CurrentWindow;
 extern short g_766320[];
 extern char* g_f8f080;
 extern SaveListWindowSlot g_f8f134[];
@@ -388,11 +391,9 @@ typedef struct {
 void d2_SetOverlayAnimation(int, int);
 void d2_SetLabelText(int, char*);
 void d2_SetElementFont(int, int);
-extern SaveListWindowSlot d2_WindowMetricsView[];
 int d2_CreateChildWindow(int, int, int, int, int, int);
 int d2_AddWindowBitmapElement(int, int, int, int, void*, int);
 int d2_AddElementToWindow(int, int, int, int);
-extern int rd_SupermapSceneSource;
 void d3_UpdateSceneDetailLevel(int, int);
 void d3_SelectSceneContext(int, int);
 void d2_SetValueGaugeLabel(int, char*);
@@ -406,23 +407,19 @@ void d2_RunPauseOptionsMenu(void);
 #endif
 
 struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
+#ifndef REBREW_GOLD
 extern char* d2_CurrentWindow;
+#endif
 int d2_CreateRadioGroup(int n, ...);
 void d2_UpdateRadioGroup(int);
 #ifndef REBREW_GOLD
-extern Win_1015f40 d2_Windows[0x60];
 #endif
 void d2_CenterForm(int, int);
-extern char d2_SlotInputArg1[];
-extern char d2_SlotInputArg2[];
-extern char d2_UiFields[];
 extern char ls_SaveSlotIndex;
 VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 int d2_OpenMessageBox(char*, int);
 void d2_ShowStatusBanner(char*);
 int cm_RequestSysMessage(int, void*);
-extern int cm_StartingBonusChoices[7];
-extern char d3_Universes[];
 void msx_SetAmbientVolume(int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_SetFormVisibility(int, int);
@@ -430,7 +427,6 @@ int sb_PlayVoice(char*, char*, int, int, int, int, int);
 extern int d2_GroundplanDirtyFlag;
 void* d2_StartScreenFade();
 void cm_StepCommandQueue(void);
-extern Peer ls_NetSavePeerChecksums[8];
 void cm_SaveGameAndWait(int, char*);
 void main_RunGameLoop(int skipBuildingInit);
 void main_ExitToFrameHandler(int);
@@ -498,41 +494,8 @@ int main_ScreenWidth = 800;
 int main_ScreenHeight = 600;
 unsigned char main_ResolutionIndex = 0;
 char d2_ConfirmTextMsgBoxLock = 0;
-GAME_OPTIONS_BLOCK io_OptGfxPreset;
-#define gameOptions io_OptGfxPreset
-unsigned char d3_GfxDetails;
-unsigned char d3_OptTextureScale;
-unsigned char d3_OptLodHandling;
-unsigned char d3_OptShadowDetail;
-unsigned char d3_OptFloorMipmapping;
-unsigned char d3_OptCameraLimits;
-char d3_TerrainDetailSetting;
-unsigned char d3_OptCharacterDetail;
-int d3_FogDensitySetting;
-float io_OptGfxOffsetChannels[3];
-float io_OptGfxOffsetMaster;
-float io_OptGfxScaleChannels[3];
-float io_OptGfxScaleMaster;
-float io_OptGfxGammaChannels[3];
-float io_OptGfxGammaMaster;
-unsigned char msx_AudioVolumeSettings[4];
-unsigned char msx_AudioExtraSettings[4];
-int io_OptGameSpeed;
-unsigned char io_OptCameraSpeed;
-unsigned int io_OptMouseSpeed;
-unsigned int io_OptScrollSpeed;
-unsigned char io_OptInvertMouse;
-char io_OptNightWatchman[1];
-unsigned char io_OptShowCursorTxt;
-unsigned char io_OptShowGebInfo;
-int d2_HistorySpeedMode;
-int d2_HistoryMenuSelection;
-int d2_HistorySelectedMission;
-unsigned char io_OptPanelMode;
-unsigned char io_OptHelpEvents;
-unsigned char io_OptDifficultyLevel;
-unsigned char io_OptHints;
-unsigned char io_OptPanelHelp;
+GTL_OPTIONS io_GameOptions;
+#define gameOptions (*(GAME_OPTIONS_BLOCK*) (&io_GameOptions.io_OptGfxPreset))
 
 /* ADDRESS: GOLDDETL 0x005c0fd0 */
 /* ADDRESS: GOLDDE 0x005d33b0 */
@@ -608,16 +571,17 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) 0x1ccc));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
-		d2_SetElementValue(list, txt_TextEntries[7373]);
+		d2_SetElementValue(list, txt_TextTable.txt_TextEntries[7373]);
 	}
 	d2_SetForm(dlg, 1);
 	for (i = 0; i < count; i++) {
 		recs[i].id = ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int))
 						  d2_ShowTxt)(0, (short) (i * 24), recs[i].name, d2_CurrentWindowId);
-		(*(int*) (((*(char**) &d2_Controls) + recs[i].id * 0x2ec) + 0x4c)) = 1;
-		(*(int*) (((*(char**) &d2_Controls) + recs[i].id * 0x2ec) + 0x5c)) = 1;
-		(*(short*) (((*(char**) &d2_Controls) + recs[i].id * 0x2ec) + 0x14)) = (*(short*) (d2_CurrentWindow + 8));
-		(*(int*) (((*(char**) &d2_Controls) + recs[i].id * 0x2ec) + 0x1c0)) = 3;
+		(*(int*) (((*(char**) &d2_GuiElementTable) + recs[i].id * 0x2ec) + 0x4c)) = 1;
+		(*(int*) (((*(char**) &d2_GuiElementTable) + recs[i].id * 0x2ec) + 0x5c)) = 1;
+		(*(short*) (((*(char**) &d2_GuiElementTable) + recs[i].id * 0x2ec) + 0x14)) =
+			(*(short*) (d2_CurrentWindow + 8));
+		(*(int*) (((*(char**) &d2_GuiElementTable) + recs[i].id * 0x2ec) + 0x1c0)) = 3;
 	}
 	itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);
@@ -626,7 +590,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 		if (g_14673a0 != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (io_LeftButtonPressed != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 			for (i = 0; i < count; i++) {
 				if (d2_CurrentElementId == recs[i].id) {
 					if (flag) {
@@ -641,7 +605,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 				}
 			}
 		}
-		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == ok) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == ok) {
 			if (!flag) {
 				sprintf(out, "%s\\%s%s", dir, d2_GetControlValue(list), ext);
 			}
@@ -688,24 +652,24 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1ccc)));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
-		d2_SetElementValue(list, txt_TextEntries[7373]);
+		d2_SetElementValue(list, txt_TextTable.txt_TextEntries[7373]);
 	}
 	d2_SetForm(dlg, 1);
 	for (i = 0; i < count; i++) {
 		recs[i].id = d2_ShowTxt(0, (short) (i * 24), recs[i].name, d2_CurrentWindowId);
-		(((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_05c) = 1;
-		(((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_06c) = 1;
-		(((D2_CONTROL_TL*) d2_Controls)[recs[i].id].width) = (((Win*) d2_CurrentWindow)->fc);
-		(((D2_CONTROL_TL*) d2_Controls)[recs[i].id].flags_1d0) = 3;
+		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].value_05c) = 1;
+		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].value_06c) = 1;
+		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].width) = (((Win*) d2_CurrentWindow)->fc);
+		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].flags_1d0) = 3;
 	}
 	itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);
 	d2_SetElementFont(field, 0x54);
 	while (main_RunFrameLoop((int) d2_OpenFileSelector, wait) != 0) {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (io_LeftButtonPressed != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 			for (i = 0; i < count; i++) {
 				if (d2_CurrentElementId == recs[i].id) {
 					if (flag) {
@@ -720,7 +684,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 				}
 			}
 		}
-		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == ok) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == ok) {
 			if (!flag) {
 				sprintf(out, "%s\\%s%s", dir, d2_GetControlValue(list), ext);
 			}
@@ -750,7 +714,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	if (d2_ConfirmTextMsgBoxLock) {
 		return 0;
 	}
-	wflags = main_LoopFlags & ~0x38;
+	wflags = hud_State.main_LoopFlags & ~0x38;
 	if (flags & 2) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_Autosize");
 	}
@@ -778,7 +742,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	for (i = 0; i < *(short*) (d2_CurrentWindow + 0x1c); i++) {
 		ids = *(int**) (d2_CurrentWindow + 0x18);
 		id = ids[i];
-		if (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x18) != d2_CONTROL_WINDOW) {
+		if (*(int*) ((char*) d2_GuiElementTable + id * 0x2ec + 0x18) != d2_CONTROL_WINDOW) {
 			d2_AddToRadioGroup(ctx, ids[i]);
 		}
 	}
@@ -787,12 +751,12 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
 		}
-		if (d2_DialogButtonAction != 0) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != 0) {
 #else
 	for (i = 0; i < ((IdList*) d2_CurrentWindow)->count; i++) {
 		ids = ((IdList*) d2_CurrentWindow)->ids;
 		id = ids[i];
-		if (((D2_CONTROL_TL*) d2_Controls)[id].kind != d2_CONTROL_WINDOW) {
+		if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].kind != d2_CONTROL_WINDOW) {
 			d2_AddToRadioGroup(ctx, ids[i]);
 		}
 	}
@@ -801,9 +765,9 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
 		}
-		if (d2_DialogButtonAction != 2) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != 2) {
 #endif
-			if (d2_DialogButtonAction == 1) {
+			if (d2_MouseInputTables.d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
 				result = 0;
 			}
@@ -812,7 +776,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 			d2_DialogCloseRequested = 1;
 			result = 1;
 		}
-		if (io_RightButtonReleased) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}
 		if ((flags & 4) && (unsigned int) gm_GameTicks > (unsigned int) (start + 500)) {
@@ -920,7 +884,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		count = 16;
 	}
 	for (i = 0; i < count; i++) {
-		file = vfs_Tfopen(records[i].filename, "rb", (struct VFS_DIR*) g_6333fc);
+		file = vfs_Tfopen(records[i].filename, "rb", (struct VFS_DIR*) vfs_RootDir);
 		if (!file) {
 			continue;
 		}
@@ -934,11 +898,17 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			continue;
 		}
 		d2_SetForm(a, b);
-		element =
-			d2_CreateChildWindow(0, (short) (index * 130), (short) (*(short*) (g_6ed980 + 8) - 16), 0x82, 16, g_6ed938);
+		element = d2_CreateChildWindow(
+			0,
+			(short) (index * 130),
+			(short) (*(short*) (d2_CurrentWindow + 8) - 16),
+			0x82,
+			16,
+			d2_CurrentWindowId
+		);
 		items[index].win_id = element;
 		g_f8f134[element].font = 0x54;
-		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, -2, header + 0x9c, g_6ed938);
+		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, -2, header + 0x9c, d2_CurrentWindowId);
 		items[index].txt_id = element;
 		d2_SetElementFont(element, 0x53);
 		strcpy(items[index].title, header + 0x9c);
@@ -952,14 +922,21 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 				g_766320[x] = 0;
 				g_766320[119 * 160 + x] = 0;
 			}
-			d2_AddWindowRawElement(0, 0, 160, 120, g_766320, g_6ed938);
+			d2_AddWindowRawElement(0, 0, 160, 120, g_766320, d2_CurrentWindowId);
 		}
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x4c) = 1;
-		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (g_6ed980 + 8) - 0xa0;
+		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (d2_CurrentWindow + 8) - 0xa0;
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x1c0) = 3;
-		d2_CreateChildWindow(0xa4, 0x12, (short) (*(short*) (g_6ed980 + 8) - 0xb0), 0x6e, 16, g_6ed938);
-		g_f8f134[g_6ed938].font = 0x54;
-		g_f8f134[g_6ed938].state = 0;
+		d2_CreateChildWindow(
+			0xa4,
+			0x12,
+			(short) (*(short*) (d2_CurrentWindow + 8) - 0xb0),
+			0x6e,
+			16,
+			d2_CurrentWindowId
+		);
+		g_f8f134[d2_CurrentWindowId].font = 0x54;
+		g_f8f134[d2_CurrentWindowId].state = 0;
 		sprintf(text, "%i%c", *(int*) (header + 0x68), 0x11);
 		io_AppendText(
 			(char*) (0x1cc5),
@@ -975,7 +952,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			(header[0x6c] ? 0x18f : 0x130) + (unsigned char) header[0x60],
 			(header[0x6c] ? 0x27b : 0x253) + (unsigned char) header[0x61],
 			text,
-			txt_TextEntries[7308 + *(int*) (header + 0x98)]
+			txt_TextTable.txt_TextEntries[7308 + *(int*) (header + 0x98)]
 		);
 	}
 	memset(g_766320, 0, 0x9600);
@@ -984,27 +961,40 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			continue;
 		}
 		memset(empty, 0, sizeof(empty));
-		sprintf(empty + 9, txt_TextEntries[7368], i);
+		sprintf(empty + 9, txt_TextTable.txt_TextEntries[7368], i);
 		index = ls_AssignSavegameSlot(16, items, i, empty);
 		if (index == -1) {
 			continue;
 		}
 		d2_SetForm(a, b);
 		items[index].used = 0;
-		element =
-			d2_CreateChildWindow(0, (short) (index * 130), (short) (*(short*) (g_6ed980 + 8) - 16), 0x78, 16, g_6ed938);
+		element = d2_CreateChildWindow(
+			0,
+			(short) (index * 130),
+			(short) (*(short*) (d2_CurrentWindow + 8) - 16),
+			0x78,
+			16,
+			d2_CurrentWindowId
+		);
 		items[index].win_id = element;
 		g_f8f134[element].font = 0x54;
-		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, 0, items[index].label, g_6ed938);
+		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, 0, items[index].label, d2_CurrentWindowId);
 		items[index].txt_id = element;
 		d2_SetElementFont(element, 0x53);
-		d2_AddWindowRawElement(0, 0, 160, 120, g_766320, g_6ed938);
-		d2_AddElementToWindow(0x3c, 0x20, 0x4fb, g_6ed938);
+		d2_AddWindowRawElement(0, 0, 160, 120, g_766320, d2_CurrentWindowId);
+		d2_AddElementToWindow(0x3c, 0x20, 0x4fb, d2_CurrentWindowId);
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x4c) = 1;
-		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (g_6ed980 + 8) - 0xa0;
+		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (d2_CurrentWindow + 8) - 0xa0;
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x1c0) = 3;
-		d2_CreateChildWindow(0xa4, 0x18, (short) (*(short*) (g_6ed980 + 8) - 0xb0), 0x60, 16, g_6ed938);
-		g_f8f134[g_6ed938].font = 0x54;
+		d2_CreateChildWindow(
+			0xa4,
+			0x18,
+			(short) (*(short*) (d2_CurrentWindow + 8) - 0xb0),
+			0x60,
+			16,
+			d2_CurrentWindowId
+		);
+		g_f8f134[d2_CurrentWindowId].font = 0x54;
 		io_AppendText((char*) (0x1cc7));
 	}
 }
@@ -1052,7 +1042,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			d2_CurrentWindowId
 		);
 		items[index].win_id = element;
-		d2_WindowMetricsView[element].font = 0x54;
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[element].font = 0x54;
 		element = d2_ShowTxt(0xa8, -2, header + 0x9c, d2_CurrentWindowId);
 		items[index].txt_id = element;
 		((int (*)(int, int)) d2_SetElementFont)(element, 0x53);
@@ -1069,9 +1059,10 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			}
 			d2_AddWindowBitmapElement(0, 0, 160, 120, ls_SavePreviewPixels, d2_CurrentWindowId);
 		}
-		*(int*) (d2_Controls + items[index].txt_id * 0x2f4 + 0x5c) = 1;
-		*(int*) (d2_Controls + items[index].txt_id * 0x2f4 + 0x18) = *(int*) ((int) d2_CurrentWindow + 0xc) - 0xa0;
-		*(int*) (d2_Controls + items[index].txt_id * 0x2f4 + 0x1d0) = 3;
+		*(int*) (d2_GuiElementTable + items[index].txt_id * 0x2f4 + 0x5c) = 1;
+		*(int*) (d2_GuiElementTable + items[index].txt_id * 0x2f4 + 0x18) =
+			*(int*) ((int) d2_CurrentWindow + 0xc) - 0xa0;
+		*(int*) (d2_GuiElementTable + items[index].txt_id * 0x2f4 + 0x1d0) = 3;
 		d2_CreateChildWindow(
 			0xa4,
 			0x12,
@@ -1080,8 +1071,8 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			16,
 			d2_CurrentWindowId
 		);
-		d2_WindowMetricsView[d2_CurrentWindowId].font = 0x54;
-		d2_WindowMetricsView[d2_CurrentWindowId].state = 0;
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].font = 0x54;
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].state = 0;
 		sprintf(text, "%i%c", *(int*) (header + 0x68), 0x11);
 		io_AppendText(
 			(char*) (0x1cc5),
@@ -1097,7 +1088,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			(header[0x6c] ? 0x18f : 0x130) + (unsigned char) header[0x60],
 			(header[0x6c] ? 0x27b : 0x253) + (unsigned char) header[0x61],
 			text,
-			txt_TextEntries[0x1c8c + *(int*) (header + 0x98)]
+			txt_TextTable.txt_TextEntries[0x1c8c + *(int*) (header + 0x98)]
 		);
 	}
 	memset(ls_SavePreviewPixels, 0, 0x9600);
@@ -1106,7 +1097,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			continue;
 		}
 		memset(empty, 0, sizeof(empty));
-		sprintf(empty + 9, txt_TextEntries[0x1cc8], i);
+		sprintf(empty + 9, txt_TextTable.txt_TextEntries[0x1cc8], i);
 		index = ls_AssignSavegameSlot(16, items, i, empty);
 		if (index == -1) {
 			continue;
@@ -1122,15 +1113,16 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			d2_CurrentWindowId
 		);
 		items[index].win_id = element;
-		d2_WindowMetricsView[element].font = 0x54;
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[element].font = 0x54;
 		element = d2_ShowTxt(0xa8, 0, items[index].label, d2_CurrentWindowId);
 		items[index].txt_id = element;
 		((int (*)(int, int)) d2_SetElementFont)(element, 0x53);
 		d2_AddWindowBitmapElement(0, 0, 160, 120, ls_SavePreviewPixels, d2_CurrentWindowId);
 		d2_AddElementToWindow(0x3c, 0x20, 0x4fb, d2_CurrentWindowId);
-		*(int*) (d2_Controls + items[index].txt_id * 0x2f4 + 0x5c) = 1;
-		*(int*) (d2_Controls + items[index].txt_id * 0x2f4 + 0x18) = *(int*) ((int) d2_CurrentWindow + 0xc) - 0xa0;
-		*(int*) (d2_Controls + items[index].txt_id * 0x2f4 + 0x1d0) = 3;
+		*(int*) (d2_GuiElementTable + items[index].txt_id * 0x2f4 + 0x5c) = 1;
+		*(int*) (d2_GuiElementTable + items[index].txt_id * 0x2f4 + 0x18) =
+			*(int*) ((int) d2_CurrentWindow + 0xc) - 0xa0;
+		*(int*) (d2_GuiElementTable + items[index].txt_id * 0x2f4 + 0x1d0) = 3;
 		d2_CreateChildWindow(
 			0xa4,
 			0x18,
@@ -1139,7 +1131,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			16,
 			d2_CurrentWindowId
 		);
-		d2_WindowMetricsView[d2_CurrentWindowId].font = 0x54;
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].font = 0x54;
 		io_AppendText((char*) (0x1cc7));
 	}
 }
@@ -1161,7 +1153,7 @@ int d2_ShowLoadGameMenu(void)
 	int i;
 
 	result = 0;
-	style = main_LoopFlags;
+	style = hud_State.main_LoopFlags;
 	h = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(h, 1);
 	d2_CenterForm(h, 2);
@@ -1175,24 +1167,30 @@ int d2_ShowLoadGameMenu(void)
 	d2_PopulateSaveSlotList(h, 1, items, buf, "gamedata/saves", 0);
 #if defined(REBREW_GOLD)
 	while (main_RunFrameLoop((int) d2_ShowLoadGameMenu, style) != 0) {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (io_LeftButtonPressed != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 			for (i = 0; i < 16; i++) {
 				if (items[i].used != 0 && items[i].slot != -1 &&
-					(d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot ||
-					 (d2_HoveredWindow != -1 &&
+					(d2_CurrentElementId == items[i].id || d2_mouse_TailRegistry.d2_HoveredWindow == items[i].slot ||
+					 (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
 					  (char*) ((D2_LOADMENU_CTL_GOLD*) ((
 						  char*
-					  ) d2_Controls))[((D2_LOADMENU_WIN_GOLD*) d2_Windows)[d2_HoveredWindow].id]
-							  .parent == (char*) &((D2_LOADMENU_WIN_GOLD*) d2_Windows)[items[i].slot]))) {
+					  ) d2_GuiElementTable))[(
+												 (D2_LOADMENU_WIN_GOLD*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)
+											 )[d2_mouse_TailRegistry.d2_HoveredWindow]
+												 .id]
+							  .parent == (char*) &(
+											 (D2_LOADMENU_WIN_GOLD*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)
+										 )[items[i].slot]))) {
 					goto found;
 				}
 			}
 			continue;
 		found:
-			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7369], 0x101) != 0) {
+			if (gm_InWorldHud == 0 ||
+				d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
 				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
 				strcpy(g_75e360, text);
 				(*(int*) &gm_ClientModeFlags) = 10;
@@ -1203,24 +1201,29 @@ int d2_ShowLoadGameMenu(void)
 	}
 #else
 	while (main_RunFrameLoop((int) d2_ShowLoadGameMenu, style) != 0) {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (io_LeftButtonPressed != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 			for (i = 0; i < 16; i++) {
 				if (items[i].used != 0 && items[i].slot != -1 &&
-					(d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot ||
-					 (d2_HoveredWindow != -1 &&
-					  (*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot]
-									   .parent)) == ((char*) &((D2_WIN*) d2_Windows)[items[i].slot])))) {
+					(d2_CurrentElementId == items[i].id || d2_mouse_TailRegistry.d2_HoveredWindow == items[i].slot ||
+					 (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
+					  (*(char**) (&(
+									   (D2_CONTROL_TL*) d2_GuiElementTable
+					  )[((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+							.slot]
+									   .parent)) ==
+						  ((char*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[items[i].slot])))) {
 					goto found;
 				}
 			}
 			continue;
 		found:
-			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7369], 0x101) != 0) {
+			if (gm_InWorldHud == 0 ||
+				d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
 				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
-				strcpy(ls_NetworkSavePath, text);
+				strcpy(io_SaveRegistry.ls_NetworkSavePath, text);
 				(*(int*) &gm_ClientModeFlags) = 0xa;
 				d2_DialogCloseRequested = 1;
 				result = 1;
@@ -1247,7 +1250,7 @@ int d2_RunLoadNetworkGameDialog(void)
 	int i;
 
 	result = 0;
-	style = main_LoopFlags;
+	style = hud_State.main_LoopFlags;
 	h = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(h, 1);
 	d2_CenterForm(h, 2);
@@ -1269,28 +1272,36 @@ int d2_RunLoadNetworkGameDialog(void)
 	);
 	d2_PopulateSaveSlotList(h, 1, items, buf, "gamedata/network", 1);
 	while (main_RunFrameLoop((int) d2_RunLoadNetworkGameDialog, style) != 0) {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (io_LeftButtonPressed != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 			for (i = 0; i < 16; i++) {
 				if (items[i].used != 0 && items[i].slot != -1 &&
-					(d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot ||
-					 (d2_HoveredWindow != -1 &&
+					(d2_CurrentElementId == items[i].id || d2_mouse_TailRegistry.d2_HoveredWindow == items[i].slot ||
+					 (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
 #if defined(REBREW_GOLD)
-					  (char*) d2_Controls[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent ==
-						  (char*) &((GuiWin*) d2_Windows)[items[i].slot]))) {
+					  (char*) d2_GuiElementTable[((GuiWin*) ((GOLD_GUI_WINDOW*) d2_FramePool
+																 .d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+													 .id]
+							  .parent ==
+						  (char*) &((GuiWin*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[items[i].slot]))) {
 #else
-					  (*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot]
-									   .parent)) == (char*) &((D2_WIN*) d2_Windows)[items[i].slot]))) {
+					  (*(char**) (&(
+									   (D2_CONTROL_TL*) d2_GuiElementTable
+					  )[((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+							.slot]
+									   .parent)) ==
+						  (char*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[items[i].slot]))) {
 #endif
 					goto found;
 				}
 			}
 			continue;
 		found:
-			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7369], 0x101) != 0) {
-				strcpy(ls_NetworkSavePath, items[i].name);
+			if (gm_InWorldHud == 0 ||
+				d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
+				strcpy(io_SaveRegistry.ls_NetworkSavePath, items[i].name);
 				d2_DialogCloseRequested = 1;
 				result = 1;
 			}
@@ -1308,31 +1319,33 @@ int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 	int input_control;
 
 	result = 0;
-	input_control = d2_OpenInputIcon(input_x, input_y, 0, d2_FontHeight, 1);
+	input_control = d2_OpenInputIcon(input_x, input_y, 0, d2_LineMetricSpan, 1);
 	d2_SetElementFont(input_control, 0x53);
 	d2_SetElementValue(input_control, text);
 	d2_SelectControl(input_control);
 #if defined(REBREW_GOLD)
 	{
 		int* index;
-		index = &d2_Controls[input_control].bild_offset;
-		*(int*) (((char*) ((char*) d2_UiFields + 0x10)) + *index * 0x160) = 0x80;
-		*(int*) (((char*) ((int) &d2_UiFields + 0x15c)) + *index * 0x160) = 0x110;
+		index = &d2_GuiElementTable[input_control].bild_offset;
+		*(int*) (((char*) ((char*) d2_FieldData.d2_UiFields) + 0x10) + *index * 0x160) = 0x80;
+		*(int*) (((char*) ((int) ((char (*)[])(&d2_FieldData.d2_UiFields)) + 0x15c)) + *index * 0x160) = 0x110;
 	}
 #else
-	*(int*) (d2_SlotInputArg1 + (*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[input_control].value_088)) * 0x160) =
-		0x80;
-	*(int*) (d2_SlotInputArg2 + (*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[input_control].value_088)) * 0x160) =
-		0x110;
+	{
+		int* index;
+		index = (int*) ((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[input_control].value_088);
+		*(int*) (((char*) d2_FieldData.d2_UiFields + 0x10) + (*index) * 0x160) = 0x80;
+		*(int*) (((char*) d2_FieldData.d2_UiFields + 0x15c) + (*index) * 0x160) = 0x110;
+	}
 #endif
 	d2_SetBildArgument(input_control, 0x1f);
-	while (main_RunFrameLoop((int) d2_EditSlotTextInput, main_LoopFlags) != 0) {
-		if ((*(unsigned char*) &io_LastKeyScancode) == 0x1c) {
+	while (main_RunFrameLoop((int) d2_EditSlotTextInput, hud_State.main_LoopFlags) != 0) {
+		if ((*(unsigned char*) &io_LastKeyCode) == 0x1c) {
 			strcpy(text, ((char* (*)(int) ) d2_GetControlValue)(input_control));
 			d2_DialogCloseRequested = 1;
 			result = 1;
 		}
-		if (io_RightButtonReleased != 0 || tp_d2_SelectedControl == 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || tp_d2_SelectedControl == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 	}
@@ -1361,7 +1374,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 	int flag;
 	int h;
 
-	wait = main_LoopFlags;
+	wait = hud_State.main_LoopFlags;
 	form_id = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(form_id, 1);
 	d2_CenterForm(form_id, 2);
@@ -1386,52 +1399,22 @@ int d2_RunSaveGameDialog(void* src_ptr)
 	d2_SetElementEnabled(slots[1].h, 0);
 	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
 	while (main_RunFrameLoop((int) d2_RunSaveGameDialog, wait) != 0) {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 #if defined(REBREW_GOLD)
-		if (io_LeftButtonPressed != 0 && (*(int*) (((int) d2_Windows + 0x250) + (slot_list_window) * 0x3c4)) == 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 &&
+			(*(int*) (((int) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows) + 0x250) + (slot_list_window) * 0x3c4)) ==
+				0) {
 			for (i = 2; i < 16; i++) {
-				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].f8) {
-					if (d2_HoveredWindow == -1) {
+				if (d2_CurrentElementId != slots[i].h && d2_mouse_TailRegistry.d2_HoveredWindow != slots[i].f8) {
+					if (d2_mouse_TailRegistry.d2_HoveredWindow == -1) {
 						continue;
 					}
-					if (d2_Controls[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent !=
-						(&((GuiWin*) d2_Windows)[slots[i].f8])) {
-						continue;
-					}
-				}
-				flag = 0;
-				sprintf(tmp, "Gamedata\\Saves\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
-					flag = 1;
-				}
-				d2_SetSlotVisibility(slots[i].h, 0);
-				if (!d2_EditSlotTextInput(d2_Controls[slots[i].h].x, d2_Controls[slots[i].h].y, slots[i].rec.text)) {
-					d2_SetSlotVisibility(slots[i].h, 1);
-					break;
-				}
-				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7371], 0x101)) {
-					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
-					(*(Blob*) g_766320) = *(src);
-					ls_SaveSlotIndex = i;
-					h = d2_OpenMessageBox(txt_TextEntries[7370], 0);
-					ls_SaveGame(buf, slots[i].rec.text, 1);
-					d2_DestroyForm(h);
-					d2_DialogCloseRequested = 1;
-				}
-				d2_SetSlotVisibility(slots[i].h, 1);
-			}
-		}
-#else
-		if (io_LeftButtonPressed != 0 && (*(int*) &((D2_WIN*) d2_Windows)[slot_list_window].pad3c[0x224]) == 0) {
-			for (i = 2; i < 16; i++) {
-				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].f8) {
-					if (d2_HoveredWindow == -1) {
-						continue;
-					}
-					if (((Ctl*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].f40 !=
-						(&((D2_WIN*) d2_Windows)[slots[i].f8])) {
+					if (d2_GuiElementTable[((GuiWin*) ((GOLD_GUI_WINDOW*) d2_FramePool
+														   .d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+											   .id]
+							.parent != (&((GuiWin*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[slots[i].f8])) {
 						continue;
 					}
 				}
@@ -1442,18 +1425,60 @@ int d2_RunSaveGameDialog(void* src_ptr)
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
 				if (!d2_EditSlotTextInput(
-						((Ctl*) d2_Controls)[slots[i].h].f10,
-						((Ctl*) d2_Controls)[slots[i].h].f14,
+						d2_GuiElementTable[slots[i].h].x,
+						d2_GuiElementTable[slots[i].h].y,
 						slots[i].rec.text
 					)) {
 					d2_SetSlotVisibility(slots[i].h, 1);
 					break;
 				}
-				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7371], 0x101)) {
+				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
+					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
+					(*(Blob*) g_766320) = *(src);
+					ls_SaveSlotIndex = i;
+					h = d2_OpenMessageBox(txt_TextTable.txt_TextEntries[7370], 0);
+					ls_SaveGame(buf, slots[i].rec.text, 1);
+					d2_DestroyForm(h);
+					d2_DialogCloseRequested = 1;
+				}
+				d2_SetSlotVisibility(slots[i].h, 1);
+			}
+		}
+#else
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 &&
+			(*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[slot_list_window].pad3c[0x224]) == 0) {
+			for (i = 2; i < 16; i++) {
+				if (d2_CurrentElementId != slots[i].h && d2_mouse_TailRegistry.d2_HoveredWindow != slots[i].f8) {
+					if (d2_mouse_TailRegistry.d2_HoveredWindow == -1) {
+						continue;
+					}
+					if ((
+							(Ctl*) d2_GuiElementTable
+						)[((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+							  .slot]
+							.f40 != (&((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[slots[i].f8])) {
+						continue;
+					}
+				}
+				flag = 0;
+				sprintf(tmp, "Gamedata\\Saves\\%s.SAV", slots[i].rec.name);
+				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+					flag = 1;
+				}
+				d2_SetSlotVisibility(slots[i].h, 0);
+				if (!d2_EditSlotTextInput(
+						((Ctl*) d2_GuiElementTable)[slots[i].h].f10,
+						((Ctl*) d2_GuiElementTable)[slots[i].h].f14,
+						slots[i].rec.text
+					)) {
+					d2_SetSlotVisibility(slots[i].h, 1);
+					break;
+				}
+				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					(*(Blob*) ls_SavePreviewPixels) = *(src);
 					ls_SaveSlotIndex = i;
-					h = d2_OpenMessageBox(txt_TextEntries[7370], 0);
+					h = d2_OpenMessageBox(txt_TextTable.txt_TextEntries[7370], 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
 					d2_DestroyForm(h);
 					d2_DialogCloseRequested = 1;
@@ -1487,7 +1512,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 
 	(void) preview;
 
-	wait = main_LoopFlags;
+	wait = hud_State.main_LoopFlags;
 	form_id = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(form_id, 1);
 	d2_CenterForm(form_id, 2);
@@ -1511,40 +1536,23 @@ int d2_ShowNetworkLoadGame(const char* preview)
 	d2_SetElementEnabled(slots[0].h, 0);
 	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
 	while (main_RunFrameLoop((int) d2_ShowNetworkLoadGame, wait) != 0) {
-		if (io_RightButtonReleased != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 #if defined(REBREW_GOLD)
-		if (io_LeftButtonPressed != 0 && (*(int*) ((char*) d2_Windows + 0x250 + (slot_list_window) * 0x3c4)) == 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 &&
+			(*(int*) ((char*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows) + 0x250 + (slot_list_window) * 0x3c4)) ==
+				0) {
 			for (i = 2; i < 16; i++) {
-				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].window_id) {
-					if (d2_HoveredWindow == -1) {
+				if (d2_CurrentElementId != slots[i].h && d2_mouse_TailRegistry.d2_HoveredWindow != slots[i].window_id) {
+					if (d2_mouse_TailRegistry.d2_HoveredWindow == -1) {
 						continue;
 					}
-					if (d2_Controls[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent !=
-						(&((GuiWin*) d2_Windows)[slots[i].window_id])) {
-						continue;
-					}
-				}
-				flag = 0;
-				sprintf(tmp, "Gamedata\\network\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
-					flag = 1;
-				}
-				d2_SetSlotVisibility(slots[i].h, 0);
-				if (!d2_EditSlotTextInput(d2_Controls[slots[i].h].x, d2_Controls[slots[i].h].y, slots[i].rec.text)) {
-					d2_SetSlotVisibility(slots[i].h, 1);
-					break;
-				}
-#else
-		if (io_LeftButtonPressed != 0 && (*(int*) &((D2_WIN*) d2_Windows)[slot_list_window].pad3c[0x224]) == 0) {
-			for (i = 2; i < 16; i++) {
-				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].window_id) {
-					if (d2_HoveredWindow == -1) {
-						continue;
-					}
-					if (((D2_WIN*) ((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot]
-							 .parent) != (&((D2_WIN*) d2_Windows)[slots[i].window_id])) {
+					if (d2_GuiElementTable[((GuiWin*) ((GOLD_GUI_WINDOW*) d2_FramePool
+														   .d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+											   .id]
+							.parent !=
+						(&((GuiWin*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[slots[i].window_id])) {
 						continue;
 					}
 				}
@@ -1555,17 +1563,48 @@ int d2_ShowNetworkLoadGame(const char* preview)
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
 				if (!d2_EditSlotTextInput(
-						((D2_CONTROL_TL*) d2_Controls)[slots[i].h].x,
-						((D2_CONTROL_TL*) d2_Controls)[slots[i].h].y,
+						d2_GuiElementTable[slots[i].h].x,
+						d2_GuiElementTable[slots[i].h].y,
+						slots[i].rec.text
+					)) {
+					d2_SetSlotVisibility(slots[i].h, 1);
+					break;
+				}
+#else
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 &&
+			(*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[slot_list_window].pad3c[0x224]) == 0) {
+			for (i = 2; i < 16; i++) {
+				if (d2_CurrentElementId != slots[i].h && d2_mouse_TailRegistry.d2_HoveredWindow != slots[i].window_id) {
+					if (d2_mouse_TailRegistry.d2_HoveredWindow == -1) {
+						continue;
+					}
+					if (((D2_WIN*) ((
+							D2_CONTROL_TL*
+						) d2_GuiElementTable)[((D2_WIN*) ((Win_1015f40*) d2_FramePool
+															  .d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+												  .slot]
+							 .parent) != (&((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[slots[i].window_id])) {
+						continue;
+					}
+				}
+				flag = 0;
+				sprintf(tmp, "Gamedata\\network\\%s.SAV", slots[i].rec.name);
+				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+					flag = 1;
+				}
+				d2_SetSlotVisibility(slots[i].h, 0);
+				if (!d2_EditSlotTextInput(
+						((D2_CONTROL_TL*) d2_GuiElementTable)[slots[i].h].x,
+						((D2_CONTROL_TL*) d2_GuiElementTable)[slots[i].h].y,
 						slots[i].rec.text
 					)) {
 					d2_SetSlotVisibility(slots[i].h, 1);
 					break;
 				}
 #endif
-				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7371], 0x101)) {
+				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
 					if (!ls_CanSaveGame()) {
-						d2_ShowStatusBanner(txt_TextEntries[7353]);
+						d2_ShowStatusBanner(txt_TextTable.txt_TextEntries[7353]);
 					}
 					else {
 						memset(&m, 0, sizeof(m));
@@ -1591,109 +1630,109 @@ int d2_ShowNetworkLoadGame(const char* preview)
 void io_SaveIniSettings(void)
 {
 	char decimal_value_text[32];
-	itoa(d3_OptTextureScale, decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "texture_scale", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &d3_GfxDetails & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "details", decimal_value_text, io_GameIniPath);
-	itoa(d3_OptLodHandling, decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "lod_handling", decimal_value_text, io_GameIniPath);
-	itoa(d3_OptShadowDetail, decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "shadow_detail", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &d3_OptFloorMipmapping & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "floor_mipmapping", decimal_value_text, io_GameIniPath);
+	itoa(io_GameOptions.d3_OptTextureScale, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "texture_scale", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((*(unsigned int*) &io_GameOptions.d3_GfxDetails & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "details", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.d3_OptLodHandling, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "lod_handling", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.d3_OptShadowDetail, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "shadow_detail", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((*(unsigned int*) &io_GameOptions.d3_OptFloorMipmapping & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "floor_mipmapping", decimal_value_text, io_SaveRegistry.io_GameIniPath);
 	itoa((*(unsigned int*) &gameOptions.preset & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gfx_set", decimal_value_text, io_GameIniPath);
-	itoa(d3_OptCameraLimits, decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "camera_limits", decimal_value_text, io_GameIniPath);
-	itoa((unsigned char) d3_TerrainDetailSetting, decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "floor_lod", decimal_value_text, io_GameIniPath);
-	itoa(d3_OptCharacterDetail, decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "character_detail", decimal_value_text, io_GameIniPath);
-	itoa((d3_FogDensitySetting & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "fog_plane", decimal_value_text, io_GameIniPath);
+	WritePrivateProfileStringA("Gfx", "gfx_set", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.d3_OptCameraLimits, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "camera_limits", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((unsigned char) (*(char*) (&io_GameOptions.d3_TerrainDetailSetting)), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "floor_lod", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.d3_OptCharacterDetail, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "character_detail", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "fog_plane", decimal_value_text, io_SaveRegistry.io_GameIniPath);
 	itoa((*(unsigned int*) &main_ResolutionIndex & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "cur_res", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxOffsetChannels[0] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "brightness_r", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxOffsetChannels[1] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "brightness_g", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxOffsetChannels[2] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "brightness_b", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxOffsetMaster * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "brightness_a", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxScaleChannels[0] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "contrast_r", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxScaleChannels[1] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "contrast_g", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxScaleChannels[2] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "contrast_b", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxScaleMaster * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "contrast_a", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxGammaChannels[0] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gamma_r", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxGammaChannels[1] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gamma_g", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxGammaChannels[2] * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gamma_b", decimal_value_text, io_GameIniPath);
-	itoa((int) (io_OptGfxGammaMaster * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gamma_a", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &msx_AudioVolumeSettings[0] & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "master_vol", decimal_value_text, io_GameIniPath);
-	itoa(msx_AudioVolumeSettings[1], decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "sfx_vol", decimal_value_text, io_GameIniPath);
-	itoa(msx_AudioVolumeSettings[2], decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "msx_vol", decimal_value_text, io_GameIniPath);
-	itoa(msx_AudioVolumeSettings[3], decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "speech_vol", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &msx_AudioExtraSettings[0] & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "msx_freq", decimal_value_text, io_GameIniPath);
+	WritePrivateProfileStringA("Gfx", "cur_res", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxOffsetChannels[0] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "brightness_r", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxOffsetChannels[1] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "brightness_g", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxOffsetChannels[2] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "brightness_b", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxOffsetMaster * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "brightness_a", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxScaleChannels[0] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "contrast_r", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxScaleChannels[1] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "contrast_g", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxScaleChannels[2] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "contrast_b", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxScaleMaster * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "contrast_a", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxGammaChannels[0] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gamma_r", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxGammaChannels[1] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gamma_g", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxGammaChannels[2] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gamma_b", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((int) (io_GameOptions.io_OptGfxGammaMaster * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gamma_a", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((*(unsigned int*) &io_GameOptions.msx_AudioVolumeSettings[0] & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "master_vol", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.msx_AudioVolumeSettings[1], decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "sfx_vol", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.msx_AudioVolumeSettings[2], decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "msx_vol", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.msx_AudioVolumeSettings[3], decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "speech_vol", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((*(unsigned int*) &io_GameOptions.msx_AudioExtraSettings[0] & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "msx_freq", decimal_value_text, io_SaveRegistry.io_GameIniPath);
 	itoa(gameOptions.gameSpeed, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "speed", decimal_value_text, io_GameIniPath);
-	itoa(io_OptMouseSpeed, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "mouse_speed", decimal_value_text, io_GameIniPath);
-	itoa(io_OptScrollSpeed, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "scroll_speed", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &io_OptCameraSpeed & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "camera_speed", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &io_OptInvertMouse & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "invert_mouse", decimal_value_text, io_GameIniPath);
-	itoa((unsigned char) io_OptNightWatchman[0], decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "nachtwaechter", decimal_value_text, io_GameIniPath);
-	WritePrivateProfileStringA("Game", "stadt", gameOptions.city, io_GameIniPath);
-	itoa(d2_HistorySpeedMode, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "historie", decimal_value_text, io_GameIniPath);
-	itoa(d2_HistoryMenuSelection, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "mission", decimal_value_text, io_GameIniPath);
-	itoa(d2_HistorySelectedMission, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "net_mission", decimal_value_text, io_GameIniPath);
+	WritePrivateProfileStringA("Game", "speed", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.io_OptMouseSpeed, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "mouse_speed", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.io_OptScrollSpeed, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "scroll_speed", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((*(unsigned int*) &io_GameOptions.io_OptCameraSpeed & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "camera_speed", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((*(unsigned int*) &io_GameOptions.io_OptInvertMouse & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "invert_mouse", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((unsigned char) ((char*) (&io_GameOptions.io_OptNightWatchman))[0], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "nachtwaechter", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	WritePrivateProfileStringA("Game", "stadt", gameOptions.city, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.d2_HistorySpeedMode, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "historie", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.d2_HistoryMenuSelection, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "mission", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.d2_HistorySelectedMission, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "net_mission", decimal_value_text, io_SaveRegistry.io_GameIniPath);
 	itoa(gameOptions.cursorText, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "show_cursor_txt", decimal_value_text, io_GameIniPath);
-	itoa(io_OptShowGebInfo, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "show_geb_info", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &io_OptPanelMode & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "panel_mode", decimal_value_text, io_GameIniPath);
-	itoa(io_OptHelpEvents, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "help_events", decimal_value_text, io_GameIniPath);
-	itoa(io_OptDifficultyLevel, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "difficulty", decimal_value_text, io_GameIniPath);
-	itoa(io_OptHints, decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "hints", decimal_value_text, io_GameIniPath);
-	itoa((*(unsigned int*) &io_OptPanelHelp & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "panel_help", decimal_value_text, io_GameIniPath);
-	itoa(cm_StartingBonusChoices[0], decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_a", decimal_value_text, io_GameIniPath);
-	itoa(cm_StartingBonusChoices[1], decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_b", decimal_value_text, io_GameIniPath);
-	itoa(cm_StartingBonusChoices[2], decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_c", decimal_value_text, io_GameIniPath);
-	itoa(cm_StartingBonusChoices[3], decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_d", decimal_value_text, io_GameIniPath);
-	itoa(cm_StartingBonusChoices[4], decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_e", decimal_value_text, io_GameIniPath);
-	itoa(cm_StartingBonusChoices[5], decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_f", decimal_value_text, io_GameIniPath);
-	itoa(cm_StartingBonusChoices[6], decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_g", decimal_value_text, io_GameIniPath);
+	WritePrivateProfileStringA("Game", "show_cursor_txt", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.io_OptShowGebInfo, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "show_geb_info", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((*(unsigned int*) &io_GameOptions.io_OptPanelMode & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "panel_mode", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.io_OptHelpEvents, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "help_events", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.io_OptDifficultyLevel, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "difficulty", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(io_GameOptions.io_OptHints, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "hints", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa((*(unsigned int*) &io_GameOptions.io_OptPanelHelp & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "panel_help", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(((int*) app_RuntimeRecords.cm_StartingBonusChoices)[0], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_a", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(((int*) app_RuntimeRecords.cm_StartingBonusChoices)[1], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_b", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(((int*) app_RuntimeRecords.cm_StartingBonusChoices)[2], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_c", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(((int*) app_RuntimeRecords.cm_StartingBonusChoices)[3], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_d", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(((int*) app_RuntimeRecords.cm_StartingBonusChoices)[4], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_e", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(((int*) app_RuntimeRecords.cm_StartingBonusChoices)[5], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_f", decimal_value_text, io_SaveRegistry.io_GameIniPath);
+	itoa(((int*) app_RuntimeRecords.cm_StartingBonusChoices)[6], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_g", decimal_value_text, io_SaveRegistry.io_GameIniPath);
 }
 
 /* ADDRESS: GOLDDETL 0x005c3200 */
@@ -1705,79 +1744,113 @@ void io_LoadIniSettings(void)
 	unsigned char resolution_index;
 	unsigned int resolution_pair_offset;
 	unsigned int percentage;
-	d3_OptTextureScale = GetPrivateProfileIntA("Gfx", "texture_scale", 0, io_GameIniPath);
-	d3_GfxDetails = GetPrivateProfileIntA("Gfx", "details", 0, io_GameIniPath);
-	d3_OptLodHandling = GetPrivateProfileIntA("Gfx", "lod_handling", 0, io_GameIniPath);
-	d3_OptShadowDetail = GetPrivateProfileIntA("Gfx", "shadow_detail", 0, io_GameIniPath);
-	d3_OptFloorMipmapping = GetPrivateProfileIntA("Gfx", "floor_mipmapping", 0, io_GameIniPath);
-	d3_OptCameraLimits = GetPrivateProfileIntA("Gfx", "camera_limits", 0, io_GameIniPath);
-	d3_TerrainDetailSetting = GetPrivateProfileIntA("Gfx", "floor_lod", 0, io_GameIniPath);
-	d3_OptCharacterDetail = GetPrivateProfileIntA("Gfx", "character_detail", 1, io_GameIniPath);
-	*(unsigned char*) &d3_FogDensitySetting = GetPrivateProfileIntA("Gfx", "fog_plane", 0, io_GameIniPath);
-	percentage = GetPrivateProfileIntA("Gfx", "brightness_r", 0, io_GameIniPath);
-	io_OptGfxOffsetChannels[1] = GetPrivateProfileIntA(
-									 "Gfx",
-									 (io_OptGfxOffsetChannels[0] = percentage * 0.01f, "brightness_g"),
-									 0,
-									 io_GameIniPath
-								 ) *
-								 0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "brightness_b", 0, io_GameIniPath);
-	io_OptGfxOffsetChannels[2] = (float) percentage * 0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "brightness_a", 0x32, io_GameIniPath);
-	io_OptGfxOffsetMaster = (float) percentage * 0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "contrast_r", 100, io_GameIniPath);
-	io_OptGfxScaleChannels[0] = (float) percentage * 0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "contrast_g", 100, io_GameIniPath);
-	io_OptGfxScaleChannels[1] = (float) percentage * 0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "contrast_b", 100, io_GameIniPath);
-	io_OptGfxScaleChannels[2] = (float) percentage * 0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "contrast_a", 100, io_GameIniPath);
-	io_OptGfxScaleMaster = (float) percentage * 0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "gamma_r", 100, io_GameIniPath);
-	io_OptGfxGammaChannels[0] = (float) percentage * 0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "gamma_g", 100, io_GameIniPath);
-	io_OptGfxGammaChannels[2] =
-		GetPrivateProfileIntA("Gfx", (io_OptGfxGammaChannels[1] = percentage * 0.01f, "gamma_b"), 100, io_GameIniPath) *
+	io_GameOptions.d3_OptTextureScale =
+		GetPrivateProfileIntA("Gfx", "texture_scale", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d3_GfxDetails = GetPrivateProfileIntA("Gfx", "details", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d3_OptLodHandling = GetPrivateProfileIntA("Gfx", "lod_handling", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d3_OptShadowDetail =
+		GetPrivateProfileIntA("Gfx", "shadow_detail", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d3_OptFloorMipmapping =
+		GetPrivateProfileIntA("Gfx", "floor_mipmapping", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d3_OptCameraLimits =
+		GetPrivateProfileIntA("Gfx", "camera_limits", 0, io_SaveRegistry.io_GameIniPath);
+	(*(char*) (&io_GameOptions.d3_TerrainDetailSetting)) =
+		GetPrivateProfileIntA("Gfx", "floor_lod", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d3_OptCharacterDetail =
+		GetPrivateProfileIntA("Gfx", "character_detail", 1, io_SaveRegistry.io_GameIniPath);
+	*(unsigned char*) &(*(int*) (&io_GameOptions.d3_FogDensitySetting)) =
+		GetPrivateProfileIntA("Gfx", "fog_plane", 0, io_SaveRegistry.io_GameIniPath);
+	percentage = GetPrivateProfileIntA("Gfx", "brightness_r", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxOffsetChannels[1] =
+		GetPrivateProfileIntA(
+			"Gfx",
+			(io_GameOptions.io_OptGfxOffsetChannels[0] = percentage * 0.01f, "brightness_g"),
+			0,
+			io_SaveRegistry.io_GameIniPath
+		) *
 		0.01f;
-	percentage = GetPrivateProfileIntA("Gfx", "gamma_a", 100, io_GameIniPath);
-	gameOptions.preset =
-		GetPrivateProfileIntA("Gfx", (io_OptGfxGammaMaster = percentage * 0.01f, "gfx_set"), 0, io_GameIniPath);
-	resolution_index = GetPrivateProfileIntA("Gfx", "cur_res", 0, io_GameIniPath);
+	percentage = GetPrivateProfileIntA("Gfx", "brightness_b", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxOffsetChannels[2] = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA("Gfx", "brightness_a", 0x32, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxOffsetMaster = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA("Gfx", "contrast_r", 100, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxScaleChannels[0] = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA("Gfx", "contrast_g", 100, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxScaleChannels[1] = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA("Gfx", "contrast_b", 100, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxScaleChannels[2] = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA("Gfx", "contrast_a", 100, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxScaleMaster = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA("Gfx", "gamma_r", 100, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxGammaChannels[0] = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA("Gfx", "gamma_g", 100, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptGfxGammaChannels[2] =
+		GetPrivateProfileIntA(
+			"Gfx",
+			(io_GameOptions.io_OptGfxGammaChannels[1] = percentage * 0.01f, "gamma_b"),
+			100,
+			io_SaveRegistry.io_GameIniPath
+		) *
+		0.01f;
+	percentage = GetPrivateProfileIntA("Gfx", "gamma_a", 100, io_SaveRegistry.io_GameIniPath);
+	gameOptions.preset = GetPrivateProfileIntA(
+		"Gfx",
+		(io_GameOptions.io_OptGfxGammaMaster = percentage * 0.01f, "gfx_set"),
+		0,
+		io_SaveRegistry.io_GameIniPath
+	);
+	resolution_index = GetPrivateProfileIntA("Gfx", "cur_res", 0, io_SaveRegistry.io_GameIniPath);
 	main_ResolutionIndex = resolution_index;
 	resolution_pair_offset = (*(unsigned int*) &main_ResolutionIndex & 255) * 8;
 	main_ScreenWidth = *(unsigned int*) ((char*) main_ScreenSizes + resolution_pair_offset);
 	main_ScreenHeight = *(unsigned int*) (((char*) main_ScreenSizes + 4) + resolution_pair_offset);
-	msx_AudioVolumeSettings[0] = GetPrivateProfileIntA("Sound", "master_vol", 0, io_GameIniPath);
-	msx_AudioVolumeSettings[1] = GetPrivateProfileIntA("Sound", "sfx_vol", 0, io_GameIniPath);
-	msx_AudioVolumeSettings[2] = GetPrivateProfileIntA("Sound", "msx_vol", 0, io_GameIniPath);
-	msx_AudioVolumeSettings[3] = GetPrivateProfileIntA("Sound", "speech_vol", 0, io_GameIniPath);
-	msx_AudioExtraSettings[0] = GetPrivateProfileIntA("Sound", "msx_freq", 0, io_GameIniPath);
-	gameOptions.gameSpeed = GetPrivateProfileIntA("Game", "speed", 0, io_GameIniPath);
-	io_OptMouseSpeed = GetPrivateProfileIntA("Game", "mouse_speed", 0, io_GameIniPath);
-	io_OptCameraSpeed = GetPrivateProfileIntA("Game", "camera_speed", 0, io_GameIniPath);
-	io_OptScrollSpeed = GetPrivateProfileIntA("Game", "scroll_speed", 0, io_GameIniPath);
-	io_OptInvertMouse = GetPrivateProfileIntA("Game", "invert_mouse", 0, io_GameIniPath);
-	io_OptNightWatchman[0] = GetPrivateProfileIntA("Game", "nachtwaechter", 1, io_GameIniPath);
-	gameOptions.cursorText = GetPrivateProfileIntA("Game", "show_cursor_txt", 1, io_GameIniPath);
-	io_OptShowGebInfo = GetPrivateProfileIntA("Game", "show_geb_info", 1, io_GameIniPath);
-	io_OptInvertMouse = 0;
-	GetPrivateProfileStringA("Game", "stadt", "Augsburg", gameOptions.city, 0x40, io_GameIniPath);
-	d2_HistorySpeedMode = GetPrivateProfileIntA("Game", "historie", 0, io_GameIniPath);
-	d2_HistoryMenuSelection = GetPrivateProfileIntA("Game", "mission", 1, io_GameIniPath);
-	d2_HistorySelectedMission = GetPrivateProfileIntA("Game", "net_mission", 1, io_GameIniPath);
-	io_OptPanelMode = GetPrivateProfileIntA("Game", "panel_mode", 1, io_GameIniPath);
-	io_OptHelpEvents = GetPrivateProfileIntA("Game", "help_events", 1, io_GameIniPath);
-	io_OptDifficultyLevel = GetPrivateProfileIntA("Game", "difficulty", 1, io_GameIniPath);
-	io_OptHints = GetPrivateProfileIntA("Game", "hints", 1, io_GameIniPath);
-	io_OptPanelHelp = GetPrivateProfileIntA("Game", "panel_help", 1, io_GameIniPath);
-	cm_StartingBonusChoices[0] = GetPrivateProfileIntA("Game", "opponent_a", 2, io_GameIniPath);
-	cm_StartingBonusChoices[1] = GetPrivateProfileIntA("Game", "opponent_b", 2, io_GameIniPath);
-	cm_StartingBonusChoices[2] = GetPrivateProfileIntA("Game", "opponent_c", 2, io_GameIniPath);
-	cm_StartingBonusChoices[3] = GetPrivateProfileIntA("Game", "opponent_d", 2, io_GameIniPath);
-	cm_StartingBonusChoices[4] = GetPrivateProfileIntA("Game", "opponent_e", 2, io_GameIniPath);
-	cm_StartingBonusChoices[5] = GetPrivateProfileIntA("Game", "opponent_f", 2, io_GameIniPath);
-	cm_StartingBonusChoices[6] = GetPrivateProfileIntA("Game", "opponent_g", 2, io_GameIniPath);
+	io_GameOptions.msx_AudioVolumeSettings[0] =
+		GetPrivateProfileIntA("Sound", "master_vol", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.msx_AudioVolumeSettings[1] =
+		GetPrivateProfileIntA("Sound", "sfx_vol", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.msx_AudioVolumeSettings[2] =
+		GetPrivateProfileIntA("Sound", "msx_vol", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.msx_AudioVolumeSettings[3] =
+		GetPrivateProfileIntA("Sound", "speech_vol", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.msx_AudioExtraSettings[0] =
+		GetPrivateProfileIntA("Sound", "msx_freq", 0, io_SaveRegistry.io_GameIniPath);
+	gameOptions.gameSpeed = GetPrivateProfileIntA("Game", "speed", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptMouseSpeed = GetPrivateProfileIntA("Game", "mouse_speed", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptCameraSpeed = GetPrivateProfileIntA("Game", "camera_speed", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptScrollSpeed = GetPrivateProfileIntA("Game", "scroll_speed", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptInvertMouse = GetPrivateProfileIntA("Game", "invert_mouse", 0, io_SaveRegistry.io_GameIniPath);
+	((char*) (&io_GameOptions.io_OptNightWatchman))[0] =
+		GetPrivateProfileIntA("Game", "nachtwaechter", 1, io_SaveRegistry.io_GameIniPath);
+	gameOptions.cursorText = GetPrivateProfileIntA("Game", "show_cursor_txt", 1, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptShowGebInfo =
+		GetPrivateProfileIntA("Game", "show_geb_info", 1, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptInvertMouse = 0;
+	GetPrivateProfileStringA("Game", "stadt", "Augsburg", gameOptions.city, 0x40, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d2_HistorySpeedMode = GetPrivateProfileIntA("Game", "historie", 0, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d2_HistoryMenuSelection =
+		GetPrivateProfileIntA("Game", "mission", 1, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.d2_HistorySelectedMission =
+		GetPrivateProfileIntA("Game", "net_mission", 1, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptPanelMode = GetPrivateProfileIntA("Game", "panel_mode", 1, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptHelpEvents = GetPrivateProfileIntA("Game", "help_events", 1, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptDifficultyLevel =
+		GetPrivateProfileIntA("Game", "difficulty", 1, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptHints = GetPrivateProfileIntA("Game", "hints", 1, io_SaveRegistry.io_GameIniPath);
+	io_GameOptions.io_OptPanelHelp = GetPrivateProfileIntA("Game", "panel_help", 1, io_SaveRegistry.io_GameIniPath);
+	((int*) app_RuntimeRecords.cm_StartingBonusChoices)[0] =
+		GetPrivateProfileIntA("Game", "opponent_a", 2, io_SaveRegistry.io_GameIniPath);
+	((int*) app_RuntimeRecords.cm_StartingBonusChoices)[1] =
+		GetPrivateProfileIntA("Game", "opponent_b", 2, io_SaveRegistry.io_GameIniPath);
+	((int*) app_RuntimeRecords.cm_StartingBonusChoices)[2] =
+		GetPrivateProfileIntA("Game", "opponent_c", 2, io_SaveRegistry.io_GameIniPath);
+	((int*) app_RuntimeRecords.cm_StartingBonusChoices)[3] =
+		GetPrivateProfileIntA("Game", "opponent_d", 2, io_SaveRegistry.io_GameIniPath);
+	((int*) app_RuntimeRecords.cm_StartingBonusChoices)[4] =
+		GetPrivateProfileIntA("Game", "opponent_e", 2, io_SaveRegistry.io_GameIniPath);
+	((int*) app_RuntimeRecords.cm_StartingBonusChoices)[5] =
+		GetPrivateProfileIntA("Game", "opponent_f", 2, io_SaveRegistry.io_GameIniPath);
+	((int*) app_RuntimeRecords.cm_StartingBonusChoices)[6] =
+		GetPrivateProfileIntA("Game", "opponent_g", 2, io_SaveRegistry.io_GameIniPath);
 }
 
 #if defined(REBREW_GOLD)
@@ -1822,8 +1895,8 @@ void d3_ApplyGraphicsOptions(void)
 		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_ClearAuxSlotState);
 		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_CleanupObjectAuxSlots);
 		d3_ShadowTextureSize = shadowSize;
-		if (shadowSize >= d3_ShadowMaxTextureSize) {
-			d3_ShadowTextureSize = d3_ShadowMaxTextureSize;
+		if (shadowSize >= d3_shadow_Globals.d3_ShadowMaxTextureSize) {
+			d3_ShadowTextureSize = d3_shadow_Globals.d3_ShadowMaxTextureSize;
 		}
 		d3_InvalidateSceneRenderCache(0);
 	}
@@ -1845,24 +1918,24 @@ void d3_ApplyGraphicsOptions(void)
 		d3_SelectSceneContext(context, 0);
 	}
 
-	d3_SetTextureQuality((*(Byte*) &d3_OptFloorMipmapping), 0, (Byte) (2 - g_6f35c5), shadows, 0);
+	d3_SetTextureQuality((*(Byte*) &io_GameOptions.d3_OptFloorMipmapping), 0, (Byte) (2 - g_6f35c5), shadows, 0);
 
 	if (d2_VisitedBuilding == 0 && (*(char**) &d2_InteriorBuilding) == 0) {
-		d3_FogDistanceScale = 1.0 - (float) (d3_FogDensitySetting & 255) * 0.01;
+		d3_FogDistanceScale = 1.0 - (float) ((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 255) * 0.01;
 	}
 
-	slot = (*(Object * (*) [768]) ch_CharacterSlots);
+	slot = (*(Object * (*) [768]) ch_Storage.ch_CharacterSlots);
 	do {
 		object = *slot;
-		if (object != 0 && object->universe == d3_Universes) {
+		if (object != 0 && object->universe == d3_SceneCtxData.d3_Universes) {
 			visual = object->visual;
 			visual->flags ^= (((*(Byte*) &ch_DefaultMirrorFlag) << 3) ^ visual->flags) & 8;
 		}
 		++slot;
-	} while ((long) slot < (long) ((*(Object * (*) [768]) ch_CharacterSlots) + 768));
+	} while ((long) slot < (long) ((*(Object * (*) [768]) ch_Storage.ch_CharacterSlots) + 768));
 
-	ch_SetLowPolyMode((*(Byte*) &d3_OptCharacterDetail));
-	cameraIndex = (unsigned int) (*(Byte*) &d3_OptCameraLimits) << 3;
+	ch_SetLowPolyMode((*(Byte*) &io_GameOptions.d3_OptCharacterDetail));
+	cameraIndex = (unsigned int) (*(Byte*) &io_GameOptions.d3_OptCameraLimits) << 3;
 	*(CameraPair*) &d3_CameraMinHeight = *(CameraPair*) ((char*) d3_CameraPosPresets + cameraIndex);
 	*(CameraPair*) &d3_CameraMaxHeight = *(CameraPair*) ((char*) d3_CameraDirPresets + cameraIndex);
 
@@ -1870,14 +1943,14 @@ void d3_ApplyGraphicsOptions(void)
 		d3_SetCameraHeightFraction(d3_CameraPitchFraction);
 	}
 
-	if (d3_FloorMipmapEnabled != (*(Byte*) &d3_OptFloorMipmapping)) {
-		d3_SetFloorTextureMode((*(Byte*) &d3_OptFloorMipmapping));
+	if (d3_FloorMipmapEnabled != (*(Byte*) &io_GameOptions.d3_OptFloorMipmapping)) {
+		d3_SetFloorTextureMode((*(Byte*) &io_GameOptions.d3_OptFloorMipmapping));
 	}
 
 	context = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	d3_ReleaseUnusedSceneObjects();
-	if ((*(unsigned char*) &(*(int*) &d3_GfxDetails)) == 0) {
+	if ((*(unsigned char*) &(*(int*) &io_GameOptions.d3_GfxDetails)) == 0) {
 		d3_SetHighlightMode(0);
 	}
 	else {
@@ -1902,26 +1975,26 @@ void d3_ApplyGraphicsOptions(void)
 	depth = 0;
 	width = (*(int*) &d3_ShadowTextureSize);
 	hi = 0;
-	if (d3_OptShadowDetail == 0) {
-		hi = d3_OptShadowDetail;
+	if (io_GameOptions.d3_OptShadowDetail == 0) {
+		hi = io_GameOptions.d3_OptShadowDetail;
 		ch_DefaultMirrorFlag = 1;
 		width = 0x20;
 	}
-	else if (d3_OptShadowDetail == 1) {
-		ch_DefaultMirrorFlag = d3_OptShadowDetail;
+	else if (io_GameOptions.d3_OptShadowDetail == 1) {
+		ch_DefaultMirrorFlag = io_GameOptions.d3_OptShadowDetail;
 		width = 0x20;
 		hi = 1;
 	}
-	else if (d3_OptShadowDetail == 2) {
+	else if (io_GameOptions.d3_OptShadowDetail == 2) {
 		ch_DefaultMirrorFlag = 0;
 		width = 0x40;
 		hi = 1;
 	}
-	d3_UpdateSceneDetailLevel(rd_SupermapSceneSource, 0);
-	if (d3_OptLodHandling == 0) {
+	d3_UpdateSceneDetailLevel((*(int*) ((char*) d3_SceneCtxData.d3_Universes + 0xac)), 0);
+	if (io_GameOptions.d3_OptLodHandling == 0) {
 		depth = 2;
 	}
-	else if (d3_OptLodHandling == 1) {
+	else if (io_GameOptions.d3_OptLodHandling == 1) {
 		depth = 4;
 	}
 	if (depth != d3_ModelDetailMode) {
@@ -1931,39 +2004,46 @@ void d3_ApplyGraphicsOptions(void)
 		d3_ReloadSceneResources(0x40, 3, 0);
 		d3_SelectSceneContext(saved, 0);
 	}
-	d3_ConfigureSceneRenderQuality(d3_OptFloorMipmapping, 0, 2 - d3_OptTextureScale, hi * width, 0);
+	d3_ConfigureSceneRenderQuality(
+		io_GameOptions.d3_OptFloorMipmapping,
+		0,
+		2 - io_GameOptions.d3_OptTextureScale,
+		hi * width,
+		0
+	);
 	if ((*(int*) &d2_VisitedBuilding) == 0 && (*(int*) &d2_InteriorBuilding) == 0) {
-		d3_FogDistanceScale = (1.0 - (d3_FogDensitySetting & 0xff) * 0.01);
+		d3_FogDistanceScale = (1.0 - ((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 0xff) * 0.01);
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Node**) ch_CharacterSlots)[i] != 0 && ((Node**) ch_CharacterSlots)[i]->owner == &(*d3_Universes)) {
-			((Node**) ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
+		if (((Node**) ch_Storage.ch_CharacterSlots)[i] != 0 &&
+			((Node**) ch_Storage.ch_CharacterSlots)[i]->owner == &(*d3_SceneCtxData.d3_Universes)) {
+			((Node**) ch_Storage.ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
 		}
 	}
-	ch_SetLowPolyMode(d3_OptCharacterDetail);
-	(*(CameraPreset*) &d3_CameraMinHeight) = d3_CameraPosPresets[d3_OptCameraLimits];
-	(*(CameraPreset*) &d3_CameraMaxHeight) = d3_CameraDirPresets[d3_OptCameraLimits];
+	ch_SetLowPolyMode(io_GameOptions.d3_OptCharacterDetail);
+	(*(CameraPreset*) &d3_CameraMinHeight) = d3_CameraPosPresets[io_GameOptions.d3_OptCameraLimits];
+	(*(CameraPreset*) &d3_CameraMaxHeight) = d3_CameraDirPresets[io_GameOptions.d3_OptCameraLimits];
 	if ((*(unsigned char*) &gm_InWorldHud)) {
 		((void (*)(int)) d3_SetCameraHeightFraction)((*(int*) &d3_CameraPitchFraction));
 	}
-	if (d3_FloorMipmapEnabled != d3_OptFloorMipmapping) {
-		d3_SetFloorMipmapping(d3_OptFloorMipmapping);
+	if (d3_FloorMipmapEnabled != io_GameOptions.d3_OptFloorMipmapping) {
+		d3_SetFloorMipmapping(io_GameOptions.d3_OptFloorMipmapping);
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	d3_ReleaseUnusedSceneObjects();
-	if ((*(unsigned char*) &(*(int*) &d3_GfxDetails)) == 0) {
+	if ((*(unsigned char*) &(*(int*) &io_GameOptions.d3_GfxDetails)) == 0) {
 		d3_SetHighlightMode(0);
 	}
 	else {
 		d3_SetHighlightMode(1);
 	}
 	d3_SelectSceneContext(saved, 1);
-	s = (io_OptGfxOffsetMaster + 0.5f) * 0.5f;
+	s = (io_GameOptions.io_OptGfxOffsetMaster + 0.5f) * 0.5f;
 	for (i = 0; i < 3; i++) {
-		a[i] = s + io_OptGfxOffsetChannels[i] - 0.5f;
-		b[i] = io_OptGfxScaleMaster * io_OptGfxScaleChannels[i];
-		c[i] = io_OptGfxGammaMaster * io_OptGfxGammaChannels[i];
+		a[i] = s + io_GameOptions.io_OptGfxOffsetChannels[i] - 0.5f;
+		b[i] = io_GameOptions.io_OptGfxScaleMaster * io_GameOptions.io_OptGfxScaleChannels[i];
+		c[i] = io_GameOptions.io_OptGfxGammaMaster * io_GameOptions.io_OptGfxGammaChannels[i];
 	}
 	d3_SetGammaParams(a, b, c);
 }
@@ -1979,8 +2059,8 @@ void gm_ApplyGameSettings(void)
 	else {
 		ch_GameWalkSpeedScale = (gameOptions.gameSpeed * 0.00625f + 0.25);
 	}
-	io_SetMouseSensitivity(io_OptMouseSpeed - 0x40);
-	d3_CameraAnimDuration = 100 - ((*(int*) &io_OptCameraSpeed) & 0xff);
+	io_SetMouseSensitivity(io_GameOptions.io_OptMouseSpeed - 0x40);
+	d3_CameraAnimDuration = 100 - ((*(int*) &io_GameOptions.io_OptCameraSpeed) & 0xff);
 }
 
 /* ADDRESS: GOLDDETL 0x005c3af0 */
@@ -1991,15 +2071,22 @@ void msx_ApplyAudioSettings(void)
 {
 	float master_volume_scale;
 
-	master_volume_scale = ((unsigned char) (*(unsigned long*) msx_AudioVolumeSettings)) * (1.0f / 127.0f);
-	sb_SetMasterVolume((int) (((unsigned char) (((unsigned short) (*(unsigned long*) msx_AudioVolumeSettings)) >> 8)) *
-							  master_volume_scale));
-	SetMasterVolume((((unsigned char) ((*(unsigned long*) msx_AudioVolumeSettings) >> 16)) * master_volume_scale));
-	msx_SetAmbientVolume(
-		(((unsigned char) (((unsigned short) (*(unsigned long*) msx_AudioVolumeSettings)) >> 8)) * master_volume_scale)
+	master_volume_scale =
+		((unsigned char) (*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings)) * (1.0f / 127.0f);
+	sb_SetMasterVolume(
+		(int) (((unsigned char) (((unsigned short) (*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings)) >> 8)) *
+			   master_volume_scale)
 	);
-	d3snd_VoiceVolumeScale = ((unsigned char) ((*(unsigned long*) msx_AudioVolumeSettings) >> 24)) * (1.0f / 127.0f);
-	msx_MusicFrequency = ((unsigned char) (*(unsigned long*) msx_AudioExtraSettings)) * 0.25f;
+	SetMasterVolume(
+		(((unsigned char) ((*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings) >> 16)) * master_volume_scale)
+	);
+	msx_SetAmbientVolume(
+		(((unsigned char) (((unsigned short) (*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings)) >> 8)) *
+		 master_volume_scale)
+	);
+	d3snd_VoiceVolumeScale =
+		((unsigned char) ((*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings) >> 24)) * (1.0f / 127.0f);
+	msx_MusicFrequency = ((unsigned char) (*(unsigned long*) io_GameOptions.msx_AudioExtraSettings)) * 0.25f;
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -2021,7 +2108,7 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 	int a[4], b[4], c[4];
 	float x[3], y[3], z[3];
 	accepted = 0;
-	flags = main_LoopFlags & ~0x2000;
+	flags = hud_State.main_LoopFlags & ~0x2000;
 	dialog = d2_LoadForm(0, 0, "menu\\options_advance_gfx");
 	d2_UpdateViewportCenter(flags);
 	d2_PositionFormWindows(dialog, 1);
@@ -2034,7 +2121,14 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 	io_AppendText("$]");
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialog, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, selection, 2, txt_TextEntries[0x1ca2], txt_TextEntries[0x1ca3]);
+	d2_CreateButtonRow(
+		d2_CurrentWindowId,
+		0,
+		selection,
+		2,
+		txt_TextTable.txt_TextEntries[0x1ca2],
+		txt_TextTable.txt_TextEntries[0x1ca3]
+	);
 	okBtn = selection[0];
 	cancelBtn = selection[1];
 	a[0] = d2_GetWindowListItem(dialog, 1, 0);
@@ -2050,24 +2144,24 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 	c[2] = d2_GetWindowListItem(dialog, 1, 8);
 	c[3] = d2_GetWindowListItem(dialog, 1, 11);
 	for (i = 0; i < 3; i++) {
-		d2_SetElementValue(a[i], -50, 50, (int) (io_OptGfxOffsetChannels[i] * 100.0f));
+		d2_SetElementValue(a[i], -50, 50, (int) (io_GameOptions.io_OptGfxOffsetChannels[i] * 100.0f));
 		d2_SetValueGaugeFlags(a[i], 0x82);
-		d2_SetValueGaugeLabel(a[i], txt_TextEntries[0x3fe5 + i]);
-		d2_SetElementValue(b[i], 0, 200, (int) (io_OptGfxScaleChannels[i] * 100.0f));
+		d2_SetValueGaugeLabel(a[i], txt_TextTable.txt_TextEntries[0x3fe5 + i]);
+		d2_SetElementValue(b[i], 0, 200, (int) (io_GameOptions.io_OptGfxScaleChannels[i] * 100.0f));
 		d2_SetValueGaugeFlags(b[i], 0x82);
-		d2_SetValueGaugeLabel(b[i], txt_TextEntries[0x3fe5 + i]);
-		d2_SetElementValue(c[i], 50, 600, (int) (io_OptGfxGammaChannels[i] * 100.0f));
+		d2_SetValueGaugeLabel(b[i], txt_TextTable.txt_TextEntries[0x3fe5 + i]);
+		d2_SetElementValue(c[i], 50, 600, (int) (io_GameOptions.io_OptGfxGammaChannels[i] * 100.0f));
 		d2_SetValueGaugeFlags(c[i], 0x82);
-		d2_SetValueGaugeLabel(c[i], txt_TextEntries[0x3fe5 + i]);
+		d2_SetValueGaugeLabel(c[i], txt_TextTable.txt_TextEntries[0x3fe5 + i]);
 	}
-	d2_SetElementValue(a[3], 0, 100, (int) (io_OptGfxOffsetMaster * 100.0f));
-	d2_SetElementValue(b[3], 0, 150, (int) (io_OptGfxScaleMaster * 100.0f));
-	d2_SetElementValue(c[3], 0, 150, (int) (io_OptGfxGammaMaster * 100.0f));
+	d2_SetElementValue(a[3], 0, 100, (int) (io_GameOptions.io_OptGfxOffsetMaster * 100.0f));
+	d2_SetElementValue(b[3], 0, 150, (int) (io_GameOptions.io_OptGfxScaleMaster * 100.0f));
+	d2_SetElementValue(c[3], 0, 150, (int) (io_GameOptions.io_OptGfxGammaMaster * 100.0f));
 	while (main_RunFrameLoop((int) d2_RunAdvancedGfxOptionsDialog, flags)) {
-		if (io_RightButtonReleased || io_LastKeyScancode == 1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) || io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == okBtn) {
 				accepted = 1;
 				d2_DialogCloseRequested = 1;
@@ -2076,7 +2170,7 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		if (io_LeftButtonHeld) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 			for (i = 0; i < 3; i++) {
 				x[i] = (float) (d2_GetControlValue(a[i]) + 50) * ((float) d2_GetControlValue(a[3]) + 50.0f) * 0.0001f -
 					   0.5f;
@@ -2088,13 +2182,13 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 	}
 	if (accepted) {
 		for (i = 0; i < 3; i++) {
-			io_OptGfxOffsetChannels[i] = d2_GetControlValue(a[i]) * 0.01f;
-			io_OptGfxScaleChannels[i] = d2_GetControlValue(b[i]) * 0.01f;
-			io_OptGfxGammaChannels[i] = d2_GetControlValue(c[i]) * 0.01f;
+			io_GameOptions.io_OptGfxOffsetChannels[i] = d2_GetControlValue(a[i]) * 0.01f;
+			io_GameOptions.io_OptGfxScaleChannels[i] = d2_GetControlValue(b[i]) * 0.01f;
+			io_GameOptions.io_OptGfxGammaChannels[i] = d2_GetControlValue(c[i]) * 0.01f;
 		}
-		io_OptGfxOffsetMaster = d2_GetControlValue(a[3]) * 0.01f;
-		io_OptGfxScaleMaster = d2_GetControlValue(b[3]) * 0.01f;
-		io_OptGfxGammaMaster = d2_GetControlValue(c[3]) * 0.01f;
+		io_GameOptions.io_OptGfxOffsetMaster = d2_GetControlValue(a[3]) * 0.01f;
+		io_GameOptions.io_OptGfxScaleMaster = d2_GetControlValue(b[3]) * 0.01f;
+		io_GameOptions.io_OptGfxGammaMaster = d2_GetControlValue(c[3]) * 0.01f;
 		io_SaveIniSettings();
 	}
 	d3_ApplyGraphicsOptions();
@@ -2116,7 +2210,7 @@ void d2_ShowGraphicsOptions(void)
 	int max_resolution_index, accept_button_id, cancel_button_id, clicked_control_id;
 	int advanced_button_id;
 	apply_settings = 0;
-	frame_flags_or_resolution = *(unsigned int*) &main_LoopFlags & ~0x2000;
+	frame_flags_or_resolution = *(unsigned int*) &hud_State.main_LoopFlags & ~0x2000;
 	dialog_id = d2_LoadForm(0, 0, "menu\\options_gfx");
 	d2_UpdateViewportCenter(frame_flags_or_resolution);
 	d2_PositionFormWindows(dialog_id, 1);
@@ -2151,84 +2245,127 @@ void d2_ShowGraphicsOptions(void)
 #endif
 	d2_SetElementValue(resolution_control, 0, max_resolution_index, *(unsigned int*) &main_ResolutionIndex & 0xff);
 	d2_SetValueGaugeFlags(resolution_control, 0x82);
-	d2_SetValueGaugeLabel(resolution_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x719c)));
+	d2_SetValueGaugeLabel(
+		resolution_control,
+		(char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x719c))
+	);
 	d2_SetValueGaugeStepLabels(
 		resolution_control,
 		3,
-		*(unsigned int*) ((int) txt_TextEntries + 0x71cc),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71d0),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71d4)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71cc),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71d0),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71d4)
 	);
-	d2_SetElementValue(detail_control, 0, 2, *(unsigned int*) (*(char (*)[1]) & d3_GfxDetails) & 0xff);
+	d2_SetElementValue(detail_control, 0, 2, *(unsigned int*) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) & 0xff);
 	d2_SetValueGaugeFlags(detail_control, 0x82);
-	d2_SetValueGaugeLabel(detail_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x71a0)));
+	d2_SetValueGaugeLabel(detail_control, (char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71a0)));
 	d2_SetValueGaugeStepLabels(
 		detail_control,
 		3,
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c0),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c4),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c8)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c0),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c4),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c8)
 	);
-	d2_SetElementValue(texture_detail_control, 0, 2, *(unsigned int*) (*(char (*)[1]) & d3_GfxDetails) >> 8 & 0xff);
+	d2_SetElementValue(
+		texture_detail_control,
+		0,
+		2,
+		*(unsigned int*) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) >> 8 & 0xff
+	);
 	d2_SetValueGaugeFlags(texture_detail_control, 0x82);
-	d2_SetValueGaugeLabel(texture_detail_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x71a4)));
+	d2_SetValueGaugeLabel(
+		texture_detail_control,
+		(char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71a4))
+	);
 	d2_SetValueGaugeStepLabels(
 		texture_detail_control,
 		3,
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c0),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c4),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c8)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c0),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c4),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c8)
 	);
-	d2_SetElementValue(terrain_detail_control, 0, 2, *(unsigned char*) &d3_TerrainDetailSetting);
+	d2_SetElementValue(
+		terrain_detail_control,
+		0,
+		2,
+		*(unsigned char*) &(*(char*) (&io_GameOptions.d3_TerrainDetailSetting))
+	);
 	d2_SetValueGaugeFlags(terrain_detail_control, 0x82);
-	d2_SetValueGaugeLabel(terrain_detail_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x71a8)));
+	d2_SetValueGaugeLabel(
+		terrain_detail_control,
+		(char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71a8))
+	);
 	d2_SetValueGaugeStepLabels(
 		terrain_detail_control,
 		3,
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c0),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c4),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c8)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c0),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c4),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c8)
 	);
-	d2_SetElementValue(floor_mipmap_control, 0, 1, *(unsigned int*) &d3_OptFloorMipmapping & 0xff);
+	d2_SetElementValue(floor_mipmap_control, 0, 1, *(unsigned int*) &io_GameOptions.d3_OptFloorMipmapping & 0xff);
 	d2_SetValueGaugeFlags(floor_mipmap_control, 0x82);
-	d2_SetValueGaugeLabel(floor_mipmap_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x71ac)));
+	d2_SetValueGaugeLabel(
+		floor_mipmap_control,
+		(char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71ac))
+	);
 	d2_SetValueGaugeStepLabels(
 		floor_mipmap_control,
 		2,
-		*(unsigned int*) ((int) txt_TextEntries + 0x71ec),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71f0)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71ec),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71f0)
 	);
-	d2_SetElementValue(lod_control, 0, 1, *(unsigned char*) ((int) (*(char (*)[1]) & d3_GfxDetails) + 0x2));
+	d2_SetElementValue(
+		lod_control,
+		0,
+		1,
+		*(unsigned char*) ((int) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) + 0x2)
+	);
 	d2_SetValueGaugeFlags(lod_control, 0x82);
-	d2_SetValueGaugeLabel(lod_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x71b0)));
+	d2_SetValueGaugeLabel(lod_control, (char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71b0)));
 	d2_SetValueGaugeStepLabels(
 		lod_control,
 		2,
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c0),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c8)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c0),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c8)
 	);
-	d2_SetElementValue(shadow_quality_control, 0, 2, *(unsigned int*) (*(char (*)[1]) & d3_GfxDetails) >> 0x18);
+	d2_SetElementValue(
+		shadow_quality_control,
+		0,
+		2,
+		*(unsigned int*) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) >> 0x18
+	);
 	d2_SetValueGaugeFlags(shadow_quality_control, 0x82);
-	d2_SetValueGaugeLabel(shadow_quality_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x71b4)));
+	d2_SetValueGaugeLabel(
+		shadow_quality_control,
+		(char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71b4))
+	);
 	d2_SetValueGaugeStepLabels(
 		shadow_quality_control,
 		3,
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c0),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c4),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c8)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c0),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c4),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c8)
 	);
-	d2_SetElementValue(fog_control, 0x32, 100, 100 - (*(unsigned int*) &d3_FogDensitySetting & 0xff));
+	d2_SetElementValue(
+		fog_control,
+		0x32,
+		100,
+		100 - (*(unsigned int*) &(*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 0xff)
+	);
 	d2_SetValueGaugeFlags(fog_control, 0x882);
-	d2_SetValueGaugeLabel(fog_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x71b8)));
-	d2_SetElementValue(camera_limits_control, 0, 2, *(unsigned int*) &d3_OptFloorMipmapping >> 8 & 0xff);
+	d2_SetValueGaugeLabel(fog_control, (char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71b8)));
+	d2_SetElementValue(camera_limits_control, 0, 2, *(unsigned int*) &io_GameOptions.d3_OptFloorMipmapping >> 8 & 0xff);
 	d2_SetValueGaugeFlags(camera_limits_control, 0x82);
-	d2_SetValueGaugeLabel(camera_limits_control, (char*) (*(unsigned int*) ((int) txt_TextEntries + 0x71bc)));
+	d2_SetValueGaugeLabel(
+		camera_limits_control,
+		(char*) (*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71bc))
+	);
 	d2_SetValueGaugeStepLabels(
 		camera_limits_control,
 		3,
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c0),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c4),
-		*(unsigned int*) ((int) txt_TextEntries + 0x71c8)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c0),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c4),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x71c8)
 	);
 	if (*(unsigned char*) &gm_InWorldHud) {
 		d2_SetSlotVisibility(resolution_control, 0);
@@ -2240,8 +2377,8 @@ void d2_ShowGraphicsOptions(void)
 		0,
 		&button_ids[0],
 		2,
-		*(unsigned int*) ((int) txt_TextEntries + 0x7288),
-		*(unsigned int*) ((int) txt_TextEntries + 0x728c)
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x7288),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x728c)
 	);
 #else
 	d2_CreateButtonRow(
@@ -2249,8 +2386,8 @@ void d2_ShowGraphicsOptions(void)
 		0,
 		&button_ids[0],
 		3,
-		*(unsigned int*) ((int) txt_TextEntries + 0x7288),
-		*(unsigned int*) ((int) txt_TextEntries + 0x728c),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x7288),
+		*(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x728c),
 		"Gamma"
 	);
 	advanced_button_id = button_ids[2];
@@ -2260,13 +2397,15 @@ void d2_ShowGraphicsOptions(void)
 	if (main_RunFrameLoop((int) d2_ShowGraphicsOptions, frame_flags_or_resolution)) {
 		do {
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-			if ((*(unsigned int*) &io_RightButtonReleased) || (*(unsigned char*) &io_LastKeyScancode == 1)) {
+			if ((*(unsigned int*) &(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) ||
+				(*(unsigned char*) &io_LastKeyCode == 1)) {
 #else
-			if ((*(unsigned int*) (((int) &io_ActiveCursorX + 0x20))) || (*(unsigned char*) &io_LastKeyScancode == 1)) {
+			if ((*(unsigned int*) (((int) &io_MouseTable.io_ActiveCursorX + 0x20))) ||
+				(*(unsigned char*) &io_LastKeyCode == 1)) {
 #endif
 				*(unsigned int*) &d2_DialogCloseRequested = 1;
 			}
-			if (d2_DialogButtonAction != -1) {
+			if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 				clicked_control_id = *(int*) &d2_CurrentElementId;
 				if (clicked_control_id == accept_button_id) {
 					apply_settings = 1;
@@ -2289,17 +2428,19 @@ void d2_ShowGraphicsOptions(void)
 			}
 		} while (main_RunFrameLoop((int) d2_ShowGraphicsOptions, frame_flags_or_resolution));
 		if (apply_settings) {
-			*(unsigned char*) (*(char (*)[1]) & d3_GfxDetails) = d2_GetControlValue(detail_control);
-			*(unsigned char*) ((int) (*(char (*)[1]) & d3_GfxDetails) + 0x1) =
+			*(unsigned char*) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) = d2_GetControlValue(detail_control);
+			*(unsigned char*) ((int) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) + 0x1) =
 				d2_GetControlValue(texture_detail_control);
-			*(unsigned char*) ((int) (*(char (*)[1]) & d3_GfxDetails) + 0x2) = d2_GetControlValue(lod_control);
-			*(unsigned char*) ((int) (*(char (*)[1]) & d3_GfxDetails) + 0x3) =
+			*(unsigned char*) ((int) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) + 0x2) =
+				d2_GetControlValue(lod_control);
+			*(unsigned char*) ((int) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) + 0x3) =
 				d2_GetControlValue(shadow_quality_control);
-			*(unsigned char*) &d3_OptFloorMipmapping = d2_GetControlValue(floor_mipmap_control);
-			*(unsigned char*) &d3_OptCameraLimits = d2_GetControlValue(camera_limits_control);
-			*(unsigned char*) &d3_TerrainDetailSetting = d2_GetControlValue(terrain_detail_control);
+			*(unsigned char*) &io_GameOptions.d3_OptFloorMipmapping = d2_GetControlValue(floor_mipmap_control);
+			*(unsigned char*) &io_GameOptions.d3_OptCameraLimits = d2_GetControlValue(camera_limits_control);
+			*(unsigned char*) &(*(char*) (&io_GameOptions.d3_TerrainDetailSetting)) =
+				d2_GetControlValue(terrain_detail_control);
 			fog_slider_value = d2_GetControlValue(fog_control);
-			*(unsigned char*) &d3_FogDensitySetting = 100 - fog_slider_value;
+			*(unsigned char*) &(*(int*) (&io_GameOptions.d3_FogDensitySetting)) = 100 - fog_slider_value;
 			io_SaveIniSettings();
 			d3_ApplyGraphicsOptions();
 		}
@@ -2339,7 +2480,7 @@ void d2_ShowSoundOptions(void)
 
 	changed = 0;
 	playing = 0;
-	wait = main_LoopFlags & ~0x2000;
+	wait = hud_State.main_LoopFlags & ~0x2000;
 	dlg = d2_LoadForm(0, 0, "menu\\options_sfx");
 	d2_UpdateViewportCenter(wait);
 	d2_PositionFormWindows(dlg, 1);
@@ -2355,29 +2496,29 @@ void d2_ShowSoundOptions(void)
 	s2 = d2_GetWindowListItem(dlg, 1, 2);
 	s3 = d2_GetWindowListItem(dlg, 1, 3);
 	s4 = d2_GetWindowListItem(dlg, 1, 4);
-	d2_SetElementValue(s0, 0, 0x7f, msx_AudioVolumeSettings[0]);
+	d2_SetElementValue(s0, 0, 0x7f, io_GameOptions.msx_AudioVolumeSettings[0]);
 	d2_SetValueGaugeFlags(s0, 0x882);
-	d2_SetValueGaugeLabel(s0, (char*) txt_TextEntries[SOUND_TEXT_MASTER_VOLUME]);
-	d2_SetElementValue(s1, 0, 0x7f, msx_AudioVolumeSettings[1]);
+	d2_SetValueGaugeLabel(s0, (char*) txt_TextTable.txt_TextEntries[SOUND_TEXT_MASTER_VOLUME]);
+	d2_SetElementValue(s1, 0, 0x7f, io_GameOptions.msx_AudioVolumeSettings[1]);
 	d2_SetValueGaugeFlags(s1, 0x882);
-	d2_SetValueGaugeLabel(s1, (char*) txt_TextEntries[SOUND_TEXT_MUSIC_VOLUME]);
-	d2_SetElementValue(s2, 0, 0x7f, msx_AudioVolumeSettings[2]);
+	d2_SetValueGaugeLabel(s1, (char*) txt_TextTable.txt_TextEntries[SOUND_TEXT_MUSIC_VOLUME]);
+	d2_SetElementValue(s2, 0, 0x7f, io_GameOptions.msx_AudioVolumeSettings[2]);
 	d2_SetValueGaugeFlags(s2, 0x882);
-	d2_SetValueGaugeLabel(s2, (char*) txt_TextEntries[SOUND_TEXT_EFFECT_VOLUME]);
-	d2_SetElementValue(s3, 0, 0x7f, msx_AudioVolumeSettings[3]);
+	d2_SetValueGaugeLabel(s2, (char*) txt_TextTable.txt_TextEntries[SOUND_TEXT_EFFECT_VOLUME]);
+	d2_SetElementValue(s3, 0, 0x7f, io_GameOptions.msx_AudioVolumeSettings[3]);
 	d2_SetValueGaugeFlags(s3, 0x882);
-	d2_SetValueGaugeLabel(s3, (char*) txt_TextEntries[SOUND_TEXT_VOICE_VOLUME]);
-	d2_SetElementValue(s4, 0, 4, msx_AudioExtraSettings[0]);
+	d2_SetValueGaugeLabel(s3, (char*) txt_TextTable.txt_TextEntries[SOUND_TEXT_VOICE_VOLUME]);
+	d2_SetElementValue(s4, 0, 4, io_GameOptions.msx_AudioExtraSettings[0]);
 	d2_SetValueGaugeFlags(s4, 0x82);
-	d2_SetValueGaugeLabel(s4, (char*) txt_TextEntries[SOUND_TEXT_MUSIC_FREQUENCY]);
+	d2_SetValueGaugeLabel(s4, (char*) txt_TextTable.txt_TextEntries[SOUND_TEXT_MUSIC_FREQUENCY]);
 	d2_SetValueGaugeStepLabels(
 		s4,
 		5,
-		(int) txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP],
-		(int) txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP + 1],
-		(int) txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP + 2],
-		(int) txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP + 3],
-		(int) txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP + 4]
+		(int) txt_TextTable.txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP],
+		(int) txt_TextTable.txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP + 1],
+		(int) txt_TextTable.txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP + 2],
+		(int) txt_TextTable.txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP + 3],
+		(int) txt_TextTable.txt_TextEntries[SOUND_TEXT_FIRST_FREQUENCY_STEP + 4]
 	);
 	d2_SetForm(dlg, 3);
 	d2_CreateButtonRow(
@@ -2385,16 +2526,16 @@ void d2_ShowSoundOptions(void)
 		0,
 		btn,
 		2,
-		(int) txt_TextEntries[SOUND_TEXT_OK],
-		(int) txt_TextEntries[SOUND_TEXT_CANCEL]
+		(int) txt_TextTable.txt_TextEntries[SOUND_TEXT_OK],
+		(int) txt_TextTable.txt_TextEntries[SOUND_TEXT_CANCEL]
 	);
 	ok = btn[0];
 	cancel = btn[1];
 	while (main_RunFrameLoop((int) d2_ShowSoundOptions, wait) != 0) {
-		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				changed = 1;
 				d2_DialogCloseRequested = 1;
@@ -2403,8 +2544,9 @@ void d2_ShowSoundOptions(void)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		if (io_LeftButtonHeld != 0 && (d2_CurrentElementId == s0 || d2_CurrentElementId == s1 ||
-									   d2_CurrentElementId == s2 || d2_CurrentElementId == s3)) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0 &&
+			(d2_CurrentElementId == s0 || d2_CurrentElementId == s1 || d2_CurrentElementId == s2 ||
+			 d2_CurrentElementId == s3)) {
 			master = d2_GetControlValue(s0) * 0.01f;
 			music = (d2_GetControlValue(s1));
 			sfx = (d2_GetControlValue(s2));
@@ -2416,11 +2558,11 @@ void d2_ShowSoundOptions(void)
 		}
 	}
 	if (changed) {
-		msx_AudioVolumeSettings[0] = d2_GetControlValue(s0);
-		msx_AudioVolumeSettings[1] = d2_GetControlValue(s1);
-		msx_AudioVolumeSettings[2] = d2_GetControlValue(s2);
-		msx_AudioVolumeSettings[3] = d2_GetControlValue(s3);
-		msx_AudioExtraSettings[0] = d2_GetControlValue(s4);
+		io_GameOptions.msx_AudioVolumeSettings[0] = d2_GetControlValue(s0);
+		io_GameOptions.msx_AudioVolumeSettings[1] = d2_GetControlValue(s1);
+		io_GameOptions.msx_AudioVolumeSettings[2] = d2_GetControlValue(s2);
+		io_GameOptions.msx_AudioVolumeSettings[3] = d2_GetControlValue(s3);
+		io_GameOptions.msx_AudioExtraSettings[0] = d2_GetControlValue(s4);
 		io_SaveIniSettings();
 		msx_ApplyAudioSettings();
 	}
@@ -2438,7 +2580,7 @@ void d2_ShowGameOptions(void)
 		invert_mouse_control, cursor_text_control, building_info_control, panel_mode_control, help_events_control,
 		hints_control, panel_help_control, clicked_control_id, frame_flags_or_panel_mode;
 	apply_settings = 0;
-	frame_flags_or_panel_mode = *(unsigned int*) &main_LoopFlags & ~0x2000;
+	frame_flags_or_panel_mode = *(unsigned int*) &hud_State.main_LoopFlags & ~0x2000;
 	dialog_id = d2_LoadForm(0, 0, "menu\\options_game");
 	d2_UpdateViewportCenter(frame_flags_or_panel_mode);
 	d2_PositionFormWindows(dialog_id, 1);
@@ -2462,83 +2604,116 @@ void d2_ShowGameOptions(void)
 	panel_help_control = d2_GetWindowListItem(dialog_id, 1, 0xc);
 	d2_SetElementValue(game_speed_control, 0, 0xa0, gameOptions.gameSpeed);
 	d2_SetValueGaugeFlags(game_speed_control, 0x882);
-	d2_SetValueGaugeLabel(game_speed_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x80)));
-	d2_SetElementValue(mouse_speed_control, 0, 500, io_OptMouseSpeed);
+	d2_SetValueGaugeLabel(
+		game_speed_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x80))
+	);
+	d2_SetElementValue(mouse_speed_control, 0, 500, io_GameOptions.io_OptMouseSpeed);
 	d2_SetValueGaugeFlags(mouse_speed_control, 0x882);
-	d2_SetValueGaugeLabel(mouse_speed_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x84)));
-	d2_SetElementValue(scroll_speed_control, 0, 100, io_OptScrollSpeed);
+	d2_SetValueGaugeLabel(
+		mouse_speed_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x84))
+	);
+	d2_SetElementValue(scroll_speed_control, 0, 100, io_GameOptions.io_OptScrollSpeed);
 	d2_SetValueGaugeFlags(scroll_speed_control, 0x882);
-	d2_SetValueGaugeLabel(scroll_speed_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x88)));
-	d2_SetElementValue(camera_speed_control, 0, 100, *(unsigned int*) &io_OptCameraSpeed & 0xff);
+	d2_SetValueGaugeLabel(
+		scroll_speed_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x88))
+	);
+	d2_SetElementValue(camera_speed_control, 0, 100, *(unsigned int*) &io_GameOptions.io_OptCameraSpeed & 0xff);
 	d2_SetValueGaugeFlags(camera_speed_control, 0x882);
-	d2_SetValueGaugeLabel(camera_speed_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x8c)));
-	d2_SetElementValue(invert_mouse_control, 0, 1, *(unsigned int*) &io_OptInvertMouse & 0xff);
+	d2_SetValueGaugeLabel(
+		camera_speed_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x8c))
+	);
+	d2_SetElementValue(invert_mouse_control, 0, 1, *(unsigned int*) &io_GameOptions.io_OptInvertMouse & 0xff);
 	d2_SetValueGaugeFlags(invert_mouse_control, 0x82);
-	d2_SetValueGaugeLabel(invert_mouse_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x90)));
+	d2_SetValueGaugeLabel(
+		invert_mouse_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x90))
+	);
 	d2_SetValueGaugeStepLabels(
 		invert_mouse_control,
 		2,
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x14),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x18)
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x14),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x18)
 	);
 	d2_SetSlotVisibility(invert_mouse_control, 0);
 	d2_SetElementValue(cursor_text_control, 0, 1, gameOptions.cursorText);
 	d2_SetValueGaugeFlags(cursor_text_control, 0x82);
-	d2_SetValueGaugeLabel(cursor_text_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x94)));
+	d2_SetValueGaugeLabel(
+		cursor_text_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x94))
+	);
 	d2_SetValueGaugeStepLabels(
 		cursor_text_control,
 		2,
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x14),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x18)
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x14),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x18)
 	);
-	d2_SetElementValue(building_info_control, 0, 1, io_OptShowGebInfo);
+	d2_SetElementValue(building_info_control, 0, 1, io_GameOptions.io_OptShowGebInfo);
 	d2_SetValueGaugeFlags(building_info_control, 0x82);
-	d2_SetValueGaugeLabel(building_info_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x98)));
+	d2_SetValueGaugeLabel(
+		building_info_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x98))
+	);
 	d2_SetValueGaugeStepLabels(
 		building_info_control,
 		2,
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x14),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x18)
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x14),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x18)
 	);
-	d2_SetElementValue(panel_mode_control, 0, 4, *(unsigned int*) &io_OptPanelMode & 0xff);
+	d2_SetElementValue(panel_mode_control, 0, 4, *(unsigned int*) &io_GameOptions.io_OptPanelMode & 0xff);
 	d2_SetValueGaugeFlags(panel_mode_control, 0x82);
-	d2_SetValueGaugeLabel(panel_mode_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x9c)));
+	d2_SetValueGaugeLabel(
+		panel_mode_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x9c))
+	);
 	d2_SetValueGaugeStepLabels(
 		panel_mode_control,
 		5,
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x00),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x04),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x08),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x0c),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x10)
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x00),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x04),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x08),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x0c),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x10)
 	);
-	d2_SetElementValue(help_events_control, 0, 1, io_OptHelpEvents);
+	d2_SetElementValue(help_events_control, 0, 1, io_GameOptions.io_OptHelpEvents);
 	d2_SetValueGaugeFlags(help_events_control, 0x82);
-	d2_SetValueGaugeLabel(help_events_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0xa0)));
+	d2_SetValueGaugeLabel(
+		help_events_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0xa0))
+	);
 	d2_SetValueGaugeStepLabels(
 		help_events_control,
 		2,
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x14),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x18)
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x14),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x18)
 	);
 	d2_SetSlotVisibility(help_events_control, 0);
-	d2_SetElementValue(panel_help_control, 0, 1, *(unsigned int*) &io_OptPanelHelp & 0xff);
+	d2_SetElementValue(panel_help_control, 0, 1, *(unsigned int*) &io_GameOptions.io_OptPanelHelp & 0xff);
 	d2_SetValueGaugeFlags(panel_help_control, 0x82);
-	d2_SetValueGaugeLabel(panel_help_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0xac)));
+	d2_SetValueGaugeLabel(
+		panel_help_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0xac))
+	);
 	d2_SetValueGaugeStepLabels(
 		panel_help_control,
 		2,
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x14),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x18)
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x14),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x18)
 	);
-	d2_SetElementValue(hints_control, 0, 1, io_OptHints);
+	d2_SetElementValue(hints_control, 0, 1, io_GameOptions.io_OptHints);
 	d2_SetValueGaugeFlags(hints_control, 0x82);
-	d2_SetValueGaugeLabel(hints_control, (char*) (*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0xa8)));
+	d2_SetValueGaugeLabel(
+		hints_control,
+		(char*) (*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0xa8))
+	);
 	d2_SetValueGaugeStepLabels(
 		hints_control,
 		2,
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x14),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0x18)
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x14),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0x18)
 	);
 	d2_SetForm(dialog_id, 3);
 	d2_CreateButtonRow(
@@ -2546,17 +2721,18 @@ void d2_ShowGameOptions(void)
 		0,
 		&button_ids[0],
 		2,
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0xb0),
-		*(unsigned int*) (((int) txt_TextEntries + 0x71d8) + 0xb4)
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0xb0),
+		*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x71d8) + 0xb4)
 	);
 	accept_button_id = button_ids[0];
 	cancel_button_id = button_ids[1];
 	if (main_RunFrameLoop((int) d2_ShowGameOptions, frame_flags_or_panel_mode)) {
 		do {
-			if ((*(unsigned int*) &io_RightButtonReleased) || (*(unsigned char*) &io_LastKeyScancode == 1)) {
+			if ((*(unsigned int*) &(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) ||
+				(*(unsigned char*) &io_LastKeyCode == 1)) {
 				*(unsigned int*) &d2_DialogCloseRequested = 1;
 			}
-			if (d2_DialogButtonAction != -1) {
+			if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 				clicked_control_id = *(unsigned int*) &d2_CurrentElementId;
 				if (clicked_control_id == accept_button_id) {
 					apply_settings = 1;
@@ -2569,18 +2745,18 @@ void d2_ShowGameOptions(void)
 		} while (main_RunFrameLoop((int) d2_ShowGameOptions, frame_flags_or_panel_mode));
 		if (apply_settings) {
 			gameOptions.gameSpeed = d2_GetControlValue(game_speed_control);
-			io_OptCameraSpeed = d2_GetControlValue(camera_speed_control);
-			io_OptMouseSpeed = d2_GetControlValue(mouse_speed_control);
-			io_OptScrollSpeed = d2_GetControlValue(scroll_speed_control);
-			io_OptInvertMouse = 0;
+			io_GameOptions.io_OptCameraSpeed = d2_GetControlValue(camera_speed_control);
+			io_GameOptions.io_OptMouseSpeed = d2_GetControlValue(mouse_speed_control);
+			io_GameOptions.io_OptScrollSpeed = d2_GetControlValue(scroll_speed_control);
+			io_GameOptions.io_OptInvertMouse = 0;
 			gameOptions.cursorText = d2_GetControlValue(cursor_text_control);
-			io_OptShowGebInfo = d2_GetControlValue(building_info_control);
-			io_OptHelpEvents = d2_GetControlValue(help_events_control);
-			io_OptHints = d2_GetControlValue(hints_control);
-			io_OptPanelHelp = d2_GetControlValue(panel_help_control);
+			io_GameOptions.io_OptShowGebInfo = d2_GetControlValue(building_info_control);
+			io_GameOptions.io_OptHelpEvents = d2_GetControlValue(help_events_control);
+			io_GameOptions.io_OptHints = d2_GetControlValue(hints_control);
+			io_GameOptions.io_OptPanelHelp = d2_GetControlValue(panel_help_control);
 			frame_flags_or_panel_mode = d2_GetControlValue(panel_mode_control);
-			if (frame_flags_or_panel_mode != (*(unsigned int*) &io_OptPanelMode & 0xff)) {
-				io_OptPanelMode = d2_GetControlValue(panel_mode_control);
+			if (frame_flags_or_panel_mode != (*(unsigned int*) &io_GameOptions.io_OptPanelMode & 0xff)) {
+				io_GameOptions.io_OptPanelMode = d2_GetControlValue(panel_mode_control);
 				d2_SetFormVisibility(dialog_id, 0);
 				if (*(unsigned char*) &gm_InWorldHud) {
 					d2_DestroyAllHudPanels();
@@ -2604,7 +2780,7 @@ int d2_AddMenuOptionButton(int option, int text, int window)
 	int control;
 
 	control = d2_AddWindowTextButton(0x20, option * 46 + 10, 0xbf, text, window);
-	((D2_GUI_CONTROL*) d2_Controls)[control].value_06c = 1;
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[control].value_06c = 1;
 	d2_SetElementWidth(control, 300);
 	return control;
 }
@@ -2618,22 +2794,38 @@ void d2_EnterMenuScreen(void)
 	void* node;
 	int flags;
 
-	flags = (main_LoopFlags & 0xffffdfff) | 0x100000;
-	node = d2_StartScreenFade(0, 0, (int) d2_ViewportWidth, (int) d2_ScreenHeight, "BLACK", 0x1e, 1);
+	flags = (hud_State.main_LoopFlags & 0xffffdfff) | 0x100000;
+	node = d2_StartScreenFade(
+		0,
+		0,
+		(int) d2_ViewportWidth,
+		(int) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		"BLACK",
+		0x1e,
+		1
+	);
 	while ((*(unsigned char*) node & 4) == 0) {
 		main_RunFrameLoop(0, flags);
 	}
-	d2_DirtyMinX = 0;
-	d2_DirtyMaxX = (int) d2_ViewportWidth;
-	d2_DirtyMaxY = 0;
-	d2_DirtyMinY = (int) d2_ScreenHeight;
-	main_LoopFlags = 0x24087;
+	d2_BoundsBlock.d2_DirtyMinX = 0;
+	d2_BoundsBlock.d2_DirtyMaxX = (int) d2_ViewportWidth;
+	d2_BoundsBlock.d2_DirtyMaxY = 0;
+	d2_BoundsBlock.d2_DirtyMinY = (int) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
+	hud_State.main_LoopFlags = 0x24087;
 	d2_MarkDialogFormControls(1);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x794);
 	d2_ReleaseOverlaySprite(node);
 	d2_UpdateHudVisibility(0);
-	d2_StartScreenFade(0, 0, (int) d2_ViewportWidth, (int) d2_ScreenHeight, "BLACK", 0x32, 0xa);
+	d2_StartScreenFade(
+		0,
+		0,
+		(int) d2_ViewportWidth,
+		(int) (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		"BLACK",
+		0x32,
+		0xa
+	);
 }
 
 /* ADDRESS: GOLD 0x005d71d0 */
@@ -2643,7 +2835,15 @@ void d2_RestoreHudAfterPause(void)
 {
 	unsigned char* fade;
 
-	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x1e, 1);
+	fade = d2_StartScreenFade(
+		0,
+		0,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		"BLACK",
+		0x1e,
+		1
+	);
 	while (!(*fade & 4)) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -2657,16 +2857,24 @@ void d2_RestoreHudAfterPause(void)
 #endif
 		return;
 	}
-	d2_DirtyMinX = d3_ViewportRight_2;
-	d2_DirtyMaxX = d3_ViewportLeft_2;
-	d2_DirtyMaxY = d3_ViewportTop_2;
-	d2_DirtyMinY = d3_ViewportBottom_2;
+	d2_BoundsBlock.d2_DirtyMinX = d3_ViewportRight_2;
+	d2_BoundsBlock.d2_DirtyMaxX = d3_ViewportLeft_2;
+	d2_BoundsBlock.d2_DirtyMaxY = d3_ViewportTop_2;
+	d2_BoundsBlock.d2_DirtyMinY = d3_ViewportBottom_2;
 	d2_ClearScreen();
 	d2_UpdateHudVisibility(1);
 	d2_RestoreHudPanels();
 	d2_MarkDialogFormControls(0);
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x32, 0xa);
+	d2_StartScreenFade(
+		0,
+		0,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		"BLACK",
+		0x32,
+		0xa
+	);
 }
 
 /* Fills the 160x120 preview from the screen. The original client samples 320x240 first. */
@@ -2805,6 +3013,9 @@ void ls_CaptureSavePreview(void)
 	Rect src;
 	Rect dst;
 	TexDesc d;
+#ifdef small
+#undef small
+#endif
 	Tex* small;
 	Tex* big;
 	int x;
@@ -2818,18 +3029,27 @@ void ls_CaptureSavePreview(void)
 	small = d2_CreateSurface(&d, 0);
 	memset(&d, 0, sizeof(d));
 	d.w = d2_ViewportWidth;
-	d.h = d2_ScreenHeight;
-	d.fmt = d3_RenderPixelFormat;
+	d.h = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
+	d.fmt = d8_vesa_Globals.d3_RenderPixelFormat;
 	big = d2_CreateSurface(&d, 0);
 	src.left = 0;
 	src.top = 0x40;
 	src.right = d2_ViewportWidth - 0xa0;
-	src.bottom = d2_ScreenHeight - 0x40;
+	src.bottom = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 0x40;
 	dst.left = 0;
 	dst.right = 0xa0;
 	dst.top = 0;
 	dst.bottom = 0x78;
-	d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, d2_ScreenSurface, 0, 0, (int) big);
+	d2_BlitSurfaceToSurface(
+		0,
+		0,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		d2_ScreenSurface,
+		0,
+		0,
+		(int) big
+	);
 	D3DXLoadSurfaceFromSurface(small->surf, 0, &dst, big->surf, 0, &src, 4, 0xff000000);
 	d2_LockSurface(small);
 	k = 0;
@@ -2946,7 +3166,8 @@ int ls_CanSaveGame(void)
 
 	canSave = 1;
 	if (*(&gm_InWorldHud) != 0) {
-		for (entity = (unsigned char*) gm_EntitySlotTable + 2; (int) entity < (int) gm_EntitySlotTable + 0x65402;
+		for (entity = (unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 2;
+			 (int) entity < (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x65402;
 			 entity += 0x21c) {
 			if (entity[6] > 0 && (entity[0] == 6 || entity[0] == 7) && *(int*) (entity + 0x20a) != -1) {
 				canSave = 0;
@@ -2971,11 +3192,11 @@ void ls_QuickSave(void)
 
 	if (gm_ClientModeFlags & 4) {
 		if (!(gm_ClientModeFlags & 0x10)) {
-			d2_ShowStatusBanner(txt_TextEntries[7354]);
+			d2_ShowStatusBanner(txt_TextTable.txt_TextEntries[7354]);
 			return;
 		}
 		if (ls_CanSaveGame() == 0) {
-			d2_ShowStatusBanner((char*) ((int) txt_TextEntries[7353]));
+			d2_ShowStatusBanner((char*) ((int) txt_TextTable.txt_TextEntries[7353]));
 			return;
 		}
 		memset(&s, 0, sizeof(s));
@@ -3009,21 +3230,21 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 	int receivedPeerCount;
 
 	saveHeaderCrc = 0;
-	main_LoopFlags |= 0x20000;
+	hud_State.main_LoopFlags |= 0x20000;
 	for (peerIndex = 0; peerIndex < 8; peerIndex++) {
-		ls_NetSavePeerChecksums[peerIndex].id = -1;
+		((Peer*) loadsave_Storage.ls_NetSavePeerChecksums)[peerIndex].id = -1;
 	}
 	if (gm_ClientModeFlags & 4) {
-		cm_SaveGameAndWait(main_LoopFlags, txt_TextEntries[7355]);
+		cm_SaveGameAndWait(hud_State.main_LoopFlags, txt_TextTable.txt_TextEntries[7355]);
 		gm_PlayerCount = 0;
 		for (peerIndex = 0; peerIndex < 768; peerIndex++) {
-			if (((ENTITY_RECORD*) gm_EntitySlotTable)[peerIndex].entity_index != 0xffff &&
-				(((ENTITY_RECORD*) gm_EntitySlotTable)[peerIndex].entity_state == 6 ||
-				 ((ENTITY_RECORD*) gm_EntitySlotTable)[peerIndex].entity_state == 7)) {
+			if (((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[peerIndex].entity_index != 0xffff &&
+				(((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[peerIndex].entity_state == 6 ||
+				 ((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[peerIndex].entity_state == 7)) {
 				gm_PlayerCount++;
 			}
 		}
-		strcpy(ls_CurrentSaveTitle, saveTitle);
+		strcpy(d2_NewGameSlots.ls_CurrentSaveTitle, saveTitle);
 		ls_SaveSlotIndex = (*(char*) &cm_SaveRequestSlot);
 		ls_LoadSavePreview("Gamedata/cities/standard.scr");
 		sprintf(networkSavePath, "Gamedata\\network\\%s.SAV", saveName);
@@ -3039,20 +3260,21 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 			CloseVfsStream(saveStream);
 		}
 		memset(&saveHello, 0, sizeof(saveHello));
-		saveHello.sender_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+		saveHello.sender_entity_id =
+			((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 		saveHello.save_header_crc = saveHeaderCrc;
 		cm_RequestSysMessage(0x10, &saveHello);
 		receivedPeerCount = 0;
 		while (receivedPeerCount < gm_PlayerCount) {
 			receivedPeerCount = 0;
 			for (peerIndex = 0; peerIndex < 8; peerIndex++) {
-				if (ls_NetSavePeerChecksums[peerIndex].id != -1) {
+				if (((Peer*) loadsave_Storage.ls_NetSavePeerChecksums)[peerIndex].id != -1) {
 					receivedPeerCount++;
 				}
 			}
 			cm_StepCommandQueue();
 		}
-		cm_SaveGameAndWait(main_LoopFlags, txt_TextEntries[7355]);
+		cm_SaveGameAndWait(hud_State.main_LoopFlags, txt_TextTable.txt_TextEntries[7355]);
 		sprintf(networkSavePath, "Gamedata\\network\\%s.SRV", saveName);
 		ls_SaveGame(networkSavePath, saveTitle, 6);
 		sprintf(networkSavePath, "Gamedata\\network\\%s.SAV", saveName);
@@ -3087,8 +3309,8 @@ void d2_RunPauseOptionsMenu(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_ResetUiInputAndBounds();
 	d2_SetForm(0, 0);
-	load_button = d2_AddMenuOptionButton(0, (int) txt_TextEntries[7260], d2_CurrentWindowId);
-	save_button = d2_AddMenuOptionButton(1, (int) txt_TextEntries[7261], d2_CurrentWindowId);
+	load_button = d2_AddMenuOptionButton(0, (int) txt_TextTable.txt_TextEntries[7260], d2_CurrentWindowId);
+	save_button = d2_AddMenuOptionButton(1, (int) txt_TextTable.txt_TextEntries[7261], d2_CurrentWindowId);
 	if (gm_ClientModeFlags & 4) {
 		d2_SetElementEnabled(load_button, 0);
 		if (!(gm_ClientModeFlags & 0x10)) {
@@ -3101,14 +3323,14 @@ void d2_RunPauseOptionsMenu(void)
 		d2_SetElementEnabled(save_button, 0);
 	}
 	main_PauseMenuOpen = 1;
-	game_options_button = d2_AddMenuOptionButton(2, (int) txt_TextEntries[7262], d2_CurrentWindowId);
-	graphics_options_button = d2_AddMenuOptionButton(3, (int) txt_TextEntries[7263], d2_CurrentWindowId);
-	sound_options_button = d2_AddMenuOptionButton(4, (int) txt_TextEntries[7264], d2_CurrentWindowId);
-	quit_button = d2_AddMenuOptionButton(5, (int) txt_TextEntries[7265], d2_CurrentWindowId);
+	game_options_button = d2_AddMenuOptionButton(2, (int) txt_TextTable.txt_TextEntries[7262], d2_CurrentWindowId);
+	graphics_options_button = d2_AddMenuOptionButton(3, (int) txt_TextTable.txt_TextEntries[7263], d2_CurrentWindowId);
+	sound_options_button = d2_AddMenuOptionButton(4, (int) txt_TextTable.txt_TextEntries[7264], d2_CurrentWindowId);
+	quit_button = d2_AddMenuOptionButton(5, (int) txt_TextTable.txt_TextEntries[7265], d2_CurrentWindowId);
 	if (!(gm_ClientModeFlags & 4)) {
 		tb_TimerPaused = 1;
 	}
-	resume_button = d2_AddMenuOptionButton(7, (int) txt_TextEntries[7266], d2_CurrentWindowId);
+	resume_button = d2_AddMenuOptionButton(7, (int) txt_TextTable.txt_TextEntries[7266], d2_CurrentWindowId);
 	radio_group_id = d2_CreateRadioGroup(
 		7,
 		load_button,
@@ -3125,10 +3347,10 @@ void d2_RunPauseOptionsMenu(void)
 	snd_StopMarketAmbient();
 	while (main_RunFrameLoop((int) d2_RunPauseOptionsMenu, 0x24087)) {
 		d2_UpdateRadioGroup(radio_group_id);
-		if (io_RightButtonReleased || *(unsigned char*) &io_LastKeyScancode == 1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) || *(unsigned char*) &io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (io_LeftButtonPressed) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18))) {
 			clicked_element_id = d2_CurrentElementId;
 			if (clicked_element_id != -1) {
 				if (clicked_element_id == load_button) {
@@ -3199,9 +3421,11 @@ void d2_RunPauseOptionsMenu(void)
 	d2_ClearRadioGroup(radio_group_id);
 	d2_DestroyForm(dialog);
 #if defined(REBREW_GOLD)
-	msx_SetAmbientVolume((unsigned int) msx_AudioVolumeSettings[1]);
+	msx_SetAmbientVolume((unsigned int) io_GameOptions.msx_AudioVolumeSettings[1]);
 #else
-	((void (*)(void*)) msx_SetAmbientVolume)((void*) (unsigned int) *(unsigned char*) (msx_AudioVolumeSettings + 0x1));
+	((void (*)(void*)) msx_SetAmbientVolume)(
+		(void*) (unsigned int) *(unsigned char*) (io_GameOptions.msx_AudioVolumeSettings + 0x1)
+	);
 #endif
 	d3snd_AmbientEnabled = ambient_was_enabled;
 	snd_PlayMarketAmbient();
@@ -3223,16 +3447,17 @@ void d2_ShowOptionsMenu(void)
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 1);
-	b1 = d2_AddMenuOptionButton(1, (int) txt_TextEntries[7262], d2_CurrentWindowId);
-	b2 = d2_AddMenuOptionButton(2, (int) txt_TextEntries[7263], d2_CurrentWindowId);
-	b3 = d2_AddMenuOptionButton(3, (int) txt_TextEntries[7264], d2_CurrentWindowId);
+	b1 = d2_AddMenuOptionButton(1, (int) txt_TextTable.txt_TextEntries[7262], d2_CurrentWindowId);
+	b2 = d2_AddMenuOptionButton(2, (int) txt_TextTable.txt_TextEntries[7263], d2_CurrentWindowId);
+	b3 = d2_AddMenuOptionButton(3, (int) txt_TextTable.txt_TextEntries[7264], d2_CurrentWindowId);
 	p = d2_CreateRadioGroup(3, b1, b2, b3);
 	while (main_RunFrameLoop((int) d2_ShowOptionsMenu, 0x24087) != 0) {
-		if (io_RightButtonReleased != 0 || (*(unsigned char*) &io_LastKeyScancode) == 1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
+			(*(unsigned char*) &io_LastKeyCode) == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 		d2_UpdateRadioGroup(p);
-		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 && d2_CurrentElementId != -1) {
 			if (d2_CurrentElementId == b1) {
 				d2_SetFormVisibility(h, 0);
 				d2_ShowGameOptions();

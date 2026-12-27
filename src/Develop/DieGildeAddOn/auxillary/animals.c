@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_scene_lookup.h"
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
@@ -27,8 +29,6 @@ typedef struct {
 	int n;
 } pickctx;
 
-extern char gm_GameTime[];
-extern unsigned char d3_GfxDetails;
 int gm_GetSeason(char*);
 void d3_SelectSceneContext(int, int);
 unsigned short gm_RandomMod(unsigned short);
@@ -112,13 +112,13 @@ void gm_UpdateAmbientAnimals(void)
 	AMBIENT_ANIMAL_SLOT* animal_slot;
 
 	saved = d3_CurrentContextIndex;
-	season = gm_GetSeason(gm_GameTime);
+	season = gm_GetSeason(((char*) (&gm_ClockTimestampNow)));
 	d3_SelectSceneContext(0, 1);
-	if (d3_GfxDetails == 0) {
+	if (io_GameOptions.d3_GfxDetails == 0) {
 		lim = 0;
 	}
 	else {
-		lim = d3_GfxDetails == 1 ? 0x10 : 0x20;
+		lim = io_GameOptions.d3_GfxDetails == 1 ? 0x10 : 0x20;
 	}
 	if (((unsigned int) gm_GameTicks) > gm_AmbientAnimalSpawnTick + 0x15e) {
 		if ((int) gm_RandomMod(lim * 2) - lim > gm_ActiveAmbientAnimalCount && season != 3) {

@@ -134,7 +134,7 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "First fragment missing, or a later link missing (cm_IsQueuedCommandComplete:32).",
+      "doc": "First fragment missing, or a later link missing (cm_IsQueuedCommandComplete:33).",
       "src": "cm_IsQueuedCommandComplete:19"
     },
     {
@@ -144,7 +144,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_IsQueuedCommandComplete:36",
+      "src": "cm_IsQueuedCommandComplete:37",
       "doc": "All pieces are already there on the first look."
     },
     {
@@ -154,7 +154,7 @@
       "actions": [
         "present++"
       ],
-      "src": "cm_EnqueueCommand:14",
+      "src": "cm_EnqueueCommand:15",
       "doc": "Another piece of the attachment arrives from the network."
     },
     {
@@ -164,7 +164,7 @@
       "actions": [
         "present++"
       ],
-      "src": "cm_EnqueueCommand:14",
+      "src": "cm_EnqueueCommand:15",
       "doc": "Another piece arrives while the command is waiting."
     },
     {
@@ -175,7 +175,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_IsQueuedCommandComplete:36",
+      "src": "cm_IsQueuedCommandComplete:37",
       "doc": "The last missing piece has arrived, so the command may run on this pass."
     },
     {

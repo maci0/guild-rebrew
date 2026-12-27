@@ -1,5 +1,9 @@
 /* clang-format off */
 #include "Develop/client_types.h"
+#include "Units/units_storage.h"
+#include "Units/d2.v1/d2_storage.h"
+#include "DieGildeAddOn/windows/windows_storage.h"
+#include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -23,9 +27,8 @@ int* d2_CreateTutorialChapter4(void);
 int* d2_CreateTutorialChapter5(void);
 
 extern int tp_d2_ActiveHudSlot;
-extern int d2_TutorialStateData[32];
 
-int* const d2_TutorialState = d2_TutorialStateData;
+int* const d2_TutorialState = message_filter_Storage.d2_TutorialStateData;
 const int d2_TutorialChapterCount = 5;
 int d2_TutorialSampleBanks[6] = {0};
 char* d2_TutorialNodeList = 0;
@@ -258,7 +261,7 @@ int d2_StepTutorialStateMachine(void)
 		return -4;
 	}
 	if (tp_d2_ActiveHudSlot == *(int*) (d2_TutorialState[7] + 0x74) && d2_TutorialState[0] != 2) {
-		if (d3_CameraAnimating != 0 || d2_InsideBuildingActive != 0) {
+		if (d3_CameraAnimating != 0 || d2_InsideBuildingActive.active != 0) {
 			goto ret0;
 		}
 		d2_SetOverlayAnimation(0, 0);
@@ -279,7 +282,7 @@ int d2_StepTutorialStateMachine(void)
 	if (d3_CameraAnimating != 0) {
 		return 0;
 	}
-	if (d2_InsideBuildingActive != 0) {
+	if (d2_InsideBuildingActive.active != 0) {
 		return 0;
 	}
 	switch (d2_TutorialState[0]) {
@@ -454,7 +457,7 @@ int d2_StepTutorialStateMachine(void)
 		if (*(int*) (d2_TutorialState[6] + 0x24) == 0) {
 			break;
 		}
-		d2_ShowStatusBanner(*(char**) (*(int*) (d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextEntries));
+		d2_ShowStatusBanner(*(char**) (*(int*) (d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextTable.txt_TextEntries));
 		if (*(int*) (d2_TutorialState[6] + 0x28) != 0) {
 			if (d2_TutorialState[5] != 0) {
 				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
@@ -486,7 +489,7 @@ int d2_StepTutorialStateMachine(void)
 		if (*(int*) (d2_TutorialState[6] + 0x24) == 0) {
 			break;
 		}
-		d2_ShowStatusBanner(*(char**) (*(int*) (d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextEntries));
+		d2_ShowStatusBanner(*(char**) (*(int*) (d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextTable.txt_TextEntries));
 		if (*(int*) (d2_TutorialState[6] + 0x28) != 0) {
 			if (d2_TutorialState[5] != 0) {
 				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
@@ -771,7 +774,7 @@ int d2_CheckTutMsg1aNotCat12Node74(int* msg)
 	if (*msg == 0x1a) {
 		e = (unsigned char*) msg[1];
 		if (e != 0) {
-			if (((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category) == 0x12 &&
+			if (((char) ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e].category) == 0x12 &&
 				*((short*) sv_SelectedBuilding) == 0x74) {
 				return 0;
 			}
@@ -785,14 +788,16 @@ int d2_CheckTutMsg1aNotCat12Node74(int* msg)
 int d2_CheckTutCh2RathausGate(int* msg)
 {
 	if (msg[0] == 0x19 && msg[1] != 0) {
-		if (((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) msg[1]].category)) == 0xf &&
+		if (((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) msg[1]].category)) ==
+				0xf &&
 			msg[3] == 0x10e) {
 			return 1;
 		}
 		return 0;
 	}
 	if (msg[0] == 0x1a && msg[1] != 0) {
-		if (((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) msg[1]].category)) == 0xf &&
+		if (((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) msg[1]].category)) ==
+				0xf &&
 			*((short*) sv_SelectedBuilding) == 0x10e) {
 			return 0;
 		}
@@ -809,7 +814,8 @@ int d2_CheckTutCh2RathausAction110(int* msg)
 
 	if (*msg == 0x19) {
 		e = (unsigned char*) msg[1];
-		if (e != 0 && ((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category) == 0xf && msg[3] == 0x110) {
+		if (e != 0 && ((char) ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e].category) == 0xf &&
+			msg[3] == 0x110) {
 			return 1;
 		}
 	}
@@ -835,7 +841,7 @@ int d2_AllowTutCh2RathausMsg19(int* msg)
 
 	if (*msg == 0x19) {
 		e = (unsigned char*) msg[1];
-		if (e != 0 && ((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category)) != 0xf) {
+		if (e != 0 && ((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e].category)) != 0xf) {
 			return 0;
 		}
 	}
@@ -852,7 +858,7 @@ int d2_AllowTutCh2Cat0fOr02Msg19(int* msg)
 	if (*msg == 0x19) {
 		e = (unsigned char*) msg[1];
 		if (e != 0) {
-			t = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e];
+			t = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e];
 			if ((char) ((BUILDING_PROTOTYPE*) t)->category != 0xf && (char) ((BUILDING_PROTOTYPE*) t)->category != 2) {
 				return 0;
 			}
@@ -871,7 +877,7 @@ int d2_AllowTutCh2Cat0fOr02Or12Msg19(int* msg)
 	if (*msg == 0x19) {
 		e = (unsigned char*) msg[1];
 		if (e != 0) {
-			t = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e];
+			t = (char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e];
 			if (((char) (((BUILDING_PROTOTYPE*) t)->category)) != 0xf &&
 				((char) (((BUILDING_PROTOTYPE*) t)->category)) != 2 &&
 				((char) (((BUILDING_PROTOTYPE*) t)->category)) != 0x12) {
@@ -926,7 +932,8 @@ int d2_UpdateTutCh1FocusStep(int* ev)
 /* ADDRESS: GOLDDE 0x005767d0 */
 int d2_UpdateTutCh1Cat0aStep(int* ev)
 {
-	if (ev[0] == 0xd && ev[1] != 0 && ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) ev[1]].category == 0xa) {
+	if (ev[0] == 0xd && ev[1] != 0 &&
+		((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) ev[1]].category == 0xa) {
 		((struct fsm*) d2_TutorialState)->state = 0xb;
 		((struct fsm*) d2_TutorialState)->next = 0xb;
 		((struct fsm*) d2_TutorialState)->since = gm_GameTicks;
@@ -1041,7 +1048,8 @@ int d2_UpdateTutCh2Action110Step(int* msg)
 int d2_UpdateTutCh2Cat0dStep(int* m)
 {
 	if (m[0] == 0x1b && m[1] != 0 && d2_TutorialState[1] == 4) {
-		if (((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0xd) {
+		if (((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) m[1]].category)) ==
+			0xd) {
 			d2_TutorialState[0] = 0xa;
 			d2_TutorialState[1] = 0xa;
 			d2_TutorialState[3] = gm_GameTicks;
@@ -1050,7 +1058,7 @@ int d2_UpdateTutCh2Cat0dStep(int* m)
 	}
 	else if (
 		m[0] == 0x1c && m[1] != 0 &&
-		((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0xd
+		((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0xd
 	) {
 		d2_TutorialState[0] = 0xb;
 		d2_TutorialState[1] = 0xb;
@@ -1074,6 +1082,22 @@ void d2_InitTutCh2GildeStep(int mode)
 	}
 }
 
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDETL 0x005650b0 */
+/* ADDRESS: GOLDDE 0x00576a80 */
+void d2_FocusTutorialBuilding0x0a(int step)
+{
+	void* entry;
+
+	if (step == 1) {
+		entry = gm_StartFilteredEntitySearch(1, 5, 0xa);
+		if (entry != 0) {
+			d2_EnterBuildingObjekt((char*) entry, -1, "");
+		}
+	}
+}
+#endif
+
 /* ADDRESS: GOLDDETL 0x005650e0 */
 /* ADDRESS: GOLDDE 0x00576ab0 */
 int d2_UpdateTutCh2Node13Step(int* m)
@@ -1095,9 +1119,8 @@ int d2_UpdateTutCh2Node13Step(int* m)
 	return 3;
 }
 
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0057f3b0 */
-/* ADDRESS: GOLDDETL 0x005650b0 */
-/* ADDRESS: GOLDDE 0x00576a80 */
 /* ADDRESS: GOLD 0x00576d40 */
 void d2_FocusTutorialBuilding0x0a(int step)
 {
@@ -1110,6 +1133,7 @@ void d2_FocusTutorialBuilding0x0a(int step)
 		}
 	}
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x00565180 */
 /* ADDRESS: GOLDDE 0x00576b50 */
@@ -1136,8 +1160,9 @@ int d2_UpdateTutCh4Cat12Msg10Step(int* ev)
 	struct item* p;
 
 	if (ev[0] == 0x2b && (p = (struct item*) ev[1]) != 0) {
-		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->good].category == 0x12 && p->owner == gm_LocalPlayerSlot &&
-			(*(struct fsm**) &d2_TutorialState)->flag == 0 && (ev[3] == 0xc || ev[3] == 0x1df)) {
+		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[p->good].category == 0x12 &&
+			p->owner == gm_LocalPlayerSlot && (*(struct fsm**) &d2_TutorialState)->flag == 0 &&
+			(ev[3] == 0xc || ev[3] == 0x1df)) {
 			(*(struct fsm**) &d2_TutorialState)->flag = 1;
 			(*(struct fsm**) &d2_TutorialState)->next = 0xa;
 			(*(struct fsm**) &d2_TutorialState)->state = (*(struct fsm**) &d2_TutorialState)->next;
@@ -1145,7 +1170,8 @@ int d2_UpdateTutCh4Cat12Msg10Step(int* ev)
 		}
 	}
 	else if (ev[0] == 0x10 && (p = (struct item*) ev[1]) != 0) {
-		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->good].category == 0x12 && p->owner == gm_LocalPlayerSlot) {
+		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[p->good].category == 0x12 &&
+			p->owner == gm_LocalPlayerSlot) {
 			if (ev[2] == 0 && (*(struct fsm**) &d2_TutorialState)->flag == 0) {
 				(*(struct fsm**) &d2_TutorialState)->next = 9;
 			}
@@ -1170,7 +1196,8 @@ int d2_UpdateTutCh4Cat12Msg10Step(int* ev)
 int d2_CheckTutCh4Cat12Action0cGate(int* m)
 {
 	if (m[0] == 0x2b && m[1] != 0 &&
-		((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0x12 &&
+		((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) m[1]].category)) ==
+			0x12 &&
 		*(short*) (m[1] + 0x27) == (*(short*) &gm_LocalPlayerSlot) && (m[3] == 0xc || m[3] == 0x1df)) {
 		return 1;
 	}
@@ -1187,8 +1214,9 @@ int d2_UpdateTutCh4Cat12Msg11Step(int* ev)
 	struct item* p;
 
 	if (ev[0] == 0x2b && (p = (struct item*) ev[1]) != 0) {
-		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->good].category == 0x12 && p->owner == gm_LocalPlayerSlot &&
-			(*(struct fsm**) &d2_TutorialState)->flag == 0 && (ev[3] == 0x79 || ev[3] == 0x7a || ev[3] == 0x78)) {
+		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[p->good].category == 0x12 &&
+			p->owner == gm_LocalPlayerSlot && (*(struct fsm**) &d2_TutorialState)->flag == 0 &&
+			(ev[3] == 0x79 || ev[3] == 0x7a || ev[3] == 0x78)) {
 			(*(struct fsm**) &d2_TutorialState)->flag = 1;
 			(*(struct fsm**) &d2_TutorialState)->next = 0xa;
 			(*(struct fsm**) &d2_TutorialState)->state = (*(struct fsm**) &d2_TutorialState)->next;
@@ -1196,7 +1224,8 @@ int d2_UpdateTutCh4Cat12Msg11Step(int* ev)
 		}
 	}
 	else if (ev[0] == 0x11 && (p = (struct item*) ev[1]) != 0) {
-		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->good].category == 0x12 && p->owner == gm_LocalPlayerSlot) {
+		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[p->good].category == 0x12 &&
+			p->owner == gm_LocalPlayerSlot) {
 			if (ev[2] == 0 && (*(struct fsm**) &d2_TutorialState)->flag == 0) {
 				(*(struct fsm**) &d2_TutorialState)->next = 9;
 			}
@@ -1221,7 +1250,8 @@ int d2_UpdateTutCh4Cat12Msg11Step(int* ev)
 int d2_CheckTutCh4Cat12Action78Gate(int* m)
 {
 	if (m[0] == 0x2b && m[1] != 0 &&
-		((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0x12 &&
+		((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) m[1]].category)) ==
+			0x12 &&
 		*(short*) (m[1] + 0x27) == (*(short*) &gm_LocalPlayerSlot) && (m[3] == 0x79 || m[3] == 0x7a || m[3] == 0x78)) {
 		return 1;
 	}
@@ -1235,8 +1265,8 @@ int d2_UpdateTutCh4Cat02Msg10Step(int* ev)
 	struct item* p;
 
 	if (ev[0] == 0x2b && (p = (struct item*) ev[1]) != 0) {
-		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->good].category == 2 && p->owner == gm_LocalPlayerSlot &&
-			(*(struct fsm**) &d2_TutorialState)->flag == 0 &&
+		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[p->good].category == 2 &&
+			p->owner == gm_LocalPlayerSlot && (*(struct fsm**) &d2_TutorialState)->flag == 0 &&
 			(ev[3] == 5 || ev[3] == 2 || ev[3] == 0xd || ev[3] == 8)) {
 			(*(struct fsm**) &d2_TutorialState)->flag = 1;
 			(*(struct fsm**) &d2_TutorialState)->next = 0xa;
@@ -1245,7 +1275,8 @@ int d2_UpdateTutCh4Cat02Msg10Step(int* ev)
 		}
 	}
 	else if (ev[0] == 0x10 && (p = (struct item*) ev[1]) != 0) {
-		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->good].category == 2 && p->owner == gm_LocalPlayerSlot) {
+		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[p->good].category == 2 &&
+			p->owner == gm_LocalPlayerSlot) {
 			if (ev[2] == 0 && (*(struct fsm**) &d2_TutorialState)->flag == 0) {
 				(*(struct fsm**) &d2_TutorialState)->next = 9;
 			}
@@ -1270,7 +1301,7 @@ int d2_UpdateTutCh4Cat02Msg10Step(int* ev)
 int d2_CheckTutCh4Cat02ActionGate(int* m)
 {
 	if (m[0] == 0x2b && m[1] != 0 &&
-		((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 2 &&
+		((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 2 &&
 		*(short*) (m[1] + 0x27) == (*(short*) &gm_LocalPlayerSlot) &&
 		(m[3] == 5 || m[3] == 2 || m[3] == 0xd || m[3] == 8)) {
 		return 1;
@@ -1287,7 +1318,7 @@ void d2_GrantTutorialGold(int a)
 {
 	if (a == 0) {
 		cm_RequestTransferCurrencyNoKill(
-			*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+			*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id,
 			-1,
 			0,
 			0x2bc0
@@ -1325,7 +1356,7 @@ void cm_SendPlayerReturnToBuilding(int unused)
 		return;
 	}
 	idx = 0;
-	cursor = gm_EntitySlotTable + 0x16c;
+	cursor = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x16c;
 	for (;;) {
 		rec = *(char**) cursor;
 		if (rec != 0 && *(unsigned short*) (rec + 0x27) == gm_LocalPlayerSlot) {
@@ -1333,11 +1364,11 @@ void cm_SendPlayerReturnToBuilding(int unused)
 		}
 		cursor += sizeof(ENTITY_RECORD);
 		idx++;
-		if ((int) cursor >= (int) (gm_EntitySlotTable + 0x6556c)) {
+		if ((int) cursor >= (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x6556c)) {
 			return;
 		}
 	}
-	slot = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[idx];
+	slot = (ENTITY_SLOT*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx];
 	if (slot == 0) {
 		return;
 	}
@@ -1356,7 +1387,8 @@ int d2_CheckTutCh3Cat0aBuildGate(int* m)
 		return 1;
 	}
 	if (d2_TutorialState[14] >= 1 && m[1] != 0 && m[0] == 0x24) {
-		if (((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category) == 0xa) {
+		if (((char) ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) m[1]].category) ==
+			0xa) {
 			d2_TutorialState[14] = 2;
 			return 1;
 		}
@@ -1374,7 +1406,8 @@ void d2_GrantTutorialLumber(int a)
 	if (a == 0) {
 		e = gm_FindCityItemHolder(0x155);
 		cm_RequestTransferCurrencyNoKill(
-			*(int*) (gm_EntityIdField + *(unsigned short*) ((char*) &gm_LocalPlayerSlot) * 0x21c),
+			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+					 *(unsigned short*) ((char*) &gm_LocalPlayerSlot) * 0x21c),
 			-1,
 			0,
 			0x2bc0
@@ -1444,7 +1477,8 @@ int d2_CheckTutCh3Cat12BuyGate(int* m)
 		return 1;
 	}
 	if (d2_TutorialState[14] >= 2 && m[1] != 0 && m[0] == 0x24 &&
-		((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0x12 &&
+		((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) m[1]].category)) ==
+			0x12 &&
 		*(short*) (m[1] + 0x27) == (*(short*) &gm_LocalPlayerSlot)) {
 		d2_TutorialState[14] = 3;
 		return 1;
@@ -1531,8 +1565,8 @@ void d2_FocusTutorialBuilding0x12(int a)
 
 	if (a == 0) {
 		if (((unsigned char*) d2_VisitedBuilding) == 0 ||
-			((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*((unsigned char*) d2_VisitedBuilding)].category)) !=
-				0x12) {
+			((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*((unsigned char*) d2_VisitedBuilding)]
+						 .category)) != 0x12) {
 			e = (char*) gm_StartFilteredEntitySearch(1, 5, 0x12);
 			if (e != 0) {
 				r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x74);
@@ -1553,7 +1587,8 @@ void d2_FocusTutorialBuilding0x02(int a)
 
 	if (a == 0) {
 		if (((unsigned char*) d2_VisitedBuilding) == 0 ||
-			((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*((unsigned char*) d2_VisitedBuilding)].category) != 2) {
+			((char) ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*((unsigned char*) d2_VisitedBuilding)]
+				 .category) != 2) {
 			e = (char*) gm_StartFilteredEntitySearch(2, 5, 2, 4, gm_LocalPlayerSlot);
 			if (e != 0) {
 				r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x13);
@@ -1571,7 +1606,7 @@ void d2_GrantTutorialCh5Reward(int a)
 {
 	char* p;
 
-	p = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
+	p = ((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]);
 	if (a == 0) {
 		cm_RequestChangeBits(*&((ENTITY_RECORD_VIEW*) p)->entity_id, 0x1c8, 4, 0x4000, 0);
 		cm_RequestTransferCurrencyNoKill(*&((ENTITY_RECORD_VIEW*) p)->entity_id, -1, 0, 0x3e80);
@@ -1596,11 +1631,11 @@ void d2_RunTutorialOfficeStep(int action)
 	if (action != 1) {
 		return;
 	}
-	for (index = 0, p = (unsigned char*) ((int) &gm_EntitySlotTable + 0x2);
-		 (int) p < ((int) &gm_EntitySlotTable + 0x65402);
+	for (index = 0, p = (unsigned char*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x2);
+		 (int) p < ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x65402);
 		 p += 0x21c, index++) {
 		if (*p == 5) {
-			slot = (EntityStruct*) ((int) &gm_EntitySlotTable + index * 0x21c);
+			slot = (EntityStruct*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + index * 0x21c);
 			if (amt_SelectOfficeCandidates(slot, 1, value) > 0) {
 				amt_ApplyForOffice((char*) slot, value[0]);
 			}
@@ -1625,14 +1660,14 @@ void d2_SendTutorialTownMsgA0(int a)
 		memset(&msg, 0, sizeof(msg));
 		n = 0;
 		for (i = 0; i < 768; i++) {
-			t = gm_EntitySlotTable[i * 540 + 2];
+			t = ((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2];
 			if (t == 6) {
-				msg.owner = *(int*) (gm_EntitySlotTable + i * 540 + 4);
-				msg.ids[n] = *(int*) (gm_EntitySlotTable + i * 540 + 4);
+				msg.owner = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 4);
+				msg.ids[n] = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 4);
 				n++;
 			}
 			else if (t == 7) {
-				msg.ids[n] = *(int*) (gm_EntitySlotTable + i * 540 + 4);
+				msg.ids[n] = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 4);
 				n++;
 			}
 		}
@@ -1640,10 +1675,10 @@ void d2_SendTutorialTownMsgA0(int a)
 		msg.kind = 1;
 		msg.flags = 0xa0;
 		msg.target = -1;
-		msg.timestamp.a = (*(int*) &gm_GameTime);
-		msg.timestamp.b = (*(int*) &gm_GameTimeHour);
-		msg.timestamp.c = gm_GameTimeSliceDword;
-		msg.timestamp.d = gm_GameTimeTailWord;
+		msg.timestamp.a = (*(int*) &gm_ClockTimestampNow);
+		msg.timestamp.b = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+		msg.timestamp.c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+		msg.timestamp.d = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 		cm_EnqueueStagedPacket(&msg);
 	}
 }
@@ -1772,7 +1807,7 @@ int d2_PollTutorialVoiceDone(void)
 	}
 	p = *(unsigned char**) tp_d2_ActiveHudSlot;
 	if (p != 0 && *p == 0x87) {
-		if (d2_DialogButtonAction != -1) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == d2_TutorialState[8]) {
 				if (d2_TutorialState[5] != 0) {
 					if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
@@ -1783,7 +1818,7 @@ int d2_PollTutorialVoiceDone(void)
 				return 1;
 			}
 		}
-		else if (io_LastKeyScancode == 0x1c) {
+		else if (io_LastKeyCode == 0x1c) {
 			if (d2_TutorialState[5] != 0) {
 				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
 					sb_StopVoice(d2_TutorialState[5], 0);
@@ -1881,7 +1916,7 @@ void d2_OpenTutorialProgress(void)
 	d2_SetForm(d2_TutorialState[26], 0);
 #if defined(REBREW_GOLD)
 	d2_TutorialState[27] = d2_AddWindowValueGauge(
-		(*(short*) (((int) d2_Windows + 0x8) + d2_CurrentWindowId * 964)) / 2 - 200,
+		(*(short*) (((int) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows) + 0x8) + d2_CurrentWindowId * 964)) / 2 - 200,
 		5,
 		0x190,
 		0,
@@ -1892,7 +1927,7 @@ void d2_OpenTutorialProgress(void)
 	);
 #else
 	d2_TutorialState[27] = d2_AddWindowValueGauge(
-		(((int*) d2_WindowMetricsView)[d2_CurrentWindowId * 243]) / 2 - 200,
+		(((int*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows + 0xc)))[d2_CurrentWindowId * 243]) / 2 - 200,
 		5,
 		0x190,
 		0,
@@ -2047,7 +2082,8 @@ int d2_CheckTutorialCueClicked(void)
 	if (*(int*) ((char*) &d2_TutorialActive) == 0) {
 		return -4;
 	}
-	if (*(int*) ((char*) &d2_DialogButtonAction) != -1 && d2_CurrentElementId == d2_TutorialState[19]) {
+	if (*(int*) ((char*) &d2_MouseInputTables.d2_DialogButtonAction) != -1 &&
+		d2_CurrentElementId == d2_TutorialState[19]) {
 		cue_clicked = 1;
 	}
 	else {

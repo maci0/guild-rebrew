@@ -164,7 +164,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPersonDialog:86",
+      "src": "d2_RunPersonDialog:?",
       "doc": "The player dismisses the sheet with the right mouse button."
     },
     {

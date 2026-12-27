@@ -174,7 +174,7 @@
         "ret = 0"
       ],
       "doc": "With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'.",
-      "src": "gm_AllocGebaeude:268"
+      "src": "gm_AllocGebaeude:274"
     },
     {
       "from": "free",
@@ -188,20 +188,20 @@
         "gm_SearchStruct"
       ],
       "doc": "A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument.",
-      "src": "gm_AllocGebaeude:303"
+      "src": "gm_AllocGebaeude:309"
     },
     {
       "from": "allocating",
       "to": "owned",
       "guard": "slot != 0xffff",
       "doc": "The building was created for a character and belongs to that character's slot from the start.",
-      "src": "gm_AllocGebaeude:304"
+      "src": "gm_AllocGebaeude:310"
     },
     {
       "from": "allocating",
       "to": "unowned",
       "doc": "The building was created without an owner, for example a public building.",
-      "src": "gm_AllocGebaeude:304"
+      "src": "gm_AllocGebaeude:310"
     },
     {
       "from": "unowned",
@@ -212,7 +212,7 @@
         "slot = new_slot"
       ],
       "doc": "A previously ownerless building gets a character slot.",
-      "src": "gm_AssignBuildingOwner:28"
+      "src": "gm_AssignBuildingOwner:30"
     },
     {
       "from": "unowned",
@@ -230,7 +230,7 @@
         "slot = new_slot"
       ],
       "doc": "The building moves from one character slot to another.",
-      "src": "gm_AssignBuildingOwner:28"
+      "src": "gm_AssignBuildingOwner:30"
     },
     {
       "from": "owned",

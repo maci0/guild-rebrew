@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <stdio.h>
+#include "DieGildeAddOn/game/game_storage.h"
 #include <string.h>
 #include <time.h>
 #include <windows.h>
@@ -20,8 +21,6 @@ extern void (*err_PanicCallback)(void);
 extern void* g_crash_callback;
 extern unsigned int err_LogOutputFlags;
 extern char g_crash_dump_all_frames;
-extern char err_MessageBuffer[8192];
-extern HWND err_MainWindow;
 extern char err_LogPath[260];
 extern HANDLE err_OutputHandle;
 #else
@@ -29,8 +28,9 @@ void (*err_PanicCallback)(void) = 0;
 void* g_crash_callback = 0;
 unsigned int err_LogOutputFlags = 0;
 char g_crash_dump_all_frames = 0;
-char err_MessageBuffer[8192];
-HWND err_MainWindow;
+#if !defined(REBREW_SERVER)
+ERROR_STORAGE Error_Storage;
+#endif
 char err_LogPath[260];
 HANDLE err_OutputHandle;
 int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers);
@@ -1084,7 +1084,7 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	err_PanicCallback = (void (*)(void)) a;
 	err_LogOutputFlags = d;
 	g_crash_callback = (void*) b;
-	err_MainWindow = (HWND) c;
+	(*(HWND*) (&Error_Storage.err_MainWindow)) = (HWND) c;
 	g_crash_dump_all_frames = (d >> 4) & 1;
 	SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER) CrashDumpUnhandledExceptionFilter);
 	now = time(0);
@@ -1092,7 +1092,7 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	GetModuleFileNameA(0, err_LogPath, 0x104);
 	*strrchr(err_LogPath, 0x5c) = 0;
 	sprintf(
-		err_MessageBuffer,
+		Error_Storage.err_MessageBuffer,
 		"* ------------------------------------------------------------ *\n[%s], Date: %s",
 		path,
 		ctime((long*) &now)
@@ -1120,7 +1120,7 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	}
 	string_cursor = (char*) g_log_level_table;
 	do {
-		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, *(int*) string_cursor);
+		DispatchLogOutput(Error_Storage.err_MessageBuffer, err_LogOutputFlags, *(int*) string_cursor);
 		string_cursor += 4;
 	} while ((int) string_cursor < (int) &g_log_level_table[3]);
 }
@@ -1140,7 +1140,7 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	err_PanicCallback = (void (*)(void)) a;
 	err_LogOutputFlags = d;
 	g_crash_callback = (void*) b;
-	err_MainWindow = (HWND) c;
+	(*(HWND*) (&Error_Storage.err_MainWindow)) = (HWND) c;
 	g_crash_dump_all_frames = (d >> 4) & 1;
 	SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER) CrashDumpClientUnhandledExceptionFilter);
 	now = time(0);
@@ -1148,7 +1148,7 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	GetModuleFileNameA(0, err_LogPath, 0x104);
 	*strrchr(err_LogPath, 0x5c) = 0;
 	sprintf(
-		err_MessageBuffer,
+		Error_Storage.err_MessageBuffer,
 		"* ------------------------------------------------------------ *\n[%s], Date: %s",
 		path,
 		ctime((long*) &now)
@@ -1176,7 +1176,7 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	}
 	string_cursor = (char*) g_log_level_table;
 	do {
-		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, *(int*) string_cursor);
+		DispatchLogOutput(Error_Storage.err_MessageBuffer, err_LogOutputFlags, *(int*) string_cursor);
 		string_cursor += 4;
 	} while ((int) string_cursor < (int) &g_log_level_table[12]);
 }
@@ -1199,7 +1199,7 @@ void ShutdownLogAndErrorHandler(void)
 		err_OutputHandle = 0;
 	}
 	err_PanicCallback = 0;
-	err_MainWindow = 0;
+	(*(HWND*) (&Error_Storage.err_MainWindow)) = 0;
 	err_LogOutputFlags = 0;
 }
 #else
@@ -1218,7 +1218,7 @@ void ShutdownClientLogAndErrorHandler(void)
 		err_OutputHandle = 0;
 	}
 	err_PanicCallback = 0;
-	err_MainWindow = 0;
+	(*(HWND*) (&Error_Storage.err_MainWindow)) = 0;
 	err_LogOutputFlags = 0;
 }
 #endif
@@ -1243,17 +1243,22 @@ void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message)
 		return;
 	}
 	if ((flags & 0xf) != 0) {
-		sprintf(err_MessageBuffer, "FATAL ERROR (%s:%lu):\n%s\n", modulePath, lineNumber, message);
+		sprintf(Error_Storage.err_MessageBuffer, "FATAL ERROR (%s:%lu):\n%s\n", modulePath, lineNumber, message);
 		flags = err_LogOutputFlags;
 	}
 	if ((flags & 0xd) != 0) {
-		DispatchLogOutput(err_MessageBuffer, flags, 1);
+		DispatchLogOutput(Error_Storage.err_MessageBuffer, flags, 1);
 		flags = err_LogOutputFlags;
 	}
 	if ((flags & 2) == 0) {
 		return;
 	}
-	dialogResult = MessageBoxA(err_MainWindow, err_MessageBuffer, "Fatal Error! Abort Program?", 0x124);
+	dialogResult = MessageBoxA(
+		(*(HWND*) (&Error_Storage.err_MainWindow)),
+		Error_Storage.err_MessageBuffer,
+		"Fatal Error! Abort Program?",
+		0x124
+	);
 	if (dialogResult != 6) {
 		return;
 	}
@@ -1277,13 +1282,13 @@ void ReportError(char* modulePath, unsigned int lineNumber, char* message)
 		return;
 	}
 	if (err_LogOutputFlags & 0xf) {
-		sprintf(err_MessageBuffer, "ERROR (%s:%lu):\n%s\n", modulePath, lineNumber, message);
+		sprintf(Error_Storage.err_MessageBuffer, "ERROR (%s:%lu):\n%s\n", modulePath, lineNumber, message);
 	}
 	if (err_LogOutputFlags & 0xd) {
-		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, 1);
+		DispatchLogOutput(Error_Storage.err_MessageBuffer, err_LogOutputFlags, 1);
 	}
 	if (err_LogOutputFlags & 2) {
-		MessageBoxA(err_MainWindow, err_MessageBuffer, "Error!", 0x10030);
+		MessageBoxA((*(HWND*) (&Error_Storage.err_MainWindow)), Error_Storage.err_MessageBuffer, "Error!", 0x10030);
 	}
 }
 #endif
@@ -1303,8 +1308,8 @@ void ReportMessage(const char* msg)
 		return;
 	}
 	if (err_LogOutputFlags & 0x0d) {
-		sprintf(err_MessageBuffer, "MESSAGE: %s\n", msg);
-		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, 1);
+		sprintf(Error_Storage.err_MessageBuffer, "MESSAGE: %s\n", msg);
+		DispatchLogOutput(Error_Storage.err_MessageBuffer, err_LogOutputFlags, 1);
 	}
 	if (err_LogOutputFlags & 2) {
 		MessageBoxA(0, msg, "Message:", 0x1030);
@@ -1325,8 +1330,8 @@ void ReportMessage(const char* msg)
 		return;
 	}
 	if (err_LogOutputFlags & 0xd) {
-		sprintf(err_MessageBuffer, "MESSAGE: %s\n", msg);
-		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, 1);
+		sprintf(Error_Storage.err_MessageBuffer, "MESSAGE: %s\n", msg);
+		DispatchLogOutput(Error_Storage.err_MessageBuffer, err_LogOutputFlags, 1);
 	}
 	if (err_LogOutputFlags & 2) {
 		MessageBoxA(0, msg, "Message:", 0x1030);
@@ -1356,12 +1361,19 @@ void LogMessageInternal(char* module, unsigned int line, char* msg, int severity
 	flags = *(unsigned char*) &err_LogOutputFlags;
 	if (flags & 1) {
 		if (flags & 0x20) {
-			sprintf(err_MessageBuffer, "Time:%8lu\tModule '%s':\tLine:%lu:\t%s", timeGetTime(), module, line, msg);
+			sprintf(
+				Error_Storage.err_MessageBuffer,
+				"Time:%8lu\tModule '%s':\tLine:%lu:\t%s",
+				timeGetTime(),
+				module,
+				line,
+				msg
+			);
 		}
 		else {
-			sprintf(err_MessageBuffer, "tModule '%s':\tLine:%lu:\t%s", module, line, msg);
+			sprintf(Error_Storage.err_MessageBuffer, "tModule '%s':\tLine:%lu:\t%s", module, line, msg);
 		}
-		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, severity);
+		DispatchLogOutput(Error_Storage.err_MessageBuffer, err_LogOutputFlags, severity);
 	}
 }
 

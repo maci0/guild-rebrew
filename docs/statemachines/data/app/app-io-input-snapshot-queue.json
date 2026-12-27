@@ -181,7 +181,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "No snapshot: the frame only gets its click, press and release edges cleared.",
-      "src": "io_PopQueuedInputState:42"
+      "src": "io_PopQueuedInputState:63"
     },
     {
       "from": "queued",
@@ -195,7 +195,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "The oldest record is copied into the published mouse state and its pending flag is cleared.",
-      "src": "io_PopQueuedInputState:18"
+      "src": "io_PopQueuedInputState:21"
     },
     {
       "from": "full",
@@ -209,7 +209,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records.",
-      "src": "io_PopQueuedInputState:18"
+      "src": "io_PopQueuedInputState:21"
     },
     {
       "from": "after-pop",
@@ -220,20 +220,20 @@
         "hi = 0"
       ],
       "doc": "The game has seen every waiting mouse state; that was the last record.",
-      "src": "io_PopQueuedInputState:27"
+      "src": "io_PopQueuedInputState:?"
     },
     {
       "from": "after-pop",
       "to": "full",
       "guard": "hi == 31",
       "doc": "Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet.",
-      "src": "io_PopQueuedInputState:27"
+      "src": "io_PopQueuedInputState:?"
     },
     {
       "from": "after-pop",
       "to": "queued",
       "doc": "More records wait for later frames.",
-      "src": "io_PopQueuedInputState:27"
+      "src": "io_PopQueuedInputState:?"
     }
   ],
   "notes": [

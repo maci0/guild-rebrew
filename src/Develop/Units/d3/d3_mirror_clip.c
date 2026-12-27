@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Units/d3/d3_storage.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -553,8 +554,9 @@ void d3_ProjectPointsToScreen(float* points, int count)
 		points[2] = d3_ReflectionPlaneNormalZ * reflectionDistance + points[2];
 		points[7] = reflectionDistance;
 		inverseDepth = 1.0f / points[2];
-		points[4] = d3_ProjectionDist * points[0] * inverseDepth + d3_ViewportCenterX;
-		points[5] = d3_ProjectionScaleY * points[1] * inverseDepth + d3_ViewportCenterY;
+		points[4] =
+			d3_FrameDepthBuffers.d3_ProjectionDist * points[0] * inverseDepth + d3_SceneCtxData.d3_ViewportCenterX;
+		points[5] = d3_ScanHeadStorage.d3_ProjectionScaleY * points[1] * inverseDepth + d3_ViewportCenterY;
 		points += 20;
 		count--;
 	} while (count != 0);
@@ -619,8 +621,8 @@ unsigned char d3_IsMirroredObjectVisible(char* object, char* context)
 		}
 	}
 	for (i = 0; i < 8; i++) {
-		d3_FrameMinDepth = min(d3_FrameMinDepth, corners[i].z);
-		d3_FrameMaxDepth = max(d3_FrameMaxDepth, corners[i].z);
+		d3_FrameDepthBuffers.d3_FrameMinDepth = min(d3_FrameDepthBuffers.d3_FrameMinDepth, corners[i].z);
+		d3_FrameDepthBuffers.d3_FrameMaxDepth = max(d3_FrameDepthBuffers.d3_FrameMaxDepth, corners[i].z);
 	}
 	return 1;
 }
@@ -643,7 +645,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 	int k;
 
 	mesh = *(char**) (object + 0x1cc);
-	if (mesh == 0 || object == (char*) d3_FrameVertexCount) {
+	if (mesh == 0 || object == (char*) d3_ModelListTables.d3_FrameVertexCount) {
 		return 1;
 	}
 	((D3_MIRROR_FLAGS*) (object + 0x211))->visible = d3_IsMirroredObjectVisible(object, context);
@@ -777,7 +779,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 
 			for (; left > 0; left--, from++, to++) {
 				to->color = from->color;
-				d3_FrameMaxDepth = max(d3_FrameMaxDepth, to->z);
+				d3_FrameDepthBuffers.d3_FrameMaxDepth = max(d3_FrameDepthBuffers.d3_FrameMaxDepth, to->z);
 			}
 		}
 		count = g_fe73f8 - d3_PolyListCount;

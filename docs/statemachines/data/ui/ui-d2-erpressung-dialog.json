@@ -218,7 +218,7 @@
       "event": "click-person",
       "guard": "!can_act",
       "doc": "The player lacks the 2 action points; nothing happens.",
-      "src": "d2_RunErpressungDialog:108"
+      "src": "d2_RunErpressungDialog:111"
     },
     {
       "from": "list",
@@ -229,7 +229,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "This person cannot be blackmailed right now; text 0x1d52.",
-      "src": "d2_RunErpressungDialog:110"
+      "src": "d2_RunErpressungDialog:113"
     },
     {
       "from": "list",
@@ -240,7 +240,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "Fewer than three pieces of evidence are not enough; a message says so.",
-      "src": "d2_RunErpressungDialog:114"
+      "src": "d2_RunErpressungDialog:117"
     },
     {
       "from": "list",
@@ -254,7 +254,7 @@
         "gm_HandleErpressung"
       ],
       "doc": "The blackmail is carried out and the list closes.",
-      "src": "d2_RunErpressungDialog:118"
+      "src": "d2_RunErpressungDialog:121"
     },
     {
       "from": "list",
@@ -267,14 +267,14 @@
         "gm_HandleErpressung"
       ],
       "doc": "The attempt was made but the handler asks to keep the list open.",
-      "src": "d2_RunErpressungDialog:121"
+      "src": "d2_RunErpressungDialog:124"
     },
     {
       "from": "list",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunErpressungDialog:128"
+      "src": "d2_RunErpressungDialog:?"
     }
   ],
   "notes": [

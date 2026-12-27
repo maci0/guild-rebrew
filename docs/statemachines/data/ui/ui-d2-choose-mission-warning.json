@@ -165,7 +165,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseMissionWarning:22"
+   "src": "d2_RunChooseMissionWarning:?"
   },
   {
    "from": "c-spec",
@@ -181,7 +181,7 @@
    "from": "c-spec",
    "to": "none",
    "doc": "No mission was drawn or the player declined.",
-   "src": "d2_RunChooseMissionWarning:34"
+   "src": "d2_RunChooseMissionWarning:?"
   }
  ],
  "notes": [

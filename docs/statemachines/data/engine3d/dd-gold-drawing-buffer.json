@@ -113,7 +113,7 @@
         "ret = 1"
       ],
       "doc": "Memory buffer modes need no lock: the pointer is the engine's own frame buffer.",
-      "src": "dd_LockDrawingBuffer:8"
+      "src": "dd_LockDrawingBuffer:?"
     },
     {
       "from": "unlocked",

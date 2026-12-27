@@ -1,6 +1,7 @@
 /* clang-format off */
 #define gm_ApplyCannonImpact gm_ApplyCannonImpact_in_header
 #include <string.h>
+#include "DieGildeAddOn/game/game_storage.h"
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -194,7 +195,6 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_SetNodePosition(char*, int*);
 
-extern unsigned char* lpGebaeudeINST;
 void d3_TransformPoint(char* obj, float* in, float* out);
 int d3_CreateSmokeEmitter(
 	int a1,
@@ -268,7 +268,7 @@ int gm_NotifyDomizilCallback(Set* p)
 			r = gm_StartFilteredEntitySearch(1, 1, p->recs[i].id);
 			mode = 0;
 			if (r != 0 && r->slot_index.u16 != 0xffff) {
-				e = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[r->slot_index.u16]);
+				e = ((char*) &((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[r->slot_index.u16]);
 				if (p->recs[i].kind == 1) {
 					mode = 2;
 					if (!(p->recs[i].f > 25.0f)) {
@@ -603,7 +603,7 @@ void gm_ResetSlot170Table(void)
 		((Slot170*) gm_CannonTowers)[i].s[1] = 1.0f;
 		((Slot170*) gm_CannonTowers)[i].s[2] = 1.0f;
 	}
-	(*(pos14_7f4c00*) gm_CannonLastUpdateTime) = gm_GameTime;
+	(*(pos14_7f4c00*) gm_CannonLastUpdateTime) = gm_ClockTimestampNow;
 	memset(d2_ActiveCannonUiState, 0, sizeof(d2_ActiveCannonUiState));
 	d2_ActiveCannonUiState[0] = -1;
 }
@@ -690,12 +690,12 @@ void d3_UpdateCannonProjectiles(void)
 	int runs;
 	float step;
 
-	elapsed = gm_GetElapsedMinutes((char*) &gm_CannonLastUpdateTime, (char*) &gm_GameTime);
+	elapsed = gm_GetElapsedMinutes((char*) &gm_CannonLastUpdateTime, (char*) &gm_ClockTimestampNow);
 	if (elapsed < 0) {
 		elapsed = 0;
 	}
 	step = (float) elapsed * 0.016666668f;
-	*(pos14_7f4c00*) gm_CannonLastUpdateTime = gm_GameTime;
+	*(pos14_7f4c00*) gm_CannonLastUpdateTime = gm_ClockTimestampNow;
 	step *= 0.1f;
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
@@ -874,7 +874,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		type = 0;
 		k = -1;
 		rr = *(float*) (projectilePtr + 0x58) * 0.1f;
-		rec = ((char*) lpGebaeudeINST) + off * 0xa9;
+		rec = ((char*) spiel_BuildingStateData.lpGebaeudeINST) + off * 0xa9;
 		if (*(int*) (rec + 1) == -1) {
 			continue;
 		}
@@ -1016,13 +1016,14 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 					*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
 				}
 				else {
-					*(int*) (msg + 8) = ((int*) gm_EntityIdField)[(*(unsigned short*) (p + 0x27) & 0xffff) * 0x87];
+					*(int*) (msg + 8) = ((int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable +
+												 0x4))[(*(unsigned short*) (p + 0x27) & 0xffff) * 0x87];
 				}
 				*(int*) (msg + 12) = *(int*) (p + 1);
-				*(int*) (msg + 40) = *(int*) &gm_GameTime;
-				*(int*) (msg + 44) = *(int*) &gm_GameTimeHour;
-				*(int*) (msg + 48) = gm_GameTimeSliceDword;
-				*(short*) (msg + 52) = gm_GameTimeTailWord;
+				*(int*) (msg + 40) = *(int*) &gm_ClockTimestampNow;
+				*(int*) (msg + 44) = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
+				*(int*) (msg + 48) = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+				*(short*) (msg + 52) = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 				msg[54] = 2;
 				*(int*) (msg + 88) = *(int*) (p + 1);
 				*(int*) (msg + 92) = (int) out.slot[i].strength;
@@ -1278,7 +1279,7 @@ void gm_PruneInvalidEntitySlots(void)
 		if (((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id != -1) {
 			gm_ResolveEntityById((void**) (&r), 0, 0, ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id);
 			if ((r == 0 && ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].flags == 0) ||
-				(((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*r].category != 0x1e &&
+				(((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*r].category != 0x1e &&
 				 ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].flags == 0)) {
 				cm_SendSlotReleaseById(((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id);
 			}

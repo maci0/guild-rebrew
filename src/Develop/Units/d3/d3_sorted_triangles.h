@@ -80,9 +80,6 @@ extern int d3_ClippedTriangleCount;
 extern unsigned int d3_ClipInputCount;
 extern unsigned int d3_ClipOutputCount;
 extern D3_QUEUE_VERTEX* d3_ClipVertexLists[2][128];
-extern float d3_ProjectionDist;
-extern float d3_ProjectionScaleY;
-extern float d3_ViewportCenterX;
 extern float d3_ViewportCenterY;
 
 int d3_ClipVertexList(unsigned int* planes);

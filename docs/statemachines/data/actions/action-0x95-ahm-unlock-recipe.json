@@ -162,7 +162,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAhmUnlockRecipe:49",
+      "src": "he_RunAhmUnlockRecipe:50",
       "doc": "The abandoned order is removed in the same handler call."
     },
     {
@@ -174,7 +174,7 @@
         "gm_AddTime"
       ],
       "doc": "Closed: restamp and retry in 1 hour.",
-      "src": "he_RunAhmUnlockRecipe:46"
+      "src": "he_RunAhmUnlockRecipe:47"
     },
     {
       "from": "s1",
@@ -184,7 +184,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunAhmUnlockRecipe:46",
+      "src": "he_RunAhmUnlockRecipe:47",
       "doc": "The work is finished but the lab is closed. The result is handed over when it opens again."
     },
     {
@@ -227,7 +227,7 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmUnlockRecipe:41",
+      "src": "he_RunAhmUnlockRecipe:42",
       "doc": "The last minutes of work are done. The result will be applied on the next dispatch."
     },
     {
@@ -241,7 +241,7 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmUnlockRecipe:36",
+      "src": "he_RunAhmUnlockRecipe:?",
       "doc": "Five more minutes of lab work are counted off the remaining time."
     }
   ],

@@ -367,7 +367,7 @@
         "msx_SetSampleVolume",
         "msx_StartSample"
       ],
-      "src": "sb_StartVoice:91",
+      "src": "sb_StartVoice:92",
       "doc": "The sound starts at its set loudness."
     },
     {

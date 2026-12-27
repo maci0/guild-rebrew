@@ -18,7 +18,7 @@ Shares `src/` with English TL via stacked `/* ADDRESS: GOLDDETL 0x... */` anchor
 | `decisions.md` | Decisions, assumptions, open questions |
 | `../../db/inventory-GildeGold{_TL,}.exe.json` | German D3D8 and DirectDraw function inventories |
 
-Maps/inventories derive from Lennard's Ghidra export (used with permission). `scripts/de_bind_twins.py` ranks unbound pairs (`pair_rank`): `review` (-1) > empty/`hash` (0) > `native`/`measured`/`callee` (1) > alignment/`gapmnem`/`global` (2, by `method`) > `sig` (3); ties break by map order, EN VA, DE VA. Skips `map-exclude.csv` and already-bound DE VAs. Measure with `rebrew test --all --target GildeGold_TL.exe`.
+Maps/inventories derive from Lennard's Ghidra export (used with permission). Note: the one-off German twin-replay scripts (`scripts/de_bind_twins.py`, `scripts/de_dedupe_anchors.py`, `scripts/de_port_edits.py`, `scripts/de_replay_fixups.py`, `scripts/de_replay_map.py`, `scripts/de_replay_rows.py`) were retired after DE consolidation; the historical ranking rules remain documented in `decisions.md` D13. Measure with `rebrew test --all --target GildeGold_TL.exe`.
 
 Historical baseline (2026-11-27, upstream `a66112fe`; see `docs/TODO.md` for current): 4,141 twins bound, 3,126 matched (132 `EXACT`, 2,994 `RELOC`, 38.3% `.text`); 3,125/3,509 English-matched twins matched; 364 `NEAR_MATCHING`, 20 `STUB`, 505 `SIZE_MISMATCH`.
 
@@ -27,7 +27,6 @@ Historical baseline (2026-11-27, upstream `a66112fe`; see `docs/TODO.md` for cur
 German DirectDraw client (SHA-256 `d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074`) at `original/de/GildeGold.exe`; mirrors `Europa1400Gold.exe` (D21):
 
 ```sh
-uv run --frozen python scripts/de_bind_twins.py --help   # mode `gold`
 uv run --frozen rebrew test --all --target GildeGold.exe
 ```
 

@@ -132,7 +132,7 @@
       "to": "left",
       "event": "right-click",
       "doc": "The player right clicks to leave the room.",
-      "src": "d2_RunDomizilKanoneMenu:14"
+      "src": "d2_RunDomizilKanoneMenu:?"
     },
     {
       "from": "in-kanone",

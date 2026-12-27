@@ -175,7 +175,7 @@
         "he_FreeAction"
       ],
       "doc": "The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free.",
-      "src": "he_RunHeilen:48"
+      "src": "he_RunHeilen:49"
     },
     {
       "from": "ending",
@@ -187,27 +187,27 @@
         "he_FreeAction"
       ],
       "doc": "If the patient exists, he_AssignActionSlot(0, 0, patient, 0) clears its action slot; then free.",
-      "src": "he_RunHeilen:60"
+      "src": "he_RunHeilen:61"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The treatment is broken off; the health gained so far stays. Other code writes -1 or -2.",
-      "src": "he_RunHeilen:50"
+      "src": "he_RunHeilen:51"
     },
     {
       "from": "s1",
       "to": "ending",
       "event": "cancel",
       "doc": "The finished treatment is cancelled before the house is told. Other code writes -1 or -2.",
-      "src": "he_RunHeilen:50"
+      "src": "he_RunHeilen:51"
     }
   ],
   "notes": [
     "The time now + 400 that he_StartHeilen stores at +0xb4 is not read by he_RunHeilen.",
     "The budget is compared as unsigned and reduced by a float step, so it can wrap below zero in the native code; the simulator uses signed arithmetic and treats budget <= 0 as used up.",
-    "Other action_state values return without effect (he_RunHeilen:57).",
+    "Other action_state values return without effect (he_RunHeilen:58).",
     "he_RunHeilen: GOLD 0x005658c0, GOLDDE 0x00565620, GOLDTL 0x0056dc30 and GOLDDETL 0x00553c30."
   ]
 }

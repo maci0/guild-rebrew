@@ -202,7 +202,7 @@
         "gm_RandomMod",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x9d:29",
+      "src": "he_RunAction0x9d:31",
       "doc": "The Zigeuner delivers the chosen service to the customer and target. The bill comes tomorrow morning."
     },
     {
@@ -216,7 +216,7 @@
         "he_ChargeOrCurseZigeuner",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x9d:33",
+      "src": "he_RunAction0x9d:35",
       "doc": "The morning after: the customer is charged or, depending on he_ChargeOrCurseZigeuner, cursed. The visit is over."
     },
     {
@@ -233,7 +233,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x9d:38",
+      "src": "he_RunAction0x9d:40",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -243,7 +243,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x9d:38",
+      "src": "he_RunAction0x9d:40",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],

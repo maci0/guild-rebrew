@@ -159,7 +159,7 @@
         "face_up = 1"
       ],
       "doc": "The third card of the initial deal and the fourth and fifth cards are dealt face up for all to see.",
-      "src": "gm_DealInitialCards:10"
+      "src": "gm_DealInitialCards:11"
     },
     {
       "from": "held",
@@ -173,7 +173,7 @@
         "gm_DrawCard"
       ],
       "doc": "The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat.",
-      "src": "gm_ReplaceCardSlot:7"
+      "src": "gm_ReplaceCardSlot:?"
     },
     {
       "from": "held",

@@ -583,17 +583,7 @@ except Exception:
         fi
         step_sub "Europa1400Gold_TL.exe gate/check-tu-data" "$sub_started"; sub_started=${SECONDS:-0}
 
-        if [ -f stubs/goldtl/data-layout.s ]; then
-            if "${PYTHON3:-python3}" scripts/client_data_layout.py check goldtl --map "$goldtl_map" > .scratch/gate-goldtl-data-layout.log 2>&1; then
-                cat .scratch/gate-goldtl-data-layout.log
-            else
-                echo "REGRESSION: GOLDTL client_data_layout check failed (see .scratch/gate-goldtl-data-layout.log)"
-                cat .scratch/gate-goldtl-data-layout.log
-                rc=1
-            fi
-        else
-            echo "goldtl: stubs/goldtl/data-layout.s absent (pure-C COMMON layout)"
-        fi
+        echo "goldtl: pure-C COMMON layout (no data-layout.s)"
         step_sub "Europa1400Gold_TL.exe gate/data-layout" "$sub_started"; sub_started=${SECONDS:-0}
     fi
 

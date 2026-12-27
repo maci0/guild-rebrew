@@ -42,7 +42,6 @@ typedef struct GOLD_GUI_WINDOW {
 typedef char GOLD_GUI_WINDOW_size_check[(sizeof(GOLD_GUI_WINDOW) == 0x3c4) ? 1 : -1];
 
 #ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 
 #endif

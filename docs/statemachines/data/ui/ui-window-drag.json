@@ -188,7 +188,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d2_UpdateWindowDrag:37",
+      "src": "d2_UpdateWindowDrag:39",
       "doc": "The player is not dragging, so the view stays where it is."
     },
     {
@@ -210,7 +210,7 @@
         "io_SetMouseCursorPos"
       ],
       "doc": "The player lets go. The map stays where it is and the cursor returns to a stored position.",
-      "src": "d2_UpdateWindowDrag:25"
+      "src": "d2_UpdateWindowDrag:27"
     },
     {
       "from": "dragging",
@@ -222,7 +222,7 @@
         "offY = startOffY + cursorY - startCursorY"
       ],
       "doc": "The map moves with the mouse.",
-      "src": "d2_UpdateWindowDrag:39"
+      "src": "d2_UpdateWindowDrag:41"
     }
   ],
   "notes": [

@@ -185,7 +185,7 @@
       "actions": [
         "level = spec_level + 1"
       ],
-      "src": "d2_RunMissionDialog:27",
+      "src": "d2_RunMissionDialog:28",
       "calls": [
         "gm_LookupMissionSpec",
         "memset"
@@ -201,7 +201,7 @@
     {
       "from": "briefing",
       "to": "open",
-      "src": "d2_RunMissionDialog:34",
+      "src": "d2_RunMissionDialog:35",
       "calls": [
         "d2_ShowMissionSuccessCongrats",
         "d2_LoadForm",
@@ -221,7 +221,7 @@
         "done = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog:48",
+      "src": "d2_RunMissionDialog:49",
       "doc": "The player accepts a follow-up mission. The dialog closes and the new mission is set up after the loop."
     },
     {
@@ -232,7 +232,7 @@
         "sysmsg_x10 = 0",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog:52",
+      "src": "d2_RunMissionDialog:53",
       "calls": [
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
@@ -249,7 +249,7 @@
         "cancel = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog:62",
+      "src": "d2_RunMissionDialog:63",
       "calls": [
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
@@ -262,7 +262,7 @@
       "to": "after",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunMissionDialog:74",
+      "src": "d2_RunMissionDialog:75",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -272,7 +272,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunMissionDialog:74",
+      "src": "d2_RunMissionDialog:75",
       "doc": "No button was pressed this frame; the dialog stays on screen."
     },
     {
@@ -283,7 +283,7 @@
         "sysmsg_x10 = 0",
         "outcome = 2"
       ],
-      "src": "d2_RunMissionDialog:76",
+      "src": "d2_RunMissionDialog:77",
       "calls": [
         "gm_AllocRandomMissionJob",
         "cm_RequestSysMessage",
@@ -299,7 +299,7 @@
       "actions": [
         "outcome = 3"
       ],
-      "src": "d2_RunMissionDialog:87",
+      "src": "d2_RunMissionDialog:88",
       "calls": [
         "main_ExitToGameLoop"
       ],
@@ -311,7 +311,7 @@
       "actions": [
         "outcome = 1"
       ],
-      "src": "d2_RunMissionDialog:90",
+      "src": "d2_RunMissionDialog:91",
       "doc": "The player chose to keep playing; the function returns to the running game."
     }
   ],

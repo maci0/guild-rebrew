@@ -190,14 +190,14 @@
         "d2_CloseWindow"
       ],
       "doc": "Every used record is closed in index order, for example when a whole screen is torn down.",
-      "src": "d2_CloseAllWindows:8"
+      "src": "d2_CloseAllWindows:10"
     },
     {
       "from": "free",
       "to": "free",
       "event": "close-all",
       "doc": "All windows are being closed and this record is not in use, so it is skipped.",
-      "src": "d2_CloseAllWindows:7"
+      "src": "d2_CloseAllWindows:?"
     }
   ],
   "notes": [

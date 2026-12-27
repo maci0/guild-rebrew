@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Units/units_storage.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -444,7 +445,7 @@ void ch_ValidateCharacterTable(void)
 	int a;
 	int v;
 
-	for (a = (int) ch_CharacterSlots; a < ((int) ch_CharacterSlots + 0xc00); a += 4) {
+	for (a = (int) ch_Storage.ch_CharacterSlots; a < ((int) ch_Storage.ch_CharacterSlots + 0xc00); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
 			ch_ValidateActorPtrs(v);

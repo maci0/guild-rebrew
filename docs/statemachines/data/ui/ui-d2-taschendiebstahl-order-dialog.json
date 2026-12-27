@@ -136,7 +136,7 @@
         "he_AssignActionSlot"
       ],
       "doc": "The building already has an attack running against this target, and the selected characters join it instead of starting a second one. This path has no selection check: with nobody selected the dialog still closes and returns 1.",
-      "src": "d2_OpenTaschendiebstahlDialog:77"
+      "src": "d2_OpenTaschendiebstahlDialog:79"
     },
     {
       "from": "open",
@@ -150,7 +150,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog stays open.",
-      "src": "d2_OpenTaschendiebstahlDialog:67"
+      "src": "d2_OpenTaschendiebstahlDialog:69"
     },
     {
       "from": "open",
@@ -166,7 +166,7 @@
         "d3snd_PlayWorkerOrderVoice"
       ],
       "doc": "The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges.",
-      "src": "d2_OpenTaschendiebstahlDialog:71"
+      "src": "d2_OpenTaschendiebstahlDialog:73"
     },
     {
       "from": "open",
@@ -176,7 +176,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenTaschendiebstahlDialog:93"
+      "src": "d2_OpenTaschendiebstahlDialog:95"
     },
     {
       "from": "open",
@@ -186,7 +186,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog without ordering anything.",
-      "src": "d2_OpenTaschendiebstahlDialog:23"
+      "src": "d2_OpenTaschendiebstahlDialog:?"
     },
     {
       "from": "open",
@@ -196,11 +196,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed.",
-      "src": "d2_OpenTaschendiebstahlDialog:97"
+      "src": "d2_OpenTaschendiebstahlDialog:99"
     }
   ],
   "notes": [
-    "d2_OpenAngriffDialog (d2_OpenAngriffDialog:5-12) builds the city map query (size 0x400, kind 7, mask 0x90010), opens the player bar and runs d2_RunCityScrollMapDialog with this dialog as callback.",
+    "d2_OpenAngriffDialog (d2_OpenAngriffDialog:5-18) builds the city map query (size 0x400, kind 7, mask 0x90010), opens the player bar and runs d2_RunCityScrollMapDialog with this dialog as callback.",
     "Addresses: GOLD 0x005a4a20, GOLDDE 0x005a48d0, GOLDTL 0x005add40 and GOLDDETL 0x00592850, 597 bytes each."
   ]
 }

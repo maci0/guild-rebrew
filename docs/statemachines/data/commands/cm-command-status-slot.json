@@ -163,7 +163,7 @@
       "from": "s1",
       "to": "s0",
       "event": "enqueue",
-      "src": "cm_EnqueueClientPacket:33",
+      "src": "cm_EnqueueClientPacket:45",
       "doc": "A new request takes this handle."
     },
     {
@@ -171,7 +171,7 @@
       "to": "s0",
       "event": "enqueue",
       "doc": "A new request takes the handle number again after 0x8000 requests. Slots are reused after 0x8000 ticks.",
-      "src": "cm_EnqueueClientPacket:33"
+      "src": "cm_EnqueueClientPacket:45"
     },
     {
       "from": "s0",
@@ -250,6 +250,6 @@
     "cm_GetCommandStatus returns the status byte, or -1 for a handle outside 0 to 0x7fff. cm_GetCommandResult returns the pointer at +6, or 0.",
     "Result kinds were collected from the handlers in command.c and the client handler files.",
     "Status 2 is ambiguous for a reader: it is written before the handler runs and stays when the handler fails.",
-    "cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (cm_EnqueueClientPacket:9-22). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0."
+    "cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (cm_EnqueueClientPacket:11-25). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0."
   ]
 }

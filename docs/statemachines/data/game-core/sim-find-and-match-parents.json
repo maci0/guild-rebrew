@@ -117,7 +117,7 @@
         "attempts = 0"
       ],
       "doc": "A suitable adult accepted by the family size roll becomes the first parent.",
-      "src": "sim_FindAndMatchParents:38"
+      "src": "sim_FindAndMatchParents:42"
     },
     {
       "from": "pick-a",
@@ -128,7 +128,7 @@
       ],
       "guard": "attempts >= 0xf && slot_used && !eligible",
       "doc": "The sixteenth try hit an unsuitable person, so there is no first parent.",
-      "src": "sim_FindAndMatchParents:47"
+      "src": "sim_FindAndMatchParents:51"
     },
     {
       "from": "pick-a",
@@ -170,7 +170,7 @@
         "attempts++"
       ],
       "doc": "The candidate is unsuitable or lost the roll, try again.",
-      "src": "sim_FindAndMatchParents:42"
+      "src": "sim_FindAndMatchParents:46"
     },
     {
       "from": "pick-b",
@@ -181,7 +181,7 @@
       ],
       "guard": "slot_used && eligible && roll_ok",
       "doc": "A suitable adult becomes the second parent.",
-      "src": "sim_FindAndMatchParents:68"
+      "src": "sim_FindAndMatchParents:76"
     },
     {
       "from": "pick-b",
@@ -192,7 +192,7 @@
       ],
       "guard": "attempts >= 0xf && slot_used && !eligible",
       "doc": "The sixteenth try hit an unsuitable person, so there is no second parent.",
-      "src": "sim_FindAndMatchParents:77"
+      "src": "sim_FindAndMatchParents:85"
     },
     {
       "from": "pick-b",
@@ -203,7 +203,7 @@
       ],
       "guard": "attempts >= 0xf",
       "doc": "The tries ran out. The last pick is used anyway.",
-      "src": "sim_FindAndMatchParents:51"
+      "src": "sim_FindAndMatchParents:55"
     },
     {
       "from": "pick-b",
@@ -218,7 +218,7 @@
         "limit = limit * 3 / 4"
       ],
       "doc": "An empty slot shrinks the search range.",
-      "src": "sim_FindAndMatchParents:54"
+      "src": "sim_FindAndMatchParents:58"
     },
     {
       "from": "pick-b",
@@ -231,7 +231,7 @@
         "attempts++"
       ],
       "doc": "The candidate is unsuitable or lost the roll, try again.",
-      "src": "sim_FindAndMatchParents:72"
+      "src": "sim_FindAndMatchParents:80"
     },
     {
       "from": "allocate",
@@ -244,7 +244,7 @@
         "gm_AllocSpieler"
       ],
       "doc": "The child is created. If a pick was an empty slot its id is -1 and the allocator falls back to a parentless person.",
-      "src": "sim_FindAndMatchParents:81"
+      "src": "sim_FindAndMatchParents:89"
     }
   ],
   "notes": [

@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/DieGildeAddOn/game/sonnenstrahlen.h"
@@ -420,6 +421,10 @@ typedef struct {
 	char unbekannt_020[0x58 - 0x20];
 } frame_00412900;
 
+float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
+float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
+#endif
+
 typedef struct D3_INTRO_OFFSET {
 	float x;
 	float y;
@@ -427,10 +432,7 @@ typedef struct D3_INTRO_OFFSET {
 	float w;
 } D3_INTRO_OFFSET;
 
-float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
 void d3_InflateObjectTree(void);
-#endif
 
 typedef struct D3_MESH_HIERARCHY_NODE {
 	char pad0[0x1cc];
@@ -514,7 +516,6 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int co
 void d3_BeginScenePass(int, int, int);
 int d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_LoadTextureSurface(int texture);
-extern unsigned long d3_LastReleaseRefCount;
 void d3_SetNodePosition(char*, float*);
 int d3_RemoveObjectAnim(char* p);
 int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node);
@@ -523,7 +524,6 @@ void d3_DestroySnowEffect(D3_SNOW* snow);
 
 void d3_SetObjectRotation(void* object, void* rotation);
 void d3_InvalidateSubTreeFlags(char*, int);
-extern char d3_Universes[];
 void d3_FreeObjectAnimation(void*);
 void d3_UpdateObjectCameraTransform(char* e, char* cam, int f);
 char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
@@ -543,7 +543,7 @@ void d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
 void d3_SelectSceneContext(int context, int mode);
 
 int d3_ActiveSelectionSlot = -1;
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 D3_INTRO_OFFSET d3_CameraIntroOffset0 = {-200.0f, 200.0f, -200.0f, 0.0f};
 D3_INTRO_OFFSET d3_CameraIntroOffset1 = {-200.0f, 200.0f, 200.0f, 0.0f};
 D3_INTRO_OFFSET d3_CameraIntroOffset2 = {200.0f, 200.0f, 200.0f, 0.0f};
@@ -1012,9 +1012,11 @@ int d3_FindFreeSceneContext(void)
 
 	i = 0;
 #if defined(REBREW_GOLD)
-	for (a = ((int) &d3_Universes + 0x3d5); a < ((int) &d3_Universes + 0xfbd5); a += 0x3e0, i++) {
+	for (a = ((int) &d3_SceneCtxData.d3_Universes + 0x3d5); a < ((int) &d3_SceneCtxData.d3_Universes + 0xfbd5);
+		 a += 0x3e0, i++) {
 #else
-	for (a = ((int) &d3_Universes + 0x3d5); a < ((int) &d3_Universes + 0xfad5); a += 0x3dc, i++) {
+	for (a = ((int) &d3_SceneCtxData.d3_Universes + 0x3d5); a < ((int) &d3_SceneCtxData.d3_Universes + 0xfad5);
+		 a += 0x3dc, i++) {
 #endif
 		if (*(char*) (a - 1) == 0 && *(char*) a == 0) {
 			return i;
@@ -1031,9 +1033,9 @@ int d3_GetContextIndex(char* p)
 	int r;
 
 #if defined(REBREW_GOLD)
-	r = (unsigned int) (p - d3_Universes) / 992;
+	r = (unsigned int) (p - d3_SceneCtxData.d3_Universes) / 992;
 #else
-	r = (unsigned int) (p - d3_Universes) / 988;
+	r = (unsigned int) (p - d3_SceneCtxData.d3_Universes) / 988;
 #endif
 	if (r < 0 || r > 0x3f) {
 		r = -1;
@@ -1092,9 +1094,9 @@ void d3_ScreenRayToHeight(float x, float y, float y0, float y1, float* out)
 	float t;
 
 	D3DXMatrixTranspose(m, (float*) ((d3_ActiveCamera) + 0x18c));
-	v[0] = x - d3_ViewportCenterX;
+	v[0] = x - d3_SceneCtxData.d3_ViewportCenterX;
 	v[1] = -(y - d3_ViewportCenterY);
-	v[2] = d3_ProjectionDist;
+	v[2] = d3_FrameDepthBuffers.d3_ProjectionDist;
 	d3_NormalizeVector(v);
 	dx = m[8] * v[2] + m[4] * v[1] + m[0] * v[0];
 	dy = m[9] * v[2] + m[5] * v[1] + m[1] * v[0];
@@ -2805,6 +2807,10 @@ void d3_InflateObjectTree(void)
 {
 }
 #else
+void d3_InflateObjectTree(void)
+{
+}
+
 /* ADDRESS: GOLDDETL 0x00413700 */
 void vfs_ResourceShutdownNoop(void)
 {
@@ -3046,13 +3052,13 @@ void d3_UpdateRain(D3_RAIN* rain, float dt)
 	u.x = (m[0] + m[8]) * 0.0f - m[4] * 0.75f;
 	u.y = (m[1] + m[9]) * 0.0f - m[5] * 0.75f;
 	u.z = (m[2] + m[10]) * 0.0f - m[6] * 0.75f;
-	iw = (d3_ViewportRect[2] - d3_ViewportRect[0]) >> 1;
-	ih = (d3_ViewportRect[3] - d3_ViewportRect[1]) >> 1;
+	iw = (d3_RootData.d3_ViewportRect[2] - d3_RootData.d3_ViewportRect[0]) >> 1;
+	ih = (d3_RootData.d3_ViewportRect[3] - d3_RootData.d3_ViewportRect[1]) >> 1;
 	hw = (float) iw;
 	hh = (float) ih;
 	half = (hw > hh) ? hw : hh;
-	cx = (float) d3_ViewportRect[0] + hw;
-	cy = (float) d3_ViewportRect[1] + hh;
+	cx = (float) d3_RootData.d3_ViewportRect[0] + hw;
+	cy = (float) d3_RootData.d3_ViewportRect[1] + hh;
 	s = rain->drops;
 	drop_x = &s->x;
 	for (i = 0; i < rain->count; drop_x += 10, i++) {
@@ -3187,13 +3193,13 @@ void d3_RenderRainLines(D3_RAIN* l)
 	k = 0;
 	s = l->drops;
 	for (i = 0; i < l->count; s++, i++) {
-		left = (float) d3_ViewportRect[0];
+		left = (float) d3_RootData.d3_ViewportRect[0];
 		if (s->x0 >= left) {
-			right = (float) d3_ViewportRect[2];
+			right = (float) d3_RootData.d3_ViewportRect[2];
 			if (s->x0 < right && s->x1 >= left && s->x1 < right) {
-				top = (float) d3_ViewportRect[1];
+				top = (float) d3_RootData.d3_ViewportRect[1];
 				if (s->y0 >= top) {
-					bottom = (float) d3_ViewportRect[3];
+					bottom = (float) d3_RootData.d3_ViewportRect[3];
 					if (s->y0 < bottom && s->y1 >= top && s->y1 < bottom) {
 						z = (1.0f - s->z) * 0.025f;
 						buf[k].x = s->x0;
@@ -3434,7 +3440,7 @@ void d3_DestroySnowEffect(D3_SNOW* snow)
 		snow->flakes = 0;
 	}
 	p = (unsigned char*) d3_TextureBank;
-	for (; i < d3_TextureBankCount; i++) {
+	for (; i < ts_texture_Globals.d3_TextureBankCount; i++) {
 		if (*(int*) (p + 0x40) > 0) {
 			if (strnicmp("DC_", (char*) p, 3) == 0 && (p[0x68] & 2) == 0) {
 				if (d3d_UsedTexFormat.fourcc == 0 && p[0x7d] > 8) {
@@ -3460,7 +3466,7 @@ void d3_DestroySnowEffect(D3_SNOW* snow)
 		}
 		fp += 0x3e0;
 		i++;
-	} while ((int) fp < ((int) d3_AnimListSentinel + 0xc));
+	} while ((int) fp < ((int) d3_SceneCtxData.d3_AnimListSentinel + 0xc));
 	if (d3_CurrentFloor != 0) {
 		d3_ReloadFloorTextureMipmaps((char*) d3_CurrentFloor);
 	}
@@ -3561,10 +3567,6 @@ void d3_SetSnowEffectOptions(D3_SNOW* effect, int optionCount, ...)
 	} while (optionIndex < optionCount);
 }
 
-#if defined(REBREW_GOLD)
-static const float flt_1 = 1.0f;
-
-#endif
 /* Rotates the camera position into the view matrix, then rebuilds the screen
  * position and the two extrusion points of every record (stride 0x28) in the
  * emitter's track list. */
@@ -3633,8 +3635,11 @@ void d3_UpdateSnowFlakes(D3_SNOW* self, float dt)
 	v[0] = dv0;
 	v[1] = 0.0f;
 	v[2] = dv1;
-	iw = (((*(int*) ((char*) d3_ViewportRect + 0x8)) - (*(int*) d3_ViewportRect)) >> 1);
-	ih = (((*(int*) ((char*) d3_ViewportRect + 0xc)) - (*(int*) ((char*) d3_ViewportRect + 0x4))) >> 1);
+	iw = (((*(int*) ((char*) d3_RootData.d3_ViewportRect + 0x8)) - (*(int*) d3_RootData.d3_ViewportRect)) >> 1);
+	ih =
+		(((*(int*) ((char*) d3_RootData.d3_ViewportRect + 0xc)) -
+		  (*(int*) ((char*) d3_RootData.d3_ViewportRect + 0x4))) >>
+		 1);
 	t[0] = v[0] * *(float*) (cam2 + 0x18c) + v[1] * *(float*) (cam2 + 0x19c) + v[2] * *(float*) (cam2 + 0x1ac);
 	t[1] = v[0] * *(float*) (cam2 + 0x190) + v[1] * *(float*) (cam2 + 0x1a0) + v[2] * *(float*) (cam2 + 0x1b0);
 	t[2] = v[0] * *(float*) (cam2 + 0x194) + v[1] * *(float*) (cam2 + 0x1a4) + v[2] * *(float*) (cam2 + 0x1b4);
@@ -3647,8 +3652,8 @@ void d3_UpdateSnowFlakes(D3_SNOW* self, float dt)
 	hw = (float) iw;
 	hh = (float) ih;
 	half = (hw > hh) ? hw : hh;
-	cx = (float) (*(int*) d3_ViewportRect) + hw;
-	cy = (float) (*(int*) ((char*) d3_ViewportRect + 0x4)) + hh;
+	cx = (float) (*(int*) d3_RootData.d3_ViewportRect) + hw;
+	cy = (float) (*(int*) ((char*) d3_RootData.d3_ViewportRect + 0x4)) + hh;
 	i = 0;
 	r = &self->flakes->x;
 	while (i < self->count) {
@@ -3761,8 +3766,8 @@ void d3_UpdateAndRenderSnow(D3_SNOW* l)
 	}
 	k = 0;
 	for (i = 0, s = l->flakes; i < l->count; s++, i++) {
-		if ((float) d3_ViewportRect[0] <= s->x0 && (float) d3_ViewportRect[2] > s->x1 &&
-			(float) d3_ViewportRect[1] <= s->y0 && (float) d3_ViewportRect[3] > s->y1) {
+		if ((float) d3_RootData.d3_ViewportRect[0] <= s->x0 && (float) d3_RootData.d3_ViewportRect[2] > s->x1 &&
+			(float) d3_RootData.d3_ViewportRect[1] <= s->y0 && (float) d3_RootData.d3_ViewportRect[3] > s->y1) {
 			z = (1.0f - s->z) * 0.025f;
 			buf[k].x = (s->x0 + s->x1) * 0.5f;
 			buf[k].y = s->y0;
@@ -5155,12 +5160,12 @@ void d3_ReleaseRenderVertexBuffers(void)
 
 	p = (void**) *(int*) &d3_RainVertexBuffer;
 	if (p != 0) {
-		*(int*) &d3_LastReleaseRefCount = ((D3_VBUF_VTBL*) p[0])->release(p);
+		*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount = ((D3_VBUF_VTBL*) p[0])->release(p);
 		*(int*) &d3_RainVertexBuffer = 0;
 	}
 	p = (void**) *(int*) &d3_SnowVertexBuffer;
 	if (p != 0) {
-		*(int*) &d3_LastReleaseRefCount = ((D3_VBUF_VTBL*) p[0])->release(p);
+		*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount = ((D3_VBUF_VTBL*) p[0])->release(p);
 		*(int*) &d3_SnowVertexBuffer = 0;
 	}
 }
@@ -5420,9 +5425,9 @@ char* d3_LoadAndRegisterBinaryAnim(const char* name, char* a, int b)
 	strcpy(buf, name);
 	o = d3_LoadBinaryAnimStream(buf, a, b);
 	if (o != 0) {
-		*(char**) (o + 0x164) = d3_AnimListTail;
-		d3_AnimListTail = o;
-		*(char**) (o + 0x160) = d3_AnimListSentinel;
+		*(char**) (o + 0x164) = (*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164));
+		(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164)) = o;
+		*(char**) (o + 0x160) = d3_SceneCtxData.d3_AnimListSentinel;
 		*(char**) (*(char**) (o + 0x164) + 0x160) = o;
 	}
 	return o;

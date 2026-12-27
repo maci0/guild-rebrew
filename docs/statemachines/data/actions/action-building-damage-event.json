@@ -153,7 +153,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingDamageEvent:42",
+      "src": "he_RunBuildingDamageEvent:45",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -190,7 +190,7 @@
         "he_FreeAction"
       ],
       "doc": "No category 6 building: nothing happens.",
-      "src": "he_RunBuildingDamageEvent:42"
+      "src": "he_RunBuildingDamageEvent:45"
     }
   ],
   "notes": [

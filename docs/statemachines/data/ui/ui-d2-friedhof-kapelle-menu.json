@@ -131,7 +131,7 @@
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu:27"
+      "src": "d2_RunFriedhofKapelleMenu:35"
     },
     {
       "from": "menu",
@@ -142,7 +142,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu:30"
+      "src": "d2_RunFriedhofKapelleMenu:38"
     },
     {
       "from": "menu",
@@ -153,7 +153,7 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu:33"
+      "src": "d2_RunFriedhofKapelleMenu:41"
     },
     {
       "from": "menu",
@@ -164,7 +164,7 @@
         "d2_RunPersonalbuchDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu:36"
+      "src": "d2_RunFriedhofKapelleMenu:44"
     },
     {
       "from": "menu",
@@ -175,7 +175,7 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu:39"
+      "src": "d2_RunFriedhofKapelleMenu:47"
     },
     {
       "from": "in-produktion",

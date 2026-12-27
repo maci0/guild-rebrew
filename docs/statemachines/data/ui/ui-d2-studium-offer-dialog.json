@@ -85,7 +85,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog:36",
+      "src": "d2_RunStudiumOfferDialog:?",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {

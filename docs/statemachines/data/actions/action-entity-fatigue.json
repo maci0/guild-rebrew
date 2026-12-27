@@ -92,7 +92,7 @@
         "gm_CalcActionCompletionTime",
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue:34"
+      "src": "he_RunEntityFatigue:38"
     },
     {
       "from": "polling",
@@ -108,7 +108,7 @@
         "cm_SendCopyEntityData",
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue:29"
+      "src": "he_RunEntityFatigue:32"
     },
     {
       "from": "latched",
@@ -118,7 +118,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue:16"
+      "src": "he_RunEntityFatigue:17"
     },
     {
       "from": "latched",
@@ -134,7 +134,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEntityFatigue:38",
+      "src": "he_RunEntityFatigue:42",
       "doc": "The cancelled action is released on its next call; nothing else happens."
     },
     {

@@ -141,7 +141,7 @@
       "guard": "length != 10",
       "returns": "0",
       "doc": "The label is ordinary text. The message 'Label is not a <<DATE>>' is formatted but not shown anywhere.",
-      "src": "hst_ParseDate:206"
+      "src": "hst_ParseDate:211"
     },
     {
       "from": "check",
@@ -180,7 +180,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "Only the year is known: the line reads town name and year.",
-      "src": "hst_ParseDate:102"
+      "src": "hst_ParseDate:?"
     },
     {
       "from": "output",
@@ -193,7 +193,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "The day is unknown: the line reads town name, month name and year.",
-      "src": "hst_ParseDate:107"
+      "src": "hst_ParseDate:112"
     },
     {
       "from": "output",
@@ -205,7 +205,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "The full date is known and is written with the town name in front.",
-      "src": "hst_ParseDate:116"
+      "src": "hst_ParseDate:121"
     },
     {
       "from": "remember",
@@ -216,14 +216,14 @@
       ],
       "returns": "1",
       "doc": "The date becomes the key of the current event for the KOMMENTARE (commentary) command.",
-      "src": "hst_ParseDate:125"
+      "src": "hst_ParseDate:130"
     },
     {
       "from": "remember",
       "to": "done",
       "returns": "1",
       "doc": "The date is only used by the caller.",
-      "src": "hst_ParseDate:204"
+      "src": "hst_ParseDate:209"
     }
   ],
   "notes": [

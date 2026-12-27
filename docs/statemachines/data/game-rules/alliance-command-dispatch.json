@@ -98,21 +98,21 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "A command for the group of a building arrives. The up to four member ids are resolved first.",
-      "src": "gm_HandleAllianceCommand:25"
+      "src": "gm_HandleAllianceCommand:27"
     },
     {
       "from": "route",
       "to": "leave",
       "guard": "cmd == 0x6c656176",
       "doc": "A member leaves. Command code 'leav' 0x6c656176.",
-      "src": "gm_HandleAllianceCommand:26"
+      "src": "gm_HandleAllianceCommand:28"
     },
     {
       "from": "leave",
       "to": "idle",
       "guard": "!subject_found",
       "doc": "The person the command is about no longer exists. Nobody is told.",
-      "src": "gm_HandleAllianceCommand:30"
+      "src": "gm_HandleAllianceCommand:32"
     },
     {
       "from": "leave",
@@ -122,21 +122,21 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Every other human member is told who left (text 0x189c). The owner, if human, gets text 0x1895, with the extra sentence 0x1897 when this was the last member. If four members were listed, they also get text 0x1899.",
-      "src": "gm_HandleAllianceCommand:59"
+      "src": "gm_HandleAllianceCommand:51"
     },
     {
       "from": "route",
       "to": "join",
       "guard": "cmd == 0x6a6f696e",
       "doc": "A new member joins. Command code 'join' 0x6a6f696e.",
-      "src": "gm_HandleAllianceCommand:93"
+      "src": "gm_HandleAllianceCommand:75"
     },
     {
       "from": "join",
       "to": "idle",
       "guard": "!subject_found",
       "doc": "The person the command is about no longer exists. Nobody is told.",
-      "src": "gm_HandleAllianceCommand:97"
+      "src": "gm_HandleAllianceCommand:79"
     },
     {
       "from": "join",
@@ -146,14 +146,14 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Every human member is told who joined (text 0x189b). The owner, if human, gets text 0x1894, with the extra sentence 0x1896 when the group is now full at four.",
-      "src": "gm_HandleAllianceCommand:126"
+      "src": "gm_HandleAllianceCommand:98"
     },
     {
       "from": "route",
       "to": "clear",
       "guard": "cmd == 0x636c6572",
       "doc": "The group is dissolved. Command code 'cler' 0x636c6572.",
-      "src": "gm_HandleAllianceCommand:132"
+      "src": "gm_HandleAllianceCommand:104"
     },
     {
       "from": "clear",
@@ -162,14 +162,14 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Every human member gets text 0x189d.",
-      "src": "gm_HandleAllianceCommand:136"
+      "src": "gm_HandleAllianceCommand:?"
     },
     {
       "from": "route",
       "to": "execute",
       "guard": "cmd == 0x65786563",
       "doc": "The group's event takes place. Command code 'exec' 0x65786563.",
-      "src": "gm_HandleAllianceCommand:152"
+      "src": "gm_HandleAllianceCommand:114"
     },
     {
       "from": "execute",
@@ -181,14 +181,14 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Each member pays the owner the sum of the season prices of goods 0x17a and 0x179 (text 0x189a to human members, text 0x1893 with the total to a human owner). Favor (relationship matrix, cm_RequestCopyEntityData mode 1 adds 3, capped at 126) rises by 3 in both directions between the owner and each member. The member loop runs over ordered pairs and sends both directions each time, so between two members favor rises by 6 in each direction.",
-      "src": "gm_HandleAllianceCommand:162"
+      "src": "gm_HandleAllianceCommand:124"
     },
     {
       "from": "route",
       "to": "new",
       "guard": "cmd == 0x6e657720",
       "doc": "A new group is announced. Command code 'new ' 0x6e657720.",
-      "src": "gm_HandleAllianceCommand:184"
+      "src": "gm_HandleAllianceCommand:146"
     },
     {
       "from": "new",
@@ -197,13 +197,13 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Every human player except the owner gets text 0x1898 with a jump to the building.",
-      "src": "gm_HandleAllianceCommand:191"
+      "src": "gm_HandleAllianceCommand:153"
     },
     {
       "from": "route",
       "to": "idle",
       "doc": "Unknown command codes are ignored.",
-      "src": "gm_HandleAllianceCommand:198"
+      "src": "gm_HandleAllianceCommand:160"
     }
   ],
   "notes": [

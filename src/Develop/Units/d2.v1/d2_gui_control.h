@@ -91,7 +91,7 @@ typedef short D2_COORD;
 #define D2_WINDOW_SIZE 0x3cc
 #define D2_FORM_SIZE 0x2bc
 #define D2_WINDOW_MARGINS 0x3a8
-#define D2_WINDOW_FRAME_IDS d2_WindowElementIdView
+#define D2_WINDOW_FRAME_IDS ((char*) ((char*) &d2_FramePool.d2_Windows + 0x27c))
 
 typedef int D2_COORD;
 #define D2_GUI_CONTROL D2_CONTROL_TL

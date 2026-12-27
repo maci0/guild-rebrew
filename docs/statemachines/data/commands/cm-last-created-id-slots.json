@@ -127,7 +127,7 @@
       "actions": [
         "last_spieler = new_id"
       ],
-      "doc": "A new person was created. Later commands can call it -2. Also SERVER.cm_ExAllocClientSpieler:40 (client Spieler) and SERVER.cm_ExAllocCharacter:57 (character).",
+      "doc": "A new person was created. Later commands can call it -2. Also SERVER.cm_ExAllocClientSpieler:40 (client Spieler) and SERVER.cm_ExAllocCharacter:61 (character).",
       "src": "SERVER.cm_ExAllocSpieler:50"
     },
     {
@@ -147,7 +147,7 @@
       "actions": [
         "last_objekt = new_id"
       ],
-      "doc": "A new object was created. Later commands can call it -4. Also cm_ExSellObjekt:355 (object created at the destination by cm_ExSellObjekt), SERVER.cm_ExAllocThemaPredigt:25 (sermon topic object) and cm_ExAllocWarEvent:34 (war event object).",
+      "doc": "A new object was created. Later commands can call it -4. Also cm_ExSellObjekt:357 (object created at the destination by cm_ExSellObjekt), SERVER.cm_ExAllocThemaPredigt:25 (sermon topic object) and cm_ExAllocWarEvent:34 (war event object).",
       "src": "cm_ExAllocObjekt:16"
     },
     {

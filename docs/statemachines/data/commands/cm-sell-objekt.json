@@ -310,7 +310,7 @@
       "from": "dst",
       "to": "limits",
       "guard": "!has_dst",
-      "src": "cm_ExSellObjekt:200",
+      "src": "cm_ExSellObjekt:201",
       "doc": "There is no receiver: the wares are removed, as when goods are consumed."
     },
     {
@@ -332,7 +332,7 @@
         "reason = 6",
         "ret = 1"
       ],
-      "src": "cm_ExSellObjekt:170",
+      "src": "cm_ExSellObjekt:171",
       "doc": "The receiver's Lager (storage) is full."
     },
     {
@@ -343,7 +343,7 @@
         "reason = 7",
         "ret = 1"
       ],
-      "src": "cm_ExSellObjekt:196",
+      "src": "cm_ExSellObjekt:197",
       "doc": "The receiver cannot afford the price."
     },
     {
@@ -357,7 +357,7 @@
         "gm_QueryEntities",
         "gm_QueryEntitySum"
       ],
-      "src": "cm_ExSellObjekt:200",
+      "src": "cm_ExSellObjekt:201",
       "doc": "The receiver's side is fine."
     },
     {
@@ -368,7 +368,7 @@
         "reason = 8",
         "ret = 1"
       ],
-      "src": "cm_ExSellObjekt:218",
+      "src": "cm_ExSellObjekt:219",
       "doc": "The storage would sell more than its Verkaufslimit (sale limit) allows."
     },
     {
@@ -382,7 +382,7 @@
       "calls": [
         "gm_CheckInventoryCapacity"
       ],
-      "src": "cm_ExSellObjekt:235",
+      "src": "cm_ExSellObjekt:236",
       "doc": "The receiving character cannot carry any of this ware."
     },
     {
@@ -395,14 +395,14 @@
         "gm_CheckInventoryCapacity",
         "gm_FindSlotById"
       ],
-      "src": "cm_ExSellObjekt:253",
-      "doc": "All checks passed. From here on the world changes. For a character target the amount was cut to what fits in his inventory (cm_ExSellObjekt:233), so he may receive and pay for fewer pieces than requested."
+      "src": "cm_ExSellObjekt:254",
+      "doc": "All checks passed. From here on the world changes. For a character target the amount was cut to what fits in his inventory (cm_ExSellObjekt:234), so he may receive and pay for fewer pieces than requested."
     },
     {
       "from": "take",
       "to": "give",
       "guard": "!has_src",
-      "src": "cm_ExSellObjekt:302",
+      "src": "cm_ExSellObjekt:304",
       "doc": "Nothing to take, there is no giver."
     },
     {
@@ -413,7 +413,7 @@
         "reason = 10",
         "ret = 1"
       ],
-      "src": "cm_ExSellObjekt:269",
+      "src": "cm_ExSellObjekt:270",
       "doc": "The last piece of a room-bound item left a giver that is not a building. This is an inconsistent state and the command stops."
     },
     {
@@ -424,7 +424,7 @@
         "gm_RemoveObjectByType",
         "gm_AddObjekt"
       ],
-      "src": "cm_ExSellObjekt:276",
+      "src": "cm_ExSellObjekt:277",
       "doc": "The giver's stock is reduced and the proceeds are credited."
     },
     {
@@ -434,7 +434,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExSellObjekt:379",
+      "src": "cm_ExSellObjekt:382",
       "doc": "Nothing to give, there is no receiver."
     },
     {
@@ -447,7 +447,7 @@
       "calls": [
         "gm_SubObjekt"
       ],
-      "src": "cm_ExSellObjekt:303",
+      "src": "cm_ExSellObjekt:305",
       "doc": "The receiver already has a stack of this ware, which grows."
     },
     {
@@ -458,7 +458,7 @@
         "reason = 12",
         "ret = 1"
       ],
-      "src": "cm_ExSellObjekt:328",
+      "src": "cm_ExSellObjekt:330",
       "doc": "A room-bound item cannot go to a receiver that is not a building."
     },
     {
@@ -469,7 +469,7 @@
         "reason = 11",
         "ret = 1"
       ],
-      "src": "cm_ExSellObjekt:318",
+      "src": "cm_ExSellObjekt:320",
       "doc": "The room for the item could not be created."
     },
     {
@@ -480,7 +480,7 @@
         "reason = 13",
         "ret = 1"
       ],
-      "src": "cm_ExSellObjekt:341",
+      "src": "cm_ExSellObjekt:343",
       "doc": "The new stack could not be created."
     },
     {
@@ -494,14 +494,14 @@
         "gm_AllocObjekt",
         "gm_SubObjekt"
       ],
-      "src": "cm_ExSellObjekt:357",
+      "src": "cm_ExSellObjekt:359",
       "doc": "The receiver gets a new stack and pays."
     },
     {
       "from": "done",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExSellObjekt:387",
+      "src": "cm_ExSellObjekt:390",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -513,10 +513,10 @@
     }
   ],
   "notes": [
-    "The transitions follow the server body, which is EXACT in SERVER. The GOLDTL body of the client twin (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, cm_ExSellObjekt:714-718). Register level details of the client twin were not compared.",
-    "With a price, the seller is credited through gm_AddObjekt on source_owner_entity + 2 without a null test (cm_ExSellObjekt:276-278), although a building source with no owner (+0x27 = 0xffff) leaves that pointer 0.",
+    "The transitions follow the server body, which is EXACT in SERVER. The GOLDTL body of the client twin (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, cm_ExSellObjekt:720-724). Register level details of the client twin were not compared.",
+    "With a price, the seller is credited through gm_AddObjekt on source_owner_entity + 2 without a null test (cm_ExSellObjekt:277-279), although a building source with no owner (+0x27 = 0xffff) leaves that pointer 0.",
     "Rejections 10 to 13 happen after the source was already decremented or credited. The command is not atomic at that point.",
-    "Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (cm_ExSellObjekt:200-219) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from gm_GetStorageSlotCapacity (GOLDTL 0x0050dfd0) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, cm_ExSellObjekt:343-351). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.",
+    "Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (cm_ExSellObjekt:201-220) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from gm_GetStorageSlotCapacity (GOLDTL 0x0050dfd0) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, cm_ExSellObjekt:345-353). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.",
     "The group check cm_ChkSellObjekt (cm_ChkSellObjekt:1) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt in command.c.",
     "Sales into or out of the market types 0x1db and 0x1dc update separate statistics; those lines were not modelled."
   ]

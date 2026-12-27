@@ -210,7 +210,7 @@
       "to": "transfer-items",
       "event": "step",
       "doc": "Family links are consistent again.",
-      "src": "gm_ChangePlayerIdentityImpl:104"
+      "src": "gm_ChangePlayerIdentityImpl:106"
     },
     {
       "from": "transfer-items",
@@ -220,7 +220,7 @@
         "gm_AddObjekt"
       ],
       "doc": "The heir has the old head's money.",
-      "src": "gm_ChangePlayerIdentityImpl:137"
+      "src": "gm_ChangePlayerIdentityImpl:139"
     },
     {
       "from": "finish",
@@ -233,7 +233,7 @@
         "gm_KillSpieler"
       ],
       "doc": "The old head is dead and kept in the family tree.",
-      "src": "gm_ChangePlayerIdentityImpl:148"
+      "src": "gm_ChangePlayerIdentityImpl:150"
     }
   ],
   "notes": [

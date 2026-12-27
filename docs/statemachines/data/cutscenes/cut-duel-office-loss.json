@@ -154,7 +154,7 @@
         "amt_SendOfficeCommand",
         "he_PostEntityMessage"
       ],
-      "src": "cut_HandleDuellOfficeLoss:28",
+      "src": "cut_HandleDuellOfficeLoss:29",
       "doc": "The loser has to give up his office."
     },
     {

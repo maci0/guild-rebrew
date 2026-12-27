@@ -218,7 +218,7 @@
         "d2_RunAlternLassenDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:40"
+      "src": "d2_RunFriedhofActions:48"
     },
     {
       "from": "menu",
@@ -229,7 +229,7 @@
         "d2_ShowHauntingDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:43"
+      "src": "d2_RunFriedhofActions:51"
     },
     {
       "from": "menu",
@@ -240,7 +240,7 @@
         "d2_RunRohstoffsuchenDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:46"
+      "src": "d2_RunFriedhofActions:54"
     },
     {
       "from": "menu",
@@ -251,7 +251,7 @@
         "d2_StartGrabpflege"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:49"
+      "src": "d2_RunFriedhofActions:57"
     },
     {
       "from": "menu",
@@ -262,7 +262,7 @@
         "d2_OpenFriedhofGehilfenDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:52"
+      "src": "d2_RunFriedhofActions:60"
     },
     {
       "from": "menu",
@@ -273,7 +273,7 @@
         "d2_RunDeathPactDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:55"
+      "src": "d2_RunFriedhofActions:63"
     },
     {
       "from": "menu",
@@ -284,7 +284,7 @@
         "d2_RunLiegeplanDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:58"
+      "src": "d2_RunFriedhofActions:66"
     },
     {
       "from": "menu",
@@ -295,7 +295,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:61"
+      "src": "d2_RunFriedhofActions:69"
     },
     {
       "from": "menu",
@@ -306,7 +306,7 @@
         "d2_RunGraveyardDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions:65"
+      "src": "d2_RunFriedhofActions:73"
     },
     {
       "from": "menu",
@@ -317,7 +317,7 @@
         "d2_RunAlternLassenDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions:70"
+      "src": "d2_RunFriedhofActions:78"
     },
     {
       "from": "menu",
@@ -328,7 +328,7 @@
         "d2_RunDeathPactDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions:73"
+      "src": "d2_RunFriedhofActions:81"
     },
     {
       "from": "menu",
@@ -339,7 +339,7 @@
         "d2_OpenFriedhofFogDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions:76"
+      "src": "d2_RunFriedhofActions:84"
     },
     {
       "from": "menu",
@@ -350,7 +350,7 @@
         "d2_ShowHauntingDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions:79"
+      "src": "d2_RunFriedhofActions:87"
     },
     {
       "from": "menu",
@@ -361,7 +361,7 @@
         "d2_StartGrabpflege"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions:82"
+      "src": "d2_RunFriedhofActions:90"
     },
     {
       "from": "menu",
@@ -372,7 +372,7 @@
         "d2_RunGraveyardDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions:85"
+      "src": "d2_RunFriedhofActions:93"
     },
     {
       "from": "menu",
@@ -383,7 +383,7 @@
         "d2_OpenFriedhofGehilfenDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions:88"
+      "src": "d2_RunFriedhofActions:96"
     },
     {
       "from": "in-altern",
@@ -464,7 +464,7 @@
     }
   ],
   "notes": [
-    "d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs on every click while mask 0x200 is set, whatever object was clicked, before the owner contacts are compared (d2_RunFriedhofActions:38).",
+    "d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs on every click while mask 0x200 is set, whatever object was clicked, before the owner contacts are compared (d2_RunFriedhofActions:46).",
     "The VERSICHERUNG (insurance) contact opens the death pact dialog.",
     "Loop flags 0x67fff."
   ]

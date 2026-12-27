@@ -101,7 +101,7 @@
         "sb_PlayVoice"
       ],
       "doc": "The mixer volumes follow the sliders and a test sample lets the player hear the music level. The flag holds the handle sb_PlayVoice returns, so later frames retry the sample only if that handle was 0.",
-      "src": "d2_ShowSoundOptions:92"
+      "src": "d2_ShowSoundOptions:93"
     },
     {
       "from": "open",
@@ -112,7 +112,7 @@
         "SetMasterVolume"
       ],
       "doc": "The mixer volumes follow the sliders. The test sample is not started again.",
-      "src": "d2_ShowSoundOptions:87"
+      "src": "d2_ShowSoundOptions:88"
     },
     {
       "from": "open",
@@ -123,7 +123,7 @@
         "SetMasterVolume"
       ],
       "doc": "Music and effect volume are recomputed as their slider value times master value / 100 and applied live. Dragging the voice slider also triggers this, but the voice level itself is not applied here.",
-      "src": "d2_ShowSoundOptions:87"
+      "src": "d2_ShowSoundOptions:88"
     },
     {
       "from": "open",
@@ -138,7 +138,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The five slider values are stored, the ini file is saved and the audio settings are applied.",
-      "src": "d2_ShowSoundOptions:97"
+      "src": "d2_ShowSoundOptions:98"
     },
     {
       "from": "open",

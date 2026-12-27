@@ -331,7 +331,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBestechung:154",
+      "src": "ai_StartBestechung:155",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -341,7 +341,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung:158",
+      "src": "ai_StartBestechung:159",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -351,7 +351,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "ai_StartBestechung:134",
+      "src": "ai_StartBestechung:135",
       "doc": "The calling method named the person to bribe."
     },
     {
@@ -359,7 +359,7 @@
       "to": "rejected",
       "guard": "out1_kind != 0",
       "returns": "0",
-      "src": "ai_StartBestechung:132",
+      "src": "ai_StartBestechung:133",
       "doc": "The caller passed a request this method does not understand."
     },
     {
@@ -402,7 +402,7 @@
     {
       "from": "c-rival",
       "to": "c-amount",
-      "src": "ai_StartBestechung:101",
+      "src": "ai_StartBestechung:102",
       "doc": "A competitor is chosen. Next is the amount."
     },
     {
@@ -416,7 +416,7 @@
     {
       "from": "c-ranked",
       "to": "c-amount",
-      "src": "ai_StartBestechung:101",
+      "src": "ai_StartBestechung:102",
       "doc": "A candidate is chosen. Next is the amount."
     },
     {
@@ -427,7 +427,7 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung:116",
+      "src": "ai_StartBestechung:117",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -444,14 +444,14 @@
       ],
       "returns": "9",
       "doc": "The character will bribe the chosen person, with a larger sum when its treasury is full. out2 = {type 0x12, 0, amount, f4 = amount * 500 / combined wealth}.",
-      "src": "ai_StartBestechung:122"
+      "src": "ai_StartBestechung:123"
     },
     {
       "from": "c-preset",
       "to": "rejected",
       "guard": "!preset_ok",
       "returns": "0",
-      "src": "ai_StartBestechung:136",
+      "src": "ai_StartBestechung:137",
       "doc": "The named person is gone or is the feud target."
     },
     {
@@ -467,7 +467,7 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "9",
-      "src": "ai_StartBestechung:144",
+      "src": "ai_StartBestechung:145",
       "doc": "The amount is drawn between 1% (at least 3200) and 15% (at most 160000) of the bribe budget. No check against the treasury is made on this path: when 15% of the budget is below 3200 the amount is drawn between that value and 3200."
     }
   ],

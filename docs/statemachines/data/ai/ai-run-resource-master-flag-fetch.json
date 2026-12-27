@@ -128,7 +128,7 @@
         "counted = 0",
         "action = 0"
       ],
-      "src": "ai_CollectBuildingGoodsPlan:31",
+      "src": "ai_CollectBuildingGoodsPlan:33",
       "doc": "Every pass starts from a fresh row without marks."
     },
     {
@@ -240,6 +240,6 @@
   "notes": [
     "ai_ResourceRequests[i].flags uses bit 0x10 as well, set by ai_PlanGoodIngredients (0x004869d8) for a short special ingredient. The graveyard pass copies it to the plan row at 0x00483c15.",
     "What a worker does for kinds 8 and 0x8c is defined in ai-meister-action-dispatch.",
-    "ai_RunWorkshopMaster also tests plan flag 0x10 with 0x400 (ai_RunWorkshopMaster:150-155). That function is outside this assignment."
+    "ai_RunWorkshopMaster also tests plan flag 0x10 with 0x400 (ai_RunWorkshopMaster:?). That function is outside this assignment."
   ]
 }

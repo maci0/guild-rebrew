@@ -192,7 +192,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the empty contract dialog.",
-      "src": "d2_RunAlchemistryWorkshopDialog:53"
+      "src": "d2_RunAlchemistryWorkshopDialog:?"
     },
     {
       "from": "empty",
@@ -212,7 +212,7 @@
         "ahm_GetWorkshopOwner"
       ],
       "doc": "The alchemist started or finished a task, or some game time passed. The panel is rebuilt so the bars show current values.",
-      "src": "d2_RunAlchemistryWorkshopDialog:173"
+      "src": "d2_RunAlchemistryWorkshopDialog:174"
     },
     {
       "from": "recheck",
@@ -223,7 +223,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The alchemist is gone after the refresh. The dialog closes on its own after one more frame.",
-      "src": "d2_RunAlchemistryWorkshopDialog:175"
+      "src": "d2_RunAlchemistryWorkshopDialog:176"
     },
     {
       "from": "recheck",
@@ -234,7 +234,7 @@
         "d2_DrawSegmentedBar"
       ],
       "doc": "The alchemist is still there. His bars and buttons are drawn again with fresh values.",
-      "src": "d2_RunAlchemistryWorkshopDialog:181"
+      "src": "d2_RunAlchemistryWorkshopDialog:182"
     },
     {
       "from": "open",
@@ -245,7 +245,7 @@
         "d2_RunDomizilSkillConfirmDialog"
       ],
       "doc": "The player clicks one of the four skills. The panel is hidden and a dialog asks to confirm improving that skill.",
-      "src": "d2_RunAlchemistryWorkshopDialog:252"
+      "src": "d2_RunAlchemistryWorkshopDialog:253"
     },
     {
       "from": "skill-confirm",
@@ -255,7 +255,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The skill confirm dialog closed. The contract panel is shown again.",
-      "src": "d2_RunAlchemistryWorkshopDialog:256"
+      "src": "d2_RunAlchemistryWorkshopDialog:257"
     },
     {
       "from": "open",
@@ -266,7 +266,7 @@
         "d2_RunDomizilSkillDialog"
       ],
       "doc": "The player presses the training button. The panel is hidden and the skill training dialog opens.",
-      "src": "d2_RunAlchemistryWorkshopDialog:260"
+      "src": "d2_RunAlchemistryWorkshopDialog:261"
     },
     {
       "from": "skill-dialog",
@@ -276,7 +276,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The training dialog closed. The contract panel is shown again.",
-      "src": "d2_RunAlchemistryWorkshopDialog:263"
+      "src": "d2_RunAlchemistryWorkshopDialog:264"
     },
     {
       "from": "open",
@@ -287,7 +287,7 @@
         "d2_ConfirmFireAlchemist"
       ],
       "doc": "The player presses the dismiss button. The panel is hidden and a dialog asks whether to fire the alchemist.",
-      "src": "d2_RunAlchemistryWorkshopDialog:265"
+      "src": "d2_RunAlchemistryWorkshopDialog:266"
     },
     {
       "from": "fire-confirm",
@@ -301,7 +301,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player confirmed firing the alchemist. The contract panel has nothing left to show and closes.",
-      "src": "d2_RunAlchemistryWorkshopDialog:267"
+      "src": "d2_RunAlchemistryWorkshopDialog:268"
     },
     {
       "from": "fire-confirm",
@@ -311,7 +311,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player kept the alchemist. The contract panel is shown again.",
-      "src": "d2_RunAlchemistryWorkshopDialog:270"
+      "src": "d2_RunAlchemistryWorkshopDialog:271"
     },
     {
       "from": "open",
@@ -321,7 +321,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the contract panel.",
-      "src": "d2_RunAlchemistryWorkshopDialog:248"
+      "src": "d2_RunAlchemistryWorkshopDialog:?"
     },
     {
       "from": "open",
@@ -332,11 +332,11 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The contract panel is removed and the camera returns to the room.",
-      "src": "d2_RunAlchemistryWorkshopDialog:273"
+      "src": "d2_RunAlchemistryWorkshopDialog:274"
     }
   ],
   "notes": [
-    "The progress gauge and its text are redrawn every frame while action_kind is nonzero (d2_RunAlchemistryWorkshopDialog:135-172).",
+    "The progress gauge and its text are redrawn every frame while action_kind is nonzero (d2_RunAlchemistryWorkshopDialog:135-173).",
     "The entry action kind and tick are not updated after a rebuild in the C body, so after 0x32 ticks the panel is rebuilt on every frame."
   ]
 }

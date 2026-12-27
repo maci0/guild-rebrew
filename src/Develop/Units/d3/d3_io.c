@@ -2,6 +2,7 @@
 #define d3_AttachCachedModelParts d3_AttachCachedModelParts_in_header
 #define d3_LoadAnimStream d3_LoadAnimStream_in_header
 #include "Develop/Units/d3/d3_object_animation.h"
+#include "Units/d3/d3_storage.h"
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include "Develop/DieGildeAddOn/game/client_input.h"
@@ -565,7 +566,6 @@ void d3_AddObjectDrawData(char* o);
 void d3_AttachModelPart();
 
 #if !defined(REBREW_GOLD)
-extern unsigned long d3_LastReleaseRefCount;
 StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
 StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 long __stdcall D3DXCreateMeshFVF(int a, int b, int c, int d, int e, int* f);
@@ -653,7 +653,9 @@ char* d3_FindCachedModel(const char* name)
 {
 	char* p;
 
-	for (p = d3_ModelListHead; p != d3_ModelListSentinel; p = *(char**) (p + MODEL_NEXT)) {
+	for (p = (*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8));
+		 p != d3_ModelListTables.d3_ModelListSentinel;
+		 p = *(char**) (p + MODEL_NEXT)) {
 		if (strnicmp(name, p, 0x3f) == 0) {
 			return p;
 		}
@@ -1061,7 +1063,8 @@ void d3_ReleaseAGFMesh(char* e)
 	((D3_MESH*) e)->textures = 0;
 	p = ((D3_MESH*) e)->originalMesh;
 	if (p != 0) {
-		d3_LastReleaseRefCount = (*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
+		d8_vesa_Storage.d3_LastReleaseRefCount =
+			(*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
 		((D3_MESH*) e)->originalMesh = 0;
 	}
 	m_FreeTracked(*(void**) (e + 0x27c));
@@ -1075,7 +1078,8 @@ void d3_ReleaseAGFMesh(char* e)
 	if ((*(unsigned char*) (e + 0x2a1) & 2) != 0) {
 		p = ((D3_MESH*) e)->blendedMesh;
 		if (p != 0) {
-			d3_LastReleaseRefCount = (*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
+			d8_vesa_Storage.d3_LastReleaseRefCount =
+				(*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
 			((D3_MESH*) e)->blendedMesh = 0;
 		}
 		m_FreeTracked(((D3_MESH*) e)->vertexIdPairs);
@@ -1672,7 +1676,7 @@ int d3_BuildStockObjectMesh(D3_MESH* o)
 	m_FreeTracked(buf);
 	buf = 0;
 	((long(__stdcall*)(void*, int, int, int, int*))(*mesh)[0x28 / 4])(mesh, 0x660, 0x112, (int) d3_Direct3DDevice8, &r);
-	d3_LastReleaseRefCount = ((UnlockFn) (*mesh)[8 / 4])(mesh);
+	d8_vesa_Storage.d3_LastReleaseRefCount = ((UnlockFn) (*mesh)[8 / 4])(mesh);
 	return r;
 }
 
@@ -2320,9 +2324,9 @@ char* d3_LoadCachedModel(char* path, char* name)
 			m_FreeTracked((void*) loaded_set);
 		}
 		if (model != 0) {
-			model->next = ((CACHED_MODEL*) d3_ModelListSentinel)->next;
-			((CACHED_MODEL*) d3_ModelListSentinel)->next = model;
-			model->prev = (CACHED_MODEL*) d3_ModelListSentinel;
+			model->next = ((CACHED_MODEL*) d3_ModelListTables.d3_ModelListSentinel)->next;
+			((CACHED_MODEL*) d3_ModelListTables.d3_ModelListSentinel)->next = model;
+			model->prev = (CACHED_MODEL*) d3_ModelListTables.d3_ModelListSentinel;
 			model->next->prev = model;
 		}
 	}
@@ -2515,9 +2519,9 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	}
 	o = d3_LoadBinaryAnimStream(buf, a, b);
 	if (o != 0) {
-		*(char**) (o + 0x164) = *&d3_AnimListTail;
-		*&d3_AnimListTail = o;
-		*(char**) (o + 0x160) = (char*) &d3_AnimListSentinel;
+		*(char**) (o + 0x164) = *&(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164));
+		*&(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164)) = o;
+		*(char**) (o + 0x160) = (char*) &d3_SceneCtxData.d3_AnimListSentinel;
 		*(char**) (*(char**) (o + 0x164) + 0x160) = o;
 	}
 	return o;
@@ -2542,9 +2546,9 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	}
 	o = d3_LoadBinaryAnimStream(buf, a, b);
 	if (o != 0) {
-		*(char**) (o + 0x164) = *&d3_AnimListTail;
-		*&d3_AnimListTail = o;
-		*(char**) (o + 0x160) = (char*) &d3_AnimListSentinel;
+		*(char**) (o + 0x164) = *&(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164));
+		*&(*(char**) ((char*) d3_SceneCtxData.d3_AnimListSentinel + 0x164)) = o;
+		*(char**) (o + 0x160) = (char*) &d3_SceneCtxData.d3_AnimListSentinel;
 		*(char**) (*(char**) (o + 0x164) + 0x160) = o;
 	}
 	return o;

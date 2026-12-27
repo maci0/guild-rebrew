@@ -150,7 +150,7 @@
         "ahm_RequestSetMatchingSlotValue",
         "he_NotifyDomizilSkillGain"
       ],
-      "src": "he_TriggerAhmLabEvent:104",
+      "src": "he_TriggerAhmLabEvent:107",
       "doc": "The roll landed on the recipe mishap and the alchemist has a recipe slot that can lose quality."
     },
     {
@@ -184,7 +184,7 @@
         "cm_RequestChangeAttribute",
         "he_NotifyDomizilAccident"
       ],
-      "src": "he_TriggerAhmLabEvent:77",
+      "src": "he_TriggerAhmLabEvent:78",
       "doc": "The laboratory is in good enough condition to be damaged, so an accident damages the building."
     },
     {
@@ -198,7 +198,7 @@
         "gm_IncreaseEntityStat",
         "he_NotifyDomizilEvent"
       ],
-      "src": "he_TriggerAhmLabEvent:96",
+      "src": "he_TriggerAhmLabEvent:98",
       "doc": "Fallback that is always possible: the alchemist gains a stat point and gets a message."
     }
   ],

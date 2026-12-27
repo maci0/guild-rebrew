@@ -163,7 +163,7 @@
         "d3_InitSceneLevel"
       ],
       "doc": "The target has no object list, so d3_InitSceneLevel spawns its MegaCam and default lighting before the globals are loaded from the slot.",
-      "src": "d3_SelectSceneContext:142"
+      "src": "d3_SelectSceneContext:159"
     },
     {
       "from": "parked",
@@ -174,7 +174,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Globals are loaded from the slot and d3_CurrentContextIndex and d3_ActiveScene are updated.",
-      "src": "d3_SelectSceneContext:152"
+      "src": "d3_SelectSceneContext:171"
     },
     {
       "from": "current",
@@ -185,7 +185,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Selecting the current index does no work apart from the switched flag.",
-      "src": "d3_SelectSceneContext:291"
+      "src": "d3_SelectSceneContext:318"
     },
     {
       "from": "current",
@@ -211,7 +211,7 @@
         "m_FreeTracked"
       ],
       "doc": "The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0. The byte at +0 and the bytes +0x3d4 and +0x3d5 stay set, so d3_FindFreeSceneContext still reports the slot as taken.",
-      "src": "d3_DisposeSceneContext:9"
+      "src": "d3_DisposeSceneContext:11"
     },
     {
       "from": "parked",
@@ -222,7 +222,7 @@
         "ret = 1"
       ],
       "doc": "The slot saved an empty object list (+0x80 is 0), nothing is torn down.",
-      "src": "d3_DisposeSceneContext:9"
+      "src": "d3_DisposeSceneContext:11"
     },
     {
       "from": "free",
@@ -233,7 +233,7 @@
         "ret = 1"
       ],
       "doc": "Disposing a slot that was never used does nothing and still reports success.",
-      "src": "d3_DisposeSceneContext:9"
+      "src": "d3_DisposeSceneContext:11"
     },
     {
       "from": "current",
@@ -247,7 +247,7 @@
         "d3_ClearSceneState"
       ],
       "doc": "Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags reset, the four scene cameras recreated and the slot bytes +0, +0x3d4 and +0x3d5 zeroed. The slot stays current.",
-      "src": "d3_DisposeSceneContext:52"
+      "src": "d3_DisposeSceneContext:67"
     },
     {
       "from": "free",

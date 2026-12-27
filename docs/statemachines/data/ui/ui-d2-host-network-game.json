@@ -120,7 +120,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The player count dialog was cancelled.",
-      "src": "d2_StartLocalSessionSetup:31"
+      "src": "d2_StartLocalSessionSetup:36"
     },
     {
       "from": "city",
@@ -134,7 +134,7 @@
         "d3_SetViewport"
       ],
       "doc": "City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored.",
-      "src": "d2_StartLocalSessionSetup:6"
+      "src": "d2_StartLocalSessionSetup:?"
     },
     {
       "from": "city",
@@ -148,7 +148,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The city choice was cancelled.",
-      "src": "d2_StartLocalSessionSetup:31"
+      "src": "d2_StartLocalSessionSetup:36"
     }
   ],
   "notes": [

@@ -1,9 +1,6 @@
 /* clang-format off */
 /* clang-format on */
 
-extern int gm_ScriptDaytime;
-extern int gm_ScriptDisaster;
-extern int gm_ScriptSeason;
 void evt_RegisterVariable(char*, void*, int);
 
 int gm_ScriptSeason = 0;

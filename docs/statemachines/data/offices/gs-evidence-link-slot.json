@@ -179,14 +179,14 @@
         "he_NotifyStraftatExpired"
       ],
       "doc": "The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced.",
-      "src": "gs_RemoveStraftat:33"
+      "src": "gs_RemoveStraftat:40"
     },
     {
       "from": "linked",
       "to": "free",
       "event": "evidence-spent",
       "doc": "The first pair with this owner and crime id is released. The crime record itself stays.",
-      "src": "cm_ExClearEvidenceLink:7"
+      "src": "cm_ExClearEvidenceLink:8"
     },
     {
       "from": "linked",

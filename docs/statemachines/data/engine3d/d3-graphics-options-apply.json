@@ -200,7 +200,7 @@
         "d3_ConfigureSceneRenderQuality"
       ],
       "doc": "The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent.",
-      "src": "d3_ApplyGraphicsOptions:45",
+      "src": "d3_ApplyGraphicsOptions:?",
       "actions": [
         "fog_set = !in_building"
       ]
@@ -213,7 +213,7 @@
         "ch_SetLowPolyMode"
       ],
       "doc": "All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option.",
-      "src": "d3_ApplyGraphicsOptions:49"
+      "src": "d3_ApplyGraphicsOptions:55"
     },
     {
       "from": "characters",
@@ -224,7 +224,7 @@
         "d3_SetFloorMipmapping"
       ],
       "doc": "Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs.",
-      "src": "d3_ApplyGraphicsOptions:55",
+      "src": "d3_ApplyGraphicsOptions:62",
       "actions": [
         "height_reevaluated = in_world_hud"
       ]
@@ -242,7 +242,7 @@
         "d3_SetHighlightMode"
       ],
       "doc": "In context 0 unused scene objects are released and object highlighting is enabled only with graphic details on.",
-      "src": "d3_ApplyGraphicsOptions:63"
+      "src": "d3_ApplyGraphicsOptions:70"
     },
     {
       "from": "cleanup",
@@ -252,7 +252,7 @@
         "d3_SetGammaParams"
       ],
       "doc": "Brightness, contrast and gamma are computed per color channel from the master and channel sliders and sent to the device.",
-      "src": "d3_ApplyGraphicsOptions:73"
+      "src": "d3_ApplyGraphicsOptions:80"
     }
   ],
   "notes": [

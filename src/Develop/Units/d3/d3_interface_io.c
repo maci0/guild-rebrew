@@ -1,5 +1,6 @@
 /* clang-format off */
 #include <ctype.h>
+#include "Units/d3/d3_storage.h"
 #include <stdio.h>
 #include <string.h>
 #include "Develop/Units/d3/object_kinds.h"
@@ -725,8 +726,8 @@ void d3_SaveSceneFile(char* name, void* stream)
 	vfs_WriteVec3(s, ((int*) &d3_SceneAmbientColor));
 	vfs_WriteVec3(s, ((int*) &d3_SceneLightingVec));
 	vfs_WriteInt(s, d3_FogColor);
-	vfs_WriteInt32(s, (*(int*) &d3_SceneFogStart));
-	vfs_WriteInt32(s, (*(int*) &d3_SceneFogEnd));
+	vfs_WriteInt32(s, (*(int*) &d3_ScanHeadStorage.d3_SceneFogStart));
+	vfs_WriteInt32(s, (*(int*) &d3_FrameDepthBuffers.d3_SceneFogEnd));
 	for (i = 0; i < 7; i++) {
 		vfs_WriteVec3(s, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
 		vfs_WriteVec3(s, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
@@ -864,8 +865,8 @@ void d3_SaveScene(const char* name, void* stream)
 	vfs_WriteVec3(s, &d3_SceneLightingVec);
 	vfs_WriteInt(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
 	vfs_WriteInt(s, d3_FogColor);
-	((void (*)(void*, float)) vfs_WriteInt)(s, d3_SceneFogStart);
-	((void (*)(void*, float)) vfs_WriteInt)(s, d3_SceneFogEnd);
+	((void (*)(void*, float)) vfs_WriteInt)(s, d3_ScanHeadStorage.d3_SceneFogStart);
+	((void (*)(void*, float)) vfs_WriteInt)(s, d3_FrameDepthBuffers.d3_SceneFogEnd);
 	for (i = 0; i < 7; i++) {
 		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
 		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
@@ -876,11 +877,15 @@ void d3_SaveScene(const char* name, void* stream)
 		}
 	}
 	n = 0;
-	for (p = d3_ObjectListHead; p != d3_SceneRootSentinel; p = d3_GetNextSceneNode(p)) {
+	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
+		 p != d3_RootData.d3_SceneRootSentinel;
+		 p = d3_GetNextSceneNode(p)) {
 		n++;
 	}
 	vfs_WriteInt(s, n);
-	for (p = d3_ObjectListHead; p != d3_SceneRootSentinel; p = d3_GetNextSceneNode(p)) {
+	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
+		 p != d3_RootData.d3_SceneRootSentinel;
+		 p = d3_GetNextSceneNode(p)) {
 		wr_object((int) s, (Node*) p);
 	}
 #else
@@ -889,8 +894,8 @@ void d3_SaveScene(const char* name, void* stream)
 	vfs_WriteVec3(s, &d3_SceneLightingVec);
 	vfs_WriteInt(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
 	vfs_WriteInt(s, d3_FogColor);
-	((void (*)(void*, float)) vfs_WriteInt32)(s, d3_SceneFogStart);
-	((void (*)(void*, float)) vfs_WriteInt32)(s, d3_SceneFogEnd);
+	((void (*)(void*, float)) vfs_WriteInt32)(s, d3_ScanHeadStorage.d3_SceneFogStart);
+	((void (*)(void*, float)) vfs_WriteInt32)(s, d3_FrameDepthBuffers.d3_SceneFogEnd);
 	for (i = 0; i < 7; i++) {
 		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
 		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
@@ -901,11 +906,15 @@ void d3_SaveScene(const char* name, void* stream)
 		}
 	}
 	n = 0;
-	for (p = d3_ObjectListHead; p != d3_SceneRootSentinel; p = d3_GetNextSceneNode(p)) {
+	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
+		 p != d3_RootData.d3_SceneRootSentinel;
+		 p = d3_GetNextSceneNode(p)) {
 		n++;
 	}
 	vfs_WriteInt(s, n);
-	for (p = d3_ObjectListHead; p != d3_SceneRootSentinel; p = d3_GetNextSceneNode(p)) {
+	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
+		 p != d3_RootData.d3_SceneRootSentinel;
+		 p = d3_GetNextSceneNode(p)) {
 		d3_WriteSceneNodeTree((int) s, (struct Node*) p);
 	}
 #endif

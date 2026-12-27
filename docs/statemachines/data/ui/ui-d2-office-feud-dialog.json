@@ -120,7 +120,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunOfficeFeudDialog:23",
+      "src": "d2_RunOfficeFeudDialog:?",
       "doc": "The player dismisses the question with the right mouse button; nothing is sent."
     },
     {

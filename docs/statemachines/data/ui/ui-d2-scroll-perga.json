@@ -89,7 +89,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunScrollPerga:6",
+      "src": "d2_RunScrollPerga:?",
       "doc": "The player ends the scroll with the right mouse button."
     },
     {

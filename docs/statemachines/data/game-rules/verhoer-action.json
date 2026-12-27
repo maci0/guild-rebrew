@@ -200,7 +200,7 @@
         "used = 0"
       ],
       "doc": "A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again.",
-      "src": "gm_RunRoundUpdate:22"
+      "src": "gm_RunRoundUpdate:23"
     },
     {
       "from": "entry",
@@ -271,7 +271,7 @@
       ],
       "returns": "0x10",
       "doc": "The AI person orders the interrogation: the office command unseats the target, 8 points are paid and the round flag is set. A target of kind 6 or 7 is told by message 0x1e10.",
-      "src": "gm_HandleVerhoer:38"
+      "src": "gm_HandleVerhoer:44"
     },
     {
       "from": "entry",
@@ -285,7 +285,7 @@
       ],
       "returns": "0x81",
       "doc": "The player already interrogated someone this round; a message box says so.",
-      "src": "gm_HandleVerhoer:44"
+      "src": "gm_HandleVerhoer:50"
     },
     {
       "from": "entry",
@@ -294,7 +294,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is asked to choose whom to interrogate.",
-      "src": "gm_HandleVerhoer:49"
+      "src": "gm_HandleVerhoer:55"
     },
     {
       "from": "picker",
@@ -305,14 +305,14 @@
       ],
       "returns": "2",
       "doc": "No target was chosen; the privilege stays available.",
-      "src": "gm_HandleVerhoer:51"
+      "src": "gm_HandleVerhoer:57"
     },
     {
       "from": "picker",
       "to": "picked",
       "event": "pick-target",
       "doc": "A person was chosen; the game looks up the office seat.",
-      "src": "gm_HandleVerhoer:53"
+      "src": "gm_HandleVerhoer:59"
     },
     {
       "from": "picked",
@@ -323,7 +323,7 @@
       ],
       "returns": "0x40",
       "doc": "The chosen person holds no office that can be summoned.",
-      "src": "gm_HandleVerhoer:54",
+      "src": "gm_HandleVerhoer:60",
       "calls": [
         "amt_FindOfficeSlotByType"
       ]
@@ -341,7 +341,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The confirmation form opens with the name of the target.",
-      "src": "gm_HandleVerhoer:56"
+      "src": "gm_HandleVerhoer:62"
     },
     {
       "from": "dialog",
@@ -367,14 +367,14 @@
       ],
       "returns": "0x91",
       "doc": "The player confirms and can afford it: the office command unseats the target, 8 points are paid, the round flag is set and the game waits for the flag change before the dialog closes. A target of kind 6 or 7 gets message 0x1e10.",
-      "src": "gm_HandleVerhoer:74"
+      "src": "gm_HandleVerhoer:86"
     },
     {
       "from": "dialog",
       "to": "dialog",
       "event": "click-ok",
       "doc": "The player confirms but has fewer than 8 points; message 0x74 says so and the dialog stays open.",
-      "src": "gm_HandleVerhoer:66",
+      "src": "gm_HandleVerhoer:72",
       "guard": "!blocker_ok",
       "calls": [
         "d2_CheckActionBlocker",
@@ -390,7 +390,7 @@
       ],
       "returns": "2",
       "doc": "The player cancels; nothing is spent.",
-      "src": "gm_HandleVerhoer:80"
+      "src": "gm_HandleVerhoer:92"
     },
     {
       "from": "dialog",
@@ -401,7 +401,7 @@
       ],
       "returns": "2",
       "doc": "A right click dismisses the confirmation without ordering anything.",
-      "src": "gm_HandleVerhoer:84"
+      "src": "gm_HandleVerhoer:?"
     }
   ],
   "notes": [

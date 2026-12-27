@@ -79,7 +79,7 @@
         "d2_GetResourceData",
         "d2_AllocAnimationSlot"
       ],
-      "src": "d2_SetOverlayAnimation:8",
+      "src": "d2_SetOverlayAnimation:9",
       "doc": "Game code attaches an animation to the mouse pointer."
     },
     {
@@ -103,7 +103,7 @@
       "calls": [
         "d2_ClearAnimationSlot"
       ],
-      "src": "d2_SetOverlayAnimation:11",
+      "src": "d2_SetOverlayAnimation:12",
       "doc": "The pointer animation is removed and the pointer returns to the normal cursor."
     },
     {
@@ -113,7 +113,7 @@
       "actions": [
         "cursor = 0"
       ],
-      "src": "d2_SetOverlayAnimation:15",
+      "src": "d2_SetOverlayAnimation:16",
       "doc": "There was nothing to remove; the cursor is still reset to the normal one."
     },
     {

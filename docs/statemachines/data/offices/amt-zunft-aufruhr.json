@@ -171,7 +171,7 @@
       ],
       "returns": "1",
       "doc": "Every worker's relation to the owner drops and each gets an equal share of the bribe plus 0x20. A player owner gets text 0x1663 with a jump to the building, other players get 0x1662, the acting player sees 0x1661.",
-      "src": "gm_ExecZunftAufruhr:36"
+      "src": "gm_ExecZunftAufruhr:38"
     },
     {
       "from": "pay",
@@ -188,7 +188,7 @@
       ],
       "returns": "1",
       "doc": "The building has no workers. The bribe is spent without effect, but the action point cost, the used mark and the news still happen.",
-      "src": "gm_ExecZunftAufruhr:50"
+      "src": "gm_ExecZunftAufruhr:53"
     }
   ],
   "notes": [

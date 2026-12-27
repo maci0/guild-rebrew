@@ -129,7 +129,7 @@
       "actions": [
         "fragments = 0"
       ],
-      "src": "cm_FlushPendingDataPackets:16",
+      "src": "cm_FlushPendingDataPackets:18",
       "doc": "The connection is lost, so the attachment is not sent. It stays staged."
     },
     {
@@ -141,7 +141,7 @@
         "len = 0"
       ],
       "doc": "Each fragment takes the next command tick, carries 0x80 bytes and links to the next through next_fragment_tick. The function returns the first fragment's tick.",
-      "src": "cm_FlushPendingDataPackets:50"
+      "src": "cm_FlushPendingDataPackets:57"
     },
     {
       "from": "empty",
@@ -150,11 +150,11 @@
       "actions": [
         "fragments = 0"
       ],
-      "src": "cm_FlushPendingDataPackets:13",
+      "src": "cm_FlushPendingDataPackets:15",
       "doc": "No extra data is waiting, so the command goes out alone."
     }
   ],
   "notes": [
-    "Each fragment also gets its own status slot set to pending (cm_FlushPendingDataPackets:34)."
+    "Each fragment also gets its own status slot set to pending (cm_FlushPendingDataPackets:41)."
   ]
 }

@@ -194,7 +194,7 @@
         "he_FreeAction"
       ],
       "doc": "The grave is gone, or the gravedigger is gone before any care was given, so nothing is gained. action_state = -1 at he_RunGrabpflege:32,36,40. Release the worker if it exists, free.",
-      "src": "he_RunGrabpflege:96"
+      "src": "he_RunGrabpflege:97"
     },
     {
       "from": "s0",
@@ -251,7 +251,7 @@
         "he_FreeAction"
       ],
       "doc": "External -1 or -2: the opening hours test is skipped; the end block runs as above.",
-      "src": "he_RunGrabpflege:96"
+      "src": "he_RunGrabpflege:97"
     },
     {
       "from": "s0",

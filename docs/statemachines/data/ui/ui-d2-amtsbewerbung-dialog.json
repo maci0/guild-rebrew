@@ -226,7 +226,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the application dialog.",
-      "src": "d2_RunAmtsbewerbungDialog:84"
+      "src": "d2_RunAmtsbewerbungDialog:?"
     },
     {
       "from": "open",

@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_emitter_particle.h"
+#include "Units/d3/d3_storage.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -32,7 +33,7 @@
 /* Offset of the emitter settings in a particle system */
 #define EMITTER_SETTINGS 0x2c
 #else
-#define VERTEX_BUFFER ((int) d3_SceneRenderListTailSentinel + 0x31c)
+#define VERTEX_BUFFER ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x31c)
 /* Offsets of the scene, the texture and two owned blocks of an effect. */
 #define EFFECT_SCENE 0x2f4
 #define EFFECT_TEXTURE 0xdc
@@ -363,7 +364,6 @@ char* d3_CreateParticleSystem(
 	int a5
 );
 #else
-extern unsigned long d3_LastReleaseRefCount;
 extern char* d3_TextureBank;
 int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
 void d3_LoadTextureSurface(int texture);
@@ -377,9 +377,7 @@ unsigned int d3_RenderVertexStride = 0;
 int d3_RenderVertexBufferCursor = 0;
 #endif
 
-char d3_SceneRenderListTailSentinel[796];
-int d3_SceneRenderListTailNext;
-char* d3_SceneRenderListTail;
+D3_PARTICLE_STORAGE d3_particle_Storage;
 
 #if defined(REBREW_GOLD)
 int d3_EffectFace0U0;
@@ -395,22 +393,20 @@ int d3_EffectFace1V1;
 float d3_EffectFace1U2;
 float d3_EffectFace1V2;
 #else
-void* tp_d3_RenderVertexBuffer;
 #endif
 
-char d3_SceneRenderListHeadSentinel[788];
-char* d3_SceneRenderListHead;
-int d3_SceneRenderListHeadPrev;
+D3_RENDER_LIST_SENTINEL d3_SceneRenderListHeadSentinel;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00455620 */
 /* ADDRESS: GOLDDE 0x00455630 */
 void d3_ResetRenderGeometryScratch(void)
 {
-	d3_SceneRenderListHead = d3_SceneRenderListTailSentinel;
-	d3_SceneRenderListTailNext = 0;
-	d3_SceneRenderListHeadPrev = 0;
-	d3_SceneRenderListTail = d3_SceneRenderListHeadSentinel;
+	d3_SceneRenderListHeadSentinel.next = d3_particle_Storage.d3_SceneRenderListTailSentinel;
+	(*(int*) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x314)) = 0;
+	d3_SceneRenderListHeadSentinel.prev = 0;
+	(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)) =
+		(char*) &d3_SceneRenderListHeadSentinel;
 	d3_EffectFace0U0 = 0;
 	d3_EffectFace0V0 = 0;
 	d3_EffectFace0U1 = 1.0f;
@@ -430,12 +426,12 @@ void d3_DestroyAllEffects(void)
 {
 	int v;
 
-	v = *(int*) &d3_SceneRenderListHead;
-	if (v != ((int) d3_SceneRenderListTailSentinel)) {
+	v = *(int*) &d3_SceneRenderListHeadSentinel.next;
+	if (v != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
 		do {
 			d3_FreeMeshObject(v);
-			v = *(int*) &d3_SceneRenderListHead;
-		} while (v != ((int) d3_SceneRenderListTailSentinel));
+			v = *(int*) &d3_SceneRenderListHeadSentinel.next;
+		} while (v != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel));
 	}
 }
 
@@ -448,13 +444,14 @@ void d3_InitRenderVertexBuffer(void)
 	unsigned int fvf;
 	unsigned int stride;
 
-	fvf = ((d3d_CapsFVFCaps & 0x100000) | 0x210000) >> 15;
+	fvf = ((d3d_DeviceCaps.FVFCaps & 0x100000) | 0x210000) >> 15;
 	d3_RenderVertexFvf = fvf;
 	stride = ((fvf & 0x20) | 0x80) >> 3;
-	d3_SceneRenderListHead = d3_SceneRenderListTailSentinel;
-	d3_SceneRenderListTailNext = 0;
-	d3_SceneRenderListHeadPrev = 0;
-	d3_SceneRenderListTail = d3_SceneRenderListHeadSentinel;
+	d3_SceneRenderListHeadSentinel.next = d3_particle_Storage.d3_SceneRenderListTailSentinel;
+	(*(int*) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x314)) = 0;
+	d3_SceneRenderListHeadSentinel.prev = 0;
+	(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)) =
+		(char*) &d3_SceneRenderListHeadSentinel;
 	d3_RenderVertexStride = stride;
 	((CreateVertexBufferFn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[23])(
 		(d3_Direct3DDevice8),
@@ -462,7 +459,7 @@ void d3_InitRenderVertexBuffer(void)
 		0x248,
 		fvf,
 		0,
-		&tp_d3_RenderVertexBuffer
+		&d3_particle_Storage.tp_d3_RenderVertexBuffer
 	);
 	d3_RenderVertexBufferCursor = 0;
 }
@@ -471,12 +468,14 @@ void d3_InitRenderVertexBuffer(void)
 /* ADDRESS: GOLDDETL 0x00447bb0 */
 void d3_ReleaseRenderVertexBuffer(void)
 {
-	while (d3_SceneRenderListHead != d3_SceneRenderListTailSentinel) {
-		d3_FreeMeshObject(d3_SceneRenderListHead);
+	while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+		d3_FreeMeshObject(d3_SceneRenderListHeadSentinel.next);
 	}
-	(*(int*) &d3_LastReleaseRefCount) =
-		((Fn1) ((void**) *(*(void***) &tp_d3_RenderVertexBuffer))[2])((*(void***) &tp_d3_RenderVertexBuffer));
-	(*(void***) &tp_d3_RenderVertexBuffer) = 0;
+	(*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount) =
+		((Fn1) ((void**) *(*(void***) &d3_particle_Storage.tp_d3_RenderVertexBuffer))[2])(
+			(*(void***) &d3_particle_Storage.tp_d3_RenderVertexBuffer)
+		);
+	(*(void***) &d3_particle_Storage.tp_d3_RenderVertexBuffer) = 0;
 }
 
 /* ADDRESS: GOLDDETL 0x00447bf0 */
@@ -485,7 +484,7 @@ void d3_ReleaseVertexBufferPtr(void)
 	void* p;
 
 	p = *(void**) VERTEX_BUFFER;
-	*(int*) &d3_LastReleaseRefCount = ((D3_VB_RELEASE_FN) ((int*) *(int*) p)[2])(p);
+	*(int*) &d8_vesa_Storage.d3_LastReleaseRefCount = ((D3_VB_RELEASE_FN) ((int*) *(int*) p)[2])(p);
 	*(int*) VERTEX_BUFFER = 0;
 }
 
@@ -499,7 +498,7 @@ void d3_AllocRenderVertexBuffer(void)
 		0x248,
 		(*(int*) &d3_RenderVertexFvf),
 		0,
-		&tp_d3_RenderVertexBuffer
+		&d3_particle_Storage.tp_d3_RenderVertexBuffer
 	);
 	d3_RenderVertexBufferCursor = 0;
 }
@@ -517,21 +516,21 @@ void d3_UnlinkFromRenderList(char* node)
 #else
 	owner = *(char**) (node + 0x2f4);
 #endif
-	if (*(char**) (node + 0x318) == d3_SceneRenderListHeadSentinel) {
+	if (*(char**) (node + 0x318) == (char*) &d3_SceneRenderListHeadSentinel) {
 		*(char**) (owner + 0xa4) = *(char**) (node + 0x314);
 	}
 	else {
 		*(char**) (*(char**) (node + 0x318) + 0x314) = *(char**) (node + 0x314);
 	}
-	if (*(char**) (node + 0x314) == d3_SceneRenderListTailSentinel) {
+	if (*(char**) (node + 0x314) == d3_particle_Storage.d3_SceneRenderListTailSentinel) {
 		*(char**) (owner + 0xa8) = *(char**) (node + 0x318);
 	}
 	else {
 		*(char**) (*(char**) (node + 0x314) + 0x318) = *(char**) (node + 0x318);
 	}
 	if (owner == ((char*) d3_ActiveScene)) {
-		d3_SceneRenderListHead = *(char**) (owner + 0xa4);
-		d3_SceneRenderListTail = *(char**) (owner + 0xa8);
+		d3_SceneRenderListHeadSentinel.next = *(char**) (owner + 0xa4);
+		(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)) = *(char**) (owner + 0xa8);
 	}
 }
 
@@ -629,10 +628,11 @@ char* d3_CreateParticleSystem(
 			d3_InitSceneObject(((char*) s) + 0xe8);
 			s->f_2e4 = parentNode;
 			s->f_2f4 = d3_ActiveScene;
-			s->f_318 = d3_SceneRenderListTail;
-			s->f_314 = d3_SceneRenderListTailSentinel;
-			*(char**) (d3_SceneRenderListTail + 0x314) = (char*) s;
-			d3_SceneRenderListTail = (char*) s;
+			s->f_318 = (*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318));
+			s->f_314 = d3_particle_Storage.d3_SceneRenderListTailSentinel;
+			*(char**) ((*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)) + 0x314) =
+				(char*) s;
+			(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)) = (char*) s;
 		}
 	}
 	return (char*) s;
@@ -700,10 +700,11 @@ char* d3_CreateParticleSystem(
 			d3_InitSceneObject(((char*) s) + 0xe8);
 			s->f_2e0 = parentNode;
 			s->f_2f0 = d3_ActiveScene;
-			s->f_318 = d3_SceneRenderListTail;
-			s->f_314 = d3_SceneRenderListTailSentinel;
-			*(char**) (d3_SceneRenderListTail + 0x314) = (char*) s;
-			d3_SceneRenderListTail = (char*) s;
+			s->f_318 = (*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318));
+			s->f_314 = d3_particle_Storage.d3_SceneRenderListTailSentinel;
+			*(char**) ((*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)) + 0x314) =
+				(char*) s;
+			(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)) = (char*) s;
 		}
 	}
 	return (char*) s;
@@ -789,25 +790,27 @@ void d3_UpdateAndRenderEffect(void* arg)
 			inv_z = 1.0f / pos.z;
 			pos.w = matrix[7] * p->y + matrix[11] * p->z + matrix[3] * p->x + matrix[15];
 			d3_FogVertexDistSquared = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
-			if (d3_FogVertexDistSquared > d3_FogStartSquared) {
-				fog = 255.0 - MIN(255.0, (sqrt(d3_FogVertexDistSquared) - d3_FogStart) * d3_FogInvRange);
+			if (d3_FogVertexDistSquared > d3_FrameDepthBuffers.d3_FogStartSquared) {
+				fog = 255.0 - MIN(255.0,
+								  (sqrt(d3_FogVertexDistSquared) - d3_ModelListTables.d3_FogStart) *
+									  d3_ScanHeadStorage.d3_FogInvRange);
 			}
 			else {
 				fog = 255.0;
 			}
 			fog_level = (int) fog;
-			d3_FrameMinDepth = MIN(d3_FrameMinDepth, pos.z);
-			d3_FrameMaxDepth = MAX(d3_FrameMaxDepth, pos.z);
+			d3_FrameDepthBuffers.d3_FrameMinDepth = MIN(d3_FrameDepthBuffers.d3_FrameMinDepth, pos.z);
+			d3_FrameDepthBuffers.d3_FrameMaxDepth = MAX(d3_FrameDepthBuffers.d3_FrameMaxDepth, pos.z);
 			visible = 1;
-			center_x = pos.x * (d3_ProjectionDist * inv_z) + d3_ViewportCenterX;
-			center_y = pos.y * (d3_ProjectionScaleY * inv_z) + d3_ViewportCenterY;
-			half_width = d3_ProjectionDist * inv_z * half;
-			half_height = -(d3_ProjectionScaleY * inv_z * half);
-			if (center_x - half_width >= (float) d3_ViewportRect[2] ||
-				center_x + half_width < (float) d3_ViewportRect[0] ||
-				center_y - half_height >= (float) d3_ViewportRect[3] ||
-				center_y + half_height < (float) d3_ViewportRect[1] || pos.z >= d3_ViewportZFar ||
-				pos.z < d3_ViewportZNear) {
+			center_x = pos.x * (d3_FrameDepthBuffers.d3_ProjectionDist * inv_z) + d3_SceneCtxData.d3_ViewportCenterX;
+			center_y = pos.y * (d3_ScanHeadStorage.d3_ProjectionScaleY * inv_z) + d3_ViewportCenterY;
+			half_width = d3_FrameDepthBuffers.d3_ProjectionDist * inv_z * half;
+			half_height = -(d3_ScanHeadStorage.d3_ProjectionScaleY * inv_z * half);
+			if (center_x - half_width >= (float) d3_RootData.d3_ViewportRect[2] ||
+				center_x + half_width < (float) d3_RootData.d3_ViewportRect[0] ||
+				center_y - half_height >= (float) d3_RootData.d3_ViewportRect[3] ||
+				center_y + half_height < (float) d3_RootData.d3_ViewportRect[1] || pos.z >= d3_ViewportZFar ||
+				pos.z < d3_SceneCtxData.d3_ViewportZNear) {
 				visible = 0;
 			}
 		}
@@ -848,10 +851,10 @@ void d3_UpdateAndRenderEffect(void* arg)
 			v->x = pos.x - half;
 			v->y = pos.y + half;
 			v->z = pos.z;
-			v->left = vertBL->left = v->sx < (float) d3_ViewportRect[0];
-			v->right = vertBL->right = (float) d3_ViewportRect[2] <= v->sx;
-			v->top = vertTR->top = (float) d3_ViewportRect[1] > v->sy;
-			v->bottom = vertTR->bottom = (float) d3_ViewportRect[3] <= v->sy;
+			v->left = vertBL->left = v->sx < (float) d3_RootData.d3_ViewportRect[0];
+			v->right = vertBL->right = (float) d3_RootData.d3_ViewportRect[2] <= v->sx;
+			v->top = vertTR->top = (float) d3_RootData.d3_ViewportRect[1] > v->sy;
+			v->bottom = vertTR->bottom = (float) d3_RootData.d3_ViewportRect[3] <= v->sy;
 
 			vertBR->sx = center_x + half_width;
 			vertBR->sy = center_y + half_height;
@@ -859,10 +862,10 @@ void d3_UpdateAndRenderEffect(void* arg)
 			vertBR->x = pos.x + half;
 			vertBR->y = pos.y - half;
 			vertBR->z = pos.z;
-			vertBR->left = vertTR->left = vertBR->sx < (float) d3_ViewportRect[0];
-			vertBR->right = vertTR->right = (float) d3_ViewportRect[2] <= vertBR->sx;
-			vertBR->top = vertBL->top = (float) d3_ViewportRect[1] > vertBR->sy;
-			vertBR->bottom = vertBL->bottom = (float) d3_ViewportRect[3] <= vertBR->sy;
+			vertBR->left = vertTR->left = vertBR->sx < (float) d3_RootData.d3_ViewportRect[0];
+			vertBR->right = vertTR->right = (float) d3_RootData.d3_ViewportRect[2] <= vertBR->sx;
+			vertBR->top = vertBL->top = (float) d3_RootData.d3_ViewportRect[1] > vertBR->sy;
+			vertBR->bottom = vertBL->bottom = (float) d3_RootData.d3_ViewportRect[3] <= vertBR->sy;
 
 			vertBL->sx = center_x - half_width;
 			vertBL->sy = center_y + half_height;
@@ -893,7 +896,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 				else {
 					d3_PolyListWritePtr->key = 0;
 				}
-				face->material = &d3_DefaultEffectMaterial;
+				face->material = &d3_ModelListTables.d3_DefaultEffectMaterial;
 				d3_PolyListWritePtr++;
 				d3_PolyListCount++;
 			}
@@ -910,8 +913,9 @@ void d3_UpdateAndRenderEffect(void* arg)
 	for (i = 0; i < count; i++, face++) {
 		if (face->visible) {
 			d3_PolyListWritePtr->face = face;
-			face->material = &d3_DefaultEffectMaterial;
-			d3_PolyListWritePtr->key = (int) ((d3_InvViewportZFar * 16777216.0f) * face->verts[0]->z * 3.0);
+			face->material = &d3_ModelListTables.d3_DefaultEffectMaterial;
+			d3_PolyListWritePtr->key =
+				(int) ((d3_ModelListTables.d3_InvViewportZFar * 16777216.0f) * face->verts[0]->z * 3.0);
 			d3_PolyListWritePtr++;
 			d3_PolyListCount++;
 		}
@@ -941,8 +945,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 		d3_FreeMeshObject((char*) obj);
 		return;
 	}
-	d3_FrameFaceCount += obj->count * 2;
-	d3_FrameVertexCount += obj->count * 4;
+	d3_FrameDepthBuffers.d3_FrameFaceCount += obj->count * 2;
+	d3_ModelListTables.d3_FrameVertexCount += obj->count * 4;
 	cnt = 0;
 	for (i = 0; i < obj->count; i++) {
 		particle = obj->particles + i;
@@ -983,8 +987,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 				float* vertex;
 				EFFECT_PARTICLE* p1;
 
-				(*(int(__stdcall**)(void*, int, unsigned int, void**, int))(*(char**) tp_d3_RenderVertexBuffer + 0x2c))(
-					tp_d3_RenderVertexBuffer,
+				(*(int(__stdcall**)(void*, int, unsigned int, void**, int))(*(char**) d3_particle_Storage.tp_d3_RenderVertexBuffer + 0x2c))(
+					d3_particle_Storage.tp_d3_RenderVertexBuffer,
 					d3_RenderVertexStride* cur,
 					(cnt - k) * d3_RenderVertexStride,
 					(void**) &vertex,
@@ -1022,8 +1026,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 				float size;
 
 				size = 0.0f;
-				(*(int(__stdcall**)(void*, int, unsigned int, void**, int))(*(char**) tp_d3_RenderVertexBuffer + 0x2c))(
-					tp_d3_RenderVertexBuffer,
+				(*(int(__stdcall**)(void*, int, unsigned int, void**, int))(*(char**) d3_particle_Storage.tp_d3_RenderVertexBuffer + 0x2c))(
+					d3_particle_Storage.tp_d3_RenderVertexBuffer,
 					d3_RenderVertexStride* cur,
 					(cnt - k) * d3_RenderVertexStride,
 					(void**) &vertex2,
@@ -1061,7 +1065,9 @@ void d3_UpdateAndRenderEffect(void* arg)
 					*(int*) &size
 				);
 			}
-			(*(int(__stdcall**)(void*))(*(char**) tp_d3_RenderVertexBuffer + 0x30))(tp_d3_RenderVertexBuffer);
+			(*(int(__stdcall**)(void*))(*(char**) d3_particle_Storage.tp_d3_RenderVertexBuffer + 0x30))(
+				d3_particle_Storage.tp_d3_RenderVertexBuffer
+			);
 			(*(int(__stdcall**)(void*, int, int, int))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x118))(
 				d3_Direct3DDevice8,
 				1,
@@ -1072,8 +1078,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 			obj->textures[k] = 0;
 		}
 	}
-	d3_RenderedVertexCount += cnt;
-	d3_RenderedFaceCount += cnt;
+	d3_SceneCtxData.d3_RenderedVertexCount += cnt;
+	d3_ModelListTables.d3_RenderedFaceCount += cnt;
 }
 
 /* ADDRESS: GOLDDETL 0x00448470 */
@@ -1086,14 +1092,14 @@ void d3_RenderSceneList(void)
 	((SetStreamSourceFn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0x14c / 4])(
 		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8),
 		0,
-		tp_d3_RenderVertexBuffer,
+		d3_particle_Storage.tp_d3_RenderVertexBuffer,
 		d3_RenderVertexStride
 	);
 	((SetVertexShaderFn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0x130 / 4])(
 		(d3_Direct3DDevice8),
 		d3_RenderVertexFvf
 	);
-	for (p = d3_SceneRenderListHead; p != d3_SceneRenderListTailSentinel; p = next) {
+	for (p = d3_SceneRenderListHeadSentinel.next; p != d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		d3_UpdateAndRenderEffect(p);
 	}

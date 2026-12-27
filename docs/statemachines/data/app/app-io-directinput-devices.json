@@ -254,7 +254,7 @@
         "io_BuildKeyTranslateTable"
       ],
       "doc": "Mouse and keyboard now belong to the game and the player's input is read.",
-      "src": "io_InitDirectInput:105"
+      "src": "io_InitDirectInput:106"
     },
     {
       "from": "acquired",

@@ -126,7 +126,7 @@
    "to": "c-pick",
    "event": "click-accept",
    "doc": "The player confirms the highlighted entry.",
-   "src": "d2_RunChooseMissionDialog:40"
+   "src": "d2_RunChooseMissionDialog:41"
   },
   {
    "from": "c-pick",
@@ -137,7 +137,7 @@
     "ret = 0"
    ],
    "doc": "The player chose the free game without a mission.",
-   "src": "d2_RunChooseMissionDialog:42"
+   "src": "d2_RunChooseMissionDialog:43"
   },
   {
    "from": "c-pick",
@@ -152,7 +152,7 @@
     "d2_ChooseMission"
    ],
    "doc": "The player chose a mission and confirmed its description.",
-   "src": "d2_RunChooseMissionDialog:66"
+   "src": "d2_RunChooseMissionDialog:67"
   },
   {
    "from": "c-pick",
@@ -166,7 +166,7 @@
     "d2_ChooseMission"
    ],
    "doc": "The mission dialog was left without a choice; the list stays open with the free game item selected, because d2_SelectRadioGroup(lst, 0) runs before d2_ChooseMission.",
-   "src": "d2_RunChooseMissionDialog:68"
+   "src": "d2_RunChooseMissionDialog:69"
   },
   {
    "from": "open",
@@ -176,7 +176,7 @@
     "ret = 0xff"
    ],
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseMissionDialog:36"
+   "src": "d2_RunChooseMissionDialog:?"
   },
   {
    "from": "open",
@@ -186,7 +186,7 @@
     "ret = 0xff"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseMissionDialog:36"
+   "src": "d2_RunChooseMissionDialog:?"
   },
   {
    "from": "open",
@@ -196,7 +196,7 @@
     "ret = 0xff"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseMissionDialog:36"
+   "src": "d2_RunChooseMissionDialog:?"
   }
  ],
  "notes": [

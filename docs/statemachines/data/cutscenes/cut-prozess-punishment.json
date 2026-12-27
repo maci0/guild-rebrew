@@ -237,7 +237,7 @@
         "cm_EnqueueStagedPacket",
         "amt_SendOfficeCommand"
       ],
-      "src": "cut_ExecuteProzessPunishment:126",
+      "src": "cut_ExecuteProzessPunishment:129",
       "doc": "The office falls vacant and the execution is put on the calendar."
     },
     {
@@ -251,17 +251,17 @@
         "cm_SendBlockCharacter",
         "cm_EnqueueStagedPacket"
       ],
-      "src": "cut_ExecuteProzessPunishment:122",
+      "src": "cut_ExecuteProzessPunishment:125",
       "doc": "The execution is put on the calendar."
     },
     {
       "from": "route",
       "to": "waiting",
-      "src": "cut_ExecuteProzessPunishment:128",
+      "src": "cut_ExecuteProzessPunishment:131",
       "doc": "An unknown sentence has no effect."
     }
   ],
   "notes": [
-    "The execution time is set near cut_ExecuteProzessPunishment:111 (one day later, at 10:00). The method is random among five (cut_ExecuteProzessPunishment:116)."
+    "The execution time is set near cut_ExecuteProzessPunishment:114 (one day later, at 10:00). The method is random among five (cut_ExecuteProzessPunishment:119)."
   ]
 }

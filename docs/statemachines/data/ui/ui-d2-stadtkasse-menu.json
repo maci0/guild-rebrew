@@ -89,7 +89,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunStadtkasseMenu:14",
+      "src": "d2_RunStadtkasseMenu:16",
       "calls": [
         "RegisterStatusText",
         "d2_ShowGildenkasseDialog"

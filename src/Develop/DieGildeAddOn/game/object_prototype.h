@@ -44,7 +44,7 @@ typedef struct OBJECT_PROTOTYPE {
 extern char* lpObjektePROT;
 #endif
 #if defined(OBJECT_PROTOTYPE_DECLARE_ITEM_TABLE_CHAR_POINTER)
-extern char* g_item_def_table;
+extern char* lpObjektePROT;
 #endif
 
 #endif /* OBJECT_PROTOTYPE_H */

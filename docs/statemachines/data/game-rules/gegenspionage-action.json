@@ -199,7 +199,7 @@
         "ret = 2"
       ],
       "doc": "A right click closes the form like cancel.",
-      "src": "gm_HandleGegenspionage:84"
+      "src": "gm_HandleGegenspionage:?"
     }
   ],
   "notes": [

@@ -260,7 +260,7 @@
         "he_BroadcastPlagueOutbreak"
       ],
       "doc": "The plague breaks out at a building and every player house is told. he_RunPlagueSpread sets f_b0 (random start slot, gm_RandomMod(0x100)) and f_b4 (slot step, ai_SmallCellSearchSteps[gm_RandomMod(0x10)]), sends message kind 0x78 code 9 to every player house, spawns four characters (type 0xe, model PEST) at the origin and stores the origin in f_d0. cm_SendSetHE(0), due in 1 minute.",
-      "src": "he_RunPlagueSpread:79"
+      "src": "he_RunPlagueSpread:84"
     },
     {
       "from": "s5",
@@ -272,7 +272,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No category 7 building: cm_SendSetHE(-1).",
-      "src": "he_RunPlagueSpread:86"
+      "src": "he_RunPlagueSpread:91"
     },
     {
       "from": "s0",
@@ -357,7 +357,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Infection step, then cm_SendSetHE(1).",
-      "src": "he_RunPlagueEvent:213"
+      "src": "he_RunPlagueEvent:214"
     },
     {
       "from": "s2",
@@ -378,7 +378,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Last stop: the group is sent back to the origin (f_d0). cm_SendSetHE(3), or cm_SendSetHE(-1) when the origin no longer resolves.",
-      "src": "he_RunPlagueEvent:210"
+      "src": "he_RunPlagueEvent:211"
     },
     {
       "from": "s3",
@@ -392,7 +392,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Origin gone or everyone is back: cm_SendSetHE(-1).",
-      "src": "he_RunPlagueEvent:231"
+      "src": "he_RunPlagueEvent:232"
     },
     {
       "from": "s3",
@@ -404,7 +404,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Some plague characters are still walking back to the origin. State written as 3, cm_SendSetHE(3), check again in 5 minutes.",
-      "src": "he_RunPlagueEvent:225"
+      "src": "he_RunPlagueEvent:226"
     },
     {
       "from": "cancelled",

@@ -11,6 +11,4 @@ typedef struct {
 	int has_lager_stock;
 } AI_SUPPLY_CANDIDATE;
 
-extern AI_SUPPLY_CANDIDATE ai_SupplyCandidates[];
-
 #endif

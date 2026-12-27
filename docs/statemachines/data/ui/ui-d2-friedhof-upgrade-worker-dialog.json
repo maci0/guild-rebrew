@@ -262,7 +262,7 @@
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog:45"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog:?"
     }
   ],
   "notes": [

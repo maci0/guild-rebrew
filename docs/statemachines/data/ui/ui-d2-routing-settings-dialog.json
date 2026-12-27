@@ -149,7 +149,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog:44",
+      "src": "d2_RunRoutingSettingsDialog:45",
       "doc": "The player is done with the settings."
     },
     {
@@ -159,7 +159,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog:44",
+      "src": "d2_RunRoutingSettingsDialog:45",
       "doc": "The player leaves the dialog. Slider changes are still committed."
     },
     {
@@ -170,7 +170,7 @@
         "route_cleared = 1",
         "close_requested = 2"
       ],
-      "src": "d2_RunRoutingSettingsDialog:50",
+      "src": "d2_RunRoutingSettingsDialog:54",
       "calls": [
         "rt_FreeRoutePoints",
         "d2_ClearRoutePointSlot",
@@ -189,7 +189,7 @@
         "mode33 = !mode33",
         "toggle_sent++"
       ],
-      "src": "d2_RunRoutingSettingsDialog:68",
+      "src": "d2_RunRoutingSettingsDialog:72",
       "calls": [
         "cm_BeginPacketFieldDelta",
         "cm_AppendCommandSyncField",
@@ -219,7 +219,7 @@
       "actions": [
         "gauge_sent = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog:77",
+      "src": "d2_RunRoutingSettingsDialog:81",
       "calls": [
         "d2_GetControlValue",
         "cm_BeginPacketFieldDelta",
@@ -233,7 +233,7 @@
     {
       "from": "commit",
       "to": "closed",
-      "src": "d2_RunRoutingSettingsDialog:85",
+      "src": "d2_RunRoutingSettingsDialog:89",
       "calls": [
         "d2_DestroyForm",
         "io_ClearInputState"

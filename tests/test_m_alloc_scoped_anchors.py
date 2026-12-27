@@ -135,7 +135,7 @@ EXPECTED = {
             ("GOLDDE", "0x005a8900"),
         ],
     },
-    "DieGildeAddOn/game/main_InitRuntime.c": {
+    "DieGildeAddOn/main/main.c": {
         "main_InitRuntime": [
             ("GOLD", "0x00531c00"),
             ("GOLDTL", "0x00538710"),
@@ -311,7 +311,7 @@ def test_scoped_definitions_stack_edition_anchors() -> None:
 
 
 def test_scoped_library_imports_use_sdk_declarations() -> None:
-    init = (DEVELOP / "DieGildeAddOn/game/main_InitRuntime.c").read_text(encoding="latin-1")
+    init = (DEVELOP / "DieGildeAddOn/main/main.c").read_text(encoding="latin-1")
     assert "#include <windows.h>" in init
     assert "__declspec(dllimport) int __stdcall CreateDirectoryA" not in init
     assert "typedef void* HWND;" not in init
@@ -337,7 +337,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
             "#include <windows.h>",
             "GetPrivateProfileStringA(",
         ),
-        "DieGildeAddOn/game/main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
+        "DieGildeAddOn/main/main.c": ("#include <stdio.h>", "CreateDirectoryA("),
         "DieGildeAddOn/auxillary/routes.c": ("#include <string.h>", "memset("),
     }
     for name, (include, call) in expectations.items():
@@ -357,7 +357,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     assert "#include <stdlib.h>" in init_sb
     assert "#include <time.h>" in init_sb
     assert "srand(time(0));" in init_sb
-    assert "sprintf(sb_LogBuffer" in init_sb
+    assert "sprintf(sb_Storage.sb_LogBuffer" in init_sb
     bank = (DEVELOP / "Units/sb/sb.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in bank
     assert "strcpy(bank_path" in bank

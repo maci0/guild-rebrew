@@ -205,7 +205,7 @@
       "actions": [
         "close_requested = 2"
       ],
-      "src": "d2_RunStadtwacheDispatchDialog:72",
+      "src": "d2_RunStadtwacheDispatchDialog:73",
       "doc": "The selection became empty while the question was open, so nothing is sent. No slot is selected any more. Nothing is sent but the dialog still closes with 2."
     },
     {
@@ -215,7 +215,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunStadtwacheDispatchDialog:75",
+      "src": "d2_RunStadtwacheDispatchDialog:76",
       "doc": "The player cancels the dispatch."
     },
     {
@@ -223,7 +223,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested != 0",
-      "src": "d2_RunStadtwacheDispatchDialog:79",
+      "src": "d2_RunStadtwacheDispatchDialog:80",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -233,7 +233,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunStadtwacheDispatchDialog:78",
+      "src": "d2_RunStadtwacheDispatchDialog:79",
       "doc": "Nothing was decided this frame; the dialog stays on screen."
     }
   ],

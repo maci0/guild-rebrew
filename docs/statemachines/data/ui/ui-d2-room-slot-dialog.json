@@ -216,7 +216,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoomSlotDialog:51",
+      "src": "d2_RunRoomSlotDialog:?",
       "doc": "The player cancels without buying."
     },
     {
