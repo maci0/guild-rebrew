@@ -116,8 +116,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBuyObjekt` | native disassembly | RELOC | GOLDTL `0x00497030` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_StartBuyObjekt` | native disassembly | EXACT | GOLDTL `0x00497030` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-151.
+- The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-154.

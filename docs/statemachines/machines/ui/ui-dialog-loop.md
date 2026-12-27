@@ -65,7 +65,7 @@ stateDiagram-v2
 | 7 | Handler on top of the stack | request-close |  | Handler on top of the stack | The dialog decides to close, for example after a right click, Escape or a pressed button. The close takes effect at the next frame call. | `close_requested = 1` |  | `d2_ChoosePlayerCount:25` |
 | 8 | Dialog not running | request-unwind |  | Dialog not running | Outside code asks for open dialogs to close while this one is not running. The pending request blocks the next dialog from starting. | `close_requested = unwind_levels` |  | `main_RunFrameLoop:34` |
 | 9 | Form loaded, handler not registered | request-unwind |  | Form loaded, handler not registered | A close request arrives after the form was built but before the first frame call. The dialog will not register and ends at once. | `close_requested = unwind_levels` |  | `main_RunFrameLoop:34` |
-| 10 | Handler on top of the stack | request-unwind |  | Handler on top of the stack | main_RunFrameLoop:34: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:113: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:507: round end while d2_RunWorldHudLoop is on top. | `close_requested = unwind_levels` | `cut_FindCutsceneById` `d2_ShowStatusBanner` | `main_RunFrameLoop:34` |
+| 10 | Handler on top of the stack | request-unwind |  | Handler on top of the stack | main_RunFrameLoop:34: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:113: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:519: round end while d2_RunWorldHudLoop is on top. | `close_requested = unwind_levels` | `cut_FindCutsceneById` `d2_ShowStatusBanner` | `main_RunFrameLoop:34` |
 | 11 | main_RunFrameLoop returned 0 | destroy |  | Form destroyed | The dialog removes its windows from the screen and returns. |  | `d2_DestroyForm` `d2_DestroyForm` | `d2_ChoosePlayerCount:38` |
 
 ## Events
@@ -97,9 +97,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_ProcessMouseInput` | C source | RELOC | GOLDTL `0x00474e80` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_ChoosePlayerCount` | C source | RELOC | GOLDTL `0x00539380` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
+| `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_ProcessMouseInput` | C source | EXACT | GOLDTL `0x00474e80` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_ChoosePlayerCount` | C source | EXACT | GOLDTL `0x00539380` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 

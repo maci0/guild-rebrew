@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_InitOfficeHolders` | native disassembly | RELOC | GOLDTL `0x00511c60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `amt_InitOfficeHolders` | native disassembly | EXACT | GOLDTL `0x00511c60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

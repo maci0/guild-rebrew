@@ -457,7 +457,6 @@ void* gv_FindSlotEntryFiltered(
 	int (*predicate)(void*, void*),
 	int kind
 );
-extern SpinWindow g_f8f368[];
 #else
 int d2_AddElementToWindow(int, int, int, int);
 void* gv_FindSlotEntryFiltered(void*, void*, void*, void*, int);
@@ -598,7 +597,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 
 	saved = 0;
 	if (type == st->type) {
-		saved = g_f8f368[st->slot].scroll_position;
+		saved = ((SpinWindow*) ((char*) d2_FramePool.d2_Windows + 0x248))[st->slot].scroll_position;
 	}
 	d2_SetForm(st->handle, 2);
 	io_AppendText("$C");
@@ -648,8 +647,8 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 			clear_n--;
 		} while (clear_n != 0);
 	}
-	g_f8f368[st->slot].scroll_position = saved;
-	g_f8f368[st->slot].scroll_step = 0x35;
+	((SpinWindow*) ((char*) d2_FramePool.d2_Windows + 0x248))[st->slot].scroll_position = saved;
+	((SpinWindow*) ((char*) d2_FramePool.d2_Windows + 0x248))[st->slot].scroll_step = 0x35;
 	d2_UpdateWindowScroll(st->slot);
 }
 

@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Find market building |  | initial | Result is stored in g_active_player_count (a misnamed global that holds the market building pointer). |  |
+| Find market building |  | initial | Result is stored in gm_MarketEntity (a misnamed global that holds the market building pointer). |  |
 | Check town index |  | normal | Only the town the game currently simulates has live buildings, so other towns are not refreshed. |  |
 | Clear slot flags |  | normal | Slot dword +4 = 0 for all 0x55 slots. |  |
 | Mark produced items |  | normal | For every building whose category is not 0xa: find its 0xff container, and for each market slot whose product id is in that container set the flag. Also set the flag of every slot whose product equals one of the four ingredient ids (prototype +0x2e) of that product. |  |
@@ -83,11 +83,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ObjectsAvailble` | C source | RELOC | SERVER `0x10015f70` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_ObjectsAvailble` | C source | RELOC | GOLD `0x004ff190` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ObjectsAvailble` | C source | EXACT | SERVER `0x10015f70` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ObjectsAvailble` | C source | EXACT | GOLD `0x004ff190` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
 - Addresses: GOLD 0x004ff190, GOLDDE 0x004ff190, GOLDTL 0x00501d20, GOLDDETL 0x004ed360, SERVER 0x10015f70 and SERVERDE 0x10014830.
 - In the stocking pass the 0xff container of a found stall is used without a null test (gm_ObjectsAvailble:79).
-- The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (gm_AllocRaum:107).
+- The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (gm_AllocRaum:109).

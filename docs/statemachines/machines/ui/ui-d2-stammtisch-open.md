@@ -73,4 +73,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenStammtischDialog` | C source | RELOC | GOLDTL `0x005a2500` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_OpenStammtischDialog` | C source | EXACT | GOLDTL `0x005a2500` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

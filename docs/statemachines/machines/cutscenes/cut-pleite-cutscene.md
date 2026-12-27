@@ -91,4 +91,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunPleiteCutscene` | C source | RELOC | GOLDTL `0x004e3020` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunPleiteCutscene` | C source | EXACT | GOLDTL `0x004e3020` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

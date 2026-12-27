@@ -150,7 +150,7 @@ typedef struct {
 	int x64;
 } Sub68;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* SIZE 0x68 */
 typedef struct {
 	int id;
@@ -1055,7 +1055,7 @@ void cm_SendSlotAddNCta(BUILDING_RECORD* building)
 	cm_RequestSlot170Command(slot_command);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004f0900 */
 void cm_SendSlotRemoveNCtd(char* entity)
 {
@@ -1168,7 +1168,7 @@ int gm_SendCannonVolleys(
 		}
 		memset(pkt, 0, sizeof(pkt));
 		if (firstPayload != 0) {
-			((void (*)(int, int, int, int, int)) gm_TryRecordCrime)(8, 1, *(int*) (payer + 4), -1, -1);
+			gm_TryRecordCrime(8, 1, *(int*) (payer + 4), -1, -1);
 			gm_ModifyHealth(*(int*) (payer + 4), -hpDelta);
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (payer + 4), gm_ActiveTownIndex, goldCost);
 			pkt[0] = *(unsigned int*) (building + 1);
@@ -1269,7 +1269,7 @@ int gm_ExecCannonFire(int* a, int flag)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void gm_PruneInvalidEntitySlots(void)
 {
 	int i;
@@ -1287,6 +1287,9 @@ void gm_PruneInvalidEntitySlots(void)
 	}
 }
 
+#endif
+
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004f0e10 */
 int gm_SetSlot170Flag(int a, int b)
 {

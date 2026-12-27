@@ -101,8 +101,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_UpdateErnten` | native disassembly | RELOC | GOLDTL `0x00565ab0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartErnten` | C source | RELOC | GOLDTL `0x00565980` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_UpdateErnten` | native disassembly | EXACT | GOLDTL `0x00565ab0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartErnten` | C source | EXACT | GOLDTL `0x00565980` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

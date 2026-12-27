@@ -105,7 +105,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartEhrerbietung` | C source | RELOC | GOLDTL `0x004abe20` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
+| `ai_StartEhrerbietung` | C source | EXACT | GOLDTL `0x004abe20` | [`ai_sozial.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_sozial.c) |
 
 ## Notes
 

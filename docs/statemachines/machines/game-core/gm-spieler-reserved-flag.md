@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Available | claim | `suitable` | Reserved | The first suitable citizen in slot order is reserved and returned to the caller. | `reserved = 1` |  | `gm_FindAndReserveEntity:44` |
+| 0 | Available | claim | `suitable` | Reserved | The first suitable citizen in slot order is reserved and returned to the caller. | `reserved = 1` |  | `gm_FindAndReserveEntity:46` |
 | 1 | Available | claim |  | Available | This citizen does not fit the job and is passed over. |  |  | `gm_FindAndReserveEntity:8` |
 | 2 | Reserved | claim |  | Reserved | A reserved citizen is never offered again. |  |  | `gm_FindAndReserveEntity:9` |
 | 3 | Reserved | employ |  | Available | The citizen starts work and the reservation ends. | `reserved = 0` |  | `cm_ExEmployWorker:95` |
-| 4 | Reserved | reset |  | Available | The whole flag word is cleared. | `reserved = 0` |  | `gm_ChangePlayerIdentityImpl:150` |
+| 4 | Reserved | reset |  | Available | The whole flag word is cleared. | `reserved = 0` |  | `gm_ChangePlayerIdentityImpl:152` |
 | 5 | Available | employ |  | Available | Hiring a citizen that was not reserved leaves the flag clear. |  |  | `cm_ExEmployWorker:95` |
 
 ## Events
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_FindAndReserveEntity` | C source | RELOC | GOLDTL `0x00500240` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_FindAndReserveEntity` | C source | EXACT | GOLDTL `0x00500240` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `sim_ClaimResident` | C source | UNKNOWN |  | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `cm_ExEmployWorker` | C source | EXACT | SERVER `0x1000f730` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `gm_ChangePlayerIdentityImpl` | C source | EXACT | SERVER `0x10018530` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |

@@ -117,15 +117,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_ApplyOfficeAssignment` | C source | RELOC | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ClearEntityOffices` | C source | RELOC | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ReleaseEntityOffices` | C source | RELOC | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeRequest` | C source | RELOC | GOLDTL `0x004e82d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeApplication` | native disassembly | RELOC | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SyncAllOfficeSlots` | native disassembly | RELOC | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ApplyOfficeAssignment` | C source | RELOC | SERVER `0x1000b4d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ClearEntityOffices` | C source | RELOC | SERVER `0x1000b990` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ReleaseEntityOffices` | C source | RELOC | SERVER `0x1000ba30` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ClearEntityOffices` | C source | EXACT | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ReleaseEntityOffices` | C source | EXACT | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ValidateOfficeRequest` | C source | EXACT | GOLDTL `0x004e82d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ValidateOfficeApplication` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_SyncAllOfficeSlots` | native disassembly | EXACT | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ApplyOfficeAssignment` | C source | EXACT | SERVER `0x1000b4d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ClearEntityOffices` | C source | EXACT | SERVER `0x1000b990` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ReleaseEntityOffices` | C source | EXACT | SERVER `0x1000ba30` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

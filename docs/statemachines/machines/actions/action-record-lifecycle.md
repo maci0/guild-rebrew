@@ -85,8 +85,8 @@ stateDiagram-v2
 | 14 | Owner check | automatic | `owner_given && (owner_gone \|\| (owner_dead && dies_with_owner))` | Run handler called | The acting character is gone (slot reused or turned into type 0xf) or has died while doing a personal action. The record is marked -2 and made due now, so its handler cleans up in this same call. | `action_state = -2` |  | `he_CancelInvalidBuildingAction:41` |
 | 15 | Owner check | automatic |  | Run handler called | The owner is still valid, or the action has no owner. The handler runs normally. |  |  | `he_CancelInvalidBuildingAction:3` |
 | 16 | Run handler called | automatic | `handler_frees` | Slot free (kind 0) | The handler ended the action. he_FreeAction releases the record's extra data, closes its popup and unlinks it from the active list if it was there, lowers the live counter and zeroes the record. | `action_state = 0`<br>`in_active_list = 0` | `he_FreeAction` `m_FreeTracked` `d2_CloseActionPopup` | `he_FreeAction:1` |
-| 17 | Run handler called | automatic | `action_state < 0` | Cancelled (-1 or -2) | The record is cancelled but this kind's handler did not free it in this call. A few handlers ignore negative states; their records stay until something else frees them. |  |  | `he_RunDueActions:12` |
-| 18 | Run handler called | automatic |  | Live, waiting for its next step | The handler did one step and left the action alive, normally with a new due time or a pending SetHE command. |  |  | `he_RunDueActions:12` |
+| 17 | Run handler called | automatic | `action_state < 0` | Cancelled (-1 or -2) | The record is cancelled but this kind's handler did not free it in this call. A few handlers ignore negative states; their records stay until something else frees them. |  |  | `he_RunDueActions:15` |
+| 18 | Run handler called | automatic |  | Live, waiting for its next step | The handler did one step and left the action alive, normally with a new due time or a pending SetHE command. |  |  | `he_RunDueActions:15` |
 | 19 | Live, waiting for its next step | set-he | `mode < 0` | Cancelled (-1 or -2) | A peer broadcast a negative mode: the action was aborted or ended by its own logic (create handlers send -1 for invalid targets; he_AssignActionSlot sends -1 for kinds 20, 21 and 140 and for kinds 72, 73, 117 and 161 when the last participant leaves). | `action_state = mode` | `he_StartHandlungSearch` | `cm_ExSetHE:19` |
 | 20 | Live, waiting for its next step | set-he |  | Live, waiting for its next step | The driving peer announced the next phase. Every peer copies the three timestamps and the 0xa0 byte payload and takes the mode as the new action_state, which keeps all clients in step. | `action_state = mode` | `he_StartHandlungSearch` | `cm_ExSetHE:19` |
 | 21 | Cancelled (-1 or -2) | set-he | `mode >= 0` | Live, waiting for its next step | A later SetHE with a normal mode overwrites the cancel value. Nothing in cm_ExSetHE prevents this. | `action_state = mode` |  | `cm_ExSetHE:19` |
@@ -133,19 +133,19 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_CreateEventFromRequest` | C source | RELOC | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `cm_ExCreateEvent` | C source | RELOC | GOLDTL `0x004c9160` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `he_RegisterHandler` | C source | RELOC | GOLDTL `0x00545580` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_RunDueActions` | C source | RELOC | GOLDTL `0x00546d10` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_DispatchFlaggedEvents` | C source | RELOC | GOLDTL `0x00546de0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_FreeAction` | C source | RELOC | GOLDTL `0x00546190` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_FreeActionsByKind` | C source | RELOC | GOLDTL `0x00546ce0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `cm_SendSetHE` | C source | RELOC | GOLDTL `0x004c5620` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExAdvanceGameTick` | C source | RELOC |  | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `he_AssignActionSlot` | native disassembly | RELOC | GOLDTL `0x00529160` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `he_CreateEventFromRequest` | C source | EXACT | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `cm_ExCreateEvent` | C source | EXACT | GOLDTL `0x004c9160` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `he_RegisterHandler` | C source | EXACT | GOLDTL `0x00545580` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunDueActions` | C source | EXACT | GOLDTL `0x00546d10` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunQueuedActions` | C source | EXACT | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_DispatchFlaggedEvents` | C source | EXACT | GOLDTL `0x00546de0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_FreeAction` | C source | EXACT | GOLDTL `0x00546190` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_FreeActionsByKind` | C source | EXACT | GOLDTL `0x00546ce0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `cm_SendSetHE` | C source | EXACT | GOLDTL `0x004c5620` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExAdvanceGameTick` | C source | EXACT |  | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `he_AssignActionSlot` | native disassembly | EXACT | GOLDTL `0x00529160` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

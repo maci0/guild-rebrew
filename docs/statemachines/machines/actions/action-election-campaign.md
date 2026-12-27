@@ -91,8 +91,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunElectionCampaign` | C source | RELOC | GOLDTL `0x0054a210` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartElectionCampaign` | C source | RELOC | GOLDTL `0x00549b90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunElectionCampaign` | C source | EXACT | GOLDTL `0x0054a210` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_StartElectionCampaign` | C source | EXACT | GOLDTL `0x00549b90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

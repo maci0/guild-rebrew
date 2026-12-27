@@ -127,8 +127,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `CrashDumpClientUnhandledExceptionFilter` | C source | RELOC | GOLDTL `0x0041cbc0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
-| `check_memory_protection` | C source | RELOC | GOLDTL `0x0041d500` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `CrashDumpClientUnhandledExceptionFilter` | C source | EXACT | GOLDTL `0x0041cbc0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `check_memory_protection` | C source | EXACT | GOLDTL `0x0041d500` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 | `AnalyzeInstruction` | C source | EXACT | GOLDTL `0x0041d5f0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 
 ## Sub-machines

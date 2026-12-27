@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `!house_is_player` | Freed | The slot kind of the record's house is not 6. |  | `he_FreeAction` | `he_StartEventMessagebox:8` |
+| 0 | Created | start | `!house_is_player` | Freed | The slot kind of the record's house is not 6. |  | `he_FreeAction` | `he_StartEventMessagebox:9` |
 | 1 | Created | start |  | 0 Open popup | A message for a human player is ready to be shown. action_state = 0, voice handle +0xec = 0. |  |  | `he_StartEventMessagebox:3` |
 | 2 | 0 Open popup | step | `!local` | 0 Open popup | The message belongs to another player or the player is not in the world view, so nothing is shown yet. |  |  | `0x0055f5db` |
 | 3 | 0 Open popup | step | `!popup_ok` | Freed | The UI has no free popup slot. The message is dropped without being shown. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `0x0055f7c0` |
@@ -133,13 +133,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunEventMessagebox` | native disassembly | RELOC | GOLDTL `0x0055f5c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartEventMessagebox` | C source | RELOC | GOLDTL `0x0055f590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunEventMessagebox` | native disassembly | EXACT | GOLDTL `0x0055f5c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartEventMessagebox` | C source | EXACT | GOLDTL `0x0055f590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
 - The transitions were read from the GOLDTL disassembly at 0x0055f5c0 (jump table at 0x0055fcb8, index action_state + 2: -2 and -1 share 0x0055fc62, 0 is 0x0055f606, 1 is 0x0055f915). The C body shows the same control flow.
 - The answer check returns at once when the slot pointer +0x74 is 0 (0x0055fa0e). That case is not modelled because state 1 is only entered with a slot.
-- Two modal tests exist in the native code and in he_RunEventMessagebox:151-184, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.
+- Two modal tests exist in the native code and in he_RunEventMessagebox:153-186, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.
 - In the button 2 path of a cutscene box the native code dereferences the cutscene record without a null test (0x0055fbc8).
 - he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers:18.

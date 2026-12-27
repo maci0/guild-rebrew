@@ -107,9 +107,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ClientExEmployWorker` | C source | RELOC | GOLDTL `0x004cbde0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ClientExEmployWorker` | C source | EXACT | GOLDTL `0x004cbde0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExEmployWorker` | C source | EXACT | SERVER `0x1000f730` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_RequestAssignWorker` | C source | RELOC | GOLDTL `0x004c6090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_RequestAssignWorker` | C source | EXACT | GOLDTL `0x004c6090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

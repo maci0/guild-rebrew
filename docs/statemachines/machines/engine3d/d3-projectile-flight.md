@@ -72,12 +72,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateCannonProjectiles` | C source | RELOC | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
-| `d3_StepBallisticProjectile` | native disassembly | RELOC | GOLDTL `0x005e9870` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
-| `d3_StepProjectileHeun` | native disassembly | RELOC | GOLDTL `0x005e9da0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
-| `d3_StepProjectile` | native disassembly | RELOC | GOLDTL `0x005e94b0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
-| `d3_StepProjectilePhysics` | native disassembly | RELOC | GOLDTL `0x005e90e0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
-| `d3_TraceTerrainSegment` | C source | RELOC | GOLDTL `0x005ea2d0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_UpdateCannonProjectiles` | C source | EXACT | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
+| `d3_StepBallisticProjectile` | native disassembly | EXACT | GOLDTL `0x005e9870` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_StepProjectileHeun` | native disassembly | EXACT | GOLDTL `0x005e9da0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_StepProjectile` | native disassembly | EXACT | GOLDTL `0x005e94b0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_StepProjectilePhysics` | native disassembly | EXACT | GOLDTL `0x005e90e0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
+| `d3_TraceTerrainSegment` | C source | EXACT | GOLDTL `0x005ea2d0` | [`physics.c`](../../../../src/Develop/DieGildeAddOn/world/physics.c) |
 
 ## Notes
 

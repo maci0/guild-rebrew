@@ -90,6 +90,8 @@
 char d3_GroupsPath[256];
 #if defined(REBREW_GOLD)
 Chan_14cc460* d2_MenuMusicTrack;
+unsigned char d3_HardwareRendering = 0;
+int ahm_ReloadProtoParam_2;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -364,7 +366,9 @@ typedef struct rec5 {
 
 /* Shared externs */
 
+#if !defined(REBREW_GOLD)
 extern char main_GameVersionText[256];
+#endif
 extern int main_FrameLoopDepth;
 extern int main_BaseFrameLoopDepth;
 extern char d2_FormsPath[256];
@@ -398,17 +402,7 @@ extern int cm_SessionQuitEntityId;
 extern float msx_MasterFadeTarget;
 
 #if defined(REBREW_GOLD)
-extern unsigned char d3_HardwareRendering;
 extern char* d2_GoldUiDrawingSurface;
-extern Screen g_fb1024[];
-extern unsigned char g_75e5a3;
-extern int d2_GoldDirtyMaxX;
-extern int d2_GoldDirtyMinX;
-extern int d2_GoldDirtyMaxY;
-extern int d2_GoldDirtyMinY;
-extern int d2_GoldLoadingScreenFormId;
-extern char g_f8f12a[];
-extern char g_f8f38c[];
 #else
 extern unsigned int d3_AnimCacheBudget;
 #endif
@@ -712,7 +706,7 @@ int init_AllocateGebaeudeSceneSlot(unsigned char*);
 int d2_ShowModalMessageBox(void*, int);
 void gm_ApplyHourlyEntityUpdates(void);
 void gm_UpdateOwnerBuildings(unsigned int);
-int CheckGameDisc(void);
+static int CheckGameDisc(void);
 int ai_PrivilegeAction33AlwaysAllowed(void);
 int gm_AlwaysAllowSpecialObjectUse(void);
 void main_PlayOutroMovie(void);
@@ -1615,18 +1609,24 @@ int main_OpenEngine(void)
 	txt_ResetHistoryTextBanks();
 	d2_ClearScreen();
 	screen = d2_LoadForm(0, 0, "Misc\\Loading_main");
-	d2_CenterWindowAxes(g_fb1024[screen].image, 3);
+	d2_CenterWindowAxes(((Screen*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[screen].image, 3);
 	d2_PositionControl(
 		0,
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) -
-			((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[g_fb1024[screen].window].height - 0x30,
-		((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[g_fb1024[screen].window].id
+			((GOLD_GUI_WINDOW*)
+				 d2_FramePool.d2_Windows)[((Screen*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[screen].window]
+				.height -
+			0x30,
+		(
+			(GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows
+		)[((Screen*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[screen].window]
+			.id
 	);
-	d2_CenterWindowAxes(g_fb1024[screen].window, 1);
+	d2_CenterWindowAxes(((Screen*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[screen].window, 1);
 #if defined(REBREW_GOLDDE)
 	io_AppendText("$ADie Gilde - Gold Edition - Version 2.05$X");
 #else
-	io_AppendText((char*) 0x73, main_GameVersionText);
+	io_AppendText((char*) 0x73, main_ConnEntries.g_7e25a0);
 #endif
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
@@ -1901,7 +1901,7 @@ int main_OpenEngine(void)
 #endif
 
 #if defined(REBREW_GOLD)
-#define WINDOW_VERSION_BUF ((char*) main_GameVersionText)
+#define WINDOW_VERSION_BUF main_ConnEntries.g_7e25a0
 #define WINDOW_FULLSCREEN_MODE 3
 #else
 #define WINDOW_VERSION_BUF main_ConnEntries.g_7e25a0
@@ -4479,7 +4479,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 			i = 0;
 			do {
 				if (d2_CurrentElementId == entries[i + 11]) {
-					g_75e5a3 = gm_GetRangeStatId(entries[i], 1);
+					((unsigned char*) d2_NewGameSlots.d2_MenuPlayerSetup)[3] = gm_GetRangeStatId(entries[i], 1);
 					d2_DialogCloseRequested = 1;
 					result = 1;
 					break;
@@ -4548,7 +4548,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 #endif
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* 7. d2_RunChooseMissionWarning (GOLDTL 0x0053cf30) */
 
 int d2_RunChooseMissionWarning(void)
@@ -6193,10 +6193,10 @@ void d2_ShowLoadingScreen(void)
 	d2_UpdateViewportCenter(0x24087);
 	d2_SetBackdropResource(gm_RandomMod(2) == 1 ? 0x78e : 0x791);
 #if defined(REBREW_GOLD)
-	d2_GoldDirtyMaxX = -1;
-	d2_GoldDirtyMinX = -1;
-	d2_GoldDirtyMaxY = -1;
-	d2_GoldDirtyMinY = -1;
+	d2_BoundsBlock.d2_DirtyMaxX = -1;
+	d2_BoundsBlock.d2_DirtyMinX = -1;
+	d2_BoundsBlock.d2_DirtyMaxY = -1;
+	d2_BoundsBlock.d2_DirtyMinY = -1;
 #else
 	d2_BoundsBlock.d2_DirtyMaxX = -1;
 	d2_BoundsBlock.d2_DirtyMinX = -1;
@@ -6216,19 +6216,29 @@ void d2_ShowLoadingScreen(void)
 	);
 #if defined(REBREW_GOLD)
 	if (gm_ClientModeFlags & 4) {
-		d2_GoldLoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_net");
+		app_RuntimeRecords.d2_LoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_net");
 	}
 	else {
-		d2_GoldLoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_game");
+		app_RuntimeRecords.d2_LoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_game");
 	}
 	d2_PositionControl(
 		0,
 		((*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) -
-		 *(short*) (g_f8f12a + (g_fb1024[d2_GoldLoadingScreenFormId].image) * 0x3c4) - 0x30),
-		*(int*) (g_f8f38c + (g_fb1024[d2_GoldLoadingScreenFormId].image) * 0x3c4)
+		 *(short*) (((char*) d2_FramePool.d2_Windows + 0xa) +
+					(((Screen*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[app_RuntimeRecords.d2_LoadingScreenFormId]
+						 .image) *
+						0x3c4) -
+		 0x30),
+		*(int*) (((char*) d2_FramePool.d2_Windows + 0x26c) +
+				 (((Screen*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[app_RuntimeRecords.d2_LoadingScreenFormId]
+					  .image) *
+					 0x3c4)
 	);
-	d2_CenterWindowAxes((g_fb1024[d2_GoldLoadingScreenFormId].image), 1);
-	d2_SetForm(d2_GoldLoadingScreenFormId, 1);
+	d2_CenterWindowAxes(
+		(((Screen*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[app_RuntimeRecords.d2_LoadingScreenFormId].image),
+		1
+	);
+	d2_SetForm(app_RuntimeRecords.d2_LoadingScreenFormId, 1);
 	d2_AddWindowValueGauge(0, 0, 0x246, 0, 0x246, 0x83, 0x42, d2_CurrentWindowId);
 	d2_RenderAndPresentFrame();
 	tb_OpenFunction((TIMER_CALLBACK) d2_NoOp, 7);
@@ -7474,9 +7484,8 @@ void gm_ResetDynastySlot(int idx)
  * and unit counters, then runs the modal 0x24087 message loop. */
 #if defined(REBREW_GOLD)
 #define SUMMARY_GAME_TIME ((char*) &gm_ClockTimestampNow)
-static char str_RollenKurz_s_01[] = "RollenKurz_s_01";
 #define SUMMARY_ENTITY_ID_FIELD (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 4)
-#define SUMMARY_VOICE str_RollenKurz_s_01
+#define SUMMARY_VOICE "RollenKurz_s_01"
 #define SUMMARY_WINDOW_STRIDE 0x3c4
 #define SUMMARY_SCROLL_FIELD ((int) d2_FramePool.d2_Windows + 0x264)
 #define SUMMARY_ACCEPT_ACTION 0
@@ -8509,16 +8518,10 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 	}
 }
 
-#if defined(REBREW_GOLDDETL)
-/* The German round check calls the return-one body at 0x529e60. */
-#define gm_CheckRoundDisc ai_PrivilegeAction33AlwaysAllowed
-#else
 #define gm_CheckRoundDisc CheckGameDisc
-#endif
 
 #if defined(REBREW_GOLD)
 /* The Gold linker folded equal functions. */
-#define CheckGameDisc gm_AlwaysAllowSpecialObjectUse
 #define gm_RunRoundPostActionsNoop d2_NoOp
 #endif
 
@@ -8732,21 +8735,12 @@ void gm_RunRoundUpdate(void)
 	*(char*) &d3snd_AmbientEnabled = savedSpeed;
 }
 
-#undef CheckGameDisc
-
 /* ADDRESS: GOLDTL 0x005435d0 */
-/* ADDRESS: GOLDDETL 0x005be140 */
-int CheckGameDisc(void)
+/* ADDRESS: GOLDDETL 0x00529e60 */
+static int CheckGameDisc(void)
 {
 	return 1;
 }
-
-#if defined(REBREW_GOLDDETL)
-int d3_HandleEventNone(void)
-{
-	return 1;
-}
-#endif
 
 /* SIZE 0x8c */
 typedef struct {
@@ -8893,14 +8887,7 @@ void gm_CreateSetupFamily(void)
 #define str_player_left_terminated "$3AA player has left the game. The game was terminated...          $2A%ia[Okay]"
 #define str_network_error_terminated "$3AA network error has occured! The game was terminated......$2A%ia[Okay]"
 #endif
-#if defined(REBREW_GOLDDETL)
-/* The German disc check calls the return-one body at 0x529e60. */
-#define main_CheckDisc ai_PrivilegeAction33AlwaysAllowed
-#elif defined(REBREW_GOLD)
-#define main_CheckDisc gm_AlwaysAllowSpecialObjectUse
-#else
 #define main_CheckDisc CheckGameDisc
-#endif
 
 /* Rectangle-plus-handle records exchanged with the town view. */
 typedef struct {
@@ -9627,7 +9614,7 @@ void main_PlayOutroMovie(void)
 #undef LOOP_PAUSE_CALLBACK
 #undef EFFECT_VOLUME
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef unsigned int (*CheckProc)(void);
 
 #pragma optimize("", off)

@@ -53,8 +53,8 @@ stateDiagram-v2
 | 2 | Request sent | server-recv | `!valid` | Server refused | The server rejects the request (wrong state, foreign id or bad value) and tells only the sender. |  |  | `lb_ExPlayerReadyStatus:9` |
 | 3 | Server refused | client-recv |  | Lobby shows current marks | The refusal arrives as packet type 2. The reject handler leaves the request failed. |  |  | `cm_RejectCommand:3` |
 | 4 | Server stored and broadcast | client-recv |  | Lobby shows current marks | Each client writes the new mark into the player's row and redraws the lobby. | `shown_ready = !shown_ready` |  | `lb_ExLobbyClientCommand:18` |
-| 5 | Lobby shows current marks | loop | `all_ready` | Game starts | Every seat is taken and every player is ready, so the server starts the game. |  |  | `ServerMainThread:156` |
-| 6 | Lobby shows current marks | loop | `!all_ready` | Lobby shows current marks | Somebody is missing or not ready. The lobby stays open and the server keeps announcing itself. |  |  | `ServerMainThread:92` |
+| 5 | Lobby shows current marks | loop | `all_ready` | Game starts | Every seat is taken and every player is ready, so the server starts the game. |  |  | `ServerMainThread:157` |
+| 6 | Lobby shows current marks | loop | `!all_ready` | Lobby shows current marks | Somebody is missing or not ready. The lobby stays open and the server keeps announcing itself. |  |  | `ServerMainThread:93` |
 
 ## Events
 
@@ -77,14 +77,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lb_RequestToggleReady` | C source | RELOC | GOLDTL `0x004ce210` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_RequestToggleReady` | C source | EXACT | GOLDTL `0x004ce210` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 | `lb_ExPlayerReadyStatus` | C source | EXACT | SERVER `0x100146c0` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_ExLobbyClientCommand` | C source | RELOC | GOLDTL `0x004ce430` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_ExLobbyClientCommand` | C source | EXACT | GOLDTL `0x004ce430` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 | `ServerMainThread` | C source | EXACT | SERVER `0x100093a0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 | `cm_RejectCommand` | C source | EXACT | GOLDTL `0x004c75f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup:205), copies the field into the control and closes the dialog when lb_AreAllPlayersReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, d2_RunNetLobbySetup:216) and then opens the player editor (d2_RunNetLobbySetup:222).
+- The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup:?), copies the field into the control and closes the dialog when lb_AreAllPlayersReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, d2_RunNetLobbySetup:240) and then opens the player editor (d2_RunNetLobbySetup:?).
 - The simulator toggles shown_ready on each accepted round trip. The real value is the one carried in the packet.
 - The reject handler cited for the refusal is the client build of cm_RejectCommand in command.c.

@@ -399,10 +399,8 @@ typedef struct {
 
 void d3_SetNodePosition(char*, int*);
 void d3_UpdateObjectLighting(void*);
-extern unsigned char g_fd7c4c[];
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE* texture, unsigned char enabled);
 #else
-#if !defined(REBREW_GOLDDETL)
 typedef struct {
 	unsigned char unbekannt_000;
 	unsigned char bits_1;
@@ -423,7 +421,6 @@ typedef struct {
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
-#endif
 
 typedef struct D3_INTRO_OFFSET {
 	float x;
@@ -543,12 +540,18 @@ void d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
 void d3_SelectSceneContext(int context, int mode);
 
 int d3_ActiveSelectionSlot = -1;
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+typedef struct D3_INTRO_OFFSET {
+	float x;
+	float y;
+	float z;
+	float w;
+} D3_INTRO_OFFSET;
+#endif
 D3_INTRO_OFFSET d3_CameraIntroOffset0 = {-200.0f, 200.0f, -200.0f, 0.0f};
 D3_INTRO_OFFSET d3_CameraIntroOffset1 = {-200.0f, 200.0f, 200.0f, 0.0f};
 D3_INTRO_OFFSET d3_CameraIntroOffset2 = {200.0f, 200.0f, 200.0f, 0.0f};
 D3_INTRO_OFFSET d3_CameraIntroOffset3 = {200.0f, 200.0f, -200.0f, 0.0f};
-#endif
 int SonnenstrahlenStartZeit = 0xffffffff;
 #if !defined(REBREW_GOLD)
 void* d3_RainVertexBuffer = 0;
@@ -576,7 +579,7 @@ SNOW_SURFACE_DESC d3_SnowMips16[9];
 SNOW_SURFACE_DESC d3_SnowMips32[9];
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00412900 */
 int* d3_StartCameraAnimation(char* obj, float* pos, int id)
 {
@@ -758,7 +761,7 @@ void d3_AnimateObjectTransform(char* object, Vec3* target_position, Vec3* target
 	);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00412d30 */
 int StartObjectTransformAnimation(char* objekt, float x, float y, float z, float rx, float ry, float rz, int parameter)
 {
@@ -1043,7 +1046,7 @@ int d3_GetContextIndex(char* p)
 	return r;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_DisposeAllSceneContexts(void)
 {
 	int i;
@@ -1833,7 +1836,7 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
 	if (d3_GetObjectVerticalBounds(self, &box.lo, &box.hi) != 0) {
 		d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-		((void (*)(char*, int*)) d3_SetObjectRotation)(d3_ActiveCamera, savedCameraRotation);
+		d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 		if (link != 0) {
 			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
 		}
@@ -1842,14 +1845,14 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	box.level = (box.hi - box.lo) * 0.1f + box.lo;
 	if (d3_ComputeObjectFootprintCorners(self, box.level, box.pt[0], box.pt[1], box.pt[2], box.pt[3]) != 0) {
 		d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-		((void (*)(char*, int*)) d3_SetObjectRotation)(d3_ActiveCamera, savedCameraRotation);
+		d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 		if (link != 0) {
 			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
 	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	((void (*)(char*, int*)) d3_SetObjectRotation)(d3_ActiveCamera, savedCameraRotation);
+	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 #else
 	link = *(int*) (self + 0x1fc);
 	if (link != 0) {
@@ -1975,7 +1978,7 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 		node = *(char**) (node + 0x1f0);
 	} while (node != 0);
 	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	((void (*)(char*, int*)) d3_SetObjectRotation)(d3_ActiveCamera, savedCameraRotation);
+	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 #else
 	ok = 1;
 	node = self;
@@ -2091,7 +2094,7 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		d3_ExpandObjectWorldBounds(minBounds, maxBounds, node);
 	}
 	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	((void (*)(char*, int*)) d3_SetObjectRotation)(d3_ActiveCamera, savedCameraRotation);
+	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 }
 
 /* ADDRESS: GOLD 0x00413310 */
@@ -2136,7 +2139,7 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		p += 0x14;
 	}
 	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	((void (*)(char*, int*)) d3_SetObjectRotation)(d3_ActiveCamera, savedCameraRotation);
+	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 }
 
 /* ADDRESS: GOLD 0x004134a0 */
@@ -2171,7 +2174,7 @@ void d3_SetObjectGreyTint(int object_address, int enabled)
 	}
 	else {
 		*(unsigned char*) (object + 0x212) &= ~2;
-		((char (*)(char*)) d3_UpdateObjectLighting)(object);
+		d3_UpdateObjectLighting(object);
 		*(unsigned char*) (object + 0x210) |= 4;
 	}
 }
@@ -2732,7 +2735,7 @@ int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoi
 	return d3_CreateObjectAnimation(obj, options, count + 1, (D3_OBJ_ANIM_FRAME*) frames);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00415150 */
 int d3_GetObjectTransform(char* this_, char* firstOut, char* secondOut)
 {
@@ -2794,7 +2797,7 @@ int d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
 void d3_InflateObjectTree(void* a)
 {
 	char* p;
-	((int (*)(void*)) d3_InflateObject)(a);
+	d3_InflateObject(a);
 	p = *(char**) ((char*) a + 0x1fc);
 	while (p != 0) {
 		d3_InflateObjectTree(p);
@@ -3440,7 +3443,7 @@ void d3_DestroySnowEffect(D3_SNOW* snow)
 		snow->flakes = 0;
 	}
 	p = (unsigned char*) d3_TextureBank;
-	for (; i < ts_texture_Globals.d3_TextureBankCount; i++) {
+	for (; i < D3_TEXTURE_BANK_COUNT; i++) {
 		if (*(int*) (p + 0x40) > 0) {
 			if (strnicmp("DC_", (char*) p, 3) == 0 && (p[0x68] & 2) == 0) {
 				if (d3d_UsedTexFormat.fourcc == 0 && p[0x7d] > 8) {
@@ -3459,7 +3462,7 @@ void d3_DestroySnowEffect(D3_SNOW* snow)
 	}
 	d3_ResetFloorTileCache();
 	i = 0;
-	fp = g_fd7c4c;
+	fp = (unsigned char*) (d3_SceneCtxData.d3_Universes + 0xac);
 	do {
 		if (i != d3_CurrentContextIndex && *(int*) (fp - 0x2c) != 0 && *(void**) fp != 0) {
 			d3_ReloadFloorTextureMipmaps(*(char**) fp);
@@ -4092,7 +4095,7 @@ void* d3_CreateObjectParticleEffect(
 	return s;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00417270 */
 void d3_InitLensFlareParticles(D3_PARTICLE_EMITTER* emitter, float gravity, float alpha_decay_rate, float floor_height)
 {
@@ -5416,7 +5419,6 @@ void d3_FreeSlotBufferTables(void)
 	}
 }
 #else
-#if !defined(REBREW_GOLDDETL)
 char* d3_LoadAndRegisterBinaryAnim(const char* name, char* a, int b)
 {
 	char buf[0x100];
@@ -5432,7 +5434,6 @@ char* d3_LoadAndRegisterBinaryAnim(const char* name, char* a, int b)
 	}
 	return o;
 }
-#endif
 
 /* ADDRESS: GOLDDETL 0x00416940 */
 int d3_FreeRenderVertexBuffers(void)

@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateParticleSystem` | native disassembly | RELOC | GOLDTL `0x00416d50` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_UpdateParticleSystem` | native disassembly | EXACT | GOLDTL `0x00416d50` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 

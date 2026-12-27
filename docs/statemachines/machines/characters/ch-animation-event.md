@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_RunAnimationEvent` | C source | RELOC | GOLDTL `0x00406410` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_RunAnimationEvent` | C source | EXACT | GOLDTL `0x00406410` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 

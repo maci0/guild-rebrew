@@ -53,7 +53,7 @@ stateDiagram-v2
 | 2 | Known book? | automatic |  | Closed | Any other command value is ignored. |  |  | `d2_RunGesetzbuchDialog:43` |
 | 3 | Book open | click-law |  | d2_RunGesetzbuchInfoDialog | The law's text id is base + 5 * line index; the value shown depends on law_kind. |  | `gm_GetLawEntry` `d2_RunGesetzbuchInfoDialog` | `d2_RunGesetzbuchDialog:72` |
 | 4 | d2_RunGesetzbuchInfoDialog | sub-closed |  | Book open | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGesetzbuchDialog:89` |
-| 5 | Book open | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d3_CloseBookPagerDialog` `d3_EndCameraAndUiMode` | `d2_RunGesetzbuchDialog:90` |
+| 5 | Book open | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d3_CloseBookPagerDialog` `d3_EndCameraAndUiMode` | `d2_RunGesetzbuchDialog:?` |
 
 ## Events
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunGesetzbuchDialog` | C source | RELOC | GOLDTL `0x005ce460` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunGesetzbuchDialog` | C source | EXACT | GOLDTL `0x005ce460` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Sub-machines
 

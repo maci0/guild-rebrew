@@ -55,7 +55,7 @@ stateDiagram-v2
 | 3 | Slider shown | click-accept |  | Amount returned | The player confirms the amount shown on the slider. | `ret = slider` | `d2_ShowModalMessageBox` `d2_GetControlValue` `d2_DestroyForm` | `d2_RunBonusAmountDialog:51` |
 | 4 | Slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog:40` |
 | 5 | Slider shown | key-esc |  | Returned 0 | The player presses Esc (key byte at io_RightButtonReleased + 0x1070 equals scancode 1). The dialog closes and no bonus is paid. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog:43` |
-| 6 | Slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunBonusAmountDialog:55` |
+| 6 | Slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunBonusAmountDialog:?` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBonusAmountDialog` | C source | RELOC | GOLDTL `0x005b8760` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunBonusAmountDialog` | C source | EXACT | GOLDTL `0x005b8760` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

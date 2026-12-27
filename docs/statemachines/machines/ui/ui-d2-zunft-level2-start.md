@@ -42,10 +42,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not started | start |  | Permission check | The action button was pressed. |  | `amt_CanUpgradeBuildingTier2` | `d2_StartZunftLevel2Action:8` |
-| 1 | Permission check | automatic | `can == 1` | City map picker | The player may use the action, so the map picker opens. |  | `d2_RunCityScrollMapDialog` `d2_RunZunftLevel2Dialog` | `d2_StartZunftLevel2Action:60` |
-| 2 | Permission check | automatic | `can == -1` | Not started | The check failed outright: the generic 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_StartZunftLevel2Action:11` |
-| 3 | Permission check | automatic |  | Not started | Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message. |  | `d2_CheckActionBlocker` | `d2_StartZunftLevel2Action:14` |
-| 4 | City map picker | picker-closed |  | Not started | Control returns to the caller. This entry point does not restore the HUD itself. |  |  | `d2_StartZunftLevel2Action:60` |
+| 1 | Permission check | automatic | `can == 1` | City map picker | The player may use the action, so the map picker opens. |  | `d2_RunCityScrollMapDialog` `d2_RunZunftLevel2Dialog` | `d2_StartZunftLevel2Action:?` |
+| 2 | Permission check | automatic | `can == -1` | Not started | The check failed outright: the generic 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_StartZunftLevel2Action:13` |
+| 3 | Permission check | automatic |  | Not started | Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message. |  | `d2_CheckActionBlocker` | `d2_StartZunftLevel2Action:?` |
+| 4 | City map picker | picker-closed |  | Not started | Control returns to the caller. This entry point does not restore the HUD itself. |  |  | `d2_StartZunftLevel2Action:?` |
 
 ## Events
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StartZunftLevel2Action` | C source | RELOC | GOLDTL `0x005aa390` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_StartZunftLevel2Action` | C source | EXACT | GOLDTL `0x005aa390` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

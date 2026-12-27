@@ -197,7 +197,7 @@
       "to": "empty",
       "guard": "queued == 0",
       "doc": "The last waiting sound has been played and nothing follows.",
-      "src": "d3snd_UpdateVoiceQueue:50"
+      "src": "d3snd_UpdateVoiceQueue:53"
     },
     {
       "from": "pop",
@@ -213,7 +213,7 @@
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms. Here it was the last entry, the state falls through to empty.",
-      "src": "d3snd_UpdateVoiceQueue:52"
+      "src": "d3snd_UpdateVoiceQueue:55"
     },
     {
       "from": "pop",
@@ -229,13 +229,13 @@
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms.",
-      "src": "d3snd_UpdateVoiceQueue:52"
+      "src": "d3snd_UpdateVoiceQueue:55"
     },
     {
       "from": "pop",
       "to": "waiting",
       "doc": "The next entry becomes the head and starts waiting for its own delay.",
-      "src": "d3snd_UpdateVoiceQueue:48"
+      "src": "d3snd_UpdateVoiceQueue:51"
     },
     {
       "from": "waiting",

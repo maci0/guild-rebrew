@@ -106,10 +106,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `SetEmitterFlags` | C source | RELOC | GOLDTL `0x004104e0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `SetEmitterTextureMode` | C source | RELOC | GOLDTL `0x00410660` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `SetEmitterIsTrigger` | C source | RELOC | GOLDTL `0x004106b0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `SetEmitterTriggerOnce` | C source | RELOC | GOLDTL `0x00410710` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `SetEmitterFlags` | C source | EXACT | GOLDTL `0x004104e0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `SetEmitterTextureMode` | C source | EXACT | GOLDTL `0x00410660` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `SetEmitterIsTrigger` | C source | EXACT | GOLDTL `0x004106b0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `SetEmitterTriggerOnce` | C source | EXACT | GOLDTL `0x00410710` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 
 ## Notes
 

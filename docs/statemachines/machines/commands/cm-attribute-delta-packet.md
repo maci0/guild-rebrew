@@ -43,8 +43,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | begin |  | Collecting field descriptors | Game code starts describing changes to one record. | `bytes = 0`<br>`count = 0` | `gm_ResolveEntityById` | `cm_BeginPacketFieldDelta:7` |
-| 1 | Collecting field descriptors | append | `(width == 1 \|\| width == 2 \|\| width == 4) && bytes + width * n + 4 < 0x77` | Collecting field descriptors | One more field is added to the list. | `bytes += width * n + 4`<br>`count++`<br>`err = 0` |  | `cm_AppendPacketFieldDelta:21` |
-| 2 | Collecting field descriptors | append |  | Collecting field descriptors | The field does not fit into the packet (payload would reach 0x77 bytes) or has an unsupported width (cm_AppendPacketFieldDelta:14). It is left out and the caller is told. | `err = 1` |  | `cm_AppendPacketFieldDelta:18` |
+| 1 | Collecting field descriptors | append | `(width == 1 \|\| width == 2 \|\| width == 4) && bytes + width * n + 4 < 0x77` | Collecting field descriptors | One more field is added to the list. | `bytes += width * n + 4`<br>`count++`<br>`err = 0` |  | `cm_AppendPacketFieldDelta:23` |
+| 2 | Collecting field descriptors | append |  | Collecting field descriptors | The field does not fit into the packet (payload would reach 0x77 bytes) or has an unsupported width (cm_AppendPacketFieldDelta:15). It is left out and the caller is told. | `err = 1` |  | `cm_AppendPacketFieldDelta:19` |
 | 3 | Collecting field descriptors | send-set |  | Sent | The list is sent as 'set these fields to these values'. |  | `cm_EnqueueClientPacket` | `cm_SendSetAttribute:5` |
 | 4 | Collecting field descriptors | send-change |  | Sent | The list is sent as 'add these amounts to these fields'. |  | `cm_EnqueueClientPacket` | `cm_RequestChangeAttribute:5` |
 
@@ -71,12 +71,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_BeginPacketFieldDelta` | C source | RELOC | GOLDTL `0x004c4510` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_AppendPacketFieldDelta` | C source | RELOC | GOLDTL `0x004c4570` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_AppendPacketFieldValue` | C source | RELOC | GOLDTL `0x004c4670` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_AppendCommandSyncField` | C source | RELOC | GOLDTL `0x004c4700` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_SendSetAttribute` | C source | RELOC | GOLDTL `0x004c53a0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_RequestChangeAttribute` | C source | RELOC | GOLDTL `0x004c5360` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_BeginPacketFieldDelta` | C source | EXACT | GOLDTL `0x004c4510` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_AppendPacketFieldDelta` | C source | EXACT | GOLDTL `0x004c4570` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_AppendPacketFieldValue` | C source | EXACT | GOLDTL `0x004c4670` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_AppendCommandSyncField` | C source | EXACT | GOLDTL `0x004c4700` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_SendSetAttribute` | C source | EXACT | GOLDTL `0x004c53a0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_RequestChangeAttribute` | C source | EXACT | GOLDTL `0x004c5360` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

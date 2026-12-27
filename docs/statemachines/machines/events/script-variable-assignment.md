@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_ParseVariableAssignment` | C source | RELOC | GOLDTL `0x00428d50` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ParseVariableAssignment` | C source | EXACT | GOLDTL `0x00428d50` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 
 ## Notes
 

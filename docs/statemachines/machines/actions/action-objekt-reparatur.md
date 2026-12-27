@@ -55,10 +55,10 @@ stateDiagram-v2
 | 2 | 0 Repairing | tick | `!object_found` | Freed | The object being repaired no longer exists, so the repair is dropped. |  | `gm_QueryEntities` `he_FreeAction` | `he_RunObjektReparatur:18` |
 | 3 | 0 Repairing | tick | `condition < target` | 0 Repairing | The repair goes on: the object's condition improves by the time worked since the last tick. |  | `gm_GetElapsedMinutes` `gm_ChangeObjektZustand` `gm_AddTime` | `he_RunObjektReparatur:22` |
 | 4 | 0 Repairing | tick | `condition >= target` | 1 Finish | The object has reached the planned condition, so the work stops and the repair is wrapped up next. |  |  | `he_RunObjektReparatur:27` |
-| 5 | 1 Finish | tick |  | Freed | The repair is finished and the object can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49. | `message_sent = notify`<br>`busy_bit = 0` | `gm_ResolveEntityById` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestChangeBits` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeAction` | `he_RunObjektReparatur:71` |
-| 6 | -1 / -2 Cancelled | tick |  | Freed | The repair was called off, so the object can be used again with the condition it has reached. The busy bit is cleared if the object still exists. | `busy_bit = 0` | `gm_ResolveEntityById` `cm_RequestChangeBits` `he_FreeAction` | `he_RunObjektReparatur:79` |
-| 7 | 0 Repairing | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunObjektReparatur:73` |
-| 8 | 1 Finish | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunObjektReparatur:73` |
+| 5 | 1 Finish | tick |  | Freed | The repair is finished and the object can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49. | `message_sent = notify`<br>`busy_bit = 0` | `gm_ResolveEntityById` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestChangeBits` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeAction` | `he_RunObjektReparatur:73` |
+| 6 | -1 / -2 Cancelled | tick |  | Freed | The repair was called off, so the object can be used again with the condition it has reached. The busy bit is cleared if the object still exists. | `busy_bit = 0` | `gm_ResolveEntityById` `cm_RequestChangeBits` `he_FreeAction` | `he_RunObjektReparatur:81` |
+| 7 | 0 Repairing | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunObjektReparatur:75` |
+| 8 | 1 Finish | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunObjektReparatur:75` |
 
 ## Events
 
@@ -84,8 +84,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunObjektReparatur` | C source | RELOC | GOLDTL `0x0055f300` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartReparatur` | C source | RELOC | GOLDTL `0x0055f1f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunObjektReparatur` | C source | EXACT | GOLDTL `0x0055f300` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartReparatur` | C source | EXACT | GOLDTL `0x0055f1f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

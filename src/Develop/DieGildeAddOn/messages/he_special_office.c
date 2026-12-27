@@ -77,7 +77,7 @@ void he_RunSpecialOffices(char* o)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0057bb90 */
 int he_GetDefaultSpecialOfficeResult(void)
 {

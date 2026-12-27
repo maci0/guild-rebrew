@@ -125,7 +125,7 @@
         "queued = 0",
         "free_nodes++"
       ],
-      "src": "cm_ProcessCommandQueue:55",
+      "src": "cm_ProcessCommandQueue:54",
       "doc": "The last waiting command is executed and the queue is empty again."
     },
     {
@@ -136,7 +136,7 @@
         "queued--",
         "free_nodes++"
       ],
-      "src": "cm_ProcessCommandQueue:55",
+      "src": "cm_ProcessCommandQueue:54",
       "doc": "One waiting command is executed and its node is reused."
     }
   ],

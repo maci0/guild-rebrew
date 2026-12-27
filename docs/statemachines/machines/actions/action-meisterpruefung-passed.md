@@ -103,8 +103,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungPassed` | C source | RELOC | GOLDTL `0x00565350` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_InitMeisterpruefungPassed` | C source | RELOC | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunMeisterpruefungPassed` | C source | EXACT | GOLDTL `0x00565350` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_InitMeisterpruefungPassed` | C source | EXACT | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

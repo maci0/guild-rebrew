@@ -128,16 +128,16 @@ typedef struct ClipContext {
 } ClipContext;
 
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
-extern float d3_ReflectionPlaneNormalX;
-extern float d3_ReflectionPlaneNormalZ;
-extern float d3_ReflectionPlaneNormalY;
-extern float d3_ReflectionPlaneOffset;
+float d3_ReflectionPlaneNormalX;
+float d3_ReflectionPlaneNormalZ;
+float d3_ReflectionPlaneNormalY;
+float d3_ReflectionPlaneOffset;
 extern int* d3_PolyListWritePtr;
 extern int d3_PolyListCount;
+#if !defined(REBREW_GOLD)
 extern int g_fe73f8;
-extern void* d3_MirrorObject;
-
-void d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n);
+#endif
+void* d3_MirrorObject;
 
 void m_FreeTracked(void* block);
 unsigned char d3_IsMirroredObjectVisible(char* object, char* context);
@@ -645,7 +645,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 	int k;
 
 	mesh = *(char**) (object + 0x1cc);
-	if (mesh == 0 || object == (char*) d3_ModelListTables.d3_FrameVertexCount) {
+	if (mesh == 0 || object == (char*) D3_FRAME_VERTEX_COUNT) {
 		return 1;
 	}
 	((D3_MIRROR_FLAGS*) (object + 0x211))->visible = d3_IsMirroredObjectVisible(object, context);
@@ -782,7 +782,11 @@ char d3_RenderMirroredObject(char* object, char* context)
 				d3_FrameDepthBuffers.d3_FrameMaxDepth = max(d3_FrameDepthBuffers.d3_FrameMaxDepth, to->z);
 			}
 		}
+#if defined(REBREW_GOLD)
+		count = (*(int*) ((char*) d3_SceneCtxData.d3_InitConfig + 0x18)) - d3_PolyListCount;
+#else
 		count = g_fe73f8 - d3_PolyListCount;
+#endif
 		if (*(int*) (mesh + 0xc) < count) {
 			count = *(int*) (mesh + 0xc);
 		}

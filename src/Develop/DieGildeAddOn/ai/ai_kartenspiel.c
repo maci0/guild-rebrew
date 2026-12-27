@@ -95,7 +95,7 @@ typedef struct Seq {
 	int xb0;
 } Seq;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct Card {
 	int v;
 	int a;
@@ -330,7 +330,7 @@ int gm_InitCardGame(char* owner, Game* game)
 		p->state = 10;
 		((Game*) gm_CardGameState)->seats[i].player = p;
 	}
-	return gm_ResetCardGameRound(game);
+	return gm_ResetCardGameRound((State*) game);
 }
 
 /* ADDRESS: GOLDDETL 0x004958a0 */
@@ -427,7 +427,7 @@ short gm_StepCardGameRound(void)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004a70c0 */
 int gm_GetCardInHand(int player_idx, int card_slot, Card_1007ce0* out)
 {
@@ -965,7 +965,7 @@ void ai_PlayCardGameTurn(void)
 			break;
 		}
 		if (move >= 0) {
-			gm_ReplaceCardSlot(seat, move);
+			gm_ReplaceCardSlot((CARD_SEAT*) seat, move);
 		}
 	}
 }
@@ -1669,7 +1669,7 @@ void gm_DealFifthCard(void)
 /* ADDRESS: GOLDDE 0x004a8630 */
 void gm_ReplacePlayerCardSlot(int slotIdx)
 {
-	gm_ReplaceCardSlot(*(int*) &gm_CardGameState + 4, slotIdx);
+	gm_ReplaceCardSlot((void*) (*(int*) &gm_CardGameState + 4), slotIdx);
 }
 
 #else

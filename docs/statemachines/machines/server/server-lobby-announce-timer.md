@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting | pass | `now - last > 3000 \|\| phase_complete` | Broadcast sent | The server shouts its session record on the local network so that searching clients can list the game. | `record_players = connected`<br>`sent++`<br>`last = now` | `SendBroadcastPacket` | `ServerMainThread:107` |
-| 1 | Waiting | pass |  | Waiting | The last broadcast is recent enough. |  |  | `ServerMainThread:107` |
-| 2 | Broadcast sent | pass | `now - last > 3000 \|\| phase_complete` | Broadcast sent | Another broadcast is due right away. | `record_players = connected`<br>`sent++`<br>`last = now` | `SendBroadcastPacket` | `ServerMainThread:107` |
-| 3 | Broadcast sent | pass |  | Waiting | The server waits for the next three second mark. |  |  | `ServerMainThread:107` |
+| 0 | Waiting | pass | `now - last > 3000 \|\| phase_complete` | Broadcast sent | The server shouts its session record on the local network so that searching clients can list the game. | `record_players = connected`<br>`sent++`<br>`last = now` | `SendBroadcastPacket` | `ServerMainThread:108` |
+| 1 | Waiting | pass |  | Waiting | The last broadcast is recent enough. |  |  | `ServerMainThread:108` |
+| 2 | Broadcast sent | pass | `now - last > 3000 \|\| phase_complete` | Broadcast sent | Another broadcast is due right away. | `record_players = connected`<br>`sent++`<br>`last = now` | `SendBroadcastPacket` | `ServerMainThread:108` |
+| 3 | Broadcast sent | pass |  | Waiting | The server waits for the next three second mark. |  |  | `ServerMainThread:108` |
 
 ## Events
 

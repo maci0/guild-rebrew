@@ -54,9 +54,9 @@ stateDiagram-v2
 | 4 | Blended mesh exists | draw | `object_animated` | Blended mesh exists | The lock failed, so the blended mesh is drawn with its previous contents. | returns `blended mesh` |  | `0x004369e7` |
 | 5 | Blended mesh exists | draw |  | Blended mesh exists | A non-animated object of the same model still draws the original mesh. | returns `original mesh` |  | `0x004369ee` |
 | 6 | Blended mesh exists | attach |  | Blended mesh exists | The blend target already exists. |  |  | `d3_AttachAnimationToContext:80` |
-| 7 | Blended mesh exists | device-reset |  | No blended mesh | Device loss releases the blended mesh of every model; it is created again on the next animated draw. |  | `Release` | `d3_ResetDeviceObjects:11` |
-| 8 | Blended mesh exists | free-model |  | Model freed | Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data. |  | `Release` `m_FreeTracked` | `d3_ReleaseAGFMesh:38` |
-| 9 | No blended mesh | free-model |  | Model freed | A model without a blended mesh is freed. |  | `m_FreeTracked` | `d3_ReleaseAGFMesh:34` |
+| 7 | Blended mesh exists | device-reset |  | No blended mesh | Device loss releases the blended mesh of every model; it is created again on the next animated draw. |  | `Release` | `d3_ResetDeviceObjects:12` |
+| 8 | Blended mesh exists | free-model |  | Model freed | Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data. |  | `Release` `m_FreeTracked` | `d3_ReleaseAGFMesh:39` |
+| 9 | No blended mesh | free-model |  | Model freed | A model without a blended mesh is freed. |  | `m_FreeTracked` | `d3_ReleaseAGFMesh:35` |
 
 ## Events
 
@@ -79,10 +79,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_GetObjectMesh` | native disassembly | RELOC | GOLDTL `0x00436930` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_AttachAnimationToContext` | C source | RELOC | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_ResetDeviceObjects` | C source | RELOC | GOLDTL `0x0043b360` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_ReleaseAGFMesh` | C source | RELOC | GOLDTL `0x0044a120` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
+| `d3_GetObjectMesh` | native disassembly | EXACT | GOLDTL `0x00436930` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_AttachAnimationToContext` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_ResetDeviceObjects` | C source | EXACT | GOLDTL `0x0043b360` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_ReleaseAGFMesh` | C source | EXACT | GOLDTL `0x0044a120` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
 
 ## Notes
 

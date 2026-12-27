@@ -12,7 +12,9 @@
 #include <stddef.h>
 
 typedef struct INVENTORY_CONTEXT {
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 	unsigned char d2_DealSummaryButtons[2048];
+#endif
 	D2_TRAINING_ROW d2_TrainingRows[32];
 	int d2_ScrollbarUpButtonId;
 	unsigned char reserved_1004[28];
@@ -21,7 +23,41 @@ typedef struct INVENTORY_CONTEXT {
 	unsigned char d2_MeisterListeRows[3072];
 	int d2_GebaeudeListControlIds[128];
 	int d2_ScrollbarCountLabelId;
+#if defined(REBREW_GOLDDETL)
+	int d2_CityMapHeight;
+	int d2_CityMapWidth;
+#endif
 } INVENTORY_CONTEXT;
+#if defined(REBREW_GOLDDETL)
+typedef char check_inventory_Context_size[sizeof(INVENTORY_CONTEXT) == 5740 ? 1 : -1];
+typedef char check_inventory_Context_d2_TrainingRows_off[offsetof(INVENTORY_CONTEXT, d2_TrainingRows) == 0 ? 1 : -1];
+typedef char check_inventory_Context_d2_ScrollbarUpButtonId_off
+	[offsetof(INVENTORY_CONTEXT, d2_ScrollbarUpButtonId) == 2048 ? 1 : -1];
+typedef char
+	check_inventory_Context_d2_WorkerOverlay_off[offsetof(INVENTORY_CONTEXT, d2_WorkerOverlay) == 2080 ? 1 : -1];
+typedef char
+	check_inventory_Context_d2_MeisterListeRows_off[offsetof(INVENTORY_CONTEXT, d2_MeisterListeRows) == 2144 ? 1 : -1];
+typedef char check_inventory_Context_d2_GebaeudeListControlIds_off
+	[offsetof(INVENTORY_CONTEXT, d2_GebaeudeListControlIds) == 5216 ? 1 : -1];
+typedef char check_inventory_Context_d2_ScrollbarCountLabelId_off
+	[offsetof(INVENTORY_CONTEXT, d2_ScrollbarCountLabelId) == 5728 ? 1 : -1];
+typedef char
+	check_inventory_Context_d2_CityMapHeight_off[offsetof(INVENTORY_CONTEXT, d2_CityMapHeight) == 5732 ? 1 : -1];
+typedef char check_inventory_Context_d2_CityMapWidth_off[offsetof(INVENTORY_CONTEXT, d2_CityMapWidth) == 5736 ? 1 : -1];
+#elif defined(REBREW_GOLD)
+typedef char check_inventory_Context_size[sizeof(INVENTORY_CONTEXT) == 5732 ? 1 : -1];
+typedef char check_inventory_Context_d2_TrainingRows_off[offsetof(INVENTORY_CONTEXT, d2_TrainingRows) == 0 ? 1 : -1];
+typedef char check_inventory_Context_d2_ScrollbarUpButtonId_off
+	[offsetof(INVENTORY_CONTEXT, d2_ScrollbarUpButtonId) == 2048 ? 1 : -1];
+typedef char
+	check_inventory_Context_d2_WorkerOverlay_off[offsetof(INVENTORY_CONTEXT, d2_WorkerOverlay) == 2080 ? 1 : -1];
+typedef char
+	check_inventory_Context_d2_MeisterListeRows_off[offsetof(INVENTORY_CONTEXT, d2_MeisterListeRows) == 2144 ? 1 : -1];
+typedef char check_inventory_Context_d2_GebaeudeListControlIds_off
+	[offsetof(INVENTORY_CONTEXT, d2_GebaeudeListControlIds) == 5216 ? 1 : -1];
+typedef char check_inventory_Context_d2_ScrollbarCountLabelId_off
+	[offsetof(INVENTORY_CONTEXT, d2_ScrollbarCountLabelId) == 5728 ? 1 : -1];
+#else
 typedef char check_inventory_Context_size[sizeof(INVENTORY_CONTEXT) == 7780 ? 1 : -1];
 typedef char
 	check_inventory_Context_d2_DealSummaryButtons_off[offsetof(INVENTORY_CONTEXT, d2_DealSummaryButtons) == 0 ? 1 : -1];
@@ -36,8 +72,12 @@ typedef char check_inventory_Context_d2_GebaeudeListControlIds_off
 	[offsetof(INVENTORY_CONTEXT, d2_GebaeudeListControlIds) == 7264 ? 1 : -1];
 typedef char check_inventory_Context_d2_ScrollbarCountLabelId_off
 	[offsetof(INVENTORY_CONTEXT, d2_ScrollbarCountLabelId) == 7776 ? 1 : -1];
+#endif
 extern INVENTORY_CONTEXT inventory_Context;
 
+#if defined(REBREW_GOLDDETL)
+#define citymap_Storage inventory_Context
+#else
 typedef struct CITYMAP_STORAGE {
 	int d2_CityMapHeight;
 	int d2_CityMapWidth;
@@ -46,6 +86,7 @@ typedef char check_citymap_Storage_size[sizeof(CITYMAP_STORAGE) == 8 ? 1 : -1];
 typedef char check_citymap_Storage_d2_CityMapHeight_off[offsetof(CITYMAP_STORAGE, d2_CityMapHeight) == 0 ? 1 : -1];
 typedef char check_citymap_Storage_d2_CityMapWidth_off[offsetof(CITYMAP_STORAGE, d2_CityMapWidth) == 4 ? 1 : -1];
 extern CITYMAP_STORAGE citymap_Storage;
+#endif
 
 typedef struct PRODUKTION_STORAGE {
 	unsigned char d2_StockUiSlots[936];
@@ -202,9 +243,15 @@ typedef struct D2_NEWGAMESLOTS {
 	char ls_CurrentSaveTitle[96];
 	unsigned char reserved_100[32];
 	int nt_ServerDllHandle;
+#if !defined(REBREW_GOLD)
 	unsigned char reserved_124[12];
+#endif
 	short nt_ServerPort;
+#if defined(REBREW_GOLD)
+	unsigned char reserved_126[26];
+#else
 	unsigned char reserved_132[14];
+#endif
 } D2_NEWGAMESLOTS;
 typedef char check_d2_NewGameSlots_size[sizeof(D2_NEWGAMESLOTS) == 320 ? 1 : -1];
 typedef char check_d2_NewGameSlots_d2_MenuPlayerSetup_off[offsetof(D2_NEWGAMESLOTS, d2_MenuPlayerSetup) == 0 ? 1 : -1];
@@ -215,7 +262,11 @@ typedef char
 	check_d2_NewGameSlots_ls_CurrentSaveTitle_off[offsetof(D2_NEWGAMESLOTS, ls_CurrentSaveTitle) == 160 ? 1 : -1];
 typedef char
 	check_d2_NewGameSlots_nt_ServerDllHandle_off[offsetof(D2_NEWGAMESLOTS, nt_ServerDllHandle) == 288 ? 1 : -1];
+#if defined(REBREW_GOLD)
+typedef char check_d2_NewGameSlots_nt_ServerPort_off[offsetof(D2_NEWGAMESLOTS, nt_ServerPort) == 292 ? 1 : -1];
+#else
 typedef char check_d2_NewGameSlots_nt_ServerPort_off[offsetof(D2_NEWGAMESLOTS, nt_ServerPort) == 304 ? 1 : -1];
+#endif
 extern D2_NEWGAMESLOTS d2_NewGameSlots;
 
 typedef struct MAIN_CONNENTRIES {
@@ -239,7 +290,11 @@ typedef struct HUD_STATE {
 	unsigned char reserved_24[28];
 	unsigned char he_ActionJobNames[1536];
 	unsigned char d2_PlayerBarWorkerSlots[1280];
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	int main_FrameHandlerStack[256];
+#else
 	int main_FrameHandlerStack[288];
+#endif
 	float d3_SavedCameraPos[3];
 	unsigned char reserved_fcc[4];
 	float d3_CameraTargetRotation[3];
@@ -257,19 +312,67 @@ typedef struct HUD_STATE {
 	int he_StreifeTargetGroup;
 	unsigned short* sv_SelectedObjekt;
 	char* sv_ActiveSceneCharacter;
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 	unsigned char reserved_18a4[92];
+#endif
 	int d3_LastDaylightTimelinePos;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	unsigned char reserved_1904[24];
+#else
 	unsigned char reserved_1904[28];
+#endif
 	int gm_TownWeatherChance;
 	unsigned char reserved_1924[412];
 	int d3_SkyLayers[6];
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 	unsigned char reserved_1ad8[340];
+#endif
 	int main_LoopFlags;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	unsigned char reserved_1c30[4];
+#else
 	unsigned char reserved_1c30[16];
+#endif
 	unsigned char d2_StatusTextObjectCache[6400];
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	char d2_StatusBannerText[128];
+#else
 	char d2_StatusBannerText[160];
+#endif
 	unsigned char d2_HoverTooltipEntries[17152];
 } HUD_STATE;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+typedef char check_hud_State_size[sizeof(HUD_STATE) == 30336 ? 1 : -1];
+typedef char check_hud_State_main_WindowMsg_off[offsetof(HUD_STATE, main_WindowMsg) == 0 ? 1 : -1];
+typedef char check_hud_State_d2_SelectedItem_off[offsetof(HUD_STATE, d2_SelectedItem) == 28 ? 1 : -1];
+typedef char check_hud_State_d2_SelectedBuilding_off[offsetof(HUD_STATE, d2_SelectedBuilding) == 32 ? 1 : -1];
+typedef char check_hud_State_he_ActionJobNames_off[offsetof(HUD_STATE, he_ActionJobNames) == 64 ? 1 : -1];
+typedef char check_hud_State_d2_PlayerBarWorkerSlots_off[offsetof(HUD_STATE, d2_PlayerBarWorkerSlots) == 1600 ? 1 : -1];
+typedef char check_hud_State_main_FrameHandlerStack_off[offsetof(HUD_STATE, main_FrameHandlerStack) == 2880 ? 1 : -1];
+typedef char check_hud_State_d3_SavedCameraPos_off[offsetof(HUD_STATE, d3_SavedCameraPos) == 3904 ? 1 : -1];
+typedef char check_hud_State_d3_CameraTargetRotation_off[offsetof(HUD_STATE, d3_CameraTargetRotation) == 3920 ? 1 : -1];
+typedef char check_hud_State_lb_QuickChatBuffer_off[offsetof(HUD_STATE, lb_QuickChatBuffer) == 3936 ? 1 : -1];
+typedef char check_hud_State_ch_ContextCharacters_off[offsetof(HUD_STATE, ch_ContextCharacters) == 5984 ? 1 : -1];
+typedef char check_hud_State_d3_DaylightCloudFactor_off[offsetof(HUD_STATE, d3_DaylightCloudFactor) == 6112 ? 1 : -1];
+typedef char check_hud_State_d3_SelectionBoxActive_off[offsetof(HUD_STATE, d3_SelectionBoxActive) == 6144 ? 1 : -1];
+typedef char check_hud_State_d3_SelectionBoxStartX_off[offsetof(HUD_STATE, d3_SelectionBoxStartX) == 6148 ? 1 : -1];
+typedef char check_hud_State_d3_SelectionBoxStartY_off[offsetof(HUD_STATE, d3_SelectionBoxStartY) == 6152 ? 1 : -1];
+typedef char check_hud_State_d3_SelectionBoxEndX_off[offsetof(HUD_STATE, d3_SelectionBoxEndX) == 6156 ? 1 : -1];
+typedef char check_hud_State_d3_SelectionBoxEndY_off[offsetof(HUD_STATE, d3_SelectionBoxEndY) == 6160 ? 1 : -1];
+typedef char check_hud_State_gm_CachedSeasonIndex_off[offsetof(HUD_STATE, gm_CachedSeasonIndex) == 6164 ? 1 : -1];
+typedef char check_hud_State_he_StreifeTargetGroup_off[offsetof(HUD_STATE, he_StreifeTargetGroup) == 6168 ? 1 : -1];
+typedef char check_hud_State_sv_SelectedObjekt_off[offsetof(HUD_STATE, sv_SelectedObjekt) == 6172 ? 1 : -1];
+typedef char check_hud_State_sv_ActiveSceneCharacter_off[offsetof(HUD_STATE, sv_ActiveSceneCharacter) == 6176 ? 1 : -1];
+typedef char
+	check_hud_State_d3_LastDaylightTimelinePos_off[offsetof(HUD_STATE, d3_LastDaylightTimelinePos) == 6180 ? 1 : -1];
+typedef char check_hud_State_gm_TownWeatherChance_off[offsetof(HUD_STATE, gm_TownWeatherChance) == 6208 ? 1 : -1];
+typedef char check_hud_State_d3_SkyLayers_off[offsetof(HUD_STATE, d3_SkyLayers) == 6624 ? 1 : -1];
+typedef char check_hud_State_main_LoopFlags_off[offsetof(HUD_STATE, main_LoopFlags) == 6648 ? 1 : -1];
+typedef char
+	check_hud_State_d2_StatusTextObjectCache_off[offsetof(HUD_STATE, d2_StatusTextObjectCache) == 6656 ? 1 : -1];
+typedef char check_hud_State_d2_StatusBannerText_off[offsetof(HUD_STATE, d2_StatusBannerText) == 13056 ? 1 : -1];
+typedef char check_hud_State_d2_HoverTooltipEntries_off[offsetof(HUD_STATE, d2_HoverTooltipEntries) == 13184 ? 1 : -1];
+#else
 typedef char check_hud_State_size[sizeof(HUD_STATE) == 30944 ? 1 : -1];
 typedef char check_hud_State_main_WindowMsg_off[offsetof(HUD_STATE, main_WindowMsg) == 0 ? 1 : -1];
 typedef char check_hud_State_d2_SelectedItem_off[offsetof(HUD_STATE, d2_SelectedItem) == 28 ? 1 : -1];
@@ -300,6 +403,7 @@ typedef char
 	check_hud_State_d2_StatusTextObjectCache_off[offsetof(HUD_STATE, d2_StatusTextObjectCache) == 7232 ? 1 : -1];
 typedef char check_hud_State_d2_StatusBannerText_off[offsetof(HUD_STATE, d2_StatusBannerText) == 13632 ? 1 : -1];
 typedef char check_hud_State_d2_HoverTooltipEntries_off[offsetof(HUD_STATE, d2_HoverTooltipEntries) == 13792 ? 1 : -1];
+#endif
 extern HUD_STATE hud_State;
 
 typedef struct HUD_PERSONMAINSTORE {
@@ -330,13 +434,21 @@ typedef char check_loadsave_Storage_ls_NetSavePeerChecksums_off
 extern LOADSAVE_STORAGE loadsave_Storage;
 
 typedef struct SCENE_GLOBALS {
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 	char* d3_FackelSlots[32];
+#endif
 	char* d3_ViewedBuildingRecord;
 } SCENE_GLOBALS;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+typedef char check_scene_Globals_size[sizeof(SCENE_GLOBALS) == 4 ? 1 : -1];
+typedef char
+	check_scene_Globals_d3_ViewedBuildingRecord_off[offsetof(SCENE_GLOBALS, d3_ViewedBuildingRecord) == 0 ? 1 : -1];
+#else
 typedef char check_scene_Globals_size[sizeof(SCENE_GLOBALS) == 132 ? 1 : -1];
 typedef char check_scene_Globals_d3_FackelSlots_off[offsetof(SCENE_GLOBALS, d3_FackelSlots) == 0 ? 1 : -1];
 typedef char
 	check_scene_Globals_d3_ViewedBuildingRecord_off[offsetof(SCENE_GLOBALS, d3_ViewedBuildingRecord) == 128 ? 1 : -1];
+#endif
 extern SCENE_GLOBALS scene_Globals;
 
 typedef struct GTL_OPTIONS {

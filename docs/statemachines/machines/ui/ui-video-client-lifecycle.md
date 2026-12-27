@@ -85,15 +85,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `OpenMovieWindow` | native disassembly | RELOC | GOLDTL `0x0041e680` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
-| `OpenVideo` | native disassembly | RELOC | GOLDTL `0x0041ec50` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
-| `PlayVideo` | C source | RELOC | GOLDTL `0x0041f350` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
-| `PauseVideo` | C source | RELOC | GOLDTL `0x0041f460` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
-| `StopVideo` | C source | RELOC | GOLDTL `0x0041f490` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
-| `CloseVideo` | C source | RELOC | GOLDTL `0x0041f5f0` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
-| `ShutdownVideo` | C source | RELOC | GOLDTL `0x0041e650` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
-| `AllocVideoListNode` | C source | RELOC | GOLDTL `0x0041f8f0` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
-| `FreeVideoListNode` | C source | RELOC | GOLDTL `0x0041f940` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `OpenMovieWindow` | native disassembly | EXACT | GOLDTL `0x0041e680` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `OpenVideo` | native disassembly | EXACT | GOLDTL `0x0041ec50` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `PlayVideo` | C source | EXACT | GOLDTL `0x0041f350` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `PauseVideo` | C source | EXACT | GOLDTL `0x0041f460` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `StopVideo` | C source | EXACT | GOLDTL `0x0041f490` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `CloseVideo` | C source | EXACT | GOLDTL `0x0041f5f0` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `ShutdownVideo` | C source | EXACT | GOLDTL `0x0041e650` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `AllocVideoListNode` | C source | EXACT | GOLDTL `0x0041f8f0` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `FreeVideoListNode` | C source | EXACT | GOLDTL `0x0041f940` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
 | `ReleaseVideoInterfaces` | C source | EXACT | GOLDTL `0x0041f7f0` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
 
 ## Notes

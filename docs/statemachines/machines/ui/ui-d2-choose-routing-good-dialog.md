@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseRoutingGoodDialog` | C source | RELOC | GOLDTL `0x004bea00` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
+| `d2_RunChooseRoutingGoodDialog` | C source | EXACT | GOLDTL `0x004bea00` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
 
 ## Notes
 

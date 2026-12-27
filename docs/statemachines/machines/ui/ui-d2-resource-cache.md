@@ -51,10 +51,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not loaded (data 0) | show | `!alloc_ok` | Not loaded (data 0) | Room is made first, then the allocation fails; a memory message is formatted and the resource stays missing. | `ret = 0` | `vfs_EvictOldestCacheEntry` `m_alloc` | `d2_Show:16` |
 | 1 | Not loaded (data 0) | show | `alloc_ok && !file_ok` | Buffer allocated, file not read | The resource file cannot be opened. The function returns 0 but leaves the new, unfilled buffer in the entry. | `ret = 0` | `vfs_EvictOldestCacheEntry` `m_alloc` `fopen` | `d2_Show:31` |
-| 2 | Not loaded (data 0) | show | `alloc_ok && file_ok && is_shape` | Loaded and counted | A shape bank is read and converted into a surface bank; DXT5 textures are switched off for shapes listed in d2_ExcludedShapeNames. The raw bytes are freed and the size is counted. | `cache_bytes += size`<br>`ret = 1` | `vfs_EvictOldestCacheEntry` `m_alloc` `fopen` `fread` `d2_BuildShapeBank` `m_FreeTracked` `fclose` | `d2_Show:56` |
-| 3 | Not loaded (data 0) | show | `alloc_ok && file_ok && !is_shape` | Loaded and counted | Any other resource is read as is and its size is counted. | `cache_bytes += size`<br>`ret = 1` | `vfs_EvictOldestCacheEntry` `m_alloc` `fopen` `fread` `fclose` | `d2_Show:61` |
-| 4 | Loaded and counted | show |  | Loaded and counted | The data is already there. d2_Show still calls fclose on the last resource file handle before returning 1. | `ret = 1` | `fclose` | `d2_Show:63` |
-| 5 | Buffer allocated, file not read | show |  | Buffer allocated, file not read | The entry has a buffer, so d2_Show treats it as present and returns 1 without reading it. | `ret = 1` | `fclose` | `d2_Show:63` |
+| 2 | Not loaded (data 0) | show | `alloc_ok && file_ok && is_shape` | Loaded and counted | A shape bank is read and converted into a surface bank; DXT5 textures are switched off for shapes listed in d2_ExcludedShapeNames. The raw bytes are freed and the size is counted. | `cache_bytes += size`<br>`ret = 1` | `vfs_EvictOldestCacheEntry` `m_alloc` `fopen` `fread` `d2_BuildShapeBank` `m_FreeTracked` `fclose` | `d2_Show:57` |
+| 3 | Not loaded (data 0) | show | `alloc_ok && file_ok && !is_shape` | Loaded and counted | Any other resource is read as is and its size is counted. | `cache_bytes += size`<br>`ret = 1` | `vfs_EvictOldestCacheEntry` `m_alloc` `fopen` `fread` `fclose` | `d2_Show:62` |
+| 4 | Loaded and counted | show |  | Loaded and counted | The data is already there. d2_Show still calls fclose on the last resource file handle before returning 1. | `ret = 1` | `fclose` | `d2_Show:64` |
+| 5 | Buffer allocated, file not read | show |  | Buffer allocated, file not read | The entry has a buffer, so d2_Show treats it as present and returns 1 without reading it. | `ret = 1` | `fclose` | `d2_Show:64` |
 | 6 | Loaded and counted | evict | `evictable && is_shape` | Not loaded (data 0) | The oldest unused shape bank is dropped: each of its surface groups gives back one surface reference and the bank is freed. | `cache_bytes -= size` | `d2_FreeAnimTrackList` | `vfs_EvictOldestCacheEntry:51` |
 | 7 | Loaded and counted | evict | `evictable && !is_shape` | Not loaded (data 0) | The oldest unused plain resource is freed to make room. | `cache_bytes -= size` | `m_FreeTracked` | `vfs_EvictOldestCacheEntry:59` |
 | 8 | Buffer allocated, file not read | evict | `evictable && is_shape` | Not loaded (data 0) | The unfilled buffer qualifies for eviction like a loaded entry. For a shape kind it was never converted by d2_BuildShapeBank, yet d2_FreeAnimTrackList walks the raw bytes as a surface bank. Its size is subtracted although it was never added. | `cache_bytes -= size` | `d2_FreeAnimTrackList` | `vfs_EvictOldestCacheEntry:51` |
@@ -87,11 +87,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_Show` | C source | RELOC | GOLDTL `0x004659c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `vfs_EvictOldestCacheEntry` | C source | RELOC | GOLDTL `0x00465850` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `vfs_ShutdownResources` | C source | RELOC | GOLDTL `0x00465c60` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_GetResourceData` | C source | RELOC | GOLDTL `0x00466190` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_FreeAnimTrackList` | C source | RELOC | GOLDTL `0x0047b5d0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
+| `d2_Show` | C source | EXACT | GOLDTL `0x004659c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `vfs_EvictOldestCacheEntry` | C source | EXACT | GOLDTL `0x00465850` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `vfs_ShutdownResources` | C source | EXACT | GOLDTL `0x00465c60` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_GetResourceData` | C source | EXACT | GOLDTL `0x00466190` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_FreeAnimTrackList` | C source | EXACT | GOLDTL `0x0047b5d0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 
 ## Notes
 

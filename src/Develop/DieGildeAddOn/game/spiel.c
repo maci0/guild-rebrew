@@ -106,11 +106,13 @@ unsigned char* gm_FilterCursor = 0;
 unsigned short* gm_QueryCursor = 0;
 char* gm_CityEntity = 0;
 #endif
+#if !defined(REBREW_GOLDDETL)
 int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
 void ch_AssignHeadIcon(char* rec);
 
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
+#endif
 int cm_AppendPacketFieldDelta(unsigned char type, unsigned char count, unsigned short offset, void* data);
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
 char* cm_GetCommandResult(int);
@@ -981,15 +983,9 @@ void gm_InitObjektHersteller(void)
 #endif
 }
 #else
-#if defined(REBREW_GOLD)
-extern int gm_ObjectMinimalProducerValues[732];
-extern int gm_ObjectProducerBuildings[25];
-#define minimal_producers gm_ObjectMinimalProducerValues
-#define producer_buildings gm_ObjectProducerBuildings
-#else /* both tables start where a relation matrix ends */
+/* both tables start where a relation matrix ends */
 #define minimal_producers ((int*) ((int) spiel_DiplomacyDeltaStore.gm_RelationDeltaMatrix + 0x90000))
 #define producer_buildings ((int*) ((int) spiel_DiplomacyRecords.gm_EntityRelationMatrix + 0x90000))
-#endif
 /* ADDRESS: GOLD 0x004fe370 */
 /* ADDRESS: GOLDDE 0x004fe370 */
 /* ADDRESS: GOLDTL 0x00500e40 */
@@ -1396,6 +1392,12 @@ int gm_InitGameData(char* dir)
 	return 0;
 }
 /* The registers of gm_InitGameData depend on the number of names declared above it: new declarations go here. */
+#if defined(REBREW_GOLDDETL)
+int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
+void amt_InitRulerEntity(int type, int a, int b, char* rec);
+void ch_AssignHeadIcon(char* rec);
+int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
+#endif
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
@@ -1769,7 +1771,7 @@ void gm_CleanupObjectEntities(void)
 }
 
 #if !defined(REBREW_SERVER)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005013c0 */
 int gm_MatchCraftedItemKind(unsigned short* id)
 {
@@ -3058,7 +3060,7 @@ void* gm_NextEntityQueryMatch(void)
 }
 
 #if !defined(REBREW_SERVER)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00502a20 */
 int* gm_FindNextQueryItem(void)
 {
@@ -3737,7 +3739,7 @@ int gm_FreeObjectListRecursive(LinkedNode** head)
 }
 
 #if !defined(REBREW_SERVER)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00502fd0 */
 int gm_GetDefaultObjektResult(void)
 {
@@ -7336,7 +7338,7 @@ void gm_KillAllSpieler(void)
 }
 
 #if !defined(REBREW_SERVER)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00506d30 */
 int gm_GetEntityCount(void)
 {
@@ -7376,7 +7378,7 @@ CharacterStatRecord gm_GetStatRecord(int idx)
 	return gm_CharacterStatRecords[idx];
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 CharacterStatRecord gm_GetCategoryStatTemplate(int idx)
 {
 	if (idx >= 0x23) {
@@ -7415,7 +7417,7 @@ int gm_IsInRange(int x)
 }
 #else
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int gm_GetDefaultStatRangeResult(void)
 {
 	return 2;
@@ -7467,7 +7469,7 @@ int gm_EntityClassCheck(int type)
 }
 
 #if !defined(REBREW_SERVER)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00506e70 */
 int gm_HasEntityClassOrGrade(unsigned int entity_id, int count, ...)
 {
@@ -8784,7 +8786,7 @@ int gm_GetScaledEntitySkill(char* entity, int index)
 	return (gm_GetEntitySkill(entity, index) * 252.0f);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00507e50 */
 float gm_GetEntitySkillSquared(char* entity, int index)
 {
@@ -10158,7 +10160,7 @@ int gm_CanMarry(char* subject, char* candidate)
 	return 1;
 }
 #else
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00509480 */
 int gm_IsEligibleHeir(char* a, char* b)
 {
@@ -10269,7 +10271,7 @@ short* gm_GetEntityTableEntry(char* param)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005095c0 */
 int gm_GetDefaultEntityResult(void)
 {
@@ -12312,7 +12314,7 @@ unsigned short gm_AllocClientSpieler(
 	return idx;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct {
 	char c0;
 	int d4;
@@ -12987,7 +12989,7 @@ int gm_ListBuildingStores(unsigned char* building, void** out)
 	return n;
 }
 #else
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0050be50 */
 int gm_CollectBuildingComponents(unsigned char* building, void** out)
 {
@@ -13043,7 +13045,7 @@ int gm_ListProducts(unsigned char* building, int* out)
 	return n;
 }
 #else
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0050bec0 */
 int gm_CollectBuildingSlotObjects(unsigned char* s, int* out)
 {
@@ -13160,7 +13162,7 @@ int gm_GetEntityMood(char* entity)
 }
 
 #if !defined(REBREW_SERVER)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* Scores an entity's slot chain: matching slot types 2 and 6, plus links of the
  * queried chain that repeat with the same type, as a percentage. */
 /* ADDRESS: GOLDTL 0x0050bff0 */
@@ -13847,7 +13849,7 @@ int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
 	return (minutes - cursor_minute) + minute;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0050ccd0 */
 int gm_GetDefaultStockResult(void)
 {
@@ -15641,7 +15643,7 @@ int gm_BuildDealSummary(int owner, DEAL_SUMMARY* out)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0050e490 */
 int gm_GetDefaultBuildingLookupResult(void)
 {
@@ -16889,7 +16891,7 @@ void gm_AdjustOfficeHoldersFavor(unsigned short entityId, int delta)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0050fe80 */
 int gm_FindLowestRelationSlot(char* base)
 {

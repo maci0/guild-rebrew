@@ -55,7 +55,7 @@ stateDiagram-v2
 | 4 | -1 Unset | demand-npc |  | 0 Refused | The coin flip comes up 0 and the computer owner refuses to pay. |  |  | `0x00553729` |
 | 5 | -1 Unset | demand-player |  | 2 No answer / already protected | Default while the dialog is open. |  |  | `0x005537f8` |
 | 6 | 2 No answer / already protected | dialog-pay |  | 1 Pays | The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld). |  |  | `he_RunSchutzgeldDialog:53` |
-| 7 | 2 No answer / already protected | dialog-refuse |  | 0 Refused | The human owner pressed the refuse button in the Schutzgeld dialog. |  |  | `he_RunSchutzgeldDialog:70` |
+| 7 | 2 No answer / already protected | dialog-refuse |  | 0 Refused | The human owner pressed the refuse button in the Schutzgeld dialog. |  |  | `he_RunSchutzgeldDialog:72` |
 
 ## Events
 
@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_InitSchutzgeld` | C source | RELOC | GOLDTL `0x00553420` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_RunSchutzgeld` | native disassembly | RELOC | GOLDTL `0x00553490` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_RunSchutzgeldDialog` | C source | RELOC | GOLDTL `0x00553110` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitSchutzgeld` | C source | EXACT | GOLDTL `0x00553420` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSchutzgeld` | native disassembly | EXACT | GOLDTL `0x00553490` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSchutzgeldDialog` | C source | EXACT | GOLDTL `0x00553110` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

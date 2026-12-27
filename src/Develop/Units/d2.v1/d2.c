@@ -1,104 +1,8 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
-#ifdef REBREW_GOLD
-/* MSVC 6.0 widens 16-bit loads at offset 0x10 to 32-bit when sizeof(d2_BoundsBlock) >= 20. */
-#include <stddef.h>
-#include "Units/d2.v1/rgb.h"
-#include "Units/d2.v1/d2_hud_rect_slot.h"
-#include "client_types.h"
-#include "Units/d2.v1/d2_win.h"
-#include "Units/d2.v1/d2_entered_building.h"
-
-extern GuiEnt* d2_GuiElementTable;
-extern int d2_LineMetricSpan;
-
-extern char* d2_IconTable[32];
-typedef struct D2_VIEWMIDGROUP {
-	int d2_DialogCenterY;
-	int d2_ScreenHalfWidth;
-} D2_VIEWMIDGROUP;
-extern D2_VIEWMIDGROUP d2_ViewMidGroup;
-
-#pragma pack(push, 2)
-typedef struct D2_BOUNDSBLOCK {
-	int d2_DirtyMaxX;
-	int d2_DirtyMaxY;
-	int d2_DirtyMinX;
-	int d2_DirtyMinY;
-	short d2_ScreenHeight;
-} D2_BOUNDSBLOCK;
-#pragma pack(pop)
-extern D2_BOUNDSBLOCK d2_BoundsBlock;
-#endif
 #include "Units/units_storage.h"
 #include "Units/d3/d3_storage.h"
-#ifdef REBREW_GOLD
-typedef struct SHP_STORAGE {
-	RGB_COLOR shp_KeyColor;
-	unsigned char reserved_3[5];
-	int d2_ActiveTextColorPacked16;
-	unsigned char reserved_c[4];
-	unsigned int shp_HalfPixelMask32;
-	int shp_LoadedPalettePointer;
-	RGB_COLOR d2_ActiveTextColorRgb;
-	unsigned char reserved_1b[1];
-	int shp_ShapeBlendMode;
-} SHP_STORAGE;
-extern SHP_STORAGE shp_Storage;
-
-typedef struct D2_MOUSEINPUTTABLES {
-	int d2_HoverPreviousX;
-	int d2_HoverPreviousY;
-	int d2_HoverStartTime;
-	int d2_ComboCycleIndex;
-	int d2_MousePressedChildId;
-	int d2_ActiveSliderOffsetY;
-	int d2_SavedMouseBottomBound;
-	int d2_DialogButtonAction;
-	int d2_SavedMouseTopBound;
-	int tp_d2_HoveredControl;
-} D2_MOUSEINPUTTABLES;
-extern D2_MOUSEINPUTTABLES d2_MouseInputTables;
-
-extern int d2_CursorScreenX;
-
-typedef struct D2_PATHTABLES {
-	int d2_MainHwnd;
-	unsigned char reserved_4[28];
-	char d2_HitTextureName[128];
-	unsigned char reserved_a0[32];
-	char d2_ResourceBaseDir[256];
-} D2_PATHTABLES;
-extern D2_PATHTABLES d2_PathTables;
-
-typedef struct D2_FRAMEPOOL {
-	unsigned char d2_Windows[93312];
-	char d2_RadioGroups[1120];
-} D2_FRAMEPOOL;
-extern D2_FRAMEPOOL d2_FramePool;
-
-extern int d2_CursorLayoutHoriz;
-extern int d2_CursorPtTop;
-
-typedef struct D2_CAPTUREOFS {
-	int d2_SliderCaptureX;
-	int d2_SliderCaptureY;
-} D2_CAPTUREOFS;
-extern D2_CAPTUREOFS d2_CaptureOfs;
-extern char d2_InputPath[256];
-
-typedef struct D2_FIELDDATA {
-	UI_FIELD d2_UiFields[128];
-} D2_FIELDDATA;
-extern D2_FIELDDATA d2_FieldData;
-
-typedef struct D2_TEMPLATEPOOL {
-	D2_FORM_RECORD d2_Forms[48];
-} D2_TEMPLATEPOOL;
-extern D2_TEMPLATEPOOL d2_TemplatePool;
-#else
 #include "Units/d2.v1/d2_storage.h"
-#endif
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
@@ -294,7 +198,11 @@ typedef struct OVERLAY_SPRITE {
 
 extern int dd_FlipParity;
 extern int dd_SurfacePitchPixels;
+#if defined(REBREW_GOLD)
+int d2_ScreenHalfHeight;
+#else
 extern int d2_ScreenHalfHeight;
+#endif
 
 int d2_AllocAnimationSlot(int, int, void*, int);
 void* d2_GetResourceBankEntry(void*, unsigned short);
@@ -361,8 +269,6 @@ int d2_CloseWindow(int index);
 void d2_ReleaseSurface(void* o);
 
 #if defined(REBREW_GOLD)
-extern int g_f8f3a0[];
-extern int g_fa5d20[];
 extern void* d2_FrontSurface;
 extern char* d2_GoldUiDrawingSurface;
 extern void* g_6ed994;
@@ -776,14 +682,14 @@ void vfs_ShutdownResources(void)
 
 	d2_ClearOverlaySprites();
 	i = 0;
-	track = g_f8f3a0;
+	track = (int*) ((char*) d2_FramePool.d2_Windows + 0x280);
 	do {
 		if (*track == 1) {
 			d2_CloseWindow(i);
 		}
 		track += 0xf1;
 		++i;
-	} while ((int) track < (int) g_fa5d20);
+	} while ((int) track < (int) ((char*) d2_FramePool.d2_RadioGroups + 0x280));
 
 	i = 0;
 	do {
@@ -1145,10 +1051,6 @@ void d2_FlushDirtyRects(void)
 extern int dd_FlipParity;
 extern int g_6ed9a4[];
 
-extern int g_fb9060;
-extern int g_fb9064;
-extern int g_fb9068;
-extern int g_fb906c;
 typedef struct DirtyRectGold {
 	int x;
 	int y;
@@ -1192,7 +1094,9 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 		if (x < d2_ClipLeft) {
 			x = d2_ClipLeft;
 		}
-		if (w > 0 && hh > 0 && (y <= g_fb9064 || y + hh >= g_fb906c || x <= g_fb9060 || x + w >= g_fb9068)) {
+		if (w > 0 && hh > 0 &&
+			(y <= d2_BoundsBlock.d2_DirtyMaxY || y + hh >= d2_BoundsBlock.d2_DirtyMinY ||
+			 x <= d2_BoundsBlock.d2_DirtyMaxX || x + w >= d2_BoundsBlock.d2_DirtyMinX)) {
 			((DirtyRectGold**) &g_6ed994)[idx][i].x = x;
 			((DirtyRectGold**) &g_6ed994)[idx][i].y = y;
 			((DirtyRectGold**) &g_6ed994)[idx][i].w = w;
@@ -1259,7 +1163,7 @@ void d2_AddDirtyRect(int x, int y, int w, int h, char* owner)
 #endif
 
 /* --- d2_AddClippedDirtyRect.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct ClipRect {
 	int x;
 	int y;
@@ -2230,7 +2134,6 @@ typedef struct {
 	char pad284[0x3c4 - 0x284];
 } D2_16_D2_WIN_GOLD;
 
-extern D2_WIN_FIELD_TEX g_fa6158[];
 #endif
 /* ADDRESS: GOLDTL 0x00466ee0 */
 /* ADDRESS: GOLDDETL 0x0045aa60 */
@@ -2254,7 +2157,8 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 	d2_ReorderControlInWindow(id, w);
 	*(int*) ((char*) &d2_GuiElementTable[id] + 0x30) = (int) w;
 	*(int*) ((char*) &d2_GuiElementTable[id] + 0x40) = *(int*) ((char*) &d2_GuiElementTable[w->slot] + 0x40);
-	g_fa6158[*(int*) ((char*) &d2_GuiElementTable[id] + 0x78)].i[0] = w->f27c;
+	((D2_WIN_FIELD_TEX*) ((char*) d2_FieldData.d2_UiFields + 0x138))[*(int*) ((char*) &d2_GuiElementTable[id] + 0x78)]
+		.i[0] = w->f27c;
 	w->children[w->count] = id;
 	w->count++;
 	if (y > w->max_y) {
@@ -2338,7 +2242,6 @@ void d2_SetFieldTextId(int fld, int str)
 }
 
 /* --- d2_SetFieldText.c --- */
-#if !defined(REBREW_GOLDDETL)
 
 typedef struct {
 	char pad000[0x10];
@@ -2390,7 +2293,6 @@ void d2_SetFieldText(int fld, char* text)
 		((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].width = f->w >= 0 ? 0 : f->w;
 	}
 }
-#endif
 #endif
 
 #if defined(REBREW_GOLD)
@@ -2627,8 +2529,6 @@ typedef struct {
 } D2_INPUT_ICON_TEX;
 /* SIZE 0x160 */
 
-extern Tex_102d278 g_fa6158[];
-
 #if defined(REBREW_GOLD)
 typedef struct {
 	char pad00[4];
@@ -2679,9 +2579,10 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char fla
 	*(short*) ((char*) &d2_GuiElementTable[id] + 0x24) = (par->height + par->top);
 	*(short*) ((char*) &d2_GuiElementTable[id] + 0x1e) = par->left;
 	*(short*) ((char*) &d2_GuiElementTable[id] + 0x20) = (par->left + par->width);
-	g_fa6158[*(int*) ((char*) &d2_GuiElementTable[id] + 0x78)].i[0] = par->f27c;
-	g_fa6158[*(int*) ((char*) &d2_GuiElementTable[id] + 0x78)].i[0x24 / 4] =
-		par->left - *(short*) ((char*) &d2_GuiElementTable[id] + 0x10) - par->f12 + par->width;
+	((D2_WIN_FIELD_TEX*) ((char*) d2_FieldData.d2_UiFields + 0x138))[*(int*) ((char*) &d2_GuiElementTable[id] + 0x78)]
+		.i[0] = par->f27c;
+	((D2_WIN_FIELD_TEX*) ((char*) d2_FieldData.d2_UiFields + 0x138))[*(int*) ((char*) &d2_GuiElementTable[id] + 0x78)]
+		.i[0x24 / 4] = par->left - *(short*) ((char*) &d2_GuiElementTable[id] + 0x10) - par->f12 + par->width;
 	par->children[par->count] = id;
 	par->count++;
 	return id;
@@ -2718,7 +2619,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char fla
 }
 
 /* --- d2_DestroyInputElement.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x004675e0 */
 void d2_DestroyInputElement(int id)
@@ -3014,8 +2915,6 @@ int d2_ComputeSliderThumbPos(int idx, int* out1, int* out2)
 #else
 
 /* --- d2_DrawValueGauge.c --- */
-extern short g_f8a674;
-extern short g_f8a676;
 #endif
 
 /* HUD element value gauge renderer (0x2f4B element record).
@@ -3236,7 +3135,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					mx = d2_CaptureOfs.d2_SliderCaptureX;
 				}
 				else {
-					mx = g_f8a674;
+					mx = d2_CursorScreenX;
 				}
 				if (mx >= e->x && mx < e->x + arrow->f_6.u16) {
 					left = 1;
@@ -3434,7 +3333,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					my = d2_CaptureOfs.d2_SliderCaptureY;
 				}
 				else {
-					my = g_f8a676;
+					my = d2_CursorScreenY;
 				}
 				if (my >= e->y && my < e->y + arrow->f_a.u16) {
 					left = 1;
@@ -4866,18 +4765,17 @@ typedef struct RadioGroupGold {
 } RadioGroupGold;
 /* SIZE 0x8c */
 
-extern RadioGroupGold g_00fa5aa4[8]; /* 0x00fa5aa4 */
-
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046c550 */
 /* ADDRESS: GOLDDE 0x0046c560 */
 void d2_AddToRadioGroup(int g, int id)
 {
-	g_00fa5aa4[g].ids[g_00fa5aa4[g].count] = id;
+	((RadioGroupGold*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[g]
+		.ids[((RadioGroupGold*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[g].count] = id;
 	d2_GuiElementTable[id].dirty = 1;
 	d2_GuiElementTable[id].flags &= ~2;
-	g_00fa5aa4[g].count++;
-	if (g_00fa5aa4[g].sel == -1) {
+	((RadioGroupGold*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[g].count++;
+	if (((RadioGroupGold*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))[g].sel == -1) {
 		d2_SelectRadioGroup(g, 0);
 	}
 }
@@ -5597,8 +5495,6 @@ typedef struct {
 	short height;
 } D2_54_Rec;
 
-extern int g_6ed91c;
-
 extern void* d2_GetResourceData(int);
 extern int d2_LockSurface(void*);
 extern int d2_UnlockSurface(void*);
@@ -5637,7 +5533,7 @@ void d2_DrawResource(short x, short y, int idx, int surface)
 	int type;
 
 	data = 0;
-	if (idx <= g_6ed91c) {
+	if (idx <= d2_ResourceCount) {
 		base = -1;
 		if ((((D2_54_Rec*) d2_FileObjTable)[idx].type == 5 || ((D2_54_Rec*) d2_FileObjTable)[idx].type == 8) &&
 			((D2_54_Rec*) d2_FileObjTable)[idx].x30 == 0) {
@@ -7119,8 +7015,6 @@ typedef struct WindowEnable {
 	char pad[0x3c4 - 4];
 } WindowEnable;
 
-extern int g_f8f384[];
-
 extern int d2_HitTestWindow(short x, short y);
 extern int d2_HitTestRenderableForm(int x, int y);
 #else
@@ -7189,7 +7083,7 @@ int d2_HitTestGui(int x, int y)
 			if ((short) x >= s->x && (short) x <= s->x + s->width && (short) y >= s->y &&
 				(short) y <= s->y + s->height && !hidden && (short) y >= s->top && (short) y <= s->bottom &&
 				!s->hidden && !s->inactive && ((D2_60_Slot*) d2_GuiElementTable)[s->id].kind == 0x40 &&
-				((WindowEnable*) g_f8f384)[s->window].enabled) {
+				((WindowEnable*) ((char*) d2_FramePool.d2_Windows + 0x264))[s->window].enabled) {
 				d2_HoverWheelWindow = s->window;
 				break;
 			}
@@ -7398,7 +7292,6 @@ int d2_FindTopElementAt(int x, int y)
 }
 
 /* --- d2_FindWindowAt.c --- */
-#if !defined(REBREW_GOLDDETL)
 typedef struct D2_62_Slot {
 	int id;
 	int used;
@@ -7446,10 +7339,9 @@ int d2_FindWindowAt(int x, int y)
 	return -1;
 }
 #endif
-#endif
 
 /* --- d2_FinalizeElementLookupNoop.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0046b2a0 */
 void d2_FinalizeElementLookupNoop(void)
 {
@@ -7491,8 +7383,6 @@ typedef struct Control {
 	char pad9c[0x250];
 } Control;
 
-extern Control* d2_GoldControlTable;
-extern UI_FIELD* tp_d2_GoldSelectedControl;
 void d2_ClearAnimationSlot(int);
 int d2_DestroyElementWindow(int);
 void d2_SubRefcount(int);
@@ -7514,7 +7404,7 @@ void d2_DestroyElement(int slot)
 	int i;
 	int child_count;
 
-	element = &d2_GoldControlTable[slot];
+	element = &((Control*) d2_GuiElementTable)[slot];
 	if (!element->used) {
 		return;
 	}
@@ -7533,8 +7423,8 @@ void d2_DestroyElement(int slot)
 	case 0x41:
 		field_index = element->data;
 		field = &d2_FieldData.d2_UiFields[field_index];
-		if (tp_d2_GoldSelectedControl == field) {
-			tp_d2_GoldSelectedControl = 0;
+		if ((UI_FIELD*) tp_d2_SelectedControl == field) {
+			tp_d2_SelectedControl = 0;
 		}
 		if (field->def != -1) {
 			d2_SubRefcount(field->def);
@@ -7600,8 +7490,8 @@ void d2_DestroyElement(int slot)
 	if (slot == d2_MaxAllocatedElementId) {
 		d2_MaxAllocatedElementId = slot - 1;
 	}
-	memset(&d2_GoldControlTable[slot], 0, sizeof(*element));
-	d2_GoldControlTable[slot].id = slot;
+	memset(&((Control*) d2_GuiElementTable)[slot], 0, sizeof(*element));
+	((Control*) d2_GuiElementTable)[slot].id = slot;
 }
 
 /* --- d2_ClearScreen.c --- */
@@ -10673,7 +10563,7 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 #endif
 
 /* --- d2_PointInRect.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0046e750 */
 int d2_PointInRect(int pointX, int pointY, int left, int top, int width, int height)
 {
@@ -11618,7 +11508,6 @@ void d2_GetWindowBorderSize(void* context, int* width, int* height)
 #endif
 
 /* --- d2_CloseWindow.c --- */
-extern char d2_GoldWindowActiveView[]; /* 0x00f8f3a0 */
 
 void d2_DestroyElement(int);
 
@@ -11628,9 +11517,9 @@ int d2_CloseWindow(int index)
 {
 	char* entry;
 
-	entry = d2_GoldWindowActiveView + index * 0x3c4;
+	entry = ((char*) d2_FramePool.d2_Windows + 0x280) + index * 0x3c4;
 	if (*(int*) entry != 0) {
-		d2_DestroyElement(*(int*) (d2_GoldWindowElementIdView + index * 0x3c4));
+		d2_DestroyElement(*(int*) (((char*) d2_FramePool.d2_Windows + 0x26c) + index * 0x3c4));
 		return 1;
 	}
 	return 0;
@@ -11853,7 +11742,7 @@ int d2_DestroyWindow(int win)
 #endif
 
 /* --- d2_CloseAllWindows.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 int d2_CloseWindow(int);
 
@@ -12874,7 +12763,7 @@ void d2_SetEditControlText(int slot, char* text)
 #endif
 
 /* --- d2_FrameTimerCallback.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 extern int d2_PreviousFrameCounter;
 
 /* ADDRESS: GOLDTL 0x00470080 */
@@ -13019,11 +12908,11 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_ViewportWidth = screenWidth;
 	d2_SetClipRect(0, 0, screenWidth, screenHeight);
 
-	d2_ViewMidGroup.d2_ScreenHalfWidth = d8_vesa_Globals.d3_ScreenWidth / 2;
-	d2_ScreenHalfHeight = d8_vesa_Globals.d3_ScreenHeight / 2;
+	d2_ViewMidGroup.d2_ScreenHalfWidth = D3_SCREEN_WIDTH / 2;
+	d2_ScreenHalfHeight = D3_SCREEN_HEIGHT / 2;
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[1] = d8_vesa_Globals.d3_ScreenWidth;
-	descriptor[2] = d8_vesa_Globals.d3_ScreenHeight;
+	descriptor[1] = D3_SCREEN_WIDTH;
+	descriptor[2] = D3_SCREEN_HEIGHT;
 	d2_GoldUiDrawingSurface = (char*) d2_CreateSurface(descriptor, 0xb);
 	if (d2_GoldUiDrawingSurface == 0) {
 		return 0;
@@ -13036,16 +12925,16 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[1] = d8_vesa_Globals.d3_ScreenWidth;
-	descriptor[2] = d8_vesa_Globals.d3_ScreenHeight;
+	descriptor[1] = D3_SCREEN_WIDTH;
+	descriptor[2] = D3_SCREEN_HEIGHT;
 	descriptor[8] = (int) dd_BackBuffer;
 	d2_ScreenSurface = (int) d2_CreateSurface(descriptor, 4);
 	if (d2_ScreenSurface == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[1] = d8_vesa_Globals.d3_ScreenWidth;
-	descriptor[2] = d8_vesa_Globals.d3_ScreenHeight;
+	descriptor[1] = D3_SCREEN_WIDTH;
+	descriptor[2] = D3_SCREEN_HEIGHT;
 	descriptor[8] = (int) dd_FrontBuffer;
 	d2_FrontSurface = (void*) d2_CreateSurface(descriptor, 6);
 	if (d2_FrontSurface == 0) {
@@ -13233,14 +13122,14 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_PathTables.d2_MainHwnd = windowHandle;
 	(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) = screenHeight;
 	d2_SetClipRect(0, 0, screenWidth, screenHeight);
-	d2_ViewMidGroup.d2_ScreenHalfWidth = (unsigned int) d8_vesa_Globals.d3_ScreenWidth >> 1;
-	d2_ViewMidGroup.d2_DialogCenterY = (unsigned int) d8_vesa_Globals.d3_ScreenHeight >> 1;
+	d2_ViewMidGroup.d2_ScreenHalfWidth = (unsigned int) D3_SCREEN_WIDTH >> 1;
+	d2_ViewMidGroup.d2_DialogCenterY = (unsigned int) D3_SCREEN_HEIGHT >> 1;
 	for (i = 0; i < 0x17; i++) {
 		((int*) info)[i] = 0;
 	}
 	d2_ScreenSurface = 0;
-	*(int*) (info + 4) = d8_vesa_Globals.d3_ScreenWidth;
-	*(int*) (info + 8) = d8_vesa_Globals.d3_ScreenHeight;
+	*(int*) (info + 4) = D3_SCREEN_WIDTH;
+	*(int*) (info + 8) = D3_SCREEN_HEIGHT;
 	(*(void(__stdcall**)(void*, int, int, void*))(*(char**) d3_Direct3DDevice8 + 0x40))(
 		d3_Direct3DDevice8,
 		0,
@@ -13787,7 +13676,7 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 }
 
 /* --- d2_OpenForm.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int d2_LoadForm(int x, int y, char* form_name);
 void d2_CenterForm(int form_handle, int mode);
 
@@ -15228,7 +15117,7 @@ int d2_GetElementResourceSize(int slot, int* w, int* h)
 #endif
 
 /* --- d2_GetFieldData.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct D2_119_Slot {
 	int id;
 	int used;
@@ -15569,7 +15458,7 @@ void d2_SetElementValue(int id, ...)
 }
 
 /* --- d2_SetFormElementValue.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 typedef struct {
 	int i[0x3cc / 4];
@@ -15712,7 +15601,7 @@ void d2_SetElementScale(int id, int scale)
 #endif
 
 /* --- d2_SetFieldMultiplier.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00472740 */
 void d2_SetFieldMultiplier(int element_id, int multiplier)
 {
@@ -16276,7 +16165,7 @@ void d2_DrawShape(int x, int y, int id)
 #endif
 
 /* --- d2_DrawResourceOnWindow.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct {
 	char pad00[0x38];
 	int f38;
@@ -16691,7 +16580,6 @@ void d2_ClearOverlaySprites(void)
 #endif
 
 /* --- d2_GetResourceKind.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 typedef struct {
 	unsigned char bytes[3];
 } RECORD3;
@@ -16748,7 +16636,11 @@ typedef struct D2_144_VfsEntry {
 } D2_144_VfsEntry;
 /* SIZE 0x54 */
 
+#if defined(REBREW_GOLD)
+#define d2_GetBankEntry(p, i) d2_GetResourceBankEntry((p), (unsigned short) (i))
+#else
 void* d2_GetBankEntry(char* p, int i);
+#endif
 
 /* Loads one entry from the named resource file into the shared entry table,
  * appending one sub-entry per sub-resource for the multi-part kinds. */
@@ -16807,6 +16699,8 @@ int d2_LoadResourceFile(char* path, char* name)
 	d2_ResourceCount = index;
 	return d2_Show(save, path);
 }
+#if defined(REBREW_GOLD)
+#undef d2_GetBankEntry
 #endif
 
 /* --- d3_ReleaseBackBuffer.c --- */

@@ -1492,6 +1492,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	found_record = (int) query_result;
 
 	if (found_record != 0) {
+		/* NOLINTNEXTLINE(bugprone-infinite-loop): gm_RemoveObjectByType mutates *(int*)(found_record + 0x14) */
 		while (*(int*) (found_record + 0x14) != 0) {
 			item_type = *(short*) *(int*) (found_record + 0x14);
 			gm_RemoveObjectByType((int*) (found_record + 0x14), (int) (unsigned short) item_type);

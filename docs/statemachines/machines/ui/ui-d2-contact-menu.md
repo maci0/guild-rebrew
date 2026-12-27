@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunContactMenu` | C source | RELOC | GOLDTL `0x005e6840` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
+| `d2_RunContactMenu` | C source | EXACT | GOLDTL `0x005e6840` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 
 ## Sub-machines
 

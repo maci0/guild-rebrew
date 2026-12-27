@@ -49,9 +49,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Main menu | host |  | Choose player count | The player chose to host a network game. |  | `d2_ChoosePlayerCount` | `d2_StartLocalSessionSetup:3` |
 | 1 | Choose player count | closed | `count_ok` | Choose city and character | The player count was confirmed. |  | `d2_ClearBackdropResource` `d2_RunChooseCityDialog` | `d2_StartLocalSessionSetup:5` |
-| 2 | Choose player count | closed |  | Back to the menu | The player count dialog was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:31` |
-| 3 | Choose city and character | closed | `city_ok` | Session prepared | City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored. | `ret = 1` | `d3_SetViewport` | `d2_StartLocalSessionSetup:6` |
-| 4 | Choose city and character | closed |  | Back to the menu | The city choice was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:31` |
+| 2 | Choose player count | closed |  | Back to the menu | The player count dialog was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:36` |
+| 3 | Choose city and character | closed | `city_ok` | Session prepared | City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored. | `ret = 1` | `d3_SetViewport` | `d2_StartLocalSessionSetup:?` |
+| 4 | Choose city and character | closed |  | Back to the menu | The city choice was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:36` |
 
 ## Events
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StartLocalSessionSetup` | C source | RELOC | GOLD `0x00532960` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
+| `d2_StartLocalSessionSetup` | C source | EXACT | GOLD `0x00532960` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 

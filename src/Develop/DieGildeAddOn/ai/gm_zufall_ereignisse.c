@@ -244,7 +244,7 @@ int gm_ApplyWealthPercentCredit(void*);
 int gm_HandleEntityMsg0b(void*);
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int gm_HandleLocalTransportTheft(void);
 int gm_HandleStaffRiot(void);
 int gm_HandleLeisureBuildingStockEvent(void);
@@ -1006,7 +1006,6 @@ int gm_ApplyWealthPercentCredit(void* request)
 
 #endif
 
-#if !defined(REBREW_GOLDDETL)
 /* GOLDDETL 0x004a5b10 is the folded German body of both handlers; bound to gm_ApplyWealthPercentCredit (O14, decisions.md D17). */
 /* ADDRESS: GOLDDE 0x004b76b0 */
 int gm_ApplyWealthPercentDebit(void* noticeRequest)
@@ -1032,8 +1031,6 @@ int gm_ApplyWealthPercentDebit(void* noticeRequest)
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
-
-#endif
 /* ADDRESS: GOLD 0x004b77b0 */
 /* ADDRESS: GOLDTL 0x004b7b60 */
 /* ADDRESS: GOLDDETL 0x004a5c10 */
@@ -1312,8 +1309,7 @@ int gm_HandleMsg1aDropFavor(int* obj)
 		return 0x400;
 	}
 	b = 0x600c00;
-	if (((int (*)(char*, int, int*, int, float, int*))
-			 gm_FindEntityCandidatesInRange)((char*) h, 1, &b, 0, 100.0f, &a) == 0) {
+	if (gm_FindEntityCandidatesInRange((char*) h, 1, &b, 0, 100.0f, &a) == 0) {
 		return 0x400;
 	}
 	type = a & 0xffff;
@@ -2086,7 +2082,7 @@ int gm_HandleMsg27PostTradeNews(int* request)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004b9bc0 */
 int gm_HandleLocalTransportTheft(void)
 {
@@ -2413,7 +2409,7 @@ int gm_HandleMsg2cPostWorkerNews(int* input)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004ba470 */
 int gm_HandleStaffRiot(void)
 {
@@ -2924,7 +2920,7 @@ int gm_HandleMsgReturnUnsupported(void)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004bb090 */
 int gm_HandleLeisureBuildingStockEvent(void)
 {
@@ -3265,7 +3261,7 @@ int gm_HandleMsg42PostNews(int* request)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int gm_HandleMsg43PostNews(void* record)
 {
 	char buf[0x200];

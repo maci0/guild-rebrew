@@ -90,8 +90,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ComputeCannonShot` | C source | RELOC | GOLDTL `0x004a6210` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
-| `ai_FireCannonVolley` | native disassembly | RELOC | GOLDTL `0x004a6550` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `gm_ComputeCannonShot` | C source | EXACT | GOLDTL `0x004a6210` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `ai_FireCannonVolley` | native disassembly | EXACT | GOLDTL `0x004a6550` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 
@@ -99,4 +99,4 @@ stateDiagram-v2
 - ai_FireCannonVolley was read from GoldTL 0x004a6550 to 0x004a6bac. It returns 0 unless 0x00772848 equals the gunner id (0x004a6569) and 0x0077284c the building id (0x004a657e). It then branches on the ammunition kind 0x00772894 (1 at 0x004a65e4, 2 at 0x004a66cb, 3 at 0x004a68af, else exit at 0x004a6ba0), spawns that many particles, perturbs each with the spread, and calls gm_CalcArtilleryVolleyCost with the ball count and gm_SendCannonVolleys(cannon, gunner, up to three particles, cost, 0x007728b8, 0x007728b4), returning 1. It never writes the stored ids. The call order and arguments match ai_FireCannonVolley:15-195; the x87 offset arithmetic was not compared instruction by instruction.
 - The cannon type and the ammunition kind are rolled with gm_RandomMod within the limits from gm_GetArtilleryLimits (gm_ComputeCannonShot:44,50).
 - The shot power is the solved speed as a percentage of the allowed speed range (gm_ComputeCannonShot:80).
-- GoldDETL stores the results in separate globals, GoldTL and Gold in the struct gm_CannonShot (ai_FireCannonVolley:103-121).
+- GoldDETL stores the results in separate globals, GoldTL and Gold in the struct gm_CannonShot (ai_FireCannonVolley:104-122).

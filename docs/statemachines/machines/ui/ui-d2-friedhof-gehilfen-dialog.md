@@ -59,7 +59,7 @@ stateDiagram-v2
 | 1 | Message 0x4135: cannot hire | ok |  | Returned 0 without a form | The player closes the refusal message. |  |  | `d2_ShowFriedhofGehilfenDialog:22` |
 | 2 | Hire check | call | `canHire != 1` | Returned 0 without a form | Hiring is refused without an explanation. |  | `gv_CanHireGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog:17` |
 | 3 | Hire check | call |  | Form open | A helper can be hired and the offer scroll opens. |  | `d2_LoadForm` | `d2_ShowFriedhofGehilfenDialog:24` |
-| 4 | Form open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:37` |
+| 4 | Form open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:?` |
 | 5 | Form open | pick-yes | `!reqValid` | Form destroyed | The request has no valid target, so agreeing just closes the dialog. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:42` |
 | 6 | Form open | pick-yes |  | Waiting for allocation command | The player agrees to hire the helper and the request is sent. |  | `gv_SendAllocGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog:46` |
 | 7 | Waiting for allocation command | wait-frame | `!acked` | Waiting for allocation command | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `main_RunFrameLoop` | `d2_ShowFriedhofGehilfenDialog:47` |
@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowFriedhofGehilfenDialog` | C source | RELOC | GOLDTL `0x0058d3f0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_ShowFriedhofGehilfenDialog` | C source | EXACT | GOLDTL `0x0058d3f0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

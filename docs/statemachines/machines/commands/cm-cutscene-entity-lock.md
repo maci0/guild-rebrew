@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ChkCutsceneReady` | C source | RELOC | SERVER `0x1000d260` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExCutsceneReady` | C source | RELOC | SERVER `0x1000ff60` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ChkCutsceneReady` | C source | EXACT | SERVER `0x1000d260` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExCutsceneReady` | C source | EXACT | SERVER `0x1000ff60` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

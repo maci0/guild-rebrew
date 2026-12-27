@@ -52,12 +52,22 @@ extern SIM_GLOBALS sim_Globals;
 
 typedef struct GESETZ_STORAGE {
 	CRIME_EVIDENCE_LINK cm_CrimeEvidenceLinks[2048];
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+	unsigned char reserved_de_4000[32];
+#endif
 	STRAFTAT_RECORD cm_CrimeRecords[512];
 } GESETZ_STORAGE;
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+typedef char check_gesetz_Storage_size[sizeof(GESETZ_STORAGE) == 39456 ? 1 : -1];
+typedef char
+	check_gesetz_Storage_cm_CrimeEvidenceLinks_off[offsetof(GESETZ_STORAGE, cm_CrimeEvidenceLinks) == 0 ? 1 : -1];
+typedef char check_gesetz_Storage_cm_CrimeRecords_off[offsetof(GESETZ_STORAGE, cm_CrimeRecords) == 16416 ? 1 : -1];
+#else
 typedef char check_gesetz_Storage_size[sizeof(GESETZ_STORAGE) == 39424 ? 1 : -1];
 typedef char
 	check_gesetz_Storage_cm_CrimeEvidenceLinks_off[offsetof(GESETZ_STORAGE, cm_CrimeEvidenceLinks) == 0 ? 1 : -1];
 typedef char check_gesetz_Storage_cm_CrimeRecords_off[offsetof(GESETZ_STORAGE, cm_CrimeRecords) == 16384 ? 1 : -1];
+#endif
 extern GESETZ_STORAGE gesetz_Storage;
 
 typedef struct CUTSCENE_WORKSPACE {
@@ -67,7 +77,11 @@ typedef struct CUTSCENE_WORKSPACE {
 	int gm_ShuffledIndices[128];
 	int gm_TaskProgressCounter;
 	unsigned char reserved_224[28];
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+	unsigned short cut_HiddenControlIndices[768];
+#else
 	unsigned short cut_HiddenControlIndices[1024];
+#endif
 	unsigned int cut_RandomSeed;
 	unsigned char reserved_a44[28];
 	char he_EventCallbacks[256];
@@ -77,6 +91,30 @@ typedef struct CUTSCENE_WORKSPACE {
 	unsigned char reserved_1024[28];
 	char cut_ParticipantSlots[13760];
 } CUTSCENE_WORKSPACE;
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+typedef char check_cutscene_Workspace_size[sizeof(CUTSCENE_WORKSPACE) == 17408 ? 1 : -1];
+typedef char
+	check_cutscene_Workspace_cut_DuelFighterA_off[offsetof(CUTSCENE_WORKSPACE, cut_DuelFighterA) == 0 ? 1 : -1];
+typedef char
+	check_cutscene_Workspace_cut_DuelFighterB_off[offsetof(CUTSCENE_WORKSPACE, cut_DuelFighterB) == 4 ? 1 : -1];
+typedef char
+	check_cutscene_Workspace_gm_ShuffledIndices_off[offsetof(CUTSCENE_WORKSPACE, gm_ShuffledIndices) == 32 ? 1 : -1];
+typedef char check_cutscene_Workspace_gm_TaskProgressCounter_off
+	[offsetof(CUTSCENE_WORKSPACE, gm_TaskProgressCounter) == 544 ? 1 : -1];
+typedef char check_cutscene_Workspace_cut_HiddenControlIndices_off
+	[offsetof(CUTSCENE_WORKSPACE, cut_HiddenControlIndices) == 576 ? 1 : -1];
+typedef char check_cutscene_Workspace_cut_RandomSeed_off[offsetof(CUTSCENE_WORKSPACE, cut_RandomSeed) == 2112 ? 1 : -1];
+typedef char
+	check_cutscene_Workspace_he_EventCallbacks_off[offsetof(CUTSCENE_WORKSPACE, he_EventCallbacks) == 2144 ? 1 : -1];
+typedef char check_cutscene_Workspace_cut_SceneScratchBuffer_off
+	[offsetof(CUTSCENE_WORKSPACE, cut_SceneScratchBuffer) == 2400 ? 1 : -1];
+typedef char check_cutscene_Workspace_cut_CutsceneSpectators_off
+	[offsetof(CUTSCENE_WORKSPACE, cut_CutsceneSpectators) == 3552 ? 1 : -1];
+typedef char check_cutscene_Workspace_cut_SavedEventContextId_off
+	[offsetof(CUTSCENE_WORKSPACE, cut_SavedEventContextId) == 3616 ? 1 : -1];
+typedef char check_cutscene_Workspace_cut_ParticipantSlots_off
+	[offsetof(CUTSCENE_WORKSPACE, cut_ParticipantSlots) == 3648 ? 1 : -1];
+#else
 typedef char check_cutscene_Workspace_size[sizeof(CUTSCENE_WORKSPACE) == 17920 ? 1 : -1];
 typedef char
 	check_cutscene_Workspace_cut_DuelFighterA_off[offsetof(CUTSCENE_WORKSPACE, cut_DuelFighterA) == 0 ? 1 : -1];
@@ -99,25 +137,57 @@ typedef char check_cutscene_Workspace_cut_SavedEventContextId_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_SavedEventContextId) == 4128 ? 1 : -1];
 typedef char check_cutscene_Workspace_cut_ParticipantSlots_off
 	[offsetof(CUTSCENE_WORKSPACE, cut_ParticipantSlots) == 4160 ? 1 : -1];
+#endif
 extern CUTSCENE_WORKSPACE cutscene_Workspace;
 
 typedef struct CUT_COMBAT_GLOBALS {
 	char* d3_CollectedNodes[32];
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLD)
 	unsigned char reserved_80[256];
+#endif
 	unsigned char d2_CombatUnitCards[192];
 	unsigned char d3_ActionTimers[320];
 	char gm_SmallEntityTable[17280];
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLD)
 	unsigned char reserved_4700[128];
+#endif
 	int cut_ArenaResetBuffer[1024];
 	char* d3_CombatFlagObjects[32];
 	unsigned char cut_BombThrowSlots[512];
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLD)
 	unsigned char reserved_5a00[256];
+#endif
 	char d3_ActiveBombs[256];
 	float cut_BattleArenaScale;
 	unsigned char reserved_5c04[28];
 	int d2_EntityStatusPopupWinIds[32];
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLD)
 	unsigned char reserved_5ca0[64];
+#endif
 } CUT_COMBAT_GLOBALS;
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+typedef char check_cut_combat_Globals_size[sizeof(CUT_COMBAT_GLOBALS) == 23072 ? 1 : -1];
+typedef char
+	check_cut_combat_Globals_d3_CollectedNodes_off[offsetof(CUT_COMBAT_GLOBALS, d3_CollectedNodes) == 0 ? 1 : -1];
+typedef char
+	check_cut_combat_Globals_d2_CombatUnitCards_off[offsetof(CUT_COMBAT_GLOBALS, d2_CombatUnitCards) == 128 ? 1 : -1];
+typedef char
+	check_cut_combat_Globals_d3_ActionTimers_off[offsetof(CUT_COMBAT_GLOBALS, d3_ActionTimers) == 320 ? 1 : -1];
+typedef char
+	check_cut_combat_Globals_gm_SmallEntityTable_off[offsetof(CUT_COMBAT_GLOBALS, gm_SmallEntityTable) == 640 ? 1 : -1];
+typedef char check_cut_combat_Globals_cut_ArenaResetBuffer_off
+	[offsetof(CUT_COMBAT_GLOBALS, cut_ArenaResetBuffer) == 17920 ? 1 : -1];
+typedef char check_cut_combat_Globals_d3_CombatFlagObjects_off
+	[offsetof(CUT_COMBAT_GLOBALS, d3_CombatFlagObjects) == 22016 ? 1 : -1];
+typedef char
+	check_cut_combat_Globals_cut_BombThrowSlots_off[offsetof(CUT_COMBAT_GLOBALS, cut_BombThrowSlots) == 22144 ? 1 : -1];
+typedef char
+	check_cut_combat_Globals_d3_ActiveBombs_off[offsetof(CUT_COMBAT_GLOBALS, d3_ActiveBombs) == 22656 ? 1 : -1];
+typedef char check_cut_combat_Globals_cut_BattleArenaScale_off
+	[offsetof(CUT_COMBAT_GLOBALS, cut_BattleArenaScale) == 22912 ? 1 : -1];
+typedef char check_cut_combat_Globals_d2_EntityStatusPopupWinIds_off
+	[offsetof(CUT_COMBAT_GLOBALS, d2_EntityStatusPopupWinIds) == 22944 ? 1 : -1];
+#else
 typedef char check_cut_combat_Globals_size[sizeof(CUT_COMBAT_GLOBALS) == 23776 ? 1 : -1];
 typedef char
 	check_cut_combat_Globals_d3_CollectedNodes_off[offsetof(CUT_COMBAT_GLOBALS, d3_CollectedNodes) == 0 ? 1 : -1];
@@ -139,6 +209,7 @@ typedef char check_cut_combat_Globals_cut_BattleArenaScale_off
 	[offsetof(CUT_COMBAT_GLOBALS, cut_BattleArenaScale) == 23552 ? 1 : -1];
 typedef char check_cut_combat_Globals_d2_EntityStatusPopupWinIds_off
 	[offsetof(CUT_COMBAT_GLOBALS, d2_EntityStatusPopupWinIds) == 23584 ? 1 : -1];
+#endif
 extern CUT_COMBAT_GLOBALS cut_combat_Globals;
 
 typedef struct LOBBY_CHATLINESTORAGE {
@@ -264,9 +335,15 @@ extern AI_GEARDATA ai_GearData;
 typedef struct AI_WEAPONENTRIES {
 	int ai_WeaponGoodsIds[5];
 	int ai_WeaponGoodsEnd;
+#if !defined(REBREW_GOLD)
 	unsigned char reserved_18[40];
+#endif
 } AI_WEAPONENTRIES;
+#if defined(REBREW_GOLD)
+typedef char check_ai_WeaponEntries_size[sizeof(AI_WEAPONENTRIES) == 24 ? 1 : -1];
+#else
 typedef char check_ai_WeaponEntries_size[sizeof(AI_WEAPONENTRIES) == 64 ? 1 : -1];
+#endif
 typedef char check_ai_WeaponEntries_ai_WeaponGoodsIds_off[offsetof(AI_WEAPONENTRIES, ai_WeaponGoodsIds) == 0 ? 1 : -1];
 typedef char check_ai_WeaponEntries_ai_WeaponGoodsEnd_off[offsetof(AI_WEAPONENTRIES, ai_WeaponGoodsEnd) == 20 ? 1 : -1];
 extern AI_WEAPONENTRIES ai_WeaponEntries;

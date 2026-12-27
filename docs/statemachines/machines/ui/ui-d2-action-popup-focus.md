@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateActionPopupFocus` | C source | RELOC | GOLDTL `0x00545aa0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `d2_UpdateActionPopupFocus` | C source | EXACT | GOLDTL `0x00545aa0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `d2_UpdateHoverSlotDialogs` | C source | RELOC | GOLD `0x0053dd50` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines

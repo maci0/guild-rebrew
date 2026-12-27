@@ -71,13 +71,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_SetScriptFlowState1` | C source | RELOC |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_SetScriptFlowState2` | C source | RELOC |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_ClearScriptFlowState` | C source | RELOC |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RunGfxScript` | C source | RELOC | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RequestScriptExit` | C source | RELOC | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `PlayAnimation` | C source | RELOC |  | [`cmd_ch.c`](../../../../src/Develop/Units/cmd/cmd_ch.c) |
+| `evt_SetScriptFlowState1` | C source | EXACT |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_SetScriptFlowState2` | C source | EXACT |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ClearScriptFlowState` | C source | EXACT |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunGfxScript` | C source | EXACT | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RunScript` | C source | EXACT | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_RequestScriptExit` | C source | EXACT | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `PlayAnimation` | C source | EXACT |  | [`cmd_ch.c`](../../../../src/Develop/Units/cmd/cmd_ch.c) |
 
 ## Notes
 

@@ -41,8 +41,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-level1 | `canManip` | In d2_RunZunftPreismanipulationDialog | The player clicked contact_ZUNFTLEVEL1 while it is offered, so the game opens d2_RunZunftPreismanipulationDialog on top of the room view. | `opened = 1` | `d2_RunZunftPreismanipulationDialog` | `d2_RunZunftPreismanipMenu:13` |
-| 1 | In d2_RunZunftPreismanipulationDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZunftPreismanipMenu:13` |
+| 0 | Frame loop: hotspots registered | click-level1 | `canManip` | In d2_RunZunftPreismanipulationDialog | The player clicked contact_ZUNFTLEVEL1 while it is offered, so the game opens d2_RunZunftPreismanipulationDialog on top of the room view. | `opened = 1` | `d2_RunZunftPreismanipulationDialog` | `d2_RunZunftPreismanipMenu:14` |
+| 1 | In d2_RunZunftPreismanipulationDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZunftPreismanipMenu:14` |
 | 2 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunZunftPreismanipMenu:7` |
 
 ## Events
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunZunftPreismanipMenu` | C source | RELOC | GOLDTL `0x005aaed0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunZunftPreismanipMenu` | C source | EXACT | GOLDTL `0x005aaed0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

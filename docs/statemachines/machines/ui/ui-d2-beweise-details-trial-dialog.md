@@ -53,7 +53,7 @@ stateDiagram-v2
 | 3 | Prechecks | automatic | `immune` | Evidence list open | The person is immune from prosecution through an office privilege. The list is shown with a notice in place of the accuse button. | `trial_enabled = 0` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` | `d2_RunBeweiseDetailsTrialDialog:61` |
 | 4 | Prechecks | automatic |  | Evidence list open | The evidence list is shown. The accuse button is greyed out unless at least one proof is usable in court. | `trial_enabled = has_usable` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` `d2_GetWindowListItem` `d2_SetElementEnabled` | `d2_RunBeweiseDetailsTrialDialog:65` |
 | 5 | Evidence list open | accuse | `trial_enabled` | Evidence list open | The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind. | `started = 1`<br>`close_requested = 3` | `gs_StartCourtTrial` | `d2_RunBeweiseDetailsTrialDialog:76` |
-| 6 | Evidence list open | right-click |  | Evidence list open | The player right-clicks to go back to the evidence overview without accusing. | `close_requested = 1` |  | `d2_RunBeweiseDetailsTrialDialog:72` |
+| 6 | Evidence list open | right-click |  | Evidence list open | The player right-clicks to go back to the evidence overview without accusing. | `close_requested = 1` |  | `d2_RunBeweiseDetailsTrialDialog:?` |
 | 7 | Evidence list open | automatic | `close_requested != 0` | Returned | The evidence list is removed from the screen. |  | `d2_DestroyForm` | `d2_RunBeweiseDetailsTrialDialog:81` |
 
 ## Events
@@ -81,8 +81,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBeweiseDetailsTrialDialog` | C source | RELOC | GOLDTL `0x005d9f70` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `d2_RunBeweiseDetailsAltTrialDialog` | C source | RELOC | GOLDTL `0x005da560` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunBeweiseDetailsTrialDialog` | C source | EXACT | GOLDTL `0x005d9f70` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunBeweiseDetailsAltTrialDialog` | C source | EXACT | GOLDTL `0x005da560` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

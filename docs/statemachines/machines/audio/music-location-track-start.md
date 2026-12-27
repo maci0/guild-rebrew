@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StartLocationTrack` | C source | RELOC | GOLDTL `0x004c2100` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `msx_StartLocationTrack` | C source | EXACT | GOLDTL `0x004c2100` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

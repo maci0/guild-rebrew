@@ -54,7 +54,7 @@ stateDiagram-v2
 | 4 | Modal dialog open | ok | `blocker_ok` | Returned | The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba). | `ap -= 4`<br>`ret = 2` | `d2_CheckActionBlocker` `io_FormatTextBuffer` `cm_RequestModifyHealth` `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `cm_SendCopyEntityData` `d2_ShowModalMessageBox` | `gm_HandleGegenspionage:49` |
 | 5 | Modal dialog open | ok | `!blocker_ok` | Modal dialog open | The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleGegenspionage:50` |
 | 6 | Modal dialog open | cancel |  | Returned | The player cancels. Nothing is spent. | `ret = 2` |  | `gm_HandleGegenspionage:80` |
-| 7 | Modal dialog open | right-click |  | Returned | A right click closes the form like cancel. | `ret = 2` |  | `gm_HandleGegenspionage:84` |
+| 7 | Modal dialog open | right-click |  | Returned | A right click closes the form like cancel. | `ret = 2` |  | `gm_HandleGegenspionage:?` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleGegenspionage` | C source | RELOC | GOLDTL `0x005d71f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `gm_HandleGegenspionage` | C source | EXACT | GOLDTL `0x005d71f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

@@ -105,9 +105,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_AddFile` | native disassembly | RELOC | GOLDTL `0x0042e740` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
-| `vfs_Tfopen` | native disassembly | RELOC | GOLDTL `0x0042ff50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
-| `vfs_RemoveFile` | C source | RELOC | GOLDTL `0x0042fe60` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_AddFile` | native disassembly | EXACT | GOLDTL `0x0042e740` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_Tfopen` | native disassembly | EXACT | GOLDTL `0x0042ff50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_RemoveFile` | C source | EXACT | GOLDTL `0x0042fe60` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 
 ## Notes
 

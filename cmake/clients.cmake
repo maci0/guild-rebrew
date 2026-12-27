@@ -133,6 +133,7 @@ if(REBREW_BUILD_GOLD)
   # LINK writes the objects in the order of its command line.
   rebrew_order_sources(GOLD_SOURCES "Europa1400Gold.exe" GOLD
     --first-va adler32.c=0x004616c0
+    --first-va compress.c=0x004617e0
     --first-va crc32.c=0x004617f0
     --first-va deflate.c=0x00461930
     --first-va gzio.c=0x00462c40
@@ -142,7 +143,9 @@ if(REBREW_BUILD_GOLD)
     --first-va inflate.c=0x00464fb0
     --first-va inftrees.c=0x00465590
     --first-va infutil.c=0x00465cb0
+    --first-va minigzip.c=0x00465de0
     --first-va trees.c=0x00465df0
+    --first-va uncompr.c=0x00467820
     --first-va unzip.c=0x00467830
     --first-va zutil.c=0x00468760
     --first-va useobject.c=0x005cf970)
@@ -215,6 +218,7 @@ if(REBREW_BUILD_GOLDDETL)
     "${PROJECT_SOURCE_DIR}/src/Develop/Units/evt/evt_world.c")
   rebrew_order_sources(GOLDDETL_SOURCES "GildeGold_TL.exe" GOLDDETL
     --first-va adler32.c=0x004523a0
+    --first-va compress.c=0x004524c0
     --first-va crc32.c=0x004524d0
     --first-va deflate.c=0x00452610
     --first-va gzio.c=0x00453920
@@ -224,10 +228,17 @@ if(REBREW_BUILD_GOLDDETL)
     --first-va inflate.c=0x00455ca0
     --first-va inftrees.c=0x00456280
     --first-va infutil.c=0x004569a0
+    --first-va minigzip.c=0x00456ad0
     --first-va trees.c=0x00456ae0
+    --first-va uncompr.c=0x00458510
     --first-va unzip.c=0x00458520
     --first-va zutil.c=0x00459450
-    --first-va he_core.c=0x005570b0)
+    --first-va cmd_a_math.c=0x0040b290
+    --first-va evt_world.c=0x0041b630
+    --first-va d3_memory.c=0x0044f380
+    --first-va shp_blit.c=0x00469550
+    --first-va he_core.c=0x005570b0
+    --first-va debug.c=0x00597e50)
   rebrew_add_client(gildegold_tl GildeGold_TL GOLDDETL_SOURCES)
   rebrew_client_libraries(gildegold_tl LIBRARIES ${GOLDDETL_EXTERNAL_LIBS})
   target_link_options(gildegold_tl PRIVATE "/OPT:REF" "/OPT:ICF")
@@ -240,6 +251,7 @@ if(REBREW_BUILD_GOLDDE)
   rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde)
   rebrew_order_sources(GOLDDE_SOURCES "GildeGold.exe" GOLDDE
     --first-va adler32.c=0x004616d0
+    --first-va compress.c=0x004617f0
     --first-va crc32.c=0x00461800
     --first-va deflate.c=0x00461940
     --first-va gzio.c=0x00462c50
@@ -249,9 +261,12 @@ if(REBREW_BUILD_GOLDDE)
     --first-va inflate.c=0x00464fc0
     --first-va inftrees.c=0x004655a0
     --first-va infutil.c=0x00465cc0
+    --first-va minigzip.c=0x00465df0
     --first-va trees.c=0x00465e00
+    --first-va uncompr.c=0x00467830
     --first-va unzip.c=0x00467840
     --first-va zutil.c=0x00468770
+    --first-va he_events.c=0x00541280
     --first-va useobject.c=0x005cf820)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
   rebrew_gold_libraries(gildegold LIBRARIES ${GOLDDE_EXTERNAL_LIBS})
@@ -307,20 +322,6 @@ foreach(_client europa1400gold europa1400gold_tl gildegold gildegold_tl)
       else()
         set(_client_reference_target "GildeGold_TL.exe")
         set(_client_stub_dir golddetl)
-      endif()
-      if(NOT _client STREQUAL "europa1400gold_tl" AND NOT _client STREQUAL "gildegold_tl")
-        # One zero-filled block holds the variables no source file defines, at their native distances.
-        find_program(_REBREW_LLVM_MC llvm-mc REQUIRED)
-        set(_client_data_layout "${PROJECT_SOURCE_DIR}/stubs/${_client_stub_dir}/data-layout.s")
-        set(_client_data_layout_obj "${CMAKE_CURRENT_BINARY_DIR}/${_client_stub_dir}-data-layout.obj")
-        add_custom_command(OUTPUT "${_client_data_layout_obj}"
-          COMMAND "${_REBREW_LLVM_MC}" -filetype=obj -triple i686-pc-windows-msvc
-            "${_client_data_layout}" -o "${_client_data_layout_obj}"
-          DEPENDS "${_client_data_layout}" "${_REBREW_LLVM_MC}"
-          COMMENT "Lay out the ${_client_stub_dir} variables without a source definition"
-          VERBATIM)
-        set_source_files_properties("${_client_data_layout_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
-        target_sources(${_client} PRIVATE "${_client_data_layout_obj}")
       endif()
       rebrew_use_native_link_time(${_client} "${_client_reference_target}" wine)
       if(_client STREQUAL "europa1400gold_tl")

@@ -45,14 +45,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for scroll input | hold-up |  | Arrow held | The player holds the first scroll arrow. | `queued = 1` |  | `d2_UpdateMouseHoverAndScroll:55` |
-| 1 | Waiting for scroll input | hold-down |  | Arrow held | The player holds the second scroll arrow. | `queued = -1` |  | `d2_UpdateMouseHoverAndScroll:62` |
-| 2 | Waiting for scroll input | wheel-up |  | Wheel turned | The player turns the wheel one way. | `queued = 1` |  | `d2_UpdateMouseHoverAndScroll:75` |
-| 3 | Waiting for scroll input | wheel-down |  | Wheel turned | The player turns the wheel the other way. | `queued = -1` |  | `d2_UpdateMouseHoverAndScroll:72` |
-| 4 | Arrow held | automatic | `!field_active && settled` | Waiting for scroll input | The list moves by one step. Holding the button repeats this, which scrolls at a steady pace. |  | `d2_ScrollWindow` | `d2_UpdateMouseHoverAndScroll:57` |
-| 5 | Arrow held | automatic |  | Waiting for scroll input | The last step is still moving or an input field has the mouse, so nothing is added. | `queued = 0` |  | `d2_UpdateMouseHoverAndScroll:57` |
-| 6 | Wheel turned | automatic | `!field_active && wheel_window` | Waiting for scroll input | The list under the cursor moves by one step. |  | `d2_ScrollWindow` | `d2_UpdateMouseHoverAndScroll:70` |
-| 7 | Wheel turned | automatic |  | Waiting for scroll input | No scrollable window is under the cursor or an input field has the mouse. | `queued = 0` |  | `d2_UpdateMouseHoverAndScroll:70` |
+| 0 | Waiting for scroll input | hold-up |  | Arrow held | The player holds the first scroll arrow. | `queued = 1` |  | `d2_UpdateMouseHoverAndScroll:59` |
+| 1 | Waiting for scroll input | hold-down |  | Arrow held | The player holds the second scroll arrow. | `queued = -1` |  | `d2_UpdateMouseHoverAndScroll:68` |
+| 2 | Waiting for scroll input | wheel-up |  | Wheel turned | The player turns the wheel one way. | `queued = 1` |  | `d2_UpdateMouseHoverAndScroll:87` |
+| 3 | Waiting for scroll input | wheel-down |  | Wheel turned | The player turns the wheel the other way. | `queued = -1` |  | `d2_UpdateMouseHoverAndScroll:?` |
+| 4 | Arrow held | automatic | `!field_active && settled` | Waiting for scroll input | The list moves by one step. Holding the button repeats this, which scrolls at a steady pace. |  | `d2_ScrollWindow` | `d2_UpdateMouseHoverAndScroll:63` |
+| 5 | Arrow held | automatic |  | Waiting for scroll input | The last step is still moving or an input field has the mouse, so nothing is added. | `queued = 0` |  | `d2_UpdateMouseHoverAndScroll:63` |
+| 6 | Wheel turned | automatic | `!field_active && wheel_window` | Waiting for scroll input | The list under the cursor moves by one step. |  | `d2_ScrollWindow` | `d2_UpdateMouseHoverAndScroll:?` |
+| 7 | Wheel turned | automatic |  | Waiting for scroll input | No scrollable window is under the cursor or an input field has the mouse. | `queued = 0` |  | `d2_UpdateMouseHoverAndScroll:?` |
 
 ## Events
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateMouseHoverAndScroll` | C source | RELOC | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `d2_UpdateMouseHoverAndScroll` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 

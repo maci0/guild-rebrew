@@ -70,12 +70,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_ValidateOfficeApplication` | native disassembly | RELOC | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ApplyOfficeAssignment` | C source | RELOC | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ClearEntityOffices` | C source | RELOC | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_FindOfficeWantingApplicants` | C source | RELOC | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ReleaseEntityOffices` | C source | RELOC | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_RankAvailableOffices` | C source | RELOC | GOLDTL `0x004e8ee0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ValidateOfficeApplication` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ClearEntityOffices` | C source | EXACT | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_FindOfficeWantingApplicants` | C source | EXACT | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ReleaseEntityOffices` | C source | EXACT | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_RankAvailableOffices` | C source | EXACT | GOLDTL `0x004e8ee0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

@@ -108,7 +108,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_AcquireAmbientVoice` | C source | RELOC | GOLDTL `0x00419640` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3snd_AcquireAmbientVoice` | C source | EXACT | GOLDTL `0x00419640` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
 
 ## Notes
 

@@ -74,8 +74,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_AssignCombatTeamOrders` | C source | RELOC | GOLDTL `0x004d3fe0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `cut_ScoreCombatUnitMode` | C source | RELOC | GOLDTL `0x004d3e90` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_AssignCombatTeamOrders` | C source | EXACT | GOLDTL `0x004d3fe0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_ScoreCombatUnitMode` | C source | EXACT | GOLDTL `0x004d3e90` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Sub-machines
 

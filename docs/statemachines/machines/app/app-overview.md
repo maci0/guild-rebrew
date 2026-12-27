@@ -112,16 +112,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `WinMain` | native disassembly | RELOC | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
-| `io_AppendText` | native disassembly | RELOC | GOLDTL `0x00519190` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
-| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `init_LoadGebaeudeScene` | C source | RELOC | GOLDTL `0x005110d0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `main_WindowProc` | C source | RELOC | GOLDTL `0x00538250` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
-| `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
-| `io_FormatEntityNameMarkup` | C source | RELOC | GOLDTL `0x005186c0` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
-| `io_OpenRegistryKey` | C source | RELOC | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
-| `io_FormatTextBuffer` | native disassembly | RELOC | GOLDTL `0x0051af00` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
-| `main_RunRainierProtectionCheck` | C source | RELOC | GOLDTL `0x00544a90` | [`main_RunRainierProtectionCheck.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c) |
+| `WinMain` | native disassembly | EXACT | GOLDTL `0x00544c50` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `io_AppendText` | native disassembly | EXACT | GOLDTL `0x00519190` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `init_LoadGebaeudeScene` | C source | EXACT | GOLDTL `0x005110d0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `main_WindowProc` | C source | EXACT | GOLDTL `0x00538250` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `io_PopQueuedInputState` | C source | EXACT | GOLDTL `0x00412630` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_FormatEntityNameMarkup` | C source | EXACT | GOLDTL `0x005186c0` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `io_OpenRegistryKey` | C source | EXACT | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
+| `io_FormatTextBuffer` | native disassembly | EXACT | GOLDTL `0x0051af00` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `main_RunRainierProtectionCheck` | C source | EXACT | GOLDTL `0x00544a90` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 

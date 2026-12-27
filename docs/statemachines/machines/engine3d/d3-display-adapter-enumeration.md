@@ -89,8 +89,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_EnumerateDisplayAdapters` | native disassembly | RELOC | GOLDTL `0x0041a380` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
-| `d3_EnumerateDisplayAdapters` | native disassembly | RELOC | GOLDDETL `0x004180c0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_EnumerateDisplayAdapters` | native disassembly | EXACT | GOLDTL `0x0041a380` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_EnumerateDisplayAdapters` | native disassembly | EXACT | GOLDDETL `0x004180c0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 
 ## Notes
 

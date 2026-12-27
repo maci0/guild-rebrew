@@ -109,7 +109,7 @@
       "to": "collecting",
       "event": "packet",
       "guard": "type == 5",
-      "doc": "A group start arrives. From here on commands are held back. Server twin: cm_ProcessCommandQueue:35.",
+      "doc": "A group start arrives. From here on commands are held back. Server twin: cm_ProcessCommandQueue:34.",
       "src": "cm_ExecCommand:46"
     },
     {
@@ -128,7 +128,7 @@
       "calls": [
         "cm_CheckCommandGroup"
       ],
-      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: cm_ProcessCommandQueue:40.",
+      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: cm_ProcessCommandQueue:39.",
       "src": "cm_ExecCommand:51"
     },
     {
@@ -136,7 +136,7 @@
       "to": "collecting",
       "event": "packet",
       "guard": "type != 6",
-      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: cm_ProcessCommandQueue:49.",
+      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: cm_ProcessCommandQueue:48.",
       "src": "cm_ExecCommand:60"
     },
     {
@@ -171,7 +171,7 @@
       "from": "rejected",
       "to": "no-group",
       "event": "resume",
-      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (cm_ProcessCommandQueue:113).",
+      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (cm_ProcessCommandQueue:112).",
       "src": "cm_ExecCommand:57"
     }
   ],

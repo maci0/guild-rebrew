@@ -73,7 +73,7 @@
 #define PREVIEW_FLAGS (*(unsigned char*) (preview_object + 0x212))
 #define PREVIEW_FLAG 2
 #define FLOOR_TEXTURE_NAMES 0x1a64
-#define WINDOW_FONTS g_f8f39c
+#define WINDOW_FONTS ((short*) ((char*) d2_FramePool.d2_Windows + 0x27c))
 #define WINDOW_FADE_OFFSET 0x394
 #else
 #define ACCEPT_ACTION 2
@@ -90,7 +90,9 @@
 #endif
 char* gm_LookupSpecialObject(int id);
 
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLD)
 OFFICE_SLOT amt_CollectedSlots[6] = {0};
+#endif
 char* d2_InventoryPanelEntity = 0;
 unsigned char cm_LastCartEscortCount = 0;
 int g_6f2f68 = 0;
@@ -101,6 +103,11 @@ int g_6f2f78 = 0;
 int d2_TrainingRowCount = 0;
 int d2_PlayerStatsBuildingCount = 0;
 int d2_PlayerStatsActiveTab = 0;
+
+#if defined(REBREW_GOLDDETL)
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_CalcEntityInventoryStats(char*, char*);
+#endif
 
 /* --- gm_PickUniqueOfferId.c --- */
 
@@ -330,7 +337,9 @@ void d3_CloseBookPagerDialog(int*);
 int d2_DispatchTutorialInput(int, int, int, int);
 int d2_CanCloseWindowDuringTutorial(void);
 #if !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLDDETL)
 int d2_LoadForm(D2_COORD, D2_COORD, char*);
+#endif
 #endif
 int d2_SetForm(int, int);
 int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int image, int window);
@@ -2289,11 +2298,15 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 
 /* --- d2_ShowNewCartDialog.c --- */
 
+#if !defined(REBREW_GOLDDETL)
 int d2_CreateRadioGroup(int n, ...);
+#endif
 
 float eval_ObjektPreis2Credits(int object_type, char price_percentage);
 
+#if !defined(REBREW_GOLDDETL)
 void d2_SetControlText(int control_id, char* text);
+#endif
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
@@ -2472,9 +2485,11 @@ typedef struct {
 } CART_TRANSFER_MSG;
 #pragma pack(pop)
 
+#if !defined(REBREW_GOLDDETL)
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 void gm_CalcEntityInventoryStats(char*, char*);
+#endif
 
 /* ADDRESS: GOLD 0x005ae800 */
 /* ADDRESS: GOLDTL 0x005b9df0 */
@@ -5063,7 +5078,7 @@ void d2_LoadCityMapImage(void)
 }
 
 /* --- d3_CollectTreeSceneObjects.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 int d3_CollectTreeSceneObjects(char* name, int* o)
 {
@@ -5140,7 +5155,7 @@ int d3_CollectMapLandmarkNodes(char* node, char* entries)
 #endif
 
 /* --- d3_CollectTurmSchieferdach.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 char d3_CollectTurmSchieferdach(char* obj, char* list)
 {
 	if (strstr(obj, (void*) "gb_TURM_SCHIEFERDACH") != 0) {
@@ -7890,8 +7905,6 @@ typedef struct {
 	char pad60[0x98];
 } Msg5c23b0;
 
-extern unsigned short g_7e3f94;
-
 int gm_AmountToUnits(int, unsigned char);
 int d2_SetForm(int, int);
 int d2_GetWindowListItem(int, int, int);
@@ -7925,7 +7938,8 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 		io_AppendText(
 			(char*) 0x17c5,
 			e,
-			*(unsigned short*) ((char*) &g_7e3f94 + gm_ActiveTownIndex * 0x2f4) * 2 + TXT_OBJEKT_NAMES
+			*(unsigned short*) (gm_TownBaseBlock.gm_TownTable + 0x54 + gm_ActiveTownIndex * 0x2f4) * 2 +
+				TXT_OBJEKT_NAMES
 		)
 	);
 	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * 1.5), v);
@@ -10337,10 +10351,6 @@ void d2_OpenEntityQuickSlots(int layer, int x, int y, unsigned short who, int te
 /* --- d2_UpdateActiveItemSlots.c --- */
 #if defined(REBREW_GOLD)
 
-extern short g_f8f39c[];
-extern int g_6f3844;
-extern int g_6f3874;
-
 /* ADDRESS: GOLD 0x005ba310 */
 /* ADDRESS: GOLDDE 0x005ba1c0 */
 void d2_OpenEntityQuickSlots(int parent, int x, int y, unsigned short index, int text)
@@ -10348,18 +10358,18 @@ void d2_OpenEntityQuickSlots(int parent, int x, int y, unsigned short index, int
 	int* p;
 
 	if (d2_InventoryPanelWindowId == -1) {
-		p = &g_6f3844;
+		p = (int*) ((char*) d2_InventoryItemButtons + 4);
 		do {
 			p[-1] = -1;
 			p[0] = 0;
 			p += 2;
-		} while ((int) p < (int) &g_6f3874);
+		} while ((int) p < (int) ((char*) d2_InventoryItemButtons + 0x34));
 
 		d2_InventoryPanelEntity = (char*) &spiel_ActorSlots.gm_EntitySlotTable[(index & 0xffff) * 135 * 4];
 		d2_InventoryPanelWindowId = d2_CreateChildWindow(x, y, 0xcd, 0xc4, 0x10, parent);
 		d2_AddElementToWindow(0, 0, 0x587, d2_InventoryPanelWindowId);
 		d2_CreateChildWindow(0, 0x2c, *(short*) ((char*) d2_CurrentWindow + 8), 0x1e, 0x110, d2_CurrentWindowId);
-		g_f8f39c[d2_CurrentWindowId * 482] = 0x54;
+		WINDOW_FONTS[d2_CurrentWindowId * 482] = 0x54;
 		io_AppendText((char*) text);
 	}
 }
@@ -11053,8 +11063,6 @@ void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(void*, int);
 int d2_GetControlValue(int);
 
-extern short d2_ScreenHeight;
-
 /* ADDRESS: GOLD 0x005bad60 */
 /* ADDRESS: GOLDDE 0x005bac10 */
 void d2_ShowInventoryPanel(void)
@@ -11069,7 +11077,7 @@ void d2_ShowInventoryPanel(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0x14, 0, 0, 0);
-	dlg = d2_LoadForm(d2_ViewportWidth - 0x158, d2_ScreenHeight - 0x108, "panel\\inventory_2");
+	dlg = d2_LoadForm(d2_ViewportWidth - 0x158, d2_BoundsBlock.d2_ScreenHeight - 0x108, "panel\\inventory_2");
 	d2_SetForm(dlg, 0);
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].margin[0] = 0x18;
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].margin[1] = 0x18;
@@ -11347,7 +11355,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 }
 
 /* --- d2_FinalizeTrainingRowsNoop.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005c6e90 */
 void d2_FinalizeTrainingRowsNoop(void)
 {
@@ -11885,9 +11893,6 @@ refresh_equipment_grid:
 /* --- d2_CreateItemRowControls.c --- */
 
 /* Fonts of the windows, one per window record. */
-#ifdef REBREW_GOLD
-extern short g_f8f39c[];
-#endif
 
 /* ADDRESS: GOLDDETL 0x005a9790 */
 /* ADDRESS: GOLDDE 0x005bb950 */
@@ -12210,7 +12215,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 }
 
 /* --- d2_RunRightClickDismissLoop.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x005c8090 */
 void d2_RunRightClickDismissLoop(void)
@@ -13195,8 +13200,8 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg);
 int ai_PrivilegeAction33AlwaysAllowed(void);
 #define OFFER_017C_CALLBACK ai_PrivilegeAction33AlwaysAllowed
 #elif defined(REBREW_GOLDDETL)
-int CheckGameDisc(void);
-#define OFFER_017C_CALLBACK CheckGameDisc
+int gm_AlwaysAllowSpecialObjectUse(void);
+#define OFFER_017C_CALLBACK gm_AlwaysAllowSpecialObjectUse
 #else
 #define OFFER_017C_CALLBACK gm_AlwaysAllowSpecialObjectUse
 #endif

@@ -119,9 +119,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_IsQueuedCommandComplete` | C source | RELOC | GOLDTL `0x004c41c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_RecycleCommandQueueNode` | C source | RELOC | GOLDTL `0x004c4aa0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExecCommand` | C source | EXACT | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_IsQueuedCommandComplete` | C source | EXACT | GOLDTL `0x004c41c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_RecycleCommandQueueNode` | C source | EXACT | GOLDTL `0x004c4aa0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

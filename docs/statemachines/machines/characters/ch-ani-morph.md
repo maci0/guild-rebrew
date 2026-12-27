@@ -118,12 +118,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_CheckAniMorph` | C source | RELOC | GOLDDETL `0x00403af0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_FinishAni` | C source | RELOC | GOLDTL `0x00404410` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_LoadCharacterMotion` | C source | RELOC | GOLDTL `0x00404300` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_AttachAni` | C source | RELOC | GOLDTL `0x00404dc0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_StartWalkAnimation` | C source | RELOC | GOLDTL `0x00409ae0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_StartLoopingAnimation` | C source | RELOC | GOLDTL `0x0040c360` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_CheckAniMorph` | C source | EXACT | GOLDDETL `0x00403af0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_FinishAni` | C source | EXACT | GOLDTL `0x00404410` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_LoadCharacterMotion` | C source | EXACT | GOLDTL `0x00404300` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_AttachAni` | C source | EXACT | GOLDTL `0x00404dc0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartWalkAnimation` | C source | EXACT | GOLDTL `0x00409ae0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartLoopingAnimation` | C source | EXACT | GOLDTL `0x0040c360` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

@@ -67,10 +67,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_SetBackdropResource` | C source | RELOC | GOLDTL `0x00469e30` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_ClearBackdropResource` | C source | RELOC | GOLDTL `0x00469e70` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_ClearScreen` | C source | RELOC | GOLDDETL `0x0045eb70` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_RenderAllElements` | native disassembly | RELOC | GOLDTL `0x0046a110` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_SetBackdropResource` | C source | EXACT | GOLDTL `0x00469e30` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_ClearBackdropResource` | C source | EXACT | GOLDTL `0x00469e70` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_ClearScreen` | C source | EXACT | GOLDDETL `0x0045eb70` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_RenderAllElements` | native disassembly | EXACT | GOLDTL `0x0046a110` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

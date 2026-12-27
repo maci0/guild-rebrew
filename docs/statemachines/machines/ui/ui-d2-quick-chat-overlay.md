@@ -60,10 +60,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateQuickChatOverlay` | C source | RELOC | GOLDTL `0x00536b10` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_UpdateQuickChatOverlay` | C source | EXACT | GOLDTL `0x00536b10` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
 - The window slot is freed with d2_DestroyForm in every client.
 - d2_QuickChatLastTick starts at -1 (never).
-- Writers of d2_QuickChatLastTick: cm_ExBroadcastChatMessage:28 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole:19 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.
+- Writers of d2_QuickChatLastTick: cm_ExBroadcastChatMessage:29 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole:19 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.

@@ -82,9 +82,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_BeginLines` | C source | RELOC | GOLDTL `0x0041b5b0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
-| `dd_Line` | C source | RELOC | GOLDTL `0x0041b5f0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
-| `dd_EndLines` | C source | RELOC | GOLDTL `0x0041b700` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `dd_BeginLines` | C source | EXACT | GOLDTL `0x0041b5b0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `dd_Line` | C source | EXACT | GOLDTL `0x0041b5f0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `dd_EndLines` | C source | EXACT | GOLDTL `0x0041b700` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 
 ## Notes
 

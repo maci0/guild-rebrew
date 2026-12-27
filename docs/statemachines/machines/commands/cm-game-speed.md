@@ -86,10 +86,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExSysMessage` | C source | RELOC | SERVER `0x1000efb0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_RequestIncreaseGameSpeed` | C source | RELOC | GOLDTL `0x004c4890` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_SendDecreaseGameSpeed` | C source | RELOC | GOLDTL `0x004c48c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_SetGameSpeedSetting` | C source | RELOC | GOLDTL `0x004c4860` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExSysMessage` | C source | EXACT | SERVER `0x1000efb0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_RequestIncreaseGameSpeed` | C source | EXACT | GOLDTL `0x004c4890` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_SendDecreaseGameSpeed` | C source | EXACT | GOLDTL `0x004c48c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_SetGameSpeedSetting` | C source | EXACT | GOLDTL `0x004c4860` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

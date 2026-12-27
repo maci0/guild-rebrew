@@ -58,12 +58,12 @@ stateDiagram-v2
 | 4 | Snapshots waiting | publish |  | Snapshots waiting | The change is stored behind the newest waiting record. | `hi++` |  | `0x00411f42` |
 | 5 | Slot 31 pending | publish | `changed` | Slot 31 pending | The queue is full; this mouse state is lost to the game. | `dropped++` |  | `0x00411f25` |
 | 6 | Slot 31 pending | publish |  | Slot 31 pending | Nothing changed, so nothing is queued. |  |  | `0x00411f16` |
-| 7 | Empty | pop |  | Empty | No snapshot: the frame only gets its click, press and release edges cleared. |  | `io_PollKeyboardInput` | `io_PopQueuedInputState:42` |
-| 8 | Snapshots waiting | pop |  | After pop | The oldest record is copied into the published mouse state and its pending flag is cleared. | `delivered++`<br>`lo++` | `io_PollKeyboardInput` | `io_PopQueuedInputState:18` |
-| 9 | Slot 31 pending | pop |  | After pop | The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records. | `delivered++`<br>`lo++` | `io_PollKeyboardInput` | `io_PopQueuedInputState:18` |
-| 10 | After pop | automatic | `lo > hi` | Empty | The game has seen every waiting mouse state; that was the last record. | `lo = 0`<br>`hi = 0` |  | `io_PopQueuedInputState:27` |
-| 11 | After pop | automatic | `hi == 31` | Slot 31 pending | Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet. |  |  | `io_PopQueuedInputState:27` |
-| 12 | After pop | automatic |  | Snapshots waiting | More records wait for later frames. |  |  | `io_PopQueuedInputState:27` |
+| 7 | Empty | pop |  | Empty | No snapshot: the frame only gets its click, press and release edges cleared. |  | `io_PollKeyboardInput` | `io_PopQueuedInputState:63` |
+| 8 | Snapshots waiting | pop |  | After pop | The oldest record is copied into the published mouse state and its pending flag is cleared. | `delivered++`<br>`lo++` | `io_PollKeyboardInput` | `io_PopQueuedInputState:21` |
+| 9 | Slot 31 pending | pop |  | After pop | The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records. | `delivered++`<br>`lo++` | `io_PollKeyboardInput` | `io_PopQueuedInputState:21` |
+| 10 | After pop | automatic | `lo > hi` | Empty | The game has seen every waiting mouse state; that was the last record. | `lo = 0`<br>`hi = 0` |  | `io_PopQueuedInputState:?` |
+| 11 | After pop | automatic | `hi == 31` | Slot 31 pending | Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet. |  |  | `io_PopQueuedInputState:?` |
+| 12 | After pop | automatic |  | Snapshots waiting | More records wait for later frames. |  |  | `io_PopQueuedInputState:?` |
 
 ## Events
 
@@ -86,9 +86,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_UpdateMouseClickState` | C source | RELOC | GOLDTL `0x00411b80` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
-| `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
-| `io_PopQueuedInputState` | C source | RELOC | GOLD `0x00411440` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_UpdateMouseClickState` | C source | EXACT | GOLDTL `0x00411b80` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_PopQueuedInputState` | C source | EXACT | GOLDTL `0x00412630` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `io_PopQueuedInputState` | C source | EXACT | GOLD `0x00411440` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
 
 ## Notes
 

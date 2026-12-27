@@ -950,8 +950,9 @@ __inline static void send_hit(int id)
 	cm_SendCopyEntityData(&s);
 }
 
-#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005dcba0 */
+/* ADDRESS: GOLDDETL 0x005be140 */
 int gm_AlwaysAllowSpecialObjectUse(void)
 {
 	return 1;
@@ -2561,7 +2562,7 @@ int gm_ObjSetEntityFlag0x400000(char* e, char* action)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005dfa30 */
 int gm_GetDefaultObjektActionResult(void)
 {

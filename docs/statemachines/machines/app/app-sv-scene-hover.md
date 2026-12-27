@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sv_UpdateSceneHover` | C source | RELOC | GOLDTL `0x0052fde0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_UpdateSceneHover` | C source | EXACT | GOLDTL `0x0052fde0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

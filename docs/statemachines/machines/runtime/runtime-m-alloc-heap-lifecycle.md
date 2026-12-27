@@ -67,9 +67,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `m_init` | C source | RELOC | GOLDTL `0x0041de50` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
-| `m_ShutdownAllocator` | C source | RELOC | GOLDTL `0x0041e0c0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
-| `m_ReportGroupInfo` | C source | RELOC | GOLDTL `0x0041df00` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_init` | C source | EXACT | GOLDTL `0x0041de50` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_ShutdownAllocator` | C source | EXACT | GOLDTL `0x0041e0c0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_ReportGroupInfo` | C source | EXACT | GOLDTL `0x0041df00` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
 
 ## Sub-machines
 

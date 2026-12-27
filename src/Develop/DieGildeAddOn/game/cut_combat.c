@@ -299,7 +299,7 @@ typedef struct BuildingRow4d1ff0 {
 } BuildingRow4d1ff0;
 typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* SIZE 0x2c */
 typedef struct {
 	int id;
@@ -336,7 +336,6 @@ extern int gm_AllEntitiesControllable;
 extern int cut_CombatCancelledEntity;
 extern int cut_CombatResolved;
 extern int cut_PlunderedAmount;
-extern char d2_GoldWindowElementIdView[];
 #else
 #endif
 
@@ -344,8 +343,6 @@ extern char d2_GoldWindowElementIdView[];
 #endif
 
 extern volatile int gm_GameTicks;
-extern int d2_CameraPanModeX;
-extern int d2_CameraPanModeY;
 extern int cut_CombatSelectedUnitCount;
 extern void* cut_HoveredCombatObject;
 extern int sv_ClickedObjekt;
@@ -2091,7 +2088,7 @@ void d2_DrawCameraPanArrows(void)
 	c = 0;
 	d = 0;
 	rec = d2_GetResourceData(0x52c);
-	mode = d2_CameraPanModeX;
+	mode = d3_CameraHorizontalIndex;
 	if (mode == -1) {
 		a = 1;
 		if (!SAME(0xfc)) {
@@ -2112,7 +2109,7 @@ void d2_DrawCameraPanArrows(void)
 			a = 1;
 		}
 	}
-	mode = d2_CameraPanModeY;
+	mode = d3_CameraVerticalStep;
 	if (mode == -1) {
 		c = 1;
 		if (!SAME(0xb4)) {
@@ -2457,15 +2454,13 @@ void d2_UpdateCombatUnitHud(void)
 								  0x34) +
 						 0x218) == 1) {
 				d2_SetSlotVisibility(
-					(
-						(int*) d2_GoldWindowElementIdView
-					)[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].win * (0x3c4 / 4)],
+					((int*) ((char*) d2_FramePool.d2_Windows +
+							 0x26c))[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].win * (0x3c4 / 4)],
 					0
 				);
 				d2_SetSlotVisibility(
-					(
-						(int*) d2_GoldWindowElementIdView
-					)[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].frame * (0x3c4 / 4)],
+					((int*) ((char*) d2_FramePool.d2_Windows +
+							 0x26c))[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].frame * (0x3c4 / 4)],
 					0
 				);
 			}
@@ -4918,7 +4913,7 @@ void cut_AssignCombatTeamOrders(char* teamActor)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* --- cut_AssignIdleCombatOrders.c --- */
 /* ADDRESS: GOLDTL 0x004d4180 */
 void cut_AssignIdleCombatOrders(char* team)
@@ -5040,7 +5035,7 @@ void cut_AssignCombatUnitOrder(char* rec, char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* --- cut_UpdateCombatTeamOrders.c --- */
 /* ADDRESS: GOLDTL 0x004d4430 */
 void cut_UpdateCombatTeamOrders(COMBAT_TEAM* team)
@@ -7284,7 +7279,7 @@ void d2_DestroyCombatHud(void)
 
 /* --- cut_UpdateCombatTeamAI.c --- */
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004d7fa0 */
 void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 {

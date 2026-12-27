@@ -31,11 +31,7 @@
 #undef SetCursorPos
 /* clang-format on */
 
-#if defined(REBREW_GOLD)
-#define INPUT_STATE_C_ADDR ((int) &io_ActiveInputCursorX + 0x20)
-#else
 #define INPUT_STATE_C_ADDR ((int) control_ButtonStore.io_ActiveInputState + 0x20)
-#endif
 #define IO_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define IO_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -106,7 +102,7 @@ typedef struct {
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct POINT_io_PollDirectInputMouse {
 	long x;
 	long y;
@@ -178,7 +174,9 @@ struct IO_CURSOR_STATE {
 	int v[0x13];
 };
 
+#if !defined(REBREW_GOLD)
 extern short io_ActiveInputCursorX;
+#endif
 
 extern char IID_IDirectInput8A[];
 HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void* iid, void** out, void* outer);
@@ -200,22 +198,23 @@ extern volatile int tb_TimerTicks;
 #if defined(REBREW_GOLD)
 extern short io_CursorXGold;
 extern short io_CursorYGold;
-extern short CursorY2;
-extern short io_ActiveInputDeltaX;
-extern short io_ActiveInputDeltaY;
-extern short io_ActiveInputWheelDelta;
-extern int io_ActiveInputLeftClicked;
-extern int io_ActiveInputLeftHeld;
-extern int io_ActiveInputLeftPressed;
-extern int io_ActiveInputLeftDragLock;
-extern int io_ActiveInputRightReleased;
-extern int io_ActiveInputRightHeld;
-extern int io_ActiveInputRightPressed;
-extern int io_ActiveInputMiddleReleased;
-extern int io_ActiveInputMiddleHeld;
-extern int io_ActiveInputMiddlePressed;
-extern int io_ActiveInputWheelUp;
-extern int io_ActiveInputWheelDown;
+#define io_ActiveInputCursorX (*(short*) ((char*) control_ButtonStore.io_ActiveInputState + 0x00))
+#define CursorY2 (*(short*) ((char*) control_ButtonStore.io_ActiveInputState + 0x02))
+#define io_ActiveInputDeltaX (*(short*) ((char*) control_ButtonStore.io_ActiveInputState + 0x06))
+#define io_ActiveInputDeltaY (*(short*) ((char*) control_ButtonStore.io_ActiveInputState + 0x08))
+#define io_ActiveInputWheelDelta (*(short*) ((char*) control_ButtonStore.io_ActiveInputState + 0x0a))
+#define io_ActiveInputLeftClicked (control_ButtonStore.io_ActiveInputState[3])
+#define io_ActiveInputLeftHeld (control_ButtonStore.io_ActiveInputState[4])
+#define io_ActiveInputLeftPressed (control_ButtonStore.io_ActiveInputState[6])
+#define io_ActiveInputLeftDragLock (control_ButtonStore.io_ActiveInputState[7])
+#define io_ActiveInputRightReleased (control_ButtonStore.io_ActiveInputState[8])
+#define io_ActiveInputRightHeld (control_ButtonStore.io_ActiveInputState[9])
+#define io_ActiveInputRightPressed (control_ButtonStore.io_ActiveInputState[11])
+#define io_ActiveInputMiddleReleased (control_ButtonStore.io_ActiveInputState[12])
+#define io_ActiveInputMiddleHeld (control_ButtonStore.io_ActiveInputState[13])
+#define io_ActiveInputMiddlePressed (control_ButtonStore.io_ActiveInputState[15])
+#define io_ActiveInputWheelUp (control_ButtonStore.io_ActiveInputState[16])
+#define io_ActiveInputWheelDown (control_ButtonStore.io_ActiveInputState[17])
 __declspec(dllimport) int __stdcall GetCursorPos(Pt410F20*);
 __declspec(dllimport) int __stdcall ScreenToClient(void*, Pt410F20*);
 __declspec(dllimport) int __stdcall ClientToScreen(void*, Pt410F20*);
@@ -246,7 +245,7 @@ int io_MouseRightBound = 790;
 int io_MouseBottomBound = 599;
 int CursorOsBypass = 1;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int io_SavedMouseRightBound = 0;
 #endif
 int io_RepeatKeyTick = 0;
@@ -255,7 +254,7 @@ int io_RepeatKeyTick = 0;
 int io_MouseLeftBound = 0;
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int io_SavedMouseBottomBound = 0;
 int io_SavedMouseTopBound = 0;
 int io_SavedMouseLeftBound = 0;
@@ -286,7 +285,9 @@ IO_MOUSETABLE io_MouseTable;
 CONTROL_BUTTONSTORE control_ButtonStore;
 CONTROL_QUEUEBUFFERS control_QueueBuffers;
 unsigned char io_LastKeyCode;
+#if !defined(REBREW_GOLD)
 INPUT_SYSTEM* io_DInputApi;
+#endif
 IO_KEYUPBLOCK io_KeyUpBlock;
 
 #if defined(REBREW_GOLD)
@@ -311,26 +312,6 @@ char io_NetSyncMouseState3[4];
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#endif
-
-#if defined(REBREW_GOLD)
-short io_ActiveInputCursorX;
-short CursorY2;
-short io_ActiveInputDeltaX;
-short io_ActiveInputDeltaY;
-short io_ActiveInputWheelDelta;
-int io_ActiveInputLeftClicked;
-int io_ActiveInputLeftHeld;
-int io_ActiveInputLeftPressed;
-int io_ActiveInputLeftDragLock;
-int io_ActiveInputRightReleased;
-int io_ActiveInputRightHeld;
-int io_ActiveInputRightPressed;
-int io_ActiveInputMiddleReleased;
-int io_ActiveInputMiddleHeld;
-int io_ActiveInputMiddlePressed;
-int io_ActiveInputWheelUp;
-int io_ActiveInputWheelDown;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -1187,7 +1168,7 @@ void io_PollMouseInput(void)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004123a0 */
 void io_PollDirectInputMouse(void)
 {
@@ -1235,7 +1216,11 @@ void io_PollDirectInputMouse(void)
 	(*(short*) ((char*) control_ButtonStore.io_ActiveInputState + 0x2)) = dy;
 	pt.x = dx;
 	pt.y = dy;
+#if defined(REBREW_GOLDDETL)
+	ClientToScreen(io_InputHwnd, (LPPOINT) &pt);
+#else
 	ClientToScreen(io_InputHwnd, &pt);
+#endif
 	SetCursorPos(pt.x, pt.y);
 }
 
@@ -1409,7 +1394,7 @@ void io_PopQueuedInputState(void)
 	io_PollKeyboardInput();
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004127a0 */
 void d2_ToggleMouseClipBounds(int save)
 {

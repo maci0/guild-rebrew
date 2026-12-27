@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartWohnsitzUpgraden` | C source | RELOC | GOLDTL `0x00498570` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_StartWohnsitzUpgraden` | C source | EXACT | GOLDTL `0x00498570` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 | `ai_RunWohnsitzUpgraden` | C source | EXACT | GOLDTL `0x00498660` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes

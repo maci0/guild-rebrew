@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_ExecuteCutscene` | native disassembly | RELOC | GOLDTL `0x004e5a00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_ExecuteCutscene` | native disassembly | EXACT | GOLDTL `0x004e5a00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 

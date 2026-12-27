@@ -85,8 +85,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateDependencyDiagram` | native disassembly | RELOC | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `d2_BuildDependencyDiagram` | native disassembly | RELOC | GOLDTL `0x0050e830` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `d2_UpdateDependencyDiagram` | native disassembly | EXACT | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `d2_BuildDependencyDiagram` | native disassembly | EXACT | GOLDTL `0x0050e830` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

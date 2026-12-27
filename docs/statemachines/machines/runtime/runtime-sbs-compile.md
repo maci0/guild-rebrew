@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sbs_Compile` | native disassembly | RELOC | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_Compile` | native disassembly | EXACT | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Sub-machines
 

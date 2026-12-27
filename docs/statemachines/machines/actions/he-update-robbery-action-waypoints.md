@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waypoints left | visit | `wp < waypoints` | Waypoints left | The patrol heads for the next building on its round. | `wp++` |  | `he_UpdateRobberyAction:194` |
-| 1 | Waypoints left | visit |  | Lap done | All buildings of the round were visited. The patrol starts a new lap from its main target. | `wp = 0`<br>`laps++` |  | `he_UpdateRobberyAction:235` |
-| 2 | Lap done | visit | `wp < waypoints` | Waypoints left | A new lap is under way and the patrol heads for the first building of the round again. | `wp++` |  | `he_UpdateRobberyAction:194` |
-| 3 | Lap done | visit |  | Lap done | The round has no usable buildings, so each visit only counts another lap. | `wp = 0`<br>`laps++` |  | `he_UpdateRobberyAction:235` |
+| 0 | Waypoints left | visit | `wp < waypoints` | Waypoints left | The patrol heads for the next building on its round. | `wp++` |  | `he_UpdateRobberyAction:196` |
+| 1 | Waypoints left | visit |  | Lap done | All buildings of the round were visited. The patrol starts a new lap from its main target. | `wp = 0`<br>`laps++` |  | `he_UpdateRobberyAction:237` |
+| 2 | Lap done | visit | `wp < waypoints` | Waypoints left | A new lap is under way and the patrol heads for the first building of the round again. | `wp++` |  | `he_UpdateRobberyAction:196` |
+| 3 | Lap done | visit |  | Lap done | The round has no usable buildings, so each visit only counts another lap. | `wp = 0`<br>`laps++` |  | `he_UpdateRobberyAction:237` |
 
 ## Events
 
@@ -61,8 +61,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_UpdateRobberyAction` | C source | RELOC | GOLDTL `0x0054da10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_UpdateRobberyAction` | C source | EXACT | GOLDTL `0x0054da10` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
-- The cursor also advances when the waypoint building no longer exists (he_UpdateRobberyAction:194 runs before the null test at he_UpdateRobberyAction:195).
+- The cursor also advances when the waypoint building no longer exists (he_UpdateRobberyAction:196 runs before the null test at he_UpdateRobberyAction:197).

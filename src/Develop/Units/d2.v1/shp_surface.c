@@ -1599,14 +1599,11 @@ int d2_DestroyQuadVertexBuffer(void)
 	return d2_ReleaseQuadVertexBuffer();
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0047c4c0 */
 int d2_CompareRenderQuadTex(const void* a, const void* b)
 {
 	return *(int*) ((char*) b + 0xa8) - *(int*) ((char*) a + 0xa8);
 }
-
-#endif
 
 /* ADDRESS: GOLDTL 0x0047c4e0 */
 /* ADDRESS: GOLDDETL 0x0046b4b0 */
@@ -1967,14 +1964,11 @@ void d3_SafeReleaseSceneResource(int resource)
 	d3_ReleaseTexture(resource);
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0047ce70 */
 int d2_ReleaseQuadVertexBufferThunk(void)
 {
 	return d2_ReleaseQuadVertexBuffer();
 }
-
-#endif
 
 /* ADDRESS: GOLDTL 0x0047ce80 */
 /* ADDRESS: GOLDDETL 0x0046be40 */

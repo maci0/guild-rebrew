@@ -273,23 +273,13 @@ typedef struct {
 	unsigned int pad2[6];
 } SurfaceDesc;
 
-extern int g_14673a0;
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_SetLabelText(int index, char* text);
 void d2_SetElementFont(int id, int value);
 extern char* d2_CurrentWindow;
-extern short g_766320[];
-extern char* g_f8f080;
-extern SaveListWindowSlot g_f8f134[];
 int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
 int d2_AddWindowRawElement(int, int, int, int, void*, int);
 int d2_AddElementToWindow(short, short, int, int);
-/* ls_NetworkSavePath at GOLD 0x0075e360, declared as an array so strcpy compiles to Gold's indexed copy loop */
-extern char g_75e360[];
-extern Byte g_6f35c5;
-extern Byte g_6f35c6;
-extern Byte g_6f35c7;
-extern unsigned char g_fd7c4c[];
 extern char d3_CameraPosPresets[];
 extern char d3_CameraDirPresets[];
 char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(void));
@@ -575,8 +565,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 	}
 	d2_SetForm(dlg, 1);
 	for (i = 0; i < count; i++) {
-		recs[i].id = ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int))
-						  d2_ShowTxt)(0, (short) (i * 24), recs[i].name, d2_CurrentWindowId);
+		recs[i].id = d2_ShowTxt(0, (short) (i * 24), recs[i].name, d2_CurrentWindowId);
 		(*(int*) (((*(char**) &d2_GuiElementTable) + recs[i].id * 0x2ec) + 0x4c)) = 1;
 		(*(int*) (((*(char**) &d2_GuiElementTable) + recs[i].id * 0x2ec) + 0x5c)) = 1;
 		(*(short*) (((*(char**) &d2_GuiElementTable) + recs[i].id * 0x2ec) + 0x14)) =
@@ -587,7 +576,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 	d2_SetLabelText(field, buf);
 	d2_SetElementFont(field, 0x54);
 	while (main_RunFrameLoop((int) d2_OpenFileSelector, wait) != 0) {
-		if (g_14673a0 != 0) {
+		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
@@ -789,7 +778,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	return result;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005e0060 */
 int ls_FindEmptySavegameSlot(int count, char* base)
 {
@@ -907,26 +896,27 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			d2_CurrentWindowId
 		);
 		items[index].win_id = element;
-		g_f8f134[element].font = 0x54;
-		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, -2, header + 0x9c, d2_CurrentWindowId);
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[element].font = 0x54;
+		element = d2_ShowTxt(0xa8, -2, header + 0x9c, d2_CurrentWindowId);
 		items[index].txt_id = element;
 		d2_SetElementFont(element, 0x53);
 		strcpy(items[index].title, header + 0x9c);
 		items[index].used = 1;
 		if (ls_FileVersion >= 0x10028) {
 			for (x = 0; x < 120; x++) {
-				g_766320[x * 160] = 0;
-				g_766320[x * 160 + 159] = 0;
+				ls_SavePreviewPixels[x * 160] = 0;
+				ls_SavePreviewPixels[x * 160 + 159] = 0;
 			}
 			for (x = 0; x < 160; x++) {
-				g_766320[x] = 0;
-				g_766320[119 * 160 + x] = 0;
+				ls_SavePreviewPixels[x] = 0;
+				ls_SavePreviewPixels[119 * 160 + x] = 0;
 			}
-			d2_AddWindowRawElement(0, 0, 160, 120, g_766320, d2_CurrentWindowId);
+			d2_AddWindowRawElement(0, 0, 160, 120, ls_SavePreviewPixels, d2_CurrentWindowId);
 		}
-		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x4c) = 1;
-		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (d2_CurrentWindow + 8) - 0xa0;
-		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x1c0) = 3;
+		*(int*) (((char*) d2_GuiElementTable) + items[index].txt_id * 0x2ec + 0x4c) = 1;
+		*(short*) (((char*) d2_GuiElementTable) + items[index].txt_id * 0x2ec + 0x14) =
+			*(short*) (d2_CurrentWindow + 8) - 0xa0;
+		*(int*) (((char*) d2_GuiElementTable) + items[index].txt_id * 0x2ec + 0x1c0) = 3;
 		d2_CreateChildWindow(
 			0xa4,
 			0x12,
@@ -935,8 +925,8 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			16,
 			d2_CurrentWindowId
 		);
-		g_f8f134[d2_CurrentWindowId].font = 0x54;
-		g_f8f134[d2_CurrentWindowId].state = 0;
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].font = 0x54;
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].state = 0;
 		sprintf(text, "%i%c", *(int*) (header + 0x68), 0x11);
 		io_AppendText(
 			(char*) (0x1cc5),
@@ -955,7 +945,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			txt_TextTable.txt_TextEntries[7308 + *(int*) (header + 0x98)]
 		);
 	}
-	memset(g_766320, 0, 0x9600);
+	memset(ls_SavePreviewPixels, 0, 0x9600);
 	for (i = 0; i < 16; i++) {
 		if (items[i].win_id != -1) {
 			continue;
@@ -977,15 +967,16 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			d2_CurrentWindowId
 		);
 		items[index].win_id = element;
-		g_f8f134[element].font = 0x54;
-		element = ((int (*)(int, int, char*, int)) d2_ShowTxt)(0xa8, 0, items[index].label, d2_CurrentWindowId);
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[element].font = 0x54;
+		element = d2_ShowTxt(0xa8, 0, items[index].label, d2_CurrentWindowId);
 		items[index].txt_id = element;
 		d2_SetElementFont(element, 0x53);
-		d2_AddWindowRawElement(0, 0, 160, 120, g_766320, d2_CurrentWindowId);
+		d2_AddWindowRawElement(0, 0, 160, 120, ls_SavePreviewPixels, d2_CurrentWindowId);
 		d2_AddElementToWindow(0x3c, 0x20, 0x4fb, d2_CurrentWindowId);
-		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x4c) = 1;
-		*(short*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x14) = *(short*) (d2_CurrentWindow + 8) - 0xa0;
-		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x1c0) = 3;
+		*(int*) (((char*) d2_GuiElementTable) + items[index].txt_id * 0x2ec + 0x4c) = 1;
+		*(short*) (((char*) d2_GuiElementTable) + items[index].txt_id * 0x2ec + 0x14) =
+			*(short*) (d2_CurrentWindow + 8) - 0xa0;
+		*(int*) (((char*) d2_GuiElementTable) + items[index].txt_id * 0x2ec + 0x1c0) = 3;
 		d2_CreateChildWindow(
 			0xa4,
 			0x18,
@@ -994,7 +985,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			16,
 			d2_CurrentWindowId
 		);
-		g_f8f134[d2_CurrentWindowId].font = 0x54;
+		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].font = 0x54;
 		io_AppendText((char*) (0x1cc7));
 	}
 }
@@ -1045,7 +1036,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[element].font = 0x54;
 		element = d2_ShowTxt(0xa8, -2, header + 0x9c, d2_CurrentWindowId);
 		items[index].txt_id = element;
-		((int (*)(int, int)) d2_SetElementFont)(element, 0x53);
+		d2_SetElementFont(element, 0x53);
 		strcpy(items[index].title, header + 0x9c);
 		items[index].used = 1;
 		if (ls_FileVersion >= 0x10028) {
@@ -1116,7 +1107,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[element].font = 0x54;
 		element = d2_ShowTxt(0xa8, 0, items[index].label, d2_CurrentWindowId);
 		items[index].txt_id = element;
-		((int (*)(int, int)) d2_SetElementFont)(element, 0x53);
+		d2_SetElementFont(element, 0x53);
 		d2_AddWindowBitmapElement(0, 0, 160, 120, ls_SavePreviewPixels, d2_CurrentWindowId);
 		d2_AddElementToWindow(0x3c, 0x20, 0x4fb, d2_CurrentWindowId);
 		*(int*) (d2_GuiElementTable + items[index].txt_id * 0x2f4 + 0x5c) = 1;
@@ -1192,7 +1183,7 @@ int d2_ShowLoadGameMenu(void)
 			if (gm_InWorldHud == 0 ||
 				d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7369], 0x101) != 0) {
 				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
-				strcpy(g_75e360, text);
+				strcpy(io_SaveRegistry.ls_NetworkSavePath, text);
 				(*(int*) &gm_ClientModeFlags) = 10;
 				d2_DialogCloseRequested = 1;
 				result = 1;
@@ -1434,7 +1425,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 				}
 				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextTable.txt_TextEntries[7371], 0x101)) {
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
-					(*(Blob*) g_766320) = *(src);
+					(*(Blob*) ls_SavePreviewPixels) = *(src);
 					ls_SaveSlotIndex = i;
 					h = d2_OpenMessageBox(txt_TextTable.txt_TextEntries[7370], 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
@@ -1870,13 +1861,13 @@ void d3_ApplyGraphicsOptions(void)
 	Visual* visual;
 	unsigned int cameraIndex;
 
-	shadowOption = g_6f35c7;
+	shadowOption = io_GameOptions.d3_OptShadowDetail;
 	oldSize = d3_ShadowTextureSize;
 	modelDetail = 0;
 	shadows = 0;
 	shadowSize = oldSize;
 	if (shadowOption == 0) {
-		shadows = g_6f35c7;
+		shadows = io_GameOptions.d3_OptShadowDetail;
 		(*(Byte*) &ch_DefaultMirrorFlag) = 1;
 		shadowSize = 32;
 	}
@@ -1901,8 +1892,8 @@ void d3_ApplyGraphicsOptions(void)
 		d3_InvalidateSceneRenderCache(0);
 	}
 
-	d3_UpdateSceneDetailLevel(*(int*) g_fd7c4c, 0);
-	modelOption = g_6f35c6;
+	d3_UpdateSceneDetailLevel(*(int*) ((unsigned char*) &d3_SceneCtxData + 0xac), 0);
+	modelOption = io_GameOptions.d3_OptLodHandling;
 	if (modelOption == 0) {
 		modelDetail = 2;
 	}
@@ -1918,7 +1909,13 @@ void d3_ApplyGraphicsOptions(void)
 		d3_SelectSceneContext(context, 0);
 	}
 
-	d3_SetTextureQuality((*(Byte*) &io_GameOptions.d3_OptFloorMipmapping), 0, (Byte) (2 - g_6f35c5), shadows, 0);
+	d3_SetTextureQuality(
+		(*(Byte*) &io_GameOptions.d3_OptFloorMipmapping),
+		0,
+		(Byte) (2 - io_GameOptions.d3_OptTextureScale),
+		shadows,
+		0
+	);
 
 	if (d2_VisitedBuilding == 0 && (*(char**) &d2_InteriorBuilding) == 0) {
 		d3_FogDistanceScale = 1.0 - (float) ((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 255) * 0.01;
@@ -2089,7 +2086,7 @@ void msx_ApplyAudioSettings(void)
 	msx_MusicFrequency = ((unsigned char) (*(unsigned long*) io_GameOptions.msx_AudioExtraSettings)) * 0.25f;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void main_ApplyAllSettings(void)
 {
 	d3_ApplyGraphicsOptions();
@@ -2910,7 +2907,7 @@ void ls_CaptureSavePreview(void)
 			}
 			y += step;
 		}
-		((void (*)(LockedSurface*)) d2_UnlockSurface)((LockedSurface*) d2_ScreenSurface);
+		d2_UnlockSurface((LockedSurface*) d2_ScreenSurface);
 		{
 			int fill_size = sizeof(src);
 			SurfaceDesc* fill_to = &src;
@@ -3058,13 +3055,13 @@ void ls_CaptureSavePreview(void)
 			ls_SavePreviewPixels[k++] = small->bits[small->pitch * y + x];
 		}
 	}
-	((void (*)(Tex*)) d2_UnlockSurface)(small);
+	d2_UnlockSurface(small);
 	d2_ReleaseSurface(small);
 	d2_ReleaseSurface(big);
 #endif
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005e3e60 */
 void ls_DrawSavePreview(int x0, int y0, char* surf)
 {
@@ -3296,7 +3293,7 @@ void d2_RunPauseOptionsMenu(void)
 
 	ls_CaptureSavePreview();
 #if defined(REBREW_GOLD)
-	memcpy(preview, (*(unsigned char (*)[1]) g_766320), 0x9600);
+	memcpy(preview, (*(unsigned char (*)[1]) ls_SavePreviewPixels), 0x9600);
 #else
 	memcpy(preview, (void*) ls_SavePreviewPixels, 0x9600);
 #endif
@@ -3434,7 +3431,7 @@ void d2_RunPauseOptionsMenu(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d2_ShowOptionsMenu(void)
 {
 	int h;

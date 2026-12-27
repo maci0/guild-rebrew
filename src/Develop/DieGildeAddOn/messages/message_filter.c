@@ -31,7 +31,7 @@ void io_SaveMessageFilterMask(void)
 	WritePrivateProfileStringA("Game", "message_filter_mask", buf, message_filter_Storage.main_MessageFilterIniPath);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0057de40 */
 int io_TestMessageFilterMask(int v)
 {

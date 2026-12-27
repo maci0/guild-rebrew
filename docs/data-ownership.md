@@ -41,12 +41,13 @@ C type, complete extent and allocation ownership as separate claims.
 
 ## Review and verify
 
-Use `uv run --frozen rebrew data list --all-targets --json`,
+All six targets allocate game storage in pure C89 with stock CRT/SDK libraries;
+no `data-layout.s` or `symbol_stubs.c` files remain. Use
+`uv run --frozen rebrew data list --all-targets --json`,
 `uv run --frozen rebrew data bss --target server.dll --json`, and
-`uv run --frozen rebrew lint --all-targets --json` to inspect the catalog. Change rows only through locked
-writers. Compare bytes and placement against the matching raw image/map; owner
-assignment itself does not promote a verdict.
+`uv run --frozen rebrew lint --all-targets --json` to inspect the catalog. Change
+rows only through locked writers. Compare bytes and placement against the matching
+raw image/map; owner assignment itself does not promote a verdict.
 
-The [ownership audit](data-ownership-evidence.json) retains CRT/overlap evidence.
-[Link layout](msvc6-link-layout.md) covers physical placement; [AGENTS.md](../AGENTS.md)
-owns the full storage rules.
+[Link layout](msvc6-link-layout.md) covers physical placement;
+[AGENTS.md](../AGENTS.md) owns the full storage rules.

@@ -60,17 +60,17 @@ stateDiagram-v2
 | 1 | Record allocated | create |  | 0 Open popup | The player has six hours to answer the demand of the pact with death. due = now + 6 hours. | `delay_hours = 6` | `gm_AddTime` | `he_StartDeathPactPrompt:10` |
 | 2 | 0 Open popup | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | 1 Popup open | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 4 | -2 Cancelled | tick |  | Record freed | The demand is withdrawn and disappears from the screen. Closes the popup if +0x74 is set, then frees the record. | `result = 4` | `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:11` |
-| 5 | 0 Open popup | tick | `!actor_found \|\| already_paid` | Record freed | The collector no longer exists or the player has already paid a pact, so the question is withdrawn: the handler writes -2 and frees the record in the same call. | `result = 4` | `he_FreeAction` | `he_HandleDeathPactPrompt:8` |
-| 6 | 0 Open popup | tick | `!popup_ok` | Record freed | No popup slot could be created for the demand, so the record is freed without asking. | `result = 4` | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_HandleDeathPactPrompt:24` |
-| 7 | 0 Open popup | tick |  | 1 Popup open | Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_QueueSound` | `he_HandleDeathPactPrompt:32` |
-| 8 | 1 Popup open | tick | `!actor_found \|\| already_paid` | Record freed | The collector vanished or the pact got paid elsewhere while the popup was open; the popup is closed without an answer. | `result = 4` | `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:8` |
-| 9 | 1 Popup open | tick | `timed_out` | Record freed | The player did not answer in time. This counts as a refusal and the collector's owner is told so. | `result = 3` | `he_DeclineDeathPactPayment` `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:35` |
-| 10 | 1 Popup open | tick | `popup_lost` | 0 Open popup | The popup slot is gone; state 0 recreates it on the next tick. |  |  | `he_HandleDeathPactPrompt:42` |
-| 11 | 1 Popup open | tick | `!prompt_active \|\| button == -1` | 1 Popup open | The player has not decided yet, or another popup is active. The demand stays open. |  |  | `he_HandleDeathPactPrompt:45` |
-| 12 | 1 Popup open | tick | `button == 2` | Record freed | The player pays and will not be asked for a pact again. cm_RequestTransferCurrencyNoKill pays the amount, cm_RequestChangeBits sets flag bit 0x1 of the payer's byte +0x1cc, message 0x40fe is posted. | `result = 1` | `he_AcceptDeathPactPayment` `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:48` |
-| 13 | 1 Popup open | tick | `button == 1` | Record freed | The player refuses and pays nothing. Message 0x40ff reports the refusal. | `result = 2` | `he_DeclineDeathPactPayment` `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:54` |
-| 14 | 1 Popup open | tick |  | 1 Popup open | Any other button value is ignored. |  |  | `he_HandleDeathPactPrompt:59` |
+| 4 | -2 Cancelled | tick |  | Record freed | The demand is withdrawn and disappears from the screen. Closes the popup if +0x74 is set, then frees the record. | `result = 4` | `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:13` |
+| 5 | 0 Open popup | tick | `!actor_found \|\| already_paid` | Record freed | The collector no longer exists or the player has already paid a pact, so the question is withdrawn: the handler writes -2 and frees the record in the same call. | `result = 4` | `he_FreeAction` | `he_HandleDeathPactPrompt:9` |
+| 6 | 0 Open popup | tick | `!popup_ok` | Record freed | No popup slot could be created for the demand, so the record is freed without asking. | `result = 4` | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_HandleDeathPactPrompt:26` |
+| 7 | 0 Open popup | tick |  | 1 Popup open | Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_QueueSound` | `he_HandleDeathPactPrompt:34` |
+| 8 | 1 Popup open | tick | `!actor_found \|\| already_paid` | Record freed | The collector vanished or the pact got paid elsewhere while the popup was open; the popup is closed without an answer. | `result = 4` | `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:9` |
+| 9 | 1 Popup open | tick | `timed_out` | Record freed | The player did not answer in time. This counts as a refusal and the collector's owner is told so. | `result = 3` | `he_DeclineDeathPactPayment` `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:37` |
+| 10 | 1 Popup open | tick | `popup_lost` | 0 Open popup | The popup slot is gone; state 0 recreates it on the next tick. |  |  | `he_HandleDeathPactPrompt:47` |
+| 11 | 1 Popup open | tick | `!prompt_active \|\| button == -1` | 1 Popup open | The player has not decided yet, or another popup is active. The demand stays open. |  |  | `he_HandleDeathPactPrompt:50` |
+| 12 | 1 Popup open | tick | `button == 2` | Record freed | The player pays and will not be asked for a pact again. cm_RequestTransferCurrencyNoKill pays the amount, cm_RequestChangeBits sets flag bit 0x1 of the payer's byte +0x1cc, message 0x40fe is posted. | `result = 1` | `he_AcceptDeathPactPayment` `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:54` |
+| 13 | 1 Popup open | tick | `button == 1` | Record freed | The player refuses and pays nothing. Message 0x40ff reports the refusal. | `result = 2` | `he_DeclineDeathPactPayment` `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt:63` |
+| 14 | 1 Popup open | tick |  | 1 Popup open | Any other button value is ignored. |  |  | `he_HandleDeathPactPrompt:71` |
 
 ## Events
 
@@ -99,12 +99,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_HandleDeathPactPrompt` | C source | RELOC | GOLDTL `0x00579460` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_StartDeathPactPrompt` | C source | RELOC | GOLDTL `0x00579320` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_AcceptDeathPactPayment` | C source | RELOC | GOLDTL `0x00579390` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_DeclineDeathPactPayment` | C source | RELOC | GOLDTL `0x00579410` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_HandleDeathPactPrompt` | C source | EXACT | GOLDTL `0x00579460` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartDeathPactPrompt` | C source | EXACT | GOLDTL `0x00579320` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_AcceptDeathPactPayment` | C source | EXACT | GOLDTL `0x00579390` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_DeclineDeathPactPayment` | C source | EXACT | GOLDTL `0x00579410` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_RunQueuedActions` | C source | EXACT | GOLDTL `0x00546d90` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

@@ -108,17 +108,17 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_ApplyOfficeAssignment` | C source | RELOC | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ClearEntityOffices` | C source | RELOC | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ReleaseEntityOffices` | C source | RELOC | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SwapOfficeOccupants` | C source | RELOC | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeApplication` | native disassembly | RELOC | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SyncAllOfficeSlots` | native disassembly | RELOC | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ProcessPrivilegeIncome` | C source | RELOC | GOLDTL `0x004fcda0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `amt_InitRulerEntity` | C source | RELOC | GOLDTL `0x004adcd0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_NominateSpecialOfficeCandidates` | C source | RELOC | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_ApplyOfficeSupportEffect` | C source | RELOC | GOLDTL `0x005dab30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `amt_CalcOfficeFavor` | C source | RELOC | GOLD `0x004e5e50` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ClearEntityOffices` | C source | EXACT | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ReleaseEntityOffices` | C source | EXACT | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_SwapOfficeOccupants` | C source | EXACT | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ValidateOfficeApplication` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_SyncAllOfficeSlots` | native disassembly | EXACT | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ProcessPrivilegeIncome` | C source | EXACT | GOLDTL `0x004fcda0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `amt_InitRulerEntity` | C source | EXACT | GOLDTL `0x004adcd0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_NominateSpecialOfficeCandidates` | C source | EXACT | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `amt_ApplyOfficeSupportEffect` | C source | EXACT | GOLDTL `0x005dab30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `amt_CalcOfficeFavor` | C source | EXACT | GOLD `0x004e5e50` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 
@@ -128,4 +128,4 @@ stateDiagram-v2
 - Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.
 - No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.
 - amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcOfficeFavor uses the same order.
-- amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome:34-39). It pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office.
+- amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome:37-42). It pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office.

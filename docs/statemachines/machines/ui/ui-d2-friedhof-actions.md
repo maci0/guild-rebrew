@@ -87,22 +87,22 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFriedhofActions:22` |
-| 1 | Menu loop | click-altern | `ui_flags & 0x200` | d2_RunAlternLassenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunAlternLassenDialog` | `d2_RunFriedhofActions:40` |
-| 2 | Menu loop | click-heimsuchung | `ui_flags & 0x200` | d2_ShowHauntingDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowHauntingDialog` | `d2_RunFriedhofActions:43` |
-| 3 | Menu loop | click-zutaten | `ui_flags & 0x200` | d2_RunRohstoffsuchenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunRohstoffsuchenDialog` | `d2_RunFriedhofActions:46` |
-| 4 | Menu loop | click-graeber | `ui_flags & 0x200` | d2_StartGrabpflege | The player clicks this contact in the room and its dialog opens. |  | `d2_StartGrabpflege` | `d2_RunFriedhofActions:49` |
-| 5 | Menu loop | click-gehilfen | `ui_flags & 0x200` | d2_OpenFriedhofGehilfenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenFriedhofGehilfenDialog` | `d2_RunFriedhofActions:52` |
-| 6 | Menu loop | click-versicherung | `ui_flags & 0x200` | d2_RunDeathPactDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunDeathPactDialog` | `d2_RunFriedhofActions:55` |
-| 7 | Menu loop | click-liegeplan | `ui_flags & 0x200` | d2_RunLiegeplanDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunLiegeplanDialog` | `d2_RunFriedhofActions:58` |
-| 8 | Menu loop | click-transport | `ui_flags & 0x200` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunFriedhofActions:61` |
-| 9 | Menu loop | click-grab-mieten | `ui_flags & 0x80` | d2_RunGraveyardDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunGraveyardDialog` | `d2_RunFriedhofActions:65` |
-| 10 | Menu loop | key-a | `cheat` | d2_RunAlternLassenDialog | In debug control mode this key opens the dialog without a click. |  | `d2_RunAlternLassenDialog` | `d2_RunFriedhofActions:70` |
-| 11 | Menu loop | key-v | `cheat` | d2_RunDeathPactDialog | In debug control mode this key opens the dialog without a click. |  | `d2_RunDeathPactDialog` | `d2_RunFriedhofActions:73` |
-| 12 | Menu loop | key-g | `cheat` | d2_OpenFriedhofFogDialog | In debug control mode this key opens the dialog without a click. |  | `d2_OpenFriedhofFogDialog` | `d2_RunFriedhofActions:76` |
-| 13 | Menu loop | key-h | `cheat` | d2_ShowHauntingDialog | In debug control mode this key opens the dialog without a click. |  | `d2_ShowHauntingDialog` | `d2_RunFriedhofActions:79` |
-| 14 | Menu loop | key-p | `cheat` | d2_StartGrabpflege | In debug control mode this key opens the dialog without a click. |  | `d2_StartGrabpflege` | `d2_RunFriedhofActions:82` |
-| 15 | Menu loop | key-u | `cheat` | d2_RunGraveyardDialog | In debug control mode this key opens the dialog without a click. |  | `d2_RunGraveyardDialog` | `d2_RunFriedhofActions:85` |
-| 16 | Menu loop | key-w | `cheat` | d2_OpenFriedhofGehilfenDialog | In debug control mode this key opens the dialog without a click. |  | `d2_OpenFriedhofGehilfenDialog` | `d2_RunFriedhofActions:88` |
+| 1 | Menu loop | click-altern | `ui_flags & 0x200` | d2_RunAlternLassenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunAlternLassenDialog` | `d2_RunFriedhofActions:48` |
+| 2 | Menu loop | click-heimsuchung | `ui_flags & 0x200` | d2_ShowHauntingDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowHauntingDialog` | `d2_RunFriedhofActions:51` |
+| 3 | Menu loop | click-zutaten | `ui_flags & 0x200` | d2_RunRohstoffsuchenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunRohstoffsuchenDialog` | `d2_RunFriedhofActions:54` |
+| 4 | Menu loop | click-graeber | `ui_flags & 0x200` | d2_StartGrabpflege | The player clicks this contact in the room and its dialog opens. |  | `d2_StartGrabpflege` | `d2_RunFriedhofActions:57` |
+| 5 | Menu loop | click-gehilfen | `ui_flags & 0x200` | d2_OpenFriedhofGehilfenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenFriedhofGehilfenDialog` | `d2_RunFriedhofActions:60` |
+| 6 | Menu loop | click-versicherung | `ui_flags & 0x200` | d2_RunDeathPactDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunDeathPactDialog` | `d2_RunFriedhofActions:63` |
+| 7 | Menu loop | click-liegeplan | `ui_flags & 0x200` | d2_RunLiegeplanDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunLiegeplanDialog` | `d2_RunFriedhofActions:66` |
+| 8 | Menu loop | click-transport | `ui_flags & 0x200` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunFriedhofActions:69` |
+| 9 | Menu loop | click-grab-mieten | `ui_flags & 0x80` | d2_RunGraveyardDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunGraveyardDialog` | `d2_RunFriedhofActions:73` |
+| 10 | Menu loop | key-a | `cheat` | d2_RunAlternLassenDialog | In debug control mode this key opens the dialog without a click. |  | `d2_RunAlternLassenDialog` | `d2_RunFriedhofActions:78` |
+| 11 | Menu loop | key-v | `cheat` | d2_RunDeathPactDialog | In debug control mode this key opens the dialog without a click. |  | `d2_RunDeathPactDialog` | `d2_RunFriedhofActions:81` |
+| 12 | Menu loop | key-g | `cheat` | d2_OpenFriedhofFogDialog | In debug control mode this key opens the dialog without a click. |  | `d2_OpenFriedhofFogDialog` | `d2_RunFriedhofActions:84` |
+| 13 | Menu loop | key-h | `cheat` | d2_ShowHauntingDialog | In debug control mode this key opens the dialog without a click. |  | `d2_ShowHauntingDialog` | `d2_RunFriedhofActions:87` |
+| 14 | Menu loop | key-p | `cheat` | d2_StartGrabpflege | In debug control mode this key opens the dialog without a click. |  | `d2_StartGrabpflege` | `d2_RunFriedhofActions:90` |
+| 15 | Menu loop | key-u | `cheat` | d2_RunGraveyardDialog | In debug control mode this key opens the dialog without a click. |  | `d2_RunGraveyardDialog` | `d2_RunFriedhofActions:93` |
+| 16 | Menu loop | key-w | `cheat` | d2_OpenFriedhofGehilfenDialog | In debug control mode this key opens the dialog without a click. |  | `d2_OpenFriedhofGehilfenDialog` | `d2_RunFriedhofActions:96` |
 | 17 | d2_RunAlternLassenDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
 | 18 | d2_ShowHauntingDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
 | 19 | d2_RunRohstoffsuchenDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
@@ -150,7 +150,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFriedhofActions` | C source | RELOC | GOLDTL `0x0058f0a0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_RunFriedhofActions` | C source | EXACT | GOLDTL `0x0058f0a0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Sub-machines
 
@@ -158,6 +158,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs on every click while mask 0x200 is set, whatever object was clicked, before the owner contacts are compared (d2_RunFriedhofActions:38).
+- d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs on every click while mask 0x200 is set, whatever object was clicked, before the owner contacts are compared (d2_RunFriedhofActions:46).
 - The VERSICHERUNG (insurance) contact opens the death pact dialog.
 - Loop flags 0x67fff.

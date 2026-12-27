@@ -2,131 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Units/units_storage.h"
 #include "Units/d3/d3_storage.h"
-#ifdef REBREW_GOLD
-/* MSVC 6.0 widens 16-bit loads at offset 0x10 to 32-bit when sizeof(d2_BoundsBlock) >= 20. */
-#include <stddef.h>
-#include "Units/d2.v1/rgb.h"
-#include "Units/d2.v1/d2_hud_rect_slot.h"
-#include "client_types.h"
-#include "Units/d2.v1/d2_win.h"
-#include "Units/d2.v1/d2_entered_building.h"
-#include "Units/d2.v1/d2_gui.h"
-
-#pragma pack(push, 2)
-typedef struct SHP_BLIT_DATA {
-	int d2_RleSpriteRowSkip;
-	int d2_RleSpriteDataOffset;
-	int d2_RleSpriteRows;
-	unsigned short shp_HalfPixelMask16;
-} SHP_BLIT_DATA;
-#pragma pack(pop)
-
-typedef struct SHP_STORAGE {
-	RGB_COLOR shp_KeyColor;
-	unsigned char reserved_3[5];
-	int d2_ActiveTextColorPacked16;
-	unsigned char reserved_c[4];
-	unsigned int shp_HalfPixelMask32;
-	int shp_LoadedPalettePointer;
-	RGB_COLOR d2_ActiveTextColorRgb;
-	unsigned char reserved_1b[1];
-	int shp_ShapeBlendMode;
-} SHP_STORAGE;
-
-typedef struct D2_MOUSEINPUTTABLES {
-	int d2_HoverPreviousX;
-	int d2_HoverPreviousY;
-	int d2_HoverStartTime;
-	int d2_ComboCycleIndex;
-	int d2_MousePressedChildId;
-	int d2_ActiveSliderOffsetY;
-	int d2_SavedMouseBottomBound;
-	int d2_DialogButtonAction;
-	int d2_SavedMouseTopBound;
-	int tp_d2_HoveredControl;
-} D2_MOUSEINPUTTABLES;
-extern D2_MOUSEINPUTTABLES d2_MouseInputTables;
-
-extern int d2_CursorScreenX;
-extern int d2_CursorScreenY;
-
-typedef struct D2_MOUSE_TAILREGISTRY {
-	D2_HUD_RECT_SLOT d2_HudRectSlots[64];
-	int d2_MouseChildIndex;
-	int d2_HudRectSlotCount;
-	unsigned char reserved_608[56];
-	unsigned char d2_OverlayLargeTexSlot[12];
-	int d2_MousePreviousButton;
-	unsigned char reserved_650[16];
-	unsigned char d2_OverlayTexSlots[36];
-	int he_ActivePromptActorId;
-	int d2_HoverLatchedFlag;
-	unsigned char reserved_68c[4];
-	int d2_HoveredControlId;
-	int d2_HoveredWindow;
-	int d2_EditCursorPosX;
-	int d2_EditCursorPosY;
-	void* d2_OverlayCursorSurface;
-	unsigned char reserved_6a4[28];
-	char d2_HoverTextBuffer[128];
-	int d2_ActiveControlMaxLen;
-	int d2_HoverPreviousControlId;
-	unsigned char reserved_748[8];
-	int d2_ActiveControlIdleState;
-	unsigned char reserved_754[8236];
-} D2_MOUSE_TAILREGISTRY;
-extern D2_MOUSE_TAILREGISTRY d2_mouse_TailRegistry;
-
-typedef struct D2_PATHTABLES {
-	int d2_MainHwnd;
-	unsigned char reserved_4[28];
-	char d2_HitTextureName[128];
-	unsigned char reserved_a0[32];
-	char d2_ResourceBaseDir[256];
-} D2_PATHTABLES;
-extern D2_PATHTABLES d2_PathTables;
-
-extern GuiEnt* d2_GuiElementTable;
-
-typedef struct D2_VIEWMIDGROUP {
-	int d2_DialogCenterY;
-	int d2_ScreenHalfWidth;
-} D2_VIEWMIDGROUP;
-extern D2_VIEWMIDGROUP d2_ViewMidGroup;
-
-typedef struct D2_FRAMEPOOL {
-	unsigned char d2_Windows[93312];
-	char d2_RadioGroups[1120];
-} D2_FRAMEPOOL;
-extern D2_FRAMEPOOL d2_FramePool;
-
-typedef struct D2_CAPTUREOFS {
-	int d2_SliderCaptureX;
-	int d2_SliderCaptureY;
-} D2_CAPTUREOFS;
-
-typedef struct D2_FIELDDATA {
-	UI_FIELD d2_UiFields[128];
-} D2_FIELDDATA;
-
-typedef struct D2_TEMPLATEPOOL {
-	D2_FORM_RECORD d2_Forms[48];
-} D2_TEMPLATEPOOL;
-extern D2_TEMPLATEPOOL d2_TemplatePool;
-
-#pragma pack(push, 2)
-typedef struct D2_BOUNDSBLOCK {
-	int d2_DirtyMaxX;
-	int d2_DirtyMaxY;
-	int d2_DirtyMinX;
-	int d2_DirtyMinY;
-	short d2_ScreenHeight;
-} D2_BOUNDSBLOCK;
-#pragma pack(pop)
-extern D2_BOUNDSBLOCK d2_BoundsBlock;
-#else
 #include "Units/d2.v1/d2_storage.h"
-#endif
 #include "DieGildeAddOn/windows/windows_storage.h"
 #include "DieGildeAddOn/game/game_storage.h"
 #include "DieGildeAddOn/ai/ai_storage.h"
@@ -310,17 +186,7 @@ extern void d2_DrawWordWrappedText(int, ...);
 extern int d2_EventBarLastCount;
 extern void d2_FlushDirtyRects(void);
 extern void d2_FlushQueuedQuads(int, void*, char*);
-extern int* d2_GoldControlTable;
-extern int d2_GoldDirtyMaxX;
-extern int d2_GoldDirtyMaxY;
-extern int d2_GoldDirtyMinX;
-extern int d2_GoldDirtyMinY;
-extern int d2_GoldGroundplanElements[15];
-extern char* d2_GoldHudAuxSurface;
-extern void* d2_GoldHudRightBarShape;
-extern short d2_GoldScreenHeight;
 extern char* d2_GoldUiDrawingSurface;
-extern short d2_GoldViewportWidth;
 extern int d2_GroundplanCachedContextIdx;
 extern unsigned char d2_GroundplanMarkerColors[15][3];
 extern int d2_HoverTextEnabled;
@@ -409,8 +275,6 @@ extern char* evt_LoadGfxScript(const char*);
 extern void evt_RequestScriptExit(void*, ...);
 extern int ch_SelectedCharacter;
 extern char cm_SaveRequestTitle[];
-extern short g_f8a674;
-extern short g_f8a676;
 extern int gm_AllEntitiesControllable;
 extern char* gm_CityEntity;
 extern int gm_GetSeason(int*);
@@ -441,9 +305,7 @@ extern void* memcpy(void*, const void*, unsigned int);
 extern void msx_StopOutdoorTrackOnSeason();
 extern void* sb_PlayVoice(void*, const char*, int, int, int, int, int);
 extern void sb_UpdateVoices();
-extern unsigned char shp_GoldKeyColorBlue;
-extern unsigned char shp_GoldKeyColorGreen;
-extern unsigned char shp_GoldKeyColorRed;
+extern SHP_STORAGE shp_Storage;
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void sv_HandleObjects();
 extern void sv_UpdateObjectSelection();
@@ -513,11 +375,14 @@ int d3_CameraPanActive = 0;
 int hud_Unused1 = 0;
 int d2_SceneOverlayModalCount = 0;
 int d2_HudRightBarSurface = 0;
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+char* d2_GroundplanMaskSurface = 0;
+char* d2_GoldHudAuxSurface = 0;
+#else
 int d2_HudBottomRightSurface = 0;
 int d2_HudTopBarSurface = 0;
-#endif
 char* d2_GroundplanMaskSurface = 0;
+#endif
 char* tp_d2_GroundplanSurface = 0;
 int d3_CameraHorizontalIndex = 0;
 int d3_CameraVerticalStep = 0;
@@ -649,9 +514,15 @@ void main_CloseFrameRateTimer(void)
 
 /* --- d2_ResetUiInputAndBounds.c --- */
 
+#if !defined(REBREW_GOLDDE)
 void d2_SetOverlayAnimation(int a, int b);
+#endif
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void d2_ShowStatusBanner(char* text);
+#endif
+#if !defined(REBREW_GOLD)
 void d2_SetMouseTooltip(char* text);
+#endif
 
 /* ADDRESS: GOLD 0x00520f50 */
 /* ADDRESS: GOLDDETL 0x0050f1b0 */
@@ -915,7 +786,9 @@ typedef List8c_102cbc8 List8c;
 /* removed conflicting void d2_SetForm(int, int); */
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
+#if !defined(REBREW_GOLD)
 void d2_CenterDialogWindows(int);
+#endif
 int d2_CreateRadioGroup(int);
 void d2_AddToRadioGroup(int, int);
 void d2_SelectRadioGroup(int, int);
@@ -1708,24 +1581,24 @@ void d2_InitHudPanels(int resource_id)
 	int surface_description[16];
 	char* shape;
 
-	d2_SetClipRect(0, 0, d2_GoldViewportWidth, d2_GoldScreenHeight);
-	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_GoldViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
+	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight);
+	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = ((int (*)(int, int, int, int, int)) d2_CreateWindow)(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
 
-	if (d2_GoldHudRightBarShape != 0) {
-		m_FreeTracked(d2_GoldHudRightBarShape);
-		d2_GoldHudRightBarShape = 0;
+	if (d2_HudRightBarSurface != 0) {
+		m_FreeTracked((void*) d2_HudRightBarSurface);
+		d2_HudRightBarSurface = 0;
 	}
 
 	shape = d2_GetResourceData(resource_id);
 	if (d2_LockSurface(d2_GoldUiDrawingSurface)) {
 		d2_ClearSurface(d2_GoldUiDrawingSurface);
 		d2_DrawSpriteFromSet(0, 0, (int) d2_GoldUiDrawingSurface, shape, 0);
-		shp_GoldKeyColorRed = 0;
-		shp_GoldKeyColorGreen = 0;
-		shp_GoldKeyColorBlue = 0;
-		d2_GoldHudRightBarShape = shp_CreateShapeFromSurface(
+		SHP_KEY_COLOR.r = 0;
+		SHP_KEY_COLOR.g = 0;
+		SHP_KEY_COLOR.b = 0;
+		d2_HudRightBarSurface = (int) shp_CreateShapeFromSurface(
 			d3_ViewportLeft_2,
 			d3_ViewportTop_2,
 			d3_ViewportRight_2 - d3_ViewportLeft_2 + 1,
@@ -1739,19 +1612,19 @@ void d2_InitHudPanels(int resource_id)
 	}
 
 	for (i = 0; i < 15; i++) {
-		d2_GoldGroundplanElements[i] = -1;
+		hud_PersonMainStore.d2_GroundplanElements[i] = -1;
 	}
 
-	d2_GoldDirtyMinX = d3_ViewportRight_2;
-	d2_GoldDirtyMaxX = d3_ViewportLeft_2;
-	d2_GoldDirtyMaxY = d3_ViewportTop_2;
+	d2_BoundsBlock.d2_DirtyMinX = d3_ViewportRight_2;
+	d2_BoundsBlock.d2_DirtyMaxX = d3_ViewportLeft_2;
+	d2_BoundsBlock.d2_DirtyMaxY = d3_ViewportTop_2;
 
 	for (i = 0; i < 16; i++) {
 		surface_description[i] = 0;
 	}
 
 	d2_HudThemeResourceId = resource_id;
-	d2_GoldDirtyMinY = d3_ViewportBottom_2;
+	d2_BoundsBlock.d2_DirtyMinY = d3_ViewportBottom_2;
 	surface_description[1] = 0x68;
 	surface_description[2] = 0x6e;
 
@@ -1759,7 +1632,7 @@ void d2_InitHudPanels(int resource_id)
 	d2_ClearSurface(d2_GoldHudAuxSurface);
 
 	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
-	*(int*) ((char*) (d2_GoldControlTable + d2_EventBarToggleButtonId * 187) + 0x4c) = 1;
+	*(int*) ((char*) ((int*) d2_GuiElementTable + d2_EventBarToggleButtonId * 187) + 0x4c) = 1;
 	d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);
 }
 #else
@@ -1857,8 +1730,8 @@ void d2_InitHudPanels(char* name)
 		rep stosb                  ; fill one byte at a time
 	}
 #endif
-	desc.width = d8_vesa_Globals.d3_ScreenWidth;
-	desc.height = d8_vesa_Globals.d3_ScreenHeight;
+	desc.width = D3_SCREEN_WIDTH;
+	desc.height = D3_SCREEN_HEIGHT;
 	desc.format = 0x15;
 	surface = d2_CreateSurface(&desc, 0x20);
 	if (surface != 0) {
@@ -2016,7 +1889,7 @@ void d2_UpdateHudVisibility(int show)
 }
 
 /* --- d2_IsHudOverlayControl.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x00527240 */
 int d2_IsHudOverlayControl(int x)
@@ -2225,8 +2098,7 @@ void d2_LoadBuildingGroundplan(void)
 	resource_root = (char*) ((int) d2_PathTables.d2_ResourceBaseDir);
 	groundplan_element_count = 0;
 	matching_item_index = 0;
-	building_record = *(int*) ((int) &d2_VisitedBuilding) ? (unsigned char*) *(int*) ((int) &d2_VisitedBuilding)
-														  : (unsigned char*) *(int*) ((int) &d2_InteriorBuilding);
+	building_record = d2_VisitedBuilding ? (unsigned char*) d2_VisitedBuilding : d2_InteriorBuilding;
 	surface_or_category_or_y = *(int*) ((int) &d2_GroundplanMaskSurface);
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface(surface_or_category_or_y);
@@ -2426,9 +2298,8 @@ have_surface:
 			surface_or_category_or_y++;
 		}
 	}
-	surface_or_category_or_y = *(int*) ((int) &d2_GoldHudAuxSurface);
-	if (surface_or_category_or_y) {
-		d2_UnlockSurface((void*) surface_or_category_or_y);
+	if (d2_GoldHudAuxSurface) {
+		d2_UnlockSurface((void*) d2_GoldHudAuxSurface);
 		mask_surface = *(int*) ((int) &d2_GroundplanMaskSurface);
 	}
 	if (mask_surface) {
@@ -2479,9 +2350,15 @@ void d2_LoadBuildingGroundplan(void)
 	int pixel_or_color_index;
 
 	resource_root = (char*) ((int) d2_PathTables.d2_ResourceBaseDir);
+#if defined(REBREW_GOLDDETL)
+	groundplan_element_count = 0;
+	ware_icon_id = 0;
+	matching_item_index = 0;
+#else
 	groundplan_element_count = 0;
 	matching_item_index = 0;
 	ware_icon_id = 0;
+#endif
 	building_record = *(int*) ((int) &d2_VisitedBuilding) ? (unsigned char*) *(int*) ((int) &d2_VisitedBuilding)
 														  : (unsigned char*) *(int*) ((int) &d2_InteriorBuilding);
 	surface_or_category_or_y = (int) d2_GroundplanMaskSurface;
@@ -2489,10 +2366,10 @@ void d2_LoadBuildingGroundplan(void)
 		d2_ReleaseSurface((void*) surface_or_category_or_y);
 		d2_GroundplanMaskSurface = 0;
 	}
-	surface_or_category_or_y = *(int*) ((int) &tp_d2_GroundplanSurface);
+	surface_or_category_or_y = (int) tp_d2_GroundplanSurface;
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface((void*) surface_or_category_or_y);
-		*(int*) ((int) &tp_d2_GroundplanSurface) = 0;
+		tp_d2_GroundplanSurface = 0;
 	}
 	building_prototype =
 		(((char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[(unsigned int) *building_record]));
@@ -2572,7 +2449,7 @@ have_image:
 	}
 have_surface:
 	d2_LockSurface(surface_or_category_or_y);
-	*(int*) ((int) &tp_d2_GroundplanSurface) = d2_LoadBmp24Surface(bitmap_path);
+	tp_d2_GroundplanSurface = (char*) d2_LoadBmp24Surface(bitmap_path);
 	surface_or_category_or_y = (int) d2_GroundplanMaskSurface;
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface((void*) surface_or_category_or_y);
@@ -3087,15 +2964,10 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #else
 	d2_SetClipRect(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
 	if (d2_HudRightBarSurface) {
-		d2_DrawSprite(d8_vesa_Globals.d3_ScreenWidth - 0x80, 0, d2_ScreenSurface, d2_HudRightBarSurface);
+		d2_DrawSprite(D3_SCREEN_WIDTH - 0x80, 0, d2_ScreenSurface, d2_HudRightBarSurface);
 	}
 	if (d2_HudBottomRightSurface) {
-		d2_DrawSprite(
-			d8_vesa_Globals.d3_ScreenWidth - 0x100,
-			d8_vesa_Globals.d3_ScreenHeight - 0x80,
-			d2_ScreenSurface,
-			d2_HudBottomRightSurface
-		);
+		d2_DrawSprite(D3_SCREEN_WIDTH - 0x100, D3_SCREEN_HEIGHT - 0x80, d2_ScreenSurface, d2_HudBottomRightSurface);
 	}
 	if (d2_HudTopBarSurface) {
 		d2_DrawSprite(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, d2_ScreenSurface, d2_HudTopBarSurface);
@@ -5404,7 +5276,7 @@ void d3_UpdateCameraAtScreenEdges(void)
 }
 
 /* --- d3_UpdateMouseDragCamera.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 /* Scene camera; inferred owner in d3_camera.h. */
 
@@ -6233,8 +6105,8 @@ int d3_UpdateCameraController(void)
 		int r;
 		int cx;
 		int b;
-		r = d2_GoldViewportWidth;
-		b = d2_GoldScreenHeight;
+		r = d2_ViewportWidth;
+		b = d2_BoundsBlock.d2_ScreenHeight;
 		io_MouseLeftBound = 0;
 		io_MouseTopBound = 0;
 		io_MouseRightBound = r - 8;
@@ -6507,7 +6379,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 }
 
 /* --- d3_EmitOrientedNodeEffect.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* removed conflicting: extern void d3_AnimateObjectTransform(int, float*, float*, int, int); */
 
 /* Emit one oriented effect for a node. d3_TransformPoint resolves the node's anchor offset, which
@@ -6646,7 +6518,7 @@ void d3_AnimateCameraToObject(char* entity)
 }
 
 /* --- d3_CopyActiveCameraFields.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x0052d760 */
 void d3_CopyActiveCameraFields(char* out)
@@ -7535,7 +7407,6 @@ typedef struct {
 	void* associated_object;
 } D2_INFOPANEL_CTL_GOLD;
 
-extern D2_INFOPANEL_WIN_GOLD g_f8f128[];
 #endif
 
 /* ADDRESS: GOLDDETL 0x00517140 */
@@ -7566,7 +7437,7 @@ void d2_OpenPersonInfoPanel(char* e)
 		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
 		io_AppendText("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
-		x = (g_f8f128[d2_CurrentWindowId].width - 0x30) >> 1;
+		x = (((D2_INFOPANEL_WIN_GOLD*) (d2_FramePool.d2_Windows + 8))[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
 		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
@@ -7585,7 +7456,7 @@ void d2_OpenPersonInfoPanel(char* e)
 		io_AppendText(buf);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);
-	x = (g_f8f128[d2_CurrentWindowId].width - 0x30) >> 1;
+	x = (((D2_INFOPANEL_WIN_GOLD*) (d2_FramePool.d2_Windows + 8))[d2_CurrentWindowId].width - 0x30) >> 1;
 	if (e != 0) {
 		d2_PersonPanelPortraitId = d2_AddElementToWindow(x, 0x38, *(int*) (e + 0x18c), d2_CurrentWindowId);
 		((D2_INFOPANEL_CTL_GOLD*) d2_GuiElementTable)[d2_PersonPanelPortraitId].associated_object = e;
@@ -10669,7 +10540,7 @@ void d2_DrawBuildingItemLabels(void)
 }
 
 /* --- d2_DrawActiveFormLabels.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* removed dup: extern Win_1015f40 d2_Windows[0x60]; */
 /* removed conflicting: extern char d2_FormPageWindows[]; */
 /* removed conflicting: int d2_SelectFont(int); */
@@ -11259,8 +11130,8 @@ void d2_DrawHoverTooltip(void)
 	if (d2_mouse_TailRegistry.d2_HoverTextBuffer[0] && *(char*) &io_GameOptions.io_OptShowCursorTxt) {
 		d2_SelectFont(0x54);
 		d2_DrawWordWrappedText(
-			*(short*) &d2_CursorScreenX - 0x36,
-			*(short*) ((char*) &d2_CursorScreenX + 0x2) + 0x34,
+			d2_CursorScreenX - 0x36,
+			d2_CursorScreenY + 0x34,
 			0xa0,
 			0x60,
 			d2_ScreenSurface,
@@ -12285,12 +12156,11 @@ typedef struct D3_SEL_VERTEX80 {
 	char pad[0x44];
 } D3_SEL_VERTEX80;
 
-static const int d3_MeshHeaderWords = 116;
-
 /* ADDRESS: GOLD 0x0052ef10 */
 /* ADDRESS: GOLDDE 0x0052eee0 */
 void d3_UpdateSelectionBoxHighlights(void)
 {
+	const int mesh_header_words = 116;
 	int screen_x, screen_y, left, top, right, bottom, character_index, vertex_index;
 	int flags;
 	int inverse_depth;
@@ -12336,7 +12206,7 @@ void d3_UpdateSelectionBoxHighlights(void)
 				continue;
 			}
 			owner = *(char**) (owner + 0x34);
-			if (((char**) owner)[d3_MeshHeaderWords - 1] == 0) {
+			if (((char**) owner)[mesh_header_words - 1] == 0) {
 				continue;
 			}
 			center.x = 0.0f;
@@ -12369,6 +12239,7 @@ int gm_GetEntityControlMask(int, char*);
 /* ADDRESS: GOLDDE 0x0052f0d0 */
 void d3_UpdateControllableBoxHighlights(void)
 {
+	const int mesh_header_words = 116;
 	int screen_x, screen_y, left, top, right, bottom, character_index, vertex_index;
 	int flags;
 	int inverse_depth;
@@ -12414,7 +12285,7 @@ void d3_UpdateControllableBoxHighlights(void)
 				continue;
 			}
 			owner = *(char**) (owner + 0x34);
-			if (((char**) owner)[d3_MeshHeaderWords - 1] == 0) {
+			if (((char**) owner)[mesh_header_words - 1] == 0) {
 				continue;
 			}
 			center.x = 0.0f;
@@ -12875,7 +12746,7 @@ void d2_UpdatePagedPanel(HudPanel* panel)
 }
 
 /* --- d2_SetBookPageTextures.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 void d2_SetFormTextures(int, char*, char*);
 
@@ -13331,7 +13202,7 @@ void cm_StepCommandQueue(void)
 }
 
 /* --- d3_AnimateObjectRotationOffset.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 typedef struct {
 	float x;
@@ -14418,7 +14289,7 @@ void d3_UpdateLightningAndThunder(void)
 }
 
 /* --- main_InitFrameLoopNoop.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00537200 */
 void main_InitFrameLoopNoop(void)
 {
@@ -14499,7 +14370,7 @@ void d2_UpdateViewportCenter(int flags)
 }
 
 /* --- main_PopFrameLoopsToBase.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005373b0 */
 void main_PopFrameLoopsToBase(void)
 {
@@ -14835,8 +14706,8 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	io_PollMouseInput();
 	if (CursorOsBypass != 0) {
-		g_f8a674 = ((short*) control_QueueBuffers.io_PolledCursorState)[0];
-		g_f8a676 = (*(short*) ((char*) control_QueueBuffers.io_PolledCursorState + 0x2));
+		d2_CursorScreenX = ((short*) control_QueueBuffers.io_PolledCursorState)[0];
+		d2_CursorScreenY = (*(short*) ((char*) control_QueueBuffers.io_PolledCursorState + 0x2));
 	}
 	d2_UpdateViewportCenter(flags);
 	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80)) {

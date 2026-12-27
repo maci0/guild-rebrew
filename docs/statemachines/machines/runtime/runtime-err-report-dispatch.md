@@ -55,8 +55,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting for a report | report-fatal | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `ReportFatalError:6` |
 | 1 | Waiting for a report | report-fatal | `flags == 0` | Waiting for a report | All output channels are switched off, so the report is dropped without a trace. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `ReportFatalError:11` |
-| 2 | Waiting for a report | report-fatal | `(flags & 2) && abort_yes` | Process exit | Text "FATAL ERROR (%s:%lu):\n%s\n" at level 1, then the Yes/No box with style 0x124. Yes runs the panic callback and exits with code 0xf. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 2`<br>`exited = 1` | `DispatchLogOutput` `MessageBoxA` `err_PanicCallback` `exit` | `ReportFatalError:29` |
-| 3 | Waiting for a report | report-fatal | `flags & 2` | Waiting for a report | Any answer other than Yes returns to the caller. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 2` | `DispatchLogOutput` `MessageBoxA` | `ReportFatalError:26` |
+| 2 | Waiting for a report | report-fatal | `(flags & 2) && abort_yes` | Process exit | Text "FATAL ERROR (%s:%lu):\n%s\n" at level 1, then the Yes/No box with style 0x124. Yes runs the panic callback and exits with code 0xf. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 2`<br>`exited = 1` | `DispatchLogOutput` `MessageBoxA` `err_PanicCallback` `exit` | `ReportFatalError:34` |
+| 3 | Waiting for a report | report-fatal | `flags & 2` | Waiting for a report | Any answer other than Yes returns to the caller. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 2` | `DispatchLogOutput` `MessageBoxA` | `ReportFatalError:31` |
 | 4 | Waiting for a report | report-fatal |  | Waiting for a report | Fatal error with message boxes switched off: the text goes to the enabled log channels and the game keeps running, because only the box can end the process. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 0` | `DispatchLogOutput` | `ReportFatalError:22` |
 | 5 | Waiting for a report | report-error | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `ReportError:3` |
 | 6 | Waiting for a report | report-error | `flags == 0` | Waiting for a report | All output channels are switched off, so the report is dropped without a trace. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `ReportError:7` |
@@ -97,16 +97,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ReportFatalError` | C source | RELOC | GOLDTL `0x0041d8b0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
-| `ReportError` | C source | RELOC | GOLDTL `0x0041d950` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
-| `ReportMessage` | C source | RELOC | GOLDTL `0x0041d9e0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
-| `LogMessageInternal` | C source | RELOC | GOLDTL `0x0041da60` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
-| `LogClientMessage` | C source | RELOC | GOLDTL `0x0041daf0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `ReportFatalError` | C source | EXACT | GOLDTL `0x0041d8b0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `ReportError` | C source | EXACT | GOLDTL `0x0041d950` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `ReportMessage` | C source | EXACT | GOLDTL `0x0041d9e0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `LogMessageInternal` | C source | EXACT | GOLDTL `0x0041da60` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `LogClientMessage` | C source | EXACT | GOLDTL `0x0041daf0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 
 ## Notes
 
 - The not-started box uses style 0x30 in ReportFatalError and 0x10030 in the other four functions.
 - LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.
-- The format string without timestamp starts with a literal 't' ("tModule"), as stored in the binary (LogMessageInternal:15).
+- The format string without timestamp starts with a literal 't' ("tModule"), as stored in the binary (LogMessageInternal:22).
 - SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc:17, m_alloc:82, m_alloc:176, m_FreeTracked:42 inside the server-only m_FreeTracked body, m_pool_free:9), so no client function in src/Develop calls ReportFatalError.
 - Only GOLDTL has rows for ReportError and LogClientMessage; ReportFatalError has rows in GOLDTL and SERVER. GOLD and GOLDDE compile no LogClientMessage.

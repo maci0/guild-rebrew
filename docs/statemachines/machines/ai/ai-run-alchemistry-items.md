@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunAlchemistryItems` | C source | RELOC | GOLDTL `0x0048ef30` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_RunAlchemistryItems` | C source | EXACT | GOLDTL `0x0048ef30` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

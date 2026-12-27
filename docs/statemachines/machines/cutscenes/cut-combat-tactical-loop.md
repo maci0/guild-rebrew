@@ -54,15 +54,15 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Fight in progress | space | `single` | Fight paused | The player stops the fight to think. Network games cannot be paused. |  | `ch_SetAnimationPaused` | `cut_RunTacticalCombat:25` |
 | 1 | Fight paused | space | `single` | Fight in progress | The fight goes on. |  | `ch_SetAnimationPaused` | `cut_RunTacticalCombat:26` |
-| 2 | Fight paused | frame | `gave_up \|\| resolved` | Battle over | The fight was settled while it was paused. |  | `d2_ShowStatusBanner` `d2_DestroyCombatHud` | `cut_RunTacticalCombat:41` |
-| 3 | Fight paused | frame |  | Fight paused | The pause message stays on screen. |  | `d2_ShowStatusBanner` | `cut_RunTacticalCombat:36` |
-| 4 | Fight in progress | frame | `gave_up \|\| resolved` | Battle over | One side has lost, so the battle screen closes. |  | `d2_DestroyCombatHud` | `cut_RunTacticalCombat:41` |
-| 5 | Fight in progress | frame | `orders_due` | Computer parties decide | The computer-led parties reconsider their tactics. |  | `d2_UpdateCombatFrame` `gm_LookupEntityRecordById` `cut_AssignCombatTeamOrders` | `cut_RunTacticalCombat:45` |
-| 6 | Fight in progress | frame |  | Looking for a winner | A normal moment of the fight passes. |  | `d2_UpdateCombatFrame` | `cut_RunTacticalCombat:57` |
-| 7 | Computer parties decide | automatic |  | Looking for a winner | The new orders are given and the fight goes on. | `orders_due = 0` |  | `cut_RunTacticalCombat:55` |
-| 8 | Looking for a winner | automatic | `is_host && gave_up` | Battle over | The host just found a winner. |  | `cut_ResolveCombatWinner` | `cut_RunTacticalCombat:65` |
-| 9 | Looking for a winner | automatic | `is_host` | Fight in progress | Nobody is beaten yet. The host moves all fighters. |  | `cut_ResolveCombatWinner` `gm_UpdateTaskProgress` | `cut_RunTacticalCombat:61` |
-| 10 | Looking for a winner | automatic |  | Fight in progress | Other machines only show what the host reports. |  |  | `cut_RunTacticalCombat:57` |
+| 2 | Fight paused | frame | `gave_up \|\| resolved` | Battle over | The fight was settled while it was paused. |  | `d2_ShowStatusBanner` `d2_DestroyCombatHud` | `cut_RunTacticalCombat:44` |
+| 3 | Fight paused | frame |  | Fight paused | The pause message stays on screen. |  | `d2_ShowStatusBanner` | `cut_RunTacticalCombat:39` |
+| 4 | Fight in progress | frame | `gave_up \|\| resolved` | Battle over | One side has lost, so the battle screen closes. |  | `d2_DestroyCombatHud` | `cut_RunTacticalCombat:44` |
+| 5 | Fight in progress | frame | `orders_due` | Computer parties decide | The computer-led parties reconsider their tactics. |  | `d2_UpdateCombatFrame` `gm_LookupEntityRecordById` `cut_AssignCombatTeamOrders` | `cut_RunTacticalCombat:48` |
+| 6 | Fight in progress | frame |  | Looking for a winner | A normal moment of the fight passes. |  | `d2_UpdateCombatFrame` | `cut_RunTacticalCombat:60` |
+| 7 | Computer parties decide | automatic |  | Looking for a winner | The new orders are given and the fight goes on. | `orders_due = 0` |  | `cut_RunTacticalCombat:58` |
+| 8 | Looking for a winner | automatic | `is_host && gave_up` | Battle over | The host just found a winner. |  | `cut_ResolveCombatWinner` | `cut_RunTacticalCombat:68` |
+| 9 | Looking for a winner | automatic | `is_host` | Fight in progress | Nobody is beaten yet. The host moves all fighters. |  | `cut_ResolveCombatWinner` `gm_UpdateTaskProgress` | `cut_RunTacticalCombat:64` |
+| 10 | Looking for a winner | automatic |  | Fight in progress | Other machines only show what the host reports. |  |  | `cut_RunTacticalCombat:60` |
 
 ## Events
 
@@ -85,8 +85,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunTacticalCombat` | C source | RELOC | GOLDTL `0x004d9f20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `cut_SkipCombatCutscene` | C source | RELOC | GOLDTL `0x004da170` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunTacticalCombat` | C source | EXACT | GOLDTL `0x004d9f20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_SkipCombatCutscene` | C source | EXACT | GOLDTL `0x004da170` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 

@@ -162,7 +162,7 @@
       "event": "loop",
       "guard": "all_ready",
       "doc": "Every seat is taken and every player is ready, so the server starts the game.",
-      "src": "ServerMainThread:156"
+      "src": "ServerMainThread:157"
     },
     {
       "from": "shown",
@@ -170,7 +170,7 @@
       "event": "loop",
       "guard": "!all_ready",
       "doc": "Somebody is missing or not ready. The lobby stays open and the server keeps announcing itself.",
-      "src": "ServerMainThread:92"
+      "src": "ServerMainThread:93"
     }
   ],
   "notes": [

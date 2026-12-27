@@ -139,12 +139,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectAnimCallback` | native disassembly | RELOC | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_AttachAnimationToContext` | C source | RELOC | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_UpdateSceneObjectAnimCallback` | native disassembly | EXACT | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_AttachAnimationToContext` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_SetAnimFrame` | C source | RELOC | GOLDTL `0x00436a00` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_ReleaseObjectResources` | C source | RELOC | GOLDTL `0x00439c90` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `ch_WalkOnPath58` | native disassembly | RELOC | GOLDTL `0x0040aa00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `d3_SetAnimFrame` | C source | EXACT | GOLDTL `0x00436a00` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_ReleaseObjectResources` | C source | EXACT | GOLDTL `0x00439c90` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `ch_WalkOnPath58` | native disassembly | EXACT | GOLDTL `0x0040aa00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 

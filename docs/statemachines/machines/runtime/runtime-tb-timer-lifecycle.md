@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `tb_StartTimer` | C source | RELOC | GOLDTL `0x0042dde0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
-| `tb_ShutdownTimer` | C source | RELOC | GOLDTL `0x0042de60` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_StartTimer` | C source | EXACT | GOLDTL `0x0042dde0` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
+| `tb_ShutdownTimer` | C source | EXACT | GOLDTL `0x0042de60` | [`timer.c`](../../../../src/Develop/Units/timer/timer.c) |
 
 ## Sub-machines
 

@@ -46,8 +46,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 1 Done (or never used) | enqueue |  | 0 Pending | A new request takes this handle. |  |  | `cm_EnqueueClientPacket:33` |
-| 1 | 2 Failed or executing | enqueue |  | 0 Pending | A new request takes the handle number again after 0x8000 requests. Slots are reused after 0x8000 ticks. |  |  | `cm_EnqueueClientPacket:33` |
+| 0 | 1 Done (or never used) | enqueue |  | 0 Pending | A new request takes this handle. |  |  | `cm_EnqueueClientPacket:45` |
+| 1 | 2 Failed or executing | enqueue |  | 0 Pending | A new request takes the handle number again after 0x8000 requests. Slots are reused after 0x8000 ticks. |  |  | `cm_EnqueueClientPacket:45` |
 | 2 | 0 Pending | exec-begin |  | 2 Failed or executing | The command has come back from the server and is about to run. Failure is assumed until the handler says otherwise. | `kind = 0`<br>`has_result = 0` |  | `cm_ExecCommand:83` |
 | 3 | 2 Failed or executing | handler-ok |  | 1 Done (or never used) | The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ChkCommandType. | `kind = result_kind`<br>`has_result = result_kind != 0 && result_kind != 8` |  | `cm_ChkCommandType:10` |
 | 4 | 2 Failed or executing | handler-fail |  | 2 Failed or executing | The handler refused the command. The handle keeps the failure mark. Some handlers set a kind byte on failure, for example cm_ExProdObjekt writes 8 or 6 into byte 1. |  |  | `cm_ExecCommand:117` |
@@ -81,19 +81,19 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_EnqueueClientPacket` | C source | RELOC | GOLDTL `0x004c4330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_InitCommandQueue` | C source | RELOC | GOLDTL `0x004c3e30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_GetCommandStatus` | C source | RELOC | GOLDTL `0x004c4450` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_GetCommandResult` | C source | RELOC | GOLDTL `0x004c4480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_AreQueuedCommandsDone` | C source | RELOC | GOLDTL `0x004c44c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_FlushPendingDataPackets` | C source | RELOC | GOLDTL `0x004c4090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_EnqueueClientPacket` | C source | EXACT | GOLDTL `0x004c4330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExecCommand` | C source | EXACT | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_InitCommandQueue` | C source | EXACT | GOLDTL `0x004c3e30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_GetCommandStatus` | C source | EXACT | GOLDTL `0x004c4450` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_GetCommandResult` | C source | EXACT | GOLDTL `0x004c4480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_AreQueuedCommandsDone` | C source | EXACT | GOLDTL `0x004c44c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_FlushPendingDataPackets` | C source | EXACT | GOLDTL `0x004c4090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ChkCommandType` | C source | EXACT | GOLDTL `0x004c75b0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_SetCharacterPosition` | C source | RELOC | GOLDTL `0x004ca830` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_SetCharacterPosition` | C source | EXACT | GOLDTL `0x004ca830` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
 - cm_GetCommandStatus returns the status byte, or -1 for a handle outside 0 to 0x7fff. cm_GetCommandResult returns the pointer at +6, or 0.
 - Result kinds were collected from the handlers in command.c and the client handler files.
 - Status 2 is ambiguous for a reader: it is written before the handler runs and stays when the handler fails.
-- cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (cm_EnqueueClientPacket:9-22). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0.
+- cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (cm_EnqueueClientPacket:11-25). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0.

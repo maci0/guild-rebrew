@@ -108,22 +108,22 @@ stateDiagram-v2
 | 15 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunCharacterDeath:28` |
 | 16 | 0 Stop character | tick | `!has_character && !host` | Record freed | No visible character on a peer that does not own the action: nothing to animate here, the copy is dropped. |  | `he_FreeAction` | `he_RunCharacterDeath:33` |
 | 17 | 0 Stop character | tick | `!has_character` | 3 Choose cutscene or direct | No character model: skip the animation. |  |  | `he_RunCharacterDeath:35` |
-| 18 | 0 Stop character | tick |  | 1 Wait for script exit | The dying character drops all work and the employer learns of the loss. Stops the character's script, clears the entity's assigned action, and with flags & 2 sends text 0x42f4 to the owner of the workplace (entity+0x16c) when that owner has entity state 6 or 7. Then entity+0x16c = 0. |  | `evt_FindScriptById` `evt_RequestScriptExit` `he_AssignActionSlot` `he_MessageBoxQuickjump` | `he_RunCharacterDeath:72` |
-| 19 | 1 Wait for script exit | tick | `has_character && script_running` | 1 Wait for script exit | The character's script is still winding down. |  |  | `he_RunCharacterDeath:77` |
-| 20 | 1 Wait for script exit | tick |  | 2 Collapse animation | The character is idle now and can play the collapse animation. |  |  | `he_RunCharacterDeath:79` |
-| 21 | 2 Collapse animation | tick | `replica` | Record freed | A replica plays the collapse animation and frees its copy. |  | `ch_CancelActionQueue` `ch_CreateAction` `he_FreeAction` | `he_RunCharacterDeath:94` |
-| 22 | 2 Collapse animation | tick |  | 3 Choose cutscene or direct | Queues character action 0x36 with the animation bewegung zu boden sinken. Due time = now + 30 minutes. |  | `ch_CancelActionQueue` `ch_CreateAction` `gm_AddTime` | `he_RunCharacterDeath:92` |
-| 23 | 3 Choose cutscene or direct | tick | `is_player` | 6 Wait for cutscene command | A player's character has died, so a death cutscene is ordered for 30 minutes later. Stages a packet (byte 8 = 8, byte 0x26 = 0xa0) for the dying entity and stores the command id in +0xb4. Due time += 1 minute. |  | `cm_EnqueueStagedPacket` `gm_AddTime` | `he_RunCharacterDeath:118` |
-| 24 | 3 Choose cutscene or direct | tick |  | 4 Inheritance | The dead character is not a player, so there is no death cutscene and the estate is settled at once. Due time += 2 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:101` |
-| 25 | 4 Inheritance | tick | `!heir_found` | 5 No heir | No heir was found. The estate goes to the city on the next dispatch. |  |  | `he_RunCharacterDeath:123` |
-| 26 | 4 Inheritance | tick |  | Record freed | Buildings go to the heir. For entity type 5, 6 or 7 the byte at +0xd is copied to the heir when the heir's is lower. | `killed = 1`<br>`heir = 1` | `gm_SelectEntityHeir` `gm_TransferEntityBuildings` `cm_RequestChangeAttribute` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeAction` | `he_RunCharacterDeath:134` |
-| 27 | 5 No heir | tick |  | Record freed | No heir: buildings go to gm_CityEntity. | `killed = 1`<br>`heir = 2` | `gm_TransferEntityBuildings` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeAction` | `he_RunCharacterDeath:139` |
-| 28 | 6 Wait for cutscene command | tick | `cmd_status == 0` | 6 Wait for cutscene command | The cutscene request has not been answered yet. |  |  | `he_RunCharacterDeath:144` |
-| 29 | 6 Wait for cutscene command | tick | `cmd_status == 2` | 4 Inheritance | Command failed: due time = now. |  |  | `he_RunCharacterDeath:148` |
-| 30 | 6 Wait for cutscene command | tick |  | 7 Cutscene running | The death cutscene has been created and the estate waits until it has been shown. +0xb0 = cutscene id from the command result. Due time = now + 2 hours. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunCharacterDeath:155` |
-| 31 | 7 Cutscene running | tick | `alive` | Record freed | entity+8 (health) > 0: the record is dropped without a kill. |  | `he_FreeAction` | `he_RunCharacterDeath:160` |
-| 32 | 7 Cutscene running | tick | `!cutscene_running` | 4 Inheritance | The death cutscene is over and the estate can be settled. +0xb4 = -1, +0xb0 = -1, due time = now. |  |  | `he_RunCharacterDeath:166` |
-| 33 | 7 Cutscene running | tick |  | 7 Cutscene running | Cutscene still exists: due time = now + 2 hours. |  | `gm_AddTime` | `he_RunCharacterDeath:170` |
+| 18 | 0 Stop character | tick |  | 1 Wait for script exit | The dying character drops all work and the employer learns of the loss. Stops the character's script, clears the entity's assigned action, and with flags & 2 sends text 0x42f4 to the owner of the workplace (entity+0x16c) when that owner has entity state 6 or 7. Then entity+0x16c = 0. |  | `evt_FindScriptById` `evt_RequestScriptExit` `he_AssignActionSlot` `he_MessageBoxQuickjump` | `he_RunCharacterDeath:74` |
+| 19 | 1 Wait for script exit | tick | `has_character && script_running` | 1 Wait for script exit | The character's script is still winding down. |  |  | `he_RunCharacterDeath:79` |
+| 20 | 1 Wait for script exit | tick |  | 2 Collapse animation | The character is idle now and can play the collapse animation. |  |  | `he_RunCharacterDeath:81` |
+| 21 | 2 Collapse animation | tick | `replica` | Record freed | A replica plays the collapse animation and frees its copy. |  | `ch_CancelActionQueue` `ch_CreateAction` `he_FreeAction` | `he_RunCharacterDeath:96` |
+| 22 | 2 Collapse animation | tick |  | 3 Choose cutscene or direct | Queues character action 0x36 with the animation bewegung zu boden sinken. Due time = now + 30 minutes. |  | `ch_CancelActionQueue` `ch_CreateAction` `gm_AddTime` | `he_RunCharacterDeath:94` |
+| 23 | 3 Choose cutscene or direct | tick | `is_player` | 6 Wait for cutscene command | A player's character has died, so a death cutscene is ordered for 30 minutes later. Stages a packet (byte 8 = 8, byte 0x26 = 0xa0) for the dying entity and stores the command id in +0xb4. Due time += 1 minute. |  | `cm_EnqueueStagedPacket` `gm_AddTime` | `he_RunCharacterDeath:120` |
+| 24 | 3 Choose cutscene or direct | tick |  | 4 Inheritance | The dead character is not a player, so there is no death cutscene and the estate is settled at once. Due time += 2 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath:103` |
+| 25 | 4 Inheritance | tick | `!heir_found` | 5 No heir | No heir was found. The estate goes to the city on the next dispatch. |  |  | `he_RunCharacterDeath:125` |
+| 26 | 4 Inheritance | tick |  | Record freed | Buildings go to the heir. For entity type 5, 6 or 7 the byte at +0xd is copied to the heir when the heir's is lower. | `killed = 1`<br>`heir = 1` | `gm_SelectEntityHeir` `gm_TransferEntityBuildings` `cm_RequestChangeAttribute` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeAction` | `he_RunCharacterDeath:136` |
+| 27 | 5 No heir | tick |  | Record freed | No heir: buildings go to gm_CityEntity. | `killed = 1`<br>`heir = 2` | `gm_TransferEntityBuildings` `cm_RequestKillSpieler` `gm_CanDeleteEntity` `he_FreeAction` | `he_RunCharacterDeath:141` |
+| 28 | 6 Wait for cutscene command | tick | `cmd_status == 0` | 6 Wait for cutscene command | The cutscene request has not been answered yet. |  |  | `he_RunCharacterDeath:146` |
+| 29 | 6 Wait for cutscene command | tick | `cmd_status == 2` | 4 Inheritance | Command failed: due time = now. |  |  | `he_RunCharacterDeath:150` |
+| 30 | 6 Wait for cutscene command | tick |  | 7 Cutscene running | The death cutscene has been created and the estate waits until it has been shown. +0xb0 = cutscene id from the command result. Due time = now + 2 hours. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunCharacterDeath:157` |
+| 31 | 7 Cutscene running | tick | `alive` | Record freed | entity+8 (health) > 0: the record is dropped without a kill. |  | `he_FreeAction` | `he_RunCharacterDeath:162` |
+| 32 | 7 Cutscene running | tick | `!cutscene_running` | 4 Inheritance | The death cutscene is over and the estate can be settled. +0xb4 = -1, +0xb0 = -1, due time = now. |  |  | `he_RunCharacterDeath:168` |
+| 33 | 7 Cutscene running | tick |  | 7 Cutscene running | Cutscene still exists: due time = now + 2 hours. |  | `gm_AddTime` | `he_RunCharacterDeath:172` |
 
 ## Events
 
@@ -157,10 +157,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunCharacterDeath` | C source | RELOC | GOLDTL `0x0056e3c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_AllocKillPlayer` | C source | RELOC | GOLDTL `0x0056e320` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `he_RunCharacterDeath` | C source | EXACT | GOLDTL `0x0056e3c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocKillPlayer` | C source | EXACT | GOLDTL `0x0056e320` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

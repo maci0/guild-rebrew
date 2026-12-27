@@ -47,10 +47,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Undecided | frame |  | Counting | The host counts fighters and conquest points. |  |  | `cut_ResolveCombatWinner:23` |
-| 1 | Counting | automatic | `flags_total != 0 && flags_held == flags_total` | Surrender sent | The aggressor has taken every conquest point. The building falls, whoever is still standing. | `loser = 2` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner:63` |
+| 1 | Counting | automatic | `flags_total != 0 && flags_held == flags_total` | Surrender sent | The aggressor has taken every conquest point. The building falls, whoever is still standing. | `loser = 2` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner:67` |
 | 2 | Counting | automatic | `raid_fighters <= 0` | Surrender sent | No man of the aggressor is left standing. | `loser = 1` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner:43` |
 | 3 | Counting | automatic | `own_fighters <= 0` | Surrender sent | No defender is left standing. | `loser = 2` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner:46` |
-| 4 | Counting | automatic |  | Undecided | Both sides can go on fighting. |  |  | `cut_ResolveCombatWinner:68` |
+| 4 | Counting | automatic |  | Undecided | Both sides can go on fighting. |  |  | `cut_ResolveCombatWinner:72` |
 | 5 | Surrender sent | confirmed |  | Decided | The surrender is carried out and the battle ends. |  |  | `cut_ResolveCombatWinner:19` |
 | 6 | Undecided | confirmed |  | Decided | A surrender that arrives from elsewhere (cut_CancelActorActions, run by cutscene action 7) ends the battle too: once cut_CombatCancelledEntity is set, that entity is returned before any counting. |  |  | `cut_ResolveCombatWinner:19` |
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_ResolveCombatWinner` | C source | RELOC | GOLDTL `0x004d4f30` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_ResolveCombatWinner` | C source | EXACT | GOLDTL `0x004d4f30` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

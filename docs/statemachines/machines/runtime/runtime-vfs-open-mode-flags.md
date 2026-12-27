@@ -87,8 +87,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_Tfopen` | native disassembly | RELOC | GOLDTL `0x0042ff50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
-| `vfs_OpenStream` | C source | RELOC | GOLDTL `0x00430cb0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_Tfopen` | native disassembly | EXACT | GOLDTL `0x0042ff50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_OpenStream` | C source | EXACT | GOLDTL `0x00430cb0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 
 ## Notes
 

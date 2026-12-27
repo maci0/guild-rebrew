@@ -52,6 +52,7 @@ runtime witnesses. Client configuration and pre-link checks enforce that pin.
 
 ## DirectX inputs
 
-GoldTL links local SDK archives and supplementary objects. The
+All four clients link local SDK archives from pure C89 sources and stock CRT
+libraries, with no supplementary layout objects. The
 [DirectX input guide](directx-inputs.md) records paths, hashes, extraction and
 verification limits. These inputs stay unpatched.

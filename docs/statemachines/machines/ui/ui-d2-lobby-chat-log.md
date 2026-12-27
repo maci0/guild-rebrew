@@ -49,8 +49,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | reset |  | Empty | The ring is emptied; the record contents stay in memory. | `write = 0`<br>`count = 0` |  | `lb_ResetChatLog:3` |
-| 1 | Empty | append |  | Filling | The first line goes into record 0. | `write = 1`<br>`count = 1` |  | `lb_AppendChatLog:15` |
-| 2 | Filling | append | `count < 14` | Filling | Another line is stored at the write index. | `write++`<br>`count++` |  | `lb_AppendChatLog:15` |
+| 1 | Empty | append |  | Filling | The first line goes into record 0. | `write = 1`<br>`count = 1` |  | `lb_AppendChatLog:?` |
+| 2 | Filling | append | `count < 14` | Filling | Another line is stored at the write index. | `write++`<br>`count++` |  | `lb_AppendChatLog:?` |
 | 3 | Filling | append | `count == 14` | Full | The 15th line fills record 14 and the write index wraps to 0. | `write = 0`<br>`count = 15` |  | `lb_AppendChatLog:16` |
 | 4 | Full | append |  | Full | The oldest line is overwritten and the count stays at 15. | `write = write == 14 ? 0 : write + 1` |  | `lb_AppendChatLog:16` |
 | 5 | Empty | first |  | Empty | Returns 0 and leaves the cursor alone. |  |  | `lb_GetFirstChatRecord:10` |
@@ -81,11 +81,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lb_GetFirstChatRecord` | C source | RELOC | GOLDTL `0x004ce000` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_GetNextChatRecord` | C source | RELOC | GOLDTL `0x004ce040` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_ResetChatLog` | C source | RELOC | GOLDTL `0x004ce080` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `lb_AppendChatLog` | C source | RELOC | GOLDTL `0x004cdf40` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `d2_RefreshNetLobbyChatLog` | C source | RELOC | GOLDTL `0x005941e0` | [`lobby.c`](../../../../src/Develop/DieGildeAddOn/windows/lobby.c) |
+| `lb_GetFirstChatRecord` | C source | EXACT | GOLDTL `0x004ce000` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_GetNextChatRecord` | C source | EXACT | GOLDTL `0x004ce040` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_ResetChatLog` | C source | EXACT | GOLDTL `0x004ce080` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_AppendChatLog` | C source | EXACT | GOLDTL `0x004cdf40` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `d2_RefreshNetLobbyChatLog` | C source | EXACT | GOLDTL `0x005941e0` | [`lobby.c`](../../../../src/Develop/DieGildeAddOn/windows/lobby.c) |
 
 ## Notes
 

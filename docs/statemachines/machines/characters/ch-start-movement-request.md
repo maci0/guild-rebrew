@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_StartMovement` | C source | RELOC | GOLDTL `0x004c5da0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `ch_StartMovement` | C source | EXACT | GOLDTL `0x004c5da0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

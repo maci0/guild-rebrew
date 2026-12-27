@@ -1226,7 +1226,6 @@ void ShutdownClientLogAndErrorHandler(void)
 /* Reports a fatal error with a message, then terminates the
  * process via exit(). Does not return. */
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: SERVER 0x10003520 */
 /* ADDRESS: GOLDTL 0x0041d8b0 */
 void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message)
@@ -1291,7 +1290,6 @@ void ReportError(char* modulePath, unsigned int lineNumber, char* message)
 		MessageBoxA((*(HWND*) (&Error_Storage.err_MainWindow)), Error_Storage.err_MessageBuffer, "Error!", 0x10030);
 	}
 }
-#endif
 
 /* Reports a non-fatal message via DispatchLogOutput with default severity. */
 

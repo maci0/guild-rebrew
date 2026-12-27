@@ -172,11 +172,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_RenderScene` | native disassembly | RELOC | GOLDTL `0x0043ad20` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_RenderScene` | C source | RELOC | GOLD `0x0043e200` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_RenderScene` | native disassembly | EXACT | GOLDTL `0x0043ad20` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_RenderScene` | C source | EXACT | GOLD `0x0043e200` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_RenderFloor` | native disassembly | RELOC | GOLD `0x004439e0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
-| `d3_UpdateFloorVisibility` | native disassembly | RELOC | GOLDTL `0x00441050` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
-| `d3_UpdateAnimatedFloorMaterials` | C source | RELOC | GOLDTL `0x00440670` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3_UpdateFloorVisibility` | native disassembly | EXACT | GOLDTL `0x00441050` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3_UpdateAnimatedFloorMaterials` | C source | EXACT | GOLDTL `0x00440670` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Sub-machines
 

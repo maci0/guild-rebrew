@@ -84,12 +84,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `StartObjectTransformAnimation` | C source | RELOC | GOLDTL `0x00412d30` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_AdjustCameraHeight` | C source | RELOC | GOLDTL `0x0052ad70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d3_HandleDebugCameraHotkeys` | native disassembly | RELOC | GOLDTL `0x00448b10` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
-| `d3_UpdateCameraController` | C source | RELOC | GOLDTL `0x0052c9b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_ResetWorldSceneState` | C source | RELOC | GOLDTL `0x00516f60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `StartObjectTransformAnimation` | C source | EXACT | GOLDTL `0x00412d30` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_AdjustCameraHeight` | C source | EXACT | GOLDTL `0x0052ad70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_HandleDebugCameraHotkeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
+| `d3_UpdateCameraController` | C source | EXACT | GOLDTL `0x0052c9b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_SelectSceneContext` | C source | EXACT | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_ResetWorldSceneState` | C source | EXACT | GOLDTL `0x00516f60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Sub-machines
 

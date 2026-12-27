@@ -74,9 +74,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `PreloadAnim` | C source | RELOC | GOLDTL `0x0040eed0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_AttachMatchingAnimation` | C source | RELOC | GOLDTL `0x0040f1c0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_PreloadLowPolyAnims` | C source | RELOC | GOLDTL `0x00404b60` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `PreloadAnim` | C source | EXACT | GOLDTL `0x0040eed0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `d3_AttachMatchingAnimation` | C source | EXACT | GOLDTL `0x0040f1c0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `d3_PreloadLowPolyAnims` | C source | EXACT | GOLDTL `0x00404b60` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

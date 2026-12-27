@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_ApplyColorComponent` | C source | RELOC | GOLDTL `0x004ee790` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_RequestApplyColorComponent` | C source | RELOC | GOLDTL `0x004ee6d0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ApplyColorComponent` | C source | EXACT | GOLDTL `0x004ee790` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_RequestApplyColorComponent` | C source | EXACT | GOLDTL `0x004ee6d0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 
 ## Notes
 

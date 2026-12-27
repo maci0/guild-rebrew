@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartAction0x9a` | C source | RELOC | GOLDTL `0x005776a0` | [`he_assassin.c`](../../../../src/Develop/DieGildeAddOn/messages/he_assassin.c) |
+| `he_StartAction0x9a` | C source | EXACT | GOLDTL `0x005776a0` | [`he_assassin.c`](../../../../src/Develop/DieGildeAddOn/messages/he_assassin.c) |
 
 ## Notes
 

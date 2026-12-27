@@ -118,7 +118,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunParentProfessionSelection` | native disassembly | RELOC | GOLDTL `0x0053c560` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
+| `d2_RunParentProfessionSelection` | native disassembly | EXACT | GOLDTL `0x0053c560` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

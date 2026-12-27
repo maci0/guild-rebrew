@@ -77,10 +77,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_UpdateAndRenderSky` | C source | RELOC | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_RenderSkyLayer` | native disassembly | RELOC | GOLDTL `0x00458e00` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_InvalidateSkyGrid` | native disassembly | NO_SOURCE | GOLD `0x0045d680` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_UpdateAndRenderSky` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_UpdateAndRenderSky` | C source | EXACT | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_RenderSkyLayer` | native disassembly | EXACT | GOLDTL `0x00458e00` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_InvalidateSkyGrid` | native disassembly | EXACT | GOLD `0x0045d680` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 
 ## Sub-machines
 

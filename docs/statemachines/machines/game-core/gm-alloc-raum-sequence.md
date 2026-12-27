@@ -53,13 +53,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Check tables and space | step | `!has_tables \|\| !has_space` | Null returned | Not enough room in the object table, or no tables: the room is not created. | `ret = 0` |  | `gm_AllocRaum:14` |
-| 1 | Check tables and space | step |  | Create room object | The tables are loaded and enough object records are free, so the room can be built. |  |  | `gm_AllocRaum:14` |
-| 2 | Create room object | step |  | Create following components | The room object now hangs in the building. |  | `gm_AllocObjekt` | `gm_AllocRaum:21` |
-| 3 | Create following components | step |  | Set storage limits | Everything the prototype lists after this room, up to the next room, has been placed inside it. |  | `gm_AllocObjekt` | `gm_AllocRaum:41` |
-| 4 | Set storage limits | step | `is_stall` | Fill market stall | The room is a market stall (Marktstand), which needs goods to sell. |  | `gm_QueryEntities` | `gm_AllocRaum:87` |
-| 5 | Set storage limits | step | `!is_stall` | Room returned | An ordinary room is complete once its production store and general storage have their slot limits. | `ret = 1` | `gm_QueryEntities` | `gm_AllocRaum:87` |
-| 6 | Fill market stall | step |  | Room returned | The stall offers every product of its kind currently available in the town. | `ret = 1` | `gm_QueryEntities` `gm_AllocObjekt` `ReportMessage` | `gm_AllocRaum:106` |
+| 0 | Check tables and space | step | `!has_tables \|\| !has_space` | Null returned | Not enough room in the object table, or no tables: the room is not created. | `ret = 0` |  | `gm_AllocRaum:?` |
+| 1 | Check tables and space | step |  | Create room object | The tables are loaded and enough object records are free, so the room can be built. |  |  | `gm_AllocRaum:?` |
+| 2 | Create room object | step |  | Create following components | The room object now hangs in the building. |  | `gm_AllocObjekt` | `gm_AllocRaum:22` |
+| 3 | Create following components | step |  | Set storage limits | Everything the prototype lists after this room, up to the next room, has been placed inside it. |  | `gm_AllocObjekt` | `gm_AllocRaum:42` |
+| 4 | Set storage limits | step | `is_stall` | Fill market stall | The room is a market stall (Marktstand), which needs goods to sell. |  | `gm_QueryEntities` | `gm_AllocRaum:88` |
+| 5 | Set storage limits | step | `!is_stall` | Room returned | An ordinary room is complete once its production store and general storage have their slot limits. | `ret = 1` | `gm_QueryEntities` | `gm_AllocRaum:88` |
+| 6 | Fill market stall | step |  | Room returned | The stall offers every product of its kind currently available in the town. | `ret = 1` | `gm_QueryEntities` `gm_AllocObjekt` `ReportMessage` | `gm_AllocRaum:108` |
 
 ## Events
 
@@ -80,8 +80,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AllocRaum` | C source | RELOC | GOLDTL `0x00506000` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocRaum` | C source | EXACT | GOLDTL `0x00506000` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
-- The result of the first gm_AllocObjekt is used without a null test (gm_AllocRaum:53).
+- The result of the first gm_AllocObjekt is used without a null test (gm_AllocRaum:54).

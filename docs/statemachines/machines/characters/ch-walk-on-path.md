@@ -87,10 +87,10 @@ stateDiagram-v2
 | 13 | Walking along waypoints | tick | `rebuild_flag && !path_ok` | Entry removed | A new path was requested but none was found, so the walk ends. |  | `ch_BuildWalkPath` | `ch_BuildWalkPath:125` |
 | 14 | Walking along waypoints | tick | `rebuild_flag && !attach_ok` | Entry removed | A new path was found but the walk animation could not be restarted, so the walk ends. |  | `ch_StartWalkAnimation` | `ch_StartWalkAnimation:35` |
 | 15 | Walking along waypoints | tick | `rebuild_flag` | Walking along waypoints | Flag 0x20 resets the call counter to 0, which rebuilds the path. | `rebuild_flag = 0` | `ch_BuildWalkPath` `ch_StartWalkAnimation` | `ch_WalkOnPath:56` |
-| 16 | Walking along waypoints | tick | `step_result == 1` | Blocked, waiting 225 ticks | Animation speed drops to 0.01 and +0x154 takes ch_UpdateTime. |  | `ch_ReplanBlockedPath` | `ch_UpdateWalkOnPath:82` |
-| 17 | Walking along waypoints | tick | `step_result == 2` | Entry removed | The waypoint step reported that the path is finished, so the animation is ended and the action removed. |  | `ch_FinishAni` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:170` |
-| 18 | Walking along waypoints | tick | `step_result == 4` | Entry removed | The waypoint step reported a dead end, so the path buffer is freed and the action removed. |  | `ch_FinishAni` `m_FreeTracked` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:94` |
-| 19 | Walking along waypoints | tick | `step_result == 3` | Path used up, walking to the exact end position | The waypoint buffer is freed and the animation is aimed at the exact end position (+0x144). |  |  | `ch_UpdateWalkOnPath:161` |
+| 16 | Walking along waypoints | tick | `step_result == 1` | Blocked, waiting 225 ticks | Animation speed drops to 0.01 and +0x154 takes ch_UpdateTime. |  | `ch_ReplanBlockedPath` | `ch_UpdateWalkOnPath:83` |
+| 17 | Walking along waypoints | tick | `step_result == 2` | Entry removed | The waypoint step reported that the path is finished, so the animation is ended and the action removed. |  | `ch_FinishAni` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:172` |
+| 18 | Walking along waypoints | tick | `step_result == 4` | Entry removed | The waypoint step reported a dead end, so the path buffer is freed and the action removed. |  | `ch_FinishAni` `m_FreeTracked` `ch_RemoveQueueEntry` | `ch_UpdateWalkOnPath:95` |
+| 19 | Walking along waypoints | tick | `step_result == 3` | Path used up, walking to the exact end position | The waypoint buffer is freed and the animation is aimed at the exact end position (+0x144). |  |  | `ch_UpdateWalkOnPath:163` |
 | 20 | Walking along waypoints | tick |  | Walking along waypoints | A normal walk frame: the character follows the ground, footsteps sound, the waypoint advances and the character turns toward it. |  | `ch_AdjustHeightToGround` `ch_PlayFootstepSound` `ch_UpdateWalkOnPath` `ch_WalkOnPathRotation` | `ch_WalkOnPath:119` |
 | 21 | Walking along waypoints | rebuild-request |  | Walking along waypoints | Something changed on the map, so the walker is told to compute its path again. | `rebuild_flag = 1` |  | `ch_WalkOnPath:55` |
 | 22 | Walking along waypoints | turn-request |  | Waiting for the turn animation | The next waypoint lies at a sharp angle, so the character turns on the spot first. |  |  | `ch_WalkOnPath:68` |
@@ -117,7 +117,7 @@ stateDiagram-v2
 | `turn_anim` | input | int | 0 | 0 = none, 1 = running, 2 = finished | Animation in +0x70 while flag 0x40 is set. |
 | `step_result` | input | int | 0 | 0 = continue, 1 = blocked, wait, 2 = path finished, 3 = retarget exact end position, 4 = replan found no way | Outcome of ch_UpdateWalkOnPath in this call. |
 | `anim_arrived` | input | bool | 0 |  | Bit 0x8 at +0x74 of the walk animation: the target point is reached. |
-| `exact_flag` | input | bool | 1 |  | Flag 0x10 of +0x160 is still set. ch_UpdateWalkOnPath clears it in the city after more than 4 retargets (ch_UpdateWalkOnPath:127) and still enters the final approach. |
+| `exact_flag` | input | bool | 1 |  | Flag 0x10 of +0x160 is still set. ch_UpdateWalkOnPath clears it in the city after more than 4 retargets (ch_UpdateWalkOnPath:129) and still enters the final approach. |
 | `morph_running` | input | bool | 0 |  | Morph animation (+0x7c) exists and is not finished. |
 | `rebuild_flag` | internal | bool | 0 |  | Flag 0x20 of +0x160: rebuild the path on the next call. |
 | `started` | internal | bool | 0 |  | Field +0x104: the walk animation is attached. |
@@ -126,11 +126,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_WalkOnPath` | C source | RELOC | GOLDTL `0x0040a600` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_BuildWalkPath` | C source | RELOC | GOLDTL `0x004094c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_StartWalkAnimation` | C source | RELOC | GOLDTL `0x00409ae0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_UpdateWalkOnPath` | C source | RELOC | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_AdjustHeightToGround` | C source | RELOC | GOLDTL `0x00407610` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_WalkOnPath` | C source | EXACT | GOLDTL `0x0040a600` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_BuildWalkPath` | C source | EXACT | GOLDTL `0x004094c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_StartWalkAnimation` | C source | EXACT | GOLDTL `0x00409ae0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateWalkOnPath` | C source | EXACT | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_AdjustHeightToGround` | C source | EXACT | GOLDTL `0x00407610` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Sub-machines
 

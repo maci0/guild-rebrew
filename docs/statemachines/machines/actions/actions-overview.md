@@ -70,10 +70,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_CreateEventFromRequest` | C source | RELOC | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_HandleMedicusRequest` | C source | RELOC | GOLDTL `0x004f7460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `he_TickEventDeals` | C source | RELOC | GOLDTL `0x00546ed0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_TickApEvents` | C source | RELOC | GOLDTL `0x00546f80` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CreateEventFromRequest` | C source | EXACT | GOLDTL `0x00545fe0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_HandleMedicusRequest` | C source | EXACT | GOLDTL `0x004f7460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `he_TickEventDeals` | C source | EXACT | GOLDTL `0x00546ed0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_TickApEvents` | C source | EXACT | GOLDTL `0x00546f80` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 

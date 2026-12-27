@@ -292,7 +292,7 @@ void he_RunFreieArbeit(char*);
 void he_StartGebaeudeBauen(char*);
 void he_RunGebaeudeBauen(char*);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* 1-byte ret no-op handler pushed at +0x1a8; Gold and GoldDETL fold it into a shared no-op. */
 void he_RunAction0x4dNoop(char*);
 #endif
@@ -1123,7 +1123,7 @@ void he_RunProduktion(char* action)
 	he_FreeAction((struct unit*) action);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0000572760 */
 void he_FreeActionThunk(void)
 {
@@ -2927,7 +2927,7 @@ void he_FreeActionHandlerThunk(void)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00575700 */
 void he_RunAction0x4dNoop(char* action)
 {

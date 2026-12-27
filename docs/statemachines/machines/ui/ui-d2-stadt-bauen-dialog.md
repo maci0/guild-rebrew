@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunStadtBauenDialog` | native disassembly | RELOC | GOLDTL `0x00599b00` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunStadtBauenDialog` | native disassembly | EXACT | GOLDTL `0x00599b00` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

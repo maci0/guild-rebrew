@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenPokerDialog` | C source | RELOC | GOLDTL `0x005e6ba0` | [`cardgame.c`](../../../../src/Develop/DieGildeAddOn/windows/cardgame.c) |
+| `d2_OpenPokerDialog` | C source | EXACT | GOLDTL `0x005e6ba0` | [`cardgame.c`](../../../../src/Develop/DieGildeAddOn/windows/cardgame.c) |
 
 ## Notes
 

@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_FinishHistoryMissionDialog` | native disassembly | RELOC | GOLDTL `0x004b62e0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_FinishHistoryMissionDialog` | native disassembly | EXACT | GOLDTL `0x004b62e0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

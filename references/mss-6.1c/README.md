@@ -1,6 +1,6 @@
 # Miles 6.1c build dependency
 
-Both clients select the SDK archive at `references/mss-6.1c/mss32.lib`.
+All four clients select the SDK archive at `references/mss-6.1c/mss32.lib`.
 It is a reproducible build input, not proof of the exact archive used by the
 original linker.
 
@@ -28,9 +28,10 @@ changed or substituted archives fail; do not generate a replacement import libra
 
 ## Evidence
 
-The saved snapshot header identified 6.1c. The `link-probe.json` receipt recorded
-51 GoldTL and 31 Gold MSS32 imports with matching names and hints. These isolated
-probes do not establish a complete client image. The [6.0 candidate](../mss-6.0/README.md)
+The saved snapshot header identified 6.1c. An earlier offline probe receipt
+(`link-probe.json`, not stored in this checkout) recorded 51 GoldTL and 31 Gold
+MSS32 imports with matching names and hints. `Europa1400Gold_TL.exe` now builds
+byte-identically with this archive. The [6.0 candidate](../mss-6.0/README.md)
 supplied the names but failed every hint check.
 
 Reference game hashes belong in the [build guide](../../docs/build.md#reference-inputs).

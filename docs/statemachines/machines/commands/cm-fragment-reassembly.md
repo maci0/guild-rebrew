@@ -51,11 +51,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Queued, not yet checked | check | `type == 7 \|\| next_tick == 0` | Complete, no chain | Type 7 nodes report complete but cm_ExecCommand never runs them (cm_ExecCommand:62). | `ret = 1` |  | `cm_IsQueuedCommandComplete:8` |
-| 1 | Queued, not yet checked | check | `present < needed` | Chain incomplete | First fragment missing, or a later link missing (cm_IsQueuedCommandComplete:32). | `ret = 0` |  | `cm_IsQueuedCommandComplete:19` |
-| 2 | Queued, not yet checked | check |  | Complete, chain present | All pieces are already there on the first look. | `ret = 1` |  | `cm_IsQueuedCommandComplete:36` |
-| 3 | Queued, not yet checked | fragment |  | Queued, not yet checked | Another piece of the attachment arrives from the network. | `present++` |  | `cm_EnqueueCommand:14` |
-| 4 | Chain incomplete | fragment |  | Chain incomplete | Another piece arrives while the command is waiting. | `present++` |  | `cm_EnqueueCommand:14` |
-| 5 | Chain incomplete | check | `present >= needed` | Complete, chain present | The last missing piece has arrived, so the command may run on this pass. | `ret = 1` |  | `cm_IsQueuedCommandComplete:36` |
+| 1 | Queued, not yet checked | check | `present < needed` | Chain incomplete | First fragment missing, or a later link missing (cm_IsQueuedCommandComplete:33). | `ret = 0` |  | `cm_IsQueuedCommandComplete:19` |
+| 2 | Queued, not yet checked | check |  | Complete, chain present | All pieces are already there on the first look. | `ret = 1` |  | `cm_IsQueuedCommandComplete:37` |
+| 3 | Queued, not yet checked | fragment |  | Queued, not yet checked | Another piece of the attachment arrives from the network. | `present++` |  | `cm_EnqueueCommand:15` |
+| 4 | Chain incomplete | fragment |  | Chain incomplete | Another piece arrives while the command is waiting. | `present++` |  | `cm_EnqueueCommand:15` |
+| 5 | Chain incomplete | check | `present >= needed` | Complete, chain present | The last missing piece has arrived, so the command may run on this pass. | `ret = 1` |  | `cm_IsQueuedCommandComplete:37` |
 | 6 | Chain incomplete | check |  | Chain incomplete | Still not all pieces. The command stays in the queue for the next step. | `ret = 0` |  | `cm_IsQueuedCommandComplete:19` |
 | 7 | Complete, no chain | reassemble |  | Ready for dispatch | The command has no attachment, so it can run at once. Returns 0 when next_fragment_tick is 0. |  |  | `cm_ReassembleQueuedCommand:8` |
 | 8 | Complete, chain present | reassemble |  | Ready for dispatch | Length from the first 2 bytes of the first fragment, 126 bytes from it, then 128 bytes per fragment until the length is covered. |  |  | `cm_ReassembleQueuedCommand:26` |
@@ -82,9 +82,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_IsQueuedCommandComplete` | C source | RELOC | GOLDTL `0x004c41c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ReassembleQueuedCommand` | C source | RELOC | GOLDTL `0x004c4250` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_EnqueueCommand` | C source | RELOC | GOLDTL `0x004c49f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_IsQueuedCommandComplete` | C source | EXACT | GOLDTL `0x004c41c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ReassembleQueuedCommand` | C source | EXACT | GOLDTL `0x004c4250` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_EnqueueCommand` | C source | EXACT | GOLDTL `0x004c49f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

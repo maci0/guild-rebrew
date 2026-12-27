@@ -136,9 +136,7 @@ int d2_UpdateWindowDrag(char*);
 void d2_RunPersonDialog(char*);
 
 #if defined(REBREW_GOLD)
-extern short g_14683c2;
-extern short g_f8a674;
-extern short g_f8a676;
+extern short io_PolledCursorX;
 void ShowPersonTooltip(char*);
 int d2_CreateElement(short x, short y, int type);
 #else
@@ -204,7 +202,9 @@ int d2_WindowDragStartMouseX = 0;
 int d2_WindowDragStartMouseY = 0;
 int d2_WindowDragActive = 0;
 #endif
+#if !defined(REBREW_GOLDDETL)
 CITYMAP_STORAGE citymap_Storage;
+#endif
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x00594ad0 */
@@ -601,6 +601,7 @@ int d2_InitLandkarteDialog(MsgBox* m)
 		else if (m->flags & 2) {
 			d2_AddWindowFrame(d2_CurrentWindowId, 0x72b);
 		}
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branch reproduces the native code */
 		else if ((m->flags & 1) && m->text != 0) {
 			d2_AddWindowFrame(d2_CurrentWindowId, 0x723);
 		}
@@ -663,14 +664,14 @@ int d2_UpdateWindowDrag(char* w)
 			d2_GoldDragStartCursorY = 0;
 			io_MouseTopBound = d2_GoldDragSavedMouseTopBound;
 			CursorOsBypass = 1;
-			io_SetMouseCursorPos(g_f8a674, g_f8a676);
+			io_SetMouseCursorPos(d2_CursorScreenX, d2_CursorScreenY);
 			d2_GoldWindowDragActive = 0;
 			return 0;
 		}
 		goto done;
 	}
 	dx = (int) (float) (io_PolledCursorX - d2_GoldDragStartCursorX);
-	dy = (int) (float) (g_14683c2 - d2_GoldDragStartCursorY);
+	dy = (int) (float) (*(short*) ((char*) &io_PolledCursorX + 2) - d2_GoldDragStartCursorY);
 	if (*(int*) (w + 0x258) != d2_GoldDragStartWindowX + dx || *(int*) (w + 0x248) != d2_GoldDragStartWindowY + dy) {
 		r = 1;
 	}
@@ -912,7 +913,7 @@ void d2_UpdateCityScrollMap(int* state)
 			goto check;
 		}
 		e = *(char**) (obj + 0x34);
-		d3_TransformPoint(e, e + 0x4c, pos);
+		d3_TransformPoint(e, (float*) (e + 0x4c), pos);
 		x =
 			(((double) pos[0] - *(float*) view) / *(float*) (view + 0x10) -
 			 *(int*) (*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) + 0x20) * 0.5);

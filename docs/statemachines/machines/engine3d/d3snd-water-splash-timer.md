@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateAmbientSources` | native disassembly | RELOC | GOLDTL `0x00419990` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3snd_UpdateAmbientSources` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
 
 ## Notes
 

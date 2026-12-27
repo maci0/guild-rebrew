@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_FillOffice0x1c0x1dFromRichest` | C source | RELOC | GOLDTL `0x004ea620` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_FillOffice0x1c0x1dFromRichest` | C source | EXACT | GOLDTL `0x004ea620` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

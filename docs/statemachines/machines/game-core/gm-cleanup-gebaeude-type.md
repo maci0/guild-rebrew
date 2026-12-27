@@ -70,7 +70,7 @@ stateDiagram-v2
 | 7 | 0x48..0x4a free graveyard data | automatic |  | Clear +0x65 | The graves of the removed graveyard are released. |  |  | `SERVER.gm_FreeGebaeude:23` |
 | 8 | 0x4b..0x4d free AHM_INFO | automatic |  | Clear +0x65 | The laboratory record of the removed building is released. |  |  | `SERVER.gm_FreeGebaeude:28` |
 | 9 | Clear +0x65 | automatic |  | Unlink from slots and free objects | Continue with the common part. |  |  | `SERVER.gm_FreeGebaeude:32` |
-| 10 | Unlink from slots and free objects | automatic |  | Record free | No character lives or works here any more, everything stored in the building is discarded and the record is marked free. | `ret = 0` | `gm_FreeObjectListRecursive` | `SERVER.gm_FreeGebaeude:34` |
+| 10 | Unlink from slots and free objects | automatic |  | Record free | No character lives or works here any more, everything stored in the building is discarded and the record is marked free. | `ret = 0` | `gm_FreeObjectListRecursive` | `SERVER.gm_FreeGebaeude:?` |
 
 ## Events
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_FreeGebaeude` | C source | RELOC | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_FreeGebaeude` | C source | EXACT | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

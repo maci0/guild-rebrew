@@ -42,14 +42,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No track | frame | `inside && place == 1` | Track playing | The player enters the tavern guest room and the tavern track starts quietly. | `volume = 5` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:285` |
-| 1 | No track | frame | `inside && place == 2` | Track playing | The player enters the scriptorium room and its track starts. | `volume = min(64, people * 6)` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:300` |
-| 2 | No track | frame | `inside && place == 3 && producing` | Track playing | The player enters a working workshop and the craft noise starts. | `volume = min(64, people * 6)` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:312` |
-| 3 | No track | frame |  | No track | Outdoors, in a room without ambience, or in an idle workshop. |  |  | `gm_UpdateAmbientAudio:324` |
-| 4 | Track playing | frame | `!inside \|\| place == 0` | No track | The player left the room: the track stops. | `volume = 0` | `msx_StopAmbientTrack` | `gm_UpdateAmbientAudio:327` |
-| 5 | Track playing | frame | `place == 3 && !producing` | No track | Work in the workshop stopped, so the craft noise stops too. | `volume = 0` | `msx_StopAmbientTrack` | `gm_UpdateAmbientAudio:316` |
-| 6 | Track playing | frame | `place == 1` | Track playing | A fuller tavern is louder: 9 volume steps per guest. | `volume = min(64, people * 9)` | `msx_SetTrackVolume` | `gm_UpdateAmbientAudio:288` |
-| 7 | Track playing | frame |  | Track playing | Scriptorium and workshops: 6 volume steps per person. | `volume = min(64, people * 6)` | `msx_SetTrackVolume` | `gm_UpdateAmbientAudio:320` |
+| 0 | No track | frame | `inside && place == 1` | Track playing | The player enters the tavern guest room and the tavern track starts quietly. | `volume = 5` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:287` |
+| 1 | No track | frame | `inside && place == 2` | Track playing | The player enters the scriptorium room and its track starts. | `volume = min(64, people * 6)` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:302` |
+| 2 | No track | frame | `inside && place == 3 && producing` | Track playing | The player enters a working workshop and the craft noise starts. | `volume = min(64, people * 6)` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:314` |
+| 3 | No track | frame |  | No track | Outdoors, in a room without ambience, or in an idle workshop. |  |  | `gm_UpdateAmbientAudio:326` |
+| 4 | Track playing | frame | `!inside \|\| place == 0` | No track | The player left the room: the track stops. | `volume = 0` | `msx_StopAmbientTrack` | `gm_UpdateAmbientAudio:329` |
+| 5 | Track playing | frame | `place == 3 && !producing` | No track | Work in the workshop stopped, so the craft noise stops too. | `volume = 0` | `msx_StopAmbientTrack` | `gm_UpdateAmbientAudio:318` |
+| 6 | Track playing | frame | `place == 1` | Track playing | A fuller tavern is louder: 9 volume steps per guest. | `volume = min(64, people * 9)` | `msx_SetTrackVolume` | `gm_UpdateAmbientAudio:290` |
+| 7 | Track playing | frame |  | Track playing | Scriptorium and workshops: 6 volume steps per person. | `volume = min(64, people * 6)` | `msx_SetTrackVolume` | `gm_UpdateAmbientAudio:322` |
 
 ## Events
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateAmbientAudio` | C source | RELOC | GOLDTL `0x004c16c0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `gm_UpdateAmbientAudio` | C source | EXACT | GOLDTL `0x004c16c0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

@@ -797,7 +797,7 @@ void gm_UpdateDiceGameState(unsigned char* game)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004931a0 */
 int gm_RollSkill3Contest(char* a, char* b)
 {
@@ -1348,7 +1348,7 @@ int gm_CalcTrialTortureFee(unsigned short* accuser, unsigned short* accused)
 	return (v * 32);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00493ee0 */
 int gm_CalcTortureCost(unsigned short* entityA, unsigned short* entityB, int key)
 {
@@ -1380,7 +1380,7 @@ GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* SIZE 0xf8 */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00493f80 */

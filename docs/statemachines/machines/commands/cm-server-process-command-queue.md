@@ -70,26 +70,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `packets > 0` | Examine packet | The server's main loop turns to this player's incoming commands. |  |  | `cm_ProcessCommandQueue:28` |
-| 1 | Idle | call |  | Idle | This player has sent nothing. |  |  | `cm_ProcessCommandQueue:28` |
-| 2 | Examine packet | automatic | `in_group \|\| type == 5` | Group handling | A group start arrives or a group is still open. |  |  | `cm_ProcessCommandQueue:35` |
-| 3 | Examine packet | automatic |  | Moved to free list | An ordinary command, or a member of a group that has been judged. |  |  | `cm_ProcessCommandQueue:55` |
-| 4 | Moved to free list | automatic | `type >= 0x6a` | Type 0x6a or above | The id is not a known command. |  |  | `cm_ProcessCommandQueue:123` |
-| 5 | Moved to free list | automatic |  | Dispatch by id | The command is handed to its server handler. Before the call, a sync from a slot whose flag 0x40 is still set logs 'Multisync!!!' (cm_ProcessCommandQueue:72). |  |  | `cm_ProcessCommandQueue:76` |
-| 6 | Dispatch by id | next |  | Handler returned | The server has tried the player's command and knows whether it is allowed. |  |  | `cm_ProcessCommandQueue:76` |
-| 7 | Handler returned | automatic | `handler_ret == 0 && type == 0x20 && sub == 0xe` | Sync packet stored, not relayed | A sync report succeeded. It only concerns the server's bookkeeping. | `sent_sender = 0`<br>`sent_others = 0` |  | `cm_ProcessCommandQueue:79` |
-| 8 | Handler returned | automatic | `handler_ret == 0` | Relayed to all clients | The handler accepted the command. | `sent_sender = sender_active`<br>`sent_others = 1`<br>`out_type = type` | `srv_PutConnSCommand` | `cm_ProcessCommandQueue:90` |
-| 9 | Handler returned | automatic |  | Rejected | The handler refused the command, for example because the player lacks the money. | `out_type = 2`<br>`sent_sender = sender_active`<br>`sent_others = 0` | `srv_PutConnSCommand` | `cm_ProcessCommandQueue:113` |
-| 10 | Sync packet stored, not relayed | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:129` |
-| 11 | Sync packet stored, not relayed | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:132` |
-| 12 | Relayed to all clients | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:129` |
-| 13 | Relayed to all clients | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:132` |
-| 14 | Rejected | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:129` |
-| 15 | Rejected | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:132` |
-| 16 | Type 0x6a or above | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:129` |
-| 17 | Type 0x6a or above | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:132` |
-| 18 | Group handling | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:129` |
-| 19 | Group handling | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:132` |
+| 0 | Idle | call | `packets > 0` | Examine packet | The server's main loop turns to this player's incoming commands. |  |  | `cm_ProcessCommandQueue:27` |
+| 1 | Idle | call |  | Idle | This player has sent nothing. |  |  | `cm_ProcessCommandQueue:27` |
+| 2 | Examine packet | automatic | `in_group \|\| type == 5` | Group handling | A group start arrives or a group is still open. |  |  | `cm_ProcessCommandQueue:34` |
+| 3 | Examine packet | automatic |  | Moved to free list | An ordinary command, or a member of a group that has been judged. |  |  | `cm_ProcessCommandQueue:54` |
+| 4 | Moved to free list | automatic | `type >= 0x6a` | Type 0x6a or above | The id is not a known command. |  |  | `cm_ProcessCommandQueue:122` |
+| 5 | Moved to free list | automatic |  | Dispatch by id | The command is handed to its server handler. Before the call, a sync from a slot whose flag 0x40 is still set logs 'Multisync!!!' (cm_ProcessCommandQueue:71). |  |  | `cm_ProcessCommandQueue:75` |
+| 6 | Dispatch by id | next |  | Handler returned | The server has tried the player's command and knows whether it is allowed. |  |  | `cm_ProcessCommandQueue:75` |
+| 7 | Handler returned | automatic | `handler_ret == 0 && type == 0x20 && sub == 0xe` | Sync packet stored, not relayed | A sync report succeeded. It only concerns the server's bookkeeping. | `sent_sender = 0`<br>`sent_others = 0` |  | `cm_ProcessCommandQueue:78` |
+| 8 | Handler returned | automatic | `handler_ret == 0` | Relayed to all clients | The handler accepted the command. | `sent_sender = sender_active`<br>`sent_others = 1`<br>`out_type = type` | `srv_PutConnSCommand` | `cm_ProcessCommandQueue:89` |
+| 9 | Handler returned | automatic |  | Rejected | The handler refused the command, for example because the player lacks the money. | `out_type = 2`<br>`sent_sender = sender_active`<br>`sent_others = 0` | `srv_PutConnSCommand` | `cm_ProcessCommandQueue:112` |
+| 10 | Sync packet stored, not relayed | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
+| 11 | Sync packet stored, not relayed | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
+| 12 | Relayed to all clients | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
+| 13 | Relayed to all clients | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
+| 14 | Rejected | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
+| 15 | Rejected | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
+| 16 | Type 0x6a or above | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
+| 17 | Type 0x6a or above | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
+| 18 | Group handling | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `cm_ProcessCommandQueue:128` |
+| 19 | Group handling | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `cm_ProcessCommandQueue:131` |
 
 ## Events
 
@@ -117,14 +117,14 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ProcessCommandQueue` | C source | EXACT | SERVER `0x1000aac0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
-| `cm_CheckCommandGroup` | C source | RELOC | SERVER `0x1000ca00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_CheckCommandGroup` | C source | EXACT | SERVER `0x1000ca00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- A failed srv_PutConnSCommand makes the function return -1 at once (cm_ProcessCommandQueue:91,100,117).
-- SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (cm_ProcessCommandQueue:18-26). The logic is the same.
+- A failed srv_PutConnSCommand makes the function return -1 at once (cm_ProcessCommandQueue:90,99,116).
+- SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (cm_ProcessCommandQueue:17-25). The logic is the same.
 - The server passes a null result pointer, so handlers never write a status record there. The client that issued the command runs it again when it comes back and fills its own status slot.
 - Unlike the client walker, the server does not test fragment chains here.
 - The dispatch table cm_CommandDispatchTable has 106 entries (types 0 to 0x69). The handlers belong to the command slice.
 - held is a local that starts at 0 for every slot and every call, so a group whose end marker has not arrived is examined again on the next call.
-- A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (cm_ProcessCommandQueue:99). The model does not show these -1 returns.
+- A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (cm_ProcessCommandQueue:98). The model does not show these -1 returns.

@@ -80,11 +80,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunSecretRoom` | C source | RELOC | GOLDTL `0x0048e050` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
-| `ai_RunSecretRoomDomizilAttack` | C source | RELOC | GOLDTL `0x0048e0f0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
-| `ai_RunSecretRoomMode1` | C source | RELOC | GOLDTL `0x0048e230` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
-| `ai_RunSecretRoomMode2` | C source | RELOC | GOLDTL `0x0048e360` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
-| `ai_RunSecretRoomSpyKiller` | C source | RELOC | GOLDTL `0x0048e4b0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_RunSecretRoom` | C source | EXACT | GOLDTL `0x0048e050` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_RunSecretRoomDomizilAttack` | C source | EXACT | GOLDTL `0x0048e0f0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_RunSecretRoomMode1` | C source | EXACT | GOLDTL `0x0048e230` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_RunSecretRoomMode2` | C source | EXACT | GOLDTL `0x0048e360` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_RunSecretRoomSpyKiller` | C source | EXACT | GOLDTL `0x0048e4b0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

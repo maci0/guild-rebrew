@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `advance` | gm_AdvanceHistoricalEntry() | A historical person was just created by amt_InitRulerEntity:74,89. |
+| `advance` | gm_AdvanceHistoricalEntry() | A historical person was just created by amt_InitRulerEntity:82,97. |
 | `reset` | gm_LoadHistoricalTable() or gm_ResetHistoricalCursors() | The historical lists load at start-up, or a new game starts from the main menu or the status button: both pending ids are set to the first key of their list. |
 | `load-save` | ls_LoadHighOfficeTargets(stream) | A savegame is loaded: the current and pending ids of both cursors are read from it. A read error sets all of them to -1. |
 | `load-failed` | historical table load fails | ai_LoadHistoricalDfn returns nonzero at start-up. |
@@ -76,15 +76,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AdvanceHistoricalEntry` | C source | RELOC | GOLDTL `0x004adfe0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `gm_AdvanceRulerHistoricalEntry` | C source | RELOC | GOLDTL `0x004adf80` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `gm_LoadHistoricalTable` | C source | RELOC | GOLDTL `0x004acbb0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `gm_ResetHistoricalCursors` | C source | RELOC | GOLDTL `0x004acee0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `ls_LoadHighOfficeTargets` | C source | RELOC | GOLDTL `0x004adba0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `gm_FreeHistoricalTable` | C source | RELOC | GOLDTL `0x004acf00` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_AdvanceHistoricalEntry` | C source | EXACT | GOLDTL `0x004adfe0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_AdvanceRulerHistoricalEntry` | C source | EXACT | GOLDTL `0x004adf80` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_LoadHistoricalTable` | C source | EXACT | GOLDTL `0x004acbb0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_ResetHistoricalCursors` | C source | EXACT | GOLDTL `0x004acee0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `ls_LoadHighOfficeTargets` | C source | EXACT | GOLDTL `0x004adba0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
+| `gm_FreeHistoricalTable` | C source | EXACT | GOLDTL `0x004acf00` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 
 ## Notes
 
 - gm_AdvanceRulerHistoricalEntry is the same code on hst_HistoricalRulerEntries, gm_CurrentHistoricalRulerId and gm_NextHistoricalRulerId (gm_AdvanceRulerHistoricalEntry:5-14).
 - In Gold the two functions are named gm_AdvanceHistoricalEntry (0x004adec0) and gm_AdvanceRulerHistoricalEntry (0x004ade60). The globals pair them: Primary uses count 0x00600f40, list 0x00600f48 and ids 0x006f0710/0x006f0714, laid out like the GoldTL office cursor (0x0067fba8, 0x0067fbb0, 0x007728c0/0x007728c4), while Secondary uses 0x00600f44, 0x00600f4c and 0x006f0718/0x006f071c like the GoldTL ruler cursor (0x0067fbac, 0x0067fbb4, 0x007728c8/0x007728cc). Primary is the office cursor, Secondary the ruler cursor.
-- The first pending id is written by gm_LoadHistoricalTable (gm_LoadHistoricalTable:12-13, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (main_Menue:177, GOLD.main_Menue:178), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders:16-25).
+- The first pending id is written by gm_LoadHistoricalTable (gm_LoadHistoricalTable:12-13, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (main_Menue:200, GOLD.main_Menue:193), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders:16-25).

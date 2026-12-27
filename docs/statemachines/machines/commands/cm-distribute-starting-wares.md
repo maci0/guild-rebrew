@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_DistributeStartingWares` | C source | RELOC | GOLDTL `0x00511900` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `cm_DistributeStartingWares` | C source | EXACT | GOLDTL `0x00511900` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

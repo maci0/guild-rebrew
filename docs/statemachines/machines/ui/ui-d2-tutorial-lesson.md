@@ -144,7 +144,7 @@ stateDiagram-v2
 | 27 | 4 Wait for the player's action | input-press | `node_kind == 2 && mode == 3` | 9 Action in progress | Kind 2 lesson after its cues: the player began the taught action, the prompt and arrow appear. | `resume = 9` |  | `d2_DispatchTutorialInput:107` |
 | 28 | 4 Wait for the player's action | input-press | `node_kind != 2` | Lesson defined next state | Simple lesson: the expected input arrived, the lesson moves to the state it names. |  |  | `d2_DispatchTutorialInput:34` |
 | 29 | 4 Wait for the player's action | input-release | `node_kind != 2` | 11 Linger | Simple lesson: the expected input arrived with the release flag, the lesson goes straight to linger. | `resume = 11` |  | `d2_DispatchTutorialInput:37` |
-| 30 | 4 Wait for the player's action | lesson-event-done |  | 11 Linger | A lesson filter saw its completing event (a building of category 0xa selected, action 0x110 started, or room 0x74 entered) and ends the lesson. | `resume = 11` |  | `d2_UpdateTutCh1Cat0aStep:4` |
+| 30 | 4 Wait for the player's action | lesson-event-done |  | 11 Linger | A lesson filter saw its completing event (a building of category 0xa selected, action 0x110 started, or room 0x74 entered) and ends the lesson. | `resume = 11` |  | `d2_UpdateTutCh1Cat0aStep:5` |
 | 31 | 5 Start cue boxes | step | `can_run && !popup_focused && cue_count > 0` | 6 Cue boxes | The lesson has cue boxes: the first one is shown. | `mode = 2`<br>`cue_index = 0`<br>`resume = 6`<br>`ret = 0` | `d2_HideTutorialHint` `d2_ShowTutorialStep` | `0x0057e3c2` |
 | 32 | 5 Start cue boxes | step | `can_run && !popup_focused` | 7 Cue boxes finished | The lesson has no cue boxes, so the chain is skipped. | `mode = 2`<br>`resume = 7` | `d2_HideTutorialHint` | `0x0057e3c2` |
 | 33 | 6 Cue boxes | step | `can_run && !popup_focused && cue_clicked && cue_index + 1 < cue_count` | 6 Cue boxes | The player clicked the cue's button and more cues remain: the next cue box is shown and its timer restarts. | `cue_index++` | `d2_CheckTutorialCueClicked` `d2_ShowTutorialStep` | `0x0057e41c` |
@@ -205,16 +205,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_StartTutorial` | C source | RELOC | GOLDTL `0x00580a30` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
-| `d2_DispatchTutorialInput` | C source | RELOC | GOLDTL `0x0057e880` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_DispatchTutorialEvent` | C source | RELOC | GOLDTL `0x0057eba0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_PollTutorialVoiceDone` | C source | RELOC | GOLDTL `0x00580290` | [`d2_tutorial_inline.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_inline.c) |
-| `d2_CheckTutorialCueClicked` | C source | RELOC | GOLDTL `0x00580960` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
-| `d2_UpdateTutCh1Cat0aStep` | C source | RELOC | GOLDTL `0x0057f030` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_UpdateTutCh2Action110Step` | C source | RELOC | GOLDTL `0x0057f1d0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_UpdateTutCh2Node74Step` | C source | RELOC | GOLDTL `0x0057f3e0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_ShutdownTutorial` | C source | RELOC | GOLDTL `0x00580c20` | [`d2_tutorial_ch1_2.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | EXACT | GOLDTL `0x0057e0a0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_StartTutorial` | C source | EXACT | GOLDTL `0x00580a30` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_DispatchTutorialInput` | C source | EXACT | GOLDTL `0x0057e880` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_DispatchTutorialEvent` | C source | EXACT | GOLDTL `0x0057eba0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_PollTutorialVoiceDone` | C source | EXACT | GOLDTL `0x00580290` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_CheckTutorialCueClicked` | C source | EXACT | GOLDTL `0x00580960` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_UpdateTutCh1Cat0aStep` | C source | EXACT | GOLDTL `0x0057f030` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_UpdateTutCh2Action110Step` | C source | EXACT | GOLDTL `0x0057f1d0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_UpdateTutCh2Node74Step` | C source | EXACT | GOLDTL `0x0057f3e0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_ShutdownTutorial` | C source | EXACT | GOLDTL `0x00580c20` | [`d2_tutorial_ch1_2.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c) |
 
 ## Sub-machines
 

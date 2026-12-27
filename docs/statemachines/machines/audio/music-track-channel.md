@@ -111,13 +111,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StartTrack` | C source | RELOC | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_StartTrackInternal` | C source | RELOC | GOLDTL `0x0041fe10` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_StopTrack` | C source | RELOC | GOLDTL `0x00420120` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_StartTrackFade` | C source | RELOC | GOLDTL `0x00420700` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_StartAmbientTrack` | C source | RELOC | GOLDTL `0x00420780` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_StopAmbientTrack` | C source | RELOC | GOLDTL `0x00420840` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_UpdateTracks` | native disassembly | RELOC | GOLDTL `0x00420210` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_StartTrack` | C source | EXACT | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_StartTrackInternal` | C source | EXACT | GOLDTL `0x0041fe10` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_StopTrack` | C source | EXACT | GOLDTL `0x00420120` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_StartTrackFade` | C source | EXACT | GOLDTL `0x00420700` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_StartAmbientTrack` | C source | EXACT | GOLDTL `0x00420780` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_StopAmbientTrack` | C source | EXACT | GOLDTL `0x00420840` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_UpdateTracks` | native disassembly | EXACT | GOLDTL `0x00420210` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 
 ## Sub-machines
 

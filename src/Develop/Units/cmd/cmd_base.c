@@ -14,10 +14,10 @@ extern int ecmd_Sleep(int* ticks);
 int evt_FindScriptByName(int id);
 
 #if defined(REBREW_GOLDDETL)
-int CheckGameDisc();
+int gm_AlwaysAllowSpecialObjectUse();
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int ecmd_Dummy();
 #endif
 
@@ -30,7 +30,7 @@ int ecmd_Rnd();
 int GetTime();
 int KillLocalScripts();
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0040c3f0 */
 int ecmd_Dummy(void)
 {
@@ -162,7 +162,7 @@ char* RunScriptInt2(int* a, int* b, int* c)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 char* RunScriptString(int* a, int* b)
 {
 	EVT_SCRIPT_RECORD* o;
@@ -248,7 +248,7 @@ int KillLocalScripts(void)
 		if (id == *(int*) (evt_CurrentScript + 0x100)) {
 			continue;
 		}
-		evt_RequestScriptExit(obj);
+		evt_RequestScriptExit((int) obj);
 	}
 	return 0;
 }
@@ -300,7 +300,7 @@ void evt_RegisterCoreCommands(void)
 	evt_ImportCommand("PrintInt", (int (*)()) am_RunBuergermeisterUpgrade, 5, 1, 1);
 	evt_ImportCommand("PrintFloat", (int (*)()) am_RunBuergermeisterUpgrade, 5, 1, 7);
 #elif defined(REBREW_GOLDDETL)
-	evt_ImportCommand("ecmd_Dummy", (int (*)()) CheckGameDisc, 5, 0);
+	evt_ImportCommand("ecmd_Dummy", (int (*)()) gm_AlwaysAllowSpecialObjectUse, 5, 0);
 	evt_ImportCommand("Print", (int (*)()) evt_PrintStub, 5, 1, 6);
 	evt_ImportCommand("PrintInt", (int (*)()) PrintInt, 5, 1, 1);
 	evt_ImportCommand("PrintFloat", (int (*)()) ecmd_PrintFloat, 5, 1, 7);

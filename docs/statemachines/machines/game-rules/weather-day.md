@@ -47,15 +47,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Rain weather | new-day |  | Roll the day | A new day begins after a day without snow, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky:16` |
-| 1 | 1 Snow | new-day |  | Roll the day | A new day begins after a day of snow, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky:16` |
-| 2 | 2 Snow with rain | new-day |  | Roll the day | A new day begins after a day of snow mixed with rain, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky:16` |
-| 3 | Roll the day | automatic | `season == 3 && roll < chance / 2` | 2 Snow with rain | Winter, and the roll falls under half the weather chance of the town: snow mixed with rain. | `rain_effect = 1`<br>`snow_effect = 1` | `d3_CreateRain` `d3_CreateSnowEffect` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky:18` |
-| 4 | Roll the day | automatic | `season == 3` | 1 Snow | Winter otherwise: plain snow. | `rain_effect = 0`<br>`snow_effect = 1` | `d3_DestroyRain` `d3_CreateSnowEffect` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky:78` |
-| 5 | Roll the day | automatic |  | 0 Rain weather | Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths. | `rain_effect = 1`<br>`snow_effect = 0` | `d3_DestroySnowEffect` `d3_CreateRain` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky:21` |
-| 6 | 0 Rain weather | reapply |  | 0 Rain weather | The stored day is applied again: effects, the three sky layers and every loaded scene's lighting are rebuilt. | `rain_effect = 1`<br>`snow_effect = 0` | `d3_CreateRain` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky:93` |
-| 7 | 1 Snow | reapply |  | 1 Snow | The stored snow day is applied again. | `rain_effect = 0`<br>`snow_effect = 1` | `d3_CreateSnowEffect` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky:78` |
-| 8 | 2 Snow with rain | reapply |  | 2 Snow with rain | The stored mixed day is applied again. | `rain_effect = 1`<br>`snow_effect = 1` | `d3_CreateRain` `d3_CreateSnowEffect` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky:84` |
+| 0 | 0 Rain weather | new-day |  | Roll the day | A new day begins after a day without snow, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky:17` |
+| 1 | 1 Snow | new-day |  | Roll the day | A new day begins after a day of snow, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky:17` |
+| 2 | 2 Snow with rain | new-day |  | Roll the day | A new day begins after a day of snow mixed with rain, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky:17` |
+| 3 | Roll the day | automatic | `season == 3 && roll < chance / 2` | 2 Snow with rain | Winter, and the roll falls under half the weather chance of the town: snow mixed with rain. | `rain_effect = 1`<br>`snow_effect = 1` | `d3_CreateRain` `d3_CreateSnowEffect` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky:20` |
+| 4 | Roll the day | automatic | `season == 3` | 1 Snow | Winter otherwise: plain snow. | `rain_effect = 0`<br>`snow_effect = 1` | `d3_DestroyRain` `d3_CreateSnowEffect` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky:112` |
+| 5 | Roll the day | automatic |  | 0 Rain weather | Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths. | `rain_effect = 1`<br>`snow_effect = 0` | `d3_DestroySnowEffect` `d3_CreateRain` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky:?` |
+| 6 | 0 Rain weather | reapply |  | 0 Rain weather | The stored day is applied again: effects, the three sky layers and every loaded scene's lighting are rebuilt. | `rain_effect = 1`<br>`snow_effect = 0` | `d3_CreateRain` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky:143` |
+| 7 | 1 Snow | reapply |  | 1 Snow | The stored snow day is applied again. | `rain_effect = 0`<br>`snow_effect = 1` | `d3_CreateSnowEffect` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky:112` |
+| 8 | 2 Snow with rain | reapply |  | 2 Snow with rain | The stored mixed day is applied again. | `rain_effect = 1`<br>`snow_effect = 1` | `d3_CreateRain` `d3_CreateSnowEffect` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky:120` |
 
 ## Events
 
@@ -78,9 +78,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `gm_InitWeatherWave` | C source | RELOC | GOLDTL `0x005e8870` | [`weather.c`](../../../../src/Develop/DieGildeAddOn/world/weather.c) |
-| `gm_UpdateWeatherWave` | C source | RELOC | GOLDTL `0x005e8b10` | [`weather.c`](../../../../src/Develop/DieGildeAddOn/world/weather.c) |
+| `gm_UpdateWeatherAndSky` | C source | EXACT | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `gm_InitWeatherWave` | C source | EXACT | GOLDTL `0x005e8870` | [`weather.c`](../../../../src/Develop/DieGildeAddOn/world/weather.c) |
+| `gm_UpdateWeatherWave` | C source | EXACT | GOLDTL `0x005e8b10` | [`weather.c`](../../../../src/Develop/DieGildeAddOn/world/weather.c) |
 
 ## Notes
 

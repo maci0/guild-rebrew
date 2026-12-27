@@ -1654,5 +1654,65 @@
     "was": "34",
     "ref": "SERVER.gm_FreeGebaeude:?",
     "text": "entity_scan = (int*) &g_entity_records;"
+  },
+  {
+    "page": "data/actions/he-start-alloc-geliebte.json",
+    "was": "24",
+    "ref": "he_StartAllocGeliebte:?",
+    "text": "cm_SendLogAction(\"Alloc_Geliebte\");"
+  },
+  {
+    "page": "data/ai/ai-run-baumeister.json",
+    "was": "56",
+    "ref": "ai_RunBaumeister:?",
+    "text": "cm_SendTraceEnd(\"bau_brunnen\");"
+  },
+  {
+    "page": "data/engine3d/d3-gold-material-clip-plane.json",
+    "was": "75",
+    "ref": "GOLD.d3_RenderScene:?",
+    "text": "if (d3d_AppliedOptions.mirrors == 1 && d3_MirrorObject && g_fb9904 && g_fb9908 && (d3_MirrorRenderFlags & 1)) {"
+  },
+  {
+    "page": "data/engine3d/d3-gold-material-clip-plane.json",
+    "was": "75",
+    "ref": "GOLD.d3_RenderScene:?",
+    "text": "if (d3d_AppliedOptions.mirrors == 1 && d3_MirrorObject && g_fb9904 && g_fb9908 && (d3_MirrorRenderFlags & 1)) {"
+  },
+  {
+    "page": "data/game-rules/pregnancy-cycle.json",
+    "was": "151-152",
+    "ref": "he_RunCourtship:?",
+    "text": "cm_SendTraceEnd(\"werbung\");"
+  },
+  {
+    "page": "data/ui/ui-d2-city-map-order-launcher.json",
+    "was": "13",
+    "ref": "d2_OpenRazziaDialog:?",
+    "text": "d2_RunCityScrollMapDialog(1, &req, txt_TextTable.txt_TextEntries[6764], d2_RunStadtwacheDispatchDialog, 0);"
+  },
+  {
+    "page": "data/ui/ui-d2-diebesgilde-training-dialog.json",
+    "was": "26",
+    "ref": "d2_RunDiebesgildeTraining:?",
+    "text": "if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_MouseInputTables.d2_DialogButtonAction == 0x113) {"
+  },
+  {
+    "page": "data/ui/ui-d2-diebesgilde-training-dialog.json",
+    "was": "26",
+    "ref": "d2_RunDiebesgildeTraining:?",
+    "text": "if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_MouseInputTables.d2_DialogButtonAction == 0x113) {"
+  },
+  {
+    "page": "data/ui/ui-d2-geldleihe-wechsel-dialog.json",
+    "was": "125",
+    "ref": "d2_RunGeldleiheWechselDialog:?",
+    "text": "selected = d2_PopulateInventoryGrid(((BUILDING_RECORD*) obj)->object_list_head.s32, list2, h, 5, 1);"
+  },
+  {
+    "page": "data/ui/ui-d2-target-select-launch.json",
+    "was": "13",
+    "ref": "d2_StartZollkasseTargetSelect:?",
+    "text": "d2_RunCityScrollMapDialog(1, &req, txt_TextTable.txt_TextEntries[6770], d2_SelectBetriebsPruefungTarget, 0);"
   }
 ]

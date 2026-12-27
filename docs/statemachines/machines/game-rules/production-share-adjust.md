@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AdjustProductionShare` | C source | RELOC | GOLDTL `0x005b1ce0` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
+| `gm_AdjustProductionShare` | C source | EXACT | GOLDTL `0x005b1ce0` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
 
 ## Notes
 

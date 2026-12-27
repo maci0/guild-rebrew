@@ -77,9 +77,9 @@ stateDiagram-v2
 | 6 | Build both records | step |  | Write both slots | Both records are ready in local buffers. |  | `gm_MapEntityStatRange` `gm_GetEntityTableEntry` `gm_CheckStatLevel` `gm_GetOppositeStatIndex` | `gm_ChangePlayerIdentityImpl:59` |
 | 7 | Write both slots | step |  | Fix inventory owners | The two people have changed places in the table. |  |  | `gm_ChangePlayerIdentityImpl:90` |
 | 8 | Fix inventory owners | step |  | Swap family references | Inventories point at the right owner again. |  |  | `gm_ChangePlayerIdentityImpl:93` |
-| 9 | Swap family references | step |  | Carry over kind 9 items | Family links are consistent again. |  |  | `gm_ChangePlayerIdentityImpl:104` |
-| 10 | Carry over kind 9 items | step |  | Set wealth and retire the old head | The heir has the old head's money. |  | `gm_AddObjekt` | `gm_ChangePlayerIdentityImpl:137` |
-| 11 | Set wealth and retire the old head | step |  | Slot index returned | The old head is dead and kept in the family tree. | `ret = 1` | `gm_KillSpieler` | `gm_ChangePlayerIdentityImpl:148` |
+| 9 | Swap family references | step |  | Carry over kind 9 items | Family links are consistent again. |  |  | `gm_ChangePlayerIdentityImpl:106` |
+| 10 | Carry over kind 9 items | step |  | Set wealth and retire the old head | The heir has the old head's money. |  | `gm_AddObjekt` | `gm_ChangePlayerIdentityImpl:139` |
+| 11 | Set wealth and retire the old head | step |  | Slot index returned | The old head is dead and kept in the family tree. | `ret = 1` | `gm_KillSpieler` | `gm_ChangePlayerIdentityImpl:150` |
 
 ## Events
 

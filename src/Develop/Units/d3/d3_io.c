@@ -220,7 +220,7 @@ struct D3_MESH_COM_IFACE {
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* SIZE 0xc */
 typedef struct Vec3 {
 	float x;
@@ -372,7 +372,7 @@ typedef long(__stdcall* UnlockFn)(void*);
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct {
 	char b[0x40];
 } TXS_TILE_NAME;
@@ -524,7 +524,7 @@ typedef struct CACHED_MODEL {
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct {
 	int res_x;             /* 0x00 */
 	int res_y;             /* 0x04 */
@@ -573,7 +573,7 @@ long __stdcall D3DXWeldVertices(void* mesh, void* eps, int* adj_in, int* adj_out
 extern void* d3_Direct3DDevice8;
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void vfs_WriteInt(void* s, int v);
 void vfs_WriteCString(void* s, TXS_TILE_NAME* t);
 #endif
@@ -590,13 +590,10 @@ void* d3_LoadOrReuseTexture(char* name, BGF_TEXTURE_STYLE style, unsigned char f
 char* d3_LoadAGF();
 void d3_ComputeNodeBoundsBox(void);
 
-#if defined(REBREW_GOLD)
-void d3_TransformMeshNormalsToView(char* object, char* mesh);
-#endif
 void d3_FreeObjectAnimation(void*);
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void io_WriteRegistryDword(int, char*, int);
 void io_WriteRegistryFloat(int, char*, int);
 int io_ReadRegistryString(int h, const char* name, char* out);
@@ -653,8 +650,7 @@ char* d3_FindCachedModel(const char* name)
 {
 	char* p;
 
-	for (p = (*(char**) ((char*) d3_ModelListTables.d3_ModelListEndSentinel + 0x1f8));
-		 p != d3_ModelListTables.d3_ModelListSentinel;
+	for (p = (*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)); p != D3_MODEL_LIST_SENTINEL;
 		 p = *(char**) (p + MODEL_NEXT)) {
 		if (strnicmp(name, p, 0x3f) == 0) {
 			return p;
@@ -842,7 +838,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	Mesh* m;
 	int i;
 
-	m = d3_FindCachedModel(id);
+	m = (Mesh*) d3_FindCachedModel((const char*) id);
 	if (m == 0) {
 		return;
 	}
@@ -962,7 +958,7 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 		if (*(D3_MODEL_MESH**) (o + 0x1ec) == 0) {
 			d3_AddObjectDrawData(o);
 		}
-		d3_AttachModelPart(o, part, name);
+		d3_AttachModelPart((Ent*) o, (Obj*) part, (int) name);
 		return;
 	}
 	d3_FormatModelVariantName(name, 0, 0, buf, 0);
@@ -972,9 +968,9 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 	if (*(D3_MODEL_MESH**) (o + 0x1ec) == 0) {
 		d3_AddObjectDrawData(o);
 	}
-	d3_AttachModelPart(o, &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[0], buf);
+	d3_AttachModelPart((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[0], (int) buf);
 	if (d3_FormatModelVariantName(name, 0, -1, buf, 0) && d3_FindCachedModel(buf) != 0) {
-		d3_AttachModelPart(o, &(*(D3_MODEL_MESH**) (o + 0x1ec))->extra, buf);
+		d3_AttachModelPart((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->extra, (int) buf);
 	}
 	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		n = 1;
@@ -983,7 +979,7 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 				break;
 			}
 			if (d3_FormatModelVariantName(name, 0, i, buf, 0) && d3_FindCachedModel(buf) != 0) {
-				d3_AttachModelPart(o, &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[n], buf);
+				d3_AttachModelPart((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[n], (int) buf);
 				n++;
 			}
 		}
@@ -1052,7 +1048,7 @@ void d3_ReleaseAGFMesh(char* e)
 		do {
 			p = ((char**) ((D3_MESH*) e)->textures)[i];
 			if (p != 0) {
-				d3_ReleaseTexture(p);
+				d3_ReleaseTexture((int) p);
 			}
 			i++;
 		} while (i < *(int*) (e + 0x1e4));
@@ -1094,7 +1090,7 @@ void d3_ReleaseAGFMesh(char* e)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_RecalculateMeshNormals(char* m)
 {
 	float n[4];
@@ -1106,10 +1102,10 @@ void d3_RecalculateMeshNormals(char* m)
 	f = *(Face**) (m + 0x48);
 	for (i = 0; i < *(int*) (m + 0x4c); i++) {
 		d3_CalculateTriangleNormal(
-			&(*(Vert**) (m + 0x40))[f[i].idx[0]],
-			&(*(Vert**) (m + 0x40))[f[i].idx[1]],
-			&(*(Vert**) (m + 0x40))[f[i].idx[2]],
-			&f[i].n
+			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[0]],
+			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[1]],
+			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[2]],
+			(float*) &f[i].n
 		);
 	}
 	v = *(Vert**) (m + 0x40);
@@ -1125,7 +1121,7 @@ void d3_RecalculateMeshNormals(char* m)
 				n[2] += f[i].n.z;
 			}
 		}
-		d3_NormalizeVector((Vec3*) n);
+		d3_NormalizeVector(n);
 		v[j].n.x = n[0];
 		v[j].n.y = n[1];
 		v[j].n.z = n[2];
@@ -1369,9 +1365,9 @@ void d3_RecalculateObjectBounds(void* mArg)
 /* ADDRESS: GOLDDE 0x0044d1c0 */
 void d3_RecalculateAndSmoothMesh(int a, char b)
 {
-	d3_RecalculateObjectBounds(a);
+	d3_RecalculateObjectBounds((void*) a);
 	if (b != 0) {
-		d3_CalculateMeshNormals(a);
+		d3_CalculateMeshNormals((char*) a);
 	}
 }
 
@@ -1400,7 +1396,7 @@ void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 		mesh->box[i].y = mesh->verts[mesh->nverts + i].pos.y;
 		mesh->box[i].z = mesh->verts[mesh->nverts + i].pos.z;
 	}
-	mesh->f264 = d3_BuildStockObjectMesh(mesh);
+	mesh->f264 = d3_BuildStockObjectMesh((D3_MESH*) mesh);
 	mesh->f268 = 0;
 	if (mesh->flags & 2) {
 		d3_GenerateVertexExpandedMesh(mesh);
@@ -1682,7 +1678,7 @@ int d3_BuildStockObjectMesh(D3_MESH* o)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044b200 */
 void d3_WriteTxsFile(char* o)
 {
@@ -2281,6 +2277,10 @@ float d3_GetModelRadius(int unused, char* node)
 	return 0.0f;
 }
 
+#if defined(REBREW_GOLD)
+void d3_TransformMeshNormalsToView(char* object, char* mesh);
+#endif
+
 /* ADDRESS: GOLD 0x0044df40 */
 /* ADDRESS: GOLDTL 0x0044c0e0 */
 /* ADDRESS: GOLDDETL 0x00442580 */
@@ -2302,12 +2302,12 @@ char* d3_LoadCachedModel(char* path, char* name)
 		height = 0;
 		texture_set = 0;
 		strcpy(buffer, file);
-		d3_LoadTextureSet(name, &texture_set, &width, &height);
+		d3_LoadTextureSet(name, (char**) &texture_set, &width, &height);
 		if (texture_set == 0) {
-			d3_LoadTextureSet(path, &texture_set, &width, &height);
+			d3_LoadTextureSet(path, (char**) &texture_set, &width, &height);
 		}
 		loaded_set = texture_set;
-		model = (CACHED_MODEL*) d3_LoadAGF(buffer, name, loaded_set, width, height);
+		model = (CACHED_MODEL*) d3_LoadAGF(buffer, name, (char*) loaded_set, width, height);
 		if (model != 0) {
 			if (loaded_set != 0 && model->texture_set != loaded_set) {
 				m_FreeTracked((void*) loaded_set);
@@ -2324,9 +2324,9 @@ char* d3_LoadCachedModel(char* path, char* name)
 			m_FreeTracked((void*) loaded_set);
 		}
 		if (model != 0) {
-			model->next = ((CACHED_MODEL*) d3_ModelListTables.d3_ModelListSentinel)->next;
-			((CACHED_MODEL*) d3_ModelListTables.d3_ModelListSentinel)->next = model;
-			model->prev = (CACHED_MODEL*) d3_ModelListTables.d3_ModelListSentinel;
+			model->next = ((CACHED_MODEL*) D3_MODEL_LIST_SENTINEL)->next;
+			((CACHED_MODEL*) D3_MODEL_LIST_SENTINEL)->next = model;
+			model->prev = (CACHED_MODEL*) D3_MODEL_LIST_SENTINEL;
 			model->next->prev = model;
 		}
 	}
@@ -2344,22 +2344,22 @@ int d3_LoadModel(int baseName, int altName)
 	char val[0x100];
 	char key[0x100];
 
-	d3_FormatModelVariantName(baseName, altName, 0, key, val);
-	r = d3_FindCachedModel(val);
+	d3_FormatModelVariantName((char*) baseName, altName, 0, key, val);
+	r = (int) d3_FindCachedModel(val);
 	if (r != 0) {
 		return r;
 	}
-	r = d3_FindCachedModel(key);
+	r = (int) d3_FindCachedModel(key);
 	if (r != 0) {
 		return r;
 	}
-	r = d3_LoadCachedModel(key, val);
-	if (d3_FormatModelVariantName(baseName, altName, -1, key, val)) {
+	r = (int) d3_LoadCachedModel(key, val);
+	if (d3_FormatModelVariantName((char*) baseName, altName, -1, key, val)) {
 		d3_LoadCachedModel(key, val);
 	}
 	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		for (i = 1; i < 3; i++) {
-			if (d3_FormatModelVariantName(baseName, altName, i, key, val)) {
+			if (d3_FormatModelVariantName((char*) baseName, altName, i, key, val)) {
 				d3_LoadCachedModel(key, val);
 			}
 		}
@@ -2556,7 +2556,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044c6f0 */
 void d3_WriteRegistrySettings(
 	int screen_width,
@@ -2588,7 +2588,7 @@ void d3_WriteRegistrySettings(
 	char buf[0x100];
 	int sectionId;
 
-	sectionId = io_OpenRegistryKey(registry_subkey, 2);
+	sectionId = io_OpenRegistryKey((const char*) registry_subkey, 2);
 	if (sectionId == -1) {
 		return;
 	}
@@ -2618,7 +2618,7 @@ void d3_WriteRegistrySettings(
 		lodText[0] = ""[0];
 		break;
 	}
-	io_WriteRegistryString(sectionId, "d3io_LODMode", lodText);
+	io_WriteRegistryString(sectionId, (int) "d3io_LODMode", lodText);
 	io_WriteRegistryFloat(sectionId, "d3_window_width", window_width_bits);
 	io_WriteRegistryFloat(sectionId, "d3_window_height", window_height_bits);
 	io_WriteRegistryFloat(sectionId, "d3_window_x_offset", window_x_offset_bits);
@@ -2685,26 +2685,26 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 	}
 	h = io_OpenRegistryKey(key, 1);
 	if (h != -1) {
-		v = io_ReadRegistryDword(h, "d3_registry_version");
+		v = io_ReadRegistryDword(h, (int) "d3_registry_version");
 		if (v != 3) {
 			io_CloseRegistryKey(h);
 		}
 		else {
-			io_TryReadRegistryDword(h, "d3_screen_res_x", &cfg->res_x);
-			io_TryReadRegistryDword(h, "d3_screen_res_y", &cfg->res_y);
-			io_TryReadRegistryDword(h, "d3_screen_res_depth", &cfg->res_depth);
-			if (io_TryReadRegistryDword(h, "d3d_windowed", &v) != 0) {
+			io_TryReadRegistryDword(h, (int) "d3_screen_res_x", &cfg->res_x);
+			io_TryReadRegistryDword(h, (int) "d3_screen_res_y", &cfg->res_y);
+			io_TryReadRegistryDword(h, (int) "d3_screen_res_depth", &cfg->res_depth);
+			if (io_TryReadRegistryDword(h, (int) "d3d_windowed", &v) != 0) {
 				cfg->windowed = v;
 			}
-			if (io_TryReadRegistryDword(h, "d3d_use_triple", &v) != 0) {
+			if (io_TryReadRegistryDword(h, (int) "d3d_use_triple", &v) != 0) {
 				cfg->use_triple = v;
 			}
-			io_TryReadRegistryDword(h, "d3_max_polys", &cfg->max_polys);
-			io_TryReadRegistryDword(h, "d3_max_textures", &cfg->max_textures);
-			io_TryReadRegistryDword(h, "d3d_max_mipmaps", &cfg->max_mipmaps);
-			io_TryReadRegistryDword(h, "d3d_floortex_divider", &cfg->floortex_divider);
-			io_TryReadRegistryDword(h, "d3d_z_buffer_depth", &cfg->z_buffer_depth);
-			io_TryReadRegistryDword(h, "d3d_static_texture_fourcc", &cfg->static_tex_fourcc);
+			io_TryReadRegistryDword(h, (int) "d3_max_polys", &cfg->max_polys);
+			io_TryReadRegistryDword(h, (int) "d3_max_textures", &cfg->max_textures);
+			io_TryReadRegistryDword(h, (int) "d3d_max_mipmaps", &cfg->max_mipmaps);
+			io_TryReadRegistryDword(h, (int) "d3d_floortex_divider", &cfg->floortex_divider);
+			io_TryReadRegistryDword(h, (int) "d3d_z_buffer_depth", &cfg->z_buffer_depth);
+			io_TryReadRegistryDword(h, (int) "d3d_static_texture_fourcc", &cfg->static_tex_fourcc);
 			if (io_ReadRegistryString(h, "d3io_LODMode", mode) != 0) {
 				if (strcmpi(mode, "d3io_LOD_SWITCH") == 0) {
 					d3_ModelDetailMode = 1;

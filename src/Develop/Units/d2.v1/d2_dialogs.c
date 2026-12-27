@@ -37,9 +37,6 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/client_actions.h"
-#if defined(REBREW_GOLDDETL)
-#include "Develop/DieGildeAddOn/game/ch_action.h"
-#endif
 #include <stdio.h>
 /* clang-format on */
 
@@ -343,7 +340,7 @@ int d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 	return cnt;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* --- d2_ShowBuildingTurnSummary.c --- */
 typedef struct {
 	unsigned char x0;
@@ -2607,7 +2604,6 @@ int d2_CollectPromotionPeers(char* entity, unsigned int capacity, char* results,
 #if defined(REBREW_GOLD)
 /* Selects form stage `stage` and clears its window. With a text stage other than -1, fills it,
  * adds scroll buttons and returns 0; otherwise returns the window's previous scroll limit. */
-extern char g_f8f368[];
 /* ADDRESS: GOLD 0x005c0020 */
 /* ADDRESS: GOLDDE 0x005bfed0 */
 int d2_ClearAndScrollSubform(int form, int stage, int textStage)
@@ -2616,12 +2612,15 @@ int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 	int win;
 
 	d2_SetForm(form, stage);
-	w = *(int*) (g_f8f368 + d2_CurrentWindowId * 0x3c4);
+	{
+		char* wp = (char*) d2_FramePool.d2_Windows + 0x248;
+		w = *(int*) (wp + d2_CurrentWindowId * 0x3c4);
+	}
 	io_AppendText("$C");
 	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 	if (textStage != -1) {
 		win = d2_CurrentWindowId;
-		*(int*) (g_f8f368 + d2_CurrentWindowId * 0x3c4) = 0;
+		*(int*) (((char*) d2_FramePool.d2_Windows + 0x248) + d2_CurrentWindowId * 0x3c4) = 0;
 		d2_SetForm(form, textStage);
 		io_AppendText("$C");
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, win, 0x767);
@@ -4614,7 +4613,7 @@ void d2_RunGesetzbuchInfoDialog(int textId, int value)
 	d2_DestroyForm(h);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* --- d2_ShowApplicationError.c --- */
 
 void d2_ShowApplicationError(char* text)
@@ -6158,7 +6157,7 @@ int d2_DispatchLawTargetDialog(char* s, int filter, int titleTextId, int callbac
 	);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL) && !defined(REBREW_SERVER)
+#if !defined(REBREW_GOLD) && !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x005d04b0 */
 void d2_IgnoreLawTargetEvent(void)
 {
@@ -6166,7 +6165,7 @@ void d2_IgnoreLawTargetEvent(void)
 #endif
 
 /* --- d3_ShowMapTableTowerMarkers.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object_view.h"
 typedef struct {
 	char pad[0x40];
@@ -6889,10 +6888,16 @@ int d2_ShowGiftDialog(void*, void*);
 int __ftol(void);
 #if defined(REBREW_GOLD)
 /* Repeated from d2_gui.h: the Gold match depends on both coming first. */
-void d2_DrawSkillBar(int, int, char*, int, int);
 int d2_ShowTxt(short, short, char*, int);
 #endif
+#if defined(REBREW_GOLDDETL)
+struct DLG_69_Query;
+int gm_CheckPrivilege(int, char*, struct DLG_69_Query*);
+#endif
 
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+void d2_SetElementEnabled(int, int);
+#endif
 /* ADDRESS: GOLD 0x005c5460 */
 /* ADDRESS: GOLDTL 0x005d1790 */
 /* ADDRESS: GOLDDETL 0x005b2ff0 */
@@ -6932,9 +6937,6 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	r4 = -1;
 	ok = 0;
 	r2 = -1;
-#elif defined(REBREW_GOLDDETL)
-	ok = 0;
-	r2 = r4 = r1 = r3 = r5 = -1;
 #else
 	r2 = r4 = r1 = r3 = r5 = -1;
 	ok = 0;
@@ -7473,8 +7475,10 @@ int gm_CanCourtEntity(int actorId, int targetId)
 
 /* --- gm_CalcWerbungSteps.c --- */
 
+#if !defined(REBREW_GOLDDETL)
 struct DLG_69_Query;
 int gm_CheckPrivilege(int, char*, struct DLG_69_Query*);
+#endif
 
 /* ADDRESS: GOLDTL 0x005d2a40 */
 /* ADDRESS: GOLDDETL 0x005b42a0 */
@@ -8316,15 +8320,7 @@ typedef struct CityEntry {
 
 typedef short D2_TEXT_COORD;
 
-extern unsigned short g_6f2f88;
 extern unsigned char gm_ActiveTownIndex;
-extern struct CityEntry g_7e3f60[1];
-extern int g_6ed938;
-extern struct Ctrl* g_f8f080;
-extern GOLD_GUI_WINDOW g_f8f120[1];
-extern int g_f8a668;
-extern int g_14673a0;
-extern int g_6f22a0;
 
 int d2_TutorialAllowsFlag(int a1);
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
@@ -8366,8 +8362,8 @@ void d2_RunStadtStatistikDialog(void)
 	colors[12] = 0xee;
 	colors[13] = 0x10;
 	colors[14] = 0xee;
-	if (g_6f2f88 == 0) {
-		g_6f2f88 = 1;
+	if (d2_CityStatsSeriesMask == 0) {
+		d2_CityStatsSeriesMask = 1;
 	}
 	if (!d2_TutorialAllowsFlag(0x10)) {
 		return;
@@ -8377,7 +8373,11 @@ void d2_RunStadtStatistikDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm((int) dlg, 1);
-	io_AppendText((char*) 0x1f0e, (char*) &g_7e3f60[gm_ActiveTownIndex], &(*(int*) (&gm_ClockTimestampNow)));
+	io_AppendText(
+		(char*) 0x1f0e,
+		(char*) &((struct CityEntry*) ((char*) &gm_TownBaseBlock + 0x20))[gm_ActiveTownIndex],
+		&(*(int*) (&gm_ClockTimestampNow))
+	);
 	gm_GetCityStatsSummary((char*) gfx.f);
 	d2_SetForm((int) dlg, 2);
 	io_AppendText((char*) 0x1f14, (int) gm_CityPopulation);
@@ -8395,23 +8395,23 @@ void d2_RunStadtStatistikDialog(void)
 	n = (int) ((gfx.f[3] > 0.0 ? gfx.f[3] : 0.0) * 100.0);
 	io_AppendText((char*) 0x1f22, n);
 	d2_SetForm((int) dlg, 3);
-	d2_DrawCityHistoryCharts(g_6f2f88, *(DLG_66_Gfx*) &gfx, g_6ed938);
+	d2_DrawCityHistoryCharts(d2_CityStatsSeriesMask, *(DLG_66_Gfx*) &gfx, d2_CurrentWindowId);
 	d2_SetForm((int) dlg, 4);
 	for (row = 0; row < 5; row++) {
-		flag = (1 << row) & (unsigned short) (*(int*) &g_6f2f88);
+		flag = (1 << row) & (unsigned short) (*(int*) &d2_CityStatsSeriesMask);
 		flag = flag != 0;
-		n = d2_AddElementToWindow(5, row * 30 + 5, 0, g_6ed938);
+		n = d2_AddElementToWindow(5, row * 30 + 5, 0, d2_CurrentWindowId);
 		items[row] = n;
 		io_FormatTextBuffer(buf, row + 0x1f25);
-		d2_ShowTxt(0x19, row * 30 + 4, buf, g_6ed938);
-		g_f8f080[n].disabled = 1;
-		g_f8f080[n].value_048 = 1;
+		d2_ShowTxt(0x19, row * 30 + 4, buf, d2_CurrentWindowId);
+		((struct Ctrl*) d2_GuiElementTable)[n].disabled = 1;
+		((struct Ctrl*) d2_GuiElementTable)[n].value_048 = 1;
 		d2_SetElementValue(n, flag);
 		for (j = 0; j < 10; j++) {
 			d2_DrawLine(
-				g_f8f120[g_6ed938].width - 1,
+				((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].width - 1,
 				row * 30 + 9 + j,
-				g_f8f120[g_6ed938].width - 0xb,
+				((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].width - 0xb,
 				row * 30 + 9 + j,
 				colors[row * 3],
 				colors[row * 3 + 1],
@@ -8419,18 +8419,18 @@ void d2_RunStadtStatistikDialog(void)
 			);
 		}
 	}
-	g_f8a668 = -1;
+	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
-		if (g_f8a668 != -1) {
-			g_6f2f88 = 0;
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
+			d2_CityStatsSeriesMask = 0;
 			for (i = 0; i < 5; i++) {
-				g_6f2f88 |= d2_GetControlValue(items[i]) ? (1 << i) : 0;
+				d2_CityStatsSeriesMask |= d2_GetControlValue(items[i]) ? (1 << i) : 0;
 			}
 			d2_SetForm((int) dlg, 3);
-			d2_DrawCityHistoryCharts(g_6f2f88, *(DLG_66_Gfx*) &gfx, g_6ed938);
+			d2_DrawCityHistoryCharts(d2_CityStatsSeriesMask, *(DLG_66_Gfx*) &gfx, d2_CurrentWindowId);
 		}
-		if (g_14673a0 != 0) {
-			g_6f22a0 = 1;
+		if ((*(int*) ((char*) &io_MouseTable + 0x40)) != 0) {
+			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((int) d2_RunStadtStatistikDialog, 0x657c7) != 0);
 	d2_DestroyForm((int) dlg);
@@ -9653,7 +9653,7 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 				d2_DialogCloseRequested = 2;
 			}
 		}
-		if (g_14673a0 != 0) {
+		if ((*(int*) ((char*) &io_MouseTable + 0x40)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((int) d2_ShowDuelChallengeDialog, 0x657c7) != 0);
@@ -12076,8 +12076,13 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 			   3;
 		padOrProf = (colW - *(short*) ((int) d2_FileObjTable + 0x1d978)) / 2;
 		io_AppendText((char*) (0x1d36));
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+		textBase = *((char*) ent + 9) ? 0x18f : 0x130;
+		iconPtr = ((unsigned int*) &txt_TextTable.txt_TextEntries[495]);
+#else
 		iconPtr = ((unsigned int*) &txt_TextTable.txt_TextEntries[495]);
 		textBase = *((char*) ent + 9) ? 0x18f : 0x130;
+#endif
 		idx = 0;
 		do {
 			nextIdx = idx + 1;
@@ -12669,7 +12674,7 @@ int d2_RunBeweiseSichtenDialog(char* e, char* targetEntity)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* --- d2_RunBeweiseDetailsAltTrialDialog.c --- */
 #pragma intrinsic(memset)
 
@@ -12792,8 +12797,6 @@ typedef struct WindowMetrics {
 	char pad[0x3c2];
 } WindowMetrics;
 
-extern WindowMetrics g_f8f128[];
-
 #else
 /* SIZE 0x38 */
 typedef struct DLG_86_Row {
@@ -12884,7 +12887,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, (int*) &rows[i], 1);
 			d2_CreateRightAlignedText(
 				(int) text,
-				g_f8f128[d2_CurrentWindowId].width - 0xf,
+				((WindowMetrics*) ((char*) d2_FramePool.d2_Windows + 0x8))[d2_CurrentWindowId].width - 0xf,
 				i * 0x69 + 10 + 0x2d,
 				0xc8,
 				0x55
@@ -12897,7 +12900,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 	d2_SetOverlayAnimation(0, 0);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
-		if (g_14673a0 != 0) {
+		if ((*(int*) ((char*) &io_MouseTable + 0x40)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {

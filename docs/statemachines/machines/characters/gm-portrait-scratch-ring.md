@@ -39,7 +39,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | select |  | Pick source | Code that draws or spawns a character asks for its head set. |  |  | `gm_SelectEntityHeadSet:13` |
 | 1 | Pick source | automatic | `custom` | Idle | The next scratch entry is overwritten with this character's portrait and returned. The entry handed out eight requests earlier is reused, so a caller must not keep the pointer for long. | `cursor = (cursor + 1) % 8` |  | `0x004fdaa8` |
-| 2 | Pick source | automatic |  | Idle | Characters of kind 0x11 get one of three fixed head sets at random; characters selected by the entity bytes +0x164 or +0x165 and all others get an entry of the fixed head set tables, and the ring is not touched. What the bytes +0x164 and +0x165 stand for is not named in the code. |  |  | `gm_SelectEntityHeadSet:42` |
+| 2 | Pick source | automatic |  | Idle | Characters of kind 0x11 get one of three fixed head sets at random; characters selected by the entity bytes +0x164 or +0x165 and all others get an entry of the fixed head set tables, and the ring is not touched. What the bytes +0x164 and +0x165 stand for is not named in the code. |  |  | `gm_SelectEntityHeadSet:44` |
 
 ## Events
 
@@ -58,8 +58,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_SelectEntityHeadSet` | native disassembly | RELOC | GOLDTL `0x004fda30` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `gm_SelectEntityHeadSet` | native disassembly | RELOC | GOLD `0x004fb390` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_SelectEntityHeadSet` | native disassembly | EXACT | GOLDTL `0x004fda30` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_SelectEntityHeadSet` | native disassembly | EXACT | GOLD `0x004fb390` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes
 

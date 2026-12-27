@@ -55,19 +55,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!building_found \|\| !sellable` | Record freed | The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened. |  | `he_FreeAction` | `he_StartGebVerkaufen:52` |
-| 1 | Record allocated | create |  | 0 Offer open | Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner. | `tries = 0`<br>`for_sale_bit = 1` | `gm_AddTime` `gm_RandomMod` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `gm_SumContainerCredits` `cm_RequestMoveCredits` | `he_StartGebVerkaufen:48` |
+| 0 | Record allocated | create | `!building_found \|\| !sellable` | Record freed | The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened. |  | `he_FreeAction` | `he_StartGebVerkaufen:53` |
+| 1 | Record allocated | create |  | 0 Offer open | Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner. | `tries = 0`<br>`for_sale_bit = 1` | `gm_AddTime` `gm_RandomMod` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `gm_SumContainerCredits` `cm_RequestMoveCredits` | `he_StartGebVerkaufen:49` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x1b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | any state | abort |  | -1 Cancelled or sold | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
 | 4 | 0 Offer open | tick | `host && !cmd_done` | 0 Offer open | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBuildingOfferAction:12` |
 | 5 | -1 Cancelled or sold | tick | `host && !cmd_done` | -1 Cancelled or sold | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBuildingOfferAction:12` |
 | 6 | -2 Owner invalid | tick | `host && !cmd_done` | -2 Owner invalid | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBuildingOfferAction:12` |
-| 7 | -1 Cancelled or sold | tick |  | Record freed | The building is no longer for sale. Clears bit 2 at building+0x5a when the building still exists, then frees the record. | `for_sale_bit = building_found ? 0 : for_sale_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBuildingOfferAction:70` |
-| 8 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. | `for_sale_bit = building_found ? 0 : for_sale_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBuildingOfferAction:70` |
+| 7 | -1 Cancelled or sold | tick |  | Record freed | The building is no longer for sale. Clears bit 2 at building+0x5a when the building still exists, then frees the record. | `for_sale_bit = building_found ? 0 : for_sale_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBuildingOfferAction:73` |
+| 8 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. | `for_sale_bit = building_found ? 0 : for_sale_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBuildingOfferAction:73` |
 | 9 | 0 Offer open | tick | `tries >= 2 && !building_found` | Record freed | The building no longer exists, so the offer is withdrawn. |  | `he_FreeAction` | `he_RunBuildingOfferAction:21` |
 | 10 | 0 Offer open | tick | `tries >= 2 && !sellable` | Record freed | The building is of a kind that cannot be sold, so the offer is withdrawn. |  | `he_FreeAction` | `he_RunBuildingOfferAction:26` |
-| 11 | 0 Offer open | tick | `tries >= 2 && host && owner_ok && roll_hit` | -1 Cancelled or sold | Builds a 0xf8 byte request: kind 0x6e, owner = entity id of the record's house slot, flags 1, params building id and price. +0x84 = cm_SendSetHE(-1). Clears bit 2 at building+0x5a. The retry counter and due time are still updated. | `tries++`<br>`deal_sent = 1`<br>`for_sale_bit = 0` | `gm_CalculateGebaeudeValue` `gm_RandomMod` `cm_SendCopyEntityData` `cm_SendSetHE` `cm_RequestChangeBits` `gm_AddTime` | `he_RunBuildingOfferAction:52` |
-| 12 | 0 Offer open | tick |  | 0 Offer open | Due time = now + gm_RandomMod(3) + 4 hours. | `tries++` | `gm_RandomMod` `gm_AddTime` | `he_RunBuildingOfferAction:58` |
+| 11 | 0 Offer open | tick | `tries >= 2 && host && owner_ok && roll_hit` | -1 Cancelled or sold | Builds a 0xf8 byte request: kind 0x6e, owner = entity id of the record's house slot, flags 1, params building id and price. +0x84 = cm_SendSetHE(-1). Clears bit 2 at building+0x5a. The retry counter and due time are still updated. | `tries++`<br>`deal_sent = 1`<br>`for_sale_bit = 0` | `gm_CalculateGebaeudeValue` `gm_RandomMod` `cm_SendCopyEntityData` `cm_SendSetHE` `cm_RequestChangeBits` `gm_AddTime` | `he_RunBuildingOfferAction:55` |
+| 12 | 0 Offer open | tick |  | 0 Offer open | Due time = now + gm_RandomMod(3) + 4 hours. | `tries++` | `gm_RandomMod` `gm_AddTime` | `he_RunBuildingOfferAction:61` |
 
 ## Events
 
@@ -96,10 +96,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunBuildingOfferAction` | C source | RELOC | GOLDTL `0x005635b0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartGebVerkaufen` | C source | RELOC | GOLDTL `0x005633e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `he_RunBuildingOfferAction` | C source | EXACT | GOLDTL `0x005635b0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartGebVerkaufen` | C source | EXACT | GOLDTL `0x005633e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

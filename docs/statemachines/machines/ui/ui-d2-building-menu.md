@@ -95,7 +95,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowBuildingMenu` | native disassembly | RELOC | GOLDTL `0x00599350` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_ShowBuildingMenu` | native disassembly | EXACT | GOLDTL `0x00599350` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

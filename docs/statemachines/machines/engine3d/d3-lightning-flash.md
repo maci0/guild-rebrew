@@ -42,13 +42,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `storm != 0 && (roll300 \|\| (storm == 3 && roll100))` | Flash | Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it. | `elapsed = 0`<br>`length = 8`<br>`thunder++` | `gm_RandomMod` `sb_PlayVoice` | `d3_UpdateLightningAndThunder:12` |
-| 1 | Flash | tick | `elapsed + 1 >= length` | No flash | The flash length has passed. The next daylight update unfreezes the lighting. | `elapsed = length` |  | `d3_UpdateDaylightPhase:46` |
-| 2 | Flash | tick |  | Flash | The flash still lights up the sky and the town. | `elapsed++` |  | `d3_UpdateDaylightPhase:46` |
-| 3 | No flash | tick |  | No flash | No flash is running, so time passing changes nothing. |  |  | `d3_UpdateDaylightPhase:46` |
-| 4 | No flash | frame |  | No flash | Calm hour or no luck on the roll: no strike this frame. |  |  | `d3_UpdateLightningAndThunder:9` |
-| 5 | Flash | frame |  | Flash | No new strike; the running flash continues. |  |  | `d3_UpdateLightningAndThunder:9` |
-| 6 | any state | reset |  | No flash | New weather is set up and any flash is cancelled. | `length = 0` |  | `gm_UpdateWeatherAndSky:68` |
+| 0 | any state | frame | `storm != 0 && (roll300 \|\| (storm == 3 && roll100))` | Flash | Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it. | `elapsed = 0`<br>`length = 8`<br>`thunder++` | `gm_RandomMod` `sb_PlayVoice` | `d3_UpdateLightningAndThunder:17` |
+| 1 | Flash | tick | `elapsed + 1 >= length` | No flash | The flash length has passed. The next daylight update unfreezes the lighting. | `elapsed = length` |  | `d3_UpdateDaylightPhase:?` |
+| 2 | Flash | tick |  | Flash | The flash still lights up the sky and the town. | `elapsed++` |  | `d3_UpdateDaylightPhase:?` |
+| 3 | No flash | tick |  | No flash | No flash is running, so time passing changes nothing. |  |  | `d3_UpdateDaylightPhase:?` |
+| 4 | No flash | frame |  | No flash | Calm hour or no luck on the roll: no strike this frame. |  |  | `d3_UpdateLightningAndThunder:12` |
+| 5 | Flash | frame |  | Flash | No new strike; the running flash continues. |  |  | `d3_UpdateLightningAndThunder:12` |
+| 6 | any state | reset |  | No flash | New weather is set up and any flash is cancelled. | `length = 0` |  | `gm_UpdateWeatherAndSky:?` |
 
 ## Events
 
@@ -73,12 +73,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateLightningAndThunder` | C source | RELOC | GOLDTL `0x00537080` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d3_UpdateDaylightPhase` | C source | RELOC | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_UpdateLightningAndThunder` | C source | EXACT | GOLDTL `0x00537080` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_UpdateDaylightPhase` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `gm_UpdateWeatherAndSky` | C source | EXACT | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
 - The real length is gm_RandomMod(8) + 8; the simulator uses 8.
-- The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:15).
+- The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:22).
 - GOLD 0x005306a0 and GOLDDETL 0x0051ea40 are RELOC twins.

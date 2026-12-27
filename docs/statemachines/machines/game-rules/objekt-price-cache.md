@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `eval_ObjektPreis2Credits` | C source | RELOC | GOLDTL `0x0050b980` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `eval_ObjektPreis2Credits` | C source | EXACT | GOLDTL `0x0050b980` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

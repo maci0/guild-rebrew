@@ -95,13 +95,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_LoadHistoryText` | C source | RELOC | GOLDTL `0x004b1e60` | [`hst_scroll_cmds.c`](../../../../src/Develop/DieGildeAddOn/game/hst_scroll_cmds.c) |
-| `hst_SetHistoryScrollModeFlag` | C source | RELOC | GOLDTL `0x004b20d0` | [`hst_scroll_cmds.c`](../../../../src/Develop/DieGildeAddOn/game/hst_scroll_cmds.c) |
-| `hst_ReadNextChronicleEntry` | native disassembly | RELOC | GOLDTL `0x004b3720` | [`hst_text_scroll.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text_scroll.c) |
-| `hst_ReadDueText` | C source | RELOC | GOLDTL `0x004b33c0` | [`hst_text_scroll.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text_scroll.c) |
-| `hst_ParseTextPasses` | C source | RELOC | GOLDTL `0x004b2dd0` | [`hst_text_scroll.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text_scroll.c) |
-| `WinMain` | native disassembly | RELOC | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
-| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_loop.c`](../../../../src/Develop/DieGildeAddOn/main/main_loop.c) |
+| `hst_LoadHistoryText` | C source | EXACT | GOLDTL `0x004b1e60` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_SetHistoryScrollModeFlag` | C source | EXACT | GOLDTL `0x004b20d0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_ReadNextChronicleEntry` | native disassembly | EXACT | GOLDTL `0x004b3720` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_ReadDueText` | C source | EXACT | GOLDTL `0x004b33c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hst_ParseTextPasses` | C source | EXACT | GOLDTL `0x004b2dd0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `WinMain` | native disassembly | EXACT | GOLDTL `0x00544c50` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RunGameLoop` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 

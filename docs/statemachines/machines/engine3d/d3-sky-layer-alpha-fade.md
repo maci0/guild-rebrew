@@ -69,9 +69,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_UpdateAndRenderSky` | C source | RELOC | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_SetSkyLayerTransition` | C source | RELOC | GOLDTL `0x00459980` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_UpdateAndRenderSky` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_UpdateAndRenderSky` | C source | EXACT | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_SetSkyLayerTransition` | C source | EXACT | GOLDTL `0x00459980` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 
 ## Notes
 

@@ -113,9 +113,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_EvaluateExpression` | C source | RELOC | GOLDTL `0x00428800` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_EvaluateExpression` | C source | RELOC | GOLD `0x00429f30` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_InitScriptEngine` | native disassembly | RELOC | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_EvaluateExpression` | C source | EXACT | GOLDTL `0x00428800` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_EvaluateExpression` | C source | EXACT | GOLD `0x00429f30` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_InitScriptEngine` | native disassembly | EXACT | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 
 ## Notes
 

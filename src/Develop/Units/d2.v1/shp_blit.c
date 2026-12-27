@@ -11,16 +11,36 @@
 #endif
 /* clang-format on */
 
+#if defined(REBREW_GOLDDETL)
+#define shp_SuppressDraw shp_Storage.shp_SuppressDraw
+#define SHP_HALF_PIXEL_MASK16 shp_Storage.shp_HalfPixelMask16
+#elif defined(REBREW_GOLD)
+#define shp_SuppressDraw shp_Storage.shp_SuppressDraw
+#define d2_DarkenRectWidth shp_Storage.d2_DarkenRectWidth
+#define shp_FillColor32 shp_Storage.shp_FillColor32
+#define shp_BlitHeight shp_Storage.shp_BlitHeight
+#define shp_HalfPixelMask32 shp_Storage.shp_HalfPixelMask32
+#define shp_PaletteLookup16 shp_Storage.shp_PaletteLookup16
+#define shp_BlitMode shp_Storage.shp_BlitMode
+#define d2_RleClipStartX shp_blit_Data.d2_RleClipStartX
+#define SHP_HALF_PIXEL_MASK16 shp_blit_Data.shp_HalfPixelMask16
+#else
+#define SHP_HALF_PIXEL_MASK16 shp_blit_Data.shp_HalfPixelMask16
+#endif
+
 #if defined(REBREW_GOLD)
 /* A 6-byte `jz` to the next instruction. The MSVC 6 inline assembler shrinks
  * `jz LABEL` to 2 bytes but keeps `jz $+6` at full size. clang's inline
  * assembler parser (used only by clang-tidy) has no `$`, so it sees a nop. */
+#ifdef __clang__
+#define JZ_NEXT_LONG nop
+#else
 #define JZ_NEXT_LONG jz $ + 6
+#endif
 extern unsigned short* shp_ColorRemapTable16;
 void d2_DarkenRect16(unsigned int*, unsigned int, int);
 int d2_RleClipCurX;
 int d2_RleClipY;
-int d2_RleClipStartX;
 #endif
 
 extern short d2_LastDrawnShapeWidth;
@@ -38,13 +58,7 @@ unsigned short shp_ColorMask16;
 unsigned char shp_ActivePalette[1024];
 
 #if defined(REBREW_GOLD)
-int shp_SuppressDraw;
-int d2_DarkenRectWidth;
-unsigned int shp_FillColor32;
-unsigned int shp_BlitHeight;
 unsigned int shp_ColorMask32;
-unsigned short* shp_PaletteLookup16;
-unsigned char shp_BlitMode;
 
 /* ADDRESS: GOLD 0x0047ce50 */
 /* ADDRESS: GOLDDE 0x0047ce60 */
@@ -229,7 +243,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 					if (cnt & 1) {
 						tmpS = *(unsigned short*) dst;
 						tmpS >>= 1;
-						tmpS &= shp_blit_Data.shp_HalfPixelMask16;
+						tmpS &= SHP_HALF_PIXEL_MASK16;
 						*(unsigned short*) dst = tmpS;
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
@@ -1210,7 +1224,7 @@ mode5:
 		mov esi, ecx                              ; esi = shape header
 		mov dword ptr d2_RleClipCurX, eax         ; current pixel column = x
 		mov dword ptr d2_RleClipY, edx            ; remember y
-		mov dword ptr d2_RleClipStartX, eax       ; row start column = x
+		mov dword ptr [shp_blit_Data], eax       ; row start column = x
 		shl eax, 1                                ; x in bytes (2 bytes per pixel)
 		xor ecx, ecx
 		mov ebx, edx
@@ -1224,7 +1238,7 @@ mode5:
 		mov ebp, dword ptr d2_RenderSurfaceWidth  ; surface width in pixels
 		sub bp, word ptr [esi+6]                  ; minus shape width (16-bit)
 		shl ebp, 1                                ; in bytes
-		mov dword ptr [shp_blit_Data], ebp    ; row skip after each drawn row
+		mov dword ptr [shp_blit_Data + 0x4], ebp    ; row skip after each drawn row
 		xor ebx, ebx
 		mov bx, word ptr [esi+0ah]                ; ebx = shape height
 		mov dword ptr [shp_blit_Data + 0x8], ebx       ; rows to draw = height
@@ -1317,7 +1331,7 @@ mode5:
 		dec edx
 		jnz L135                                  ; more spans in this row
 		add edi, ebp                              ; next surface row
-		mov eax, dword ptr d2_RleClipStartX
+		mov eax, dword ptr [shp_blit_Data]
 		mov dword ptr d2_RleClipCurX, eax         ; current pixel column = x
 		dec ebx
 		jnz L130                                  ; more rows
@@ -1357,8 +1371,8 @@ mode5:
 	L1f1:
 		dec edx
 		jnz L19f                                  ; more spans in this row
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
-		mov ebp, dword ptr d2_RleClipStartX
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
+		mov ebp, dword ptr [shp_blit_Data]
 		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
 		dec ebx
 		jnz L19a                                  ; more rows
@@ -1399,7 +1413,7 @@ mode5:
 	L25d:
 		dec edx
 		jnz L215                                  ; more spans in this row
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L210                                  ; more rows
 		jmp L3d6                                  ; done
@@ -1439,7 +1453,7 @@ mode5:
 	L2bd:
 		dec edx
 		jnz L275                                  ; more spans in this row
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L270                                  ; more rows
 		jmp L3d6                                  ; done
@@ -1492,14 +1506,14 @@ mode5:
 		add esi, ecx                              ; skip the unread span pixels
 		dec edx
 		jnz L2d5                                  ; more spans in this row
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
-		mov ebp, dword ptr d2_RleClipStartX
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
+		mov ebp, dword ptr [shp_blit_Data]
 		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
 		dec ebx
 		jnz L2d0                                  ; more rows
 		jmp L3d6                                  ; done
 		xor ebp, ebp
-		mov eax, dword ptr shp_FillColor32        ; eax = fill colour, two pixels
+		mov eax, dword ptr [shp_Storage + 0x8]        ; eax = fill colour, two pixels
 	L36e:
 		mov edx, dword ptr [esi]                  ; edx = spans in this row
 		add esi, 4
@@ -1531,8 +1545,8 @@ mode5:
 	L3be:
 		dec edx
 		jnz L373                                  ; more spans in this row
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
-		mov ebp, dword ptr d2_RleClipStartX
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
+		mov ebp, dword ptr [shp_blit_Data]
 		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
 		dec ebx
 		jnz L36e                                  ; more rows
@@ -1899,7 +1913,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		mov ebp, dword ptr d2_RenderSurfaceWidth  ; surface width in pixels
 		sub bp, word ptr [esi+6]                  ; minus shape width (16-bit)
 		shl ebp, 1                                ; in bytes
-		mov dword ptr [shp_blit_Data], ebp    ; row skip after each drawn row
+		mov dword ptr [shp_blit_Data + 0x4], ebp    ; row skip after each drawn row
 		xor ebx, ebx
 		mov bx, word ptr [esi+0ah]                ; ebx = shape height
 		mov dword ptr [shp_blit_Data + 0x8], ebx       ; rows to draw = height
@@ -1967,7 +1981,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		cmp ecx, 0
 		jz L131                                   ; empty span
 	L11b:
-		mov ebx, dword ptr shp_PaletteLookup16    ; ebx = 8-bit to 16-bit palette
+		mov ebx, dword ptr [shp_Storage + 0x14]    ; ebx = 8-bit to 16-bit palette
 		mov dl, byte ptr [esi]                    ; dl = palette index
 		mov bx, word ptr [ebx + edx*2]            ; bx = 16-bit colour
 		mov word ptr [edi], bx
@@ -1978,7 +1992,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	L131:
 		dec ebp
 		jnz L10a                                  ; more pixels
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec dword ptr [shp_blit_Data + 0x8]            ; one row done
 		cmp dword ptr [shp_blit_Data + 0x8], 0         ; nothing left?
 		jnz L105                                  ; all rows clipped
@@ -2007,7 +2021,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	L17f:
 		dec edx
 		jnz L15a                                  ; more spans in this row
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L155                                  ; more rows
 		jmp L23d                                  ; done
@@ -2045,7 +2059,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	L1da:
 		dec edx
 		jnz L197                                  ; more spans in this row
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L192                                  ; more rows
 		jmp L23d                                  ; done
@@ -2086,7 +2100,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	L22f:
 		dec edx
 		jnz L1ef                                  ; more spans in this row
-		add edi, dword ptr [shp_blit_Data]    ; next surface row
+		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		dec ebx
 		jnz L1ea                                  ; more rows
 		jmp L23d                                  ; done
@@ -2163,7 +2177,7 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 		push edx
 		push ecx
 		push ebp
-		mov dword ptr d2_DarkenRectWidth, edx    ; width comes in edx, not from the stack
+		mov dword ptr [shp_Storage + 0x4], edx    ; width comes in edx, not from the stack
 		mov eax, dst                             ; eax = destination
 		mov ecx, width                           ; ecx = width (overwritten below)
 		mov ebx, height                          ; ebx = rows left
@@ -2171,7 +2185,7 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 		xor ecx, ecx
 		xor edx, edx
 	L022:
-		mov ecx, dword ptr d2_DarkenRectWidth    ; ecx = pixels per row
+		mov ecx, dword ptr [shp_Storage + 0x4]    ; ecx = pixels per row
 		bt ecx, 0                                ; odd pixel count?
 		jnc L042                                 ; even count: no single pixel
 		mov dx, word ptr [esi]                   ; one pixel (esi is never loaded)
@@ -2190,7 +2204,7 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 		add edi, 4                               ; next destination pair
 		dec ecx
 		jnz L044                                 ; more pixels
-		mov ecx, dword ptr d2_DarkenRectWidth    ; ecx = pixels per row
+		mov ecx, dword ptr [shp_Storage + 0x4]    ; ecx = pixels per row
 		shl ecx, 1                               ; in bytes
 		mov edx, dword ptr d2_RenderSurfaceWidth
 		shl edx, 1                               ; surface pitch in bytes

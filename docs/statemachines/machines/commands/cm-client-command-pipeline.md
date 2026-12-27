@@ -52,7 +52,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Queues not set up | reset |  | Idle between steps | A session starts. The queues are built and the client introduces itself to the server. |  | `cm_ResetCommandQueue` | `cm_ResetCommandQueue:5` |
 | 1 | Idle between steps | request |  | Queue outgoing packet | Game code asks for a change to the world. The request is stored and a handle is returned so the caller can ask later whether it worked. |  | `cm_EnqueueClientPacket` | `cm_EnqueueClientPacket:1` |
-| 2 | Queue outgoing packet | next |  | Idle between steps | The request is stored. The caller continues and the world is still unchanged. |  |  | `cm_EnqueueClientPacket:51` |
+| 2 | Queue outgoing packet | next |  | Idle between steps | The request is stored. The caller continues and the world is still unchanged. |  |  | `cm_EnqueueClientPacket:64` |
 | 3 | Idle between steps | step |  | 1 Flush outgoing | The game loop runs its regular network step. |  | `cm_FlushCommandQueue` | `cm_StepCommandQueue:3` |
 | 4 | 1 Flush outgoing | next |  | 2 Poll incoming | Sending is finished or the line is busy. Next the incoming side is read. |  | `cm_PollCommandQueue` | `cm_StepCommandQueue:4` |
 | 5 | 2 Poll incoming | next |  | 3 Execute ready commands | Everything received so far is in the execute queue. Next it is applied. |  | `cm_ExecCommand` | `cm_StepCommandQueue:5` |
@@ -72,9 +72,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_StepCommandQueue` | C source | RELOC | GOLDTL `0x00535960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `cm_EnqueueClientPacket` | C source | RELOC | GOLDTL `0x004c4330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ResetCommandQueue` | C source | RELOC | GOLDTL `0x004c3d50` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_StepCommandQueue` | C source | EXACT | GOLDTL `0x00535960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `cm_EnqueueClientPacket` | C source | EXACT | GOLDTL `0x004c4330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ResetCommandQueue` | C source | EXACT | GOLDTL `0x004c3d50` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

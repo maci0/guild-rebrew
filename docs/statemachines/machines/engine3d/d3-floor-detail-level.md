@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneDetailLevel` | C source | RELOC | GOLDTL `0x00516de0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `d3_UpdateSceneDetailLevel` | C source | EXACT | GOLDTL `0x00516de0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 

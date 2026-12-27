@@ -164,7 +164,7 @@
     "ResetDisplayCounters"
    ],
    "doc": "The reset button withdraws the pending selection.",
-   "src": "d2_RunDiebesgildeTraining:26"
+   "src": "d2_RunDiebesgildeTraining:?"
   },
   {
    "from": "clean",
@@ -174,7 +174,7 @@
     "ResetDisplayCounters"
    ],
    "doc": "Nothing is selected, so the reset has no visible effect.",
-   "src": "d2_RunDiebesgildeTraining:26"
+   "src": "d2_RunDiebesgildeTraining:?"
   },
   {
    "from": "clean",

@@ -45,7 +45,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `saved_method != 0 && run_ok && current_method == saved_method` | Goal method executed | The executed method is the goal itself. | `drive_d_bonus = 500`<br>`attr215 = watched ? 2 : 0`<br>`ret = 1`<br>returns `1` | `cm_BeginSecondaryPacketDelta` `cm_AppendDesireDelta` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_SendChangeDesire` | `ai_RunSelectedMethod:29` |
 | 1 | any state | run | `saved_method != 0 && run_ok` | Prerequisite executed | The executed method only prepares the goal. | `drive_d_bonus = 250`<br>`attr215 = watched ? 1 : 0`<br>`ret = 1`<br>returns `1` | `cm_BeginSecondaryPacketDelta` `cm_AppendDesireDelta` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_SendChangeDesire` | `ai_RunSelectedMethod:38` |
-| 2 | any state | run |  | Nothing executed | The run routine returned zero. The loan callback can request a transfer and still return zero. The dispatcher skips the drive adjustments and adds 3 to the feud counter of a watched entity. | `drive_d_bonus = 0`<br>`attr215 = watched ? 3 : 0`<br>`ret = 0`<br>returns `0` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `ai_RunSelectedMethod:52` |
+| 2 | any state | run |  | Nothing executed | The run routine returned zero. The loan callback can request a transfer and still return zero. The dispatcher skips the drive adjustments and adds 3 to the feud counter of a watched entity. | `drive_d_bonus = 0`<br>`attr215 = watched ? 3 : 0`<br>`ret = 0`<br>returns `0` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `ai_RunSelectedMethod:56` |
 
 ## Events
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunSelectedMethod` | C source | RELOC | GOLDTL `0x00495690` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
+| `ai_RunSelectedMethod` | C source | EXACT | GOLDTL `0x00495690` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 
 ## Notes
 

@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBuergermeisterKerker` | C source | RELOC | GOLDTL `0x0049e0c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunBuergermeisterRathaus` | C source | RELOC | GOLDTL `0x0049dc70` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunBuergermeisterKerker` | C source | EXACT | GOLDTL `0x0049e0c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunBuergermeisterRathaus` | C source | EXACT | GOLDTL `0x0049dc70` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

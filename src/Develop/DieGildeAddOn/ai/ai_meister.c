@@ -66,55 +66,95 @@ int cm_SendChainRecordLookup(
 	int action_serial
 );
 void cm_SendCopyEntityData(void*);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+#endif
 float eval_ObjektPreis2Credits(int id, int pct);
 int gm_AccumulateTyped2(void*);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+#endif
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 int gm_CalcEntityInventoryStats(void*, void*);
 #endif
 int gm_CalcOwnerAndStockValue(void*, int);
+#if !defined(REBREW_GOLDDETL)
 int gm_CalculateGebaeudeValue(int, int);
+#endif
 int gm_CanEvaluateMaster(void* e);
+#if !defined(REBREW_GOLDDETL)
 int gm_CheckBuildingCategoryForItem(void*, int);
+#endif
 int gm_CheckEntityType(void* e);
+#if !defined(REBREW_GOLDDETL)
 int gm_CollectBuildingStock(void* o, void* out, int producers);
+#endif
+#if !defined(REBREW_GOLDDETL)
 char* gm_FindBuildingPrimarySlot(void*);
+#endif
 char* gm_FindCityItemHolder(int who);
 void* gm_FindNextFilteredEntity(void);
+#if !defined(REBREW_GOLDDETL)
 char* gm_FindRecordById(int id);
+#endif
+#if !defined(REBREW_GOLDDETL)
 char* gm_FindSlotById(int a, int b);
+#endif
+#if !defined(REBREW_GOLDDETL)
 int gm_GetBuildingTechEffect(void*, int, int);
+#endif
 int gm_GetBuildingTypeCategory(int building_type);
+#if !defined(REBREW_GOLDDETL)
 int gm_GetEntityMood(void* e);
+#endif
 int gm_GetEntityRelation(int, int);
+#if !defined(REBREW_GOLDDETL)
 float gm_GetHireWage(void*, int, int, int);
+#endif
 int gm_GetMsgField(void* msg, void* pkt);
+#if !defined(REBREW_GOLDDETL)
 int gm_GetMsgObjektField(void* msg, int obj_id);
+#endif
 float gm_GetSeasonPrice(int id, unsigned char k);
 int gm_GetStorageSlotCapacity(void* pkt, int item_id);
+#if !defined(REBREW_GOLDDETL)
 WEAPON_SPEC* gm_LookupWeaponSpec(int);
+#endif
 void* gm_NextEntityQueryMatch(void);
 int gm_PosToStatsGrid(int, int*, int*);
 void* gm_QueryEntities(int container_id, int arg_count, ...);
+#if !defined(REBREW_GOLDDETL)
 int gm_QueryEntitySum(int, char);
+#endif
 double gm_RandomFloat01(void);
 unsigned short gm_RandomMod(int n);
 void* gm_SearchTable67(int id);
 char* gm_SetupEntityQuery(void*);
 void* gm_StartFilteredEntitySearch(int arg_count, ...);
 int gm_eval_SlotVoll(void* a, int b, int c);
+#if !defined(REBREW_GOLDDETL)
 void gv_AssignGraveyardField(void* o);
+#endif
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
+#endif
+#if !defined(REBREW_GOLDDETL)
 int he_CountActiveTradeActions(void);
+#endif
 int he_HasNoActiveAction0x62(void* b);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
+#endif
 void* he_StartHandlungSearch(int n, ...);
 void* he_fn_Handlung(void);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 float hp_GetProdSellPriceFactor(void* a);
+#endif
 int hp_PickWeightedProdItem(int);
 int init_AllocateGebaeudeSceneSlot(void*);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void io_FormatTextBuffer(void* out, int id, ...);
+#endif
 int plt_CheckZoneAvailability(int, unsigned int, unsigned int, int);
 char* plt_FindPlantInfo(int);
 
@@ -171,32 +211,48 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister);
 void ai_CalcMeisterRaeuber(Master47de* master);
 void ai_CalcMeisterBank(Master47de* master);
 void ai_CalcMeisterLager(char* meister);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_StartGrabpflege(char* obj);
+#endif
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_ClearWorkerAiFlag(struct Ent4833a0* entity);
+#endif
 void ai_PlanMasterProduction(Master47de* master);
 void ai_RunWorkshopMaster(Master47de* master);
 void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, char* craft);
 void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b);
 void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good);
+#endif
 int ai_CanProduceGood(char* building, int* goods_plan, int stock_only);
 int ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budget);
 void ai_ManageMeisterWorkers(ENTITY_SLOT* meister);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_TryHireWorker(ENTITY_SLOT* e);
+#endif
 void ai_UpgradeMasterBuilding(ENTITY_SLOT* actor);
 void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance);
 void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance);
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n);
+#endif
 void ai_CancelBlockedActions(ENTITY_SLOT* workshop_entity, int action_kind);
 void ai_DispatchMeisterAction(int* actionCtx_);
 int ai_PickWorkersForTraining(struct Ent4888a0* meister);
+#if !defined(REBREW_GOLD)
 int ai_FlagWorkerTrainingNeeded(struct Ent488a20* e);
+#endif
 void ai_PostWorkerTraining(struct WORKER_RECOVERY_UNIT* meister);
+#if !defined(REBREW_GOLD)
 void ai_SendAction0x8f(char* e);
+#endif
 void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot);
 void ai_MeisterCollectTrans(ENTITY_SLOT* e);
+#if !defined(REBREW_GOLD)
 void ai_RepairMeisterObjects(ENTITY_SLOT* e);
+#endif
 int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage);
 int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage);
 int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg);
@@ -2496,6 +2552,12 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 int ai_DispatchedTradeCount = 0;
 #endif
 
+#if defined(REBREW_GOLD)
+void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n);
+int ai_FlagWorkerTrainingNeeded(struct Ent488a20* e);
+void ai_SendAction0x8f(char* e);
+void ai_RepairMeisterObjects(ENTITY_SLOT* e);
+#endif
 /* ================================================================ */
 /* [9] ai_CalcMeisterDiebe.c (0x004813b0) */
 /* ================================================================ */
@@ -3008,10 +3070,37 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 #undef HOME
 #undef MEISTER_NAME
 
+#if defined(REBREW_GOLDDETL)
+void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n);
+#endif
+#if defined(REBREW_GOLD)
+float hp_GetProdSellPriceFactor(void* a);
+void ai_StartGrabpflege(char* obj);
+void ai_ClearWorkerAiFlag(struct Ent4833a0* entity);
+void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good);
+void ai_TryHireWorker(ENTITY_SLOT* e);
+#endif
 /* ================================================================ */
 /* [10] ai_CalcMeisterRaeuber.c (0x004823c0) */
 /* ================================================================ */
+#if !defined(REBREW_GOLD)
 int ai_GetMaxActiveTradeActions(void);
+#endif
+#if defined(REBREW_GOLDDETL)
+int gm_CalculateGebaeudeValue(int, int);
+int gm_CheckBuildingCategoryForItem(void*, int);
+int gm_CollectBuildingStock(void* o, void* out, int producers);
+char* gm_FindBuildingPrimarySlot(void*);
+char* gm_FindRecordById(int id);
+char* gm_FindSlotById(int a, int b);
+int gm_GetBuildingTechEffect(void*, int, int);
+int gm_GetEntityMood(void* e);
+float gm_GetHireWage(void*, int, int, int);
+int gm_GetMsgObjektField(void* msg, int obj_id);
+WEAPON_SPEC* gm_LookupWeaponSpec(int);
+int gm_QueryEntitySum(int, char);
+void gv_AssignGraveyardField(void* o);
+#endif
 void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 int gm_CalcEntityInventoryStats(void*, void*);
@@ -3565,6 +3654,23 @@ typedef struct {
 } Level;
 #pragma pack(pop)
 
+#if defined(REBREW_GOLD)
+int ai_GetMaxActiveTradeActions(void);
+#endif
+
+#if defined(REBREW_GOLDDETL)
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
+int he_CountActiveTradeActions(void);
+void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
+float hp_GetProdSellPriceFactor(void* a);
+void io_FormatTextBuffer(void* out, int id, ...);
+void ai_StartGrabpflege(char* obj);
+void ai_ClearWorkerAiFlag(struct Ent4833a0* entity);
+void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good);
+void ai_TryHireWorker(ENTITY_SLOT* e);
+#endif
 /* ADDRESS: GOLDDETL 0x00471ed0 */
 /* ADDRESS: GOLDDE 0x00483a60 */
 void ai_CalcMeisterLager(char* meister)
@@ -3679,6 +3785,13 @@ void ai_CalcMeisterLager(char* meister)
 #undef MEISTER_ID
 #undef MEISTER_FLAGS
 
+#if defined(REBREW_GOLD)
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
+void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
+void io_FormatTextBuffer(void* out, int id, ...);
+#endif
 /* ================================================================ */
 /* [13] ai_StartGrabpflege.c (0x004831f0) */
 /* ================================================================ */

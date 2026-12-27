@@ -130,6 +130,7 @@ int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win);
 void d2_CenterForm(int, int);
 void* gm_FindNextFilteredEntity(void);
 
+#if !defined(REBREW_GOLDDETL)
 int d2_SmapDebugObjectCount = 0;
 char* d2_SmapDebugObjects[128];
 
@@ -195,6 +196,7 @@ void d2_ShowSmapDiagnostics(void)
 	}
 	d2_CloseWindow(w);
 }
+#endif
 
 void d2_ShowScriptMemory(void)
 {
@@ -917,7 +919,9 @@ void d2_RunSceneChecker(void)
 	while (main_RunFrameLoop(d2_RunSceneChecker, t) != 0) {
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == h1) {
+#if !defined(REBREW_GOLDDETL)
 				d2_ShowSmapDiagnostics();
+#endif
 			}
 			if (d2_CurrentElementId == h2) {
 				d2_ShowScriptMemory();

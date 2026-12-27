@@ -108,8 +108,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_Recv` | native disassembly | RELOC | GOLDTL `0x004210a0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `cm_PollCommandQueue` | C source | RELOC | GOLDTL `0x004c4940` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `nt_Recv` | native disassembly | EXACT | GOLDTL `0x004210a0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `cm_PollCommandQueue` | C source | EXACT | GOLDTL `0x004c4940` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

@@ -36,7 +36,7 @@ struct D3SND_VOICE_NODE {
 	D3SND_VOICE_NODE* next;
 };
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct ACTIVE_VOICE_NODE ACTIVE_VOICE_NODE;
 
 struct ACTIVE_VOICE_NODE {
@@ -338,7 +338,7 @@ void d3snd_StopTrackedVoices(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004c0a10 */
 void d3snd_RemoveActiveVoice(int* voiceKey)
 {
@@ -456,7 +456,7 @@ int d3snd_TrackQueuedVoice(char* voice, int queue_delay)
 }
 #pragma optimize("", on)
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004c0b30 */
 void d3snd_SetVoiceQueuePaused(int value)
 {
@@ -1746,7 +1746,7 @@ void msx_OverrideMusicTrack(char* snd)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004c2ce0 */
 void msx_PlayOrFadeTrack(char* snd)
 {

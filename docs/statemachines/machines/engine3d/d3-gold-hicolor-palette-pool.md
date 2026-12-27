@@ -88,8 +88,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_AllocateTexturePalette` | native disassembly | RELOC | GOLD `0x0045ff60` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 | `d3_AddPaletteColor` | native disassembly | RELOC | GOLD `0x0045fe00` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
-| `d3_InitTextures` | C source | RELOC | GOLD `0x0045fa70` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
-| `d3_ReleaseAllRenderTextures` | C source | RELOC | GOLD `0x0045fcf0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_InitTextures` | C source | EXACT | GOLD `0x0045fa70` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ReleaseAllRenderTextures` | C source | EXACT | GOLD `0x0045fcf0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Notes
 

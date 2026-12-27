@@ -96,7 +96,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gs_StartCourtTrial` | C source | RELOC | GOLDTL `0x005d9ca0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `gs_StartCourtTrial` | C source | EXACT | GOLDTL `0x005d9ca0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

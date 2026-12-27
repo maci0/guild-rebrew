@@ -70,9 +70,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_RunStandUpAnimation` | C source | RELOC | GOLDTL `0x004065c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_QueueStandUpAnimation` | C source | RELOC | GOLDTL `0x00406670` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_ClearSitting` | C source | RELOC | GOLDTL `0x00406560` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_RunStandUpAnimation` | C source | EXACT | GOLDTL `0x004065c0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_QueueStandUpAnimation` | C source | EXACT | GOLDTL `0x00406670` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_ClearSitting` | C source | EXACT | GOLDTL `0x00406560` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

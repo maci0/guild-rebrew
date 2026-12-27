@@ -3,20 +3,30 @@
 Use one shared tree under `src/Develop/`, following attested `D:\Develop` paths.
 Label inferred placement. A byte match does not establish the original TU.
 
-Paths in this table are relative to `src/Develop/`. Outside it:
-`src/bss_layout/` holds the server's committed BSS layout pieces,
-`src/crt_region/` holds historical CRT experiments excluded from current
-builds, and `src/*.h` holds cross-cutting declaration headers.
+The tree contains 150 `.c` files (143 under `src/Develop/`, 3 in `src/bss_layout/`, 4 in `src/crt_region/`), 273 `.h` files, and zero `.s` layout files.
 
-| Location | Role |
-| --- | --- |
-| `DieGildeAddOn/game/` | Game units such as spiel, sim and aemter |
-| `DieGildeAddOn/command/` | Command and lobby units |
-| `DieGildeAddOn/auxillary/` | Plant subsystem; retain the attested spelling |
-| `DieGildeAddOn/loadsave/` | Save/load code |
-| `DieGildeAddOnServer/` | Server entry and shared declarations |
-| `Units/` | Engine units: error, allocation, VFS, network, audio, 2D and renderer |
-| `Unassigned/` | Bodies whose original module/TU remains unresolved |
+Paths in this table are relative to `src/Develop/`. Outside it:
+`src/bss_layout/` holds the server's committed BSS layout pieces (`bss_head.c`,
+`bss_head2.c`, `bss_late.c`),
+`src/crt_region/` holds historical CRT experiments excluded from current
+builds (`cmake/server.cmake` and `cmake/clients.cmake` filter `/crt_region/`),
+and `src/*.h` holds cross-cutting declaration headers.
+
+| Location | `.c` | Role |
+| --- | ---: | --- |
+| `DieGildeAddOn/ai/` | 15 | AI, mission, random event, and ruler units (inferred folder) |
+| `DieGildeAddOn/auxillary/` | 3 | Plant, animal, and route units; retains attested spelling |
+| `DieGildeAddOn/command/` | 3 | Command and lobby units |
+| `DieGildeAddOn/cutscenes/` | 2 | Cutscene playback and debug dumps (inferred folder) |
+| `DieGildeAddOn/game/` | 16 | Core game units such as `spiel`, `sim`, `aemter`, `alchemistry_logic`, and `friedhof_logic` |
+| `DieGildeAddOn/init/` | 2 | Initialization units (`ini.c`, `scene.c`; inferred folder) |
+| `DieGildeAddOn/loadsave/` | 1 | Save/load code |
+| `DieGildeAddOn/main/` | 2 | Client entry and HUD (`main.c`, `hud.c`; inferred folder) |
+| `DieGildeAddOn/messages/` | 9 | Event/message handlers (`he*.c`, `message_filter.c`; inferred folder) |
+| `DieGildeAddOn/windows/` | 17 | In-game dialogs and UI windows (inferred folder) |
+| `DieGildeAddOn/world/` | 2 | World physics and weather (inferred folder) |
+| `DieGildeAddOnServer/` | 1 | Server entry and shared declarations |
+| `Units/` | 70 | Engine units: attested (`d2.v1/`, `d3/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `vfs/`) and organized unit directories (`a_util/`, `bio/`, `bmp/`, `ch/`, `cmd/`, `config/`, `control/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `sb/`, `script/`, `sfx/`, `text/`, `timer/`, `trace/`, `util/`) |
 
 Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
@@ -42,9 +52,8 @@ Proven client unit runs (one file per unit, attested name with `.c` lowercase si
 | `Units/Msx/msx.c` | `0x423770`-`0x424502` | `0x41fa10`-`0x420892` | video list to `net.c` |
 | `Units/net/net.c` | `0x424510`-`0x424f27` | `0x4208a0`-`0x421347` | citing function to path search |
 | `Units/d3/ts_texture.c` | `0x45f600`-`0x4616bf` | `0x45bda0`-`0x45d3ec` | texture surfaces to zlib objects |
-| `Units/d3/{d3_interface,d3_sky}.c`, `Units/d2.v1/GFX.c` | | | [moves.tsv](placement/moves.tsv) |
 
-Single-function files take the function's name; Gold vs T&L body splits stay in one file under `REBREW_GOLD` ([list](#functions-with-two-bodies)). Log moves in [moves.tsv](placement/moves.tsv).
+Single-function files take the function's name; Gold vs T&L body splits stay in one file under `REBREW_GOLD` ([list](#functions-with-two-bodies)).
 
 ### Bodies in the same file
 
@@ -152,14 +161,13 @@ and last function proven for it, so they are lower bounds:
 | 0x524610 to 0x5e9da0 | `DieGildeAddOn/game/`, unit open | mostly `he_` and dialogs; behind `loadsave.c`, so not `game/` by path order; no string names the folder |
 
 In the engine part three modules are named by allocation tags or messages, but
-no string gives their folder. Their files stay in `DieGildeAddOn/game/`:
-`ch` (`ch:`, `ch_t:`, GOLD 0x4022e0 to 0x40b8a0), `ecmd` (script commands,
-messages `ecmd_...`, GOLD 0x40b8a0 to 0x411680) and `evt` (`evt:`, `evt_t:`,
-GOLD 0x4273d0 to 0x42b720).
+no string gives their original folder. Their sources are currently grouped under
+`Units/` by module name: `Units/ch/ch.c` (`ch:`, `ch_t:`, GOLD 0x4022e0 to 0x40b8a0),
+`Units/cmd/cmd_*.c` (script commands, messages `ecmd_...`, GOLD 0x40b8a0 to 0x411680),
+and `Units/evt/evt_world.c` (`evt:`, `evt_t:`, GOLD 0x4273d0 to 0x42b720).
 
-A folder `ai` under `DieGildeAddOn/` is the same kind of question as folders for
-`ch`, `ecmd` and `evt`. The project owner decides all four, and no file moves
-before that. For `ai`:
+Similarly, `DieGildeAddOn/ai/` holds the grouped `ai_` files even though no
+string attests the folder name `ai`:
 
 - The first run of the game part (GOLDTL 0x47cf30 to 0x4bcb20) holds 314 of the
   318 `ai_` functions, in GOLD and GOLDDE 308 of 311, in GOLDDETL 306 of 311.
@@ -169,7 +177,7 @@ before that. For `ai`:
 - `ahm_ResetEntityState` stands inside the run in the clients (GOLDTL 0x47ddf0).
   In `server.dll`, which links by file name, it stands between `aemter.c` and
   `alchemistry_logic.c` (0x1000bd50), so its file name sorts between the two.
-- Against it: no string gives a path or a file name, and the run also holds 211
+- Caveat: no string gives a path or a file name, and the run also holds 211
   `gm_` and 56 `hst_` functions in GOLDTL.
 
 Files with a `d2_` or `d3_` name whose functions stand in the game part are still
@@ -220,18 +228,22 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `cm_`, `lb_` | `DieGildeAddOn/command/` | attested command and lobby units |
 | `ls_` | `DieGildeAddOn/loadsave/` | attested loadsave unit |
 | `plt_` | `DieGildeAddOn/auxillary/` | plant subsystem (see [naming prefixes](naming_conventions.md#module-prefix-system)) |
-| `gm_`, `he_`, `ai_`, `hst_`, `ahm_`, `amt_`, `ch_`, `cut_`, `gv_`, `gs_`, `lc_`, `rd_`, `sim_` | `DieGildeAddOn/game/` | attested game units |
-| `main_`, `init_`, `io_`, `sv_`, `am_`, `ob_` | `DieGildeAddOn/game/` | inferred: client entry and state; `WinMain` is there |
-| `evt_`, `ecmd_` | `DieGildeAddOn/game/` | inferred: event scripts beside their host `hst_` |
+| `gm_`, `he_`, `hst_`, `ahm_`, `amt_`, `cut_`, `gv_`, `gs_`, `lc_`, `rd_`, `sim_` | `DieGildeAddOn/game/` (and grouped `ai/`, `cutscenes/`, `messages/`, `windows/`) | attested game units and inferred subsystem splits |
+| `ai_` | `DieGildeAddOn/ai/` | inferred folder before `auxillary/plant.c` |
+| `main_`, `init_`, `io_`, `sv_`, `am_`, `ob_` | `DieGildeAddOn/main/`, `init/`, `game/` | inferred: client entry and state; `WinMain` is in `main/main.c` |
+| `ch_` | `Units/ch/` | inferred folder; tag `ch:` / `ch_t:` |
+| `ecmd_` | `Units/cmd/` | inferred folder; messages `ecmd_...` |
+| `evt_` | `Units/evt/` | inferred folder; tag `evt:` / `evt_t:` |
 | `msx_` | `Units/Msx/` | attested audio unit; music selection of the game part is in `DieGildeAddOn/game/` |
-| `sb_`, `sbs_` | `Units/Msx/` | inferred: sample banks of the audio unit |
-| `snd_`, `rt_` | `DieGildeAddOn/game/` | game part, folder by run |
+| `sb_`, `sbs_` | `Units/sb/` | inferred: sample banks of the audio unit |
+| `snd_`, `rt_` | `DieGildeAddOn/game/`, `auxillary/` | game part (`routes.c`, `sound_control.c`) |
 | `srv_` | `DieGildeAddOnServer/` | server prefix (see [naming prefixes](naming_conventions.md#module-prefix-system)); server-named files are not moved by prefix below |
 | `nt_` | `Units/net/` | attested network unit |
 | `vfs_` | `Units/vfs/` | attested VFS unit |
-| `bio_` | `Units/vfs/` | inferred from binary stream reads and the paired `bio_wr_buffer` |
-| `tr_` | `Units/Error/` | inferred from the 0x84-byte trace stack shared with `ErrorContext.c` |
-| `txt_` | `Units/vfs/` | inferred: every txt_ function loads, parses, looks up or releases text-bank data, whose type and file loader (`vfs_text.c`, `txt_loadTextFile.c`) are in the VFS unit |
+| `bio_` | `Units/bio/` | inferred from binary stream reads and the paired `bio_wr_buffer` |
+| `tr_` | `Units/trace/` | inferred from the 0x84-byte trace stack shared with `ErrorContext.c` |
+| `txt_` | `Units/text/` | inferred: text-bank loading, parsing, lookup, and release |
+| `tb_` | `Units/timer/` | inferred: timer unit |
 | `dd_` | `Units/dd_vesa/` | attested display driver unit |
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred; voice selection of the game part (`d3snd_`) is in `DieGildeAddOn/game/` |
@@ -240,9 +252,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
 | none: `d3_ClearDisplayAdapterList` to `d3_PresentFrame` (GOLDTL 0x41a2a0 to 0x41bcc9) | `Units/d8_vesa/d8_vesa.c` | Direct3D 8 counterpart of `Dd_vesa.c`: a message of `dd_Line` names `d8_vesa.c`, the registry key is `d8_vesa`; folder inferred |
 
-Files whose function is unnamed, and prefixes without a subsystem (`tb_`, `client_`,
-`gold_`, `z_`), stay in `Unassigned/`. Files a server row names are not
-moved by prefix.
+Files a server row names are not moved by prefix.
 
 ## Move, merge or split
 

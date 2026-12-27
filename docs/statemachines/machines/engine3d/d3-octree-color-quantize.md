@@ -83,8 +83,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_QuantizeImageOctree` | C source | RELOC | GOLDTL `0x0041bcd0` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
-| `d3_ReduceOctreeColors` | C source | RELOC | GOLDTL `0x0041c290` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
+| `d3_QuantizeImageOctree` | C source | EXACT | GOLDTL `0x0041bcd0` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
+| `d3_ReduceOctreeColors` | C source | EXACT | GOLDTL `0x0041c290` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
 
 ## Notes
 

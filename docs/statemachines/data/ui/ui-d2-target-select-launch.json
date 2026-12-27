@@ -189,7 +189,7 @@
         "d2_SelectBetriebsPruefungTarget"
       ],
       "doc": "Zollkasse: filter 0xa0744300, any size, and the pick goes to d2_SelectBetriebsPruefungTarget (business audit target).",
-      "src": "d2_StartZollkasseTargetSelect:13"
+      "src": "d2_StartZollkasseTargetSelect:?"
     },
     {
       "from": "check",

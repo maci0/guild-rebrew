@@ -81,9 +81,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateSoundSources` | C source | RELOC | GOLDTL `0x00418e00` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
-| `d3_UpdateSoundSourceVolume` | C source | RELOC | GOLDDETL `0x00416e10` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
-| `d3_UpdateSoundSourcePan` | C source | RELOC | GOLDTL `0x00418fb0` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3snd_UpdateSoundSources` | C source | EXACT | GOLDTL `0x00418e00` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3_UpdateSoundSourceVolume` | C source | EXACT | GOLDDETL `0x00416e10` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3_UpdateSoundSourcePan` | C source | EXACT | GOLDTL `0x00418fb0` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
 
 ## Notes
 

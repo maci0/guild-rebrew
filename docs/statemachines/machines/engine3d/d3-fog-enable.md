@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetFog` | C source | RELOC | GOLDTL `0x00438920` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_SetFogRange` | C source | RELOC | GOLDTL `0x00438840` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_SetFog` | C source | RELOC | GOLD `0x0043a6f0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_SetFog` | C source | EXACT | GOLDTL `0x00438920` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_SetFogRange` | C source | EXACT | GOLDTL `0x00438840` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_SetFog` | C source | EXACT | GOLD `0x0043a6f0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

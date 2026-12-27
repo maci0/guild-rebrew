@@ -48,8 +48,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not loaded | load | `!driver_open` | Not loaded | Without a sound effect driver the caller gets the shared null bank and nothing is read. |  |  | `sb_LoadSampleBank:11` |
 | 1 | Not loaded | load | `driver_open && !file_ok` | Not loaded | The file is missing or short, or the record cannot be allocated. The caller gets 0; a missing file only formats an error text that is never shown. |  | `fopen` `m_alloc` `m_FreeTracked` | `sb_LoadSampleBank:18` |
-| 2 | Not loaded | load | `driver_open && file_ok` | Loaded | The bank is appended to the end of the list with one reference. With preload every sample's sound data is read at once. | `refs = 1`<br>`loaded = preload ? sample_count : 0` | `fopen` `m_alloc` `sb_GetLastBank` `sb_LoadEntry` | `sb_LoadSampleBank:43` |
-| 3 | Loaded | load | `driver_open` | Loaded | A bank whose stored path contains the requested name is already loaded; it gains a reference and the file is not read again. | `refs++` | `sb_FindBankByPath` | `sb_LoadSampleBank:63` |
+| 2 | Not loaded | load | `driver_open && file_ok` | Loaded | The bank is appended to the end of the list with one reference. With preload every sample's sound data is read at once. | `refs = 1`<br>`loaded = preload ? sample_count : 0` | `fopen` `m_alloc` `sb_GetLastBank` `sb_LoadEntry` | `sb_LoadSampleBank:48` |
+| 3 | Loaded | load | `driver_open` | Loaded | A bank whose stored path contains the requested name is already loaded; it gains a reference and the file is not read again. | `refs++` | `sb_FindBankByPath` | `sb_LoadSampleBank:68` |
 | 4 | Not loaded | release | `driver_open` | Not loaded | The handle is not in the list; nothing happens. | `ret = 0` |  | `sb_ReleaseSampleBank:36` |
 | 5 | Loaded | release | `!driver_open` | Loaded | Without a sound effect driver release does nothing and reports 1. | `ret = 1` |  | `sb_ReleaseSampleBank:18` |
 | 6 | Loaded | release | `refs > 1` | Loaded | Another user still holds the bank, so only the reference count drops. | `refs--`<br>`ret = 0` |  | `sb_ReleaseSampleBank:38` |
@@ -86,13 +86,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_LoadSampleBank` | C source | RELOC | GOLD `0x00426950` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_ReleaseSampleBank` | C source | RELOC | GOLDTL `0x004230e0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `snd_ReleaseAllSampleBanks` | C source | RELOC | GOLDTL `0x004232f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_FindOldestUnusedSample` | C source | RELOC | GOLDTL `0x004227c0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_EnsureSampleMemory` | C source | RELOC | GOLDTL `0x00422910` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_LoadEntry` | C source | RELOC | GOLDTL `0x00422ad0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_LoadSampleBank` | C source | EXACT | GOLDTL `0x00422dc0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_LoadSampleBank` | C source | EXACT | GOLD `0x00426950` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_ReleaseSampleBank` | C source | EXACT | GOLDTL `0x004230e0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `snd_ReleaseAllSampleBanks` | C source | EXACT | GOLDTL `0x004232f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_FindOldestUnusedSample` | C source | EXACT | GOLDTL `0x004227c0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_EnsureSampleMemory` | C source | EXACT | GOLDTL `0x00422910` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_LoadEntry` | C source | EXACT | GOLDTL `0x00422ad0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Notes
 

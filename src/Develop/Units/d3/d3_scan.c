@@ -9,7 +9,14 @@
 #endif
 /* clang-format on */
 
+#if defined(REBREW_GOLD)
+int d3_RasterLeftStepZ;
+int d3_RasterLeftXStep;
+int d3_RasterLeftZ;
+int d3_RasterRightXStep;
+#else
 extern int d3_RasterLeftStepZ;
+#endif
 
 #if defined(REBREW_GOLD)
 #define RASTERIZE_ROWS d3_RasterizeHeightRows
@@ -17,17 +24,17 @@ extern int d3_RasterLeftStepZ;
 #define NEXT_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2])
 #define PREVIOUS_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2 + 1])
 #define STEP_Z d3_RasterLeftStepZ
-#define GRID (*(char**) &d3_scan_Storage.d3_RasterHeightGrid)
+#define GRID (*(char**) &D3_RASTER_HEIGHT_GRID)
 #define HEIGHTS (*(unsigned char**) &d3_ScanHeadStorage.d3_RasterRowOffset)
 #define RECORD_SIZE 0x1c
 
 extern int d3_RasterGridRadius;
-extern int d3_RasterRowWidth;
-extern int d3_ShadowRasterColor;
+int d3_RasterRowWidth;
+int d3_ShadowRasterColor;
 extern int dd_SurfacePitch;
 extern int dd_SurfacePitchPixels;
 extern unsigned char d3_ShadowRows8Bit;
-extern unsigned short* d3_RasterOutput16;
+unsigned short* d3_RasterOutput16;
 extern void* dd_LockedPixels;
 void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY);
 void d3_SetupShadowLeftEdgeStep(int top, int bottom);
@@ -72,7 +79,12 @@ void d3_FillDiamondAreaIfHeight(
 );
 #endif
 
+#if defined(REBREW_GOLD)
+int d3_RasterHeightParam[6];
+int d3_RasterHeightGrid;
+#else
 D3_SCAN_STORAGE d3_scan_Storage;
+#endif
 
 #if defined(REBREW_GOLD)
 unsigned char d3_ShadowRows8Bit;
@@ -92,14 +104,13 @@ void d3_SetupRightEdgeStep(int topIdx, int botIdx)
 	dy = d3_ScanVertexY[botIdx] - d3_ScanVertexY[topIdx];
 	if (dy < 0x10000) {
 		dy = 0x40000000 / dy;
-		d3_ModelListTables.d3_RasterRightXStep = imul14(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
+		D3_RASTER_RIGHT_X_STEP = imul14(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
 	}
 	else {
-		d3_ModelListTables.d3_RasterRightXStep = idiv16(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
+		D3_RASTER_RIGHT_X_STEP = idiv16(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
 	}
 	prestep = ((d3_ScanVertexY[topIdx] + 0xffff) & ~0xffff) - d3_ScanVertexY[topIdx];
-	d3_FrameDepthBuffers.d3_RasterRightX =
-		d3_ScanVertexX[topIdx] + imul16(prestep, d3_ModelListTables.d3_RasterRightXStep);
+	d3_FrameDepthBuffers.d3_RasterRightX = d3_ScanVertexX[topIdx] + imul16(prestep, D3_RASTER_RIGHT_X_STEP);
 #else
 	int yTop;
 	int xTop;
@@ -109,13 +120,13 @@ void d3_SetupRightEdgeStep(int topIdx, int botIdx)
 	xTop = d3_ScanVertexX[topIdx];
 	if (dy < 0x10000) {
 		dy = 0x40000000 / dy;
-		d3_ModelListTables.d3_RasterRightXStep = imul14(d3_ScanVertexX[botIdx] - xTop, dy);
+		D3_RASTER_RIGHT_X_STEP = imul14(d3_ScanVertexX[botIdx] - xTop, dy);
 	}
 	else {
-		d3_ModelListTables.d3_RasterRightXStep = idiv16(d3_ScanVertexX[botIdx] - xTop, dy);
+		D3_RASTER_RIGHT_X_STEP = idiv16(d3_ScanVertexX[botIdx] - xTop, dy);
 	}
 	prestep = ((yTop + 0xffff) & ~0xffff) - yTop;
-	d3_FrameDepthBuffers.d3_RasterRightX = xTop + imul16(prestep, d3_ModelListTables.d3_RasterRightXStep);
+	d3_FrameDepthBuffers.d3_RasterRightX = xTop + imul16(prestep, D3_RASTER_RIGHT_X_STEP);
 #endif
 }
 
@@ -138,14 +149,14 @@ void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int u
 	}
 	if (hasHeight) {
 		if (flags & 2) {
-			cb = d3_RasterizeHeightSpanAndMarkGrid;
+			cb = (void (*)(int, int, int, int, int, int, int, int, int, int)) d3_RasterizeHeightSpanAndMarkGrid;
 		}
 		else {
-			cb = d3_FillDiamondAreaIfHeight;
+			cb = (void (*)(int, int, int, int, int, int, int, int, int, int)) d3_FillDiamondAreaIfHeight;
 		}
 	}
 	else {
-		cb = d3_RasterizeFlatHeightSpan;
+		cb = (void (*)(int, int, int, int, int, int, int, int, int, int)) d3_RasterizeFlatHeightSpan;
 	}
 	if (count <= 0) {
 		return;
@@ -155,7 +166,7 @@ void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int u
 		d3_SceneCtxData.g_10529c0 = ((d3_FrameDepthBuffers.d3_RasterRightX + 0xffff) >> 16) - leftInt;
 		if (d3_SceneCtxData.g_10529c0 > 0) {
 			cb((((leftInt << 16) - d3_FrameDepthBuffers.d3_RasterLeftX) * d3_SceneCtxData.d3_RasterSpanZStep >> 16) +
-				   d3_ModelListTables.d3_RasterLeftZ,
+				   D3_RASTER_LEFT_Z,
 			   d3_SceneCtxData.d3_RasterSpanZStep,
 			   mode,
 			   d3_SceneCtxData.g_10529c0,
@@ -166,11 +177,9 @@ void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int u
 			   stride,
 			   d3_scan_Storage.d3_RasterHeightParam);
 		}
-		d3_FrameDepthBuffers.d3_RasterLeftX =
-			d3_FrameDepthBuffers.d3_RasterLeftX + d3_ModelListTables.d3_RasterLeftXStep;
-		d3_FrameDepthBuffers.d3_RasterRightX =
-			d3_FrameDepthBuffers.d3_RasterRightX + d3_ModelListTables.d3_RasterRightXStep;
-		d3_ModelListTables.d3_RasterLeftZ = d3_ModelListTables.d3_RasterLeftZ + d3_ModelListTables.d3_RasterLeftZStep;
+		d3_FrameDepthBuffers.d3_RasterLeftX = d3_FrameDepthBuffers.d3_RasterLeftX + D3_RASTER_LEFT_X_STEP;
+		d3_FrameDepthBuffers.d3_RasterRightX = d3_FrameDepthBuffers.d3_RasterRightX + D3_RASTER_RIGHT_X_STEP;
+		D3_RASTER_LEFT_Z = D3_RASTER_LEFT_Z + d3_ModelListTables.d3_RasterLeftZStep;
 		d3_ScanHeadStorage.d3_RasterRowOffset = d3_ScanHeadStorage.d3_RasterRowOffset + stride;
 		i++;
 	} while (i < count);
@@ -296,18 +305,17 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 	dy = d3_ScanVertexY[botIdx] - d3_ScanVertexY[topIdx];
 	if (dy < 0x10000) {
 		slope = 0x40000000 / dy;
-		d3_ModelListTables.d3_RasterLeftXStep = imul14(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], slope);
+		D3_RASTER_LEFT_X_STEP = imul14(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], slope);
 		STEP_Z =
 			imul14(d3_ScanHeadStorage.d3_RasterVertexZ[botIdx] - d3_ScanHeadStorage.d3_RasterVertexZ[topIdx], slope);
 	}
 	else {
-		d3_ModelListTables.d3_RasterLeftXStep = idiv16(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
+		D3_RASTER_LEFT_X_STEP = idiv16(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
 		STEP_Z = idiv16(d3_ScanHeadStorage.d3_RasterVertexZ[botIdx] - d3_ScanHeadStorage.d3_RasterVertexZ[topIdx], dy);
 	}
 	prestep = ((d3_ScanVertexY[topIdx] + 0xffff) & ~0xffff) - d3_ScanVertexY[topIdx];
-	d3_FrameDepthBuffers.d3_RasterLeftX =
-		d3_ScanVertexX[topIdx] + imul16(prestep, d3_ModelListTables.d3_RasterLeftXStep);
-	d3_ModelListTables.d3_RasterLeftZ = d3_ScanHeadStorage.d3_RasterVertexZ[topIdx] + imul16(prestep, STEP_Z);
+	d3_FrameDepthBuffers.d3_RasterLeftX = d3_ScanVertexX[topIdx] + imul16(prestep, D3_RASTER_LEFT_X_STEP);
+	D3_RASTER_LEFT_Z = d3_ScanHeadStorage.d3_RasterVertexZ[topIdx] + imul16(prestep, STEP_Z);
 }
 
 /* ADDRESS: GOLD 0x00459f80 */
@@ -394,7 +402,7 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 			lastGrid = GRID;
 			if (flags & 2) {
 				d3_FillHeightSpan(
-					d3_ModelListTables.d3_RasterLeftZ +
+					D3_RASTER_LEFT_Z +
 						imul16((left << 16) - d3_FrameDepthBuffers.d3_RasterLeftX, d3_SceneCtxData.d3_RasterSpanZStep),
 					d3_RasterRowWidth,
 					HEIGHTS + left,
@@ -429,9 +437,9 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 				d3_FillVertexRecordValues(value, d3_RasterRowWidth, (int*) (GRID + left * RECORD_SIZE));
 			}
 		}
-		d3_FrameDepthBuffers.d3_RasterLeftX += d3_ModelListTables.d3_RasterLeftXStep;
-		d3_FrameDepthBuffers.d3_RasterRightX += d3_ModelListTables.d3_RasterRightXStep;
-		d3_ModelListTables.d3_RasterLeftZ += d3_RasterLeftStepZ;
+		d3_FrameDepthBuffers.d3_RasterLeftX += D3_RASTER_LEFT_X_STEP;
+		d3_FrameDepthBuffers.d3_RasterRightX += D3_RASTER_RIGHT_X_STEP;
+		D3_RASTER_LEFT_Z += d3_RasterLeftStepZ;
 		HEIGHTS += stride;
 		GRID += stride * RECORD_SIZE;
 	}
@@ -573,7 +581,7 @@ void d3_RasterizeHeightTriangle(
 		d3_SetupRightEdgeStep(upper2, lower2);
 		d3_ScanHeadStorage.d3_RasterRowOffset = ((ymin + 0xffff) >> 16) * size + base;
 #ifdef REBREW_GOLD
-		d3_scan_Storage.d3_RasterHeightGrid = ((ymin + 0xffff) >> 16) * size * 28 + grid;
+		D3_RASTER_HEIGHT_GRID = ((ymin + 0xffff) >> 16) * size * 28 + grid;
 		d3_RasterGridRadius = r;
 		ymin = (ymin + 0xffff) >> 16;
 		flip = d3_ScanVertexY[i] < d3_ScanVertexY[lower2];
@@ -596,7 +604,7 @@ void d3_RasterizeHeightTriangle(
 		d3_SetupRightEdgeStep(upper2, lower2);
 		d3_ScanHeadStorage.d3_RasterRowOffset = ((ymin + 0xffff) >> 16) * size + base;
 #ifdef REBREW_GOLD
-		d3_scan_Storage.d3_RasterHeightGrid = ((ymin + 0xffff) >> 16) * size * 28 + grid;
+		D3_RASTER_HEIGHT_GRID = ((ymin + 0xffff) >> 16) * size * 28 + grid;
 		d3_RasterGridRadius = r;
 		ymin = (ymin + 0xffff) >> 16;
 		flip = d3_ScanVertexY[i] < d3_ScanVertexY[lower2];
@@ -648,14 +656,13 @@ void d3_SetupShadowLeftEdgeStep(int topIdx, int botIdx)
 	dy = d3_ScanVertexY[botIdx] - d3_ScanVertexY[topIdx];
 	if (dy < 0x10000) {
 		dy = 0x40000000 / dy;
-		d3_ModelListTables.d3_RasterLeftXStep = imul14(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
+		D3_RASTER_LEFT_X_STEP = imul14(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
 	}
 	else {
-		d3_ModelListTables.d3_RasterLeftXStep = idiv16(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
+		D3_RASTER_LEFT_X_STEP = idiv16(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
 	}
 	prestep = ((d3_ScanVertexY[topIdx] + 0xffff) & ~0xffff) - d3_ScanVertexY[topIdx];
-	d3_FrameDepthBuffers.d3_RasterLeftX =
-		d3_ScanVertexX[topIdx] + imul16(prestep, d3_ModelListTables.d3_RasterLeftXStep);
+	d3_FrameDepthBuffers.d3_RasterLeftX = d3_ScanVertexX[topIdx] + imul16(prestep, D3_RASTER_LEFT_X_STEP);
 }
 
 /* Inferred: fills successive triangle spans in the selected 8/16-bit target. */
@@ -690,8 +697,8 @@ void d3_FillFlatTriangleRows(int rows)
 				/* clang-format on */
 #endif
 			}
-			d3_FrameDepthBuffers.d3_RasterLeftX += d3_ModelListTables.d3_RasterLeftXStep;
-			d3_FrameDepthBuffers.d3_RasterRightX += d3_ModelListTables.d3_RasterRightXStep;
+			d3_FrameDepthBuffers.d3_RasterLeftX += D3_RASTER_LEFT_X_STEP;
+			d3_FrameDepthBuffers.d3_RasterRightX += D3_RASTER_RIGHT_X_STEP;
 			d3_ScanHeadStorage.d3_RasterRowOffset += dd_SurfacePitch;
 		}
 	}
@@ -719,8 +726,8 @@ void d3_FillFlatTriangleRows(int rows)
 				/* clang-format on */
 #endif
 			}
-			d3_FrameDepthBuffers.d3_RasterLeftX += d3_ModelListTables.d3_RasterLeftXStep;
-			d3_FrameDepthBuffers.d3_RasterRightX += d3_ModelListTables.d3_RasterRightXStep;
+			d3_FrameDepthBuffers.d3_RasterLeftX += D3_RASTER_LEFT_X_STEP;
+			d3_FrameDepthBuffers.d3_RasterRightX += D3_RASTER_RIGHT_X_STEP;
 			d3_RasterOutput16 += dd_SurfacePitchPixels;
 		}
 	}
@@ -851,18 +858,17 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 	dy = d3_ScanVertexY[botIdx] - d3_ScanVertexY[topIdx];
 	if (dy < 0x10000) {
 		slope = 0x40000000 / dy;
-		d3_ModelListTables.d3_RasterLeftXStep = imul14(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], slope);
+		D3_RASTER_LEFT_X_STEP = imul14(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], slope);
 		STEP_Z =
 			imul14(d3_ScanHeadStorage.d3_RasterVertexZ[botIdx] - d3_ScanHeadStorage.d3_RasterVertexZ[topIdx], slope);
 	}
 	else {
-		d3_ModelListTables.d3_RasterLeftXStep = idiv16(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
+		D3_RASTER_LEFT_X_STEP = idiv16(d3_ScanVertexX[botIdx] - d3_ScanVertexX[topIdx], dy);
 		STEP_Z = idiv16(d3_ScanHeadStorage.d3_RasterVertexZ[botIdx] - d3_ScanHeadStorage.d3_RasterVertexZ[topIdx], dy);
 	}
 	prestep = ((d3_ScanVertexY[topIdx] + 0xffff) & ~0xffff) - d3_ScanVertexY[topIdx];
-	d3_FrameDepthBuffers.d3_RasterLeftX =
-		d3_ScanVertexX[topIdx] + imul16(prestep, d3_ModelListTables.d3_RasterLeftXStep);
-	d3_ModelListTables.d3_RasterLeftZ = d3_ScanHeadStorage.d3_RasterVertexZ[topIdx] + imul16(prestep, STEP_Z);
+	d3_FrameDepthBuffers.d3_RasterLeftX = d3_ScanVertexX[topIdx] + imul16(prestep, D3_RASTER_LEFT_X_STEP);
+	D3_RASTER_LEFT_Z = d3_ScanHeadStorage.d3_RasterVertexZ[topIdx] + imul16(prestep, STEP_Z);
 }
 
 #endif

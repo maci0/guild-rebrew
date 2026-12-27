@@ -1252,7 +1252,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
-      "src": "gm_HandleMsg1aDropFavor:23"
+      "src": "gm_HandleMsg1aDropFavor:22"
     },
     {
       "from": "op-1a",
@@ -1266,7 +1266,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. A message tells the entity.",
-      "src": "gm_HandleMsg1aDropFavor:30"
+      "src": "gm_HandleMsg1aDropFavor:29"
     },
     {
       "from": "route",

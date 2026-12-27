@@ -108,10 +108,6 @@ void d2_DestroyForm(int);
 static char bookmark_form_name[] = "special\\geb_hotkeys";
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_GuiElementTable)
 #define BOOKMARK_FORM_NAME ((int) bookmark_form_name)
-#elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x577b50, paired with GOLDTL operands (D18) */
-static char bookmark_form_name[] = "special\\geb_hotkeys";
-#define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))
-#define BOOKMARK_FORM_NAME ((int) bookmark_form_name)
 #else
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))
 #define BOOKMARK_FORM_NAME ((int) "special\\geb_hotkeys")
@@ -269,7 +265,7 @@ void d2_RunGebHotkeysDialog(void)
 	int scroll_text_id;
 	char label_text[0x100];
 
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 	radio_group_id = -1;
 	previous_selection = -1;
 #else

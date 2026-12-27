@@ -157,7 +157,7 @@ struct VIDEO_PUMP_MSG {
 	long y;
 };
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef int(__stdcall* VIDEO_PAUSE_FN)(int*);
 
 typedef int(__stdcall* VIDEO_STOP_FN)(void*);
@@ -192,7 +192,7 @@ struct Events {
 	EventsVtbl* vtbl;
 };
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct VIDEO_WIN_VIS_IFACE VIDEO_WIN_VIS_IFACE;
 
 /* SIZE 0x4 */
@@ -365,7 +365,7 @@ LRESULT CALLBACK VideoWindowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0041e600 */
 void main_InitVideoWindowNoop(void)
 {
@@ -924,7 +924,7 @@ int PlayVideo(int id)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0041f460 */
 int PauseVideo(int* videoId)
 {
@@ -992,7 +992,7 @@ long PollVideoEvents(int id, long* event_parameter_1, long* event_parameter_2)
 	return event_code;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 int SetVideoUserData(int id, int data)
 {
 	VIDEO_LIST_NODE* node;
@@ -1022,7 +1022,7 @@ int CloseVideo(int id)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0041f620 */
 void main_FinalizeVideoCloseNoop(void)
 {
@@ -1246,7 +1246,7 @@ char* FindVideoByWindow(void* hwnd)
 	return result;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0041fa00 */
 int __stdcall exit_handler(int a, int b, int c)
 {

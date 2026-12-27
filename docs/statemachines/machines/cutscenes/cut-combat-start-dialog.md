@@ -80,7 +80,7 @@ stateDiagram-v2
 | 8 | Victim's escape page | pay50 |  | Escape roll | The victim drops half of the goods. | `offer = 50` |  | `cut_RunCombatStartDialog:217` |
 | 9 | Victim's escape page | pay90 |  | Escape roll | The victim drops the largest share. The page shows 80 percent, the code hands over 90. | `offer = 90` |  | `cut_RunCombatStartDialog:220` |
 | 10 | Victim's escape page | fight | `escorts > 0` | Fight | The victim chooses to fight. | `answer = 1` |  | `cut_RunCombatStartDialog:207` |
-| 11 | Victim's escape page | right-click |  | Fight | The page is closed by right click without a choice. The return value is 0, but cut_CombatResolved stays clear, so the battle is fought. | `answer = 0` |  | `cut_RunCombatStartDialog:201` |
+| 11 | Victim's escape page | right-click |  | Fight | The page is closed by right click without a choice. The return value is 0, but cut_CombatResolved stays clear, so the battle is fought. | `answer = 0` |  | `cut_RunCombatStartDialog:?` |
 | 12 | Computer victim decides | automatic | `(escorts == 0 \|\| ai_roll5 > escort_level) && ai_roll4 == 0` | Escape roll | No escorts, or the 0..4 roll is above the escort level: drop 10 percent. | `offer = 10` |  | `cut_RunCombatStartDialog:266` |
 | 13 | Computer victim decides | automatic | `(escorts == 0 \|\| ai_roll5 > escort_level) && ai_roll4 == 1` | Escape roll | Same test, roll 1: drop 90 percent. | `offer = 90` |  | `cut_RunCombatStartDialog:269` |
 | 14 | Computer victim decides | automatic | `escorts == 0 \|\| ai_roll5 > escort_level` | Escape roll | Same test, roll 2 or 3: drop 50 percent. | `offer = 50` |  | `cut_RunCombatStartDialog:272` |
@@ -121,7 +121,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunCombatStartDialog` | C source | RELOC | GOLDTL `0x004d5940` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cut_RunCombatStartDialog` | C source | EXACT | GOLDTL `0x004d5940` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

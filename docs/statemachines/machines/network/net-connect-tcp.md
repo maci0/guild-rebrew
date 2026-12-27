@@ -105,8 +105,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ConnectTcp` | C source | RELOC | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `nt_ConnectTcp` | C source | RELOC | GOLD `0x00424990` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_ConnectTcp` | C source | EXACT | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_ConnectTcp` | C source | EXACT | GOLD `0x00424990` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 
 ## Notes
 

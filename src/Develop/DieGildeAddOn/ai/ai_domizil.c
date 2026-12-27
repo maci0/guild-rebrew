@@ -91,11 +91,11 @@ typedef struct Req {
 	int pad;
 } Req;
 
-int gm_StartFilteredEntitySearch(int a, int b, int c, int d, int id);
+void* gm_StartFilteredEntitySearch(int a, int b, int c, int d, int id);
 int he_StartHandlungSearch(int, ...);
 int gm_CalcBuildingCost(char*, int);
 int gm_SumQueryEntryValues(int, unsigned char);
-int ai_PrepareBuildSite(int, char*, int, int*, int*, int);
+int ai_PrepareBuildSite(int, char*, int, void*, void*, int);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 
 void cm_SendLogAction(char* s);
@@ -158,7 +158,7 @@ int gm_CheckDomizilActionState(ENTITY_RECORD* entity, int* out)
 	if (entity->entity_state == 3) {
 		return 0;
 	}
-	r = gm_StartFilteredEntitySearch(2, 5, 0x1e, 4, entity->entity_index);
+	r = (int) gm_StartFilteredEntitySearch(2, 5, 0x1e, 4, entity->entity_index);
 	if (out) {
 		*out = r;
 	}
@@ -194,7 +194,7 @@ int ai_StartDomizil(
 	DOMIZIL_REQUEST* site_request_source;
 	char* entity = actor_or_home;
 
-	if (gm_CheckDomizilActionState(actor_or_home, &actor_or_home) && action_phase == 0 &&
+	if (gm_CheckDomizilActionState((ENTITY_RECORD*) actor_or_home, (int*) &actor_or_home) && action_phase == 0 &&
 		(action_code == 0x40 || action_code == 0) &&
 		he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entity) == 0) {
 		if (actor_or_home != 0) {
@@ -329,16 +329,16 @@ int ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2)
 	}
 	switch (gm_RandomMod(4)) {
 	case 0:
-		r = ai_PrepareSecretRoomAction0(e, &a, &b);
+		r = ai_PrepareSecretRoomAction0(e, (char*) &a, (char*) &b);
 		break;
 	case 1:
-		r = ai_SetupSecretRoomMode1(e, &a, &b);
+		r = ai_SetupSecretRoomMode1(e, (char*) &a, (char*) &b);
 		break;
 	case 2:
-		r = ai_SetupSecretRoomMode2(e, &a, &b);
+		r = ai_SetupSecretRoomMode2(e, (char*) &a, (char*) &b);
 		break;
 	case 3:
-		r = ai_SetupSecretRoomMode3(e, &a, &b);
+		r = ai_SetupSecretRoomMode3((Ent*) e, (char*) &a, (char*) &b);
 		break;
 	default:
 		return 0;
@@ -1117,7 +1117,7 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 		if (s == 0) {
 			return 0;
 		}
-		t = gm_QueryEntities(s->children, 2, 6, 0, *(int*) (p + 4));
+		t = (char*) gm_QueryEntities(s->children, 2, 6, 0, *(int*) (p + 4));
 		if (t == 0 || *(int*) (t + 0xe) <= 1) {
 			return 0;
 		}
@@ -1139,7 +1139,7 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 		request.arg = *(int*) (q + 8);
 		request.dir = 0;
 		request.pad = 0;
-		if (gm_UseSpecialObject(e, &request) == 1) {
+		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &request) == 1) {
 			if (request.dir == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3];

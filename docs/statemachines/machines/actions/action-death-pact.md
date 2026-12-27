@@ -154,11 +154,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDeathPact` | native disassembly | RELOC | GOLDTL `0x00578ed0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_StartDeathPact` | native disassembly | RELOC | GOLDTL `0x00578e10` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_AcceptDeathPactPayment` | C source | RELOC | GOLDTL `0x00579390` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_DeclineDeathPactPayment` | C source | RELOC | GOLDTL `0x00579410` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunDeathPact` | native disassembly | EXACT | GOLDTL `0x00578ed0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartDeathPact` | native disassembly | EXACT | GOLDTL `0x00578e10` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_AcceptDeathPactPayment` | C source | EXACT | GOLDTL `0x00579390` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_DeclineDeathPactPayment` | C source | EXACT | GOLDTL `0x00579410` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 

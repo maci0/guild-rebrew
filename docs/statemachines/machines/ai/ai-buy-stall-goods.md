@@ -63,21 +63,21 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | call | `done` | Idle | The purchases of this round are done already. |  |  | `ai_UpgradeMasterBuilding:24` |
-| 1 | Idle | call | `hour != 7 && hour != 0xc && hour != 0x12` | Idle | Not a purchase hour; the hour latch is released. | `hour_latch = 0` |  | `ai_UpgradeMasterBuilding:29` |
-| 2 | Idle | call | `hour_latch` | Idle | The check already ran in this hour. |  |  | `ai_UpgradeMasterBuilding:32` |
-| 3 | Idle | call |  | Owner state and bit 8 | One of the three purchase hours: the check starts. | `hour_latch = 1`<br>`budget = budget_in`<br>`msg_repair = 0`<br>`msg_component = 0` |  | `ai_UpgradeMasterBuilding:36` |
-| 4 | Owner state and bit 8 | automatic | `owner_state != 6 && owner_state != 7` | Idle | The building belongs to a computer player or nobody; nothing is bought here. |  |  | `ai_UpgradeMasterBuilding:38` |
-| 5 | Owner state and bit 8 | automatic | `!f1b4_bit8` | Idle | The master lacks the permission bit; nothing is bought. |  |  | `ai_UpgradeMasterBuilding:41` |
-| 6 | Owner state and bit 8 | automatic |  | Repair needed and affordable? | The master may spend; repair comes first. |  |  | `ai_UpgradeMasterBuilding:44` |
-| 7 | Repair needed and affordable? | automatic | `condition < roll + 0x4b && budget * 3 > repair_cost * 4` | Pay for repair | The building is worn and the master can afford the repair (the code tests budget * 0.75 > cost in floats). |  | `gm_GetEntityMood` `gm_RandomMod` `gm_CalculateGebaeudeValue` | `ai_UpgradeMasterBuilding:50` |
-| 8 | Repair needed and affordable? | automatic |  | Search missing component | The building is in order or the repair is too expensive. |  |  | `ai_UpgradeMasterBuilding:78` |
-| 9 | Pay for repair | automatic |  | Search missing component | The repair (Gebaeude reparieren) is ordered and paid. |  | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` `gm_GetEntityTableEntry` | `ai_UpgradeMasterBuilding:75` |
-| 10 | Search missing component | automatic | `!missing_component` | Idle | The building has all its components. The done bit is not set, so the next purchase hour checks again. |  |  | `ai_UpgradeMasterBuilding:136` |
-| 11 | Search missing component | automatic |  | Holder present and affordable? | A component the building type should have is missing. |  | `gm_QueryEntities` | `ai_UpgradeMasterBuilding:140` |
-| 12 | Holder present and affordable? | automatic | `holder_found && budget > component_price * 3` | Buy component | The building holds the placeholder and the extension is affordable. |  | `eval_ObjektPreis2Credits` | `ai_UpgradeMasterBuilding:143` |
-| 13 | Holder present and affordable? | automatic |  | Set done bit | The building holds no placeholder for the extension, or the extension costs a third of the budget or more; the master does not try again this round. The price is looked up whenever the placeholder exists. |  | `eval_ObjektPreis2Credits` | `ai_UpgradeMasterBuilding:176` |
-| 14 | Buy component | automatic |  | Set done bit | The component is ordered and paid. |  | `gm_GetEntityTableEntry` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_UpgradeMasterBuilding:173` |
-| 15 | Set done bit | automatic |  | Idle | The master has dealt with the repair and the missing component of its building and goes back to other work. The done bit keeps it from spending again this round. |  |  | `ai_UpgradeMasterBuilding:176` |
+| 1 | Idle | call | `hour != 7 && hour != 0xc && hour != 0x12` | Idle | Not a purchase hour; the hour latch is released. | `hour_latch = 0` |  | `ai_UpgradeMasterBuilding:30` |
+| 2 | Idle | call | `hour_latch` | Idle | The check already ran in this hour. |  |  | `ai_UpgradeMasterBuilding:33` |
+| 3 | Idle | call |  | Owner state and bit 8 | One of the three purchase hours: the check starts. | `hour_latch = 1`<br>`budget = budget_in`<br>`msg_repair = 0`<br>`msg_component = 0` |  | `ai_UpgradeMasterBuilding:37` |
+| 4 | Owner state and bit 8 | automatic | `owner_state != 6 && owner_state != 7` | Idle | The building belongs to a computer player or nobody; nothing is bought here. |  |  | `ai_UpgradeMasterBuilding:39` |
+| 5 | Owner state and bit 8 | automatic | `!f1b4_bit8` | Idle | The master lacks the permission bit; nothing is bought. |  |  | `ai_UpgradeMasterBuilding:42` |
+| 6 | Owner state and bit 8 | automatic |  | Repair needed and affordable? | The master may spend; repair comes first. |  |  | `ai_UpgradeMasterBuilding:45` |
+| 7 | Repair needed and affordable? | automatic | `condition < roll + 0x4b && budget * 3 > repair_cost * 4` | Pay for repair | The building is worn and the master can afford the repair (the code tests budget * 0.75 > cost in floats). |  | `gm_GetEntityMood` `gm_RandomMod` `gm_CalculateGebaeudeValue` | `ai_UpgradeMasterBuilding:51` |
+| 8 | Repair needed and affordable? | automatic |  | Search missing component | The building is in order or the repair is too expensive. |  |  | `ai_UpgradeMasterBuilding:83` |
+| 9 | Pay for repair | automatic |  | Search missing component | The repair (Gebaeude reparieren) is ordered and paid. |  | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` `gm_GetEntityTableEntry` | `ai_UpgradeMasterBuilding:80` |
+| 10 | Search missing component | automatic | `!missing_component` | Idle | The building has all its components. The done bit is not set, so the next purchase hour checks again. |  |  | `ai_UpgradeMasterBuilding:141` |
+| 11 | Search missing component | automatic |  | Holder present and affordable? | A component the building type should have is missing. |  | `gm_QueryEntities` | `ai_UpgradeMasterBuilding:145` |
+| 12 | Holder present and affordable? | automatic | `holder_found && budget > component_price * 3` | Buy component | The building holds the placeholder and the extension is affordable. |  | `eval_ObjektPreis2Credits` | `ai_UpgradeMasterBuilding:148` |
+| 13 | Holder present and affordable? | automatic |  | Set done bit | The building holds no placeholder for the extension, or the extension costs a third of the budget or more; the master does not try again this round. The price is looked up whenever the placeholder exists. |  | `eval_ObjektPreis2Credits` | `ai_UpgradeMasterBuilding:185` |
+| 14 | Buy component | automatic |  | Set done bit | The component is ordered and paid. |  | `gm_GetEntityTableEntry` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_UpgradeMasterBuilding:182` |
+| 15 | Set done bit | automatic |  | Idle | The master has dealt with the repair and the missing component of its building and goes back to other work. The done bit keeps it from spending again this round. |  |  | `ai_UpgradeMasterBuilding:185` |
 
 ## Events
 
@@ -109,7 +109,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpgradeMasterBuilding` | C source | RELOC | GOLDTL `0x00487470` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_UpgradeMasterBuilding` | C source | EXACT | GOLDTL `0x00487470` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Sub-machines
 
@@ -120,6 +120,6 @@ stateDiagram-v2
 
 - The function is byte matched (RELOC) in GOLD, GOLDTL and GOLDDETL, so the C body is the evidence. The three editions differ only in the entity table base address.
 - The header comment in the C file describes a trade partner pick for a market stall. The code does not do that; this machine follows the code.
-- The purchase is a building extension (Ausbau). The prototype's component list holds placeholder items (object kind 2 or 6, cand) and the extension items (other kinds, found). The kind 2 message carries the extension id at +0x58 and the instance id of the placeholder the building holds at +0x5c (gm_QueryEntities(list, 1, 0, cand)). Its handler he_RunUpgradeDummy (RELOC, GOLDTL 0x0055c270) waits for the due time and swaps that placeholder for the extension with cm_SendSellObjekt; results 0x1f9 Grave (small), 0x1fd Grave (medium) and 0x201 Vault activate graveyard sections 1 to 3 and 0x12d Regulars' Table sends a kind 0x2a message (he_RunUpgradeDummy:45-81). The names were read from the object prototype data (A_Obj.dat) and the game's text data.
-- The second search pass also returns at ai_UpgradeMasterBuilding:111 when the prototype has no components.
+- The purchase is a building extension (Ausbau). The prototype's component list holds placeholder items (object kind 2 or 6, cand) and the extension items (other kinds, found). The kind 2 message carries the extension id at +0x58 and the instance id of the placeholder the building holds at +0x5c (gm_QueryEntities(list, 1, 0, cand)). Its handler he_RunUpgradeDummy (RELOC, GOLDTL 0x0055c270) waits for the due time and swaps that placeholder for the extension with cm_SendSellObjekt; results 0x1f9 Grave (small), 0x1fd Grave (medium) and 0x201 Vault activate graveyard sections 1 to 3 and 0x12d Regulars' Table sends a kind 0x2a message (he_RunUpgradeDummy:45-93). The names were read from the object prototype data (A_Obj.dat) and the game's text data.
+- The second search pass also returns at ai_UpgradeMasterBuilding:116 when the prototype has no components.
 - gm_GetEntityMood (EXACT, GOLDTL 0x0050bfe0) returns the signed byte at +0x5c, which for a building is condition_percent (BUILDING_RECORD:47, set to 100 by gm_AllocGebaeude:51 and raised by half the missing amount by cm_ExGebUpgrade:30). So the repair runs when the condition in percent is below 75 + gm_RandomMod(20), and the repair message asks for the missing 100 - condition points.

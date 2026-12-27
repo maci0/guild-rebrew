@@ -343,7 +343,7 @@ typedef struct {
 
 #pragma pack(pop)
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct msg_he_TriggerCathedralEvent msg_he_TriggerCathedralEvent;
 
 /* SIZE 0xf8 */
@@ -472,7 +472,6 @@ struct msg_he_RestartAction0xa6 {
 #if defined(REBREW_GOLD)
 /* The Gold linker folded equal functions. */
 void d2_NoOp(void);
-extern D2_SCREEN_DIMENSION d2_ScreenHeight;
 #endif
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
@@ -496,9 +495,6 @@ HE_ACTION* he_fn_Handlung(void);
 void d3_TransformPoint(char*, float*, float*);
 void d3_SetNodePosition(char*, int*);
 
-#if defined(REBREW_GOLD)
-extern float g_5ebba4[4];
-#endif
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 
 #if defined(REBREW_GOLD)
@@ -513,7 +509,7 @@ char* gm_SearchTable67(int id);
 void d3_SetObjectVisible(int, int);
 void he_CreateEventGfxInfo(HE_ACTION*);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos);
 #endif
 void cm_SendCopyEntityData(void*);
@@ -1088,7 +1084,7 @@ void d2_CreateEventBar(void)
 	d2_ActionPopupFormId = d2_LoadForm(0, 0, (int) "Panel\\Event_Leiste");
 	d2_SetForm(d2_ActionPopupFormId, 0);
 #if defined(REBREW_GOLD)
-	d2_PositionControl(d2_ViewportWidth - 0x7d, d2_ScreenHeight - 0x21, EVENT_BAR_WINDOW_HANDLE);
+	d2_PositionControl(d2_ViewportWidth - 0x7d, d2_BoundsBlock.d2_ScreenHeight - 0x21, EVENT_BAR_WINDOW_HANDLE);
 #else
 	d2_PositionControl(
 		d2_ViewportWidth - 0x7d,
@@ -1117,7 +1113,7 @@ void d2_ClearActionPopupSlots(void)
 	d2_DestroyForm(d2_ActionPopupFormId);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00545970 */
 int gm_GetPlayerOrdinal(int index)
 {
@@ -1157,7 +1153,7 @@ void d2_ToggleActionPopupBar(int a)
 		}
 		d2_SetForm(d2_ActionPopupFormId, 0);
 #if defined(REBREW_GOLD)
-		d2_PositionControl(d2_ViewportWidth - 0x7d, d2_ScreenHeight - 0x21, POPUP_BAR_WINDOW_HANDLE);
+		d2_PositionControl(d2_ViewportWidth - 0x7d, d2_BoundsBlock.d2_ScreenHeight - 0x21, POPUP_BAR_WINDOW_HANDLE);
 #else
 		d2_PositionControl(
 			d2_ViewportWidth - 0x7d,
@@ -1724,7 +1720,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
 	d3_GetObjectVerticalBounds(entity, &lo, &hi);
 	pos[1] = hi;
-	obj = d3_CreateSceneModelObject(0, pos, g_5ebba4, name);
+	obj = d3_CreateSceneModelObject(0, pos, (float*) d3_ZeroVec4, name);
 	*(char**) (effectState + 0xc) = obj;
 	*(char**) (effectState + 8) = entity;
 	if (obj != 0) {
@@ -2136,7 +2132,7 @@ void he_DispatchFlaggedEvents(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos)
 {
 	int i;
@@ -2383,7 +2379,7 @@ void he_EnsureAhmAction0x98(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void he_TriggerCathedralEvent(void)
 {
 	struct msg_he_TriggerCathedralEvent m;
@@ -3449,7 +3445,7 @@ void he_RestartAction0xa6(void)
 	cm_SendCopyEntityData(&req_msg);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005492d0 */
 void he_LeaveActionStateUnchanged(void)
 {

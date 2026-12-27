@@ -180,13 +180,13 @@ void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
 void ReportMessage(const char*);
 int d3_SelectSceneContext(int, int);
-int d3_TransformPoint(char*, char*, int*);
+int d3_TransformPoint(char*, char*, void*);
 int amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
 void amt_NotifyOfficeAppointed(void*, unsigned int);
 void amt_NotifyOfficeLost(void*, unsigned int);
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
-int d3_CollectUnusedSceneObjects(char*, int*);
+int d3_CollectUnusedSceneObjects(char*, void*);
 int gm_CalculateGebaeudeValue(int, int);
 float gm_RandomFloat01(void);
 /* SIZE 0x220 */
@@ -198,7 +198,7 @@ Def* gm_LookupSpecialObject(int id);
 int gm_HasActiveSpecialObject(char* e, int id);
 /* SIZE 0x50 */
 extern char* ai_FeudTargetEntity;
-int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, void*, int);
 ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
 int __ftol(void);
 int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2);
@@ -741,7 +741,6 @@ int amt_GetDesireByName(char* name)
 	return -1;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004a43e0 */
 char* am_GetMethodName(int index)
 {
@@ -752,8 +751,6 @@ char* am_GetMethodName(int index)
 	}
 	return none;
 }
-
-#endif
 /* ADDRESS: GOLDTL 0x004a4410 */
 /* ADDRESS: GOLDDETL 0x00492e10 */
 /* ADDRESS: GOLD 0x004a49a0 */
@@ -1846,7 +1843,7 @@ int ai_FindEntityInFavorRange(
 	idx = gm_RandomMod(0x100);
 	while (found == 0 && i != 0) {
 		ent = (BUILDING_RECORD*) &spiel_BuildingStateData.lpGebaeudeINST[idx * 169];
-		if (ent->type.c != 0 && ai_MatchesBuildingFilter(entity, buf, (int) ent) != 0) {
+		if (ent->type.c != 0 && ai_MatchesBuildingFilter(entity, buf, (void*) ent) != 0) {
 			if (flag != 0) {
 				f = gm_CalcEntityFavor(ent->slot_index.u16, *entity, 1);
 				if (f < *(float*) (buf + 17) || f > *(float*) (buf + 17)) {
@@ -1912,7 +1909,7 @@ int ai_CollectMatchingBuildings(
 			if (bldEntry->type.c == 0) {
 				goto next;
 			}
-			if (ai_MatchesBuildingFilter(actor, buf, (int) bldEntry) == 0) {
+			if (ai_MatchesBuildingFilter(actor, buf, (void*) bldEntry) == 0) {
 				goto next;
 			}
 			if (flag != 0) {

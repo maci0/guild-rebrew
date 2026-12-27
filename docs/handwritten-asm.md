@@ -15,7 +15,7 @@ Scanned non-library inventories (`db/`) of `Europa1400Gold_TL.exe`, `Europa1400G
 
 ## d2_BlitRleSprite
 
-- GoldTL `0x47a320` (586B; no Gold/GoldDETL binding).
+- GoldTL `0x47a320` (586B; no GoldDETL binding; see Gold RLE blitters below for Gold/GoldDE 772B).
 - Native: compiler `ebp`/`ebx`/`esi`/`edi` prologue + 7 manual pushes (`0x47a326`); args read `[ebp+8..0x14]` before `ebp` becomes row skip (`0x47a362`); 16-bit ops on 32-bit values (`sub bp, word ptr [esi+6]`, `add ax, word ptr [esi+0xa]`); `bt ecx, 0` + `rep movsd` (`0x47a422-0x47a436`); three unreachable loops past `0x47a440` (`0x47a445`/`0x47a4a5` blend, `0x47a502` shadow--Gold's mode dispatch removed).
 - Reconstruction: single `__asm` block (including dead loops); scratch globals `d2_RleSpriteRowSkip` (`0x100eb60`), `d2_RleSpriteRows` (`0x100eb68`), `shp_HalfPixelMask32` (`0x100f1b0`) avoid inline-asm `ds:[addr]` `3e` prefix.
 - `SIZE_MISMATCH` 25/586 -> `RELOC` 586/586. `NOASM`: previous plain C copy loop (no dead loops).
@@ -42,7 +42,7 @@ Scanned non-library inventories (`db/`) of `Europa1400Gold_TL.exe`, `Europa1400G
 
 ## Block-fill and block-copy prelude
 
-- 410 blocks across 156 files (`and ecx, 3 ` in `src/`), all targets; `rebrew-functions.toml` blockers cite archived `codegen-walls` §6b.
+- 395 blocks across 55 files (`and ecx, 3 ` in `src/`), all targets; `rebrew-functions.toml` blockers cite archived `codegen-walls` §6b (138 entries).
 - Native: `mov edi, p; mov ebx, n; xor eax, eax; lea ecx, [edi+edi*2]; and ecx, 3; sub ebx, ecx; jle L; rep stosb; mov ecx, ebx; and ebx, 3; shr ecx, 2; rep stosd; L: add ecx, ebx; rep stosb` (copy: `esi` + `movs`). Stack-homed operands + callee-saved `ebx` scratch match two-variable `__asm` (`d2_ShowHistoryScrollDialog` Gold `0x4b36dd-0x4b3741`); no `memset`/`memcpy` matches (probes listed above `m_PoolAlloc` in `m_alloc.c`). Three sites (`d3_InflateObject`, `d3_LoadOrReuseTexture` x2) replicate fill byte via `mov ah, al; shl eax, 16`.
 - Unchanged bytes; standardized comments across copies. `NOASM`: positive-count byte loop (native negative counts run huge `rep stosb`; `NOASM` no-ops).
 
@@ -50,7 +50,7 @@ Scanned non-library inventories (`db/`) of `Europa1400Gold_TL.exe`, `Europa1400G
 
 - 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3_RenderFloor` Gold `0x4439e0` x30, `d3_UpdateFloorLighting` GoldTL `0x43ef20` x13, `d3_ApplyLightFlicker` Gold `0x451f00` x7).
 - Native: `fld value; mov edx, out; fistp dword ptr [edx]` (stack-homed; same functions call `_ftol` elsewhere, ruling out cast/`/QIfist`; rounds to nearest).
-- Inline helper in `src/Develop/Units/d3/d3_float_to_int.h` (58 sites in 13 files + `d3_RasterizeHeightTriangle`; 24 sites in `d3_RenderFloor` pending). `NOASM`: half-to-even via `floor`.
+- Inline helper in `src/Develop/Units/d3/d3_float_to_int.h` (34 call sites across 5 files: `d3_light.c` x20, `d3_floor.c` x6, `d3_objects.c` x6, `d3_floor_chunk.h` x1, `d3_scan.c` x1; plus 1 inline `fistp` in `d3_floor.c:4247`). `NOASM`: half-to-even via `floor`.
 
 ## Fixed-point helpers of the software rasterizer
 
@@ -86,8 +86,8 @@ Gold/GoldDE `0x43a7d0`: 6 plain vertex copies (`0x43aa6b`...) and 3 clipped (`0x
 
 ## int 3 checks
 
-31 blocks in 18 validator files (e.g., `ch_AssertValidCharacterSlot`, `ch_ValidateQueueSlotPointers`, `evt_AllocVariable`): lone `cc` -> commented `__asm { int 3 }` (no MSVC6 intrinsic). `NOASM`: block-scoped `DebugBreak()`.
+34 blocks across 9 files (e.g., `ai_meister.c`, `debug_dump.c`, `ch_AssertValidCharacterSlot`, `ch_ValidateQueueSlotPointers`, `evt_AllocVariable`): lone `cc` -> commented `__asm { int 3 }` (no MSVC6 intrinsic). `NOASM`: block-scoped `DebugBreak()`.
 
 ## ls_AssignSavegameSlot (plain C, checked)
 
-Gold `0x5d3b50`, GoldTL `0x5e0090`, GoldDETL `0x5c15f0`: ordinary compiler code, no asm evidence. Residual is tail-merged `_strcmpi` for QUICKSAVE/AUTOSAVE re-check (`SIZE_MISMATCH` 47/176 GoldTL, 46/176 Gold/GoldDETL; direct `-1` returns scored worse at 172B/46). No asm added.
+Gold `0x5d3b50`, GoldDE `0x5d3a00`, GoldTL `0x5e0090`, GoldDETL `0x5c15f0`: ordinary compiler code, no asm evidence. Now matched in plain C across all 4 client targets (`EXACT` 161B GoldTL, `RELOC` 161B Gold/GoldDE/GoldDETL). No asm added.

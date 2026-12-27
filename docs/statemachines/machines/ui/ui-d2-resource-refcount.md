@@ -64,9 +64,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AddRefcount` | C source | RELOC | GOLDTL `0x00469900` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_SubRefcount` | C source | RELOC | GOLD `0x0046cab0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_SubRefcount` | C source | RELOC | GOLDTL `0x00469960` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_AddRefcount` | C source | EXACT | GOLDTL `0x00469900` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_SubRefcount` | C source | EXACT | GOLD `0x0046cab0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_SubRefcount` | C source | EXACT | GOLDTL `0x00469960` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

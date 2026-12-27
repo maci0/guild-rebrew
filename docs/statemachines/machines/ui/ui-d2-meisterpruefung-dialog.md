@@ -52,19 +52,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Select page | The player asks about the Meisterpruefung (master examination) at home. | `page = 0`<br>`sent = 0`<br>`warned = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `gm_CalcActionCompletionTime` `he_StartHandlungSearch` | `d2_RunMeisterpruefungDialog:15` |
-| 1 | Select page | automatic | `!exam_pending && grade_ok && rank <= 6` | Dialog loop | The player has enough experience for the next title and may take the examination. Text 0x15c0 is added when the rank is odd. | `page = 1` |  | `d2_RunMeisterpruefungDialog:24` |
-| 2 | Select page | automatic | `exam_pending` | Dialog loop | An examination is already scheduled. The dialog only reminds the player. | `page = 2` |  | `d2_RunMeisterpruefungDialog:37` |
-| 3 | Select page | automatic | `rank >= 7` | Dialog loop | The player already holds the highest title. The dialog says no further examination exists. | `page = 3` |  | `d2_RunMeisterpruefungDialog:50` |
-| 4 | Select page | automatic |  | Dialog loop | The player is not ready yet. A gauge shows the experience progress as grade * 100. | `page = 4` | `d2_AddWindowValueGauge` `d2_SetElementValue` | `d2_RunMeisterpruefungDialog:57` |
-| 5 | Dialog loop | confirm | `grade_ok && !points_ok` | Dialog loop | The player confirms but lacks the 4 action points the examination costs (field +0x194). A warning box appears. | `warned = 1` | `d2_ShowModalMessageBox` | `d2_RunMeisterpruefungDialog:77` |
-| 6 | Dialog loop | confirm | `grade_ok` | Dialog loop | The player registers for the examination. 4 action points are deducted and the diploma action (type 0x26) is scheduled 2 hours ahead. gm_ModifyHealth(entity, -4), packet type 0x26 with time now plus 2 hours in field +0x28. | `sent = 1`<br>`close_requested = 1` | `gm_ModifyHealth` `gm_AddTime` `cm_SendCopyEntityData` | `d2_RunMeisterpruefungDialog:82` |
-| 7 | Dialog loop | confirm |  | Dialog loop | The confirm button does nothing because the player is not ready. Ignored while the grade is below 1.0. |  |  | `d2_RunMeisterpruefungDialog:75` |
-| 8 | Dialog loop | cancel | `grade_ok` | Dialog loop | The player declines the examination. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:95` |
-| 9 | Dialog loop | cancel |  | Dialog loop | The cancel button does nothing because the player is not ready. Only a right click closes. Ignored while the grade is below 1.0. |  |  | `d2_RunMeisterpruefungDialog:75` |
-| 10 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:99` |
-| 11 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunMeisterpruefungDialog:103` |
-| 12 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunMeisterpruefungDialog:74` |
+| 0 | Not running | enter |  | Select page | The player asks about the Meisterpruefung (master examination) at home. | `page = 0`<br>`sent = 0`<br>`warned = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `gm_CalcActionCompletionTime` `he_StartHandlungSearch` | `d2_RunMeisterpruefungDialog:17` |
+| 1 | Select page | automatic | `!exam_pending && grade_ok && rank <= 6` | Dialog loop | The player has enough experience for the next title and may take the examination. Text 0x15c0 is added when the rank is odd. | `page = 1` |  | `d2_RunMeisterpruefungDialog:26` |
+| 2 | Select page | automatic | `exam_pending` | Dialog loop | An examination is already scheduled. The dialog only reminds the player. | `page = 2` |  | `d2_RunMeisterpruefungDialog:39` |
+| 3 | Select page | automatic | `rank >= 7` | Dialog loop | The player already holds the highest title. The dialog says no further examination exists. | `page = 3` |  | `d2_RunMeisterpruefungDialog:52` |
+| 4 | Select page | automatic |  | Dialog loop | The player is not ready yet. A gauge shows the experience progress as grade * 100. | `page = 4` | `d2_AddWindowValueGauge` `d2_SetElementValue` | `d2_RunMeisterpruefungDialog:59` |
+| 5 | Dialog loop | confirm | `grade_ok && !points_ok` | Dialog loop | The player confirms but lacks the 4 action points the examination costs (field +0x194). A warning box appears. | `warned = 1` | `d2_ShowModalMessageBox` | `d2_RunMeisterpruefungDialog:79` |
+| 6 | Dialog loop | confirm | `grade_ok` | Dialog loop | The player registers for the examination. 4 action points are deducted and the diploma action (type 0x26) is scheduled 2 hours ahead. gm_ModifyHealth(entity, -4), packet type 0x26 with time now plus 2 hours in field +0x28. | `sent = 1`<br>`close_requested = 1` | `gm_ModifyHealth` `gm_AddTime` `cm_SendCopyEntityData` | `d2_RunMeisterpruefungDialog:84` |
+| 7 | Dialog loop | confirm |  | Dialog loop | The confirm button does nothing because the player is not ready. Ignored while the grade is below 1.0. |  |  | `d2_RunMeisterpruefungDialog:77` |
+| 8 | Dialog loop | cancel | `grade_ok` | Dialog loop | The player declines the examination. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:97` |
+| 9 | Dialog loop | cancel |  | Dialog loop | The cancel button does nothing because the player is not ready. Only a right click closes. Ignored while the grade is below 1.0. |  |  | `d2_RunMeisterpruefungDialog:77` |
+| 10 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:?` |
+| 11 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunMeisterpruefungDialog:105` |
+| 12 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunMeisterpruefungDialog:76` |
 
 ## Events
 
@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMeisterpruefungDialog` | C source | RELOC | GOLDTL `0x005a02b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunMeisterpruefungDialog` | C source | EXACT | GOLDTL `0x005a02b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

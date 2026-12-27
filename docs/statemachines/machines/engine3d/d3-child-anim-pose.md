@@ -71,9 +71,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_AttachChildToParentPoint` | C source | RELOC | GOLDTL `0x0043a720` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_UpdateObjectAnimPose` | native disassembly | RELOC | GOLDTL `0x004316c0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_UpdateObjectAnimPose` | native disassembly | RELOC | GOLD `0x00431ae0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_AttachChildToParentPoint` | C source | EXACT | GOLDTL `0x0043a720` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_UpdateObjectAnimPose` | native disassembly | EXACT | GOLDTL `0x004316c0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3_UpdateObjectAnimPose` | native disassembly | EXACT | GOLD `0x00431ae0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 
 ## Notes
 

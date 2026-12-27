@@ -115,7 +115,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseCityDialog` | native disassembly | RELOC | GOLDTL `0x0053ed60` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
+| `d2_RunChooseCityDialog` | native disassembly | EXACT | GOLDTL `0x0053ed60` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 

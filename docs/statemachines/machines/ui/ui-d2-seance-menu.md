@@ -47,7 +47,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Entry list loop | The grave list becomes interactive. | `ret = 0`<br>`selected = -1`<br>`close_requested = 0` |  | `d2_RunSeanceMenu:6` |
-| 1 | Entry list loop | right-click |  | Entry list loop | The player backs out of the seance with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceMenu:9` |
+| 1 | Entry list loop | right-click |  | Entry list loop | The player backs out of the seance with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceMenu:?` |
 | 2 | Entry list loop | press-entry |  | Ritual selection | The player picks a grave. The list is hidden and the ritual selection opens for that grave. | `selected = entry` | `d2_SetFormVisibility` `d2_OpenSeanceDialog` | `d2_RunSeanceMenu:14` |
 | 3 | Ritual selection | ritual-chosen |  | Entry list loop | A ritual was chosen and can be afforded, so the menu will close and report success. | `ret = 1`<br>`close_requested = 1` | `d2_SetFormVisibility` | `d2_RunSeanceMenu:22` |
 | 4 | Ritual selection | ritual-cancelled |  | Entry list loop | The player cancelled the ritual selection and sees the grave list again. |  | `d2_SetFormVisibility` | `d2_RunSeanceMenu:18` |
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSeanceMenu` | C source | RELOC | GOLDTL `0x0058edc0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_RunSeanceMenu` | C source | EXACT | GOLDTL `0x0058edc0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

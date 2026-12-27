@@ -81,10 +81,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `m_pool_first` | C source | RELOC | GOLDTL `0x0041e3e0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
+| `m_pool_first` | C source | EXACT | GOLDTL `0x0041e3e0` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
 | `m_pool_next` | C source | EXACT | GOLDTL `0x0041e350` | [`m_alloc.c`](../../../../src/Develop/Units/m_alloc/m_alloc.c) |
 
 ## Notes
 
 - it[1] is set from a local loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_pool_next:27).
-- vfs_exit uses this pair to close every stream still in the pool at vfs_StreamPool (vfs_exit:22).
+- vfs_exit uses this pair to close every stream still in the pool at vfs_StreamPool (vfs_exit:18).

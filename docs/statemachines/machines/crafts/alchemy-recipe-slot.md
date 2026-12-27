@@ -81,14 +81,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_AllocateEntitySlot` | C source | RELOC | GOLDTL `0x004ee8c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_SlotClearMatch` | C source | RELOC | GOLDTL `0x004ee9c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_AllocateEntitySlot` | C source | EXACT | GOLDTL `0x004ee8c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_SlotClearMatch` | C source | EXACT | GOLDTL `0x004ee9c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `ahm_SetMatchingSlotValue` | C source | EXACT | GOLDTL `0x004eeb10` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_CalcResearchStep` | C source | RELOC | GOLDTL `0x004ecd50` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_HasRecipeSlotCapacity` | C source | RELOC | GOLDTL `0x004ec9a0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_UnlockSlotRecipe` | C source | RELOC | GOLDTL `0x004ee830` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_RequestSetMatchingSlotValue` | C source | RELOC | GOLDTL `0x004eea30` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_HandleFireCommand` | C source | EXACT | GOLDTL `0x004eec60` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_CalcResearchStep` | C source | EXACT | GOLDTL `0x004ecd50` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_HasRecipeSlotCapacity` | C source | EXACT | GOLDTL `0x004ec9a0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_UnlockSlotRecipe` | C source | EXACT | GOLDTL `0x004ee830` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_RequestSetMatchingSlotValue` | C source | EXACT | GOLDTL `0x004eea30` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 
 ## Notes
 

@@ -111,9 +111,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateTownSeasonPrices` | native disassembly | RELOC | GOLDTL `0x005020e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_UpdateAllTownSeasonPrices` | C source | RELOC | GOLDTL `0x005016c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_UpdateMarketStockSlots` | native disassembly | RELOC | GOLDTL `0x005017a0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_UpdateTownSeasonPrices` | native disassembly | EXACT | GOLDTL `0x005020e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_UpdateAllTownSeasonPrices` | C source | EXACT | GOLDTL `0x005016c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_UpdateMarketStockSlots` | native disassembly | EXACT | GOLDTL `0x005017a0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

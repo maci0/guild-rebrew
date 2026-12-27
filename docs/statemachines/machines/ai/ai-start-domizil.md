@@ -108,9 +108,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartDomizil` | native disassembly | RELOC | GOLDTL `0x0048d6c0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_StartDomizil` | native disassembly | EXACT | GOLDTL `0x0048d6c0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 
-- The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-77 shows the same control flow.
-- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:37,63 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.
+- The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-78 shows the same control flow.
+- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:38,64 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.

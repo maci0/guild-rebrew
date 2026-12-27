@@ -3,7 +3,7 @@
 #include "Units/units_storage.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 #include "Develop/Units/Error/error.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -174,7 +174,7 @@ void tr_FreeStartupBuffer(void)
 #endif
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042e120 */
 void PushErrorContext(char* msg, char* module, int line)
 {
@@ -434,7 +434,7 @@ void ch_ValidateQueueTable(void)
 	base = ch_ActionQueuePool;
 	for (o = 0; o < 0xc5440; o += 0x194) {
 		if (*(unsigned char*) (base + o + 9) != 0) {
-			ch_ValidateActorPtrs(*(int*) (base + o + 0x14));
+			ch_ValidateActorPtrs((struct VAL_OBJ*) *(int*) (base + o + 0x14));
 			base = ch_ActionQueuePool;
 		}
 	}
@@ -448,7 +448,7 @@ void ch_ValidateCharacterTable(void)
 	for (a = (int) ch_Storage.ch_CharacterSlots; a < ((int) ch_Storage.ch_CharacterSlots + 0xc00); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
-			ch_ValidateActorPtrs(v);
+			ch_ValidateActorPtrs((struct VAL_OBJ*) v);
 		}
 	}
 }

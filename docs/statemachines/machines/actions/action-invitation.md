@@ -122,8 +122,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunInvitation` | native disassembly | RELOC | GOLDTL `0x0054bc90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_InitInvitation` | C source | RELOC | GOLDTL `0x0054bc40` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunInvitation` | native disassembly | EXACT | GOLDTL `0x0054bc90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_InitInvitation` | C source | EXACT | GOLDTL `0x0054bc40` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

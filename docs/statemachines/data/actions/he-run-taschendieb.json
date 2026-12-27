@@ -235,7 +235,7 @@
         "he_FreeAction"
       ],
       "doc": "Each thief rolls 3 to 6 takes, walks home and is released. The sum, raised by building tech effect 1, goes to the owner and is added to the building field +0x4d. For a human owner (state 6) it is also added to field +0x18 of his entity table entry, and he gets text 0x19f4 unless gm_FindBuildingOwner returns a record with bit 0x01 at +0x1b4 set.",
-      "src": "he_RunTaschendieb:261"
+      "src": "he_RunTaschendieb:262"
     },
     {
       "from": "s1",
@@ -243,7 +243,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTaschendieb:261",
+      "src": "he_RunTaschendieb:262",
       "doc": "Building or owner is gone: the record is released without paying anything out."
     }
   ],

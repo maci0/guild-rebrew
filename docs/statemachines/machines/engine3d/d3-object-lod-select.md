@@ -82,11 +82,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SelectObjectLod` | C source | RELOC | GOLDTL `0x004382e0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_SelectObjectLod` | C source | EXACT | GOLDTL `0x004382e0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_UpdateObjectLodMesh` | C source | RELOC | GOLD `0x0043d7c0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_UpdateAllObjectLods` | C source | RELOC | GOLD `0x0043d840` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 | `d3_UpdateObjectLodAndLighting` | C source | RELOC | GOLD `0x00452ee0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
-| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | RELOC | GOLDTL `0x00438450` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | EXACT | GOLDTL `0x00438450` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
 
 ## Notes
 

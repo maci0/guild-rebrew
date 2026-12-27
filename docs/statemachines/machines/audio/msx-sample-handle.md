@@ -104,12 +104,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_AllocateSampleHandle` | C source | RELOC | GOLDTL `0x0042a510` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_ReleaseSampleHandle` | C source | RELOC | GOLDTL `0x0042a6a0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_StartSample` | C source | RELOC | GOLDTL `0x0042a7f0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_EndSample` | C source | RELOC | GOLDTL `0x0042a880` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_StopSample` | C source | RELOC | GOLDTL `0x0042a820` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_ResumeSample` | C source | RELOC | GOLDTL `0x0042a850` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_AllocateSampleHandle` | C source | EXACT | GOLDTL `0x0042a510` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_ReleaseSampleHandle` | C source | EXACT | GOLDTL `0x0042a6a0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_StartSample` | C source | EXACT | GOLDTL `0x0042a7f0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_EndSample` | C source | EXACT | GOLDTL `0x0042a880` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_StopSample` | C source | EXACT | GOLDTL `0x0042a820` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_ResumeSample` | C source | EXACT | GOLDTL `0x0042a850` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
 | `msx_StartSamplePlayback` | C source | RELOC | GOLD `0x0042bd30` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
 
 ## Sub-machines

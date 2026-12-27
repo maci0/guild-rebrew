@@ -161,7 +161,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSceneChecker:38",
+      "src": "d2_RunSceneChecker:39",
       "calls": [
         "d2_ShowSmapDiagnostics"
       ],
@@ -174,7 +174,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSceneChecker:41",
+      "src": "d2_RunSceneChecker:43",
       "calls": [
         "d2_ShowScriptMemory"
       ],
@@ -187,7 +187,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSceneChecker:44",
+      "src": "d2_RunSceneChecker:46",
       "calls": [
         "d2_ShowMemoryStats"
       ],
@@ -200,7 +200,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSceneChecker:47",
+      "src": "d2_RunSceneChecker:49",
       "calls": [
         "d2_ShowLagerInventoryDebug"
       ],
@@ -213,7 +213,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSceneChecker:50",
+      "src": "d2_RunSceneChecker:52",
       "calls": [
         "d2_SetFormVisibility",
         "d2_RunTheatreCutscenePicker"
@@ -227,7 +227,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunSceneChecker:55",
+      "src": "d2_RunSceneChecker:57",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowPlayerObjektCounts"
@@ -241,7 +241,7 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunSceneChecker:60",
+      "src": "d2_RunSceneChecker:62",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowCharacterActionDebug"
@@ -263,7 +263,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSceneChecker:118",
+      "src": "d2_RunSceneChecker:120",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -277,7 +277,7 @@
         "redraws += has_map && frame_no % 128 == 0",
         "frame_no++"
       ],
-      "src": "d2_RunSceneChecker:67",
+      "src": "d2_RunSceneChecker:69",
       "calls": [
         "d2_Plot"
       ],

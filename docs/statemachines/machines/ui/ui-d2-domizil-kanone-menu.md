@@ -52,7 +52,7 @@ stateDiagram-v2
 | 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunDomizilKanoneMenu:7` |
 | 1 | Menu loop | click-kanone | `!busy && (ui_flags & 0x400)` | d2_RunKanoneUI | The player clicks this contact in the room and its dialog opens. |  | `d2_RunKanoneUI` | `d2_RunDomizilKanoneMenu:22` |
 | 2 | Menu loop | click-any | `busy` | d2_RunDomizilKabinettDialog | The record is busy, so the click leads to the busy dialog. |  | `d2_RunDomizilKabinettDialog` | `d2_RunDomizilKanoneMenu:18` |
-| 3 | Menu loop | right-click |  | Loop ended | The player right clicks to leave the room. |  |  | `d2_RunDomizilKanoneMenu:14` |
+| 3 | Menu loop | right-click |  | Loop ended | The player right clicks to leave the room. |  |  | `d2_RunDomizilKanoneMenu:?` |
 | 4 | d2_RunKanoneUI | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKanoneMenu:7` |
 | 5 | d2_RunDomizilKabinettDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKanoneMenu:7` |
 | 6 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunDomizilKanoneMenu:7` |
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDomizilKanoneMenu` | C source | RELOC | GOLDTL `0x0058ae60` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
+| `d2_RunDomizilKanoneMenu` | C source | EXACT | GOLDTL `0x0058ae60` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
 
 ## Notes
 

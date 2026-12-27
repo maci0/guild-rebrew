@@ -119,17 +119,17 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCreatePlayerWizard` | C source | RELOC | GOLDTL `0x005144a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `d2_RefreshTownView` | native disassembly | RELOC | GOLDTL `0x00527f60` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_RunActiveHistoryMissionDialog` | C source | RELOC | GOLDTL `0x004b5b40` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
-| `d2_ShowServerBrowser` | native disassembly | RELOC | GOLDTL `0x00539930` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
-| `d2_ShowLoadingScreen` | C source | RELOC | GOLDTL `0x0053f4c0` | [`main_chargen.c`](../../../../src/Develop/DieGildeAddOn/main/main_chargen.c) |
-| `d2_ShowMissionDoneDialog` | C source | RELOC | GOLDTL `0x004b6470` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
-| `d2_StartLocalSessionSetup` | C source | RELOC | GOLDTL `0x00539490` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
-| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_OpenTutorialMainDialog` | C source | RELOC | GOLDTL `0x0057ffd0` | [`d2_tutorial_inline.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_inline.c) |
-| `d2_RunTutorialOfficeStep` | C source | RELOC | GOLDTL `0x0057fea0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_DispatchTutorialInput` | C source | RELOC | GOLDTL `0x0057e880` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_RunCreatePlayerWizard` | C source | EXACT | GOLDTL `0x005144a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `d2_RefreshTownView` | native disassembly | EXACT | GOLDTL `0x00527f60` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_RunActiveHistoryMissionDialog` | C source | EXACT | GOLDTL `0x004b5b40` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_ShowServerBrowser` | native disassembly | EXACT | GOLDTL `0x00539930` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `d2_ShowLoadingScreen` | C source | EXACT | GOLDTL `0x0053f4c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `d2_ShowMissionDoneDialog` | C source | EXACT | GOLDTL `0x004b6470` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_StartLocalSessionSetup` | C source | EXACT | GOLDTL `0x00539490` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | EXACT | GOLDTL `0x0057e0a0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_OpenTutorialMainDialog` | C source | EXACT | GOLDTL `0x0057ffd0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_RunTutorialOfficeStep` | C source | EXACT | GOLDTL `0x0057fea0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_DispatchTutorialInput` | C source | EXACT | GOLDTL `0x0057e880` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
 
 ## Sub-machines
 

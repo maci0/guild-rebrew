@@ -53,7 +53,7 @@ stateDiagram-v2
 | 1 | Prechecks | automatic | `count == 0` | Rejected | There is no player to rank, so the screen does not open. |  |  | `d2_RunPlayerRankingDialog:22` |
 | 2 | Prechecks | automatic | `!tutorial_allows` | Rejected | The tutorial does not allow the ranking at this point. |  |  | `d2_RunPlayerRankingDialog:25` |
 | 3 | Prechecks | automatic |  | Dialog loop | The ranking opens. The tutorial is told that screen 10 opened, a form sized for the player count is loaded and one row per player is drawn. | `big_form = count > 6`<br>`row_step = count <= 4 ? 0x50 : 0x3a` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_AddElementToWindow` `d2_ShowCenteredText` `d2_AddWindowValueGauge` `d2_SetElementValue` | `d2_RunPlayerRankingDialog:28` |
-| 4 | Dialog loop | right-click |  | Dialog loop | The player dismisses the ranking with the right mouse button. | `close_requested = 1` |  | `d2_RunPlayerRankingDialog:77` |
+| 4 | Dialog loop | right-click |  | Dialog loop | The player dismisses the ranking with the right mouse button. | `close_requested = 1` |  | `d2_RunPlayerRankingDialog:?` |
 | 5 | Dialog loop | frame | `close_requested` | Closed | The ranking disappears and the tutorial is notified. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunPlayerRankingDialog:81` |
 | 6 | Dialog loop | frame |  | Dialog loop | An idle frame: the ranking stays on screen unchanged. |  |  | `d2_RunPlayerRankingDialog:80` |
 
@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPlayerRankingDialog` | C source | RELOC | GOLDTL `0x005d46d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunPlayerRankingDialog` | C source | EXACT | GOLDTL `0x005d46d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 
 - Only GOLDTL (0x005d46d0) and GOLDDETL (0x005b5f30) have a row for this function.
-- gm_RankPlayers (GOLDTL 0x005091d0, RELOC; gm_RankPlayers:88-97) fills both fields. +0x1c is the weighted score: 0.3 x wealth share (gm_CalcPersonWealth of the player, at least 1, divided by the highest value among the ranked players) + 0.25 x talents (sum of the five bytes at slot +0x80, divided by 1260) + 0.15 x (title level (slot byte +0x0d) divided by 9 + office value (role template byte of the public office +0x166 plus that of the guild office +0x169, divided by 13) + favor (mean gm_CalcEntityFavor of the player toward every other person of type 4 to 7, times 0.01)). +0x20 is that score times 0.0001 x the highest wealth, truncated to an integer. The debug line built at the end names the parts vermögen, vermoegen_trend, ansehen, talente and amt; the +0x0d term is not named there; it is the title level, whose name is text 0x114 + level (0x11e + level for a woman, gm_FormatEntityTitleAndName:49).
+- gm_RankPlayers (GOLDTL 0x005091d0, RELOC; gm_RankPlayers:93-102) fills both fields. +0x1c is the weighted score: 0.3 x wealth share (gm_CalcPersonWealth of the player, at least 1, divided by the highest value among the ranked players) + 0.25 x talents (sum of the five bytes at slot +0x80, divided by 1260) + 0.15 x (title level (slot byte +0x0d) divided by 9 + office value (role template byte of the public office +0x166 plus that of the guild office +0x169, divided by 13) + favor (mean gm_CalcEntityFavor of the player toward every other person of type 4 to 7, times 0.01)). +0x20 is that score times 0.0001 x the highest wealth, truncated to an integer. The debug line built at the end names the parts vermögen, vermoegen_trend, ansehen, talente and amt; the +0x0d term is not named there; it is the title level, whose name is text 0x114 + level (0x11e + level for a woman, gm_FormatEntityTitleAndName:49).

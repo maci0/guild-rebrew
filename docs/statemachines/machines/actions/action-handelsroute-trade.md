@@ -80,8 +80,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `duplicate` | Freed | The cart already runs another trade route for this building, so the new route is discarded. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_StartHandelsrouteTrade:12` |
-| 1 | Created | start | `!duplicate && !cart_ok` | Freed | The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails. |  | `gm_FindRecordById` `he_FreeAction` | `he_StartHandelsrouteTrade:44` |
-| 2 | Created | start | `!duplicate && cart_ok` | 0 Route running | The trade route begins and the cart leaves for its first stop. +0x52 = +0x44 + 1 minute, +0xe8 = +0xec = -1. A real route sends a kind 0xf transport request (code 2) from the home building (+0x10) to the first stop (+0xb0) and keeps the command id at +0xec; a virtual route adds 90 minutes instead. +0xf0 = 4 when the trader exists, else 0. | `transports += !virtual_route` | `gm_AddTime` `cm_SendCopyEntityData` `gm_LookupEntityRecordById` | `he_StartHandelsrouteTrade:40` |
+| 1 | Created | start | `!duplicate && !cart_ok` | Freed | The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails. |  | `gm_FindRecordById` `he_FreeAction` | `he_StartHandelsrouteTrade:45` |
+| 2 | Created | start | `!duplicate && cart_ok` | 0 Route running | The trade route begins and the cart leaves for its first stop. +0x52 = +0x44 + 1 minute, +0xe8 = +0xec = -1. A real route sends a kind 0xf transport request (code 2) from the home building (+0x10) to the first stop (+0xb0) and keeps the command id at +0xec; a virtual route adds 90 minutes instead. +0xf0 = 4 when the trader exists, else 0. | `transports += !virtual_route` | `gm_AddTime` `cm_SendCopyEntityData` `gm_LookupEntityRecordById` | `he_StartHandelsrouteTrade:41` |
 | 3 | -2 Restart requested | tick |  | 0 Route running | The route now belongs to the city and carries on. action_state = 0, he_SetActionSubject(action, city entity). The same call then continues as in state 0. |  | `he_SetActionSubject` | `0x00573023` |
 | 4 | 0 Route running | restart |  | -2 Restart requested | The route's owner is no longer valid, or other code asks for a restart. -2 is written from outside and does not end the route. |  |  | `0x00573005` |
 | 5 | 0 Route running | tick | `!cmd_done` | 0 Route running | A pending command has not completed: retry in 1 minute. Completed ids are reset to -1. |  | `cm_GetCommandStatus` `gm_AddTime` | `0x0057307a` |
@@ -145,9 +145,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHandelsrouteTrade` | native disassembly | RELOC | GOLDTL `0x00572ff0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `he_StartHandelsrouteTrade` | C source | RELOC | GOLDTL `0x00572e40` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `he_CountActiveTradeActions` | C source | RELOC | GOLDTL `0x0047d1e0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `he_RunHandelsrouteTrade` | native disassembly | EXACT | GOLDTL `0x00572ff0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_StartHandelsrouteTrade` | C source | EXACT | GOLDTL `0x00572e40` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_CountActiveTradeActions` | C source | EXACT | GOLDTL `0x0047d1e0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 
 ## Notes
 
@@ -157,7 +157,7 @@ stateDiagram-v2
 - The order lists are folded into the counters sell_left and buy_left and the inputs sell_here and buy_here. One simulator call executes at most one order per phase; one native call loops over every order of the current stop.
 - The buy retry is taken when any buy order of the stop bought nothing, even if another order succeeded in the same call (flag at 0x00573797).
 - he_CountActiveTradeActions counts kind 0xb records with +0xf1 == 0 (real routes); it is a reader and changes nothing.
-- AI planners only read kind 0xb records of their home building, none writes one: ai_MeisterTrade:207, ai_MeisterTradeAllgemein:136, ai_CalcMeisterLager and ai_MeisterCollectTrans skip a cart whose +0xac already has a route; ai_CollectGoodsResources:61, ai_CollectBuildingGoodsPlan and ai_BuildFernTradeLists:242-269 add the cart stock not named at +0xd0 and the buy amounts at +0xd6/+0xdc to their plans.
+- AI planners only read kind 0xb records of their home building, none writes one: ai_MeisterTrade:207, ai_MeisterTradeAllgemein:136, ai_CalcMeisterLager and ai_MeisterCollectTrans skip a cart whose +0xac already has a route; ai_CollectGoodsResources:65, ai_CollectBuildingGoodsPlan and ai_BuildFernTradeLists:247-279 add the cart stock not named at +0xd0 and the buy amounts at +0xd6/+0xdc to their plans.
 - The kind 0xf action that moves the cart is he_RunTransport, outside this file set.
 - GOLD 0x0056ac00 and GOLDDETL 0x00558f70 have the same size (2583 bytes). Both were disassembled: all 851 instructions equal GOLDTL apart from addresses and the CRT helper calls (_ftol, sprintf), and their constants 0.9, 0.8 and 1.1 have the same values.
 - When the stop has no storage object (0x2a, 0x116 or the city item holder), the buy order is kept or cleared by the quantity of the previous order of the same call (0 for the first), the same local the native code tests at 0x0057377b.

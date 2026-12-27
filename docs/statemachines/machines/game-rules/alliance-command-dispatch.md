@@ -59,20 +59,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | command |  | Route by command | A command for the group of a building arrives. The up to four member ids are resolved first. |  | `gm_LookupEntityRecordById` | `gm_HandleAllianceCommand:25` |
-| 1 | Route by command | automatic | `cmd == 0x6c656176` | 'leav' 0x6c656176 | A member leaves. Command code 'leav' 0x6c656176. |  |  | `gm_HandleAllianceCommand:26` |
-| 2 | 'leav' 0x6c656176 | automatic | `!subject_found` | Idle | The person the command is about no longer exists. Nobody is told. |  |  | `gm_HandleAllianceCommand:30` |
-| 3 | 'leav' 0x6c656176 | automatic |  | Idle | Every other human member is told who left (text 0x189c). The owner, if human, gets text 0x1895, with the extra sentence 0x1897 when this was the last member. If four members were listed, they also get text 0x1899. |  | `gm_LookupEntityRecordById` `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:59` |
-| 4 | Route by command | automatic | `cmd == 0x6a6f696e` | 'join' 0x6a6f696e | A new member joins. Command code 'join' 0x6a6f696e. |  |  | `gm_HandleAllianceCommand:93` |
-| 5 | 'join' 0x6a6f696e | automatic | `!subject_found` | Idle | The person the command is about no longer exists. Nobody is told. |  |  | `gm_HandleAllianceCommand:97` |
-| 6 | 'join' 0x6a6f696e | automatic |  | Idle | Every human member is told who joined (text 0x189b). The owner, if human, gets text 0x1894, with the extra sentence 0x1896 when the group is now full at four. |  | `gm_LookupEntityRecordById` `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:126` |
-| 7 | Route by command | automatic | `cmd == 0x636c6572` | 'cler' 0x636c6572 | The group is dissolved. Command code 'cler' 0x636c6572. |  |  | `gm_HandleAllianceCommand:132` |
-| 8 | 'cler' 0x636c6572 | automatic |  | Idle | Every human member gets text 0x189d. |  | `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:136` |
-| 9 | Route by command | automatic | `cmd == 0x65786563` | 'exec' 0x65786563 | The group's event takes place. Command code 'exec' 0x65786563. |  |  | `gm_HandleAllianceCommand:152` |
-| 10 | 'exec' 0x65786563 | automatic |  | Idle | Each member pays the owner the sum of the season prices of goods 0x17a and 0x179 (text 0x189a to human members, text 0x1893 with the total to a human owner). Favor (relationship matrix, cm_RequestCopyEntityData mode 1 adds 3, capped at 126) rises by 3 in both directions between the owner and each member. The member loop runs over ordered pairs and sends both directions each time, so between two members favor rises by 6 in each direction. |  | `gm_GetSeasonPrice` `cm_RequestTransferCurrencyNoKill` `cm_RequestCopyEntityData` `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:162` |
-| 11 | Route by command | automatic | `cmd == 0x6e657720` | 'new ' 0x6e657720 | A new group is announced. Command code 'new ' 0x6e657720. |  |  | `gm_HandleAllianceCommand:184` |
-| 12 | 'new ' 0x6e657720 | automatic |  | Idle | Every human player except the owner gets text 0x1898 with a jump to the building. |  | `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:191` |
-| 13 | Route by command | automatic |  | Idle | Unknown command codes are ignored. |  |  | `gm_HandleAllianceCommand:198` |
+| 0 | Idle | command |  | Route by command | A command for the group of a building arrives. The up to four member ids are resolved first. |  | `gm_LookupEntityRecordById` | `gm_HandleAllianceCommand:27` |
+| 1 | Route by command | automatic | `cmd == 0x6c656176` | 'leav' 0x6c656176 | A member leaves. Command code 'leav' 0x6c656176. |  |  | `gm_HandleAllianceCommand:28` |
+| 2 | 'leav' 0x6c656176 | automatic | `!subject_found` | Idle | The person the command is about no longer exists. Nobody is told. |  |  | `gm_HandleAllianceCommand:32` |
+| 3 | 'leav' 0x6c656176 | automatic |  | Idle | Every other human member is told who left (text 0x189c). The owner, if human, gets text 0x1895, with the extra sentence 0x1897 when this was the last member. If four members were listed, they also get text 0x1899. |  | `gm_LookupEntityRecordById` `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:51` |
+| 4 | Route by command | automatic | `cmd == 0x6a6f696e` | 'join' 0x6a6f696e | A new member joins. Command code 'join' 0x6a6f696e. |  |  | `gm_HandleAllianceCommand:75` |
+| 5 | 'join' 0x6a6f696e | automatic | `!subject_found` | Idle | The person the command is about no longer exists. Nobody is told. |  |  | `gm_HandleAllianceCommand:79` |
+| 6 | 'join' 0x6a6f696e | automatic |  | Idle | Every human member is told who joined (text 0x189b). The owner, if human, gets text 0x1894, with the extra sentence 0x1896 when the group is now full at four. |  | `gm_LookupEntityRecordById` `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:98` |
+| 7 | Route by command | automatic | `cmd == 0x636c6572` | 'cler' 0x636c6572 | The group is dissolved. Command code 'cler' 0x636c6572. |  |  | `gm_HandleAllianceCommand:104` |
+| 8 | 'cler' 0x636c6572 | automatic |  | Idle | Every human member gets text 0x189d. |  | `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:?` |
+| 9 | Route by command | automatic | `cmd == 0x65786563` | 'exec' 0x65786563 | The group's event takes place. Command code 'exec' 0x65786563. |  |  | `gm_HandleAllianceCommand:114` |
+| 10 | 'exec' 0x65786563 | automatic |  | Idle | Each member pays the owner the sum of the season prices of goods 0x17a and 0x179 (text 0x189a to human members, text 0x1893 with the total to a human owner). Favor (relationship matrix, cm_RequestCopyEntityData mode 1 adds 3, capped at 126) rises by 3 in both directions between the owner and each member. The member loop runs over ordered pairs and sends both directions each time, so between two members favor rises by 6 in each direction. |  | `gm_GetSeasonPrice` `cm_RequestTransferCurrencyNoKill` `cm_RequestCopyEntityData` `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:124` |
+| 11 | Route by command | automatic | `cmd == 0x6e657720` | 'new ' 0x6e657720 | A new group is announced. Command code 'new ' 0x6e657720. |  |  | `gm_HandleAllianceCommand:146` |
+| 12 | 'new ' 0x6e657720 | automatic |  | Idle | Every human player except the owner gets text 0x1898 with a jump to the building. |  | `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand:153` |
+| 13 | Route by command | automatic |  | Idle | Unknown command codes are ignored. |  |  | `gm_HandleAllianceCommand:160` |
 
 ## Events
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleAllianceCommand` | C source | RELOC | GOLDTL `0x00549c50` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `gm_HandleAllianceCommand` | C source | EXACT | GOLDTL `0x00549c50` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

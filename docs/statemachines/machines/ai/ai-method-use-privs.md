@@ -93,9 +93,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUsePrivs` | C source | RELOC | GOLDTL `0x0049d180` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUsePrivs` | C source | RELOC | GOLDTL `0x0049d200` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_SelectPrivTarget` | C source | RELOC | GOLDTL `0x004aa240` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
+| `ai_StartUsePrivs` | C source | EXACT | GOLDTL `0x0049d180` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_RunUsePrivs` | C source | EXACT | GOLDTL `0x0049d200` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `ai_SelectPrivTarget` | C source | EXACT | GOLDTL `0x004aa240` | [`ai_privilegien.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_privilegien.c) |
 
 ## Sub-machines
 

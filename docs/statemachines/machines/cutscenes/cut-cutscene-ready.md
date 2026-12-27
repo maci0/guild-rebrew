@@ -87,5 +87,5 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_CutsceneReady` | C source | RELOC | GOLDTL `0x004e64e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_CheckMaster` | C source | RELOC | GOLDTL `0x004e63e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_CutsceneReady` | C source | EXACT | GOLDTL `0x004e64e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_CheckMaster` | C source | EXACT | GOLDTL `0x004e63e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

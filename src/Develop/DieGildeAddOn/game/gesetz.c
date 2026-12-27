@@ -215,7 +215,7 @@ void io_FormatTextBuffer(void*, int, ...);
 char* he_StartHandlungSearch(int a1, int a2, int a3);
 void cm_StepCommandQueue(void);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 #endif
 int gm_RandomMod(int);
@@ -648,7 +648,7 @@ int ls_LoadCrimeRecords(void* stream)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004f4eb0 */
 int gm_GetDefaultCrimeLoadResult(void)
 {
@@ -1119,7 +1119,7 @@ end:
 	return res;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004f5910 */
 int cm_HasStraftatEntry(int owner, int key)
 {
@@ -1190,7 +1190,7 @@ int gs_RemoveStraftat(int key, int force)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004f5a70 */
 void gm_ClearPersonActionFlags(int mask)
 {

@@ -66,4 +66,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunKontorTradeHud` | C source | RELOC | GOLDTL `0x0059e390` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunKontorTradeHud` | C source | EXACT | GOLDTL `0x0059e390` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

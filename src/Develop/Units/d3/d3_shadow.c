@@ -628,7 +628,6 @@ extern int* d3_InteriorSupermap;
 extern void* d3s_BuildingPointBuffer;
 extern void* g_633448;
 extern char d3s_ShadowsInitialized;
-extern int g_fb9240;
 
 #if !defined(REBREW_GOLD)
 #endif
@@ -919,12 +918,12 @@ void d3_InitShadowSystem(
 	d3s_BuildingPointCount = 0;
 	d3s_ShadowsInitialized = 1;
 	d3_shadow_Globals.d3_ShadowMapEnabled[0] = 1;
-	((float*) &d3_scan_Storage.d3_RasterHeightParam)[0] = 0.0f;
-	((float*) &d3_scan_Storage.d3_RasterHeightParam)[1] = 1.0f;
-	((float*) &d3_scan_Storage.d3_RasterHeightParam)[2] = 1.0f;
-	((float*) &d3_scan_Storage.d3_RasterHeightParam)[3] = 1.0f;
-	((float*) &d3_scan_Storage.d3_RasterHeightParam)[4] = 0.0f;
-	((float*) &d3_scan_Storage.d3_RasterHeightParam)[5] = 0.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[0] = 0.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[1] = 1.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[2] = 1.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[3] = 1.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[4] = 0.0f;
+	((float*) &D3_RASTER_HEIGHT_PARAM)[5] = 0.0f;
 	d3s_ShadowDecalVectorB[0] = 1.0f;
 	d3s_ShadowDecalVectorB[1] = 1.0f;
 	d3s_ShadowDecalVectorB[2] = 1.0f;
@@ -1386,13 +1385,13 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 		face->v[0] = vert;
 		face->v[1] = vert + 1;
 		face->v[2] = vert + 2;
-		face->uv = (ShadowDecalFaceUv*) &d3_scan_Storage.d3_RasterHeightParam;
+		face->uv = (ShadowDecalFaceUv*) &D3_RASTER_HEIGHT_PARAM;
 		face->tex = tex;
 		face++;
 		face->v[0] = vert + 1;
 		face->v[1] = vert + 3;
 		face->v[2] = vert + 2;
-		face->uv = (ShadowDecalFaceUv*) &g_fb9240;
+		face->uv = (ShadowDecalFaceUv*) &d3s_ShadowDecalVectorB;
 		face->tex = tex;
 		mesh->faceCount += 2;
 
@@ -3509,8 +3508,8 @@ void d3_RenderShadowPatches(Ent* n)
 	Mat m;
 	Ent* e;
 
-	D3DXMatrixTranslation(&m, -n->x, -n->y, -n->z);
-	D3DXMatrixMultiply(&m, &m, &n->world);
+	D3DXMatrixTranslation((float*) &m, -n->x, -n->y, -n->z);
+	D3DXMatrixMultiply((float*) &m, (float*) &m, (float*) &n->world);
 	((Device*) d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, &m);
 	((Device*) d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x142);
 	d3_SetRenderMaterialState(0x7f, 0, 0, 1, 0);
@@ -3520,12 +3519,12 @@ void d3_RenderShadowPatches(Ent* n)
 	}
 	for (e = ((Ent*) d3_VisibleObjectListHead); e != 0; e = e->next) {
 		if (e->flags & 0x80) {
-			d3_DrawObjectShadowPatches(e);
+			d3_DrawObjectShadowPatches((char*) e);
 		}
 	}
 	for (e = ((Ent*) d3_CulledObjectListHead); e != 0; e = e->next) {
 		if (e->flags & 0x80) {
-			d3_DrawObjectShadowPatches(e);
+			d3_DrawObjectShadowPatches((char*) e);
 		}
 	}
 	if (!(*(char*) &d3_ShadowFormatHasAlpha)) {

@@ -1052,7 +1052,7 @@ void gm_CollectOccupancyStats(float* out)
 }
 
 /* --- gm_UpdateCityStats.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 #pragma intrinsic(memcpy)
 
@@ -1117,61 +1117,51 @@ typedef struct {
     short tail;
 } CityUpdate;
 
-extern CityStats g_91b4c0;
-extern float g_6f1ba0;
-extern float g_91aaf4;
-extern int g_91b470;
-extern int g_91b474;
-extern int g_91b478;
-extern short g_91b47c;
-
-
-
 /* ADDRESS: GOLD 0x004f8ed0 */
 /* ADDRESS: GOLDDE 0x004f8ed0 */
 void gm_UpdateEconomyStats(void)
 {
-    CityUpdate update;
-    CityStats occ;
+	CityUpdate update;
+	CityStats occ;
 
-    gm_CollectOccupancyStats((float*) &occ);
+	gm_CollectOccupancyStats((float*) &occ);
 
+	if (gm_CityPopulation == 0.0f) {
+		(*(CityStats*) sim_Globals.gm_CityStatsBuffer) = occ;
+		gm_TargetCityPopulation = occ.f5;
+		gm_CityPopulation = occ.f5 * 0.95;
+	}
+	else {
+		(*(CityStats*) sim_Globals.gm_CityStatsBuffer) = occ;
+		gm_TargetCityPopulation = (occ.f5 - gm_TargetCityPopulation) * 0.5f + gm_TargetCityPopulation;
+	}
 
-    if (gm_CityPopulation == 0.0f) {
-        g_91b4c0 = occ;
-        g_6f1ba0 = occ.f5;
-        gm_CityPopulation = occ.f5 * 0.95;
-    } else {
-        g_91b4c0 = occ;
-        g_6f1ba0 = (occ.f5 - g_6f1ba0) * 0.5f + g_6f1ba0;
-    }
+	(*(CityStats*) sim_Globals.gm_CityStatsBuffer).f5 = gm_TargetCityPopulation;
+	gm_CityPopulationSlope = (gm_TargetCityPopulation - gm_CityPopulation) * 0.00073361823314063224;
+	(*(CityStats*) sim_Globals.gm_CityStatsBuffer).f6 = gm_CityPopulation;
 
-    g_91b4c0.f5 = g_6f1ba0;
-    g_91aaf4 = (g_6f1ba0 - gm_CityPopulation) * 0.00073361823314063224;
-    g_91b4c0.f6 = gm_CityPopulation;
+	(*(int*) sim_Globals.gm_LastCityPopTime) = (*(int*) (&gm_ClockTimestampNow));
+	(*(int*) (sim_Globals.gm_LastCityPopTime + 0x4)) = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	(*(int*) (sim_Globals.gm_LastCityPopTime + 0x8)) = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	(*(short*) (sim_Globals.gm_LastCityPopTime + 0xc)) = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 
-    g_91b470 = (*(int*) (&gm_ClockTimestampNow));
-    g_91b474 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
-    g_91b478 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
-    g_91b47c = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
+	update.f0 = (*(CityStats*) sim_Globals.gm_CityStatsBuffer).f0;
+	update.f1 = (*(CityStats*) sim_Globals.gm_CityStatsBuffer).f1;
+	update.f2 = (*(CityStats*) sim_Globals.gm_CityStatsBuffer).f2;
+	update.f3 = (*(CityStats*) sim_Globals.gm_CityStatsBuffer).f3;
+	update.f4 = (*(CityStats*) sim_Globals.gm_CityStatsBuffer).f4;
+	update.target = gm_TargetCityPopulation;
+	update.population = gm_CityPopulation;
+	update.f7 = (*(CityStats*) sim_Globals.gm_CityStatsBuffer).f7;
+	update.f8 = (*(CityStats*) sim_Globals.gm_CityStatsBuffer).f8;
+	update.f9 = (*(CityStats*) sim_Globals.gm_CityStatsBuffer).f9;
+	update.rate = gm_CityPopulationSlope;
+	update.year = (*(int*) (&gm_ClockTimestampNow));
+	update.hour = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	update.slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	update.tail = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 
-    update.f0 = g_91b4c0.f0;
-    update.f1 = g_91b4c0.f1;
-    update.f2 = g_91b4c0.f2;
-    update.f3 = g_91b4c0.f3;
-    update.f4 = g_91b4c0.f4;
-    update.target = g_6f1ba0;
-    update.population = gm_CityPopulation;
-    update.f7 = g_91b4c0.f7;
-    update.f8 = g_91b4c0.f8;
-    update.f9 = g_91b4c0.f9;
-    update.rate = g_91aaf4;
-    update.year = (*(int*) (&gm_ClockTimestampNow));
-    update.hour = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
-    update.slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
-    update.tail = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
-
-    cm_RequestUpdateEconomyStats(&update);
+	cm_RequestUpdateEconomyStats(&update);
 }
 /* clang-format on */
 #else
@@ -1930,7 +1920,7 @@ float gm_GetDefaultPopulationDelta(void)
 	return 0.0f;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* --- gm_CalcRelativePopulationDifference.c --- */
 
 /* One expression keeps the quotient on the x87 stack; a named local spills it. */
@@ -5886,7 +5876,7 @@ void sim_WalkDirectory(char* dir, int arg, void (*visit)(char* path))
 }
 #else
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500660 */
 void sim_WalkDirectoryClient(char* dir, int arg, void (*visit)(char*))
 {
@@ -5928,6 +5918,9 @@ void sim_CountBmpFiles(char* path)
 	}
 }
 
+#endif
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00500830 */
 void sim_LoadBmpShape(char* path)
 {
@@ -5969,9 +5962,9 @@ void init_LoadCharacterNames(void)
 	char line[260];
 	FILE* file;
 
-	shp_Storage.shp_KeyColor.g = 0xff;
-	shp_Storage.shp_KeyColor.r = 0;
-	shp_Storage.shp_KeyColor.b = 0;
+	SHP_KEY_COLOR.g = 0xff;
+	SHP_KEY_COLOR.r = 0;
+	SHP_KEY_COLOR.b = 0;
 	gm_HeadIconCount = 0;
 	sprintf(path, "%sCharacter_Names.dat", d2_PathTables.d2_ResourceBaseDir);
 	file = fopen(path, "rb");

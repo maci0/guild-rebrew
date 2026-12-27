@@ -975,7 +975,6 @@ fail_state:
 	return;
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* Timed action 0x8B (grave debt) START: due is now; late in the day (hour >= 0x17) the
  * action is rescheduled to 0xc with the longer delay, otherwise the short one. */
 /* ADDRESS: GOLDTL 0x00579320 */
@@ -992,7 +991,6 @@ void he_StartDeathPactPrompt(char* event)
 	gm_AddTime((pos14_7f4c00*) (event + 0x52), 6, 0, 0);
 	*(int*) (event + 0x70) = 0;
 }
-#endif
 
 /* ADDRESS: GOLDDETL 0x0055f1f0 */
 /* ADDRESS: GOLDDE 0x00570bf0 */

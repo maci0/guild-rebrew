@@ -98,9 +98,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchEntityMessage` | C source | RELOC | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_SendRandomTurnEvents` | C source | RELOC | GOLDTL `0x004bbc30` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_NextRandMod` | C source | RELOC | GOLDTL `0x004bbce0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_DispatchEntityMessage` | C source | EXACT | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_SendRandomTurnEvents` | C source | EXACT | GOLDTL `0x004bbc30` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_NextRandMod` | C source | EXACT | GOLDTL `0x004bbce0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `gm_EntityTurnEventHandlers` | native disassembly | UNKNOWN | GOLDTL `0x006811b8` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 
 ## Sub-machines

@@ -92,8 +92,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_LoadSavegameHeader` | C source | RELOC | SERVER `0x10012470` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `ls_LoadSavegameHeader` | C source | RELOC | GOLDTL `0x00521eb0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadSavegameHeader` | C source | EXACT | SERVER `0x10012470` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadSavegameHeader` | C source | EXACT | GOLDTL `0x00521eb0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes
 

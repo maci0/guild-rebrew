@@ -1,8 +1,12 @@
 # Tooling
 
 Use `uv run --frozen rebrew <command>` and its public APIs before adding a helper.
-`pyproject.toml` and `uv.lock` specify package pins. A sibling tooling checkout is not
-needed for normal reconstruction.
+`pyproject.toml` and `uv.lock` specify package pins (currently `rebrew==6.190.0`
+and `recoverage==11.3.0`). Metadata uses dual SQLite+TOML replication
+(`read_backends = ["sqlite", "toml"]`, `write_backends = ["sqlite", "toml"]`),
+and compilation runs via the configured `unshare` execution backend inside
+pinned toolchain image filesystems. A sibling tooling checkout is not needed for
+normal reconstruction.
 
 ## Choose an existing command
 
@@ -45,10 +49,15 @@ the returned digest. [AGENTS.md](../AGENTS.md) owns metadata and upstream repair
 
 | Script | Purpose |
 | --- | --- |
-| `scripts/gate.sh` | Server acceptance checks |
+| `scripts/gate.sh` | Project verification gates (server DLLs, GoldTL, lint, and config checks) |
+| `scripts/goldtl_link.py` | Two-pass NB10 PDB link driver for `Europa1400Gold_TL.exe` |
 | `scripts/gen_import_includes.py` | Native import retention/order recipe |
-| `scripts/de_*.py` | Reviewed German-to-English address, source and replay maps |
-| `scripts/consolidate_decls.py`, `scripts/drop_*decls.py`, `scripts/drop_unused_externs.py`, `scripts/drop_unused_locals.py` | Local header-placement decisions and declaration cleanup. Prefer `types contracts` and `source check-readability` for new audits |
+| `scripts/clang-tidy-hook.sh` | Run `clang-tidy` across each file's configured target defines |
+| `scripts/check_gate_configs.py` | Validate gate configuration and policy consistency |
+| `scripts/onboarding.py` | CI and onboarding environment checks |
+| `scripts/refresh_readme_status.py` | Refresh the generated status block in `README.md` |
+| `scripts/link_worktree_original.py` | Link ignored `original/` binaries into a git worktree |
+| `scripts/consolidate_decls.py`, `scripts/drop_duplicate_decls.py`, `scripts/drop_fnptr_casts.py`, `scripts/drop_unused_externs.py`, `scripts/drop_unused_locals.py` | Local header-placement and declaration/cast cleanup. Prefer `types contracts` and `source check-readability` for new audits |
 | `scripts/type_records.py`, `scripts/type_messages.py` | Guild record and packet layouts, selectors and verified rewrite inputs |
 | `scripts/check_c89_hygiene.py`, `scripts/drop_default_callconv.py` | Guild C89 and `/Gd` cleanup. Review target flags and type evidence before applying |
 
@@ -60,4 +69,4 @@ split-link, copied-CRT and replacement-import emitters are not build alternative
 
 ## Open gaps
 
-Log missing capabilities in upstream `docs/IDEAS-GUILD.md` (problem, capability, replay evidence); fix tooling bugs upstream with regression tests and passing suite before resuming reconstruction ([AGENTS.md](../AGENTS.md#upstream-rebrew)). Preview `data layout fill` and review target paths/ownership before applying. All five `src/crt_region/` files are historical experiments excluded from builds by CMake and documented in metadata support purposes.
+Log missing capabilities in upstream `docs/IDEAS-GUILD.md` (problem, capability, replay evidence); fix tooling bugs upstream with regression tests and passing suite before resuming reconstruction ([AGENTS.md](../AGENTS.md#upstream-rebrew)). Preview `data layout fill` and review target paths/ownership before applying. All four `src/crt_region/` files (`crt_imports.c`, `data_globals.c`, `rdata_restore.c`, `section_spans.c`) are historical experiments excluded from builds by CMake and documented in metadata support purposes.

@@ -1006,7 +1006,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00593ff0 */
 int d2_ChooseProfession(int flags)
 {

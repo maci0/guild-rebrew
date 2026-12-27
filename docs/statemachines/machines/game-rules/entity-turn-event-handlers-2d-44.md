@@ -180,16 +180,16 @@ stateDiagram-v2
 | 7 | Route by op | automatic | `op == 0x2e` | 0x2e Journeyman applies | Event number 0x2e selects gm_HandleMsg2eSendAction4a from the handler table. |  |  | `0x006811b8` |
 | 8 | 0x2e Journeyman applies | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg2eSendAction4a:20` |
 | 9 | 0x2e Journeyman applies | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: The entity owns a workshop or raw material site (category 1 or 2), and in one randomly chosen such building at least 2 and fewer than slots_a + slots_b workers (entity type 0) live there, each with favor of at least rand(20) + 25. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg2eSendAction4a:29` |
-| 10 | 0x2e Journeyman applies | automatic |  | Returned | The event takes effect and the player is told. Sends action 0x4a (HE_RANDOM_GESELLE) for the chosen building with text id request.f4 + 0x12e7. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `gm_CalcEntityFavor` `gm_FindBuildingPrimarySlot` `cm_SendCopyEntityData` | `gm_HandleMsg2eSendAction4a:61` |
+| 10 | 0x2e Journeyman applies | automatic |  | Returned | The event takes effect and the player is told. Sends action 0x4a (HE_RANDOM_GESELLE) for the chosen building with text id request.f4 + 0x12e7. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `gm_CalcEntityFavor` `gm_FindBuildingPrimarySlot` `cm_SendCopyEntityData` | `gm_HandleMsg2eSendAction4a:62` |
 | 11 | Route by op | automatic | `op == 0x2f` | 0x2f Master's talent improves | Event number 0x2f selects gm_BoostRandomBuildingLevel from the handler table. |  |  | `0x006811b8` |
 | 12 | 0x2f Master's talent improves | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `gm_BoostRandomBuildingLevel:16` |
 | 13 | 0x2f Master's talent improves | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and slot_name byte 1 of that entity is below 0xfc. | `ret = 0x400`<br>returns `0x400` |  | `gm_BoostRandomBuildingLevel:26` |
-| 14 | 0x2f Master's talent improves | automatic |  | Returned | The event takes effect and the player is told. Raises skill 1 of that worker by a second rand(10) + 5 roll unless 0xfc - skill is below the first roll, in which case by 0xfc - skill. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `cm_RequestModifyEntityLevel` `he_PostEntityMessage` | `gm_BoostRandomBuildingLevel:43` |
+| 14 | 0x2f Master's talent improves | automatic |  | Returned | The event takes effect and the player is told. Raises skill 1 of that worker by a second rand(10) + 5 roll unless 0xfc - skill is below the first roll, in which case by 0xfc - skill. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `cm_RequestModifyEntityLevel` `he_PostEntityMessage` | `gm_BoostRandomBuildingLevel:45` |
 | 15 | Route by op | automatic | `op == 0x30` | 0x30 Master's talent drops | Event number 0x30 selects gm_HandleMsg30DamageWorker from the handler table. |  |  | `0x006811b8` |
 | 16 | 0x30 Master's talent drops | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg30DamageWorker:19` |
 | 17 | 0x30 Master's talent drops | automatic | `shielded` | Returned | The person holds an active special object 0x290, which protects against this misfortune, so the event is declined. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg30DamageWorker:22` |
-| 18 | 0x30 Master's talent drops | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg30DamageWorker:78` |
-| 19 | 0x30 Master's talent drops | automatic |  | Returned | The event takes effect and the player is told. Lowers skill 1 of that worker by the whole skill when it is below a first rand(10) + 5 roll, else by a second roll. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `cm_RequestModifyEntityLevel` `he_PostEntityMessage` | `gm_HandleMsg30DamageWorker:55` |
+| 18 | 0x30 Master's talent drops | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg30DamageWorker:79` |
+| 19 | 0x30 Master's talent drops | automatic |  | Returned | The event takes effect and the player is told. Lowers skill 1 of that worker by the whole skill when it is below a first rand(10) + 5 roll, else by a second roll. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `cm_RequestModifyEntityLevel` `he_PostEntityMessage` | `gm_HandleMsg30DamageWorker:56` |
 | 20 | Route by op | automatic | `op == 0x32` | 0x32 Imperial patrol confiscates goods | Event number 0x32 selects gm_HandleMsg32DeductGood from the handler table. |  |  | `0x006811b8` |
 | 21 | 0x32 Imperial patrol confiscates goods | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg32DeductGood:11` |
 | 22 | 0x32 Imperial patrol confiscates goods | automatic | `shielded` | Returned | The person holds an active special object 0x290, which protects against this misfortune, so the event is declined. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg32DeductGood:14` |
@@ -281,26 +281,26 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_DispatchEntityMessage` | C source | RELOC | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleStenchFavorLoss` | C source | RELOC | GOLDTL `0x004b8550` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg2eSendAction4a` | C source | RELOC | GOLDTL `0x004ba480` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_BoostRandomBuildingLevel` | C source | RELOC | GOLDTL `0x004ba690` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg30DamageWorker` | C source | RELOC | GOLDTL `0x004ba830` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg32DeductGood` | C source | RELOC | GOLDTL `0x004bad30` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg33DeductBuildingGood` | C source | RELOC | GOLDTL `0x004bae40` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_NotifyEntityEventTarget` | C source | RELOC | GOLDTL `0x004baf60` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg39DebitWealth` | C source | RELOC | GOLDTL `0x004bb210` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg3aBoostSkill` | C source | RELOC | GOLDTL `0x004bb320` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg3bReduceSkill` | C source | RELOC | GOLDTL `0x004bb420` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsgGrantPercentWealth` | C source | RELOC | GOLDTL `0x004bb540` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandlePostSpouseSeasonMsg` | C source | RELOC | GOLDTL `0x004bb640` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg3eGrantBonus` | C source | RELOC | GOLDTL `0x004bb720` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg3fCheckState` | C source | RELOC | GOLDTL `0x004bb820` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg40ConsumeSlotBit` | C source | RELOC | GOLDTL `0x004bb8e0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg41ClearSickness` | C source | RELOC | GOLDTL `0x004bb980` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg42PostNews` | C source | RELOC | GOLDTL `0x004bba20` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg43PostNews` | C source | RELOC | GOLDTL `0x004bbab0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
-| `gm_HandleMsg44PostNews` | C source | RELOC | GOLDTL `0x004bbb40` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_DispatchEntityMessage` | C source | EXACT | GOLDTL `0x004bbbd0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleStenchFavorLoss` | C source | EXACT | GOLDTL `0x004b8550` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg2eSendAction4a` | C source | EXACT | GOLDTL `0x004ba480` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_BoostRandomBuildingLevel` | C source | EXACT | GOLDTL `0x004ba690` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg30DamageWorker` | C source | EXACT | GOLDTL `0x004ba830` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg32DeductGood` | C source | EXACT | GOLDTL `0x004bad30` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg33DeductBuildingGood` | C source | EXACT | GOLDTL `0x004bae40` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_NotifyEntityEventTarget` | C source | EXACT | GOLDTL `0x004baf60` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg39DebitWealth` | C source | EXACT | GOLDTL `0x004bb210` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg3aBoostSkill` | C source | EXACT | GOLDTL `0x004bb320` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg3bReduceSkill` | C source | EXACT | GOLDTL `0x004bb420` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsgGrantPercentWealth` | C source | EXACT | GOLDTL `0x004bb540` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandlePostSpouseSeasonMsg` | C source | EXACT | GOLDTL `0x004bb640` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg3eGrantBonus` | C source | EXACT | GOLDTL `0x004bb720` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg3fCheckState` | C source | EXACT | GOLDTL `0x004bb820` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg40ConsumeSlotBit` | C source | EXACT | GOLDTL `0x004bb8e0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg41ClearSickness` | C source | EXACT | GOLDTL `0x004bb980` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg42PostNews` | C source | EXACT | GOLDTL `0x004bba20` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg43PostNews` | C source | EXACT | GOLDTL `0x004bbab0` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
+| `gm_HandleMsg44PostNews` | C source | EXACT | GOLDTL `0x004bbb40` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `gm_HandleStaffRiot` | C source | EXACT | GOLDTL `0x004ba470` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `gm_HandleMsgReturnUnsupported` | C source | EXACT | GOLDTL `0x004bb080` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |
 | `gm_EntityTurnEventHandlers` | native disassembly | UNKNOWN | GOLDTL `0x006811b8` | [`gm_zufall_ereignisse.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c) |

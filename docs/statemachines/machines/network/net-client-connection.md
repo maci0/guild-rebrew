@@ -67,7 +67,7 @@ stateDiagram-v2
 | `connect-host` | nt_ConnectTcp(host, port) | The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop:89). |
 | `peer-closed` | recv returned 0 | The server closed the connection. |
 | `socket-error` | recv or send failed | A winsock error other than WSAEWOULDBLOCK. |
-| `close` | nt_CloseClientConnection() | Called at game shutdown (gm_ShutdownGameRuntime:81) and by the command layer. |
+| `close` | nt_CloseClientConnection() | Called at game shutdown (gm_ShutdownGameRuntime:82) and by the command layer. |
 
 ## Variables
 
@@ -82,10 +82,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ConnectTcp` | C source | RELOC | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `nt_CloseClientConnection` | C source | RELOC | GOLDTL `0x00421050` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `nt_Recv` | native disassembly | RELOC | GOLDTL `0x004210a0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `nt_FlushSend` | C source | RELOC | GOLDTL `0x00421290` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_ConnectTcp` | C source | EXACT | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_CloseClientConnection` | C source | EXACT | GOLDTL `0x00421050` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_Recv` | native disassembly | EXACT | GOLDTL `0x004210a0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_FlushSend` | C source | EXACT | GOLDTL `0x00421290` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 
 ## Sub-machines
 
@@ -97,6 +97,6 @@ stateDiagram-v2
 ## Notes
 
 - nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp:18).
-- Readers of nt_ConnectionClosed outside this unit: cm_ExecCommand:17, cm_EnqueueClientPacket:9, cm_FlushPendingDataPackets:15, hst_ShowDueHistoryScroll:9.
+- Readers of nt_ConnectionClosed outside this unit: cm_ExecCommand:17, cm_EnqueueClientPacket:11, cm_FlushPendingDataPackets:17, hst_ShowDueHistoryScroll:9.
 - nt_ConnectTcp: GOLD 0x00424990, GOLDDE 0x00424990, GOLDTL 0x00420db0 and GOLDDETL 0x0041dc80. nt_Recv: GOLD 0x00424c80, GOLDDE 0x00424c80, GOLDTL 0x004210a0 and GOLDDETL 0x0041df70. The GOLD and GOLDDETL copies of nt_ConnectTcp are instruction for instruction equal to the GOLDTL one once addresses are masked.
 - net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them, as its head comment says.

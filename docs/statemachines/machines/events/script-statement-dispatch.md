@@ -116,7 +116,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_ExecuteStatements` | C source | RELOC | GOLDTL `0x004291c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ExecuteStatements` | C source | EXACT | GOLDTL `0x004291c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 
 ## Sub-machines
 

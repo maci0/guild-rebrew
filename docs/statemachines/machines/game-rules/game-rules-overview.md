@@ -91,13 +91,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateAmbientAnimals` | C source | RELOC | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
-| `gm_HandleAllianceCommand` | C source | RELOC | GOLDTL `0x00549c50` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `gm_TryAutoUpgradeBuildingSlots` | C source | RELOC | GOLDTL `0x00487970` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
-| `gm_TryRecordCrime` | C source | RELOC | GOLDTL `0x004f4f60` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
-| `gm_HandleCannonAimInput` | C source | RELOC | GOLDTL `0x00536740` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `gm_StepCardGameRound` | C source | RELOC | GOLDDETL `0x00495950` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
-| `gm_DispatchDebugMode` | C source | RELOC | GOLDTL `0x005365d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `gm_UpdateAmbientAnimals` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `gm_HandleAllianceCommand` | C source | EXACT | GOLDTL `0x00549c50` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `gm_TryAutoUpgradeBuildingSlots` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `gm_TryRecordCrime` | C source | EXACT | GOLDTL `0x004f4f60` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `gm_HandleCannonAimInput` | C source | EXACT | GOLDTL `0x00536740` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `gm_StepCardGameRound` | C source | EXACT | GOLDDETL `0x00495950` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `gm_DispatchDebugMode` | C source | EXACT | GOLDTL `0x005365d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

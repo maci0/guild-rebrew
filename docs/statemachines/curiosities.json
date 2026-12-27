@@ -85,7 +85,7 @@
     "category": "bug",
     "machine": "d3-anim-cache",
     "text": "Releasing the last reference to an animation can free that animation in the middle of the release. The cache trim counts it as unused and may evict it as the oldest entry; when the trim then still cannot get under the budget it returns 0, and d3_ReleaseAnim goes on working with the freed record.",
-    "evidence": ["d3_ReleaseAnim:43", "d3_ReleaseUnusedAnimations:16"],
+    "evidence": ["d3_ReleaseAnim:43", "d3_ReleaseUnusedAnimations:22"],
     "basis": "source"
   },
   {
@@ -93,7 +93,7 @@
     "category": "odd",
     "machine": "server-main-thread-phases",
     "text": "When a saved network game is started, the server receives the savegame from the host and then sends it to every player, the host included. The start phase marks every active connection as a download target, and nothing clears the host's mark before the relay.",
-    "evidence": ["ServerMainThread:156", "ServerMainThread:221", "ServerMainThread:301"],
+    "evidence": ["ServerMainThread:157", "ServerMainThread:222", "ServerMainThread:302"],
     "basis": "source"
   },
   {
@@ -833,7 +833,7 @@
     "category": "odd",
     "machine": "he-run-taschendieb",
     "text": "Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action's owner from that total, independently of the amounts debited earlier.",
-    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:126", "he_RunTaschendieb:201", "he_RunTaschendieb:232"],
+    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:126", "he_RunTaschendieb:201", "he_RunTaschendieb:233"],
     "basis": "source"
   },
   {

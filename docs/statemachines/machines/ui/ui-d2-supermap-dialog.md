@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowSupermap` | C source | RELOC | GOLDTL `0x005b5290` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `d2_ShowSupermap` | C source | EXACT | GOLDTL `0x005b5290` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

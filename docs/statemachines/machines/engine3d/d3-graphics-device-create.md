@@ -132,9 +132,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_CreateGraphicsDevice` | native disassembly | RELOC | GOLDTL `0x0041a970` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
-| `d3_LoadSavedDisplayConfig` | C source | RELOC | GOLDTL `0x0041b290` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
-| `d3_ShowDisplaySetupDialog` | C source | RELOC | GOLDTL `0x0041ad80` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_CreateGraphicsDevice` | native disassembly | EXACT | GOLDTL `0x0041a970` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_LoadSavedDisplayConfig` | C source | EXACT | GOLDTL `0x0041b290` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
+| `d3_ShowDisplaySetupDialog` | C source | EXACT | GOLDTL `0x0041ad80` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 
 ## Sub-machines
 

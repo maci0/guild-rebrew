@@ -54,8 +54,8 @@ stateDiagram-v2
 | 2 | Validate target | automatic | `!building_found` | Nothing done | The target building no longer exists. |  |  | `gm_ExecZunftAufruhr:14` |
 | 3 | Validate target | automatic | `!foreign_owned` | Nothing done | A guild master cannot incite his own workers, and an ownerless building has nobody to harm. |  |  | `gm_ExecZunftAufruhr:17` |
 | 4 | Validate target | automatic |  | Pay and incite | The actor pays the bribe. The relation loss per worker is ((random + 1) * skill 4 * 15 + 5) * 2.55. |  | `gm_GetEntitySkill` `gm_RandomFloat01` `cm_RequestTransferCurrencyNoKill` | `gm_ExecZunftAufruhr:22` |
-| 5 | Pay and incite | automatic | `workers > 0` | Unrest carried out | Every worker's relation to the owner drops and each gets an equal share of the bribe plus 0x20. A player owner gets text 0x1663 with a jump to the building, other players get 0x1662, the acting player sees 0x1661. | `share = bribe / workers + 0x20`<br>`ret = 1`<br>returns `1` | `cm_RequestCopyEntityData` `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `gm_ExecZunftAufruhr:36` |
-| 6 | Pay and incite | automatic |  | Unrest carried out | The building has no workers. The bribe is spent without effect, but the action point cost, the used mark and the news still happen. | `ret = 1`<br>returns `1` | `gm_ModifyHealth` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `gm_ExecZunftAufruhr:50` |
+| 5 | Pay and incite | automatic | `workers > 0` | Unrest carried out | Every worker's relation to the owner drops and each gets an equal share of the bribe plus 0x20. A player owner gets text 0x1663 with a jump to the building, other players get 0x1662, the acting player sees 0x1661. | `share = bribe / workers + 0x20`<br>`ret = 1`<br>returns `1` | `cm_RequestCopyEntityData` `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `gm_ExecZunftAufruhr:38` |
+| 6 | Pay and incite | automatic |  | Unrest carried out | The building has no workers. The bribe is spent without effect, but the action point cost, the used mark and the news still happen. | `ret = 1`<br>returns `1` | `gm_ModifyHealth` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `gm_ExecZunftAufruhr:53` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ExecZunftAufruhr` | C source | RELOC | GOLDTL `0x004eb780` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `gm_ExecZunftAufruhr` | C source | EXACT | GOLDTL `0x004eb780` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

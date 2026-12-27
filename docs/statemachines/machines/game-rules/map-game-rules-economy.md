@@ -105,15 +105,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_TryAutoUpgradeBuildingSlots` | C source | RELOC | GOLDTL `0x00487970` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
-| `gm_UpdateMarketStockSlots` | native disassembly | RELOC | GOLDTL `0x005017a0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_RunGebaeudeVisit` | C source | RELOC | GOLDTL `0x005a76b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `gm_GenerateLoanOffers` | C source | RELOC | GOLDTL `0x0050d6d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `eval_ObjektPreis2Credits` | C source | RELOC | GOLDTL `0x0050b980` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_QueryEntities` | C source | RELOC | GOLDTL `0x00502cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AdjustProductionShare` | C source | RELOC | GOLDTL `0x005b1ce0` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
-| `gm_SetupDiceGame` | C source | RELOC | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
-| `gm_UpdateBuildingSmokeEffect` | C source | RELOC | GOLDTL `0x0052db70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `gm_TryAutoUpgradeBuildingSlots` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `gm_UpdateMarketStockSlots` | native disassembly | EXACT | GOLDTL `0x005017a0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_RunGebaeudeVisit` | C source | EXACT | GOLDTL `0x005a76b0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `gm_GenerateLoanOffers` | C source | EXACT | GOLDTL `0x0050d6d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `eval_ObjektPreis2Credits` | C source | EXACT | GOLDTL `0x0050b980` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_QueryEntities` | C source | EXACT | GOLDTL `0x00502cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AdjustProductionShare` | C source | EXACT | GOLDTL `0x005b1ce0` | [`hp.c`](../../../../src/Develop/DieGildeAddOn/windows/hp.c) |
+| `gm_SetupDiceGame` | C source | EXACT | GOLDTL `0x004927c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `gm_UpdateBuildingSmokeEffect` | C source | EXACT | GOLDTL `0x0052db70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

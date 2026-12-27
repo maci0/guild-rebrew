@@ -47,7 +47,7 @@ stateDiagram-v2
 | 3 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used > 1` | Table allocated | Clearing a slot while other slots stay set only zeroes the handler; the name is kept. | `used = used - 1` |  | `d3e_RegisterSceneEvent:22` |
 | 4 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used == 1` | No table (pointer 0) | Clearing the last set slot frees the table. | `used = 0` | `m_FreeTracked` | `d3e_RegisterSceneEvent:29` |
 | 5 | No table (pointer 0) | set | `idx == 0 \|\| id == 0` | No table (pointer 0) | Slot 0 and clears without a table are ignored; the function returns 1 (0 only for a null owner). |  |  | `d3e_RegisterSceneEvent:9` |
-| 6 | Table allocated | free |  | No table (pointer 0) | Scene teardown frees the table whatever slots are set. | `used = 0` | `m_FreeTracked` | `d3_ClearSceneState:26` |
+| 6 | Table allocated | free |  | No table (pointer 0) | Scene teardown frees the table whatever slots are set. | `used = 0` | `m_FreeTracked` | `d3_ClearSceneState:27` |
 
 ## Events
 
@@ -69,12 +69,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3e_RegisterSceneEvent` | C source | RELOC | GOLDTL `0x0043b660` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
-| `d3_SetObjectEvent` | C source | RELOC | GOLDTL `0x0043b580` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
-| `d3e_ReadSceneEvents` | C source | RELOC | GOLDTL `0x0043b850` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
-| `d3_ReadObjectEvents` | C source | RELOC | GOLDTL `0x0043b7b0` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
-| `d3_WriteEventTable` | C source | RELOC | GOLDDETL `0x004344f0` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
-| `d3_ClearSceneState` | C source | RELOC | GOLDTL `0x00442e30` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3e_RegisterSceneEvent` | C source | EXACT | GOLDTL `0x0043b660` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
+| `d3_SetObjectEvent` | C source | EXACT | GOLDTL `0x0043b580` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
+| `d3e_ReadSceneEvents` | C source | EXACT | GOLDTL `0x0043b850` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
+| `d3_ReadObjectEvents` | C source | EXACT | GOLDTL `0x0043b7b0` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
+| `d3_WriteEventTable` | C source | EXACT | GOLDDETL `0x004344f0` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
+| `d3_ClearSceneState` | C source | EXACT | GOLDTL `0x00442e30` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Notes
 

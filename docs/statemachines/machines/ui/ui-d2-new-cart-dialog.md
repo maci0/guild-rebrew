@@ -65,7 +65,7 @@ stateDiagram-v2
 | 7 | Form open | btn-buy |  | Form open | Not enough money: this function shows nothing. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` | `d2_ShowNewCartDialog:53` |
 | 8 | Yes/no box 0xd9 | answer | `yes` | Form destroyed | The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes. | `bought = 0x134 + choice` | `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `cm_SendSellObjekt` `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog:67` |
 | 9 | Yes/no box 0xd9 | answer | `!yes` | Form open | The player answers no and returns to the cart selection. |  |  | `d2_ShowNewCartDialog:66` |
-| 10 | Form open | rmb |  | Form destroyed | The player right clicks to leave without buying. |  | `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog:95` |
+| 10 | Form open | rmb |  | Form destroyed | The player right clicks to leave without buying. |  | `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog:?` |
 
 ## Events
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowNewCartDialog` | C source | RELOC | GOLDTL `0x005b9980` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_ShowNewCartDialog` | C source | EXACT | GOLDTL `0x005b9980` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

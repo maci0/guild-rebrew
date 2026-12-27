@@ -538,11 +538,10 @@ void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char
 void d3_FreeObjectLightNodes(void);
 void* d3sm_CreateMap(int, int, int);
 extern unsigned char d3_HardwareRendering;
-extern int d3_MirrorClipContext;
-extern int g_fb9904;
-extern int g_fb9908;
+int d3_MirrorClipContext;
+extern int d3_SceneResourceCount;
+extern void* d3_SceneResourceTable;
 extern int d3_PolyListWritePtr;
-extern char d3_GoldInitialized;
 #else
 /* SIZE 0x40 */
 typedef struct {
@@ -687,7 +686,6 @@ void* __stdcall D3DXVec3Project(void* dst, void* src, void* vp, Mat4* proj, Mat4
 char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh);
 unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBounds);
 void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* out, int outAngles);
-#ifndef REBREW_GOLDDETL
 /* SIZE 0x58 */
 typedef struct Ctx_d3_FindObjectsAtScreenPoint {
 	Hit hits[9];
@@ -711,15 +709,6 @@ typedef struct Ctx_d3_PickObject {
 	float y;
 } Ctx_d3_PickObject;
 
-typedef struct {
-	unsigned int w;
-	unsigned int h;
-	char pad8[0x4c - 8];
-	int f4c;
-	int f50;
-	int f54;
-} D3_INIT_CONFIG;
-
 typedef struct Rec {
 	int v[14];
 } Rec;
@@ -731,6 +720,16 @@ typedef struct {
 	int c;
 } Trip;
 
+typedef struct {
+	unsigned int w;
+	unsigned int h;
+	char pad8[0x4c - 8];
+	int f4c;
+	int f50;
+	int f54;
+} D3_INIT_CONFIG;
+
+#ifndef REBREW_GOLDDETL
 /* SIZE 0x60 */
 typedef struct {
 	int hdr[6];
@@ -753,12 +752,12 @@ typedef struct {
 	char p1ec[0x2c];
 	int kind;
 } Obj_d3_CheckObjectHasActiveSlot;
+#endif
+#endif
 
 void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 void d3_RenderScene(int, int);
 int d3_UpdateScene(int, int, int, int);
-#endif
-#endif
 
 void d3_AttachSceneNode(void* parent, void* object);
 void d3_LoadModel(const char* name, const char* path);
@@ -793,7 +792,7 @@ void* __stdcall D3DXMatrixMultiply(void* out, void* in, D3_MAT44* m);
 int d3_LastLightingPresetSlot = -1;
 int d3_ActiveFogPaletteIndex = -1;
 float d3_FogDistanceScale = 1.0f;
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 Ctx_d3_FindObjectsAtScreenPoint d3_ScreenPickContext = {0};
 #endif
 /* 264 bytes no function names in any client; type, number and names are unknown. */
@@ -814,7 +813,11 @@ D3_INTERFACE_GLOBALS d3_interface_Globals;
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 char d3_ObjectHasActiveSlotFound;
 #endif
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+char d3_CurrentLightingPreset[672];
+#else
 char d3_CurrentLightingPreset[976];
+#endif
 
 /* ADDRESS: GOLD 0x00446e10 */
 /* ADDRESS: GOLDDETL 0x0043ad60 */
@@ -1466,7 +1469,7 @@ void d3_PrecacheAllSceneTextures(int flag)
 {
 	unsigned int i;
 
-	for (i = 0; i < ts_texture_Globals.d3_TextureBankCount; i++) {
+	for (i = 0; i < D3_TEXTURE_BANK_COUNT; i++) {
 		((Item*) (*(char**) &d3_TextureBank))[i].flags &= 0xbf;
 	}
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x40, d3_PrecacheObjectTextures);
@@ -1520,7 +1523,7 @@ void d3_PrecacheAllSceneTextures(char buildFloor)
 	void* obj;
 	typedef void(__stdcall * method_t)(void*);
 
-	for (i = 0; i < ts_texture_Globals.d3_TextureBankCount; i++) {
+	for (i = 0; i < D3_TEXTURE_BANK_COUNT; i++) {
 		d3_TextureBank[i].flags &= 0x7f;
 	}
 	obj = d3d_Device;
@@ -1547,11 +1550,11 @@ char d3_SelectSceneContext(int index, char force)
 	}
 	if (index != d3_CurrentContextIndex) {
 #ifdef REBREW_GOLD
-		if (!force && d3_MirrorClipContext != 0 && g_fb9908 != 0) {
-			m_FreeTracked((void*) g_fb9908);
-			g_fb9908 = 0;
+		if (!force && d3_MirrorClipContext != 0 && d3_SceneResourceTable != 0) {
+			m_FreeTracked(d3_SceneResourceTable);
+			d3_SceneResourceTable = 0;
 			d3_MirrorClipContext = 0;
-			g_fb9904 = 0;
+			d3_SceneResourceCount = 0;
 		}
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].f80 =
 			*(char**) ((char*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)) + 0x1f0);
@@ -1845,7 +1848,7 @@ char d3_SelectSceneContext(int index, char force)
 				d3_InteriorSupermap = 0;
 			}
 #ifdef REBREW_GOLD
-			d3_PolyListWritePtr = (int) g_fc2de0;
+			d3_PolyListWritePtr = (int) d3_PolyList1;
 			d3_PolyListCount = 0;
 #else
 			d3_ModelListTables.d3_RenderedFaceCount = 0;
@@ -2170,8 +2173,8 @@ char d3_DrawRotatedTextureQuad(
 	oldY = d3d_ViewportY;
 
 	d3d_SetViewportProjection(
-		(float) d8_vesa_Globals.d3_ScreenWidth,
-		(float) d8_vesa_Globals.d3_ScreenHeight,
+		(float) D3_SCREEN_WIDTH,
+		(float) D3_SCREEN_HEIGHT,
 		0,
 		0,
 		d3d_ViewportNearClip,
@@ -2355,7 +2358,7 @@ char* d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)
 	return r;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 Ctx_d3_FindObjectsAtScreenPoint* d3_FindObjectsAtScreenPoint(float a, float b, int flags, int mask, int cam)
 {
 	unsigned int i;
@@ -2536,7 +2539,7 @@ void d3_CreateSceneCameras(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00444180 */
 void d3_LeaveSceneCamerasUnchanged(void)
 {
@@ -2549,7 +2552,7 @@ void d3_LeaveSceneCamerasUnchanged(void)
 void d3_RenderDefaultFrame(void)
 {
 #ifdef REBREW_GOLD
-	if (d3_GoldInitialized == 0) {
+	if (d3_Initialized == 0) {
 		return;
 	}
 	if (*&d3_SceneRenderLock > 0) {
@@ -2577,7 +2580,7 @@ void d3_RenderDefaultFrame(void)
 	d3_RenderFrame(0x40, 1, 1);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004441c0 */
 void d3_RenderSceneCameras(void)
 {
@@ -2862,8 +2865,7 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->topLeftVertex[1] = poly->verts[k]->p1;
 					out_local->topLeftVertex[2] = poly->verts[k]->p2;
 				}
-				if ((d8_vesa_Globals.d3_ScreenWidth - 1 - x) + y <
-					(d8_vesa_Globals.d3_ScreenWidth - 1 - out_local->tr_x) + out_local->tr_y) {
+				if ((D3_SCREEN_WIDTH - 1 - x) + y < (D3_SCREEN_WIDTH - 1 - out_local->tr_x) + out_local->tr_y) {
 					out_local->tr_x = x;
 					out_local->tr_y = y;
 					out_local->topRightUv[0] = poly->uv[k].u;
@@ -2872,8 +2874,7 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->topRightVertex[1] = poly->verts[k]->p1;
 					out_local->topRightVertex[2] = poly->verts[k]->p2;
 				}
-				if (d8_vesa_Globals.d3_ScreenHeight - y + x - 1 <
-					out_local->bl_x - out_local->bl_y + d8_vesa_Globals.d3_ScreenHeight - 1) {
+				if (D3_SCREEN_HEIGHT - y + x - 1 < out_local->bl_x - out_local->bl_y + D3_SCREEN_HEIGHT - 1) {
 					out_local->bl_x = x;
 					out_local->bl_y = y;
 					out_local->bottomLeftUv[0] = poly->uv[k].u;
@@ -2882,9 +2883,8 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->bottomLeftVertex[1] = poly->verts[k]->p1;
 					out_local->bottomLeftVertex[2] = poly->verts[k]->p2;
 				}
-				if ((d8_vesa_Globals.d3_ScreenHeight - y - x) + d8_vesa_Globals.d3_ScreenWidth - 2 <
-					(d8_vesa_Globals.d3_ScreenHeight - out_local->br_y - out_local->br_x) +
-						d8_vesa_Globals.d3_ScreenWidth - 2) {
+				if ((D3_SCREEN_HEIGHT - y - x) + D3_SCREEN_WIDTH - 2 <
+					(D3_SCREEN_HEIGHT - out_local->br_y - out_local->br_x) + D3_SCREEN_WIDTH - 2) {
 					out_local->br_x = x;
 					out_local->br_y = y;
 					out_local->bottomRightUv[0] = poly->uv[k].u;
@@ -2943,9 +2943,9 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float
 		return 0;
 	}
 	ctx.obj = index;
-	ctx.edge[0].x = ctx.edge[2].x = d8_vesa_Globals.d3_ScreenWidth - 1;
+	ctx.edge[0].x = ctx.edge[2].x = D3_SCREEN_WIDTH - 1;
 	ctx.edge[1].x = ctx.edge[3].x = 0;
-	ctx.edge[0].y = ctx.edge[1].y = d8_vesa_Globals.d3_ScreenHeight - 1;
+	ctx.edge[0].y = ctx.edge[1].y = D3_SCREEN_HEIGHT - 1;
 	ctx.edge[2].y = ctx.edge[3].y = 0;
 	ctx.found = 0;
 #ifdef REBREW_GOLD
@@ -3214,9 +3214,8 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 								ctx->pos[0][1] = p[4];
 								ctx->pos[0][2] = p[5];
 							}
-							if (py + ((unsigned int) d8_vesa_Globals.d3_ScreenWidth - 1 - px) <
-								selectionBounds[0x1c] +
-									((unsigned int) d8_vesa_Globals.d3_ScreenWidth - 1 - selectionBounds[0x1b])) {
+							if (py + ((unsigned int) D3_SCREEN_WIDTH - 1 - px) <
+								selectionBounds[0x1c] + ((unsigned int) D3_SCREEN_WIDTH - 1 - selectionBounds[0x1b])) {
 								ctx->edge[1].x = px;
 								ctx->edge[1].y = py;
 								ctx->uv[1][0] = ((float (*)[3][2]) mesh->faceCornerUVs)[i][j][0];
@@ -3225,9 +3224,8 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 								ctx->pos[1][1] = p[4];
 								ctx->pos[1][2] = p[5];
 							}
-							if (px + ((unsigned int) d8_vesa_Globals.d3_ScreenHeight - 1 - py) <
-								ctx->edge[2].x +
-									((unsigned int) d8_vesa_Globals.d3_ScreenHeight - 1 - ctx->edge[2].y)) {
+							if (px + ((unsigned int) D3_SCREEN_HEIGHT - 1 - py) <
+								ctx->edge[2].x + ((unsigned int) D3_SCREEN_HEIGHT - 1 - ctx->edge[2].y)) {
 								ctx->edge[2].x = px;
 								ctx->edge[2].y = py;
 								ctx->uv[2][0] = ((float (*)[3][2]) mesh->faceCornerUVs)[i][j][0];
@@ -3236,10 +3234,9 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 								ctx->pos[2][1] = p[4];
 								ctx->pos[2][2] = p[5];
 							}
-							if (((unsigned int) d8_vesa_Globals.d3_ScreenWidth - 1 - px) +
-									((unsigned int) d8_vesa_Globals.d3_ScreenHeight - 1 - py) <
-								((unsigned int) d8_vesa_Globals.d3_ScreenWidth - 1 - ctx->edge[3].x) +
-									((unsigned int) d8_vesa_Globals.d3_ScreenHeight - 1 - ctx->edge[3].y)) {
+							if (((unsigned int) D3_SCREEN_WIDTH - 1 - px) + ((unsigned int) D3_SCREEN_HEIGHT - 1 - py) <
+								((unsigned int) D3_SCREEN_WIDTH - 1 - ctx->edge[3].x) +
+									((unsigned int) D3_SCREEN_HEIGHT - 1 - ctx->edge[3].y)) {
 								ctx->edge[3].x = px;
 								ctx->edge[3].y = py;
 								ctx->uv[3][0] = ((float (*)[3][2]) mesh->faceCornerUVs)[i][j][0];
@@ -3604,7 +3601,7 @@ char d3_InterpolateObjectSlotCallback(int obj, float* slotPos)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 char d3_SaveObjectKeyframe(char* o, int i)
 {
 	if (i >= 0 && i < 7 && *(Rec**) (o + 0x1e8) != 0) {

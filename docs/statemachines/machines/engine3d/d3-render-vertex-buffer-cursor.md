@@ -39,8 +39,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | create |  | At start | A new buffer is created with capacity times stride bytes (usage 0x248) and the cursor is reset; d3_InitRenderVertexBuffer:22 does the same. | `cursor = 0` |  | `d3_AllocRenderVertexBuffer:11` |
-| 1 | At start | group |  | Appending | The group is written from vertex 0 with a discarding lock, drawn as a point list, and the cursor advances (d3_UpdateAndRenderEffect:145). | `lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect:65` |
+| 0 | any state | create |  | At start | A new buffer is created with capacity times stride bytes (usage 0x248) and the cursor is reset; d3_InitRenderVertexBuffer:23 does the same. | `cursor = 0` |  | `d3_AllocRenderVertexBuffer:11` |
+| 1 | At start | group |  | Appending | The group is written from vertex 0 with a discarding lock, drawn as a point list, and the cursor advances (d3_UpdateAndRenderEffect:147). | `lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect:65` |
 | 2 | Appending | group | `rem > capacity - cursor` | Appending | The remaining particles do not fit behind the cursor, so writing wraps to vertex 0 and the lock discards the buffer (0x004528bd). | `cursor = 0`<br>`lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect:52` |
 | 3 | Appending | group |  | Appending | The group is appended at the cursor with a no-overwrite lock and drawn from there. | `lockFlags = 0x1000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect:65` |
 
@@ -65,12 +65,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_InitRenderVertexBuffer` | C source | RELOC | GOLDDETL `0x00447b30` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_AllocRenderVertexBuffer` | C source | RELOC | GOLDTL `0x00452360` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_UpdateAndRenderEffect` | native disassembly | RELOC | GOLDTL `0x00452740` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_InitRenderVertexBuffer` | C source | EXACT | GOLDDETL `0x00447b30` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_AllocRenderVertexBuffer` | C source | EXACT | GOLDTL `0x00452360` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3_UpdateAndRenderEffect` | native disassembly | EXACT | GOLDTL `0x00452740` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
 
 ## Notes
 
-- The cursor advances by cnt, the particle count of the whole effect, after every texture group (d3_UpdateAndRenderEffect:145, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
+- The cursor advances by cnt, the particle count of the whole effect, after every texture group (d3_UpdateAndRenderEffect:147, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
 - Native GOLDTL 0x00452740 was read for the cursor logic only (compare at 0x004528bd, reset at 0x004528c3, lock flag at 0x004528eb-0x004528f7, draw at 0x00452b45, advance at 0x00452b52); it matches the C body. The rest of the function body was not compared.
 - GOLD d3_UpdateAndRenderEffect (0x00455a80) draws without this vertex buffer and has no cursor; its body is separate.

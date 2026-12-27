@@ -43,8 +43,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Question shown | The player picked a skill action in the residence. | `sent = 0` | `he_GetActionProgress` `d2_LoadForm` `d2_SetElementEnabled` | `d2_RunDomizilSkillConfirmDialog:12` |
 | 1 | Question shown | click-yes | `!in_progress && kind != 3` | Returned 1 | The player starts the action. The request asks for 1000 to 2439 minutes of work: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start. ahm_ConsumeEssenceCapacity can lower it to the remaining essence capacity first. | `sent = 1` | `gm_RandomMod` `cm_SendCopyEntityData` | `d2_RunDomizilSkillConfirmDialog:41` |
-| 2 | Question shown | click-no |  | Returned 1 | The player declines, so the action is not started. |  |  | `d2_RunDomizilSkillConfirmDialog:53` |
-| 3 | Question shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillConfirmDialog:36` |
+| 2 | Question shown | click-no |  | Returned 1 | The player declines, so the action is not started. |  |  | `d2_RunDomizilSkillConfirmDialog:56` |
+| 3 | Question shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillConfirmDialog:?` |
 
 ## Events
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunDomizilSkillConfirmDialog` | C source | RELOC | GOLDTL `0x005865f0` | [`alchemy.c`](../../../../src/Develop/DieGildeAddOn/windows/alchemy.c) |
+| `d2_RunDomizilSkillConfirmDialog` | C source | EXACT | GOLDTL `0x005865f0` | [`alchemy.c`](../../../../src/Develop/DieGildeAddOn/windows/alchemy.c) |
 
 ## Notes
 

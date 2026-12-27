@@ -92,8 +92,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `RunBidirectionalPathSearch` | C source | RELOC | GOLDTL `0x004214c0` | [`path.c`](../../../../src/Develop/Units/path/path.c) |
-| `RunForwardPathSearch` | C source | RELOC | GOLDTL `0x00421890` | [`path.c`](../../../../src/Develop/Units/path/path.c) |
+| `RunBidirectionalPathSearch` | C source | EXACT | GOLDTL `0x004214c0` | [`path.c`](../../../../src/Develop/Units/path/path.c) |
+| `RunForwardPathSearch` | C source | EXACT | GOLDTL `0x00421890` | [`path.c`](../../../../src/Develop/Units/path/path.c) |
 
 ## Notes
 

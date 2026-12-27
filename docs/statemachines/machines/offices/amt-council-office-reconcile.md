@@ -92,10 +92,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_UpdateAllOffices` | C source | RELOC | GOLDTL `0x004eafe0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_UpdateAllOffices` | C source | RELOC | GOLD `0x004e9260` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_CheckZunftTaxLaw` | C source | RELOC | GOLDTL `0x004eb180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_CollectOfficeGroup7` | C source | RELOC | GOLDTL `0x004e8cb0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_UpdateAllOffices` | C source | EXACT | GOLDTL `0x004eafe0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_UpdateAllOffices` | C source | EXACT | GOLD `0x004e9260` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_CheckZunftTaxLaw` | C source | EXACT | GOLDTL `0x004eb180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_CollectOfficeGroup7` | C source | EXACT | GOLDTL `0x004e8cb0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Sub-machines
 

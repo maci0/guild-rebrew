@@ -79,12 +79,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_StartCameraAnimation` | C source | RELOC | GOLDTL `0x00412900` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_StartCameraFlight` | C source | RELOC | GOLDTL `0x00414d20` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_UpdateCameraAnimAndSunRays` | C source | RELOC | GOLDTL `0x00413380` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_StartCameraAnimation` | C source | EXACT | GOLDTL `0x00412900` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_StartCameraFlight` | C source | EXACT | GOLDTL `0x00414d20` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_UpdateCameraAnimAndSunRays` | C source | EXACT | GOLDTL `0x00413380` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_StopCameraFlight` | C source | RELOC | GOLD `0x0040eea0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_RemoveCameraAnim` | C source | RELOC | GOLDTL `0x0040fdb0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_UpdateCameraAtScreenEdges` | native disassembly | RELOC | GOLDTL `0x0052ae80` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_RemoveCameraAnim` | C source | EXACT | GOLDTL `0x0040fdb0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `d3_UpdateCameraAtScreenEdges` | native disassembly | EXACT | GOLDTL `0x0052ae80` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

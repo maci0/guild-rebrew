@@ -83,7 +83,7 @@ resource section with the same icon 101 in language 0x407; the T&L clients also 
 | Path | `D:\develop\DieGildeAddOnVc\Release\Europa1400Exp_TL.pdb` |
 
 - Linked with `/DEBUG` (explains unused/duplicate functions; [msvc6-link-layout.md](msvc6-link-layout.md#unused-and-identical-functions)).
-- Age 2 means one relink at 2004-01-09 16:09:22 UTC after PDB creation (age 1). Two links at those timestamps reproduce the record byte-for-byte; Wine needs drive `D:` for path resolution. PDB format caps at 1,024 objects (`LNK1140`), blocking `/DEBUG` until TUs match original count.
+- Age 2 means one relink at 2004-01-09 16:09:22 UTC after PDB creation (age 1). `scripts/goldtl_link.py` reproduces both timestamps, age 2, and the exact 72-byte NB10 record purely through `LINK.EXE` inside a dedicated Wine sandbox with `D:` mapped (seeding at epoch `1073554108`, then relinking at `1073664562`).
 - Default PDB naming implies build output `Europa1400Exp_TL.exe` renamed for release. No copy of this PDB is available.
 
 ### Rich entries

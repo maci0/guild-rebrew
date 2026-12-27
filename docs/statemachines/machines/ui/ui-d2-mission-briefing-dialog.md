@@ -90,9 +90,9 @@ stateDiagram-v2
 | 15 | Page 3 shown | timeout | `!sound_ready` | Page 4 start | Without sound the page was shown for 0xfa game ticks and the next page follows. | `page = 4` |  | `d2_ShowMissionSuccessCongrats:97` |
 | 16 | Page 4 start | automatic | `sound_ready && !voice_started` | Closed | Sound is on but the mission narration did not start, so the briefing ends at once. | `page = 0` |  | `d2_ShowMissionSuccessCongrats:107` |
 | 17 | Page 4 start | automatic |  | Page 4 shown | The last page shows the goal of this mission and its own narration starts. |  | `sbs_IsReady` `sprintf` `d3snd_PlaySoundEffect` `sb_CheckVoicePlaying` | `d2_ShowMissionSuccessCongrats:104` |
-| 18 | Page 4 shown | skip |  | Closed | The player presses the continue button and the briefing ends. | `page = 0` | `sb_StopVoice` `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:114` |
-| 19 | Page 4 shown | voice-end | `sound_ready` | Closed | The mission narration has finished and the briefing ends. | `page = 0` | `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:110` |
-| 20 | Page 4 shown | timeout | `!sound_ready` | Closed | Without sound the mission page was shown for 0xfa game ticks and the briefing ends. | `page = 0` | `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:128` |
+| 18 | Page 4 shown | skip |  | Closed | The player presses the continue button and the briefing ends. | `page = 0` | `sb_StopVoice` `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:115` |
+| 19 | Page 4 shown | voice-end | `sound_ready` | Closed | The mission narration has finished and the briefing ends. | `page = 0` | `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:111` |
+| 20 | Page 4 shown | timeout | `!sound_ready` | Closed | Without sound the mission page was shown for 0xfa game ticks and the briefing ends. | `page = 0` | `d2_DestroyForm` | `d2_ShowMissionSuccessCongrats:129` |
 
 ## Events
 
@@ -115,7 +115,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowMissionSuccessCongrats` | C source | RELOC | GOLDTL `0x004b5630` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_ShowMissionSuccessCongrats` | C source | EXACT | GOLDTL `0x004b5630` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

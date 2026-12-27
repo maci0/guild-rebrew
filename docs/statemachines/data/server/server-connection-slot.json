@@ -346,7 +346,7 @@
       "to": "session-ended",
       "event": "reap",
       "guard": "flags & 0x400",
-      "src": "ServerMainThread:136",
+      "src": "ServerMainThread:137",
       "doc": "The leaving player is the host, so the whole session ends."
     },
     {
@@ -359,7 +359,7 @@
       "calls": [
         "cm_ClosePlayerConnection"
       ],
-      "src": "ServerMainThread:145",
+      "src": "ServerMainThread:146",
       "doc": "The leaving player's seat is released for another client."
     },
     {
@@ -369,7 +369,7 @@
       "actions": [
         "flags = (flags & 0xfffffdff) | 0x4004"
       ],
-      "src": "ServerMainThread:156",
+      "src": "ServerMainThread:157",
       "doc": "The lobby is over and the client now waits for the world data."
     },
     {
@@ -379,8 +379,8 @@
       "actions": [
         "flags = (flags & 0xfffffdff) | 0x4004"
       ],
-      "doc": "The loop at ServerMainThread:153 tests only mask 1 (used), so a client that never sent its hello also moves on.",
-      "src": "ServerMainThread:156"
+      "doc": "The loop at ServerMainThread:154 tests only mask 1 (used), so a client that never sent its hello also moves on.",
+      "src": "ServerMainThread:157"
     },
     {
       "from": "awaiting-data",
@@ -390,7 +390,7 @@
       "actions": [
         "flags |= 8"
       ],
-      "src": "ServerMainThread:221",
+      "src": "ServerMainThread:222",
       "doc": "The host is told to upload its savegame to the server."
     },
     {
@@ -410,8 +410,8 @@
       "actions": [
         "flags &= ~4"
       ],
-      "doc": "The player's client has the world and needs no more data. Flag 4 is cleared when the relay offset reaches total_size, or at ServerMainThread:339 without a transfer when g_host_flags & 4 is set.",
-      "src": "ServerMainThread:301"
+      "doc": "The player's client has the world and needs no more data. Flag 4 is cleared when the relay offset reaches total_size, or at ServerMainThread:340 without a transfer when g_host_flags & 4 is set.",
+      "src": "ServerMainThread:302"
     },
     {
       "from": "data-complete",
@@ -421,7 +421,7 @@
       "actions": [
         "flags |= 0x10"
       ],
-      "src": "ServerMainThread:362",
+      "src": "ServerMainThread:363",
       "doc": "A new game needs every client to create its player character."
     },
     {
@@ -432,7 +432,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "ServerMainThread:412",
+      "src": "ServerMainThread:413",
       "doc": "A saved network game already contains the players, so the client can start at once."
     },
     {
@@ -455,7 +455,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "ServerMainThread:412",
+      "src": "ServerMainThread:413",
       "doc": "The server tells the client that the game begins."
     },
     {
@@ -475,7 +475,7 @@
       "actions": [
         "flags |= 0x40"
       ],
-      "doc": "The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (cm_ProcessCommandQueue:77).",
+      "doc": "The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (cm_ProcessCommandQueue:76).",
       "src": "SERVER.cm_ExSysMessage:9"
     },
     {
@@ -489,7 +489,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "ServerMainThread:460",
+      "src": "ServerMainThread:461",
       "doc": "The server returns the held sync command once every client has sent one, so all clients continue together."
     },
     {
@@ -500,7 +500,7 @@
       "actions": [
         "flags &= ~0x20"
       ],
-      "src": "ServerMainThread:490",
+      "src": "ServerMainThread:491",
       "doc": "All clients are ready, so the ready marks are used up and the clock starts."
     },
     {
@@ -522,7 +522,7 @@
     "Bit meanings read from the code: 0x1 used, 0x2 hello expected, 0x4 needs the savegame, 0x8 uploads the savegame, 0x10 awaits player allocation, 0x20 ready for the next clock tick, 0x40 sync command held, 0x80 complete packet waiting, 0x100 send buffer idle, 0x200 lobby mode, 0x400 host, 0x800 ready, 0x1000 leave requested, 0x2000 not yet joined, 0x4000 in game.",
     "Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lb_ExPlayerReadyStatus:6, lb_ExPlayerHasJoined:14, lb_BroadcastStateChange:7). The lobby handlers belong to the lobby slice and were read only for their flag writes.",
     "During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log \"Unexpected Request from connection nr %i\" (srv_LoadBuf:118).",
-    "After a timeout or a socket error inside srv_LoadBuf or ProcessSendData they return -1 and the server thread ends (\"Datatransfer failed => terminating\", see server-main-thread-phases). A drop of a leaving lobby player (ServerMainThread:145) or of a client refused because the game is full (lb_ExPlayerHasJoined:43) does not end the thread.",
+    "After a timeout or a socket error inside srv_LoadBuf or ProcessSendData they return -1 and the server thread ends (\"Datatransfer failed => terminating\", see server-main-thread-phases). A drop of a leaving lobby player (ServerMainThread:146) or of a client refused because the game is full (lb_ExPlayerHasJoined:43) does not end the thread.",
     "The ready command is also refused with a type 2 reply when its id at +0x14 differs from the slot id or its value at +0x18 is above 1 (lb_ExPlayerReadyStatus:13, lb_ExPlayerReadyStatus:18); the flag word stays unchanged."
   ]
 }

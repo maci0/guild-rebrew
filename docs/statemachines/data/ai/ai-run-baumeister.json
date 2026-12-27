@@ -152,7 +152,7 @@
       ],
       "returns": "0",
       "doc": "No building site could be used.",
-      "src": "ai_RunBaumeister:56",
+      "src": "ai_RunBaumeister:?",
       "calls": [
         "cm_SendLogAction",
         "amt_ExecGebaeudeBauen",

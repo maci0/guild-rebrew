@@ -98,8 +98,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_HandleOfficeSessionStep` | C source | RELOC | GOLDTL `0x004dc5f0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_HandleOfficeSessionEvent` | C source | RELOC | GOLDTL `0x004dc6e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_HandleOfficeSessionStep` | C source | EXACT | GOLDTL `0x004dc5f0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_HandleOfficeSessionEvent` | C source | EXACT | GOLDTL `0x004dc6e0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

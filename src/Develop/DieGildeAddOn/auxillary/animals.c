@@ -65,12 +65,14 @@ AMBIENT_ANIMAL_SLOT* gm_AmbientAnimals = 0;
 int gm_AmbientAnimalRetireCursor = 0;
 unsigned int gm_AmbientAnimalSpawnTick = 0;
 
+#if !defined(REBREW_GOLD)
+int gm_QueuedAnimalModelCount = 0;
+#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 char* d3_AcquireModel(char* key, char* val);
 void d3_ReleaseModelIfUsed(char*);
 void anm_SpawnQueuedAnimals(void);
 char* anm_QueueAnimalModel(char*);
-int gm_QueuedAnimalModelCount = 0;
 char* gm_QueuedAnimalModels[32];
 #endif
 
@@ -325,7 +327,7 @@ void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
 	if (o == 0) {
 		return;
 	}
-	d3_TransformPoint(o, o + 0x4c, v);
+	d3_TransformPoint((int) o, (int) (o + 0x4c), v);
 	s->objekt = ch_CreateAtPosition("schaf_SCHAF", v);
 	if (s->objekt == 0) {
 		return;
@@ -351,7 +353,7 @@ void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
 	if (o == 0) {
 		return;
 	}
-	d3_TransformPoint(o, o + 0x4c, v);
+	d3_TransformPoint((int) o, (int) (o + 0x4c), v);
 	s->objekt = ch_CreateAtPosition("kuh_KUH", v);
 	if (s->objekt == 0) {
 		return;
@@ -382,7 +384,7 @@ void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 	if (ent == 0) {
 		return;
 	}
-	d3_TransformPoint(ent, ent + 0x4c, pos);
+	d3_TransformPoint((int) ent, (int) (ent + 0x4c), pos);
 	if (kind == 3) {
 		strcpy(buf, "kuh_KUH");
 	}
@@ -445,7 +447,7 @@ void anm_UpdateCat(AMBIENT_ANIMAL_SLOT* state)
 		return;
 	}
 	for (pt = pts[0]; n != 0; n--, pt += 4) {
-		if (d3sm_3D2SuperMap(g, pt, &x, &y, &z) != 0) {
+		if (d3sm_3D2SuperMap((float*) g, pt, &x, &y, (float*) &z) != 0) {
 			o = ((char* (*)(char*, int, int, int, int) ) ch_CreateAction)(state->objekt, 0x2d, x, y, 0);
 			strcpy(o + 0x70, "anm_UpdateCat");
 		}
@@ -486,7 +488,7 @@ void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT* state)
 		return;
 	}
 	for (pt = pts[0]; n != 0; n--, pt += 4) {
-		if (d3sm_3D2SuperMap(g, pt, &x, &y, &z) != 0) {
+		if (d3sm_3D2SuperMap((float*) g, pt, &x, &y, (float*) &z) != 0) {
 			o = ((char* (*)(char*, int, int, int, int) ) ch_CreateAction)(state->objekt, 0x2d, x, y, 0);
 			strcpy(o + 0x70, "anm_UpdateSheep");
 		}
@@ -511,11 +513,11 @@ int gm_PickRandomBuildingPoint(float* out)
 	e = list[gm_RandomMod(n)];
 	r = d3_FindSceneObject((char*) *(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
 	if (r != 0) {
-		d3_TransformPoint(r, r + 0x4c, out);
+		d3_TransformPoint((int) r, (int) (r + 0x4c), out);
 	}
 	else {
 		e = *(char**) (e + 0x61);
-		d3_TransformPoint(e, e + 0x4c, out);
+		d3_TransformPoint((int) e, (int) (e + 0x4c), out);
 	}
 	return 1;
 }
@@ -534,7 +536,7 @@ int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
 	char* grid;
 
 	grid = *(char**) (((char*) d3_ActiveScene) + 0xb0);
-	d3sm_3D2SuperMap(grid, position, &x, &y, &z);
+	d3sm_3D2SuperMap((float*) grid, position, &x, &y, (float*) &z);
 	for (idx = 0; idx < count; idx++) {
 		nx = gm_RandomMod(10) + x - 4;
 		ny = gm_RandomMod(10) + y - 4;

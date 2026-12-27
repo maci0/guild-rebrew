@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateWait` | C source | RELOC | GOLDTL `0x0040bd80` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateWait` | C source | EXACT | GOLDTL `0x0040bd80` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

@@ -52,14 +52,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | page |  | 0 start | Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine:47, state 1 case). |  |  | `0x0057e0a0` |
 | 1 | any state | build-event | `msg == 0x25 && element == 0x155` | 1 first click | The player used control 0x155, the first step of the build lesson. Any later repeat sets the counter back to 1. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate:4` |
-| 2 | 1 first click | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | The player placed the asked-for building. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate:9` |
-| 3 | 2 second step | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | Another building of the right category keeps the step at 2. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate:9` |
+| 2 | 1 first click | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | The player placed the asked-for building. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate:10` |
+| 3 | 2 second step | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | Another building of the right category keeps the step at 2. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate:10` |
 | 4 | any state | buy-event | `msg == 0x28 && element == 0x155` | 1 first click | First step of the buy lesson: control 0x155. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate:4` |
 | 5 | 1 first click | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Second step: control 0x1d0. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate:8` |
 | 6 | 2 second step | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Using control 0x1d0 again keeps the step at 2; the test is 'at least 1'. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate:7` |
 | 7 | 3 bought | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Using control 0x1d0 after the purchase sets the step back to 2. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate:7` |
-| 8 | 2 second step | buy-event | `msg == 0x24 && category == 0x12` | 3 bought | The player bought a category 0x12 building of their own. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate:14` |
-| 9 | 3 bought | buy-event | `msg == 0x24 && category == 0x12` | 3 bought | A further purchase of a category 0x12 building of their own is accepted and keeps the step at 3. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate:14` |
+| 8 | 2 second step | buy-event | `msg == 0x24 && category == 0x12` | 3 bought | The player bought a category 0x12 building of their own. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate:15` |
+| 9 | 3 bought | buy-event | `msg == 0x24 && category == 0x12` | 3 bought | A further purchase of a category 0x12 building of their own is accepted and keeps the step at 3. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate:15` |
 | 10 | any state | node-event | `msg == 0x26 && element == 0x1d0` | 1 first click | The player used control 0x1d0; this lesson has only the one step. | `ret = 1` |  | `d2_CheckTutCh3Msg26Node1d0Gate:9` |
 
 ## Events
@@ -84,11 +84,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_CheckTutCh3Cat0aBuildGate` | C source | RELOC | GOLDTL `0x0057fa40` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_CheckTutCh3Cat12BuyGate` | C source | RELOC | GOLDTL `0x0057fbc0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_CheckTutCh3Msg26Node1d0Gate` | C source | RELOC | GOLDTL `0x0057fce0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_GetTutSubStepIndex` | C source | RELOC | GOLDTL `0x0057fbb0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_CheckTutCh3Cat0aBuildGate` | C source | EXACT | GOLDTL `0x0057fa40` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_CheckTutCh3Cat12BuyGate` | C source | EXACT | GOLDTL `0x0057fbc0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_CheckTutCh3Msg26Node1d0Gate` | C source | EXACT | GOLDTL `0x0057fce0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_GetTutSubStepIndex` | C source | EXACT | GOLDTL `0x0057fbb0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | EXACT | GOLDTL `0x0057e0a0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
 
 ## Notes
 

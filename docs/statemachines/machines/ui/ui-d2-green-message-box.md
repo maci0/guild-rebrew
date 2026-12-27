@@ -47,7 +47,7 @@ stateDiagram-v2
 | 1 | Box open | call | `locked` | Nested call returned 0 | Only reachable from code that runs inside the box frame loop. |  |  | `d2_ShowGreenMessageBox:16` |
 | 2 | Box open | btn2 |  | Not shown | The player confirms. The caller gets the chosen button number, so any nonzero value means yes. | `result = sel + 1`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:68` |
 | 3 | Box open | btn1 |  | Not shown | The player cancels with the cancel button or Escape; the caller gets 0, meaning no. | `result = 0`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:62` |
-| 4 | Box open | rmb |  | Not shown | The result keeps its value, 0 unless a button fired in the same frame. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:71` |
+| 4 | Box open | rmb |  | Not shown | The result keeps its value, 0 unless a button fired in the same frame. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:?` |
 | 5 | Box open | timeout | `(flags & 4) != 0` | Not shown | The box was opened with the auto close flag and closes itself because its 500 game ticks are over. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:77` |
 
 ## Events
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowGreenMessageBox` | C source | RELOC | GOLDTL `0x005263d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_ShowGreenMessageBox` | C source | EXACT | GOLDTL `0x005263d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

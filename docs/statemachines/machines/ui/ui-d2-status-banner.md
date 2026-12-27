@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowStatusBanner` | C source | RELOC | GOLDTL `0x00533a40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_DrawStatusBannerText` | C source | RELOC | GOLDTL `0x005337f0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_ShowStatusBanner` | C source | EXACT | GOLDTL `0x00533a40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_DrawStatusBannerText` | C source | EXACT | GOLDTL `0x005337f0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

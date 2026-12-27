@@ -65,16 +65,16 @@ stateDiagram-v2
 | 0 | Text engine | next | `compile_text` | Loading form | Developer path: the text definition is compiled from its source instead of being loaded. |  | `txt_OpenText` `txt_ResetHistoryTextBanks` | `main_OpenEngine:12` |
 | 1 | Text engine | next |  | Loading form | A failed load only reports "main_OpenEngine(): could not open txt-engine!". |  | `txt_LoadTextFileDefinition` `txt_ResetHistoryTextBanks` | `main_OpenEngine:16` |
 | 2 | Loading form | next |  | Network stub and game tables | The first loading picture appears with the version text at the bottom of the screen. |  | `d2_ClearScreen` `d2_LoadForm` `d2_PositionWindow` `d2_PositionControl` `io_AppendText` | `main_OpenEngine:22` |
-| 3 | Network stub and game tables | next |  | Sound | Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown. |  | `nt_ConnectTcp` `cm_ResetCommandQueue` `main_ClearStartupBuffer` `gm_InitGameData` `gm_ResetSlot170Table` `init_LoadCharacterNames` `ls_FreeProdSettings` `eval_ObjektPreis2Credits` | `main_OpenEngine:35` |
-| 4 | Sound | automatic | `sound_enabled && sb_init_failed` | Music | A failed sb_Init switches sound and music off but the remaining sound setup still runs. | `sound_on = 0`<br>`music_on = 0` | `msx_InitAIL` `sb_Init` `d3snd_InitSources` `d3sndw_Init` `sb_SetSampleBasePath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:52` |
-| 5 | Sound | automatic | `sound_enabled` | Music | Sound is enabled and the sound bank started, so effects and the system sample bank are loaded. | `sound_on = 1`<br>`music_on = music_enabled` | `msx_InitAIL` `sb_Init` `d3snd_InitSources` `d3sndw_Init` `sb_SetSampleBasePath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:50` |
-| 6 | Sound | automatic |  | Music | Sound is switched off in game.INI; no sound system is started. | `sound_on = 0`<br>`music_on = music_enabled` |  | `main_OpenEngine:50` |
-| 7 | Music | automatic | `music_on` | Timers, scenes, AI, alchemy, history | Music is enabled; the music drivers start and the track path is set. |  | `msx_InitDrivers` `SetTrackPath` `msx_ApplyAudioSettings` | `main_OpenEngine:64` |
-| 8 | Music | automatic |  | Timers, scenes, AI, alchemy, history | No music; only the stored volume settings are applied. |  | `msx_ApplyAudioSettings` | `main_OpenEngine:69` |
-| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `d3_ResetSceneContextIndices` `ch_InitActionQueue` `d3_InitRenderVertexBuffers` `ai_InitContextAndGoodsLists` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenEngine:70` |
-| 10 | Fade to black | frame | `!fade_done` | Fade to black | The loading picture is still fading to black; another frame is drawn. |  | `main_RunFrameLoop` | `main_OpenEngine:85` |
-| 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_ReleaseOverlaySprite` | `main_OpenEngine:87` |
-| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_InitScriptEngine` `evt_RegisterCoreCommands` `evt_RegisterSceneCommands` `ch_RegisterScriptCommands` `evt_RegisterSoundCommands` `gm_ApplyGameSettings` `main_PumpWindowMessages` | `main_OpenEngine:129` |
+| 3 | Network stub and game tables | next |  | Sound | Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown. |  | `nt_ConnectTcp` `cm_ResetCommandQueue` `main_ClearStartupBuffer` `gm_InitGameData` `gm_ResetSlot170Table` `init_LoadCharacterNames` `ls_FreeProdSettings` `eval_ObjektPreis2Credits` | `main_OpenEngine:42` |
+| 4 | Sound | automatic | `sound_enabled && sb_init_failed` | Music | A failed sb_Init switches sound and music off but the remaining sound setup still runs. | `sound_on = 0`<br>`music_on = 0` | `msx_InitAIL` `sb_Init` `d3snd_InitSources` `d3sndw_Init` `sb_SetSampleBasePath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:59` |
+| 5 | Sound | automatic | `sound_enabled` | Music | Sound is enabled and the sound bank started, so effects and the system sample bank are loaded. | `sound_on = 1`<br>`music_on = music_enabled` | `msx_InitAIL` `sb_Init` `d3snd_InitSources` `d3sndw_Init` `sb_SetSampleBasePath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:57` |
+| 6 | Sound | automatic |  | Music | Sound is switched off in game.INI; no sound system is started. | `sound_on = 0`<br>`music_on = music_enabled` |  | `main_OpenEngine:57` |
+| 7 | Music | automatic | `music_on` | Timers, scenes, AI, alchemy, history | Music is enabled; the music drivers start and the track path is set. |  | `msx_InitDrivers` `SetTrackPath` `msx_ApplyAudioSettings` | `main_OpenEngine:71` |
+| 8 | Music | automatic |  | Timers, scenes, AI, alchemy, history | No music; only the stored volume settings are applied. |  | `msx_ApplyAudioSettings` | `main_OpenEngine:76` |
+| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `d3_ResetSceneContextIndices` `ch_InitActionQueue` `d3_InitRenderVertexBuffers` `ai_InitContextAndGoodsLists` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenEngine:77` |
+| 10 | Fade to black | frame | `!fade_done` | Fade to black | The loading picture is still fading to black; another frame is drawn. |  | `main_RunFrameLoop` | `main_OpenEngine:100` |
+| 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_ReleaseOverlaySprite` | `main_OpenEngine:102` |
+| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_InitScriptEngine` `evt_RegisterCoreCommands` `evt_RegisterSceneCommands` `ch_RegisterScriptCommands` `evt_RegisterSoundCommands` `gm_ApplyGameSettings` `main_PumpWindowMessages` | `main_OpenEngine:144` |
 
 ## Events
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_OpenEngine` | C source | RELOC | GOLDTL `0x00538d00` | [`main_init.c`](../../../../src/Develop/DieGildeAddOn/main/main_init.c) |
+| `main_OpenEngine` | C source | EXACT | GOLDTL `0x00538d00` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 

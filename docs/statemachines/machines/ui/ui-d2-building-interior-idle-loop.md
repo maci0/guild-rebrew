@@ -59,12 +59,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunIdleBuildingInterior0x4d` | C source | RELOC | GOLD `0x005a50a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunIdleBuildingInterior0xbb` | C source | RELOC | GOLD `0x005a4040` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunIdleBuildingInterior0xd6` | C source | RELOC | GOLD `0x00596140` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunIdleBuildingInterior0xd6` | C source | RELOC | GOLDTL `0x0059f320` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunIdleBuildingInterior0xbb` | C source | RELOC | GOLDTL `0x005ad360` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunIdleBuildingInterior0x4d` | C source | RELOC | GOLDTL `0x005ae3c0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunIdleBuildingInterior0x4d` | C source | EXACT | GOLD `0x005a50a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunIdleBuildingInterior0xbb` | C source | EXACT | GOLD `0x005a4040` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunIdleBuildingInterior0xd6` | C source | EXACT | GOLD `0x00596140` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunIdleBuildingInterior0xd6` | C source | EXACT | GOLDTL `0x0059f320` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunIdleBuildingInterior0xbb` | C source | EXACT | GOLDTL `0x005ad360` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunIdleBuildingInterior0x4d` | C source | EXACT | GOLDTL `0x005ae3c0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

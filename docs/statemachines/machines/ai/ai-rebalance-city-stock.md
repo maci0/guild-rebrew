@@ -113,7 +113,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_MeisterTradeFernEinkaufByRecipe` | native disassembly | RELOC | GOLDTL `0x0048cdb0` | [`ai_RebalanceCityStock.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c) |
+| `ai_MeisterTradeFernEinkaufByRecipe` | native disassembly | EXACT | GOLDTL `0x0048cdb0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 

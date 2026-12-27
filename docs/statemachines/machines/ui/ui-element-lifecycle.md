@@ -96,9 +96,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_CreateElementCore` | native disassembly | RELOC | GOLDTL `0x004699c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_DestroyElement` | C source | RELOC | GOLD `0x0046e700` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_SetElementFont` | C source | RELOC | GOLD `0x004760a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_CreateElementCore` | native disassembly | EXACT | GOLDTL `0x004699c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_DestroyElement` | C source | EXACT | GOLD `0x0046e700` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_SetElementFont` | C source | EXACT | GOLD `0x004760a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Sub-machines
 

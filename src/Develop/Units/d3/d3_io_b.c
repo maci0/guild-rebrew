@@ -139,7 +139,7 @@ typedef struct {
 	char pad2c[0xc];
 } D3_FACE_MAT_REC;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct D3_BIN_MESH_BUILD_CTX {
 	int pad0[5];
 	int pendingSectionValueA;
@@ -227,7 +227,7 @@ int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
 void ReportMessage(const char*);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_AdvanceMatSlot(void* unused, void* a);
 #endif
 void d3_ReadMatBaseMap(void* stream, char* ctx);
@@ -254,7 +254,7 @@ void d3_AccumulateMeshCounts(int unused, int* a);
 void d3_ReadBgiHeaderValue(void* a, char* b);
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_FinalizeBinMeshSection(int unused, D3_BIN_MESH_BUILD_CTX* ctx);
 #endif
 void d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r);
@@ -270,7 +270,7 @@ int vfs_SkipDword(void* stream);
 void vfs_SkipInt(void* a);
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_SkipBinVersionChunk(void* stream);
 #endif
 void d3_ReadBinBones(void* stream, char* obj);
@@ -444,7 +444,7 @@ void d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra)
 				break;
 			}
 			if (token == 0x28) {
-				idx = FindTableEntryIndex(0x28, table, kind);
+				idx = ((int (*)(int, int*, int)) FindTableEntryIndex)(0x28, table, kind);
 				if (idx != 0x27) {
 					if (table[idx * 3 + 1] != 0) {
 						((void (*)(void*, void*)) table[idx * 3 + 1])(stream, extra);
@@ -452,7 +452,7 @@ void d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra)
 				}
 				break;
 			}
-			idx = FindTableEntryIndex(token, table, kind);
+			idx = ((int (*)(int, int*, int)) FindTableEntryIndex)(token, table, kind);
 			if (idx != 0x27) {
 				rec = table + idx * 3;
 				if (rec[1] != 0 && rec[2] == 0) {
@@ -477,7 +477,7 @@ void d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra)
 	d3_BinaryChunkDepth--;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* d3_ParseMatDone -- increments dword at (param2)+8. */
 /* ADDRESS: GOLDTL 0x0044d8d0 */
 void d3_AdvanceMatSlot(void* unused, void* a)
@@ -682,7 +682,7 @@ int d3_ReadMatUOffset(int stream, char* material_context)
 /* ADDRESS: GOLDDE 0x0044f3c0 */
 int d3_ReadMatVOffset(int stream, int* material_context)
 {
-	return vfs_ReadDword(stream, material_context[2] * 224 + material_context[4] + 0xd8);
+	return vfs_ReadDword((void*) stream, (void*) (material_context[2] * 224 + material_context[4] + 0xd8));
 }
 
 /* ADDRESS: GOLD 0x0044f390 */
@@ -691,7 +691,7 @@ int d3_ReadMatVOffset(int stream, int* material_context)
 /* ADDRESS: GOLDDE 0x0044f3f0 */
 int d3_ReadMatUvwRotate(int stream, int* material_context)
 {
-	return vfs_ReadDword(stream, ((char*) material_context[4] + material_context[2] * 0xe0 + 0xdc));
+	return vfs_ReadDword((void*) stream, ((char*) material_context[4] + material_context[2] * 0xe0 + 0xdc));
 }
 
 /* ADDRESS: GOLDTL 0x0044dcf0 */
@@ -800,7 +800,7 @@ void d3_ReadBgiHeaderValue(void* a, char* b)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* SIZE 0x30 */
 void d3_FinalizeBinMeshSection(int unused, D3_BIN_MESH_BUILD_CTX* ctx)
 {
@@ -836,7 +836,7 @@ void d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r)
 	}
 	r->f28 = 0;
 	r->f2c = 0;
-	r->f30 = m_alloc(0x60000, "d3_io_b:BGIPointBuffer");
+	r->f30 = (int) m_alloc(0x60000, "d3_io_b:BGIPointBuffer");
 }
 
 #if defined(REBREW_GOLD)
@@ -937,7 +937,7 @@ void vfs_SkipInt(void* a)
 
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d3_SkipBinVersionChunk(void* stream)
 {
 	int x;

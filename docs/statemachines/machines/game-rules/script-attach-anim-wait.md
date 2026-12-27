@@ -63,8 +63,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `AttachAnim` | C source | RELOC | GOLDTL `0x0040ed40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `AttachAnimLooped` | C source | RELOC | GOLDTL `0x0040eff0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `AttachAnim` | C source | EXACT | GOLDTL `0x0040ed40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `AttachAnimLooped` | C source | EXACT | GOLDTL `0x0040eff0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
 
 ## Notes
 

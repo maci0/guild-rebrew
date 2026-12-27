@@ -50,12 +50,12 @@ stateDiagram-v2
 | 0 | Not open | open |  | Map shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_InitLandkarteDialog` `d2_BuildCityScrollMap` | `d2_RunCityScrollMapDialog:18` |
 | 1 | Map shown | click-special | `(flags & 4) && has_object && has_cb` | Map shown | The map is hidden while the callback runs. | `ret = value` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `cb` | `d2_RunCityScrollMapDialog:31` |
 | 2 | Map shown | click-special | `flags & 4` | Returned v | The clicked marker has no target or no callback exists, so the map closes with that result. | `ret = has_object ? value : 0` |  | `d2_RunCityScrollMapDialog:39` |
-| 3 | Map shown | click-object | `!(flags & 4) && (flags & 8)` | Returned v | The player picks a building or object on the map. | `ret = value` |  | `d2_RunCityScrollMapDialog:49` |
-| 4 | Map shown | click-item | `(flags & 1) && value != 0 && !has_cb` | Returned v | The player picks a list entry and the map closes with it. | `ret = value` |  | `d2_RunCityScrollMapDialog:75` |
-| 5 | Map shown | click-item | `(flags & 1) && value != 0` | Map shown | With bit 2 also set the callback is skipped (d2_RunCityScrollMapDialog:78). | `ret = value` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `cb` | `d2_RunCityScrollMapDialog:83` |
-| 6 | Map shown | click-item | `!(flags & 1) && (flags & 2) && law_result != 0 && !has_cb` | Returned v | The nested law dialog produced a target and the map closes with it. | `ret = law_result` | `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog:67` |
-| 7 | Map shown | click-item | `!(flags & 1) && (flags & 2)` | Map shown | The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (d2_RunCityScrollMapDialog:78). | `ret = law_result` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog:67` |
-| 8 | Map shown | right-click |  | Returned v | The player right clicks, which dismisses the dialog. The return value is the current v, which may still hold the result of an earlier callback or law dialog click. |  |  | `d2_RunCityScrollMapDialog:21` |
+| 3 | Map shown | click-object | `!(flags & 4) && (flags & 8)` | Returned v | The player picks a building or object on the map. | `ret = value` |  | `d2_RunCityScrollMapDialog:51` |
+| 4 | Map shown | click-item | `(flags & 1) && value != 0 && !has_cb` | Returned v | The player picks a list entry and the map closes with it. | `ret = value` |  | `d2_RunCityScrollMapDialog:78` |
+| 5 | Map shown | click-item | `(flags & 1) && value != 0` | Map shown | With bit 2 also set the callback is skipped (d2_RunCityScrollMapDialog:81). | `ret = value` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `cb` | `d2_RunCityScrollMapDialog:86` |
+| 6 | Map shown | click-item | `!(flags & 1) && (flags & 2) && law_result != 0 && !has_cb` | Returned v | The nested law dialog produced a target and the map closes with it. | `ret = law_result` | `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog:70` |
+| 7 | Map shown | click-item | `!(flags & 1) && (flags & 2)` | Map shown | The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (d2_RunCityScrollMapDialog:81). | `ret = law_result` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog:70` |
+| 8 | Map shown | right-click |  | Returned v | The player right clicks, which dismisses the dialog. The return value is the current v, which may still hold the result of an earlier callback or law dialog click. |  |  | `d2_RunCityScrollMapDialog:?` |
 
 ## Events
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCityScrollMapDialog` | C source | RELOC | GOLDTL `0x005bdc30` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunCityScrollMapDialog` | C source | EXACT | GOLDTL `0x005bdc30` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 
@@ -93,5 +93,5 @@ stateDiagram-v2
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The queue item loop runs in the same frame as the special and object tests, so one click can match in both.
-- A queue item click with neither mask 1 nor mask 2 set only resets v to 0 (d2_RunCityScrollMapDialog:57).
+- A queue item click with neither mask 1 nor mask 2 set only resets v to 0 (d2_RunCityScrollMapDialog:60).
 - Loop flags 0x677c7. GoldTL and GoldDETL only.

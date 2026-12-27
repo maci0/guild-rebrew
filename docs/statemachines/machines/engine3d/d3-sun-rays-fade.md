@@ -59,8 +59,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | CreateSonnenstrahlen() | d3_UpdateLightningAndThunder:34 asks for sun rays in the town scene (context 0) between 11 and 17 o'clock after minute 30, when gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour is nonzero for the previous hour and zero for this hour, no ray object exists and gm_RandomMod(128) is above 96. A new ray model is created at the camera and the fade in starts. |
-| `stop` | StopSonnenstrahlen() | d3_UpdateLightningAndThunder:41 stops the rays after minute 30 of a later hour than the one in which the start condition last held, only while a ray object exists. |
+| `create` | CreateSonnenstrahlen() | d3_UpdateLightningAndThunder:44 asks for sun rays in the town scene (context 0) between 11 and 17 o'clock after minute 30, when gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour is nonzero for the previous hour and zero for this hour, no ray object exists and gm_RandomMod(128) is above 96. A new ray model is created at the camera and the fade in starts. |
+| `stop` | StopSonnenstrahlen() | d3_UpdateLightningAndThunder:52 stops the rays after minute 30 of a later hour than the one in which the start condition last held, only while a ray object exists. |
 | `update` | d3_UpdateSunRays() | Per frame update of the ray object. |
 
 ## Variables
@@ -76,17 +76,17 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSunRays` | native disassembly | RELOC | GOLDTL `0x00418860` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `CreateSonnenstrahlen` | C source | RELOC | GOLDTL `0x00418710` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `StartSonnenstrahlen` | C source | RELOC | GOLDTL `0x004186f0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `StopSonnenstrahlen` | C source | RELOC | GOLDTL `0x004186d0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_UpdateLightningAndThunder` | C source | RELOC | GOLDTL `0x00537080` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_UpdateSunRays` | native disassembly | EXACT | GOLDTL `0x00418860` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `CreateSonnenstrahlen` | C source | EXACT | GOLDTL `0x00418710` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `StartSonnenstrahlen` | C source | EXACT | GOLDTL `0x004186f0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `StopSonnenstrahlen` | C source | EXACT | GOLDTL `0x004186d0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3_UpdateLightningAndThunder` | C source | EXACT | GOLDTL `0x00537080` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
 - Read from GoldTL 0x00418860 (626 bytes). The three way test on SonnenstrahlenAktiv, both fade limits, the destroy call and the alpha product were checked and agree with the C text.
 - Final alpha byte = fade * smoothstep(-1.178, 0, camera pitch) * smoothstep(1.0996, pi, angle between rays and camera heading) * 128. The rays are invisible when the camera looks along them or down.
-- CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) d3_UpdateLightningAndThunder:34,41. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.
+- CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) d3_UpdateLightningAndThunder:44,52. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.
 - StopSonnenstrahlen itself does not check for a ray object, but its only caller (d3_UpdateLightningAndThunder) calls it only while SonnenstrahlenObjekt is nonzero.
 - SonnenstrahlenPhase is written by start (0) and stop (the argument) and has no reader in the files of this part.
 - Gold d3_UpdateSunRays (0x004172e0) and GOLDDETL 0x00416660 were read natively and have the GOLDTL instruction sequence with relocated addresses. GOLD calls d3_FindSceneObject and d3_DestroySunRayObject and compares the fade out limit with a float 0.0 (0x005eb788) where GOLDTL uses a double 0.0; the fade step is 0.002 per tick in both (500 ticks).

@@ -41,10 +41,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Free | refresh | `stored` | Item type id | x2c, x30 and x34 are zeroed, then the second loop fills x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid:33` |
-| 1 | Item type id | refresh |  | Item type id | Refresh the stored amount and the capacity of the claimed type. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid:49` |
-| 2 | 0 Free | sync | `stored && ware_kind` | Item type id | The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid:36` |
-| 3 | Item type id | sync | `!stored` | 0 Free | The type is no longer in storage: x0 is cleared. | `pending = 0` | `gm_QueryEntities` | `d2_SyncWareProduktionSlotGrid:82` |
-| 4 | Item type id | sync | `stored` | Item type id | The type is still stored: the sync refreshes x2c, x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid:44` |
+| 1 | Item type id | refresh |  | Item type id | Refresh the stored amount and the capacity of the claimed type. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid:50` |
+| 2 | 0 Free | sync | `stored && ware_kind` | Item type id | The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid:37` |
+| 3 | Item type id | sync | `!stored` | 0 Free | The type is no longer in storage: x0 is cleared. | `pending = 0` | `gm_QueryEntities` | `d2_SyncWareProduktionSlotGrid:93` |
+| 4 | Item type id | sync | `stored` | Item type id | The type is still stored: the sync refreshes x2c, x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid:46` |
 | 5 | Item type id | reset |  | 0 Free | Dialog setup clears all 16 slots and sets their element ids to -1. | `pending = 0` |  | `d2_ResetBuildingUiSlots:47` |
 
 ## Events
@@ -68,9 +68,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00597bb0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_SyncWareProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00595e20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_ResetBuildingUiSlots` | C source | RELOC | GOLDTL `0x00594340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_UpdateProduktionSlotGrid` | C source | EXACT | GOLDTL `0x00597bb0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_SyncWareProduktionSlotGrid` | C source | EXACT | GOLDTL `0x00595e20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_ResetBuildingUiSlots` | C source | EXACT | GOLDTL `0x00594340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

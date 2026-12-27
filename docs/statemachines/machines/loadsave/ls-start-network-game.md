@@ -138,9 +138,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `ls_StartNetworkGame` | C source | RELOC | GOLDTL `0x005145a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `sv_WaitForNetworkSync` | C source | RELOC | GOLDTL `0x00535770` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `ls_StartNetworkGame` | C source | EXACT | GOLD `0x00510e80` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `ls_StartNetworkGame` | C source | EXACT | GOLDTL `0x005145a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `sv_WaitForNetworkSync` | C source | EXACT | GOLDTL `0x00535770` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 
@@ -150,6 +150,6 @@ stateDiagram-v2
 ## Notes
 
 - Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). GOLDTL (0x005145a0) and GOLDDETL (0x004ff040), both 1149 bytes long, were disassembled and compared with GOLD instruction by instruction: all 335 instructions agree in opcode and every non-address operand, including call arguments and branch conditions; only absolute addresses differ, and GOLDDETL adds 3 bytes of trailing nop padding.
-- The server side of these waits: command 4 with payload 9 or 2 (ServerMainThread:184) sets the role bits, command 4 with payload 4 (ServerMainThread:412) sets the go bit. See server-main-thread-phases.
+- The server side of these waits: command 4 with payload 9 or 2 (ServerMainThread:185) sets the role bits, command 4 with payload 4 (ServerMainThread:413) sets the go bit. See server-main-thread-phases.
 - System message meanings read in the client handler: 6 stores one byte in a global (cm_ExSysMessage:72), 9 stores the mission index byte and a dword (cm_ExSysMessage:60). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame:56).
 - Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown.

@@ -76,9 +76,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | Freed | Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls:26` |
-| 1 | Created | start | `!duplicate && !agent_found` | Freed | The agent does not exist, so the curse is never started. |  | `he_FreeAction` | `he_StartHauchDesVerfalls:31` |
-| 2 | Created | start | `!duplicate && agent_found` | 0 Bind agent | The house orders the curse, pays for it with action points and has committed a crime. First call at now + 1 minute, the house entity loses +0xb8 action points, action_state = 0, crime type 0x1b is recorded against the house. | `success = 0` | `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls:41` |
+| 0 | Created | start | `duplicate` | Freed | Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls:29` |
+| 1 | Created | start | `!duplicate && !agent_found` | Freed | The agent does not exist, so the curse is never started. |  | `he_FreeAction` | `he_StartHauchDesVerfalls:34` |
+| 2 | Created | start | `!duplicate && agent_found` | 0 Bind agent | The house orders the curse, pays for it with action points and has committed a crime. First call at now + 1 minute, the house entity loses +0xb8 action points, action_state = 0, crime type 0x1b is recorded against the house. | `success = 0` | `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls:45` |
 | 3 | -1 / -2 Ending | tick |  | Freed | Release the agent if it exists (he_AssignActionSlot(0, 0, agent, 0)), free. |  | `he_AssignActionSlot` `he_FreeAction` | `0x00578dc8` |
 | 4 | 0 Bind agent | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
 | 5 | 1 Depart | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
@@ -133,9 +133,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHauchDesVerfalls` | C source | RELOC | GOLDTL `0x00578a10` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_StartHauchDesVerfalls` | C source | RELOC | GOLDTL `0x00578860` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_NotifyHauchDesVerfalls` | C source | RELOC | GOLDTL `0x005b3000` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
+| `he_RunHauchDesVerfalls` | C source | EXACT | GOLDTL `0x00578a10` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartHauchDesVerfalls` | C source | EXACT | GOLDTL `0x00578860` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_NotifyHauchDesVerfalls` | C source | EXACT | GOLDTL `0x005b3000` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
 
 ## Sub-machines
 

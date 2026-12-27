@@ -169,7 +169,7 @@ int d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, f
 	return 1;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005e90e0 */
 int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 {

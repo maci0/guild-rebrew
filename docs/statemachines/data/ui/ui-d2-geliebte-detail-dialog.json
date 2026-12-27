@@ -130,14 +130,14 @@
       "event": "affair-gone",
       "guard": "!affair_exists",
       "doc": "The lover died or the affair ended elsewhere, so nothing is shown.",
-      "src": "d2_RunGeliebteDetailDialog:124"
+      "src": "d2_RunGeliebteDetailDialog:129"
     },
     {
       "from": "shown",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeliebteDetailDialog:124"
+      "src": "d2_RunGeliebteDetailDialog:129"
     },
     {
       "from": "shown",
@@ -189,13 +189,13 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player. The target's favour toward the lover drops by 33.",
-      "src": "d2_RunGeliebteDetailDialog:108"
+      "src": "d2_RunGeliebteDetailDialog:113"
     },
     {
       "from": "c-send",
       "to": "shown",
       "doc": "No target, no confirmation or too few action points.",
-      "src": "d2_RunGeliebteDetailDialog:100"
+      "src": "d2_RunGeliebteDetailDialog:105"
     }
   ],
   "notes": [

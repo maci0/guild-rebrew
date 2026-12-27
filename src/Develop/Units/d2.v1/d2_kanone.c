@@ -159,9 +159,9 @@ typedef struct D2_WIN {
 int d2_DealSummaryDirty = 0;
 /* No code names these 4 bytes of .bss in any client. */
 int d2_KanoneUnused1 = 0;
-extern int d2_DialogButtonAction, d2_DirtyMaxX, d2_DirtyMaxY, d2_DirtyMinX, d2_DirtyMinY, io_RightButtonReleased,
-	d2_CurrentElementId, d3_ViewportLeft_2, d3_ViewportTop_2, d3_ViewportRight_2, d3_ViewportBottom_2,
-	d3_CurrentContextIndex, d3_ActiveSky, d2_ScreenSurface, d2_DialogCloseRequested, main_LoopFlags;
+extern int d2_DialogButtonAction, d2_DirtyMaxX, d2_DirtyMaxY, d2_DirtyMinX, d2_DirtyMinY, d2_CurrentElementId,
+	d3_ViewportLeft_2, d3_ViewportTop_2, d3_ViewportRight_2, d3_ViewportBottom_2, d3_CurrentContextIndex, d3_ActiveSky,
+	d2_ScreenSurface, d2_DialogCloseRequested, main_LoopFlags;
 extern int d2_ActiveCannonUiState[8];
 extern const float d2_CannonBarrelBasePos[3];
 extern const char d3_ZeroRotationVec4[];

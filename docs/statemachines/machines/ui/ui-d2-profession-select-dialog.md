@@ -60,18 +60,18 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Type check | The player asks to change a character's profession. | `result = 0`<br>`cost = 0`<br>`close_requested = 0` |  | `d2_RunProfessionSelectDialog:21` |
-| 1 | Type check | automatic | `!type_is_6` | Rejected | The character is not of the required type, so no dialog appears. |  |  | `d2_RunProfessionSelectDialog:146` |
+| 1 | Type check | automatic | `!type_is_6` | Rejected | The character is not of the required type, so no dialog appears. |  |  | `d2_RunProfessionSelectDialog:161` |
 | 2 | Type check | automatic |  | Dialog loop | The dialog appears with one button per profession slot. The tutorial is told that dialog 9 opened. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_CheckStatLevel` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` | `d2_RunProfessionSelectDialog:24` |
-| 3 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. The profession stays as it is. | `close_requested = 1` |  | `d2_RunProfessionSelectDialog:84` |
-| 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is already changing profession, so the click is refused. Message box type 4 with text 0x15bd names the current profession. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog:88` |
-| 5 | Dialog loop | left-click |  | Evaluate click | The player clicked something in the dialog. The buttons are hidden while the click is worked out. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:107` |
-| 6 | Evaluate click | automatic | `!is_button` | Dialog loop | The click was not on a profession button. Nothing happens. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:113` |
-| 7 | Evaluate click | automatic | `is_current \|\| !can_pay` | Dialog loop | The player clicked the profession the character already has, or cannot afford the action points. Nothing happens. |  | `gm_CheckStatLevel` `d2_CheckActionBlocker` `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:117` |
-| 8 | Evaluate click | automatic |  | Confirm message box | The player picked a new, affordable profession. A message box asks for confirmation and shows the price in action points. An empty slot resolves its profession through gm_GetRangeStatId(index + 1, 1). |  | `gm_CheckStatLevel` `gm_GetRangeStatId` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog:126` |
-| 9 | Confirm message box | automatic | `confirm_yes` | Dialog loop | The player confirmed. The new profession and the action point cost are sent to the game and the dialog closes. | `cost = slot_has_prof ? 4 : 8`<br>`result = 0x10`<br>`close_requested = 1` | `cm_RequestSetEntityLevel` `cm_RequestModifyHealth` `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:128` |
-| 10 | Confirm message box | automatic |  | Dialog loop | The player declined. The dialog stays open for another choice. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:133` |
-| 11 | Dialog loop | frame | `close_requested` | Closed | The choice is made or the player backed out. The form is removed and the tutorial is told that dialog 9 closed. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunProfessionSelectDialog:83` |
-| 12 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame. The dialog stays up. |  |  | `d2_RunProfessionSelectDialog:83` |
+| 3 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. The profession stays as it is. | `close_requested = 1` |  | `d2_RunProfessionSelectDialog:?` |
+| 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is already changing profession, so the click is refused. Message box type 4 with text 0x15bd names the current profession. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog:101` |
+| 5 | Dialog loop | left-click |  | Evaluate click | The player clicked something in the dialog. The buttons are hidden while the click is worked out. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:122` |
+| 6 | Evaluate click | automatic | `!is_button` | Dialog loop | The click was not on a profession button. Nothing happens. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:128` |
+| 7 | Evaluate click | automatic | `is_current \|\| !can_pay` | Dialog loop | The player clicked the profession the character already has, or cannot afford the action points. Nothing happens. |  | `gm_CheckStatLevel` `d2_CheckActionBlocker` `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:132` |
+| 8 | Evaluate click | automatic |  | Confirm message box | The player picked a new, affordable profession. A message box asks for confirmation and shows the price in action points. An empty slot resolves its profession through gm_GetRangeStatId(index + 1, 1). |  | `gm_CheckStatLevel` `gm_GetRangeStatId` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog:141` |
+| 9 | Confirm message box | automatic | `confirm_yes` | Dialog loop | The player confirmed. The new profession and the action point cost are sent to the game and the dialog closes. | `cost = slot_has_prof ? 4 : 8`<br>`result = 0x10`<br>`close_requested = 1` | `cm_RequestSetEntityLevel` `cm_RequestModifyHealth` `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:143` |
+| 10 | Confirm message box | automatic |  | Dialog loop | The player declined. The dialog stays open for another choice. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:148` |
+| 11 | Dialog loop | frame | `close_requested` | Closed | The choice is made or the player backed out. The form is removed and the tutorial is told that dialog 9 closed. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunProfessionSelectDialog:96` |
+| 12 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame. The dialog stays up. |  |  | `d2_RunProfessionSelectDialog:96` |
 
 ## Events
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunProfessionSelectDialog` | C source | RELOC | GOLDTL `0x005d97f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunProfessionSelectDialog` | C source | EXACT | GOLDTL `0x005d97f0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

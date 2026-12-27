@@ -130,10 +130,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunTurnRound` | native disassembly | RELOC | GOLDTL `0x004e51d0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_AreAllPlayersDone` | C source | RELOC | GOLDTL `0x004e4fc0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunTurnRound` | native disassembly | EXACT | GOLDTL `0x004e51d0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_AreAllPlayersDone` | C source | EXACT | GOLDTL `0x004e4fc0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `cut_FindPrevActiveSlot` | C source | EXACT | GOLDTL `0x004e51a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_ResetEventSlots` | C source | RELOC | GOLDTL `0x004e4f10` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_ResetEventSlots` | C source | EXACT | GOLDTL `0x004e4f10` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 

@@ -583,7 +583,7 @@ except Exception:
         fi
         step_sub "Europa1400Gold_TL.exe gate/check-tu-data" "$sub_started"; sub_started=${SECONDS:-0}
 
-        echo "goldtl: pure-C COMMON layout (no data-layout.s)"
+        echo "goldtl: pure-C COMMON layout"
         step_sub "Europa1400Gold_TL.exe gate/data-layout" "$sub_started"; sub_started=${SECONDS:-0}
     fi
 

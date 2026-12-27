@@ -35,7 +35,7 @@ Nonblocking TCP listen socket (`FIONBIO` `0x8004667e`, backlog 5) in `srv_Create
 
 Reads `Config/Port` (default `0x1d6b`) and `General/GamePath` from `game.ini` beside the host executable (`GetModuleFileNameA(0, module_path, 0x104)` in `ServerMainThread`). Community `networkfix` partial-delivery/would-block fixes belong to that plugin, never to faithful reconstruction.
 
-`ls_LoadSavegameHeader` (`SERVERDE 0x100111a0`, `GOLDTL 0x00521eb0`, `GOLDDETL 0x0050b180`; no `SERVER` anchor) calls `ls_ReadVfsDataChecked` (`SERVER 0x10012440` + client/DE anchors) in `src/Develop/DieGildeAddOn/loadsave/loadsave.c`. Under `REBREW_SERVER`, preview buffer uses allocation label `"ls:tmp"`; clients convert it to `ls_SavePreviewPixels`. Logging/allocation labels are native witnesses; game-guide behavior needs separate confirmation.
+`ls_LoadSavegameHeader` (`SERVER 0x10012470`, `SERVERDE 0x100111a0`, `GOLD 0x0051cf10`, `GOLDDE 0x0051cee0`, `GOLDTL 0x00521eb0`, `GOLDDETL 0x0050b180`) calls `ls_ReadVfsDataChecked` (`SERVER 0x10012440` + client/DE anchors) in `src/Develop/DieGildeAddOn/loadsave/loadsave.c`. Under `REBREW_SERVER`, preview buffer uses allocation label `"ls:tmp"`; clients convert it to `ls_SavePreviewPixels`. Logging/allocation labels are native witnesses; game-guide behavior needs separate confirmation.
 
 ## Assets and research links
 

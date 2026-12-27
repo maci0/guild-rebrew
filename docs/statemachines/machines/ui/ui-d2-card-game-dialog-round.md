@@ -119,8 +119,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCardGameDialog` | native disassembly | RELOC | GOLDTL `0x005e6e00` | [`cardgame.c`](../../../../src/Develop/DieGildeAddOn/windows/cardgame.c) |
-| `gm_StepCardGameRound` | C source | RELOC | GOLDTL `0x004a6f50` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
+| `d2_RunCardGameDialog` | native disassembly | EXACT | GOLDTL `0x005e6e00` | [`cardgame.c`](../../../../src/Develop/DieGildeAddOn/windows/cardgame.c) |
+| `gm_StepCardGameRound` | C source | EXACT | GOLDTL `0x004a6f50` | [`ai_kartenspiel.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_kartenspiel.c) |
 
 ## Sub-machines
 
@@ -133,4 +133,4 @@ stateDiagram-v2
 - The buttons are enabled from the flag word of the last step: mask 0x1 bet, mask 0x8 quit, mask 0x10 continue, masks 0x1 and 0x20 together the bet gauge (0x005e6f19 to 0x005e6f67). The handlers compare control ids and do not test the flag word again.
 - In state 6 a swap click with no toggle set still steps the round natively (0x005e75e7 falls through to 0x005e75f2); the button is disabled in that case, so the guard models the reachable path.
 - In states 3, 5, 6 and 9 the quit button closes directly, after the outer loop's confirmation box and whatever its answer.
-- State 10 calls gm_StepCardGameRound without storing the returned 0x10 (0x005e7998, d2_RunCardGameDialog:300), so in state 11 the flag word is the 0 returned by the state 9 step and d2_SetElementEnabled disables the bet, quit and continue buttons. Whether the click dispatch ignores a disabled button was not traced; the right click of the outer loop closes the dialog in any case.
+- State 10 calls gm_StepCardGameRound without storing the returned 0x10 (0x005e7998, d2_RunCardGameDialog:306), so in state 11 the flag word is the 0 returned by the state 9 step and d2_SetElementEnabled disables the bet, quit and continue buttons. Whether the click dispatch ignores a disabled button was not traced; the right click of the outer loop closes the dialog in any case.

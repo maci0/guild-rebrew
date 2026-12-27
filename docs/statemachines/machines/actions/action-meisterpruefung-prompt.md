@@ -55,10 +55,10 @@ stateDiagram-v2
 | 2 | 0 Open popup | tick |  | 1 Wait for answer | The player is shown the request to donate 3 percent of the house's wealth. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` | `he_RunMeisterpruefungPrompt:18` |
 | 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The popup window disappeared without an answer, so the action goes back and opens it again. |  |  | `he_RunMeisterpruefungPrompt:22` |
 | 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungPrompt:25` |
-| 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player pays 3 percent of the house wealth, computed again now (it can differ from the sum in the popup), to the city, and the office holders think better of the house. | `paid = 1`<br>`favor_delta = 8` | `gm_CalcPersonWealth` `cm_RequestMoveCredits` `gm_AdjustOfficeHoldersFavor` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPrompt:28` |
-| 6 | 1 Wait for answer | tick | `button == 1` | Freed | The player refuses and the office holders think worse of the house. | `favor_delta = -6` | `gm_AdjustOfficeHoldersFavor` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPrompt:40` |
-| 7 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterpruefungPrompt:45` |
-| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPrompt:52` |
+| 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player pays 3 percent of the house wealth, computed again now (it can differ from the sum in the popup), to the city, and the office holders think better of the house. | `paid = 1`<br>`favor_delta = 8` | `gm_CalcPersonWealth` `cm_RequestMoveCredits` `gm_AdjustOfficeHoldersFavor` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPrompt:29` |
+| 6 | 1 Wait for answer | tick | `button == 1` | Freed | The player refuses and the office holders think worse of the house. | `favor_delta = -6` | `gm_AdjustOfficeHoldersFavor` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPrompt:44` |
+| 7 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterpruefungPrompt:49` |
+| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPrompt:56` |
 | 9 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungPrompt:5` |
 | 10 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungPrompt:5` |
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungPrompt` | C source | RELOC | GOLDTL `0x005507a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunMeisterpruefungPrompt` | C source | EXACT | GOLDTL `0x005507a0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_StartMeisterpruefungPrompt` | C source | EXACT | GOLDTL `0x00550770` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes

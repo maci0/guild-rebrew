@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunRainierProtectionCheck` | C source | RELOC | GOLDTL `0x00544a90` | [`main_RunRainierProtectionCheck.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c) |
+| `main_RunRainierProtectionCheck` | C source | EXACT | GOLDTL `0x00544a90` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

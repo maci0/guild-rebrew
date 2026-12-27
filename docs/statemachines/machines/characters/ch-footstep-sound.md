@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_PlayFootstepSound` | C source | RELOC | GOLDTL `0x004098e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_PlayFootstepSound` | C source | EXACT | GOLDTL `0x004098e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Update` | C source | EXACT | GOLDTL `0x00405e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
 
 ## Notes
 

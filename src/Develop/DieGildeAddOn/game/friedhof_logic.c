@@ -79,7 +79,7 @@
 #define g_entity_slot_table ((unsigned int*) (gm_TownBaseBlock.gm_TownTable + 0x54))
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 typedef struct {
 	int id;
 	char pad4[0x20];
@@ -400,7 +400,7 @@ int cm_GetBuildingSlotCount(unsigned char* cmd)
 
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* SIZE 0x44 */
 int gv_PickMaxFieldEntry(Rec44* arr, int n)
 {

@@ -61,8 +61,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateRoutePointImage` | C source | RELOC | GOLDTL `0x004bfbc0` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
-| `d2_UpdateAllRoutePointImages` | C source | RELOC | GOLDTL `0x004bfc10` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
+| `d2_UpdateRoutePointImage` | C source | EXACT | GOLDTL `0x004bfbc0` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
+| `d2_UpdateAllRoutePointImages` | C source | EXACT | GOLDTL `0x004bfc10` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
 | `d2_FindLinkedRecordIndex` | C source | EXACT | GOLDTL `0x004be300` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
 
 ## Notes

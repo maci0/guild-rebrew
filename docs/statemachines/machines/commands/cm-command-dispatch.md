@@ -57,7 +57,7 @@ stateDiagram-v2
 | 1 | Idle | exec | `cmd >= 0x20 && cmd <= 0x3f` | 0x20 to 0x3f | The packet's id belongs to the system, crime, cutscene, movement and building commands. The linked page picks the matching handler. |  |  | `cm_ExecCommand:117` |
 | 2 | Idle | exec | `cmd >= 0x40 && cmd <= 0x5f` | 0x40 to 0x5f | The packet's id belongs to the market, office, election, cutscene and character commands. The linked page picks the matching handler. |  |  | `cm_ExecCommand:117` |
 | 3 | Idle | exec | `cmd >= 0x60 && cmd <= 0x69` | 0x60 to 0x69 | The packet's id belongs to the graveyard, alchemist, slot and route commands. The linked page picks the matching handler. |  |  | `cm_ExecCommand:117` |
-| 4 | Idle | exec | `cmd >= 0x6a` | Id 0x6a or above | The id is not a known command, which only happens with a corrupt or foreign packet. It is thrown away. Server twin: cm_ProcessCommandQueue:67 and cm_ProcessCommandQueue:123. |  |  | `cm_ExecCommand:76` |
+| 4 | Idle | exec | `cmd >= 0x6a` | Id 0x6a or above | The id is not a known command, which only happens with a corrupt or foreign packet. It is thrown away. Server twin: cm_ProcessCommandQueue:66 and cm_ProcessCommandQueue:122. |  |  | `cm_ExecCommand:76` |
 | 5 | 0x00 to 0x1f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_ExecCommand:123` |
 | 6 | 0x20 to 0x3f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_ExecCommand:123` |
 | 7 | 0x40 to 0x5f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_ExecCommand:123` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExecCommand` | C source | EXACT | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `client command table (data, 106 handler pointers)` | native disassembly | UNKNOWN | GOLDTL `0x0068a9e0` |  |
 | `cm_ProcessCommandQueue` | C source | EXACT | SERVER `0x1000aac0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 | `cm_CommandDispatchTable` | C source | UNKNOWN | SERVER `0x1002c3f8` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |

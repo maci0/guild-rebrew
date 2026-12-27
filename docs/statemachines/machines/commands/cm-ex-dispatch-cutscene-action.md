@@ -108,8 +108,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExDispatchCutsceneAction` | C source | RELOC | GOLDTL `0x004cd330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_SendCutCommand55` | C source | RELOC | GOLDTL `0x004c6940` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExDispatchCutsceneAction` | C source | EXACT | GOLDTL `0x004cd330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_SendCutCommand55` | C source | EXACT | GOLDTL `0x004c6940` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

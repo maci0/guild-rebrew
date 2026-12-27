@@ -120,8 +120,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sb_StartVoice` | C source | RELOC | GOLDTL `0x00423670` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_StartVoice` | C source | RELOC | GOLD `0x00427110` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_StartVoice` | C source | EXACT | GOLDTL `0x00423670` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_StartVoice` | C source | EXACT | GOLD `0x00427110` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 
 ## Notes
 

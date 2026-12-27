@@ -271,7 +271,7 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "The lobby loop finds the leave mark on a guest and closes its connection. The slot is free again.",
-      "src": "ServerMainThread:145"
+      "src": "ServerMainThread:146"
     },
     {
       "from": "leaving",
@@ -282,7 +282,7 @@
         "session_over = 1"
       ],
       "doc": "The lobby loop finds the leave mark on the host. The server logs 'Terminating, serving host requested <<END OF SESSION>>' and shuts down.",
-      "src": "ServerMainThread:140"
+      "src": "ServerMainThread:141"
     },
     {
       "from": "ready",
@@ -290,7 +290,7 @@
       "event": "loop",
       "guard": "all_ready",
       "doc": "All seats are taken and everybody is ready. The server logs 'SERVER>>>> ALL PLAYER ARE READY', leaves the lobby loop and moves every active slot into the game.",
-      "src": "ServerMainThread:156"
+      "src": "ServerMainThread:157"
     },
     {
       "from": "awaiting-hello",
@@ -323,8 +323,8 @@
   ],
   "notes": [
     "Other flag bits in the word are transport state, not modelled: 0x80 packet ready, 0x20 and 0x40 set by system messages 1 and 0xe during the game.",
-    "The start condition reads the slot count, not the joined count: connected_players counts every slot with a nonzero flag word (ServerMainThread:76-82), and each must have 0x800 (ServerMainThread:87-99). A connection that has not joined therefore blocks the start.",
-    "While waiting, the server broadcasts its announce packet every 3000 ms with the current player count (ServerMainThread:107-111).",
+    "The start condition reads the slot count, not the joined count: connected_players counts every slot with a nonzero flag word (ServerMainThread:77-83), and each must have 0x800 (ServerMainThread:88-100). A connection that has not joined therefore blocks the start.",
+    "While waiting, the server broadcasts its announce packet every 3000 ms with the current player count (ServerMainThread:108-112).",
     "The start transition sets (flags & ~0x200) | 0x4004 on every slot with mask 1, including one that never set ready, although the condition before it excludes that case.",
     "The server tells nobody when a connection drops without a leave request. cm_ClosePlayerConnection (cm_ClosePlayerConnection:1, SERVER 0x1000a2e0, EXACT) shuts the socket, clears the flag word, the id and 87 bytes of the slot and logs Connection dropped.; it sends nothing despite its comment. Its drop callers srv_ReceivePacketHeader (0x1000a340, EXACT, srv_ReceivePacketHeader:26,35,59,68) and srv_SendPlayerData (0x1000a490, EXACT, srv_SendPlayerData:21,29) only log the timeout or Winsock error first. The cleared slot drops out of the player count of the next announce packet and of the start condition. Whether the remaining clients detect the loss by other means is not traced here.",
     "The code after the lobby loop (map transfer and game loop) belongs to the server slice."

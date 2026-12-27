@@ -61,10 +61,10 @@ stateDiagram-v2
 | 4 | Receiving chunks | packet | `cmd == 9` | Receiving chunks | One more chunk of the savegame arrived. | `received += 0x80` |  | `srv_LoadBuf:109` |
 | 5 | Receiving chunks | packet | `cmd == 8` | Receiving chunks | A second command 8 restarts the download with a new buffer. The old buffer is not freed here. | `total = size`<br>`received = 0` | `m_alloc` | `srv_LoadBuf:85` |
 | 6 | Receiving chunks | packet |  | Receiving chunks | Other types are ignored while received is below total_size. |  |  | `srv_LoadBuf:112` |
-| 7 | Waiting for command 8 | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:228` |
-| 8 | Receiving chunks | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:228` |
-| 9 | Waiting for command 8 | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:206` |
-| 10 | Receiving chunks | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:206` |
+| 7 | Waiting for command 8 | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:229` |
+| 8 | Receiving chunks | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:229` |
+| 9 | Waiting for command 8 | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:207` |
+| 10 | Receiving chunks | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:207` |
 
 ## Events
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `srv_LoadBuf` | C source | EXACT | SERVER `0x1000a570` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 | `ServerMainThread` | C source | EXACT | SERVER `0x100093a0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
-| `ls_SendGame` | C source | RELOC | GOLDTL `0x005259f0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_SendGame` | C source | EXACT | GOLDTL `0x005259f0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes
 

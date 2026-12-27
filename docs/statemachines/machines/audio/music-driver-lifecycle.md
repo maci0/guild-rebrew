@@ -85,9 +85,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_InitDrivers` | C source | RELOC | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_RunTrackThread` | C source | RELOC | GOLDTL `0x0041fa10` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_ShutdownDrivers` | C source | RELOC | GOLDTL `0x0041fb80` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_InitDrivers` | C source | EXACT | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_RunTrackThread` | C source | EXACT | GOLDTL `0x0041fa10` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_ShutdownDrivers` | C source | EXACT | GOLDTL `0x0041fb80` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 
 ## Notes
 

@@ -89,9 +89,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_NotifyGeburt` | C source | RELOC | GOLDTL `0x004e27b0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_PlayBirthCutscene` | C source | RELOC | GOLDTL `0x004e2890` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_CheckDeathCutscene` | C source | RELOC | GOLDTL `0x004e2b40` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `gm_NotifyGeburt` | C source | EXACT | GOLDTL `0x004e27b0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_PlayBirthCutscene` | C source | EXACT | GOLDTL `0x004e2890` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_CheckDeathCutscene` | C source | EXACT | GOLDTL `0x004e2b40` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

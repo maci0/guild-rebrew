@@ -73,9 +73,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_SetHoverTooltip` | C source | RELOC | GOLDTL `0x00531c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_RenderHoverTooltips` | native disassembly | RELOC | GOLDTL `0x00532650` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_ClearHoverTooltipSlot` | C source | RELOC | GOLDTL `0x00531c00` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_SetHoverTooltip` | C source | EXACT | GOLDTL `0x00531c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_RenderHoverTooltips` | native disassembly | EXACT | GOLDTL `0x00532650` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_ClearHoverTooltipSlot` | C source | EXACT | GOLDTL `0x00531c00` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

@@ -185,7 +185,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_CheckPrivilege` | C source | RELOC | GOLDTL `0x004fa5b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `gm_CheckPrivilege` | C source | EXACT | GOLDTL `0x004fa5b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 | `gm_PrivilegeHandlers` | native disassembly | UNKNOWN | GOLDTL `0x00690478` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Sub-machines

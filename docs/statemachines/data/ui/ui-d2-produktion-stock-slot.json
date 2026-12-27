@@ -120,7 +120,7 @@
         "gm_GetStorageSlotCapacity"
       ],
       "doc": "Refresh the stored amount and the capacity of the claimed type.",
-      "src": "d2_UpdateProduktionSlotGrid:49"
+      "src": "d2_UpdateProduktionSlotGrid:50"
     },
     {
       "from": "free",

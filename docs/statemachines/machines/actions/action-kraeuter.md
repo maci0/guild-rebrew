@@ -120,8 +120,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunKraeuter` | native disassembly | RELOC | GOLDTL `0x00560290` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartKraeuter` | C source | RELOC | GOLDTL `0x005601e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunKraeuter` | native disassembly | EXACT | GOLDTL `0x00560290` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartKraeuter` | C source | EXACT | GOLDTL `0x005601e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

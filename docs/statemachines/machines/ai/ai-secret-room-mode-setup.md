@@ -75,19 +75,19 @@ stateDiagram-v2
 | 3 | Mode | automatic | `mode == 3` | Mode 3: tier from stock value | The secret plan is aimed at nobody in particular. Mode 3 is priced only from the actor's own wealth and stock value. |  | `gm_CalcPersonWealth` `gm_SumQueryEntryValues` | `ai_SetupSecretRoomMode3:9` |
 | 4 | Mode | automatic | `!target_found` | Returns 0 | No disliked rival exists for a targeted secret room action. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_SetupSecretRoomMode1:12` |
 | 5 | Mode | automatic | `mode == 1` | Mode 1: tier from action points | The secret plan is aimed at a disliked rival; a higher office costs more. Mode 1 is paid from the actor's action points (+0x194). |  | `amt_GetRoleLevel` | `ai_SetupSecretRoomMode1:15` |
-| 6 | Mode | automatic |  | Mode 2: tier from action points | The secret plan is aimed at a disliked rival and costs more when the two are rich. In mode 2 the price depends on the target's office level and on both parties' wealth. |  | `amt_GetRoleLevel` | `ai_SetupSecretRoomMode2:19` |
+| 6 | Mode | automatic |  | Mode 2: tier from action points | The secret plan is aimed at a disliked rival and costs more when the two are rich. In mode 2 the price depends on the target's office level and on both parties' wealth. |  | `amt_GetRoleLevel` | `ai_SetupSecretRoomMode2:21` |
 | 7 | Mode 1: tier from action points | automatic | `x194 >= n + 8` | Returns 1 | The actor can pay the highest tier (tier 2). | `tier = 2`<br>`threshold = n + 8`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode1:20` |
 | 8 | Mode 1: tier from action points | automatic | `x194 >= n + 5` | Returns 1 | The actor can pay the middle tier (tier 1). | `tier = 1`<br>`threshold = n + 5`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode1:23` |
 | 9 | Mode 1: tier from action points | automatic | `x194 >= n + 3` | Returns 1 | The actor can pay only the lowest tier (tier 0). | `tier = 0`<br>`threshold = n + 3`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode1:26` |
 | 10 | Mode 1: tier from action points | automatic |  | Returns 0 | The actor cannot pay even the lowest tier. | returns `0` |  | `ai_SetupSecretRoomMode1:29` |
-| 11 | Mode 2: tier from action points | automatic | `x194 >= n * 2` | Mode 2: tier from combined wealth | The actor's points allow the highest tier. | `k = 2` |  | `ai_SetupSecretRoomMode2:24` |
-| 12 | Mode 2: tier from action points | automatic | `x194 >= n * 3 / 2` | Mode 2: tier from combined wealth | The actor's points allow the middle tier. | `k = 1` |  | `ai_SetupSecretRoomMode2:27` |
-| 13 | Mode 2: tier from action points | automatic | `x194 >= n` | Mode 2: tier from combined wealth | The actor's points allow the lowest tier. | `k = 0` |  | `ai_SetupSecretRoomMode2:30` |
-| 14 | Mode 2: tier from action points | automatic |  | Returns 0 | The actor's points do not reach the lowest tier. | returns `0` |  | `ai_SetupSecretRoomMode2:33` |
-| 15 | Mode 2: tier from combined wealth | automatic | `wealth >= n * 2` | Returns 1 | The combined wealth allows the highest tier, limited by the tier the points allow. | `tier = min(2, k)`<br>`threshold = tier == 2 ? n * 2 : (tier == 1 ? n * 3 / 2 : n)`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode2:42` |
-| 16 | Mode 2: tier from combined wealth | automatic | `wealth >= n * 3 / 2` | Returns 1 | The combined wealth allows the middle tier, limited by the tier the points allow. | `tier = min(1, k)`<br>`threshold = tier == 1 ? n * 3 / 2 : n`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode2:45` |
-| 17 | Mode 2: tier from combined wealth | automatic | `wealth >= n` | Returns 1 | The combined wealth allows only the lowest tier. | `tier = 0`<br>`threshold = n`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode2:48` |
-| 18 | Mode 2: tier from combined wealth | automatic |  | Returns 0 | The combined wealth is below the lowest threshold. | returns `0` |  | `ai_SetupSecretRoomMode2:51` |
+| 11 | Mode 2: tier from action points | automatic | `x194 >= n * 2` | Mode 2: tier from combined wealth | The actor's points allow the highest tier. | `k = 2` |  | `ai_SetupSecretRoomMode2:26` |
+| 12 | Mode 2: tier from action points | automatic | `x194 >= n * 3 / 2` | Mode 2: tier from combined wealth | The actor's points allow the middle tier. | `k = 1` |  | `ai_SetupSecretRoomMode2:29` |
+| 13 | Mode 2: tier from action points | automatic | `x194 >= n` | Mode 2: tier from combined wealth | The actor's points allow the lowest tier. | `k = 0` |  | `ai_SetupSecretRoomMode2:32` |
+| 14 | Mode 2: tier from action points | automatic |  | Returns 0 | The actor's points do not reach the lowest tier. | returns `0` |  | `ai_SetupSecretRoomMode2:35` |
+| 15 | Mode 2: tier from combined wealth | automatic | `wealth >= n * 2` | Returns 1 | The combined wealth allows the highest tier, limited by the tier the points allow. | `tier = min(2, k)`<br>`threshold = tier == 2 ? n * 2 : (tier == 1 ? n * 3 / 2 : n)`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode2:44` |
+| 16 | Mode 2: tier from combined wealth | automatic | `wealth >= n * 3 / 2` | Returns 1 | The combined wealth allows the middle tier, limited by the tier the points allow. | `tier = min(1, k)`<br>`threshold = tier == 1 ? n * 3 / 2 : n`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode2:47` |
+| 17 | Mode 2: tier from combined wealth | automatic | `wealth >= n` | Returns 1 | The combined wealth allows only the lowest tier. | `tier = 0`<br>`threshold = n`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode2:50` |
+| 18 | Mode 2: tier from combined wealth | automatic |  | Returns 0 | The combined wealth is below the lowest threshold. | returns `0` |  | `ai_SetupSecretRoomMode2:53` |
 | 19 | Mode 3: tier from stock value | automatic | `stock / 4 > wealth * 2 / 100` | Returns 1 | A quarter of the stock value exceeds 2% of the actor's wealth: highest tier. | `tier = 2`<br>`threshold = wealth * 2 / 100`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode3:16` |
 | 20 | Mode 3: tier from stock value | automatic | `stock / 4 > wealth * 15 / 1000` | Returns 1 | It exceeds 1.5% of the wealth: middle tier. | `tier = 1`<br>`threshold = wealth * 15 / 1000`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode3:19` |
 | 21 | Mode 3: tier from stock value | automatic | `stock / 4 > wealth / 100` | Returns 1 | It exceeds 1% of the wealth: lowest tier. | `tier = 0`<br>`threshold = wealth / 100`<br>`ret = 1`<br>returns `1` |  | `ai_SetupSecretRoomMode3:22` |
@@ -119,9 +119,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_SetupSecretRoomMode1` | C source | RELOC | GOLDTL `0x0048dcd0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
-| `ai_SetupSecretRoomMode2` | C source | RELOC | GOLDTL `0x0048ddd0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
-| `ai_SetupSecretRoomMode3` | C source | RELOC | GOLDTL `0x0048df90` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_SetupSecretRoomMode1` | C source | EXACT | GOLDTL `0x0048dcd0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_SetupSecretRoomMode2` | C source | EXACT | GOLDTL `0x0048ddd0` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
+| `ai_SetupSecretRoomMode3` | C source | EXACT | GOLDTL `0x0048df90` | [`ai_domizil.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_domizil.c) |
 
 ## Notes
 

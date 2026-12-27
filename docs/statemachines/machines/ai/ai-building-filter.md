@@ -94,9 +94,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_MatchesBuildingFilter` | native disassembly | RELOC | GOLDTL `0x005cfb00` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `ai_CollectMatchingBuildings` | C source | RELOC | GOLDTL `0x004a5fe0` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
-| `ai_FindEntityInFavorRange` | C source | RELOC | GOLDTL `0x004a5e60` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `ai_MatchesBuildingFilter` | native disassembly | EXACT | GOLDTL `0x005cfb00` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `ai_CollectMatchingBuildings` | C source | EXACT | GOLDTL `0x004a5fe0` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `ai_FindEntityInFavorRange` | C source | EXACT | GOLDTL `0x004a5e60` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 

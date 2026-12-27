@@ -125,7 +125,12 @@ static char d3_ResolvedTexturePathBuf[256];
 static int d3_TextureReloadResetState = 0;
 int d3_TextureUnused = 0; /* 4 bytes no code names */
 
+#if defined(REBREW_GOLDDETL)
+D3_TEXTURE_BANK_STATE d3_TextureBankState;
+#define d3_TextureBank (*(D3_TEXTURE**) &d3_TextureBankState.bank)
+#else
 D3_TEXTURE* d3_TextureBank;
+#endif
 TS_TEXTURE_GLOBALS ts_texture_Globals;
 D3_TEX_STATUSDATA d3_tex_StatusData;
 
@@ -428,7 +433,7 @@ D3_TEXTURE* d3_FindTextureByName(const char* name)
 
 	strcpy(texture_name, name);
 	candidate = d3_TextureBank;
-	for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++, candidate++) {
+	for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, candidate++) {
 		if (candidate->reference_count > 0 && strcmpi(texture_name, candidate->name) == 0) {
 			return candidate;
 		}
@@ -461,7 +466,7 @@ void d3_InitTextures(int textures, int hicol, int flags, int mode)
 {
 	int zero;
 
-	ts_texture_Globals.d3_TextureBankCount = textures;
+	D3_TEXTURE_BANK_COUNT = textures;
 	zero = 0;
 	d3_tex_StatusData.d3_TextureRootDir = zero;
 	d3_HiColorTextureCapacity = hicol;
@@ -488,7 +493,7 @@ void d3_InitTextures(int textures, int hicol, int flags, int mode)
 void d3_InitTextures(unsigned int texture_slot_count, int default_mip_levels)
 {
 	d3_tex_StatusData.d3_TextureRootDir = 0;
-	ts_texture_Globals.d3_TextureBankCount = texture_slot_count;
+	D3_TEXTURE_BANK_COUNT = texture_slot_count;
 	d3_DefaultMipLevels = default_mip_levels;
 	d3_tex_StatusData.d3_TextureCount = 0;
 	d3_TextureBank = m_alloc(texture_slot_count * sizeof(D3_TEXTURE), "d3_ts:InitTextures(tex)");
@@ -571,8 +576,7 @@ void d3_ReleaseTexture(D3_TEXTURE* texture)
 	}
 	if (texture->animation.all > 0 && texture->animation.frame.index == 0) {
 		candidate = d3_TextureBank;
-		for (candidate_index = 0; candidate_index < ts_texture_Globals.d3_TextureBankCount;
-			 candidate_index++, candidate++) {
+		for (candidate_index = 0; candidate_index < D3_TEXTURE_BANK_COUNT; candidate_index++, candidate++) {
 			if (candidate->reference_count > 0 && candidate->animation_id == texture->animation_id &&
 				candidate->animation.frame.index > 0) {
 				d3_ReleaseTexture(candidate);
@@ -595,14 +599,12 @@ void d3_ReleaseTexture(D3_TEXTURE* texture)
 	else {
 		source_index = texture - d3_TextureBank;
 		candidate = d3_TextureBank;
-		for (candidate_index = 0; candidate_index < ts_texture_Globals.d3_TextureBankCount;
-			 candidate_index++, candidate++) {
+		for (candidate_index = 0; candidate_index < D3_TEXTURE_BANK_COUNT; candidate_index++, candidate++) {
 			if (candidate->reference_count > 0 && candidate->is_alias && candidate->source == source_index) {
 				candidate->is_alias = 0;
 				candidate->source = texture->source;
 				replacement_index = candidate - d3_TextureBank;
-				for (alias_index = candidate_index + 1, candidate++;
-					 alias_index < ts_texture_Globals.d3_TextureBankCount;
+				for (alias_index = candidate_index + 1, candidate++; alias_index < D3_TEXTURE_BANK_COUNT;
 					 alias_index++, candidate++) {
 					if (candidate->reference_count > 0 && candidate->is_alias && candidate->source == source_index) {
 						candidate->source = replacement_index;
@@ -611,7 +613,7 @@ void d3_ReleaseTexture(D3_TEXTURE* texture)
 				break;
 			}
 		}
-		if (candidate_index == ts_texture_Globals.d3_TextureBankCount) {
+		if (candidate_index == D3_TEXTURE_BANK_COUNT) {
 #ifdef REBREW_GOLD
 			d3_ReleaseTextureData(texture);
 #else
@@ -623,7 +625,7 @@ void d3_ReleaseTexture(D3_TEXTURE* texture)
 	d3_tex_StatusData.d3_TextureCount--;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x0045c110 */
 void d3_ShutdownTextures(void)
@@ -633,12 +635,12 @@ void d3_ShutdownTextures(void)
 	D3_TEXTURE* texture;
 
 	texture = d3_TextureBank;
-	for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++, texture++) {
+	for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, texture++) {
 		while (texture->reference_count > 0) {
 			d3_ReleaseTexture(texture);
 		}
 	}
-	fill_size = ts_texture_Globals.d3_TextureBankCount * sizeof(D3_TEXTURE);
+	fill_size = D3_TEXTURE_BANK_COUNT * sizeof(D3_TEXTURE);
 #ifdef NOASM
 	{
 		char* fill_dst_ = (char*) (d3_TextureBank);
@@ -652,7 +654,11 @@ void d3_ShutdownTextures(void)
 	/* Block fill, see the top of the file. */
 	/* clang-format off */
 	__asm {
+#if defined(REBREW_GOLDDETL)
+		mov edi, d3_TextureBankState.bank
+#else
 		mov edi, d3_TextureBank
+#endif
 		mov ebx, fill_size
 		xor eax, eax
 		lea ecx, [edi+edi*2] ; low 2 bits of 3 * edi: bytes up to the next 4-byte boundary
@@ -692,7 +698,7 @@ void d3_ReleaseAllRenderTextures(void)
 	D3_TEXTURE* texture;
 
 	texture = d3_TextureBank;
-	for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++, texture++) {
+	for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, texture++) {
 		while (texture->reference_count > 0) {
 			d3_ReleaseTexture(texture);
 		}
@@ -720,7 +726,6 @@ void d3_ReleaseAllRenderTextures(void)
 #endif
 }
 
-#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLDTL 0x0045c250 */
 /* ADDRESS: GOLDDE 0x0045fdd0 */
 int d3_LerpRangeInt(float a, float b, float c, float d)
@@ -734,7 +739,6 @@ int d3_LerpRangeInt(float a, float b, float c, float d)
 	}
 	return ((b - a) / c * d + a + 0.5);
 }
-#endif
 
 #ifdef REBREW_GOLD
 
@@ -827,7 +831,7 @@ D3_TEXTURE* d3_AllocTextureSlot(D3_TEXTURE_STYLE style, int* out_slot_index)
 	D3_TEXTURE* slot;
 	int slot_index;
 
-	if (d3_tex_StatusData.d3_TextureCount == ts_texture_Globals.d3_TextureBankCount) {
+	if (d3_tex_StatusData.d3_TextureCount == D3_TEXTURE_BANK_COUNT) {
 		if (out_slot_index != 0) {
 			*out_slot_index = -1;
 		}
@@ -838,8 +842,7 @@ D3_TEXTURE* d3_AllocTextureSlot(D3_TEXTURE_STYLE style, int* out_slot_index)
 		}
 	}
 	else {
-		for (slot_index = ts_texture_Globals.d3_TextureBankCount - 1, slot = &d3_TextureBank[slot_index];
-			 slot->reference_count > 0;
+		for (slot_index = D3_TEXTURE_BANK_COUNT - 1, slot = &d3_TextureBank[slot_index]; slot->reference_count > 0;
 			 slot_index--, slot--) {
 		}
 	}
@@ -862,7 +865,7 @@ void d3_AddRefTexture(D3_TEXTURE* texture, char include_animation_frames)
 	if (include_animation_frames != 0 && texture->animation.all > 0 && texture->animation.frame.index == 0 &&
 		texture->animation_id != -1) {
 		texture_bank = d3_TextureBank;
-		for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++) {
+		for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++) {
 			if (texture_bank[texture_index].reference_count > 0 &&
 				texture_bank[texture_index].animation_id == texture->animation_id) {
 				texture_bank[texture_index].reference_count++;
@@ -976,7 +979,7 @@ void d3_LoadAnimatedTextureFrames(D3_TEXTURE* texture, D3_TEXTURE_STYLE style, u
 				else {
 					candidate = d3_TextureBank;
 					texture_index = 0;
-					while (texture_index < ts_texture_Globals.d3_TextureBankCount) {
+					while (texture_index < D3_TEXTURE_BANK_COUNT) {
 						if (candidate->reference_count > 0 &&
 							candidate->animation_id == d3_tex_StatusData.d3_NextTextureId) {
 							if (strstr(candidate->name, frame_name_prefix) != 0) {
@@ -1031,7 +1034,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 	if (new_texture != 0) {
 		texture_index = new_texture - d3_TextureBank;
 		candidate = new_texture;
-		for (; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++, candidate++) {
+		for (; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, candidate++) {
 			if (candidate->reference_count > 0) {
 				if (strcmp(name, candidate->name) == 0 && candidate->style.key == *(unsigned int*) &style &&
 					candidate->load_flag_bit_0 == flag_bit_0 && candidate->style_condition_bit == style_condition_met &&
@@ -1272,8 +1275,7 @@ D3_TEXTURE* d3_FindTextureVariant(int texture_index, unsigned char frame_index)
 	animation_id = d3_TextureBank[texture_index].animation_id;
 	if (d3_TextureBank[texture_index].style.bits.alpha < 0xff ||
 		d3_TextureBank[texture_index].style.bits.color_key_enabled) {
-		for (candidate = &d3_TextureBank[ts_texture_Globals.d3_TextureBankCount - 1]; candidate >= d3_TextureBank;
-			 candidate--) {
+		for (candidate = &d3_TextureBank[D3_TEXTURE_BANK_COUNT - 1]; candidate >= d3_TextureBank; candidate--) {
 			if (candidate->reference_count > 0 && candidate->animation_id == animation_id &&
 				candidate->animation.frame.index == frame_index) {
 				return candidate;
@@ -1281,8 +1283,7 @@ D3_TEXTURE* d3_FindTextureVariant(int texture_index, unsigned char frame_index)
 		}
 		return 0;
 	}
-	for (candidate = d3_TextureBank; candidate <= &d3_TextureBank[ts_texture_Globals.d3_TextureBankCount - 1];
-		 candidate++) {
+	for (candidate = d3_TextureBank; candidate <= &d3_TextureBank[D3_TEXTURE_BANK_COUNT - 1]; candidate++) {
 		if (candidate->reference_count > 0 && candidate->animation_id == animation_id &&
 			candidate->animation.frame.index == frame_index) {
 			return candidate;
@@ -1451,7 +1452,7 @@ void d3_SyncClonedTextureHandles(D3_TEXTURE* texture)
 	if (!texture->is_alias && texture->name[0] != '*') {
 		source_index = texture - d3_TextureBank;
 		candidate = d3_TextureBank;
-		for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++, candidate++) {
+		for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, candidate++) {
 			if (candidate->reference_count > 0 && candidate->is_alias && candidate->source == source_index) {
 				candidate->surface = texture->surface;
 				candidate->handle = texture->handle;
@@ -1552,7 +1553,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 		d3_SyncClonedTextureHandles(texture);
 		d3_TextureMipSkip = saved_mip_skip;
 		if (texture->animation.frame.count > 1 && texture->animation.frame.index == 0) {
-			for (i = 0, candidate = d3_TextureBank; i < ts_texture_Globals.d3_TextureBankCount; i++, candidate++) {
+			for (i = 0, candidate = d3_TextureBank; i < D3_TEXTURE_BANK_COUNT; i++, candidate++) {
 				if (candidate->reference_count > 0 && candidate->animation_id == texture->animation_id &&
 					candidate->animation.frame.index > 0) {
 					d3_LoadTextureSurface(candidate, reload);
@@ -1574,7 +1575,7 @@ void d3_ReloadAllTextures(int reload, SCENE_PROGRESS progress)
 	total = 0;
 	if (progress != 0) {
 		total = 0;
-		for (i = 0; i < ts_texture_Globals.d3_TextureBankCount; i++) {
+		for (i = 0; i < D3_TEXTURE_BANK_COUNT; i++) {
 			if (d3_TextureBank[i].reference_count > 0 && !d3_TextureBank[i].is_alias) {
 				total++;
 			}
@@ -1582,7 +1583,7 @@ void d3_ReloadAllTextures(int reload, SCENE_PROGRESS progress)
 	}
 	done = 0;
 	texture = d3_TextureBank;
-	for (i = 0; i < ts_texture_Globals.d3_TextureBankCount; i++, texture++) {
+	for (i = 0; i < D3_TEXTURE_BANK_COUNT; i++, texture++) {
 		if (texture->reference_count > 0 && !texture->is_alias) {
 			d3_LoadTextureSurface(texture, reload);
 			if (progress != 0) {
@@ -1833,7 +1834,7 @@ void d3_SyncClonedTextureHandles(D3_TEXTURE* texture)
 	if (!texture->is_alias && texture->name[0] != '*') {
 		source_index = texture - d3_TextureBank;
 		texture_bank = d3_TextureBank;
-		for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++) {
+		for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++) {
 			if (texture_bank[texture_index].reference_count > 0 && texture_bank[texture_index].is_alias &&
 				texture_bank[texture_index].source == source_index) {
 				texture_bank[texture_index].handle = texture->handle;
@@ -1879,8 +1880,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture)
 		d3_TextureMipSkip = saved_mip_skip;
 		if (texture->animation.frame.count > 1 && texture->animation.frame.index == 0) {
 			candidate = d3_TextureBank;
-			for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount;
-				 texture_index++, candidate++) {
+			for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, candidate++) {
 				if (candidate->reference_count > 0 && candidate->animation_id == texture->animation_id &&
 					candidate->animation.frame.index > 0) {
 					d3_LoadTextureSurface(candidate);
@@ -1901,7 +1901,7 @@ void d3_ReloadAllTextures(SCENE_PROGRESS progress)
 	total = 0;
 	if (progress != 0) {
 		total = 0;
-		for (i = 0; i < ts_texture_Globals.d3_TextureBankCount; i++) {
+		for (i = 0; i < D3_TEXTURE_BANK_COUNT; i++) {
 			if (d3_TextureBank[i].reference_count > 0 && !d3_TextureBank[i].is_alias) {
 				total++;
 			}
@@ -1909,7 +1909,7 @@ void d3_ReloadAllTextures(SCENE_PROGRESS progress)
 	}
 	done = 0;
 	texture = d3_TextureBank;
-	for (i = 0; i < ts_texture_Globals.d3_TextureBankCount; i++, texture++) {
+	for (i = 0; i < D3_TEXTURE_BANK_COUNT; i++, texture++) {
 		if (texture->reference_count > 0 && !texture->is_alias) {
 			d3_LoadTextureSurface(texture);
 			if (progress != 0) {
@@ -2104,7 +2104,7 @@ D3_TEXTURE* d3_CloneTexture(D3_TEXTURE* source, D3_TEXTURE_STYLE style, char clo
 		d3_tex_StatusData.d3_TextureCount++;
 		if (clone->animation_id != -1 && clone->animation.frame.count > 0 && clone_animation_frames) {
 			clone->animation_id = d3_tex_StatusData.d3_NextTextureId;
-			for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++) {
+			for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++) {
 				if (d3_TextureBank[texture_index].reference_count > 0 &&
 					d3_TextureBank[texture_index].animation_id == source->animation_id) {
 					d3_CloneTexture(&d3_TextureBank[texture_index], style, 0);
@@ -2133,7 +2133,7 @@ D3_TEXTURE* d3_DetachAndReleaseTexture(D3_TEXTURE* texture, char include_animati
 		detached_texture = texture->cloned_from;
 		texture->cloned_from = 0;
 		if (texture->animation_id != -1 && texture->animation.frame.count > 0 && include_animation_frames != 0) {
-			for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++) {
+			for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++) {
 				if (d3_TextureBank[texture_index].reference_count > 0 &&
 					d3_TextureBank[texture_index].animation_id == texture->animation_id) {
 					d3_DetachAndReleaseTexture(&d3_TextureBank[texture_index], 0);

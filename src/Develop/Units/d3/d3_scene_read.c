@@ -1115,11 +1115,15 @@ struct VFS_DIR;
 
 extern int* d3_InteriorSupermap;
 
+#if !defined(REBREW_GOLD)
 int vfs_ReadByte(void* stream, void* dst);
 int vfs_ReadDword(void* stream, void* dst);
+#endif
 char* d3_GetNextSceneNode(char* object);
 void d3_DisposeObject(char* object);
+#if !defined(REBREW_GOLD)
 void d3_RegisterSceneObject(char* object);
+#endif
 char* d3_CloneObject(char* object);
 int d3_GetSceneVersionSlotCount(unsigned version);
 void d3sm_Rebuild(char* resource, int mode);
@@ -1423,7 +1427,7 @@ int d3_DebugObjLastMouseY = 0;
 int d3_DebugObjLeftDragActive = 0;
 int d3_DebugObjRightDragActive = 0;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* --- d3_debug_object_input.c --- */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_camera.h"
@@ -1850,8 +1854,8 @@ char d3_UpdateFreeCameraInput(void)
 		}
 		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.io_PolledCursorState)[0];
 		d3_FreeCamLastMouseY = ((short*) control_QueueBuffers.io_PolledCursorState)[1];
-		horizontal_orbit_delta = (float) mouse_delta_x / (unsigned int) d8_vesa_Globals.d3_ScreenWidth * 3.1415927f;
-		vertical_orbit_delta = (float) mouse_delta_y / (unsigned int) d8_vesa_Globals.d3_ScreenHeight * 3.1415927f;
+		horizontal_orbit_delta = (float) mouse_delta_x / (unsigned int) D3_SCREEN_WIDTH * 3.1415927f;
+		vertical_orbit_delta = (float) mouse_delta_y / (unsigned int) D3_SCREEN_HEIGHT * 3.1415927f;
 	}
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2c)) != 0) {
 		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.io_PolledCursorState)[0];
@@ -1878,20 +1882,20 @@ char d3_UpdateFreeCameraInput(void)
 		}
 		d3_FreeCamLastMouseX = ((short*) control_QueueBuffers.io_PolledCursorState)[0];
 		d3_FreeCamLastMouseY = ((short*) control_QueueBuffers.io_PolledCursorState)[1];
-		horizontal_ratio = (float) mouse_delta_x / (float) (unsigned int) d8_vesa_Globals.d3_ScreenWidth;
-		vertical_ratio = (float) mouse_delta_y / (float) (unsigned int) d8_vesa_Globals.d3_ScreenHeight;
+		horizontal_ratio = (float) mouse_delta_x / (float) (unsigned int) D3_SCREEN_WIDTH;
+		vertical_ratio = (float) mouse_delta_y / (float) (unsigned int) D3_SCREEN_HEIGHT;
 		horizontal_drag_scale =
 			(((FreeCamScaleMax) < ((float) (fabs((double) mouse_delta_x) + 1.0) * FreeCamScaleStep /
-								   (float) (unsigned int) d8_vesa_Globals.d3_ScreenWidth))
+								   (float) (unsigned int) D3_SCREEN_WIDTH))
 				 ? (FreeCamScaleMax)
 				 : ((float) (fabs((double) mouse_delta_x) + 1.0) * FreeCamScaleStep /
-					(float) (unsigned int) d8_vesa_Globals.d3_ScreenWidth));
+					(float) (unsigned int) D3_SCREEN_WIDTH));
 		vertical_drag_scale =
 			(((FreeCamScaleMax) < ((float) (fabs((double) mouse_delta_y) + 1.0) * FreeCamScaleStep /
-								   (float) (unsigned int) d8_vesa_Globals.d3_ScreenHeight))
+								   (float) (unsigned int) D3_SCREEN_HEIGHT))
 				 ? (FreeCamScaleMax)
 				 : ((float) (fabs((double) mouse_delta_y) + 1.0) * FreeCamScaleStep /
-					(float) (unsigned int) d8_vesa_Globals.d3_ScreenHeight));
+					(float) (unsigned int) D3_SCREEN_HEIGHT));
 		horizontal_drag_delta = horizontal_drag_scale * horizontal_ratio * 256.0f;
 		vertical_drag_delta = vertical_drag_scale * vertical_ratio * -256.0f;
 	}
@@ -2007,8 +2011,8 @@ char d3_HandleDebugObjectInput(void)
 	handle = d3_SelectDebugLightAxis(d3_interface_Globals.d3_DebugLightAxisMode);
 	mx = io_MouseTable.io_ActiveCursorX;
 	my = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
-	w = d8_vesa_Globals.d3_ScreenWidth;
-	ht = d8_vesa_Globals.d3_ScreenHeight;
+	w = D3_SCREEN_WIDTH;
+	ht = D3_SCREEN_HEIGHT;
 	p28[0] = 0.0f;
 	p28[1] = 0.0f;
 	p28[2] = 0.0f;
@@ -2045,8 +2049,8 @@ char d3_HandleDebugObjectInput(void)
 			}
 			d3_DebugObjLastMouseX = io_MouseTable.io_ActiveCursorX;
 			d3_DebugObjLastMouseY = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
-			f14 = (float) dx / (unsigned int) d8_vesa_Globals.d3_ScreenWidth * 3.1415927f;
-			f10 = (float) dy / (unsigned int) d8_vesa_Globals.d3_ScreenHeight * 3.1415927f;
+			f14 = (float) dx / (unsigned int) D3_SCREEN_WIDTH * 3.1415927f;
+			f10 = (float) dy / (unsigned int) D3_SCREEN_HEIGHT * 3.1415927f;
 		}
 	}
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x24)) != 0) {
@@ -2072,20 +2076,19 @@ char d3_HandleDebugObjectInput(void)
 			}
 			d3_DebugObjLastMouseX = io_MouseTable.io_ActiveCursorX;
 			d3_DebugObjLastMouseY = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)); /* R */
-			fx = (float) dx / (float) (unsigned int) d8_vesa_Globals.d3_ScreenWidth;
-			fy = (float) dy / (float) (unsigned int) d8_vesa_Globals.d3_ScreenHeight;
+			fx = (float) dx / (float) (unsigned int) D3_SCREEN_WIDTH;
+			fy = (float) dy / (float) (unsigned int) D3_SCREEN_HEIGHT;
 			scale_x =
-				(((DebugScaleMax) < (((float) fabs(dx) + DebugScaleBias) * DebugScaleStep /
-									 (float) (unsigned int) d8_vesa_Globals.d3_ScreenWidth))
+				(((DebugScaleMax) <
+				  (((float) fabs(dx) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) D3_SCREEN_WIDTH))
 					 ? (DebugScaleMax)
-					 : (((float) fabs(dx) + DebugScaleBias) * DebugScaleStep /
-						(float) (unsigned int) d8_vesa_Globals.d3_ScreenWidth));
+					 : (((float) fabs(dx) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) D3_SCREEN_WIDTH));
 			scale_y =
-				(((DebugScaleMax) < (((float) fabs(dy) + DebugScaleBias) * DebugScaleStep /
-									 (float) (unsigned int) d8_vesa_Globals.d3_ScreenHeight))
+				(((DebugScaleMax) <
+				  (((float) fabs(dy) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) D3_SCREEN_HEIGHT))
 					 ? (DebugScaleMax)
 					 : (((float) fabs(dy) + DebugScaleBias) * DebugScaleStep /
-						(float) (unsigned int) d8_vesa_Globals.d3_ScreenHeight));
+						(float) (unsigned int) D3_SCREEN_HEIGHT));
 			r = scale_x * fx * 256.0f;
 			f04 = scale_y * fy * -256.0f;
 		}

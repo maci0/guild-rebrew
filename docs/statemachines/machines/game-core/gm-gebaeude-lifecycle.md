@@ -54,13 +54,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | alloc | `!has_tables \|\| !slot_free` | Free | With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'. | `ret = 0` |  | `gm_AllocGebaeude:268` |
-| 1 | Free | alloc |  | Being set up | A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument. | `slot = owner`<br>`ret = 1` | `gm_SearchStruct` | `gm_AllocGebaeude:303` |
-| 2 | Being set up | automatic | `slot != 0xffff` | Bound to a character slot | The building was created for a character and belongs to that character's slot from the start. |  |  | `gm_AllocGebaeude:304` |
-| 3 | Being set up | automatic |  | Allocated, no slot | The building was created without an owner, for example a public building. |  |  | `gm_AllocGebaeude:304` |
-| 4 | Allocated, no slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | A previously ownerless building gets a character slot. | `slot = new_slot` |  | `gm_AssignBuildingOwner:28` |
+| 0 | Free | alloc | `!has_tables \|\| !slot_free` | Free | With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'. | `ret = 0` |  | `gm_AllocGebaeude:274` |
+| 1 | Free | alloc |  | Being set up | A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument. | `slot = owner`<br>`ret = 1` | `gm_SearchStruct` | `gm_AllocGebaeude:309` |
+| 2 | Being set up | automatic | `slot != 0xffff` | Bound to a character slot | The building was created for a character and belongs to that character's slot from the start. |  |  | `gm_AllocGebaeude:310` |
+| 3 | Being set up | automatic |  | Allocated, no slot | The building was created without an owner, for example a public building. |  |  | `gm_AllocGebaeude:310` |
+| 4 | Allocated, no slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | A previously ownerless building gets a character slot. | `slot = new_slot` |  | `gm_AssignBuildingOwner:30` |
 | 5 | Allocated, no slot | assign-owner |  | Allocated, no slot | The building gets an owner value but is still bound to no character. Only +0x25 is written. |  |  | `gm_AssignBuildingOwner:14` |
-| 6 | Bound to a character slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | The building moves from one character slot to another. | `slot = new_slot` |  | `gm_AssignBuildingOwner:28` |
+| 6 | Bound to a character slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | The building moves from one character slot to another. | `slot = new_slot` |  | `gm_AssignBuildingOwner:30` |
 | 7 | Bound to a character slot | assign-owner |  | Bound to a character slot | Only +0x25 is written. No call in this file sets +0x27 back to 0xffff. |  |  | `gm_AssignBuildingOwner:14` |
 | 8 | Allocated, no slot | cleanup |  | Releasing type data | An ownerless building is removed. |  |  | `SERVER.gm_FreeGebaeude:11` |
 | 9 | Bound to a character slot | cleanup |  | Releasing type data | An owned building is removed. Its owner loses the residence or workplace link. |  |  | `SERVER.gm_FreeGebaeude:11` |
@@ -93,15 +93,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AllocGebaeude` | C source | RELOC | SERVER `0x100174d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AllocGebaeude` | native disassembly | RELOC | GOLDTL `0x005043d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_SearchStruct` | C source | RELOC | GOLDTL `0x00504100` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_FreeGebaeude` | C source | RELOC | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_ResetAllEntities` | C source | RELOC | GOLDTL `0x005012b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AllocGebaeude` | native disassembly | RELOC | GOLD `0x00501580` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_BindBuildingSceneObjects` | C source | RELOC | GOLDTL `0x005109f0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `gm_FreeGebaeude` | C source | RELOC | GOLDTL `0x00504130` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocGebaeude` | C source | EXACT | SERVER `0x100174d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocGebaeude` | native disassembly | EXACT | GOLDTL `0x005043d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_SearchStruct` | C source | EXACT | GOLDTL `0x00504100` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AssignBuildingOwner` | C source | EXACT | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_FreeGebaeude` | C source | EXACT | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ResetAllEntities` | C source | EXACT | GOLDTL `0x005012b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocGebaeude` | native disassembly | EXACT | GOLD `0x00501580` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_BindBuildingSceneObjects` | C source | EXACT | GOLDTL `0x005109f0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `gm_FreeGebaeude` | C source | EXACT | GOLDTL `0x00504130` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines
 

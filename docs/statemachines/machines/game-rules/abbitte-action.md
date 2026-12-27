@@ -55,7 +55,7 @@ stateDiagram-v2
 | 3 | NPC or player | automatic |  | Modal dialog open | The player sees the Abbitte form (privillegien\abbitte) with a slider from 1 to 9 action points. |  | `d2_LoadForm` `d2_SetElementValue` | `gm_HandleAbbitte:23` |
 | 4 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: the chosen points are spent, up to that many active crime records against the player are removed, and a message box (text 0x1deb) shows how many were removed. | `ap -= amount`<br>`result = 1` | `cm_RequestModifyHealth` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `gm_HandleAbbitte:35` |
 | 5 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleAbbitte:45` |
-| 6 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleAbbitte:49` |
+| 6 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleAbbitte:?` |
 | 7 | Dialog closing | automatic |  | Returned | The form is removed and 1 (carried out) or 0 (cancelled) returned. gm_HandleAbbittePrivilege ignores it and returns 2 or 10 either way. | `ret = result` | `d2_DestroyForm` | `gm_HandleAbbitte:53` |
 
 ## Events
@@ -82,9 +82,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleAbbitte` | C source | RELOC | GOLDTL `0x005d8e30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `gm_HandleAbbitte` | C source | EXACT | GOLDTL `0x005d8e30` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 
 - OK with a failing d2_CheckActionBlocker leaves the dialog open (gm_HandleAbbitte:37).
-- gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get he_NotifyStraftatExpired (gs_ClearTargetStraftaten:16-42). It returns the count, which the player's message shows.
+- gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get he_NotifyStraftatExpired (gs_ClearTargetStraftaten:16-44). It returns the count, which the player's message shows.

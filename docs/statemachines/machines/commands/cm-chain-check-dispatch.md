@@ -140,7 +140,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_CheckCommandGroup` | C source | RELOC | GOLDTL `0x004c4d30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_CheckCommandGroup` | C source | EXACT | GOLDTL `0x004c4d30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_CommandChainHandlerTable` | C source | UNKNOWN | SERVER `0x1002c5a0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `client group check table (data, 106 handler pointers)` | native disassembly | UNKNOWN | GOLDTL `0x0068ab88` |  |
 

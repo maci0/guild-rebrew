@@ -63,11 +63,11 @@ stateDiagram-v2
 | 4 | 1 Settlement pending | tick | `replica \|\| !cmd_done` | 1 Settlement pending | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunAction0x9d:7` |
 | 5 | 0 Service pending | tick | `!target_found` | -1 Finished or cancelled | The target person no longer exists. The action ends without further effect. |  | `cm_SendSetHE` | `he_RunAction0x9d:19` |
 | 6 | 1 Settlement pending | tick | `!target_found` | -1 Finished or cancelled | The target person no longer exists. The action ends without further effect. |  | `cm_SendSetHE` | `he_RunAction0x9d:19` |
-| 7 | 0 Service pending | tick |  | 1 Settlement pending | The Zigeuner delivers the chosen service to the customer and target. The bill comes tomorrow morning. | `served = 1` | `he_DispatchZigeunerEvent` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `he_RunAction0x9d:29` |
-| 8 | 1 Settlement pending | tick |  | -1 Finished or cancelled | The morning after: the customer is charged or, depending on he_ChargeOrCurseZigeuner, cursed. The visit is over. | `settled = 1` | `he_ChargeOrCurseZigeuner` `cm_SendSetHE` | `he_RunAction0x9d:33` |
+| 7 | 0 Service pending | tick |  | 1 Settlement pending | The Zigeuner delivers the chosen service to the customer and target. The bill comes tomorrow morning. | `served = 1` | `he_DispatchZigeunerEvent` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `he_RunAction0x9d:31` |
+| 8 | 1 Settlement pending | tick |  | -1 Finished or cancelled | The morning after: the customer is charged or, depending on he_ChargeOrCurseZigeuner, cursed. The visit is over. | `settled = 1` | `he_ChargeOrCurseZigeuner` `cm_SendSetHE` | `he_RunAction0x9d:35` |
 | 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9d is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 10 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d:38` |
-| 11 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d:38` |
+| 10 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d:40` |
+| 11 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d:40` |
 
 ## Events
 
@@ -91,9 +91,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAction0x9d` | C source | RELOC | GOLDTL `0x0057bd80` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
-| `he_StartAction0x9d` | C source | RELOC | GOLDTL `0x0057bcb0` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunAction0x9d` | C source | EXACT | GOLDTL `0x0057bd80` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_StartAction0x9d` | C source | EXACT | GOLDTL `0x0057bcb0` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
 

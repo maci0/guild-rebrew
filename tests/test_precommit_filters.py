@@ -108,7 +108,6 @@ def test_config_paths_select_gate_configs_hook() -> None:
         "rebrew-functions.toml",
         "rebrew-functions.d/example.toml",
         "scripts/records.toml",
-        "stubs/gold/specials.toml",
         "layout/server.dll/rebrew-layout.toml",
         "references/rebrew-libraries.toml",
         "references/vendor/zlib/vendor.toml",
@@ -158,7 +157,6 @@ def test_every_cpp_extension_selects_clang_hooks() -> None:
 def test_tracked_evidence_json_selects_gate_configs() -> None:
     assert "gate-configs" in _selected("src/ghidra_data_labels.json")
     assert "gate-configs" in _selected("src/x.json")
-    assert "gate-configs" in _selected("docs/data-ownership-evidence.json")
 
 
 def test_mss32_hash_pin_agrees_with_readme() -> None:
@@ -180,8 +178,6 @@ def test_types_store_selects_c89_hygiene() -> None:
     assert "c89-hygiene" in _selected("src/x.c")
     assert "c89-hygiene" in _selected("stubs/goldtl/x.cpp")
     assert "c89-hygiene" in _selected("scripts/check_c89_hygiene.py")
-    assert "c89-hygiene" in _selected("stubs/gold/symbol_stubs.c")
-    assert "c89-hygiene" in _selected("stubs/golddetl/symbol_stubs.c")
 
 
 def test_gate_covers_every_hook_or_records_why_not() -> None:

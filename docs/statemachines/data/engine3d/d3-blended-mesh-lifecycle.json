@@ -177,7 +177,7 @@
         "Release"
       ],
       "doc": "Device loss releases the blended mesh of every model; it is created again on the next animated draw.",
-      "src": "d3_ResetDeviceObjects:13"
+      "src": "d3_ResetDeviceObjects:12"
     },
     {
       "from": "created",

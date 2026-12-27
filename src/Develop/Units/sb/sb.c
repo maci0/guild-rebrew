@@ -162,7 +162,7 @@ void d3snd_Shutdown(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00422140 */
 void msx_SetSampleFadeDuration(int value)
 {
@@ -318,7 +318,7 @@ Voice* sb_PrepareVoice(int bank_address, int sample_name_address)
 	return &sb_DummyVoice;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004224f0 */
 void sb_ResetVoice(int* voice)
 {
@@ -907,7 +907,7 @@ SB_SAMPLE_BANK* sb_LoadSampleBank(char* bank_name, int preload_samples)
 	return bank;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00423010 */
 void sb_StopAllVoices(int fade_duration)
 {
@@ -1178,7 +1178,7 @@ void sb_ResumeOrStartVoice(int* voice)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00423590 */
 void sb_SetVoiceCallback(int voice_address, int callback_address)
 {

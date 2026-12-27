@@ -586,7 +586,7 @@ char* gm_AllocRaum(char*, int);
 int cm_ChkCommandType();
 int cm_MarkAndReturn();
 #if defined(REBREW_GOLDDETL)
-int CheckGameDisc(void);
+int gm_AlwaysAllowSpecialObjectUse(void);
 #else
 int cm_RejectCommand();
 #endif
@@ -876,7 +876,6 @@ void he_NotifyCrimeRecorded(char*, char*);
 void lc_GetBauplatzPrefix(int id, char* dst);
 int lc_GetGebaeudeBauplatz(char* name, void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
-extern char g_75dca0[];
 #endif
 
 #if defined(REBREW_GOLD)
@@ -2708,7 +2707,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChkCommandType,
 	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
 #if defined(REBREW_GOLDDETL)
-	(int (*)(unsigned char*, int)) CheckGameDisc,
+	(int (*)(unsigned char*, int)) gm_AlwaysAllowSpecialObjectUse,
 #else
 	(int (*)(unsigned char*, int)) cm_RejectCommand,
 #endif
@@ -13681,8 +13680,6 @@ int cm_ExCreateGeb(char* request, char* out)
 {
 #if defined(REBREW_GOLDDETL)
 #define CREATE_GEB_DATA_ROOT ((int) d3_GroupsPath)
-#elif defined(REBREW_GOLD)
-#define CREATE_GEB_DATA_ROOT g_75dca0
 #else
 #define CREATE_GEB_DATA_ROOT d3_GroupsPath
 #endif

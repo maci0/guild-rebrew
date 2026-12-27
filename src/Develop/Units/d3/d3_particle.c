@@ -349,7 +349,6 @@ extern unsigned char d3_HardwareRendering;
 extern int d3_FrameSubmittedVertexCount;
 extern int d3_FrameSubmittedFaceCount;
 extern int d3_PolyListCount;
-extern int g_fe73f8;
 extern EFFECT_SORT_ENTRY* d3_PolyListWritePtr;
 SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
@@ -364,7 +363,11 @@ char* d3_CreateParticleSystem(
 	int a5
 );
 #else
+#if defined(REBREW_GOLDDETL)
+#define d3_TextureBank (*(char**) &d3_TextureBankState.bank)
+#else
 extern char* d3_TextureBank;
+#endif
 int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
 void d3_LoadTextureSurface(int texture);
 int vfs_ReadDwordTL(void* stream, void* dst);
@@ -429,7 +432,7 @@ void d3_DestroyAllEffects(void)
 	v = *(int*) &d3_SceneRenderListHeadSentinel.next;
 	if (v != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
 		do {
-			d3_FreeMeshObject(v);
+			d3_FreeMeshObject((char*) v);
 			v = *(int*) &d3_SceneRenderListHeadSentinel.next;
 		} while (v != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel));
 	}
@@ -791,9 +794,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 			pos.w = matrix[7] * p->y + matrix[11] * p->z + matrix[3] * p->x + matrix[15];
 			d3_FogVertexDistSquared = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
 			if (d3_FogVertexDistSquared > d3_FrameDepthBuffers.d3_FogStartSquared) {
-				fog = 255.0 - MIN(255.0,
-								  (sqrt(d3_FogVertexDistSquared) - d3_ModelListTables.d3_FogStart) *
-									  d3_ScanHeadStorage.d3_FogInvRange);
+				fog = 255.0 -
+					  MIN(255.0, (sqrt(d3_FogVertexDistSquared) - D3_FOG_START) * d3_ScanHeadStorage.d3_FogInvRange);
 			}
 			else {
 				fog = 255.0;
@@ -882,7 +884,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 			vertTR->z = pos.z;
 		}
 	}
-	count = MIN(obj->count * 2, g_fe73f8 - d3_PolyListCount);
+	count = MIN(obj->count * 2, *(int*) (d3_SceneCtxData.d3_InitConfig + 0x18) - d3_PolyListCount);
 	if (d3_HardwareRendering) {
 		face = obj->faces;
 		for (i = 0; i < count; i++, face++) {
@@ -896,7 +898,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 				else {
 					d3_PolyListWritePtr->key = 0;
 				}
-				face->material = &d3_ModelListTables.d3_DefaultEffectMaterial;
+				face->material = &D3_DEFAULT_EFFECT_MATERIAL;
 				d3_PolyListWritePtr++;
 				d3_PolyListCount++;
 			}
@@ -913,9 +915,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 	for (i = 0; i < count; i++, face++) {
 		if (face->visible) {
 			d3_PolyListWritePtr->face = face;
-			face->material = &d3_ModelListTables.d3_DefaultEffectMaterial;
-			d3_PolyListWritePtr->key =
-				(int) ((d3_ModelListTables.d3_InvViewportZFar * 16777216.0f) * face->verts[0]->z * 3.0);
+			face->material = &D3_DEFAULT_EFFECT_MATERIAL;
+			d3_PolyListWritePtr->key = (int) ((D3_INV_VIEWPORT_ZFAR * 16777216.0f) * face->verts[0]->z * 3.0);
 			d3_PolyListWritePtr++;
 			d3_PolyListCount++;
 		}
@@ -946,7 +947,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 		return;
 	}
 	d3_FrameDepthBuffers.d3_FrameFaceCount += obj->count * 2;
-	d3_ModelListTables.d3_FrameVertexCount += obj->count * 4;
+	D3_FRAME_VERTEX_COUNT += obj->count * 4;
 	cnt = 0;
 	for (i = 0; i < obj->count; i++) {
 		particle = obj->particles + i;
@@ -1826,7 +1827,7 @@ int d3_CreateParticleEmitter(
 		);
 	}
 	if (s != 0) {
-		d3_SetEffectPosition(s, effectPosition);
+		d3_SetEffectPosition((char*) s, (float*) effectPosition);
 		particleSetting = 0xa4;
 		textureFlags = (int*) ((char*) s + EMITTER_SETTINGS);
 #ifdef NOASM
@@ -1867,7 +1868,7 @@ copy_tail:
 		}
 		/* clang-format on */
 #endif
-		d3_SetEffectDirection(s, (char*) s + EMITTER_SETTINGS + 0x40, 0);
+		d3_SetEffectDirection((char*) s, (int) ((char*) s + EMITTER_SETTINGS + 0x40), 0);
 		if (((char*) s)[EMITTER_SETTINGS + 0xa1] & 1) {
 			s->f_20 = 0;
 			((char*) s)[EMITTER_SETTINGS + 0xa1] |= 2;

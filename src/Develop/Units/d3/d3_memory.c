@@ -101,7 +101,7 @@ void d3_ResetMemoryCountFlags(unsigned int flags)
 	}
 	if ((flags & 0x100) == 0) {
 		it = ((Item*) d3_TextureBank);
-		for (; i < ts_texture_Globals.d3_TextureBankCount; i++) {
+		for (; i < D3_TEXTURE_BANK_COUNT; i++) {
 			it[i].flags &= 0xbf;
 		}
 	}
@@ -347,7 +347,7 @@ int d3_GetAllTexturesMemorySize(void)
 	texture_bytes = 0;
 	d3_ResetMemoryCountFlags(0x14);
 	texture = (D3_TEXTURE_TL*) d3_TextureBank;
-	for (texture_index = 0; texture_index < ts_texture_Globals.d3_TextureBankCount; texture_index++, texture++) {
+	for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, texture++) {
 		if (texture->reference_count > 0) {
 			texture_bytes += d3_GetTextureMemorySize((char*) texture, 0);
 		}

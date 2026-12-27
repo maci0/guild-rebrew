@@ -188,7 +188,6 @@ typedef struct {
 #if defined(REBREW_GOLD)
 extern int* d3_PolyListWritePtr;
 extern int d3_PolyListCount;
-extern int g_fe73f8;
 #else
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
 void d3_RasterizeHeightTriangle(
@@ -535,7 +534,7 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 				((((map->flags & o->hideMask) == 0) | (((((unsigned char*) o)[0x212] & 0x20) == 0x20) << 1)) << 1) |
 				(o->drawHeight == 1);
 		}
-		remaining_faces = g_fe73f8 - d3_PolyListCount;
+		remaining_faces = *(int*) (d3_SceneCtxData.d3_InitConfig + 0x18) - d3_PolyListCount;
 		if (o->mesh->face_count < remaining_faces) {
 			remaining_faces = o->mesh->face_count;
 		}
@@ -873,7 +872,7 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* object, D3SM_VIEWPORT_CTX* map)
 		p1 = &pts[mesh->arrays->index[i * 3 + 1]];
 		p2 = &pts[mesh->arrays->index[i * 3 + 2]];
 
-		d3_CalculateTriangleNormal(p0, p1, p2, plane);
+		d3_CalculateTriangleNormal((float*) p0, (float*) p1, (float*) p2, plane);
 
 		if (fabs(plane[1]) < 0.05f && !o->noExtrude) {
 			ext = 1;

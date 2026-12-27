@@ -252,7 +252,7 @@ int gm_MissionCheckTriggerFlag = 0;
 int d2_HistoryMissionVoiceBank = 0;
 GM_MISSION_STORAGE gm_mission_Storage;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004b3b30 */
 void gm_SetMissionOverrideFlag(void)
 {
@@ -271,7 +271,6 @@ int gm_ClearMissionTable(void)
 
 #endif
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDDE 0x004b39f0 */
 int gm_ClearMissionJobs(void)
 {
@@ -279,7 +278,6 @@ int gm_ClearMissionJobs(void)
 	return 1;
 }
 
-#endif
 /* ADDRESS: GOLDTL 0x004b3b80 */
 /* ADDRESS: GOLDDETL 0x004a1e70 */
 /* ADDRESS: GOLDDE 0x004b3a10 */
@@ -1442,7 +1440,7 @@ int gm_CheckMissionHoldDuration(holder* p, int flag, int limit)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004b5360 */
 int gm_CountAllPlayerOwnedBuildings(int category)
 {

@@ -205,7 +205,7 @@
         "io_AcquireKeyboard"
       ],
       "doc": "The keyboard device was created.",
-      "src": "io_InitDirectInput:78"
+      "src": "io_InitDirectInput:79"
     },
     {
       "from": "mouse-config",
@@ -219,7 +219,7 @@
         "io_FormatInputError"
       ],
       "doc": "The keyboard could not be opened, so the setup fails. io_AcquireKeyboard(1) and the 200, 200 start cursor were already done before the attempt.",
-      "src": "io_InitDirectInput:79"
+      "src": "io_InitDirectInput:80"
     },
     {
       "from": "keyboard-device",
@@ -227,7 +227,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The keyboard is set up for the game: data format, cooperative level and event buffer were accepted.",
-      "src": "io_InitDirectInput:83"
+      "src": "io_InitDirectInput:84"
     },
     {
       "from": "keyboard-device",
@@ -240,7 +240,7 @@
         "io_FormatInputError"
       ],
       "doc": "Data format, cooperative level or buffer size failed. The last two fail without a message.",
-      "src": "io_InitDirectInput:94"
+      "src": "io_InitDirectInput:95"
     },
     {
       "from": "keyboard-config",
@@ -254,7 +254,7 @@
         "io_BuildKeyTranslateTable"
       ],
       "doc": "Mouse and keyboard now belong to the game and the player's input is read.",
-      "src": "io_InitDirectInput:106"
+      "src": "io_InitDirectInput:107"
     },
     {
       "from": "acquired",

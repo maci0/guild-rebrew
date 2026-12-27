@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Dialog loop | The notice form is loaded and filled with the mission text and its button. | `close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` | `d2_RunSpecialMissionDialog:5` |
-| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the notice with the right mouse button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog:15` |
+| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the notice with the right mouse button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog:?` |
 | 2 | Dialog loop | button-2 |  | Dialog loop | The player dismisses the notice with its button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog:18` |
 | 3 | Dialog loop | frame | `close_requested` | Closed | The notice closes after the player dismissed it. |  | `d2_DestroyForm` | `d2_RunSpecialMissionDialog:22` |
 | 4 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `d2_RunSpecialMissionDialog:13` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSpecialMissionDialog` | C source | RELOC | GOLDTL `0x004b5a80` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `d2_RunSpecialMissionDialog` | C source | EXACT | GOLDTL `0x004b5a80` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 

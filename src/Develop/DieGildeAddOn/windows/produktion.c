@@ -156,7 +156,7 @@
 #define SERMON_PLAYER ((char*) &((ENTITY_SLOT*) ((char*) (&spiel_ActorSlots.gm_EntitySlotTable)))[gm_LocalPlayerSlot])
 #define SPEND_ENTITY(n) ((char*) &ENTITY_SLOT_TABLE[n])
 #define SPEND_ID(n) (ENTITY_SLOT_TABLE[n].entity_id.s32)
-#define SPEND_REGIONS g_7e3f94
+#define SPEND_REGIONS ((char*) gm_TownBaseBlock.gm_TownTable + 0x54)
 #define SPEND_SIDE(n) (ENTITY_SLOT_TABLE[n].side.u8)
 #define TRADE_FORM_WINDOW d2_TemplatePool.d2_Forms[0xc]
 #define TRADE_WINDOW_ALPHA 0x394
@@ -272,11 +272,9 @@
 #define ZUNFT_GENDER(n) (((ENTITY_RECORD*) ((char*) (&spiel_ActorSlots.gm_EntitySlotTable)))[n].gender)
 #define ZUNFT_GRADE(n) (((ENTITY_RECORD*) ((char*) (&spiel_ActorSlots.gm_EntitySlotTable)))[n].role_flags[4])
 #endif
-#if !defined(REBREW_GOLDDETL)
 #define MARKER_FORMAT "dummy_%s"
 #define MARKER_MODEL "sp_STADTPUNKT_K"
 #define MARKER_ANIMATION "sonstiges\\STADTPUNKT_ANM_K.baf"
-#endif
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 #define gm_SumContainerCredits gm_SumQueryEntryValues
 #endif
@@ -523,7 +521,7 @@ typedef struct {
 	char pad_db[0x1d];
 } Msg_599350;
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct {
 	unsigned char kind, unknown01[0x24c];
 } D2_STADT_BAUEN_PROTO;
@@ -984,7 +982,6 @@ typedef struct Msg5a2db0 {
 
 #pragma pack(pop)
 
-#if !defined(REBREW_GOLDDETL)
 typedef struct {
 #if defined(REBREW_GOLD)
 	char pad0[0x211];
@@ -1003,8 +1000,6 @@ typedef struct {
 	int x220;
 	int x224;
 } Obj;
-
-#endif
 /* SIZE 0xc */
 struct want {
 	int n;
@@ -1186,7 +1181,7 @@ typedef void (*InteriorEnterCallback)(int scene, int event_code, int event_data,
 
 typedef void (*InteriorExitCallback)(int scene, int event_code, int event_data, int a3);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 struct CAMERA_SAVE {
 	float offset[4];
 	float target[4];
@@ -1564,9 +1559,6 @@ typedef struct {
 
 int d2_RunMetalProduktionDialog(char* building);
 /* SIZE 0x38 */
-extern char g_770cfc[];
-extern char g_770d08[];
-extern int g_f8f4b0[][241];
 int d2_CheckOwnerBlocked(int);
 void d2_InitPlayerBar(char*, int);
 void d2_ResetBuildingUiSlots(void);
@@ -1693,10 +1685,6 @@ void gm_ModifyHealth(int, int);
 void d2_CreateButtonRow(int, int, Pick*, int, int, char*, char*);
 #endif
 
-#if defined(REBREW_GOLD)
-extern unsigned char g_f8f128[];
-extern int g_14673a0;
-#endif
 int d2_OpenTargetPicker(Req*, char*, int, void*);
 void d2_RunTalenteDialog(int, int, int);
 void d2_OpenPaymentTargetPicker(int);
@@ -1811,9 +1799,6 @@ unsigned int amt_HandleOfficeAction(char*, unsigned int*);
 #endif
 int amt_CheckHighOfficeEligibility(char*);
 
-#if defined(REBREW_GOLD)
-extern char g_7e3f94[];
-#endif
 void gs_ClearTargetStraftaten(int a, int b);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_HasActiveSpecialObject(char*, int);
@@ -4292,7 +4277,7 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	} while ((int) p < ((int) ((Slot_778da0(*)[16])(&produktion_Storage.d2_StockUiSlots)) + 0xb10));
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00597bb0 */
 int d2_UpdateProduktionSlotGrid(char* ep)
 {
@@ -5500,7 +5485,7 @@ void d2_ShowBuildingMenu(void)
 	d2_DispatchTutorialInput(0xe, flag, i, flag);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00599b00 */
 void d2_RunStadtBauenDialog(void)
 {
@@ -6297,7 +6282,7 @@ void d2_RunWacheInteriorHud(int a)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void gm_FormatProductionTree(char* node, int depth)
 {
 	char buf[0x200];
@@ -6976,10 +6961,10 @@ int d2_RunMetalProduktionDialog(char* building)
 	panel_count = 0;
 	d2_SetForm(form_id, 0);
 #if defined(REBREW_GOLD)
-	g_f8f4b0[d2_CurrentWindowId][2] = 0xe;
-	g_f8f4b0[d2_CurrentWindowId][3] = 0xe;
-	g_f8f4b0[d2_CurrentWindowId][4] = 0xe;
-	g_f8f4b0[d2_CurrentWindowId][5] = 0xe;
+	((int (*)[241])((char*) d2_FramePool.d2_Windows + 0x390))[d2_CurrentWindowId][2] = 0xe;
+	((int (*)[241])((char*) d2_FramePool.d2_Windows + 0x390))[d2_CurrentWindowId][3] = 0xe;
+	((int (*)[241])((char*) d2_FramePool.d2_Windows + 0x390))[d2_CurrentWindowId][4] = 0xe;
+	((int (*)[241])((char*) d2_FramePool.d2_Windows + 0x390))[d2_CurrentWindowId][5] = 0xe;
 #else
 	((int (*)[243])((char*) d2_FramePool.d2_Windows + 0x3a0))[d2_CurrentWindowId][2] = 0xe;
 	((int (*)[243])((char*) d2_FramePool.d2_Windows + 0x3a0))[d2_CurrentWindowId][3] = 0xe;
@@ -7033,7 +7018,7 @@ int d2_RunMetalProduktionDialog(char* building)
 								break;
 							}
 #if defined(REBREW_GOLD)
-							row = *(char**) (g_770cfc + *p * 0x21c);
+							row = *(char**) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x17c + *p * 0x21c);
 #else
 							row = *(char**) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x17c) + *p * 0x21c);
 #endif
@@ -7041,7 +7026,7 @@ int d2_RunMetalProduktionDialog(char* building)
 								(*(unsigned short*) (row + 0xac) ==
 								 produktion_Storage.d2_ProductionPanels[k].product_id)) {
 #if defined(REBREW_GOLD)
-								g_770d08[*p * 0x21c] = 1;
+								((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x188)[*p * 0x21c] = 1;
 #else
 								((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x188)[*p * 0x21c] = 1;
 #endif
@@ -8105,7 +8090,25 @@ void d2_StartRaubzugTargetSelect(char* building)
 	sv_ClearObjectSelection();
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL)
+typedef struct {
+	char pad_00[4];
+	unsigned char v04;
+	char pad_05[3];
+	int v08;
+	int v0c;
+	char pad_10[0x18];
+	pos14_7f4c00 v28;
+	unsigned char v36;
+	char pad_37[0x21];
+	int v58;
+	char pad_5c[0x14];
+	int v70;
+	char pad_74[0x84];
+} D2_HEILEN_MSG;
+#endif
+
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0059dcf0 */
 void d2_ConfirmHeilenAction(void* entity)
 {
@@ -8238,7 +8241,41 @@ void d2_RunRaeuberInteriorHud(char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+/* SIZE 0x3cc */
+typedef struct {
+	char pad0[0xc];
+	int slot;
+	char pad10[0x2ac];
+} Dlg;
+
+/* SIZE 0x2f4 */
+typedef struct {
+	int x0;
+	int a;
+	int b;
+	char padc[0x14];
+} Pick;
+#endif
+#if defined(REBREW_GOLD)
+typedef struct D2_WIN_TR {
+	int pad0;
+	char pad4[0x3a0];
+	float alpha;
+	char pad3a8[0x3cc - 0x3a8];
+} D2_WIN_TR;
+#define D2_WIN D2_WIN_TR
+
+typedef struct D2_CTRL_TR {
+	char pad0[0x4c];
+	int disabled;
+	char pad50[0x10];
+	int value_060;
+	char pad64[0x290];
+} D2_CTRL_TR;
+#define D2_CONTROL_TL D2_CTRL_TR
+#endif
+
 /* Transport dialog: shows the export/import pick for building b and
  * redraws whenever the direction changes. */
 void d2_RunTransportDialog(char* b)
@@ -8284,7 +8321,7 @@ void d2_RunTransportDialog(char* b)
 			slot->alpha = 0.0f;
 			t0 = *(unsigned int*) &gm_GameTicks;
 			d2_SetForm(h, 4);
-			d2_CreateButtonRow(
+			((void (*)(int, int, Pick*, int, int, char*, char*)) d2_CreateButtonRow)(
 				d2_CurrentWindowId,
 				0,
 				&pick,
@@ -8339,7 +8376,9 @@ void d2_RunTransportDialog(char* b)
 		d2_DestroyForm(h);
 	}
 }
-
+#if defined(REBREW_GOLD)
+#undef D2_WIN
+#undef D2_CONTROL_TL
 #endif
 /* ADDRESS: GOLDDETL 0x00583220 */
 /* ADDRESS: GOLDDE 0x005950e0 */
@@ -8364,7 +8403,7 @@ void d2_RunKontorTradeHud(int a)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0059e420 */
 int d2_OpenProduktionDialog(void)
 {
@@ -8773,7 +8812,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	d2_ResetBuildingUiSlots();
 	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 2);
-	x = *(short*) (g_f8f128 + d2_CurrentWindowId * 0x3c4) / 2 - 0xa8;
+	x = *(short*) ((unsigned char*) d2_FramePool.d2_Windows + 0x8 + d2_CurrentWindowId * 0x3c4) / 2 - 0xa8;
 	for (i = 0; i < 3; i++) {
 		h = d2_AddElementToWindow((short) (x + 0x28), (short) (i * 0x50 + 0x19), ids[i] + 0xdf, d2_CurrentWindowId);
 		(*(D2_CONTROL**) &d2_GuiElementTable)[h].f4c = 1;
@@ -8876,7 +8915,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 			}
 		skip_req:;
 		}
-		else if (g_14673a0 != 0) {
+		else if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
@@ -12234,7 +12273,6 @@ void d2_ShowCityTradeInfoDialog(char* building)
 	}
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLD 0x0059a3a0 */
 /* ADDRESS: GOLDDE 0x0059a2c0 */
 char* d3_SpawnCityMarkerObject(char* name)
@@ -12262,7 +12300,7 @@ char* d3_SpawnCityMarkerObject(char* name)
 		return 0;
 	}
 	d3_TransformPoint(e, e + 0x4c, pos);
-	o = d3_CreateSceneModelObject(0, pos, d3_ZeroVec4, MARKER_MODEL);
+	o = (Obj*) d3_CreateSceneModelObject(0, pos, d3_ZeroVec4, MARKER_MODEL);
 #if defined(REBREW_GOLD)
 	o->flags_211 |= 4;
 	o->x220 = 4;
@@ -12279,8 +12317,6 @@ char* d3_SpawnCityMarkerObject(char* name)
 	d3_ApplyObjectAnimation((char*) o, MARKER_ANIMATION, 1);
 	return (char*) o;
 }
-
-#endif
 /* ADDRESS: GOLDDETL 0x00588400 */
 /* ADDRESS: GOLDDE 0x0059a3c0 */
 void d3_SelectTavernCardTableCity(void)
@@ -14619,7 +14655,7 @@ void gm_ChangeBuildingRoom(int n, short v)
 	sb_PlayVoice(d3snd_DoorRoomSampleBank, "RaumWechseln_s", 1, 0x3f, 0x7f, 0, 0);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005a73f0 */
 void gm_InitGebaeudeVisitsNoop(void)
 {
@@ -15412,7 +15448,7 @@ void d2_EnterObjektInterior(void* objMessage)
 	*(int*) &(*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x8)) = save[6];
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005a8c30 */
 void d3_FocusObjectAndRunInterior(char* object)
 {
@@ -18755,7 +18791,7 @@ void d2_RunWachstubeMenu(char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 void d2_RunDiebesgildeTraining(char* e)
 {
 	int dlg;

@@ -98,29 +98,31 @@ int cut_DestroyActiveCharacter(int);
 char* cut_FindCutsceneById(int);
 void* cut_FindLowestIdFlaggedCutscene(void);
 #endif
+
+int d3snd_QueueSoundIfAllowed(int, int, char*, int, int);
+int evt_StartGfxScript(const char*, const char*);
+char* gm_SelectEntityHeadSet(int);
+void* gm_SearchTable67(int);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+#if !defined(REBREW_GOLD)
 char* cut_GetRandSeed(void);
 void d2_ClearSurface();
-
 void d3_BlendSceneLightingPreset(int, int, float, int);
-int d3snd_QueueSoundIfAllowed(int, int, char*, int, int);
 void* evt_FindScriptById(int);
 void* evt_LoadGfxScript();
-int evt_StartGfxScript(const char*, const char*);
 int gm_FindPlayerById(int);
 int gm_GetSeason(int*);
 int gm_QueryEntities();
 unsigned short gm_RandomMod(int);
-void* gm_SearchTable67(int);
-char* gm_SelectEntityHeadSet(int);
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
+#endif
 int sb_LoadLocalizedSampleBankIfAllowed(char*, int);
 int sb_LoadSampleBank();
+int gm_ValidateProzessCharge(char*, int);
 
 void cut_WaitForScript(int);
 int cut_UnloadSampleBank(char*);
 void msx_StartMusicIfAllowed();
 void* gm_LookupEntityRecordById(int);
-int gm_ValidateProzessCharge(char*, int);
 
 /* --- cut_SkipCombatCutscene.c --- */
 extern int cut_DuelTurnCounter;
@@ -219,10 +221,12 @@ void cut_DestroyAllCharacters(void)
 #endif
 
 /* --- cut_SpawnCutsceneSpectator.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 void d3_TransformPoint(char*, char*, float*);
+#if !defined(REBREW_GOLDDETL)
 int cut_RandMod(int);
+#endif
 void ch_SetToDummy(char*, char*);
 
 /* ADDRESS: GOLDTL 0x004da2b0 */
@@ -276,7 +280,7 @@ fail:
 #endif
 
 /* --- ch_RefreshContextCharacters.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 typedef struct {
 	char pad[0x184];
@@ -1232,6 +1236,17 @@ void cut_RunOfficeSessions(char* event)
 char* ch_CreateQueuedAction(char*, void*, int, int, int);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 char* cut_FindCutsceneById(int);
+#endif
+
+#if defined(REBREW_GOLD)
+char* cut_GetRandSeed(void);
+void d3_BlendSceneLightingPreset(int, int, float, int);
+void* evt_FindScriptById(int);
+void* evt_LoadGfxScript();
+int gm_FindPlayerById(int);
+int gm_GetSeason(int*);
+int gm_QueryEntities();
+unsigned short gm_RandomMod(int);
 #endif
 
 /* --- d2_RunCouncilVoteDialog.c --- */
@@ -3050,6 +3065,9 @@ void cut_HandleProzessEvent(char* context, int* ev)
 	}
 }
 
+#if defined(REBREW_GOLD)
+void d2_ClearSurface();
+#endif
 /* --- d3_SpawnBlutlacheEffect.c --- */
 
 int d3_CreateSceneModelObject(int a, char* pos, float* rot, char* name);
@@ -3073,7 +3091,7 @@ int d3_SpawnBlutlacheEffect(char* e)
 }
 
 /* --- cut_TriggerUnitCollapse.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 typedef struct {
 	char c[0x19];
@@ -3107,7 +3125,7 @@ typedef D3_OBJECT_VIEW_GOLD COMBAT_OBJECT_VIEW;
 typedef D3_OBJECT_VIEW_TL COMBAT_OBJECT_VIEW;
 #endif
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLD)
 typedef struct {
 	char c[0x19];
 } blk19;
@@ -5652,7 +5670,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 }
 
 /* --- d3_ApplyDisplayFlags.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 void d3_ApplyDisplayFlags(void)
 {
@@ -5847,7 +5865,7 @@ void cut_WaitForPendingScripts(void)
 }
 
 /* --- d3_FormatObjectLodDebugInfo.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 int sprintf(char* buf, const char* fmt, ...);
 
@@ -5868,7 +5886,7 @@ char d3_FormatObjectLodDebugInfo(void* context)
 #endif
 
 /* --- d3_FinalizeLodDebugInfoNoop.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004e4720 */
 void d3_FinalizeLodDebugInfoNoop(void)
 {
@@ -6122,7 +6140,7 @@ int cut_DestroyActiveCharacter(int obj)
 }
 
 /* --- sb_LoadSampleBankIfAllowed.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x004e4ac0 */
 int sb_LoadSampleBankIfAllowed(void)
@@ -6481,7 +6499,7 @@ int cut_AreAllPlayersDone(unsigned char* cutscene)
 }
 
 /* --- cut_AreAllPlayersReady.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 
 int cut_AreAllPlayersReady(unsigned char* cutscene)
 {
@@ -6503,7 +6521,7 @@ int cut_AreAllPlayersReady(unsigned char* cutscene)
 #endif
 
 /* --- cut_ResetParticipantState.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 typedef struct {
 	int f0;
 	int f4;
@@ -6584,7 +6602,7 @@ int cut_FindPrevActiveSlot(char* cutscene, int count)
  * the per-type handler and its associated window.
  */
 
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLD)
 typedef struct {
 	int f0;
 	int f4;
@@ -7928,7 +7946,6 @@ float cut_RandFloat(void)
 }
 
 /* --- d3_ApplyObjectTextureSetCallback.c --- */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
 void SelectTextureSet(int, int, int, int);
 
@@ -7947,7 +7964,6 @@ char d3_ApplyObjectTextureSetCallback(char* obj, int* id)
 	}
 	return 1;
 }
-#endif
 
 /* --- d2_group.c --- */
 extern unsigned int d2_ProgressBarStartTick;

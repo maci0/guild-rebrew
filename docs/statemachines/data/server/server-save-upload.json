@@ -206,28 +206,28 @@
       "from": "await-size",
       "to": "failed",
       "event": "io-fail",
-      "src": "ServerMainThread:228",
+      "src": "ServerMainThread:229",
       "doc": "A connection failed during the upload."
     },
     {
       "from": "receiving",
       "to": "failed",
       "event": "io-fail",
-      "src": "ServerMainThread:228",
+      "src": "ServerMainThread:229",
       "doc": "A connection failed during the upload."
     },
     {
       "from": "await-size",
       "to": "aborted",
       "event": "shutdown",
-      "src": "ServerMainThread:206",
+      "src": "ServerMainThread:207",
       "doc": "The host game asked the server to stop during the upload."
     },
     {
       "from": "receiving",
       "to": "aborted",
       "event": "shutdown",
-      "src": "ServerMainThread:206",
+      "src": "ServerMainThread:207",
       "doc": "The host game asked the server to stop during the upload."
     }
   ],

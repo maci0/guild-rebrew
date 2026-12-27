@@ -3,7 +3,12 @@
 #include "Units/d3/d3_storage.h"
 #include "Units/units_storage.h"
 
+#if defined(REBREW_GOLD)
+int d3_ScreenHeight;
+int d3_ScreenWidth;
+#else
 D8_VESA_GLOBALS d8_vesa_Globals;
+#endif
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
@@ -104,7 +109,6 @@ extern void* dd_SoftwareBuffer;
 extern void* dd_WindowClipper;
 extern HWND dd_DriverCombo;
 extern HWND dd_DeviceCombo;
-extern DD_DRIVER dd_Drivers[];
 extern unsigned int dd_PixelFormatCode;
 extern HWND dd_Window;
 extern HBITMAP dd_DibSection;
@@ -123,7 +127,6 @@ extern unsigned int dd_ActiveBytesPerPixel;
 extern unsigned int dd_SurfaceBitDepth;
 extern void* dd_BackbufferBottomRow;
 extern int dd_SoftwarePitchBytes;
-extern int g_1463598;
 
 #define D3DERR_WRONGTEXTUREFORMAT MAKE_DDHRESULT(2072)
 #define D3DERR_UNSUPPORTEDCOLOROPERATION MAKE_DDHRESULT(2073)
@@ -360,6 +363,11 @@ char dd_SoftwareClipRect[16];
 
 /* ADDRESS: GOLD 0x014635e0 */
 DD_DEVICE dd_Devices[8];
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x01465100 */
+DD_DRIVER dd_Drivers[8];
+#endif
 
 unsigned int dd_ActiveBytesPerPixel;
 
@@ -2391,8 +2399,8 @@ char dd_InitDisplayMode(
 	dd_SoftwareInitFlag = 0;
 	dd_SoftwareBuffer = 0;
 	dd_BackbufferBottomRow = 0;
-	d8_vesa_Globals.d3_ScreenWidth = width;
-	d8_vesa_Globals.d3_ScreenHeight = height;
+	D3_SCREEN_WIDTH = width;
+	D3_SCREEN_HEIGHT = height;
 	dd_RedShift = dd_GreenShift = dd_BlueShift = 0;
 	DialogArgument1 = bits_per_pixel;
 	dd_Window = (HWND) window;
@@ -3015,19 +3023,19 @@ char dd_LockDrawingBuffer(void)
 	case 4:
 		dd_LockedPixels = dd_SoftwareBuffer;
 		dd_SurfacePitch = dd_SoftwarePitchBytes;
-		dd_SurfacePitchPixels = g_1463598;
+		dd_SurfacePitchPixels = D3_SCREEN_WIDTH;
 		return 1;
 	case 0:
 		buffer = dd_BackbufferBottomRow;
 		if (buffer == 0) {
 			dd_LockedPixels = dd_SoftwareBuffer;
 			dd_SurfacePitch = dd_SoftwarePitchBytes;
-			dd_SurfacePitchPixels = g_1463598;
+			dd_SurfacePitchPixels = D3_SCREEN_WIDTH;
 		}
 		else {
 			dd_LockedPixels = buffer;
 			dd_SurfacePitch = -dd_SoftwarePitchBytes;
-			dd_SurfacePitchPixels = -g_1463598;
+			dd_SurfacePitchPixels = -D3_SCREEN_WIDTH;
 		}
 		return 1;
 	case 1:
@@ -3052,19 +3060,19 @@ char dd_LockDrawingBufferWithWait(void)
 	case 4:
 		dd_LockedPixels = dd_SoftwareBuffer;
 		dd_SurfacePitch = dd_SoftwarePitchBytes;
-		dd_SurfacePitchPixels = g_1463598;
+		dd_SurfacePitchPixels = D3_SCREEN_WIDTH;
 		return 1;
 	case 0:
 		buffer = dd_BackbufferBottomRow;
 		if (buffer == 0) {
 			dd_LockedPixels = dd_SoftwareBuffer;
 			dd_SurfacePitch = dd_SoftwarePitchBytes;
-			dd_SurfacePitchPixels = g_1463598;
+			dd_SurfacePitchPixels = D3_SCREEN_WIDTH;
 		}
 		else {
 			dd_LockedPixels = buffer;
 			dd_SurfacePitch = -dd_SoftwarePitchBytes;
-			dd_SurfacePitchPixels = -g_1463598;
+			dd_SurfacePitchPixels = -D3_SCREEN_WIDTH;
 		}
 		return 1;
 	case 1:
@@ -3512,8 +3520,8 @@ void dd_PresentDrawingBuffer(void)
 		origin.x = origin.y = flags;
 		ClientToScreen(*(HWND*) ((int) &dd_Window), &origin);
 		OffsetRect(&destination, origin.x, origin.y);
-		source.bottom = d8_vesa_Globals.d3_ScreenHeight;
-		source.right = d8_vesa_Globals.d3_ScreenWidth;
+		source.bottom = D3_SCREEN_HEIGHT;
+		source.right = D3_SCREEN_WIDTH;
 		primary = dd_FrontBuffer;
 		source.left = source.top = flags;
 		((DD_PRESENT_BLT) (*(void***)
@@ -3523,7 +3531,7 @@ void dd_PresentDrawingBuffer(void)
 		dc = GetDC(*(HWND*) ((int) &dd_Window));
 		memoryDC = CreateCompatibleDC(dc);
 		previousBitmap = SelectObject(memoryDC, *(HGDIOBJ*) ((int) &dd_DibSection));
-		BitBlt(dc, 0, 0, d8_vesa_Globals.d3_ScreenWidth, d8_vesa_Globals.d3_ScreenHeight, memoryDC, 0, 0, 0xcc0020);
+		BitBlt(dc, 0, 0, D3_SCREEN_WIDTH, D3_SCREEN_HEIGHT, memoryDC, 0, 0, 0xcc0020);
 		ReleaseDC(*(HWND*) ((int) &dd_Window), dc);
 		SelectObject(memoryDC, previousBitmap);
 		DeleteDC(memoryDC);
@@ -4329,8 +4337,10 @@ void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
  * formats are handled. */
 /* ADDRESS: GOLD 0x00420140 */
 /* ADDRESS: GOLDDE 0x00420140 */
-void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
+void d3_ScaleSurface(void* destination_arg, void* source_arg)
 {
+	unsigned int* destination = (unsigned int*) destination_arg;
+	unsigned int* source = (unsigned int*) source_arg;
 	unsigned int bpp;
 	unsigned int srcWidth;
 	unsigned int dstWidth;
@@ -4551,13 +4561,11 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
  * differ. Other format pairs are left unchanged. */
 /* ADDRESS: GOLD 0x004205c0 */
 /* ADDRESS: GOLDDE 0x004205c0 */
-void d3_ConvertSurfaceFormat(
-	unsigned int* destination,
-	void* dstPalette,
-	unsigned int* source,
-	unsigned char* srcPalette
-)
+void d3_ConvertSurfaceFormat(void* destination_arg, void* dstPalette, void* source_arg, void* srcPalette_arg)
 {
+	unsigned int* destination = (unsigned int*) destination_arg;
+	unsigned int* source = (unsigned int*) source_arg;
+	unsigned char* srcPalette = (unsigned char*) srcPalette_arg;
 	unsigned int width;
 	unsigned int srcBpp;
 	unsigned int dstBpp;

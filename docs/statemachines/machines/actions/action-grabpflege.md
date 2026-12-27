@@ -48,10 +48,10 @@ stateDiagram-v2
 | 0 | 0 Tending | tick | `!open` | 0 Tending | Cemetery closed: store now in +0xbc, push +0x52 by 5 and return. |  | `gm_GetSeason` `gm_AddTime` | `he_RunGrabpflege:19` |
 | 1 | 0 Tending | tick | `open && !valid` | Freed | The record has no house or no owner, so it is freed at once. Why such a record would exist is not clear from the code. |  | `he_FreeAction` | `he_RunGrabpflege:25` |
 | 2 | 0 Tending | tick | `open && valid && !worker_found && grave_found && care > 0` | Freed | The gravedigger is gone, but the care already given still counts for the grave. action_state = -1 (he_RunGrabpflege:32), book the collected care, free without a message. | `booked = care` | `gv_RequestUpdateProductionProgress` `he_FreeAction` | `he_RunGrabpflege:71` |
-| 3 | 0 Tending | tick | `open && valid && (!grave_found \|\| (!worker_found && care <= 0))` | Freed | The grave is gone, or the gravedigger is gone before any care was given, so nothing is gained. action_state = -1 at he_RunGrabpflege:32,36,40. Release the worker if it exists, free. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunGrabpflege:96` |
+| 3 | 0 Tending | tick | `open && valid && (!grave_found \|\| (!worker_found && care <= 0))` | Freed | The grave is gone, or the gravedigger is gone before any care was given, so nothing is gained. action_state = -1 at he_RunGrabpflege:32,36,40. Release the worker if it exists, free. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunGrabpflege:97` |
 | 4 | 0 Tending | tick | `open && valid && worker_found && grave_found && time_left - elapsed > 0 && grave_progress + care + (4 - grave_level) * elapsed / 10 < 0xff` | 0 Tending | The gravedigger tends the grave and its condition improves a little. Add care, schedule the next call 5 minutes later, store now in +0xbc. | `care += (4 - grave_level) * elapsed / 10`<br>`time_left -= elapsed` | `he_AssignActionSlot` `gv_GetSlotEntry` `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunGrabpflege:49` |
 | 5 | 0 Tending | tick | `open && valid && worker_found && grave_found && (time_left - elapsed <= 0 \|\| grave_progress + care + (4 - grave_level) * elapsed / 10 >= 0xff)` | Freed | The work on the grave is finished and the house is told. The time budget is used up (he_RunGrabpflege:55) or the grave is full (he_RunGrabpflege:58): action_state = -1, then the end block books the care when it is above 0, informs the house, releases the worker and frees. | `care += (4 - grave_level) * elapsed / 10`<br>`time_left -= elapsed`<br>`booked = care`<br>`message_shown = care > 0` | `gv_RequestUpdateProductionProgress` `gm_FindBuildingOwner` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunGrabpflege:55` |
-| 6 | -1 / -2 Ending | tick |  | Freed | External -1 or -2: the opening hours test is skipped; the end block runs as above. | `booked = (grave_found && care > 0) ? care : 0`<br>`message_shown = grave_found && worker_found && care > 0` | `gv_RequestUpdateProductionProgress` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunGrabpflege:96` |
+| 6 | -1 / -2 Ending | tick |  | Freed | External -1 or -2: the opening hours test is skipped; the end block runs as above. | `booked = (grave_found && care > 0) ? care : 0`<br>`message_shown = grave_found && worker_found && care > 0` | `gv_RequestUpdateProductionProgress` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunGrabpflege:97` |
 | 7 | 0 Tending | cancel |  | -1 / -2 Ending | The grave care is broken off from outside. Other code writes -1 or -2; the next call still books the care given so far. |  |  | `he_RunGrabpflege:18` |
 
 ## Events
@@ -81,9 +81,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGrabpflege` | C source | RELOC | GOLDTL `0x00579de0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_StartGrabpflege` | C source | RELOC | GOLDTL `0x00579cf0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
-| `he_HasActiveGrabpflege` | C source | RELOC | GOLDTL `0x0057b9d0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_RunGrabpflege` | C source | EXACT | GOLDTL `0x00579de0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_StartGrabpflege` | C source | EXACT | GOLDTL `0x00579cf0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
+| `he_HasActiveGrabpflege` | C source | EXACT | GOLDTL `0x0057b9d0` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 
 ## Notes
 

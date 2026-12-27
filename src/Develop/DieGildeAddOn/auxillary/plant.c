@@ -102,7 +102,7 @@ typedef struct {
 
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_SERVER)
 /* SIZE 0x60 */
 /* SIZE 0x50 */
 typedef struct BoxVtx {
@@ -741,7 +741,6 @@ void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004bd1e0 */
 char d3_CollectBkBoundingBox(char* name)
 {
@@ -801,8 +800,6 @@ char d3_CollectBkBoundingBox(char* name)
 	g_aux_entity_count++;
 	return 1;
 }
-
-#endif
 
 /* ADDRESS: GOLDTL 0x004bd4e0 */
 /* ADDRESS: GOLDDETL 0x004ab060 */

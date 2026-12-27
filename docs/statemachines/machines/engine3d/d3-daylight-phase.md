@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `lit_context && flash` | Frozen for lightning | Lightning is flashing over an outdoor scene, so the clock based lighting must not run this frame. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase:49` |
-| 1 | Frozen for lightning | update | `small_change \|\| cam_anim` | Following the clock | The flash has ended. Fog returns to the cloud based value; the light presets are left alone because the clock barely moved or a camera flight is playing. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase:54` |
-| 2 | Frozen for lightning | update |  | Following the clock | The flash has ended and the normal daylight is blended back in. | `phase = (timeline / 100) % 7`<br>`blends++` | `d3_InterpolateSceneFog` `d3_BlendSceneLightingPreset` | `d3_UpdateDaylightPhase:88` |
-| 3 | Following the clock | update | `small_change \|\| cam_anim` | Following the clock | Nothing visible would change, or a cutscene camera is flying and lighting should stay steady, so only the fog is refreshed. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase:59` |
-| 4 | Following the clock | update |  | Following the clock | The clock moved far enough: the lighting preset for the current phase is blended with the next one by the phase fraction. | `phase = (timeline / 100) % 7`<br>`blends++` | `d3_BlendSceneLightingPreset` `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase:88` |
+| 0 | any state | update | `lit_context && flash` | Frozen for lightning | Lightning is flashing over an outdoor scene, so the clock based lighting must not run this frame. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase:54` |
+| 1 | Frozen for lightning | update | `small_change \|\| cam_anim` | Following the clock | The flash has ended. Fog returns to the cloud based value; the light presets are left alone because the clock barely moved or a camera flight is playing. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase:59` |
+| 2 | Frozen for lightning | update |  | Following the clock | The flash has ended and the normal daylight is blended back in. | `phase = (timeline / 100) % 7`<br>`blends++` | `d3_InterpolateSceneFog` `d3_BlendSceneLightingPreset` | `d3_UpdateDaylightPhase:96` |
+| 3 | Following the clock | update | `small_change \|\| cam_anim` | Following the clock | Nothing visible would change, or a cutscene camera is flying and lighting should stay steady, so only the fog is refreshed. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase:64` |
+| 4 | Following the clock | update |  | Following the clock | The clock moved far enough: the lighting preset for the current phase is blended with the next one by the phase fraction. | `phase = (timeline / 100) % 7`<br>`blends++` | `d3_BlendSceneLightingPreset` `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase:96` |
 
 ## Events
 
@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateDaylightPhase` | C source | RELOC | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d3_UpdateDaylightPhase` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `gm_UpdateWeatherAndSky` | C source | EXACT | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 
@@ -79,8 +79,8 @@ stateDiagram-v2
 
 ## Notes
 
-- Timeline thresholds are the six second-of-day values gm_DaylightPhaseSchedule[0..5].v (d3_UpdateDaylightPhase:24-50), read in d3_UpdateDaylightPhase (0x0052a983 to 0x0052aa27). Each 10 byte record also holds the hour and the minute. The client images start them at 4:00, 6:00, 12:00, 16:00, 18:00 and 19:00. gm_UpdateDaylightSchedule replaces them from gm_DaylightScheduleTable at each player turn (gm_BeginPlayerTurn) and after main_RunGameLoop loads a network savegame: spring 6:30, 8:30, 10:30, 17:30, 19:30, 21:30; summer 5:00, 7:00, 9:00, 19:00, 21:00, 23:00; autumn 7:00, 9:00, 11:00, 17:00, 19:00, 21:00; winter 8:00, 10:00, 11:30, 16:00, 17:00, 19:00.
-- The blend is flagged as a hard change when the cloud factor moved by more than 0.2, the timeline jumped by 100 or more, or the scene context changed (d3_UpdateDaylightPhase:62-67).
+- Timeline thresholds are the six second-of-day values gm_DaylightPhaseSchedule[0..5].v (d3_UpdateDaylightPhase:24-55), read in d3_UpdateDaylightPhase (0x0052a983 to 0x0052aa27). Each 10 byte record also holds the hour and the minute. The client images start them at 4:00, 6:00, 12:00, 16:00, 18:00 and 19:00. gm_UpdateDaylightSchedule replaces them from gm_DaylightScheduleTable at each player turn (gm_BeginPlayerTurn) and after main_RunGameLoop loads a network savegame: spring 6:30, 8:30, 10:30, 17:30, 19:30, 21:30; summer 5:00, 7:00, 9:00, 19:00, 21:00, 23:00; autumn 7:00, 9:00, 11:00, 17:00, 19:00, 21:00; winter 8:00, 10:00, 11:30, 16:00, 17:00, 19:00.
+- The blend is flagged as a hard change when the cloud factor moved by more than 0.2, the timeline jumped by 100 or more, or the scene context changed (d3_UpdateDaylightPhase:67-72).
 - The cloud cover value is the current alpha of d3_CloudSkyLayer divided by 255 (d3_UpdateDaylightPhase:43); see d3-sky-layer-alpha-fade.
-- gm_UpdateWeatherAndSky sets d3_LastDaylightTimelinePos to -100 before calling, which forces a full update (gm_UpdateWeatherAndSky:159).
+- gm_UpdateWeatherAndSky sets d3_LastDaylightTimelinePos to -100 before calling, which forces a full update (gm_UpdateWeatherAndSky:217).
 - GOLD 0x00525b10 and GOLDDETL 0x00513b70 are RELOC twins; GOLD uses its own scene visit helper.

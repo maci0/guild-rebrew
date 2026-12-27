@@ -15,11 +15,27 @@ typedef char check_txt_InputPath_size[sizeof(txt_InputPath) == 256 ? 1 : -1];
 
 typedef struct TEXT_RECORDTABLES {
 	char txt_TextRecords[18432][80];
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	unsigned char reserved_de_168000[32];
+#endif
 	int txt_EntryVariantKinds[18432];
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	unsigned char reserved_de_17a020[32];
+#endif
 	char txt_LabelNames[18432][80];
 	char txt_HeaderFileName[256];
 	unsigned char reserved_2e2100[32];
 } TEXT_RECORDTABLES;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+typedef char check_text_RecordTables_size[sizeof(TEXT_RECORDTABLES) == 3023200 ? 1 : -1];
+typedef char check_text_RecordTables_txt_TextRecords_off[offsetof(TEXT_RECORDTABLES, txt_TextRecords) == 0 ? 1 : -1];
+typedef char check_text_RecordTables_txt_EntryVariantKinds_off
+	[offsetof(TEXT_RECORDTABLES, txt_EntryVariantKinds) == 1474592 ? 1 : -1];
+typedef char
+	check_text_RecordTables_txt_LabelNames_off[offsetof(TEXT_RECORDTABLES, txt_LabelNames) == 1548352 ? 1 : -1];
+typedef char
+	check_text_RecordTables_txt_HeaderFileName_off[offsetof(TEXT_RECORDTABLES, txt_HeaderFileName) == 3022912 ? 1 : -1];
+#else
 typedef char check_text_RecordTables_size[sizeof(TEXT_RECORDTABLES) == 3023136 ? 1 : -1];
 typedef char check_text_RecordTables_txt_TextRecords_off[offsetof(TEXT_RECORDTABLES, txt_TextRecords) == 0 ? 1 : -1];
 typedef char check_text_RecordTables_txt_EntryVariantKinds_off
@@ -28,22 +44,42 @@ typedef char
 	check_text_RecordTables_txt_LabelNames_off[offsetof(TEXT_RECORDTABLES, txt_LabelNames) == 1548288 ? 1 : -1];
 typedef char
 	check_text_RecordTables_txt_HeaderFileName_off[offsetof(TEXT_RECORDTABLES, txt_HeaderFileName) == 3022848 ? 1 : -1];
+#endif
 extern TEXT_RECORDTABLES text_RecordTables;
 
 typedef struct TEXT_FULLTABLES {
 	char txt_FullLabelNames[18432][80];
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	unsigned char reserved_de_168000[32];
+#endif
 	char txt_TextBanks[128][116];
 	unsigned char txt_LabelDepths[18432];
 } TEXT_FULLTABLES;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+typedef char check_text_FullTables_size[sizeof(TEXT_FULLTABLES) == 1507872 ? 1 : -1];
+typedef char check_text_FullTables_txt_FullLabelNames_off[offsetof(TEXT_FULLTABLES, txt_FullLabelNames) == 0 ? 1 : -1];
+typedef char check_text_FullTables_txt_TextBanks_off[offsetof(TEXT_FULLTABLES, txt_TextBanks) == 1474592 ? 1 : -1];
+typedef char check_text_FullTables_txt_LabelDepths_off[offsetof(TEXT_FULLTABLES, txt_LabelDepths) == 1489440 ? 1 : -1];
+#else
 typedef char check_text_FullTables_size[sizeof(TEXT_FULLTABLES) == 1507840 ? 1 : -1];
 typedef char check_text_FullTables_txt_FullLabelNames_off[offsetof(TEXT_FULLTABLES, txt_FullLabelNames) == 0 ? 1 : -1];
+#endif
 extern TEXT_FULLTABLES text_FullTables;
 
 typedef struct TEXT_ENTRY_TABLE {
 	char* txt_TextEntries[18432];
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	unsigned char reserved_de_12000[32];
+#endif
 	int txt_LabelEntryIndices[18432];
 } TEXT_ENTRY_TABLE;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+typedef char check_txt_TextTable_size[sizeof(TEXT_ENTRY_TABLE) == 147488 ? 1 : -1];
+typedef char
+	check_txt_TextTable_txt_LabelEntryIndices_off[offsetof(TEXT_ENTRY_TABLE, txt_LabelEntryIndices) == 73760 ? 1 : -1];
+#else
 typedef char check_txt_TextTable_size[sizeof(TEXT_ENTRY_TABLE) == 147456 ? 1 : -1];
+#endif
 extern TEXT_ENTRY_TABLE txt_TextTable;
 
 typedef struct SCRIPT_STORAGE {
@@ -58,9 +94,17 @@ typedef struct SCRIPT_STORAGE {
 	unsigned char evt_GlobalVariables[12];
 	int evt_NativeMathResultBits;
 	void* evt_ScriptErrorLog;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	unsigned char reserved_2554[12];
+#else
 	unsigned char reserved_2554[140];
+#endif
 } SCRIPT_STORAGE;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+typedef char check_script_Storage_size[sizeof(SCRIPT_STORAGE) == 9568 ? 1 : -1];
+#else
 typedef char check_script_Storage_size[sizeof(SCRIPT_STORAGE) == 9696 ? 1 : -1];
+#endif
 typedef char check_script_Storage_evt_NormalizeDebugOffsets_off
 	[offsetof(SCRIPT_STORAGE, evt_NormalizeDebugOffsets) == 0 ? 1 : -1];
 typedef char check_script_Storage_evt_Keywords_off[offsetof(SCRIPT_STORAGE, evt_Keywords) == 8192 ? 1 : -1];
@@ -161,8 +205,17 @@ typedef struct CONTROL_QUEUEBUFFERS {
 	unsigned char reserved_e80[256];
 	int io_PolledCursorState[19];
 	void* io_MouseEventHandle;
+#if defined(REBREW_GOLD)
+	unsigned char reserved_fd0[4];
+	INPUT_SYSTEM* io_DInputApi;
+#endif
 } CONTROL_QUEUEBUFFERS;
+#if defined(REBREW_GOLD)
+typedef char check_control_QueueBuffers_size[sizeof(CONTROL_QUEUEBUFFERS) == 4056 ? 1 : -1];
+typedef char check_control_QueueBuffers_io_DInputApi_off[offsetof(CONTROL_QUEUEBUFFERS, io_DInputApi) == 4052 ? 1 : -1];
+#else
 typedef char check_control_QueueBuffers_size[sizeof(CONTROL_QUEUEBUFFERS) == 4048 ? 1 : -1];
+#endif
 typedef char check_control_QueueBuffers_io_QueuedInputStates_off
 	[offsetof(CONTROL_QUEUEBUFFERS, io_QueuedInputStates) == 0 ? 1 : -1];
 typedef char check_control_QueueBuffers_io_KeyTranslateTable_off
@@ -178,8 +231,12 @@ extern CONTROL_QUEUEBUFFERS control_QueueBuffers;
 extern unsigned char io_LastKeyCode;
 typedef char check_io_LastKeyCode_size[sizeof(io_LastKeyCode) == 1 ? 1 : -1];
 
+#if defined(REBREW_GOLD)
+#define io_DInputApi control_QueueBuffers.io_DInputApi
+#else
 extern INPUT_SYSTEM* io_DInputApi;
 typedef char check_io_DInputApi_size[sizeof(io_DInputApi) == 4 ? 1 : -1];
+#endif
 
 typedef struct IO_KEYUPBLOCK {
 	unsigned char io_KeyUpTable[256];
@@ -195,9 +252,21 @@ typedef struct CH_STORAGE {
 	unsigned char reserved_c0c[20];
 	CH_ACTION_DECLARATION ch_ActionDefinitions[64];
 	int ch_GridBackupLayerA[65536];
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+	unsigned char reserved_de_41f20[32];
+#endif
 	int ch_GridBackupLayerB[65536];
 	int ch_FadeSlots[48];
 } CH_STORAGE;
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+typedef char check_ch_Storage_size[sizeof(CH_STORAGE) == 532480 ? 1 : -1];
+typedef char check_ch_Storage_ch_CharacterSlots_off[offsetof(CH_STORAGE, ch_CharacterSlots) == 0 ? 1 : -1];
+typedef char check_ch_Storage_ch_WalkPathState_off[offsetof(CH_STORAGE, ch_WalkPathState) == 3072 ? 1 : -1];
+typedef char check_ch_Storage_ch_ActionDefinitions_off[offsetof(CH_STORAGE, ch_ActionDefinitions) == 3104 ? 1 : -1];
+typedef char check_ch_Storage_ch_GridBackupLayerA_off[offsetof(CH_STORAGE, ch_GridBackupLayerA) == 7968 ? 1 : -1];
+typedef char check_ch_Storage_ch_GridBackupLayerB_off[offsetof(CH_STORAGE, ch_GridBackupLayerB) == 270144 ? 1 : -1];
+typedef char check_ch_Storage_ch_FadeSlots_off[offsetof(CH_STORAGE, ch_FadeSlots) == 532288 ? 1 : -1];
+#else
 typedef char check_ch_Storage_size[sizeof(CH_STORAGE) == 532448 ? 1 : -1];
 typedef char check_ch_Storage_ch_CharacterSlots_off[offsetof(CH_STORAGE, ch_CharacterSlots) == 0 ? 1 : -1];
 typedef char check_ch_Storage_ch_WalkPathState_off[offsetof(CH_STORAGE, ch_WalkPathState) == 3072 ? 1 : -1];
@@ -205,6 +274,7 @@ typedef char check_ch_Storage_ch_ActionDefinitions_off[offsetof(CH_STORAGE, ch_A
 typedef char check_ch_Storage_ch_GridBackupLayerA_off[offsetof(CH_STORAGE, ch_GridBackupLayerA) == 7968 ? 1 : -1];
 typedef char check_ch_Storage_ch_GridBackupLayerB_off[offsetof(CH_STORAGE, ch_GridBackupLayerB) == 270112 ? 1 : -1];
 typedef char check_ch_Storage_ch_FadeSlots_off[offsetof(CH_STORAGE, ch_FadeSlots) == 532256 ? 1 : -1];
+#endif
 extern CH_STORAGE ch_Storage;
 
 #endif /* SRC_DEVELOP_UNITS_UNITS_STORAGE_H */

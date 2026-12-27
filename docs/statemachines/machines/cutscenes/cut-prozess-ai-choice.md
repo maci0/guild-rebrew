@@ -78,9 +78,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_HandleProzessEvent` | C source | RELOC | GOLDTL `0x004dfba0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `ai_ShouldConfessTrialTorture` | C source | RELOC | GOLDTL `0x00493640` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
-| `ai_ShouldSpareTrialTorture` | C source | RELOC | GOLDTL `0x00493800` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
-| `ai_ShouldAcquitTrial` | C source | RELOC | GOLDTL `0x00493a30` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
-| `ai_ChooseProzessSentence` | C source | RELOC | GOLDTL `0x00493ce0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
-| `IsRandomSecondChoice` | C source | RELOC | GOLDTL `0x004937d0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `cut_HandleProzessEvent` | C source | EXACT | GOLDTL `0x004dfba0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `ai_ShouldConfessTrialTorture` | C source | EXACT | GOLDTL `0x00493640` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ai_ShouldSpareTrialTorture` | C source | EXACT | GOLDTL `0x00493800` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ai_ShouldAcquitTrial` | C source | EXACT | GOLDTL `0x00493a30` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ai_ChooseProzessSentence` | C source | EXACT | GOLDTL `0x00493ce0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `IsRandomSecondChoice` | C source | EXACT | GOLDTL `0x004937d0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |

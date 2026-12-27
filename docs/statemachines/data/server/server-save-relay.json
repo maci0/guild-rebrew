@@ -103,13 +103,13 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The client is told how large the world file is that it will receive. Command 8: byte 3 = 0xff, dword 4 = 0xffffffff, dword 0xc = 0, dword 0x10 = total_size.",
-      "src": "ServerMainThread:265"
+      "src": "ServerMainThread:266"
     },
     {
       "from": "announce",
       "to": "failed",
       "event": "pass",
-      "src": "ServerMainThread:272",
+      "src": "ServerMainThread:273",
       "doc": "The size message could not be queued to the client."
     },
     {
@@ -125,7 +125,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "ServerMainThread:300",
+      "src": "ServerMainThread:301",
       "doc": "The last chunk is queued and the client has the whole savegame."
     },
     {
@@ -141,7 +141,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "Command 9 with 0x80 bytes from buffer + offset at packet offset 0x10.",
-      "src": "ServerMainThread:288"
+      "src": "ServerMainThread:289"
     },
     {
       "from": "streaming",
@@ -152,34 +152,34 @@
         "flag4 = 0"
       ],
       "doc": "The put failed but the offset already covers total_size. Only possible when total_size is 0.",
-      "src": "ServerMainThread:300"
+      "src": "ServerMainThread:301"
     },
     {
       "from": "streaming",
       "to": "streaming",
       "event": "pass",
       "doc": "Log \"Error is not critical!\". The same chunk is sent again on the next pass.",
-      "src": "ServerMainThread:291"
+      "src": "ServerMainThread:292"
     },
     {
       "from": "announce",
       "to": "failed",
       "event": "io-fail",
-      "src": "ServerMainThread:312",
+      "src": "ServerMainThread:313",
       "doc": "A connection failed during the relay."
     },
     {
       "from": "streaming",
       "to": "failed",
       "event": "io-fail",
-      "src": "ServerMainThread:312",
+      "src": "ServerMainThread:313",
       "doc": "A connection failed during the relay."
     }
   ],
   "notes": [
     "The loop does not test srv_ShutdownRequested.",
     "One chunk per slot is queued per pass, and each pass sleeps 30 ms (see server-transfer-sleep-throttle for SERVERDE).",
-    "When g_host_flags & 4 is set the whole loop is skipped and flag 4 is cleared on every slot (ServerMainThread:336).",
+    "When g_host_flags & 4 is set the whole loop is skipped and flag 4 is cleared on every slot (ServerMainThread:337).",
     "The comparison with total_size is unsigned in the code."
   ]
 }

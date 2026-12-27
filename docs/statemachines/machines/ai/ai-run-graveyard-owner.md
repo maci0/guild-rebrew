@@ -74,8 +74,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunGraveyardOwner` | C source | RELOC | GOLDTL `0x0048fdd0` | [`ai_friedhof.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_friedhof.c) |
-| `ai_RunDeathPact` | C source | RELOC | GOLDTL `0x0048fba0` | [`ai_friedhof.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_friedhof.c) |
+| `ai_RunGraveyardOwner` | C source | EXACT | GOLDTL `0x0048fdd0` | [`ai_friedhof.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_friedhof.c) |
+| `ai_RunDeathPact` | C source | EXACT | GOLDTL `0x0048fba0` | [`ai_friedhof.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_friedhof.c) |
 
 ## Notes
 

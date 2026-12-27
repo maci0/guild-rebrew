@@ -58,7 +58,7 @@ stateDiagram-v2
 | 1 | Message box: check returned -1 | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunZunftPreismanipulationDialog:20` |
 | 2 | Eligibility check | call | `check != 1` | d2_CheckActionBlocker(player, 3) shown | The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). d2_CheckActionBlocker shows the not enough points notice 0x74 only when +0x194 is below 3, so result 0 with enough points shows nothing. |  | `d2_CheckActionBlocker` | `d2_RunZunftPreismanipulationDialog:22` |
 | 3 | Eligibility check | call |  | Form open | The player may manipulate a price and sees the seven goods. | `cur = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_CreateButtonRow` | `d2_RunZunftPreismanipulationDialog:25` |
-| 4 | Form open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:63` |
+| 4 | Form open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:?` |
 | 5 | Form open | btn-cancel |  | Form destroyed | The player cancels, so no price is changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:68` |
 | 6 | Form open | btn-up |  | Form destroyed | The player manipulates the price of the selected good in the positive direction. | `dir = 1`<br>`good = cur + 1` | `gm_ExecZunftPreismanipulation` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:71` |
 | 7 | Form open | btn-down |  | Form destroyed | The player manipulates the price of the selected good in the negative direction. | `dir = -1`<br>`good = cur + 1` | `gm_ExecZunftPreismanipulation` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:79` |
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunZunftPreismanipulationDialog` | C source | RELOC | GOLDTL `0x005aa480` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunZunftPreismanipulationDialog` | C source | EXACT | GOLDTL `0x005aa480` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

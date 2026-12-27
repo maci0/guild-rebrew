@@ -49,14 +49,13 @@ typedef struct D3_SCREEN_VERTEX {
 
 typedef int(__stdcall* D3D_SET_TEXTURE)(void*, unsigned int, void*);
 
-extern float g_fc5338;
-extern unsigned int g_6334a0;
-extern int d3_FrameTextureBytes;
+extern int d3_FogColor;
+int d3_FrameTextureBytes;
 extern unsigned char d3_TexturingDisabled;
-extern float d3_DepthScale;
-extern float d3_TriangleDepthOffset;
-extern float d3_TriangleOffsetU;
-extern float d3_TriangleOffsetV;
+float d3_DepthScale;
+float d3_TriangleDepthOffset;
+float d3_TriangleOffsetU;
+float d3_TriangleOffsetV;
 
 /* Writes one screen vertex with the texture coordinates at uv. Clobbers eax, edx, esi and edi. Asm because the original
  * is (docs/handwritten-asm.md). */
@@ -185,14 +184,18 @@ void d3_RenderSortedTrianglesHW(void)
 	d3_FrameTextureBytes = 0;
 	d3_TextureSwitchCount = 0;
 	near_depth = d3_FrameDepthBuffers.d3_FrameMinDepth > 0.0f ? d3_FrameDepthBuffers.d3_FrameMinDepth : 0.0f;
-	d3_DepthScale = 1.0f / (g_fc5338 + 50.0f - near_depth);
-	d3d_BeginScene(d3_FogEnabled, g_6334a0, 1);
+	d3_DepthScale = 1.0f / (d3_FrameDepthBuffers.d3_FrameMaxDepth + 50.0f - near_depth);
+	d3d_BeginScene(d3_FogEnabled, d3_FogColor, 1);
 	storage = d3d_GetVertexBufferStorage(&buffer, &limit);
 	limit -= 0x80;
 	next = (D3_SCREEN_VERTEX*) buffer;
 	count = 0;
 	for (i = 0; i < d3_PolyListCount; i++) {
+#if defined(REBREW_GOLD)
+		triangle = ((D3_QUEUE_ENTRY*) d3_PolyList1)[i].triangle;
+#else
 		triangle = g_fc2de0[i].triangle;
+#endif
 		planes = triangle->planes;
 		triangle_uv = triangle->uv;
 		if (texture != triangle->texture) {
@@ -631,7 +634,9 @@ typedef struct PoseState {
 
 /* forward decl removed: d3_SetNodePosition defined below */
 /* forward decl removed: d3_SetObjectRotation defined below */
+#if defined(REBREW_GOLDTL) || defined(REBREW_GOLD)
 int strcmp(const char* a, const char* b);
+#endif
 char* strcpy(char* a, const char* b);
 
 #pragma optimize("y", off)
@@ -2296,6 +2301,7 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 
 /* --- d3_FindAnimByName.c --- */
 #if defined(REBREW_GOLD)
+extern char d3_AnimListTailSentinel[360];
 
 /* ADDRESS: GOLD 0x00433f40 */
 /* ADDRESS: GOLDDE 0x00433f40 */
@@ -2303,7 +2309,7 @@ char* d3_FindAnimByName(const char* name)
 {
 	char* node;
 
-	node = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160));
+	node = (*(char**) (d3_AnimListTailSentinel + 0x160));
 	while (node != (char*) d3_SceneCtxData.d3_AnimListSentinel) {
 		if (stricmp(name, node) == 0) {
 			return node;
@@ -2751,6 +2757,9 @@ unsigned int d3_AnimCacheBudget = 0x400000;
 /* forward decl removed: m_alloc from m_alloc.h */
 void m_FreeTracked(void* p);
 int _ftol(void);
+#if defined(REBREW_GOLDDETL)
+void m_FreeTracked(void* p);
+#endif
 
 /* Native 3D morph vertex record (SIZE 0xc). */
 struct D3_MORPH_POINT {
@@ -3231,9 +3240,15 @@ char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
 	while (cached_bytes > cache_budget) {
 		oldest_unused = 0;
 		oldest_tick = (*(unsigned int*) &d3_CurrentTick);
+#if defined(REBREW_GOLD)
+		for (animation = (*(char**) (d3_AnimListTailSentinel + 0x160));
+			 animation != d3_SceneCtxData.d3_AnimListSentinel;
+			 animation = ((D3_ANIM*) animation)->next) {
+#else
 		for (animation = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160));
 			 animation != d3_SceneCtxData.d3_AnimListSentinel;
 			 animation = ((D3_ANIM*) animation)->next) {
+#endif
 			if (((D3_ANIM*) animation)->reference_count == 0 &&
 				(unsigned int) ((D3_ANIM*) animation)->last_used_tick <= oldest_tick) {
 				oldest_tick = (unsigned int) ((D3_ANIM*) animation)->last_used_tick;
@@ -3284,8 +3299,7 @@ void d3_ReleaseAnim(char* a, char force)
 			return;
 		}
 		((D3_ANIM*) a)->reference_count = 0;
-		for (e = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160));
-			 e != (char*) d3_SceneCtxData.d3_AnimListSentinel;
+		for (e = (*(char**) (d3_AnimListTailSentinel + 0x160)); e != (char*) d3_SceneCtxData.d3_AnimListSentinel;
 			 e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
 				n += d3_GetAnimSize(e);

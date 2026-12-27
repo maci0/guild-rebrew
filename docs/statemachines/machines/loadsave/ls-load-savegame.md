@@ -267,10 +267,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_LoadSavegame` | C source | RELOC | GOLDTL `0x00521920` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `ls_LoadSavegameHeader` | C source | RELOC | GOLDTL `0x00521eb0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `ls_LoadClientBuildingEntityState` | C source | RELOC | GOLDTL `0x00522510` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `ls_LoadCrimeRecords` | C source | RELOC | GOLDTL `0x004f4c40` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
+| `ls_LoadSavegame` | C source | EXACT | GOLDTL `0x00521920` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadSavegameHeader` | C source | EXACT | GOLDTL `0x00521eb0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadClientBuildingEntityState` | C source | EXACT | GOLDTL `0x00522510` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadCrimeRecords` | C source | EXACT | GOLDTL `0x004f4c40` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 
 ## Sub-machines
 

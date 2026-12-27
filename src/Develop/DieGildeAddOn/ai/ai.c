@@ -155,13 +155,6 @@ typedef struct {
 AI_TURN_STATE ai_NextTurnEntityIndex;
 #endif
 
-#if defined(REBREW_GOLD)
-extern int g_f89584;
-extern int g_f8a0a0;
-extern int g_f8a0a4;
-#elif !defined(REBREW_SERVER)
-#endif
-
 #if !defined(REBREW_SERVER)
 char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);
@@ -220,7 +213,7 @@ AI_WEAPONENTRIES ai_WeaponEntries;
 int ai_InitGoodsAndContext(void)
 {
 	ai_NextTurnEntityIndex.entity_index = 0;
-	g_f89584 = 0;
+	ai_NextTurnEntityIndex.last_timestamp.unit_0 = 0;
 	sim_SetSyncParams(((int) &ai_NextTurnEntityIndex.last_timestamp), 6, 0, 0);
 	ai_NextTurnEntityIndex.carry_accumulator = 0;
 	if (am_InitMethods() == 0) {
@@ -234,8 +227,8 @@ int ai_InitGoodsAndContext(void)
 	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0x8)) = 0x158;
 	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0xc)) = 0x172;
 	(*(int*) ((char*) ai_WeaponEntries.ai_WeaponGoodsIds + 0x10)) = 0x16e;
-	g_f8a0a0 = 0x174;
-	g_f8a0a4 = 0x176;
+	ai_GearData.ai_ArmorGoodsIds[0] = 0x174;
+	ai_GearData.ai_ArmorGoodsIds[1] = 0x176;
 	(*(int*) ((char*) ai_GearData.ai_ArmorGoodsIds + 0x8)) = 0x15e;
 	(*(int*) ((char*) ai_GearData.ai_ArmorGoodsIds + 0xc)) = 0x160;
 
@@ -903,7 +896,7 @@ void ahm_ResetEntityState(void* a)
 	}
 }
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0047de40 */
 void gm_LeaveEntityStateUnchanged(void)
 {

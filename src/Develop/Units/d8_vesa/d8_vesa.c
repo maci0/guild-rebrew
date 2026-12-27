@@ -917,7 +917,6 @@ void d3_ReleaseGraphicsInterfaces(void)
 	}
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0041b510 */
 void d3_DrawOverlayText(int viewportX, int viewportY, int text, int red, int green, int blue)
 {
@@ -950,7 +949,6 @@ void d3_DrawOverlayText(int viewportX, int viewportY, int text, int red, int gre
 	((void(__stdcall*)(void*)) vtbl[0x8c / 4])(obj);
 }
 
-#endif
 /* ADDRESS: GOLDTL 0x0041b5b0 */
 /* ADDRESS: GOLDDETL 0x00419250 */
 void dd_BeginLines(void)

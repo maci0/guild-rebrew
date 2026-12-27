@@ -19,7 +19,9 @@ extern char gm_DynastyInitialAttributeBase[];
 
 #include <stdlib.h>
 
+#if !defined(REBREW_GOLD)
 unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
+#endif
 extern int cm_NextCrimeId;
 extern int g_save_info[2];
 extern int g_recv_game_buffer;
@@ -401,7 +403,9 @@ failure:
 }
 
 void gfx_UnpackPixelRgb(unsigned int, char*, char*, char*);
+#if !defined(REBREW_GOLDDETL)
 int d2_PackColorForPixelFormat(char a, char b, char c);
+#endif
 int gm_CalcPersonWealth(unsigned short);
 int gm_AmountToUnits(int, unsigned char);
 int gm_FindRecordById(int);
@@ -2877,6 +2881,12 @@ int ls_LoadSavegame(char* savegamePath)
 
 #include <stdlib.h>
 
+#if defined(REBREW_GOLD)
+unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
+#endif
+#if defined(REBREW_GOLDDETL)
+int d2_PackColorForPixelFormat(char a, char b, char c);
+#endif
 /* ADDRESS: GOLD 0x0051cf10 */
 /* ADDRESS: GOLDTL 0x00521eb0 */
 /* ADDRESS: GOLDDETL 0x0050b180 */
@@ -6609,7 +6619,7 @@ int ls_WaitAndLoadNetSave(void)
 }
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00525e80 */
 void main_ReturnFromDebugBreak(void){__asm int 3}
 #endif

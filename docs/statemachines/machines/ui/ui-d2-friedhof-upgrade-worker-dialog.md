@@ -63,7 +63,7 @@ stateDiagram-v2
 | 7 | Skill choice shown | click-skill1 | `cmd_ok && !skill1_maxed` | Closed | The first skill of the helper is raised. | `skill = 1` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog:90` |
 | 8 | Skill choice shown | click-skill2 | `cmd_ok && !skill2_maxed` | Closed | The second skill of the helper is raised. | `skill = 2` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog:90` |
 | 9 | Skill choice shown | click-skill4 | `cmd_ok && !skill4_maxed` | Closed | The third skill of the helper is raised. | `skill = 4` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog:90` |
-| 10 | Skill choice shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFriedhofUpgradeWorkerDialog:45` |
+| 10 | Skill choice shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFriedhofUpgradeWorkerDialog:?` |
 
 ## Events
 
@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunFriedhofUpgradeWorkerDialog` | C source | RELOC | GOLDTL `0x00590070` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
+| `d2_RunFriedhofUpgradeWorkerDialog` | C source | EXACT | GOLDTL `0x00590070` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
 
 ## Notes
 

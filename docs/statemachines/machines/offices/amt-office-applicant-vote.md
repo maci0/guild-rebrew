@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_ResolveOfficeApplications` | native disassembly | RELOC | GOLDTL `0x004e99e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_IsNextOfficeStep` | C source | RELOC | GOLDTL `0x004e9180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ResolveOfficeApplications` | native disassembly | EXACT | GOLDTL `0x004e99e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_IsNextOfficeStep` | C source | EXACT | GOLDTL `0x004e9180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

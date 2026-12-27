@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_FlushSend` | C source | RELOC | GOLDTL `0x00421290` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
-| `cm_FlushCommandQueue` | C source | RELOC | GOLDTL `0x004c3ff0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `nt_FlushSend` | C source | EXACT | GOLDTL `0x00421290` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `cm_FlushCommandQueue` | C source | EXACT | GOLDTL `0x004c3ff0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

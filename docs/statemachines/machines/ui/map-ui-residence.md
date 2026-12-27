@@ -84,12 +84,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBuildingUpgradeDialog` | native disassembly | RELOC | GOLDTL `0x005c30e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
-| `d2_RunCharacterActionsHud` | C source | RELOC | GOLDTL `0x005a07c0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunDomizilKabinettMenu` | C source | RELOC | GOLDTL `0x0058af00` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
-| `d2_RunDomizilKanoneMenu` | C source | RELOC | GOLDTL `0x0058ae60` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
-| `d2_RunGeliebteHud` | C source | RELOC | GOLDTL `0x005a0250` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_RunWeinschrankMenu` | C source | RELOC | GOLDTL `0x005a4030` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunBuildingUpgradeDialog` | native disassembly | EXACT | GOLDTL `0x005c30e0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `d2_RunCharacterActionsHud` | C source | EXACT | GOLDTL `0x005a07c0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunDomizilKabinettMenu` | C source | EXACT | GOLDTL `0x0058af00` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
+| `d2_RunDomizilKanoneMenu` | C source | EXACT | GOLDTL `0x0058ae60` | [`domizil.c`](../../../../src/Develop/DieGildeAddOn/windows/domizil.c) |
+| `d2_RunGeliebteHud` | C source | EXACT | GOLDTL `0x005a0250` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunWeinschrankMenu` | C source | EXACT | GOLDTL `0x005a4030` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Sub-machines
 

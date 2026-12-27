@@ -43,9 +43,9 @@ stateDiagram-v2
 | 0 | Empty | stage | `size <= 0x3fe` | Payload staged | Game code deposits data too long for one packet, to be attached to the next command. | `len = size + 2`<br>`ok = 1` |  | `cm_StageRawPacketPayload:9` |
 | 1 | Empty | stage | `size > 0x3fe` | Empty | The data is larger than the buffer of 0x3fe bytes and is refused. | `ok = 0` |  | `cm_StageRawPacketPayload:7` |
 | 2 | Payload staged | stage |  | Payload staged | A second payload is refused until the first one is flushed. | `ok = 0` |  | `cm_StageRawPacketPayload:4` |
-| 3 | Payload staged | flush | `closed` | Payload staged | The connection is lost, so the attachment is not sent. It stays staged. | `fragments = 0` |  | `cm_FlushPendingDataPackets:16` |
-| 4 | Payload staged | flush |  | Empty | Each fragment takes the next command tick, carries 0x80 bytes and links to the next through next_fragment_tick. The function returns the first fragment's tick. | `fragments = (len + 0x7f) / 0x80`<br>`len = 0` |  | `cm_FlushPendingDataPackets:50` |
-| 5 | Empty | flush |  | Empty | No extra data is waiting, so the command goes out alone. | `fragments = 0` |  | `cm_FlushPendingDataPackets:13` |
+| 3 | Payload staged | flush | `closed` | Payload staged | The connection is lost, so the attachment is not sent. It stays staged. | `fragments = 0` |  | `cm_FlushPendingDataPackets:18` |
+| 4 | Payload staged | flush |  | Empty | Each fragment takes the next command tick, carries 0x80 bytes and links to the next through next_fragment_tick. The function returns the first fragment's tick. | `fragments = (len + 0x7f) / 0x80`<br>`len = 0` |  | `cm_FlushPendingDataPackets:57` |
+| 5 | Empty | flush |  | Empty | No extra data is waiting, so the command goes out alone. | `fragments = 0` |  | `cm_FlushPendingDataPackets:15` |
 
 ## Events
 
@@ -68,9 +68,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_StageRawPacketPayload` | C source | RELOC | GOLDTL `0x004c4df0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_FlushPendingDataPackets` | C source | RELOC | GOLDTL `0x004c4090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_StageRawPacketPayload` | C source | EXACT | GOLDTL `0x004c4df0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_FlushPendingDataPackets` | C source | EXACT | GOLDTL `0x004c4090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- Each fragment also gets its own status slot set to pending (cm_FlushPendingDataPackets:34).
+- Each fragment also gets its own status slot set to pending (cm_FlushPendingDataPackets:41).

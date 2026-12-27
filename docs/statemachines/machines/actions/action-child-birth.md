@@ -65,7 +65,7 @@ stateDiagram-v2
 | 7 | 0 Trying to conceive | tick | `conceive_roll` | 1 Pregnant | The wife becomes pregnant. action_state = 1, day field of the due time (+0x52) += 1, +0xac = 0. | `gestation = 0` | `gm_RandomFloat01` | `0x005515fd` |
 | 8 | 0 Trying to conceive | tick |  | 0 Trying to conceive | No pregnancy this time, but the chance grows for the next try. +0xac += f * 0.1. The due time is not changed. |  | `gm_RandomFloat01` | `0x0055161a` |
 | 9 | 1 Pregnant | tick | `gestation < 3` | 1 Pregnant | The pregnancy goes on for another day. +0xac += 1.0 and day field of the due time += 1. | `gestation++` |  | `0x00551559` |
-| 10 | 1 Pregnant | tick |  | 0 Trying to conceive | The child is born and the couple can try again after 1 to 8 days. For an owner with entity state 6 a birth packet (byte 8 = 7, byte 0x26 = 0x20, both parents) is staged. The game time is copied to packet+0x18, but gm_AddTime adds the 30 minutes to the 14 bytes at packet+0x14, whose first int is -1, so the staged time is not now + 30 minutes (0x005514be to 0x005514d4, he_RunChildBirth:44-48). +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1. | `gestation = 0`<br>`births++` | `cm_EnqueueStagedPacket` `cm_RequestAllocSpieler` `gm_RandomMod` | `0x0055152f` |
+| 10 | 1 Pregnant | tick |  | 0 Trying to conceive | The child is born and the couple can try again after 1 to 8 days. For an owner with entity state 6 a birth packet (byte 8 = 7, byte 0x26 = 0x20, both parents) is staged. The game time is copied to packet+0x18, but gm_AddTime adds the 30 minutes to the 14 bytes at packet+0x14, whose first int is -1, so the staged time is not now + 30 minutes (0x005514be to 0x005514d4, he_RunChildBirth:46-50). +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1. | `gestation = 0`<br>`births++` | `cm_EnqueueStagedPacket` `cm_RequestAllocSpieler` `gm_RandomMod` | `0x0055152f` |
 
 ## Events
 
@@ -91,10 +91,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunChildBirth` | native disassembly | RELOC | GOLDTL `0x005513d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunChildBirth` | native disassembly | EXACT | GOLDTL `0x005513d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_InitAction0x5d` | C source | EXACT | GOLDTL `0x005513c0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `cm_ExSetHE` | C source | EXACT | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

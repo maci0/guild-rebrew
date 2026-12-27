@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `dispatch` | he_DispatchZigeunerEvent(actor, target, effect) | Called from he_RunAction0x9d:25 or he_ChargeOrCurseZigeuner:30. |
+| `dispatch` | he_DispatchZigeunerEvent(actor, target, effect) | Called from he_RunAction0x9d:27 or he_ChargeOrCurseZigeuner:30. |
 | `done` | effect function returns | The selected effect function has finished. |
 
 ## Variables
@@ -87,9 +87,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_DispatchZigeunerEvent` | C source | RELOC | GOLDTL `0x0057bed0` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
-| `he_RunAction0x9d` | C source | RELOC |  | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
-| `he_ChargeOrCurseZigeuner` | C source | RELOC |  | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_DispatchZigeunerEvent` | C source | EXACT | GOLDTL `0x0057bed0` | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_RunAction0x9d` | C source | EXACT |  | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
+| `he_ChargeOrCurseZigeuner` | C source | EXACT |  | [`he_zigeuner.c`](../../../../src/Develop/DieGildeAddOn/messages/he_zigeuner.c) |
 
 ## Notes
 

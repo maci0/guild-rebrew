@@ -54,11 +54,11 @@ stateDiagram-v2
 | 2 | Reading savegames | next-file | `!header_ok` | Reading savegames | The file is not a readable savegame or has mask 2 set in header byte 4 (hidden from the list, exact meaning unknown). It is skipped. |  | `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` | `d2_PopulateSaveSlotList:25` |
 | 3 | Reading savegames | next-file | `!slot_assigned` | Reading savegames | The slot number stored in the savegame is already taken or invalid. The file is skipped. |  | `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` `ls_AssignSavegameSlot` | `d2_PopulateSaveSlotList:30` |
 | 4 | Reading savegames | next-file |  | Reading savegames | A row is created for the savegame: clickable title, the 160x120 preview picture for newer saves, the date line and the dynasty line with money and difficulty. | `rows = rows + 1`<br>`used_rows = used_rows + 1` | `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` `ls_AssignSavegameSlot` `d2_SetForm` `d2_CreateChildWindow` `d2_ShowTxt` `d2_SetElementFont` `d2_AddWindowBitmapElement` `sprintf` `io_AppendText` | `d2_PopulateSaveSlotList:41` |
-| 5 | Reading savegames | files-done |  | Filling free slots | All files are placed. The preview buffer is blanked for the placeholder rows. |  | `memset` | `d2_PopulateSaveSlotList:90` |
-| 6 | Filling free slots | next-slot | `slot_filled` | Filling free slots | This slot already shows a savegame. |  |  | `d2_PopulateSaveSlotList:93` |
-| 7 | Filling free slots | next-slot | `!slot_assigned` | Filling free slots | No row index can be assigned for this slot. It is skipped. |  | `sprintf` `ls_AssignSavegameSlot` | `d2_PopulateSaveSlotList:99` |
-| 8 | Filling free slots | next-slot |  | Filling free slots | The free slot gets a row with a numbered 'empty slot' label (text 0x1cc8), a black preview with icon 0x4fb and the text 0x1cc7. | `rows = rows + 1` | `sprintf` `ls_AssignSavegameSlot` `d2_SetForm` `d2_CreateChildWindow` `d2_ShowTxt` `d2_SetElementFont` `d2_AddWindowBitmapElement` `d2_AddElementToWindow` `io_AppendText` | `d2_PopulateSaveSlotList:111` |
-| 9 | Filling free slots | slots-done |  | List complete | All 16 slots now show a savegame or an empty placeholder, so the list is complete. |  |  | `d2_PopulateSaveSlotList:132` |
+| 5 | Reading savegames | files-done |  | Filling free slots | All files are placed. The preview buffer is blanked for the placeholder rows. |  | `memset` | `d2_PopulateSaveSlotList:91` |
+| 6 | Filling free slots | next-slot | `slot_filled` | Filling free slots | This slot already shows a savegame. |  |  | `d2_PopulateSaveSlotList:94` |
+| 7 | Filling free slots | next-slot | `!slot_assigned` | Filling free slots | No row index can be assigned for this slot. It is skipped. |  | `sprintf` `ls_AssignSavegameSlot` | `d2_PopulateSaveSlotList:100` |
+| 8 | Filling free slots | next-slot |  | Filling free slots | The free slot gets a row with a numbered 'empty slot' label (text 0x1cc8), a black preview with icon 0x4fb and the text 0x1cc7. | `rows = rows + 1` | `sprintf` `ls_AssignSavegameSlot` `d2_SetForm` `d2_CreateChildWindow` `d2_ShowTxt` `d2_SetElementFont` `d2_AddWindowBitmapElement` `d2_AddElementToWindow` `io_AppendText` | `d2_PopulateSaveSlotList:112` |
+| 9 | Filling free slots | slots-done |  | List complete | All 16 slots now show a savegame or an empty placeholder, so the list is complete. |  |  | `d2_PopulateSaveSlotList:134` |
 
 ## Events
 
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PopulateSaveSlotList` | C source | RELOC | GOLDTL `0x005e0140` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `d2_PopulateSaveSlotList` | C source | EXACT | GOLDTL `0x005e0140` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

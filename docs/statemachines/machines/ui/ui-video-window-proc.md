@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `VideoWindowProc` | C source | RELOC | GOLDTL `0x0041e530` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
+| `VideoWindowProc` | C source | EXACT | GOLDTL `0x0041e530` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
 
 ## Notes
 

@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_HandleHotkeyAction` | C source | RELOC | GOLDTL `0x005924d0` | [`hotkeys.c`](../../../../src/Develop/DieGildeAddOn/windows/hotkeys.c) |
+| `main_HandleHotkeyAction` | C source | EXACT | GOLDTL `0x005924d0` | [`hotkeys.c`](../../../../src/Develop/DieGildeAddOn/windows/hotkeys.c) |
 
 ## Notes
 

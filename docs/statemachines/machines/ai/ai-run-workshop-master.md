@@ -131,7 +131,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunWorkshopMaster` | native disassembly | RELOC | GOLDTL `0x00483f20` | [`ai_meister_ops.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister_ops.c) |
+| `ai_RunWorkshopMaster` | native disassembly | EXACT | GOLDTL `0x00483f20` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 

@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form open with three offers | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunStudiumOfferDialog:36` |
+| 0 | Form open with three offers | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunStudiumOfferDialog:?` |
 | 1 | Form open with three offers | pick-close |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_RunStudiumOfferDialog:40` |
 | 2 | Form open with three offers | pick0 |  | Form destroyed | The player sends the child to the first offered university course. | `picked = 0`<br>`result = 1` | `cm_SendCopyEntityData` `cm_RequestChangeBits` `d2_DestroyForm` | `d2_RunStudiumOfferDialog:45` |
 | 3 | Form open with three offers | pick1 |  | Form destroyed | The player sends the child to the second offered university course. | `picked = 1`<br>`result = 1` | `cm_SendCopyEntityData` `cm_RequestChangeBits` `d2_DestroyForm` | `d2_RunStudiumOfferDialog:45` |
@@ -67,8 +67,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunStudiumOfferDialog` | C source | RELOC | GOLDTL `0x005dbb60` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `d2_RunStudiumDialog` | C source | RELOC | GOLD `0x005cf640` | [`d2_RunStudiumDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunStudiumDialog.c) |
+| `d2_RunStudiumOfferDialog` | C source | EXACT | GOLDTL `0x005dbb60` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `d2_RunStudiumDialog` | C source | RELOC | GOLD `0x005cf640` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

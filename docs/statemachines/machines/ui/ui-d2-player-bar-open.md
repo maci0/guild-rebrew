@@ -38,7 +38,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No player bar | open | `load_ok` | Player bar shown | The bar is loaded in the size for the screen resolution. The info panel is hidden, all 32 worker slots are emptied and selection marks of grouped entities are cleared. | `info_panel_hidden = info_panel_open` | `d2_LoadForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_InitPlayerBar:10` |
-| 1 | No player bar | open |  | No player bar | The form could not be loaded. The filter is stored and control fields are written through the invalid id before the test, but the info panel stays and no slot is touched. |  |  | `d2_InitPlayerBar:27` |
+| 1 | No player bar | open |  | No player bar | The form could not be loaded. The filter is stored and control fields are written through the invalid id before the test, but the info panel stays and no slot is touched. |  |  | `d2_InitPlayerBar:41` |
 | 2 | Player bar shown | open |  | Player bar shown | The bar is already on screen, so the call does nothing. The filter is not changed. |  |  | `d2_InitPlayerBar:7` |
 
 ## Events
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_InitPlayerBar` | C source | RELOC | GOLD `0x00525260` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `d2_InitPlayerBar` | C source | EXACT | GOLD `0x00525260` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 

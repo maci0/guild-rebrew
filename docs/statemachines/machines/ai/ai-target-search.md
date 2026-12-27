@@ -50,9 +50,9 @@ stateDiagram-v2
 | 1 | any state | collect | `feud_ok && count <= 1` | All found | At most one person was wanted and the feud target fits. It is returned even when count is 0, because have is set before the count test. | `have = 1`<br>returns `have` |  | `ai_CollectEligibleEntities:40` |
 | 2 | any state | collect | `!feud_ok && count == 0` | All found | The caller wants no persons, so nobody is looked for. The function returns 0. | `have = 0`<br>returns `have` |  | `ai_CollectEligibleEntities:40` |
 | 3 | any state | collect |  | Probing entity slots | No feud target applies; the random probing starts. | `have = 0` | `gm_RandomMod` | `ai_CollectEligibleEntities:40` |
-| 4 | Probing entity slots | probe | `!hit` | Ran out of candidates | 768 probes found no further person. | returns `have` |  | `ai_CollectEligibleEntities:70` |
-| 5 | Probing entity slots | probe | `have + 1 >= count` | All found | The last wanted person was found. | `have++`<br>returns `have` | `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:73` |
-| 6 | Probing entity slots | probe |  | Probing entity slots | A person was found and more are wanted. | `have++` | `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:73` |
+| 4 | Probing entity slots | probe | `!hit` | Ran out of candidates | 768 probes found no further person. | returns `have` |  | `ai_CollectEligibleEntities:74` |
+| 5 | Probing entity slots | probe | `have + 1 >= count` | All found | The last wanted person was found. | `have++`<br>returns `have` | `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:77` |
+| 6 | Probing entity slots | probe |  | Probing entity slots | A person was found and more are wanted. | `have++` | `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `amt_GetRoleLevel` | `ai_CollectEligibleEntities:77` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_CollectEligibleEntities` | C source | RELOC | GOLDTL `0x004a5c40` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `ai_CollectEligibleEntities` | C source | EXACT | GOLDTL `0x004a5c40` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 

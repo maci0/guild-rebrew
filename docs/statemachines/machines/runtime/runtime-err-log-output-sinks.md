@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `DispatchLogOutput` | C source | RELOC | GOLDTL `0x0041caa0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `DispatchLogOutput` | C source | EXACT | GOLDTL `0x0041caa0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 
 ## Notes
 

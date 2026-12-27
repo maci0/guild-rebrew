@@ -42,9 +42,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Not burning | tick |  | 1 Flash flame | Sound str_Stichflamme_s on the building. For the local owner also the queued sound str_Brand_Betroffen and, when +0x104 is set, message 0x5ed. Effect script at dummy_FAHNE. | `message_shown = has_scene && local_owner && announce` | `sb_PrepareVoice` `d3snd_PlayObjectSound` `d3snd_QueueSound` `he_MessageBoxQuickjump` `evt_LoadGfxScript` | `he_RunHausbrand:145` |
-| 1 | 1 Flash flame | tick |  | 2 Smoke and helpers | Looped sound str_Brand_l. Effect script at dummy_RAUCH_0. On the master instance the residents are collected as helpers (the helper block tests the stage before the increment, he_RunHausbrand:119). | `loop_sound = has_scene` | `sb_PrepareVoice` `d3snd_AttachSoundSource` `d3snd_PlaySource` `evt_LoadGfxScript` `gm_FindNearestBuildingByKind` `ch_StartMovement` | `he_RunHausbrand:145` |
-| 2 | 2 Smoke and helpers | tick |  | 3 Full fire | Effect script at dummy_BRAND. |  | `evt_LoadGfxScript` | `he_RunHausbrand:145` |
+| 0 | 0 Not burning | tick |  | 1 Flash flame | Sound str_Stichflamme_s on the building. For the local owner also the queued sound str_Brand_Betroffen and, when +0x104 is set, message 0x5ed. Effect script at dummy_FAHNE. | `message_shown = has_scene && local_owner && announce` | `sb_PrepareVoice` `d3snd_PlayObjectSound` `d3snd_QueueSound` `he_MessageBoxQuickjump` `evt_LoadGfxScript` | `he_RunHausbrand:146` |
+| 1 | 1 Flash flame | tick |  | 2 Smoke and helpers | Looped sound str_Brand_l. Effect script at dummy_RAUCH_0. On the master instance the residents are collected as helpers (the helper block tests the stage before the increment, he_RunHausbrand:120). | `loop_sound = has_scene` | `sb_PrepareVoice` `d3snd_AttachSoundSource` `d3snd_PlaySource` `evt_LoadGfxScript` `gm_FindNearestBuildingByKind` `ch_StartMovement` | `he_RunHausbrand:146` |
+| 2 | 2 Smoke and helpers | tick |  | 3 Full fire | Effect script at dummy_BRAND. |  | `evt_LoadGfxScript` | `he_RunHausbrand:146` |
 
 ## Events
 
@@ -66,10 +66,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHausbrand` | C source | RELOC | GOLDTL `0x0056cfc0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartHausbrand` | C source | RELOC | GOLDTL `0x0056ce70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunHausbrand` | C source | EXACT | GOLDTL `0x0056cfc0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_StartHausbrand` | C source | EXACT | GOLDTL `0x0056ce70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- Each effect is placed at the named dummy object, or at dummy_FAHNE if missing, with a random offset of up to 32 units in x and z and 20 units lower (he_RunHausbrand:70-86).
+- Each effect is placed at the named dummy object, or at dummy_FAHNE if missing, with a random offset of up to 32 units in x and z and 20 units lower (he_RunHausbrand:71-87).
 - Without a scene object no effect or sound starts but the byte still counts up on instances without flags bit 2.

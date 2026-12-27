@@ -71,10 +71,10 @@ stateDiagram-v2
 | 5 | What did he choose? | automatic | `choice == 2 && success` | Taunting | The insult hits home and the opponent trembles with rage. | `taunted = 1` | `gm_GetEntitySkill` | `cut_RunDuelTurn:75` |
 | 6 | What did he choose? | automatic | `choice == 2` | Taunting | The opponent only laughs. |  |  | `cut_RunDuelTurn:82` |
 | 7 | What did he choose? | automatic |  | Pause | He made no choice and stands still. |  |  | `cut_RunDuelTurn:93` |
-| 8 | Aiming | shot |  | Hit or miss | He pulls the trigger. |  | `cut_ResolveDuelShot` | `cut_ResolveDuelShot:21` |
-| 9 | Hit or miss | automatic | `downs` | Pause | The opponent was already below a fifth of his health, so he sinks to the ground and the duel is decided, after a hit or a miss alike. A hit is only added to the doctor's counter; its damage is not taken from his health. | `damage = success ? (opp_dodges ? 5 + roll / 2 : 15 + roll) : 0`<br>`finished = 1` | `gm_CheckDuelKnockout` | `cut_ResolveDuelShot:83` |
-| 10 | Hit or miss | automatic | `success` | Pause | The opponent is wounded and staggers. | `damage = opp_dodges ? 5 + roll / 2 : 15 + roll` | `gm_ApplyEntityHealthDelta` | `cut_ResolveDuelShot:70` |
-| 11 | Hit or miss | automatic |  | Pause | The bullet misses. |  | `ch_QueuePlayAnimation` | `cut_ResolveDuelShot:75` |
+| 8 | Aiming | shot |  | Hit or miss | He pulls the trigger. |  | `cut_ResolveDuelShot` | `cut_ResolveDuelShot:22` |
+| 9 | Hit or miss | automatic | `downs` | Pause | The opponent was already below a fifth of his health, so he sinks to the ground and the duel is decided, after a hit or a miss alike. A hit is only added to the doctor's counter; its damage is not taken from his health. | `damage = success ? (opp_dodges ? 5 + roll / 2 : 15 + roll) : 0`<br>`finished = 1` | `gm_CheckDuelKnockout` | `cut_ResolveDuelShot:84` |
+| 10 | Hit or miss | automatic | `success` | Pause | The opponent is wounded and staggers. | `damage = opp_dodges ? 5 + roll / 2 : 15 + roll` | `gm_ApplyEntityHealthDelta` | `cut_ResolveDuelShot:71` |
+| 11 | Hit or miss | automatic |  | Pause | The bullet misses. |  | `ch_QueuePlayAnimation` | `cut_ResolveDuelShot:76` |
 | 12 | Taunting | end |  | Pause | The words have been said. |  |  | `cut_RunDuelTurn:93` |
 | 13 | Dodging | end |  | Pause | He stands still again. |  |  | `cut_RunDuelTurn:93` |
 | 14 | Pause | end |  | Action finished | Four ticks later the next action may begin. |  |  | `cut_RunDuelTurn:93` |
@@ -106,10 +106,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunDuelTurn` | C source | RELOC | GOLDTL `0x004e0210` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_ResolveDuelShot` | C source | RELOC | GOLDTL `0x004dff50` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_RunDuelTurn` | C source | EXACT | GOLDTL `0x004e0210` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_ResolveDuelShot` | C source | EXACT | GOLDTL `0x004dff50` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
-- The chance to hit is 80 percent of skill 3. Special object 0x16f multiplies it by 1.5 and a taunt by 0.66. Special object 0x2b5 cuts the damage by a quarter (cut_ResolveDuelShot:14-32).
+- The chance to hit is 80 percent of skill 3. Special object 0x16f multiplies it by 1.5 and a taunt by 0.66. Special object 0x2b5 cuts the damage by a quarter (cut_ResolveDuelShot:14-33).
 - A dodge reduces the random damage to 5 to 19 instead of 15 to 44; the model halves the roll to show this.

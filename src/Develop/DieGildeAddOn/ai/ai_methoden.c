@@ -691,7 +691,7 @@ int ai_StartBuergermeisterKerker();
 int ai_StartBaumeister();
 
 #if defined(REBREW_GOLDDETL)
-int CheckGameDisc(void);
+int gm_AlwaysAllowSpecialObjectUse(void);
 #endif
 
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2);
@@ -723,7 +723,7 @@ void ai_RollNpcActionFlags(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00495950 */
 void am_InitDummyMethodsNoop(void)
 {
@@ -804,7 +804,7 @@ int ai_PlanMethodUnversehrtheit(int cmd, int dummy, char* result)
 	return result == (char*) 0x0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00495a10 */
 int cm_RunDummyUnversehrtheit(void)
 {
@@ -1172,7 +1172,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 			indices.score = skills.stats.values[loop];
 		}
 		checks.eligible[loop] = 1;
-		u.arr.values[loop] = ((int (*)(int)) gm_GetCitySkillAverage)(loop) & 0xff;
+		u.arr.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
 		if (u.arr.values[loop] == 0) {
 			u.arr.values[loop] = 0xfc;
 		}
@@ -1442,8 +1442,7 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 		r = ai_SelectBestMethod(9, *(unsigned short*) ent, 1, &c1, &c2);
 		goto sent;
 	}
-	if ((*(unsigned int*) ((char*) ent + 0x1e8) & 0x400) != 0 &&
-		(unsigned short) ((int (*)(unsigned short)) gm_RandomMod)(8) != 0) {
+	if ((*(unsigned int*) ((char*) ent + 0x1e8) & 0x400) != 0 && (unsigned short) gm_RandomMod(8) != 0) {
 		return 0;
 	}
 	if (*((char*) ent + 2) == 3) {
@@ -1502,7 +1501,7 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 					1,
 					(unsigned int*) &selFlags,
 					0.0f,
-					(float) (unsigned short) ((int (*)(unsigned short)) gm_RandomMod)(0x19) + 10.0,
+					(float) (unsigned short) gm_RandomMod(0x19) + 10.0,
 					(unsigned short*) &selId
 				) == 0) {
 				return 0;
@@ -3751,7 +3750,7 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 					}
 					q += 0x21c;
 				} while ((int) q < ((int) spiel_ActorSlots.g_entity_base + 0x1c5));
-				roll = (unsigned short) ((int (*)(unsigned short)) gm_RandomMod)(4);
+				roll = (unsigned short) gm_RandomMod(4);
 				if (!((float) roll + (float) sum / (float) count < 6.0f)) {
 					memset(&slot, 0, sizeof(slot));
 					slot.id = 0x161;
@@ -3921,7 +3920,7 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 		return r;
 	}
 pick_used:
-	i = ((int (*)(unsigned short)) gm_RandomMod)(12) & 0xffff;
+	i = gm_RandomMod(12) & 0xffff;
 	while (slot[i].availability_value < 1) {
 		i = (i + 1) % 12;
 	}
@@ -3941,7 +3940,7 @@ pick_used:
 				1,
 				&mask,
 				10.0f,
-				(((int (*)(unsigned short)) gm_RandomMod)(0x20) & 0xffff) + 40.0f,
+				(gm_RandomMod(0x20) & 0xffff) + 40.0f,
 				&picked
 			) == 0) {
 			return 0;
@@ -3959,7 +3958,7 @@ pick_used:
 				1,
 				&mask,
 				10.0f,
-				(((int (*)(unsigned short)) gm_RandomMod)(0x20) & 0xffff) + 40.0f,
+				(gm_RandomMod(0x20) & 0xffff) + 40.0f,
 				&picked
 			) == 0) {
 			return 0;
@@ -8592,7 +8591,7 @@ int am_RegisterGameMethods(char* e)
 #if defined(REBREW_GOLD)
 	d.run = ai_PrivilegeAction33AlwaysAllowed;
 #elif defined(REBREW_GOLDDETL)
-	d.run = CheckGameDisc;
+	d.run = gm_AlwaysAllowSpecialObjectUse;
 #else
 	d.run = cm_RunDummyUnversehrtheit;
 #endif

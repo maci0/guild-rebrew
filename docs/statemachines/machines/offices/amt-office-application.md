@@ -100,12 +100,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_ApplyForOffice` | C source | RELOC | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeApplication` | native disassembly | RELOC | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ApplyForOffice` | C source | RELOC | GOLD `0x004e6180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ApplyForOffice` | C source | EXACT | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ValidateOfficeApplication` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ApplyForOffice` | C source | EXACT | GOLD `0x004e6180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateAndAssignOffice` | C source | EXACT | SERVER `0x1000b290` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeCandidate` | C source | RELOC | GOLDTL `0x004e7f20` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `cm_ExAssignOffice` | C source | RELOC | GOLDTL `0x004cc410` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `amt_ValidateOfficeCandidate` | C source | EXACT | GOLDTL `0x004e7f20` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `cm_ExAssignOffice` | C source | EXACT | GOLDTL `0x004cc410` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

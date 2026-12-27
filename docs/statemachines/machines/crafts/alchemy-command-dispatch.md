@@ -114,13 +114,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_DispatchCommand` | C source | RELOC | GOLDTL `0x004cdb90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `ahm_DispatchCommand` | C source | EXACT | GOLDTL `0x004cdb90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `ahm_SetMatchingSlotValue` | C source | EXACT | GOLDTL `0x004eeb10` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_ApplyColorComponent` | C source | RELOC | GOLDTL `0x004ee790` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_AccumulateClampedValue` | C source | RELOC | GOLDTL `0x004eebb0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_SlotClearMatch` | C source | RELOC | GOLDTL `0x004ee9c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_AllocateEntitySlot` | C source | RELOC | GOLDTL `0x004ee8c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ApplyColorComponent` | C source | EXACT | GOLDTL `0x004ee790` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_HandleFireCommand` | C source | EXACT | GOLDTL `0x004eec60` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_AccumulateClampedValue` | C source | EXACT | GOLDTL `0x004eebb0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_SlotClearMatch` | C source | EXACT | GOLDTL `0x004ee9c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_AllocateEntitySlot` | C source | EXACT | GOLDTL `0x004ee8c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `AHM_COMMAND_TAG` | C source | UNKNOWN |  | [`alchemy_command_tags.h`](../../../../src/Develop/DieGildeAddOn/game/alchemy_command_tags.h) |
 
 ## Sub-machines

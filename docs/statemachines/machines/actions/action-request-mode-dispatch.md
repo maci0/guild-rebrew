@@ -73,11 +73,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_HandleMedicusRequest` | C source | RELOC | GOLDTL `0x004f7460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `he_HandleBeweiseSichtenRequest` | C source | RELOC | GOLDTL `0x004f74e0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `he_HandleErpressungRequest` | C source | RELOC | GOLDTL `0x004f7580` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `he_HandleDivorceRequest` | C source | RELOC | GOLDTL `0x004f7bf0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
-| `he_HandleExpelWorkersRequest` | C source | RELOC | GOLDTL `0x004fa530` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `he_HandleMedicusRequest` | C source | EXACT | GOLDTL `0x004f7460` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `he_HandleBeweiseSichtenRequest` | C source | EXACT | GOLDTL `0x004f74e0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `he_HandleErpressungRequest` | C source | EXACT | GOLDTL `0x004f7580` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `he_HandleDivorceRequest` | C source | EXACT | GOLDTL `0x004f7bf0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
+| `he_HandleExpelWorkersRequest` | C source | EXACT | GOLDTL `0x004fa530` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Notes
 

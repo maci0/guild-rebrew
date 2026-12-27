@@ -60,7 +60,7 @@ stateDiagram-v2
 | 3 | Prechecks | automatic | `ransom_pending` | Rejected | A ransom demand (action 0x3e) for this prisoner is already under way. Text 0x19c9 tells the player. | `msgbox = 2` | `he_StartHandlungSearch` `he_fn_Handlung` `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog:33` |
 | 4 | Prechecks | automatic | `!kidnap_action` | Rejected | No kidnapping action (0x3d) exists for this prisoner, so there is no victim to ransom. A message box says so. | `msgbox = 3` | `he_StartHandlungSearch` `he_fn_Handlung` `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog:46` |
 | 5 | Prechecks | automatic |  | Dialog loop | The dialog opens. The asked sum is a share (2, 4, 6 or 10 percent, 0 when field +0x1b1 is 0) of a base that grows with field +0x1b1, the rounds the victim is still held. The base is the victim's wealth, or a fresh roll between 1200000 and 2000000 when a first roll of that range came out below the wealth. | `weight_permille = cls >= 4 ? 100 : cls == 3 ? 60 : cls == 2 ? 40 : cls == 1 ? 20 : 0` | `gm_CalcPersonWealth` `gm_RandomFloat01` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_RunLoesegeldDialog:49` |
-| 6 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunLoesegeldDialog:88` |
+| 6 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunLoesegeldDialog:?` |
 | 7 | Dialog loop | demand |  | Dialog loop | The kidnapper demands the ransom. A ransom action with the sum is sent and a confirmation (text 0x19c5) is shown. Packet type 0x3e, field +0x36 = 9, amount at +0x60. | `outcome = 1`<br>`msgbox = 4`<br>`close_requested = 1` | `cm_SendCopyEntityData` `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog:92` |
 | 8 | Dialog loop | release |  | Dialog loop | The kidnapper lets the prisoner go. The cell is emptied, the prisoner is unblocked and text 0x19c6 confirms it. Writes -1 to building field +0x65 and sends cm_SendBlockCharacter with minus field +0x1b1. | `outcome = 2`<br>`msgbox = 5`<br>`close_requested = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendBlockCharacter` `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog:106` |
 | 9 | Dialog loop | keep |  | Dialog loop | The kidnapper decides to keep the prisoner for now. Text 0x19c7 is shown and nothing changes. | `msgbox = 6`<br>`close_requested = 1` | `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog:116` |
@@ -96,7 +96,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunLoesegeldDialog` | C source | RELOC | GOLDTL `0x005aeab0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `d2_RunLoesegeldDialog` | C source | EXACT | GOLDTL `0x005aeab0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 

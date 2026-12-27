@@ -89,10 +89,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_PlayHochzeitCutscene` | C source | RELOC | GOLDTL `0x004e2090` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_ReleaseSceneContexts` | C source | RELOC | GOLDTL `0x004e1ff0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_WaitForTimeoutOrInput` | C source | RELOC | GOLDTL `0x004e4d00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_WaitForScriptOrInput` | C source | RELOC | GOLDTL `0x004e4540` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_PlayHochzeitCutscene` | C source | EXACT | GOLDTL `0x004e2090` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_ReleaseSceneContexts` | C source | EXACT | GOLDTL `0x004e1ff0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_WaitForTimeoutOrInput` | C source | EXACT | GOLDTL `0x004e4d00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_WaitForScriptOrInput` | C source | EXACT | GOLDTL `0x004e4540` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 

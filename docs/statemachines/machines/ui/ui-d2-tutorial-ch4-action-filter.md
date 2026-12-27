@@ -44,9 +44,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | action | `own_building && action_ok && !started` | 10 Action started | The player bought one of the listed upgrades for an own building of the right category. This is remembered in the flag. | `started = 1`<br>`ret = 3` |  | `d2_UpdateTutCh4Cat02Msg10Step:9` |
-| 1 | any state | panel-open | `own_building && !started` | 9 Panel open | The player opened the building panel before buying a listed upgrade. An open while the lesson is already in state 9 writes 9 again and restarts the timer. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step:18` |
-| 2 | any state | panel-close | `own_building && !started` | 4 Waiting | The panel was closed without buying a listed upgrade, so the lesson waits again. A close in state 4 writes 4 again and restarts the timer. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step:25` |
-| 3 | any state | panel-close | `own_building && started` | 11 Lesson finished | The panel was closed after the action was started, which completes the lesson. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step:22` |
+| 1 | any state | panel-open | `own_building && !started` | 9 Panel open | The player opened the building panel before buying a listed upgrade. An open while the lesson is already in state 9 writes 9 again and restarts the timer. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step:19` |
+| 2 | any state | panel-close | `own_building && !started` | 4 Waiting | The panel was closed without buying a listed upgrade, so the lesson waits again. A close in state 4 writes 4 again and restarts the timer. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step:26` |
+| 3 | any state | panel-close | `own_building && started` | 11 Lesson finished | The panel was closed after the action was started, which completes the lesson. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step:23` |
 
 ## Events
 
@@ -69,12 +69,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateTutCh4Cat02Msg10Step` | C source | RELOC | GOLDTL `0x0057f770` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_UpdateTutCh4Cat12Msg10Step` | C source | RELOC | GOLDTL `0x0057f430` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
-| `d2_UpdateTutCh4Cat12Msg11Step` | C source | RELOC | GOLDTL `0x0057f5d0` | [`d2_tutorial_sm.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial_sm.c) |
+| `d2_UpdateTutCh4Cat02Msg10Step` | C source | EXACT | GOLDTL `0x0057f770` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_UpdateTutCh4Cat12Msg10Step` | C source | EXACT | GOLDTL `0x0057f430` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
+| `d2_UpdateTutCh4Cat12Msg11Step` | C source | EXACT | GOLDTL `0x0057f5d0` | [`d2_tutorial.c`](../../../../src/Develop/Units/d2.v1/d2_tutorial.c) |
 
 ## Notes
 
 - The three files differ only in building category, panel event id and action id list.
 - A panel-open event after the action was started keeps the resume state and only refreshes state[0] and the timer.
-- Event 0x2b is raised only by d2_RunTechTreeDialog (0x0059adfe; one call among the 60 GOLDTL calls to d2_DispatchTutorialInput), so the listed ids are Objekt (upgrade) ids, not he_ActionNames indexes. Names are the English texts 0x9a8 + id * 2 (_OBJ_*_NAME in Text_E_Objekte.res), the title text the dialog itself formats. Category 2 is the category ai_StartWohnsitzKaufen:83 tests for residences, which fits the Chimney, Lawn and Portal upgrades. Category 0x12 was not named; its listed upgrades are Wall, Shutters, Water Tub, Apron and Tongs.
+- Event 0x2b is raised only by d2_RunTechTreeDialog (0x0059adfe; one call among the 60 GOLDTL calls to d2_DispatchTutorialInput), so the listed ids are Objekt (upgrade) ids, not he_ActionNames indexes. Names are the English texts 0x9a8 + id * 2 (_OBJ_*_NAME in Text_E_Objekte.res), the title text the dialog itself formats. Category 2 is the category ai_StartWohnsitzKaufen:? tests for residences, which fits the Chimney, Lawn and Portal upgrades. Category 0x12 was not named; its listed upgrades are Wall, Shutters, Water Tub, Apron and Tongs.

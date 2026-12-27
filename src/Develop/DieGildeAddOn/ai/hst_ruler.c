@@ -271,7 +271,7 @@ unsigned short gm_PickRandomGedichtVariant(int id)
 	BARD_EVENT* p;
 
 	variantId = 0x1e2b;
-	p = gm_GetBardEventEntry(id);
+	p = (BARD_EVENT*) gm_GetBardEventEntry(id);
 	if (p != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (p->f_8 == 0) {
@@ -447,7 +447,7 @@ unsigned int hmt_CreateBinaryFile(void)
 		GetPrivateProfileStringA(key, "end", "-1", buf, 0x100, path);
 		hist.r0[i].end = atoi(buf);
 	}
-	if (hmt_WriteHistoricalDfn(&hist) != 0) {
+	if (hmt_WriteHistoricalDfn((struct hist_4ac9c0*) &hist) != 0) {
 		goto err;
 	}
 	m_FreeTracked(hist.r1);
@@ -544,7 +544,7 @@ int gm_LoadHistoricalTable(void)
 	gm_NextHistoricalOfficeId = -1;
 	gm_NextHistoricalRulerId = -1;
 	amt_SelectedSpecialOfficeIdx = -1;
-	r = ai_LoadHistoricalDfn(&hst_HistoricalEntryCount);
+	r = ai_LoadHistoricalDfn((Table*) &hst_HistoricalEntryCount);
 	if (r == 0) {
 		gm_NextHistoricalOfficeId = hst_HistoricalOfficeEntries->key;
 		gm_NextHistoricalRulerId = hst_HistoricalRulerEntries->key;
@@ -693,7 +693,7 @@ void amt_RetireExpiredRulers(void)
 	e1 = gm_LookupEntityRecordById(a.id);
 	e2 = gm_LookupEntityRecordById(b.id);
 	if (a.id != -1 && gm_CurrentHistoricalRulerId != -1) {
-		r = gm_LookupHistoricalEntry(gm_CurrentHistoricalRulerId, &out);
+		r = (int*) gm_LookupHistoricalEntry(gm_CurrentHistoricalRulerId, &out);
 		if (r != 0 && r[2] <= lim) {
 			amt_SendOfficeCommand(a.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(a.id, 1);
@@ -716,7 +716,7 @@ void amt_RetireExpiredRulers(void)
 		}
 	}
 	if (b.id != -1 && gm_CurrentHistoricalOfficeId != -1) {
-		r = gm_LookupHistoricalEntry(gm_CurrentHistoricalOfficeId, &out);
+		r = (int*) gm_LookupHistoricalEntry(gm_CurrentHistoricalOfficeId, &out);
 		if (r != 0 && r[2] <= lim) {
 			amt_SendOfficeCommand(b.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(b.id, 1);
@@ -1384,7 +1384,6 @@ int gm_PickRandomType26HeadPortrait(void)
 
 #endif
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLD 0x004adf20 */
 /* ADDRESS: GOLDTL 0x004ae060 */
 /* ADDRESS: GOLDDE 0x004adf20 */
@@ -1392,5 +1391,3 @@ int gm_PickRandomHeadPortrait(void)
 {
 	return (gm_RandomMod(2) & 0xffff) + 0x639;
 }
-
-#endif

@@ -70,7 +70,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `replica` | input | bool | 0 |  | flags & 4 (+0x78): this peer holds a replica and does not drive the action. |
 | `owner_ok` | input | bool | 1 |  | Owner record found and ahm_CheckFlag(owner) != 0. |
-| `reset_pending` | input | bool | 0 |  | f_ac (+0xac) != 0: a lab incident happened on the previous roll. he_TriggerAhmLabEvent:126 stores the incident number (1 to 4) there; the handler clears it after use. |
+| `reset_pending` | input | bool | 0 |  | f_ac (+0xac) != 0: a lab incident happened on the previous roll. he_TriggerAhmLabEvent:130 stores the incident number (1 to 4) there; the handler clears it after use. |
 | `event_roll` | input | bool | 0 |  | (gm_RandomFloat01() + 1) * 0.25 > lab value at *(home_building + 0x65) + 4. |
 | `progress` | input | int | 0 | 0..4 | Return of he_GetActionProgress(home building, ..., 1). |
 | `days` | output | int | 0 |  | Daily rolls made. |
@@ -81,10 +81,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAhmAction0x98` | C source | RELOC | GOLDTL `0x005764f0` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
-| `he_StartAhmAction0x98` | C source | RELOC | GOLDTL `0x00576400` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
-| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_RunAhmAction0x98` | C source | EXACT | GOLDTL `0x005764f0` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
+| `he_StartAhmAction0x98` | C source | EXACT | GOLDTL `0x00576400` | [`he_ahm.c`](../../../../src/Develop/DieGildeAddOn/messages/he_ahm.c) |
+| `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 
-- he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent:126); it returns without writing when the building is not of category 0x1e, and incident 3 is always possible, so on this path (+0xac was 0) every incident sets it. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll.
+- he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent:130); it returns without writing when the building is not of category 0x1e, and incident 3 is always possible, so on this path (+0xac was 0) every incident sets it. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll.
