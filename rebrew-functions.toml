@@ -57738,16 +57738,13 @@ updated_by = "test"
 
 ["GOLD.0x0043a7d0"]
 size = 2211
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T23:59:09+00:00"
-file = "src/Develop/Units/d3/d3_core.c"
+updated_at = "2026-12-27T16:00:54+00:00"
+moved_from = "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c"
+file = "src/Develop/Units/d3/d3_objects.c"
 name = "d3_RenderSortedTrianglesHW"
 symbol = "_d3_RenderSortedTrianglesHW"
 kind = "FUNCTION"
-similarity = 100.0
-blocker = "Original assembly: the macro D3_EMIT_CLIPPED_VERTEX reproduces the three clipped vertex blocks at 0x43ae05, 0x43aebf and 0x43af2b (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
-moved_from = "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c"
 
 ["GOLD.0x0043a7d0".verification]
 source_hash = "076867c793d077a4564aef1815f3252520b4041ee139afb5b2c37b1e706aafdd"
@@ -57805,6 +57802,7 @@ measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x0043a7d0".binding_history.replacement]
 
+
 [["GOLD.0x0043a7d0".binding_history]]
 action = "rebind"
 reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
@@ -57837,6 +57835,50 @@ name = "d3_RenderSortedTrianglesHW"
 symbol = "_d3_RenderSortedTrianglesHW"
 kind = "FUNCTION"
 
+
+[["GOLD.0x0043a7d0".binding_history]]
+action = "rebind"
+reason = "Move GOLD/GOLDDE-only d3_RenderSortedTrianglesHW to its native d3_objects.c TU between 0x43a6f0 and 0x43b080"
+changed_at = "2026-12-27T16:00:54.954114+00:00"
+counterpart_va = 0
+
+["GOLD.0x0043a7d0".binding_history.previous]
+size = 2211
+status = "RELOC"
+file = "src/Develop/Units/d3/d3_core.c"
+name = "d3_RenderSortedTrianglesHW"
+symbol = "_d3_RenderSortedTrianglesHW"
+kind = "FUNCTION"
+similarity = 100.0
+blocker = "Original assembly: the macro D3_EMIT_CLIPPED_VERTEX reproduces the three clipped vertex blocks at 0x43ae05, 0x43aebf and 0x43af2b (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
+
+["GOLD.0x0043a7d0".binding_history.previous.verification]
+source_hash = "076867c793d077a4564aef1815f3252520b4041ee139afb5b2c37b1e706aafdd"
+reference_hash = "0c7cce0f568e273d7c30a29e80cab162c801facf054ba56a169ef7afb7bcf7c5"
+reference_size = "2211"
+headers_hash = "154cffbf633c0776e42e1cdf7ad079a0182bec357d4ea981e750f7a9b4464976"
+compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x43a7d0"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "a6898f8d59f3e1dc19dcdd72c01046159af5f96bf01df7a19582b67cf313f53d"
+aligned_pairs = 673
+target_instructions = 673
+candidate_instructions = 673
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-27T14:28:15+00:00"
+
+["GOLD.0x0043a7d0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_objects.c"
+name = "d3_RenderSortedTrianglesHW"
+symbol = "_d3_RenderSortedTrianglesHW"
+kind = "FUNCTION"
 [["GOLD.0x0043a7d0".status_history]]
 old_status = "NEAR_MATCHING"
 new_status = "SIZE_MISMATCH"
@@ -397430,16 +397472,13 @@ measured_at = "2026-12-27T14:14:23+00:00"
 
 ["GOLDDE.0x0043a7d0"]
 size = 2211
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T23:59:09+00:00"
-file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_RenderSortedTrianglesHW"
-kind = "FUNCTION"
-symbol = "_d3_RenderSortedTrianglesHW"
-similarity = 100.0
-blocker = "Original assembly: the macro D3_EMIT_CLIPPED_VERTEX reproduces the three clipped vertex blocks at 0x43ae05, 0x43aebf and 0x43af2b (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
+updated_at = "2026-12-27T16:00:55+00:00"
 moved_from = "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c"
+file = "src/Develop/Units/d3/d3_objects.c"
+name = "d3_RenderSortedTrianglesHW"
+symbol = "_d3_RenderSortedTrianglesHW"
+kind = "FUNCTION"
 
 ["GOLDDE.0x0043a7d0".verification]
 source_hash = "076867c793d077a4564aef1815f3252520b4041ee139afb5b2c37b1e706aafdd"
@@ -397474,6 +397513,50 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-12-24T18:44:32.829339+00:00"
 updated_by = "test"
+
+[["GOLDDE.0x0043a7d0".binding_history]]
+action = "rebind"
+reason = "Move GOLD/GOLDDE-only d3_RenderSortedTrianglesHW to its native d3_objects.c TU between 0x43a6f0 and 0x43b080"
+changed_at = "2026-12-27T16:00:54.999173+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0043a7d0".binding_history.previous]
+size = 2211
+status = "RELOC"
+file = "src/Develop/Units/d3/d3_core.c"
+name = "d3_RenderSortedTrianglesHW"
+kind = "FUNCTION"
+symbol = "_d3_RenderSortedTrianglesHW"
+similarity = 100.0
+blocker = "Original assembly: the macro D3_EMIT_CLIPPED_VERTEX reproduces the three clipped vertex blocks at 0x43ae05, 0x43aebf and 0x43af2b (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
+
+["GOLDDE.0x0043a7d0".binding_history.previous.verification]
+source_hash = "076867c793d077a4564aef1815f3252520b4041ee139afb5b2c37b1e706aafdd"
+reference_hash = "f80e1cbe4414aee8eac86169ece03da97a11db400a50614d12d107840f90aa1a"
+reference_size = "2211"
+headers_hash = "154cffbf633c0776e42e1cdf7ad079a0182bec357d4ea981e750f7a9b4464976"
+compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x43a7d0"
+context_hash = ""
+defines = "REBREW_GOLD\nREBREW_GOLDDE"
+input_hash = "afe36550ccdfcb7bfb2dae51c6af037e2a2b3707a7a2054b429d5cf7baa0910c"
+aligned_pairs = 673
+target_instructions = 673
+candidate_instructions = 673
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-27T14:28:47+00:00"
+
+["GOLDDE.0x0043a7d0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_objects.c"
+name = "d3_RenderSortedTrianglesHW"
+symbol = "_d3_RenderSortedTrianglesHW"
+kind = "FUNCTION"
 ["GOLDDE.0x0043b080"]
 size = 636
 status = "RELOC"

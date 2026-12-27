@@ -244,7 +244,7 @@ void vfs_WriteInt32(void*, int);
 void vfs_WriteVec3(void*, void*);
 void vfs_WriteInt(void*, int);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044f010 */
 int vfs_SeekFastChunkOffset(char* pathOrChunkSize)
 {

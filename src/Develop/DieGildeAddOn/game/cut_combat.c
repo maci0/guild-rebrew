@@ -978,7 +978,7 @@ int gm_FindNearestWalkableTile(int origin_x, int origin_y, int* out_x, int* out_
 }
 
 /* 0x4cecf0 d3_FindGridCellOutsideRadius */
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004cecf0 */
 unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int* outRow, int selectFarthest)
 {

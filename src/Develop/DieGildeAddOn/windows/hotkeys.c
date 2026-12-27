@@ -105,13 +105,11 @@ void d2_FocusBookmarkSlot(void);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
-static char bookmark_form_name[] = "special\\geb_hotkeys";
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_GuiElementTable)
-#define BOOKMARK_FORM_NAME ((int) bookmark_form_name)
 #else
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))
-#define BOOKMARK_FORM_NAME ((int) "special\\geb_hotkeys")
 #endif
+#define BOOKMARK_FORM_NAME ((int) "special\\geb_hotkeys")
 /* --- d2_PruneBookmarkSlots.c --- */
 /* SIZE 0xc */
 typedef Slot_779d00 Slot;

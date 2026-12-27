@@ -96,7 +96,6 @@ STATUS_RANK: dict[str, int] = {
     "EXACT": 6,
 }
 DEFAULT_TIMEOUT = 900.0
-METADATA_FILE = "rebrew-functions.toml"
 CLANG_TIDY_HOOK = "scripts/clang-tidy-hook.sh"
 CONTEXT_MAX_LEN = 100
 CLANG_DIAG_RE = re.compile(
@@ -1011,21 +1010,6 @@ class _TrialOutcome:
     line_ranges: dict[Candidate, tuple[int, int]] | None = None
 
 
-def _snapshot_metadata(root: Path) -> tuple[Path, bytes | None]:
-    meta = root / METADATA_FILE
-    if meta.is_file():
-        return meta, meta.read_bytes()
-    return meta, None
-
-
-def _restore_metadata(meta: Path, before: bytes | None) -> None:
-    if before is None or not meta.is_file():
-        return
-    if meta.read_bytes() != before:
-        meta.chmod(meta.stat().st_mode | 0o200)
-        meta.write_bytes(before)
-
-
 def _trial_subset(
     root: Path,
     rel: str,
@@ -1036,13 +1020,9 @@ def _trial_subset(
     check_clang_tidy: bool = False,
 ) -> _TrialOutcome:
     """Write *subset* applied to *orig_text*, run rebrew test (and optional clang-tidy)."""
-    meta, before = _snapshot_metadata(root)
     new_text, line_ranges = apply_candidates_with_line_ranges(orig_text, subset)
     (root / rel).write_bytes(new_text.encode("utf-8", errors="surrogateescape"))
-    try:
-        rows = _run_rebrew_test(root, rel, timeout)
-    finally:
-        _restore_metadata(meta, before)
+    rows = _run_rebrew_test(root, rel, timeout)
     if not is_acceptable_transition(baseline, rows):
         return _TrialOutcome(passed=False)
     if not check_clang_tidy:
@@ -1233,11 +1213,7 @@ def verify_and_apply_file(
     Restores exact *orig_bytes* if baseline fails, if no candidates survive, or on error.
     """
     path = root / rel
-    meta, before = _snapshot_metadata(root)
-    try:
-        baseline = _run_rebrew_test(root, rel, timeout)
-    finally:
-        _restore_metadata(meta, before)
+    baseline = _run_rebrew_test(root, rel, timeout)
 
     if not baseline or any(row.status == "COMPILE_ERROR" for row in baseline.values()):
         reason = "source does not compile" if baseline else "no rebrew test rows"

@@ -125,20 +125,11 @@ int d2_CursorHotspotOffsetX = 0;
 int d2_CursorHotspotOffsetY = 0;
 #endif
 int d2_MouseSoundBank = 0;
-#ifdef REBREW_GOLD
-void* g_6ed994 = 0;
-void* g_6ed998 = 0;
-#else
 char* d2_DirtyRectBuffers = 0;
 char* d2_RedrawInfo1 = 0;
-#endif
 char* d2_RedrawInfo2 = 0;
 struct DirtyRect* d2_DirtyRects = 0;
-#ifdef REBREW_GOLD
-int g_6ed9a4[4] = {0};
-#else
 int d2_DirtyRectCounts[4] = {0};
-#endif
 int d2_OpenWindowCount = 0;
 int d2_TooltipTargetElemId = 0;
 int d2_TooltipTargetElement = 0;
@@ -271,8 +262,8 @@ void d2_ReleaseSurface(void* o);
 #if defined(REBREW_GOLD)
 extern void* d2_FrontSurface;
 extern char* d2_GoldUiDrawingSurface;
-extern void* g_6ed994;
-extern void* g_6ed998;
+extern char* d2_DirtyRectBuffers;
+extern char* d2_RedrawInfo1;
 #endif
 
 /* ADDRESS: GOLD 0x00468790 */
@@ -745,13 +736,13 @@ void vfs_ShutdownResources(void)
 		m_FreeTracked(d2_FileObjTable);
 		d2_FileObjTable = 0;
 	}
-	if (g_6ed994 != 0) {
-		m_FreeTracked(g_6ed994);
-		g_6ed994 = 0;
+	if (d2_DirtyRectBuffers != 0) {
+		m_FreeTracked(d2_DirtyRectBuffers);
+		d2_DirtyRectBuffers = 0;
 	}
-	if (g_6ed998 != 0) {
-		m_FreeTracked(g_6ed998);
-		g_6ed998 = 0;
+	if (d2_RedrawInfo1 != 0) {
+		m_FreeTracked(d2_RedrawInfo1);
+		d2_RedrawInfo1 = 0;
 	}
 	if (d2_RedrawInfo2 != 0) {
 		m_FreeTracked((void*) d2_RedrawInfo2);
@@ -1028,9 +1019,9 @@ void d2_FlushDirtyRects(void)
 	int i;
 	D2_DIRTY_RECT* r;
 
-	count = g_6ed9a4[dd_FlipParity];
+	count = d2_DirtyRectCounts[dd_FlipParity];
 	for (i = 0; i < count; i++) {
-		r = &((D2_DIRTY_RECT**) &g_6ed994)[dd_FlipParity][i];
+		r = &((D2_DIRTY_RECT**) &d2_DirtyRectBuffers)[dd_FlipParity][i];
 		d2_BlitSurfaceToSurface(
 			r->x,
 			r->y,
@@ -1042,14 +1033,13 @@ void d2_FlushDirtyRects(void)
 			(int) d2_ScreenSurface
 		);
 	}
-	g_6ed9a4[dd_FlipParity] = 0;
+	d2_DirtyRectCounts[dd_FlipParity] = 0;
 }
 #endif
 
 /* --- d2_AddDirtyRect.c --- */
 #if defined(REBREW_GOLD)
-extern int dd_FlipParity;
-extern int g_6ed9a4[];
+extern int d2_DirtyRectCounts[];
 
 typedef struct DirtyRectGold {
 	int x;
@@ -1068,7 +1058,7 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 	int right;
 
 	idx = dd_FlipParity;
-	i = g_6ed9a4[idx];
+	i = d2_DirtyRectCounts[idx];
 	if (i < 0x300) {
 		if (x > d2_ClipRight) {
 			x = d2_ClipRight;
@@ -1097,11 +1087,11 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 		if (w > 0 && hh > 0 &&
 			(y <= d2_BoundsBlock.d2_DirtyMaxY || y + hh >= d2_BoundsBlock.d2_DirtyMinY ||
 			 x <= d2_BoundsBlock.d2_DirtyMaxX || x + w >= d2_BoundsBlock.d2_DirtyMinX)) {
-			((DirtyRectGold**) &g_6ed994)[idx][i].x = x;
-			((DirtyRectGold**) &g_6ed994)[idx][i].y = y;
-			((DirtyRectGold**) &g_6ed994)[idx][i].w = w;
-			((DirtyRectGold**) &g_6ed994)[idx][i].h = hh;
-			g_6ed9a4[idx]++;
+			((DirtyRectGold**) &d2_DirtyRectBuffers)[idx][i].x = x;
+			((DirtyRectGold**) &d2_DirtyRectBuffers)[idx][i].y = y;
+			((DirtyRectGold**) &d2_DirtyRectBuffers)[idx][i].w = w;
+			((DirtyRectGold**) &d2_DirtyRectBuffers)[idx][i].h = hh;
+			d2_DirtyRectCounts[idx]++;
 		}
 	}
 }
@@ -1545,8 +1535,6 @@ typedef struct {
 	unsigned short pad6;
 } D2_GLYPH;
 
-#if defined(REBREW_GOLD)
-#endif
 extern int d2_TooltipTargetElemId;
 extern int d2_TooltipTargetElement;
 
@@ -5498,7 +5486,6 @@ typedef struct {
 extern void* d2_GetResourceData(int);
 extern int d2_LockSurface(void*);
 extern int d2_UnlockSurface(void*);
-extern int d2_DrawSpriteFromSet(int, int, int, void*, int);
 extern void d2_AddDirtyRect(int, int, int, int);
 extern void d2_NoOp(short, short, int, char*);
 
@@ -6824,8 +6811,6 @@ int d2_HitTestWindow(HIT_ARG_T x, HIT_ARG_T y)
 }
 
 /* --- d2_HitTestRenderableForm.c --- */
-#ifndef REBREW_GOLD
-#endif
 char* d3_FindTextureByName(char*);
 #if defined(REBREW_GOLD)
 #define HIT_FORM_STRIDE 0x2ac
@@ -7747,7 +7732,6 @@ typedef struct {
 #pragma pack(pop)
 
 #if defined(REBREW_GOLD)
-void* d2_GetResourceBankEntry(void*, unsigned short);
 void d2_SetTextColor(unsigned char, unsigned char, unsigned char);
 int shp_ShowShapeFromBankWithMode(int, int, int, void*, unsigned char);
 int d2_DrawShapeFrameHighlighted(int, int, int, char*, unsigned char);
@@ -9955,7 +9939,6 @@ void d2_UpdateWindowScroll(int);
 void d2_RenderFormRecord(unsigned char*, int);
 void d2_SetElementEnabled(int, int);
 void d2_SetLabelText(int, char*);
-void d2_SetClipRect(int, int, int, int);
 char* itoa(int, char*, int);
 /* ADDRESS: GOLD 0x00471a80 */
 void d2_DrawWindow(int windowIndex, int destinationSurface)
@@ -12832,8 +12815,8 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_ZOrderStack = m_alloc(0xc00, "d2:zorder");
 	d2_GuiElementTable = m_alloc(0x8c400, "d2:obj");
 	d2_FileObjTable = m_alloc(0x2a000, "d2:fileobj");
-	g_6ed994 = m_alloc(0x3000, "d2:d2_RedrawInfo0");
-	g_6ed998 = m_alloc(0x3000, "d2:d2_RedrawInfo1");
+	d2_DirtyRectBuffers = m_alloc(0x3000, "d2:d2_RedrawInfo0");
+	d2_RedrawInfo1 = m_alloc(0x3000, "d2:d2_RedrawInfo1");
 	d2_RedrawInfo2 = m_alloc(0x3000, "d2:d2_RedrawInfo2");
 	d2_DirtyRects = m_alloc(0x3c00, "d2:RedrawInfoVirtual");
 	memset(((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows), 0, 0x16980);

@@ -157,7 +157,6 @@ typedef char check_d2_MouseInputTables_d2_SavedMouseTopBound_off
 	[offsetof(D2_MOUSEINPUTTABLES, d2_SavedMouseTopBound) == 28 ? 1 : -1];
 typedef char check_d2_MouseInputTables_tp_d2_HoveredControl_off
 	[offsetof(D2_MOUSEINPUTTABLES, tp_d2_HoveredControl) == 32 ? 1 : -1];
-extern D2_MOUSEINPUTTABLES d2_MouseInputTables;
 #else
 typedef struct SHP_STORAGE {
 	RGB_COLOR shp_KeyColor;
@@ -252,9 +251,8 @@ typedef struct D2_MOUSE_TAILREGISTRY {
 	int d2_ActiveControlMaxLen;
 	int d2_HoverPreviousControlId;
 	int d2_ActiveControlIdleState;
-	unsigned char reserved_4ec[20];
 } D2_MOUSE_TAILREGISTRY;
-typedef char check_d2_mouse_TailRegistry_size[sizeof(D2_MOUSE_TAILREGISTRY) == 1280 ? 1 : -1];
+typedef char check_d2_mouse_TailRegistry_size[sizeof(D2_MOUSE_TAILREGISTRY) == 1260 ? 1 : -1];
 typedef char
 	check_d2_mouse_TailRegistry_d2_HudRectSlots_off[offsetof(D2_MOUSE_TAILREGISTRY, d2_HudRectSlots) == 0 ? 1 : -1];
 typedef char check_d2_mouse_TailRegistry_d2_MouseChildIndex_off
@@ -408,7 +406,21 @@ typedef char check_d2_mouse_TailRegistry_d2_HoverPreviousControlId_off
 typedef char check_d2_mouse_TailRegistry_d2_ActiveControlIdleState_off
 	[offsetof(D2_MOUSE_TAILREGISTRY, d2_ActiveControlIdleState) == 1872 ? 1 : -1];
 #endif
+#if defined(REBREW_GOLD)
+typedef struct D2_MOUSE_STATE {
+	D2_MOUSEINPUTTABLES input_tables;
+	unsigned char reserved_24[12];
+	D2_MOUSE_TAILREGISTRY tail_registry;
+} D2_MOUSE_STATE;
+typedef char check_d2_MouseState_size[sizeof(D2_MOUSE_STATE) == 1308 ? 1 : -1];
+typedef char check_d2_MouseState_input_tables_off[offsetof(D2_MOUSE_STATE, input_tables) == 0 ? 1 : -1];
+typedef char check_d2_MouseState_tail_registry_off[offsetof(D2_MOUSE_STATE, tail_registry) == 48 ? 1 : -1];
+extern D2_MOUSE_STATE d2_MouseState;
+#define d2_MouseInputTables d2_MouseState.input_tables
+#define d2_mouse_TailRegistry d2_MouseState.tail_registry
+#else
 extern D2_MOUSE_TAILREGISTRY d2_mouse_TailRegistry;
+#endif
 
 #if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
 typedef struct D2_PATHTABLES {

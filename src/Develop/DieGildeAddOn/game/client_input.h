@@ -45,7 +45,9 @@ struct INPUT_SYSTEM {
 	INPUT_SYSTEM_VTABLE* vtbl;
 };
 
+#if !defined(REBREW_GOLD)
 extern HWND io_InputHwnd;
+#endif
 
 int io_AcquireKeyboard(int acquire);
 int io_AcquireMouse(int acquire);

@@ -184,7 +184,9 @@ extern void d2_DrawMouseTooltip();
 extern void d2_DrawStatusBannerText();
 extern void d2_DrawWordWrappedText(int, ...);
 extern int d2_EventBarLastCount;
+#if !defined(REBREW_GOLD)
 extern void d2_FlushDirtyRects(void);
+#endif
 extern void d2_FlushQueuedQuads(int, void*, char*);
 extern char* d2_GoldUiDrawingSurface;
 extern int d2_GroundplanCachedContextIdx;
@@ -218,7 +220,9 @@ extern int d2_QuickChatFormId;
 extern void d2_RenderFloatingMessages(void);
 extern void d2_RenderHoverTooltips();
 extern void d2_ResetDrawState();
+#if !defined(REBREW_GOLD)
 extern void d2_RunCompareDialog(void);
+#endif
 extern int d2_RunMessageBox(int parent, int flags);
 extern void d2_RunMessageFilterDialog();
 extern void d2_RunPauseOptionsMenu();
@@ -231,7 +235,9 @@ extern void d2_SetClipRect(int left, int top, int right, int bottom);
 extern void d2_SetMouseTooltip();
 extern void d2_SetOverlayAnimation(int, int);
 extern void d2_ShowInventoryDialog();
+#if !defined(REBREW_GOLD)
 extern void d2_ShowInventoryPanel(void);
+#endif
 extern void d2_ShowMissionDoneDialog();
 extern void d2_ShowPrivilegien();
 extern void d2_ShowStatusBanner(char*);
@@ -305,7 +311,6 @@ extern void* memcpy(void*, const void*, unsigned int);
 extern void msx_StopOutdoorTrackOnSeason();
 extern void* sb_PlayVoice(void*, const char*, int, int, int, int, int);
 extern void sb_UpdateVoices();
-extern SHP_STORAGE shp_Storage;
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void sv_HandleObjects();
 extern void sv_UpdateObjectSelection();
@@ -2306,6 +2311,9 @@ have_surface:
 		d2_UnlockSurface((void*) mask_surface);
 	}
 }
+extern void d2_FlushDirtyRects(void);
+extern void d2_RunCompareDialog(void);
+extern void d2_ShowInventoryPanel(void);
 #else
 
 /* removed dup: extern char* lpGebaeudePROT; */
@@ -13552,7 +13560,7 @@ void d2_DispatchDebugHotkey(void)
 		return;
 	case 0x16:
 		((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_DebugCheatSlotIndex].f_24 +=
-			((int (*)(int)) gm_RandomMod)(0x80) & 0xffff;
+			gm_RandomMod(0x80) & 0xffff;
 		return;
 	case 0x30: {
 		if (hud_State.d2_SelectedBuilding == 0) {
@@ -15075,15 +15083,21 @@ SKY_LAYER_PRESET gm_DarkSkyPresets[3] = {
 	{"sky_dunkel_01", 3.0f, 0.8f, -0.25f},
 };
 
-/* Start of the six phases of a day; the year's season replaces them. */
+/* Start of the six phases of a day; the year's season replaces them.
+ * Columns: {day, hour, minute, seconds_since_midnight}. */
 struct hm_6a2900 gm_DaylightPhaseSchedule[6] = {
-	{0, 4, 0, 14400},
-	{0, 6, 0, 21600},
-	{0, 12, 0, 43200},
-	{0, 16, 0, 57600},
-	{0, 18, 0, 64800},
-	{0, 19, 0, 68400},
+	{0, 4, 0, 14400},  /* 04:00 */
+	{0, 6, 0, 21600},  /* 06:00 */
+	{0, 12, 0, 43200}, /* 12:00 */
+	{0, 16, 0, 57600}, /* 16:00 */
+	{0, 18, 0, 64800}, /* 18:00 */
+	{0, 19, 0, 68400}, /* 19:00 */
 };
+/* Two tables x 7 day phases x 4 IEEE-754 LE floats {r, g, b, scale}.
+ * tbl0: (133,131,255,307), (119,143,218,350), (213,180,160,375), (255,206,123,511),
+ *       (255,185,86,511), (162,129,197,326), (133,131,255,307).
+ * tbl1: (133,112,255,472), (111,141,181,453), (187,211,154,370), (255,194,117,511),
+ *       (255,175,58,414), (204,192,181,419), (133,112,255,472). */
 unsigned char d3_DayLightVectors[224] = {
 	0x00, 0x00, 0x05, 0x43, 0x00, 0x00, 0x03, 0x43, 0x00, 0x00, 0x7f, 0x43, 0x00, 0x80, 0x99, 0x43, 0x00, 0x00, 0xee,
 	0x42, 0x00, 0x00, 0x0f, 0x43, 0x00, 0x00, 0x5a, 0x43, 0x00, 0x00, 0xaf, 0x43, 0x00, 0x00, 0x55, 0x43, 0x00, 0x00,
@@ -15098,15 +15112,21 @@ unsigned char d3_DayLightVectors[224] = {
 	0xcf, 0x43, 0x00, 0x00, 0x4c, 0x43, 0x00, 0x00, 0x40, 0x43, 0x00, 0x00, 0x35, 0x43, 0x00, 0x80, 0xd1, 0x43, 0x00,
 	0x00, 0x05, 0x43, 0x00, 0x00, 0xe0, 0x42, 0x00, 0x00, 0x7f, 0x43, 0x00, 0x00, 0xec, 0x43
 };
+/* 7 day phases x {r, g, b, 0.0f}. */
 float d3_SummerAmbientColorPresets[7][4] = {
-	{26.0f, 15.0f, 71.0f},
-	{23.0f, 34.0f, 55.0f},
-	{68.0f, 51.0f, 43.0f},
-	{99.0f, 78.0f, 40.0f},
-	{71.0f, 56.0f, 37.0f},
-	{34.0f, 22.0f, 52.0f},
-	{26.0f, 15.0f, 71.0f}
+	{26.0f, 15.0f, 71.0f}, /* phase 0 */
+	{23.0f, 34.0f, 55.0f}, /* phase 1 */
+	{68.0f, 51.0f, 43.0f}, /* phase 2 */
+	{99.0f, 78.0f, 40.0f}, /* phase 3 */
+	{71.0f, 56.0f, 37.0f}, /* phase 4 */
+	{34.0f, 22.0f, 52.0f}, /* phase 5 */
+	{26.0f, 15.0f, 71.0f}  /* phase 6 */
 };
+/* Two tables x 7 day phases x 4 IEEE-754 LE floats {r, g, b, scale}.
+ * tbl0: (116,131,255,273), (108,143,200,302), (125,177,160,321), (142,199,221,341),
+ *       (167,175,172,346), (142,138,200,355), (113,131,255,263).
+ * tbl1: (133,112,255,321), (119,148,144,438), (122,146,144,375), (147,182,197,355),
+ *       (136,129,144,336), (154,192,206,311), (133,112,255,316). */
 unsigned char d3_NightLightVectors[224] = {
 	0x00, 0x00, 0xe8, 0x42, 0x00, 0x00, 0x03, 0x43, 0x00, 0x00, 0x7f, 0x43, 0x00, 0x80, 0x88, 0x43, 0x00, 0x00, 0xd8,
 	0x42, 0x00, 0x00, 0x0f, 0x43, 0x00, 0x00, 0x48, 0x43, 0x00, 0x00, 0x97, 0x43, 0x00, 0x00, 0xfa, 0x42, 0x00, 0x00,
@@ -15121,14 +15141,15 @@ unsigned char d3_NightLightVectors[224] = {
 	0xa8, 0x43, 0x00, 0x00, 0x1a, 0x43, 0x00, 0x00, 0x40, 0x43, 0x00, 0x00, 0x4e, 0x43, 0x00, 0x80, 0x9b, 0x43, 0x00,
 	0x00, 0x05, 0x43, 0x00, 0x00, 0xe0, 0x42, 0x00, 0x00, 0x7f, 0x43, 0x00, 0x00, 0x9e, 0x43
 };
+/* 7 day phases x {r, g, b, 0.0f}. */
 float d3_WinterAmbientColorPresets[7][4] = {
-	{17.0f, 15.0f, 71.0f},
-	{14.0f, 27.0f, 58.0f},
-	{14.0f, 22.0f, 58.0f},
-	{20.0f, 32.0f, 55.0f},
-	{20.0f, 24.0f, 61.0f},
-	{20.0f, 12.0f, 46.0f},
-	{17.0f, 15.0f, 71.0f}
+	{17.0f, 15.0f, 71.0f}, /* phase 0 */
+	{14.0f, 27.0f, 58.0f}, /* phase 1 */
+	{14.0f, 22.0f, 58.0f}, /* phase 2 */
+	{20.0f, 32.0f, 55.0f}, /* phase 3 */
+	{20.0f, 24.0f, 61.0f}, /* phase 4 */
+	{20.0f, 12.0f, 46.0f}, /* phase 5 */
+	{17.0f, 15.0f, 71.0f}  /* phase 6 */
 };
 int d3_LastDaylightPhaseIndex = -1;
 int d2_ProgressOverlayGaugeId = -1;

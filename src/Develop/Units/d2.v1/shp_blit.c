@@ -39,8 +39,10 @@
 #endif
 extern unsigned short* shp_ColorRemapTable16;
 void d2_DarkenRect16(unsigned int*, unsigned int, int);
-int d2_RleClipCurX;
-int d2_RleClipY;
+struct {
+	int x;
+	int y;
+} d2_RleClipPos;
 #endif
 
 extern short d2_LastDrawnShapeWidth;
@@ -52,13 +54,9 @@ int d2_RleSpriteDataOffset = 50;
 #else
 #endif
 
-#if defined(REBREW_GOLD)
-unsigned short shp_ColorMask16;
-#endif
 unsigned char shp_ActivePalette[1024];
 
 #if defined(REBREW_GOLD)
-unsigned int shp_ColorMask32;
 
 /* ADDRESS: GOLD 0x0047ce50 */
 /* ADDRESS: GOLDDE 0x0047ce60 */
@@ -995,8 +993,8 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	unsigned char mode;
 	unsigned int* mask;
 
-	d2_RleClipCurX = x;
-	d2_RleClipY = y;
+	d2_RleClipPos.x = x;
+	d2_RleClipPos.y = y;
 	d2_RleClipStartX = x;
 	sh16 = (unsigned short*) shape;
 	sh = sh16[5];
@@ -1057,20 +1055,20 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 			spans = *src++;
 			do {
 				dst = (unsigned int*) ((char*) dst + src[0]);
-				d2_RleClipCurX += (int) (src[0] >> 1);
+				d2_RleClipPos.x += (int) (src[0] >> 1);
 				cnt = src[1];
 				src += 2;
 				for (; cnt != 0; cnt--) {
-					if (d2_RleClipCurX > d2_ClipLeft && d2_RleClipCurX < d2_ClipRight) {
+					if (d2_RleClipPos.x > d2_ClipLeft && d2_RleClipPos.x < d2_ClipRight) {
 						*(unsigned short*) dst = *(unsigned short*) src;
 					}
 					dst = (unsigned int*) ((char*) dst + 2);
 					src = (unsigned int*) ((char*) src + 2);
-					(d2_RleClipCurX)++;
+					(d2_RleClipPos.x)++;
 				}
 			} while (--spans != 0);
 			dst = (unsigned int*) ((char*) dst + rowStep);
-			d2_RleClipCurX = d2_RleClipStartX;
+			d2_RleClipPos.x = d2_RleClipStartX;
 		} while (--rows != 0);
 	}
 	return;
@@ -1081,20 +1079,20 @@ mode1:
 			spans = *src++;
 			do {
 				dst = (unsigned int*) ((char*) dst + src[0]);
-				d2_RleClipCurX += (int) (src[0] >> 1);
+				d2_RleClipPos.x += (int) (src[0] >> 1);
 				cnt = src[1];
 				src += 2;
 				for (; cnt != 0; cnt--) {
-					if (d2_RleClipCurX > d2_ClipLeft && d2_RleClipCurX < d2_ClipRight) {
+					if (d2_RleClipPos.x > d2_ClipLeft && d2_RleClipPos.x < d2_ClipRight) {
 						*(unsigned short*) dst = ((unsigned short*) mask)[*(unsigned short*) dst];
 					}
-					(d2_RleClipCurX)++;
+					(d2_RleClipPos.x)++;
 					dst = (unsigned int*) ((char*) dst + 2);
 				}
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) ((char*) src - 4)) * 2);
 			} while (--spans != 0);
 			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
-			d2_RleClipCurX = d2_RleClipStartX;
+			d2_RleClipPos.x = d2_RleClipStartX;
 		} while (--rows != 0);
 	}
 	return;
@@ -1105,25 +1103,25 @@ mode2:
 			do {
 				dst = (unsigned int*) ((char*) dst + src[0]);
 				cnt = src[1];
-				d2_RleClipCurX += (int) (src[0] >> 1);
+				d2_RleClipPos.x += (int) (src[0] >> 1);
 				if (cnt != 0) {
 					if (cnt & 1) {
 						*(unsigned short*) dst = (*(unsigned short*) dst >> 1 & shp_HalfPixelMask16);
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
 					for (cnt >>= 1; cnt != 0; cnt--) {
-						if (d2_RleClipCurX > d2_ClipLeft && d2_RleClipCurX < d2_ClipRight) {
+						if (d2_RleClipPos.x > d2_ClipLeft && d2_RleClipPos.x < d2_ClipRight) {
 							*dst = *dst >> 1 & shp_HalfPixelMask32;
 						}
 						dst++;
-						(d2_RleClipCurX)++;
+						(d2_RleClipPos.x)++;
 					}
 				}
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) &src[1]) * 2 + 8);
 				spans--;
 			} while (spans != 0);
 			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
-			d2_RleClipCurX = d2_RleClipStartX;
+			d2_RleClipPos.x = d2_RleClipStartX;
 			rows--;
 		}
 	}
@@ -1185,20 +1183,20 @@ mode5:
 			spans = *src++;
 			do {
 				dst = (unsigned int*) ((char*) dst + src[0]);
-				d2_RleClipCurX += (int) (src[0] >> 1);
+				d2_RleClipPos.x += (int) (src[0] >> 1);
 				cnt = src[1];
 				src += 2;
 				for (; cnt != 0; cnt--) {
-					if (d2_RleClipCurX > d2_ClipLeft && d2_RleClipCurX < d2_ClipRight) {
+					if (d2_RleClipPos.x > d2_ClipLeft && d2_RleClipPos.x < d2_ClipRight) {
 						*(unsigned short*) dst = *sh16;
 					}
-					(d2_RleClipCurX)++;
+					(d2_RleClipPos.x)++;
 					dst = (unsigned int*) ((char*) dst + 2);
 				}
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) &src[1]) * 2);
 			} while (--spans != 0);
 			dst = (unsigned int*) ((char*) dst + shp_blit_Data.d2_RleSpriteRowSkip);
-			d2_RleClipCurX = d2_RleClipStartX;
+			d2_RleClipPos.x = d2_RleClipStartX;
 		} while (--rows != 0);
 	}
 	return;
@@ -1222,8 +1220,8 @@ mode5:
 		mov ecx, shape                            ; ecx = shape header
 		mov edi, ebx                              ; edi = destination pointer
 		mov esi, ecx                              ; esi = shape header
-		mov dword ptr d2_RleClipCurX, eax         ; current pixel column = x
-		mov dword ptr d2_RleClipY, edx            ; remember y
+		mov dword ptr [d2_RleClipPos], eax         ; current pixel column = x
+		mov dword ptr [d2_RleClipPos + 4], edx            ; remember y
 		mov dword ptr [shp_blit_Data], eax       ; row start column = x
 		shl eax, 1                                ; x in bytes (2 bytes per pixel)
 		xor ecx, ecx
@@ -1307,24 +1305,24 @@ mode5:
 		add edi, dword ptr [esi]                  ; skip the transparent bytes before the span
 		mov eax, dword ptr [esi]
 		shr eax, 1                                ; skip bytes to pixels
-		add dword ptr d2_RleClipCurX, eax         ; advance the column past the skip
+		add dword ptr [d2_RleClipPos], eax         ; advance the column past the skip
 		mov ecx, dword ptr [esi+4]                ; ecx = pixels in the span
 		add esi, 8                                ; esi = span pixels
 		cmp ecx, 0
 		jz L17c                                   ; empty span
 	L14c:
 		mov eax, dword ptr d2_ClipLeft
-		cmp dword ptr d2_RleClipCurX, eax         ; column against the clip edge
+		cmp dword ptr [d2_RleClipPos], eax         ; column against the clip edge
 		jle L16c                                  ; outside the clip edge
 		mov eax, dword ptr d2_ClipRight
-		cmp dword ptr d2_RleClipCurX, eax         ; column against the clip edge
+		cmp dword ptr [d2_RleClipPos], eax         ; column against the clip edge
 		jge L16c                                  ; outside the clip edge
 		mov ax, word ptr [esi]                    ; copy one pixel
 		mov word ptr [edi], ax
 	L16c:
 		add edi, 2                                ; next destination pixel
 		add esi, 2                                ; next source pixel
-		add dword ptr d2_RleClipCurX, 1           ; next column
+		add dword ptr [d2_RleClipPos], 1           ; next column
 		dec ecx
 		jnz L14c                                  ; more pixels
 	L17c:
@@ -1332,7 +1330,7 @@ mode5:
 		jnz L135                                  ; more spans in this row
 		add edi, ebp                              ; next surface row
 		mov eax, dword ptr [shp_blit_Data]
-		mov dword ptr d2_RleClipCurX, eax         ; current pixel column = x
+		mov dword ptr [d2_RleClipPos], eax         ; current pixel column = x
 		dec ebx
 		jnz L130                                  ; more rows
 		jmp L3d6                                  ; done
@@ -1345,23 +1343,23 @@ mode5:
 		add edi, dword ptr [esi]                  ; skip the transparent bytes before the span
 		mov ebp, dword ptr [esi]
 		shr ebp, 1                                ; halve every channel
-		add dword ptr d2_RleClipCurX, ebp         ; advance the column past the skip
+		add dword ptr [d2_RleClipPos], ebp         ; advance the column past the skip
 		mov ecx, dword ptr [esi+4]                ; ecx = pixels in the span
 		add esi, 8                                ; esi = span pixels
 		cmp ecx, 0
 		jz L1f1                                   ; empty span
 	L1b6:
 		mov ebp, dword ptr d2_ClipLeft
-		cmp dword ptr d2_RleClipCurX, ebp         ; column against the clip edge
+		cmp dword ptr [d2_RleClipPos], ebp         ; column against the clip edge
 		jle L1dc                                  ; outside the clip edge
 		mov ebp, dword ptr d2_ClipRight
-		cmp dword ptr d2_RleClipCurX, ebp         ; column against the clip edge
+		cmp dword ptr [d2_RleClipPos], ebp         ; column against the clip edge
 		jge L1dc                                  ; outside the clip edge
 		mov bp, word ptr [edi]                    ; bp = surface pixel
 		mov bp, word ptr [eax + ebp*2]            ; remap the surface pixel
 		mov word ptr [edi], bp
 	L1dc:
-		add dword ptr d2_RleClipCurX, 1           ; next column
+		add dword ptr [d2_RleClipPos], 1           ; next column
 		add edi, 2                                ; next destination pixel
 		dec ecx
 		jnz L1b6                                  ; more pixels
@@ -1373,7 +1371,7 @@ mode5:
 		jnz L19f                                  ; more spans in this row
 		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		mov ebp, dword ptr [shp_blit_Data]
-		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
+		mov dword ptr [d2_RleClipPos], ebp         ; reset the column at the row start
 		dec ebx
 		jnz L19a                                  ; more rows
 		jmp L3d6                                  ; done
@@ -1469,7 +1467,7 @@ mode5:
 		mov ecx, dword ptr [esi+4]                ; ecx = pixels in the span
 		mov ebp, dword ptr [esi]
 		shr ebp, 1                                ; halve every channel
-		add dword ptr d2_RleClipCurX, ebp         ; advance the column past the skip
+		add dword ptr [d2_RleClipPos], ebp         ; advance the column past the skip
 		add esi, 8                                ; esi = span pixels
 		cmp ecx, 0
 		jz L341                                   ; empty span
@@ -1486,10 +1484,10 @@ mode5:
 		jz L341                                   ; empty span
 	L30c:
 		mov ebp, dword ptr d2_ClipLeft
-		cmp dword ptr d2_RleClipCurX, ebp         ; column against the clip edge
+		cmp dword ptr [d2_RleClipPos], ebp         ; column against the clip edge
 		jle L334                                  ; outside the clip edge
 		mov ebp, dword ptr d2_ClipRight
-		cmp dword ptr d2_RleClipCurX, ebp         ; column against the clip edge
+		cmp dword ptr [d2_RleClipPos], ebp         ; column against the clip edge
 		jge L334                                  ; outside the clip edge
 		mov ebp, dword ptr [edi]                  ; two surface pixels
 		shr ebp, 1                                ; halve every channel
@@ -1497,7 +1495,7 @@ mode5:
 		mov dword ptr [edi], ebp
 	L334:
 		add edi, 4                                ; next destination pair
-		add dword ptr d2_RleClipCurX, 1           ; next column
+		add dword ptr [d2_RleClipPos], 1           ; next column
 		dec ecx
 		jnz L30c                                  ; more pixels
 	L341:
@@ -1508,7 +1506,7 @@ mode5:
 		jnz L2d5                                  ; more spans in this row
 		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		mov ebp, dword ptr [shp_blit_Data]
-		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
+		mov dword ptr [d2_RleClipPos], ebp         ; reset the column at the row start
 		dec ebx
 		jnz L2d0                                  ; more rows
 		jmp L3d6                                  ; done
@@ -1521,21 +1519,21 @@ mode5:
 		add edi, dword ptr [esi]                  ; skip the transparent bytes before the span
 		mov ebp, dword ptr [esi]
 		shr ebp, 1                                ; halve every channel
-		add dword ptr d2_RleClipCurX, ebp         ; advance the column past the skip
+		add dword ptr [d2_RleClipPos], ebp         ; advance the column past the skip
 		mov ecx, dword ptr [esi+4]                ; ecx = pixels in the span
 		add esi, 8                                ; esi = span pixels
 		cmp ecx, 0
 		jz L3be                                   ; empty span
 	L38a:
 		mov ebp, dword ptr d2_ClipLeft
-		cmp dword ptr d2_RleClipCurX, ebp         ; column against the clip edge
+		cmp dword ptr [d2_RleClipPos], ebp         ; column against the clip edge
 		jle L3a9                                  ; outside the clip edge
 		mov ebp, dword ptr d2_ClipRight
-		cmp dword ptr d2_RleClipCurX, ebp         ; column against the clip edge
+		cmp dword ptr [d2_RleClipPos], ebp         ; column against the clip edge
 		jge L3a9                                  ; outside the clip edge
 		mov word ptr [edi], ax
 	L3a9:
-		add dword ptr d2_RleClipCurX, 1           ; next column
+		add dword ptr [d2_RleClipPos], 1           ; next column
 		add edi, 2                                ; next destination pixel
 		dec ecx
 		jnz L38a                                  ; more pixels
@@ -1547,7 +1545,7 @@ mode5:
 		jnz L373                                  ; more spans in this row
 		add edi, dword ptr [shp_blit_Data + 0x4]    ; next surface row
 		mov ebp, dword ptr [shp_blit_Data]
-		mov dword ptr d2_RleClipCurX, ebp         ; reset the column at the row start
+		mov dword ptr [d2_RleClipPos], ebp         ; reset the column at the row start
 		dec ebx
 		jnz L36e                                  ; more rows
 	L3d6:

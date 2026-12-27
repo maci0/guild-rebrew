@@ -426,10 +426,10 @@ def test_parse_test_json_and_matching_invariant() -> None:
     assert tool.parse_test_json("not json") is None
 
 
-def test_verify_binary_search_isolates_bad_sites_and_restores_metadata(
+def test_verify_binary_search_isolates_bad_sites_and_leaves_metadata_untouched(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    meta = tmp_path / tool.METADATA_FILE
+    meta = tmp_path / "rebrew-functions.toml"
     meta.write_text("format = 3\n", encoding="utf-8")
 
     # 8 sites: site 2 (bad_compile) breaks compile; site 5 (bad_bytes) raises instr_diff.
@@ -450,8 +450,6 @@ def test_verify_binary_search_isolates_bad_sites_and_restores_metadata(
     def fake_run(root: Path, rel: str, _timeout: float) -> dict[str, tool.RowMetrics]:
         nonlocal calls
         calls += 1
-        # Simulate metadata churn during test run to verify restore.
-        (root / tool.METADATA_FILE).write_text("format = 3\n# dirty\n", encoding="utf-8")
         text = (root / rel).read_text(encoding="utf-8")
         if "((void (*)(void)) bad_compile)()" not in text:
             return {
@@ -486,6 +484,39 @@ def test_verify_binary_search_isolates_bad_sites_and_restores_metadata(
     for ok_name in ["ok0", "ok1", "ok3", "ok4", "ok6", "ok7"]:
         assert f"    {ok_name}();" in final_text
     assert calls >= 2
+
+
+def test_run_rebrew_test_passes_no_promote(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[list[str]] = []
+
+    def fake_subprocess_run(cmd: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+        seen.append(cmd)
+        return subprocess.CompletedProcess(
+            cmd,
+            0,
+            stdout=json.dumps(
+                {
+                    "targets": {
+                        "T": {
+                            "results": [
+                                {
+                                    "va": "0x1",
+                                    "symbol": "_f",
+                                    "status": "EXACT",
+                                    "graded_similarity": 100.0,
+                                }
+                            ]
+                        }
+                    }
+                }
+            ),
+            stderr="",
+        )
+
+    monkeypatch.setattr(tool.subprocess, "run", fake_subprocess_run)
+    tool._run_rebrew_test(tmp_path, "f.c", 10.0)  # noqa: SLF001
+    assert len(seen) == 1
+    assert "--no-promote" in seen[0]
 
 
 def test_verify_restores_exact_bytes_when_baseline_or_all_sites_fail(

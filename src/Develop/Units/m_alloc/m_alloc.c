@@ -11,9 +11,7 @@
 #include "memtrack.h"
 #endif
 
-/* The English server holds its .bss variables in src/bss_layout/bss_head2.c, both servers hold the root group
- * in bss_late.c. */
-#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+/* Both servers hold the root group in bss_late.c. */
 int m_TrackedSlotCapacity = 0;
 int m_AllocatedBytes = 0;
 int m_AllocatedBlockCount = 0;
@@ -25,7 +23,6 @@ int m_ReportGroupsOnShutdown = 0;
 void* m_TrackedSlotArray = 0;
 #else
 TRACKED_MEMORY_BLOCK* m_TrackedSlotArray = 0;
-#endif
 #endif
 
 /* The first allocation group, "_main_:"; its link starts the list of the others. */

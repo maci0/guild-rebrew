@@ -132,26 +132,28 @@ def test_process_file_skips_a_source_that_does_not_compile(
 ) -> None:
     source = "int f(void)\n{\n\tint x;\n\treturn 0;\n}\n"
     (tmp_path / "a.c").write_text(source)
-    (tmp_path / tool.METADATA).write_text("")
+    meta = tmp_path / "rebrew-functions.toml"
+    meta.write_text("format = 3\n")
     rows = {"A.exe:0x1:_f": ("COMPILE_ERROR", "None", "None")}
     monkeypatch.setattr(tool, "_rows", lambda *_a: rows)
     report = tool.Report()
     cand = tool.Candidate("a.c", 3, "x")
     tool.process_file(tmp_path, "a.c", [cand], report, 1.0)
     assert (tmp_path / "a.c").read_text() == source
+    assert meta.read_text() == "format = 3\n"
     assert report.skipped == [(cand, "source does not compile")]
 
 
 def test_process_file_keeps_only_byte_neutral_removals(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    (tmp_path / "rebrew-functions.toml").write_text("format = 3\n")
+    meta = tmp_path / "rebrew-functions.toml"
+    meta.write_text("format = 3\n")
     src = "int f(void)\n{\n\tint keep_frame;\n\tint gone;\n\treturn 0;\n}\n"
     (tmp_path / "f.c").write_text(src)
     baseline = {"T:0x1:_f": ("EXACT", "100.0", "8")}
 
     def fake_rows(root: Path, rel: str, _timeout: float) -> dict[str, tuple[str, str, str]]:
-        (root / tool.METADATA).write_text("format = 3\n# trial churn\n")
         text = (root / rel).read_text()
         if "keep_frame" not in text:
             return {"T:0x1:_f": ("NEAR_MATCHING", "97.0", "7")}
@@ -164,7 +166,40 @@ def test_process_file_keeps_only_byte_neutral_removals(
     assert report.removed == [tool.Candidate("f.c", 4, "gone")]
     assert report.frame_affecting == [tool.Candidate("f.c", 3, "keep_frame")]
     assert (tmp_path / "f.c").read_text() == "int f(void)\n{\n\tint keep_frame;\n\treturn 0;\n}\n"
-    assert (tmp_path / tool.METADATA).read_text() == "format = 3\n"
+    assert meta.read_text() == "format = 3\n"
+
+
+def test_rows_passes_no_promote(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[list[str]] = []
+
+    def fake_subprocess_run(cmd: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+        seen.append(cmd)
+        return subprocess.CompletedProcess(
+            cmd,
+            0,
+            stdout=json.dumps(
+                {
+                    "targets": {
+                        "T": {
+                            "results": [
+                                {
+                                    "va": "0x1",
+                                    "symbol": "_f",
+                                    "status": "EXACT",
+                                    "similarity": 100.0,
+                                }
+                            ]
+                        }
+                    }
+                }
+            ),
+            stderr="",
+        )
+
+    monkeypatch.setattr(tool.subprocess, "run", fake_subprocess_run)
+    tool._rows(tmp_path, "f.c", 1.0)  # noqa: SLF001
+    assert len(seen) == 1
+    assert "--no-promote" in seen[0]
 
 
 def test_dry_run_cli_writes_nothing(tmp_path: Path) -> None:

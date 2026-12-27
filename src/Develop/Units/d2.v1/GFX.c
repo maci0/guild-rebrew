@@ -883,6 +883,131 @@ void d2_FillSurfaceConst(int dst_x, int dst_y, int w, int h, int src, int src_x,
 }
 
 #if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00478cb0 */
+/* ADDRESS: GOLDDE 0x00478cc0 */
+GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* pSrc, int flags)
+{
+	CreateSurfaceLocals loc;
+	GFX_SURFACE* s;
+	DWORD memory;
+
+	loc.ddck.dwColorSpaceLowValue = 0;
+	loc.ddck.dwColorSpaceHighValue = 0;
+
+	s = (GFX_SURFACE*) m_alloc(0x40, "gfx:gfx_CreateSurface:s");
+	if (s == 0) {
+		return 0;
+	}
+
+	*s = *pSrc;
+
+	if ((flags & 4) != 0) {
+		s->borrowed = 1;
+	}
+	if ((flags & 1) != 0) {
+		s->bpp = (unsigned char) DialogArgument1;
+	}
+
+	if (s->handle == 0 && s->borrowed == 0 && (flags & 2) == 0) {
+		s->bits = m_alloc(s->height * (s->pitch_bytes = (s->bpp >> 3) * s->width), "gfx:gfx_CreateSurface:s->data");
+	}
+
+	if (s->borrowed != 0 && s->handle != 0) {
+		loc.ddsd2.dwSize = 0x7c;
+		s->handle->vtbl->GetSurfaceDesc(s->handle, &loc.ddsd2);
+		s->height = (int) loc.ddsd2.dwHeight;
+		s->width = (int) loc.ddsd2.dwWidth;
+		s->bpp = (unsigned char) loc.ddsd2.ddpfPixelFormat.dwRGBBitCount;
+		s->pitch_bytes = (int) loc.ddsd2.lPitch;
+		s->bits = 0;
+	}
+
+	if ((flags & 2) != 0 && s->borrowed == 0) {
+		memset(&loc.ddsd, 0, sizeof(loc.ddsd));
+		loc.ddsd.dwSize = 0x7c;
+
+		if ((flags & 1) != 0) {
+			((GFX_HANDLE*) dd_BackBuffer)->vtbl->GetSurfaceDesc((GFX_HANDLE*) dd_BackBuffer, &loc.ddsd);
+			loc.ddsd.dwFlags = 0x1007;
+			if (flags & 8) {
+				loc.ddsd.dwCaps = 0x840;
+			}
+			else {
+				loc.ddsd.dwCaps = 0x40;
+			}
+			loc.ddsd.dwHeight = (DWORD) s->height;
+			loc.ddsd.dwWidth = (DWORD) s->width;
+		}
+		else {
+			loc.ddsd.dwFlags = 0x1007;
+			if (flags & 8) {
+				memory = 0x800;
+			}
+			else {
+				memory = 0;
+			}
+			loc.ddsd.dwCaps = memory | 0x40;
+			loc.ddsd.dwHeight = (DWORD) s->height;
+			loc.ddsd.dwWidth = (DWORD) s->width;
+			loc.ddsd.ddpfPixelFormat.dwSize = 0x20;
+			switch (s->bpp) {
+			case 8:
+				loc.ddsd.ddpfPixelFormat.dwFlags = 0x60;
+				break;
+			case 15:
+				loc.ddsd.ddpfPixelFormat.dwFlags = 0x40;
+				loc.ddsd.ddpfPixelFormat.dwRBitMask = 0x7c00;
+				loc.ddsd.ddpfPixelFormat.dwGBitMask = 0x3e0;
+				loc.ddsd.ddpfPixelFormat.dwBBitMask = 0x1f;
+				loc.ddsd.ddpfPixelFormat.dwRGBAlphaBitMask = 0;
+				break;
+			case 16:
+				loc.ddsd.ddpfPixelFormat.dwFlags = 0x40;
+				loc.ddsd.ddpfPixelFormat.dwRBitMask = 0xf800;
+				loc.ddsd.ddpfPixelFormat.dwGBitMask = 0x7e0;
+				loc.ddsd.ddpfPixelFormat.dwBBitMask = 0x1f;
+				loc.ddsd.ddpfPixelFormat.dwRGBAlphaBitMask = 0;
+				break;
+			}
+			loc.ddsd.ddpfPixelFormat.dwRGBBitCount = (DWORD) s->bpp;
+		}
+
+		d3d_LastResult =
+			(int) ((GFX_DDRAW*) dd_DD)->vtbl->CreateSurface((GFX_DDRAW*) dd_DD, &loc.ddsd, &loc.dd_DDSOne, 0);
+		if (d3d_LastResult != 0) {
+			d3d_LogResultError(
+				"D:\\develop\\Units\\d2.v1\\GFX.C",
+				0x43f,
+				"dd_DD->lpVtbl->CreateSurface( dd_DD, &ddsd, &dd_DDSOne, NULL )"
+			);
+		}
+
+		dd_SetSurfaceStringTag(loc.dd_DDSOne, "gfx_CreateSurface", 0);
+		s->handle = loc.dd_DDSOne;
+
+		loc.dd_DDSOne->vtbl->SetColorKey(loc.dd_DDSOne, 8, &loc.ddck);
+
+		if (loc.dd_DDSOne == 0) {
+			m_FreeTracked(s);
+			return 0;
+		}
+
+		loc.ddsd2.dwSize = 0x7c;
+		s->handle->vtbl->GetSurfaceDesc(s->handle, &loc.ddsd2);
+		s->height = (int) loc.ddsd2.dwHeight;
+		s->width = (int) loc.ddsd2.dwWidth;
+		s->bpp = (unsigned char) loc.ddsd2.ddpfPixelFormat.dwRGBBitCount;
+		s->pitch_bytes = (int) loc.ddsd2.lPitch;
+	}
+
+	s->clip_left = 0;
+	s->pitch = s->pitch_bytes / (s->bpp >> 3);
+	s->clip_right = pSrc->width;
+	s->clip_top = 0;
+	s->clip_bottom = pSrc->height;
+	return s;
+}
+
 /* ADDRESS: GOLD 0x00478fb0 */
 /* ADDRESS: GOLDDE 0x00478fc0 */
 int d2_ReleaseSurface(GFX_SURFACE* surface)
@@ -2015,132 +2140,6 @@ __inline static void d2_ReadTextureDesc(GFX_SURFACE* tex)
 	}
 	tex->bits = 0;
 	tex->valid = 0;
-}
-
-#else
-/* ADDRESS: GOLD 0x00478cb0 */
-/* ADDRESS: GOLDDE 0x00478cc0 */
-GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* pSrc, int flags)
-{
-	CreateSurfaceLocals loc;
-	GFX_SURFACE* s;
-	DWORD memory;
-
-	loc.ddck.dwColorSpaceLowValue = 0;
-	loc.ddck.dwColorSpaceHighValue = 0;
-
-	s = (GFX_SURFACE*) m_alloc(0x40, "gfx:gfx_CreateSurface:s");
-	if (s == 0) {
-		return 0;
-	}
-
-	*s = *pSrc;
-
-	if ((flags & 4) != 0) {
-		s->borrowed = 1;
-	}
-	if ((flags & 1) != 0) {
-		s->bpp = (unsigned char) DialogArgument1;
-	}
-
-	if (s->handle == 0 && s->borrowed == 0 && (flags & 2) == 0) {
-		s->bits = m_alloc(s->height * (s->pitch_bytes = (s->bpp >> 3) * s->width), "gfx:gfx_CreateSurface:s->data");
-	}
-
-	if (s->borrowed != 0 && s->handle != 0) {
-		loc.ddsd2.dwSize = 0x7c;
-		s->handle->vtbl->GetSurfaceDesc(s->handle, &loc.ddsd2);
-		s->height = (int) loc.ddsd2.dwHeight;
-		s->width = (int) loc.ddsd2.dwWidth;
-		s->bpp = (unsigned char) loc.ddsd2.ddpfPixelFormat.dwRGBBitCount;
-		s->pitch_bytes = (int) loc.ddsd2.lPitch;
-		s->bits = 0;
-	}
-
-	if ((flags & 2) != 0 && s->borrowed == 0) {
-		memset(&loc.ddsd, 0, sizeof(loc.ddsd));
-		loc.ddsd.dwSize = 0x7c;
-
-		if ((flags & 1) != 0) {
-			((GFX_HANDLE*) dd_BackBuffer)->vtbl->GetSurfaceDesc((GFX_HANDLE*) dd_BackBuffer, &loc.ddsd);
-			loc.ddsd.dwFlags = 0x1007;
-			if (flags & 8) {
-				loc.ddsd.dwCaps = 0x840;
-			}
-			else {
-				loc.ddsd.dwCaps = 0x40;
-			}
-			loc.ddsd.dwHeight = (DWORD) s->height;
-			loc.ddsd.dwWidth = (DWORD) s->width;
-		}
-		else {
-			loc.ddsd.dwFlags = 0x1007;
-			if (flags & 8) {
-				memory = 0x800;
-			}
-			else {
-				memory = 0;
-			}
-			loc.ddsd.dwCaps = memory | 0x40;
-			loc.ddsd.dwHeight = (DWORD) s->height;
-			loc.ddsd.dwWidth = (DWORD) s->width;
-			loc.ddsd.ddpfPixelFormat.dwSize = 0x20;
-			switch (s->bpp) {
-			case 8:
-				loc.ddsd.ddpfPixelFormat.dwFlags = 0x60;
-				break;
-			case 15:
-				loc.ddsd.ddpfPixelFormat.dwFlags = 0x40;
-				loc.ddsd.ddpfPixelFormat.dwRBitMask = 0x7c00;
-				loc.ddsd.ddpfPixelFormat.dwGBitMask = 0x3e0;
-				loc.ddsd.ddpfPixelFormat.dwBBitMask = 0x1f;
-				loc.ddsd.ddpfPixelFormat.dwRGBAlphaBitMask = 0;
-				break;
-			case 16:
-				loc.ddsd.ddpfPixelFormat.dwFlags = 0x40;
-				loc.ddsd.ddpfPixelFormat.dwRBitMask = 0xf800;
-				loc.ddsd.ddpfPixelFormat.dwGBitMask = 0x7e0;
-				loc.ddsd.ddpfPixelFormat.dwBBitMask = 0x1f;
-				loc.ddsd.ddpfPixelFormat.dwRGBAlphaBitMask = 0;
-				break;
-			}
-			loc.ddsd.ddpfPixelFormat.dwRGBBitCount = (DWORD) s->bpp;
-		}
-
-		d3d_LastResult =
-			(int) ((GFX_DDRAW*) dd_DD)->vtbl->CreateSurface((GFX_DDRAW*) dd_DD, &loc.ddsd, &loc.dd_DDSOne, 0);
-		if (d3d_LastResult != 0) {
-			d3d_LogResultError(
-				"D:\\develop\\Units\\d2.v1\\GFX.C",
-				0x43f,
-				"dd_DD->lpVtbl->CreateSurface( dd_DD, &ddsd, &dd_DDSOne, NULL )"
-			);
-		}
-
-		dd_SetSurfaceStringTag(loc.dd_DDSOne, "gfx_CreateSurface", 0);
-		s->handle = loc.dd_DDSOne;
-
-		loc.dd_DDSOne->vtbl->SetColorKey(loc.dd_DDSOne, 8, &loc.ddck);
-
-		if (loc.dd_DDSOne == 0) {
-			m_FreeTracked(s);
-			return 0;
-		}
-
-		loc.ddsd2.dwSize = 0x7c;
-		s->handle->vtbl->GetSurfaceDesc(s->handle, &loc.ddsd2);
-		s->height = (int) loc.ddsd2.dwHeight;
-		s->width = (int) loc.ddsd2.dwWidth;
-		s->bpp = (unsigned char) loc.ddsd2.ddpfPixelFormat.dwRGBBitCount;
-		s->pitch_bytes = (int) loc.ddsd2.lPitch;
-	}
-
-	s->clip_left = 0;
-	s->pitch = s->pitch_bytes / (s->bpp >> 3);
-	s->clip_right = pSrc->width;
-	s->clip_top = 0;
-	s->clip_bottom = pSrc->height;
-	return s;
 }
 
 #endif

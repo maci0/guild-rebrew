@@ -208,11 +208,13 @@ typedef struct CONTROL_QUEUEBUFFERS {
 #if defined(REBREW_GOLD)
 	unsigned char reserved_fd0[4];
 	INPUT_SYSTEM* io_DInputApi;
+	HWND io_InputHwnd;
 #endif
 } CONTROL_QUEUEBUFFERS;
 #if defined(REBREW_GOLD)
-typedef char check_control_QueueBuffers_size[sizeof(CONTROL_QUEUEBUFFERS) == 4056 ? 1 : -1];
+typedef char check_control_QueueBuffers_size[sizeof(CONTROL_QUEUEBUFFERS) == 4060 ? 1 : -1];
 typedef char check_control_QueueBuffers_io_DInputApi_off[offsetof(CONTROL_QUEUEBUFFERS, io_DInputApi) == 4052 ? 1 : -1];
+typedef char check_control_QueueBuffers_io_InputHwnd_off[offsetof(CONTROL_QUEUEBUFFERS, io_InputHwnd) == 4056 ? 1 : -1];
 #else
 typedef char check_control_QueueBuffers_size[sizeof(CONTROL_QUEUEBUFFERS) == 4048 ? 1 : -1];
 #endif
@@ -233,6 +235,7 @@ typedef char check_io_LastKeyCode_size[sizeof(io_LastKeyCode) == 1 ? 1 : -1];
 
 #if defined(REBREW_GOLD)
 #define io_DInputApi control_QueueBuffers.io_DInputApi
+#define io_InputHwnd control_QueueBuffers.io_InputHwnd
 #else
 extern INPUT_SYSTEM* io_DInputApi;
 typedef char check_io_DInputApi_size[sizeof(io_DInputApi) == 4 ? 1 : -1];

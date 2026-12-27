@@ -392,7 +392,7 @@ void ch_EnsureCharacterMeshes(char* character)
 		d3_InflateObject(object);
 	}
 }
-#elif !defined(REBREW_GOLDDETL)
+#else
 /* Prevent MSVC 6 from eliminating calls to this empty stub in later callers. */
 /* ADDRESS: GOLDTL 0x00402aa0 */
 void ch_EnsureCharacterMeshes(char* character)

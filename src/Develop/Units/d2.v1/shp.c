@@ -13,12 +13,10 @@
 
 #include <stdio.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
-#if !defined(REBREW_GOLDDETL)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdlib.h>
 #include "Develop/Units/d2.v1/shp_shape_header.h"
 #include "Develop/Units/Error/error_message.h"
-#endif
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object.h"
@@ -227,8 +225,6 @@ extern unsigned char dd_BlueLoss;
 extern unsigned char dd_RedShift;
 extern unsigned char dd_GreenShift;
 extern unsigned char dd_BlueShift;
-extern unsigned short shp_ColorMask16;
-extern unsigned int shp_ColorMask32;
 #if !defined(REBREW_GOLD)
 extern unsigned int shp_FillColor32;
 #endif
@@ -256,10 +252,12 @@ int d2_PackColorForPixelFormat(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPO
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+unsigned short shp_LoadedPalette16[256];
+#endif
+#if !defined(REBREW_GOLD)
 void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
 int d2_DrawAlternateScaledSpriteNoop(int x, int y, char* surface, char* entry, int scale);
 unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned short* spr, unsigned int zoom);
-unsigned short shp_LoadedPalette16[256];
 #endif
 
 unsigned int shp_KeyColorRedMask = 0xff0000;
@@ -380,9 +378,9 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	shp_RenderStateReady = 1;
 	mask = (((1U << (7 - dd_BlueLoss)) - 1) << blueShift) | (((1U << (7 - dd_GreenLoss)) - 1) << greenShift) |
 		   (((1U << (7 - dd_RedLoss)) - 1) << redShift);
-	shp_ColorMask16 = mask;
-	wideMask = shp_ColorMask16;
-	shp_ColorMask32 = (wideMask << 16) | wideMask;
+	shp_blit_Data.shp_HalfPixelMask16 = mask;
+	wideMask = shp_blit_Data.shp_HalfPixelMask16;
+	shp_Storage.shp_HalfPixelMask32 = (wideMask << 16) | wideMask;
 	sprintf(message, "HighBitMask:%i rShift:%i gShift:%i bShift:%i", (int) wideMask, redShift, greenShift, blueShift);
 #else
 	shp_Storage.shp_ShapeBlendMode = blendMode;
@@ -417,7 +415,6 @@ void vfs_ResourceShutdownNoop(void)
 }
 #endif
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLD 0x00479f00 */
 /* ADDRESS: GOLDTL 0x00477560 */
 /* ADDRESS: GOLDDE 0x00479f10 */
@@ -1280,9 +1277,6 @@ unsigned int* d2_GrabBit8(
 	return out;
 }
 
-#endif
-
-#if !defined(REBREW_GOLDDETL)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047b210 */
 /* ADDRESS: GOLDDE 0x0047b220 */
@@ -2403,8 +2397,6 @@ void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 	return bank;
 }
 
-#endif
-
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00479830 */
 int d2_LoadPackedPalette16(unsigned char* src)
@@ -2637,7 +2629,6 @@ int d2_RemoveShapeFromBank(Bank_d2_SetShapeBankPalette* b, int idx)
 	return 1;
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00479af0 */
 int shp_ShowShapeFromBank(int x, int y, int surface, Bank_d2_SetShapeBankPalette* bank, int idx)
 {
@@ -2737,9 +2728,7 @@ int shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int sha
 	return result;
 }
 #endif
-#endif
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00479d70 */
 /* ADDRESS: GOLDDE 0x0047c970 */
 int shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank_d2_SetShapeBankPalette* bank, int idx)
@@ -2781,7 +2770,6 @@ int shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank_d2_SetShapeBankPa
 	sh[0xd] = saved_mode;
 	return 1;
 }
-#endif
 
 /* ADDRESS: GOLDTL 0x00479e00 */
 /* ADDRESS: GOLDDETL 0x004692b0 */
@@ -2801,7 +2789,6 @@ void d2_SetActiveTextColor(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT
 #endif
 }
 
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00479e40 */
 /* ADDRESS: GOLDDE 0x0047ca40 */
 int shp_ShowShapeFromBankWithMode(void* x, void* y, int surface, char* record, int entryIndex)
@@ -2843,7 +2830,6 @@ int shp_ShowShapeFromBankWithMode(void* x, void* y, int surface, char* record, i
 	entry[0xd] = saved;
 	return 1;
 }
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047cad0 */
@@ -2864,7 +2850,6 @@ int d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char ind
 }
 
 #else
-#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00479ed0 */
 int shp_ShowShapeFromBankRle(int x, int y, int surface, char* h, int idx)
 {
@@ -2898,7 +2883,6 @@ int shp_SuppressBankEntryDraw(int x, int y, int surface, char* h, int idx)
 	e[0xd] = save;
 	return 1;
 }
-#endif
 
 /* ADDRESS: GOLDTL 0x00479f70 */
 char* d2_LoadShapeBank(const char* bank_path)

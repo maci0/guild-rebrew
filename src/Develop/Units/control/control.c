@@ -280,7 +280,9 @@ int io_ClickOriginY = 0;
 int io_LeftDoubleClickTick = 0;
 int io_RepeatKeyScancode = 0;
 
+#if !defined(REBREW_GOLD)
 HWND io_InputHwnd;
+#endif
 IO_MOUSETABLE io_MouseTable;
 CONTROL_BUTTONSTORE control_ButtonStore;
 CONTROL_QUEUEBUFFERS control_QueueBuffers;

@@ -576,10 +576,10 @@ typedef struct D3D_ZBUFFER_STATE {
 	D3D_TEX_FORMATS used;
 	D3D_RENDER_OPTIONS applied;
 } D3D_ZBUFFER_STATE;
-typedef char check_d3d_ZBufferState_size[sizeof(D3D_ZBUFFER_STATE) == 92 ? 1 : -1];
-typedef char check_d3d_ZBufferState_used_off[offsetof(D3D_ZBUFFER_STATE, used) == 0 ? 1 : -1];
-typedef char check_d3d_ZBufferState_applied_off[offsetof(D3D_ZBUFFER_STATE, applied) == 80 ? 1 : -1];
-extern D3D_ZBUFFER_STATE d3d_ZBufferState;
+typedef char check_d3d_UsedZBufferFormat_size[sizeof(D3D_ZBUFFER_STATE) == 92 ? 1 : -1];
+typedef char check_d3d_UsedZBufferFormat_used_off[offsetof(D3D_ZBUFFER_STATE, used) == 0 ? 1 : -1];
+typedef char check_d3d_UsedZBufferFormat_applied_off[offsetof(D3D_ZBUFFER_STATE, applied) == 80 ? 1 : -1];
+extern D3D_ZBUFFER_STATE d3d_UsedZBufferFormat;
 extern int d3_ScreenHeight;
 extern int d3_ScreenWidth;
 #define D3_SCREEN_WIDTH d3_ScreenWidth
