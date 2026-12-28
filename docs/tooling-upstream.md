@@ -1,7 +1,7 @@
 # Tooling
 
 Use `uv run --frozen rebrew <command>` and its public APIs before adding a helper.
-`pyproject.toml` and `uv.lock` specify package pins (currently `rebrew==6.190.0`
+`pyproject.toml` and `uv.lock` specify package pins (currently `rebrew==6.194.0`
 and `recoverage==11.3.0`). Metadata uses dual SQLite+TOML replication
 (`read_backends = ["sqlite", "toml"]`, `write_backends = ["sqlite", "toml"]`),
 and compilation runs via the configured `unshare` execution backend inside
