@@ -7438,7 +7438,7 @@ void d2_ShowBardPoemDialog(void)
 			d3_EndCameraAndUiMode();
 			return;
 		}
-		msx_SetFadeDuration(0x3e8);
+		msx_SetFadeMsTime(0x3e8);
 		io_AppendText((char*) (0x1e2a), (int) rec->f_c + 1, e2);
 		sprintf(buf, "Gedichte_Announcement\\%s.mp3", ((char*) rec) + 0xe);
 		r = 0;

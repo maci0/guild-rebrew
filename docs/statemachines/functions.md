@@ -2027,8 +2027,6 @@ Game functions cited as the source of a machine.
 | `evt_StartShopIntroScript` | [Event scripts overview](machines/events/events-overview.md) | source | EXACT |
 | `evt_StartShopIntroScript` | [Shop greeting script start](machines/events/shop-intro-script-start.md) | source | EXACT |
 | `Exit` | [Server thread lifecycle (Init, Exit)](machines/server/server-thread-lifecycle.md) | source | EXACT |
-| `FadeMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
-| `FadeMasterVolume` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `fltx_CacheFind` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
 | `fltx_CacheGet` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
 | `fltx_CacheGetFree` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
@@ -3106,40 +3104,43 @@ Game functions cited as the source of a machine.
 | `main_WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
 | `mDDEnumCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
 | `msx_CloseWaveStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `msx_Exit` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
+| `msx_Fade` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `msx_Fade` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_FadeMasterVolumeIfTrackActive` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `msx_FadeTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_FadeTrack` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_FindActiveGroup` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_InitDrivers` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
-| `msx_InitDrivers` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `msx_Init` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
+| `msx_Init` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_OverrideMusicTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
+| `msx_PlayAmbient` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_PlayOrFadeTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
+| `msx_PlayTrackByHandle` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_PlayTrackByHandle` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
+| `msx_PlayTrackByName` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_PlayTrackByName` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `msx_PositionTracker` | [Music master volume fade](machines/audio/music-master-fade.md) | native | EXACT |
+| `msx_PositionTracker` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | native | EXACT |
+| `msx_PositionTracker` | [Music track fade ramp](machines/audio/music-track-fade.md) | native | EXACT |
 | `msx_RestoreMusicVolume` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
-| `msx_RunTrackThread` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Outdoor track selection by season](machines/audio/music-outdoor-track-select.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_SetFadeDuration` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_SetTrackVolume` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_ShutdownDrivers` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
-| `msx_StartAmbientTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_SetFadeMsTime` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
+| `msx_SetMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `msx_SetTrackVolumeByHandle` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Location track start](machines/audio/music-location-track-start.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_StartTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_StartTrack` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `msx_StartTrackFade` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_StartTrackFade` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_StartTrackInternal` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_StartTrackInternal` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_StopActiveSample` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | EXACT |
-| `msx_StopAmbientTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_StopAmbient` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_StopTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_UpdateTracks` | [Music master volume fade](machines/audio/music-master-fade.md) | native | EXACT |
-| `msx_UpdateTracks` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | native | EXACT |
-| `msx_UpdateTracks` | [Music track fade ramp](machines/audio/music-track-fade.md) | native | EXACT |
+| `msx_StopTrackByHandle` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_ThreadFunc` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `nt_ClearTraffic` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
 | `nt_CountTraffic` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
 | `nt_Exit` | [Client TCP connection to the server](machines/network/net-client-connection.md) | source | EXACT |
@@ -3334,7 +3335,6 @@ Game functions cited as the source of a machine.
 | `SetEmitterTextureMode` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
 | `SetEmitterTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
 | `SetEmitterTriggerOnce` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
-| `SetMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `sfx_CloseAllDigOutputs` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
 | `sfx_CloseAllDigOutputs` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
 | `sfx_CloseAllStreams` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |

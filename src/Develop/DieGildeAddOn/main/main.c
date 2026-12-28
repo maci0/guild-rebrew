@@ -456,7 +456,7 @@ void ctr_Update(void);
 void evt_Reset(void);
 void d3_ClearSceneState(void);
 int main_GetLanguage(void);
-void msx_SetFadeDuration(int);
+void msx_SetFadeMsTime(int);
 void d2_SetSlotVisibility(int, int);
 void gm_ResetHistoricalCursors(void);
 int d2_ShowCreditsScreen(void);
@@ -473,7 +473,7 @@ void sfx_Init(void);
 int sb_Init(int, int, int, int, int);
 void d3sndw_Init(int);
 int sb_LoadSampleBank(char*, int);
-void msx_InitDrivers(int, int, int);
+void msx_Init(int, int, int);
 void d3_ResetSceneContextIndices(void);
 void ch_Open(void);
 void ahm_ReloadAlchemyPrototypes(int);
@@ -861,7 +861,7 @@ void main_ShutdownGameModules(void)
 		d3snd_Exit();
 	}
 	if (msx_MusicEnabled != 0) {
-		msx_ShutdownDrivers();
+		msx_Exit();
 	}
 	if (d3snd_SoundEnabled != 0) {
 		sfx_Exit();
@@ -1651,9 +1651,9 @@ int main_OpenEngine(void)
 		main_PreloadSound(ini);
 	}
 	if (msx_MusicEnabled != 0) {
-		msx_InitDrivers(2, 0x10, 44100);
+		msx_Init(2, 0x10, 44100);
 		sprintf(path, "%smsx\\", main_GamePath);
-		SetTrackPath(path);
+		msx_SetRootPath(path);
 	}
 	msx_ApplyAudioSettings();
 	main_InitFrameRateTimer();
@@ -1808,9 +1808,9 @@ int main_OpenEngine(void)
 		main_PreloadSound(ini);
 	}
 	if (msx_MusicEnabled != 0) {
-		msx_InitDrivers(2, 0x10, 44100);
+		msx_Init(2, 0x10, 44100);
 		sprintf(path, "%smsx\\", main_GamePath);
-		SetTrackPath(path);
+		msx_SetRootPath(path);
 	}
 	msx_ApplyAudioSettings();
 	main_InitFrameProfile();
@@ -2798,13 +2798,13 @@ void main_Menue(void)
 	if (msx_MusicEnabled != 0) {
 		switch (rand() % 3) {
 		case 0:
-			d2_MenuMusicTrack = (Chan_14cc460*) msx_StartTrack("cd1\\Rittersleut.mp3", 1);
+			d2_MenuMusicTrack = (Chan_14cc460*) msx_PlayTrackByName("cd1\\Rittersleut.mp3", 1);
 			break;
 		case 1:
-			d2_MenuMusicTrack = (Chan_14cc460*) msx_StartTrack("cd1\\MauerUndTor.mp3", 1);
+			d2_MenuMusicTrack = (Chan_14cc460*) msx_PlayTrackByName("cd1\\MauerUndTor.mp3", 1);
 			break;
 		case 2:
-			d2_MenuMusicTrack = (Chan_14cc460*) msx_StartTrack("cd2\\KraeuterUndPhiolen.mp3", 1);
+			d2_MenuMusicTrack = (Chan_14cc460*) msx_PlayTrackByName("cd2\\KraeuterUndPhiolen.mp3", 1);
 			break;
 		}
 	}
@@ -2819,7 +2819,7 @@ void main_Menue(void)
 		10
 	);
 	io_LastKeyCode = 0;
-	msx_SetFadeDuration(2000);
+	msx_SetFadeMsTime(2000);
 	read_profile = GetPrivateProfileStringA;
 	do {
 		d2_UpdateRadioGroup(radio_group_id);
@@ -2933,14 +2933,14 @@ void main_Menue(void)
 			else if (d2_CurrentElementId == credits_button) {
 				d2_SetSlotVisibility(menu_window_id, 0);
 				if (msx_MusicEnabled != 0) {
-					msx_SetFadeDuration(1000);
-					msx_StartTrack("cd2\\ZumGutenEnd.mp3", 1);
+					msx_SetFadeMsTime(1000);
+					msx_PlayTrackByName("cd2\\ZumGutenEnd.mp3", 1);
 				}
 				d2_ShowCreditsScreen();
 				d2_SetSlotVisibility(menu_window_id, 1);
 				if (msx_MusicEnabled != 0) {
-					msx_SetFadeDuration(1000);
-					msx_StartTrackInternal((Chan_14cc460*) d2_MenuMusicTrack, 1);
+					msx_SetFadeMsTime(1000);
+					msx_PlayTrackByHandle((Chan_14cc460*) d2_MenuMusicTrack, 1);
 				}
 			}
 		}
@@ -2956,16 +2956,16 @@ void main_Menue(void)
 	d3_ClearSceneState();
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
-	msx_SetFadeDuration(1000);
+	msx_SetFadeMsTime(1000);
 	if (d2_MenuMusicTrack != 0) {
-		msx_StopTrack((Chan_14cc460*) d2_MenuMusicTrack, 1);
+		msx_StopTrackByHandle((Chan_14cc460*) d2_MenuMusicTrack, 1);
 		d2_SuppressOverlay = 1;
 		while (*((char*) d2_MenuMusicTrack + 0x104)) {
 			main_RunFrameLoop(0, hud_State.main_LoopFlags);
 		}
 		Sleep(1000);
 	}
-	msx_SetFadeDuration(5000);
+	msx_SetFadeMsTime(5000);
 }
 #else
 /* Frame pointer kept: the reference restores esp from ebp and homes every
@@ -3156,13 +3156,13 @@ void main_Menue(void)
 	if (msx_MusicEnabled != 0) {
 		switch (rand() % 3) {
 		case 0:
-			main_MenuMusicTrack = (int) msx_StartTrack("cd1\\Rittersleut.mp3", 1);
+			main_MenuMusicTrack = (int) msx_PlayTrackByName("cd1\\Rittersleut.mp3", 1);
 			break;
 		case 1:
-			main_MenuMusicTrack = (int) msx_StartTrack("cd1\\MauerUndTor.mp3", 1);
+			main_MenuMusicTrack = (int) msx_PlayTrackByName("cd1\\MauerUndTor.mp3", 1);
 			break;
 		case 2:
-			main_MenuMusicTrack = (int) msx_StartTrack("cd2\\KraeuterUndPhiolen.mp3", 1);
+			main_MenuMusicTrack = (int) msx_PlayTrackByName("cd2\\KraeuterUndPhiolen.mp3", 1);
 			break;
 		}
 	}
@@ -3177,7 +3177,7 @@ void main_Menue(void)
 		10
 	);
 	*(unsigned char*) &io_LastKeyCode = 0;
-	msx_SetFadeDuration(2000);
+	msx_SetFadeMsTime(2000);
 	read_profile = GetPrivateProfileStringA;
 	do {
 		d2_UpdateRadioGroup(setup_bytes_or_radio_group_id);
@@ -3291,14 +3291,14 @@ void main_Menue(void)
 			else if (d2_CurrentElementId == menu_button_ids[MENU_BUTTON_CREDITS]) {
 				d2_SetSlotVisibility(menu_window_id, 0);
 				if (msx_MusicEnabled != 0) {
-					msx_SetFadeDuration(1000);
-					msx_StartTrack("cd2\\ZumGutenEnd.mp3", 1);
+					msx_SetFadeMsTime(1000);
+					msx_PlayTrackByName("cd2\\ZumGutenEnd.mp3", 1);
 				}
 				d2_ShowCreditsScreen();
 				d2_SetSlotVisibility(menu_window_id, 1);
 				if (msx_MusicEnabled != 0) {
-					msx_SetFadeDuration(1000);
-					msx_StartTrackInternal((Chan_14cc460*) main_MenuMusicTrack, 1);
+					msx_SetFadeMsTime(1000);
+					msx_PlayTrackByHandle((Chan_14cc460*) main_MenuMusicTrack, 1);
 				}
 			}
 		}
@@ -3314,17 +3314,17 @@ void main_Menue(void)
 	d3_ClearSceneState();
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
-	msx_SetFadeDuration(1000);
+	msx_SetFadeMsTime(1000);
 	dialog_id_or_music_track = main_MenuMusicTrack;
 	if (dialog_id_or_music_track != 0) {
-		msx_StopTrack((Chan_14cc460*) dialog_id_or_music_track, 1);
+		msx_StopTrackByHandle((Chan_14cc460*) dialog_id_or_music_track, 1);
 		d2_SuppressOverlay = 1;
 		while (*(char*) (main_MenuMusicTrack + 0x104)) {
 			main_RunFrameLoop(0, hud_State.main_LoopFlags);
 		}
 		Sleep(1000);
 	}
-	msx_SetFadeDuration(5000);
+	msx_SetFadeMsTime(5000);
 }
 #endif
 
@@ -6488,7 +6488,7 @@ void gm_InitGameSession(void)
 		d3snd_CartSampleBank = sb_LoadSampleBank("objekte\\Transporter.sbf", 0);
 		d3snd_FootstepSampleBank = sb_LoadSampleBank("Lebewesen\\schritte.sbf", 1);
 	}
-	msx_SetFadeDuration(3000);
+	msx_SetFadeMsTime(3000);
 	d2_CreateEventBar();
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();

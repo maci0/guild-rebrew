@@ -304,7 +304,7 @@
         "cut_FindCutsceneById",
         "d2_ShowStatusBanner"
       ],
-      "doc": "main_RunFrameLoop:34: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:113: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:519: round end while d2_RunWorldHudLoop is on top.",
+      "doc": "main_RunFrameLoop:34: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:113: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:523: round end while d2_RunWorldHudLoop is on top.",
       "src": "main_RunFrameLoop:34"
     },
     {

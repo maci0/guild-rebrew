@@ -187,7 +187,7 @@
       "event": "key-pressed",
       "guard": "key == 1 && (flags & 0x2000)",
       "calls": [
-        "SetMasterVolume",
+        "msx_SetMasterVolume",
         "sb_SetMasterVolume",
         "d2_RunPauseOptionsMenu"
       ],
@@ -203,7 +203,7 @@
         "d2_RunChatConsole"
       ],
       "doc": "Enter opens the chat console, only in a network game and when no text field has the focus.",
-      "src": "main_RunFrameLoop:406"
+      "src": "main_RunFrameLoop:410"
     },
     {
       "from": "idle",
@@ -215,7 +215,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games, and ignored while the fast-forward dialog is already open (main_AdvanceDialogActive).",
-      "src": "main_RunFrameLoop:410"
+      "src": "main_RunFrameLoop:414"
     },
     {
       "from": "idle",
@@ -226,7 +226,7 @@
         "d2_PauseGameLoop"
       ],
       "doc": "Space pauses a single player game, unless the pause menu is already open.",
-      "src": "main_RunFrameLoop:424"
+      "src": "main_RunFrameLoop:428"
     },
     {
       "from": "idle",
@@ -291,28 +291,28 @@
       "to": "idle",
       "event": "done",
       "doc": "The pause menu closed; the previous volume is restored.",
-      "src": "main_RunFrameLoop:398"
+      "src": "main_RunFrameLoop:400"
     },
     {
       "from": "chat",
       "to": "idle",
       "event": "done",
       "doc": "The chat line has closed and keys work as shortcuts again.",
-      "src": "main_RunFrameLoop:407"
+      "src": "main_RunFrameLoop:411"
     },
     {
       "from": "end-round",
       "to": "idle",
       "event": "done",
       "doc": "The round end was requested or the fast-forward dialog closed.",
-      "src": "main_RunFrameLoop:421"
+      "src": "main_RunFrameLoop:425"
     },
     {
       "from": "pause",
       "to": "idle",
       "event": "done",
       "doc": "The player resumed the game.",
-      "src": "main_RunFrameLoop:426"
+      "src": "main_RunFrameLoop:430"
     },
     {
       "from": "screenshot",

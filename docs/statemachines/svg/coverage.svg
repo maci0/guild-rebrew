@@ -168,28 +168,28 @@
 <rect x="183" y="184" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>io_CopyTrailingDigits</title></rect>
 <text class="s" x="32" y="216">audio</text>
 <text class="n" x="948" y="216" text-anchor="end">22/22</text>
-<rect x="150" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>FadeMasterVolume</title></rect>
-<rect x="161" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>FindFreeTrack</title></rect>
-<rect x="172" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>FindTrackByName</title></rect>
-<rect x="183" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>SetMasterVolume</title></rect>
-<rect x="194" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>SetTrackPath</title></rect>
-<rect x="205" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>SetTrackVolume</title></rect>
-<rect x="216" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>StopTrackByName</title></rect>
-<rect x="227" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_FindActiveTrack</title></rect>
-<rect x="238" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_InitDrivers</title></rect>
+<rect x="150" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>FindFreeTrack</title></rect>
+<rect x="161" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>SetTrackVolume</title></rect>
+<rect x="172" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>StopTrackByName</title></rect>
+<rect x="183" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_Exit</title></rect>
+<rect x="194" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_Fade</title></rect>
+<rect x="205" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_FadeTrack</title></rect>
+<rect x="216" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_FindActiveTrack</title></rect>
+<rect x="227" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_FindTrack</title></rect>
+<rect x="238" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_Init</title></rect>
 <rect x="249" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_IsStreamIdle</title></rect>
-<rect x="260" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_RunTrackThread</title></rect>
-<rect x="271" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_SetAmbientVolume</title></rect>
-<rect x="282" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_SetFadeDuration</title></rect>
-<rect x="293" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_SetTrackVolume</title></rect>
-<rect x="304" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_ShutdownDrivers</title></rect>
-<rect x="315" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_StartAmbientTrack</title></rect>
-<rect x="326" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_StartTrack</title></rect>
-<rect x="337" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_StartTrackFade</title></rect>
-<rect x="348" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_StartTrackInternal</title></rect>
-<rect x="359" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_StopAmbientTrack</title></rect>
-<rect x="370" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_StopTrack</title></rect>
-<rect x="381" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_UpdateTracks</title></rect>
+<rect x="260" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_PlayAmbient</title></rect>
+<rect x="271" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_PlayTrackByHandle</title></rect>
+<rect x="282" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_PlayTrackByName</title></rect>
+<rect x="293" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_PositionTracker</title></rect>
+<rect x="304" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_SetAmbientMasterVolume</title></rect>
+<rect x="315" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_SetFadeMsTime</title></rect>
+<rect x="326" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_SetMasterVolume</title></rect>
+<rect x="337" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_SetRootPath</title></rect>
+<rect x="348" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_SetTrackVolumeByHandle</title></rect>
+<rect x="359" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_StopAmbient</title></rect>
+<rect x="370" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_StopTrackByHandle</title></rect>
+<rect x="381" y="207" width="9" height="9" rx="1.5" fill="#e3b44b"><title>msx_ThreadFunc</title></rect>
 <text class="s" x="32" y="239">characters</text>
 <text class="n" x="948" y="239" text-anchor="end">3/3</text>
 <rect x="150" y="230" width="9" height="9" rx="1.5" fill="#e3b44b"><title>ch_UpdateHeldObjectAttachment</title></rect>

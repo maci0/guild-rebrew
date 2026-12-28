@@ -97,7 +97,7 @@
       ],
       "calls": [
         "sb_SetMasterVolume",
-        "SetMasterVolume",
+        "msx_SetMasterVolume",
         "sb_PlayByName"
       ],
       "doc": "The mixer volumes follow the sliders and a test sample lets the player hear the music level. The flag holds the handle sb_PlayByName returns, so later frames retry the sample only if that handle was 0.",
@@ -109,7 +109,7 @@
       "event": "drag-music",
       "calls": [
         "sb_SetMasterVolume",
-        "SetMasterVolume"
+        "msx_SetMasterVolume"
       ],
       "doc": "The mixer volumes follow the sliders. The test sample is not started again.",
       "src": "d2_ShowSoundOptions:88"
@@ -120,7 +120,7 @@
       "event": "drag-volume",
       "calls": [
         "sb_SetMasterVolume",
-        "SetMasterVolume"
+        "msx_SetMasterVolume"
       ],
       "doc": "Music and effect volume are recomputed as their slider value times master value / 100 and applied live. Dragging the voice slider also triggers this, but the voice level itself is not applied here.",
       "src": "d2_ShowSoundOptions:88"

@@ -4073,7 +4073,7 @@ void cut_RunCombatFlightOutro(void)
 	char* p;
 
 	if (tp_cut_CombatAmbientTrack != 0) {
-		msx_StopAmbientTrack(tp_cut_CombatAmbientTrack);
+		msx_StopAmbient(tp_cut_CombatAmbientTrack);
 	}
 	hud_State.main_LoopFlags = 0x7d6c6;
 	d2_SuppressOverlay = 1;
@@ -8610,10 +8610,10 @@ void cut_RunTacticalCombat(int arg)
 	((void (*)(int)) d2_InitCombatHud)(arg);
 	tp_cut_CombatAmbientTrack = 0;
 	if (r < 0x32) {
-		tp_cut_CombatAmbientTrack = msx_StartAmbientTrack("Athmos\\Kampfathmo_1.mp3", 0xb);
+		tp_cut_CombatAmbientTrack = msx_PlayAmbient("Athmos\\Kampfathmo_1.mp3", 0xb);
 	}
 	else {
-		tp_cut_CombatAmbientTrack = msx_StartAmbientTrack("Athmos\\Kampfathmo_2.mp3", 0xb);
+		tp_cut_CombatAmbientTrack = msx_PlayAmbient("Athmos\\Kampfathmo_2.mp3", 0xb);
 	}
 	cut_TacticalCombatPaused = 0;
 	while (main_RunFrameLoop((int) cut_RunTacticalCombat, 0xfd6c6) != 0) {

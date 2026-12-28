@@ -4438,62 +4438,62 @@
   {
     "va": 4339568,
     "size": 182,
-    "name": "fcn.00423770"
+    "name": "msx_ThreadFunc"
   },
   {
     "va": 4339760,
     "size": 176,
-    "name": "fcn.00423830"
+    "name": "msx_Init"
   },
   {
     "va": 4339936,
     "size": 77,
-    "name": "fcn.004238e0"
+    "name": "msx_Exit"
   },
   {
     "va": 4340016,
     "size": 98,
-    "name": "fcn.00423930"
+    "name": "msx_SetTrackVolumeByHandle"
   },
   {
     "va": 4340128,
     "size": 168,
-    "name": "fcn.004239a0"
+    "name": "msx_SetMasterVolume"
   },
   {
     "va": 4340304,
     "size": 59,
-    "name": "fcn.00423a50"
+    "name": "msx_SetAmbientMasterVolume"
   },
   {
     "va": 4340368,
     "size": 160,
-    "name": "fcn.00423a90"
+    "name": "msx_PlayTrackByName"
   },
   {
     "va": 4340528,
     "size": 704,
-    "name": "fcn.00423b30"
+    "name": "msx_PlayTrackByHandle"
   },
   {
     "va": 4341232,
     "size": 128,
-    "name": "fcn.00423df0"
+    "name": "msx_StopTrackByHandle"
   },
   {
     "va": 4341360,
     "size": 10,
-    "name": "fcn.00423e70"
+    "name": "msx_SetFadeMsTime"
   },
   {
     "va": 4341376,
     "size": 791,
-    "name": "fcn.00423e80"
+    "name": "msx_PositionTracker"
   },
   {
     "va": 4342176,
     "size": 175,
-    "name": "fcn.004241a0",
+    "name": "msx_Fade",
     "extent_history": [
       {
         "old_size": 176,
@@ -4507,7 +4507,7 @@
   {
     "va": 4342352,
     "size": 112,
-    "name": "fcn.00424250"
+    "name": "msx_FindTrack"
   },
   {
     "va": 4342464,
@@ -4522,22 +4522,22 @@
   {
     "va": 4342640,
     "size": 81,
-    "name": "fcn.00424370"
+    "name": "msx_FadeTrack"
   },
   {
     "va": 4342736,
     "size": 22,
-    "name": "fcn.004243d0"
+    "name": "msx_SetRootPath"
   },
   {
     "va": 4342768,
     "size": 192,
-    "name": "fcn.004243f0"
+    "name": "msx_PlayAmbient"
   },
   {
     "va": 4342960,
     "size": 82,
-    "name": "fcn.004244b0"
+    "name": "msx_StopAmbient"
   },
   {
     "va": 4343056,

@@ -217,7 +217,7 @@
         "d2_SetElementEnabled",
         "d2_PauseTutorialUpdates",
         "d2_CreateRadioGroup",
-        "msx_SetAmbientVolume",
+        "msx_SetAmbientMasterVolume",
         "snd_StopMarketAmbient"
       ],
       "doc": "The menu opens. A screenshot for the save preview is captured first, the seven buttons are built, load and save are greyed out where the game mode forbids them, the clock stops in single player and the market ambience goes silent."
@@ -390,7 +390,7 @@
         "d2_RestoreHudAfterPause",
         "d2_ClearRadioGroup",
         "d2_DestroyForm",
-        "msx_SetAmbientVolume",
+        "msx_SetAmbientMasterVolume",
         "snd_PlayMarketAmbient",
         "d2_ResumeTutorialUpdates"
       ],

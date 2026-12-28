@@ -353,7 +353,7 @@
         "outcome = 3"
       ],
       "calls": [
-        "msx_StopAmbientTrack",
+        "msx_StopAmbient",
         "evt_OpenScript",
         "evt_RunScript",
         "evt_WaitAndCancelScript",

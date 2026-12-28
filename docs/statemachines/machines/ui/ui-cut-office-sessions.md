@@ -128,7 +128,7 @@ stateDiagram-v2
 | 2 | Human holders in this group? | automatic | `!has_humans` | Silent resolution | Only computer characters hold offices here, so no scene is staged. |  | `amt_GetOfficeGroupHumanFlags` | `0x004daaa6` |
 | 3 | Human holders in this group? | automatic |  | Build participant list and session form | At least one human holds an office in this group, so the session is staged. | `motions_left = motions`<br>`vacancies_left = vacancies`<br>`scene_on = 0` | `cm_WaitNetworkSyncBanner` `d2_LoadForm` `d2_SetFormVisibility` `d2_CenterForm` | `0x004dac59` |
 | 4 | Silent resolution | step |  | More groups? | The host decides all applications of this group at once. Other machines do nothing. |  | `amt_ResolveOfficeApplications` | `0x004daae4` |
-| 5 | Build participant list and session form | step | `motions_left > 0` | Fly into the session room | There is a dismissal motion to hear, so the session room is entered now. | `scene_on = 1` | `cut_StartSceneCutscene` `msx_StartAmbientTrack` `evt_StartGfxScript` | `0x004dacc0` |
+| 5 | Build participant list and session form | step | `motions_left > 0` | Fly into the session room | There is a dismissal motion to hear, so the session room is entered now. | `scene_on = 1` | `cut_StartSceneCutscene` `msx_PlayAmbient` `evt_StartGfxScript` | `0x004dacc0` |
 | 6 | Build participant list and session form | step |  | More vacant offices? | No motion in this group. The vacancies come next. |  |  | `0x004dadd8` |
 | 7 | Fly into the session room | step |  | More dismissal motions? | The camera flight into the room has finished. |  | `cut_WaitForScript` `cm_WaitNetworkSyncBanner` | `0x004dadc6` |
 | 8 | More dismissal motions? | automatic | `motions_left > 0` | Present the motion | The next slot is opened if amt_IsCandidateInOffice accepts it: slot status 2, the accused holder alive, and the accuser alive, not jailed and still holding an office of this group. Skipping other slots is not modelled as its own branch. |  | `amt_IsCandidateInOffice` `d2_LoadForm` `d2_DrawPersonCard` `d2_UpdateVoteTallyIcons` | `0x004dae26` |
@@ -139,7 +139,7 @@ stateDiagram-v2
 | 13 | Count the votes | automatic |  | Office holder stays | The dismissal fails. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and +5 for an abstention. | `commands += is_host` | `cut_rnd` `cut_WaitMilliseconds` `cm_RequestCopyEntityData` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004db44e` |
 | 14 | Office holder dismissed | step |  | More dismissal motions? | The motion forms are removed and the next motion is looked at. | `motions_left--` | `d2_DestroyForm` `cut_WaitMilliseconds` `cm_WaitNetworkSyncBanner` | `0x004db5a7` |
 | 15 | Office holder stays | step |  | More dismissal motions? | The motion forms are removed and the next motion is looked at. | `motions_left--` | `d2_DestroyForm` `cut_WaitMilliseconds` `cm_WaitNetworkSyncBanner` | `0x004db5a7` |
-| 16 | More vacant offices? | automatic | `vacancies_left > 0 && !scene_on` | Fly into the session room (late) | There are offices to fill and the room has not been entered yet. |  | `cut_StartSceneCutscene` `msx_StartAmbientTrack` `evt_StartGfxScript` | `0x004db64c` |
+| 16 | More vacant offices? | automatic | `vacancies_left > 0 && !scene_on` | Fly into the session room (late) | There are offices to fill and the room has not been entered yet. |  | `cut_StartSceneCutscene` `msx_PlayAmbient` `evt_StartGfxScript` | `0x004db64c` |
 | 17 | More vacant offices? | automatic | `vacancies_left > 0` | Present the candidates | The next vacant office is opened. Voters are the participants for whom this office is the next career step and who are not jailed. |  | `amt_IsNextOfficeStep` `d2_LoadForm` `d2_DrawPersonCard` | `0x004db817` |
 | 18 | More vacant offices? | automatic |  | Leave the session room | No vacancy is left in this group. |  |  | `0x004dc11e` |
 | 19 | Fly into the session room (late) | step |  | Present the candidates | The camera flight has finished and the first vacancy is presented. | `scene_on = 1` | `cut_WaitForScript` `cm_WaitNetworkSyncBanner` `d2_LoadForm` | `0x004db756` |
@@ -159,7 +159,7 @@ stateDiagram-v2
 | 33 | Leave the session room | step |  | More groups? | The room is left. Fade and exit script run only if the scene was started. |  | `cut_FadeToBlack` `cut_WaitMilliseconds` `evt_StartGfxScript` `cut_WaitForScriptExit` `cut_CleanupCutscene` `d2_DestroyForm` | `0x004dc14e` |
 | 34 | More groups? | automatic | `group < 5` | Collect office slots of the group | The next office group is processed. | `group++` |  | `0x004daa42` |
 | 35 | More groups? | automatic |  | Finish | The yearly sessions of all six office groups are over, so the closing steps follow. |  |  | `0x004dc1bf` |
-| 36 | Finish | step |  | Sessions over | Resources are released and the game returns to the normal round flow. |  | `amt_SyncAllOfficeSlots` `cut_UnloadSampleBank` `msx_StopAmbientTrack` `msx_RestoreMusicIfAllowed` `d2_DispatchTutorialInput` | `0x004dc20e` |
+| 36 | Finish | step |  | Sessions over | Resources are released and the game returns to the normal round flow. |  | `amt_SyncAllOfficeSlots` `cut_UnloadSampleBank` `msx_StopAmbient` `msx_RestoreMusicIfAllowed` `d2_DispatchTutorialInput` | `0x004dc20e` |
 
 ## Events
 

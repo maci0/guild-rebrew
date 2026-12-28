@@ -673,7 +673,7 @@ void cut_RunOfficeSessions(char* event)
 
 				cut_StartSceneCutscene(sitzung[gruppen_index]);
 				if (ambient_handle == 0) {
-					ambient_handle = (int) msx_StartAmbientTrack("Athmos\\Athmo_sitzung.mp3", 0x40);
+					ambient_handle = (int) msx_PlayAmbient("Athmos\\Athmo_sitzung.mp3", 0x40);
 				}
 				for (i = 0; i < teilnehmer_zahl; i++) {
 					kopf_set = gm_SelectEntityHeadSet(teilnehmer[i]->index);
@@ -929,7 +929,7 @@ void cut_RunOfficeSessions(char* event)
 
 				cut_StartSceneCutscene(sitzung[gruppen_index]);
 				if (ambient_handle == 0) {
-					ambient_handle = (int) msx_StartAmbientTrack("Athmos\\Athmo_sitzung.mp3", 0x40);
+					ambient_handle = (int) msx_PlayAmbient("Athmos\\Athmo_sitzung.mp3", 0x40);
 				}
 				for (i = 0; i < teilnehmer_zahl; i++) {
 					kopf_set = gm_SelectEntityHeadSet(teilnehmer[i]->index);
@@ -1214,7 +1214,7 @@ void cut_RunOfficeSessions(char* event)
 	cut_UnloadSampleBank((char*) absetzung_bank);
 	cut_UnloadSampleBank((char*) amtswahl_bank);
 	if (ambient_handle != 0) {
-		msx_StopAmbientTrack((Chan_14cc460*) ambient_handle);
+		msx_StopAmbient((Chan_14cc460*) ambient_handle);
 	}
 	msx_RestoreMusicIfAllowed();
 	memcpy(event, event_copy, 0x114);
@@ -1927,7 +1927,7 @@ void cut_RunProzess(char* event_arg)
 		}
 	}
 	if (cut_SkipMode == 0) {
-		athmo = (int) msx_StartAmbientTrack("Athmos\\Athmo_sitzung.mp3", 0x40);
+		athmo = (int) msx_PlayAmbient("Athmos\\Athmo_sitzung.mp3", 0x40);
 	}
 	if (cut_rnd(2) != 0) {
 		msx_StartMusicIfAllowed("cd2\\ArmerDelinquent.mp3");
@@ -2684,7 +2684,7 @@ void cut_RunProzess(char* event_arg)
 	skript_hnd = evt_StartGfxScript("cutscenes\\prozess\\prozess-exit.esc", "");
 	cut_WaitForScript(skript_hnd);
 	if (athmo != 0) {
-		msx_StopAmbientTrack((Chan_14cc460*) (athmo));
+		msx_StopAmbient((Chan_14cc460*) (athmo));
 	}
 	msx_RestoreMusicIfAllowed();
 	d3snd_StopTrackedVoices();

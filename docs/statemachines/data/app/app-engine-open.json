@@ -247,8 +247,8 @@
       "to": "subsystems",
       "guard": "music_on",
       "calls": [
-        "msx_InitDrivers",
-        "SetTrackPath",
+        "msx_Init",
+        "msx_SetRootPath",
         "msx_ApplyAudioSettings"
       ],
       "doc": "Music is enabled; the music drivers start and the track path is set.",

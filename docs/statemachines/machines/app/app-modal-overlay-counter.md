@@ -45,9 +45,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame-begin | `minimized \|\| blocked \|\| count > 0` | Rendering blocked | This frame must not draw: the window is minimized, a loop is closing, the player is entering a building, or frames are still being skipped. | `count = minimized ? 1 : count`<br>`count += blocked ? 1 : 0`<br>`render = count == 0` |  | `main_RunFrameLoop:124` |
 | 1 | any state | frame-begin |  | Rendering allowed | Nothing blocks this frame; it is drawn. | `render = 1` |  | `main_RunFrameLoop:130` |
-| 2 | any state | frame-end |  | After frame end | End of frame: one skipped frame is used up. | `count = count > 0 ? count - 1 : 0` |  | `main_RunFrameLoop:550` |
-| 3 | After frame end | automatic | `count == 0` | Rendering allowed | No skipped frames remain; drawing resumes. |  |  | `main_RunFrameLoop:550` |
-| 4 | After frame end | automatic |  | Rendering blocked | More frames are still to be skipped. |  |  | `main_RunFrameLoop:550` |
+| 2 | any state | frame-end |  | After frame end | End of frame: one skipped frame is used up. | `count = count > 0 ? count - 1 : 0` |  | `main_RunFrameLoop:554` |
+| 3 | After frame end | automatic | `count == 0` | Rendering allowed | No skipped frames remain; drawing resumes. |  |  | `main_RunFrameLoop:554` |
+| 4 | After frame end | automatic |  | Rendering blocked | More frames are still to be skipped. |  |  | `main_RunFrameLoop:554` |
 | 5 | any state | restore-building |  | Rendering blocked | A loaded game continues inside a building, and drawing is held back so the half-built room is not seen. main_RunGameLoop sets the counter to 2 before it loads the interior scene. | `count = 2` |  | `0x00543f53` |
 
 ## Events
@@ -55,7 +55,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `frame-begin` | Frame start (main_RunFrameLoop:54,124) | A frame loop call starts and decides whether this frame may draw. |
-| `frame-end` | Frame end (main_RunFrameLoop:550) | The frame loop call ends and one skipped frame is used up. |
+| `frame-end` | Frame end (main_RunFrameLoop:554) | The frame loop call ends and one skipped frame is used up. |
 | `restore-building` | Savegame re-enters a building | A loaded savegame puts the player back inside a building; the session code skips two frames while the interior loads. |
 
 ## Variables

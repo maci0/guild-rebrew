@@ -140,7 +140,7 @@
     {
       "id": "resumed",
       "label": "Remembered track resumed",
-      "doc": "The group's earlier piece is playing or queued again. msx_StartTrack continues it where it was interrupted."
+      "doc": "The group's earlier piece is playing or queued again. msx_PlayTrackByName continues it where it was interrupted."
     },
     {
       "id": "new",
@@ -221,7 +221,7 @@
         "started = 1"
       ],
       "calls": [
-        "msx_StartTrack"
+        "msx_PlayTrackByName"
       ],
       "doc": "The piece from the last visit goes on. active = 1. Logs with the format at s_68a14c (\"Resuming location-track ...\").",
       "src": "msx_StartLocationTrack:72"
@@ -248,7 +248,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "msx_StartTrack"
+        "msx_PlayTrackByName"
       ],
       "doc": "A new piece is drawn for this kind of building. The variant is names[gm_RandomMod(count)] with up to 6 names per row. The name is copied into the group, active = 1.",
       "src": "msx_StartLocationTrack:111"

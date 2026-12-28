@@ -9793,7 +9793,7 @@
   {
     "va": 4323856,
     "size": 182,
-    "name": "fcn.0041fa10",
+    "name": "msx_ThreadFunc",
     "extent_history": [
       {
         "old_size": 182,
@@ -9814,7 +9814,7 @@
   {
     "va": 4324048,
     "size": 172,
-    "name": "fcn.0041fad0",
+    "name": "msx_Init",
     "extent_history": [
       {
         "old_size": 176,
@@ -9828,7 +9828,7 @@
   {
     "va": 4324224,
     "size": 77,
-    "name": "fcn.0041fb80",
+    "name": "msx_Exit",
     "extent_history": [
       {
         "old_size": 77,
@@ -9870,7 +9870,7 @@
   {
     "va": 4324368,
     "size": 98,
-    "name": "fcn.0041fc10",
+    "name": "msx_SetTrackVolumeByHandle",
     "extent_history": [
       {
         "old_size": 98,
@@ -9891,7 +9891,7 @@
   {
     "va": 4324480,
     "size": 168,
-    "name": "fcn.0041fc80",
+    "name": "msx_SetMasterVolume",
     "extent_history": [
       {
         "old_size": 168,
@@ -9912,7 +9912,7 @@
   {
     "va": 4324656,
     "size": 59,
-    "name": "fcn.0041fd30",
+    "name": "msx_SetAmbientMasterVolume",
     "extent_history": [
       {
         "old_size": 59,
@@ -9933,7 +9933,7 @@
   {
     "va": 4324720,
     "size": 151,
-    "name": "fcn.0041fd70",
+    "name": "msx_PlayTrackByName",
     "extent_history": [
       {
         "old_size": 160,
@@ -9947,7 +9947,7 @@
   {
     "va": 4324880,
     "size": 699,
-    "name": "fcn.0041fe10",
+    "name": "msx_PlayTrackByHandle",
     "extent_history": [
       {
         "old_size": 704,
@@ -9982,7 +9982,7 @@
   {
     "va": 4325664,
     "size": 126,
-    "name": "fcn.00420120",
+    "name": "msx_StopTrackByHandle",
     "extent_history": [
       {
         "old_size": 224,
@@ -10045,7 +10045,7 @@
   {
     "va": 4325888,
     "size": 10,
-    "name": "fcn.00420200",
+    "name": "msx_SetFadeMsTime",
     "extent_history": [
       {
         "old_size": 10,
@@ -10066,7 +10066,7 @@
   {
     "va": 4325904,
     "size": 791,
-    "name": "fcn.00420210",
+    "name": "msx_PositionTracker",
     "extent_history": [
       {
         "old_size": 791,
@@ -10087,7 +10087,7 @@
   {
     "va": 4326704,
     "size": 175,
-    "name": "fcn.00420530",
+    "name": "msx_Fade",
     "extent_history": [
       {
         "old_size": 176,
@@ -10101,7 +10101,7 @@
   {
     "va": 4326880,
     "size": 106,
-    "name": "fcn.004205e0",
+    "name": "msx_FindTrack",
     "extent_history": [
       {
         "old_size": 112,
@@ -10143,7 +10143,7 @@
   {
     "va": 4327168,
     "size": 81,
-    "name": "fcn.00420700",
+    "name": "msx_FadeTrack",
     "extent_history": [
       {
         "old_size": 81,
@@ -10164,7 +10164,7 @@
   {
     "va": 4327264,
     "size": 22,
-    "name": "fcn.00420760",
+    "name": "msx_SetRootPath",
     "extent_history": [
       {
         "old_size": 22,
@@ -10185,7 +10185,7 @@
   {
     "va": 4327296,
     "size": 186,
-    "name": "fcn.00420780",
+    "name": "msx_PlayAmbient",
     "extent_history": [
       {
         "old_size": 192,
@@ -10199,7 +10199,7 @@
   {
     "va": 4327488,
     "size": 82,
-    "name": "fcn.00420840",
+    "name": "msx_StopAmbient",
     "extent_history": [
       {
         "old_size": 82,

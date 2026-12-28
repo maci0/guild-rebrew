@@ -36026,12 +36026,12 @@ kind = "FUNCTION"
 ["GOLD.0x00423770"]
 size = 182
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_RunTrackThread"
+symbol = "_msx_ThreadFunc"
 kind = "FUNCTION"
-name = "msx_RunTrackThread"
+name = "msx_ThreadFunc"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
@@ -36060,12 +36060,12 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x00423830"]
 size = 172
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_InitDrivers"
+symbol = "_msx_Init"
 kind = "FUNCTION"
-name = "msx_InitDrivers"
+name = "msx_Init"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
@@ -36106,11 +36106,11 @@ updated_by = "test"
 ["GOLD.0x004238e0"]
 size = 77
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_ShutdownDrivers"
-symbol = "_msx_ShutdownDrivers"
+name = "msx_Exit"
+symbol = "_msx_Exit"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
@@ -36206,11 +36206,11 @@ kind = "FUNCTION"
 size = 98
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-11-19T14:36:14+00:00"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_SetTrackVolume"
+symbol = "_msx_SetTrackVolumeByHandle"
 kind = "FUNCTION"
-name = "msx_SetTrackVolume"
+name = "msx_SetTrackVolumeByHandle"
 similarity = 100.0
 
 ["GOLD.0x00423930".verification]
@@ -36238,12 +36238,12 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x004239a0"]
 size = 168
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_SetMasterVolume"
+symbol = "_msx_SetMasterVolume"
 kind = "FUNCTION"
-name = "SetMasterVolume"
+name = "msx_SetMasterVolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/SetMasterVolume.c"
 
@@ -36272,11 +36272,11 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x00423a50"]
 size = 59
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_SetAmbientVolume"
-name = "msx_SetAmbientVolume"
+symbol = "_msx_SetAmbientMasterVolume"
+name = "msx_SetAmbientMasterVolume"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
@@ -36307,11 +36307,11 @@ measured_at = "2026-12-24T22:14:47+00:00"
 size = 151
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-11-19T14:37:13+00:00"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StartTrack"
+symbol = "_msx_PlayTrackByName"
 kind = "FUNCTION"
-name = "msx_StartTrack"
+name = "msx_PlayTrackByName"
 similarity = 100.0
 
 ["GOLD.0x00423a90".verification]
@@ -36352,10 +36352,10 @@ updated_by = "verify"
 size = 699
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-11-19T14:38:12+00:00"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StartTrackInternal"
-name = "msx_StartTrackInternal"
+symbol = "_msx_PlayTrackByHandle"
+name = "msx_PlayTrackByHandle"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -36386,10 +36386,10 @@ size = 126
 status = "RELOC"
 note = "Shared reconstructed original MSX unit: path D:\\develop\\units\\Msx\\msx.c and expression hTrack->bAmbient attested by both wrappers. One C unit contains81-byte fade state,126-byte channel stop and82-byte ambient stop wrappers. All578 native bytes and40 actual operands strictly match both clients;40 individual wrong-target controls reject. Scalar fade mode replaces false char-pointer contract; canonical Chan_14cc460 pointer view reuses existing296-byte type. Local duplicate channel type removed. b106 is the legacy field spelling for native bAmbient; full original type/name recovery remains pending. Uses stock CRT _assert and SDK critical-section imports, preserving recursive nesting. Declaration-only data views, no new storage or data verdict. Source spelling remains inferred/address-based until original names are established."
 updated_by = "rename"
-updated_at = "2026-11-19T14:39:11+00:00"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StopTrack"
-name = "msx_StopTrack"
+symbol = "_msx_StopTrackByHandle"
+name = "msx_StopTrackByHandle"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -36418,12 +36418,12 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x00423e70"]
 size = 10
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_SetFadeDuration"
+symbol = "_msx_SetFadeMsTime"
 kind = "FUNCTION"
-name = "msx_SetFadeDuration"
+name = "msx_SetFadeMsTime"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
 
@@ -36452,11 +36452,11 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x00423e80"]
 size = 791
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_UpdateTracks"
-symbol = "_msx_UpdateTracks"
+name = "msx_PositionTracker"
+symbol = "_msx_PositionTracker"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_UpdateTracks.c"
@@ -36558,11 +36558,11 @@ updated_by = "test"
 ["GOLD.0x004241a0"]
 size = 175
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "FadeMasterVolume"
-symbol = "_FadeMasterVolume"
+name = "msx_Fade"
+symbol = "_msx_Fade"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/FadeMasterVolume.c"
@@ -36624,12 +36624,12 @@ updated_by = "test"
 size = 106
 status = "RELOC"
 note = "Inferred named-track lookup and free-slot selection share the reconstructed MSX unit. Reuses canonical296-byte track view and ten-record table. Complete106/102-byte bodies match both clients with independently bound operands and wrong-target controls. GOLD old112-byte spans included6/10 trailing NOPs; native terminal returns and every direct branch prove the complete body boundaries. Original function/type/global names and backing storage owner remain unresolved. No new storage or data verdict."
-updated_by = "rehome"
-updated_at = "2026-10-11T04:46:45+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_FindTrackByName"
+symbol = "_msx_FindTrack"
 kind = "FUNCTION"
-name = "FindTrackByName"
+name = "msx_FindTrack"
 similarity = 100.0
 
 ["GOLD.0x00424250".verification]
@@ -36750,11 +36750,11 @@ size = 81
 status = "RELOC"
 note = "Shared reconstructed original MSX unit: path D:\\develop\\units\\Msx\\msx.c and expression hTrack->bAmbient attested by both wrappers. One C unit contains81-byte fade state,126-byte channel stop and82-byte ambient stop wrappers. All578 native bytes and40 actual operands strictly match both clients;40 individual wrong-target controls reject. Scalar fade mode replaces false char-pointer contract; canonical Chan_14cc460 pointer view reuses existing296-byte type. Local duplicate channel type removed. b106 is the legacy field spelling for native bAmbient; full original type/name recovery remains pending. Uses stock CRT _assert and SDK critical-section imports, preserving recursive nesting. Declaration-only data views, no new storage or data verdict. Source spelling remains inferred/address-based until original names are established."
 updated_by = "rename"
-updated_at = "2026-11-26T20:38:03+00:00"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StartTrackFade"
+symbol = "_msx_FadeTrack"
 kind = "FUNCTION"
-name = "msx_StartTrackFade"
+name = "msx_FadeTrack"
 similarity = 100.0
 
 ["GOLD.0x00424370".verification]
@@ -36782,12 +36782,12 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x004243d0"]
 size = 22
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-10-11T04:52:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_SetTrackPath"
+symbol = "_msx_SetRootPath"
 kind = "FUNCTION"
-name = "SetTrackPath"
+name = "msx_SetRootPath"
 similarity = 100.0
 
 ["GOLD.0x004243d0".verification]
@@ -36834,11 +36834,11 @@ updated_by = "verify"
 size = 186
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-11-19T14:41:44+00:00"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StartAmbientTrack"
+symbol = "_msx_PlayAmbient"
 kind = "FUNCTION"
-name = "msx_StartAmbientTrack"
+name = "msx_PlayAmbient"
 similarity = 100.0
 
 ["GOLD.0x004243f0".verification]
@@ -36880,10 +36880,10 @@ size = 82
 status = "RELOC"
 note = "Shared reconstructed original MSX unit: path D:\\develop\\units\\Msx\\msx.c and expression hTrack->bAmbient attested by both wrappers. One C unit contains81-byte fade state,126-byte channel stop and82-byte ambient stop wrappers. All578 native bytes and40 actual operands strictly match both clients;40 individual wrong-target controls reject. Scalar fade mode replaces false char-pointer contract; canonical Chan_14cc460 pointer view reuses existing296-byte type. Local duplicate channel type removed. b106 is the legacy field spelling for native bAmbient; full original type/name recovery remains pending. Uses stock CRT _assert and SDK critical-section imports, preserving recursive nesting. Declaration-only data views, no new storage or data verdict. Source spelling remains inferred/address-based until original names are established."
 updated_by = "rename"
-updated_at = "2026-11-19T14:42:49+00:00"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StopAmbientTrack"
-name = "msx_StopAmbientTrack"
+symbol = "_msx_StopAmbient"
+name = "msx_StopAmbient"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -387649,12 +387649,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00423770"]
 size = 182
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_RunTrackThread"
+name = "msx_ThreadFunc"
 kind = "FUNCTION"
-symbol = "_msx_RunTrackThread"
+symbol = "_msx_ThreadFunc"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
@@ -387683,12 +387683,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00423830"]
 size = 172
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_InitDrivers"
+name = "msx_Init"
 kind = "FUNCTION"
-symbol = "_msx_InitDrivers"
+symbol = "_msx_Init"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
@@ -387717,12 +387717,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x004238e0"]
 size = 77
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_ShutdownDrivers"
+name = "msx_Exit"
 kind = "FUNCTION"
-symbol = "_msx_ShutdownDrivers"
+symbol = "_msx_Exit"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
 
@@ -387751,12 +387751,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00423930"]
 size = 98
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_SetTrackVolume"
+name = "msx_SetTrackVolumeByHandle"
 kind = "FUNCTION"
-symbol = "_msx_SetTrackVolume"
+symbol = "_msx_SetTrackVolumeByHandle"
 similarity = 100.0
 
 ["GOLDDE.0x00423930".verification]
@@ -387784,12 +387784,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x004239a0"]
 size = 168
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "SetMasterVolume"
+name = "msx_SetMasterVolume"
 kind = "FUNCTION"
-symbol = "_SetMasterVolume"
+symbol = "_msx_SetMasterVolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/SetMasterVolume.c"
 
@@ -387818,12 +387818,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00423a50"]
 size = 59
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_SetAmbientVolume"
+name = "msx_SetAmbientMasterVolume"
 kind = "FUNCTION"
-symbol = "_msx_SetAmbientVolume"
+symbol = "_msx_SetAmbientMasterVolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
 
@@ -387852,12 +387852,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00423a90"]
 size = 151
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StartTrack"
+name = "msx_PlayTrackByName"
 kind = "FUNCTION"
-symbol = "_msx_StartTrack"
+symbol = "_msx_PlayTrackByName"
 similarity = 100.0
 
 ["GOLDDE.0x00423a90".verification]
@@ -387885,12 +387885,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00423b30"]
 size = 699
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StartTrackInternal"
+name = "msx_PlayTrackByHandle"
 kind = "FUNCTION"
-symbol = "_msx_StartTrackInternal"
+symbol = "_msx_PlayTrackByHandle"
 similarity = 100.0
 
 ["GOLDDE.0x00423b30".verification]
@@ -387918,12 +387918,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00423df0"]
 size = 126
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StopTrack"
+name = "msx_StopTrackByHandle"
 kind = "FUNCTION"
-symbol = "_msx_StopTrack"
+symbol = "_msx_StopTrackByHandle"
 similarity = 100.0
 
 ["GOLDDE.0x00423df0".verification]
@@ -387951,12 +387951,12 @@ measured_at = "2026-12-24T22:16:21+00:00"
 ["GOLDDE.0x00423e70"]
 size = 10
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_SetFadeDuration"
+name = "msx_SetFadeMsTime"
 kind = "FUNCTION"
-symbol = "_msx_SetFadeDuration"
+symbol = "_msx_SetFadeMsTime"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
 
@@ -387985,12 +387985,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00423e80"]
 size = 791
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_UpdateTracks"
+name = "msx_PositionTracker"
 kind = "FUNCTION"
-symbol = "_msx_UpdateTracks"
+symbol = "_msx_PositionTracker"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 
@@ -388025,12 +388025,12 @@ updated_by = "test"
 ["GOLDDE.0x004241a0"]
 size = 175
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "FadeMasterVolume"
+name = "msx_Fade"
 kind = "FUNCTION"
-symbol = "_FadeMasterVolume"
+symbol = "_msx_Fade"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/FadeMasterVolume.c"
 
@@ -388059,12 +388059,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00424250"]
 size = 106
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "FindTrackByName"
+name = "msx_FindTrack"
 kind = "FUNCTION"
-symbol = "_FindTrackByName"
+symbol = "_msx_FindTrack"
 similarity = 100.0
 
 ["GOLDDE.0x00424250".verification]
@@ -388158,12 +388158,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00424370"]
 size = 81
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StartTrackFade"
+name = "msx_FadeTrack"
 kind = "FUNCTION"
-symbol = "_msx_StartTrackFade"
+symbol = "_msx_FadeTrack"
 similarity = 100.0
 
 ["GOLDDE.0x00424370".verification]
@@ -388191,12 +388191,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004243d0"]
 size = 22
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "SetTrackPath"
+name = "msx_SetRootPath"
 kind = "FUNCTION"
-symbol = "_SetTrackPath"
+symbol = "_msx_SetRootPath"
 similarity = 100.0
 
 ["GOLDDE.0x004243d0".verification]
@@ -388224,12 +388224,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004243f0"]
 size = 186
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StartAmbientTrack"
+name = "msx_PlayAmbient"
 kind = "FUNCTION"
-symbol = "_msx_StartAmbientTrack"
+symbol = "_msx_PlayAmbient"
 similarity = 100.0
 
 ["GOLDDE.0x004243f0".verification]
@@ -388257,12 +388257,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004244b0"]
 size = 82
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StopAmbientTrack"
+name = "msx_StopAmbient"
 kind = "FUNCTION"
-symbol = "_msx_StopAmbientTrack"
+symbol = "_msx_StopAmbient"
 similarity = 100.0
 
 ["GOLDDE.0x004244b0".verification]
@@ -554822,12 +554822,12 @@ measured_at = "2026-12-27T14:09:27+00:00"
 ["GOLDDETL.0x0041ca60"]
 size = 182
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_RunTrackThread"
+name = "msx_ThreadFunc"
 kind = "FUNCTION"
-symbol = "_msx_RunTrackThread"
+symbol = "_msx_ThreadFunc"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
@@ -554856,12 +554856,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041cb20"]
 size = 172
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_InitDrivers"
+name = "msx_Init"
 kind = "FUNCTION"
-symbol = "_msx_InitDrivers"
+symbol = "_msx_Init"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
@@ -554890,12 +554890,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041cbd0"]
 size = 77
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_ShutdownDrivers"
+name = "msx_Exit"
 kind = "FUNCTION"
-symbol = "_msx_ShutdownDrivers"
+symbol = "_msx_Exit"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
 
@@ -554924,12 +554924,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041cc20"]
 size = 98
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_SetTrackVolume"
+name = "msx_SetTrackVolumeByHandle"
 kind = "FUNCTION"
-symbol = "_msx_SetTrackVolume"
+symbol = "_msx_SetTrackVolumeByHandle"
 similarity = 100.0
 
 ["GOLDDETL.0x0041cc20".verification]
@@ -554957,12 +554957,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041cc90"]
 size = 168
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "SetMasterVolume"
+name = "msx_SetMasterVolume"
 kind = "FUNCTION"
-symbol = "_SetMasterVolume"
+symbol = "_msx_SetMasterVolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/SetMasterVolume.c"
 
@@ -554991,12 +554991,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041cd40"]
 size = 59
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_SetAmbientVolume"
+name = "msx_SetAmbientMasterVolume"
 kind = "FUNCTION"
-symbol = "_msx_SetAmbientVolume"
+symbol = "_msx_SetAmbientMasterVolume"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
 
@@ -555025,12 +555025,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041cd80"]
 size = 151
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StartTrack"
+name = "msx_PlayTrackByName"
 kind = "FUNCTION"
-symbol = "_msx_StartTrack"
+symbol = "_msx_PlayTrackByName"
 similarity = 100.0
 
 ["GOLDDETL.0x0041cd80".verification]
@@ -555058,12 +555058,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041ce20"]
 size = 699
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StartTrackInternal"
+name = "msx_PlayTrackByHandle"
 kind = "FUNCTION"
-symbol = "_msx_StartTrackInternal"
+symbol = "_msx_PlayTrackByHandle"
 similarity = 100.0
 
 ["GOLDDETL.0x0041ce20".verification]
@@ -555091,12 +555091,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041d0e0"]
 size = 126
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StopTrack"
+name = "msx_StopTrackByHandle"
 kind = "FUNCTION"
-symbol = "_msx_StopTrack"
+symbol = "_msx_StopTrackByHandle"
 similarity = 100.0
 
 ["GOLDDETL.0x0041d0e0".verification]
@@ -555124,12 +555124,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041d160"]
 size = 10
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_SetFadeDuration"
+name = "msx_SetFadeMsTime"
 kind = "FUNCTION"
-symbol = "_msx_SetFadeDuration"
+symbol = "_msx_SetFadeMsTime"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
 
@@ -555169,12 +555169,12 @@ updated_by = "verify"
 ["GOLDDETL.0x0041d170"]
 size = 791
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_UpdateTracks"
+name = "msx_PositionTracker"
 kind = "FUNCTION"
-symbol = "_msx_UpdateTracks"
+symbol = "_msx_PositionTracker"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 
@@ -555209,12 +555209,12 @@ updated_by = "test"
 ["GOLDDETL.0x0041d490"]
 size = 175
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "FadeMasterVolume"
+name = "msx_Fade"
 kind = "FUNCTION"
-symbol = "_FadeMasterVolume"
+symbol = "_msx_Fade"
 similarity = 100.0
 moved_from = "src/Develop/Units/Msx/FadeMasterVolume.c"
 
@@ -555243,12 +555243,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041d540"]
 size = 106
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "FindTrackByName"
+name = "msx_FindTrack"
 kind = "FUNCTION"
-symbol = "_FindTrackByName"
+symbol = "_msx_FindTrack"
 similarity = 100.0
 
 ["GOLDDETL.0x0041d540".verification]
@@ -555342,12 +555342,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041d660"]
 size = 81
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StartTrackFade"
+name = "msx_FadeTrack"
 kind = "FUNCTION"
-symbol = "_msx_StartTrackFade"
+symbol = "_msx_FadeTrack"
 similarity = 100.0
 
 ["GOLDDETL.0x0041d660".verification]
@@ -555375,12 +555375,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041d6c0"]
 size = 22
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "SetTrackPath"
+name = "msx_SetRootPath"
 kind = "FUNCTION"
-symbol = "_SetTrackPath"
+symbol = "_msx_SetRootPath"
 similarity = 100.0
 
 ["GOLDDETL.0x0041d6c0".verification]
@@ -555408,12 +555408,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041d6e0"]
 size = 186
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StartAmbientTrack"
+name = "msx_PlayAmbient"
 kind = "FUNCTION"
-symbol = "_msx_StartAmbientTrack"
+symbol = "_msx_PlayAmbient"
 similarity = 100.0
 
 ["GOLDDETL.0x0041d6e0".verification]
@@ -555441,12 +555441,12 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x0041d7a0"]
 size = 82
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-name = "msx_StopAmbientTrack"
+name = "msx_StopAmbient"
 kind = "FUNCTION"
-symbol = "_msx_StopAmbientTrack"
+symbol = "_msx_StopAmbient"
 similarity = 100.0
 
 ["GOLDDETL.0x0041d7a0".verification]
@@ -753355,12 +753355,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x0041fa10"]
 size = 182
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_RunTrackThread"
+symbol = "_msx_ThreadFunc"
 kind = "FUNCTION"
-name = "msx_RunTrackThread"
+name = "msx_ThreadFunc"
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 similarity = 100.0
 
@@ -753396,12 +753396,12 @@ updated_by = "verify"
 ["GOLDTL.0x0041fad0"]
 size = 172
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_InitDrivers"
+symbol = "_msx_Init"
 kind = "FUNCTION"
-name = "msx_InitDrivers"
+name = "msx_Init"
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 similarity = 100.0
 
@@ -753461,12 +753461,12 @@ updated_by = "verify"
 ["GOLDTL.0x0041fb80"]
 size = 77
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_ShutdownDrivers"
+symbol = "_msx_Exit"
 kind = "FUNCTION"
-name = "msx_ShutdownDrivers"
+name = "msx_Exit"
 moved_from = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
 similarity = 100.0
 
@@ -753543,12 +753543,12 @@ updated_by = "verify"
 ["GOLDTL.0x0041fc10"]
 size = 98
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_SetTrackVolume"
+symbol = "_msx_SetTrackVolumeByHandle"
 kind = "FUNCTION"
-name = "msx_SetTrackVolume"
+name = "msx_SetTrackVolumeByHandle"
 similarity = 100.0
 
 ["GOLDTL.0x0041fc10".verification]
@@ -753583,12 +753583,12 @@ updated_by = "verify"
 ["GOLDTL.0x0041fc80"]
 size = 168
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_SetMasterVolume"
+symbol = "_msx_SetMasterVolume"
 kind = "FUNCTION"
-name = "SetMasterVolume"
+name = "msx_SetMasterVolume"
 moved_from = "src/Develop/Units/Msx/SetMasterVolume.c"
 similarity = 100.0
 
@@ -753624,12 +753624,12 @@ updated_by = "verify"
 ["GOLDTL.0x0041fd30"]
 size = 59
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_SetAmbientVolume"
+symbol = "_msx_SetAmbientMasterVolume"
 kind = "FUNCTION"
-name = "msx_SetAmbientVolume"
+name = "msx_SetAmbientMasterVolume"
 moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
 similarity = 100.0
 
@@ -753665,12 +753665,12 @@ updated_by = "verify"
 ["GOLDTL.0x0041fd70"]
 size = 151
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StartTrack"
+symbol = "_msx_PlayTrackByName"
 kind = "FUNCTION"
-name = "msx_StartTrack"
+name = "msx_PlayTrackByName"
 similarity = 100.0
 
 ["GOLDTL.0x0041fd70".verification]
@@ -753729,12 +753729,12 @@ updated_by = "verify"
 ["GOLDTL.0x0041fe10"]
 size = 699
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StartTrackInternal"
+symbol = "_msx_PlayTrackByHandle"
 kind = "FUNCTION"
-name = "msx_StartTrackInternal"
+name = "msx_PlayTrackByHandle"
 similarity = 100.0
 
 ["GOLDTL.0x0041fe10".verification]
@@ -753823,12 +753823,12 @@ updated_by = "verify"
 size = 126
 status = "EXACT"
 note = "Shared reconstructed original MSX unit: path D:\\develop\\units\\Msx\\msx.c and expression hTrack->bAmbient attested by both wrappers. One C unit contains81-byte fade state,126-byte channel stop and82-byte ambient stop wrappers. All578 native bytes and40 actual operands strictly match both clients;40 individual wrong-target controls reject. Scalar fade mode replaces false char-pointer contract; canonical Chan_14cc460 pointer view reuses existing296-byte type. Local duplicate channel type removed. b106 is the legacy field spelling for native bAmbient; full original type/name recovery remains pending. Uses stock CRT _assert and SDK critical-section imports, preserving recursive nesting. Declaration-only data views, no new storage or data verdict. Source spelling remains inferred/address-based until original names are established."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StopTrack"
+symbol = "_msx_StopTrackByHandle"
 kind = "FUNCTION"
-name = "msx_StopTrack"
+name = "msx_StopTrackByHandle"
 similarity = 100.0
 
 ["GOLDTL.0x00420120".verification]
@@ -754002,12 +754002,12 @@ measured_at = "2026-10-31T05:58:30+00:00"
 ["GOLDTL.0x00420200"]
 size = 10
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_SetFadeDuration"
+symbol = "_msx_SetFadeMsTime"
 kind = "FUNCTION"
-name = "msx_SetFadeDuration"
+name = "msx_SetFadeMsTime"
 moved_from = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
 similarity = 100.0
 
@@ -754049,12 +754049,12 @@ updated_by = "verify"
 ["GOLDTL.0x00420210"]
 size = 791
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_UpdateTracks"
+symbol = "_msx_PositionTracker"
 kind = "FUNCTION"
-name = "msx_UpdateTracks"
+name = "msx_PositionTracker"
 moved_from = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 similarity = 100.0
 
@@ -754108,12 +754108,12 @@ updated_by = "verify"
 ["GOLDTL.0x00420530"]
 size = 175
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_FadeMasterVolume"
+symbol = "_msx_Fade"
 kind = "FUNCTION"
-name = "FadeMasterVolume"
+name = "msx_Fade"
 moved_from = "src/Develop/Units/Msx/FadeMasterVolume.c"
 similarity = 100.0
 
@@ -754186,12 +754186,12 @@ updated_by = "verify"
 size = 106
 status = "EXACT"
 note = "Inferred named-track lookup and free-slot selection share the reconstructed MSX unit. Reuses canonical296-byte track view and ten-record table. Complete106/102-byte bodies match both clients with independently bound operands and wrong-target controls. GOLD old112-byte spans included6/10 trailing NOPs; native terminal returns and every direct branch prove the complete body boundaries. Original function/type/global names and backing storage owner remain unresolved. No new storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_FindTrackByName"
+symbol = "_msx_FindTrack"
 kind = "FUNCTION"
-name = "FindTrackByName"
+name = "msx_FindTrack"
 similarity = 100.0
 
 ["GOLDTL.0x004205e0".verification]
@@ -754368,12 +754368,12 @@ updated_by = "verify"
 size = 81
 status = "EXACT"
 note = "Shared reconstructed original MSX unit: path D:\\develop\\units\\Msx\\msx.c and expression hTrack->bAmbient attested by both wrappers. One C unit contains81-byte fade state,126-byte channel stop and82-byte ambient stop wrappers. All578 native bytes and40 actual operands strictly match both clients;40 individual wrong-target controls reject. Scalar fade mode replaces false char-pointer contract; canonical Chan_14cc460 pointer view reuses existing296-byte type. Local duplicate channel type removed. b106 is the legacy field spelling for native bAmbient; full original type/name recovery remains pending. Uses stock CRT _assert and SDK critical-section imports, preserving recursive nesting. Declaration-only data views, no new storage or data verdict. Source spelling remains inferred/address-based until original names are established."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StartTrackFade"
+symbol = "_msx_FadeTrack"
 kind = "FUNCTION"
-name = "msx_StartTrackFade"
+name = "msx_FadeTrack"
 similarity = 100.0
 
 ["GOLDTL.0x00420700".verification]
@@ -754408,12 +754408,12 @@ updated_by = "verify"
 ["GOLDTL.0x00420760"]
 size = 22
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_SetTrackPath"
+symbol = "_msx_SetRootPath"
 kind = "FUNCTION"
-name = "SetTrackPath"
+name = "msx_SetRootPath"
 similarity = 100.0
 
 ["GOLDTL.0x00420760".verification]
@@ -754448,12 +754448,12 @@ updated_by = "verify"
 ["GOLDTL.0x00420780"]
 size = 186
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StartAmbientTrack"
+symbol = "_msx_PlayAmbient"
 kind = "FUNCTION"
-name = "msx_StartAmbientTrack"
+name = "msx_PlayAmbient"
 similarity = 100.0
 
 ["GOLDTL.0x00420780".verification]
@@ -754513,12 +754513,12 @@ updated_by = "verify"
 size = 82
 status = "EXACT"
 note = "Shared reconstructed original MSX unit: path D:\\develop\\units\\Msx\\msx.c and expression hTrack->bAmbient attested by both wrappers. One C unit contains81-byte fade state,126-byte channel stop and82-byte ambient stop wrappers. All578 native bytes and40 actual operands strictly match both clients;40 individual wrong-target controls reject. Scalar fade mode replaces false char-pointer contract; canonical Chan_14cc460 pointer view reuses existing296-byte type. Local duplicate channel type removed. b106 is the legacy field spelling for native bAmbient; full original type/name recovery remains pending. Uses stock CRT _assert and SDK critical-section imports, preserving recursive nesting. Declaration-only data views, no new storage or data verdict. Source spelling remains inferred/address-based until original names are established."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:08:08+00:00"
 file = "src/Develop/Units/Msx/msx.c"
-symbol = "_msx_StopAmbientTrack"
+symbol = "_msx_StopAmbient"
 kind = "FUNCTION"
-name = "msx_StopAmbientTrack"
+name = "msx_StopAmbient"
 similarity = 100.0
 
 ["GOLDTL.0x00420840".verification]

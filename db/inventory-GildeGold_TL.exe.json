@@ -3073,47 +3073,47 @@
   {
     "va": 4311648,
     "size": 182,
-    "name": "fcn.0041ca60"
+    "name": "msx_ThreadFunc"
   },
   {
     "va": 4311840,
     "size": 176,
-    "name": "fcn.0041cb20"
+    "name": "msx_Init"
   },
   {
     "va": 4312016,
     "size": 77,
-    "name": "fcn.0041cbd0"
+    "name": "msx_Exit"
   },
   {
     "va": 4312096,
     "size": 98,
-    "name": "fcn.0041cc20"
+    "name": "msx_SetTrackVolumeByHandle"
   },
   {
     "va": 4312208,
     "size": 168,
-    "name": "fcn.0041cc90"
+    "name": "msx_SetMasterVolume"
   },
   {
     "va": 4312384,
     "size": 59,
-    "name": "fcn.0041cd40"
+    "name": "msx_SetAmbientMasterVolume"
   },
   {
     "va": 4312448,
     "size": 160,
-    "name": "fcn.0041cd80"
+    "name": "msx_PlayTrackByName"
   },
   {
     "va": 4312608,
     "size": 704,
-    "name": "fcn.0041ce20"
+    "name": "msx_PlayTrackByHandle"
   },
   {
     "va": 4313312,
     "size": 126,
-    "name": "fcn.0041d0e0",
+    "name": "msx_StopTrackByHandle",
     "extent_history": [
       {
         "old_size": 224,
@@ -3127,7 +3127,7 @@
   {
     "va": 4313440,
     "size": 16,
-    "name": "fcn.0041d160",
+    "name": "msx_SetFadeMsTime",
     "extent_history": [
       {
         "old_size": null,
@@ -3141,17 +3141,17 @@
   {
     "va": 4313456,
     "size": 791,
-    "name": "fcn.0041d170"
+    "name": "msx_PositionTracker"
   },
   {
     "va": 4314256,
     "size": 176,
-    "name": "fcn.0041d490"
+    "name": "msx_Fade"
   },
   {
     "va": 4314432,
     "size": 112,
-    "name": "fcn.0041d540"
+    "name": "msx_FindTrack"
   },
   {
     "va": 4314544,
@@ -3166,22 +3166,22 @@
   {
     "va": 4314720,
     "size": 81,
-    "name": "fcn.0041d660"
+    "name": "msx_FadeTrack"
   },
   {
     "va": 4314816,
     "size": 22,
-    "name": "fcn.0041d6c0"
+    "name": "msx_SetRootPath"
   },
   {
     "va": 4314848,
     "size": 192,
-    "name": "fcn.0041d6e0"
+    "name": "msx_PlayAmbient"
   },
   {
     "va": 4315040,
     "size": 82,
-    "name": "fcn.0041d7a0"
+    "name": "msx_StopAmbient"
   },
   {
     "va": 4315136,

@@ -5,47 +5,47 @@
   "parent": "audio-overview",
   "subsystem": "audio",
   "kind": "fsm",
-  "summary": "One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_UpdateTracks.",
+  "summary": "One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_PositionTracker.",
   "stateVar": "Chan_14cc460.active, .queued, .fade_mode, .handle",
   "sources": [
     {
-      "function": "msx_StartTrack",
+      "function": "msx_PlayTrackByName",
       "module": "GOLDTL",
       "va": "0x0041fd70",
       "basis": "source"
     },
     {
-      "function": "msx_StartTrackInternal",
+      "function": "msx_PlayTrackByHandle",
       "module": "GOLDTL",
       "va": "0x0041fe10",
       "basis": "source"
     },
     {
-      "function": "msx_StopTrack",
+      "function": "msx_StopTrackByHandle",
       "module": "GOLDTL",
       "va": "0x00420120",
       "basis": "source"
     },
     {
-      "function": "msx_StartTrackFade",
+      "function": "msx_FadeTrack",
       "module": "GOLDTL",
       "va": "0x00420700",
       "basis": "source"
     },
     {
-      "function": "msx_StartAmbientTrack",
+      "function": "msx_PlayAmbient",
       "module": "GOLDTL",
       "va": "0x00420780",
       "basis": "source"
     },
     {
-      "function": "msx_StopAmbientTrack",
+      "function": "msx_StopAmbient",
       "module": "GOLDTL",
       "va": "0x00420840",
       "basis": "source"
     },
     {
-      "function": "msx_UpdateTracks",
+      "function": "msx_PositionTracker",
       "module": "GOLDTL",
       "va": "0x00420210",
       "basis": "native"
@@ -117,32 +117,32 @@
   "events": [
     {
       "id": "start",
-      "label": "msx_StartTrack / msx_StartAmbientTrack",
+      "label": "msx_PlayTrackByName / msx_PlayAmbient",
       "doc": "The game starts a piece of music by file name, or starts it again."
     },
     {
       "id": "stop-fade",
-      "label": "msx_StopTrack(track, 1)",
+      "label": "msx_StopTrackByHandle(track, 1)",
       "doc": "The game ends the piece with a gentle fade to silence."
     },
     {
       "id": "stop-now",
-      "label": "msx_StopTrack(track, 0)",
-      "doc": "Stop at once. msx_StopAmbientTrack always uses this."
+      "label": "msx_StopTrackByHandle(track, 0)",
+      "doc": "Stop at once. msx_StopAmbient always uses this."
     },
     {
       "id": "predecessor-closed",
-      "label": "msx_UpdateTracks: previous track closed",
+      "label": "msx_PositionTracker: previous track closed",
       "doc": "The track this one waits behind was closed by the update."
     },
     {
       "id": "stream-ended",
-      "label": "msx_UpdateTracks: stream status not 4 and not 0x10",
+      "label": "msx_PositionTracker: stream status not 4 and not 0x10",
       "doc": "The piece has played to its end, so its stream is no longer running."
     },
     {
       "id": "fade-complete",
-      "label": "msx_UpdateTracks: fade reached its end",
+      "label": "msx_PositionTracker: fade reached its end",
       "doc": "See music-track-fade for the volume arithmetic."
     }
   ],
@@ -188,8 +188,8 @@
         "sfx_OpenStream"
       ],
       "returns": "-1",
-      "doc": "The music file could not be opened, so the channel stays silent. msx_StartTrack then returns 0 instead of the track.",
-      "src": "msx_StartTrackInternal:29"
+      "doc": "The music file could not be opened, so the channel stays silent. msx_PlayTrackByName then returns 0 instead of the track.",
+      "src": "msx_PlayTrackByHandle:29"
     },
     {
       "from": "idle",
@@ -203,10 +203,10 @@
       ],
       "calls": [
         "sfx_OpenStream",
-        "msx_StartTrackFade"
+        "msx_FadeTrack"
       ],
       "doc": "Another piece is playing: it begins to fade out and the new piece waits. The active track gets fade_mode 2 and next = this track.",
-      "src": "msx_StartTrackInternal:68"
+      "src": "msx_PlayTrackByHandle:68"
     },
     {
       "from": "idle",
@@ -224,7 +224,7 @@
         "sfx_PauseStream"
       ],
       "doc": "Stream is positioned at position_ms with volume 0.",
-      "src": "msx_StartTrackInternal:54"
+      "src": "msx_PlayTrackByHandle:54"
     },
     {
       "from": "idle",
@@ -241,8 +241,8 @@
         "sfx_StartStream",
         "sfx_PauseStream"
       ],
-      "doc": "Fresh start at position 0 with target_volume, or an ambient track resumed at its old position with volume 0 until msx_SetTrackVolume runs.",
-      "src": "msx_StartTrackInternal:75"
+      "doc": "Fresh start at position 0 with target_volume, or an ambient track resumed at its old position with volume 0 until msx_SetTrackVolumeByHandle runs.",
+      "src": "msx_PlayTrackByHandle:75"
     },
     {
       "from": "queued",
@@ -250,9 +250,9 @@
       "event": "start",
       "guard": "other_active",
       "calls": [
-        "msx_StartTrackFade"
+        "msx_FadeTrack"
       ],
-      "src": "msx_StartTrackInternal:68",
+      "src": "msx_PlayTrackByHandle:68",
       "doc": "The piece is asked for again while it still waits behind the playing one, which keeps fading out."
     },
     {
@@ -264,7 +264,7 @@
         "active = 1",
         "queued = 0"
       ],
-      "src": "msx_StartTrackInternal:75",
+      "src": "msx_PlayTrackByHandle:75",
       "doc": "The piece waited in the queue but nothing else plays any more, so it starts right away and fades in from its remembered position."
     },
     {
@@ -275,7 +275,7 @@
         "active = 1",
         "queued = 0"
       ],
-      "src": "msx_StartTrackInternal:75",
+      "src": "msx_PlayTrackByHandle:75",
       "doc": "The piece waited in the queue but nothing else plays any more, so it starts right away at full volume."
     },
     {
@@ -315,10 +315,10 @@
         "fade_mode = 1"
       ],
       "calls": [
-        "msx_StartTrackFade"
+        "msx_FadeTrack"
       ],
       "doc": "A track that is still fading out is turned around.",
-      "src": "msx_StartTrackInternal:79"
+      "src": "msx_PlayTrackByHandle:79"
     },
     {
       "from": "playing",
@@ -328,9 +328,9 @@
         "fade_mode = 2"
       ],
       "calls": [
-        "msx_StartTrackFade"
+        "msx_FadeTrack"
       ],
-      "src": "msx_StopTrack:7",
+      "src": "msx_StopTrackByHandle:7",
       "doc": "The game asks for a soft stop, for example because a new piece was queued. The music starts to fade out."
     },
     {
@@ -341,9 +341,9 @@
         "fade_mode = 2"
       ],
       "calls": [
-        "msx_StartTrackFade"
+        "msx_FadeTrack"
       ],
-      "src": "msx_StopTrack:7",
+      "src": "msx_StopTrackByHandle:7",
       "doc": "A soft stop arrives while the piece is still fading in. The fade turns around from the current loudness."
     },
     {
@@ -351,7 +351,7 @@
       "to": "fade-out",
       "event": "stop-fade",
       "doc": "The fade restarts from the current volume.",
-      "src": "msx_StopTrack:7"
+      "src": "msx_StopTrackByHandle:7"
     },
     {
       "from": "playing",
@@ -365,7 +365,7 @@
         "sfx_PauseStream",
         "sfx_CloseStream"
       ],
-      "src": "msx_StopTrack:11",
+      "src": "msx_StopTrackByHandle:11",
       "doc": "Hard stop: the music is cut without a fade and its stream is closed."
     },
     {
@@ -381,7 +381,7 @@
         "sfx_CloseStream"
       ],
       "doc": "The game stops the piece at once while it was still getting louder. fade_mode is not cleared here.",
-      "src": "msx_StopTrack:11"
+      "src": "msx_StopTrackByHandle:11"
     },
     {
       "from": "fade-out",
@@ -395,7 +395,7 @@
         "sfx_PauseStream",
         "sfx_CloseStream"
       ],
-      "src": "msx_StopTrack:11",
+      "src": "msx_StopTrackByHandle:11",
       "doc": "Hard stop during a fade out: the rest of the fade is skipped and the stream is closed."
     },
     {
@@ -480,13 +480,13 @@
     }
   ],
   "notes": [
-    "The transitions of msx_UpdateTracks were read from GOLDTL 0x00420210 and agree branch for branch with the C body.",
+    "The transitions of msx_PositionTracker were read from GOLDTL 0x00420210 and agree branch for branch with the C body.",
     "An active slot whose handle is 0 is deactivated by the update (0x00420239), and its queued successor is started if that successor has a handle.",
     "Ambient tracks (is_ambient) are started on msx_AmbientDriver, always loop (loop count 0), close an existing handle before each start and are skipped by the fade and end-of-stream logic at 0x0042028c.",
-    "stop-fade and stop-now do nothing while the track is only queued, because msx_StopTrack tests track->active.",
-    "msx_StartTrack passes restart 0, which sets loop count 1. msx_StartAmbientTrack passes 1, which sets loop count 0.",
-    "When no free slot exists msx_StartTrack writes is_ambient through a null pointer. The code has no check.",
+    "stop-fade and stop-now do nothing while the track is only queued, because msx_StopTrackByHandle tests track->active.",
+    "msx_PlayTrackByName passes restart 0, which sets loop count 1. msx_PlayAmbient passes 1, which sets loop count 0.",
+    "When no free slot exists msx_PlayTrackByName writes is_ambient through a null pointer. The code has no check.",
     "GOLD 0x00423a90 and GOLDDETL 0x0041cd80 carry the same functions.",
-    "Driver checks: msx_StartTrack returns msx_NullTrack without msx_TrackDriver and msx_StartAmbientTrack returns it without msx_AmbientDriver. msx_StartTrackInternal returns 0 and changes nothing when either driver is missing (msx_StartTrackInternal:7), so with only the ambient driver missing a music start leaves the slot idle and msx_StartTrack still returns the track."
+    "Driver checks: msx_PlayTrackByName returns msx_NullTrack without msx_TrackDriver and msx_PlayAmbient returns it without msx_AmbientDriver. msx_PlayTrackByHandle returns 0 and changes nothing when either driver is missing (msx_PlayTrackByHandle:7), so with only the ambient driver missing a music start leaves the slot idle and msx_PlayTrackByName still returns the track."
   ]
 }

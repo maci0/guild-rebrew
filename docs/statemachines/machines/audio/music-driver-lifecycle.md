@@ -4,7 +4,7 @@ Generated from [`data/audio/music-driver-lifecycle.json`](../../data/audio/music
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md)
 
-msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers.
+msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/music-driver-lifecycle)
 
@@ -50,23 +50,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not initialised | init | `!open_ok` | Init failed | A driver that did open is left open. |  | `sfx_OpenDigOutput` | `msx_InitDrivers:9` |
-| 1 | Not initialised | init | `!timer_ok` | Init failed | Only the track driver is released. The ambient driver stays open. | `ambient_driver = 1` | `sfx_CloseDigOutput` | `msx_InitDrivers:13` |
-| 2 | Not initialised | init |  | Thread running | Both drivers opened and the high resolution timer works. The music thread is started. | `track_driver = 1`<br>`ambient_driver = 1` | `InitializeCriticalSection` `sfx_OpenDigOutput` `QueryPerformanceFrequency` `CreateThread` | `msx_InitDrivers:16` |
-| 3 | Thread running | wake | `!qpc_ok` | Stop flag set | The high resolution timer failed inside the thread. The thread shuts the music system down itself. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `msx_ShutdownDrivers` | `msx_RunTrackThread:7` |
-| 4 | Thread running | wake | `due` | Thread running | More than 50 ms have passed since the last update, so all music tracks are advanced once (fades, queue, end of piece). | `updates++` | `EnterCriticalSection` `msx_UpdateTracks` `LeaveCriticalSection` | `msx_RunTrackThread:12` |
-| 5 | Thread running | wake |  | Thread running | Less than 50 ms have passed. The thread only sleeps 23 ms. |  |  | `msx_RunTrackThread:15` |
-| 6 | Thread running | shutdown |  | Stop flag set | The game closes the music system: all streams are closed and both drivers released. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `sfx_CloseAllStreams` `sfx_CloseDigOutput` | `msx_ShutdownDrivers:3` |
-| 7 | Init failed | shutdown |  | Stop flag set | Shutdown after a failed start releases whatever driver is still open. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `sfx_CloseAllStreams` `sfx_CloseDigOutput` | `msx_ShutdownDrivers:3` |
-| 8 | Stop flag set | wake |  | Thread ended | The thread notices the stop flag, removes the track lock and ends. |  | `DeleteCriticalSection` | `msx_RunTrackThread:17` |
+| 0 | Not initialised | init | `!open_ok` | Init failed | A driver that did open is left open. |  | `sfx_OpenDigOutput` | `msx_Init:9` |
+| 1 | Not initialised | init | `!timer_ok` | Init failed | Only the track driver is released. The ambient driver stays open. | `ambient_driver = 1` | `sfx_CloseDigOutput` | `msx_Init:13` |
+| 2 | Not initialised | init |  | Thread running | Both drivers opened and the high resolution timer works. The music thread is started. | `track_driver = 1`<br>`ambient_driver = 1` | `InitializeCriticalSection` `sfx_OpenDigOutput` `QueryPerformanceFrequency` `CreateThread` | `msx_Init:16` |
+| 3 | Thread running | wake | `!qpc_ok` | Stop flag set | The high resolution timer failed inside the thread. The thread shuts the music system down itself. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `msx_Exit` | `msx_ThreadFunc:7` |
+| 4 | Thread running | wake | `due` | Thread running | More than 50 ms have passed since the last update, so all music tracks are advanced once (fades, queue, end of piece). | `updates++` | `EnterCriticalSection` `msx_PositionTracker` `LeaveCriticalSection` | `msx_ThreadFunc:12` |
+| 5 | Thread running | wake |  | Thread running | Less than 50 ms have passed. The thread only sleeps 23 ms. |  |  | `msx_ThreadFunc:15` |
+| 6 | Thread running | shutdown |  | Stop flag set | The game closes the music system: all streams are closed and both drivers released. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `sfx_CloseAllStreams` `sfx_CloseDigOutput` | `msx_Exit:3` |
+| 7 | Init failed | shutdown |  | Stop flag set | Shutdown after a failed start releases whatever driver is still open. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `sfx_CloseAllStreams` `sfx_CloseDigOutput` | `msx_Exit:3` |
+| 8 | Stop flag set | wake |  | Thread ended | The thread notices the stop flag, removes the track lock and ends. |  | `DeleteCriticalSection` | `msx_ThreadFunc:17` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | msx_InitDrivers(channels, bits, rate) | Game start: open the two output drivers with the wanted channel count, sample size and rate. |
+| `init` | msx_Init(channels, bits, rate) | Game start: open the two output drivers with the wanted channel count, sample size and rate. |
 | `wake` | thread loop pass | One pass of the while loop, followed by Sleep(0x17). |
-| `shutdown` | msx_ShutdownDrivers() | Game exit or a fatal timer error: stop the music system. |
+| `shutdown` | msx_Exit() | Game exit or a fatal timer error: stop the music system. |
 
 ## Variables
 
@@ -79,18 +79,18 @@ stateDiagram-v2
 | `stop` | internal | bool | 0 |  | The music update thread has been told to end (msx_ThreadStopFlag). |
 | `track_driver` | output | bool | 0 |  | The output device for background music is open (msx_TrackDriver). |
 | `ambient_driver` | output | bool | 0 |  | The output device for ambient tracks is open (msx_AmbientDriver). |
-| `updates` | output | int | 0 |  | How often the music channels were updated (calls of msx_UpdateTracks). |
+| `updates` | output | int | 0 |  | How often the music channels were updated (calls of msx_PositionTracker). |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_InitDrivers` | C source | EXACT | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_RunTrackThread` | C source | EXACT | GOLDTL `0x0041fa10` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_ShutdownDrivers` | C source | EXACT | GOLDTL `0x0041fb80` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_Init` | C source | EXACT | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_ThreadFunc` | C source | EXACT | GOLDTL `0x0041fa10` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_Exit` | C source | EXACT | GOLDTL `0x0041fb80` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 
 ## Notes
 
-- msx_ShutdownDrivers calls sfx_CloseAllStreams only when the track driver is open.
-- msx_ShutdownDrivers does not wait for the thread. The thread may still be inside msx_UpdateTracks while the drivers are released; msx_UpdateTracks returns at once when msx_TrackDriver is 0.
+- msx_Exit calls sfx_CloseAllStreams only when the track driver is open.
+- msx_Exit does not wait for the thread. The thread may still be inside msx_PositionTracker while the drivers are released; msx_PositionTracker returns at once when msx_TrackDriver is 0.
 - After a failed init no thread exists, so nothing deletes the critical section.

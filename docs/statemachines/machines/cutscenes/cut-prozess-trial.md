@@ -88,7 +88,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Before the trial | start |  | Checking the parties | The court scene Gericht.ed3 is loaded and the text form hidden, then the open charges are collected and the parties looked up. |  | `gm_GetLawEntry` `d2_SetFormVisibilityIfAllowed` `cut_StartSceneCutscene` `gs_CollectStraftatenByState` `gm_LookupEntityRecordById` | `0x004dd0c2` |
 | 1 | Checking the parties | automatic | `parties_ok == 0` | Trial abandoned | A party is dead or gone. The function returns at once: no fee, no verdict, and the court scene loaded at the start is not cleaned up here. |  |  | `0x004dd0e3` |
-| 2 | Checking the parties | automatic |  | Opening | Everybody is present: the court ambience and one of two music tracks start, the court fee is computed and the judge opens the session. |  | `msx_StartAmbientTrack` `cut_rnd` `msx_StartMusicIfAllowed` `sb_LoadLocalizedSampleBankIfAllowed` `gm_CalcTrialCourtFee` `evt_StartGfxScript` `cut_WaitForScript` | `0x004dd16c` |
+| 2 | Checking the parties | automatic |  | Opening | Everybody is present: the court ambience and one of two music tracks start, the court fee is computed and the judge opens the session. |  | `msx_PlayAmbient` `cut_rnd` `msx_StartMusicIfAllowed` `sb_LoadLocalizedSampleBankIfAllowed` `gm_CalcTrialCourtFee` `evt_StartGfxScript` `cut_WaitForScript` | `0x004dd16c` |
 | 3 | Opening | step |  | Reading the charges | The accuser steps forward. |  |  | `0x004dd3fc` |
 | 4 | Reading the charges | step |  | Plea | All charges are read and the defendant has to answer. |  | `cut_RunTurnRound` | `0x004dd798` |
 | 5 | Plea | answered |  | Court hears the plea | The plea is given. The charges are used up and cannot be brought again. |  | `gs_ClearStraftatenByIds` | `0x004dd7d0` |
@@ -105,8 +105,8 @@ stateDiagram-v2
 | 16 | Choosing the sentence | answered |  | Sentence carried out | The judge has chosen the sentence. |  | `cut_FormatProzessPunishment` | `0x004deba9` |
 | 17 | Sentence carried out | step |  | Closing | The defendant pays the court fee, a third to each judge. | `fee_payer = 1` | `cut_ExecuteProzessPunishment` `cm_RequestTransferCurrencyNoKill` | `0x004dede1` |
 | 18 | Acquittal | step |  | Closing | The accuser has to pay the court fee. | `fee_payer = 2` | `cm_RequestTransferCurrencyNoKill` | `0x004def74` |
-| 19 | Closing | automatic | `tortured` | Trial over | The tortured defendant loses the health that torture cost him, and the court closes. |  | `gm_ApplyEntityHealthDelta` `gm_HasActiveSpecialObject` `cm_RequestCopyEntityData` `cut_FadeToBlack` `evt_StartGfxScript` `cut_WaitForScript` `msx_StopAmbientTrack` `msx_RestoreMusicIfAllowed` `d3snd_StopTrackedVoices` `cut_UnloadSampleBank` | `0x004df00b` |
-| 20 | Closing | automatic |  | Trial over | The court closes. |  | `gm_HasActiveSpecialObject` `cm_RequestCopyEntityData` `cut_FadeToBlack` `evt_StartGfxScript` `cut_WaitForScript` `msx_StopAmbientTrack` `msx_RestoreMusicIfAllowed` `d3snd_StopTrackedVoices` `cut_UnloadSampleBank` | `0x004df09b` |
+| 19 | Closing | automatic | `tortured` | Trial over | The tortured defendant loses the health that torture cost him, and the court closes. |  | `gm_ApplyEntityHealthDelta` `gm_HasActiveSpecialObject` `cm_RequestCopyEntityData` `cut_FadeToBlack` `evt_StartGfxScript` `cut_WaitForScript` `msx_StopAmbient` `msx_RestoreMusicIfAllowed` `d3snd_StopTrackedVoices` `cut_UnloadSampleBank` | `0x004df00b` |
+| 20 | Closing | automatic |  | Trial over | The court closes. |  | `gm_HasActiveSpecialObject` `cm_RequestCopyEntityData` `cut_FadeToBlack` `evt_StartGfxScript` `cut_WaitForScript` `msx_StopAmbient` `msx_RestoreMusicIfAllowed` `d3snd_StopTrackedVoices` `cut_UnloadSampleBank` | `0x004df09b` |
 
 ## Events
 

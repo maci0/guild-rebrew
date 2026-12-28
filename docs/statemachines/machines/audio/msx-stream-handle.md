@@ -91,4 +91,4 @@ stateDiagram-v2
 ## Notes
 
 - msx_CloseWaveStreams closes every stream of one driver and sfx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.
-- sfx_CloseDigOutput (sfx_CloseDigOutput:14) frees a driver's whole stream table after AIL_waveOutClose without calling sfx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls sfx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers:5), but not before releasing the ambient driver.
+- sfx_CloseDigOutput (sfx_CloseDigOutput:14) frees a driver's whole stream table after AIL_waveOutClose without calling sfx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_Exit calls sfx_CloseAllStreams before releasing the track driver (msx_Exit:5), but not before releasing the ambient driver.

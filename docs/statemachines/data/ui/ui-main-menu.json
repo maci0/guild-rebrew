@@ -232,13 +232,13 @@
     {
       "id": "music-fade",
       "label": "Wait for music stop",
-      "doc": "The menu is closing and the game waits until its music has faded out. msx_StopTrack runs on the menu track with the overlay suppressed, then main_RunFrameLoop(0, main_LoopFlags) until byte +0x104 of the track is 0, then Sleep(1000)."
+      "doc": "The menu is closing and the game waits until its music has faded out. msx_StopTrackByHandle runs on the menu track with the overlay suppressed, then main_RunFrameLoop(0, main_LoopFlags) until byte +0x104 of the track is 0, then Sleep(1000)."
     },
     {
       "id": "left",
       "label": "Menu left",
       "kind": "final",
-      "doc": "The player has left the main menu to start a game or to quit. msx_SetFadeDuration(5000) is called and the function returns; the caller reads gm_ClientModeFlags and main_QuitRequested."
+      "doc": "The player has left the main menu to start a game or to quit. msx_SetFadeMsTime(5000) is called and the function returns; the caller reads gm_ClientModeFlags and main_QuitRequested."
     }
   ],
   "transitions": [
@@ -287,10 +287,10 @@
         "musicTrack = 1"
       ],
       "calls": [
-        "msx_StartTrack",
+        "msx_PlayTrackByName",
         "d2_ReleaseOverlaySprite",
         "d2_StartScreenFade",
-        "msx_SetFadeDuration"
+        "msx_SetFadeMsTime"
       ],
       "src": "main_Menue:167",
       "doc": "The menu appears with the track Rittersleut."
@@ -303,10 +303,10 @@
         "musicTrack = 2"
       ],
       "calls": [
-        "msx_StartTrack",
+        "msx_PlayTrackByName",
         "d2_ReleaseOverlaySprite",
         "d2_StartScreenFade",
-        "msx_SetFadeDuration"
+        "msx_SetFadeMsTime"
       ],
       "src": "main_Menue:170",
       "doc": "The menu appears with the track MauerUndTor."
@@ -319,10 +319,10 @@
         "musicTrack = 3"
       ],
       "calls": [
-        "msx_StartTrack",
+        "msx_PlayTrackByName",
         "d2_ReleaseOverlaySprite",
         "d2_StartScreenFade",
-        "msx_SetFadeDuration"
+        "msx_SetFadeMsTime"
       ],
       "src": "main_Menue:173",
       "doc": "The menu appears with the track KraeuterUndPhiolen."
@@ -333,7 +333,7 @@
       "calls": [
         "d2_ReleaseOverlaySprite",
         "d2_StartScreenFade",
-        "msx_SetFadeDuration"
+        "msx_SetFadeMsTime"
       ],
       "doc": "Music is off, so the menu appears in silence. With or without music a fade in replaces the black cover.",
       "src": "main_Menue:177"
@@ -538,10 +538,10 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "msx_SetFadeDuration",
-        "msx_StartTrack",
+        "msx_SetFadeMsTime",
+        "msx_PlayTrackByName",
         "d2_ShowCreditsScreen",
-        "msx_StartTrackInternal"
+        "msx_PlayTrackByHandle"
       ],
       "doc": "With music on, cd2 ZumGutenEnd plays during the credits (fade 1000) and the menu track restarts afterwards.",
       "src": "main_Menue:299"
@@ -625,8 +625,8 @@
         "d2_ClearScreen",
         "d3_SelectSceneContext",
         "d3_ClearSceneState",
-        "msx_SetFadeDuration",
-        "msx_StopTrack"
+        "msx_SetFadeMsTime",
+        "msx_StopTrackByHandle"
       ],
       "doc": "The menu screen is taken down and its music starts to fade.",
       "src": "main_Menue:318"
@@ -641,7 +641,7 @@
         "d2_ClearScreen",
         "d3_SelectSceneContext",
         "d3_ClearSceneState",
-        "msx_SetFadeDuration"
+        "msx_SetFadeMsTime"
       ],
       "src": "main_Menue:335",
       "doc": "No menu music is playing, so the function returns at once."

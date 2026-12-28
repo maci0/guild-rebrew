@@ -28,20 +28,20 @@ int sfx_GetStreamMsPosition(int streamHandle, int* outMsPos);
 int sfx_PauseStream(int handle, int mode);
 int sfx_CloseStream(int handle);
 
-void msx_SetTrackVolume(Chan_14cc460* track, int mode);
+void msx_SetTrackVolumeByHandle(Chan_14cc460* track, int mode);
 
-void msx_StartTrackFade(Chan_14cc460* hTrack, int mode);
-void msx_StopTrack(Chan_14cc460* hTrack, int fade);
-void msx_StopAmbientTrack(Chan_14cc460* hTrack);
-Chan_14cc460* msx_StartAmbientTrack(const char* name, int mode);
+void msx_FadeTrack(Chan_14cc460* hTrack, int mode);
+void msx_StopTrackByHandle(Chan_14cc460* hTrack, int fade);
+void msx_StopAmbient(Chan_14cc460* hTrack);
+Chan_14cc460* msx_PlayAmbient(const char* name, int mode);
 
-int msx_StartTrackInternal(Chan_14cc460* track, int restart);
-Chan_14cc460* msx_StartTrack(const char* name, int mode);
+int msx_PlayTrackByHandle(Chan_14cc460* track, int restart);
+Chan_14cc460* msx_PlayTrackByName(const char* name, int mode);
 Chan_14cc460* msx_FindActiveTrack(void);
 
-void SetTrackPath(const char* path);
+void msx_SetRootPath(const char* path);
 
-Chan_14cc460* FindTrackByName(const char* name);
+Chan_14cc460* msx_FindTrack(const char* name);
 Chan_14cc460* FindFreeTrack(void);
 
 #ifndef REBREW_SERVER
@@ -88,7 +88,7 @@ void cut_RunCombatFlightOutro(void);
 void sb_SetLoopCount(int* p, int value);
 
 #ifndef REBREW_SERVER
-void FadeMasterVolume(float fade, int time);
+void msx_Fade(float fade, int time);
 void msx_ApplyAudioSettings(void);
 int msx_CountActiveWaveDrivers(void);
 int sfx_EndSample(int sampleHandle);
@@ -119,17 +119,17 @@ int sfx_ResumeSample(int a);
 extern int msx_SampleHandleLimit;
 extern int msx_SavedTrackState;
 void msx_SelectOutdoorTrack(void);
-void msx_SetFadeDuration(int value);
-void msx_SetFadeDuration(int v);
+void msx_SetFadeMsTime(int value);
+void msx_SetFadeMsTime(int v);
 int sfx_SetNamedSample(int sampleHandle, int fileExt, int data, int size);
 int msx_SetSampleHandleLimit(int value);
 int sfx_SetStreamLoopCount(int streamHandle, int loopCount);
 int sfx_SetStreamMsPosition(int streamHandle, int msPos);
 int sfx_SetStreamVolume(int streamHandle, int volume);
-void msx_ShutdownDrivers(void);
+void msx_Exit(void);
 void msx_StartLocationTrack(void);
 int sfx_StartStream(int a1);
-void msx_UpdateTracks(void);
+void msx_PositionTracker(void);
 extern SOUND_VOICE sb_DummyHPLAYBACK;
 extern char* sb_BankListHead;
 int sb_FreeMem(int need);
@@ -154,7 +154,7 @@ int getSampleSlotByHandle(int key);
 #endif
 
 #ifndef REBREW_SERVER
-void SetMasterVolume(int vol);
+void msx_SetMasterVolume(int vol);
 extern int msx_ActiveAmbientTrackIdx;
 extern int msx_AmbientVolume;
 extern int msx_Initialized;

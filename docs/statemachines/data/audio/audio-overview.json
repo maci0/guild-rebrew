@@ -20,19 +20,19 @@
       "basis": "source"
     },
     {
-      "function": "msx_InitDrivers",
+      "function": "msx_Init",
       "module": "GOLDTL",
       "va": "0x0041fad0",
       "basis": "source"
     },
     {
-      "function": "FadeMasterVolume",
+      "function": "msx_Fade",
       "module": "GOLDTL",
       "va": "0x00420530",
       "basis": "source"
     },
     {
-      "function": "msx_StartTrack",
+      "function": "msx_PlayTrackByName",
       "module": "GOLDTL",
       "va": "0x0041fd70",
       "basis": "source"
@@ -115,13 +115,13 @@
     {
       "id": "music-driver-lifecycle",
       "label": "Music drivers and update thread",
-      "doc": "msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers.",
+      "doc": "msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers.",
       "machine": "music-driver-lifecycle"
     },
     {
       "id": "music-master-fade",
       "label": "Music master volume fade",
-      "doc": "Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVolume arms a linear ramp toward a target scale and msx_UpdateTracks advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.",
+      "doc": "Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). msx_Fade arms a linear ramp toward a target scale and msx_PositionTracker advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.",
       "machine": "music-master-fade"
     },
     {

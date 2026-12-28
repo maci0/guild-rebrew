@@ -14777,9 +14777,11 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 #endif
 	if (io_LastKeyCode == 1 && (flags & 0x2000)) {
 		master_volume_factor = (float) ((*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) & 0xff) * 0.007874016f;
-		SetMasterVolume((int) (((float) *((unsigned char*) &(*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) + 2) *
-								master_volume_factor) *
-							   0.33333334f));
+		msx_SetMasterVolume(
+			(int) (((float) *((unsigned char*) &(*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) + 2) *
+					master_volume_factor) *
+				   0.33333334f)
+		);
 		sb_SetMasterVolume(
 			(int) (((float) *((unsigned char*) &(*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) + 1) *
 					master_volume_factor) *
@@ -14787,8 +14789,10 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		);
 		d2_RunPauseOptionsMenu();
 		master_volume_factor = (float) ((*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) & 0xff) * 0.007874016f;
-		SetMasterVolume((int) ((float) *((unsigned char*) &(*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) + 2) *
-							   master_volume_factor));
+		msx_SetMasterVolume(
+			(int) ((float) *((unsigned char*) &(*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) + 2) *
+				   master_volume_factor)
+		);
 		sb_SetMasterVolume((int) ((float) *((unsigned char*) &(*(int*) (&io_GameOptions.msx_AudioVolumeSettings)) + 1) *
 								  master_volume_factor));
 	}

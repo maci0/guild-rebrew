@@ -1219,12 +1219,12 @@ void gm_UpdateAmbientAudio(void)
 		p = (unsigned char*) ((short*) sv_SelectedBuilding);
 		if (CAT == 0x16 && p != 0 && *(short*) p == 0x120) {
 			if (msx_ActiveAmbientTrackIdx == 0) {
-				msx_ActiveAmbientTrackIdx = (int) msx_StartAmbientTrack("Athmos\\Athmo_Witshaus.mp3", 5);
+				msx_ActiveAmbientTrackIdx = (int) msx_PlayAmbient("Athmos\\Athmo_Witshaus.mp3", 5);
 				return;
 			}
 			fv = (float) (ch_GetCharacterCount(d3_CurrentContextIndex, 0) * 9);
 			fv = flt_64 < fv ? flt_64 : fv;
-			msx_SetTrackVolume((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
+			msx_SetTrackVolumeByHandle((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
 			return;
 		}
 		if (CAT != 0x12 && CAT != 0x14 && CAT != 8 && CAT != 0x15 && CAT != 0x0e) {
@@ -1234,10 +1234,10 @@ void gm_UpdateAmbientAudio(void)
 			fv = (float) (ch_GetCharacterCount(d3_CurrentContextIndex, 0) * 6);
 			fv = flt_64 < fv ? flt_64 : fv;
 			if (msx_ActiveAmbientTrackIdx == 0) {
-				msx_ActiveAmbientTrackIdx = (int) msx_StartAmbientTrack("Athmos\\Athmo_Schreibstube.mp3", fv);
+				msx_ActiveAmbientTrackIdx = (int) msx_PlayAmbient("Athmos\\Athmo_Schreibstube.mp3", fv);
 				return;
 			}
-			msx_SetTrackVolume((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
+			msx_SetTrackVolumeByHandle((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
 			return;
 		}
 		fv = (float) (ch_GetCharacterCount(d3_CurrentContextIndex, 0) * 6);
@@ -1246,22 +1246,22 @@ void gm_UpdateAmbientAudio(void)
 			if (*(int*) ((char*) d2_VisitedBuilding + 0x95) == -1) {
 				return;
 			}
-			msx_ActiveAmbientTrackIdx = (int) msx_StartAmbientTrack("Athmos\\Athmo_Handwerk.mp3", fv);
+			msx_ActiveAmbientTrackIdx = (int) msx_PlayAmbient("Athmos\\Athmo_Handwerk.mp3", fv);
 			return;
 		}
 		if (*(int*) ((char*) d2_VisitedBuilding + 0x95) == -1) {
-			msx_StopAmbientTrack((Chan_14cc460*) msx_ActiveAmbientTrackIdx);
+			msx_StopAmbient((Chan_14cc460*) msx_ActiveAmbientTrackIdx);
 			msx_ActiveAmbientTrackIdx = 0;
 			return;
 		}
-		msx_SetTrackVolume((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
+		msx_SetTrackVolumeByHandle((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
 		return;
 	}
 label:
 	if (msx_ActiveAmbientTrackIdx == 0) {
 		return;
 	}
-	msx_StopAmbientTrack((Chan_14cc460*) msx_ActiveAmbientTrackIdx);
+	msx_StopAmbient((Chan_14cc460*) msx_ActiveAmbientTrackIdx);
 	msx_ActiveAmbientTrackIdx = 0;
 }
 #undef CAT
@@ -1341,7 +1341,7 @@ void msx_StartLocationTrack(void)
 		if (msx_LocationTrackGroups[group_index].ids[group_id_index] == 0) {
 			msx_LocationTrackGroups[group_index].score += 0x14;
 		}
-		track = msx_StartTrack(group_track_name, 0);
+		track = msx_PlayTrackByName(group_track_name, 0);
 		tp_msx_CurrentTrack = tp_msx_BackgroundTrack = track;
 		sprintf(msx_LocationTrackLogBuf, "Resuming location-track %s", group_track_name);
 		return;
@@ -1380,7 +1380,7 @@ void msx_StartLocationTrack(void)
 			if (msx_LocationTrackGroups[group_index].ids[group_id_index] == 0) {
 				msx_LocationTrackGroups[group_index].score += 0x14;
 			}
-			track = msx_StartTrack(group_track_name, 0);
+			track = msx_PlayTrackByName(group_track_name, 0);
 			tp_msx_CurrentTrack = tp_msx_BackgroundTrack = track;
 			sprintf(msx_LocationTrackLogBuf, "Starting location-track %s", group_track_name);
 			return;
@@ -1414,7 +1414,7 @@ void msx_SelectOutdoorTrack(void)
 		sprintf((char*) &msx_OutdoorTrackLogBuf, "Resuming Outdoor-Track %s !", dst);
 		msx_LocationTrackGroups[slot].score += 0x1e;
 		msx_LocationTrackGroups[slot].active = 1;
-		tp_msx_CurrentTrack = tp_msx_BackgroundTrack = msx_StartTrack(dst, 0);
+		tp_msx_CurrentTrack = tp_msx_BackgroundTrack = msx_PlayTrackByName(dst, 0);
 		return;
 	}
 	do {
@@ -1498,7 +1498,7 @@ void msx_SelectOutdoorTrack(void)
 	msx_LocationTrackGroups[slot].score += 0x1e;
 	msx_LastOutdoorTrackName[0] = 0;
 	msx_LocationTrackGroups[slot].active = 1;
-	tp_msx_CurrentTrack = tp_msx_BackgroundTrack = msx_StartTrack(dst, 0);
+	tp_msx_CurrentTrack = tp_msx_BackgroundTrack = msx_PlayTrackByName(dst, 0);
 	return;
 }
 
@@ -1590,7 +1590,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 				msx_LocationTrackGroups[group_index].score -= 0x1e;
 				msx_LocationTrackGroups[group_index].active = 0;
 				if (current_track != 0) {
-					msx_StopTrack((Chan_14cc460*) current_track, 1);
+					msx_StopTrackByHandle((Chan_14cc460*) current_track, 1);
 					strcpy(msx_LastOutdoorTrackName, (char*) tp_msx_CurrentTrack);
 					current_track = 0;
 					msx_PauseStartTime = 1;
@@ -1728,9 +1728,9 @@ void msx_OverrideMusicTrack(char* snd)
 	if (msx_MusicEnabled != 0 && msx_MusicFrequency != 0.0f) {
 		if (snd != 0) {
 			if (tp_msx_CurrentTrack != 0) {
-				msx_StopTrack(tp_msx_CurrentTrack, 1);
+				msx_StopTrackByHandle(tp_msx_CurrentTrack, 1);
 			}
-			tp_msx_CurrentTrack = tp_msx_MusicTrack = msx_StartTrack(snd, 0);
+			tp_msx_CurrentTrack = tp_msx_MusicTrack = msx_PlayTrackByName(snd, 0);
 		}
 		else {
 			msx_FadeMasterVolumeIfTrackActive(0.4f, 2000);
@@ -1745,9 +1745,9 @@ void msx_PlayOrFadeTrack(char* snd)
 	if (msx_MusicEnabled != 0 && msx_MusicFrequency != 0.0f) {
 		if (snd != 0) {
 			if (tp_msx_CurrentTrack != 0) {
-				msx_StopTrack(tp_msx_CurrentTrack, 1);
+				msx_StopTrackByHandle(tp_msx_CurrentTrack, 1);
 			}
-			tp_msx_CurrentTrack = tp_msx_MusicTrack = msx_StartTrack(snd, 0);
+			tp_msx_CurrentTrack = tp_msx_MusicTrack = msx_PlayTrackByName(snd, 0);
 		}
 		else {
 			msx_FadeMasterVolumeIfTrackActive(0.4f, 2000);
@@ -1776,7 +1776,7 @@ void msx_RestoreMusicVolume(void)
 void msx_FadeMasterVolumeIfTrackActive(float volume, int duration)
 {
 	if (tp_msx_CurrentTrack != 0) {
-		FadeMasterVolume(volume, duration);
+		msx_Fade(volume, duration);
 	}
 }
 

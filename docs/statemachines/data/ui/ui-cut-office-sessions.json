@@ -358,7 +358,7 @@
       ],
       "calls": [
         "cut_StartSceneCutscene",
-        "msx_StartAmbientTrack",
+        "msx_PlayAmbient",
         "evt_StartGfxScript"
       ],
       "doc": "There is a dismissal motion to hear, so the session room is entered now.",
@@ -494,7 +494,7 @@
       "guard": "vacancies_left > 0 && !scene_on",
       "calls": [
         "cut_StartSceneCutscene",
-        "msx_StartAmbientTrack",
+        "msx_PlayAmbient",
         "evt_StartGfxScript"
       ],
       "doc": "There are offices to fill and the room has not been entered yet.",
@@ -719,7 +719,7 @@
       "calls": [
         "amt_SyncAllOfficeSlots",
         "cut_UnloadSampleBank",
-        "msx_StopAmbientTrack",
+        "msx_StopAmbient",
         "msx_RestoreMusicIfAllowed",
         "d2_DispatchTutorialInput"
       ],

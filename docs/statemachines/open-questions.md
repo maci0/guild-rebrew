@@ -2159,15 +2159,15 @@ instruction, and edition differences.
 ### [Frame handler stack and loop unwinding](machines/app/app-frame-handler-stack.md)
 
 - The stack has room for 0x400 bytes, 128 entries of 8 bytes. Only the first 4 bytes of an entry (the handler address) are used in these functions.
-- main_RunFrameLoop sets d2_DialogCloseRequested itself in three places: main_RunFrameLoop:34 (dead local player during a kind 8 cutscene, value depth - base depth), main_RunFrameLoop:113 (a cutscene started while the fast-forward dialog is open) and main_RunFrameLoop:519 (round end requested while d2_RunWorldHudLoop is on top).
+- main_RunFrameLoop sets d2_DialogCloseRequested itself in three places: main_RunFrameLoop:34 (dead local player during a kind 8 cutscene, value depth - base depth), main_RunFrameLoop:113 (a cutscene started while the fast-forward dialog is open) and main_RunFrameLoop:523 (round end requested while d2_RunWorldHudLoop is on top).
 - WinMain zeroes both the depth and the close request after every session (0x545349).
 - main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) searches the stack from the top for main_RunGameLoop and sets d2_DialogCloseRequested to the depth minus that level; when the handler is not on the stack nothing changes. main_RunFrameLoop refuses a handler that is already on the stack (MASTER Function already registrated), so main_RunGameLoop holds at most one level. Its only direct caller is WinMain (0x00545318), which does not call main_RunFrameLoop itself and zeroes the depth and the close request after every session (0x00545349, 0x00545350). main_RunGameLoop registers itself through main_RunFrameLoop (0x0054405a), so with the empty stack it takes level 1, which the guard depth > 1 and close_req = depth - 1 encode.
 
 ### [Frame loop body (main_RunFrameLoop)](machines/app/app-frame-loop.md)
 
 - Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.
-- hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:434); the simulator output shows the flag part only.
-- The mission overlay check at main_RunFrameLoop:521 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.
+- hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:438); the simulator output shows the flag part only.
+- The mission overlay check at main_RunFrameLoop:525 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.
 
 ### [Frame loop key dispatch](machines/app/app-frame-hotkeys.md)
 
@@ -2351,12 +2351,12 @@ instruction, and edition differences.
 
 ### [World HUD button dispatch](machines/app/app-hud-button-dispatch.md)
 
-- The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (main_RunFrameLoop:434).
+- The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (main_RunFrameLoop:438).
 
 ### [Background music scheduler](machines/audio/music-scheduler.md)
 
 - The two start functions can return without starting a track (no group for the key, no table row, empty name). tp_msx_CurrentTrack then keeps its old value. The simulator does not model that.
-- After an interrupt the old track is not stopped here. msx_StartTrack queues the new track behind it and fades the old one out (see music-track-channel).
+- After an interrupt the old track is not stopped here. msx_PlayTrackByName queues the new track behind it and fades the old one out (see music-track-channel).
 - On a season change with a running track that is not the outdoor track the code only logs "Track still running after seasonchange is %s".
 - msx_PauseStartTime = 1 after a season stop makes the pause test compare 1 + msx_PauseLengthMs with the current time, so the old pause length still applies from time 1.
 - A season change is ignored entirely when no group with key 0x2694 exists (msx_StopOutdoorTrackOnSeason:26); the season is still recorded.
@@ -2374,15 +2374,15 @@ instruction, and edition differences.
 
 ### [Music drivers and update thread](machines/audio/music-driver-lifecycle.md)
 
-- msx_ShutdownDrivers calls sfx_CloseAllStreams only when the track driver is open.
-- msx_ShutdownDrivers does not wait for the thread. The thread may still be inside msx_UpdateTracks while the drivers are released; msx_UpdateTracks returns at once when msx_TrackDriver is 0.
+- msx_Exit calls sfx_CloseAllStreams only when the track driver is open.
+- msx_Exit does not wait for the thread. The thread may still be inside msx_PositionTracker while the drivers are released; msx_PositionTracker returns at once when msx_TrackDriver is 0.
 - After a failed init no thread exists, so nothing deletes the critical section.
 
 ### [Music master volume fade](machines/audio/music-master-fade.md)
 
-- The tick transitions come from msx_UpdateTracks, GOLDTL 0x00420491 to 0x00420519. The tick does nothing when msx_TrackDriver is 0.
-- SetMasterVolume clamps msx_MasterFadeScale to 0.0 and 1.0 and sends vol * scale to the track driver. The ambient driver is not scaled.
-- msx_FadeMasterVolumeIfTrackActive forwards to FadeMasterVolume only when tp_msx_CurrentTrack is not null.
+- The tick transitions come from msx_PositionTracker, GOLDTL 0x00420491 to 0x00420519. The tick does nothing when msx_TrackDriver is 0.
+- msx_SetMasterVolume clamps msx_MasterFadeScale to 0.0 and 1.0 and sends vol * scale to the track driver. The ambient driver is not scaled.
+- msx_FadeMasterVolumeIfTrackActive forwards to msx_Fade only when tp_msx_CurrentTrack is not null.
 - Time is gm_GameTicks * 13, the same millisecond clock the voice code uses.
 
 ### [Music override for cutscenes](machines/audio/music-override.md)
@@ -2394,22 +2394,22 @@ instruction, and edition differences.
 
 ### [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md)
 
-- The transitions of msx_UpdateTracks were read from GOLDTL 0x00420210 and agree branch for branch with the C body.
+- The transitions of msx_PositionTracker were read from GOLDTL 0x00420210 and agree branch for branch with the C body.
 - An active slot whose handle is 0 is deactivated by the update (0x00420239), and its queued successor is started if that successor has a handle.
 - Ambient tracks (is_ambient) are started on msx_AmbientDriver, always loop (loop count 0), close an existing handle before each start and are skipped by the fade and end-of-stream logic at 0x0042028c.
-- stop-fade and stop-now do nothing while the track is only queued, because msx_StopTrack tests track->active.
-- msx_StartTrack passes restart 0, which sets loop count 1. msx_StartAmbientTrack passes 1, which sets loop count 0.
-- When no free slot exists msx_StartTrack writes is_ambient through a null pointer. The code has no check.
+- stop-fade and stop-now do nothing while the track is only queued, because msx_StopTrackByHandle tests track->active.
+- msx_PlayTrackByName passes restart 0, which sets loop count 1. msx_PlayAmbient passes 1, which sets loop count 0.
+- When no free slot exists msx_PlayTrackByName writes is_ambient through a null pointer. The code has no check.
 - GOLD 0x00423a90 and GOLDDETL 0x0041cd80 carry the same functions.
-- Driver checks: msx_StartTrack returns msx_NullTrack without msx_TrackDriver and msx_StartAmbientTrack returns it without msx_AmbientDriver. msx_StartTrackInternal returns 0 and changes nothing when either driver is missing (msx_StartTrackInternal:7), so with only the ambient driver missing a music start leaves the slot idle and msx_StartTrack still returns the track.
+- Driver checks: msx_PlayTrackByName returns msx_NullTrack without msx_TrackDriver and msx_PlayAmbient returns it without msx_AmbientDriver. msx_PlayTrackByHandle returns 0 and changes nothing when either driver is missing (msx_PlayTrackByHandle:7), so with only the ambient driver missing a music start leaves the slot idle and msx_PlayTrackByName still returns the track.
 
 ### [Music track fade ramp](machines/audio/music-track-fade.md)
 
-- Read from GOLDTL 0x00420210 (msx_UpdateTracks). The native code uses unsigned division.
+- Read from GOLDTL 0x00420210 (msx_PositionTracker). The native code uses unsigned division.
 - A fade in that starts from a nonzero volume shortens the duration to start_vol * D / target, but the ramp still computes elapsed * target / dur, so the volume restarts from 0.
 - A fade out from volume 0 has dur 0 and closes the stream on the first update.
 - When a fade out ends (0x004203fa, 0x0042044b) the queued next track is unpaused without checking its handle; the stream-end path (0x004202d3) and the no-handle path (0x0042024c) check it.
-- msx_StartTrackFade ignores a null track, an inactive track and mode 0.
+- msx_FadeTrack ignores a null track, an inactive track and mode 0.
 
 ### [Outdoor track selection by season](machines/audio/music-outdoor-track-select.md)
 
@@ -2465,7 +2465,7 @@ instruction, and edition differences.
 ### [Stream handle slot](machines/audio/msx-stream-handle.md)
 
 - msx_CloseWaveStreams closes every stream of one driver and sfx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.
-- sfx_CloseDigOutput (sfx_CloseDigOutput:14) frees a driver's whole stream table after AIL_waveOutClose without calling sfx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls sfx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers:5), but not before releasing the ambient driver.
+- sfx_CloseDigOutput (sfx_CloseDigOutput:14) frees a driver's whole stream table after AIL_waveOutClose without calling sfx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_Exit calls sfx_CloseAllStreams before releasing the track driver (msx_Exit:5), but not before releasing the ambient driver.
 
 ### [Track group active flag and score](machines/audio/music-group-score.md)
 
@@ -2523,7 +2523,7 @@ instruction, and edition differences.
 ### [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md)
 
 - Native evidence: GOLDTL 0x005c5310, 1664 bytes, decompiler output and call list. The C body agrees on every branch.
-- The loop only ends when main_RunFrameLoop returns 0. main_RunFrameLoop (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (main_RunFrameLoop:87-94). It returns 0 at once only if the handler is already registered lower on the stack (main_RunFrameLoop:74-79). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (main_RunFrameLoop:34) or at a round end on the world HUD (main_RunFrameLoop:519). The frame-end guard !loop_alive || close_requested models this.
+- The loop only ends when main_RunFrameLoop returns 0. main_RunFrameLoop (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (main_RunFrameLoop:87-94). It returns 0 at once only if the handler is already registered lower on the stack (main_RunFrameLoop:74-79). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (main_RunFrameLoop:34) or at a round end on the world HUD (main_RunFrameLoop:523). The frame-end guard !loop_alive || close_requested models this.
 - A failed preview load reports "ob_HandleBepflanzung(): Could not load 3D-Objekt-roup" and requests the close (0x005c58e3).
 - The preview path is <groups>vegetation/*pfl_<name>_04.ogr.
 - Before the first preview is loaded at the end of the first pass, a left click over the ground sends the plant command with a null plant info pointer (0x005c5697 reads its type through [esp+0x24], still 0); the model does not cover this first-frame case.
@@ -5348,7 +5348,7 @@ instruction, and edition differences.
 
 ### [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md)
 
-- Every client of the network game runs this function: system message 15 (cm_ExSysMessage:117) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop:544). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:131, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_WriteSaveHeader stores the eight collected CRCs in the header (ls_WriteSaveHeader:168).
+- Every client of the network game runs this function: system message 15 (cm_ExSysMessage:117) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop:548). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:131, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_WriteSaveHeader stores the eight collected CRCs in the header (ls_WriteSaveHeader:168).
 - The results of both ls_SaveGame calls and of ls_WriteSaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (ls_SaveNetworkGame:31,36).
 - The answer wait loop has no timeout and does not pump window messages (ls_SaveNetworkGame:47).
 - GOLD 0x005d7680 and GOLDDETL 0x005c55c0 build the same body, status RELOC.
@@ -7073,7 +7073,7 @@ instruction, and edition differences.
 
 ### [HUD city coat of arms button](machines/ui/ui-d2-hud-city-arms-button.md)
 
-- The click is handled in main_RunFrameLoop (main_RunFrameLoop:475), see app-hud-button-dispatch.
+- The click is handled in main_RunFrameLoop (main_RunFrameLoop:479), see app-hud-button-dispatch.
 - d2_UpdateHudVisibility enables or hides the existing button without changing its id.
 - d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView:43,293-332) has the same logic.
 
@@ -7368,7 +7368,7 @@ instruction, and edition differences.
 
 ### [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md)
 
-- The frame loop condition is main_RunFrameLoop:521: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
+- The frame loop condition is main_RunFrameLoop:525: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
 - d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (d2_WaitHistoryMissionDialog:16), and adds 0x80 for its own frame loop (d2_WaitHistoryMissionDialog:31).
 - For mission index 5 d2_DispatchMissionBriefing calls d2_WaitHistoryMissionDialog in every client (GOLD 0x004b5f10, GOLDDE 0x004b5f10, GOLDTL 0x004b60e0 and GOLDDETL 0x004a4370).
 

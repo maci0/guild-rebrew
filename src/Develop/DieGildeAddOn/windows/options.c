@@ -410,7 +410,7 @@ VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
 int d2_OpenMessageBox(char*, int);
 void d2_ShowStatusBanner(char*);
 int cm_RequestSysMessage(int, void*);
-void msx_SetAmbientVolume(int);
+void msx_SetAmbientMasterVolume(int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_SetFormVisibility(int, int);
 int sb_PlayByName(char*, char*, int, int, int, int, int);
@@ -2074,10 +2074,10 @@ void msx_ApplyAudioSettings(void)
 		(int) (((unsigned char) (((unsigned short) (*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings)) >> 8)) *
 			   master_volume_scale)
 	);
-	SetMasterVolume(
+	msx_SetMasterVolume(
 		(((unsigned char) ((*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings) >> 16)) * master_volume_scale)
 	);
-	msx_SetAmbientVolume(
+	msx_SetAmbientMasterVolume(
 		(((unsigned char) (((unsigned short) (*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings)) >> 8)) *
 		 master_volume_scale)
 	);
@@ -2548,7 +2548,7 @@ void d2_ShowSoundOptions(void)
 			music = (d2_GetControlValue(s1));
 			sfx = (d2_GetControlValue(s2));
 			sb_SetMasterVolume((int) (music * master));
-			SetMasterVolume((sfx * master));
+			msx_SetMasterVolume((sfx * master));
 			if (d2_CurrentElementId == s1 && playing == 0) {
 				playing = sb_PlayByName(d3snd_SystemSampleBank, "NeuesUpgrade_s", 1, 0x3f, 0x7f, 0, 0);
 			}
@@ -3335,7 +3335,7 @@ void d2_RunPauseOptionsMenu(void)
 		quit_button,
 		resume_button
 	);
-	msx_SetAmbientVolume(0);
+	msx_SetAmbientMasterVolume(0);
 	ambient_was_enabled = d3snd_AmbientEnabled;
 	d3snd_AmbientEnabled = 0;
 	snd_StopMarketAmbient();
@@ -3415,9 +3415,9 @@ void d2_RunPauseOptionsMenu(void)
 	d2_ClearRadioGroup(radio_group_id);
 	d2_DestroyForm(dialog);
 #if defined(REBREW_GOLD)
-	msx_SetAmbientVolume((unsigned int) io_GameOptions.msx_AudioVolumeSettings[1]);
+	msx_SetAmbientMasterVolume((unsigned int) io_GameOptions.msx_AudioVolumeSettings[1]);
 #else
-	((void (*)(void*)) msx_SetAmbientVolume)(
+	((void (*)(void*)) msx_SetAmbientMasterVolume)(
 		(void*) (unsigned int) *(unsigned char*) (io_GameOptions.msx_AudioVolumeSettings + 0x1)
 	);
 #endif

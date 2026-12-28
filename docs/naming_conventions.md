@@ -37,7 +37,7 @@ Prefix witnesses in the current source tree:
 | `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
 | `ecmd_` | `src/Develop/Units/script/commands_d3.c`, diagnostic naming `ecmd_LoadScene` and the base command catalog |
 | `hst_` | `src/Develop/DieGildeAddOn/game/hst_text.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` (`hst_ParseCommandline_1st_Pass`) |
-| `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |
+| `msx_` | Base v1.01 `Units/Msx/msx.c` names the thread, playback, and fade routines. Gold retains their call relationships. `msx_FindTrack` names the lookup entry. The archive range also covers two separately called helpers with inferred names. |
 | `sb_`, `sbs_` | Base `Units/sfx/sb.c`. Gold retains the sample-bank call sequence and the `sbs:CreateSB` diagnostic. |
 | `sfx_` | Base `Units/sfx/sfx.c`. Compare handle checks, arguments and callers against Gold's Miles imports. |
 | `d3snd_`, `d3sndw_` | Base `Units/d3_sound/d3sound.c` and Gold allocation tags `d3snd_Init` and `d3sndw_Init` |

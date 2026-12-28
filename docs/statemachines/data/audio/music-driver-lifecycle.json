@@ -5,23 +5,23 @@
   "parent": "audio-overview",
   "subsystem": "audio",
   "kind": "lifecycle",
-  "summary": "msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers.",
+  "summary": "msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers.",
   "stateVar": "msx_ThreadStopFlag, msx_TrackDriver, msx_AmbientDriver",
   "sources": [
     {
-      "function": "msx_InitDrivers",
+      "function": "msx_Init",
       "module": "GOLDTL",
       "va": "0x0041fad0",
       "basis": "source"
     },
     {
-      "function": "msx_RunTrackThread",
+      "function": "msx_ThreadFunc",
       "module": "GOLDTL",
       "va": "0x0041fa10",
       "basis": "source"
     },
     {
-      "function": "msx_ShutdownDrivers",
+      "function": "msx_Exit",
       "module": "GOLDTL",
       "va": "0x0041fb80",
       "basis": "source"
@@ -82,13 +82,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "How often the music channels were updated (calls of msx_UpdateTracks)."
+      "doc": "How often the music channels were updated (calls of msx_PositionTracker)."
     }
   ],
   "events": [
     {
       "id": "init",
-      "label": "msx_InitDrivers(channels, bits, rate)",
+      "label": "msx_Init(channels, bits, rate)",
       "doc": "Game start: open the two output drivers with the wanted channel count, sample size and rate."
     },
     {
@@ -98,7 +98,7 @@
     },
     {
       "id": "shutdown",
-      "label": "msx_ShutdownDrivers()",
+      "label": "msx_Exit()",
       "doc": "Game exit or a fatal timer error: stop the music system."
     }
   ],
@@ -142,7 +142,7 @@
         "sfx_OpenDigOutput"
       ],
       "doc": "A driver that did open is left open.",
-      "src": "msx_InitDrivers:9"
+      "src": "msx_Init:9"
     },
     {
       "from": "down",
@@ -156,7 +156,7 @@
         "sfx_CloseDigOutput"
       ],
       "doc": "Only the track driver is released. The ambient driver stays open.",
-      "src": "msx_InitDrivers:13"
+      "src": "msx_Init:13"
     },
     {
       "from": "down",
@@ -172,7 +172,7 @@
         "QueryPerformanceFrequency",
         "CreateThread"
       ],
-      "src": "msx_InitDrivers:16",
+      "src": "msx_Init:16",
       "doc": "Both drivers opened and the high resolution timer works. The music thread is started."
     },
     {
@@ -186,9 +186,9 @@
         "ambient_driver = 0"
       ],
       "calls": [
-        "msx_ShutdownDrivers"
+        "msx_Exit"
       ],
-      "src": "msx_RunTrackThread:7",
+      "src": "msx_ThreadFunc:7",
       "doc": "The high resolution timer failed inside the thread. The thread shuts the music system down itself."
     },
     {
@@ -201,17 +201,17 @@
       ],
       "calls": [
         "EnterCriticalSection",
-        "msx_UpdateTracks",
+        "msx_PositionTracker",
         "LeaveCriticalSection"
       ],
-      "src": "msx_RunTrackThread:12",
+      "src": "msx_ThreadFunc:12",
       "doc": "More than 50 ms have passed since the last update, so all music tracks are advanced once (fades, queue, end of piece)."
     },
     {
       "from": "running",
       "to": "running",
       "event": "wake",
-      "src": "msx_RunTrackThread:15",
+      "src": "msx_ThreadFunc:15",
       "doc": "Less than 50 ms have passed. The thread only sleeps 23 ms."
     },
     {
@@ -227,7 +227,7 @@
         "sfx_CloseAllStreams",
         "sfx_CloseDigOutput"
       ],
-      "src": "msx_ShutdownDrivers:3",
+      "src": "msx_Exit:3",
       "doc": "The game closes the music system: all streams are closed and both drivers released."
     },
     {
@@ -243,7 +243,7 @@
         "sfx_CloseAllStreams",
         "sfx_CloseDigOutput"
       ],
-      "src": "msx_ShutdownDrivers:3",
+      "src": "msx_Exit:3",
       "doc": "Shutdown after a failed start releases whatever driver is still open."
     },
     {
@@ -253,13 +253,13 @@
       "calls": [
         "DeleteCriticalSection"
       ],
-      "src": "msx_RunTrackThread:17",
+      "src": "msx_ThreadFunc:17",
       "doc": "The thread notices the stop flag, removes the track lock and ends."
     }
   ],
   "notes": [
-    "msx_ShutdownDrivers calls sfx_CloseAllStreams only when the track driver is open.",
-    "msx_ShutdownDrivers does not wait for the thread. The thread may still be inside msx_UpdateTracks while the drivers are released; msx_UpdateTracks returns at once when msx_TrackDriver is 0.",
+    "msx_Exit calls sfx_CloseAllStreams only when the track driver is open.",
+    "msx_Exit does not wait for the thread. The thread may still be inside msx_PositionTracker while the drivers are released; msx_PositionTracker returns at once when msx_TrackDriver is 0.",
     "After a failed init no thread exists, so nothing deletes the critical section."
   ]
 }

@@ -269,7 +269,7 @@
       "from": "check",
       "to": "opening",
       "calls": [
-        "msx_StartAmbientTrack",
+        "msx_PlayAmbient",
         "cut_rnd",
         "msx_StartMusicIfAllowed",
         "sb_LoadLocalizedSampleBankIfAllowed",
@@ -452,7 +452,7 @@
         "cut_FadeToBlack",
         "evt_StartGfxScript",
         "cut_WaitForScript",
-        "msx_StopAmbientTrack",
+        "msx_StopAmbient",
         "msx_RestoreMusicIfAllowed",
         "d3snd_StopTrackedVoices",
         "cut_UnloadSampleBank"
@@ -469,7 +469,7 @@
         "cut_FadeToBlack",
         "evt_StartGfxScript",
         "cut_WaitForScript",
-        "msx_StopAmbientTrack",
+        "msx_StopAmbient",
         "msx_RestoreMusicIfAllowed",
         "d3snd_StopTrackedVoices",
         "cut_UnloadSampleBank"

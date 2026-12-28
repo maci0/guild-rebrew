@@ -131,8 +131,8 @@
         "override_track = 1"
       ],
       "calls": [
-        "msx_StopTrack",
-        "msx_StartTrack"
+        "msx_StopTrackByHandle",
+        "msx_PlayTrackByName"
       ],
       "doc": "The current track is stopped with a fade and the new track becomes tp_msx_CurrentTrack and tp_msx_MusicTrack.",
       "src": "msx_OverrideMusicTrack:13"
