@@ -74067,8 +74067,8 @@ updated_by = "test"
 ["GOLD.0x0044c510"]
 size = 25
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_SetAnimDir"
 kind = "FUNCTION"
@@ -74101,12 +74101,12 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x0044c530"]
 size = 155
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-symbol = "_d3_AppendVfsAssetPath"
+symbol = "_d3_FindObjectOnDisk"
 kind = "FUNCTION"
-name = "d3_AppendVfsAssetPath"
+name = "d3_FindObjectOnDisk"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AppendVfsAssetPath.c"
 
@@ -74135,8 +74135,8 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x0044c5d0"]
 size = 60
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_FindCachedModel"
 symbol = "_d3_FindCachedModel"
@@ -74234,11 +74234,11 @@ kind = "FUNCTION"
 ["GOLD.0x0044c610"]
 size = 949
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_AttachModelPart"
-symbol = "_d3_AttachModelPart"
+name = "d3_AttachStockHelper"
+symbol = "_d3_AttachStockHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AttachModelPart.c"
@@ -74340,8 +74340,8 @@ updated_by = "test"
 ["GOLD.0x0044c9d0"]
 size = 480
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_FormatModelVariantName"
 symbol = "_d3_FormatModelVariantName"
@@ -74483,8 +74483,8 @@ kind = "FUNCTION"
 ["GOLD.0x0044cbb0"]
 size = 387
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_AttachCachedModelParts"
 symbol = "_d3_AttachCachedModelParts"
@@ -74583,11 +74583,11 @@ kind = "FUNCTION"
 ["GOLD.0x0044cd40"]
 size = 251
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_ReleaseStockModel"
-symbol = "_d3_ReleaseStockModel"
+name = "d3_DeleteStockObject"
+symbol = "_d3_DeleteStockObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseStockModel.c"
@@ -74683,11 +74683,11 @@ kind = "FUNCTION"
 ["GOLD.0x0044ce40"]
 size = 882
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_RecalculateObjectBounds"
-symbol = "_d3_RecalculateObjectBounds"
+name = "CalculateObjectSize"
+symbol = "_CalculateObjectSize"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RecalculateObjectBounds.c"
@@ -74972,11 +74972,11 @@ kind = "FUNCTION"
 ["GOLD.0x0044d330"]
 size = 3054
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:53+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_LoadAGF"
-symbol = "_d3_LoadAGF"
+name = "d3_LoadObjCollect"
+symbol = "_d3_LoadObjCollect"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LoadAGF.c"
@@ -75089,8 +75089,8 @@ updated_by = "test"
 ["GOLD.0x0044df20"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_GetModelRadius"
 kind = "FUNCTION"
@@ -75129,8 +75129,8 @@ updated_by = "test"
 ["GOLD.0x0044df40"]
 size = 307
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_LoadCachedModel"
 symbol = "_d3_LoadCachedModel"
@@ -75235,11 +75235,11 @@ updated_by = "test"
 ["GOLD.0x0044e080"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_LoadModel"
-symbol = "_d3_LoadModel"
+name = "d3_LoadObj2Stock"
+symbol = "_d3_LoadObj2Stock"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LoadModel.c"
@@ -75334,8 +75334,8 @@ kind = "FUNCTION"
 ["GOLD.0x0044e190"]
 size = 297
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_AcquireModel"
 name = "d3_AcquireModel"
@@ -75374,8 +75374,8 @@ updated_by = "test"
 ["GOLD.0x0044e2c0"]
 size = 28
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_ReleaseModelIfUsed"
 symbol = "_d3_ReleaseModelIfUsed"
@@ -405190,8 +405190,8 @@ updated_by = "test"
 ["GOLDDE.0x0044c510"]
 size = 25
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_SetAnimDir"
 kind = "FUNCTION"
@@ -405224,12 +405224,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044c530"]
 size = 155
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_AppendVfsAssetPath"
+name = "d3_FindObjectOnDisk"
 kind = "FUNCTION"
-symbol = "_d3_AppendVfsAssetPath"
+symbol = "_d3_FindObjectOnDisk"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AppendVfsAssetPath.c"
 
@@ -405258,8 +405258,8 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044c5d0"]
 size = 60
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_FindCachedModel"
 kind = "FUNCTION"
@@ -405292,12 +405292,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044c610"]
 size = 949
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_AttachModelPart"
+name = "d3_AttachStockHelper"
 kind = "FUNCTION"
-symbol = "_d3_AttachModelPart"
+symbol = "_d3_AttachStockHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AttachModelPart.c"
 
@@ -405332,8 +405332,8 @@ updated_by = "test"
 ["GOLDDE.0x0044c9d0"]
 size = 480
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_FormatModelVariantName"
 kind = "FUNCTION"
@@ -405366,8 +405366,8 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044cbb0"]
 size = 387
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_AttachCachedModelParts"
 kind = "FUNCTION"
@@ -405400,12 +405400,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044cd40"]
 size = 251
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_ReleaseStockModel"
+name = "d3_DeleteStockObject"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseStockModel"
+symbol = "_d3_DeleteStockObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseStockModel.c"
 
@@ -405434,12 +405434,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044ce40"]
 size = 882
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_RecalculateObjectBounds"
+name = "CalculateObjectSize"
 kind = "FUNCTION"
-symbol = "_d3_RecalculateObjectBounds"
+symbol = "_CalculateObjectSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RecalculateObjectBounds.c"
 
@@ -405542,12 +405542,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044d330"]
 size = 3054
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:53+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_LoadAGF"
+name = "d3_LoadObjCollect"
 kind = "FUNCTION"
-symbol = "_d3_LoadAGF"
+symbol = "_d3_LoadObjCollect"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LoadAGF.c"
 
@@ -405593,8 +405593,8 @@ updated_by = "test"
 ["GOLDDE.0x0044df20"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_GetModelRadius"
 kind = "FUNCTION"
@@ -405633,8 +405633,8 @@ updated_by = "test"
 ["GOLDDE.0x0044df40"]
 size = 307
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_LoadCachedModel"
 kind = "FUNCTION"
@@ -405673,12 +405673,12 @@ updated_by = "test"
 ["GOLDDE.0x0044e080"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_LoadModel"
+name = "d3_LoadObj2Stock"
 kind = "FUNCTION"
-symbol = "_d3_LoadModel"
+symbol = "_d3_LoadObj2Stock"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LoadModel.c"
 
@@ -405707,8 +405707,8 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044e190"]
 size = 297
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_AcquireModel"
 kind = "FUNCTION"
@@ -405741,8 +405741,8 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044e2c0"]
 size = 28
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_ReleaseModelIfUsed"
 kind = "FUNCTION"
@@ -570637,8 +570637,8 @@ updated_by = "test"
 ["GOLDDETL.0x00440180"]
 size = 25
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_SetObjectBasePath"
 kind = "FUNCTION"
@@ -570671,12 +570671,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x004401a0"]
 size = 155
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_AppendVfsAssetPath"
+name = "d3_FindObjectOnDisk"
 kind = "FUNCTION"
-symbol = "_d3_AppendVfsAssetPath"
+symbol = "_d3_FindObjectOnDisk"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AppendVfsAssetPath.c"
 
@@ -570705,8 +570705,8 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00440240"]
 size = 60
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_FindCachedModel"
 kind = "FUNCTION"
@@ -570739,12 +570739,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00440280"]
 size = 528
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_AttachModelPart"
+name = "d3_AttachStockHelper"
 kind = "FUNCTION"
-symbol = "_d3_AttachModelPart"
+symbol = "_d3_AttachStockHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AttachModelPart.c"
 
@@ -570773,8 +570773,8 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00440490"]
 size = 480
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_FormatModelVariantName"
 kind = "FUNCTION"
@@ -570807,8 +570807,8 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00440670"]
 size = 387
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_AttachCachedModelParts"
 kind = "FUNCTION"
@@ -570875,12 +570875,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00440970"]
 size = 985
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_RecalculateObjectBounds"
+name = "CalculateObjectSize"
 kind = "FUNCTION"
-symbol = "_d3_RecalculateObjectBounds"
+symbol = "_CalculateObjectSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RecalculateObjectBounds.c"
 
@@ -571058,12 +571058,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00441920"]
 size = 3131
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:53+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_LoadAGF"
+name = "d3_LoadObjCollect"
 kind = "FUNCTION"
-symbol = "_d3_LoadAGF"
+symbol = "_d3_LoadObjCollect"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LoadAGF.c"
 
@@ -571103,8 +571103,8 @@ updated_by = "test"
 ["GOLDDETL.0x00442560"]
 size = 32
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_GetModelRadius"
 kind = "FUNCTION"
@@ -571149,8 +571149,8 @@ updated_by = "test"
 ["GOLDDETL.0x00442580"]
 size = 287
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_LoadCachedModel"
 kind = "FUNCTION"
@@ -571183,12 +571183,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x004426a0"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-name = "d3_LoadModel"
+name = "d3_LoadObj2Stock"
 kind = "FUNCTION"
-symbol = "_d3_LoadModel"
+symbol = "_d3_LoadObj2Stock"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LoadModel.c"
 
@@ -571217,8 +571217,8 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x004427b0"]
 size = 297
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_AcquireModel"
 kind = "FUNCTION"
@@ -571251,8 +571251,8 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x004428e0"]
 size = 28
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 name = "d3_ReleaseModelIfUsed"
 kind = "FUNCTION"
@@ -781538,8 +781538,8 @@ measured_at = "2026-10-23T09:43:40+00:00"
 ["GOLDTL.0x00449aa0"]
 size = 25
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_SetObjectBasePath"
 kind = "FUNCTION"
@@ -781573,12 +781573,12 @@ updated_by = "verify"
 ["GOLDTL.0x00449ac0"]
 size = 155
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-symbol = "_d3_AppendVfsAssetPath"
+symbol = "_d3_FindObjectOnDisk"
 kind = "FUNCTION"
-name = "d3_AppendVfsAssetPath"
+name = "d3_FindObjectOnDisk"
 moved_from = "src/Develop/Units/d3/d3_AppendVfsAssetPath.c"
 
 ["GOLDTL.0x00449ac0".verification]
@@ -781608,8 +781608,8 @@ updated_by = "verify"
 ["GOLDTL.0x00449b60"]
 size = 60
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_FindCachedModel"
 kind = "FUNCTION"
@@ -781643,12 +781643,12 @@ updated_by = "verify"
 ["GOLDTL.0x00449ba0"]
 size = 528
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-symbol = "_d3_AttachModelPart"
+symbol = "_d3_AttachStockHelper"
 kind = "FUNCTION"
-name = "d3_AttachModelPart"
+name = "d3_AttachStockHelper"
 moved_from = "src/Develop/Units/d3/d3_AttachModelPart.c"
 
 ["GOLDTL.0x00449ba0".verification]
@@ -781678,8 +781678,8 @@ updated_by = "verify"
 ["GOLDTL.0x00449db0"]
 size = 480
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_FormatModelVariantName"
 name = "d3_FormatModelVariantName"
@@ -781719,8 +781719,8 @@ updated_by = "verify"
 ["GOLDTL.0x00449f90"]
 size = 387
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_AttachCachedModelParts"
 kind = "FUNCTION"
@@ -781814,12 +781814,12 @@ updated_by = "verify"
 ["GOLDTL.0x0044a290"]
 size = 244
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-symbol = "_d3_RecalculateMeshNormals"
+symbol = "_CalculatePointNormals"
 kind = "FUNCTION"
-name = "d3_RecalculateMeshNormals"
+name = "CalculatePointNormals"
 moved_from = "src/Develop/Units/d3/d3_RecalculateMeshNormals.c"
 
 ["GOLDTL.0x0044a290".verification]
@@ -782101,11 +782101,11 @@ updated_by = "verify"
 ["GOLDTL.0x0044a390"]
 size = 985
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-symbol = "_d3_RecalculateObjectBounds"
-name = "d3_RecalculateObjectBounds"
+symbol = "_CalculateObjectSize"
+name = "CalculateObjectSize"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_RecalculateObjectBounds.c"
 
@@ -782367,11 +782367,11 @@ updated_by = "verify"
 ["GOLDTL.0x0044b480"]
 size = 3131
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:53+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-symbol = "_d3_LoadAGF"
-name = "d3_LoadAGF"
+symbol = "_d3_LoadObjCollect"
+name = "d3_LoadObjCollect"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_LoadAGF.c"
 
@@ -782420,8 +782420,8 @@ updated_by = "verify"
 ["GOLDTL.0x0044c0c0"]
 size = 32
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_GetModelRadius"
 kind = "FUNCTION"
@@ -782461,8 +782461,8 @@ updated_by = "verify"
 ["GOLDTL.0x0044c0e0"]
 size = 287
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_LoadCachedModel"
 kind = "FUNCTION"
@@ -782496,12 +782496,12 @@ updated_by = "verify"
 ["GOLDTL.0x0044c200"]
 size = 264
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:38:01+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
-symbol = "_d3_LoadModel"
+symbol = "_d3_LoadObj2Stock"
 kind = "FUNCTION"
-name = "d3_LoadModel"
+name = "d3_LoadObj2Stock"
 moved_from = "src/Develop/Units/d3/d3_LoadModel.c"
 
 ["GOLDTL.0x0044c200".verification]
@@ -782531,8 +782531,8 @@ updated_by = "verify"
 ["GOLDTL.0x0044c310"]
 size = 297
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_AcquireModel"
 kind = "FUNCTION"
@@ -782566,8 +782566,8 @@ updated_by = "verify"
 ["GOLDTL.0x0044c440"]
 size = 28
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:43:51+00:00"
 file = "src/Develop/Units/d3/d3_io.c"
 symbol = "_d3_ReleaseModelIfUsed"
 kind = "FUNCTION"
@@ -1398168,22 +1398168,6 @@ evidence = "Gold native 0x44200b computes the alignment head with lea ecx,[edi+e
 [source.definitions."src/Develop/Units/d3/d3_floor.c".PrepFloorAlloc.GOLDDE]
 source_hash = "8ab42cb2ce0338792e4bd3e706ac6a5b9d25c16d1f09781d594d98bef329ef51"
 evidence = "Gold native 0x44200b computes the alignment head with lea ecx,[edi+edi*2], and ecx,3 and sub ebx,ecx, then executes rep stosb/stosd/stosb with the short-fill branch. The destination-alignment prelude differs from the MSVC 6 fill sequences in docs/handwritten-asm.md. The current d3_floor.c block preserves the prelude and all three fill phases."
-[source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadAGF.GOLDTL]
-source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
-evidence = "The native GOLDTL body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b57f, 0x44bab3, 0x44bb25, 0x44bbda, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadAGF.GOLD]
-source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
-evidence = "The native GOLD body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44d420, 0x44d928, 0x44d99a, 0x44da4f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadAGF.GOLDDE]
-source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
-evidence = "The native GOLDDE body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44d420, 0x44d928, 0x44d99a, 0x44da4f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadAGF.GOLDDETL]
-source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
-evidence = "The native GOLDDETL body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x441a1f, 0x441f53, 0x441fc5, 0x44207a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_io.c".d3_ReadRegistryConfig.GOLDTL]
 source_hash = "a5f5c6609e880eaed6cb704da8bb873eb6be0310974bf376a8e3ab83fbbb6555"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44c966, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1398204,6 +1398188,22 @@ evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that me
 source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
+
+[source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadObjCollect.GOLDTL]
+source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
+evidence = "The native GOLDTL body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b57f, 0x44bab3, 0x44bb25, 0x44bbda, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadObjCollect.GOLD]
+source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
+evidence = "The native GOLD body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44d420, 0x44d928, 0x44d99a, 0x44da4f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadObjCollect.GOLDDE]
+source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
+evidence = "The native GOLDDE body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44d420, 0x44d928, 0x44d99a, 0x44da4f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadObjCollect.GOLDDETL]
+source_hash = "dbd910837c0afdd08d19d63c6ba42b40ae7f428911bc65cc362127198b5c7a49"
+evidence = "The native GOLDDETL body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x441a1f, 0x441f53, 0x441fc5, 0x44207a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_particle.c".d3ps_CreateEmitter.GOLDTL]
 source_hash = "476142ca9ea404d625b0710e5b2f22a4c14488a6e1a2fb12ce253ebc9b2b343c"

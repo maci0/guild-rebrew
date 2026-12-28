@@ -555,7 +555,7 @@
     "reason": "GOLD: picks a free or given floor texture slot (max 8), stores the name and loads the base and two _high source bitmaps into fresh buffers."
   },
   {
-    "functions": ["d3_LoadModel"],
+    "functions": ["d3_LoadObj2Stock"],
     "verdict": "part-of",
     "machine": "d3-lod-mode",
     "reason": "Returns a cached model or loads it, plus its shadow (_s) variant and, in LOD mode 1, the two numbered LOD variants named by d3_FormatModelVariantName."
@@ -1052,12 +1052,12 @@
     "reason": "Recomputes object bounds and, when asked, the mesh normals."
   },
   {
-    "functions": ["d3_RecalculateMeshNormals"],
+    "functions": ["CalculatePointNormals"],
     "verdict": "stateless",
     "reason": "Recomputes every face normal and sets each vertex normal to the normalized sum of the normals of the faces that use it."
   },
   {
-    "functions": ["d3_RecalculateObjectBounds"],
+    "functions": ["CalculateObjectSize"],
     "verdict": "stateless",
     "reason": "Computes the mesh radius, the eight box corners stored after the vertices, the box diagonal and center, and (TL) the spread around the center."
   },

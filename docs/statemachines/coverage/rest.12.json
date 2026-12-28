@@ -142,7 +142,7 @@
     "reason": "Fills the floor light falloff table, allocates the active and sorted light lists and resets d3_SceneRenderLock to 0."
   },
   {
-    "functions": ["d3_LoadAGF"],
+    "functions": ["d3_LoadObjCollect"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
     "reason": "Loads a .BGF model through its fast chunk; on a miss it appends the chunk with d3_AddFastLoadChunk2BGF and retries, and only then parses the raw points, polygons and textures."

@@ -78,7 +78,7 @@
     {
       "id": "meshed",
       "label": "Mesh assigned",
-      "doc": "Model loaded with d3_LoadModel when it was not cached, then d3_AttachCachedModelParts."
+      "doc": "Model loaded with d3_LoadObj2Stock when it was not cached, then d3_AttachCachedModelParts."
     },
     {
       "id": "placed",
@@ -128,7 +128,7 @@
       "to": "meshed",
       "event": "step",
       "calls": [
-        "d3_LoadModel",
+        "d3_LoadObj2Stock",
         "d3_AttachCachedModelParts"
       ],
       "src": "d3_CreateSceneModelObject:17",

@@ -240,7 +240,7 @@
       "to": "transform",
       "event": "next",
       "calls": [
-        "d3_LoadModel",
+        "d3_LoadObj2Stock",
         "d3_AttachCachedModelParts",
         "AddObjectDrawData"
       ],

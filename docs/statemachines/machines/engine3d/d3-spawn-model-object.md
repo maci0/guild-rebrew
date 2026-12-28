@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No object |  | initial | No model object exists yet, or the last attempt failed and its node was disposed. |  |
 | Node created |  | normal | Attached to the parent when one was passed. |  |
-| Mesh assigned |  | normal | Model loaded with d3_LoadModel when it was not cached, then d3_AttachCachedModelParts. |  |
+| Mesh assigned |  | normal | Model loaded with d3_LoadObj2Stock when it was not cached, then d3_AttachCachedModelParts. |  |
 | Textured and placed |  | normal | Every texture of every LOD mesh loaded, position and rotation set. Without a parent the node is registered as a root scene object. |  |
 
 ## Transitions
@@ -48,7 +48,7 @@ stateDiagram-v2
 | 0 | No object | spawn | `!alloc_ok` | No object | Out of memory for the node: the caller gets a null pointer. | `ret = 0` | `d3_SpawnObject` | `d3_CreateSceneModelObject:11` |
 | 1 | No object | spawn |  | Node created | The scene node exists and hangs under its parent when one was given. |  | `d3_SpawnObject` `d3_AddSubObject` | `d3_CreateSceneModelObject:14` |
 | 2 | Node created | step | `model_cached` | Mesh assigned | The model file is already in memory from an earlier object, so only the mesh is attached. |  | `d3_AttachCachedModelParts` | `d3_CreateSceneModelObject:19` |
-| 3 | Node created | step |  | Mesh assigned | First object of this model: the model file is loaded from disk before the mesh is attached. |  | `d3_LoadModel` `d3_AttachCachedModelParts` | `d3_CreateSceneModelObject:17` |
+| 3 | Node created | step |  | Mesh assigned | First object of this model: the model file is loaded from disk before the mesh is attached. |  | `d3_LoadObj2Stock` `d3_AttachCachedModelParts` | `d3_CreateSceneModelObject:17` |
 | 4 | Mesh assigned | step | `!mesh_ok` | No object | The model has no usable mesh (missing or broken file): the node is thrown away and the caller gets null. | `ret = 0` | `d3_DisposeObject` | `d3_CreateSceneModelObject:46` |
 | 5 | Mesh assigned | step |  | Textured and placed | The object receives its textures for all detail levels and appears at the requested place. | `ret = 1` | `d3_LoadTextureSurface` `d3_SetObjectPosition` `d3_SetObjectAngle` `d3_RegisterObject` | `d3_CreateSceneModelObject:42` |
 | 6 | Textured and placed | spawn | `alloc_ok` | Node created | A further call creates another object. |  | `d3_SpawnObject` `d3_AddSubObject` | `d3_CreateSceneModelObject:14` |

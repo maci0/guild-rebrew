@@ -279,6 +279,15 @@ Matching call sites and COM operations identify both Gold DirectDraw entries
 for each restored name. The T&L device and material routines retain their
 own contracts. `can_mipmap` keeps its one-byte storage in `d3_d3d.c`.
 
+### Mesh I/O and stock
+
+Base v1.01 `Units/d3/d3_io.c` names the mesh loaders, stock lookup and
+attachment helpers. Gold calls and reference counts corroborate these roles.
+A combined rename trial changed compiled bytes in all four clients. The
+seven restored names keep all six raw links identical. Gold retains the
+separate directory setter names, the attachment alias and the
+`d3_AnimationBaseDir` spelling.
+
 ### Binary scene parser
 
 Base v1.01 `d3_io_binary.c` names the `LoadBF` parser and its chunk handlers.
@@ -494,9 +503,12 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `tb_` | `Units/timebase/timebase.c` | base symbols corroborated by Gold timer code and callback slots |
 | `dd_` | `Units/dd_vesa/` | attested display driver unit |
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested Gold 2D unit and base `shp_` assembly labels |
-| `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred; voice selection of the game part (`d3snd_`) is in `DieGildeAddOn/game/` |
+| `d3_`, `d3d_` | `Units/d3/` | attested D3 engine and device units |
+| `d3e_` | `Units/d3/` | inferred |
+| `d3sm_` | `Units/d3/d3_supermap.c` | inherited Base supermap unit and matching Gold terrain operations |
+| `d3snd_`, `d3sndw_` | `Units/d3_sound/d3sound.c` | Base positional and water sound; game voice selection with `d3snd_` remains in `DieGildeAddOn/game/` |
 | `d3q_` | `Units/d3/d3_quad.c` | base symbols and matching Gold call graph and order |
-| `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |
+| `d3s_` | `Units/d3/d3_shadow.c` | Base shadow routines and matching Gold cache and render calls |
 | none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
 | none: `d3_ClearDisplayAdapterList` to `d3_PresentFrame` (GOLDTL 0x41a2a0 to 0x41bcc9) | `Units/d8_vesa/d8_vesa.c` | Direct3D 8 counterpart of `Dd_vesa.c`: a message of `dd_Line` names `d8_vesa.c`, the registry key is `d8_vesa`; folder inferred |

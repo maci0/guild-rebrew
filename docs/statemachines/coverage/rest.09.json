@@ -462,7 +462,7 @@
     "reason": "Links a scene node after the last sibling of another node and copies its parent and root bit."
   },
   {
-    "functions": ["d3_AppendVfsAssetPath"],
+    "functions": ["d3_FindObjectOnDisk"],
     "verdict": "stateless",
     "reason": "Resolves \"*\" plus two path parts against the object base directory into d3_ResolvedAssetPath."
   },
@@ -532,7 +532,7 @@
     "reason": "Recursively walks the color octree and gives every leaf with pixels the next palette index and its average color."
   },
   {
-    "functions": ["d3_AttachModelPart"],
+    "functions": ["d3_AttachStockHelper"],
     "verdict": "stateless",
     "reason": "Binds a cached stock model to an object part: copies its texture set with texture references, counts the part in the set, picks an LOD if none is current and raises the model's use count."
   },

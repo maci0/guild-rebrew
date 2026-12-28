@@ -142,7 +142,7 @@
   "size": 949,
   "verdict": "twin",
   "twin": "GOLDTL 0x00449ba0",
-  "function": "d3_AttachModelPart",
+  "function": "d3_AttachStockHelper",
   "reason": "Read in full: same attach steps. GOLD also builds the vertex and face tables of the part inside this function."
  },
  {
@@ -151,7 +151,7 @@
   "size": 3054,
   "verdict": "twin",
   "twin": "GOLDTL 0x0044b480",
-  "function": "d3_LoadAGF",
+  "function": "d3_LoadObjCollect",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -2654,7 +2654,7 @@
   "size": 949,
   "verdict": "twin",
   "twin": "GOLD 0x0044c610",
-  "function": "d3_AttachModelPart",
+  "function": "d3_AttachStockHelper",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2663,7 +2663,7 @@
   "size": 3054,
   "verdict": "twin",
   "twin": "GOLD 0x0044d330",
-  "function": "d3_LoadAGF",
+  "function": "d3_LoadObjCollect",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

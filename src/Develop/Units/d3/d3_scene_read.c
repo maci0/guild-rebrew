@@ -47,7 +47,7 @@ void d3_AddNextObject(char* object, char* sibling);
 void d3_AddSubObject(char* object, char* child);
 void AddObjectDrawData(char* object);
 char d3_SetObjectVisible(char* object, char on);
-int d3_LoadModel(char* a, char* b);
+int d3_LoadObj2Stock(char* a, char* b);
 void d3_LoadTextureSurface(void* resource, int selector);
 
 /* ADDRESS: GOLD 0x0044abb0 */
@@ -189,7 +189,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				if (version >= 0x3a6c00a4u) {
 					if (type > 0) {
 						bio_rd_string(stream, name);
-						if (d3_LoadModel(name, name) != 0) {
+						if (d3_LoadObj2Stock(name, name) != 0) {
 							d3_AttachCachedModelParts(object, 0, name);
 						}
 						else {
@@ -204,14 +204,14 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					}
 					for (i = 0; i < type; i++) {
 						bio_rd_string(stream, name);
-						d3_LoadModel(name, name);
+						d3_LoadObj2Stock(name, name);
 						d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + i * 0x198 + 0xf4), name);
 					}
 					if (version >= 0x3a6c00a3u) {
 						bio_rd_byte(stream, &b);
 						if (b != 0) {
 							bio_rd_string(stream, name);
-							d3_LoadModel(name, name);
+							d3_LoadObj2Stock(name, name);
 							d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + 0x5bc), name);
 						}
 					}
@@ -219,7 +219,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 						if (*(char**) (RD_DRAW(object) + 0x104) != 0) {
 							strcpy(name, *(char**) (RD_DRAW(object) + 0x104));
 							strcat(name, "_s");
-							if (d3_LoadModel(name, name) != 0) {
+							if (d3_LoadObj2Stock(name, name) != 0) {
 								d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + 0x5bc), name);
 							}
 						}
@@ -440,7 +440,7 @@ void d3_AddSubObject(char* object, char* child);
 void AddObjectDrawData(char* object);
 char d3_SetObjectVisible(char* object, char on);
 int d3_GetSceneVersionSlotCount(unsigned int version);
-int d3_LoadModel(char* a, char* b);
+int d3_LoadObj2Stock(char* a, char* b);
 void d3_LoadTextureSurface(void* resource);
 
 /* ADDRESS: GOLDTL 0x00447110 */
@@ -560,7 +560,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				if (version >= 0x3a6c00a4u) {
 					if (type > 0) {
 						bio_rd_string(stream, name);
-						if (d3_LoadModel(name, name) != 0) {
+						if (d3_LoadObj2Stock(name, name) != 0) {
 							d3_AttachCachedModelParts(object, 0, name);
 						}
 						else {
@@ -575,14 +575,14 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					}
 					for (i = 0; i < type; i++) {
 						bio_rd_string(stream, name);
-						d3_LoadModel(name, name);
+						d3_LoadObj2Stock(name, name);
 						d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + i * 0x4a4 + 0xf4), name);
 					}
 					if (version >= 0x3a6c00a3u) {
 						bio_rd_byte(stream, &b);
 						if (b != 0) {
 							bio_rd_string(stream, name);
-							d3_LoadModel(name, name);
+							d3_LoadObj2Stock(name, name);
 							d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + 0xee0), name);
 						}
 					}
@@ -590,7 +590,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 						if (*(char**) (RD_DRAW(object) + 0x40c) != 0) {
 							strcpy(name, *(char**) (RD_DRAW(object) + 0x40c));
 							strcat(name, "_s");
-							if (d3_LoadModel(name, name) != 0) {
+							if (d3_LoadObj2Stock(name, name) != 0) {
 								d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + 0xee0), name);
 							}
 						}

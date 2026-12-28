@@ -6406,7 +6406,7 @@ char d3_InflateUniverse(int flags)
 
 /* --- EnumChangeLODModeHelper.c --- */
 #if defined(REBREW_GOLD)
-int d3_LoadModel(char* a, char* b);
+int d3_LoadObj2Stock(char* a, char* b);
 void d3_AttachCachedModelParts(char* o, int a, char* name);
 /* ADDRESS: GOLD 0x0043df60 */
 /* ADDRESS: GOLDDE 0x0043df60 */
@@ -6452,7 +6452,7 @@ char EnumChangeLODModeHelper(char* object, int* state)
 
 	d3_ClearObject((D3_OBJECT_VIEW_GOLD*) object);
 
-	if (d3_LoadModel(mesh_name, mesh_name) != 0) {
+	if (d3_LoadObj2Stock(mesh_name, mesh_name) != 0) {
 		d3_AttachCachedModelParts(object, 0, mesh_name);
 	}
 
@@ -6465,7 +6465,7 @@ char EnumChangeLODModeHelper(char* object, int* state)
 /* --- d3_ReloadObjectResourcesCallback.c --- */
 
 /* forward decl removed: d3_ClearObject defined above */
-int d3_LoadModel(char* a, char* b);
+int d3_LoadObj2Stock(char* a, char* b);
 void d3_AttachCachedModelParts(char* o, int a, char* name);
 /* forward decl removed: d3_InvalidateObject defined above */
 
@@ -6500,7 +6500,7 @@ char d3_ReloadObjectResourcesCallback(char* o, SCENE_PROGRESS_CONTEXT* cb)
 		}
 	}
 	d3_ClearObject((void*) o);
-	if (d3_LoadModel(buf, buf)) {
+	if (d3_LoadObj2Stock(buf, buf)) {
 		d3_AttachCachedModelParts(o, 0, buf);
 	}
 	d3_InvalidateObject((int) o, 1);

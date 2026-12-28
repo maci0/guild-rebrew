@@ -5322,7 +5322,7 @@
   {
     "va": 4456864,
     "size": 155,
-    "name": "fcn.004401a0"
+    "name": "d3_FindObjectOnDisk"
   },
   {
     "va": 4457024,
@@ -5332,7 +5332,7 @@
   {
     "va": 4457088,
     "size": 528,
-    "name": "fcn.00440280"
+    "name": "d3_AttachStockHelper"
   },
   {
     "va": 4457616,
@@ -5352,7 +5352,7 @@
   {
     "va": 4458864,
     "size": 985,
-    "name": "fcn.00440970"
+    "name": "CalculateObjectSize"
   },
   {
     "va": 4459856,
@@ -5395,7 +5395,7 @@
   {
     "va": 4462880,
     "size": 3136,
-    "name": "fcn.00441920"
+    "name": "d3_LoadObjCollect"
   },
   {
     "va": 4466016,
@@ -5410,7 +5410,7 @@
   {
     "va": 4466336,
     "size": 272,
-    "name": "fcn.004426a0"
+    "name": "d3_LoadObj2Stock"
   },
   {
     "va": 4466608,

@@ -3473,7 +3473,7 @@ instruction, and edition differences.
 ### [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md)
 
 - d3_ResetScene:56 and d3_Close:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.
-- Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachModelPart (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record).
+- Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachStockHelper (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record).
 
 ### [Camera and view](machines/engine3d/map-engine3d-camera.md)
 
@@ -3850,7 +3850,7 @@ instruction, and edition differences.
 - The simulator fires select and update-mesh separately; in GOLD d3_FillCameCoordObject calls d3_GetActiveLOD itself.
 - GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (GOLD.d3_GetActiveLOD:55). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.
 - GOLD d3l_PrepObject and d3l_CalcObject store the selected page only when none is stored yet.
-- GOLDTL stores the page at object +0x1cc in the two callers of d3_GetActiveLOD: d3_UpdateSceneObjectLodAndBounds (0x00438450, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached).
+- GOLDTL stores the page at object +0x1cc in the two callers of d3_GetActiveLOD: d3_UpdateSceneObjectLodAndBounds (0x00438450, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachStockHelper (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached).
 
 ### [Object path animation playback](machines/engine3d/d3-path-anim-playback.md)
 

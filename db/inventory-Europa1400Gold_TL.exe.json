@@ -19957,7 +19957,7 @@
   {
     "va": 4496064,
     "size": 155,
-    "name": "fcn.00449ac0",
+    "name": "d3_FindObjectOnDisk",
     "extent_history": [
       {
         "old_size": 155,
@@ -19992,7 +19992,7 @@
   {
     "va": 4496288,
     "size": 528,
-    "name": "fcn.00449ba0"
+    "name": "d3_AttachStockHelper"
   },
   {
     "va": 4496816,
@@ -20037,7 +20037,7 @@
   {
     "va": 4498064,
     "size": 244,
-    "name": "fcn.0044a290",
+    "name": "CalculatePointNormals",
     "extent_history": [
       {
         "old_size": 244,
@@ -20058,7 +20058,7 @@
   {
     "va": 4498320,
     "size": 985,
-    "name": "fcn.0044a390",
+    "name": "CalculateObjectSize",
     "extent_history": [
       {
         "old_size": 985,
@@ -20191,7 +20191,7 @@
   {
     "va": 4502656,
     "size": 3131,
-    "name": "fcn.0044b480",
+    "name": "d3_LoadObjCollect",
     "extent_history": [
       {
         "old_size": 3136,
@@ -20231,7 +20231,7 @@
   {
     "va": 4506112,
     "size": 264,
-    "name": "fcn.0044c200",
+    "name": "d3_LoadObj2Stock",
     "extent_history": [
       {
         "old_size": 272,

@@ -703,7 +703,7 @@
     "reason": "Gold model helpers: d3_FindCachedModel searches the model list, d3_AttachCachedModelParts attaches the base, alternative and LOD texture sets of a model to an object."
   },
   {
-    "functions": ["d3_ReleaseStockModel"],
+    "functions": ["d3_DeleteStockObject"],
     "verdict": "part-of",
     "machine": "d3-spawn-model-object",
     "reason": "Gold: drops one reference of a stock model; at zero it unlinks the model from the list, releases its textures and frees its geometry."

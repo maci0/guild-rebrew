@@ -760,7 +760,7 @@ void d3_Draw(int, int);
 int d3_Advance(int, int, int, int);
 
 void d3_AddSubObject(void* parent, void* object);
-void d3_LoadModel(const char* name, const char* path);
+void d3_LoadObj2Stock(const char* name, const char* path);
 void d3_SetObjectPosition(void* object, void* position);
 void d3_SetObjectAngle(void* object, void* rotation);
 void d3_DisposeObject(void* object);
@@ -835,7 +835,7 @@ MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, float* posit
 		d3_AddSubObject(parent, object);
 	}
 	if (d3_FindCachedModel(name) == 0) {
-		d3_LoadModel((const char*) name, (const char*) name);
+		d3_LoadObj2Stock((const char*) name, (const char*) name);
 	}
 	d3_AttachCachedModelParts((char*) object, 0, name);
 	model = object->model;
@@ -1104,7 +1104,7 @@ char d3_ReplaceObjectModel(char* object, int name)
 		*(char**) (object + OBJECT_SIBLING) = next;
 	}
 	FreeObjectMemory((void*) object);
-	d3_LoadModel((const char*) name, (const char*) name);
+	d3_LoadObj2Stock((const char*) name, (const char*) name);
 	d3_AttachCachedModelParts(object, 0, (char*) name);
 #ifdef REBREW_GOLD
 	d3_ReloadAllTextures(0, 0);

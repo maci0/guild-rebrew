@@ -5,7 +5,7 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachModelPart attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.",
+  "summary": "A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachStockHelper attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.",
   "stateVar": "model +0x1e0 (reference count)",
   "sources": [
     {
@@ -27,7 +27,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_AttachModelPart",
+      "function": "d3_AttachStockHelper",
       "module": "GOLDTL",
       "va": "0x00449ba0",
       "basis": "source"
@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_LoadAGF returned a model for the asset path."
+      "doc": "d3_LoadObjCollect returned a model for the asset path."
     }
   ],
   "events": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "attach",
-      "label": "d3_AttachModelPart(entity, part, id)",
+      "label": "d3_AttachStockHelper(entity, part, id)",
       "doc": "A scene object (read by rd_object through d3_AttachCachedModelParts) takes an already cached model as its main part, extra part or LOD part."
     }
   ],
@@ -97,7 +97,7 @@
       ],
       "calls": [
         "d3_LoadCachedModel",
-        "d3_LoadAGF"
+        "d3_LoadObjCollect"
       ],
       "doc": "The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_ModelDetailMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way.",
       "src": "d3_AcquireModel:20"
@@ -133,14 +133,14 @@
         "d3_AddRefTexture"
       ],
       "doc": "An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference.",
-      "src": "d3_AttachModelPart:45"
+      "src": "d3_AttachStockHelper:45"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "attach",
       "doc": "The model is not in the cache, so nothing is attached and no count changes.",
-      "src": "d3_AttachModelPart:8"
+      "src": "d3_AttachStockHelper:8"
     },
     {
       "from": "cached",
@@ -171,6 +171,6 @@
   ],
   "notes": [
     "d3_ResetScene:56 and d3_Close:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.",
-    "Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachModelPart (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record)."
+    "Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachStockHelper (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record)."
   ]
 }

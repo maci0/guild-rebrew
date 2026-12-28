@@ -85,7 +85,7 @@
       "id": "m1",
       "label": "1 d3io_LOD_SWITCH",
       "value": "1",
-      "doc": "Models are loaded with all detail levels so that the engine can switch by distance (readers test (mode & 0x7f) == 1 in d3_AcquireModel, d3_LoadModel and d3_AttachCachedModelParts)."
+      "doc": "Models are loaded with all detail levels so that the engine can switch by distance (readers test (mode & 0x7f) == 1 in d3_AcquireModel, d3_LoadObj2Stock and d3_AttachCachedModelParts)."
     },
     {
       "id": "m2",
