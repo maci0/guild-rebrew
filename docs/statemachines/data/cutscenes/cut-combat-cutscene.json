@@ -276,7 +276,7 @@
       "to": "round1",
       "event": "advance",
       "calls": [
-        "cut_SetRandSeed",
+        "cut_randseed",
         "cut_RefreshCombatContextCharacters",
         "cut_RunTurnRound"
       ],

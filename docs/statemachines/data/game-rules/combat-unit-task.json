@@ -383,7 +383,7 @@
       "calls": [
         "gm_CalcEntityFlatDistance",
         "gm_RandomMod",
-        "cut_RandMod",
+        "cut_rnd",
         "cm_RequestChTalkAction",
         "cm_SendCutCommand55",
         "cut_AssignTargetOrder",

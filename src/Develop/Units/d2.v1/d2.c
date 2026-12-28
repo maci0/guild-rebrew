@@ -2617,11 +2617,11 @@ void d2_DestroyInputElement(int id)
 }
 #endif
 
-/* --- d2_CreateValueGauge.c --- */
+/* --- d2_OpenSlider.c --- */
 
 #if defined(REBREW_GOLD)
 
-void* d2_CreateSurface(int* desc, int mode);
+void* gfx_CreateSurface(int* desc, int mode);
 void d2_ClearSurface(void* surf);
 int d2_LockSurface(void* surf);
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* res, int frame);
@@ -2632,7 +2632,7 @@ int d2_UnlockSurface(void* surf);
 /* ADDRESS: GOLDDETL 0x0045b020 */
 /* ADDRESS: GOLD 0x0046a4b0 */
 /* ADDRESS: GOLDDE 0x0046a4c0 */
-int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags)
+int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags)
 {
 #if defined(REBREW_GOLD)
 	int id;
@@ -2705,7 +2705,7 @@ int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, in
 	memset(desc, 0, sizeof(desc));
 	desc[1] = surfW * 3;
 	desc[2] = surfH * 3;
-	*(void**) ((char*) &d2_GuiElementTable[id] + 0x98) = d2_CreateSurface(desc, 0xb);
+	*(void**) ((char*) &d2_GuiElementTable[id] + 0x98) = gfx_CreateSurface(desc, 0xb);
 	if (*(void**) ((char*) &d2_GuiElementTable[id] + 0x98) == 0) {
 		ReportMessage("d2_OpenSlider:Could not create surface...");
 		return -1;
@@ -2844,7 +2844,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 		ReportMessage("Too many objects on window!");
 		return -1;
 	}
-	id = d2_CreateValueGauge(
+	id = d2_OpenSlider(
 		window->x + x,
 		window->y - *(int*) ((char*) window + WINDOW_SCROLL) + y,
 		barLength,
@@ -4442,7 +4442,7 @@ typedef struct {
 } Tile;
 
 int d2_AllocateElement(void);
-void* d2_CreateSurface(int*, int);
+void* gfx_CreateSurface(int*, int);
 int d2_LockSurface(void*);
 int d2_UnlockSurface(void*);
 __inline static void fill0(char* dst, int size)
@@ -4517,7 +4517,8 @@ int d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 	desc.h = h;
 	desc.w = w;
 	desc.x28 = 0x17;
-	*(Surf**) &((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].payload.fields.value_08c = d2_CreateSurface((int*) &desc, 0);
+	*(Surf**) &((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].payload.fields.value_08c =
+		gfx_CreateSurface((int*) &desc, 0);
 	s = *(Surf**) &((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].payload.fields.value_08c;
 	if (d2_LockSurface(s)) {
 		for (i = 0; i < h; i++) {
@@ -10652,7 +10653,7 @@ void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id)
 
 /* --- d2_CreateWindow.c --- */
 
-void* d2_CreateSurface(int*, int);
+void* gfx_CreateSurface(int*, int);
 void d2_ClearSurface(void*);
 int d2_AddElementToWindow(short, short, int, int);
 
@@ -10710,7 +10711,7 @@ found:
 		memset(descriptor, 0, sizeof(descriptor));
 		descriptor[1] = width;
 		descriptor[2] = (short) height;
-		(*(int*) (window + 0x20)) = (int) d2_CreateSurface(descriptor, 0xb);
+		(*(int*) (window + 0x20)) = (int) gfx_CreateSurface(descriptor, 0xb);
 		if ((*(int*) (window + 0x20)) == 0) {
 			return 0;
 		}
@@ -10719,7 +10720,7 @@ found:
 		memset(descriptor, 0, sizeof(descriptor));
 		descriptor[1] = *(short*) (window + 8);
 		descriptor[2] = *(short*) (window + 0xa);
-		(*(int*) (window + 0x24)) = (int) d2_CreateSurface(descriptor, 0xb);
+		(*(int*) (window + 0x24)) = (int) gfx_CreateSurface(descriptor, 0xb);
 		if ((*(int*) (window + 0x24)) == 0) {
 			return 0;
 		}
@@ -10728,7 +10729,7 @@ found:
 		memset(descriptor, 0, sizeof(descriptor));
 		descriptor[1] = *(short*) (window + 8);
 		descriptor[2] = *(short*) (window + 0xa);
-		(*(int*) (window + 0x28)) = (int) d2_CreateSurface(descriptor, 0xb);
+		(*(int*) (window + 0x28)) = (int) gfx_CreateSurface(descriptor, 0xb);
 		d2_ClearSurface((void*) (*(int*) (window + 0x28)));
 		if ((*(int*) (window + 0x28)) == 0) {
 			return 0;
@@ -10954,7 +10955,7 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x2f4 */
 
-void* d2_CreateSurface(int* p, int kind);
+void* gfx_CreateSurface(int* p, int kind);
 void d2_ClearSurface(void* h);
 int d2_AddElementToWindow(int x, int y, int id, int layer);
 
@@ -11014,7 +11015,7 @@ found:
 		memset(q, 0, 0x5c);
 		q[2] = height;
 		q[1] = width;
-		h = (int) d2_CreateSurface(q, 0xb);
+		h = (int) gfx_CreateSurface(q, 0xb);
 		rec->backgroundSurface = h;
 		if (h == 0) {
 			return 0;
@@ -11025,7 +11026,7 @@ found:
 		memset(q, 0, 0x5c);
 		q[1] = rec->width;
 		q[2] = rec->height;
-		h = (int) d2_CreateSurface(q, 0xb);
+		h = (int) gfx_CreateSurface(q, 0xb);
 		rec->overlaySurface = h;
 		if (h == 0) {
 			return 0;
@@ -11037,7 +11038,7 @@ found:
 		q[1] = rec->width;
 		q[2] = rec->height;
 		q[10] = 0x15;
-		h = (int) d2_CreateSurface(q, 10);
+		h = (int) gfx_CreateSurface(q, 10);
 		rec->effectSurface = h;
 		d2_ClearSurface((void*) h);
 		if (rec->effectSurface == 0) {
@@ -11187,11 +11188,11 @@ typedef struct {
 } D2_81_D2_WIN_VIEW;
 
 typedef D2_CONTROL_GOLD ResizeControl;
-void* d2_CreateSurface(int* descriptor, int flags);
+void* gfx_CreateSurface(int* descriptor, int flags);
 void d2_ReleaseSurface(void* surface);
 
 /* The Gold dirty-rectangle entry takes four arguments. */
-#define RESIZE_CREATE(d) ((D2_SURF_VIEW*) d2_CreateSurface((int*) (d), 0xb))
+#define RESIZE_CREATE(d) ((D2_SURF_VIEW*) gfx_CreateSurface((int*) (d), 0xb))
 #define RESIZE_RELEASE(surface) d2_ReleaseSurface((void*) (surface))
 #define RESIZE_SIZE(v) ((short) (v))
 #else
@@ -11245,12 +11246,12 @@ typedef struct {
 	char pad294[0x3cc - 0x294];
 } D2_81_D2_WIN_VIEW;
 
-void* d2_CreateSurface(int* d, int kind);
+void* gfx_CreateSurface(int* d, int kind);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void d2_ReleaseSurface(void* s);
 typedef D2_CONTROL_TL ResizeControl;
 
-#define RESIZE_CREATE(d) d2_CreateSurface((d), 0xb)
+#define RESIZE_CREATE(d) gfx_CreateSurface((d), 0xb)
 #define RESIZE_RELEASE d2_ReleaseSurface
 #define RESIZE_SIZE(v) (v)
 #endif
@@ -12786,7 +12787,7 @@ extern int d2_DefaultShapeSurfaceFmt;
 int d2_Show(int idx, char* path);
 void d2_InitQuadVertexBuffer(void);
 int shp_InitRenderState(int windowHandle, int screenWidth);
-void* d2_CreateSurface(int* info, int kind);
+void* gfx_CreateSurface(int* info, int kind);
 void d2_GetSurfaceDesc(int win, char* buf);
 int d2_LockSurface(void* win);
 void d2_ClearSurface(void* win);
@@ -12897,14 +12898,14 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[1] = D3_SCREEN_WIDTH;
 	descriptor[2] = D3_SCREEN_HEIGHT;
-	d2_GoldUiDrawingSurface = (char*) d2_CreateSurface(descriptor, 0xb);
+	d2_GoldUiDrawingSurface = (char*) gfx_CreateSurface(descriptor, 0xb);
 	if (d2_GoldUiDrawingSurface == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[1] = 0x100;
 	descriptor[2] = 0x100;
-	d2_WhiteSurface = d2_CreateSurface(descriptor, 3);
+	d2_WhiteSurface = gfx_CreateSurface(descriptor, 3);
 	if (d2_WhiteSurface == 0) {
 		return 0;
 	}
@@ -12912,7 +12913,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	descriptor[1] = D3_SCREEN_WIDTH;
 	descriptor[2] = D3_SCREEN_HEIGHT;
 	descriptor[8] = (int) dd_BackBuffer;
-	d2_ScreenSurface = (int) d2_CreateSurface(descriptor, 4);
+	d2_ScreenSurface = (int) gfx_CreateSurface(descriptor, 4);
 	if (d2_ScreenSurface == 0) {
 		return 0;
 	}
@@ -12920,7 +12921,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	descriptor[1] = D3_SCREEN_WIDTH;
 	descriptor[2] = D3_SCREEN_HEIGHT;
 	descriptor[8] = (int) dd_FrontBuffer;
-	d2_FrontSurface = (void*) d2_CreateSurface(descriptor, 6);
+	d2_FrontSurface = (void*) gfx_CreateSurface(descriptor, 6);
 	if (d2_FrontSurface == 0) {
 		return 0;
 	}
@@ -13120,7 +13121,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		0,
 		info + 0x24
 	);
-	d2_ScreenSurface = (int) d2_CreateSurface((int*) info, 4);
+	d2_ScreenSurface = (int) gfx_CreateSurface((int*) info, 4);
 	if (!d2_ScreenSurface) {
 		return 0;
 	}
@@ -13135,7 +13136,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	*(int*) (info + 4) = 0x20;
 	*(int*) (info + 8) = 0x20;
 	*(int*) (info + 0x28) = d2_DefaultShapeSurfaceFmt;
-	d2_WhiteSurface = (D2_SURFACE*) d2_CreateSurface((int*) info, 2);
+	d2_WhiteSurface = (D2_SURFACE*) gfx_CreateSurface((int*) info, 2);
 	if (!d2_WhiteSurface) {
 		return 0;
 	}
@@ -13728,7 +13729,7 @@ typedef struct {
 
 #if defined(REBREW_GOLD)
 int d2_LoadForm(short, short, char*);
-void* d2_CreateSurface(int*, int);
+void* gfx_CreateSurface(int*, int);
 
 /* Opens a screen page: creates it, flags its window and every child GUI entity
  * (+0x38), and builds the two 0x40-byte descriptors stored at +0x1a4/+0x1a8. */
@@ -13758,18 +13759,18 @@ int d2_CreateRenderableForm(int x, int y, char* formName)
 		memset(buf, 0, sizeof(buf));
 		buf[1] = w->width;
 		buf[2] = w->height;
-		*(int*) (rec + 0x1a4) = (int) d2_CreateSurface(buf, 3);
+		*(int*) (rec + 0x1a4) = (int) gfx_CreateSurface(buf, 3);
 		memset(buf, 0, sizeof(buf));
 		buf[1] = w->width;
 		buf[2] = w->height;
-		*(int*) (rec + 0x1a8) = (int) d2_CreateSurface(buf, 3);
+		*(int*) (rec + 0x1a8) = (int) gfx_CreateSurface(buf, 3);
 		return r;
 	}
 	return 0;
 }
 #else
 int d2_LoadForm(int, int, char*);
-void* d2_CreateSurface(int*, int);
+void* gfx_CreateSurface(int*, int);
 
 /* ADDRESS: GOLDTL 0x00471170 */
 /* ADDRESS: GOLDDETL 0x00464670 */
@@ -13798,12 +13799,12 @@ int d2_CreateRenderableForm(int x, int y, char* formName)
 			d.w = 0x100;
 			d.h = 0x100;
 			d.fmt = d8_vesa_Globals.d3_RenderPixelFormat;
-			p->surf[i] = (int) d2_CreateSurface((int*) &d, 0x10);
+			p->surf[i] = (int) gfx_CreateSurface((int*) &d, 0x10);
 			memset(&d, 0, sizeof(d));
 			d.w = 0x100;
 			d.h = 0x100;
 			d.fmt = d8_vesa_Globals.d3_RenderPixelFormat;
-			p->back[i] = (int) d2_CreateSurface((int*) &d, 0x10);
+			p->back[i] = (int) gfx_CreateSurface((int*) &d, 0x10);
 		}
 		return id;
 	}

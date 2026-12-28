@@ -88,7 +88,7 @@ int sb_Init(int id, int count, int channels, int bits, int rate)
 		goto fail;
 	}
 	sb_DummyVoice.sample = sb_VoicePoolBase;
-	if (msx_OpenDigOutput(&sb_WaveDriver, channels, bits, rate) != 0) {
+	if (sfx_OpenDigOutput(&sb_WaveDriver, channels, bits, rate) != 0) {
 		goto fail;
 	}
 	sb_MaxSampleMemory = id;

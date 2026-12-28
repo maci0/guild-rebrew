@@ -96,7 +96,7 @@
       "calls": [
         "d2_UpdateHudVisibility",
         "d2_MarkDialogFormControls",
-        "d2_CreateValueGauge",
+        "d2_OpenSlider",
         "d2_SetElementValue",
         "d2_RenderAllElements",
         "d3_PresentFrame"

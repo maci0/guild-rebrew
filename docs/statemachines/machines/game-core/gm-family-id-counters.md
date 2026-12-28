@@ -53,8 +53,8 @@ stateDiagram-v2
 | 5 | All 16 dynasties taken | assign | `kind == 1` | All 16 dynasties taken | Common families are not limited. | `fam = other`<br>`other++` |  | `gm_AllocSpieler:381` |
 | 6 | All 16 dynasties taken | assign |  | All 16 dynasties taken | The person belongs to no family. | `fam = 0x7fff` |  | `gm_AllocSpieler:377` |
 | 7 | any state | reset |  | Dynasty records left | Both counters restart at 0 and the 16 dynasty records are blanked. | `human = 0`<br>`other = 0` |  | `gm_KillAllSpieler:22` |
-| 8 | any state | load | `loaded_human >= 0x10` | All 16 dynasties taken | A loaded game already has all 16 dynasties. | `human = loaded_human` |  | `srv_RecvGame:47` |
-| 9 | any state | load |  | Dynasty records left | A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value. | `human = loaded_human` |  | `srv_RecvGame:46-47` |
+| 8 | any state | load | `loaded_human >= 0x10` | All 16 dynasties taken | A loaded game already has all 16 dynasties. | `human = loaded_human` |  | `ls_RecvGame:47` |
+| 9 | any state | load |  | Dynasty records left | A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value. | `human = loaded_human` |  | `ls_RecvGame:46-47` |
 
 ## Events
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `assign` | new parentless person | gm_AllocSpieler needs a family number for a person created without a parent pair. |
 | `reset` | gm_KillAllSpieler() | The world is opened and all families are forgotten. |
-| `load` | game state received | srv_RecvGame or ls_WaitAndLoadNetSave reads both counters from a saved or transmitted game. |
+| `load` | game state received | ls_RecvGame or ls_WaitAndLoadNetSave reads both counters from a saved or transmitted game. |
 
 ## Variables
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | `gm_AllocSpieler` | C source | EXACT | SERVER `0x10018850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_KillAllSpieler` | C source | EXACT | GOLDTL `0x00506cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_GetEntityTableEntry` | C source | EXACT | GOLDTL `0x00509570` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `srv_RecvGame` | C source | EXACT | SERVER `0x10014260` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_RecvGame` | C source | EXACT | SERVER `0x10014260` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes
 

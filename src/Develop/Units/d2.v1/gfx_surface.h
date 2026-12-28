@@ -56,7 +56,7 @@ struct GFX_HANDLE {
 
 /* Pixels in memory, a DirectDraw surface (Gold) or a Direct3D 8 texture (T&L). Inferred names. */
 typedef struct GFX_SURFACE {
-	int flags; /* second argument of d2_CreateSurface */
+	int flags; /* second argument of gfx_CreateSurface */
 	int width;
 	int height;
 	int pitch_bytes;
@@ -86,7 +86,7 @@ typedef struct GFX_SURFACE {
 } GFX_SURFACE;
 /* SIZE 0x40 (Gold), 0x5c (T&L) */
 
-GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* src, int flags);
+GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* src, int flags);
 int d2_LockSurface(GFX_SURFACE* surface);
 int d2_UnlockSurface(GFX_SURFACE* surface);
 

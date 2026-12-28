@@ -203,7 +203,7 @@
       "calls": [
         "msx_InitAIL",
         "sb_Init",
-        "d3snd_InitSources",
+        "d3snd_Init",
         "d3sndw_Init",
         "sb_SetSampleBasePath",
         "sb_LoadSampleBank",
@@ -223,7 +223,7 @@
       "calls": [
         "msx_InitAIL",
         "sb_Init",
-        "d3snd_InitSources",
+        "d3snd_Init",
         "d3sndw_Init",
         "sb_SetSampleBasePath",
         "sb_LoadSampleBank",

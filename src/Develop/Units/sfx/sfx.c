@@ -154,7 +154,7 @@ int msx_SetMasterVolume(int* audio, int value)
 /* ADDRESS: GOLDTL 0x0042a120 */
 /* ADDRESS: GOLDDETL 0x00424ab0 */
 /* ADDRESS: GOLDDE 0x0042b7c0 */
-int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
+int sfx_OpenDigOutput(int* out, int channels, int bits, int rate)
 {
 	MSX_DIG_DRIVER* rec;
 	int index;

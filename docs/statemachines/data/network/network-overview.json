@@ -88,7 +88,7 @@
     {
       "id": "net-download-state",
       "label": "Server download state",
-      "doc": "The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
+      "doc": "The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, ls_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
       "machine": "net-download-state"
     }
   ],

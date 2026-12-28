@@ -26,7 +26,7 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 extern int ls_FileVersion;
 int ls_SaveDynamicEntities(void* f);
 int ls_SaveEntities(void* file);
-int srv_RecvGame(void);
+int ls_RecvGame(void);
 
 #ifndef REBREW_SERVER
 int ls_CanSaveGame(void);

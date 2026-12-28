@@ -100,7 +100,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_CreateSurface",
+      "function": "gfx_CreateSurface",
       "module": "GOLD",
       "va": "0x00478cb0",
       "basis": "native"

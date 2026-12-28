@@ -251,7 +251,7 @@
       "from": "pain",
       "to": "sound",
       "calls": [
-        "cut_RandMod",
+        "cut_rnd",
         "d3snd_QueueSound",
         "sb_PlayVoice"
       ],

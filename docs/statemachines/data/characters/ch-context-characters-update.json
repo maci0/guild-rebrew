@@ -142,7 +142,7 @@
       "event": "next",
       "calls": [
         "gm_LookupWeaponSpec",
-        "cut_RandMod",
+        "cut_rnd",
         "cm_RequestFightPoisonDamage"
       ],
       "src": "0x004cf0a7",

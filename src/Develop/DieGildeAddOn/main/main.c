@@ -516,7 +516,7 @@ int msx_ReleaseAllDrivers(void);
 char dd_EnumerateDisplayModes(int, int, HWND, int);
 void txt_CompileTextResources(char*, int);
 int txt_LoadTextDefinitionList(char*);
-void d3snd_InitSoundSources(int);
+void d3snd_Init(int);
 void d3_InitSnowMipMaps(void);
 void ai_InitGoodsAndContext(void);
 int evt_GetLoadAndRunGfxScriptFunc(void);
@@ -529,7 +529,7 @@ void d3_ResetDeviceObjects(void);
 void txt_OpenText(char*, int);
 int txt_LoadTextFileDefinition(char*);
 void d2_PositionWindow(int, int);
-void d3snd_InitSources(int);
+void d3snd_Init(int);
 void d3_InitRenderVertexBuffers(void);
 void ai_InitContextAndGoodsLists(void);
 void evt_GetLoadAndRunGfxScriptFunc(void);
@@ -1253,7 +1253,7 @@ int main_InitRuntime(void)
 		0x10
 	);
 	m_init(0xbb80);
-	tr_AllocTraceBuffer(0x80);
+	tr_startup(0x80);
 	sprintf(path, "%sgamedata\\Screenshots", main_GfxPath);
 	CreateDirectoryA(path, 0);
 	vfs_init(main_GfxPath, 0);
@@ -1272,7 +1272,7 @@ void main_ShutdownClientSubsystems(void)
 {
 	tb_Close();
 	vfs_exit(1);
-	tr_FreeStartupBuffer();
+	tr_shutdown();
 	m_ShutdownAllocator();
 	ShutdownClientLogAndErrorHandler();
 	ShutdownVideo();
@@ -1647,7 +1647,7 @@ int main_OpenEngine(void)
 			d3snd_SoundEnabled = 0;
 			msx_MusicEnabled = 0;
 		}
-		d3snd_InitSoundSources(0x40);
+		d3snd_Init(0x40);
 		d3sndw_Init(0x30);
 		sprintf(path, "%ssfx\\", main_GamePath);
 		sb_SetSampleBasePath(path);
@@ -1804,7 +1804,7 @@ int main_OpenEngine(void)
 			d3snd_SoundEnabled = 0;
 			msx_MusicEnabled = 0;
 		}
-		d3snd_InitSources(0x40);
+		d3snd_Init(0x40);
 		d3sndw_Init(0x30);
 		sprintf(path, "%ssfx\\", main_GamePath);
 		sb_SetSampleBasePath(path);

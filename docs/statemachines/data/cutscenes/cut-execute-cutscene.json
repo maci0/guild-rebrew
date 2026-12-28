@@ -213,7 +213,7 @@
       "to": "handler",
       "calls": [
         "d2_LoadForm",
-        "cut_SetRandSeed"
+        "cut_randseed"
       ],
       "src": "0x004e5eb2",
       "doc": "The handler of the event type takes over."

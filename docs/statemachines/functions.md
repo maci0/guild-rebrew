@@ -739,7 +739,7 @@ Game functions cited as the source of a machine.
 | `cut_FinishPotThrow` | [Thrown weapon leaves the hand](machines/cutscenes/cut-combat-thrown-weapon.md) | source | EXACT |
 | `cut_FormatProzessPunishment` | [Carrying out a sentence](machines/cutscenes/cut-prozess-punishment.md) | source | EXACT |
 | `cut_FreeCutscene` | [Cutscene queue scheduler](machines/cutscenes/cut-cutscene-scheduler.md) | source | EXACT |
-| `cut_GetRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
+| `cut_getrandseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_HandleAuctionEvent` | [Bid of a computer character](machines/cutscenes/cut-auction-ai-bid.md) | source | EXACT |
 | `cut_HandleDuellOfficeLoss` | [Duel nobody watches](machines/cutscenes/cut-duel-office-loss.md) | source | EXACT |
 | `cut_HandleOfficeSessionEvent` | [Vote of one council member](machines/cutscenes/cut-office-session-turn.md) | source | EXACT |
@@ -758,12 +758,14 @@ Game functions cited as the source of a machine.
 | `cut_PlayHinrichtung` | [Execution (Hinrichtung)](machines/cutscenes/cut-hinrichtung.md) | source | EXACT |
 | `cut_PlayHochzeitCutscene` | [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) | source | EXACT |
 | `cut_PromptProzessChoice` | [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.md) | source | EXACT |
-| `cut_RandFloat` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
-| `cut_RandMod` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
+| `cut_randseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
+| `cut_randseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_ReleaseSceneContexts` | [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) | source | EXACT |
 | `cut_ResetEventSlots` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | source | EXACT |
 | `cut_ResolveCombatWinner` | [Deciding a battle](machines/cutscenes/cut-combat-winner.md) | source | EXACT |
 | `cut_ResolveDuelShot` | [Action of one duellist](machines/cutscenes/cut-duel-move.md) | source | EXACT |
+| `cut_rnd` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
+| `cut_rndfloat` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_RunAuction` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
 | `cut_RunAuction` | [Auction of a lease (Auktion)](machines/cutscenes/cut-auction.md) | native | EXACT |
 | `cut_RunAuction` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | EXACT |
@@ -792,8 +794,6 @@ Game functions cited as the source of a machine.
 | `cut_RunTurnRound` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | native | EXACT |
 | `cut_ScoreCombatUnitMode` | [Task mix of a computer-led party](machines/cutscenes/cut-combat-team-mode-assignment.md) | source | EXACT |
 | `cut_SelectDuellResponse` | [Duel (Duell)](machines/cutscenes/cut-duel.md) | source | EXACT |
-| `cut_SetRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
-| `cut_SetRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_SetupBattleArena` | [Battle arena setup](machines/cutscenes/cut-battle-arena-setup.md) | native | EXACT |
 | `cut_ShowSessionDialog` | [Office candidate vote prompt](machines/ui/ui-d2-office-candidate-election.md) | source | EXACT |
 | `cut_SkipCombatCutscene` | [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md) | source | EXACT |
@@ -856,8 +856,6 @@ Game functions cited as the source of a machine.
 | `d2_CreateElementCore` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | native | EXACT |
 | `d2_CreateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | EXACT |
 | `d2_CreateGauge` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_CreateSurface` | [Surface creation by storage flags and pixel format](machines/ui/ui-gfx-create-surface.md) | native | EXACT |
-| `d2_CreateSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
 | `d2_CreateWindow` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | native | EXACT |
 | `d2_CreateWindow` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_DestroyElement` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | source | EXACT |
@@ -1959,7 +1957,6 @@ Game functions cited as the source of a machine.
 | `DispatchLogOutput` | [Log output sink selection](machines/runtime/runtime-err-log-output-sinks.md) | source | EXACT |
 | `DrawPolys_D3D` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NO_SOURCE |
 | `DrawPolys_D3D` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | NO_SOURCE |
-| `DumpErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `ecmd_AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `ecmd_AttachAnim` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
 | `ecmd_AttachAnimLooped` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
@@ -2023,6 +2020,8 @@ Game functions cited as the source of a machine.
 | `FreeVideoListNode` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `GetDebugRecordByIndex` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | EXACT |
 | `GetTag` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
+| `gfx_CreateSurface` | [Surface creation by storage flags and pixel format](machines/ui/ui-gfx-create-surface.md) | native | EXACT |
+| `gfx_CreateSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
 | `gm_AddObjekt` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_AddTime` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `gm_AddTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
@@ -2999,7 +2998,7 @@ Game functions cited as the source of a machine.
 | `LoadBFHelper` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `LogClientMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `LogMessageInternal` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
-| `ls_ID2Ptr` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
+| `ls_ID2Ptr` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_LoadAvatarStates` | [Preset character slot state on load](machines/loadsave/ls-avatar-slot-restore.md) | source | EXACT |
 | `ls_LoadClientBuildingEntityState` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
 | `ls_LoadCrimeRecords` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
@@ -3017,7 +3016,11 @@ Game functions cited as the source of a machine.
 | `ls_LoadSavegameHeader` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
 | `ls_LoadSavegameHeader` | [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
 | `ls_LoadSavegameHeader` | [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
+| `ls_LoadSavegameHeader` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
+| `ls_RecvGame` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
+| `ls_RecvGame` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
+| `ls_RecvGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
+| `ls_RecvGame` | [Server download state (DOWNLOAD_STATE)](machines/network/net-download-state.md) | source | EXACT |
 | `ls_SaveEntities` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | EXACT |
 | `ls_SaveGame` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | EXACT |
 | `ls_SaveGame` | [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md) | source | EXACT |
@@ -3106,7 +3109,6 @@ Game functions cited as the source of a machine.
 | `msx_InitAIL` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_InitDrivers` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `msx_InitDrivers` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `msx_OpenDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | native | EXACT |
 | `msx_OpenStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_OverrideMusicTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
 | `msx_PlayOrFadeTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
@@ -3348,6 +3350,7 @@ Game functions cited as the source of a machine.
 | `SetEmitterTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
 | `SetEmitterTriggerOnce` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
 | `SetMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `sfx_OpenDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | native | EXACT |
 | `shp_CreateShapeFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | RELOC |
 | `shp_CreateSpriteFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | EXACT |
 | `shp_CreateSpriteFromSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
@@ -3398,10 +3401,6 @@ Game functions cited as the source of a machine.
 | `srv_QueueCommandForProcessing` | [Server incoming command queue of a slot](machines/server/server-incoming-queue.md) | source | EXACT |
 | `srv_ReceivePacketHeader` | [Server connection idle deadline](machines/server/server-connection-timeout.md) | source | EXACT |
 | `srv_ReceivePacketHeader` | [Server packet receive framing](machines/server/server-recv-framing.md) | source | EXACT |
-| `srv_RecvGame` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
-| `srv_RecvGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
-| `srv_RecvGame` | [Server download state (DOWNLOAD_STATE)](machines/network/net-download-state.md) | source | EXACT |
-| `srv_RecvGame` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `srv_SendPlayerData` | [Server connection idle deadline](machines/server/server-connection-timeout.md) | source | EXACT |
 | `srv_SendPlayerData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |
 | `StartObjectTransformAnimation` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
@@ -3428,8 +3427,9 @@ Game functions cited as the source of a machine.
 | `tb_PauseFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
 | `tb_TimerEvent` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
 | `tb_TimerEvent` | [Time base tick](machines/runtime/runtime-tb-timer-tick.md) | source | EXACT |
-| `tr_AllocTraceBuffer` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
-| `tr_FreeStartupBuffer` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
+| `tr_log` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
+| `tr_shutdown` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
+| `tr_startup` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `txt_CompileTextResources` | [Game text compile at start](machines/runtime/runtime-txt-compile.md) | native | RELOC |
 | `txt_loadTextFile` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `txt_loadTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |

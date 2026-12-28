@@ -42,6 +42,12 @@ Gold keeps the separate `RunForwardPathSearch` in that unit alongside them.
 Base `Units/timebase/timebase.c` supplies the timer unit name. All seven
 routines retain their order in Gold and use the same callback slot layout.
 
+Base `Units/tracker/tracker.c` supplies `tr_startup`, `tr_shutdown`, `tr_log`
+and `tr_Character`. Gold T&L retains the `0x84`-byte stack record stride
+and character pointer checks. `Units/trace/trace.c` also holds the later
+context push/pop functions. The base `tr_ObjectHelper` validates mesh
+pointers. Gold's callback at `0x0042E3C0` returns success without those checks.
+
 ## Placement evidence
 
 Strongest first (weaker evidence never overrides stronger):
@@ -106,11 +112,11 @@ through `IDirect3DDevice8`.
 | Function | What differs |
 | --- | --- |
 | `d2_BlitRawShape16` | Gold draws the clipped shape; T&L only stores its size |
-| `d2_BlitRleShape16Clipped`, `d2_BlitRleShape8`, `d2_BlitRleShapePal16` | Gold draws; T&L only clears the last drawn size |
-| `d2_BlitRleSprite` | hand-written assembly in both; Gold has six draw modes, T&L reaches only the copy |
+| `shp_ShowShapeBit16Clipped`, `shp_ShowShapeBit8`, `shp_ShowShapeBit8OnBit16` | Gold draws; T&L only clears the last drawn size |
+| `shp_ShowShapeBit16` | hand-written assembly in both; Gold has six draw modes, T&L reaches only the copy |
 | `d2_ClearScreen` | Gold clears the screen surface twice and presents once; T&L clears through the device and drops the backdrop |
 | `d2_CreateBitmapElement` | Gold copies the pixels to memory; T&L creates a surface and copies row by row |
-| `d2_CreateSurface` | Gold creates a DirectDraw surface or a memory block; T&L a texture with sides rounded to powers of two |
+| `gfx_CreateSurface` | Gold creates a DirectDraw surface or a memory block; T&L a texture with sides rounded to powers of two |
 | `d2_CreateWindow` | same steps, other stack layout; a shared text matches Gold and leaves T&L at 86.09, the best T&L variant reaches 95.25 with Gold at 79.82 |
 | `d2_DestroyElement` | Gold also frees surface elements and marks the area dirty without an active window; T&L frees the buffer of kind 0x47 as a surface |
 | `d2_DestroyForm` | Gold releases two surfaces; T&L releases two pairs in a loop |

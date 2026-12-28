@@ -5,7 +5,7 @@
   "parent": "network-overview",
   "subsystem": "network",
   "kind": "lifecycle",
-  "summary": "The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
+  "summary": "The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, ls_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
   "stateVar": "srv_DownloadState (total_size, received, slots[8], buffer)",
   "sources": [
     {
@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "srv_RecvGame",
+      "function": "ls_RecvGame",
       "module": "SERVER",
       "va": "0x10014260",
       "basis": "source"
@@ -79,7 +79,7 @@
     },
     {
       "id": "parse",
-      "label": "srv_RecvGame()",
+      "label": "ls_RecvGame()",
       "doc": "The receive loop ended."
     },
     {
@@ -114,7 +114,7 @@
     {
       "id": "parsed",
       "label": "Parsed",
-      "doc": "srv_RecvGame has run. On success the server has built its world from the savegame; it fails when the stream cannot be opened, the header lacks mask 2 (short save) or the save version is outside 0x10013 to 0x1005a. ServerMainThread ignores the result, so the raw bytes are relayed to the clients either way."
+      "doc": "ls_RecvGame has run. On success the server has built its world from the savegame; it fails when the stream cannot be opened, the header lacks mask 2 (short save) or the save version is outside 0x10013 to 0x1005a. ServerMainThread ignores the result, so the raw bytes are relayed to the clients either way."
     },
     {
       "id": "relaying",
@@ -179,30 +179,30 @@
       "event": "parse",
       "calls": [
         "vfs_OpenStream",
-        "srv_RecvGame"
+        "ls_RecvGame"
       ],
       "doc": "The server reads the savegame as a gzip stream and loads the world from it. A failed load is not reported to the caller (ServerMainThread:252).",
-      "src": "srv_RecvGame:7"
+      "src": "ls_RecvGame:7"
     },
     {
       "from": "filling",
       "to": "parsed",
       "event": "parse",
       "calls": [
-        "srv_RecvGame"
+        "ls_RecvGame"
       ],
       "doc": "A shutdown request ended the receive loop early and the server parses the partial data anyway (ServerMainThread:207).",
-      "src": "srv_RecvGame:7"
+      "src": "ls_RecvGame:7"
     },
     {
       "from": "empty",
       "to": "parsed",
       "event": "parse",
       "calls": [
-        "srv_RecvGame"
+        "ls_RecvGame"
       ],
-      "doc": "Nothing was uploaded, for example because no host exists. srv_RecvGame is still called and fails to open the stream.",
-      "src": "srv_RecvGame:7"
+      "doc": "Nothing was uploaded, for example because no host exists. ls_RecvGame is still called and fails to open the stream.",
+      "src": "ls_RecvGame:7"
     },
     {
       "from": "parsed",
@@ -253,7 +253,7 @@
   ],
   "notes": [
     "The free at ServerMainThread:351 writes only total_size and buffer and does not reset received. The model clears it for readability. The next command 8 sets it to 0.",
-    "The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (srv_RecvGame:19).",
+    "The failure paths of ls_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (ls_RecvGame:19).",
     "src/Develop/download_state.h defines the struct. Its users are server.c and loadsave.c. spiel.c includes the header and does not use the fields.",
     "Per packet detail of the upload is in server-save-upload and of the relay in server-save-relay (server slice)."
   ]

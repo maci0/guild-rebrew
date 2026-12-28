@@ -175,7 +175,7 @@
     {
       "id": "plunder-msg",
       "label": "Message 0x11a5: plundered",
-      "doc": "Party D takes (7 + cut_RandMod(50) / 10) percent, that is 7.0 to 11.9 percent, of party A's money (gm_AccumulateTyped2, counted up to 640000) and 80 to 99 percent (at least 1) of each good in the conquered building's store."
+      "doc": "Party D takes (7 + cut_rnd(50) / 10) percent, that is 7.0 to 11.9 percent, of party A's money (gm_AccumulateTyped2, counted up to 640000) and 80 to 99 percent (at least 1) of each good in the conquered building's store."
     },
     {
       "id": "damage-msg",
@@ -453,7 +453,7 @@
         "cm_SendSellObjekt",
         "gm_GetEntityTableEntry"
       ],
-      "doc": "cm_RequestMoveCredits moves (0.07 + cut_RandMod(50) * 0.001) times party A's money, at most 640000 counted, from party A to party D. If both the conquered building (upgrade 0x2a or 0x116) and the combat building have a store, each good of the conquered store is listed with 80 to 99 percent of its amount (at least 1); only the client of cut_CombatActive sends the cm_SendSellObjekt moves. The page then shows the plunder text, and the money plus the season value of the goods is booked on the winner record and the combat building.",
+      "doc": "cm_RequestMoveCredits moves (0.07 + cut_rnd(50) * 0.001) times party A's money, at most 640000 counted, from party A to party D. If both the conquered building (upgrade 0x2a or 0x116) and the combat building have a store, each good of the conquered store is listed with 80 to 99 percent of its amount (at least 1); only the client of cut_CombatActive sends the cm_SendSellObjekt moves. The page then shows the plunder text, and the money plus the season value of the goods is booked on the winner record and the combat building.",
       "src": "0x004d6afe"
     },
     {
@@ -465,7 +465,7 @@
         "io_ClearInputButtonFlags",
         "d2_DestroyForm"
       ],
-      "doc": "Only on the client of cut_CombatActive: gm_AdjustGebaeudeCondition gets 0x14 - cut_RandMod(0x14), a positive 1 to 20. Damage callers of that function pass negative amounts and the repair action a positive one, so this choice raises the building condition by 1 to 20 points (capped at 100) instead of lowering it.",
+      "doc": "Only on the client of cut_CombatActive: gm_AdjustGebaeudeCondition gets 0x14 - cut_rnd(0x14), a positive 1 to 20. Damage callers of that function pass negative amounts and the repair action a positive one, so this choice raises the building condition by 1 to 20 points (capped at 100) instead of lowering it.",
       "src": "0x004d7400"
     },
     {

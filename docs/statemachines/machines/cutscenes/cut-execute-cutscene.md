@@ -64,7 +64,7 @@ stateDiagram-v2
 | 2 | Watch or compute | automatic |  | Fading to black | The scene will be shown. |  | `d2_StartScreenFade` | `0x004e5c1f` |
 | 3 | Fading to black | faded |  | Preparing the stage | The screen is dark, so the stage can be changed unseen. | `world_paused = single` | `cut_PauseWorldAndCharacters` `tb_OpenFunction` | `0x004e5c7e` |
 | 4 | Preparing the stage | automatic |  | Opening the text window | The stage is ready. In widescreen events the view is narrowed first. |  | `d3_SetViewVolume` `d2_UpdateHudVisibility` | `0x004e5d2b` |
-| 5 | Opening the text window | automatic |  | Scene running | The handler of the event type takes over. |  | `d2_LoadForm` `cut_SetRandSeed` | `0x004e5eb2` |
+| 5 | Opening the text window | automatic |  | Scene running | The handler of the event type takes over. |  | `d2_LoadForm` `cut_randseed` | `0x004e5eb2` |
 | 6 | Scene running | handler-done |  | Returning to the town | The story is told and its text window closes. |  | `d2_DestroyForm` | `0x004e5ebd` |
 | 7 | Returning to the town | automatic | `skip` | Releasing the participants | Nothing was shown, so there is nothing to restore. |  |  | `0x004e5ed5` |
 | 8 | Returning to the town | automatic |  | Releasing the participants | The town comes back as it was before the scene. | `world_paused = 0` | `cut_DestroyAllActiveCharacters` `gm_ResumeGame` `tb_CloseFunction` `d2_StartScreenFade` | `0x004e5edb` |

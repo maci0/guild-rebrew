@@ -6254,7 +6254,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 
 /* ADDRESS: SERVER 0x10014260 */
 /* ADDRESS: SERVERDE 0x10012f20 */
-int srv_RecvGame(void)
+int ls_RecvGame(void)
 {
 	void* file_handle;
 	int load_status;
@@ -6509,7 +6509,7 @@ int ls_SendGame(char* save_path)
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-/* Client counterpart of srv_RecvGame: waits until the downloaded savegame
+/* Client counterpart of ls_RecvGame: waits until the downloaded savegame
  * (cm_LoadBuf, cm_LoadBufSize bytes) is complete, then loads it from memory. */
 /* ADDRESS: GOLDTL 0x00525b40 */
 /* ADDRESS: GOLD 0x00520bb0 */

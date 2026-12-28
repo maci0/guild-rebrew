@@ -97,7 +97,7 @@ stateDiagram-v2
 | 17 | Waiting for the predecessor | frame |  | Waiting for the predecessor | Others are still thinking. |  | `d2_AppendPendingPlayerNames` | `0x004e5685` |
 | 18 | Own turn | decided |  | Waiting for the others | The own answer goes out to all machines. |  | `gm_LookupEntityRecordById` `d2_AppendPendingPlayerNames` `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` `main_RunFrameLoop` | `0x004e578d` |
 | 19 | Waiting for the predecessor | all-done |  | Round complete | All answers arrived while the local player was watching. |  | `cut_AreAllPlayersDone` | `0x004e5933` |
-| 20 | Waiting for the others | all-done |  | Round complete | The last answer has arrived and the story goes on. |  | `cut_AreAllPlayersDone` `cut_SetRandSeed` | `0x004e55ee` |
+| 20 | Waiting for the others | all-done |  | Round complete | The last answer has arrived and the story goes on. |  | `cut_AreAllPlayersDone` `cut_randseed` | `0x004e55ee` |
 | 21 | Waiting for the others | frame |  | Waiting for the others | Answers are still missing: the player sees the waiting banner and the names of those who have not decided yet. |  | `cut_AreAllPlayersDone` `d2_AppendPendingPlayerNames` `d2_ShowStatusBanner` `main_RunFrameLoop` | `0x004e55f4` |
 
 ## Events

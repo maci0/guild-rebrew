@@ -7479,7 +7479,7 @@
   {
     "va": 4295616,
     "size": 154,
-    "name": "fcn.00418bc0",
+    "name": "d3snd_Init",
     "extent_history": [
       {
         "old_size": null,
@@ -13076,7 +13076,7 @@
   {
     "va": 4366624,
     "size": 423,
-    "name": "fcn.0042a120",
+    "name": "sfx_OpenDigOutput",
     "extent_history": [
       {
         "old_size": 432,
@@ -14501,7 +14501,7 @@
   {
     "va": 4382640,
     "size": 293,
-    "name": "fcn.0042dfb0",
+    "name": "tr_startup",
     "extent_history": [
       {
         "old_size": 304,
@@ -14515,7 +14515,7 @@
   {
     "va": 4382944,
     "size": 59,
-    "name": "fcn.0042e0e0",
+    "name": "tr_shutdown",
     "extent_history": [
       {
         "old_size": 64,
@@ -14592,7 +14592,7 @@
   {
     "va": 4383264,
     "size": 58,
-    "name": "fcn.0042e220",
+    "name": "tr_log",
     "extent_history": [
       {
         "old_size": 58,
@@ -14613,7 +14613,7 @@
   {
     "va": 4383328,
     "size": 214,
-    "name": "fcn.0042e260",
+    "name": "tr_Character",
     "extent_history": [
       {
         "old_size": 214,
@@ -15922,7 +15922,7 @@
   {
     "va": 4410272,
     "size": 2053,
-    "name": "fcn.00434ba0",
+    "name": "CalculateAnimNormals",
     "extent_history": [
       {
         "old_size": 2053,
@@ -27392,7 +27392,7 @@
   {
     "va": 4617712,
     "size": 491,
-    "name": "fcn.004675f0",
+    "name": "d2_OpenSlider",
     "extent_history": [
       {
         "old_size": null,
@@ -31070,7 +31070,7 @@
   {
     "va": 4681888,
     "size": 565,
-    "name": "fcn.004770a0",
+    "name": "gfx_CreateSurface",
     "extent_history": [
       {
         "old_size": 576,
@@ -31257,7 +31257,7 @@
   {
     "va": 4682976,
     "size": 15,
-    "name": "fcn.004774e0",
+    "name": "shp_ShowShapeBit16Clipped",
     "extent_history": [
       {
         "old_size": 15,
@@ -31278,7 +31278,7 @@
   {
     "va": 4682992,
     "size": 15,
-    "name": "fcn.004774f0",
+    "name": "shp_ShowShapeBit8OnBit16",
     "extent_history": [
       {
         "old_size": 15,
@@ -31299,7 +31299,7 @@
   {
     "va": 4683008,
     "size": 15,
-    "name": "fcn.00477500",
+    "name": "shp_ShowShapeBit8",
     "extent_history": [
       {
         "old_size": 32,
@@ -32167,7 +32167,7 @@
   {
     "va": 4694816,
     "size": 586,
-    "name": "fcn.0047a320",
+    "name": "shp_ShowShapeBit16",
     "extent_history": [
       {
         "old_size": 586,
@@ -46275,7 +46275,7 @@
   {
     "va": 4983424,
     "size": 174,
-    "name": "fcn.004c0a80",
+    "name": "snd_AddToQueue",
     "extent_history": [
       {
         "old_size": 192,
@@ -56463,12 +56463,12 @@
   {
     "va": 5139552,
     "size": 32,
-    "name": "fcn.004e6c60"
+    "name": "cut_randseed"
   },
   {
     "va": 5139584,
     "size": 33,
-    "name": "fcn.004e6c80",
+    "name": "cut_getrandseed",
     "extent_history": [
       {
         "old_size": 33,
@@ -56489,7 +56489,7 @@
   {
     "va": 5139632,
     "size": 106,
-    "name": "fcn.004e6cb0",
+    "name": "cut_rnd",
     "extent_history": [
       {
         "old_size": 112,
@@ -56503,7 +56503,7 @@
   {
     "va": 5139744,
     "size": 127,
-    "name": "fcn.004e6d20",
+    "name": "cut_rndfloat",
     "extent_history": [
       {
         "old_size": 256,

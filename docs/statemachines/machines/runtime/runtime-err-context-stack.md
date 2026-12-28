@@ -50,56 +50,56 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No buffer | alloc | `count == 0` | No buffer | A request for zero frames is refused. | `ret = -1`<br>`trap = 0` |  | `tr_AllocTraceBuffer:10` |
-| 1 | No buffer | alloc | `!alloc_ok` | No buffer | The allocator has no memory for the frames, so the game runs without a context stack. | `ret = -3`<br>`trap = 0` |  | `tr_AllocTraceBuffer:17` |
-| 2 | No buffer | alloc |  | Buffer allocated | Every frame is filled from a template that carries a guard string at offset 0 and at offset 0x74. | `capacity = count`<br>`depth = 0`<br>`ret = 0`<br>`trap = 0` | `m_alloc` | `tr_AllocTraceBuffer:20` |
-| 3 | Buffer allocated | alloc | `count == 0` | Buffer allocated | A request for zero frames is refused, also when a stack already exists. | `ret = -1`<br>`trap = 0` |  | `tr_AllocTraceBuffer:10` |
-| 4 | Buffer allocated | alloc |  | Buffer allocated | A second allocation is refused. The existing stack stays in use. | `ret = -2`<br>`trap = 0` |  | `tr_AllocTraceBuffer:13` |
+| 0 | No buffer | alloc | `count == 0` | No buffer | A request for zero frames is refused. | `ret = -1`<br>`trap = 0` |  | `tr_startup:10` |
+| 1 | No buffer | alloc | `!alloc_ok` | No buffer | The allocator has no memory for the frames, so the game runs without a context stack. | `ret = -3`<br>`trap = 0` |  | `tr_startup:17` |
+| 2 | No buffer | alloc |  | Buffer allocated | Every frame is filled from a template that carries a guard string at offset 0 and at offset 0x74. | `capacity = count`<br>`depth = 0`<br>`ret = 0`<br>`trap = 0` | `m_alloc` | `tr_startup:20` |
+| 3 | Buffer allocated | alloc | `count == 0` | Buffer allocated | A request for zero frames is refused, also when a stack already exists. | `ret = -1`<br>`trap = 0` |  | `tr_startup:10` |
+| 4 | Buffer allocated | alloc |  | Buffer allocated | A second allocation is refused. The existing stack stays in use. | `ret = -2`<br>`trap = 0` |  | `tr_startup:13` |
 | 5 | No buffer | push |  | No buffer | Top and end are both 0, so the full check fires. | `trap = 1` |  | `PushErrorContext:3` |
 | 6 | Buffer allocated | push | `depth >= capacity` | Buffer allocated | More notes than reserved are open at once. This programming error stops in the debugger. | `trap = 1` |  | `PushErrorContext:3` |
 | 7 | Buffer allocated | push |  | Buffer allocated | The game notes what it is about to do. Stores line at +0x70, up to 0x2f bytes of msg at +0xe and of module at +0x3e. | `depth++`<br>`trap = 0` |  | `PushErrorContext:24` |
 | 8 | No buffer | pop |  | No buffer | A pop without any stack is a programming error and stops in the debugger. | `trap = 1` |  | `PopErrorContext:21` |
 | 9 | Buffer allocated | pop | `depth > 0` | Buffer allocated | The noted step went well, so its note is erased. Clears the two text fields and the line of the popped frame. | `depth--`<br>`trap = 0` |  | `PopErrorContext:4` |
 | 10 | Buffer allocated | pop |  | Buffer allocated | A pop without a matching push is a programming error and stops in the debugger. | `trap = 1` |  | `PopErrorContext:21` |
-| 11 | No buffer | dump |  | No buffer | With no stack there is nothing to write to the tracker log. | `dumped = 0`<br>`trap = 0` |  | `DumpErrorContext:6` |
-| 12 | Buffer allocated | dump |  | Buffer allocated | Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log). | `dumped = depth`<br>`trap = 0` | `LogMessageInternal` | `DumpErrorContext:8` |
-| 13 | No buffer | free |  | No buffer | Freeing a stack that was never allocated is a programming error and stops in the debugger. | `trap = 1` |  | `tr_FreeStartupBuffer:21` |
-| 14 | Buffer allocated | free | `depth == 0` | No buffer | At client exit all notes are closed, so the stack memory is returned to the allocator. | `capacity = 0`<br>`trap = 0` | `m_FreeTracked` | `tr_FreeStartupBuffer:4` |
-| 15 | Buffer allocated | free |  | Buffer allocated | Frames are still pushed (base < top). Nothing is freed. | `trap = 1` |  | `tr_FreeStartupBuffer:21` |
+| 11 | No buffer | dump |  | No buffer | With no stack there is nothing to write to the tracker log. | `dumped = 0`<br>`trap = 0` |  | `tr_log:6` |
+| 12 | Buffer allocated | dump |  | Buffer allocated | Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log). | `dumped = depth`<br>`trap = 0` | `LogMessageInternal` | `tr_log:8` |
+| 13 | No buffer | free |  | No buffer | Freeing a stack that was never allocated is a programming error and stops in the debugger. | `trap = 1` |  | `tr_shutdown:21` |
+| 14 | Buffer allocated | free | `depth == 0` | No buffer | At client exit all notes are closed, so the stack memory is returned to the allocator. | `capacity = 0`<br>`trap = 0` | `m_FreeTracked` | `tr_shutdown:4` |
+| 15 | Buffer allocated | free |  | Buffer allocated | Frames are still pushed (base < top). Nothing is freed. | `trap = 1` |  | `tr_shutdown:21` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `alloc` | tr_AllocTraceBuffer(count) | Client start reserves the stack once. |
+| `alloc` | tr_startup(count) | Client start reserves the stack once. |
 | `push` | PushErrorContext(msg, module, line) | Game code notes what it is about to do, with the source module and line. |
 | `pop` | PopErrorContext() | Game code finished the step it had noted. |
-| `dump` | DumpErrorContext() | A developer aid: writes all open notes to the tracker log to show what the game was doing. |
-| `free` | tr_FreeStartupBuffer() | Client exit releases the stack. |
+| `dump` | tr_log() | A developer aid: writes all open notes to the tracker log to show what the game was doing. |
+| `free` | tr_shutdown() | Client exit releases the stack. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `count` | input | int | 128 | 0.. | Frame count requested from tr_AllocTraceBuffer. The client passes 0x80. |
+| `count` | input | int | 128 | 0.. | Frame count requested from tr_startup. The client passes 0x80. |
 | `alloc_ok` | input | bool | 1 |  | m_alloc returns a buffer. |
 | `capacity` | internal | int | 0 |  | (err_TraceStackEnd - err_TraceStackBase) / 0x84. |
 | `depth` | internal | int | 0 |  | (err_TraceStackTop - err_TraceStackBase) / 0x84. |
-| `ret` | output | int | 0 | 0 = ok, -1 = count is 0, -2 = already allocated, -3 = out of memory | Return value of tr_AllocTraceBuffer. |
+| `ret` | output | int | 0 | 0 = ok, -1 = count is 0, -2 = already allocated, -3 = out of memory | Return value of tr_startup. |
 | `trap` | output | bool | 0 |  | The call executed int 3. |
-| `dumped` | output | int | 0 |  | Frames written by DumpErrorContext. |
+| `dumped` | output | int | 0 |  | Frames written by tr_log. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `tr_AllocTraceBuffer` | C source | EXACT | GOLDTL `0x0042dfb0` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
-| `tr_FreeStartupBuffer` | C source | EXACT | GOLDTL `0x0042e0e0` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
+| `tr_startup` | C source | EXACT | GOLDTL `0x0042dfb0` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
+| `tr_shutdown` | C source | EXACT | GOLDTL `0x0042e0e0` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
 | `PushErrorContext` | C source | EXACT | GOLDTL `0x0042e120` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
 | `PopErrorContext` | C source | EXACT | GOLDTL `0x0042e180` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
-| `DumpErrorContext` | C source | EXACT | GOLDTL `0x0042e220` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
+| `tr_log` | C source | EXACT | GOLDTL `0x0042e220` | [`trace.c`](../../../../src/Develop/Units/trace/trace.c) |
 
 ## Notes
 
-- Only GOLDTL has rows for PushErrorContext, PopErrorContext and DumpErrorContext. The servers compile no stack (in error.h).
-- tr_AllocTraceBuffer is filed under Units/m_alloc by address. It belongs to the error context code.
+- Only GOLDTL has rows for PushErrorContext, PopErrorContext and tr_log. The servers compile no stack (in error.h).
+- tr_startup is filed under Units/m_alloc by address. It belongs to the error context code.

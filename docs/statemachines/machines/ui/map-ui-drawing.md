@@ -197,7 +197,7 @@ stateDiagram-v2
 | `shp_ShowShapeFromBankMode2` | C source | EXACT | GOLDTL `0x00479d70` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `shp_InitRenderState` | C source | EXACT | GOLDTL `0x00477520` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `shp_CreateSpriteFromSurface` | C source | EXACT | GOLDTL `0x004788b0` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
-| `d2_CreateSurface` | native disassembly | EXACT | GOLD `0x00478cb0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `gfx_CreateSurface` | native disassembly | EXACT | GOLD `0x00478cb0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `d2_WriteSurfacePixel` | C source | EXACT | GOLDTL `0x00476b10` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `d2_RenderAllElements` | native disassembly | EXACT | GOLDTL `0x0046a110` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_LockSurface` | C source | EXACT | GOLDTL `0x00475fd0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |

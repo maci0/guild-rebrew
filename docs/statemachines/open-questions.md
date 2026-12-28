@@ -2481,11 +2481,11 @@ instruction, and edition differences.
 
 ### [Wave driver slot](machines/audio/msx-wave-driver.md)
 
-- msx_OpenDigOutput was NEAR_MATCHING when this was read, so the open path was read from GOLDTL 0x0042a120. The C body follows the same branches.
+- sfx_OpenDigOutput was NEAR_MATCHING when this was read, so the open path was read from GOLDTL 0x0042a120. The C body follows the same branches.
 - Release does not close streams or samples still registered for the driver. Their table blocks are freed.
 - msx_SetSampleHandleLimit refuses a change when more than one driver is open.
-- msx_OpenDigOutput was NEAR_MATCHING when this was read. Checked in the native code: init test 0x0042a134, free index test 0x0042a13c and 0x0042a145, record allocation 0x0042a14e, AIL_waveOutOpen 0x0042a1a7, failure free 0x0042a1b4 with return -1 at 0x0042a1c9, the first driver test 0x0042a1ca to 0x0042a1e6, the two table allocations 0x0042a207 and 0x0042a22b and the return at 0x0042a2c6.
-- The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (msx_OpenDigOutput:20 to msx_OpenDigOutput:27).
+- sfx_OpenDigOutput was NEAR_MATCHING when this was read. Checked in the native code: init test 0x0042a134, free index test 0x0042a13c and 0x0042a145, record allocation 0x0042a14e, AIL_waveOutOpen 0x0042a1a7, failure free 0x0042a1b4 with return -1 at 0x0042a1c9, the first driver test 0x0042a1ca to 0x0042a1e6, the two table allocations 0x0042a207 and 0x0042a22b and the return at 0x0042a2c6.
+- The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (sfx_OpenDigOutput:20 to sfx_OpenDigOutput:27).
 - The two table allocations (0x0042a207, 0x0042a22b) are not checked for failure: the native code stores the results and zero fills both blocks right away with rep stos (0x0042a24a, 0x0042a284). m_alloc returns 0 when the allocator is not set up or the size is 0; with a limit of 0 the fills write nothing and the tables stay null.
 - Preference number 1 is DIG_MIXER_CHANNELS in the public Miles headers. The binary itself does not name it.
 - Slot count checked in GOLDTL: msx_FindFreeWaveDriver 0x0042b100 loops while the index is below 0x10 over 0x006b7ed0, and msx_ReacquireAllWaveDrivers 0x0042a460 steps a pointer by 4 up to 0x006b7f10, so the table has 16 entries; msx.h declares msx_WaveDrivers[16].
@@ -3224,7 +3224,7 @@ instruction, and edition differences.
 
 - Callers that seed: cut_ExecuteCutscene:242 (from cutscene record +0x78); cut_RunTurnRound:199 and cut_RunCombatCutscene:67 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
-- cut_SetRandSeed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480.
+- cut_randseed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480.
 
 ### [Cutscenes overview](machines/cutscenes/cutscenes-overview.md)
 
@@ -3269,7 +3269,7 @@ instruction, and edition differences.
 ### [Lingering damage of a fighter](machines/cutscenes/cut-combat-poison-countdown.md)
 
 - Damage can kill the fighter at any time; that end is handled in duel-hit-resolution and the battle winner check.
-- Each damaging interval passes (min + cut_RandMod(max - min)) * unit field +0x1c * 0.01 to cm_RequestFightPoisonDamage, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.
+- Each damaging interval passes (min + cut_rnd(max - min)) * unit field +0x1c * 0.01 to cm_RequestFightPoisonDamage, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.
 
 ### [Mouse pointer on the battle map](machines/cutscenes/cut-combat-hover-cursor.md)
 
@@ -3929,8 +3929,8 @@ instruction, and edition differences.
 
 ### [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md)
 
-- GOLD 0x004ce830, GOLDDETL 0x004bcb90. Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_RandMod, d3_ScheduleActionTimer, cut_HandleUnitDefeat and ch_QueuePlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_DestroyObject at 0x004cf9c3.
-- Damage per victim (0x004cf906 to 0x004cf970), with spec the weapon row of gm_LookupWeaponSpec(0x176) (+5 minimum, +6 maximum): n = trunc((cut_RandMod(max - min) + min) * (victim +0x1c) * 0.01), damage = trunc(n * (1 - distance * 0.01)) for distances below 100, subtracted from victim +0x24. d3_ScheduleActionTimer gets mode 1 when the victim's +0x16c is cut_CombatDefenderEntity, else 2. There are 32 projectile slots of 16 bytes from 0x009b9ec0 (bound 0x009ba0cc at 0x004cf9d3).
+- GOLD 0x004ce830, GOLDDETL 0x004bcb90. Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_rnd, d3_ScheduleActionTimer, cut_HandleUnitDefeat and ch_QueuePlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_DestroyObject at 0x004cf9c3.
+- Damage per victim (0x004cf906 to 0x004cf970), with spec the weapon row of gm_LookupWeaponSpec(0x176) (+5 minimum, +6 maximum): n = trunc((cut_rnd(max - min) + min) * (victim +0x1c) * 0.01), damage = trunc(n * (1 - distance * 0.01)) for distances below 100, subtracted from victim +0x24. d3_ScheduleActionTimer gets mode 1 when the victim's +0x16c is cut_CombatDefenderEntity, else 2. There are 32 projectile slots of 16 bytes from 0x009b9ec0 (bound 0x009ba0cc at 0x004cf9d3).
 - The rock debris effect it spawns is the creation path of d3-particle-effect-lifecycle.
 - Item 0x176 is the Topfgranate (pot grenade): it follows Bombe (0x174) and Lebenselexir (0x175) in the object prototype file A_Obj.dat, and cut-combat-hover-cursor names it Pot Grenade from the game's text. The maintainer's answer calls it the stink bomb, but the stink bomb is object 0x178 Unkendunk, the building item of timed-object-expiry.
 
@@ -5328,15 +5328,22 @@ instruction, and edition differences.
 
 ### [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md)
 
-- Field meanings come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. srv_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.
+- Field meanings come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. ls_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.
 - Every early return 0 before ls_LoadSavegameHeader:107 leaves the 0xe100 byte scratch buffer allocated.
 - The server build allocates with the tag "ls:tmp" and has no pixel conversion (ls_LoadSavegameHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function.
+
+### [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md)
+
+- The failure paths free g_recv_game_buffer (0x101de560), not srv_DownloadState.buffer. ServerMainThread frees the download buffer later (ServerMainThread:346).
+- ls_ID2Ptr logs "ls_ID2Ptr(): Houston, wir haben ein Problem..." for an object whose owner id cannot be resolved and continues (ls_ID2Ptr:69).
+- SERVERDE 0x10012f20 has no log calls (ls_RecvGame:12). Its status is RELOC.
+- The client counterpart for a joining player is ls_WaitAndLoadNetSave (src/Develop/DieGildeAddOn/loadsave/loadsave.c), which reads the same blocks from cm_LoadBuf and belongs to the runtime slice.
 
 ### [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md)
 
 - The counters written after the header are, in order: gm_NextEntityId, he_NextEventSerial, gm_GameTime (14 bytes), gm_ActiveTownIndex, the id of gm_CityEntity, gm_NextNonHumanFamilyId, gm_CurrentHumanFamilyCount, gm_ActiveCharacterCount, g_773d7c, ai_NextTurnEntityIndex (24 bytes), cut_NextCutsceneId, cm_LastCrimeId (ls_SaveGame:14). Their vfs_fwrite results are not checked.
 - Only the call order in ls_SaveGame is modelled. The writers are opaque steps. ls_SaveEntities, ls_WriteSaveHeader, ls_SaveFiguresAndAnimQueue and ls_SaveRenderSlots were not used as evidence.
-- Block meanings come from the writer names and srv_RecvGame's log texts for the matching loaders.
+- Block meanings come from the writer names and ls_RecvGame's log texts for the matching loaders.
 - GOLD 0x005190e0 and GOLDDETL 0x00507350 build the same body, status RELOC.
 
 ### [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md)
@@ -5368,13 +5375,6 @@ instruction, and edition differences.
 ### [Saving and loading overview](machines/loadsave/loadsave-overview.md)
 
 - A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.
-
-### [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md)
-
-- The failure paths free g_recv_game_buffer (0x101de560), not srv_DownloadState.buffer. ServerMainThread frees the download buffer later (ServerMainThread:346).
-- ls_ID2Ptr logs "ls_ID2Ptr(): Houston, wir haben ein Problem..." for an object whose owner id cannot be resolved and continues (ls_ID2Ptr:69).
-- SERVERDE 0x10012f20 has no log calls (srv_RecvGame:12). Its status is RELOC.
-- The client counterpart for a joining player is ls_WaitAndLoadNetSave (src/Develop/DieGildeAddOn/loadsave/loadsave.c), which reads the same blocks from cm_LoadBuf and belongs to the runtime slice.
 
 ### [Client lobby update dispatch (command 0x5f)](machines/lobby/lb-client-lobby-update-dispatch.md)
 
@@ -5505,7 +5505,7 @@ instruction, and edition differences.
 ### [Server download state (DOWNLOAD_STATE)](machines/network/net-download-state.md)
 
 - The free at ServerMainThread:351 writes only total_size and buffer and does not reset received. The model clears it for readability. The next command 8 sets it to 0.
-- The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (srv_RecvGame:19).
+- The failure paths of ls_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (ls_RecvGame:19).
 - src/Develop/download_state.h defines the struct. Its users are server.c and loadsave.c. spiel.c includes the header and does not use the fields.
 - Per packet detail of the upload is in server-save-upload and of the relay in server-save-relay (server slice).
 
@@ -5584,7 +5584,7 @@ instruction, and edition differences.
 
 - Groups are processed in the fixed order 6, 5, 4, 3, 2, 1. Once one group needs a session, AI no longer resolves lower groups in this call, even if they involve no human.
 - The applicant scan walks the character table from its type byte (+2), so the tested byte is +0x168 (applied office) and the blocking byte is +0x1b1. Byte +0x1b1 is the block counter of a jailed or kidnapped character, changed by cm_SendBlockCharacter and applied by cm_ExModifyStamina (cm_ExModifyStamina:1; set by cut_ExecuteProzessPunishment:72-90 and he_RunEntfuehren:182). A nonzero value excludes the character from voting and from the human test.
-- amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_RunOfficeSessions uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (amt_GetGroupVacancyFlags:1) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and srv_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.
+- amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_RunOfficeSessions uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (amt_GetGroupVacancyFlags:1) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and ls_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.
 - amt_IsCandidateInOffice(group, slot) applies that motion test to a single slot.
 - amt_ProcessOfficeElections: GOLD 0x004e8160, GOLDDE 0x004e8160, GOLDTL 0x004e9ee0 and GOLDDETL 0x004d6330.
 
@@ -5817,14 +5817,14 @@ instruction, and edition differences.
 
 ### [Engine runtime bring-up and teardown](machines/runtime/runtime-engine-lifecycle.md)
 
-- main_InitRuntime ignores the return values of tr_AllocTraceBuffer, vfs_init and tb_Open.
+- main_InitRuntime ignores the return values of tr_startup, vfs_init and tb_Open.
 - main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_ShutdownAllocator and ShutdownClientLogAndErrorHandler only (main_CreateGameWindowAndDevice:90). See runtime-display-setup.
 - The files main_InitRuntime and main_ShutdownClientSubsystems sit under Units/m_alloc and Units/vfs because of their address, they are client start code.
 
 ### [Error context stack](machines/runtime/runtime-err-context-stack.md)
 
-- Only GOLDTL has rows for PushErrorContext, PopErrorContext and DumpErrorContext. The servers compile no stack (in error.h).
-- tr_AllocTraceBuffer is filed under Units/m_alloc by address. It belongs to the error context code.
+- Only GOLDTL has rows for PushErrorContext, PopErrorContext and tr_log. The servers compile no stack (in error.h).
+- tr_startup is filed under Units/m_alloc by address. It belongs to the error context code.
 
 ### [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md)
 
@@ -6991,7 +6991,7 @@ instruction, and edition differences.
 
 ### [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md)
 
-- The call order in d2_CreateWindow (three d2_CreateSurface calls, d2_ClearSurface, d2_AllocateElement, m_alloc, three d2_AddElementToWindow calls, m_alloc) and the flag tests and field writes were checked in the GOLDTL listing (0x0046e940 to 0x0046ecf5) and match the C body: record fields +4 to +0x24, +0x270, +0x274, +0x288, +0x254 to +0x25c, +0x3a4 = 0.65f, surfaces +0x30, +0x34, +0x38, the kind 0x40 control (+8 = index + 0x400, +0x88 = index, clip, mode 2, data = record), +0x278 to +0x290 (+0x290 is the used flag the free slot scan tests), -1 in +0x398, +0x3b8, +0x3bc, +0x3c0, child storage +0x28 and text storage +0x3c.
+- The call order in d2_CreateWindow (three gfx_CreateSurface calls, d2_ClearSurface, d2_AllocateElement, m_alloc, three d2_AddElementToWindow calls, m_alloc) and the flag tests and field writes were checked in the GOLDTL listing (0x0046e940 to 0x0046ecf5) and match the C body: record fields +4 to +0x24, +0x270, +0x274, +0x288, +0x254 to +0x25c, +0x3a4 = 0.65f, surfaces +0x30, +0x34, +0x38, the kind 0x40 control (+8 = index + 0x400, +0x88 = index, clip, mode 2, data = record), +0x278 to +0x290 (+0x290 is the used flag the free slot scan tests), -1 in +0x398, +0x3b8, +0x3bc, +0x3c0, child storage +0x28 and text storage +0x3c.
 - Flags seen in the body: 1 translucent (alpha 0.65, plus overlay surface with 0x1000), 4 border resource, 8 icon at the top left, 0x10 text storage, 0x20 two scroll icons at the right edge, 0x200 scrolling content, 0x1000 own background surface, 0x10000 effect surface.
 - Small owners that only close their window and reset the stored id to -1: d2_CloseInventoryPanel (d2_CloseWindow), d2_CloseExpelWorkersWindow (GOLD, through d2_DestroyForm) and d2_CloseAllEntityStatusPopups (32 ids, d2_CloseWindow).
 - d2_CreateWindow returns the window table index, not the control id: eax is the slot index saved at 0x0046e98b and returned at 0x0046ece6, also stored in d2_CurrentWindowId (0x772514). The window's control id is kept in record +0x27c. d2_CloseWindow takes the same index, so callers need no conversion.
@@ -8056,12 +8056,12 @@ instruction, and edition differences.
 
 ### [Shape draw with forced mode 2](machines/ui/ui-shp-mode2-override.md)
 
-- The override does not persist between calls. It writes shape byte +0xd (0x00479dc7), but d2_BlitShape (0x00478fc0, RELOC) switches on byte +0xc (0x00479011, cases 0, 1 and 2), and of its callees only d2_BlitRleSprite (0x0047a320, EXACT) reads +0xd: it loads it into al at 0x0047a407 and overwrites eax before any use. In GOLDTL the forced value therefore has no visible effect on the blit.
+- The override does not persist between calls. It writes shape byte +0xd (0x00479dc7), but d2_BlitShape (0x00478fc0, RELOC) switches on byte +0xc (0x00479011, cases 0, 1 and 2), and of its callees only shp_ShowShapeBit16 (0x0047a320, EXACT) reads +0xd: it loads it into al at 0x0047a407 and overwrites eax before any use. In GOLDTL the forced value therefore has no visible effect on the blit.
 - GOLD (0x0047c960) truncates the index to one byte for both the range check and the table lookup.
 
 ### [Shape renderer state flags](machines/ui/ui-shp-render-state-flags.md)
 
-- A scan of the GOLDTL image for the two addresses finds every direct reference. shp_SuppressDraw (0x100ef80) is written only by shp_InitRenderState (0x00477539) and read by d2_BlitShape (0x00478fc1, nonzero skips the draw), d2_DrawGrayscaleShapeFrame (0x00479bc2) and shp_ShowScaledShapeFromBank (0x00479c8a), all RELOC. shp_ShapeBlendMode (0x100f1bc) is written only by shp_InitRenderState (0x00477529) and read only by d2_BlitShape (0x00479087), where a nonzero value makes kind 0 shapes use d2_BlitRleShapePal16 instead of d2_BlitRleShape8.
+- A scan of the GOLDTL image for the two addresses finds every direct reference. shp_SuppressDraw (0x100ef80) is written only by shp_InitRenderState (0x00477539) and read by d2_BlitShape (0x00478fc1, nonzero skips the draw), d2_DrawGrayscaleShapeFrame (0x00479bc2) and shp_ShowScaledShapeFromBank (0x00479c8a), all RELOC. shp_ShapeBlendMode (0x100f1bc) is written only by shp_InitRenderState (0x00477529) and read only by d2_BlitShape (0x00479087), where a nonzero value makes kind 0 shapes use shp_ShowShapeBit8OnBit16 instead of shp_ShowShapeBit8.
 - shp_SuppressDraw lies in .bss (rebrew-data.toml; beyond the raw data of the section starting 0x675000), so it is 0 before the first shp_InitRenderState call, as the model assumes.
 - GOLD (0x00479de0) does more: when suppressDraw is 0 it first calls shp_BuildLightTable(0x30), then builds the half-brightness mask from the screen's channel shifts and widths instead of the constant 0xbdef, stores it as a word and as a doubled dword, and formats a debug string. GOLDTL and GOLDDETL use the fixed mask 0xbdef.
 
@@ -8215,7 +8215,7 @@ instruction, and edition differences.
 - Only GOLD has an address row. Everything here was read from the GOLD bytes at 0x00478cb0 (target Europa1400Gold.exe).
 - After CreateSurface the code calls vtable slot +0x74 of the new surface with the arguments (8, pointer to a local) at 0x00478f06. Slot +0x74 is method 29 of the IDirectDrawSurface interfaces, SetColorKey; 8 is DDCKEY_SRCBLT, and the local DDCOLORKEY is zeroed at 0x00478cc3, so colour 0 (black) becomes the transparent source colour for blits. The slot +0x58 call is GetSurfaceDesc (method 22), which fits the same layout.
 - The blue mask 0x1f is the same for 15 and 16 bit and is not shown as an output variable.
-- d2_CreateSurface: GOLD 0x00478cb0, GOLDDE 0x00478cc0, GOLDTL 0x004770a0 and GOLDDETL 0x00468e70. Callers in the shared sources (d2_CreateWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value.
+- gfx_CreateSurface: GOLD 0x00478cb0, GOLDDE 0x00478cc0, GOLDTL 0x004770a0 and GOLDDETL 0x00468e70. Callers in the shared sources (d2_CreateWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value.
 - The CreateSurface HRESULT is stored in 0x14661a4 and logged (GFX.C line 0x43f) whenever it is nonzero, independent of whether a surface pointer came back (0x00478ebe..0x00478ed6).
 
 ### [Surface pixel write by bit depth](machines/ui/ui-surface-pixel-write.md)

@@ -693,13 +693,13 @@ GFX_SURFACE* d2_LoadBmp24Surface(char* name)
 	d.height = h;
 	d.bpp = 0x18;
 #ifdef REBREW_GOLD
-	t = d2_CreateSurface(&d, 0);
+	t = gfx_CreateSurface(&d, 0);
 #else
 	if (w <= d2_MaxBmpTextureSize && h <= d2_MaxBmpTextureSize) {
-		t = d2_CreateSurface(&d, 2);
+		t = gfx_CreateSurface(&d, 2);
 	}
 	else {
-		t = d2_CreateSurface(&d, 0x22);
+		t = gfx_CreateSurface(&d, 0x22);
 	}
 #endif
 	if (!t) {
@@ -885,7 +885,7 @@ void d2_FillSurfaceConst(int dst_x, int dst_y, int w, int h, int src, int src_x,
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00478cb0 */
 /* ADDRESS: GOLDDE 0x00478cc0 */
-GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* pSrc, int flags)
+GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* pSrc, int flags)
 {
 	CreateSurfaceLocals loc;
 	GFX_SURFACE* s;
@@ -1608,7 +1608,7 @@ int d2_BlitSurfaceToTexture(int x, int y, int w, int h, GFX_BLIT_SOURCE* t, int 
 		memset(&d, 0, sizeof(d));
 		d.borrowed = 1;
 		d.handle = target;
-		img = d2_CreateSurface(&d, 4);
+		img = gfx_CreateSurface(&d, 4);
 		if (d2_BlitSurfaceCore(x, y, w, h, t, sx, sy, img) == 0) {
 			return 0;
 		}
@@ -1665,7 +1665,7 @@ int d2_BlitBufferToSurface(int x, int y, int w, int h, GFX_HANDLE* src, int sx, 
 	memset(&d, 0, sizeof(d));
 	d.borrowed = 1;
 	d.handle = src;
-	img = d2_CreateSurface(&d, 4);
+	img = gfx_CreateSurface(&d, 4);
 	if (level == 0 || img == 0) {
 		return 0;
 	}
@@ -1761,7 +1761,7 @@ GFX_SURFACE* d2_CloneSurface(GFX_SURFACE* req)
 	copy = *req;
 	copy.handle = 0;
 	copy.bits = 0;
-	r = d2_CreateSurface(&copy, req->flags);
+	r = gfx_CreateSurface(&copy, req->flags);
 	d2_BlitSurfaceToSurface(0, 0, r->width, r->height, req, 0, 0, r);
 	return r;
 }
@@ -2149,7 +2149,7 @@ __inline static void d2_ReadTextureDesc(GFX_SURFACE* tex)
  * power of two and allocates the texture. */
 /* ADDRESS: GOLDTL 0x004770a0 */
 /* ADDRESS: GOLDDETL 0x00468e70 */
-GFX_SURFACE* d2_CreateSurface(GFX_SURFACE* src, int flags)
+GFX_SURFACE* gfx_CreateSurface(GFX_SURFACE* src, int flags)
 {
 	GFX_SURFACE* tex;
 	int width;

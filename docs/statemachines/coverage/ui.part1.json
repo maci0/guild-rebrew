@@ -64,12 +64,12 @@
     "reason": "Clipped 16-bit copy with three draw modes (copy, half-dark, palette remap); records the last drawn shape size. Native GOLD 0x0047ba50 checked."
   },
   {
-    "functions": ["d2_BlitRleShape16Clipped"],
+    "functions": ["shp_ShowShapeBit16Clipped"],
     "verdict": "stateless",
-    "reason": "Same as d2_BlitRleSprite with a per-pixel x counter in 0xf8a108 for left and right clipping; all those globals are reset at entry. Native GOLD 0x0047d200 checked."
+    "reason": "Same as shp_ShowShapeBit16 with a per-pixel x counter in 0xf8a108 for left and right clipping; all those globals are reset at entry. Native GOLD 0x0047d200 checked."
   },
   {
-    "functions": ["d2_BlitRleShapePal16"],
+    "functions": ["shp_ShowShapeBit8OnBit16"],
     "verdict": "lookup",
     "reason": "Switch over the draw mode (1 remap, 2 half-dark, 3 blend, default palette expand) inside one blit call; the scratch globals are reset at entry. Native GOLD 0x0047d700 checked."
   },

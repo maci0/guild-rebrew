@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Both msx_OpenDigOutput calls returned 0."
+      "doc": "Both sfx_OpenDigOutput calls returned 0."
     },
     {
       "name": "timer_ok",
@@ -139,7 +139,7 @@
       "event": "init",
       "guard": "!open_ok",
       "calls": [
-        "msx_OpenDigOutput"
+        "sfx_OpenDigOutput"
       ],
       "doc": "A driver that did open is left open.",
       "src": "msx_InitDrivers:9"
@@ -168,7 +168,7 @@
       ],
       "calls": [
         "InitializeCriticalSection",
-        "msx_OpenDigOutput",
+        "sfx_OpenDigOutput",
         "QueryPerformanceFrequency",
         "CreateThread"
       ],

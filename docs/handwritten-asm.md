@@ -13,7 +13,7 @@ Scanned non-library inventories (`db/`) of `Europa1400Gold_TL.exe`, `Europa1400G
 - Reconstruction: C dispatch on `d3_RenderPixelFormat`; 16-bit branches use block-scoped byte locals + `__asm { pusha ... popa }` (MSVC6 assembles `pusha`/`popa` as `66 60`/`66 61`); 32-bit branches stay C.
 - `SIZE_MISMATCH` 144/317 -> `RELOC` 317/317 (both targets). `NOASM`: compiles, non-matching plain C.
 
-## d2_BlitRleSprite
+## shp_ShowShapeBit16
 
 - GoldTL `0x47a320` (586B; no GoldDETL binding; see Gold RLE blitters below for Gold/GoldDE 772B).
 - Native: compiler `ebp`/`ebx`/`esi`/`edi` prologue + 7 manual pushes (`0x47a326`); args read `[ebp+8..0x14]` before `ebp` becomes row skip (`0x47a362`); 16-bit ops on 32-bit values (`sub bp, word ptr [esi+6]`, `add ax, word ptr [esi+0xa]`); `bt ecx, 0` + `rep movsd` (`0x47a422-0x47a436`); three unreachable loops past `0x47a440` (`0x47a445`/`0x47a4a5` blend, `0x47a502` shadow--Gold's mode dispatch removed).
@@ -28,7 +28,7 @@ Scanned non-library inventories (`db/`) of `Europa1400Gold_TL.exe`, `Europa1400G
 
 ## Gold DirectDraw RLE blitters
 
-Both Gold DirectDraw clients retain these assembly blocks. The five routines use `d2_BlitRleSprite`'s frame with seven manual saves, `ebp` as a working register and one `__asm` block. Added Gold globals include `d2_ClipBottom` (`0x5fed60`), `d2_RleSpriteDataOffset` (`0x5feee0`), `d2_RleClipCurX`/`Y`/`StartX` (`0xf8a108-0xf8a110`), `d2_RleSpriteRowSkip` (`0xf8a114`), `d2_RleSpriteRows` (`0xf8a118`), `d2_DarkenRectWidth` (`0xf8a634`), `shp_FillColor32` (`0xf8a638`), `shp_HalfPixelMask32` (`0xf8a640`), `shp_PaletteLookup16` (`0xf8a644`) and `shp_ColorRemapTable16` (`0x6f0460`). `NOASM` keeps prior compiling C.
+Both Gold DirectDraw clients retain these assembly blocks. The five routines use `shp_ShowShapeBit16`'s frame with seven manual saves, `ebp` as a working register and one `__asm` block. Added Gold globals include `d2_ClipBottom` (`0x5fed60`), `d2_RleSpriteDataOffset` (`0x5feee0`), `d2_RleClipCurX`/`Y`/`StartX` (`0xf8a108-0xf8a110`), `d2_RleSpriteRowSkip` (`0xf8a114`), `d2_RleSpriteRows` (`0xf8a118`), `d2_DarkenRectWidth` (`0xf8a634`), `shp_FillColor32` (`0xf8a638`), `shp_HalfPixelMask32` (`0xf8a640`), `shp_PaletteLookup16` (`0xf8a644`) and `shp_ColorRemapTable16` (`0x6f0460`). `NOASM` keeps prior compiling C.
 
 The German base v1.01 `gilde.dbg` names these routines in `Units/d2/shapes/`.
 The verified base entries are `0x180` below the catalog code labels.
@@ -36,26 +36,29 @@ The run lengths count consecutive matching instructions with branch targets
 and absolute image addresses masked. Each run was checked against both Gold
 DirectDraw reference images.
 
-| Base assembly file | Base symbol | Validated base entry | Gold function | Longest run |
-| --- | --- | --- | --- | ---: |
-| `shapes_bit8.asm` | `shp_ShowShapeBit8` | `0x005F26B4` | `d2_BlitRleShape8` | 70 |
-| `shapes_bit16_clipped.asm` | `shp_ShowShapeBit16Clipped` | `0x005F27A0` | `d2_BlitRleShape16Clipped` | 292 |
-| `shapes_bit8onbit16.asm` | `shp_ShowShapeBit8OnBit16` | `0x005F2B64` | `d2_BlitRleShapePal16` | 180 |
-| `shapes_bit16.asm` | `shp_ShowShapeBit16` | `0x005F2D90` | `d2_BlitRleSprite` | 199 |
-| `shadebox.asm` | `shp_ShadeBoxAsm` | `0x005F307C` | `d2_DarkenRect16` | 35 |
+| Base assembly file | Function | Validated base entry | Longest run |
+| --- | --- | --- | ---: |
+| `shapes_bit8.asm` | `shp_ShowShapeBit8` | `0x005F26B4` | 70 |
+| `shapes_bit16_clipped.asm` | `shp_ShowShapeBit16Clipped` | `0x005F27A0` | 292 |
+| `shapes_bit8onbit16.asm` | `shp_ShowShapeBit8OnBit16` | `0x005F2B64` | 180 |
+| `shapes_bit16.asm` | `shp_ShowShapeBit16` | `0x005F2D90` | 199 |
+| `shadebox.asm` | `shp_ShadeBoxAsm` | `0x005F307C` | 35 |
 
-Gold T&L `d2_BlitRleSprite` retains a 107-instruction run from the base 16-bit
+Gold definitions use these spellings in `Units/d2.v1/shp_blit.c`. The archive
+establishes the base assembly paths. Gold object boundaries need their own evidence.
+
+Gold T&L `shp_ShowShapeBit16` retains a 107-instruction run from the base 16-bit
 routine. Its three short shape entry points have separate implementations.
 
 | Function | Gold VA | Native evidence | Before | After |
 |---|---|---|---|---|
-| `d2_BlitRleSprite` | `0x47cef0` | hand pushes (`0x47cef6`), mode dispatch on header+0xd (copy/blend/shadow/remap/fill), `bt`, 16-bit `and bp` | `SIZE_MISMATCH` 17/788 | `RELOC` 772/772 |
-| `d2_BlitRleShape16Clipped` | `0x47d200` | above + per-pixel ClipLeft/ClipRight column counter | `SIZE_MISMATCH` 52/1037 | `RELOC` 994/994 |
-| `d2_BlitRleShape8` | `0x47d5f0` | hand pushes, `rep movsw` 8-bit pairs, 16-bit add of 32-bit row offset | `SIZE_MISMATCH` 25/284 | `RELOC` 258/258 |
-| `d2_BlitRleShapePal16` | `0x47d700` | hand pushes, `mov bx, [ebx+edx*2]` palette lookup, shadow loop | `SIZE_MISMATCH` 32/594 | `RELOC` 585/585 |
-| `d2_DarkenRect16` | `0x47d950` | hand pushes, width from `edx` (`0x47d95d`), reads unloaded `esi` | `SIZE_MISMATCH` 6/121 | `RELOC` 121/121 |
+| `shp_ShowShapeBit16` | `0x47cef0` | hand pushes (`0x47cef6`), mode dispatch on header+0xd (copy/blend/shadow/remap/fill), `bt`, 16-bit `and bp` | `SIZE_MISMATCH` 17/788 | `RELOC` 772/772 |
+| `shp_ShowShapeBit16Clipped` | `0x47d200` | above + per-pixel ClipLeft/ClipRight column counter | `SIZE_MISMATCH` 52/1037 | `RELOC` 994/994 |
+| `shp_ShowShapeBit8` | `0x47d5f0` | hand pushes, `rep movsw` 8-bit pairs, 16-bit add of 32-bit row offset | `SIZE_MISMATCH` 25/284 | `RELOC` 258/258 |
+| `shp_ShowShapeBit8OnBit16` | `0x47d700` | hand pushes, `mov bx, [ebx+edx*2]` palette lookup, shadow loop | `SIZE_MISMATCH` 32/594 | `RELOC` 585/585 |
+| `shp_ShadeBoxAsm` | `0x47d950` | hand pushes, width from `edx` (`0x47d95d`), reads unloaded `esi` | `SIZE_MISMATCH` 6/121 | `RELOC` 121/121 |
 
-`d2_BlitRleShape16Clipped` (`0x47d302`/`0a`/`1a`/`22`/`2a`) and `d2_BlitRleShapePal16` (3 sites after `cmp al, 0..2`) emit 6-byte `0f 84 00000000` jumps to next instruction (removed mode code). Since MSVC shrinks `jz LABEL` to 2 bytes and ignores `near` (C4403), sources use `JZ_NEXT_LONG` (`jz $+6` in MSVC, `nop` under clang/clang-tidy where `$` is unsupported).
+`shp_ShowShapeBit16Clipped` (`0x47d302`/`0a`/`1a`/`22`/`2a`) and `shp_ShowShapeBit8OnBit16` (3 sites after `cmp al, 0..2`) emit 6-byte `0f 84 00000000` jumps to next instruction (removed mode code). Since MSVC shrinks `jz LABEL` to 2 bytes and ignores `near` (C4403), sources use `JZ_NEXT_LONG` (`jz $+6` in MSVC, `nop` under clang/clang-tidy where `$` is unsupported).
 
 ## Block-fill and block-copy prelude
 

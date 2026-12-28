@@ -51,7 +51,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Between calls | update | `local_is_active && period_tick` | Step the +8 counters | The local player is the active one and the period has come round, so the countdowns are stepped first. |  |  | `0x004cf023` |
 | 1 | Between calls | update |  | Gear 0x172 visibility | No countdown step is due, so the pass starts directly with the characters. |  |  | `0x004cf0d4` |
-| 2 | Step the +8 counters | next |  | Gear 0x172 visibility | The countdowns are stepped and the per character pass begins. |  | `gm_LookupWeaponSpec` `cut_RandMod` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
+| 2 | Step the +8 counters | next |  | Gear 0x172 visibility | The countdowns are stepped and the per character pass begins. |  | `gm_LookupWeaponSpec` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
 | 3 | Gear 0x172 visibility | next |  | Turn toward target | The gear effect of this character is settled and the pass looks at its target. | `turned = 0` | `gm_GetEquippedCombatGear` `gm_GetEntityControlMask` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004cf260` |
 | 4 | Turn toward target | next | `more_chars && has_target && !target_close && !walking && yaw_large` | Gear 0x172 visibility | The character stands away from its target and looks elsewhere, so it turns toward it. Then the next character follows. | `turned = 1` | `gm_FindEntitySlot` `gm_LookupEntityRecordIn32SlotTable` `d3_ComputeYawToTarget` `d3_SetObjectAngleDirect` | `0x004cf343` |
 | 5 | Turn toward target | next | `more_chars` | Gear 0x172 visibility | The character needs no turn and the next character follows. |  |  | `0x004cf260` |

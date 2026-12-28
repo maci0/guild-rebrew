@@ -48,7 +48,7 @@ stateDiagram-v2
 | Receiving chunks |  | normal | The server collects the savegame chunks from the host. |  |
 | Upload complete |  | final | Flag 8 cleared. The receive loop ends on its next pass. |  |
 | Datatransfer failed |  | final | A connection failure ended the server thread. |  |
-| Loop left by shutdown |  | final | The server was told to stop during the upload. srv_RecvGame still runs on whatever was received. |  |
+| Loop left by shutdown |  | final | The server was told to stop during the upload. ls_RecvGame still runs on whatever was received. |  |
 
 ## Transitions
 

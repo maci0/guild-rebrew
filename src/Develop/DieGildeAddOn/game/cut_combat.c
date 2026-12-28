@@ -406,7 +406,7 @@ int d3_CreateExplosionEmitter(
 	float base_particle_scale,
 	int duration_ticks
 );
-unsigned int cut_RandMod(unsigned int n);
+unsigned int cut_rnd(unsigned int n);
 int ch_QueuePlayAnimation(char* e, const char* name, int param);
 char* ch_CreateQueuedAction(char*, int (*)(void), int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -1277,7 +1277,7 @@ int cut_UpdateActiveBombs(void)
 							dist = sqrt(v[2] * v[2] + v[1] * v[1] + v[0] * v[0]);
 							if (dist < 170.0f) {
 								d =
-									((double) (cut_RandMod((unsigned char) r->f_6.c - (unsigned char) r->f_5.c) +
+									((double) (cut_rnd((unsigned char) r->f_6.c - (unsigned char) r->f_5.c) +
 											   (unsigned char) r->f_5.c) *
 									 (*(float*) (e + 0x1c) * 0.01));
 								t = ((double) d * (1.0 - dist * (1.0f / 170.0f)));
@@ -1548,7 +1548,7 @@ int d3_UpdateMineExplosions(void)
 							d = sqrt(position[2] * position[2] + position[1] * position[1] + position[0] * position[0]);
 							if (d < 100.0f) {
 								dmg =
-									((double) (cut_RandMod(
+									((double) (cut_rnd(
 												   (unsigned char) ((char*) obj)[6] - (unsigned char) ((char*) obj)[5]
 											   ) +
 											   (unsigned char) ((char*) obj)[5]) *
@@ -1961,8 +1961,7 @@ void cut_UpdateCombatEffects(void)
 					continue;
 				}
 				d = (char*) gm_LookupWeaponSpec(0x16e);
-				t = (int) ((double) (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) +
-									 (unsigned char) d[5]) *
+				t = (int) ((double) (cut_rnd(((unsigned char) d[6] - (unsigned char) d[5])) + (unsigned char) d[5]) *
 						   *(float*) (e + 0x1c) * 0.01);
 				cm_RequestFightPoisonDamage(*(int*) (e + 4), t, *(unsigned char*) (e + 8));
 			}
@@ -4899,7 +4898,7 @@ void cut_AssignCombatTeamOrders(char* teamActor)
 				}
 			}
 			e = ent[chosen];
-			if (e[0x1c4] == 0 || cut_RandFloat() > 0.25) {
+			if (e[0x1c4] == 0 || cut_rndfloat() > 0.25) {
 				e[0x1c4] = auswahl;
 				ent[chosen] = 0;
 			}
@@ -5188,7 +5187,7 @@ int ch_RunDeathFallAction(char* e)
 	rot[0] = 0.0f;
 	rot[1] = 0.0f;
 	rot[2] = 0.0f;
-	rot[1] = cut_RandMod(0x168) * 3.1415927f * 0.005555555555555556;
+	rot[1] = cut_rnd(0x168) * 3.1415927f * 0.005555555555555556;
 	sb_PlayVoice(0, "Koerperfaellt", 1, 63, 127, 0, 0);
 	h = (int)
 		d3_CreateSceneModelObject(0, (float*) (*(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c), rot, "ub_Blutlache");
@@ -5222,7 +5221,7 @@ int cut_HandleUnitDefeat(char* e)
 		e[8] = 0;
 		(*(COMBAT_OBJECT_VIEW**) (*(char**) (e + 0x184) + 0x34))->scene_kind = 0;
 		sb_PlayVoice(0, "Schmerzschrei", 1, 0x3f, 0x7f, 0, 0);
-		if (cut_RandMod(100) > 50) {
+		if (cut_rnd(100) > 50) {
 			*(int*) (e + 0x24) = (-(int) *(float*) (e + 0x1c) - 20.0);
 			io_FormatTextBuffer(buf, 0x1181, *(unsigned short*) e);
 		}
@@ -5292,7 +5291,7 @@ void gm_ResolveDuelHit(int action_context)
 		}
 	}
 	if (hit_timer) {
-		sound_roll = cut_RandMod(10);
+		sound_roll = cut_rnd(10);
 		if (*(unsigned short**) ((char*) target + 0x16c) == *(unsigned short* volatile*) &cut_CombatDefenderEntity) {
 			d3_ScheduleActionTimer((char*) target, hit_timer, 1);
 		}
@@ -5366,7 +5365,7 @@ draw:
 		animation_action = *(int*) (*(int*) ((char*) target + 0x184) + 0x128);
 		if (!animation_action || *(char*) (animation_action + 9) == ';') {
 			ch_CancelActionQueue((char*) *(int*) ((char*) target + 0x184));
-			ch_NewAnimationAction(*(unsigned int*) ((char*) target + 0x184), animations[cut_RandMod(2)], 1, 1.4f);
+			ch_NewAnimationAction(*(unsigned int*) ((char*) target + 0x184), animations[cut_rnd(2)], 1, 1.4f);
 		}
 		if (attacker_weapon->f_0 == 0x16e) {
 			*((char*) target + 8) = 4;
@@ -5610,12 +5609,12 @@ int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEn
 	if (v >= 0x9c400) {
 		v = 0x9c400;
 	}
-	v = (((double) cut_RandMod(0x32) * 0.001 + 0.07) * v);
+	v = (((double) cut_rnd(0x32) * 0.001 + 0.07) * v);
 	cm_RequestMoveCredits(*(int*) (entity + 4), *(int*) (otherEntity + 4), gm_ActiveTownIndex, v);
 	if (p2 != 0 && p1 != 0) {
 		match = (OBJECT_INSTANCE*) gm_QueryEntities(p2->children, 1, 5);
 		while (match != 0) {
-			delay = (((double) (cut_RandMod(0x14) + 0x50) * 0.01) * match->quantity);
+			delay = (((double) (cut_rnd(0x14) + 0x50) * 0.01) * match->quantity);
 			if (delay < 1) {
 				delay = 1;
 			}
@@ -5773,8 +5772,8 @@ int gm_MapBuildingCatToGuildSlot(int);
 int gm_CheckStatLevel(int, int);
 void gm_AdjustGebaeudeCondition(char*, int);
 void he_SendCmdMessage(char*, char*, char*, char*);
-int cut_GetRandSeed(void);
-void cut_SetRandSeed(int);
+int cut_getrandseed(void);
+void cut_randseed(int);
 float gm_ApplyEntityHealthDelta(unsigned short, int);
 void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG*);
 void d3_BlendSceneLightingPreset(int, int, float, int);
@@ -6569,7 +6568,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			if (vermoegen >= 0x9c400) {
 				vermoegen = 0x9c400;
 			}
-			mode = (cut_RandMod(0x32) * 0.001 + 0.07) * (float) (vermoegen < 0 ? 0 : vermoegen);
+			mode = (cut_rnd(0x32) * 0.001 + 0.07) * (float) (vermoegen < 0 ? 0 : vermoegen);
 			io_FormatTextBuffer(text_buf, (int) "$Z%T$A", mode);
 			cm_RequestMoveCredits(
 				*(int*) ((char*) cut_CombatDefenderEntity + 4),
@@ -6580,7 +6579,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			if (aktuell != 0 && rec != 0) {
 				item = (char*) gm_QueryEntities(*(int*) (aktuell + 0x14), 1, 5);
 				while (item != 0) {
-					n = *(int*) (item + 0xe) * ((cut_RandMod(0x14) + 0x50) * 0.01);
+					n = *(int*) (item + 0xe) * ((cut_rnd(0x14) + 0x50) * 0.01);
 					if (n < 1) {
 						n = 1;
 					}
@@ -6729,7 +6728,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			if (vermoegen >= 0x9c400) {
 				vermoegen = 0x9c400;
 			}
-			mode = (cut_RandMod(0x32) * 0.001 + 0.07) * (float) (vermoegen < 0 ? 0 : vermoegen);
+			mode = (cut_rnd(0x32) * 0.001 + 0.07) * (float) (vermoegen < 0 ? 0 : vermoegen);
 			io_FormatTextBuffer(text_buf, (int) "$Z%T$A", mode);
 			cm_RequestMoveCredits(
 				*(int*) ((char*) cut_CombatDefenderEntity + 4),
@@ -6740,7 +6739,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			if (lager != 0 && rec != 0) {
 				item = (char*) gm_QueryEntities(*(int*) (lager + 0x14), 1, 5);
 				while (item != 0) {
-					menge = *(int*) (item + 0xe) * ((cut_RandMod(0x14) + 0x50) * 0.01);
+					menge = *(int*) (item + 0xe) * ((cut_rnd(0x14) + 0x50) * 0.01);
 					if (menge < 1) {
 						menge = 1;
 					}
@@ -6786,7 +6785,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			d2_ShowMessageBox(text_buf, 0);
 			if (*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c) ==
 				cut_CombatActive) {
-				gm_AdjustGebaeudeCondition(entity, 0x14 - cut_RandMod(0x14));
+				gm_AdjustGebaeudeCondition(entity, 0x14 - cut_rnd(0x14));
 			}
 		}
 		else if (choice == 1) {
@@ -6969,7 +6968,7 @@ void cut_RunCombatCutscene(char* event)
 	char buf[0x800];
 
 	flag = 0;
-	saved = cut_GetRandSeed();
+	saved = cut_getrandseed();
 	changed = 0;
 	for (i = 0; i < 0x10; i++) {
 		if (p->list_a[i] != -1 && (CutsceneEnt*) gm_LookupEntityRecordById(p->list_a[i]) == 0) {
@@ -7019,7 +7018,7 @@ void cut_RunCombatCutscene(char* event)
 		*&cut_CombatResolved = 0;
 		*&cut_PlunderedAmount = 0;
 		cut_RunCombatStartDialog((int) p);
-		cut_SetRandSeed(saved);
+		cut_randseed(saved);
 		cut_RefreshCombatContextCharacters();
 		cut_RefreshCombatContextCharacters();
 		cut_RunTurnRound((unsigned char*) p, 0);
@@ -7502,7 +7501,7 @@ make_task:
 			p[1] = 0;
 		}
 	}
-	ch_CreateAction(rec->character_instance.p, 0x3b, cut_RandMod(0x1e) + 0x8c);
+	ch_CreateAction(rec->character_instance.p, 0x3b, cut_rnd(0x1e) + 0x8c);
 check_174:
 	if (r->f_0 != 0x174) {
 		goto check_pot_throw;
@@ -7550,7 +7549,7 @@ check_pot_throw:
 	task->f_184 = p[6];
 	task->f_188 = *(int*) (save + 4);
 	strcpy(((char*) task) + 0xf0, ((char*) r) + 0x11);
-	ch_CreateAction(rec->character_instance.p, 0x3b, cut_RandMod(0x1e) + 0x8c);
+	ch_CreateAction(rec->character_instance.p, 0x3b, cut_rnd(0x1e) + 0x8c);
 	sb_PlayVoice((void*) cut_BombSampleBank, "topfwerfen_s", 1, 0x3f, 0x7f, 0, 0);
 	p[0] = -1;
 	p[1] = 0;
@@ -7829,7 +7828,7 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actor, int target)
 					hit = 0;
 				}
 				if (hit) {
-					ev.amount = (unsigned int) (cut_RandMod(weapon->f_6.u8 - weapon->f_5.u8) + weapon->f_5.u8) *
+					ev.amount = (unsigned int) (cut_rnd(weapon->f_6.u8 - weapon->f_5.u8) + weapon->f_5.u8) *
 								*(float*) (target + 0x1c) * 0.01;
 				}
 				else {
@@ -8128,11 +8127,11 @@ void gm_UpdateTaskProgress(char* kontext)
 						}
 						if (treffer) {
 							if (ziel) {
-								aufgabe->f24 = (cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) *
+								aufgabe->f24 = (cut_rnd(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) *
 											   ((ENTITY_SLOT*) ziel)->scale.f32 * 0.01;
 							}
 							else {
-								aufgabe->f24 = (cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) * 9.0;
+								aufgabe->f24 = (cut_rnd(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) * 9.0;
 							}
 						}
 						else {

@@ -86,7 +86,7 @@
     "reason": "Builds the per-region material index and vertex lists of a terrain tile, choosing the material mask with the least overdraw; pure geometry output."
   },
   {
-    "functions": ["d3_CalculateAnimNormals"],
+    "functions": ["CalculateAnimNormals"],
     "verdict": "stateless",
     "reason": "Computes per-frame face and vertex normals, bounds and radius offset for a morph animation."
   },
@@ -225,13 +225,13 @@
     "functions": ["d3snd_FreeSoundSources"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
-    "reason": "Frees tp_SoundSources, the positional sound source array, and clears the pointer at module shutdown so a later d3snd_InitSources can allocate again."
+    "reason": "Frees tp_SoundSources, the positional sound source array, and clears the pointer at module shutdown so a later d3snd_Init can allocate again."
   },
   {
-    "functions": ["d3snd_InitSources"],
+    "functions": ["d3snd_Init"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
-    "reason": "Allocates and zeroes tp_SoundSources (0x54 bytes per source, count remembered in d3snd_SourceCount); returns -1 when the array already exists or allocation fails."
+    "reason": "Both renderer implementations allocate and zero tp_SoundSources (0x54 bytes per source). An optional count replaces d3snd_SourceCount. Both return -1 if the array already exists or allocation fails."
   },
   {
     "functions": ["d3snd_RemoveActiveVoice"],
@@ -331,7 +331,7 @@
     "functions": ["sb_Init"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
-    "reason": "Opens the wave driver with msx_OpenDigOutput when none is open, sets the sample memory limit (default 0x1fffcc) and allocates the voice pool with one sample handle per voice."
+    "reason": "Opens the wave driver with sfx_OpenDigOutput when none is open, sets the sample memory limit (default 0x1fffcc) and allocates the voice pool with one sample handle per voice."
   },
   {
     "functions": ["sbs_AddSample"],

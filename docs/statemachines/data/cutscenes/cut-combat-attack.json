@@ -177,7 +177,7 @@
       "calls": [
         "ch_CreateQueuedAction",
         "ch_CreateAction",
-        "cut_RandMod",
+        "cut_rnd",
         "sb_PlayVoice"
       ],
       "src": "cut_StartCombatAttack:130",
@@ -196,7 +196,7 @@
         "d3snd_QueueSound",
         "ch_CreateQueuedAction",
         "ch_CreateAction",
-        "cut_RandMod"
+        "cut_rnd"
       ],
       "src": "cut_StartCombatAttack:56",
       "doc": "The blow hits. The health bar of the target drops at once."
@@ -210,7 +210,7 @@
         "d3snd_QueueSound",
         "ch_CreateQueuedAction",
         "ch_CreateAction",
-        "cut_RandMod"
+        "cut_rnd"
       ],
       "src": "cut_StartCombatAttack:70",
       "doc": "The blow misses."

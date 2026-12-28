@@ -41,7 +41,7 @@
     {
       "id": "reset",
       "label": "sleep_count = 0",
-      "doc": "Before the receive loop and again after srv_RecvGame."
+      "doc": "Before the receive loop and again after ls_RecvGame."
     }
   ],
   "initial": "slept",

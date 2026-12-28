@@ -26,7 +26,7 @@ stateDiagram-v2
     state "Host found?" as s4
     state "Send start commands" as s5
     state "Receive savegame from host" as s6
-    state "srv_RecvGame" as s7
+    state "ls_RecvGame" as s7
     state "Saved network game?" as s8
     state "Relay savegame to clients" as s9
     state "Free download buffer" as s10
@@ -78,7 +78,7 @@ stateDiagram-v2
 | Host found? |  | choice | The server checks whether a host seat exists. |  |
 | Send start commands |  | normal | Sleep(2000). Each connected slot gets command 4 with payload 9 (slot has flag 8) or 2, then command 0x20 sub 7 with a running index. |  |
 | Receive savegame from host |  | normal | Log "Receiving Data". Loops until no slot has flag 8. | [Savegame upload from the host](server-save-upload.md) |
-| srv_RecvGame |  | normal | Parses the uploaded savegame into the server world (machine ls-server-recv-game in the loadsave slice). The return value is ignored. Log "Initializing Client(s)". |  |
+| ls_RecvGame |  | normal | Parses the uploaded savegame into the server world (machine ls-server-recv-game in the loadsave slice). The return value is ignored. Log "Initializing Client(s)". |  |
 | Saved network game? |  | choice | The server checks whether the uploaded save is a saved network game that the clients already have. |  |
 | Relay savegame to clients |  | normal | Log "Sending data...". Loops until no slot has flag 4. The host slot also got flag 4 at mark-ingame, so it receives its own savegame back. | [Savegame relay to one client](server-save-relay.md) |
 | Free download buffer |  | normal | Every client has the world, so the server's copy of the savegame is thrown away. m_FreeTracked(srv_DownloadState.buffer), then buffer and total_size are set to 0. |  |
@@ -103,10 +103,10 @@ stateDiagram-v2
 | 8 | Host found? | automatic |  | Send start commands | No slot has 0x400. srv_CleanupSockets runs and the code falls into send_start_commands. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:172` |
 | 9 | Send start commands | advance |  | Receive savegame from host | Every client was told whether to upload or to wait for the world data, and its player index. |  | `srv_PutConnSCommand` | `ServerMainThread:204` |
 | 10 | Send start commands | io-fail |  | cleanup_and_exit | A start command could not be queued to a client. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:186` |
-| 11 | Receive savegame from host | advance |  | srv_RecvGame | The host finished uploading the savegame. |  |  | `ServerMainThread:211` |
-| 12 | Receive savegame from host | shutdown |  | srv_RecvGame | The break leaves the loop. srv_RecvGame still runs. |  |  | `ServerMainThread:207` |
+| 11 | Receive savegame from host | advance |  | ls_RecvGame | The host finished uploading the savegame. |  |  | `ServerMainThread:211` |
+| 12 | Receive savegame from host | shutdown |  | ls_RecvGame | The break leaves the loop. ls_RecvGame still runs. |  |  | `ServerMainThread:207` |
 | 13 | Receive savegame from host | io-fail |  | cleanup_and_exit | A connection failed during the upload. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:229` |
-| 14 | srv_RecvGame | advance |  | Saved network game? | The uploaded savegame was read into the server's world. |  | `srv_RecvGame` | `ServerMainThread:252` |
+| 14 | ls_RecvGame | advance |  | Saved network game? | The uploaded savegame was read into the server's world. |  | `ls_RecvGame` | `ServerMainThread:252` |
 | 15 | Saved network game? | automatic | `!save_flag4` | Relay savegame to clients | A new game: the clients need the world data from the server. |  |  | `ServerMainThread:257` |
 | 16 | Saved network game? | automatic |  | Free download buffer | Flag 4 is cleared on every slot without sending data. |  |  | `ServerMainThread:337` |
 | 17 | Relay savegame to clients | advance |  | Free download buffer | Every client received the full savegame. |  |  | `ServerMainThread:260` |

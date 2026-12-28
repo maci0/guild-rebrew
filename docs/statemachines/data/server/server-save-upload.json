@@ -110,7 +110,7 @@
     {
       "id": "aborted",
       "label": "Loop left by shutdown",
-      "doc": "The server was told to stop during the upload. srv_RecvGame still runs on whatever was received.",
+      "doc": "The server was told to stop during the upload. ls_RecvGame still runs on whatever was received.",
       "kind": "final"
     }
   ],

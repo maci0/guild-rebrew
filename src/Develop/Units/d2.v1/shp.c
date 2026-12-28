@@ -228,8 +228,8 @@ extern unsigned char dd_BlueShift;
 #if !defined(REBREW_GOLD)
 extern unsigned int shp_FillColor32;
 #endif
-void d2_BlitRleShape16Clipped(int, int, int, Spr*);
-void d2_BlitRleShape8(int, int, int, Spr*);
+void shp_ShowShapeBit16Clipped(int, int, int, Spr*);
+void shp_ShowShapeBit8(int, int, int, Spr*);
 int d2_DrawSpriteFromSet(int x, int y, int dst, char* rec, unsigned char frame);
 
 unsigned short* shp_ActivePalette16 = 0;
@@ -328,21 +328,21 @@ int shp_BuildLightTable(signed char bias)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004774e0 */
-void d2_BlitRleShape16Clipped(void)
+void shp_ShowShapeBit16Clipped(void)
 {
 	d2_LastDrawnShapeWidth = 0;
 	d2_LastDrawnShapeHeight = 0;
 }
 
 /* ADDRESS: GOLDTL 0x004774f0 */
-void d2_BlitRleShapePal16(void)
+void shp_ShowShapeBit8OnBit16(void)
 {
 	d2_LastDrawnShapeWidth = 0;
 	d2_LastDrawnShapeHeight = 0;
 }
 
 /* ADDRESS: GOLDTL 0x00477500 */
-void d2_BlitRleShape8(void)
+void shp_ShowShapeBit8(void)
 {
 	d2_LastDrawnShapeWidth = 0;
 	d2_LastDrawnShapeHeight = 0;
@@ -2081,22 +2081,22 @@ int d2_BlitShape(int x, int y, Surf_d2_BlitShape* s, Spr* spr)
 					switch (spr->kind) {
 					case 0:
 						if (shp_Storage.shp_ShapeBlendMode == 0) {
-							((void (*)(int, int, int, Spr*)) d2_BlitRleShape8)(x, y, s->bits, spr);
+							((void (*)(int, int, int, Spr*)) shp_ShowShapeBit8)(x, y, s->bits, spr);
 						}
 						else {
-							((void (*)(int, int, int, Spr*)) d2_BlitRleShapePal16)(x, y, s->bits, spr);
+							((void (*)(int, int, int, Spr*)) shp_ShowShapeBit8OnBit16)(x, y, s->bits, spr);
 						}
 						return 1;
 					case 1:
 						/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 						if (x < d2_ClipLeft) {
-							((void (*)(int, int, int, Spr*)) d2_BlitRleShape16Clipped)(x, y, s->bits, spr);
+							((void (*)(int, int, int, Spr*)) shp_ShowShapeBit16Clipped)(x, y, s->bits, spr);
 						}
 						else if (right > d2_ClipRight) {
-							((void (*)(int, int, int, Spr*)) d2_BlitRleShape16Clipped)(x, y, s->bits, spr);
+							((void (*)(int, int, int, Spr*)) shp_ShowShapeBit16Clipped)(x, y, s->bits, spr);
 						}
 						else {
-							d2_BlitRleSprite(x, y, s->bits, (int) spr);
+							shp_ShowShapeBit16(x, y, s->bits, (int) spr);
 						}
 						return 1;
 					case 2:

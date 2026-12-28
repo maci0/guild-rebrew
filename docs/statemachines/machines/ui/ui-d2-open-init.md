@@ -91,8 +91,8 @@ stateDiagram-v2
 | `index_opened` | input | bool | 1 |  | fopen of the resource index file succeeded. |
 | `resource_count` | input | int | 0 | 0..4096 | Entry count read from the index file. More than 0x800 (2048) is rejected. |
 | `screen_width` | input | int | 800 | 800 = 800x600, 1024 = 1024x768, 1152 = 1152x864 | Screen width argument in pixels. |
-| `screen_surface_ok` | input | bool | 1 |  | d2_CreateSurface for the screen sized surface returned a handle. |
-| `white_surface_ok` | input | bool | 1 |  | d2_CreateSurface for the 32x32 white surface returned a handle. |
+| `screen_surface_ok` | input | bool | 1 |  | gfx_CreateSurface for the screen sized surface returned a handle. |
+| `white_surface_ok` | input | bool | 1 |  | gfx_CreateSurface for the 32x32 white surface returned a handle. |
 | `tier` | output | int | 0 | 0 = 800 wide, 1 = 1024 wide, 2 = 1152 wide | d2_ResourceResolutionTier: which set of resolution dependent UI resources is used. |
 | `result` | output | bool | 0 |  | Return value. 1 means the UI layer is usable. |
 

@@ -103,7 +103,7 @@ unsigned short gm_RandomMod(int);
 int sb_PreparePrioritizedVoice(int bank, char* sample_name, int priority);
 int sb_PrepareVoice(int bank, char* sample_name);
 int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation);
-int d3snd_TrackQueuedVoice(char* voice, int queue_delay);
+int snd_AddToQueue(char* voice, int queue_delay);
 int sb_LoadSampleBank(char*, int);
 double gm_RandomFloat01(void);
 float gm_CalcEntityFavor(unsigned int entity_id, unsigned int target_id, unsigned int flags);
@@ -387,7 +387,7 @@ void* d3snd_GetLastTrackedVoice(void)
 /* ADDRESS: GOLD 0x004c0230 */
 /* ADDRESS: GOLDDETL 0x004ae5b0 */
 /* ADDRESS: GOLDDE 0x004c0230 */
-int d3snd_TrackQueuedVoice(char* voice, int queue_delay)
+int snd_AddToQueue(char* voice, int queue_delay)
 {
 	char* queued_voice_node;
 	void* last_queued_voice_node;
@@ -1931,7 +1931,7 @@ int* d3snd_QueueSound(int code, int bank, int sample_name, int variation, int de
 	voice = (int*) d3snd_PrepareVoiceSample(code, bank, (char*) sample_name, variation);
 	if (voice != 0) {
 		sb_SetVoiceVolume(voice, (d3snd_VoiceVolumeScale * 127.0f));
-		d3snd_TrackQueuedVoice((char*) voice, delay);
+		snd_AddToQueue((char*) voice, delay);
 	}
 	return voice;
 }

@@ -246,7 +246,7 @@
       ],
       "calls": [
         "d3_FindAnimByName",
-        "d3_CalculateAnimNormals",
+        "CalculateAnimNormals",
         "d3_StepAnimFrame",
         "d3_BindAnimTrackNodes",
         "d3_UpdateObjectAnimPose"

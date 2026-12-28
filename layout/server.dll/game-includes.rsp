@@ -160,7 +160,7 @@
 /INCLUDE:_ls_LoadEntities
 /INCLUDE:_ls_LoadTownData
 /INCLUDE:_ls_ID2Ptr
-/INCLUDE:_srv_RecvGame
+/INCLUDE:_ls_RecvGame
 /INCLUDE:_lb_ExPlayerlist
 /INCLUDE:_lb_ExPlayerReadyStatus
 /INCLUDE:_lb_ExPlayerHasJoined

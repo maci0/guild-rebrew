@@ -41,7 +41,7 @@ void d3_SetSkyLayerTexture(void* owner, const char* name);
 int evt_FreeScript(char* script);
 
 struct VAL_OBJ;
-void ch_ValidateActorPtrs(struct VAL_OBJ* o);
+void tr_Character(struct VAL_OBJ* o);
 
 struct Group;
 void d2_ReleaseSurfaceGroup(struct Group* g);
@@ -133,7 +133,7 @@ void ls_FreeProdNodes(struct HP_PROD_ENTRY* p);
 int m_UnlinkAndFreeNode(char* a);
 int main_CreateGameWindowAndDevice(int topmost);
 int main_InitRuntime(void);
-int msx_OpenDigOutput(int* out, int channels, int bits, int rate);
+int sfx_OpenDigOutput(int* out, int channels, int bits, int rate);
 int msx_ReleaseWaveDriver(int* waveDriver);
 int sb_Init(int id, int count, int a, int b, int c);
 int sb_ReleaseSampleBank(char* a0);
@@ -143,8 +143,8 @@ int shp_Convert8To16(char* raw);
 char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
 void snd_ReleaseAllSampleBanks(void);
 extern char str_ch_Create_Character[20];
-int tr_AllocTraceBuffer(unsigned short count);
-void tr_FreeStartupBuffer(void);
+int tr_startup(unsigned short count);
+void tr_shutdown(void);
 int vfs_EvictOldestCacheEntry(void);
 void vfs_ShutdownResources(void);
 #endif

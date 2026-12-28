@@ -776,7 +776,7 @@ void d3_ReadAnimFramePose(int unused, char* obj, int idx, int* a, int* b)
  * translation unit. The scene callback 0x432480 (Gold 0x432750) keeps edx across its call likewise.
  * The bodies live here in ascending VA order. */
 
-void d3_CalculateAnimNormals(D3_ANIM*, D3_MESH*);
+void CalculateAnimNormals(D3_ANIM*, D3_MESH*);
 struct D3_MESH_INTERFACE;
 struct D3_MESH_INTERFACE* d3_CreateObjectMesh(char*);
 void d3_InvalidateObject(int, int);
@@ -1953,7 +1953,7 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 	return (int*) animation;
 }
 
-/* d3_AttachAnimationToContext (GOLD 0x00435550) is placed after d3_CalculateAnimNormals below. */
+/* d3_AttachAnimationToContext (GOLD 0x00435550) is placed after CalculateAnimNormals below. */
 
 /* --- d3_FindAnimByName.c --- */
 #if defined(REBREW_GOLD)
@@ -3015,7 +3015,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					object->last_used_tick = d3_CurrentTick;
 					if (object->normals_calculated == 0) {
 						if (*(int*) (context + 0x318) != 0) {
-							d3_CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x318));
+							CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x318));
 							object->normals_calculated = 1;
 						}
 					}
@@ -3081,7 +3081,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 }
 #endif
 
-/* --- d3_CalculateAnimNormals.c --- */
+/* --- CalculateAnimNormals.c --- */
 
 /* SIZE 0x10 */
 typedef struct D3_DISTANCE_VERTEX {
@@ -3133,7 +3133,7 @@ typedef unsigned short MESH_INDEX;
 /* ADDRESS: GOLDTL 0x00434ba0 */
 /* ADDRESS: GOLDDETL 0x0042e160 */
 /* ADDRESS: GOLDDE 0x00434d60 */
-void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
+void CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 {
 	float* points;
 	float* normals;
@@ -3521,7 +3521,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					object->last_used_tick = d3_CurrentTick;
 					if (object->normals_calculated == 0) {
 						if (*(int*) (context + 0x10) != 0) {
-							d3_CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x10));
+							CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x10));
 							object->normals_calculated = 1;
 						}
 					}

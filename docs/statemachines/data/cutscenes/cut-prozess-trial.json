@@ -270,7 +270,7 @@
       "to": "opening",
       "calls": [
         "msx_StartAmbientTrack",
-        "cut_RandMod",
+        "cut_rnd",
         "msx_StartMusicIfAllowed",
         "sb_LoadLocalizedSampleBankIfAllowed",
         "gm_CalcTrialCourtFee",

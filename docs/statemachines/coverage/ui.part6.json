@@ -502,7 +502,7 @@
       "d2_CompareRgb",
       "d2_CopyRgb24ToSurface16",
       "d2_CopySurface16ToRgb24",
-      "d2_CreateSurface",
+      "gfx_CreateSurface",
       "d2_DrawSurfaceLine",
       "d2_DrawSurfaceRect",
       "d2_DrawVerticalLine",

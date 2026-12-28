@@ -105,7 +105,7 @@ char* gm_SelectEntityHeadSet(int);
 void* gm_SearchTable67(int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 #if !defined(REBREW_GOLD)
-char* cut_GetRandSeed(void);
+char* cut_getrandseed(void);
 void d2_ClearSurface();
 void d3_BlendSceneLightingPreset(int, int, float, int);
 void* evt_FindScriptById(int);
@@ -226,7 +226,7 @@ void d3_TransformPoint(char*, char*, float*);
 void* cut_CreateCharacterIfActive(char*, float*);
 #endif
 #if !defined(REBREW_GOLDDETL)
-int cut_RandMod(int);
+int cut_rnd(int);
 #endif
 void ch_SetToDummy(char*, char*);
 
@@ -252,7 +252,7 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 	d3_TransformPoint(w, w + 0x4c, pos);
 	r = gm_SelectEntityHeadSet(*entity);
 	if (r == 0) {
-		k = cut_RandMod(3);
+		k = cut_rnd(3);
 		if (k == 1) {
 			strcpy(name, "buerger_MANN");
 		}
@@ -790,15 +790,15 @@ void cut_RunOfficeSessions(char* event)
 									person->index,
 									absetzung_bank,
 									"_ABSETZEN_JA",
-									cut_RandMod(4),
+									cut_rnd(4),
 									100
 								);
 								io_AppendText((char*) 0x12c8);
 								if (SITZUNG_REC[i].grund == 1) {
-									io_AppendText((char*) (cut_RandMod(2) + 0x12cb), antragsteller->index);
+									io_AppendText((char*) (cut_rnd(2) + 0x12cb), antragsteller->index);
 								}
 								else if (SITZUNG_REC[i].grund == 2) {
-									io_AppendText((char*) (cut_RandMod(2) + 0x12cf), antragsteller->index);
+									io_AppendText((char*) (cut_rnd(2) + 0x12cf), antragsteller->index);
 								}
 								d2_SetForm(kopf_fenster, 2);
 								d2_UpdateVoteTallyIcons(d2_CurrentWindowId, 0, 0);
@@ -808,19 +808,19 @@ void cut_RunOfficeSessions(char* event)
 									person->index,
 									absetzung_bank,
 									"_ABSETZEN_NEIN",
-									cut_RandMod(4),
+									cut_rnd(4),
 									100
 								);
 								io_AppendText((char*) 0x12ca);
 								if (SITZUNG_REC[i].grund == 1) {
 									io_AppendText(
-										(char*) (cut_RandMod(2) + 0x12cd),
+										(char*) (cut_rnd(2) + 0x12cd),
 										amtsinhaber->index,
 										antragsteller->index
 									);
 								}
 								else if (SITZUNG_REC[i].grund == 2) {
-									io_AppendText((char*) (cut_RandMod(2) + 0x12d1), amtsinhaber->index);
+									io_AppendText((char*) (cut_rnd(2) + 0x12d1), amtsinhaber->index);
 								}
 								d2_SetForm(kopf_fenster, 2);
 								d2_UpdateVoteTallyIcons(d2_CurrentWindowId, 0, 1);
@@ -830,7 +830,7 @@ void cut_RunOfficeSessions(char* event)
 									person->index,
 									absetzung_bank,
 									"_ABSETZEN_ENTHALTUNG",
-									cut_RandMod(4),
+									cut_rnd(4),
 									100
 								);
 								io_AppendText((char*) 0x12c9);
@@ -843,13 +843,7 @@ void cut_RunOfficeSessions(char* event)
 						}
 					}
 					if (stimmen[0] > stimmen[1]) {
-						d3snd_QueueSoundIfAllowed(
-							-8,
-							absetzung_bank,
-							"_ABSETZEN_ERGEBNIS_ABGESETZT",
-							cut_RandMod(3),
-							100
-						);
+						d3snd_QueueSoundIfAllowed(-8, absetzung_bank, "_ABSETZEN_ERGEBNIS_ABGESETZT", cut_rnd(3), 100);
 						d2_SetForm(haupt_fenster, 0);
 						io_AppendText(str_dollar_C);
 						io_AppendText((char*) 0x12d6, stimmen[0], stimmen[1], amtsinhaber->index);
@@ -880,7 +874,7 @@ void cut_RunOfficeSessions(char* event)
 							-8,
 							absetzung_bank,
 							"_ABSETZEN_ERGEBNIS_NICHT_ABGESETZT",
-							cut_RandMod(3),
+							cut_rnd(3),
 							100
 						);
 						d2_SetForm(haupt_fenster, 0);
@@ -1078,7 +1072,7 @@ void cut_RunOfficeSessions(char* event)
 						}
 					}
 					else if (waehler_zahl == 0) {
-						j = cut_RandMod(kandidaten_zahl);
+						j = cut_rnd(kandidaten_zahl);
 						d3snd_QueueSoundIfAllowed(-8, amtswahl_bank, "_ERGEBNIS", 1, 100);
 						d2_SetForm(haupt_fenster, 0);
 						io_AppendText(str_dollar_C);
@@ -1162,7 +1156,7 @@ void cut_RunOfficeSessions(char* event)
 						}
 						else if (sieger != -1) {
 							/* tie: walk on from a random candidate to the next with the top count */
-							j = cut_RandMod(kandidaten_zahl);
+							j = cut_rnd(kandidaten_zahl);
 							i = kandidaten_zahl;
 							do {
 								if (wahl_stimmen[j] == hoechst) {
@@ -1243,7 +1237,7 @@ char* cut_FindCutsceneById(int);
 #endif
 
 #if defined(REBREW_GOLD)
-char* cut_GetRandSeed(void);
+char* cut_getrandseed(void);
 void d3_BlendSceneLightingPreset(int, int, float, int);
 void* evt_FindScriptById(int);
 void* evt_LoadGfxScript();
@@ -1749,7 +1743,7 @@ int cut_NotifyProzess(char* cmd)
 /* --- cut_RunProzess.c --- */
 int d3snd_PlaySoundEffectIfAllowed(int a1, int a2, char* name, int mode);
 #if !defined(REBREW_GOLD)
-int cut_RandMod(int straftat_zahl);
+int cut_rnd(int straftat_zahl);
 #endif
 int sb_CheckVoicePlaying(int a1);
 unsigned int strlen(const char*);
@@ -1935,7 +1929,7 @@ void cut_RunProzess(char* event_arg)
 	if (cut_SkipMode == 0) {
 		athmo = (int) msx_StartAmbientTrack("Athmos\\Athmo_sitzung.mp3", 0x40);
 	}
-	if (cut_RandMod(2) != 0) {
+	if (cut_rnd(2) != 0) {
 		msx_StartMusicIfAllowed("cd2\\ArmerDelinquent.mp3");
 	}
 	else {
@@ -2049,7 +2043,7 @@ void cut_RunProzess(char* event_arg)
 					cut_WaitTicks(1);
 				}
 				cut_WaitTicks(1);
-				cut_RandMod(0x1e);
+				cut_rnd(0x1e);
 				io_AppendText((char*) (str_dollar_C));
 				cut_WaitForScript(skript_hnd);
 			}
@@ -2165,8 +2159,8 @@ void cut_RunProzess(char* event_arg)
 		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (str_dollar_C));
 		if (urteil == 1) {
-			zufall = cut_RandMod(6);
-			stimmen_wurf = cut_RandMod(6);
+			zufall = cut_rnd(6);
+			stimmen_wurf = cut_rnd(6);
 			bank_folter1 = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_4_FOLTER_1.sbf", 0);
 			bank_folter2 = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_4_FOLTER_2.sbf", 0);
 			d3snd_QueueSoundIfAllowed(anklaeger->entity_index.u16, bank_folter1, "_PROZESS_4_FOLTER_1", zufall, 0x32);
@@ -2326,7 +2320,7 @@ void cut_RunProzess(char* event_arg)
 			cut_WaitTicks(5);
 			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
 			d2_SetForm(cut_DuelHudFormId, 0);
-			zufall = cut_RandMod(5);
+			zufall = cut_rnd(5);
 			d3snd_QueueSoundIfAllowed(anklaeger->entity_index.u16, bank_methode, datei_buf, zufall, 0x320);
 			io_AppendText((char*) (str_dollar_C));
 			io_AppendText((char*) (0x14ec), folterText[urteil] + zufall);
@@ -2338,7 +2332,7 @@ void cut_RunProzess(char* event_arg)
 			d2_SetForm(cut_DuelHudFormId, 0);
 			if (msg.pad[7] == 0) {
 				folter_passiert = 0;
-				zufall = cut_RandMod(6);
+				zufall = cut_rnd(6);
 				d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
 				d2_SetForm(cut_DuelHudFormId, 0);
 				io_AppendText((char*) (str_dollar_C));
@@ -2353,7 +2347,7 @@ void cut_RunProzess(char* event_arg)
 				cut_WaitTicks(5);
 			}
 			else {
-				zufall = cut_RandMod(0xa);
+				zufall = cut_rnd(0xa);
 				d3snd_QueueSoundIfAllowed(
 					angeklagter->entity_index.u16,
 					bank_gestehen,
@@ -2463,7 +2457,7 @@ void cut_RunProzess(char* event_arg)
 		richter->entity_index.u16,
 		bank_strafe,
 		"_PROZESS_6_ABSTIMMUNG_ERGEBNISSE",
-		cut_RandMod(3) + *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c) * 3,
+		cut_rnd(3) + *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c) * 3,
 		0x64
 	);
 	io_AppendText((char*) (akkumulator + 0x152c));
@@ -2487,7 +2481,7 @@ void cut_RunProzess(char* event_arg)
 			zeuge_a->entity_index.u16,
 			bank_strafe,
 			"_PROZESS_6_ABSTIMMUNG_ERGEBNISSE",
-			cut_RandMod(3) + *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x3f0) + i * 0x35c) * 3,
+			cut_rnd(3) + *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x3f0) + i * 0x35c) * 3,
 			0x64
 		);
 		cut_WaitTicks(2);
@@ -2510,7 +2504,7 @@ void cut_RunProzess(char* event_arg)
 			zeuge_b->entity_index.u16,
 			bank_strafe,
 			"_PROZESS_6_ABSTIMMUNG_ERGEBNISSE",
-			cut_RandMod(3) + *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x74c) + i * 0x35c) * 3,
+			cut_rnd(3) + *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x74c) + i * 0x35c) * 3,
 			0x64
 		);
 		cut_WaitTicks(2);
@@ -2842,7 +2836,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 			);
 		}
 		d2_MouseInputTables.d2_DialogButtonAction = -1;
-		*(int*) (participant + 0x94) = order[cut_RandMod(3)];
+		*(int*) (participant + 0x94) = order[cut_rnd(3)];
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
 		while (main_RunFrameLoop((int) cut_PromptProzessChoice, cut_EventLoopFlags)) {
@@ -2975,7 +2969,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 		if (available[1] != -1) {
 			*(int*) (participant + 0x94) = base + 1;
 		}
-		else if (cut_RandMod(2)) {
+		else if (cut_rnd(2)) {
 			*(int*) (participant + 0x94) = base + 2;
 		}
 		else {
@@ -3089,7 +3083,7 @@ int d3_SpawnBlutlacheEffect(char* e)
 	rot[0] = 0.0f;
 	rot[1] = 0.0f;
 	rot[2] = 0.0f;
-	rot[1] = ((unsigned int (*)(int)) cut_RandMod)(0x168) * 3.1415927f * 0.005555555555555556;
+	rot[1] = ((unsigned int (*)(int)) cut_rnd)(0x168) * 3.1415927f * 0.005555555555555556;
 	h = d3_CreateSceneModelObject(0, *(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c, rot, "ub_Blutlache");
 	return d3_ApplyObjectAnimation(h, "sonstiges\\ub_Blutlache.baf", 0x12);
 }
@@ -3186,7 +3180,7 @@ int gm_NextCyclicShuffledIndex(int a)
 
 /* --- cut_ResolveDuelShot.c --- */
 
-int cut_RandMod(int);
+int cut_rnd(int);
 void sb_PlayVoice(char*, char*, int, int, int, int, int);
 
 int ch_QueuePlayAnimation(char*, char*, int);
@@ -3221,14 +3215,14 @@ void cut_ResolveDuelShot(char* task)
 		(e == cutscene_Workspace.cut_DuelFighterA && cut_DuelAccuracyBoostA)) {
 		a = a * 0.66;
 	}
-	hit = cut_RandFloat() < a;
+	hit = cut_rndfloat() < a;
 	if (hit) {
 		if ((e == cutscene_Workspace.cut_DuelFighterB && cut_DuelDamageReductionB) ||
 			(e == cutscene_Workspace.cut_DuelFighterA && cut_DuelDamageReductionA)) {
-			n = cut_RandMod(0xf) + 5;
+			n = cut_rnd(0xf) + 5;
 		}
 		else {
-			n = cut_RandMod(0x1e) + 0xf;
+			n = cut_rnd(0x1e) + 0xf;
 		}
 		if (gm_HasActiveSpecialObject((int) foe, 0x2b5) != 0) {
 			n = ((float) n * 0.75f);
@@ -3329,7 +3323,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 		case 3:
 			d2_SetForm(cut_DuelHudFormId, 0);
 			a = gm_GetEntitySkill(e, 2);
-			if (cut_RandFloat() < a) {
+			if (cut_rndfloat() < a) {
 				if (e[2] == 6 || e[2] == 7) {
 					io_AppendText((char*) (0x10f6), *(unsigned short*) e);
 				}
@@ -3364,8 +3358,8 @@ void cut_RunDuelTurn(char* e, char* foe)
 			cut_WaitTicks(2);
 			a = gm_GetEntitySkill(e, 4);
 			b = gm_GetEntitySkill(foe, 4);
-			a += cut_RandFloat();
-			if (cut_RandFloat() + b < a) {
+			a += cut_rndfloat();
+			if (cut_rndfloat() + b < a) {
 				d2_SetForm(cut_DuelHudFormId, 0);
 				if (foe[2] == 6 || foe[2] == 7) {
 					io_AppendText((char*) (0x10f2), *(unsigned short*) foe);
@@ -3502,7 +3496,7 @@ int d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
 
 char* ch_CreateAction(char* e, int kind, int p);
 
-int cut_RandMod(int n);
+int cut_rnd(int n);
 
 void evt_StopScriptIfActive(int a);
 void ReportMessage(char* msg);
@@ -3691,7 +3685,7 @@ void cut_MainDuell(char* event_slot)
 			}
 			if ((cut_DuelAccuracyBoostA != 0 || cut_DuelDamageReductionA != 0) &&
 				(cut_DuelAccuracyBoostB != 0 || cut_DuelDamageReductionB != 0)) {
-				t = cut_RandMod(9);
+				t = cut_rnd(9);
 				d2_SetForm(cut_DuelHudFormId, 0);
 				io_AppendText((char*) (t + 0x1113));
 				d3snd_PlaySoundEffect(-5, 0, "_DUELL_INTRO_C2_DOKTOR", t);
@@ -4045,7 +4039,7 @@ void cut_SelectDuellResponse(char* state)
 	int r;
 
 	if (cut_DuelTurnCounter == 0) {
-		if ((unsigned int) cut_RandMod(10) > 7) {
+		if ((unsigned int) cut_rnd(10) > 7) {
 			state[0x94] = 1;
 		}
 		else {
@@ -4053,7 +4047,7 @@ void cut_SelectDuellResponse(char* state)
 		}
 	}
 	else {
-		r = cut_RandMod(100);
+		r = cut_rnd(100);
 		if (r > 50) {
 			state[0x94] = 4;
 		}
@@ -4182,7 +4176,7 @@ void cut_PlayHinrichtung(char* eventRecord_arg)
 	char* s_dst;
 
 	eventRecord = (int) eventRecord_arg;
-	mode = cut_RandMod(3);
+	mode = cut_rnd(3);
 	ranges[0] = 14000;
 	ranges[1] = 12000;
 	ranges[2] = 12000;
@@ -4201,13 +4195,13 @@ void cut_PlayHinrichtung(char* eventRecord_arg)
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 1);
 	d3_InterpolateSceneFog(0, 0, 0.0f);
 	if (mode == 1) {
-		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + (int) gm_DarkSkyPresets));
+		d3_InitSkyLayer((char*) (cut_rnd(3) * 0x4c + (int) gm_DarkSkyPresets));
 	}
 	else if (mode == 2) {
-		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + (int) gm_CloudySkyPresets));
+		d3_InitSkyLayer((char*) (cut_rnd(3) * 0x4c + (int) gm_CloudySkyPresets));
 	}
 	else {
-		d3_InitSkyLayer((char*) (cut_RandMod(4) * 0x4c + (int) gm_FineSkyPresets));
+		d3_InitSkyLayer((char*) (cut_rnd(4) * 0x4c + (int) gm_FineSkyPresets));
 	}
 	msx_StartMusicIfAllowed("cd2\\ArmerDelinquent.mp3");
 	if (mode == 1) {
@@ -4629,21 +4623,21 @@ void cut_PlayBirthCutscene(char* event)
 	if (cut_WaitForTimeoutOrInput(0x1964, 0, 0) == 0) {
 		if (parent[9] == 0) {
 			if (child[9] == 0) {
-				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_RandMod(2), 0);
+				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_rnd(2), 0);
 			}
 			else {
-				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_RandMod(2) + 2, 0);
+				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_rnd(2) + 2, 0);
 			}
 		}
 		else if (child[9] == 0) {
-			d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_RandMod(2) + 4, 0);
+			d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_rnd(2) + 4, 0);
 		}
 		else {
-			d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_RandMod(2) + 6, 0);
+			d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_rnd(2) + 6, 0);
 		}
 		if (cut_WaitForTimeoutOrInput(1000, 0, 0) == 0) {
-			for (n = cut_RandMod(4) + 2; n > 0; n--) {
-				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT_GESCHREI", cut_RandMod(5), gm_RandomMod(0x800) + 1000);
+			for (n = cut_rnd(4) + 2; n > 0; n--) {
+				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT_GESCHREI", cut_rnd(5), gm_RandomMod(0x800) + 1000);
 			}
 			cut_WaitForTimeoutOrInput(7000, 0, 0);
 		}
@@ -5031,7 +5025,7 @@ typedef struct {
 	unsigned char unknown08[0x354];
 } AUCTION_SLOT;
 
-int cut_RandMod(int a);
+int cut_rnd(int a);
 void SelectTextureSet(int a, int b, int c, int d);
 
 void d2_CenterForm(int dlg, int a);
@@ -5091,7 +5085,7 @@ void cut_RunAuction(char* arg_c)
 	bid[1] = 0.0f;
 	bid[2] = 0.0f;
 	bid[3] = 0.0f;
-	result = cut_RandMod(3);
+	result = cut_rnd(3);
 	msx_StartMusicIfAllowed(0);
 	if (building == 0) {
 		return;
@@ -5175,7 +5169,7 @@ void cut_RunAuction(char* arg_c)
 			sprintf(temp, str_fmt_s, (char*) (foundName + 4));
 		}
 		else {
-			foundName = cut_RandMod(3);
+			foundName = cut_rnd(3);
 			if (foundName == 1) {
 				strcpy(temp, "buerger_MANN");
 			}
@@ -5199,7 +5193,7 @@ void cut_RunAuction(char* arg_c)
 	sprintf(temp, "_VERSTEIGERUNG_INTRO_%s_00", label);
 	d3snd_QueueSoundIfAllowed(-7, bank_intro, temp, -1, 0);
 	sprintf(temp, "_VERSTEIGERUNG_INTRO_%s", name);
-	variant = cut_RandMod(3);
+	variant = cut_rnd(3);
 	d3snd_QueueSoundIfAllowed(result, bank_intro, temp, variant, 500);
 	dlg = (int) d2_LoadForm(0, 0, "cutscenes\\pacht_main");
 	if (cut_SkipMode != 0) {
@@ -5218,13 +5212,13 @@ void cut_RunAuction(char* arg_c)
 		bidCount = 0;
 		bids.countdown = start;
 		cut_RunTurnRound((unsigned char*) arg, (int) bids.states);
-		if (start > 6 && cut_RandMod(3) != 0) {
+		if (start > 6 && cut_rnd(3) != 0) {
 			d3snd_QueueSoundIfAllowed(
-				cut_RandMod(4) != 0 ? -4 : -2,
+				cut_rnd(4) != 0 ? -4 : -2,
 				bank_comments,
 				"_VERSTEIGERUNG_KOMMENTARE",
-				cut_RandMod(6),
-				cut_RandMod(0x200) + 0x32
+				cut_rnd(6),
+				cut_rnd(0x200) + 0x32
 			);
 		}
 		for (i = 0; i < *(unsigned char*) (((char*) arg) + 0x30); i++) {
@@ -5247,10 +5241,10 @@ void cut_RunAuction(char* arg_c)
 		}
 		else if (start > 6) {
 			if (bidCount < *(unsigned char*) (((char*) arg) + 0x30) >> 1) {
-				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(4) + 2, 250);
+				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_rnd(4) + 2, 250);
 			}
 			else {
-				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(2), 250);
+				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_rnd(2), 250);
 			}
 			bids.price += 0x20;
 			d2_SetForm(dlg, 0);
@@ -5438,7 +5432,7 @@ void cut_RunAuctionBidDialog(char* a, int* b)
 }
 
 /* --- cut_HandleAuctionEvent.c --- */
-float cut_RandFloat(void);
+float cut_rndfloat(void);
 
 /* ADDRESS: GOLDTL 0x004e3ff0 */
 /* ADDRESS: GOLDDETL 0x004d0a00 */
@@ -5473,12 +5467,12 @@ void cut_HandleAuctionEvent(char* participant, int* bidCtx)
 		return;
 	}
 	fv = (val + bidCtx[0x13] * 32000);
-	f1 = cut_RandFloat() / 6.0f + 0.3f;
-	n = (f1 * gm_AccumulateTyped2(o) < fv ? (f2 = cut_RandFloat() / 6.0f + 0.3f, f2 * gm_AccumulateTyped2(o)) : fv);
+	f1 = cut_rndfloat() / 6.0f + 0.3f;
+	n = (f1 * gm_AccumulateTyped2(o) < fv ? (f2 = cut_rndfloat() / 6.0f + 0.3f, f2 * gm_AccumulateTyped2(o)) : fv);
 	if (n < val) {
 		return;
 	}
-	if (!(cut_RandFloat() > (float) val / n)) {
+	if (!(cut_rndfloat() > (float) val / n)) {
 		return;
 	}
 	if (n > val * 2) {
@@ -5486,7 +5480,7 @@ void cut_HandleAuctionEvent(char* participant, int* bidCtx)
 	}
 	n -= val;
 	*(int*) (participant + 0x98) = 1;
-	n = ((float) val + ((unsigned int (*)(int)) cut_RandMod)(n) * (bidCtx[0x13] * 0.1f));
+	n = ((float) val + ((unsigned int (*)(int)) cut_rnd)(n) * (bidCtx[0x13] * 0.1f));
 	*(int*) (participant + 0x94) = n % 32 + n;
 }
 
@@ -6639,7 +6633,7 @@ int cm_RequestSendCutInfo(int, int);
 int cm_GetCommandStatus(int);
 int cut_AreAllPlayersDone(unsigned char*);
 
-void cut_SetRandSeed(int);
+void cut_randseed(int);
 
 /* ADDRESS: GOLDTL 0x004e51d0 */
 /* ADDRESS: GOLDDETL 0x004d1a20 */
@@ -6661,7 +6655,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 	int* ids;
 	rec35c* rec;
 
-	saved = (int) cut_GetRandSeed();
+	saved = (int) cut_getrandseed();
 	cut_ResetEventSlots((int*) cutscene);
 	if (gm_ClientModeFlags & 4) {
 		if (*(int*) (cutscene + 0xc) ==
@@ -6843,7 +6837,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 		}
 	}
 	cut_DuelTurnCounter += 1;
-	cut_SetRandSeed(saved);
+	cut_randseed(saved);
 }
 
 /* --- cut_PauseWorldAndCharacters.c --- */
@@ -7201,7 +7195,7 @@ fill_tail:
 	if (cut_SkipMode != 0) {
 		d2_SetFormVisibility(cut_DuelHudFormId, 0);
 	}
-	cut_SetRandSeed(*(int*) (e + 0x78));
+	cut_randseed(*(int*) (e + 0x78));
 	sprintf(text, "Exec Cutscene(Mainfunc) <Type = %i>", e[8]);
 	cut_ActiveCutscene = (int*) e;
 	(*(void (**)(int*))(cutscene_Workspace.he_EventCallbacks + e[8] * 20))((int*) e);
@@ -7886,13 +7880,13 @@ int cut_RemoveParticipant(int a, int b)
 	return 1;
 }
 
-/* --- cut_SetRandSeed.c --- */
+/* --- cut_randseed.c --- */
 
 /* ADDRESS: GOLDTL 0x004e6c60 */
 /* ADDRESS: GOLDDETL 0x004d3480 */
 /* ADDRESS: GOLD 0x004e52a0 */
 /* ADDRESS: GOLDDE 0x004e52a0 */
-void cut_SetRandSeed(int seed)
+void cut_randseed(int seed)
 {
 	char buf[0x40];
 
@@ -7900,14 +7894,14 @@ void cut_SetRandSeed(int seed)
 	sprintf(buf, "cut_randseed: %i", seed);
 }
 
-/* --- cut_GetRandSeed.c --- */
-/* cut_GetRandSeed: format a message with the current global string. */
+/* --- cut_getrandseed.c --- */
+/* cut_getrandseed: format a message with the current global string. */
 
 /* ADDRESS: GOLD 0x004e52c0 */
 /* ADDRESS: GOLDTL 0x004e6c80 */
 /* ADDRESS: GOLDDETL 0x004d34a0 */
 /* ADDRESS: GOLDDE 0x004e52c0 */
-char* cut_GetRandSeed(void)
+char* cut_getrandseed(void)
 {
 	char buf[0x40];
 
@@ -7915,11 +7909,11 @@ char* cut_GetRandSeed(void)
 	return (char*) cutscene_Workspace.cut_RandomSeed;
 }
 
-/* --- cut_RandMod.c --- */
+/* --- cut_rnd.c --- */
 
 /* ADDRESS: GOLDDETL 0x004d34d0 */
 /* ADDRESS: GOLDDE 0x004e52f0 */
-int cut_RandMod(int n)
+int cut_rnd(int n)
 {
 	char buf[0x40];
 
@@ -7931,12 +7925,12 @@ int cut_RandMod(int n)
 	return ((unsigned short*) &cutscene_Workspace.cut_RandomSeed)[1] % 0x7fffu % n;
 }
 
-/* --- cut_RandFloat.c --- */
+/* --- cut_rndfloat.c --- */
 
 /* ADDRESS: GOLDTL 0x004e6d20 */
 /* ADDRESS: GOLDDETL 0x004d3540 */
 /* ADDRESS: GOLDDE 0x004e5360 */
-float cut_RandFloat(void)
+float cut_rndfloat(void)
 {
 	char buf[0x40];
 

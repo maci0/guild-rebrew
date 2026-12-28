@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-43 machines, 198 states, 580 transitions. 727 of 727 functions ruled on.
+43 machines, 198 states, 580 transitions. 726 of 726 functions ruled on.
 
 ## Hierarchy
 

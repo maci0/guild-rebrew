@@ -565,7 +565,7 @@
   {
     "functions": ["ch_ValidateCharacterTable"],
     "verdict": "stateless",
-    "reason": "Debug pass that runs ch_ValidateActorPtrs on every used character slot."
+    "reason": "Debug pass that runs tr_Character on every used character slot."
   },
   {
     "functions": ["ch_ValidateObjectTables"],
@@ -580,7 +580,7 @@
   {
     "functions": ["ch_ValidateQueueTable"],
     "verdict": "stateless",
-    "reason": "Debug pass that runs ch_ValidateActorPtrs on the owner of every used action entry."
+    "reason": "Debug pass that runs tr_Character on the owner of every used action entry."
   },
   {
     "functions": ["ch_ValidateSceneObjects"],
@@ -788,7 +788,7 @@
     "reason": "Maps the building's prototype category to a combat scene type: 0x10 gives 1, 4 gives 2, 0x13 and everything else 0."
   },
   {
-    "functions": ["cut_GetRandSeed"],
+    "functions": ["cut_getrandseed"],
     "verdict": "part-of",
     "machine": "cut-random-seed",
     "reason": "Returns the current cutscene random seed (and formats a debug string that is never shown)."
@@ -869,12 +869,12 @@
     "reason": "Cutscene command step that queues a level 5 animation action (kind 0x2e) on the fighter's character with ch_HideAttachedCharacter as completion callback, so the fighter vanishes when the clip ends."
   },
   {
-    "functions": ["cut_RandFloat"],
+    "functions": ["cut_rndfloat"],
     "verdict": "machine",
     "machine": "cut-random-seed"
   },
   {
-    "functions": ["cut_RandMod"],
+    "functions": ["cut_rnd"],
     "verdict": "machine",
     "machine": "cut-random-seed"
   },
@@ -915,7 +915,7 @@
     "reason": "Gives a fighter task 8 (leave through an exit) and sends the order with cm_SendUpdateCutsceneEntitySlot."
   },
   {
-    "functions": ["cut_SetRandSeed"],
+    "functions": ["cut_randseed"],
     "verdict": "machine",
     "machine": "cut-random-seed"
   },

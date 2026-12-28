@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free slot | attach |  | Attach | A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count; otherwise returns 0 and nothing changes. | `hold = opt_once`<br>`frame = opt_reverse ? count - 1 : 0`<br>`next = opt_reverse ? (frame > first ? frame - 1 : first + 1) : 1` | `d3_FindAnimByName` `d3_CalculateAnimNormals` `d3_StepAnimFrame` `d3_BindAnimTrackNodes` `d3_UpdateObjectAnimPose` | `d3_AttachAnimationToContext:21` |
+| 0 | Free slot | attach |  | Attach | A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count; otherwise returns 0 and nothing changes. | `hold = opt_once`<br>`frame = opt_reverse ? count - 1 : 0`<br>`next = opt_reverse ? (frame > first ? frame - 1 : first + 1) : 1` | `d3_FindAnimByName` `CalculateAnimNormals` `d3_StepAnimFrame` `d3_BindAnimTrackNodes` `d3_UpdateObjectAnimPose` | `d3_AttachAnimationToContext:21` |
 | 1 | Attach | automatic | `!opt_play` | Attached, not playing | The animation is bound but its play flag is off, so the model shows the first frame and waits. |  |  | `d3_AttachAnimationToContext:40` |
 | 2 | Attach | automatic | `opt_reverse` | Playing backward | The animation was requested backward, so it starts at its last frame. |  |  | `d3_AttachAnimationToContext:60` |
 | 3 | Attach | automatic |  | Playing forward | Normal case: the animation starts at frame 0 and plays forward. |  |  | `d3_AttachAnimationToContext:71` |

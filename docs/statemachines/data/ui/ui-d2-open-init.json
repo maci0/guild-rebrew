@@ -56,14 +56,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateSurface for the screen sized surface returned a handle."
+      "doc": "gfx_CreateSurface for the screen sized surface returned a handle."
     },
     {
       "name": "white_surface_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateSurface for the 32x32 white surface returned a handle."
+      "doc": "gfx_CreateSurface for the 32x32 white surface returned a handle."
     },
     {
       "name": "tier",

@@ -5009,7 +5009,7 @@ typedef struct {
 	int f0c[4];
 	int pixels;
 } D2_BMP24_SURFACE;
-int d2_CreateSurface(int*, int);
+int gfx_CreateSurface(int*, int);
 void d2_LockSurface(int);
 void d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
 void d2_ReleaseSurface(D2_BMP24_SURFACE*);
@@ -5039,7 +5039,7 @@ void d2_LoadCityMapImage(void)
 			memset(desc, 0, sizeof(desc));
 			desc[1] = img->w;
 			desc[2] = img->h;
-			d2_CityMapPreviewSurface = d2_CreateSurface(desc, 0xb);
+			d2_CityMapPreviewSurface = gfx_CreateSurface(desc, 0xb);
 			d2_LockSurface(d2_CityMapPreviewSurface);
 			d2_CopyRgb24ToSurface16(0, 0, img->w, img->h, img->pixels, 0, 0, d2_CityMapPreviewSurface);
 			citymap_Storage.d2_CityMapWidth = img->w;

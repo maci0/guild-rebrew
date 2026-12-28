@@ -156,7 +156,7 @@ unsigned int gm_FindEntityCandidatesInRange(
 );
 void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
 void cm_RequestChangeAttribute(void);
-int cut_RandMod(int);
+int cut_rnd(int);
 int gm_HasActiveSpecialObject(char* entity, int objId);
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
@@ -1127,11 +1127,11 @@ int cut_EvaluateTortureStep(char* e)
 		if (*(int*) (e + 0x40) == 0) {
 			weight = 1.0f;
 		}
-		delta = cut_RandFloat() * *(float*) (rec + 0xc) * weight + *(float*) (rec + 8);
+		delta = cut_rndfloat() * *(float*) (rec + 0xc) * weight + *(float*) (rec + 8);
 		t = sum + delta;
 		if (t >= limit) {
 			sum = sum + delta;
-			if (cut_RandMod(4) != 0) {
+			if (cut_rnd(4) != 0) {
 				sum = sum * 0.75;
 			}
 			*(int*) (e + 0x48) = 1;

@@ -27,7 +27,7 @@
       "basis": "source"
     },
     {
-      "function": "srv_RecvGame",
+      "function": "ls_RecvGame",
       "module": "SERVER",
       "va": "0x10014260",
       "basis": "source"
@@ -93,7 +93,7 @@
     {
       "id": "load",
       "label": "game state received",
-      "doc": "srv_RecvGame or ls_WaitAndLoadNetSave reads both counters from a saved or transmitted game."
+      "doc": "ls_RecvGame or ls_WaitAndLoadNetSave reads both counters from a saved or transmitted game."
     }
   ],
   "initial": "open",
@@ -210,7 +210,7 @@
         "human = loaded_human"
       ],
       "doc": "A loaded game already has all 16 dynasties.",
-      "src": "srv_RecvGame:47"
+      "src": "ls_RecvGame:47"
     },
     {
       "from": "*",
@@ -220,7 +220,7 @@
         "human = loaded_human"
       ],
       "doc": "A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value.",
-      "src": "srv_RecvGame:46-47"
+      "src": "ls_RecvGame:46-47"
     }
   ],
   "notes": [

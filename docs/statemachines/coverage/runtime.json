@@ -211,7 +211,7 @@
     "machine": "runtime-m-alloc-block-lifecycle"
   },
   {
-    "functions": ["DumpErrorContext", "PopErrorContext", "PushErrorContext", "fill0_42e180"],
+    "functions": ["tr_log", "PopErrorContext", "PushErrorContext", "fill0_42e180"],
     "verdict": "machine",
     "machine": "runtime-err-context-stack"
   },
@@ -241,7 +241,7 @@
     "machine": "runtime-txt-compile"
   },
   {
-    "functions": ["tr_AllocTraceBuffer", "tr_FreeStartupBuffer"],
+    "functions": ["tr_startup", "tr_shutdown"],
     "verdict": "part-of",
     "machine": "runtime-err-context-stack"
   },

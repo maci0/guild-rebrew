@@ -1414,7 +1414,7 @@ typedef void(__stdcall* ClearFn)(D3D_DEVICE_VIEW*, int, int, int, int, float, in
 
 void d2_UpdateHudVisibility(int show);
 void d2_MarkDialogFormControls(int v);
-int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
+int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 #ifdef REBREW_GOLD
 typedef struct D2_PROGRESS_SURF {
 	int pad0;
@@ -1453,7 +1453,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		x = d3_SceneCtxData.d3_ViewportWidthF * 0.5f + d3_SceneCtxData.d3_ViewportX - 205.0f;
 		d2_SuppressOverlay = 1;
 		d2_ProgressOverlayStepCounter = 0;
-		d2_ProgressOverlayGaugeId = d2_CreateValueGauge(
+		d2_ProgressOverlayGaugeId = d2_OpenSlider(
 			x,
 			(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 0x40,
 			0x190,
@@ -1512,7 +1512,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		((ClearFn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
 						->vtbl)[36])((d3_Direct3DDevice8), 0, 0, 1, 0, 1.0f, 0);
 		d2_ProgressOverlayStepCounter = 0;
-		d2_ProgressOverlayGaugeId = d2_CreateValueGauge(
+		d2_ProgressOverlayGaugeId = d2_OpenSlider(
 			d2_ViewportWidth / 2 - 0xcd,
 			(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - 0x40,
 			0x190,
@@ -1575,7 +1575,7 @@ int d2_ClearSurface(char* surface);
 int d2_DrawSpriteFromSet(int x, int y, int surface, void* shape, unsigned char frame);
 void* shp_CreateShapeFromSurface(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
 /* removed conflicting: int d2_UnlockSurface(void* surface); */
-char* d2_CreateSurface(int* desc, int type);
+char* gfx_CreateSurface(int* desc, int type);
 int d2_CreateElement(short a, short b, int c);
 void d2_SetSlotVisibility(int id, int flag);
 /* ADDRESS: GOLD 0x00521eb0 */
@@ -1633,7 +1633,7 @@ void d2_InitHudPanels(int resource_id)
 	surface_description[1] = 0x68;
 	surface_description[2] = 0x6e;
 
-	d2_GoldHudAuxSurface = d2_CreateSurface(surface_description, 3);
+	d2_GoldHudAuxSurface = gfx_CreateSurface(surface_description, 3);
 	d2_ClearSurface(d2_GoldHudAuxSurface);
 
 	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
@@ -1671,7 +1671,7 @@ typedef struct {
 
 void d2_SetClipRect(int, int, int, int);
 /* removed dup: int d2_CreateWindow(int, int, int, int, int); */
-D2_SURFACE_HUD* d2_CreateSurface(D2_SURFACE_DESC_HUD*, int);
+D2_SURFACE_HUD* gfx_CreateSurface(D2_SURFACE_DESC_HUD*, int);
 /* removed conflicting: int d2_LockSurface(D2_SURFACE_HUD*); */
 void d2_DrawShapeToArgbSurface(int, int, char*, D2_SURFACE_HUD*);
 int d2_CreateTiledSurface(int, int, int, int, D2_SURFACE_HUD*, int);
@@ -1738,7 +1738,7 @@ void d2_InitHudPanels(char* name)
 	desc.width = D3_SCREEN_WIDTH;
 	desc.height = D3_SCREEN_HEIGHT;
 	desc.format = 0x15;
-	surface = d2_CreateSurface(&desc, 0x20);
+	surface = gfx_CreateSurface(&desc, 0x20);
 	if (surface != 0) {
 		if (d2_LockSurface(surface) != 0) {
 			d2_DrawShapeToArgbSurface(0, 0, themeResourceData + *(int*) (themeResourceData + 0x45), surface);
@@ -1763,7 +1763,7 @@ void d2_InitHudPanels(char* name)
 	desc2.width = 0x68;
 	desc2.height = 0x6e;
 	desc2.format = 0x15;
-	(*(D2_SURFACE_HUD**) &tp_d2_GroundplanSurface) = d2_CreateSurface(&desc2, 3);
+	(*(D2_SURFACE_HUD**) &tp_d2_GroundplanSurface) = gfx_CreateSurface(&desc2, 3);
 	d2_ClearSurface((*(D2_SURFACE_HUD**) &tp_d2_GroundplanSurface));
 	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
 	((D2_CONTROL_TL*) d2_GuiElementTable)[d2_EventBarToggleButtonId].value_05c = 1;
@@ -13754,7 +13754,7 @@ void gm_DispatchDebugMode(void)
 /* removed conflicting: unsigned short gm_RandomMod(int n); */
 void d3_ScheduleActionTimer(char* o, int a, int b);
 /* removed conflicting: void d3_SpawnBlutEffect(int h, int n, float a, float b, float c, float d); */
-int cut_RandMod(int n);
+int cut_rnd(int n);
 void ch_QueuePlayAnimation(char* o, char* anim, int loop);
 
 void cut_PlayHitReaction(char* o)
@@ -13767,7 +13767,7 @@ void cut_PlayHitReaction(char* o)
 		((void (*)(int, int, float, float, float, float))
 			 d3_SpawnBlutEffect)(*(int*) (*(char**) (o + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 		if (*(int*) (*(char**) (o + 0x184) + 0x128) == 0) {
-			ch_QueuePlayAnimation(*(char**) (o + 0x184), anims[cut_RandMod(2)], 1);
+			ch_QueuePlayAnimation(*(char**) (o + 0x184), anims[cut_rnd(2)], 1);
 		}
 	}
 }

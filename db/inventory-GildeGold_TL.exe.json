@@ -2505,7 +2505,7 @@
   {
     "va": 4286800,
     "size": 154,
-    "name": "fcn.00416950"
+    "name": "d3snd_Init"
   },
   {
     "va": 4286960,
@@ -3749,7 +3749,7 @@
   {
     "va": 4344496,
     "size": 432,
-    "name": "fcn.00424ab0"
+    "name": "sfx_OpenDigOutput"
   },
   {
     "va": 4344928,
@@ -4081,12 +4081,12 @@
   {
     "va": 4357504,
     "size": 304,
-    "name": "fcn.00427d80"
+    "name": "tr_startup"
   },
   {
     "va": 4357808,
     "size": 64,
-    "name": "fcn.00427eb0"
+    "name": "tr_shutdown"
   },
   {
     "va": 4357872,
@@ -4398,7 +4398,7 @@
   {
     "va": 4383072,
     "size": 2053,
-    "name": "fcn.0042e160"
+    "name": "CalculateAnimNormals"
   },
   {
     "va": 4385136,
@@ -7127,7 +7127,7 @@
   {
     "va": 4567072,
     "size": 491,
-    "name": "fcn.0045b020"
+    "name": "d2_OpenSlider"
   },
   {
     "va": 4567568,
@@ -8019,7 +8019,7 @@
   {
     "va": 4623984,
     "size": 576,
-    "name": "fcn.00468e70"
+    "name": "gfx_CreateSurface"
   },
   {
     "va": 4624560,
@@ -12047,7 +12047,7 @@
   {
     "va": 4908464,
     "size": 174,
-    "name": "fcn.004ae5b0",
+    "name": "snd_AddToQueue",
     "extent_history": [
       {
         "old_size": 192,
@@ -14907,22 +14907,22 @@
   {
     "va": 5059712,
     "size": 32,
-    "name": "fcn.004d3480"
+    "name": "cut_randseed"
   },
   {
     "va": 5059744,
     "size": 33,
-    "name": "fcn.004d34a0"
+    "name": "cut_getrandseed"
   },
   {
     "va": 5059792,
     "size": 112,
-    "name": "fcn.004d34d0"
+    "name": "cut_rnd"
   },
   {
     "va": 5059904,
     "size": 127,
-    "name": "fcn.004d3540",
+    "name": "cut_rndfloat",
     "extent_history": [
       {
         "old_size": 256,

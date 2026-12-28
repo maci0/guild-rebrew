@@ -453,7 +453,7 @@ send_start_commands:
 		SRV_TRANSFER_SLEEP(sleep_count);
 	}
 
-	srv_RecvGame();
+	ls_RecvGame();
 #if defined(REBREW_SERVERDE)
 	sleep_count = 0;
 #endif

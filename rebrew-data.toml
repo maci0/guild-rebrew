@@ -118046,11 +118046,12 @@ type = "Corner[8]"
 name = "d3_TransformedBoundsCorners"
 size = 640
 section = ".bss"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T08:00:24+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
+status = "EXACT"
 
 ["GOLDTL.0x006b8720".verification]
 status = "EXACT"
@@ -118065,11 +118066,12 @@ type = "char[4]"
 name = "d3_QuadtreeNodePool"
 size = 4
 section = ".bss"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T08:00:24+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
+status = "EXACT"
 
 ["GOLDTL.0x006b89a0".verification]
 status = "EXACT"
@@ -118084,11 +118086,12 @@ type = "char[4]"
 name = "d3_QuadtreeLinkPool"
 size = 4
 section = ".bss"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T08:00:24+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
+status = "EXACT"
 
 ["GOLDTL.0x006b89a4".verification]
 status = "EXACT"

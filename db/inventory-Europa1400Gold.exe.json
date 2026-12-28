@@ -3024,7 +3024,7 @@
   {
     "va": 4290128,
     "size": 154,
-    "name": "fcn.00417650",
+    "name": "d3snd_Init",
     "extent_history": [
       {
         "old_size": 160,
@@ -5312,7 +5312,7 @@
   {
     "va": 4372416,
     "size": 423,
-    "name": "fcn.0042b7c0",
+    "name": "sfx_OpenDigOutput",
     "extent_history": [
       {
         "old_size": 432,
@@ -5707,7 +5707,7 @@
   {
     "va": 4385424,
     "size": 293,
-    "name": "fcn.0042ea90",
+    "name": "tr_startup",
     "extent_history": [
       {
         "old_size": 304,
@@ -5721,7 +5721,7 @@
   {
     "va": 4385728,
     "size": 64,
-    "name": "fcn.0042ebc0"
+    "name": "tr_shutdown"
   },
   {
     "va": 4385792,
@@ -6177,7 +6177,7 @@
   {
     "va": 4410720,
     "size": 2023,
-    "name": "fcn.00434d60"
+    "name": "CalculateAnimNormals"
   },
   {
     "va": 4412752,
@@ -10528,7 +10528,7 @@
   {
     "va": 4629680,
     "size": 1174,
-    "name": "fcn.0046a4b0",
+    "name": "d2_OpenSlider",
     "extent_history": [
       {
         "old_size": 1184,
@@ -11859,7 +11859,7 @@
   {
     "va": 4689072,
     "size": 754,
-    "name": "fcn.00478cb0",
+    "name": "gfx_CreateSurface",
     "extent_history": [
       {
         "old_size": 768,
@@ -12282,27 +12282,27 @@
   {
     "va": 4706032,
     "size": 772,
-    "name": "fcn.0047cef0"
+    "name": "shp_ShowShapeBit16"
   },
   {
     "va": 4706816,
     "size": 994,
-    "name": "fcn.0047d200"
+    "name": "shp_ShowShapeBit16Clipped"
   },
   {
     "va": 4707824,
     "size": 258,
-    "name": "fcn.0047d5f0"
+    "name": "shp_ShowShapeBit8"
   },
   {
     "va": 4708096,
     "size": 585,
-    "name": "fcn.0047d700"
+    "name": "shp_ShowShapeBit8OnBit16"
   },
   {
     "va": 4708688,
     "size": 121,
-    "name": "fcn.0047d950"
+    "name": "shp_ShadeBoxAsm"
   },
   {
     "va": 4708816,
@@ -18223,7 +18223,7 @@
   {
     "va": 4981296,
     "size": 174,
-    "name": "fcn.004c0230",
+    "name": "snd_AddToQueue",
     "extent_history": [
       {
         "old_size": 176,
@@ -21944,22 +21944,22 @@
   {
     "va": 5132960,
     "size": 32,
-    "name": "fcn.004e52a0"
+    "name": "cut_randseed"
   },
   {
     "va": 5132992,
     "size": 33,
-    "name": "fcn.004e52c0"
+    "name": "cut_getrandseed"
   },
   {
     "va": 5133040,
     "size": 112,
-    "name": "fcn.004e52f0"
+    "name": "cut_rnd"
   },
   {
     "va": 5133152,
     "size": 127,
-    "name": "fcn.004e5360"
+    "name": "cut_rndfloat"
   },
   {
     "va": 5133280,

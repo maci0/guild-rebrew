@@ -49,7 +49,7 @@
       "ls_WriteBuildingEntityState",
       "ls_WriteSaveHeader",
       "ls_fio_SaveObjekteINST",
-      "srv_RecvGame",
+      "ls_RecvGame",
       "vfs_WriteFigure"
     ],
     "verdict": "machine",

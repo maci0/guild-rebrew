@@ -36,10 +36,11 @@ Prefix witnesses in the current source tree:
 | `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |
 | `sbs_` | `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/sb/sb.c` |
 | `d3snd_` | `src/Develop/Units/d3_tools/d3snd.c`, allocation tags `d3snd_Init` and `d3sndw_Init` |
+| `tr_` | Base `Units/tracker/tracker.c`; Gold retains the trace buffer lifecycle, record stride and validation checks |
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
-| `shp_` | Base `Units/d2/shapes/` assembly records name `shp_ShowShapeBit16`, `shp_ShowShapeBit8` and related blitters. The [assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) records each historical label alongside its Gold function. |
+| `shp_` | Base `Units/d2/shapes/` assembly labels corroborated by instruction runs in both Gold DirectDraw clients. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
 | `BFGet*` | Base `Units/d3/d3_io_binary.c` names the binary scene handlers. Confirm inherited callbacks by their tag and behavior in Gold. Preserve the spelling of the handlers and their parser helpers, including `LoadBF` and `GetBFTagID`. |
 | `rndm_`, `rndu_`, `rndv_` | Base `F3/f3_randomevents.c` names the 69-entry `rndv_ExFunc` table and its routines. Check the event ID, callback behavior, and shared entries in each Gold edition. |
 

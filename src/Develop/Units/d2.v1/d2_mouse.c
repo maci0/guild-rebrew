@@ -358,7 +358,7 @@ int d2_UnlockSurface(void*);
 int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
 extern int tb_AnimationTicks;
-int d2_CreateSurface(int* descriptor, int flags);
+int gfx_CreateSurface(int* descriptor, int flags);
 int d2_GetResourceBankEntry(int bank, unsigned int index);
 extern char* d2_MouseSoundBank;
 void d2_NoOp(int);
@@ -373,7 +373,7 @@ void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
 void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
 extern volatile int tb_AnimationTicks;
-void* d2_CreateSurface(TexDesc* d, int fmt);
+void* gfx_CreateSurface(TexDesc* d, int fmt);
 Glyph* d2_GetBankEntry(char* font, int c);
 extern int d2_MouseSoundBank;
 void sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
@@ -1012,9 +1012,9 @@ void d2_InitOverlayState(void)
 	d.w = 0x40;
 	d.h = 0x40;
 #ifdef REBREW_GOLD
-	d2_mouse_TailRegistry.d2_OverlayCursorSurface = (void*) d2_CreateSurface((int*) &d, 1);
+	d2_mouse_TailRegistry.d2_OverlayCursorSurface = (void*) gfx_CreateSurface((int*) &d, 1);
 #else
-	d2_mouse_TailRegistry.d2_OverlayCursorSurface = d2_CreateSurface(&d, 1);
+	d2_mouse_TailRegistry.d2_OverlayCursorSurface = gfx_CreateSurface(&d, 1);
 #endif
 	for (i = 0; i < 3; i++) {
 		memset(&d, 0, sizeof(d));
@@ -1023,9 +1023,9 @@ void d2_InitOverlayState(void)
 		d.w = 0x80;
 		d.h = 0x80;
 #ifdef REBREW_GOLD
-		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = (void*) d2_CreateSurface((int*) &d, 3);
+		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = (void*) gfx_CreateSurface((int*) &d, 3);
 #else
-		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = d2_CreateSurface(&d, 3);
+		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = gfx_CreateSurface(&d, 3);
 #endif
 	}
 	memset(&d, 0, sizeof(d));
@@ -1034,9 +1034,9 @@ void d2_InitOverlayState(void)
 	d.w = 0x100;
 	d.h = 0x100;
 #ifdef REBREW_GOLD
-	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = (void*) d2_CreateSurface((int*) &d, 3);
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = (void*) gfx_CreateSurface((int*) &d, 3);
 #else
-	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = d2_CreateSurface(&d, 3);
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = gfx_CreateSurface(&d, 3);
 #endif
 	for (i = 0; i < 6; i++) {
 		((Tag*) d2_DisplayCounters)[i].id = -1;

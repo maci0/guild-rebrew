@@ -39,7 +39,7 @@ char* err_TraceStackBase = 0;
 /* ADDRESS: GOLDTL 0x0042dfb0 */
 /* ADDRESS: GOLDDETL 0x00427d80 */
 /* ADDRESS: GOLDDE 0x0042ea90 */
-int tr_AllocTraceBuffer(unsigned short count)
+int tr_startup(unsigned short count)
 {
 	char tmpl[0x84];
 	int len;
@@ -148,7 +148,7 @@ int tr_AllocTraceBuffer(unsigned short count)
 /* ADDRESS: GOLDTL 0x0042e0e0 */
 /* ADDRESS: GOLDDETL 0x00427eb0 */
 /* ADDRESS: GOLDDE 0x0042ebc0 */
-void tr_FreeStartupBuffer(void)
+void tr_shutdown(void)
 {
 	if (err_TraceStackBase != 0 && err_TraceStackBase >= err_TraceStackTop) {
 		m_FreeTracked(err_TraceStackBase);
@@ -275,7 +275,7 @@ void PopErrorContext(void)
 }
 
 /* ADDRESS: GOLDTL 0x0042e220 */
-void DumpErrorContext(void)
+void tr_log(void)
 {
 	char* p;
 
@@ -288,7 +288,7 @@ void DumpErrorContext(void)
 
 /* SIZE 0x84 */
 /* ADDRESS: GOLDTL 0x0042e260 */
-void ch_ValidateActorPtrs(struct VAL_OBJ* o)
+void tr_Character(struct VAL_OBJ* o)
 {
 	void* p;
 
@@ -296,7 +296,7 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 		return;
 	}
 	if (!m_is_tracked(o)) {
-		DumpErrorContext();
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -315,7 +315,7 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 	}
 	p = o->f034;
 	if (p != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -333,7 +333,7 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 #endif
 	}
 	if (o->f070 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f070)->f068) != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -351,7 +351,7 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 #endif
 	}
 	if (o->f074 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f074)->f068) != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -370,7 +370,7 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 	}
 	p = o->f078;
 	if (p != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -388,7 +388,7 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 #endif
 	}
 	if (o->f07c != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f07c)->f068) != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -407,7 +407,7 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 	}
 	p = o->f080;
 	if (p != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -434,7 +434,7 @@ void ch_ValidateQueueTable(void)
 	base = ch_ActionQueuePool;
 	for (o = 0; o < 0xc5440; o += 0x194) {
 		if (*(unsigned char*) (base + o + 9) != 0) {
-			ch_ValidateActorPtrs((struct VAL_OBJ*) *(int*) (base + o + 0x14));
+			tr_Character((struct VAL_OBJ*) *(int*) (base + o + 0x14));
 			base = ch_ActionQueuePool;
 		}
 	}
@@ -448,7 +448,7 @@ void ch_ValidateCharacterTable(void)
 	for (a = (int) ch_Storage.ch_CharacterSlots; a < ((int) ch_Storage.ch_CharacterSlots + 0xc00); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
-			ch_ValidateActorPtrs((struct VAL_OBJ*) v);
+			tr_Character((struct VAL_OBJ*) v);
 		}
 	}
 }

@@ -50,9 +50,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not initialised | init | `!open_ok` | Init failed | A driver that did open is left open. |  | `msx_OpenDigOutput` | `msx_InitDrivers:9` |
+| 0 | Not initialised | init | `!open_ok` | Init failed | A driver that did open is left open. |  | `sfx_OpenDigOutput` | `msx_InitDrivers:9` |
 | 1 | Not initialised | init | `!timer_ok` | Init failed | Only the track driver is released. The ambient driver stays open. | `ambient_driver = 1` | `msx_ReleaseWaveDriver` | `msx_InitDrivers:13` |
-| 2 | Not initialised | init |  | Thread running | Both drivers opened and the high resolution timer works. The music thread is started. | `track_driver = 1`<br>`ambient_driver = 1` | `InitializeCriticalSection` `msx_OpenDigOutput` `QueryPerformanceFrequency` `CreateThread` | `msx_InitDrivers:16` |
+| 2 | Not initialised | init |  | Thread running | Both drivers opened and the high resolution timer works. The music thread is started. | `track_driver = 1`<br>`ambient_driver = 1` | `InitializeCriticalSection` `sfx_OpenDigOutput` `QueryPerformanceFrequency` `CreateThread` | `msx_InitDrivers:16` |
 | 3 | Thread running | wake | `!qpc_ok` | Stop flag set | The high resolution timer failed inside the thread. The thread shuts the music system down itself. | `stop = 1`<br>`track_driver = 0`<br>`ambient_driver = 0` | `msx_ShutdownDrivers` | `msx_RunTrackThread:7` |
 | 4 | Thread running | wake | `due` | Thread running | More than 50 ms have passed since the last update, so all music tracks are advanced once (fades, queue, end of piece). | `updates++` | `EnterCriticalSection` `msx_UpdateTracks` `LeaveCriticalSection` | `msx_RunTrackThread:12` |
 | 5 | Thread running | wake |  | Thread running | Less than 50 ms have passed. The thread only sleeps 23 ms. |  |  | `msx_RunTrackThread:15` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `open_ok` | input | bool | 1 |  | Both msx_OpenDigOutput calls returned 0. |
+| `open_ok` | input | bool | 1 |  | Both sfx_OpenDigOutput calls returned 0. |
 | `timer_ok` | input | bool | 1 |  | QueryPerformanceFrequency and CreateThread succeeded. |
 | `qpc_ok` | input | bool | 1 |  | QueryPerformanceCounter succeeds inside the thread. |
 | `due` | input | bool | 1 |  | counter - msx_LastThreadUpdateTick > msx_PerfCounterFreq / 20. |

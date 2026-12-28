@@ -178,7 +178,7 @@
     "machine": "msx-ail-lifecycle"
   },
   {
-    "functions": ["msx_OpenDigOutput"],
+    "functions": ["sfx_OpenDigOutput"],
     "verdict": "machine",
     "machine": "msx-wave-driver",
     "reason": "Primary source of msx-wave-driver."

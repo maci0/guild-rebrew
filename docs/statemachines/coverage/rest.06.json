@@ -460,7 +460,7 @@
   {
     "functions": ["d2_BlitClippedRegion"],
     "verdict": "stateless",
-    "reason": "GOLD: clips a rectangle vertically to the clip rows and darkens it in a 16-bit surface with d2_DarkenRect16."
+    "reason": "GOLD: clips a rectangle vertically to the clip rows and darkens it in a 16-bit surface with shp_ShadeBoxAsm."
   },
   {
     "functions": ["d2_BlitRgb24ShapeToSurface"],
@@ -468,12 +468,12 @@
     "reason": "Converts an RGB24 shape (run-length or raw) to 15-bit pixels with the top bit set and writes it into a 16-bit surface."
   },
   {
-    "functions": ["d2_BlitRleShape8"],
+    "functions": ["shp_ShowShapeBit8"],
     "verdict": "stateless",
     "reason": "Draws a run-length 8-bit shape with vertical clipping into a buffer and records its size as the last drawn shape size."
   },
   {
-    "functions": ["d2_BlitRleSprite"],
+    "functions": ["shp_ShowShapeBit16"],
     "verdict": "stateless",
     "reason": "Hand-written assembly blitter for a run-length 16-bit sprite with opaque, 50 percent blend and shadow modes and vertical clipping."
   },
@@ -1034,7 +1034,7 @@
     "reason": "Cuts an image rectangle into square texture tiles, keys out the transparent colour, converts each tile to the shape format and counts texture memory."
   },
   {
-    "functions": ["d2_CreateValueGauge"],
+    "functions": ["d2_OpenSlider"],
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
     "reason": "Allocates a 0x45 value gauge element sized from its three bar shapes, stores value, maximum and bar length, and in GOLD prerenders the bar into its own surface."
@@ -1052,7 +1052,7 @@
     "reason": "Adds a 0xc5 text button to the current window with font 0x54 and width 0x60."
   },
   {
-    "functions": ["d2_DarkenRect16"],
+    "functions": ["shp_ShadeBoxAsm"],
     "verdict": "stateless",
     "reason": "Halves every 16-bit pixel of a rectangle in the render surface to darken it."
   },

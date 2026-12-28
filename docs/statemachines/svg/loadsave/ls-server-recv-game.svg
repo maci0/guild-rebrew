@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 974 2212" width="974" height="2212" role="img" aria-labelledby="t d" data-machine="ls-server-recv-game" data-key="df6e996f85a8" data-body="0 74 974 2138">
-<title id="t">srv_RecvGame: server loads the uploaded savegame</title><desc id="d">The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 974 2212" width="974" height="2212" role="img" aria-labelledby="t d" data-machine="ls-server-recv-game" data-key="c8ada60d16fa" data-body="0 74 974 2138">
+<title id="t">ls_RecvGame: server loads the uploaded savegame</title><desc id="d">The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="974" height="2212" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · loadsave · 14 states · 23 transitions</text>
-<text class="fa-title" x="24" y="53">srv_RecvGame: server loads the uploaded savegame</text>
+<text class="fa-title" x="24" y="53">ls_RecvGame: server loads the uploaded savegame</text>
 <line class="fa-rule" x1="24" y1="66" x2="471" y2="66"/><line class="fa-rule" x1="503" y1="66" x2="950" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="487.0" cy="66.0" r="7"/><circle cx="487.0" cy="66.0" r="2.4"/><line x1="494.0" y1="66.0" x2="497.0" y2="66.0"/><line x1="491.9" y1="70.9" x2="494.1" y2="73.1"/><line x1="487.0" y1="73.0" x2="487.0" y2="76.0"/><line x1="482.1" y1="70.9" x2="479.9" y2="73.1"/><line x1="480.0" y1="66.0" x2="477.0" y2="66.0"/><line x1="482.1" y1="61.1" x2="479.9" y2="58.9"/><line x1="487.0" y1="59.0" x2="487.0" y2="56.0"/><line x1="491.9" y1="61.1" x2="494.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

@@ -75,8 +75,8 @@ int msx_InitDrivers(int channels, int bits_per_sample, int sample_rate)
 
 	memset(((char*) &msx_NullTrack), 0, sizeof(char[0x128]));
 	InitializeCriticalSection(&msx_CritSec);
-	if (msx_OpenDigOutput(&msx_TrackDriver, channels, bits_per_sample, sample_rate) != 0 ||
-		msx_OpenDigOutput(&msx_AmbientDriver, channels, bits_per_sample, sample_rate) != 0) {
+	if (sfx_OpenDigOutput(&msx_TrackDriver, channels, bits_per_sample, sample_rate) != 0 ||
+		sfx_OpenDigOutput(&msx_AmbientDriver, channels, bits_per_sample, sample_rate) != 0) {
 		return -1;
 	}
 	if (!QueryPerformanceFrequency(&(*(LARGE_INTEGER*) &msx_PerfCounterFreq))) {

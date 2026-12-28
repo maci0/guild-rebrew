@@ -832,12 +832,6 @@
     "reason": "Returns whether a sound source's voice is playing, or 0 when the source has no voice."
   },
   {
-    "functions": ["d3snd_InitSoundSources"],
-    "verdict": "part-of",
-    "machine": "d3snd-positional-source-voice",
-    "reason": "Gold function that allocates and zeroes the sound source table once (optionally with a new source count); returns -1 when it already exists or allocation fails."
-  },
-  {
     "functions": ["d3snd_PlayAmbientVoice"],
     "verdict": "machine",
     "machine": "d3snd-interior-ambient-voices",
@@ -968,7 +962,7 @@
     "reason": "Null-checked call of d3snd_StopSourceVoice."
   },
   {
-    "functions": ["d3snd_TrackQueuedVoice"],
+    "functions": ["snd_AddToQueue"],
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Appends a voice with a start delay to the end of the voice queue and marks it with bit 0x10."
@@ -1145,7 +1139,7 @@
     "reason": "Frees a ch_map record with m_FreeTracked."
   },
   {
-    "functions": ["ch_ValidateActorPtrs"],
+    "functions": ["tr_Character"],
     "verdict": "stateless",
     "reason": "Debug check that breaks into the debugger when the actor or any of its object pointers (+0x34, +0x70..+0x80 and their +0x68 links) is not a tracked allocation."
   },

@@ -177,8 +177,8 @@ int d2_HitTestWindow(int x, int y);
 #endif
 #endif
 
-void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite);
-void d2_BlitRleShapePal16(void);
+void shp_ShowShapeBit16(int x, int y, int dst_bits, int sprite);
+void shp_ShowShapeBit8OnBit16(void);
 int d2_ConfirmEinbruch(int unused, char* e);
 int d2_ConfirmUseObjekt(unsigned short* item);
 int d2_CreateRenderToSurface(void);
@@ -381,7 +381,7 @@ int d2_CreateRouteWareSlot(
 int d2_CreateScrollPerga(void);
 int d2_CreateShowTxtElement(D2_GUI_COORD xpos, D2_GUI_COORD ypos, char* name);
 int d2_CreateTextButton(int x, int y, int resourceId, int text);
-int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
+int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 int d2_CreateWindowTextButton(int a, int b, int c);
 extern int d2_CurrentElementId;
 extern int d2_CurrentFont;

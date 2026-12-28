@@ -52,7 +52,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `pass` | Transfer loop pass | One pass of a transfer loop ends. |
-| `reset` | sleep_count = 0 | Before the receive loop and again after srv_RecvGame. |
+| `reset` | sleep_count = 0 | Before the receive loop and again after ls_RecvGame. |
 
 ## Variables
 

@@ -232,7 +232,7 @@
     {
       "id": "lot",
       "label": "Decided by lot",
-      "doc": "Nobody may vote, so cut_RandMod picks one of the candidates. Voice line _ERGEBNIS 1 and text 0x12e1 announce the draw, text 0x12e2 names the winner, and the host sends office command 1 with that candidate."
+      "doc": "Nobody may vote, so cut_rnd picks one of the candidates. Voice line _ERGEBNIS 1 and text 0x12e1 announce the draw, text 0x12e2 names the winner, and the host sends office command 1 with that candidate."
     },
     {
       "id": "vacancy-vote",
@@ -253,7 +253,7 @@
     {
       "id": "tie-break",
       "label": "Tie broken by lot",
-      "doc": "Several candidates share the most votes, so chance decides. cut_RandMod picks a start index and the walk forward modulo the candidate count stops at the first tied candidate. Voice line _ERGEBNIS 2, texts 0x12e3 and 0x12e4, then office command 1 with that candidate."
+      "doc": "Several candidates share the most votes, so chance decides. cut_rnd picks a start index and the walk forward modulo the candidate count stops at the first tied candidate. Voice line _ERGEBNIS 2, texts 0x12e3 and 0x12e4, then office command 1 with that candidate."
     },
     {
       "id": "vacancy-end",
@@ -419,7 +419,7 @@
       "event": "step",
       "calls": [
         "cut_WaitMilliseconds",
-        "cut_RandMod",
+        "cut_rnd",
         "d2_UpdateVoteTallyIcons"
       ],
       "doc": "Each holder's vote is shown in turn: text 0x12c7 with the voter's name for 1 s, then for yes the voice _ABSETZEN_JA and text 0x12c8, plus text 0x12cb or 0x12cc (voter record field +4 equal to 1) or 0x12cf or 0x12d0 (field +4 equal to 2) with the accuser's name; for no _ABSETZEN_NEIN and text 0x12ca, plus 0x12cd or 0x12ce (field +4 equal to 1, both names) or 0x12d1 or 0x12d2 (field +4 equal to 2, the holder's name); for 2 _ABSETZEN_ENTHALTUNG and text 0x12c9. Each shown vote then waits 4 s and 1 s. A voter whose choice is 3 or more (unsigned, so -1 included) is skipped entirely.",
@@ -433,7 +433,7 @@
         "commands += is_host"
       ],
       "calls": [
-        "cut_RandMod",
+        "cut_rnd",
         "cut_WaitMilliseconds",
         "cm_RequestCopyEntityData",
         "amt_SendOfficeCommand",
@@ -449,7 +449,7 @@
         "commands += is_host"
       ],
       "calls": [
-        "cut_RandMod",
+        "cut_rnd",
         "cut_WaitMilliseconds",
         "cm_RequestCopyEntityData",
         "amt_SendOfficeCommand",
@@ -565,7 +565,7 @@
       "to": "lot",
       "guard": "voters == 0",
       "calls": [
-        "cut_RandMod"
+        "cut_rnd"
       ],
       "doc": "Several candidates but nobody entitled to vote.",
       "src": "0x004dbbe5"
@@ -632,7 +632,7 @@
       "from": "tally",
       "to": "tie-break",
       "calls": [
-        "cut_RandMod"
+        "cut_rnd"
       ],
       "doc": "The maximum is shared, so chance decides among the tied candidates.",
       "src": "0x004dbfd5"

@@ -117,7 +117,7 @@
     },
     {
       "id": "load-save",
-      "label": "srv_RecvGame",
+      "label": "ls_RecvGame",
       "doc": "Parses the uploaded savegame into the server world (machine ls-server-recv-game in the loadsave slice). The return value is ignored. Log \"Initializing Client(s)\"."
     },
     {
@@ -285,7 +285,7 @@
       "from": "receive-save",
       "to": "load-save",
       "event": "shutdown",
-      "doc": "The break leaves the loop. srv_RecvGame still runs.",
+      "doc": "The break leaves the loop. ls_RecvGame still runs.",
       "src": "ServerMainThread:207"
     },
     {
@@ -306,7 +306,7 @@
       "to": "relay-decision",
       "event": "advance",
       "calls": [
-        "srv_RecvGame"
+        "ls_RecvGame"
       ],
       "src": "ServerMainThread:252",
       "doc": "The uploaded savegame was read into the server's world."

@@ -431,7 +431,7 @@
       "event": "all-done",
       "calls": [
         "cut_AreAllPlayersDone",
-        "cut_SetRandSeed"
+        "cut_randseed"
       ],
       "src": "0x004e55ee",
       "doc": "The last answer has arrived and the story goes on."

@@ -120,7 +120,7 @@ int d3snd_AmbientLastScene = 0;
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00417650 */
 /* ADDRESS: GOLDDE 0x00417650 */
-int d3snd_InitSoundSources(int count)
+int d3snd_Init(int count)
 {
 	int rc;
 
@@ -181,7 +181,7 @@ done:
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00418bc0 */
 /* ADDRESS: GOLDDETL 0x00416950 */
-int d3snd_InitSources(int requestedSourceCount)
+int d3snd_Init(int requestedSourceCount)
 {
 	int result;
 	unsigned int allocationBytes;
