@@ -403,6 +403,7 @@ void d2_UpdateVoteTallyIcons(int unused, int reset, int row)
 	}
 }
 #else
+void io_FormatTextBuffer(char* out, int id, ...);
 void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLD 0x004d8cb0 */
