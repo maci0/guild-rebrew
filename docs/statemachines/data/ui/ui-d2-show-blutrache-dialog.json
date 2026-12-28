@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, cost) == 1."
+      "doc": "sv_CompareSpielerAps(player, cost) == 1."
     },
     {
       "name": "idx",
@@ -170,7 +170,7 @@
       ],
       "calls": [
         "d2_GetControlValue",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "d2_ShowBlutracheDialog:99",
       "doc": "On opening, nothing is booked, so the player can pick an option with the slider."
@@ -213,7 +213,7 @@
       ],
       "calls": [
         "d2_GetControlValue",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "d2_ShowBlutracheDialog:99",
       "doc": "The player moved the slider; the text shows the newly selected option and its action point cost."
@@ -264,7 +264,7 @@
         "sent = 1"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "gm_ModifyHealth",
         "cm_SendCopyEntityData",
         "d2_DestroyForm",

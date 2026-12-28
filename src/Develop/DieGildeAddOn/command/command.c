@@ -8137,7 +8137,7 @@ write_sale_result:
 	}
 	return 0;
 #else
-	extern void io_FormatTextBuffer(char*, int, ...);
+	extern void io_sprintf(char*, int, ...);
 	extern int sb_PlayByName();
 
 	int target_id;
@@ -8470,7 +8470,7 @@ notify_local_seller:
 		*source_owner_entity == (short) gm_LocalPlayerSlot) {
 		source_existing_entity = gm_SearchTable67(*(int*) (source_dynamic_entity + 3));
 		if (source_existing_entity != (void*) 0) {
-			io_FormatTextBuffer(
+			io_sprintf(
 				log_buffer,
 				0x7c,
 				14 * (int) *(unsigned char*) source_existing_entity + 0x48e,

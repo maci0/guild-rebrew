@@ -454,7 +454,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_AddTime",
         "cm_SendSetHE",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "The owner pays and the building is protected for 0x30 hours. Building bit 0x100 is set and the demand goes from the building owner to the collector's house. It is added to the round value of the home building (+0xbc) if set. The collector's house gets text 0x1a8d, voice _NACHRICHTEN_HS_84. When the human owner agreed in the dialog, this is the second transfer of the same demand.",
@@ -471,7 +471,7 @@
       "calls": [
         "gm_AddTime",
         "cm_SendSetHE",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Refused: text 0x1a8e with voice _NACHRICHTEN_HS_85, next run in 5 minutes.",
@@ -487,7 +487,7 @@
       "calls": [
         "gm_AddTime",
         "cm_SendSetHE",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Any other value (2: no answer or already protected): text 0x1a8f, next run in 5 minutes.",
@@ -501,7 +501,7 @@
         "message = (answer == 1) ? 0x1a90 : message"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "he_AssignActionSlot",
         "cm_SendCancelCharacterActions",

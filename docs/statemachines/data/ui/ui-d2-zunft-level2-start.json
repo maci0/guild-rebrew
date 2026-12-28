@@ -84,7 +84,7 @@
       "to": "idle",
       "guard": "can == -1",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The check failed outright: the generic 'action failed' message is shown.",
       "src": "d2_StartZunftLevel2Action:13"
@@ -93,9 +93,9 @@
       "from": "check",
       "to": "idle",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
-      "doc": "Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message.",
+      "doc": "Another blocker applies. sv_CompareSpielerAps(player, 5) shows the matching message.",
       "src": "d2_StartZunftLevel2Action:16"
     },
     {

@@ -35,7 +35,7 @@
     "reason": "Scans an 8-bit pixel rectangle for its used bounds and marker colors and encodes the rows into a run-length shape block that it returns."
   },
   {
-    "functions": ["d2_InitHudPanels"],
+    "functions": ["sv_OpenPanel"],
     "verdict": "part-of",
     "machine": "ui-d2-game-options",
     "reason": "Creates the HUD clock slot, top bar window, the three tiled HUD surfaces, ground plan surface and event bar button; the options dialog calls it to rebuild the HUD after a panel layout change."
@@ -525,7 +525,7 @@
     "reason": "Turns a random text tag digit 1 to 9 into variant kind 9 to 17 for the current entry, reporting a syntax error otherwise."
   },
   {
-    "functions": ["txt_ParseTextVariants"],
+    "functions": ["io_ParseSubstitution"],
     "verdict": "part-of",
     "machine": "runtime-txt-source-tokenizer",
     "reason": "Parses a '(m)', '(w)' or '(s)' text with bracketed variants into eight '|' separated strings, stores the kind and label and advances txt_EntryCount."
@@ -537,12 +537,12 @@
     "reason": "Writes one compiled text bank (count, id range, offsets, records, variant kinds, string block) to its .res file."
   },
   {
-    "functions": ["txt_SkipLeadingSpaces"],
+    "functions": ["io_Ltrim"],
     "verdict": "stateless",
     "reason": "Returns a pointer past leading spaces, or 0 for an all-space string."
   },
   {
-    "functions": ["txt_TrimTrailingSpaces"],
+    "functions": ["io_Rtrim"],
     "verdict": "stateless",
     "reason": "Cuts trailing spaces off a string in place."
   },
@@ -663,13 +663,13 @@
     "reason": "GOLD loader that takes the first free text bank slot and reads textbin_german\\<name>.res into it and the shared text tables."
   },
   {
-    "functions": ["txt_ReleaseTextBank"],
+    "functions": ["io_FreeTextFile"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Frees the string buffer of a text bank found by name but keeps its name and id range in the slot."
   },
   {
-    "functions": ["txt_ReleaseTextBanks"],
+    "functions": ["io_CloseText"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Frees the buffer of every text bank slot that has one and clears those slots; slots already released keep their names."
@@ -687,10 +687,10 @@
     "reason": "Takes the first free text bank slot, reads textbin_<language>\\<name>.res into it and fills txt_TextRecords, txt_EntryVariantKinds and txt_TextEntries."
   },
   {
-    "functions": ["txt_FindTextBank", "txt_ReloadTextFile"],
+    "functions": ["io_GetTextFile", "txt_ReloadTextFile"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
-    "reason": "txt_FindTextBank looks a bank up by name and txt_ReloadTextFile reads a bank again from the german folder into a new buffer without freeing the old one."
+    "reason": "io_GetTextFile looks a bank up by name and txt_ReloadTextFile reads a bank again from the german folder into a new buffer without freeing the old one."
   },
   {
     "functions": ["gm_CalcScaledWealthValue"],

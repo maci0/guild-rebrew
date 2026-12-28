@@ -1995,7 +1995,7 @@ struct_name = "D2_BOOK_RECORD"
 header = "src/Develop/Units/d2.v1/d2_book_record.h"
 include = "Develop/Units/d2.v1/d2_book_record.h"
 stride = 0x274
-producer_functions = ["d2_OpenBook", "d2_OpenJournalBook"]
+producer_functions = ["d2_OpenBook", "sv_OpenBook"]
 seed_locals = ["d2_OpenBook:book"]
 
 # Allocation extent/header evidenced at the listed constructor sites.

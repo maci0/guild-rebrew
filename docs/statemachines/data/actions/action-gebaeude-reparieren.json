@@ -162,7 +162,7 @@
       "calls": [
         "gm_AdjustGebaeudeCondition",
         "gm_FindBuildingOwner",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump"
       ],
       "doc": "The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1.",

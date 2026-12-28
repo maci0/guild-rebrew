@@ -45,7 +45,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry check | call | `n > 0x20 \|\| n == 0` | Returned: count is 0 or above 0x20 | The list is empty or too long, so the request is ignored. |  |  | `d2_SellObjectsDialog:8` |
-| 1 | Entry check | call |  | Message box 0xdc with flags 0x101 | The game offers 40 percent of the combined object value and asks the player to confirm. |  | `eval_ObjektPreis2Credits` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_SellObjectsDialog:12` |
+| 1 | Entry check | call |  | Message box 0xdc with flags 0x101 | The game offers 40 percent of the combined object value and asks the player to confirm. |  | `eval_ObjektPreis2Credits` `io_sprintf` `sv_MessageBox` | `d2_SellObjectsDialog:12` |
 | 2 | Message box 0xdc with flags 0x101 | answer | `yes` | Returned | The player accepts: the objects are removed and the money is credited. | `sold = 1` | `gm_RemoveClientEntityLink` `cm_RequestMoveCredits` | `d2_SellObjectsDialog:34` |
 | 3 | Message box 0xdc with flags 0x101 | answer | `!yes` | Returned | The player declines and keeps the objects. |  |  | `d2_SellObjectsDialog:34` |
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `n` | input | int | 1 | 0..40 | Number of objects. |
-| `yes` | input | bool | 1 |  | d2_ShowModalMessageBox(buf, 0x101) != 0. |
+| `yes` | input | bool | 1 |  | sv_MessageBox(buf, 0x101) != 0. |
 | `sold` | output | bool | 0 |  | Objects were removed and the money requested. |
 
 ## Sources

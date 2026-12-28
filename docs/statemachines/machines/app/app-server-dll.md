@@ -51,12 +51,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not loaded | load | `load_ok` | Loaded | The server DLL was found and loaded; a small wait box is shown. | `handle_set = 1` | `LoadLibraryA` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `main_RunFrameLoop` | `0x0054396f` |
-| 1 | Not loaded | load |  | Failed | The server DLL is missing or cannot be loaded; the player sees an error and hosting is cancelled. |  | `d2_ShowModalMessageBox` | `0x0054397e` |
+| 0 | Not loaded | load | `load_ok` | Loaded | The server DLL was found and loaded; a small wait box is shown. | `handle_set = 1` | `LoadLibraryA` `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `main_RunFrameLoop` | `0x0054396f` |
+| 1 | Not loaded | load |  | Failed | The server DLL is missing or cannot be loaded; the player sees an error and hosting is cancelled. |  | `sv_MessageBox` | `0x0054397e` |
 | 2 | Loaded | resolve | `proc_ok` | Init found | The start function of the server was found. |  |  | `0x005439d5` |
-| 3 | Loaded | resolve |  | Failed | The DLL has no Init export; it is unloaded and the player sees an error. | `handle_set = 0` | `FreeLibrary` `d2_DestroyForm` `d2_ShowModalMessageBox` | `0x005439df` |
+| 3 | Loaded | resolve |  | Failed | The DLL has no Init export; it is unloaded and the player sees an error. | `handle_set = 0` | `FreeLibrary` `d2_DestroyForm` `sv_MessageBox` | `0x005439df` |
 | 4 | Init found | init | `init_ok` | Server running | The server started. After a pause of 2.5 seconds the host opens the broadcast socket on port 0x3039. | `session_running = 1` | `Sleep` `bc_Init` | `0x00543a6b` |
-| 5 | Init found | init |  | Failed | The server refused to start; the DLL is unloaded and the player sees an error. | `handle_set = 0` | `FreeLibrary` `d2_DestroyForm` `d2_ShowModalMessageBox` | `0x00543a3b` |
+| 5 | Init found | init |  | Failed | The server refused to start; the DLL is unloaded and the player sees an error. | `handle_set = 0` | `FreeLibrary` `d2_DestroyForm` `sv_MessageBox` | `0x00543a3b` |
 | 6 | Server running | lobby-cancel |  | Freed after lobby cancel | The host left the lobby; after one second the server DLL is unloaded. | `handle_set = 0` | `Sleep` `FreeLibrary` | `0x00543ad0` |
 
 ## Events

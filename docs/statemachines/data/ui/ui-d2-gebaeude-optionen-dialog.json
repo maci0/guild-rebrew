@@ -475,8 +475,8 @@
       "event": "click-demolish",
       "guard": "(owns || runs) && mode != 2 && !locked && !net_lock && confirm",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox",
+        "io_sprintf",
+        "sv_MessageBox",
         "cm_SendCopyEntityData"
       ],
       "doc": "After the question 0x17c7 is confirmed, message type 0x20 is sent for the building and the panel closes. The option is hidden while flags 0x18 are set; the text suggests giving the building up, the exact effect is not named in this function.",
@@ -488,7 +488,7 @@
       "event": "click-demolish",
       "guard": "(owns || runs) && mode != 2 && !locked && !net_lock",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player answers no to the question.",
       "src": "0x005c4695"
@@ -500,7 +500,7 @@
       "guard": "!(owns || runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && !can_build",
       "calls": [
         "gm_CanBuildBuildingType",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player may not own this type of building; message txt_TextEntries[0x17dd].",
       "src": "0x005c4759"
@@ -512,7 +512,7 @@
       "guard": "!(owns || runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && cash_ok && confirm",
       "calls": [
         "gm_AccumulateTyped2",
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "gm_BuyBuilding"
       ],
       "doc": "The player has more cash than the asking price and confirms question 0x17db, so the building is bought.",
@@ -532,7 +532,7 @@
       "event": "click-return",
       "guard": "(owns || runs) && mode == 2 && confirm",
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "cm_RequestMoveCredits",
         "cm_SendSetGebBesitzer",
         "cm_RequestChangeAttribute"

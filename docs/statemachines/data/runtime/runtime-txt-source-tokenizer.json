@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The quoted text has no closing quote on its line or is longer than 0xff bytes, or txt_ParseTextVariants rejects the variant list. The scanner shows a box and carries on."
+      "doc": "The quoted text has no closing quote on its line or is longer than 0xff bytes, or io_ParseSubstitution rejects the variant list. The scanner shows a box and carries on."
     },
     {
       "name": "text_overflow",
@@ -323,7 +323,7 @@
       "event": "paren",
       "guard": "!bad_syntax",
       "calls": [
-        "txt_ParseTextVariants"
+        "io_ParseSubstitution"
       ],
       "doc": "A parenthesised list gives several variants of one text, parsed by a helper.",
       "src": "0x0042c53c"
@@ -339,7 +339,7 @@
         "sprintf",
         "MessageBoxA"
       ],
-      "doc": "txt_ParseTextVariants rejects the list: \"Syntax error in file %s in line %i\" is shown, the rest of the line is skipped and scanning goes on with the next line.",
+      "doc": "io_ParseSubstitution rejects the list: \"Syntax error in file %s in line %i\" is shown, the rest of the line is skipped and scanning goes on with the next line.",
       "src": "0x0042c55b"
     },
     {
@@ -461,7 +461,7 @@
   "notes": [
     "Character jump table at 0x0042d558 with index bytes at 0x0042d57c (character minus 9): tab 0x0042c530, '\"' 0x0042c81d, '(' 0x0042c53c, '*' 0x0042c5da, '/' 0x0042c597, ';' 0x0042cbf1, '_' 0x0042c615, '{' 0x0042c582, all others 0x0042ccc8.",
     "Verified in the native code: the jump table targets, the depth increments and decrements, the line start test at 0x0042c493 to 0x0042c4c2, the pending flag set at 0x0042ca94, cleared at 0x0042ccbc and tested at 0x0042c615, and the entry limit compare at 0x0042cc9b.",
-    "Unverified remainder: the label bookkeeping behind '_' beyond the pending test and the label limit, and the work of txt_ParseTextVariants and txt_ParseRandomText. The entry limit fails when the incremented count is greater than 0x4800 (0x0042cc9b), which the guard entries >= 0x4800 on the old count expresses.",
+    "Unverified remainder: the label bookkeeping behind '_' beyond the pending test and the label limit, and the work of io_ParseSubstitution and txt_ParseRandomText. The entry limit fails when the incremented count is greater than 0x4800 (0x0042cc9b), which the guard entries >= 0x4800 on the old count expresses.",
     "The C source of this function was not used for line references.",
     "A line inside a comment that holds a quote is skipped and does not end the comment, even when it holds \"*/\" (0x0042c4a0 to 0x0042c4c2)."
   ]

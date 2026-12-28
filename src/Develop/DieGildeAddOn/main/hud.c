@@ -223,7 +223,7 @@ extern void d2_ResetDrawState();
 #if !defined(REBREW_GOLD)
 extern void d2_RunCompareDialog(void);
 #endif
-extern int d2_RunMessageBox(int parent, int flags);
+extern int sv_MessageBoxMaster(int parent, int flags);
 extern void d2_RunMessageFilterDialog();
 extern void d2_RunPauseOptionsMenu();
 extern void d2_RunPlayerRankingDialog();
@@ -552,13 +552,13 @@ void d2_ResetUiInputAndBounds(void)
 
 /* ADDRESS: GOLDDETL 0x0050f220 */
 /* ADDRESS: GOLDDE 0x00520f90 */
-int d2_CheckActionBlocker(void* obj, int value)
+int sv_CompareSpielerAps(void* obj, int value)
 {
 	char buf[0x80];
 
 	if (*(int*) ((char*) obj + 0x194) < value && value != 0) {
-		io_FormatTextBuffer(buf, 0x74, value);
-		d2_ShowModalMessageBox(buf, 0);
+		io_sprintf(buf, 0x74, value);
+		sv_MessageBox(buf, 0);
 		return 0;
 	}
 	return 1;
@@ -569,15 +569,15 @@ void* gm_FindBuildingOwner(void*);
 
 /* ADDRESS: GOLDDETL 0x0050f270 */
 /* ADDRESS: GOLDDE 0x00520fe0 */
-int d2_CheckOwnerBlocked(void* entity)
+int sv_MeisterAktiv(void* entity)
 {
 	char buf[0x100];
 	void* p;
 
 	p = gm_FindBuildingOwner(entity);
 	if (p != 0 && (((ENTITY_SLOT*) p)->f_1b4.u8 & 1)) {
-		io_FormatTextBuffer(buf, 0x78, ((ENTITY_SLOT*) p)->entity_index.u16);
-		d2_ShowModalMessageBox(buf, 0x100);
+		io_sprintf(buf, 0x78, ((ENTITY_SLOT*) p)->entity_index.u16);
+		sv_MessageBox(buf, 0x100);
 		return 1;
 	}
 	return 0;
@@ -588,13 +588,13 @@ int gm_QueryEntitySum(int, int);
 
 /* ADDRESS: GOLDDETL 0x0050f2d0 */
 /* ADDRESS: GOLDDE 0x00521040 */
-int gm_CheckEntityStock(void* entity, int amount, int item_id)
+int sv_CompareSpielerWaehrung(void* entity, int amount, int item_id)
 {
 	char buf[0x40];
 
 	if (gm_QueryEntitySum(*(int*) ((char*) entity + 0x178), item_id) < amount && amount != 0) {
-		io_FormatTextBuffer(buf, 0x75, (unsigned char) item_id);
-		d2_ShowModalMessageBox(buf, 0);
+		io_sprintf(buf, 0x75, (unsigned char) item_id);
+		sv_MessageBox(buf, 0);
 		return 0;
 	}
 	return 1;
@@ -606,21 +606,21 @@ int gm_CheckEntityStock(void* entity, int amount, int item_id)
 
 /* ADDRESS: GOLDDETL 0x0050f330 */
 /* ADDRESS: GOLDDE 0x005210a0 */
-int d2_CheckFundsAndNotify(short* container, int account_id, int lim, int player_idx)
+int sv_CompareInventarBarvermoegen(short* container, int account_id, int lim, int player_idx)
 {
 	char buf[0x200];
 
 	if (gm_QueryEntitySum(account_id, player_idx) < lim && lim != 0) {
 		if (container != 0 && *container == 0x142) {
-			io_FormatTextBuffer(buf, 0x76, (unsigned char) player_idx);
+			io_sprintf(buf, 0x76, (unsigned char) player_idx);
 		}
 		else if (container != 0 && *container == 0x115) {
-			io_FormatTextBuffer(buf, 0x77, (unsigned char) player_idx);
+			io_sprintf(buf, 0x77, (unsigned char) player_idx);
 		}
 		else {
-			io_FormatTextBuffer(buf, 0x75, (unsigned char) player_idx);
+			io_sprintf(buf, 0x75, (unsigned char) player_idx);
 		}
-		d2_ShowModalMessageBox(buf, 4);
+		sv_MessageBox(buf, 4);
 		return 0;
 	}
 	return 1;
@@ -653,7 +653,7 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x00521180 */
 /* ADDRESS: GOLDDE 0x00521150 */
 /* ADDRESS: GOLDDETL 0x0050f3e0 */
-int d2_ShowModalMessageBox(char* text, int flags)
+int sv_MessageBox(char* text, int flags)
 {
 	int wait;
 	int result;
@@ -694,7 +694,7 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	if (flags & 8) {
 		wait = 0x717c6;
 	}
-	io_AppendText(text);
+	io_Text(text);
 	screen = d2_CurrentWindowId;
 	d2_CenterDialogWindows(dlg);
 	d2_ModalMsgBoxActiveLock = 1;
@@ -735,7 +735,7 @@ int d2_ShowModalMessageBox(char* text, int flags)
 		);
 	}
 #endif
-	while (main_RunFrameLoop((int) d2_ShowModalMessageBox, wait) != 0) {
+	while (main_RunFrameLoop((int) sv_MessageBox, wait) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(dlg);
@@ -790,7 +790,7 @@ typedef List8c_102cbc8 List8c;
 /* removed conflicting: int d2_LoadForm(D2_COORD, D2_COORD, char*); */
 /* removed conflicting void d2_SetForm(int, int); */
 void d2_InitWindowBounds(int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 #if !defined(REBREW_GOLD)
 void d2_CenterDialogWindows(int);
 #endif
@@ -806,7 +806,7 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x00521440 */
 /* ADDRESS: GOLDDE 0x00521410 */
 /* ADDRESS: GOLDDETL 0x0050f690 */
-int d2_ShowGreenMessageBox(char* title, char* text, unsigned int flags)
+int sv_MessageBoxGreen(char* title, char* text, unsigned int flags)
 {
 	int mode;
 	int h;
@@ -833,10 +833,10 @@ int d2_ShowGreenMessageBox(char* title, char* text, unsigned int flags)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
 	if (title != 0) {
-		io_AppendText(title);
+		io_Text(title);
 	}
 	d2_SetForm(h, 2);
-	io_AppendText(text);
+	io_Text(text);
 	d2_CenterDialogWindows(h);
 	d2_GreenMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
@@ -861,7 +861,7 @@ int d2_ShowGreenMessageBox(char* title, char* text, unsigned int flags)
 			d2_CurrentWindowId
 		);
 	}
-	while (main_RunFrameLoop((int) d2_ShowGreenMessageBox, mode) != 0) {
+	while (main_RunFrameLoop((int) sv_MessageBoxGreen, mode) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
@@ -975,7 +975,7 @@ typedef struct H09_GuiEnt {
 /* removed dup: extern H09_GuiEnt* d2_GuiElementTable; */
 
 int d2_LoadForm(short x, short y, char* name);
-int io_AppendText(char* format_selector, ...);
+int io_Text(char* format_selector, ...);
 void d2_CenterDialogWindows(int k);
 /* removed dup: int d2_CreateRadioGroup(int n, ...); */
 void d2_AddToRadioGroup(int g, int id);
@@ -1002,7 +1002,7 @@ void d2_DestroyForm(int index);
  * 0x40 brings the form forward each frame, 4 closes after 500 ticks. */
 /* ADDRESS: GOLD 0x005216d0 */
 /* ADDRESS: GOLDDE 0x005216a0 */
-int d2_RunMessageBox(int parent, int flags)
+int sv_MessageBoxMaster(int parent, int flags)
 {
 	int style;
 	int n;
@@ -1035,7 +1035,7 @@ int d2_RunMessageBox(int parent, int flags)
 	if (flags & 8) {
 		style = 0x717c6;
 	}
-	io_AppendText((char*) (parent));
+	io_Text((char*) (parent));
 	d2_CenterDialogWindows(dlg);
 	d2_RunMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
@@ -1059,7 +1059,7 @@ int d2_RunMessageBox(int parent, int flags)
 			d2_CurrentWindowId
 		);
 	}
-	while (main_RunFrameLoop((int) d2_RunMessageBox, style) != 0) {
+	while (main_RunFrameLoop((int) sv_MessageBoxMaster, style) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(dlg);
@@ -1114,7 +1114,7 @@ typedef struct Screen {
 
 /* removed conflicting: int d2_LoadForm(int, int, char*); */
 /* removed conflicting void d2_SetForm(int, int); */
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 void d2_CenterDialogWindows(int);
 /* removed dup: int d2_CreateRadioGroup(int n, ...); */
 void d2_AddToRadioGroup(int, int);
@@ -1132,7 +1132,7 @@ void d2_DestroyForm(int);
  * 0x40 calls d2_BringFormToFront each frame. Returns the 1/0 close code. */
 /* ADDRESS: GOLDTL 0x00526660 */
 /* ADDRESS: GOLDDETL 0x0050f920 */
-int d2_RunMessageBox(int parent, int flags)
+int sv_MessageBoxMaster(int parent, int flags)
 {
 	int style;
 	int n;
@@ -1165,7 +1165,7 @@ int d2_RunMessageBox(int parent, int flags)
 	if (flags & 8) {
 		style = 0x717c6;
 	}
-	io_AppendText((char*) (parent));
+	io_Text((char*) (parent));
 	d2_CenterDialogWindows(dlg);
 	d2_RunMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
@@ -1189,7 +1189,7 @@ int d2_RunMessageBox(int parent, int flags)
 			d2_CurrentWindowId
 		);
 	}
-	while (main_RunFrameLoop((int) d2_RunMessageBox, style) != 0) {
+	while (main_RunFrameLoop((int) sv_MessageBoxMaster, style) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(dlg);
@@ -1227,12 +1227,12 @@ int d2_RunMessageBox(int parent, int flags)
 
 /* removed dup: int d2_LoadForm(int, int, const char*); */
 void d2_CenterDialogWindows(int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 /* removed conflicting: void main_RunFrameLoop(int, int); */
 
 /* ADDRESS: GOLDDETL 0x0050fb80 */
 /* ADDRESS: GOLDDE 0x00521900 */
-int d2_OpenMessageBox(int a, char flags)
+int sv_AlertBox(int a, char flags)
 {
 	int h;
 
@@ -1246,7 +1246,7 @@ int d2_OpenMessageBox(int a, char flags)
 		h = d2_LoadForm(0, 0, "misc\\Messagebox");
 	}
 	d2_CenterDialogWindows(h);
-	io_AppendText((char*) (a));
+	io_Text((char*) (a));
 	main_RunFrameLoop(0, hud_State.main_LoopFlags);
 	return h;
 }
@@ -1443,7 +1443,7 @@ void d3_PresentFrame(void);
 
 /* ADDRESS: GOLDDETL 0x0050fea0 */
 /* ADDRESS: GOLDDE 0x00521c10 */
-void d2_UpdateProgressOverlay(int phase, int cur, int max)
+void sv_HandleLoadingProgress(int phase, int cur, int max)
 {
 #ifdef REBREW_GOLD
 	D2_PROGRESS_SURF* back;
@@ -1580,7 +1580,7 @@ int d2_CreateElement(short a, short b, int c);
 void d2_SetSlotVisibility(int id, int flag);
 /* ADDRESS: GOLD 0x00521eb0 */
 /* ADDRESS: GOLDDE 0x00521e70 */
-void d2_InitHudPanels(int resource_id)
+void sv_OpenPanel(int resource_id)
 {
 	int i;
 	int surface_description[16];
@@ -1682,7 +1682,7 @@ void d2_SetSlotVisibility(int, int);
 
 /* ADDRESS: GOLDTL 0x00526db0 */
 /* ADDRESS: GOLDDETL 0x00510060 */
-void d2_InitHudPanels(char* name)
+void sv_OpenPanel(char* name)
 {
 	D2_SURFACE_DESC_HUD desc2;
 	D2_SURFACE_DESC_HUD desc;
@@ -3222,7 +3222,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		d2_SelectFont(0x55);
 
 		if (d2_HudPlayerTitleButtonId != -1) {
-			gm_FormatEntityTitleAndName(gm_LocalPlayerSlot, 1, 2, name);
+			io_SpielerName(gm_LocalPlayerSlot, 1, 2, name);
 			strcpy(text, name);
 			d2_SetLabelText(d2_HudPlayerTitleButtonId, text);
 		}
@@ -3302,7 +3302,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		if (d2_HudTreasuryLabelId != -1) {
 			if (val != 0) {
 				tmp = gm_AmountToUnits(val, si);
-				io_FormatTextBuffer(text, (int) "%I~ %w", (int) (float) tmp, si);
+				io_sprintf(text, (int) "%I~ %w", (int) (float) tmp, si);
 				d2_SetLabelText(d2_HudTreasuryLabelId, text);
 			}
 			else {
@@ -4031,7 +4031,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				if (j > 32) {
 					break;
 				}
-				gm_FormatEntityTitleAndName(i, 1, 1, worker_title_and_name);
+				io_SpielerName(i, 1, 1, worker_title_and_name);
 				d2_SetForm(d2_PlayerBarFormId, 1);
 				((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[j].frame =
 					d2_AddElementToWindow(6, j * 0x4e, 0x5dc, d2_CurrentWindowId);
@@ -7003,8 +7003,8 @@ typedef struct {
 /* removed conflicting: int gm_GetEntityMood(unsigned char* s); */
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
 /* removed conflicting void d2_SetForm(int h, int mode); */
-void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
-int io_AppendText(char*, ...);
+void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
+int io_Text(char*, ...);
 /* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #if defined(REBREW_GOLD)
@@ -7040,21 +7040,17 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 		d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_gebaeude");
 		d2_SetForm(d2_InfoPanelFormId, 1);
 		if (*building != 0x47) {
-			io_FormatEntityNameMarkup(*(unsigned short*) (building + 0x27), 2, 1, name);
+			io_SpielerNameMitUmbruch(*(unsigned short*) (building + 0x27), 2, 1, name);
 			if (building[5] != 0) {
 				_t7 = *building * 14 + 0x48e;
-				io_AppendText("$Z%s$A%s$A>%s<", name, _t7, building + 5);
+				io_Text("$Z%s$A%s$A>%s<", name, _t7, building + 5);
 			}
 			else {
-				io_AppendText("$Z%s$A%s", name, *building * 14 + 0x48e);
+				io_Text("$Z%s$A%s", name, *building * 14 + 0x48e);
 			}
 		}
 		else {
-			io_AppendText(
-				"$Z%s$A%s",
-				0x870,
-				&((DYNASTY_REC_VIEW*) gm_TownBaseBlock.gm_TownTable)[*(int*) (building + 0x65)]
-			);
+			io_Text("$Z%s$A%s", 0x870, &((DYNASTY_REC_VIEW*) gm_TownBaseBlock.gm_TownTable)[*(int*) (building + 0x65)]);
 		}
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		d2_InfoPanelBuildingIconId = d2_AddElementToWindow(
@@ -7124,7 +7120,7 @@ typedef struct {
 
 /* removed conflicting: int d2_LoadForm(short a, short b, char* s); */
 /* removed conflicting void d2_SetForm(int h, int mode); */
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 /* removed conflicting: int d2_AddElementToWindow(short x, short y, int kind, int owner); */
 /* removed conflicting: unsigned short* gm_ResolveParentEntity(unsigned short* e); */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
@@ -7166,14 +7162,14 @@ void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 	}
 	if (store != 0) {
 		if (store[5] != 0) {
-			io_AppendText("$Z%s$A>%s<$A%s", *store * 14 + 0x48e, store + 5, *item * 2 + 0x9a8);
+			io_Text("$Z%s$A>%s<$A%s", *store * 14 + 0x48e, store + 5, *item * 2 + 0x9a8);
 		}
 		else {
-			io_AppendText("$Z%s$A%s", *store * 14 + 0x48e, *item * 2 + 0x9a8);
+			io_Text("$Z%s$A%s", *store * 14 + 0x48e, *item * 2 + 0x9a8);
 		}
 	}
 	else {
-		io_AppendText("$Z%s", *item * 2 + 0x9a8);
+		io_Text("$Z%s", *item * 2 + 0x9a8);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	id = d2_AddElementToWindow(((ITEM_INFO_WINDOW_WIDTH - 0x30) >> 1) - 1, 0x48, *item + 0xdf, d2_CurrentWindowId);
@@ -7207,7 +7203,7 @@ typedef struct {
 /* removed conflicting: unsigned short* gm_ResolveParentEntity(unsigned short* e); */
 /* removed conflicting: int d2_LoadForm(short a, int b, char* s); */
 /* removed conflicting void d2_SetForm(int h, int mode); */
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 /* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 int d2_CreateWindowTextButton(int x, int y, int z);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
@@ -7248,7 +7244,7 @@ void d2_OpenTransporterInfoPanel(unsigned short* e)
 		if (parent != 0) {
 			d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_transporter");
 			d2_SetForm(d2_InfoPanelFormId, 1);
-			io_AppendText("$Z%2N1$A%s", *parent, *e * 2 + 0x9a8);
+			io_Text("$Z%2N1$A%s", *parent, *e * 2 + 0x9a8);
 			d2_SetForm(d2_InfoPanelFormId, 0);
 			x = ((((H68_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) - 1;
 			id = d2_AddElementToWindow(x, 0x30, *e + 0xdf, d2_CurrentWindowId);
@@ -7276,8 +7272,8 @@ void d2_OpenTransporterInfoPanel(unsigned short* e)
 /* removed conflicting void d2_SetForm(int h, int mode); */
 int d2_CreateWindowTextButton(int x, int y, int z);
 /* removed conflicting: int gm_GetEntityMood(unsigned char* s); */
-void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
-int io_AppendText(char*, ...);
+void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
+int io_Text(char*, ...);
 /* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #if defined(REBREW_GOLD)
@@ -7321,8 +7317,8 @@ void d2_OpenBuildingInfoPanel(void)
 	d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_gebaeude");
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	d2_SetForm(d2_InfoPanelFormId, 1);
-	io_FormatEntityNameMarkup(*(unsigned short*) (d2_InteriorBuilding + 0x27), 2, 1, name);
-	io_AppendText("$Z%s$A%s$A%s", name, *d2_InteriorBuilding * 14 + 0x48e, d2_InteriorBuilding + 5);
+	io_SpielerNameMitUmbruch(*(unsigned short*) (d2_InteriorBuilding + 0x27), 2, 1, name);
+	io_Text("$Z%s$A%s$A%s", name, *d2_InteriorBuilding * 14 + 0x48e, d2_InteriorBuilding + 5);
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	d2_AddElementToWindow(
 		((((H69_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) - 1,
@@ -7357,8 +7353,8 @@ typedef struct {
 /* removed conflicting void d2_SetForm(int h, int mode); */
 int gm_GetEntityRelation(int a, int b);
 int gm_MapEntityToCategorySlot(int k);
-void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
-int io_AppendText(char*, ...);
+void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
+int io_Text(char*, ...);
 /* removed conflicting: int d2_AddElementToWindow(int x, int y, int kind, int owner); */
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #if defined(REBREW_GOLD)
@@ -7423,8 +7419,8 @@ void d2_OpenPersonInfoPanel(char* e)
 			kind = gm_MapEntityToCategorySlot(*(unsigned char*) (e + 0x165));
 		}
 		pct = (int) (gm_GetEntityHealthRatio(e) * 100.0);
-		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
-		io_AppendText("%s %i%%", buf, pct);
+		io_SpielerNameMitUmbruch(*(unsigned short*) e, 1, 4, buf);
+		io_Text("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		x = (((D2_INFOPANEL_WIN_GOLD*) (d2_FramePool.d2_Windows + 8))[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
@@ -7442,7 +7438,7 @@ void d2_OpenPersonInfoPanel(char* e)
 	}
 	else {
 		sprintf(buf, "%i %s", sv_SelectedPersonCount, txt_TextTable.txt_TextEntries[17148]);
-		io_AppendText(buf);
+		io_Text(buf);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	x = (((D2_INFOPANEL_WIN_GOLD*) (d2_FramePool.d2_Windows + 8))[d2_CurrentWindowId].width - 0x30) >> 1;
@@ -7467,8 +7463,8 @@ void d2_OpenPersonInfoPanel(char* e)
 			kind = gm_MapEntityToCategorySlot(*(unsigned char*) (e + 0x165));
 		}
 		pct = (gm_GetEntityHealthRatio(e) * 100.0);
-		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
-		io_AppendText("%s %i%%", buf, pct);
+		io_SpielerNameMitUmbruch(*(unsigned short*) e, 1, 4, buf);
+		io_Text("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		x = (((H70_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
@@ -7486,7 +7482,7 @@ void d2_OpenPersonInfoPanel(char* e)
 	}
 	else {
 		sprintf(buf, "%i %s", sv_SelectedPersonCount, (int) txt_TextTable.txt_TextEntries[17148]);
-		io_AppendText(buf);
+		io_Text(buf);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	x = (((H70_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1;
@@ -7518,8 +7514,8 @@ typedef D2_CONTROL_GOLD D2_CONTROL_TL;
 
 /* removed conflicting: int gm_GetEntityMood(char* a); */
 /* removed conflicting void d2_SetForm(int h, int mode); */
-int io_AppendText(char*, ...);
-void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
+int io_Text(char*, ...);
+void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
 /* removed conflicting: char* he_StartHandlungSearch(int a, int b, int c, int d, int e); */
 int gm_GetElapsedMinutes(void* a, void* b);
 void gm_AddTime(void* p, int a, int b, int c);
@@ -7562,11 +7558,11 @@ void d2_UpdateSelectionPanel(void)
 	if (hud_State.d2_SelectedBuilding != 0 && d2_CurrentValueBar != -1 && *buildingIconId != -1) {
 		pct = gm_GetEntityMood(hud_State.d2_SelectedBuilding);
 		d2_SetForm(d2_InfoPanelFormId, 1);
-		io_AppendText(str_dollar_C);
+		io_Text(str_dollar_C);
 		if (*(unsigned char*) hud_State.d2_SelectedBuilding != 0x47) {
-			io_FormatEntityNameMarkup(*(unsigned short*) (hud_State.d2_SelectedBuilding + 0x27), 2, 1, name);
+			io_SpielerNameMitUmbruch(*(unsigned short*) (hud_State.d2_SelectedBuilding + 0x27), 2, 1, name);
 			if (hud_State.d2_SelectedBuilding[5] != 0) {
-				io_AppendText(
+				io_Text(
 					"$Z%s$A%s$A>%s<",
 					name,
 					*(unsigned char*) hud_State.d2_SelectedBuilding * 0xe + 0x48e,
@@ -7574,11 +7570,11 @@ void d2_UpdateSelectionPanel(void)
 				);
 			}
 			else {
-				io_AppendText("$Z%s$A%s", name, *(unsigned char*) hud_State.d2_SelectedBuilding * 0xe + 0x48e);
+				io_Text("$Z%s$A%s", name, *(unsigned char*) hud_State.d2_SelectedBuilding * 0xe + 0x48e);
 			}
 		}
 		else {
-			io_AppendText(
+			io_Text(
 				"$Z%s$A%s",
 				(char*) 0x870,
 				((int) gm_TownBaseBlock.gm_TownTable + *(int*) (hud_State.d2_SelectedBuilding + 0x65) * 0x2f4)
@@ -7672,8 +7668,8 @@ void d2_UpdateSelectionPanel(void)
 		if (sv_SelectedPersonCount < 2 && s != 0) {
 			d2_SetForm(d2_InfoPanelFormId, 1);
 			pct = (gm_GetEntityHealthRatio(s) * 100.0);
-			io_FormatEntityNameMarkup(*(unsigned short*) s, 1, 4, name);
-			io_AppendText("$C%s %i%%", name, pct);
+			io_SpielerNameMitUmbruch(*(unsigned short*) s, 1, 4, name);
+			io_Text("$C%s %i%%", name, pct);
 		}
 		if (*(int*) (s + 0x16c) != 0 && *(unsigned short*) (*(int*) (s + 0x16c) + 0x27) == gm_LocalPlayerSlot &&
 			sv_SelectedPersonCount < 2) {
@@ -7833,7 +7829,7 @@ void d2_UpdateSelectionPanel(void)
 		if (e != 0) {
 			s = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb4));
 			if (s != 0) {
-				io_AppendText("$Y$Z%s", (unsigned char) *s * 0xe + 0x48e);
+				io_Text("$Y$Z%s", (unsigned char) *s * 0xe + 0x48e);
 			}
 		}
 		e = gm_ff_Objekt(*(int*) ((char*) hud_State.d2_SelectedItem + 0x14), 1, 0, 0x1dd);
@@ -8324,17 +8320,12 @@ void sv_UpdateSceneHover(void)
 #endif
 		d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, (int) sv_HoveredCharacter);
 		if (sv_HoveredCharacter &&
-			(gm_FormatEntityTitleAndName(
-				 *(unsigned short*) sv_HoveredCharacter,
-				 1,
-				 4,
-				 d2_mouse_TailRegistry.d2_HoverTextBuffer
-			 ),
+			(io_SpielerName(*(unsigned short*) sv_HoveredCharacter, 1, 4, d2_mouse_TailRegistry.d2_HoverTextBuffer),
 			 *(char*) ((int) sv_HoveredCharacter + 0x165) == 0x1c) &&
 			((*(unsigned char*) (sv_HoveredCharacter + 0x1b4) & 1) &&
 			 ((d2_ScratchEntityUiFlags & 0x800) && d3_CurrentContextIndex))) {
 			w = *(unsigned short*) sv_HoveredCharacter;
-			io_FormatTextBuffer(d2_mouse_TailRegistry.d2_HoverTextBuffer, 0x414c, w);
+			io_sprintf(d2_mouse_TailRegistry.d2_HoverTextBuffer, 0x414c, w);
 			d2_CursorStateId = 0x2e;
 		}
 		sv_HoverCharacterSubstate = d2_ScratchEntityUiFlags;
@@ -9879,7 +9870,7 @@ void d2_UpdateHoverTooltip(void)
 			case 0x49:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0) {
-					io_FormatTextBuffer(
+					io_sprintf(
 						text,
 						0x124a + (gm_RandomMod(3) & 0xffff),
 						(void*) (unsigned) *(unsigned short*) (ent + 0x27),
@@ -9890,7 +9881,7 @@ void d2_UpdateHoverTooltip(void)
 			case 0x44:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0) {
-					io_FormatTextBuffer(
+					io_sprintf(
 						text,
 						0x1259 + (gm_RandomMod(3) & 0xffff),
 						(void*) (unsigned) *(unsigned short*) (ent + 0x27),
@@ -9899,33 +9890,29 @@ void d2_UpdateHoverTooltip(void)
 				}
 				break;
 			case 0x28:
-				io_FormatTextBuffer(text, 0x124d + (gm_RandomMod(3) & 0xffff));
+				io_sprintf(text, 0x124d + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x3c:
 				idp = gm_LookupEntityRecordById(*(int*) (rec + 0xac));
 				if (idp != 0) {
-					io_FormatTextBuffer(
-						text,
-						0x1253 + (gm_RandomMod(3) & 0xffff),
-						(void*) (unsigned) idp->entity_index.u16
-					);
+					io_sprintf(text, 0x1253 + (gm_RandomMod(3) & 0xffff), (void*) (unsigned) idp->entity_index.u16);
 				}
 				break;
 			case 0x14:
 				if (*(int*) (sv_HoveredCharacter + 0x16c) != 0) {
 					ent = *(unsigned char**) (sv_HoveredCharacter + 0x16c);
 					if (((struct Building_531d20*) gm_QueryBaseRegistry.lpGebaeudePROT)[*ent].class_id == 0x20) {
-						io_FormatTextBuffer(text, 0x1286 + (gm_RandomMod(3) & 0xffff));
+						io_sprintf(text, 0x1286 + (gm_RandomMod(3) & 0xffff));
 					}
 					else {
-						io_FormatTextBuffer(text, 0x1256 + (gm_RandomMod(3) & 0xffff));
+						io_sprintf(text, 0x1256 + (gm_RandomMod(3) & 0xffff));
 					}
 				}
 				break;
 			case 0x19:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0) {
-					io_FormatTextBuffer(
+					io_sprintf(
 						text,
 						0x125c + (gm_RandomMod(3) & 0xffff),
 						(void*) (unsigned) *(unsigned short*) (ent + 0x27),
@@ -9934,22 +9921,18 @@ void d2_UpdateHoverTooltip(void)
 				}
 				break;
 			case 0x62:
-				io_FormatTextBuffer(text, 0x125f + (gm_RandomMod(3) & 0xffff));
+				io_sprintf(text, 0x125f + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x18:
 				idp = gm_LookupEntityRecordById(*(int*) (rec + 0xc4));
 				if (idp != 0) {
-					io_FormatTextBuffer(
-						text,
-						0x1262 + (gm_RandomMod(3) & 0xffff),
-						(void*) (unsigned) idp->entity_index.u16
-					);
+					io_sprintf(text, 0x1262 + (gm_RandomMod(3) & 0xffff), (void*) (unsigned) idp->entity_index.u16);
 				}
 				break;
 			case 0x40:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0 && *(unsigned short*) (ent + 0x27) != 0xffff) {
-					io_FormatTextBuffer(
+					io_sprintf(
 						text,
 						0x1265 + (gm_RandomMod(3) & 0xffff),
 						(void*) (unsigned) *(unsigned short*) (ent + 0x27),
@@ -9958,18 +9941,18 @@ void d2_UpdateHoverTooltip(void)
 				}
 				break;
 			case 0x43:
-				io_FormatTextBuffer(text, 0x1268 + (gm_RandomMod(3) & 0xffff));
+				io_sprintf(text, 0x1268 + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x61:
-				io_FormatTextBuffer(text, 0x126b + (gm_RandomMod(3) & 0xffff));
+				io_sprintf(text, 0x126b + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x48:
-				io_FormatTextBuffer(text, 0x126e + (gm_RandomMod(3) & 0xffff));
+				io_sprintf(text, 0x126e + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x64:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xb0));
 				if (ent != 0) {
-					io_FormatTextBuffer(
+					io_sprintf(
 						text,
 						0x1271 + (gm_RandomMod(3) & 0xffff),
 						(void*) (unsigned) *(unsigned short*) (ent + 0x27),
@@ -9978,23 +9961,19 @@ void d2_UpdateHoverTooltip(void)
 				}
 				break;
 			case 0x65:
-				io_FormatTextBuffer(text, 0x1274 + (gm_RandomMod(3) & 0xffff));
+				io_sprintf(text, 0x1274 + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x1a:
 				idp = gm_LookupEntityRecordById(*(int*) (rec + 0xb4));
 				if (idp != 0) {
-					io_FormatTextBuffer(
-						text,
-						0x1277 + (gm_RandomMod(3) & 0xffff),
-						(void*) (unsigned) idp->entity_index.u16
-					);
+					io_sprintf(text, 0x1277 + (gm_RandomMod(3) & 0xffff), (void*) (unsigned) idp->entity_index.u16);
 				}
 				break;
 			case 0x3f:
 			case 0x75:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0) {
-					io_FormatTextBuffer(
+					io_sprintf(
 						text,
 						0x1250 + (gm_RandomMod(3) & 0xffff),
 						(void*) (unsigned) *(unsigned short*) (ent + 0x27),
@@ -10005,18 +9984,14 @@ void d2_UpdateHoverTooltip(void)
 			case 0x89:
 				idp = gm_LookupEntityRecordById(*(int*) (rec + 0xb0));
 				if (idp != 0) {
-					io_FormatTextBuffer(
-						text,
-						0x127a + (gm_RandomMod(3) & 0xffff),
-						(void*) (unsigned) idp->entity_index.u16
-					);
+					io_sprintf(text, 0x127a + (gm_RandomMod(3) & 0xffff), (void*) (unsigned) idp->entity_index.u16);
 				}
 				break;
 			case 0x8e:
-				io_FormatTextBuffer(text, 0x127d + (gm_RandomMod(3) & 0xffff));
+				io_sprintf(text, 0x127d + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0xa1:
-				io_FormatTextBuffer(text, 0x1280 + (gm_RandomMod(3) & 0xffff));
+				io_sprintf(text, 0x1280 + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x8c:
 				if (*(int*) (sv_HoveredCharacter + 0x16c) != 0) {
@@ -10024,10 +9999,10 @@ void d2_UpdateHoverTooltip(void)
 					ent = *(unsigned char**) (sv_HoveredCharacter + 0x16c);
 					bp = gm_QueryBaseRegistry.lpGebaeudePROT + *ent * 0x24d;
 					if (*bp == 0x1d) {
-						io_FormatTextBuffer(text, 0x1283 + (gm_RandomMod(3) & 0xffff));
+						io_sprintf(text, 0x1283 + (gm_RandomMod(3) & 0xffff));
 					}
 					else if (*bp == 0x1f) {
-						io_FormatTextBuffer(text, 0x1289 + (gm_RandomMod(3) & 0xffff));
+						io_sprintf(text, 0x1289 + (gm_RandomMod(3) & 0xffff));
 					}
 				}
 				break;
@@ -12326,8 +12301,8 @@ void d3_DrawDragSelectionBox(void)
 
 /* --- d2_HandleBookPageButton.c --- */
 
-void d2_TurnBookPagesForward(void* obj);
-void d2_TurnBookPagesBack(void* obj);
+void sv_NextBookPage(void* obj);
+void sv_PrevBookPage(void* obj);
 
 /* ADDRESS: GOLDDETL 0x0051d510 */
 /* ADDRESS: GOLDDE 0x0052f340 */
@@ -12337,10 +12312,10 @@ void d2_HandleBookPageButton(void* obj)
 
 	v = *(int*) ((char*) &d2_MouseInputTables.d2_DialogButtonAction);
 	if (v == 0x767) {
-		d2_TurnBookPagesForward(obj);
+		sv_NextBookPage(obj);
 	}
 	else if (v == 0x768) {
-		d2_TurnBookPagesBack(obj);
+		sv_PrevBookPage(obj);
 	}
 }
 
@@ -12360,7 +12335,7 @@ void d3_SetZEnable(int);
 
 /* ADDRESS: GOLD 0x0052f390 */
 /* ADDRESS: GOLDDE 0x0052f360 */
-char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
+char* sv_OpenBook(int model, char* parent, signed char count, ...)
 {
 	D2_BOOK_RECORD* book;
 	char* object;
@@ -12453,7 +12428,7 @@ void d2_DestroyElement(int);
 
 /* ADDRESS: GOLD 0x0052f560 */
 /* ADDRESS: GOLDDE 0x0052f530 */
-void d3_CloseBookPagerDialog(char* book)
+void sv_CloseBook(char* book)
 {
 	int i;
 	if (book != 0) {
@@ -12488,7 +12463,7 @@ void d3_CloseBookPagerDialog(char* book)
 
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDETL 0x0051d530 */
-int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, char pageCount, ...)
+int* sv_OpenBook(unsigned int sceneObjectName, int createModelInstance, char pageCount, ...)
 {
 	int tmp;
 	int* journalBook;
@@ -12628,7 +12603,7 @@ void d3_SetZEnableMode(int v);
 /* removed conflicting: void sb_PlayByName(int h, char* s, int a, int b, int c, int d, int e); */
 
 /* ADDRESS: GOLDDETL 0x0051d820 */
-void d3_CloseBookPagerDialog(Pager* p)
+void sv_CloseBook(Pager* p)
 {
 	char* e;
 	int i;
@@ -12705,11 +12680,11 @@ void d2_UpdatePagedPanel(HudPanel* panel)
 	}
 	if (panel->owner1 != -1 && d2_CurrentElementId == panel->owner1 &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0) {
-		d2_TurnBookPagesBack(panel);
+		sv_PrevBookPage(panel);
 	}
 	if (panel->owner2 != -1 && d2_CurrentElementId == panel->owner2 &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0) {
-		d2_TurnBookPagesForward(panel);
+		sv_NextBookPage(panel);
 	}
 	for (i = panel->first + (unsigned char) d2_PagedPanelParityToggle; i < panel->count; i++) {
 		if (i > panel->first + (unsigned char) d2_PagedPanelParityToggle) {
@@ -12792,7 +12767,7 @@ void d2_SetFormTextures(int, char*, char*);
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0052f740 */
 /* ADDRESS: GOLDDE 0x0052f710 */
-int d2_TurnBookPages(void* book_ptr, signed char dir)
+int sv_ChangeBookPage(void* book_ptr, signed char dir)
 {
 	Book* book = (Book*) book_ptr;
 	char top[0x40];
@@ -12863,7 +12838,7 @@ int d2_TurnBookPages(void* book_ptr, signed char dir)
 #else
 /* ADDRESS: GOLDTL 0x00535270 */
 /* ADDRESS: GOLDDETL 0x0051dad0 */
-int d2_TurnBookPages(void* b_ptr, signed char dir)
+int sv_ChangeBookPage(void* b_ptr, signed char dir)
 {
 	Book* b = (Book*) b_ptr;
 	char top[0x40];
@@ -12939,18 +12914,18 @@ int d2_TurnBookPages(void* b_ptr, signed char dir)
 /* ADDRESS: GOLDTL 0x00535550 */
 /* ADDRESS: GOLDDETL 0x0051ddb0 */
 /* ADDRESS: GOLDDE 0x0052f9f0 */
-void d2_TurnBookPagesForward(void* obj)
+void sv_NextBookPage(void* obj)
 {
-	d2_TurnBookPages(obj, 2);
+	sv_ChangeBookPage(obj, 2);
 }
 
 /* --- d2_TurnBookPagesBack.c --- */
 
 /* ADDRESS: GOLDDETL 0x0051ddc0 */
 /* ADDRESS: GOLDDE 0x0052fa00 */
-void d2_TurnBookPagesBack(void* obj)
+void sv_PrevBookPage(void* obj)
 {
-	d2_TurnBookPages(obj, -2);
+	sv_ChangeBookPage(obj, -2);
 }
 
 /* --- d2_scroll_perga.c --- */
@@ -12965,7 +12940,7 @@ void d2_CenterDialogWindows(int);
 /* ADDRESS: GOLDDETL 0x0051ddd0 */
 /* ADDRESS: GOLD 0x0052fa40 */
 /* ADDRESS: GOLDDE 0x0052fa10 */
-int d2_CreateScrollPerga(void)
+int sv_OpenScrollPerga(void)
 {
 	if (d2_ScrollPergaForm != -1) {
 		return -1;
@@ -12990,7 +12965,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0051de50 */
 /* ADDRESS: GOLDDE 0x0052fa90 */
-void d2_DestroyScrollPerga(void)
+void sv_CloseScrollPerga(void)
 {
 	if (d2_ScrollPergaForm != -1) {
 		d2_DestroyForm(d2_ScrollPergaForm);
@@ -13004,7 +12979,7 @@ void d2_DestroyScrollPerga(void)
 /* ADDRESS: GOLDDETL 0x0051de90 */
 /* ADDRESS: GOLD 0x0052fb00 */
 /* ADDRESS: GOLDDE 0x0052fad0 */
-void d2_UpdateScrollPerga(void)
+void sv_UpdateScrollPerga(void)
 {
 	int v;
 
@@ -13096,7 +13071,7 @@ void sv_WaitForNetworkSync(int flags)
 	s = cm_RequestSysMessage(0xe, buf);
 	hud_State.main_LoopFlags = flags;
 	flags |= 0x300000;
-	h = d2_OpenMessageBox((int) txt_TextTable.txt_TextEntries[122], 0);
+	h = sv_AlertBox((int) txt_TextTable.txt_TextEntries[122], 0);
 	d2_SetFormVisibility(h, 0);
 	while (cm_GetCommandStatus(s) == 0) {
 		if (timeGetTime() > start + 0x5dc) {
@@ -13804,7 +13779,7 @@ void d2_CenterForm(int, int);
 int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 /* removed conflicting: int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId); */
 void d2_SetElementFont(int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 /* removed conflicting: int main_RunFrameLoop(void*, int); */
 /* removed conflicting: char* d2_GetControlValue(int); */
@@ -13855,12 +13830,12 @@ void d2_RunChatConsole(void)
 	win = d2_AddWindowTextButton(0, 0, 0xc5, (int) txt_TextTable.txt_TextEntries[7362], d2_CurrentWindowId);
 	d2_SetElementFont(win, 0x54);
 	d2_SetForm(dlg, 2);
-	edit = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1cc3), ""));
+	edit = d2_GetWindowListItem(dlg, 2, io_Text((char*) (0x1cc3), ""));
 	d2_SetBildArgument(edit, 0x60);
 	while (main_RunFrameLoop((int) d2_RunChatConsole, 0x657c7)) {
 		d2_SetForm(dlg, 1);
-		io_AppendText((char*) ((int) "$C"));
-		io_AppendText((char*) ((int) hud_State.lb_QuickChatBuffer));
+		io_Text((char*) ((int) "$C"));
+		io_Text((char*) ((int) hud_State.lb_QuickChatBuffer));
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -13908,7 +13883,7 @@ typedef struct Handler {
 void d2_CenterForm(int, int);
 void d2_DestroyForm(int);
 /* removed conflicting void d2_SetForm(int, int); */
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 
 /* ADDRESS: GOLDTL 0x00536b10 */
 /* ADDRESS: GOLDDETL 0x0051e4d0 */
@@ -13928,8 +13903,8 @@ void d2_UpdateQuickChatOverlay(void)
 				}
 			}
 			d2_SetForm(d2_QuickChatFormId, 0);
-			io_AppendText((char*) ((int) str_dollar_C));
-			io_AppendText((char*) ((int) hud_State.lb_QuickChatBuffer));
+			io_Text((char*) ((int) str_dollar_C));
+			io_Text((char*) ((int) hud_State.lb_QuickChatBuffer));
 			return;
 		}
 		if (d2_QuickChatFormId == -1) {
@@ -14271,7 +14246,7 @@ void main_InitFrameLoopNoop(void)
 void d2_DispatchTutorialInput(int, int, int, int);
 /* removed conflicting: int d2_LoadForm(int, int, char*); */
 void d2_CenterDialogWindows(int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 /* removed conflicting: int main_RunFrameLoop(void (*)(void), int); */
 void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x530820 */
@@ -14295,7 +14270,7 @@ void main_RunAdvanceGameDialog(void)
 		ch_GameWalkSpeedScale = 4.9375f;
 		h = d2_LoadForm(0, 0, "misc\\advancegame");
 		d2_CenterDialogWindows(h);
-		io_AppendText((char*) (0x82));
+		io_Text((char*) (0x82));
 		while (main_RunFrameLoop((int) main_RunAdvanceGameDialog, flags) != 0) {
 			if (io_LastKeyCode != 0 || (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0 ||
 				(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
@@ -14904,7 +14879,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				main_RoundEndRequested = 1;
 				tb_PauseFunction((void*) gm_AdvanceGameClock, 1);
 				hud_State.main_LoopFlags |= 0x100000;
-				d2_RunMessageBox((int) txt_TextTable.txt_TextEntries[129], 0xc4);
+				sv_MessageBoxMaster((int) txt_TextTable.txt_TextEntries[129], 0xc4);
 				main_ExitToFrameHandler(main_RunGameLoop);
 			}
 		}

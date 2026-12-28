@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock accepts the price for the local player."
+      "doc": "sv_CompareSpielerWaehrung accepts the price for the local player."
     },
     {
       "name": "discount",
@@ -190,9 +190,9 @@
         "gm_CalcPersonWealth",
         "gm_CalculateGebaeudeValue",
         "gm_CheckPrivilege",
-        "gm_CheckEntityStock"
+        "sv_CompareSpielerWaehrung"
       ],
-      "doc": "The player cannot afford the price. The dialog does not open. gm_CheckEntityStock itself shows the not enough money message (text 0x75)."
+      "doc": "The player cannot afford the price. The dialog does not open. sv_CompareSpielerWaehrung itself shows the not enough money message (text 0x75)."
     },
     {
       "from": "precheck",
@@ -205,7 +205,7 @@
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player already has a sabotage running against this building and is told so."
     },
@@ -219,7 +219,7 @@
       "src": "d2_RunSabotageDialog:53",
       "calls": [
         "he_HasNoActiveEvent04b",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "A running event of type 0x4b blocks the sabotage and the player is told so. The event is not named beyond its number."
     },
@@ -233,7 +233,7 @@
       "src": "d2_RunSabotageDialog:62",
       "calls": [
         "he_HasNoActiveAction0x2e",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "A running action of type 0x2e blocks the sabotage and the player is told so. The action is not named beyond its number."
     },
@@ -247,7 +247,7 @@
       "src": "d2_RunSabotageDialog:71",
       "calls": [
         "he_HasNoActiveAction0x62",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "A running action of type 0x62 on the building blocks the sabotage and the player is told so. The action is not named beyond its number."
     },
@@ -261,7 +261,7 @@
       "src": "d2_RunSabotageDialog:76",
       "calls": [
         "he_HasNoActiveAction0x88",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "A running action of type 0x88 blocks the sabotage and the player is told so. The action is not named beyond its number."
     },
@@ -274,7 +274,7 @@
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "d2_SetOverlayAnimation",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_DrawLawCandidateStatus"
       ],
@@ -287,7 +287,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog:111",
+      "src": "d2_RunSabotageDialog:105",
       "doc": "The player backs out. No sabotage is ordered."
     },
     {
@@ -297,7 +297,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog:111",
+      "src": "d2_RunSabotageDialog:105",
       "doc": "The player closes the scroll. No sabotage is ordered."
     },
     {
@@ -309,13 +309,13 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog:115",
+      "src": "d2_RunSabotageDialog:109",
       "calls": [
         "cm_SendLogAction",
         "cm_SendCopyEntityData",
         "cm_SendTraceEnd",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player orders the sabotage. The order goes to the server and a confirmation message is shown. Packet: type 0x19, +8 local player entity id, +0xc id of d2_VisitedBuilding, +0x36 = 1, +0x58 building id, +0x7c price. Log tag sabotage."
     },
@@ -324,7 +324,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSabotageDialog:110",
+      "src": "d2_RunSabotageDialog:104",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -334,7 +334,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunSabotageDialog:110",
+      "src": "d2_RunSabotageDialog:104",
       "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
     }
   ],

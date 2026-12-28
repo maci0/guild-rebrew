@@ -1063,7 +1063,7 @@ void io_ClearInputButtonFlags(unsigned char flags);
 void ctr_ClearMouseButtons(void);
 void io_ClearMouseAndKeyState(void);
 void cfg_CloseConfig(int value);
-int io_CopyTrailingDigits(char* s, int end, char* out);
+int io_GetDigitString(char* s, int end, char* out);
 void Complain(int unused, int hr, char* fmt, ...);
 extern int io_InputSuspended;
 void io_LoadIniSettings(void);

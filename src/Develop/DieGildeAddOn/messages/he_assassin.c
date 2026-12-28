@@ -44,7 +44,7 @@ void he_FreeActionHandlerThunk(void);
 #endif
 char* he_StartHandlungSearch(int, ...);
 char* he_fn_Handlung(void);
-void io_FormatTextBuffer(char*, int, ...);
+void io_sprintf(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void he_FreeAction(char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -108,7 +108,7 @@ void he_StartAssassinAction(char* u)
 	}
 	for (o = he_StartHandlungSearch(1, 0, 0x99); o != 0; o = he_fn_Handlung()) {
 		if (o != u && ((HE_ACTION_RECORD*) o)->house == ((HE_ACTION_RECORD*) u)->house) {
-			io_FormatTextBuffer(text, 0x3ff7, ((HE_ACTION_RECORD*) u)->house);
+			io_sprintf(text, 0x3ff7, ((HE_ACTION_RECORD*) u)->house);
 			he_PostEntityMessage(
 				(&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((HE_ACTION_RECORD*) u)->house])
 					->entity_id,
@@ -220,25 +220,25 @@ void he_RunAssassinAction(char* e)
 			switch (((HE_ACTION_RECORD*) e)->f_bc) {
 			case 1:
 				if (gm_ApplyAssassinDamage((char*) h, (unsigned short*) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
-					io_FormatTextBuffer(text, (int) 0x4004, q->entity_index.u16);
+					io_sprintf(text, (int) 0x4004, q->entity_index.u16);
 					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_06");
-					io_FormatTextBuffer(text, (int) 0x4006, ((HE_ACTION_RECORD*) e)->f_c0 + 0x4007);
+					io_sprintf(text, (int) 0x4006, ((HE_ACTION_RECORD*) e)->f_c0 + 0x4007);
 					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
 				}
 				else {
-					io_FormatTextBuffer(text, (int) 0x4005, q->entity_index.u16);
+					io_sprintf(text, (int) 0x4005, q->entity_index.u16);
 					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_07");
-					io_FormatTextBuffer(text, (int) 0x400a);
+					io_sprintf(text, (int) 0x400a);
 					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
 				}
 				break;
 			case 2:
 				if (gm_RecordAssassinEvidence((char*) h, (ENTITY_SLOT*) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
-					io_FormatTextBuffer(text, (int) 0x4019, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
+					io_sprintf(text, (int) 0x4019, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
 					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
 				}
 				else {
-					io_FormatTextBuffer(text, (int) 0x401a, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
+					io_sprintf(text, (int) 0x401a, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
 					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
 				}
 				break;
@@ -448,11 +448,11 @@ void he_RunAction0x9b(void* action)
 	p1 = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 	p2 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
 	if (p1 != 0) {
-		io_FormatTextBuffer(buf, 0x4035);
+		io_sprintf(buf, 0x4035);
 		he_PostEntityMessage(((HE_ACTION_RECORD*) action)->f_ac.s32, -1, buf, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_11");
 	}
 	if (p2 != 0) {
-		io_FormatTextBuffer(buf, 0x4036, p1->entity_index.u16);
+		io_sprintf(buf, 0x4036, p1->entity_index.u16);
 		he_PostEntityMessage(((HE_ACTION_RECORD*) action)->f_b0, -1, buf, 1, 0x5fa, 0);
 	}
 done:
@@ -609,15 +609,15 @@ int he_TryTriggerAction0x9b(int id, ENTITY_RECORD* me)
 			b = gm_GetEntitySkill((char*) me, 3);
 			if (a - b * 0.5f + gm_RandomFloat01() * 0.5 < 0.7) {
 			refuse:
-				io_FormatTextBuffer(text, 0x4032, me->entity_index, me->entity_index);
+				io_sprintf(text, 0x4032, me->entity_index, me->entity_index);
 				he_PostEntityMessage(h->entity_id, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_07");
-				io_FormatTextBuffer(text, 0x4034);
+				io_sprintf(text, 0x4034);
 				he_PostEntityMessage(me->entity_id, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
 			}
 			else {
-				io_FormatTextBuffer(text, 0x4031, me->entity_index);
+				io_sprintf(text, 0x4031, me->entity_index);
 				he_PostEntityMessage(h->entity_id, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_06");
-				io_FormatTextBuffer(text, 0x4033);
+				io_sprintf(text, 0x4033);
 				he_PostEntityMessage(me->entity_id, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
 				memset(&m, 0, sizeof(m));
 				m.kind = 0x9b;
@@ -756,7 +756,7 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 					s1 = gm_GetEntitySkill((char*) spy_subject, 2);
 					if (s1 + t1 > s0 + t0) {
 						*(unsigned int*) (spyAction + 0x84) = cm_SendSetHE(-1, (unsigned char*) spyAction);
-						io_FormatTextBuffer(message, 0x4028, spy_subject->entity_index.u16);
+						io_sprintf(message, 0x4028, spy_subject->entity_index.u16);
 						he_PostEntityMessage(
 							spy_house->entity_id.u32,
 							-1,
@@ -765,7 +765,7 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 							0x5fb,
 							(char*) "_NACHRICHTEN_DOMIZIL_10"
 						);
-						io_FormatTextBuffer(message, 0x4029, spy_house->entity_index.u16);
+						io_sprintf(message, 0x4029, spy_house->entity_index.u16);
 						he_PostEntityMessage(
 							spy_subject->entity_id.u32,
 							-1,

@@ -127,7 +127,7 @@ int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 void ctr_SetMouse(int x, int y);
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;
@@ -140,7 +140,7 @@ extern short io_PolledCursorX;
 void ShowPersonTooltip(char*);
 int d2_CreateElement(short x, short y, int type);
 #else
-void io_FormatTextBuffer(int, int, int);
+void io_sprintf(int, int, int);
 extern int io_MouseLeftBound;
 #endif
 
@@ -210,7 +210,7 @@ CITYMAP_STORAGE citymap_Storage;
 /* ADDRESS: GOLDDETL 0x00594ad0 */
 void d2_FormatPriceText(int price, int output)
 {
-	io_FormatTextBuffer(output, (int) "%1G", price);
+	io_sprintf(output, (int) "%1G", price);
 }
 
 #endif
@@ -618,7 +618,7 @@ int d2_InitLandkarteDialog(MsgBox* m)
 	if (m->text != 0) {
 		d2_SetForm(m->dlg, 1);
 		d2_BringWindowToFront(d2_CurrentWindowId);
-		io_AppendText(m->text);
+		io_Text(m->text);
 	}
 	if (m->flags & 0x10) {
 		d2_SetForm(m->dlg, 2);

@@ -272,7 +272,7 @@
         "announced = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime",
         "cm_SendSetHE"

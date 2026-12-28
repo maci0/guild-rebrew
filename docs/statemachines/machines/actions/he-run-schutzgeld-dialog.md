@@ -55,7 +55,7 @@ stateDiagram-v2
 | 1 | -1/-2 Cancel requested | step |  | Freed | The demand was withdrawn while the owner had not answered: the message box disappears and the dialog action ends. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldMsg:15` |
 | 2 | 0 Open popup | step | `!demand_ok` | Freed | The demanding action or its building is gone. |  | `he_FreeAction` | `he_RunSchutzgeldMsg:15` |
 | 3 | 0 Open popup | step | `!popup_ok` | Freed | No popup slot could be created. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunSchutzgeldMsg:81` |
-| 4 | 0 Open popup | step |  | 1 Wait for answer | Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` `gm_AddTime` `d3snd_QueueSound` | `he_RunSchutzgeldMsg:98` |
+| 4 | 0 Open popup | step |  | 1 Wait for answer | Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_Text` `gm_AddTime` `d3snd_QueueSound` | `he_RunSchutzgeldMsg:98` |
 | 5 | 1 Wait for answer | step | `!demand_ok` | Freed | The collector's demand or the building vanished while the player was reading: the box closes without an answer. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldMsg:15` |
 | 6 | 1 Wait for answer | step | `deadline_passed` | Freed | No answer within three hours. Nothing is written to the demand. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldMsg:34` |
 | 7 | 1 Wait for answer | step | `!prompt_active \|\| button == -1` | 1 Wait for answer | The owner has not answered the demand yet, or another popup has the input. |  |  | `he_RunSchutzgeldMsg:39` |

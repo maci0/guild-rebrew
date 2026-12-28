@@ -230,7 +230,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "gm_GetEntityTableEntry",
         "gm_FindBuildingOwner",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "he_FreeAction"
       ],

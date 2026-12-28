@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, price, town) returned nonzero."
+      "doc": "sv_CompareSpielerWaehrung(player, price, town) returned nonzero."
     },
     {
       "name": "no_event_0x4b",
@@ -148,7 +148,7 @@
         "msgbox = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player already ordered a beating of this person. Message 0x170a says so and nothing starts.",
       "src": "d2_RunBeatupDialog:35"
@@ -168,7 +168,7 @@
         "msgbox = 2"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "An action 0x4b, HE_FURCHT_EINFLOESSEN (instill fear), runs with the target as its first party and the player as its second. Message 0x170b is shown and nothing starts.",
       "src": "d2_RunBeatupDialog:51"
@@ -181,7 +181,7 @@
         "msgbox = 3"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "An action 0x2e, HE_DROHEN (threaten), runs with the player as its first party and the target as its second. Message 0x170c is shown and nothing starts.",
       "src": "d2_RunBeatupDialog:59"
@@ -194,7 +194,7 @@
         "msgbox = 4"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player already runs a Heimsuchung (haunting, action 0x88) against the target. Message 0x409f is shown and nothing starts.",
       "src": "d2_RunBeatupDialog:67"
@@ -244,7 +244,7 @@
         "cm_SendLogAction",
         "cm_SendCopyEntityData",
         "cm_SendTraceEnd",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player orders the beating. gm_SelectRandomEntityCandidate picks one building at random from the target's home building, the building the target is in, and up to 16 randomly found buildings of 20 building types; its id goes into the action at +0x58. The action (type 0x1a, player, visited building, target at +0x60, price at +0x84) is sent and message 0x1709 confirms it.",
       "src": "d2_RunBeatupDialog:96"

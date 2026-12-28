@@ -97,7 +97,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id.",
       "src": "d2_RunTagesordnungDialog:57"
@@ -112,7 +112,7 @@
       "calls": [
         "d2_LoadForm",
         "amt_GetSpecialOfficeId",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "Window 3 lists up to 4 holders of the special office: id 0x24 selects mask 0x8000, 0x25 mask 0x10000, any other nonzero id mask 0x4000 in entity field +0x1cc. Id 0 matches nobody and shows text 0x139d.",
       "src": "d2_RunTagesordnungDialog:85"

@@ -169,7 +169,7 @@
         "d2_CenterDialogWindows",
         "d2_SetOverlayAnimation",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CreateButtonRow",
         "d2_ClearWindowChildren",
         "d2_BuildPersonStatusDesc",

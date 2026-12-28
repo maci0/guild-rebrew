@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, cost) is nonzero. cost is byte +0x1b1 (rounds the character is still held) times 2."
+      "doc": "sv_CompareSpielerAps(player, cost) is nonzero. cost is byte +0x1b1 (rounds the character is still held) times 2."
     },
     {
       "name": "roll_wins",
@@ -70,7 +70,7 @@
     {
       "id": "confirm",
       "label": "Confirmation box",
-      "doc": "Text 0x3fea with the cost, d2_ShowModalMessageBox flags 0x11."
+      "doc": "Text 0x3fea with the cost, sv_MessageBox flags 0x11."
     },
     {
       "id": "check",
@@ -113,8 +113,8 @@
       ],
       "calls": [
         "d2_SetOverlayAnimation",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player asks to break out. A yes/no box states the cost of the attempt.",
       "src": "d2_AttemptThiefRescue:16"
@@ -137,7 +137,7 @@
       "to": "check",
       "event": "yes",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
       "doc": "The player answers yes and the cost check follows.",
       "src": "d2_AttemptThiefRescue:21"

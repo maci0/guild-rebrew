@@ -68,12 +68,12 @@ stateDiagram-v2
 | 4 | AI decision | automatic | `action_points < 4` | Returned | The computer character has fewer than the 4 action points the interrogation costs, so the request is refused. | `ret = 0x20` |  | `d2_OpenVerhoerDialog:17` |
 | 5 | AI decision | automatic | `!target_ok` | Returned | The requested target does not exist or is not a valid person. The caller is told there is no target. | `ret = 0x60` | `gm_LookupEntityRecordById` | `d2_OpenVerhoerDialog:20` |
 | 6 | AI decision | automatic |  | Returned | All checks pass. The computer character's interrogation order is sent. | `ret = 0x10` | `amt_SendAction0x45` | `d2_OpenVerhoerDialog:27` |
-| 7 | Player flag check | automatic | `flag100` | Returned | The player already has an interrogation or blackmail running. A message box says so and the handler reports that it is blocked. | `ret = 0x81` | `d2_ShowModalMessageBox` | `d2_OpenVerhoerDialog:32` |
+| 7 | Player flag check | automatic | `flag100` | Returned | The player already has an interrogation or blackmail running. A message box says so and the handler reports that it is blocked. | `ret = 0x81` | `sv_MessageBox` | `d2_OpenVerhoerDialog:32` |
 | 8 | Player flag check | automatic |  | Office list target picker | The player may use the privilege. The office list opens so a target can be picked. |  | `d2_RunOfficeListDialog` | `d2_OpenVerhoerDialog:39` |
 | 9 | Office list target picker | automatic | `!picked` | Returned | The player left the office list without picking anyone. Nothing is ordered. | `ret = 2` |  | `d2_OpenVerhoerDialog:40` |
 | 10 | Office list target picker | automatic |  | Confirm dialog open | The player picked a target. The confirm scroll appears. | `ret = 2` | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenVerhoerDialog:43` |
 | 11 | Confirm dialog open | ok | `blocker_ok` | Confirm dialog open | The player presses OK and has the 4 action points. The interrogation order is sent and the game waits until the server has processed it. | `ret = 0x91`<br>`close_requested = 1` | `amt_SendAction0x45` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_OpenVerhoerDialog:53` |
-| 12 | Confirm dialog open | ok |  | Confirm dialog open | The player presses OK with fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is sent and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenVerhoerDialog:53` |
+| 12 | Confirm dialog open | ok |  | Confirm dialog open | The player presses OK with fewer than 4 action points. sv_CompareSpielerAps shows message 0x74, nothing is sent and the dialog stays open. |  | `sv_CompareSpielerAps` | `d2_OpenVerhoerDialog:53` |
 | 13 | Confirm dialog open | cancel |  | Confirm dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog:61` |
 | 14 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog:65` |
 | 15 | Confirm dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenVerhoerDialog:68` |
@@ -96,7 +96,7 @@ stateDiagram-v2
 | `action_points` | input | int | 4 | 0.. | Action points of the acting character (dword +0x194), compared with the cost of 4. |
 | `target_ok` | input | bool | 1 |  | The requested target record exists and its byte +0x166 is nonzero. |
 | `picked` | input | bool | 1 |  | d2_RunOfficeListDialog(4, ...) returned a target. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(e, 4) returned nonzero. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(e, 4) returned nonzero. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `ret` | output | int | 0 | 2 = 0x02 no dialog result, 16 = 0x10 AI sent, 32 = 0x20 AI refused, 96 = 0x60 no target, 129 = 0x81 blocked, 145 = 0x91 player sent | Return code for the privilege system: tells it whether the interrogation was ordered, refused or had no target. |
 

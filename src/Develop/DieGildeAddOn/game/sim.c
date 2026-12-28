@@ -754,7 +754,7 @@ int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned 
 void cm_RequestChangeFloat(int entity_id, int offset, float delta);
 void cm_SendCopyEntityData(void* msg);
 int gm_GetBuildingTechEffect(int building, int kind, int flag);
-int io_FormatTextBuffer(char* buf, int id, ...);
+int io_sprintf(char* buf, int id, ...);
 void he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, int extra);
 void gm_ResolveHeadSetIcons(HEAD_SET* hs);
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int* matchName);
@@ -1831,11 +1831,11 @@ void gm_PostPeriodicCityReport(void)
 		else {
 			index = table[index + 4];
 		}
-		io_FormatTextBuffer((char*) &table[4], (int) "%s%s", index, index + 1);
+		io_sprintf((char*) &table[4], (int) "%s%s", index, index + 1);
 		have = 1;
 	}
 	if (sum3 > 0.55) {
-		io_FormatTextBuffer(text, 0x1c0d, id0, id1, id2, id3, 0x1c0e);
+		io_sprintf(text, 0x1c0d, id0, id1, id2, id3, 0x1c0e);
 		for (slot = (char*) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 			 (int) slot < ((int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x65400);
 			 slot += 0x21c) {
@@ -1849,7 +1849,7 @@ void gm_PostPeriodicCityReport(void)
 		return;
 	}
 	if (sum3 < 0.45) {
-		io_FormatTextBuffer(text, 0x1c0f, id0, id1, id2, id3, 0x1c10);
+		io_sprintf(text, 0x1c0f, id0, id1, id2, id3, 0x1c10);
 		for (slot = (char*) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 			 (int) slot < ((int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x65400);
 			 slot += 0x21c) {
@@ -2006,7 +2006,7 @@ int d2_LoadForm(int a, int b, char* s);
 void d2_CenterDialogWindows(int h);
 void d2_SetOverlayAnimation(int a, int b);
 void d2_SetForm(int h, int b);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int h);
 
@@ -2022,7 +2022,7 @@ void d2_ShowTaxStatistics(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
 	for (i = 0; i < 0x11; i++) {
-		io_AppendText(
+		io_Text(
 			"Runde %i:   %T$N",
 			(*(int*) &gm_ClockTimestampNow) + i - 0x10,
 			((int*) sim_Globals.gm_RoundTaxStatHistory)[i]
@@ -3965,7 +3965,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 				kind = *(char*) ((char*) ((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2)) +
 								 *(unsigned short*) (e + 0x27) * 0x21c);
 				if (kind == 6 || kind == 7) {
-					io_FormatTextBuffer(nb, 0x414a, *(unsigned short*) entity, e);
+					io_sprintf(nb, 0x414a, *(unsigned short*) entity, e);
 					/* cast extra */ he_PostEntityMessage(
 						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
 								 *(unsigned short*) (*(int*) (entity + 0x16c) + 0x27) * 0x21c),
@@ -4093,7 +4093,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 				kind = *(char*) ((char*) ((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2)) +
 								 *(unsigned short*) (e + 0x27) * 0x21c);
 				if (kind == 6 || kind == 7) {
-					io_FormatTextBuffer(nb, 0x1c51, e, *(unsigned short*) entity);
+					io_sprintf(nb, 0x1c51, e, *(unsigned short*) entity);
 					/* cast extra */ he_PostEntityMessage(
 						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
 								 *(unsigned short*) (*(int*) (entity + 0x16c) + 0x27) * 0x21c),
@@ -4169,7 +4169,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 							 *(unsigned short*) (e + 0x27) * 0x21c);
 			if (kind == 6 || kind == 7) {
 				if ((*(unsigned char*) (entity + 0x1cc) & 4) != 0) {
-					io_FormatTextBuffer(nb, 0x4080, entity + 0x30, entity + 0x40, *(unsigned short*) (entity + 0xa));
+					io_sprintf(nb, 0x4080, entity + 0x30, entity + 0x40, *(unsigned short*) (entity + 0xa));
 					/* cast extra */ he_PostEntityMessage(
 						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
 								 *(unsigned short*) (*(int*) (entity + 0x16c) + 0x27) * 0x21c),
@@ -4181,7 +4181,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 					);
 				}
 				else {
-					io_FormatTextBuffer(nb, 0x1c51, e, *(unsigned short*) entity);
+					io_sprintf(nb, 0x1c51, e, *(unsigned short*) entity);
 					/* cast extra */ he_PostEntityMessage(
 						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
 								 *(unsigned short*) (*(int*) (entity + 0x16c) + 0x27) * 0x21c),

@@ -144,7 +144,7 @@
       "guard": "!right_click",
       "calls": [
         "cut_WaitForTimeoutOrInput",
-        "io_AppendText",
+        "io_Text",
         "d3snd_PlaySoundEffectIfAllowed"
       ],
       "src": "cut_PlayHochzeitCutscene:55",
@@ -249,6 +249,6 @@
     "cut_WaitForTimeoutOrInput ends a wait when gm_GameTicks reaches the start plus the argument divided by 14, so the 0x5dc, 1000 and 500 arguments are about 107, 71 and 36 game ticks.",
     "With cut_SkipMode set every wait returns 0 at once; the voices are started but not awaited, and the scene is still released at the end.",
     "cut_ReleaseSceneContexts restores the music, clears cut_StartTick and d2_SuppressOverlay and always returns 1, which the waits pass back so the cutscene returns.",
-    "Speech texts 0x1aa9, 0x1aac, 0x1aaa, 0x1aab and 0x1aad are passed to io_AppendText as resource ids. Their wording was read from the game's text data (key _CUT_HEIRAT, entries 0 to 4)."
+    "Speech texts 0x1aa9, 0x1aac, 0x1aaa, 0x1aab and 0x1aad are passed to io_Text as resource ids. Their wording was read from the game's text data (key _CUT_HEIRAT, entries 0 to 4)."
   ]
 }

@@ -177,7 +177,7 @@
         "style = 2"
       ],
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "Only the year is known: the line reads town name and year.",
       "src": "hst_ParseDate:102"
@@ -190,7 +190,7 @@
         "style = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The day is unknown: the line reads town name, month name and year.",
       "src": "hst_ParseDate:112"
@@ -202,7 +202,7 @@
         "style = 0"
       ],
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The full date is known and is written with the town name in front.",
       "src": "hst_ParseDate:121"

@@ -79,8 +79,8 @@ stateDiagram-v2
 | 10 | Text read, ';' expected | underscore |  | Scan aborted | A new label starts although the previous text has no ';'. The box says "Syntax error in file %s in line %i: missing ';'". | `err = 1` | `sprintf` `MessageBoxA` `m_free_debug` | `0x0042d160` |
 | 11 | Between entries | underscore | `labels_full` | Scan aborted | Too many labels: "Zuviele Label! Zeile:%i" is shown and the compile ends. | `err = 5` | `sprintf` `MessageBoxA` `m_free_debug` | `0x0042d1d7` |
 | 12 | Between entries | underscore |  | Between entries | A label name is read and becomes the id of the following text. |  |  | `0x0042c615` |
-| 13 | Between entries | paren | `!bad_syntax` | Between entries | A parenthesised list gives several variants of one text, parsed by a helper. |  | `txt_ParseTextVariants` | `0x0042c53c` |
-| 14 | Between entries | paren |  | Between entries | txt_ParseTextVariants rejects the list: "Syntax error in file %s in line %i" is shown, the rest of the line is skipped and scanning goes on with the next line. | `err = 2` | `sprintf` `MessageBoxA` | `0x0042c55b` |
+| 13 | Between entries | paren | `!bad_syntax` | Between entries | A parenthesised list gives several variants of one text, parsed by a helper. |  | `io_ParseSubstitution` | `0x0042c53c` |
+| 14 | Between entries | paren |  | Between entries | io_ParseSubstitution rejects the list: "Syntax error in file %s in line %i" is shown, the rest of the line is skipped and scanning goes on with the next line. | `err = 2` | `sprintf` `MessageBoxA` | `0x0042c55b` |
 | 15 | Between entries | brace |  | Between entries | A braced list gives texts from which one is picked at random, parsed by a helper. |  | `txt_ParseRandomText` | `0x0042c582` |
 | 16 | Between entries | open-comment | `closes_on_line` | Between entries | A comment that opens and closes on one line: the depth goes up and straight down again. The rest of the line, also text after the "*/", is skipped. |  |  | `0x0042c5be` |
 | 17 | Between entries | open-comment |  | Inside a block comment | A block comment opens and continues on later lines. | `depth++` |  | `0x0042c5a3` |
@@ -112,7 +112,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `closes_on_line` | input | bool | 0 |  | For an opening comment: the same line also holds the closing "*/". For a new line inside a comment: the line holds "*/" and no quote. |
-| `bad_syntax` | input | bool | 0 |  | The quoted text has no closing quote on its line or is longer than 0xff bytes, or txt_ParseTextVariants rejects the variant list. The scanner shows a box and carries on. |
+| `bad_syntax` | input | bool | 0 |  | The quoted text has no closing quote on its line or is longer than 0xff bytes, or io_ParseSubstitution rejects the variant list. The scanner shows a box and carries on. |
 | `text_overflow` | input | bool | 0 |  | The quoted piece would make the text of the current entry longer than 0xfff bytes (checks at 0x0042ca0b, 0x0042ca4a and 0x0042cb1c). |
 | `labels_full` | input | bool | 0 |  | The label count passes 0x4800 when this label is stored (compare at 0x0042c7e2). |
 | `depth` | internal | int | 0 |  | Comment depth, the local at [esp+0x20]. A stray "*/" makes it -1, which the line start test treats like an open comment. |
@@ -130,6 +130,6 @@ stateDiagram-v2
 
 - Character jump table at 0x0042d558 with index bytes at 0x0042d57c (character minus 9): tab 0x0042c530, '"' 0x0042c81d, '(' 0x0042c53c, '*' 0x0042c5da, '/' 0x0042c597, ';' 0x0042cbf1, '_' 0x0042c615, '{' 0x0042c582, all others 0x0042ccc8.
 - Verified in the native code: the jump table targets, the depth increments and decrements, the line start test at 0x0042c493 to 0x0042c4c2, the pending flag set at 0x0042ca94, cleared at 0x0042ccbc and tested at 0x0042c615, and the entry limit compare at 0x0042cc9b.
-- Unverified remainder: the label bookkeeping behind '_' beyond the pending test and the label limit, and the work of txt_ParseTextVariants and txt_ParseRandomText. The entry limit fails when the incremented count is greater than 0x4800 (0x0042cc9b), which the guard entries >= 0x4800 on the old count expresses.
+- Unverified remainder: the label bookkeeping behind '_' beyond the pending test and the label limit, and the work of io_ParseSubstitution and txt_ParseRandomText. The entry limit fails when the incremented count is greater than 0x4800 (0x0042cc9b), which the guard entries >= 0x4800 on the old count expresses.
 - The C source of this function was not used for line references.
 - A line inside a comment that holds a quote is skipped and does not end the comment, even when it holds "*/" (0x0042c4a0 to 0x0042c4c2).

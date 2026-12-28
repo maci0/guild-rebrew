@@ -107,7 +107,7 @@
       "calls": [
         "gm_ConvertUnitsToAmount",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],

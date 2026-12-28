@@ -183,7 +183,7 @@
         "d2_SetElementFont",
         "d2_AddWindowBitmapElement",
         "sprintf",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "A row is created for the savegame: clickable title, the 160x120 preview picture for newer saves, the date line and the dynasty line with money and difficulty.",
       "src": "d2_PopulateSaveSlotList:41"
@@ -234,7 +234,7 @@
         "d2_SetElementFont",
         "d2_AddWindowBitmapElement",
         "d2_AddElementToWindow",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The free slot gets a row with a numbered 'empty slot' label (text 0x1cc8), a black preview with icon 0x4fb and the text 0x1cc7.",
       "src": "d2_PopulateSaveSlotList:112"

@@ -305,7 +305,7 @@
       "event": "tick",
       "guard": "target_found",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_LookupEntityRecordById",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",

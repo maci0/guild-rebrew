@@ -94,7 +94,7 @@
       "src": "0x005b95dc",
       "calls": [
         "d2_AddElementToWindow",
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText",
         "d2_AddWindowValueGauge",
         "gm_GetEntityRelation",

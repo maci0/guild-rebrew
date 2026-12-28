@@ -97,7 +97,7 @@
         "enabled = at_work"
       ],
       "calls": [
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_AddElementToWindow",
         "d2_ShowTxt",
         "d2_DrawSkillBar"
@@ -114,7 +114,7 @@
         "enabled = at_work"
       ],
       "calls": [
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_AddElementToWindow",
         "d2_ShowTxt",
         "d2_DrawSkillBar"

@@ -215,7 +215,7 @@
         "d2_CloseWindow",
         "d2_CreateChildWindow",
         "d2_AddElementToWindow",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The item is owned: draw the owned frame and the name label.",
       "src": "0x0050f2bb"
@@ -232,7 +232,7 @@
         "d2_CloseWindow",
         "d2_CreateChildWindow",
         "d2_AddElementToWindow",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The parent rule holds and the item is not owned: draw the available frame.",
       "src": "0x0050f3dc"
@@ -248,7 +248,7 @@
         "d2_CloseWindow",
         "d2_CreateChildWindow",
         "d2_AddElementToWindow",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "A matching Handlung record is running: draw the progress overlay.",
       "src": "0x0050f4db"

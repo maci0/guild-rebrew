@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog not running | open |  | Form loaded, handler not registered | The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear. | `button_action = -1`<br>`ret = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_GetWindowListItem` `d2_SetForm` `io_AppendText` | `d2_ChoosePlayerCount:9` |
+| 0 | Dialog not running | open |  | Form loaded, handler not registered | The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear. | `button_action = -1`<br>`ret = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_GetWindowListItem` `d2_SetForm` `io_Text` | `d2_ChoosePlayerCount:9` |
 | 1 | Form loaded, handler not registered | frame |  | First call: register handler | The handler differs from the stack top, so ctr_ClearMouseButtons runs first (main_RunFrameLoop:24). | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action` | `main_PumpWindowMessages` `ctr_Update` `ctr_ClearMouseButtons` `d2_ProcessMouseInput` | `main_RunFrameLoop:51` |
 | 2 | First call: register handler | automatic | `close_requested != 0` | main_RunFrameLoop returned 0 | A pending close request refuses the registration. The handler is not pushed and the counter is not decremented. | `ret = 0` |  | `main_RunFrameLoop:68` |
 | 3 | First call: register handler | automatic | `on_stack_elsewhere` | main_RunFrameLoop returned 0 | Message MASTER: Function already registrated. | `ret = 0` | `err_Inform` | `main_RunFrameLoop:76` |

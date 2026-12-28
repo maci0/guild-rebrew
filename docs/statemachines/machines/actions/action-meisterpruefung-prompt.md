@@ -52,7 +52,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Open popup | tick | `!started` | 0 Open popup | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterpruefungPrompt:6` |
 | 1 | 1 Wait for answer | tick | `!started` | 1 Wait for answer | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterpruefungPrompt:6` |
-| 2 | 0 Open popup | tick |  | 1 Wait for answer | The player is shown the request to donate 3 percent of the house's wealth. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` | `he_RunMeisterpruefungPrompt:18` |
+| 2 | 0 Open popup | tick |  | 1 Wait for answer | The player is shown the request to donate 3 percent of the house's wealth. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `d2_SetForm` `io_Text` | `he_RunMeisterpruefungPrompt:18` |
 | 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The popup window disappeared without an answer, so the action goes back and opens it again. |  |  | `he_RunMeisterpruefungPrompt:22` |
 | 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungPrompt:25` |
 | 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player pays 3 percent of the house wealth, computed again now (it can differ from the sum in the popup), to the city, and the office holders think better of the house. | `paid = 1`<br>`favor_delta = 8` | `gm_CalcPersonWealth` `cm_RequestMoveCredits` `gm_AdjustOfficeHoldersFavor` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPrompt:29` |

@@ -144,7 +144,7 @@ void he_FreeAction(char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 unsigned short gm_RandomMod(int);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
-void io_FormatTextBuffer(char*, int, ...);
+void io_sprintf(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 int amt_GetRoleTemplate(int, rec18*);
 void amt_AdjustOfficeHoldersFavor(ENTITY_RECORD*, int, int);
@@ -319,8 +319,8 @@ void he_ShowZigeunerMessage(char* a, char* b)
 			id = 0x41dc;
 			memcpy(tag, "_NACHRICHTEN_ZIGEUNER_01", 25);
 		}
-		io_FormatTextBuffer(buf1, 0x41de, selection + 0x1632);
-		io_FormatTextBuffer(buf2, id, buf1);
+		io_sprintf(buf1, 0x41de, selection + 0x1632);
+		io_sprintf(buf2, id, buf1);
 		he_PostEntityMessage(((ENTITY_SLOT*) b)->entity_id.s32, -1, buf2, 1, 0x5fb, tag);
 	}
 }
@@ -365,8 +365,8 @@ void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
 	else {
 		id = 0x41dc;
 	}
-	io_FormatTextBuffer(text1, 0x41df);
-	io_FormatTextBuffer(text2, id, text1);
+	io_sprintf(text1, 0x41df);
+	io_sprintf(text2, id, text1);
 	he_PostEntityMessage(b->entity_id, -1, text2, 1, 0x5fb, 0);
 }
 
@@ -411,8 +411,8 @@ void he_ApplyZigeunerBetrothal(struct house* a, struct house* b)
 		id = 0x41dc;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_01");
 	}
-	io_FormatTextBuffer(text1, 0x41e0, h->id, h->site);
-	io_FormatTextBuffer(text2, id, text1);
+	io_sprintf(text1, 0x41e0, h->id, h->site);
+	io_sprintf(text2, id, text1);
 	he_PostEntityMessage(b->owner, -1, text2, 1, 0x5fb, name);
 }
 
@@ -457,8 +457,8 @@ void he_SwapZigeunerMoods(struct house_he_SwapZigeunerMoods* a, struct house_he_
 		id = 0x41dc;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_01");
 	}
-	io_FormatTextBuffer(text1, 0x41e1, loi + 0x16b7, hii + 0x16b7);
-	io_FormatTextBuffer(text2, id, text1);
+	io_sprintf(text1, 0x41e1, loi + 0x16b7, hii + 0x16b7);
+	io_sprintf(text2, id, text1);
 	he_PostEntityMessage(b->owner, -1, text2, 1, 0x5fb, name);
 }
 
@@ -489,8 +489,8 @@ void he_SendZigeunerMsg9e(struct house_he_SendZigeunerMsg9e* a, struct house_he_
 		id = 0x41dc;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_01");
 	}
-	io_FormatTextBuffer(text1, 0x41e2);
-	io_FormatTextBuffer(text2, id, text1);
+	io_sprintf(text1, 0x41e2);
+	io_sprintf(text2, id, text1);
 	he_PostEntityMessage(b->owner, -1, text2, 1, 0x5fb, name);
 }
 
@@ -519,8 +519,8 @@ void he_SendZigeunerMsg9f(char* a, char* b)
 		id = 0x41dc;
 		memcpy(tag, "_NACHRICHTEN_ZIGEUNER_01", 25);
 	}
-	io_FormatTextBuffer(buf1, 0x41e3);
-	io_FormatTextBuffer(buf2, id, buf1);
+	io_sprintf(buf1, 0x41e3);
+	io_sprintf(buf2, id, buf1);
 	he_PostEntityMessage(((ENTITY_SLOT*) b)->entity_id.s32, -1, buf2, 1, 0x5fb, tag);
 }
 
@@ -551,7 +551,7 @@ void he_ChargeOrCurseZigeuner(char* o, int lvl)
 	}
 	if (((ENTITY_SLOT*) o)->f_194.s32 >= n) {
 		gm_ModifyHealth(((ENTITY_SLOT*) o)->entity_id.s32, -n);
-		io_FormatTextBuffer(buf, 0x41db, n);
+		io_sprintf(buf, 0x41db, n);
 		he_PostEntityMessage(((ENTITY_SLOT*) o)->entity_id.s32, -1, buf, 1, 0x5fa, "_NACHRICHTEN_ZIGEUNER_00");
 	}
 	else {
@@ -746,7 +746,7 @@ void he_AwardEvent0a0Bonus(char* action)
 	}
 	found += bonus;
 	total = found * count;
-	io_FormatTextBuffer(buf, 0x41fa, handle, found, total);
+	io_sprintf(buf, 0x41fa, handle, found, total);
 	he_PostEntityMessage(ent->entity_id.s32, -1, buf, 1, 0x5fa, 0);
 	cm_RequestTransferCurrencyNoKill(ent->entity_id.s32, -1, gm_ActiveTownIndex, total);
 }
@@ -784,7 +784,7 @@ void he_UpdateEvent0a0(char* p)
 		if (wnd != 0) {
 			w = s->slot_index.u16;
 			tbl = ((ENTITY_SLOT*) &((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[w]);
-			io_FormatTextBuffer(buf, 0x4205, s);
+			io_sprintf(buf, 0x4205, s);
 			he_MessageBoxQuickjump(
 				tbl->entity_id.s32,
 				tbl->entity_id.s32,
@@ -935,14 +935,14 @@ void he_AwardEvent0a1Yield(char* entity)
 			}
 		}
 		if (sale_count != 0) {
-			io_FormatTextBuffer(yield_text, 0x41f2, *(unsigned int*) (entity + 0xac));
+			io_sprintf(yield_text, 0x41f2, *(unsigned int*) (entity + 0xac));
 			goto done_format;
 		}
 	}
-	io_FormatTextBuffer(yield_text, 0x41f1, *(unsigned int*) (entity + 0xac));
+	io_sprintf(yield_text, 0x41f1, *(unsigned int*) (entity + 0xac));
 done_format:
 	cm_RequestTransferCurrencyNoKill(ownerRec->entity_id.s32, -1, gm_ActiveTownIndex, *(unsigned int*) (entity + 0xac));
-	io_FormatTextBuffer(message, 0x41f0, resolvedTarget, yield_text);
+	io_sprintf(message, 0x41f0, resolvedTarget, yield_text);
 	he_PostEntityMessage(ownerRec->entity_id.s32, -1, message, 0, 0x5ff, 0);
 }
 
@@ -1185,7 +1185,7 @@ void he_UpdateEvent0a3(char* a)
 		v = ((gm_RandomMod(2) + 1) < e->f_194.s32) ? (gm_RandomMod(2) + 1) : e->f_194.s32;
 		gm_ModifyHealth(e->entity_id.s32, -v);
 		if (e->entity_state.c == 6 || e->entity_state.c == 7) {
-			io_FormatTextBuffer((int) buf, 0x1008, v);
+			io_sprintf((int) buf, 0x1008, v);
 			he_PostEntityMessage(e->entity_id.s32, -1, buf, 0, 0x5fb, 0);
 		}
 		if (((HE_ACTION_RECORD*) a)->action_state > 3) {

@@ -28,7 +28,7 @@ int hst_CommandlineErrorFlag;
 /* ADDRESS: GOLDDETL 0x004256a0 */
 /* ADDRESS: GOLD 0x0042c3b0 */
 /* ADDRESS: GOLDDE 0x0042c3b0 */
-char* io_SelectDelimitedString(char* base, int count, char mode)
+char* io_GetCase(char* base, int count, char mode)
 {
 	char* p;
 	int n;
@@ -195,7 +195,7 @@ void txt_GenerateTextIndexHeader(void)
 /* ADDRESS: GOLDTL 0x0042b790 */
 /* ADDRESS: GOLDDETL 0x00425720 */
 /* ADDRESS: GOLDDE 0x0042c430 */
-char* txt_SkipLeadingSpaces(char* s)
+char* io_Ltrim(char* s)
 {
 	unsigned int i;
 
@@ -216,7 +216,7 @@ char* txt_SkipLeadingSpaces(char* s)
 
 /* ADDRESS: GOLDDETL 0x00425770 */
 /* ADDRESS: GOLDDE 0x0042c480 */
-void txt_TrimTrailingSpaces(char* s)
+void io_Rtrim(char* s)
 {
 	int n;
 
@@ -240,7 +240,7 @@ void txt_TrimTrailingSpaces(char* s)
 /* ADDRESS: GOLDTL 0x0042b810 */
 /* ADDRESS: GOLDDETL 0x004257a0 */
 /* ADDRESS: GOLDDE 0x0042c4b0 */
-int txt_ParseTextVariants(char* text, int index)
+int io_ParseSubstitution(char* text, int index)
 {
 	char suffixText[128];
 	char secondVariantText[128];
@@ -270,8 +270,8 @@ int txt_ParseTextVariants(char* text, int index)
 	while (currentToken != 0) {
 		if (count == 0) {
 			strcpy(tokenCopy, currentToken);
-			trimmedToken = txt_SkipLeadingSpaces(tokenCopy);
-			txt_TrimTrailingSpaces(trimmedToken);
+			trimmedToken = io_Ltrim(tokenCopy);
+			io_Rtrim(trimmedToken);
 			if (strcmpi(trimmedToken, "(m)") == 0) {
 				kind = 0;
 			}
@@ -283,9 +283,9 @@ int txt_ParseTextVariants(char* text, int index)
 			}
 		}
 		else {
-			trimmedToken = txt_SkipLeadingSpaces(currentToken);
+			trimmedToken = io_Ltrim(currentToken);
 			if (trimmedToken != 0) {
-				txt_TrimTrailingSpaces(trimmedToken);
+				io_Rtrim(trimmedToken);
 				openBracket = strchr(trimmedToken, '[');
 				if (openBracket == 0) {
 					strcpy(commonText, trimmedToken);
@@ -701,7 +701,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					column_or_offset += 4;
 					continue;
 				case '(':
-					if (txt_ParseTextVariants(line + scan_index, label_count) == 0) {
+					if (io_ParseSubstitution(line + scan_index, label_count) == 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 					}
@@ -1371,7 +1371,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 					spalten_pos += 4;
 					continue;
 				case '(':
-					if (txt_ParseTextVariants(cursor, label_count) == 0) {
+					if (io_ParseSubstitution(cursor, label_count) == 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", datei_name, zeilen_nr);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 					}
@@ -1710,7 +1710,7 @@ success:
 /* ADDRESS: GOLDTL 0x0042d5f0 */
 /* ADDRESS: GOLDDETL 0x00427590 */
 /* ADDRESS: GOLDDE 0x0042e2a0 */
-void txt_ReleaseTextBanks(void)
+void io_CloseText(void)
 {
 	int i;
 
@@ -1733,7 +1733,7 @@ typedef struct {
 	char pad6c[8];
 } TEXT_BANK_ENTRY;
 
-extern int txt_FindTextBank(const char* name);
+extern int io_GetTextFile(const char* name);
 void vfs_fseek(void* f, int off, int whence);
 int vfs_fread(char* buf, int size, int count, char* f);
 
@@ -1741,7 +1741,7 @@ int vfs_fread(char* buf, int size, int count, char* f);
 /* ADDRESS: GOLDTL 0x0042d630 */
 /* ADDRESS: GOLDDETL 0x004275d0 */
 /* ADDRESS: GOLDDE 0x0042e2e0 */
-int txt_FindTextBank(const char* name)
+int io_GetTextFile(const char* name)
 {
 	int i;
 
@@ -1757,11 +1757,11 @@ int txt_FindTextBank(const char* name)
 
 /* ADDRESS: GOLDDETL 0x00427610 */
 /* ADDRESS: GOLDDE 0x0042e320 */
-void txt_ReleaseTextBank(int bankName)
+void io_FreeTextFile(int bankName)
 {
 	int i;
 	int x;
-	i = txt_FindTextBank((const char*) bankName);
+	i = io_GetTextFile((const char*) bankName);
 	if (i == -1) {
 		return;
 	}
@@ -1785,7 +1785,7 @@ int txt_ReloadTextFile(const char* name)
 	int* ofs;
 	char path[0x100];
 
-	idx = txt_FindTextBank(name);
+	idx = io_GetTextFile(name);
 	if (idx == -1) {
 		return 0;
 	}

@@ -83,11 +83,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Work out the winner | call |  | Result text | The winner is known and the result page is written from the viewpoint of the local player. |  | `d2_LoadForm` `d2_CenterForm` `io_AppendText` | `0x004d6493` |
-| 1 | Result text | next |  | Both parties | The player has read the result and turns to the list of fighters. |  | `io_AppendText` `d2_DrawCombatParticipants` | `0x004d64b5` |
-| 2 | Both parties | next |  | Choose the outcome page | The player turns to the settlement page. |  | `io_AppendText` | `0x004d6635` |
+| 0 | Work out the winner | call |  | Result text | The winner is known and the result page is written from the viewpoint of the local player. |  | `d2_LoadForm` `d2_CenterForm` `io_Text` | `0x004d6493` |
+| 1 | Result text | next |  | Both parties | The player has read the result and turns to the list of fighters. |  | `io_Text` `d2_DrawCombatParticipants` | `0x004d64b5` |
+| 2 | Both parties | next |  | Choose the outcome page | The player turns to the settlement page. |  | `io_Text` | `0x004d6635` |
 | 3 | Choose the outcome page | automatic | `flags == 1` | Loot list | The fight was a robbery, so the loot is listed and handed to the winners. |  | `d2_DrawPartyStoreItems` `cm_SendSellObjekt` | `0x004d669d` |
-| 4 | Choose the outcome page | automatic | `flags == 2 && winnerD && localWon` | What to do with the building | The local player conquered a building and is asked what to do with it. |  | `io_FormatTextBuffer` `d2_ShowMessageBox` | `0x004d69ee` |
+| 4 | Choose the outcome page | automatic | `flags == 2 && winnerD && localWon` | What to do with the building | The local player conquered a building and is asked what to do with it. |  | `io_sprintf` `d2_ShowMessageBox` | `0x004d69ee` |
 | 5 | Choose the outcome page | automatic | `flags == 4 && arena` | Fighter payout | The fight took place in a building that pays its fighters. Party D collects the pay when it won; text 0x11b6 tells the local player when there is nothing to collect. |  | `gm_LookupEntityRecordIn32SlotTable` `d2_DrawSegmentedBar` `cm_RequestMoveCredits` | `0x004d7021` |
 | 6 | Choose the outcome page | automatic | `flags == 2 && winnerD && !humanWinner` | Computer family decides | A computer family conquered the building and decides without a dialog. The native test is flags != 0, so it also covers a computer winner after a loot fight that reached this branch. |  | `gm_MapBuildingCatToGuildSlot` `gm_CheckStatLevel` | `0x004d70ba` |
 | 7 | Choose the outcome page | automatic |  | Cutscene closed | Nothing is left to settle for this viewer, so the cutscene ends. |  | `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d6a8f` |

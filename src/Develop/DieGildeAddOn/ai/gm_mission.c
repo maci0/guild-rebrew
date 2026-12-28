@@ -180,7 +180,7 @@ typedef struct {
 
 int d2_LoadForm(int, int, char*);
 int d2_SetForm(int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 int main_RunFrameLoop(void*, int);
 int sb_IsSamplePlaying(int);
@@ -499,11 +499,11 @@ int d2_ShowMissionBriefingDialog(int mission, int flags)
 	form = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 1);
-	io_AppendText((char*) (*(int*) (spec + 8) + 1));
-	io_AppendText("$N");
-	io_AppendText((char*) (0x7d));
-	io_AppendText("$N");
-	io_AppendText((char*) (0x7e));
+	io_Text((char*) (*(int*) (spec + 8) + 1));
+	io_Text("$N");
+	io_Text((char*) (0x7d));
+	io_Text("$N");
+	io_Text((char*) (0x7e));
 	sprintf(text, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (spec + 0xc));
 	voice = d3snd_PlaySoundEffect(-7, 0, text, -1);
 	while (main_RunFrameLoop(d2_ShowMissionBriefingDialog, flags) != 0) {
@@ -542,7 +542,7 @@ int d2_ChooseMission(int missionKey)
 	h = d2_LoadForm(0, 0, MISSION_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText((char*) (0x1ace));
+	io_Text((char*) (0x1ace));
 	d2_SetForm(h, 2);
 	prev = d2_CurrentWindowId;
 	d2_SetForm(h, 0);
@@ -550,7 +550,7 @@ int d2_ChooseMission(int missionKey)
 	d2_SetForm(h, 2);
 	lst = d2_CreateRadioGroup(0);
 	for (it = gm_FindNextMissionSpec(missionKey, 0); it != 0; it = gm_FindNextMissionSpec(missionKey, it)) {
-		k = d2_GetWindowListItem(h, 2, io_AppendText((char*) ((int) MISSION_TEXT), it[2]));
+		k = d2_GetWindowListItem(h, 2, io_Text((char*) ((int) MISSION_TEXT), it[2]));
 		MISSION_OBJECT(k) = it;
 		d2_AddToRadioGroup(lst, k);
 	}
@@ -603,7 +603,7 @@ int d2_RunChooseMissionDialog(void)
 	dialog = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
-	list_base_or_mission_four_control = io_AppendText((char*) 0x1ac5, 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
+	list_base_or_mission_four_control = io_Text((char*) 0x1ac5, 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
 	default_mission_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control);
 	mission_zero_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control + 1);
 	mission_one_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control + 2);
@@ -611,7 +611,7 @@ int d2_RunChooseMissionDialog(void)
 	mission_three_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control + 4);
 	list_base_or_mission_four_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control + 5);
 	if (1 < gm_PlayerCount) {
-		label_index_or_radio_group = io_AppendText("%it[%s]", 0, 0x1acd);
+		label_index_or_radio_group = io_Text("%it[%s]", 0, 0x1acd);
 		multiplayer_mission_control = d2_GetWindowListItem(dialog, 0, label_index_or_radio_group);
 	}
 	label_index_or_radio_group = d2_CreateRadioGroup(
@@ -624,7 +624,7 @@ int d2_RunChooseMissionDialog(void)
 		list_base_or_mission_four_control
 	);
 	d2_SelectRadioGroup(label_index_or_radio_group, 0);
-	back_control_or_frame_result = io_AppendText((char*) 0x7e);
+	back_control_or_frame_result = io_Text((char*) 0x7e);
 	back_control_or_frame_result = d2_GetWindowListItem(dialog, 0, back_control_or_frame_result);
 	d2_AddToRadioGroup(label_index_or_radio_group, back_control_or_frame_result);
 	back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialog, hud_State.main_LoopFlags);
@@ -698,7 +698,7 @@ int d2_RunChooseMissionDialog(void)
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
-	t = io_AppendText((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
+	t = io_Text((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
 	b0 = d2_GetWindowListItem(h, 0, t);
 	b1 = d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
@@ -706,11 +706,11 @@ int d2_RunChooseMissionDialog(void)
 	b4 = d2_GetWindowListItem(h, 0, t + 4);
 	b5 = d2_GetWindowListItem(h, 0, t + 5);
 	if (gm_PlayerCount > 1) {
-		b6 = d2_GetWindowListItem(h, 0, io_AppendText("%it[%s]", 2, 0x1acd));
+		b6 = d2_GetWindowListItem(h, 0, io_Text("%it[%s]", 2, 0x1acd));
 	}
 	lst = d2_CreateRadioGroup(6, b0, b1, b2, b3, b4, b5);
 	d2_SelectRadioGroup(lst, 0);
-	d2_AddToRadioGroup(lst, d2_GetWindowListItem(h, 0, io_AppendText((char*) (0x7e))));
+	d2_AddToRadioGroup(lst, d2_GetWindowListItem(h, 0, io_Text((char*) (0x7e))));
 	while (main_RunFrameLoop(d2_RunChooseMissionDialog, hud_State.main_LoopFlags) != 0) {
 		d2_UpdateRadioGroup(lst);
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1 ||
@@ -784,7 +784,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	dlg = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	base = io_AppendText((char*) (0x1b9f));
+	base = io_Text((char*) (0x1b9f));
 	b0 = d2_GetWindowListItem(dlg, 0, base);
 	b1 = d2_GetWindowListItem(dlg, 0, base + 1);
 	b2 = d2_GetWindowListItem(dlg, 0, base + 2);
@@ -1568,9 +1568,9 @@ void d2_ShowMissionSpecDialog(int mission, int flags)
 	form = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 1);
-	io_AppendText((char*) (*(int*) (spec + 8) + 1));
-	io_AppendText("$N");
-	io_AppendText((char*) (0x7d));
+	io_Text((char*) (*(int*) (spec + 8) + 1));
+	io_Text("$N");
+	io_Text((char*) (0x7d));
 	sprintf(text, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (spec + 0xc));
 	voice = d3snd_PlaySoundEffect(-7, 0, text, -1);
 	while (main_RunFrameLoop(d2_ShowMissionSpecDialog, flags) != 0) {
@@ -1605,10 +1605,10 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 	obj = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 1);
-	io_AppendText((char*) (0x1b9b));
+	io_Text((char*) (0x1b9b));
 	d2_SetForm(obj, 2);
-	io_AppendText((char*) ((int) str_dollar_C));
-	tab = d2_GetWindowListItem(obj, 2, io_AppendText((char*) (0x7d)));
+	io_Text((char*) ((int) str_dollar_C));
+	tab = d2_GetWindowListItem(obj, 2, io_Text((char*) (0x7d)));
 	if (sbs_IsInitialized()) {
 		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 0);
 		if (sb_IsSamplePlaying(node)) {
@@ -1636,7 +1636,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		}
 	}
 	d2_SetForm(obj, 1);
-	io_AppendText((char*) (0x1b9c));
+	io_Text((char*) (0x1b9c));
 	if (sbs_IsInitialized()) {
 		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 1);
 		if (sb_IsSamplePlaying(node)) {
@@ -1664,7 +1664,7 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		}
 	}
 	d2_SetForm(obj, 1);
-	io_AppendText((char*) (0x1b9d));
+	io_Text((char*) (0x1b9d));
 	if (sbs_IsInitialized()) {
 		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 2);
 		if (sb_IsSamplePlaying(node)) {
@@ -1692,9 +1692,9 @@ void d2_ShowMissionSuccessCongrats(int mission, unsigned loopFlags)
 		}
 	}
 	d2_SetForm(obj, 1);
-	io_AppendText((char*) ((int) str_dollar_C));
-	io_AppendText((char*) (0x1b9e));
-	io_AppendText((char*) (*(int*) (mission + 8) + 2));
+	io_Text((char*) ((int) str_dollar_C));
+	io_Text((char*) (0x1b9e));
+	io_Text((char*) (*(int*) (mission + 8) + 2));
 	if (sbs_IsInitialized()) {
 		sprintf(buf, "_AUFTRAEGE_ERFOLG_HS_%.2d", *(unsigned*) (mission + 0x10));
 		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
@@ -1735,10 +1735,10 @@ void d2_RunSpecialMissionDialog(int flags)
 	form = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 1);
-	io_AppendText((char*) (0x1b99));
-	io_AppendText("$N");
+	io_Text((char*) (0x1b99));
+	io_Text("$N");
 	d2_SetForm(form, 2);
-	io_AppendText((char*) (0x7d));
+	io_Text((char*) (0x7d));
 	flags |= 0x80;
 	while (main_RunFrameLoop(d2_RunSpecialMissionDialog, flags) != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
@@ -1800,10 +1800,10 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 	dlg = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1b95), slot->entity_index.u16);
-	r1 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b98));
-	r2 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b99));
-	r3 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b9a));
+	io_Text((char*) (0x1b95), slot->entity_index.u16);
+	r1 = d2_GetWindowListItem(dlg, 1, io_Text((char*) (0x1b96), 0x1b98));
+	r2 = d2_GetWindowListItem(dlg, 1, io_Text((char*) (0x1b96), 0x1b99));
+	r3 = d2_GetWindowListItem(dlg, 1, io_Text((char*) (0x1b96), 0x1b9a));
 
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
@@ -1903,12 +1903,12 @@ void d2_RunMissionDialog(int flags)
 	dlg = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1b94), ent->entity_index);
+	io_Text((char*) (0x1b94), ent->entity_index);
 	if (level > -1 && level < 4) {
-		b_ok = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b98));
+		b_ok = d2_GetWindowListItem(dlg, 1, io_Text((char*) (0x1b96), 0x1b98));
 	}
-	b_back = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b99));
-	b_quit = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b9a));
+	b_back = d2_GetWindowListItem(dlg, 1, io_Text((char*) (0x1b96), 0x1b99));
+	b_quit = d2_GetWindowListItem(dlg, 1, io_Text((char*) (0x1b96), 0x1b9a));
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	mode = flags | 0x80;
 	do {
@@ -1993,7 +1993,7 @@ void d2_WaitHistoryMissionDialog(int flags)
 	v = (flags & 0xfffffff6) | 0x100;
 	d2_ShowMissionSuccessCongrats(tag, v);
 	d2_SetForm(obj, 1);
-	io_AppendText((char*) (0x1b95), *tab);
+	io_Text((char*) (0x1b95), *tab);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	for (;;) {
 		if (gm_ActiveMissionEntityId == -1) {
@@ -2037,7 +2037,7 @@ void d2_ShowMissionDialog(int arg)
 	h = d2_LoadForm(mode, mode, (char*) &(*(int*) "special\\mission"));
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText((char*) (0x1b97), *p, *p);
+	io_Text((char*) (0x1b97), *p, *p);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	do {
 		if (gm_ActiveMissionEntityId == -1) {

@@ -501,7 +501,7 @@
         "rd_ConnectBuildingToSupermap",
         "cm_RequestChangeBits",
         "cm_RequestChangeAttribute",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "sb_PlayByName",
         "cm_RequestSysMessage",

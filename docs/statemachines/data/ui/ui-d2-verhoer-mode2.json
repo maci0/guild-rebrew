@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(actor, 4) is nonzero."
+      "doc": "sv_CompareSpielerAps(actor, 4) is nonzero."
     },
     {
       "name": "ret",
@@ -162,7 +162,7 @@
         "ret = 0x81"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player already has such an action pending. A message box says so.",
       "src": "gm_HandleVerhoerMode2:33"
@@ -192,7 +192,7 @@
       "event": "target-picked",
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetOverlayAnimation",
         "d2_CenterDialogWindows",
         "d2_SetForm",
@@ -210,7 +210,7 @@
         "ret = 0x91"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "amt_SendAction0x45",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
@@ -224,7 +224,7 @@
       "to": "confirm",
       "event": "ok",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
       "doc": "The action blocker refused (it shows its own message). The dialog stays open.",
       "src": "gm_HandleVerhoerMode2:53"
@@ -244,7 +244,7 @@
     }
   ],
   "notes": [
-    "Status bits as their readers use them: gm_HandleVerhoerMode2Privilege ORs the code into its answer (2 or 10). d2_ShowPrivilegien (GOLDTL 0x005d4a20, RELOC) tests bit 0x80 after a player privilege call and then rebuilds the list (d2_ShowPrivilegien:182), so 0x81 and 0x91 refresh it while a cancel (2) does not. The AI callers treat any of bits 0x60 as failure (ai_DispatchPrivilege:54, ai_ExecuteAmtAction:64): 0x20 for an actor that cannot act, 0x60 for a missing target. No reader of bits 0x10 or 1 was found in the sources that call gm_CheckPrivilege.",
+    "Status bits as their readers use them: gm_HandleVerhoerMode2Privilege ORs the code into its answer (2 or 10). d2_ShowPrivilegien (GOLDTL 0x005d4a20, RELOC) tests bit 0x80 after a player privilege call and then rebuilds the list (d2_ShowPrivilegien:180), so 0x81 and 0x91 refresh it while a cancel (2) does not. The AI callers treat any of bits 0x60 as failure (ai_DispatchPrivilege:54, ai_ExecuteAmtAction:64): 0x20 for an actor that cannot act, 0x60 for a missing target. No reader of bits 0x10 or 1 was found in the sources that call gm_CheckPrivilege.",
     "ui-d2-verhoer-dialog documents the sibling d2_OpenVerhoerDialog with office group 4.",
     "Field +0x194 holds the action points; he_StartDuellChallenge takes 4 of them when the mode is not 0."
   ]

@@ -73,7 +73,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(entity, 8) is nonzero: the player has at least 8 action points. Otherwise it shows text 0x74 in a message box."
+      "doc": "sv_CompareSpielerAps(entity, 8) is nonzero: the player has at least 8 action points. Otherwise it shows text 0x74 in a message box."
     },
     {
       "name": "slot_arg",
@@ -266,7 +266,7 @@
         "amt_SendOfficeCommand",
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "returns": "0x10",
@@ -281,7 +281,7 @@
         "ret = 0x81"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "returns": "0x81",
       "doc": "The player already interrogated someone this round; a message box says so.",
@@ -337,7 +337,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The confirmation form opens with the name of the target.",
@@ -355,13 +355,13 @@
         "ret = 0x91"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "amt_SendOfficeCommand",
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "d2_DestroyForm"
       ],
@@ -377,8 +377,8 @@
       "src": "gm_HandleVerhoer:72",
       "guard": "!blocker_ok",
       "calls": [
-        "d2_CheckActionBlocker",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerAps",
+        "sv_MessageBox"
       ]
     },
     {

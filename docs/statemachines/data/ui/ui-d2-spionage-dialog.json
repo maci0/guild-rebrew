@@ -37,7 +37,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_ShowModalMessageBox(text 0x42c1, 0x101) returned nonzero."
+      "doc": "sv_MessageBox(text 0x42c1, 0x101) returned nonzero."
     },
     {
       "name": "target_valid",
@@ -51,7 +51,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local slot, price, town) is nonzero."
+      "doc": "sv_CompareSpielerWaehrung(local slot, price, town) is nonzero."
     },
     {
       "name": "gauge",
@@ -177,8 +177,8 @@
       ],
       "src": "0x005bf5c5",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox",
+        "io_sprintf",
+        "sv_MessageBox",
         "cm_SendSetHE"
       ],
       "doc": "This person is already being spied on. The player is asked whether to end that mission, and on yes it is ended. Question text 0x42c1 with flags 0x101. On yes the action's time field is set to gm_GameTime and its pending command id is the cm_SendSetHE(-1, action) result (0x005bf66d)."
@@ -189,8 +189,8 @@
       "guard": "running_count >= 5",
       "src": "0x005bf5d5",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player already runs five spy missions, the maximum. Text 0x42c0 says so with the limit 5, flags 0x104."
     },
@@ -233,13 +233,13 @@
       ],
       "src": "0x005bf8b2",
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "cm_SendLogAction",
         "d2_GetControlValue",
         "cm_SendCopyEntityData",
         "cm_SendTraceEnd",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player can afford the price: the spy order goes to the server and a confirmation message is shown. Packet: type 0x18, +8 local entity id, +0xc -1, +0x36 2, +0x70 target id, +0x58 id of the building at slot +0x170 or -1, +0x90 price, +0x94 gauge. Then message text 0x42bf with flags 0x100."
     },
@@ -250,10 +250,10 @@
       "guard": "target_valid && !can_pay",
       "src": "0x005bf8bc",
       "calls": [
-        "gm_CheckEntityStock",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerWaehrung",
+        "sv_MessageBox"
       ],
-      "doc": "The player cannot afford the price. gm_CheckEntityStock shows text 0x75 (\"You do not have sufficient %w!\") with the currency item and returns 0; nothing is sent and the dialog stays open."
+      "doc": "The player cannot afford the price. sv_CompareSpielerWaehrung shows text 0x75 (\"You do not have sufficient %w!\") with the currency item and returns 0; nothing is sent and the dialog stays open."
     },
     {
       "from": "open",
@@ -298,7 +298,7 @@
   ],
   "notes": [
     "The GOLDTL listing of 0x005bf580 was read in full and has the same control flow as the C body.",
-    "A confirm press without enough money falls through to the cancel button compare at 0x005bf987, which does not match. gm_CheckEntityStock (0x00526010, RELOC) shows text 0x75 \"You do not have sufficient %w!\" for the currency item (byte 0x773d75) before it returns 0.",
+    "A confirm press without enough money falls through to the cancel button compare at 0x005bf987, which does not match. sv_CompareSpielerWaehrung (0x00526010, RELOC) shows text 0x75 \"You do not have sufficient %w!\" for the currency item (byte 0x773d75) before it returns 0.",
     "The float constants 0.33, 1.0 and 0.005 are the single precision values at 0x664188, 0x6628a0 and 0x664138 in the GOLDTL image, loaded at 0x005bf7e3, 0x005bf7ec, 0x005bf813 and 0x005bf82a."
   ]
 }

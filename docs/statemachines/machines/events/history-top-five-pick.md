@@ -55,7 +55,7 @@ stateDiagram-v2
 | 4 | Collecting the richest | person | `eligible && richer` | Collecting the richest | The person enters the list, the poorest of the five drops out and the list is sorted again. | `listed = min(listed + 1, 5)` | `gm_CalcPersonWealth` `hst_IsCandidateUnlisted` | `hst_HandleRndReich:106` |
 | 5 | Collecting the richest | person |  | Collecting the richest | The person is too poor, has the wrong profession or already plays a part in an entry. |  |  | `hst_HandleRndReich:103` |
 | 6 | Collecting the richest | end | `listed == 0` | Nobody found | Nobody in town qualifies. | returns `0` |  | `hst_HandleRndReich:122` |
-| 7 | Collecting the richest | end |  | Name written | One of the five places is drawn at random and that person named, so it is not always the richest. | `saved = mode == 0`<br>returns `1` | `gm_RandomMod` `io_FormatTextBuffer` | `hst_HandleRndReich:125` |
+| 7 | Collecting the richest | end |  | Name written | One of the five places is drawn at random and that person named, so it is not always the richest. | `saved = mode == 0`<br>returns `1` | `gm_RandomMod` `io_sprintf` | `hst_HandleRndReich:125` |
 
 ## Events
 

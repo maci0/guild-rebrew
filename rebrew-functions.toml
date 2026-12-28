@@ -47276,11 +47276,11 @@ updated_by = ""
 ["GOLD.0x0042c3b0"]
 size = 125
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "io_SelectDelimitedString"
-symbol = "_io_SelectDelimitedString"
+name = "io_GetCase"
+symbol = "_io_GetCase"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
@@ -47331,11 +47331,11 @@ updated_by = "test"
 ["GOLD.0x0042c430"]
 size = 72
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_SkipLeadingSpaces"
-symbol = "_txt_SkipLeadingSpaces"
+name = "io_Ltrim"
+symbol = "_io_Ltrim"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
@@ -47442,12 +47442,12 @@ kind = "FUNCTION"
 ["GOLD.0x0042c480"]
 size = 48
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_txt_TrimTrailingSpaces"
+symbol = "_io_Rtrim"
 kind = "FUNCTION"
-name = "txt_TrimTrailingSpaces"
+name = "io_Rtrim"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
 
@@ -47476,11 +47476,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x0042c4b0"]
 size = 1173
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_ParseTextVariants"
-symbol = "_txt_ParseTextVariants"
+name = "io_ParseSubstitution"
+symbol = "_io_ParseSubstitution"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
@@ -47835,11 +47835,11 @@ updated_by = "test"
 ["GOLD.0x0042e2a0"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_ReleaseTextBanks"
-symbol = "_txt_ReleaseTextBanks"
+name = "io_CloseText"
+symbol = "_io_CloseText"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
@@ -47934,11 +47934,11 @@ kind = "FUNCTION"
 ["GOLD.0x0042e2e0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_FindTextBank"
-symbol = "_txt_FindTextBank"
+name = "io_GetTextFile"
+symbol = "_io_GetTextFile"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_text.c"
@@ -48033,12 +48033,12 @@ kind = "FUNCTION"
 ["GOLD.0x0042e320"]
 size = 60
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_txt_ReleaseTextBank"
+symbol = "_io_FreeTextFile"
 kind = "FUNCTION"
-name = "txt_ReleaseTextBank"
+name = "io_FreeTextFile"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 
@@ -252988,12 +252988,12 @@ measured_at = "2026-12-27T14:12:29+00:00"
 ["GOLD.0x00514390"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-symbol = "_io_CopyTrailingDigits"
+symbol = "_io_GetDigitString"
 kind = "FUNCTION"
-name = "io_CopyTrailingDigits"
+name = "io_GetDigitString"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
@@ -253022,11 +253022,11 @@ measured_at = "2026-12-27T14:12:29+00:00"
 ["GOLD.0x00514400"]
 size = 2752
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "gm_FormatEntityTitleAndName"
-symbol = "_gm_FormatEntityTitleAndName"
+name = "io_SpielerName"
+symbol = "_io_SpielerName"
 kind = "FUNCTION"
 similarity = 97.822623
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
@@ -253134,11 +253134,11 @@ updated_by = "test"
 ["GOLD.0x00514ec0"]
 size = 2756
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_FormatEntityNameMarkup"
-symbol = "_io_FormatEntityNameMarkup"
+name = "io_SpielerNameMitUmbruch"
+symbol = "_io_SpielerNameMitUmbruch"
 kind = "FUNCTION"
 similarity = 98.199152
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
@@ -253241,11 +253241,11 @@ updated_by = "test"
 size = 7527
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x00519190. io_Text-family GUI text expansion and append. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.793176 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_AppendText"
-symbol = "_io_AppendText"
+name = "io_Text"
+symbol = "_io_Text"
 kind = "FUNCTION"
 similarity = 98.056344
 moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
@@ -253353,11 +253353,11 @@ updated_by = "verify"
 size = 6455
 status = "RELOC"
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_FormatTextBuffer"
-symbol = "_io_FormatTextBuffer"
+name = "io_sprintf"
+symbol = "_io_sprintf"
 kind = "FUNCTION"
 similarity = 98.037216
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
@@ -257395,12 +257395,12 @@ kind = "FUNCTION"
 ["GOLD.0x00520fc0"]
 size = 75
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_CheckActionBlocker"
+symbol = "_sv_CompareSpielerAps"
 kind = "FUNCTION"
-name = "d2_CheckActionBlocker"
+name = "sv_CompareSpielerAps"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckActionBlocker.c"
 
@@ -257441,12 +257441,12 @@ updated_by = "test"
 ["GOLD.0x00521010"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_CheckOwnerBlocked"
+symbol = "_sv_MeisterAktiv"
 kind = "FUNCTION"
-name = "d2_CheckOwnerBlocked"
+name = "sv_MeisterAktiv"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckOwnerBlocked.c"
 
@@ -257475,12 +257475,12 @@ measured_at = "2026-12-27T14:12:30+00:00"
 ["GOLD.0x00521070"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_gm_CheckEntityStock"
+symbol = "_sv_CompareSpielerWaehrung"
 kind = "FUNCTION"
-name = "gm_CheckEntityStock"
+name = "sv_CompareSpielerWaehrung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEntityStock.c"
 
@@ -257509,12 +257509,12 @@ measured_at = "2026-12-27T14:12:30+00:00"
 ["GOLD.0x005210d0"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_CheckFundsAndNotify"
+symbol = "_sv_CompareInventarBarvermoegen"
 kind = "FUNCTION"
-name = "d2_CheckFundsAndNotify"
+name = "sv_CompareInventarBarvermoegen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckFundsAndNotify.c"
 
@@ -257555,10 +257555,10 @@ updated_by = "test"
 ["GOLD.0x00521180"]
 size = 697
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
-symbol = "_d2_ShowModalMessageBox"
-name = "d2_ShowModalMessageBox"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
+symbol = "_sv_MessageBox"
+name = "sv_MessageBox"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
 similarity = 100.0
@@ -257655,10 +257655,10 @@ kind = "FUNCTION"
 ["GOLD.0x00521440"]
 size = 644
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
-symbol = "_d2_ShowGreenMessageBox"
-name = "d2_ShowGreenMessageBox"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
+symbol = "_sv_MessageBoxGreen"
+name = "sv_MessageBoxGreen"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
 similarity = 100.0
@@ -257755,11 +257755,11 @@ kind = "FUNCTION"
 ["GOLD.0x005216d0"]
 size = 607
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_RunMessageBox"
-symbol = "_d2_RunMessageBox"
+name = "sv_MessageBoxMaster"
+symbol = "_sv_MessageBoxMaster"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMessageBox.c"
@@ -257855,12 +257855,12 @@ kind = "FUNCTION"
 ["GOLD.0x00521930"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_OpenMessageBox"
+symbol = "_sv_AlertBox"
 kind = "FUNCTION"
-name = "d2_OpenMessageBox"
+name = "sv_AlertBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenMessageBox.c"
 
@@ -258107,11 +258107,11 @@ updated_by = "test"
 ["GOLD.0x00521c50"]
 size = 607
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_UpdateProgressOverlay"
-symbol = "_d2_UpdateProgressOverlay"
+name = "sv_HandleLoadingProgress"
+symbol = "_sv_HandleLoadingProgress"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c"
@@ -258213,11 +258213,11 @@ updated_by = "test"
 ["GOLD.0x00521eb0"]
 size = 464
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:52:31+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_InitHudPanels"
-name = "d2_InitHudPanels"
+symbol = "_sv_OpenPanel"
+name = "sv_OpenPanel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_InitHudPanels.c"
@@ -266161,11 +266161,11 @@ measured_at = "2026-12-27T14:12:30+00:00"
 ["GOLD.0x0052f390"]
 size = 452
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_OpenJournalBook"
-symbol = "_d2_OpenJournalBook"
+name = "sv_OpenBook"
+symbol = "_sv_OpenBook"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenJournalBook.c"
@@ -266267,11 +266267,11 @@ updated_by = "test"
 ["GOLD.0x0052f560"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d3_CloseBookPagerDialog"
-symbol = "_d3_CloseBookPagerDialog"
+name = "sv_CloseBook"
+symbol = "_sv_CloseBook"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CloseBookPagerDialog.c"
@@ -266406,12 +266406,12 @@ measured_at = "2026-12-27T14:12:30+00:00"
 ["GOLD.0x0052f740"]
 size = 727
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_TurnBookPages"
+symbol = "_sv_ChangeBookPage"
 kind = "FUNCTION"
-name = "d2_TurnBookPages"
+name = "sv_ChangeBookPage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPages.c"
 
@@ -266440,12 +266440,12 @@ measured_at = "2026-12-27T14:12:30+00:00"
 ["GOLD.0x0052fa20"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_TurnBookPagesForward"
+symbol = "_sv_NextBookPage"
 kind = "FUNCTION"
-name = "d2_TurnBookPagesForward"
+name = "sv_NextBookPage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPagesForward.c"
 
@@ -266474,11 +266474,11 @@ measured_at = "2026-12-27T14:12:30+00:00"
 ["GOLD.0x0052fa30"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_TurnBookPagesBack"
-symbol = "_d2_TurnBookPagesBack"
+name = "sv_PrevBookPage"
+symbol = "_sv_PrevBookPage"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPagesBack.c"
@@ -266545,11 +266545,11 @@ kind = "FUNCTION"
 ["GOLD.0x0052fa40"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CreateScrollPerga"
-symbol = "_d2_CreateScrollPerga"
+name = "sv_OpenScrollPerga"
+symbol = "_sv_OpenScrollPerga"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
@@ -266651,12 +266651,12 @@ updated_by = "test"
 ["GOLD.0x0052fac0"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_DestroyScrollPerga"
+symbol = "_sv_CloseScrollPerga"
 kind = "FUNCTION"
-name = "d2_DestroyScrollPerga"
+name = "sv_CloseScrollPerga"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DestroyScrollPerga.c"
 
@@ -266685,11 +266685,11 @@ measured_at = "2026-12-27T14:12:30+00:00"
 ["GOLD.0x0052fb00"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_UpdateScrollPerga"
-symbol = "_d2_UpdateScrollPerga"
+name = "sv_UpdateScrollPerga"
+symbol = "_sv_UpdateScrollPerga"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
@@ -393159,12 +393159,12 @@ symbol = "_AIL_get_timer_highest_delay@0"
 ["GOLDDE.0x0042c3b0"]
 size = 125
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "io_SelectDelimitedString"
+name = "io_GetCase"
 kind = "FUNCTION"
-symbol = "_io_SelectDelimitedString"
+symbol = "_io_GetCase"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
 
@@ -393193,12 +393193,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x0042c430"]
 size = 72
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_SkipLeadingSpaces"
+name = "io_Ltrim"
 kind = "FUNCTION"
-symbol = "_txt_SkipLeadingSpaces"
+symbol = "_io_Ltrim"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
 
@@ -393227,12 +393227,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x0042c480"]
 size = 48
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_TrimTrailingSpaces"
+name = "io_Rtrim"
 kind = "FUNCTION"
-symbol = "_txt_TrimTrailingSpaces"
+symbol = "_io_Rtrim"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
 
@@ -393261,12 +393261,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x0042c4b0"]
 size = 1173
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_ParseTextVariants"
+name = "io_ParseSubstitution"
 kind = "FUNCTION"
-symbol = "_txt_ParseTextVariants"
+symbol = "_io_ParseSubstitution"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
 
@@ -393403,12 +393403,12 @@ updated_by = "test"
 ["GOLDDE.0x0042e2a0"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_ReleaseTextBanks"
+name = "io_CloseText"
 kind = "FUNCTION"
-symbol = "_txt_ReleaseTextBanks"
+symbol = "_io_CloseText"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
 
@@ -393437,12 +393437,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x0042e2e0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_FindTextBank"
+name = "io_GetTextFile"
 kind = "FUNCTION"
-symbol = "_txt_FindTextBank"
+symbol = "_io_GetTextFile"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
@@ -393471,12 +393471,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x0042e320"]
 size = 60
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_ReleaseTextBank"
+name = "io_FreeTextFile"
 kind = "FUNCTION"
-symbol = "_txt_ReleaseTextBank"
+symbol = "_io_FreeTextFile"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 
@@ -486635,12 +486635,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00514360"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_CopyTrailingDigits"
+name = "io_GetDigitString"
 kind = "FUNCTION"
-symbol = "_io_CopyTrailingDigits"
+symbol = "_io_GetDigitString"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
@@ -486669,12 +486669,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x005143d0"]
 size = 2752
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "gm_FormatEntityTitleAndName"
+name = "io_SpielerName"
 kind = "FUNCTION"
-symbol = "_gm_FormatEntityTitleAndName"
+symbol = "_io_SpielerName"
 similarity = 98.24
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
@@ -486709,12 +486709,12 @@ updated_by = "test"
 ["GOLDDE.0x00514e90"]
 size = 2756
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_FormatEntityNameMarkup"
+name = "io_SpielerNameMitUmbruch"
 kind = "FUNCTION"
-symbol = "_io_FormatEntityNameMarkup"
+symbol = "_io_SpielerNameMitUmbruch"
 similarity = 97.991543
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
@@ -486743,12 +486743,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00515960"]
 size = 7527
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_AppendText"
+name = "io_Text"
 kind = "FUNCTION"
-symbol = "_io_AppendText"
+symbol = "_io_Text"
 similarity = 97.365602
 moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
@@ -486788,12 +486788,12 @@ updated_by = "verify"
 ["GOLDDE.0x005176d0"]
 size = 6455
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_FormatTextBuffer"
+name = "io_sprintf"
 kind = "FUNCTION"
-symbol = "_io_FormatTextBuffer"
+symbol = "_io_sprintf"
 similarity = 98.087222
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
@@ -488619,12 +488619,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00520f90"]
 size = 75
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CheckActionBlocker"
+name = "sv_CompareSpielerAps"
 kind = "FUNCTION"
-symbol = "_d2_CheckActionBlocker"
+symbol = "_sv_CompareSpielerAps"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckActionBlocker.c"
 
@@ -488653,12 +488653,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00520fe0"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CheckOwnerBlocked"
+name = "sv_MeisterAktiv"
 kind = "FUNCTION"
-symbol = "_d2_CheckOwnerBlocked"
+symbol = "_sv_MeisterAktiv"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckOwnerBlocked.c"
 
@@ -488687,12 +488687,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00521040"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "gm_CheckEntityStock"
+name = "sv_CompareSpielerWaehrung"
 kind = "FUNCTION"
-symbol = "_gm_CheckEntityStock"
+symbol = "_sv_CompareSpielerWaehrung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEntityStock.c"
 
@@ -488721,12 +488721,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x005210a0"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CheckFundsAndNotify"
+name = "sv_CompareInventarBarvermoegen"
 kind = "FUNCTION"
-symbol = "_d2_CheckFundsAndNotify"
+symbol = "_sv_CompareInventarBarvermoegen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckFundsAndNotify.c"
 
@@ -488755,12 +488755,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00521150"]
 size = 697
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_ShowModalMessageBox"
+name = "sv_MessageBox"
 kind = "FUNCTION"
-symbol = "_d2_ShowModalMessageBox"
+symbol = "_sv_MessageBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowModalMessageBox.c"
 
@@ -488789,12 +488789,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00521410"]
 size = 644
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_ShowGreenMessageBox"
+name = "sv_MessageBoxGreen"
 kind = "FUNCTION"
-symbol = "_d2_ShowGreenMessageBox"
+symbol = "_sv_MessageBoxGreen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowGreenMessageBox.c"
 
@@ -488823,12 +488823,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x005216a0"]
 size = 607
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_RunMessageBox"
+name = "sv_MessageBoxMaster"
 kind = "FUNCTION"
-symbol = "_d2_RunMessageBox"
+symbol = "_sv_MessageBoxMaster"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMessageBox.c"
 
@@ -488857,12 +488857,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00521900"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_OpenMessageBox"
+name = "sv_AlertBox"
 kind = "FUNCTION"
-symbol = "_d2_OpenMessageBox"
+symbol = "_sv_AlertBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenMessageBox.c"
 
@@ -488965,12 +488965,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00521c10"]
 size = 607
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_UpdateProgressOverlay"
+name = "sv_HandleLoadingProgress"
 kind = "FUNCTION"
-symbol = "_d2_UpdateProgressOverlay"
+symbol = "_sv_HandleLoadingProgress"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c"
 
@@ -488999,12 +488999,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00521e70"]
 size = 464
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:52:31+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_InitHudPanels"
+name = "sv_OpenPanel"
 kind = "FUNCTION"
-symbol = "_d2_InitHudPanels"
+symbol = "_sv_OpenPanel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_InitHudPanels.c"
 
@@ -492557,12 +492557,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0052f360"]
 size = 452
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_OpenJournalBook"
+name = "sv_OpenBook"
 kind = "FUNCTION"
-symbol = "_d2_OpenJournalBook"
+symbol = "_sv_OpenBook"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenJournalBook.c"
 
@@ -492591,12 +492591,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0052f530"]
 size = 208
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d3_CloseBookPagerDialog"
+name = "sv_CloseBook"
 kind = "FUNCTION"
-symbol = "_d3_CloseBookPagerDialog"
+symbol = "_sv_CloseBook"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CloseBookPagerDialog.c"
 
@@ -492659,12 +492659,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0052f710"]
 size = 727
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_TurnBookPages"
+name = "sv_ChangeBookPage"
 kind = "FUNCTION"
-symbol = "_d2_TurnBookPages"
+symbol = "_sv_ChangeBookPage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPages.c"
 
@@ -492693,12 +492693,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0052f9f0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_TurnBookPagesForward"
+name = "sv_NextBookPage"
 kind = "FUNCTION"
-symbol = "_d2_TurnBookPagesForward"
+symbol = "_sv_NextBookPage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPagesForward.c"
 
@@ -492727,12 +492727,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0052fa00"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_TurnBookPagesBack"
+name = "sv_PrevBookPage"
 kind = "FUNCTION"
-symbol = "_d2_TurnBookPagesBack"
+symbol = "_sv_PrevBookPage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPagesBack.c"
 
@@ -492761,12 +492761,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0052fa10"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CreateScrollPerga"
+name = "sv_OpenScrollPerga"
 kind = "FUNCTION"
-symbol = "_d2_CreateScrollPerga"
+symbol = "_sv_OpenScrollPerga"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
@@ -492795,12 +492795,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0052fa90"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_DestroyScrollPerga"
+name = "sv_CloseScrollPerga"
 kind = "FUNCTION"
-symbol = "_d2_DestroyScrollPerga"
+symbol = "_sv_CloseScrollPerga"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DestroyScrollPerga.c"
 
@@ -492829,12 +492829,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0052fad0"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_UpdateScrollPerga"
+name = "sv_UpdateScrollPerga"
 kind = "FUNCTION"
-symbol = "_d2_UpdateScrollPerga"
+symbol = "_sv_UpdateScrollPerga"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
@@ -560497,12 +560497,12 @@ updated_by = "verify"
 ["GOLDDETL.0x004256a0"]
 size = 125
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "io_SelectDelimitedString"
+name = "io_GetCase"
 kind = "FUNCTION"
-symbol = "_io_SelectDelimitedString"
+symbol = "_io_GetCase"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
 
@@ -560537,12 +560537,12 @@ updated_by = "test"
 ["GOLDDETL.0x00425720"]
 size = 72
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_SkipLeadingSpaces"
+name = "io_Ltrim"
 kind = "FUNCTION"
-symbol = "_txt_SkipLeadingSpaces"
+symbol = "_io_Ltrim"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
 
@@ -560571,12 +560571,12 @@ measured_at = "2026-12-27T14:09:27+00:00"
 ["GOLDDETL.0x00425770"]
 size = 48
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_TrimTrailingSpaces"
+name = "io_Rtrim"
 kind = "FUNCTION"
-symbol = "_txt_TrimTrailingSpaces"
+symbol = "_io_Rtrim"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
 
@@ -560605,12 +560605,12 @@ measured_at = "2026-12-27T14:09:27+00:00"
 ["GOLDDETL.0x004257a0"]
 size = 1173
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_ParseTextVariants"
+name = "io_ParseSubstitution"
 kind = "FUNCTION"
-symbol = "_txt_ParseTextVariants"
+symbol = "_io_ParseSubstitution"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
 
@@ -560758,12 +560758,12 @@ updated_by = "test"
 ["GOLDDETL.0x00427590"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_ReleaseTextBanks"
+name = "io_CloseText"
 kind = "FUNCTION"
-symbol = "_txt_ReleaseTextBanks"
+symbol = "_io_CloseText"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
 
@@ -560792,12 +560792,12 @@ measured_at = "2026-12-27T14:09:27+00:00"
 ["GOLDDETL.0x004275d0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_FindTextBank"
+name = "io_GetTextFile"
 kind = "FUNCTION"
-symbol = "_txt_FindTextBank"
+symbol = "_io_GetTextFile"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
@@ -560826,12 +560826,12 @@ measured_at = "2026-12-27T14:09:27+00:00"
 ["GOLDDETL.0x00427610"]
 size = 60
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-name = "txt_ReleaseTextBank"
+name = "io_FreeTextFile"
 kind = "FUNCTION"
-symbol = "_txt_ReleaseTextBank"
+symbol = "_io_FreeTextFile"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 
@@ -654388,12 +654388,12 @@ measured_at = "2026-12-27T14:09:45+00:00"
 ["GOLDDETL.0x00502600"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_CopyTrailingDigits"
+name = "io_GetDigitString"
 kind = "FUNCTION"
-symbol = "_io_CopyTrailingDigits"
+symbol = "_io_GetDigitString"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
@@ -654422,12 +654422,12 @@ measured_at = "2026-12-27T14:09:45+00:00"
 ["GOLDDETL.0x00502670"]
 size = 2752
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "gm_FormatEntityTitleAndName"
+name = "io_SpielerName"
 kind = "FUNCTION"
-symbol = "_gm_FormatEntityTitleAndName"
+symbol = "_io_SpielerName"
 similarity = 98.344901
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
@@ -654462,12 +654462,12 @@ updated_by = "test"
 ["GOLDDETL.0x00503130"]
 size = 2756
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_FormatEntityNameMarkup"
+name = "io_SpielerNameMitUmbruch"
 kind = "FUNCTION"
-symbol = "_io_FormatEntityNameMarkup"
+symbol = "_io_SpielerNameMitUmbruch"
 similarity = 98.407643
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
@@ -654508,11 +654508,11 @@ updated_by = "test"
 ["GOLDDETL.0x00503c00"]
 size = 7527
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_AppendText"
-symbol = "_io_AppendText"
+name = "io_Text"
+symbol = "_io_Text"
 kind = "FUNCTION"
 similarity = 97.727272
 moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
@@ -654581,12 +654581,12 @@ updated_by = "test"
 ["GOLDDETL.0x00505970"]
 size = 6455
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:32:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-name = "io_FormatTextBuffer"
+name = "io_sprintf"
 kind = "FUNCTION"
-symbol = "_io_FormatTextBuffer"
+symbol = "_io_sprintf"
 similarity = 97.962302
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
@@ -656480,12 +656480,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050f220"]
 size = 75
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CheckActionBlocker"
+name = "sv_CompareSpielerAps"
 kind = "FUNCTION"
-symbol = "_d2_CheckActionBlocker"
+symbol = "_sv_CompareSpielerAps"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckActionBlocker.c"
 
@@ -656514,12 +656514,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050f270"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CheckOwnerBlocked"
+name = "sv_MeisterAktiv"
 kind = "FUNCTION"
-symbol = "_d2_CheckOwnerBlocked"
+symbol = "_sv_MeisterAktiv"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckOwnerBlocked.c"
 
@@ -656548,12 +656548,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050f2d0"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "gm_CheckEntityStock"
+name = "sv_CompareSpielerWaehrung"
 kind = "FUNCTION"
-symbol = "_gm_CheckEntityStock"
+symbol = "_sv_CompareSpielerWaehrung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEntityStock.c"
 
@@ -656582,12 +656582,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050f330"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CheckFundsAndNotify"
+name = "sv_CompareInventarBarvermoegen"
 kind = "FUNCTION"
-symbol = "_d2_CheckFundsAndNotify"
+symbol = "_sv_CompareInventarBarvermoegen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CheckFundsAndNotify.c"
 
@@ -656616,12 +656616,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050f3e0"]
 size = 683
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_ShowModalMessageBox"
+name = "sv_MessageBox"
 kind = "FUNCTION"
-symbol = "_d2_ShowModalMessageBox"
+symbol = "_sv_MessageBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowModalMessageBox.c"
 
@@ -656650,12 +656650,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050f690"]
 size = 652
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_ShowGreenMessageBox"
+name = "sv_MessageBoxGreen"
 kind = "FUNCTION"
-symbol = "_d2_ShowGreenMessageBox"
+symbol = "_sv_MessageBoxGreen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowGreenMessageBox.c"
 
@@ -656684,12 +656684,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050f920"]
 size = 601
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_RunMessageBox"
+name = "sv_MessageBoxMaster"
 kind = "FUNCTION"
-symbol = "_d2_RunMessageBox"
+symbol = "_sv_MessageBoxMaster"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_RunMessageBox.c"
 
@@ -656718,12 +656718,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050fb80"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_OpenMessageBox"
+name = "sv_AlertBox"
 kind = "FUNCTION"
-symbol = "_d2_OpenMessageBox"
+symbol = "_sv_AlertBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenMessageBox.c"
 
@@ -656826,12 +656826,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050fea0"]
 size = 435
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_UpdateProgressOverlay"
+name = "sv_HandleLoadingProgress"
 kind = "FUNCTION"
-symbol = "_d2_UpdateProgressOverlay"
+symbol = "_sv_HandleLoadingProgress"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c"
 
@@ -656861,12 +656861,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 size = 591
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:52:31+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_InitHudPanels"
+name = "sv_OpenPanel"
 kind = "FUNCTION"
-symbol = "_d2_InitHudPanels"
+symbol = "_sv_OpenPanel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_InitHudPanels.c"
 
@@ -660486,12 +660486,12 @@ measured_at = "2026-12-27T14:09:48+00:00"
 ["GOLDDETL.0x0051d530"]
 size = 741
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_OpenJournalBook"
+name = "sv_OpenBook"
 kind = "FUNCTION"
-symbol = "_d2_OpenJournalBook"
+symbol = "_sv_OpenBook"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenJournalBook.c"
 
@@ -660532,12 +660532,12 @@ updated_by = "test"
 ["GOLDDETL.0x0051d820"]
 size = 404
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d3_CloseBookPagerDialog"
+name = "sv_CloseBook"
 kind = "FUNCTION"
-symbol = "_d3_CloseBookPagerDialog"
+symbol = "_sv_CloseBook"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CloseBookPagerDialog.c"
 
@@ -660600,12 +660600,12 @@ measured_at = "2026-12-27T14:09:48+00:00"
 ["GOLDDETL.0x0051dad0"]
 size = 727
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_TurnBookPages"
+name = "sv_ChangeBookPage"
 kind = "FUNCTION"
-symbol = "_d2_TurnBookPages"
+symbol = "_sv_ChangeBookPage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPages.c"
 
@@ -660634,12 +660634,12 @@ measured_at = "2026-12-27T14:09:48+00:00"
 ["GOLDDETL.0x0051ddb0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_TurnBookPagesForward"
+name = "sv_NextBookPage"
 kind = "FUNCTION"
-symbol = "_d2_TurnBookPagesForward"
+symbol = "_sv_NextBookPage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPagesForward.c"
 
@@ -660668,12 +660668,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051ddc0"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_TurnBookPagesBack"
+name = "sv_PrevBookPage"
 kind = "FUNCTION"
-symbol = "_d2_TurnBookPagesBack"
+symbol = "_sv_PrevBookPage"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPagesBack.c"
 
@@ -660702,12 +660702,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051ddd0"]
 size = 125
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_CreateScrollPerga"
+name = "sv_OpenScrollPerga"
 kind = "FUNCTION"
-symbol = "_d2_CreateScrollPerga"
+symbol = "_sv_OpenScrollPerga"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
@@ -660736,12 +660736,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051de50"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_DestroyScrollPerga"
+name = "sv_CloseScrollPerga"
 kind = "FUNCTION"
-symbol = "_d2_DestroyScrollPerga"
+symbol = "_sv_CloseScrollPerga"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DestroyScrollPerga.c"
 
@@ -660770,12 +660770,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051de90"]
 size = 121
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_UpdateScrollPerga"
+name = "sv_UpdateScrollPerga"
 kind = "FUNCTION"
-symbol = "_d2_UpdateScrollPerga"
+symbol = "_sv_UpdateScrollPerga"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
@@ -764401,11 +764401,11 @@ updated_by = "verify"
 ["GOLDTL.0x0042b2f0"]
 size = 125
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_io_SelectDelimitedString"
-name = "io_SelectDelimitedString"
+symbol = "_io_GetCase"
+name = "io_GetCase"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c"
@@ -764523,12 +764523,12 @@ updated_by = "verify"
 ["GOLDTL.0x0042b790"]
 size = 72
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_txt_SkipLeadingSpaces"
+symbol = "_io_Ltrim"
 kind = "FUNCTION"
-name = "txt_SkipLeadingSpaces"
+name = "io_Ltrim"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c"
 
@@ -764557,12 +764557,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x0042b7e0"]
 size = 48
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_txt_TrimTrailingSpaces"
+symbol = "_io_Rtrim"
 kind = "FUNCTION"
-name = "txt_TrimTrailingSpaces"
+name = "io_Rtrim"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c"
 
@@ -764591,11 +764591,11 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x0042b810"]
 size = 1173
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_txt_ParseTextVariants"
-name = "txt_ParseTextVariants"
+symbol = "_io_ParseSubstitution"
+name = "io_ParseSubstitution"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/vfs/txt_ParseTextVariants.c"
 
@@ -764836,12 +764836,12 @@ updated_by = "verify"
 ["GOLDTL.0x0042d5f0"]
 size = 54
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_txt_ReleaseTextBanks"
+symbol = "_io_CloseText"
 kind = "FUNCTION"
-name = "txt_ReleaseTextBanks"
+name = "io_CloseText"
 moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBanks.c"
 
 ["GOLDTL.0x0042d5f0".verification]
@@ -764871,12 +764871,12 @@ updated_by = "verify"
 ["GOLDTL.0x0042d630"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_txt_FindTextBank"
+symbol = "_io_GetTextFile"
 kind = "FUNCTION"
-name = "txt_FindTextBank"
+name = "io_GetTextFile"
 moved_from = "src/Develop/Units/vfs/vfs_text.c"
 
 ["GOLDTL.0x0042d630".verification]
@@ -764906,12 +764906,12 @@ updated_by = "verify"
 ["GOLDTL.0x0042d670"]
 size = 60
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/Units/text/text.c"
-symbol = "_txt_ReleaseTextBank"
+symbol = "_io_FreeTextFile"
 kind = "FUNCTION"
-name = "txt_ReleaseTextBank"
+name = "io_FreeTextFile"
 moved_from = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 
 ["GOLDTL.0x0042d670".verification]
@@ -912086,12 +912086,12 @@ updated_by = "verify"
 ["GOLDTL.0x00517b90"]
 size = 109
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-symbol = "_io_CopyTrailingDigits"
+symbol = "_io_GetDigitString"
 kind = "FUNCTION"
-name = "io_CopyTrailingDigits"
+name = "io_GetDigitString"
 moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLDTL.0x00517b90".verification]
@@ -912121,11 +912121,11 @@ updated_by = "verify"
 ["GOLDTL.0x00517c00"]
 size = 2752
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-symbol = "_gm_FormatEntityTitleAndName"
-name = "gm_FormatEntityTitleAndName"
+symbol = "_io_SpielerName"
+name = "io_SpielerName"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
@@ -912168,11 +912168,11 @@ updated_by = "verify"
 ["GOLDTL.0x005186c0"]
 size = 2756
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-symbol = "_io_FormatEntityNameMarkup"
-name = "io_FormatEntityNameMarkup"
+symbol = "_io_SpielerNameMitUmbruch"
+name = "io_SpielerNameMitUmbruch"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
@@ -912222,11 +912222,11 @@ updated_by = "verify"
 size = 7527
 status = "EXACT"
 note = "Goal63 native mapping. io_Text-family GUI text expansion and append. Resolves a text ID or literal, expands percent/dollar/brace markup in a 0x17d0-scale temporary buffer, appends to the selected text-box storage and schedules redraw. Exact original identifier is not unique from the repeated io_Text diagnostics. Evidence: 0x519ce3 -> io_Text(): too many icons before redraw!. retain fcn_00519190; role mapping only. Gold counterpart GOLD.0x00515990, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.793176 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
-name = "io_AppendText"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
+name = "io_Text"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-symbol = "_io_AppendText"
+symbol = "_io_Text"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
@@ -912300,11 +912300,11 @@ updated_by = "verify"
 size = 6455
 status = "EXACT"
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
-name = "io_FormatTextBuffer"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
+name = "io_sprintf"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-symbol = "_io_FormatTextBuffer"
+symbol = "_io_sprintf"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
@@ -912360,11 +912360,11 @@ updated_by = "verify"
 size = 6043
 status = "EXACT"
 note = "Goal63 native mapping. io_Text-family player-name/template text append. Uses the same localized markup grammar and GUI append/redraw state, plus Spielername and a local XXXXXXXXX template/packed record. Native caller/prototype remain unestablished; Kuna loses the input register/stack relationship. No Gold counterpart was established. Evidence: 0x51d2a3 -> io_Text(): too many icons before redraw!. retain fcn_0051c840; role mapping only. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
-name = "d2_AppendPlaceholderMarkup"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
+name = "io_TextFake"
 file = "src/Develop/DieGildeAddOn/game/text_format.c"
-symbol = "_d2_AppendPlaceholderMarkup"
+symbol = "_io_TextFake"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c"
 
@@ -915073,12 +915073,12 @@ updated_by = "verify"
 ["GOLDTL.0x00525f60"]
 size = 75
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_CheckActionBlocker"
+symbol = "_sv_CompareSpielerAps"
 kind = "FUNCTION"
-name = "d2_CheckActionBlocker"
+name = "sv_CompareSpielerAps"
 moved_from = "src/Develop/Units/d2.v1/d2_CheckActionBlocker.c"
 
 ["GOLDTL.0x00525f60".verification]
@@ -915120,12 +915120,12 @@ updated_by = "verify"
 ["GOLDTL.0x00525fb0"]
 size = 89
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_CheckOwnerBlocked"
+symbol = "_sv_MeisterAktiv"
 kind = "FUNCTION"
-name = "d2_CheckOwnerBlocked"
+name = "sv_MeisterAktiv"
 moved_from = "src/Develop/Units/d2.v1/d2_CheckOwnerBlocked.c"
 
 ["GOLDTL.0x00525fb0".verification]
@@ -915155,12 +915155,12 @@ updated_by = "verify"
 ["GOLDTL.0x00526010"]
 size = 91
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_gm_CheckEntityStock"
+symbol = "_sv_CompareSpielerWaehrung"
 kind = "FUNCTION"
-name = "gm_CheckEntityStock"
+name = "sv_CompareSpielerWaehrung"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CheckEntityStock.c"
 
 ["GOLDTL.0x00526010".verification]
@@ -915190,12 +915190,12 @@ updated_by = "verify"
 ["GOLDTL.0x00526070"]
 size = 161
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_CheckFundsAndNotify"
+symbol = "_sv_CompareInventarBarvermoegen"
 kind = "FUNCTION"
-name = "d2_CheckFundsAndNotify"
+name = "sv_CompareInventarBarvermoegen"
 moved_from = "src/Develop/Units/d2.v1/d2_CheckFundsAndNotify.c"
 
 ["GOLDTL.0x00526070".verification]
@@ -915225,12 +915225,12 @@ updated_by = "verify"
 ["GOLDTL.0x00526120"]
 size = 683
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_ShowModalMessageBox"
+symbol = "_sv_MessageBox"
 kind = "FUNCTION"
-name = "d2_ShowModalMessageBox"
+name = "sv_MessageBox"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowModalMessageBox.c"
 
 ["GOLDTL.0x00526120".verification]
@@ -915260,12 +915260,12 @@ updated_by = "verify"
 ["GOLDTL.0x005263d0"]
 size = 652
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_ShowGreenMessageBox"
+symbol = "_sv_MessageBoxGreen"
 kind = "FUNCTION"
-name = "d2_ShowGreenMessageBox"
+name = "sv_MessageBoxGreen"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowGreenMessageBox.c"
 
 ["GOLDTL.0x005263d0".verification]
@@ -915295,11 +915295,11 @@ updated_by = "verify"
 ["GOLDTL.0x00526660"]
 size = 601
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_RunMessageBox"
-name = "d2_RunMessageBox"
+symbol = "_sv_MessageBoxMaster"
+name = "sv_MessageBoxMaster"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RunMessageBox.c"
 
@@ -915342,12 +915342,12 @@ updated_by = "verify"
 ["GOLDTL.0x005268c0"]
 size = 83
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_OpenMessageBox"
+symbol = "_sv_AlertBox"
 kind = "FUNCTION"
-name = "d2_OpenMessageBox"
+name = "sv_AlertBox"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenMessageBox.c"
 
 ["GOLDTL.0x005268c0".verification]
@@ -915459,12 +915459,12 @@ updated_by = "verify"
 ["GOLDTL.0x00526bf0"]
 size = 435
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_UpdateProgressOverlay"
+symbol = "_sv_HandleLoadingProgress"
 kind = "FUNCTION"
-name = "d2_UpdateProgressOverlay"
+name = "sv_HandleLoadingProgress"
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c"
 
 ["GOLDTL.0x00526bf0".verification]
@@ -915495,12 +915495,12 @@ updated_by = "verify"
 size = 591
 status = "EXACT"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:52:31+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_InitHudPanels"
+symbol = "_sv_OpenPanel"
 kind = "FUNCTION"
-name = "d2_InitHudPanels"
+name = "sv_OpenPanel"
 moved_from = "src/Develop/Units/d2.v1/d2_InitHudPanels.c"
 
 ["GOLDTL.0x00526db0".verification]
@@ -920107,11 +920107,11 @@ updated_by = "verify"
 ["GOLDTL.0x00534c40"]
 size = 741
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_OpenJournalBook"
-name = "d2_OpenJournalBook"
+symbol = "_sv_OpenBook"
+name = "sv_OpenBook"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenJournalBook.c"
 
@@ -920160,12 +920160,12 @@ updated_by = "verify"
 ["GOLDTL.0x00534f30"]
 size = 404
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d3_CloseBookPagerDialog"
+symbol = "_sv_CloseBook"
 kind = "FUNCTION"
-name = "d3_CloseBookPagerDialog"
+name = "sv_CloseBook"
 moved_from = "src/Develop/Units/d3/d3_CloseBookPagerDialog.c"
 
 ["GOLDTL.0x00534f30".verification]
@@ -920265,12 +920265,12 @@ updated_by = "verify"
 ["GOLDTL.0x00535270"]
 size = 727
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_TurnBookPages"
+symbol = "_sv_ChangeBookPage"
 kind = "FUNCTION"
-name = "d2_TurnBookPages"
+name = "sv_ChangeBookPage"
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPages.c"
 
 ["GOLDTL.0x00535270".verification]
@@ -920300,12 +920300,12 @@ updated_by = "verify"
 ["GOLDTL.0x00535550"]
 size = 16
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_TurnBookPagesForward"
+symbol = "_sv_NextBookPage"
 kind = "FUNCTION"
-name = "d2_TurnBookPagesForward"
+name = "sv_NextBookPage"
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPagesForward.c"
 
 ["GOLDTL.0x00535550".verification]
@@ -920335,12 +920335,12 @@ updated_by = "verify"
 ["GOLDTL.0x00535560"]
 size = 16
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_TurnBookPagesBack"
+symbol = "_sv_PrevBookPage"
 kind = "FUNCTION"
-name = "d2_TurnBookPagesBack"
+name = "sv_PrevBookPage"
 moved_from = "src/Develop/Units/d2.v1/d2_TurnBookPagesBack.c"
 
 ["GOLDTL.0x00535560".verification]
@@ -920370,12 +920370,12 @@ updated_by = "verify"
 ["GOLDTL.0x00535570"]
 size = 125
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_CreateScrollPerga"
+symbol = "_sv_OpenScrollPerga"
 kind = "FUNCTION"
-name = "d2_CreateScrollPerga"
+name = "sv_OpenScrollPerga"
 moved_from = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
 ["GOLDTL.0x00535570".verification]
@@ -920405,12 +920405,12 @@ updated_by = "verify"
 ["GOLDTL.0x005355f0"]
 size = 50
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_DestroyScrollPerga"
+symbol = "_sv_CloseScrollPerga"
 kind = "FUNCTION"
-name = "d2_DestroyScrollPerga"
+name = "sv_CloseScrollPerga"
 moved_from = "src/Develop/Units/d2.v1/d2_DestroyScrollPerga.c"
 
 ["GOLDTL.0x005355f0".verification]
@@ -920440,12 +920440,12 @@ updated_by = "verify"
 ["GOLDTL.0x00535630"]
 size = 121
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T12:51:42+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_d2_UpdateScrollPerga"
+symbol = "_sv_UpdateScrollPerga"
 kind = "FUNCTION"
-name = "d2_UpdateScrollPerga"
+name = "sv_UpdateScrollPerga"
 moved_from = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
 ["GOLDTL.0x00535630".verification]

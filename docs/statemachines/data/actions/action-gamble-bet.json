@@ -107,7 +107,7 @@
       "doc": "The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (he_RunGambleBet:61).",
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestMoveCredits",
         "he_FreeAction"
@@ -125,7 +125,7 @@
       "doc": "The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (he_RunGambleBet:61).",
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestMoveCredits",
         "he_FreeAction"

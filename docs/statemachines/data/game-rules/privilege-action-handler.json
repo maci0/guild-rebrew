@@ -229,7 +229,7 @@
         "label = is_player"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_FormatLawName"
       ],
       "doc": "The person asks for the own office; the local player gets the privilege name for the list.",
@@ -379,7 +379,7 @@
         "ret = 10"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_FormatLawName"
       ],
       "returns": "10",

@@ -549,7 +549,7 @@ void gm_BindBuildingSceneObjects(int sceneObject);
 void cm_RequestAllocRaum(int, int, int, int);
 void gm_AssignBuildingOwner(void*, int, int);
 void d2_SetForm(int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 void gm_RestockTownMarket(int town_index);
 int ls_WaitAndLoadNetSave(void);
 void main_PumpWindowMessages(void);
@@ -1276,7 +1276,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		}
 		d2_ReleaseOverlaySprite(fadeSprite);
 		d2_ClearScreen();
-		progressCallback = (int) d2_UpdateProgressOverlay;
+		progressCallback = (int) sv_HandleLoadingProgress;
 	}
 	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((int) gm_AdvanceGameClock)) {
 		tb_PauseFunction((int) gm_AdvanceGameClock, 1);
@@ -1415,7 +1415,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 			main_RunFrameLoop(0, flags);
 		}
 		d2_ReleaseOverlaySprite((char*) fadeSprite);
-		progressCallback = (int) d2_UpdateProgressOverlay;
+		progressCallback = (int) sv_HandleLoadingProgress;
 	}
 	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((TIMER_CALLBACK) gm_AdvanceGameClock)) {
 		tb_PauseFunction((TIMER_CALLBACK) gm_AdvanceGameClock, 1);
@@ -1565,7 +1565,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			}
 			d2_ClearScreen();
 			d2_ReleaseOverlaySprite(mode);
-			progress = ((int) d2_UpdateProgressOverlay);
+			progress = ((int) sv_HandleLoadingProgress);
 		}
 		v = d3t_GetFreeUniverse();
 		if (v == -1) {
@@ -1619,7 +1619,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		}
 		d2_ClearScreen();
 		d2_ReleaseOverlaySprite(mode);
-		progress = ((int) d2_UpdateProgressOverlay);
+		progress = ((int) sv_HandleLoadingProgress);
 	}
 	obj = *p;
 	d3_SelectSceneContext(obj, 0);
@@ -1714,7 +1714,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 				main_RunFrameLoop(0, flags);
 			}
 			d2_ReleaseOverlaySprite(mode);
-			progress = ((int) d2_UpdateProgressOverlay);
+			progress = ((int) sv_HandleLoadingProgress);
 		}
 		v = d3t_GetFreeUniverse();
 		if (v == -1) {
@@ -1767,7 +1767,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			main_RunFrameLoop(0, flags);
 		}
 		d2_ReleaseOverlaySprite(mode);
-		progress = ((int) d2_UpdateProgressOverlay);
+		progress = ((int) sv_HandleLoadingProgress);
 	}
 	obj = *p;
 	d3_SelectSceneContext(obj, 0);
@@ -3461,8 +3461,8 @@ int d2_RunCreatePlayerWizard(char* p, char* s)
 void d2_ShowNetworkLoadStatus(unsigned int message)
 {
 	d2_SetForm(*&app_RuntimeRecords.d2_LoadingScreenFormId, 2);
-	io_AppendText((char*) ((int) &str_dollar_C));
-	io_AppendText((char*) (message));
+	io_Text((char*) ((int) &str_dollar_C));
+	io_Text((char*) (message));
 	d2_RenderAndPresentFrame();
 }
 

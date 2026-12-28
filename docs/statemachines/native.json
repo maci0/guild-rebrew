@@ -841,7 +841,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004e6eb0",
   "function": "d2_ShowMessageBox",
-  "reason": "The code also fits d2_ShowModalMessageBox. The order of the functions in both programs separates the two."
+  "reason": "The code also fits sv_MessageBox. The order of the functions in both programs separates the two."
  },
  {
   "module": "GOLD",
@@ -955,7 +955,7 @@
   "size": 697,
   "verdict": "twin",
   "twin": "GOLDTL 0x00526120",
-  "function": "d2_ShowModalMessageBox",
+  "function": "sv_MessageBox",
   "reason": "The code also fits d2_ShowMessageBox. The order of the functions in both programs separates the two."
  },
  {
@@ -964,7 +964,7 @@
   "size": 644,
   "verdict": "twin",
   "twin": "GOLDTL 0x005263d0",
-  "function": "d2_ShowGreenMessageBox",
+  "function": "sv_MessageBoxGreen",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -973,7 +973,7 @@
   "size": 607,
   "verdict": "twin",
   "twin": "GOLDTL 0x00526660",
-  "function": "d2_RunMessageBox",
+  "function": "sv_MessageBoxMaster",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -3093,7 +3093,7 @@
   "size": 697,
   "verdict": "twin",
   "twin": "GOLD 0x00521180",
-  "function": "d2_ShowModalMessageBox",
+  "function": "sv_MessageBox",
   "reason": "Same size and same code; only absolute addresses and external call targets differ. Two Gold functions share this code; the address offset of the neighbouring twins (-0x30) picks this one."
  },
  {
@@ -3102,7 +3102,7 @@
   "size": 644,
   "verdict": "twin",
   "twin": "GOLD 0x00521440",
-  "function": "d2_ShowGreenMessageBox",
+  "function": "sv_MessageBoxGreen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

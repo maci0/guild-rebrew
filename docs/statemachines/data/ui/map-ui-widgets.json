@@ -138,7 +138,7 @@
       "basis": "native"
     },
     {
-      "function": "d2_AppendPlaceholderMarkup",
+      "function": "io_TextFake",
       "module": "GOLDTL",
       "va": "0x0051c840",
       "basis": "native"

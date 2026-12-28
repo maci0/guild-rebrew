@@ -238,7 +238,7 @@
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "io_AppendText",
+        "io_Text",
         "d3snd_QueueSound"
       ],
       "doc": "The player learns that his own character has a new title or citizenship, and the title takes effect. Popup SPECIAL\\TITEL (0x5fd). If f_b4 is 0 the title byte f_ac is written to character field 0xd and f_b4 becomes 1. Text by title: 9 = 0x42a3, 8 = 0x42a1, 7 = 0x429f, 2 = 0x1618 (citizenship), else 0x1617. Fanfare short for titles up to 3, medium for 4 and 5, long from 6.",
@@ -252,7 +252,7 @@
         "d2_CreateActionPopupSlot",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d3snd_QueueSound"
       ],
       "doc": "The player learns that another character has a new title or citizenship. Popup SPECIAL\\TITEL_ANDERE (0x5fe). Text by title: 9 = 0x42a4, 8 = 0x42a2, 7 = 0x42a0, 2 = 0x161b, else 0x161a.",

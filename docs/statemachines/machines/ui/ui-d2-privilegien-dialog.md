@@ -64,17 +64,17 @@ stateDiagram-v2
 | 0 | Entry checks | call | `inJail` | Privilege message shown | The player is barred from using privileges, so only the notice appears. |  | `d2_ShowPrivilegMessage` | `d2_ShowPrivilegien:25` |
 | 1 | Entry checks | call | `!tutFlag` | Returned: tutorial forbids | The tutorial does not allow the privileges book yet. |  | `d2_TutorialAllowsFlag` | `d2_ShowPrivilegien:29` |
 | 2 | Entry checks | call |  | Own privileges listed | The book opens on the player's own privileges. | `mode = 2` | `d2_DispatchTutorialInput` `d2_LoadForm` | `d2_ShowPrivilegien:37` |
-| 3 | Own privileges listed | toggle | `proxy` | Other holder's privileges listed | The player switches to the privileges of the office holder they control. | `mode = 10` |  | `d2_ShowPrivilegien:166` |
-| 4 | Other holder's privileges listed | toggle |  | Own privileges listed | The player switches back to their own privileges. | `mode = 2` |  | `d2_ShowPrivilegien:166` |
+| 3 | Own privileges listed | toggle | `proxy` | Other holder's privileges listed | The player switches to the privileges of the office holder they control. | `mode = 10` |  | `d2_ShowPrivilegien:164` |
+| 4 | Other holder's privileges listed | toggle |  | Own privileges listed | The player switches back to their own privileges. | `mode = 2` |  | `d2_ShowPrivilegien:164` |
 | 5 | Other holder's privileges listed | tick | `!proxy` | Own privileges listed | The influence over the other office holder has ended, so the list falls back to the player's own privileges. | `mode = 2` | `he_StartHandlungSearch` `gm_CheckPrivilege` | `d2_ShowPrivilegien:67` |
 | 6 | Own privileges listed | tick |  | Own privileges listed | The list is checked again and redrawn if any privilege became available or unavailable. |  | `he_StartHandlungSearch` `gm_CheckPrivilege` | `d2_ShowPrivilegien:77` |
 | 7 | Other holder's privileges listed | tick |  | Other holder's privileges listed | The list is checked again and redrawn if any privilege changed. |  | `he_StartHandlungSearch` `gm_CheckPrivilege` | `d2_ShowPrivilegien:77` |
-| 8 | Own privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses one of their own privileges (request kind 3). | `ran++` | `d2_SetFormVisibility` `gm_CheckPrivilege` | `d2_ShowPrivilegien:172` |
-| 9 | Other holder's privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses a privilege through the other office holder (request kind 4). | `ran++` | `d2_SetFormVisibility` `gm_CheckPrivilege` | `d2_ShowPrivilegien:172` |
-| 10 | Privilege dialog open (list hidden) | returned | `mode == 2` | Own privileges listed | The privilege dialog closed; if it was carried out the list is redrawn so the used privilege is no longer offered. |  | `d2_SetFormVisibility` | `d2_ShowPrivilegien:187` |
-| 11 | Privilege dialog open (list hidden) | returned | `mode == 10` | Other holder's privileges listed | The privilege dialog closed and the other holder's list is shown again. |  | `d2_SetFormVisibility` | `d2_ShowPrivilegien:187` |
-| 12 | Own privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:193` |
-| 13 | Other holder's privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:193` |
+| 8 | Own privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses one of their own privileges (request kind 3). | `ran++` | `d2_SetFormVisibility` `gm_CheckPrivilege` | `d2_ShowPrivilegien:170` |
+| 9 | Other holder's privileges listed | pick |  | Privilege dialog open (list hidden) | The player uses a privilege through the other office holder (request kind 4). | `ran++` | `d2_SetFormVisibility` `gm_CheckPrivilege` | `d2_ShowPrivilegien:170` |
+| 10 | Privilege dialog open (list hidden) | returned | `mode == 2` | Own privileges listed | The privilege dialog closed; if it was carried out the list is redrawn so the used privilege is no longer offered. |  | `d2_SetFormVisibility` | `d2_ShowPrivilegien:185` |
+| 11 | Privilege dialog open (list hidden) | returned | `mode == 10` | Other holder's privileges listed | The privilege dialog closed and the other holder's list is shown again. |  | `d2_SetFormVisibility` | `d2_ShowPrivilegien:185` |
+| 12 | Own privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:191` |
+| 13 | Other holder's privileges listed | rmb |  | List closed | The player right clicks to close the book. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_ShowPrivilegien:191` |
 
 ## Events
 

@@ -137,7 +137,7 @@
         "gm_CalcPersonWealth",
         "d2_CreateActionPopupSlot",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "he_RunMeisterpruefungPrompt:18",
       "doc": "The player is shown the request to donate 3 percent of the house's wealth."

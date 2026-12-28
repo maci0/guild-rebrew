@@ -49,7 +49,7 @@
     {
       "id": "alloc",
       "label": "d2_AllocHudRectSlot(x, y, w, h, flag)",
-      "doc": "Registers a clickable HUD rectangle, called from d2_InitHudPanels for the clock."
+      "doc": "Registers a clickable HUD rectangle, called from sv_OpenPanel for the clock."
     },
     {
       "id": "free",

@@ -161,7 +161,7 @@
         "d2_LoadForm",
         "d2_SetOverlayAnimation",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_AddWindowScrollButtons",
         "gm_MatchesTargetFilter",
         "gm_CalcEntityFavor",

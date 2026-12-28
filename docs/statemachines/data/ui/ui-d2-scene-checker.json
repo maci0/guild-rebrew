@@ -149,7 +149,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The debug window is built with its seven buttons."

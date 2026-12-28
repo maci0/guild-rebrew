@@ -210,7 +210,7 @@ int vfs_fwrite(void*, int, int, int);
 int gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
 float gm_RandomFloat01(void);
 int gm_HasActiveSpecialObject(char* entity, int objId);
-void io_FormatTextBuffer(void*, int, ...);
+void io_sprintf(void*, int, ...);
 /* he_StartHandlungSearch and cm_StepCommandQueue have no header declaration. */
 char* he_StartHandlungSearch(int a1, int a2, int a3);
 void cm_StepCommandQueue(void);
@@ -798,16 +798,16 @@ int gm_FormatLawName(void* buf, int law_id)
 	formatId = a * 5 + 0x13fd;
 	switch (b) {
 	case 0:
-		io_FormatTextBuffer(buf, formatId + 1, formatId, local.value);
+		io_sprintf(buf, formatId + 1, formatId, local.value);
 		break;
 	case 1:
-		io_FormatTextBuffer(buf, formatId + 1, formatId, local.value + 0x13dd);
+		io_sprintf(buf, formatId + 1, formatId, local.value + 0x13dd);
 		break;
 	case 2:
-		io_FormatTextBuffer(buf, formatId + 1, formatId, local.value + 0x13e6);
+		io_sprintf(buf, formatId + 1, formatId, local.value + 0x13e6);
 		break;
 	case 3:
-		io_FormatTextBuffer(buf, formatId + 1, formatId, local.value + 0x13ec);
+		io_sprintf(buf, formatId + 1, formatId, local.value + 0x13ec);
 		break;
 	default:
 		r = 0;
@@ -835,20 +835,20 @@ int gs_FormatStraftatTextLow(void* dst, GS_STRAFTAT_REC rec, int count)
 	switch (*(int*) ((char*) &rec + 0x1c) & 0xff) {
 	case 2:
 		if (*(int*) ((char*) &rec + 4) < 0x75) {
-			io_FormatTextBuffer(dst, fmtOffset + 0x140a, (char*) &rec + 4, *(int*) ((char*) &rec + 0x1d) + 0x13f9);
+			io_sprintf(dst, fmtOffset + 0x140a, (char*) &rec + 4, *(int*) ((char*) &rec + 0x1d) + 0x13f9);
 		}
 		else {
-			io_FormatTextBuffer(dst, fmtOffset + 0x140a, (char*) &rec + 4, *(int*) ((char*) &rec + 0x1d) + 0x13fb);
+			io_sprintf(dst, fmtOffset + 0x140a, (char*) &rec + 4, *(int*) ((char*) &rec + 0x1d) + 0x13fb);
 		}
 		break;
 	case 3:
-		io_FormatTextBuffer(dst, fmtOffset + 0x140f, (char*) &rec + 4);
+		io_sprintf(dst, fmtOffset + 0x140f, (char*) &rec + 4);
 		break;
 	case 4:
-		io_FormatTextBuffer(dst, fmtOffset + 0x1414, (char*) &rec + 4, targetId);
+		io_sprintf(dst, fmtOffset + 0x1414, (char*) &rec + 4, targetId);
 		break;
 	case 8:
-		io_FormatTextBuffer(dst, fmtOffset + 0x1428, (char*) &rec + 4);
+		io_sprintf(dst, fmtOffset + 0x1428, (char*) &rec + 4);
 		break;
 	default:
 		memcpy(dst, "Hm, das ist doch nicht verboten", 0x20);
@@ -876,10 +876,10 @@ int gs_FormatStraftatTextMid(void* output, STRAFTAT_TEXT_REQ s, int b)
 	}
 	switch (*(int*) ((char*) &s + 0x1c) & 0xff) {
 	case 0xe:
-		io_FormatTextBuffer(output, v + 0x1446, (char*) &s + 4, w);
+		io_sprintf(output, v + 0x1446, (char*) &s + 4, w);
 		break;
 	case 0x10:
-		io_FormatTextBuffer(output, v + 0x1450, w, (char*) &s + 4);
+		io_sprintf(output, v + 0x1450, w, (char*) &s + 4);
 		break;
 	default:
 		memcpy(output, "Hm, das ist doch nicht verboten", 0x20);
@@ -901,7 +901,7 @@ int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 
 	gm_ResolveEntityById((void**) (&buildingName), 0, 0, *(int*) ((char*) &request + 0x21));
 	if (buildingName != 0) {
-		io_FormatTextBuffer(name, (int) "%1G", buildingName);
+		io_sprintf(name, (int) "%1G", buildingName);
 	}
 	victim = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) ((char*) &request + 0x12));
 	if (victim != 0) {
@@ -912,48 +912,48 @@ int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 	}
 	switch (*(int*) ((char*) &request + 0x1c) & 0xff) {
 	case 0x11:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1455, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x1455, (char*) &request + 4);
 		break;
 	case 0x12:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x145a, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x145a, (char*) &request + 4);
 		break;
 	case 0x13:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x145f, entityId, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x145f, entityId, (char*) &request + 4);
 		break;
 	case 0x14:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1464, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x1464, (char*) &request + 4, entityId);
 		break;
 	case 0x15:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1469, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x1469, (char*) &request + 4, entityId);
 		break;
 	case 0x16:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x146e, entityId, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x146e, entityId, (char*) &request + 4);
 		break;
 	case 0x17:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1473, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x1473, (char*) &request + 4, entityId);
 		break;
 	case 0x18:
 		switch (main_GetLanguage()) {
 		case 0:
 		case 1:
-			io_FormatTextBuffer((void*) output, formatOffset + 0x1478, (char*) &request + 4, entityId, name);
+			io_sprintf((void*) output, formatOffset + 0x1478, (char*) &request + 4, entityId, name);
 			break;
 		case 2:
-			io_FormatTextBuffer((void*) output, formatOffset + 0x1478, (char*) &request + 4, name, entityId);
+			io_sprintf((void*) output, formatOffset + 0x1478, (char*) &request + 4, name, entityId);
 			break;
 		}
 		break;
 	case 0x19:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x147d, entityId, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x147d, entityId, (char*) &request + 4);
 		break;
 	case 0x1a:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1482, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x1482, (char*) &request + 4, entityId);
 		break;
 	case 0x1b:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1487, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x1487, (char*) &request + 4);
 		break;
 	case 0x1c:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x148c, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x148c, (char*) &request + 4, entityId);
 		break;
 	}
 	return 0;
@@ -1229,7 +1229,7 @@ void gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 		if (*(int*) (i - 0x16) == straftatId) {
 			p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) i);
 			if (p != 0) {
-				io_FormatTextBuffer(buf, 0x1747, p->entity_index.u16);
+				io_sprintf(buf, 0x1747, p->entity_index.u16);
 			}
 		}
 	}
@@ -2129,13 +2129,13 @@ void cut_FormatProzessPunishment(ENTITY_SLOT* entity, int mode, void* output)
 	n = ((float) v * 0.03f);
 	switch (mode) {
 	case 1:
-		io_FormatTextBuffer(output, 0x1538, n);
+		io_sprintf(output, 0x1538, n);
 		break;
 	case 3:
-		io_FormatTextBuffer(output, 0x153e, 4, n);
+		io_sprintf(output, 0x153e, 4, n);
 		break;
 	default:
-		io_FormatTextBuffer(output, mode * 3 + 0x1535);
+		io_sprintf(output, mode * 3 + 0x1535);
 		break;
 	}
 }
@@ -2188,7 +2188,7 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 		}
 		cm_RequestChangeBits(slot->entity_id.s32, 0x1c8, 4, 0x4000, 0);
 		if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
-			io_FormatTextBuffer(text, 0x161d, slot->entity_index.u16);
+			io_sprintf(text, 0x161d, slot->entity_index.u16);
 			he_MessageBoxQuickjump(
 				slot->entity_id.s32,
 				-1,

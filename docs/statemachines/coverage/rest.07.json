@@ -367,7 +367,7 @@
   {
     "functions": ["d2_FormatCityScrollEntryText"],
     "verdict": "stateless",
-    "reason": "Formats one city map list entry through io_FormatTextBuffer with the fixed format string at 0x61166c."
+    "reason": "Formats one city map list entry through io_sprintf with the fixed format string at 0x61166c."
   },
   {
     "functions": ["d2_FormatPriceText"],

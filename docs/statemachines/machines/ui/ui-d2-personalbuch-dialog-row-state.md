@@ -45,7 +45,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Empty | frame | `has_record` | 1 Occupied | A worker now fills the vacant place: portrait, name and relation bar appear. | `has_portrait = 1`<br>`relation_value = 50` | `d2_AddElementToWindow` `gm_FormatEntityTitleAndName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b95dc` |
+| 0 | 0 Empty | frame | `has_record` | 1 Occupied | A worker now fills the vacant place: portrait, name and relation bar appear. | `has_portrait = 1`<br>`relation_value = 50` | `d2_AddElementToWindow` `io_SpielerName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b95dc` |
 | 1 | 0 Empty | frame | `hire_action` | 2 Hire pending | A hire for this vacant place has started; the row shows the pending text. |  | `d2_SetLabelText` | `0x005b967c` |
 | 2 | 0 Empty | frame |  | 0 Empty | The place stays vacant and keeps the no name text. |  | `d2_SetLabelText` | `0x005b9720` |
 | 3 | 2 Hire pending | frame | `has_record` | 1 Occupied | The hired worker has arrived and takes the place. | `has_portrait = 1` |  | `0x005b95dc` |

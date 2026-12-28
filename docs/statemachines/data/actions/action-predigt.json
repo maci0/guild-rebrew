@@ -361,7 +361,7 @@
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "gm_ApplyPredigtCollection",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestMoveCredits",
         "gm_AddTime",

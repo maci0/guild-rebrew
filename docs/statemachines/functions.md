@@ -855,8 +855,6 @@ Game functions cited as the source of a machine.
 | `d2_AddRefcount` | [2D resource reference count](machines/ui/ui-d2-resource-refcount.md) | source | EXACT |
 | `d2_AllocHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
 | `d2_AllocHudRectSlot` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
-| `d2_AppendPlaceholderMarkup` | [Text placeholder expansion](machines/ui/ui-d2-placeholder-markup-dispatch.md) | native | EXACT |
-| `d2_AppendPlaceholderMarkup` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_AppendShapeNode` | [Shared texture surface reference count](machines/ui/ui-d2-texture-surface-refcount.md) | source | EXACT |
 | `d2_AppendShapeNode` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_AttemptThiefRescue` | [Breakout attempt of the captive player](machines/ui/ui-d2-thief-rescue-attempt.md) | source | EXACT |
@@ -982,11 +980,6 @@ Game functions cited as the source of a machine.
 | `d2_OpenFriedhofGehilfenDialog` | [City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)](machines/ui/ui-d2-city-map-order-launcher.md) | source | EXACT |
 | `d2_OpenInputIcon` | [Input field creation](machines/ui/ui-d2-input-field-open.md) | source | EXACT |
 | `d2_OpenInputIcon` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_OpenJournalBook` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
-| `d2_OpenJournalBook` | [3D book open sequence](machines/ui/ui-journal-book-open.md) | source | EXACT |
-| `d2_OpenJournalBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
-| `d2_OpenJournalBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
-| `d2_OpenJournalBook` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `d2_OpenMarktstandPanel` | [Marktstand (market stall) trade panel loop](machines/ui/ui-d2-marktstand-panel.md) | source | EXACT |
 | `d2_OpenMeisterbriefDialog` | [Meisterbrief dialog dispatch](machines/ui/ui-d2-open-meisterbrief-dialog.md) | source | EXACT |
 | `d2_OpenPersonInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
@@ -1211,8 +1204,6 @@ Game functions cited as the source of a machine.
 | `d2_RunMeisterListeDialog` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
 | `d2_RunMeisterListeDialog` | [Meisterliste form builder](machines/ui/ui-d2-meister-liste-dialog.md) | source | EXACT |
 | `d2_RunMeisterpruefungDialog` | [Meisterpruefung dialog](machines/ui/ui-d2-meisterpruefung-dialog.md) | source | EXACT |
-| `d2_RunMessageBox` | [Message box reentry lock](machines/ui/ui-d2-message-box-active-lock.md) | source | EXACT |
-| `d2_RunMessageBox` | [Modal message box](machines/ui/ui-d2-message-box.md) | source | EXACT |
 | `d2_RunMessageFilterDialog` | [Message filter dialog](machines/ui/ui-d2-message-filter-dialog.md) | source | EXACT |
 | `d2_RunMineInteriorHud` | [Mine interior HUD loop](machines/ui/ui-d2-mine-interior-hud.md) | source | EXACT |
 | `d2_RunMissionDialog` | [Mission end dialog](machines/ui/ui-d2-mission-dialog.md) | source | EXACT |
@@ -1387,7 +1378,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowGameOptions` | [Game options screen](machines/ui/ui-d2-game-options.md) | source | EXACT |
 | `d2_ShowGesetzDialog` | [Gesetz (law change) dialog](machines/ui/ui-d2-gesetz-dialog.md) | source | EXACT |
 | `d2_ShowGraphicsOptions` | [Graphics options screen](machines/ui/ui-d2-graphics-options.md) | native | EXACT |
-| `d2_ShowGreenMessageBox` | [Green message box](machines/ui/ui-d2-green-message-box.md) | source | EXACT |
 | `d2_ShowLagerOptions` | [Lageroptionen (storage options) dialog](machines/ui/ui-d2-lager-options.md) | native | EXACT |
 | `d2_ShowLoadingScreen` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_ShowLoadingScreen` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
@@ -1398,7 +1388,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowMissionDoneDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
 | `d2_ShowMissionDoneDialog` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_ShowMissionSuccessCongrats` | [Mission briefing dialog](machines/ui/ui-d2-mission-briefing-dialog.md) | source | EXACT |
-| `d2_ShowModalMessageBox` | [Modal message box](machines/ui/ui-d2-modal-message-box.md) | source | EXACT |
 | `d2_ShowNetworkLoadStatus` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_ShowNewCartDialog` | [New cart purchase dialog](machines/ui/ui-d2-new-cart-dialog.md) | source | EXACT |
 | `d2_ShowPersonalbuch` | [Worker roster book](machines/ui/ui-d2-worker-roster-book.md) | native | EXACT |
@@ -1452,7 +1441,6 @@ Game functions cited as the source of a machine.
 | `d2_TickFadeOverlays` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
 | `d2_ToggleMessageFilterFlag` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
 | `d2_ToggleMessageFilterFlag` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_TurnBookPages` | [Book style paged panel](machines/ui/ui-d2-paged-panel.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [Action popup focus](machines/ui/ui-d2-action-popup-focus.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
@@ -1507,8 +1495,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateProduktionSlotTile` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
 | `d2_UpdateProgressBar` | [Countdown progress bar](machines/ui/ui-progress-bar-countdown.md) | source | EXACT |
 | `d2_UpdateProgressBar` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_UpdateProgressOverlay` | [Loading progress overlay](machines/ui/ui-d2-progress-overlay.md) | source | EXACT |
-| `d2_UpdateProgressOverlay` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateQuickChatOverlay` | [Quick chat line overlay](machines/ui/ui-d2-quick-chat-overlay.md) | source | EXACT |
 | `d2_UpdateQuickChatOverlay` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateRadioGroup` | [Radio group selection update](machines/ui/ui-radio-group-update.md) | source | EXACT |
@@ -1603,7 +1589,6 @@ Game functions cited as the source of a machine.
 | `d3_ClearSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | EXACT |
 | `d3_ClearSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | EXACT |
 | `d3_Close` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | source | EXACT |
-| `d3_CloseBookPagerDialog` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
 | `d3_CreateGraphicsDevice` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | native | EXACT |
 | `d3_CreateGraphicsDevice` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | EXACT |
 | `d3_CreateSceneModelObject` | [GOLD model object creation](machines/engine3d/d3-spawn-model-object.md) | source | EXACT |
@@ -2949,17 +2934,21 @@ Game functions cited as the source of a machine.
 | `init_SetPflanzenMap` | [Plant model load (init_SetPflanzenMap)](machines/plants/plant-model-select.md) | native | EXACT |
 | `InvalidateObject` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `io_AcquireKeyboard` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
-| `io_AppendText` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
-| `io_AppendText` | [Dialog text directives (io_AppendText)](machines/app/app-io-append-text-directives.md) | native | EXACT |
-| `io_FormatEntityNameMarkup` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
-| `io_FormatEntityNameMarkup` | [Person name layouts (io_FormatEntityNameMarkup)](machines/app/app-io-entity-name-format.md) | source | EXACT |
-| `io_FormatTextBuffer` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
-| `io_FormatTextBuffer` | [Pending article for the next noun](machines/app/app-io-format-text-article.md) | native | EXACT |
-| `io_FormatTextBuffer` | [Text formatting directives (io_FormatTextBuffer)](machines/app/app-io-format-text-directives.md) | native | EXACT |
+| `io_CloseText` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
+| `io_FreeTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `io_PollDirectInputMouse` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
 | `io_ResetInputToCursor` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
 | `io_SetMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
+| `io_SpielerNameMitUmbruch` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
+| `io_SpielerNameMitUmbruch` | [Person name layouts (io_SpielerNameMitUmbruch)](machines/app/app-io-entity-name-format.md) | source | EXACT |
+| `io_sprintf` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
+| `io_sprintf` | [Pending article for the next noun](machines/app/app-io-format-text-article.md) | native | EXACT |
+| `io_sprintf` | [Text formatting directives (io_sprintf)](machines/app/app-io-format-text-directives.md) | native | EXACT |
 | `io_TestMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
+| `io_Text` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
+| `io_Text` | [Dialog text directives (io_Text)](machines/app/app-io-append-text-directives.md) | native | EXACT |
+| `io_TextFake` | [Text placeholder expansion](machines/ui/ui-d2-placeholder-markup-dispatch.md) | native | EXACT |
+| `io_TextFake` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `IsRandomSecondChoice` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `lb_AppendChatLog` | [Lobby chat routing](machines/lobby/lb-route-command.md) | source | EXACT |
 | `lb_AppendChatLog` | [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) | source | EXACT |
@@ -3415,10 +3404,23 @@ Game functions cited as the source of a machine.
 | `SuperMapDrawPolysHelper` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | native | EXACT |
 | `SuperMapDrawPolysHelper` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | EXACT |
 | `SuperMapFindExtentsHelper` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
+| `sv_ChangeBookPage` | [Book style paged panel](machines/ui/ui-d2-paged-panel.md) | source | EXACT |
 | `sv_ClearObjectSelection` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | source | EXACT |
 | `sv_ClearObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | source | EXACT |
+| `sv_CloseBook` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
+| `sv_HandleLoadingProgress` | [Loading progress overlay](machines/ui/ui-d2-progress-overlay.md) | source | EXACT |
+| `sv_HandleLoadingProgress` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `sv_HandleObjects` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | native | EXACT |
 | `sv_HandleObjects` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | EXACT |
+| `sv_MessageBox` | [Modal message box](machines/ui/ui-d2-modal-message-box.md) | source | EXACT |
+| `sv_MessageBoxGreen` | [Green message box](machines/ui/ui-d2-green-message-box.md) | source | EXACT |
+| `sv_MessageBoxMaster` | [Message box reentry lock](machines/ui/ui-d2-message-box-active-lock.md) | source | EXACT |
+| `sv_MessageBoxMaster` | [Modal message box](machines/ui/ui-d2-message-box.md) | source | EXACT |
+| `sv_OpenBook` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
+| `sv_OpenBook` | [3D book open sequence](machines/ui/ui-journal-book-open.md) | source | EXACT |
+| `sv_OpenBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
+| `sv_OpenBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
+| `sv_OpenBook` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `sv_UpdateObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | EXACT |
 | `sv_UpdateSceneHover` | [Scene hover target and cursor (sv_UpdateSceneHover)](machines/app/app-sv-scene-hover.md) | source | EXACT |
 | `sv_WaitForNetworkSync` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
@@ -3441,8 +3443,6 @@ Game functions cited as the source of a machine.
 | `txt_OpenText` | [Game text compile at start](machines/runtime/runtime-txt-compile.md) | native | EXACT |
 | `txt_OpenText` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
 | `txt_OpenText` | [Text source line scanner](machines/runtime/runtime-txt-source-tokenizer.md) | native | EXACT |
-| `txt_ReleaseTextBank` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
-| `txt_ReleaseTextBanks` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_ReloadTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_ResetHistoryTextBanks` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `UpdateWaterRegions` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |

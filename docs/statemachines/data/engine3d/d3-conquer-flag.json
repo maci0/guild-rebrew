@@ -83,7 +83,7 @@
       "calls": [
         "d3_FindSceneObject",
         "gm_LookupEntityRecordIn32SlotTable",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowStatusBanner"
       ],
       "doc": "The same unit still holds the point. The status banner text 0x11b8 with the unit's name is shown again, but the flag model is kept.",
@@ -100,7 +100,7 @@
       "calls": [
         "d3_FindSceneObject",
         "gm_LookupEntityRecordIn32SlotTable",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowStatusBanner",
         "d3_DestroyObject",
         "d3r_World",

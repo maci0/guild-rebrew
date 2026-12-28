@@ -140,7 +140,7 @@
       "guard": "canHire == 0",
       "calls": [
         "gv_CanHireGraveyardWorker",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_ShowFriedhofGehilfenDialog:18",
       "doc": "Hiring is refused for a reason that can be explained, so a message with the detail value is shown."

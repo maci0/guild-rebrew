@@ -163,7 +163,7 @@
         "exhausted_msg = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
         "he_FreeAction"

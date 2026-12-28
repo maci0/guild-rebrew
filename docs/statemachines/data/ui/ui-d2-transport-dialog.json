@@ -179,7 +179,7 @@
         "d2_CreateButtonRow",
         "d2_SetSlotVisibility",
         "gm_ff_Objekt",
-        "io_AppendText",
+        "io_Text",
         "d2_ResetBuildingUiSlots",
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
@@ -205,7 +205,7 @@
         "d2_CreateButtonRow",
         "d2_SetSlotVisibility",
         "gm_ff_Objekt",
-        "io_AppendText",
+        "io_Text",
         "d2_ResetBuildingUiSlots",
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"

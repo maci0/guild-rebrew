@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, 4) returned nonzero."
+      "doc": "sv_CompareSpielerAps(player, 4) returned nonzero."
     },
     {
       "name": "worker_selected",
@@ -160,7 +160,7 @@
       "event": "ok",
       "guard": "!blocker_ok",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
       "doc": "The player presses OK without the 4 action points the order costs. The blocker check shows its own message and the dialog stays open.",
       "src": "0x0058f836"
@@ -174,7 +174,7 @@
         "msgbox = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player presses OK without a selected worker. A message box says nobody is selected and the dialog stays open.",
       "src": "0x0058f83e"
@@ -202,8 +202,8 @@
         "close_requested = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The server processed the order. A message box confirms it to the player and the dialog closes.",
       "src": "0x0058f996"

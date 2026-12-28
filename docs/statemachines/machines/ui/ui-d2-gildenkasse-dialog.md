@@ -50,13 +50,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Guild master? | The player clicks the treasury chest in the guild house. |  | `gm_ff_Objekt` `gm_SumQueryEntryValues` `gm_AccumulateTyped2` `d2_LoadForm` `io_AppendText` | `d2_RunGildenkasseDialog:18` |
-| 1 | Guild master? | automatic | `is_master` | Balance and slider | The guild master gets the amount slider. |  | `io_AppendText` `d2_ClampAmountToRange` `gm_AmountToUnits` `d2_SetElementValue` | `d2_RunGildenkasseDialog:58` |
+| 0 | Not open | open |  | Guild master? | The player clicks the treasury chest in the guild house. |  | `gm_ff_Objekt` `gm_SumQueryEntryValues` `gm_AccumulateTyped2` `d2_LoadForm` `io_Text` | `d2_RunGildenkasseDialog:18` |
+| 1 | Guild master? | automatic | `is_master` | Balance and slider | The guild master gets the amount slider. |  | `io_Text` `d2_ClampAmountToRange` `gm_AmountToUnits` `d2_SetElementValue` | `d2_RunGildenkasseDialog:58` |
 | 2 | Guild master? | automatic |  | Balance only | Everyone else only reads the balance. |  |  | `d2_RunGildenkasseDialog:76` |
 | 3 | Balance only | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog:78` |
 | 4 | Balance and slider | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog:78` |
-| 5 | Balance and slider | click-pay | `has_stock` | Closed | The chosen amount is taken from the guild master and added to the treasury by network command. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `cm_RequestMoveCredits` | `d2_RunGildenkasseDialog:92` |
-| 6 | Balance and slider | click-pay |  | Balance and slider | The player holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box, nothing is paid and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` | `d2_RunGildenkasseDialog:85` |
+| 5 | Balance and slider | click-pay | `has_stock` | Closed | The chosen amount is taken from the guild master and added to the treasury by network command. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` | `d2_RunGildenkasseDialog:92` |
+| 6 | Balance and slider | click-pay |  | Balance and slider | The player holds less money than the chosen amount. sv_CompareSpielerWaehrung shows text 0x75 in a message box, nothing is paid and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` | `d2_RunGildenkasseDialog:85` |
 | 7 | Balance and slider | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunGildenkasseDialog:103` |
 
 ## Events
@@ -73,7 +73,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `is_master` | input | bool | 0 |  | Building category and the local player's grade match: 0x17 with 0x1e, 0x18 with 0x1f, 0x19 with 0x20 or 0x1a with 0x21 (the four guild houses and their master titles). |
-| `has_stock` | input | bool | 1 |  | gm_CheckEntityStock: the local player holds at least the slider amount of the town currency; otherwise it shows text 0x75 in a message box. |
+| `has_stock` | input | bool | 1 |  | sv_CompareSpielerWaehrung: the local player holds at least the slider amount of the town currency; otherwise it shows text 0x75 in a message box. |
 
 ## Sources
 
@@ -84,5 +84,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- cm_RequestMoveCredits(treasury id, player id, town, amount) sends cmdt_MOVE_CREDITS with the treasury as destination and the player as source. The server handler cm_ExMoveCredits (SERVER 0x1000d7f0, EXACT) calls gm_SubObjekt on the source and gm_AddObjekt on the destination with the town currency kind, so the money goes from the player into the treasury. gm_CheckEntityStock (GOLDTL 0x00526010, RELOC) compares gm_QueryEntitySum(player +0x178, town) with the amount and shows text 0x75 when it is smaller.
+- cm_RequestMoveCredits(treasury id, player id, town, amount) sends cmdt_MOVE_CREDITS with the treasury as destination and the player as source. The server handler cm_ExMoveCredits (SERVER 0x1000d7f0, EXACT) calls gm_SubObjekt on the source and gm_AddObjekt on the destination with the town currency kind, so the money goes from the player into the treasury. sv_CompareSpielerWaehrung (GOLDTL 0x00526010, RELOC) compares gm_QueryEntitySum(player +0x178, town) with the amount and shows text 0x75 when it is smaller.
 - Loop flags 0x677c7.

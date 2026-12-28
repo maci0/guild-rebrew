@@ -1611,7 +1611,7 @@ int ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 	cm_RequestCopyEntityData(*(int*) ((char*) obj + 4), e->entity_id.s32, r, 1);
 	cm_RequestChangeBits(*(int*) ((char*) obj + 4), 0x1e8, 4, 0x400, 0);
 	if (e->entity_state.c == 6 || e->entity_state.c == 7) {
-		io_FormatTextBuffer(buf, 0x1751, *(unsigned short*) obj, *(int*) ((char*) bribe_data + 8));
+		io_sprintf(buf, 0x1751, *(unsigned short*) obj, *(int*) ((char*) bribe_data + 8));
 		he_PostEntityMessage(e->entity_id.s32, -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_22);
 	}
 	return 9;

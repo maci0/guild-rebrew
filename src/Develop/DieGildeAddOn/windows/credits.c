@@ -31,7 +31,7 @@ extern char* d2_CurrentWindow;
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);
 int d2_CreateWindow(int, int, int, int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 void d2_CloseWindow(int);
 
 #if defined(REBREW_GOLD)
@@ -97,7 +97,7 @@ void d2_ShowCreditsScreen(void)
 	d2_SetBackdropResource(0x7ad);
 	win = d2_CreateWindow(100, 0, 0x258, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)), 0x10);
 	d2_CenterWindow(win, 1);
-	io_AppendText((char*) (0x2004));
+	io_Text((char*) (0x2004));
 	(*(GOLD_GUI_WINDOW**) &d2_CurrentWindow)->scroll = -(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 	i = 0;
 	d2_SuppressOverlay = 1;
@@ -202,7 +202,7 @@ void d2_ShowCreditsScreen(void)
 	d2_SetBackdropResource(0x7ad);
 	win = d2_CreateWindow(100, 0, 0x258, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)), 0x10);
 	d2_CenterWindow(win, 1);
-	io_AppendText((char*) (0x2004));
+	io_Text((char*) (0x2004));
 	*(int*) &(*(D2_WIN**) &d2_CurrentWindow)->pad3c[0x21c] =
 		-(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 	i = 0;

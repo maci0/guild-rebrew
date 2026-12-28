@@ -47,22 +47,22 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free (name empty) | load | `free_slot && file_ok` | Loaded | The name is copied in, the header (count, first id, last id), the offset table, the 0x50 byte records, the variant kinds and the string block are read, and txt_TextEntries is pointed into the new buffer. txt_EntryCount becomes last id + 1 when the last id exceeds txt_EntryCount + 1. |  | `sprintf` `vfs_Tfopen` `vfs_fseek` `vfs_fread` `m_alloc` `vfs_fclose` `m_free_debug` | `txt_loadTextFile:49` |
 | 1 | Free (name empty) | load | `free_slot && !file_ok` | Free (name empty) | The file cannot be opened: "Could not open textfile:<path>" is reported and 0 is returned before the name is stored. |  | `vfs_Tfopen` `err_Inform` | `txt_loadTextFile:40` |
-| 2 | Loaded | release |  | Released (name kept) | The string buffer is freed and the pointer cleared; the rest of the slot is left as is. |  | `txt_FindTextBank` `m_free_debug` | `txt_ReleaseTextBank:10` |
-| 3 | Released (name kept) | release |  | Released (name kept) | Releasing an already released bank passes the null buffer to m_free_debug again and changes nothing. |  | `txt_FindTextBank` `m_free_debug` | `txt_ReleaseTextBank:8` |
-| 4 | Released (name kept) | reload | `file_ok` | Loaded | The bank is read again from textbin_german\<name>.res, whatever the configured language, and txt_TextEntries is pointed into a new buffer. |  | `txt_FindTextBank` `sprintf` `vfs_Tfopen` `vfs_fseek` `vfs_fread` `m_alloc` `vfs_fclose` `m_free_debug` | `txt_ReloadTextFile:15` |
-| 5 | Released (name kept) | reload | `!file_ok` | Released (name kept) | The german .res file cannot be opened. The call returns 0 without a message and the bank stays without its buffer; hst_LoadHistoryText then sets hst_HistoryTextActive to 0 (hst_LoadHistoryText:18). |  | `txt_FindTextBank` `sprintf` `vfs_Tfopen` | `txt_ReloadTextFile:17` |
-| 6 | Loaded | reload | `file_ok` | Loaded | A reload of a bank that still has its buffer allocates a new buffer without freeing the old one. |  | `txt_FindTextBank` `sprintf` `vfs_Tfopen` `vfs_fseek` `vfs_fread` `m_alloc` `vfs_fclose` `m_free_debug` | `txt_ReloadTextFile:44` |
-| 7 | Loaded | release-all |  | Free (name empty) | The buffer is freed and the whole 0x74 byte slot is cleared. |  | `m_free_debug` `memset` | `txt_ReleaseTextBanks:6` |
-| 8 | Released (name kept) | release-all |  | Released (name kept) | Slots without a buffer are skipped, so a released bank keeps its name after the final cleanup. |  |  | `txt_ReleaseTextBanks:6` |
+| 2 | Loaded | release |  | Released (name kept) | The string buffer is freed and the pointer cleared; the rest of the slot is left as is. |  | `io_GetTextFile` `m_free_debug` | `io_FreeTextFile:10` |
+| 3 | Released (name kept) | release |  | Released (name kept) | Releasing an already released bank passes the null buffer to m_free_debug again and changes nothing. |  | `io_GetTextFile` `m_free_debug` | `io_FreeTextFile:8` |
+| 4 | Released (name kept) | reload | `file_ok` | Loaded | The bank is read again from textbin_german\<name>.res, whatever the configured language, and txt_TextEntries is pointed into a new buffer. |  | `io_GetTextFile` `sprintf` `vfs_Tfopen` `vfs_fseek` `vfs_fread` `m_alloc` `vfs_fclose` `m_free_debug` | `txt_ReloadTextFile:15` |
+| 5 | Released (name kept) | reload | `!file_ok` | Released (name kept) | The german .res file cannot be opened. The call returns 0 without a message and the bank stays without its buffer; hst_LoadHistoryText then sets hst_HistoryTextActive to 0 (hst_LoadHistoryText:18). |  | `io_GetTextFile` `sprintf` `vfs_Tfopen` | `txt_ReloadTextFile:17` |
+| 6 | Loaded | reload | `file_ok` | Loaded | A reload of a bank that still has its buffer allocates a new buffer without freeing the old one. |  | `io_GetTextFile` `sprintf` `vfs_Tfopen` `vfs_fseek` `vfs_fread` `m_alloc` `vfs_fclose` `m_free_debug` | `txt_ReloadTextFile:44` |
+| 7 | Loaded | release-all |  | Free (name empty) | The buffer is freed and the whole 0x74 byte slot is cleared. |  | `m_free_debug` `memset` | `io_CloseText:6` |
+| 8 | Released (name kept) | release-all |  | Released (name kept) | Slots without a buffer are skipped, so a released bank keeps its name after the final cleanup. |  |  | `io_CloseText:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `load` | txt_loadTextFile(name) | Load a bank into the first free slot; called for each #include line of the text definition file by txt_LoadTextFileDefinition (GOLD: txt_LoadTextPointerTable from txt_LoadTextDefinitionList). |
-| `release` | txt_ReleaseTextBank(name) | Free the string buffer of a bank found by name; txt_ResetHistoryTextBanks calls it for every history bank. |
+| `release` | io_FreeTextFile(name) | Free the string buffer of a bank found by name; txt_ResetHistoryTextBanks calls it for every history bank. |
 | `reload` | txt_ReloadTextFile(name) | Read a bank again by name into its existing slot, used by the history text reader. |
-| `release-all` | txt_ReleaseTextBanks() | Shutdown of the game modules (main_ShutdownGameModules). |
+| `release-all` | io_CloseText() | Shutdown of the game modules (main_ShutdownGameModules). |
 
 ## Variables
 
@@ -79,14 +79,14 @@ stateDiagram-v2
 | `txt_loadTextFile` | C source | EXACT | GOLDTL `0x0042d880` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `txt_LoadTextPointerTable` | C source | RELOC | GOLD `0x0042e530` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `txt_ReloadTextFile` | C source | EXACT | GOLDTL `0x0042d6b0` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
-| `txt_ReleaseTextBank` | C source | EXACT | GOLDDETL `0x00427610` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
-| `txt_ReleaseTextBanks` | C source | EXACT | GOLDTL `0x0042d5f0` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
+| `io_FreeTextFile` | C source | EXACT | GOLDDETL `0x00427610` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
+| `io_CloseText` | C source | EXACT | GOLDTL `0x0042d5f0` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `txt_ResetHistoryTextBanks` | C source | EXACT | GOLDTL `0x004b2070` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `txt_LoadTextFileDefinition` | C source | EXACT | GOLDTL `0x0042bd20` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 
 ## Notes
 
-- txt_FindTextBank (txt_FindTextBank:1) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).
+- io_GetTextFile (io_GetTextFile:1) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).
 - txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine:20).
 - txt_LoadTextFileDefinition collects at most 0x80 #include names and stops at the first bank that fails to load, returning 0.
 - txt_ReloadTextFile always uses the "german" folder (native string confirmed at GOLDTL 0x0042d6ef); txt_loadTextFile uses main_IniLanguage. The GOLD loader txt_LoadTextPointerTable also uses "german".

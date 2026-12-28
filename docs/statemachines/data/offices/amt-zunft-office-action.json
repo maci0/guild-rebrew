@@ -193,7 +193,7 @@
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "he_PostEntityMessage",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "returns": "1",
       "doc": "A status 4 command removes the target from his office and closes the seat. A player target gets text 0x1684, other players 0x1682, the acting player 0x1680.",
@@ -209,7 +209,7 @@
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "he_PostEntityMessage",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "returns": "-1",
       "doc": "The target keeps his office. A player target gets text 0x1685, other players 0x1683, the acting player 0x1681.",
@@ -237,7 +237,7 @@
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "he_PostEntityMessage",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "returns": "1",
       "doc": "The relation between the actor and every other holder of the group rises by ((random + 1) * skill 4 * 15 + 5) * 2.55. Players get text 0x167a, the acting player 0x1678.",
@@ -253,7 +253,7 @@
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "he_PostEntityMessage",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "returns": "-1",
       "doc": "Nothing changes in the group. Players get text 0x167b, the acting player 0x1679.",
@@ -281,7 +281,7 @@
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "he_PostEntityMessage",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "returns": "1",
       "doc": "For every pair of holders in the group, leaving out the actor, the relation drops by the same formula in both directions. Holders who are players get text 0x1672, other players 0x1670, the acting player 0x166e.",
@@ -298,7 +298,7 @@
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "he_PostEntityMessage",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "returns": "-1",
       "doc": "The holders' relations stay as they were. Holders who are players get text 0x1673, other players 0x1671, the acting player 0x166f.",

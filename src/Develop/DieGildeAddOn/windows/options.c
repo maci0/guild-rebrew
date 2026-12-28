@@ -407,7 +407,7 @@ void d2_UpdateRadioGroup(int);
 void d2_CenterForm(int, int);
 extern char ls_SaveSlotIndex;
 VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
-int d2_OpenMessageBox(char*, int);
+int sv_AlertBox(char*, int);
 void d2_ShowStatusBanner(char*);
 int cm_RequestSysMessage(int, void*);
 void msx_SetAmbientMasterVolume(int);
@@ -550,7 +550,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	io_AppendText((char*) title);
+	io_Text((char*) title);
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
@@ -558,7 +558,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
-		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) 0x1ccc));
+		ok = d2_GetWindowListItem(dlg, 3, io_Text((char*) 0x1ccc));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
 		d2_SetElementValue(list, txt_TextTable.txt_TextEntries[7373]);
@@ -630,7 +630,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	io_AppendText((char*) (title));
+	io_Text((char*) (title));
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
@@ -638,7 +638,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
-		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1ccc)));
+		ok = d2_GetWindowListItem(dlg, 3, io_Text((char*) (0x1ccc)));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
 		d2_SetElementValue(list, txt_TextTable.txt_TextEntries[7373]);
@@ -723,7 +723,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	if (flags & 8) {
 		wflags = 0x717c6;
 	}
-	io_AppendText((char*) (arg));
+	io_Text((char*) (arg));
 	d2_CenterDialogWindows(h);
 	d2_ConfirmTextMsgBoxLock = 1;
 	ctx = d2_CreateRadioGroup(0);
@@ -928,14 +928,14 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].font = 0x54;
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].state = 0;
 		sprintf(text, "%i%c", *(int*) (header + 0x68), 0x11);
-		io_AppendText(
+		io_Text(
 			(char*) (0x1cc5),
 			header + 5,
 			*(int*) (header + 0x32) + 0x578,
 			*(unsigned short*) (header + 0x36),
 			*(int*) (header + 0x38) % 60
 		);
-		io_AppendText(
+		io_Text(
 			(char*) (0x1cc6),
 			(header[0x6c] ? 0x11e : 0x114) + (unsigned char) header[0x62],
 			header + 0x40,
@@ -986,7 +986,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			d2_CurrentWindowId
 		);
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].font = 0x54;
-		io_AppendText((char*) (0x1cc7));
+		io_Text((char*) (0x1cc7));
 	}
 }
 #else
@@ -1065,14 +1065,14 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].font = 0x54;
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].state = 0;
 		sprintf(text, "%i%c", *(int*) (header + 0x68), 0x11);
-		io_AppendText(
+		io_Text(
 			(char*) (0x1cc5),
 			header + 5,
 			*(int*) (header + 0x32) + 0x578,
 			*(unsigned short*) (header + 0x36),
 			*(int*) (header + 0x38) % 60
 		);
-		io_AppendText(
+		io_Text(
 			(char*) (0x1cc6),
 			(header[0x6c] ? 0x11e : 0x114) + (unsigned char) header[0x62],
 			header + 0x40,
@@ -1123,7 +1123,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			d2_CurrentWindowId
 		);
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].font = 0x54;
-		io_AppendText((char*) (0x1cc7));
+		io_Text((char*) (0x1cc7));
 	}
 }
 #endif
@@ -1152,7 +1152,7 @@ int d2_ShowLoadGameMenu(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText((char*) (0x1c57));
+	io_Text((char*) (0x1c57));
 	d2_SetForm(0, 0);
 	d2_CreateWindowScrollbar(0x214, 0x168, d2_CurrentWindowId, d2_GetFormWindow(h, 1), 0x82, &b, &c, &a);
 	d2_PopulateSaveSlotList(h, 1, items, buf, "gamedata/saves", 0);
@@ -1249,7 +1249,7 @@ int d2_RunLoadNetworkGameDialog(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText((char*) (0x1c57));
+	io_Text((char*) (0x1c57));
 	d2_SetForm(0, 0);
 	D2_WINDOW_SCROLLBAR(
 		0x214,
@@ -1373,7 +1373,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText((char*) (0x1c58));
+	io_Text((char*) (0x1c58));
 	d2_SetForm(0, 0);
 	D2_WINDOW_SCROLLBAR(
 		0x214,
@@ -1427,7 +1427,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					(*(Blob*) ls_SavePreviewPixels) = *(src);
 					ls_SaveSlotIndex = i;
-					h = d2_OpenMessageBox(txt_TextTable.txt_TextEntries[7370], 0);
+					h = sv_AlertBox(txt_TextTable.txt_TextEntries[7370], 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
 					d2_DestroyForm(h);
 					d2_DialogCloseRequested = 1;
@@ -1469,7 +1469,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					(*(Blob*) ls_SavePreviewPixels) = *(src);
 					ls_SaveSlotIndex = i;
-					h = d2_OpenMessageBox(txt_TextTable.txt_TextEntries[7370], 0);
+					h = sv_AlertBox(txt_TextTable.txt_TextEntries[7370], 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
 					d2_DestroyForm(h);
 					d2_DialogCloseRequested = 1;
@@ -1511,7 +1511,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText((char*) (0x1c58));
+	io_Text((char*) (0x1c58));
 	d2_SetForm(0, 0);
 	D2_WINDOW_SCROLLBAR(
 		0x214,
@@ -2113,9 +2113,9 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 	d2_SetForm(dialog, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dialog, 2);
-	io_AppendText("$Z$[");
-	io_AppendText((char*) 0x3fe0);
-	io_AppendText("$]");
+	io_Text("$Z$[");
+	io_Text((char*) 0x3fe0);
+	io_Text("$]");
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialog, 3);
 	d2_CreateButtonRow(
@@ -2216,7 +2216,7 @@ void d2_ShowGraphicsOptions(void)
 	d2_InitWindowBounds(*(unsigned int*) &d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialog_id, 2);
-	io_AppendText((char*) 0x1c5a);
+	io_Text((char*) 0x1c5a);
 	d2_SetForm(dialog_id, 1);
 	resolution_control = d2_GetWindowListItem(dialog_id, 1, 0);
 	detail_control = d2_GetWindowListItem(dialog_id, 1, 1);
@@ -2486,7 +2486,7 @@ void d2_ShowSoundOptions(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	io_AppendText((char*) (0x1c5b));
+	io_Text((char*) (0x1c5b));
 	d2_SetForm(dlg, 1);
 	s0 = d2_GetWindowListItem(dlg, 1, 0);
 	s1 = d2_GetWindowListItem(dlg, 1, 1);
@@ -2586,7 +2586,7 @@ void d2_ShowGameOptions(void)
 	d2_InitWindowBounds(*(unsigned int*) &d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialog_id, 2);
-	io_AppendText((char*) 0x1c59);
+	io_Text((char*) 0x1c59);
 	d2_SetForm(dialog_id, 1);
 	game_speed_control = d2_GetWindowListItem(dialog_id, 1, 0);
 	mouse_speed_control = d2_GetWindowListItem(dialog_id, 1, 1);
@@ -2757,7 +2757,7 @@ void d2_ShowGameOptions(void)
 				d2_SetFormVisibility(dialog_id, 0);
 				if (*(unsigned char*) &gm_InWorldHud) {
 					d2_DestroyAllHudPanels();
-					((void (*)(int)) d2_InitHudPanels)(d2_GetHudThemeResourceId());
+					((void (*)(int)) sv_OpenPanel)(d2_GetHudThemeResourceId());
 					d2_EnterMenuScreen();
 					*(unsigned int*) &d2_GroundplanDirtyFlag = 1;
 				}
@@ -3370,7 +3370,7 @@ void d2_RunPauseOptionsMenu(void)
 				}
 				else if (clicked_element_id == quit_button) {
 					d2_SetFormVisibility(dialog, 0);
-					io_FormatTextBuffer(message, 0x1ca4);
+					io_sprintf(message, 0x1ca4);
 					if (d2_ConfirmTextIdMessageBox((int) message, 1)) {
 						quit_command = cm_SendQuitGameCommand();
 						while (quit_command != -1) {

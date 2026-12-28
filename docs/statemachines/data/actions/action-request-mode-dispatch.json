@@ -174,7 +174,7 @@
         "dialog_opened = 0"
       ],
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "Text ids: Medicus 0x1d3a, Beweise sichten 0x1d44, Erpressung 0x1d54, divorce 0x1d8e, expel workers 0x1e23.",
       "src": "he_HandleMedicusRequest:14"

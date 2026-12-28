@@ -255,7 +255,7 @@
       "event": "status",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The status window is cleared and the network load message is written into it.",
@@ -267,7 +267,7 @@
       "event": "status",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_RenderAndPresentFrame"
       ],
       "doc": "d2_ShowNetworkLoadStatus does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",

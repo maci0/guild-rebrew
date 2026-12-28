@@ -77,7 +77,7 @@ stateDiagram-v2
 | 6 | Form and game set up? | automatic |  | Round in progress | The first step moves the round state from 0 to 1. d2_DialogButtonAction is reset to -1. |  | `gm_StepCardGameRound` | `0x005e6eed` |
 | 7 | Refusal box | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `0x005e7af9` |
 | 8 | Refusal box | key-esc |  | Returned 0 | Tests the key state byte 0x14cf701, not the last scancode. |  | `d2_DestroyForm` | `0x005e7b01` |
-| 9 | Round in progress | click-quit |  | Really quit? | The player presses the quit button during the round. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005e6f82` |
+| 9 | Round in progress | click-quit |  | Really quit? | The player presses the quit button during the round. |  | `io_sprintf` `sv_MessageBox` | `0x005e6f82` |
 | 10 | Really quit? | automatic | `confirm_quit` | Returned 1 | The player confirms leaving; the table is cleared. | `ret = 1` | `d2_DestroyCardGameForm` | `0x005e6fc1` |
 | 11 | Really quit? | automatic |  | Round in progress | In round states 3, 5, 6 and 9 the state handler closes on the same click anyway. See card-game-dialog-round. |  |  | `0x005e6fbf` |
 | 12 | Round in progress | click-hands |  | Hand ranking shown | The player opens the hand ranking help. |  | `d2_SetFormVisibility` `d2_ShowPokerHandsDialog` | `0x005e6fc7` |

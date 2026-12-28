@@ -156,10 +156,10 @@
         "gm_CollectEntityCrimesByGroup",
         "gm_LookupEntityRecordById",
         "d2_BuildPersonStatusDesc",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_DrawPersonCard",
         "d2_CreateRightAlignedText",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The character is the human player. Every person the player holds evidence against is a card with the number of proofs. If there is none, text 0x1741 is shown instead.",
       "src": "d2_RunBeweiseSichtenDialog:32"

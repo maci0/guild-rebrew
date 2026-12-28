@@ -61,16 +61,16 @@ stateDiagram-v2
 | 1 | NPC or player | automatic | `!is_local && ap < 2` | Returned | The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege:54, ai_ExecuteAmtAction:64). | `ret = 0x20` |  | `gm_HandleDrainTargetAP:14` |
 | 2 | NPC or player | automatic | `!is_local && used` | Returned | The AI person already used this privilege. The same failure code 0x20 as for missing points is returned. | `ret = 0x20` |  | `gm_HandleDrainTargetAP:17` |
 | 3 | NPC or player | automatic | `!is_local && !target_found` | Returned | The chosen victim no longer exists. Code 0x60 sets both failure bits, so the AI caller treats the request as not carried out. | `ret = 0x60` | `gm_LookupEntityRecordById` | `gm_HandleDrainTargetAP:21` |
-| 4 | NPC or player | automatic | `!is_local` | Returned | The AI person spends 2 points, the victim loses 3 and the privilege is marked used. A victim who is a player character (kind 6 or 7) also gets message 0x1dda. Code 0x10 tells the AI caller the action was carried out. | `ap -= 2`<br>`used = 1`<br>`ret = 0x10` | `gm_LookupEntityRecordById` `cm_RequestModifyHealth` `cm_RequestChangeBits` `io_FormatTextBuffer` `he_PostEntityMessage` | `gm_HandleDrainTargetAP:24` |
-| 5 | NPC or player | automatic | `used` | Returned | The player already used this privilege. A message box (text 0x1ce0, 'You have already used this privilege here...') says so. | `ret = 0x81` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `gm_HandleDrainTargetAP:35` |
-| 6 | NPC or player | automatic |  | Target picker open | The player is shown the list of persons to choose a victim. |  | `io_FormatTextBuffer` `d2_OpenTargetPicker` | `gm_HandleDrainTargetAP:44` |
+| 4 | NPC or player | automatic | `!is_local` | Returned | The AI person spends 2 points, the victim loses 3 and the privilege is marked used. A victim who is a player character (kind 6 or 7) also gets message 0x1dda. Code 0x10 tells the AI caller the action was carried out. | `ap -= 2`<br>`used = 1`<br>`ret = 0x10` | `gm_LookupEntityRecordById` `cm_RequestModifyHealth` `cm_RequestChangeBits` `io_sprintf` `he_PostEntityMessage` | `gm_HandleDrainTargetAP:24` |
+| 5 | NPC or player | automatic | `used` | Returned | The player already used this privilege. A message box (text 0x1ce0, 'You have already used this privilege here...') says so. | `ret = 0x81` | `io_sprintf` `sv_MessageBox` | `gm_HandleDrainTargetAP:35` |
+| 6 | NPC or player | automatic |  | Target picker open | The player is shown the list of persons to choose a victim. |  | `io_sprintf` `d2_OpenTargetPicker` | `gm_HandleDrainTargetAP:44` |
 | 7 | Target picker open | picker-cancelled |  | Returned | The player left the picker. Nothing is spent. | `ret = 2` |  | `gm_HandleDrainTargetAP:45` |
-| 8 | Target picker open | picked |  | Modal dialog open | A victim is chosen. The player sees a confirmation form. |  | `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` | `gm_HandleDrainTargetAP:48` |
-| 9 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: 2 points are spent, the victim loses 3 and the privilege is marked used. The game waits for the flag change command, shows result box 0x1dd9 and, when the victim is a player character (kind 6 or 7), posts message 0x1dda to the victim. | `ap -= 2`<br>`used = 1`<br>`result = 0x81` | `d2_CheckActionBlocker` `cm_RequestModifyHealth` `cm_RequestChangeBits` `cm_GetCommandStatus` `cm_StepCommandQueue` `io_FormatTextBuffer` `d2_ShowModalMessageBox` `he_PostEntityMessage` | `gm_HandleDrainTargetAP:58` |
-| 10 | Modal dialog open | ok | `!blocker_ok` | Modal dialog open | The player confirms with fewer than 2 action points: message 0x74 says so, nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleDrainTargetAP:59` |
-| 11 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleDrainTargetAP:84` |
-| 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleDrainTargetAP:88` |
-| 13 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleDrainTargetAP:92` |
+| 8 | Target picker open | picked |  | Modal dialog open | A victim is chosen. The player sees a confirmation form. |  | `d2_LoadForm` `io_Text` `d2_GetWindowListItem` | `gm_HandleDrainTargetAP:48` |
+| 9 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: 2 points are spent, the victim loses 3 and the privilege is marked used. The game waits for the flag change command, shows result box 0x1dd9 and, when the victim is a player character (kind 6 or 7), posts message 0x1dda to the victim. | `ap -= 2`<br>`used = 1`<br>`result = 0x81` | `sv_CompareSpielerAps` `cm_RequestModifyHealth` `cm_RequestChangeBits` `cm_GetCommandStatus` `cm_StepCommandQueue` `io_sprintf` `sv_MessageBox` `he_PostEntityMessage` | `gm_HandleDrainTargetAP:58` |
+| 10 | Modal dialog open | ok | `!blocker_ok` | Modal dialog open | The player confirms with fewer than 2 action points: message 0x74 says so, nothing is spent and the form stays open. |  | `sv_CompareSpielerAps` `sv_MessageBox` | `gm_HandleDrainTargetAP:59` |
+| 11 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleDrainTargetAP:76` |
+| 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleDrainTargetAP:80` |
+| 13 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleDrainTargetAP:84` |
 
 ## Events
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `is_local` | input | bool | 1 |  | Entity kind byte +2 equals 6 (local player). |
 | `ap` | input | int | 9 | 0..20 | Entity field +0x194, the action points the action spends. cm_RequestModifyHealth takes them off. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, 2) is nonzero: the player has at least 2 action points (entity +0x194). Otherwise it shows text 0x74 in a message box. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(entity, 2) is nonzero: the player has at least 2 action points (entity +0x194). Otherwise it shows text 0x74 in a message box. |
 | `result` | internal | int | 0 |  | Local result variable. |
 | `ret` | output | int | 0 |  | Return value. |
 | `used` | internal | bool | 0 |  | Mask 0x8000 of entity flags +0x1c8: this privilege was already used. |
@@ -104,5 +104,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien:175-185), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien:134-150). Result 2 (cancel) leaves the panel unchanged.
+- Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien:173-183), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien:132-148). Result 2 (cancel) leaves the panel unchanged.
 - Texts used (game's text data): 0x1dd7 asks whom to interrogate, 0x1dd8 is the confirmation dialog with the cost, 0x1dd9 tells the actor the target lost the points, 0x1dda tells the target 'You are being interrogated!' and that it cost him points.

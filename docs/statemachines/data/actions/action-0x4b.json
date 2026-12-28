@@ -160,7 +160,7 @@
       "calls": [
         "gm_AddTime",
         "gm_LookupEntityRecordById",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],

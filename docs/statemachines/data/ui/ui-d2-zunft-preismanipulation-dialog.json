@@ -108,7 +108,7 @@
     },
     {
       "id": "blocked",
-      "label": "d2_CheckActionBlocker(player, 3) shown",
+      "label": "sv_CompareSpielerAps(player, 3) shown",
       "doc": "Any check result other than 1 and -1.",
       "kind": "final"
     },
@@ -137,7 +137,7 @@
       "event": "call",
       "guard": "check == -1",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:18",
       "doc": "The guild rule check reports a hard refusal."
@@ -155,10 +155,10 @@
       "event": "call",
       "guard": "check != 1",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:22",
-      "doc": "The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). d2_CheckActionBlocker shows the not enough points notice 0x74 only when +0x194 is below 3, so result 0 with enough points shows nothing."
+      "doc": "The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). sv_CompareSpielerAps shows the not enough points notice 0x74 only when +0x194 is below 3, so result 0 with enough points shows nothing."
     },
     {
       "from": "entry",
@@ -238,7 +238,7 @@
         "cur = clicked"
       ],
       "calls": [
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:89",
       "doc": "The player selects a different good and its description is shown."

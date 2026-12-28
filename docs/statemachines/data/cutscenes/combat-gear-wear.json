@@ -122,7 +122,7 @@
         "gm_RemoveSpecialTableItems",
         "cm_RequestChangeAttribute",
         "gm_GetEquippedCombatGear",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "returns": "1",
@@ -143,7 +143,7 @@
       ],
       "returns": "0",
       "doc": "The gear holds but wears a little more, and the fighter is marked as not having fought.",
-      "src": "gm_CheckCombatGearWear:50"
+      "src": "gm_CheckCombatGearWear:44"
     }
   ],
   "notes": [

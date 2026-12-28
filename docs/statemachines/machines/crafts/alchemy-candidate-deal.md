@@ -70,7 +70,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `count` | input | int | 12 | 0..64 | ahm_PlayerPrototypeCount: number of candidate prototypes loaded from the alchemy data. |
 | `recipe_known` | input | bool | 1 |  | ahm_FindRecipePrototypeByKey finds the candidate's recipe. |
-| `order_ok` | input | bool | 1 |  | d2_DispatchAlchemyOrder goes ahead: the player holds the cost in the town currency (gm_CheckEntityStock), the workshop has no alchemist yet (ahm_GetWorkshopOwner returns 0), the player answers yes to text 0x4044 and the server reports command status 1. |
+| `order_ok` | input | bool | 1 |  | d2_DispatchAlchemyOrder goes ahead: the player holds the cost in the town currency (sv_CompareSpielerWaehrung), the workshop has no alchemist yet (ahm_GetWorkshopOwner returns 0), the player answers yes to text 0x4044 and the server reports command status 1. |
 | `draw_idx` | internal | int | 0 |  | ahm_PlayerPrototypeDrawIdx: next position in the shuffled list. |
 | `offered` | output | int | 0 | 0..3 | Number of draw slots with is_active set. |
 | `reseeds` | output | int | 0 |  | How often a new random seed was taken. |
@@ -87,6 +87,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_DispatchAlchemyOrder (GOLDTL 0x00584f00, RELOC, d2_DispatchAlchemyOrder) hires only when all of these hold: gm_CheckEntityStock finds the cost in the local player's town currency (else it shows text 0x75), ahm_GetWorkshopOwner returns 0 (else the busy message), the player confirms text 0x4044 "Do you want to engage >%s %s<?", ahm_DispatchAlchemistCommand sends the command and cm_GetCommandStatus returns 1. Then it clears the draw slot and moves the cost from the player with cm_RequestMoveCredits.
+- d2_DispatchAlchemyOrder (GOLDTL 0x00584f00, RELOC, d2_DispatchAlchemyOrder) hires only when all of these hold: sv_CompareSpielerWaehrung finds the cost in the local player's town currency (else it shows text 0x75), ahm_GetWorkshopOwner returns 0 (else the busy message), the player confirms text 0x4044 "Do you want to engage >%s %s<?", ahm_DispatchAlchemistCommand sends the command and cm_GetCommandStatus returns 1. Then it clears the draw slot and moves the cost from the player with cm_RequestMoveCredits.
 - The shuffle swaps two random list positions 2 * count times.
 - ahm_PickRandomUnknownRecipe (same file) picks a recipe the alchemist does not know yet by walking the recipe table with a random step. It keeps no state.

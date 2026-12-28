@@ -123,7 +123,7 @@
         "LoadLibraryA",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "main_RunFrameLoop"
       ],
       "doc": "The server DLL was found and loaded; a small wait box is shown.",
@@ -134,7 +134,7 @@
       "to": "failed",
       "event": "load",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The server DLL is missing or cannot be loaded; the player sees an error and hosting is cancelled.",
       "src": "0x0054397e"
@@ -157,7 +157,7 @@
       "calls": [
         "FreeLibrary",
         "d2_DestroyForm",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The DLL has no Init export; it is unloaded and the player sees an error.",
       "src": "0x005439df"
@@ -187,7 +187,7 @@
       "calls": [
         "FreeLibrary",
         "d2_DestroyForm",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The server refused to start; the DLL is unloaded and the player sees an error.",
       "src": "0x00543a3b"

@@ -183,13 +183,13 @@ int gm_CalcPersonWealth(unsigned short);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 float gm_RandomFloat01(void);
 int gm_RandomMod(unsigned short);
-void io_FormatTextBuffer(char*, int, ...);
-int io_AppendText(char*, ...);
+void io_sprintf(char*, int, ...);
+int io_Text(char*, ...);
 int main_RunFrameLoop(void*, int);
 int d2_OpenPokerDialog(void);
 int gm_InitCardGame(char*, void*);
 unsigned short gm_StepCardGameRound(void);
-int d2_ShowModalMessageBox(char*, int);
+int sv_MessageBox(char*, int);
 void d2_SetFormVisibility(int, int);
 void d2_LayoutCardGameRow(int, int, int*);
 int d2_GetControlValue(int);
@@ -369,8 +369,8 @@ int d2_RunCardGameDialog(void)
 			d2_UpdateCardGameBetGauge((flags & 1) && (flags & 0x20));
 			if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 				if (d2_CardGameButtonIds[1] == d2_CurrentElementId) {
-					io_FormatTextBuffer(hinweis, 0x4263);
-					if (d2_ShowModalMessageBox(hinweis, 0x101)) {
+					io_sprintf(hinweis, 0x4263);
+					if (sv_MessageBox(hinweis, 0x101)) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -391,7 +391,7 @@ int d2_RunCardGameDialog(void)
 				d2_SetForm(d2_CardGameFormId.form_id, 4);
 				if (!d2_CardGameState.active) {
 					strcpy(text_buf, txt_TextTable.txt_TextEntries[0x4250]);
-					io_AppendText(text_buf);
+					io_Text(text_buf);
 					if (d2_MouseInputTables.d2_DialogButtonAction != -1 &&
 						d2_CardGameButtonIds[0] == d2_CurrentElementId) {
 						d2_CardGameState.bet =
@@ -406,9 +406,9 @@ int d2_RunCardGameDialog(void)
 						d2_CardGameState.players[d2_CardGameState.active].info + 0x30,
 						d2_CardGameState.players[d2_CardGameState.active].info + 0x40
 					);
-					io_AppendText(text_buf);
-					io_FormatTextBuffer(text_buf, 0x4251, d2_CardGameState.ante);
-					io_AppendText(text_buf);
+					io_Text(text_buf);
+					io_sprintf(text_buf, 0x4251, d2_CardGameState.ante);
+					io_Text(text_buf);
 					if (d2_MouseInputTables.d2_DialogButtonAction != -1 &&
 						d2_CardGameButtonIds[3] == d2_CurrentElementId) {
 						flags = gm_StepCardGameRound();
@@ -417,16 +417,16 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 2:
 				d2_SetForm(d2_CardGameFormId.form_id, 4);
-				io_FormatTextBuffer(text_buf, 0x4252, d2_CardGameState.pot);
-				io_AppendText(text_buf);
-				io_FormatTextBuffer(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4256);
-				io_AppendText(text_buf);
+				io_sprintf(text_buf, 0x4252, d2_CardGameState.pot);
+				io_Text(text_buf);
+				io_sprintf(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4256);
+				io_Text(text_buf);
 				if (d2_CardGameState.active) {
-					io_FormatTextBuffer(text_buf, 0x425a, d2_CardGameState.bet);
-					io_AppendText(text_buf);
+					io_sprintf(text_buf, 0x425a, d2_CardGameState.bet);
+					io_Text(text_buf);
 				}
 				else {
-					io_AppendText(txt_TextTable.txt_TextEntries[0x4259]);
+					io_Text(txt_TextTable.txt_TextEntries[0x4259]);
 				}
 				d2_LayoutCardGameRow(1, 3, d2_CardGameState.players[1].cards);
 				d2_LayoutCardGameRow(2, 3, d2_CardGameState.players[2].cards);
@@ -452,16 +452,16 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 4:
 				d2_SetForm(d2_CardGameFormId.form_id, 4);
-				io_FormatTextBuffer(text_buf, 0x4252, d2_CardGameState.pot);
-				io_AppendText(text_buf);
-				io_FormatTextBuffer(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4257);
-				io_AppendText(text_buf);
+				io_sprintf(text_buf, 0x4252, d2_CardGameState.pot);
+				io_Text(text_buf);
+				io_sprintf(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4257);
+				io_Text(text_buf);
 				if (d2_CardGameState.active) {
-					io_FormatTextBuffer(text_buf, 0x425a, d2_CardGameState.bet);
-					io_AppendText(text_buf);
+					io_sprintf(text_buf, 0x425a, d2_CardGameState.bet);
+					io_Text(text_buf);
 				}
 				else {
-					io_AppendText(txt_TextTable.txt_TextEntries[0x4259]);
+					io_Text(txt_TextTable.txt_TextEntries[0x4259]);
 				}
 				if (vorherige != 4) {
 					vorherige = 4;
@@ -490,9 +490,9 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 6:
 				d2_SetForm(d2_CardGameFormId.form_id, 4);
-				io_FormatTextBuffer(text_buf, 0x4252, d2_CardGameState.pot);
-				io_AppendText(text_buf);
-				io_AppendText(txt_TextTable.txt_TextEntries[0x425b]);
+				io_sprintf(text_buf, 0x4252, d2_CardGameState.pot);
+				io_Text(text_buf);
+				io_Text(txt_TextTable.txt_TextEntries[0x425b]);
 				CONTROL(0).value_060 = 0;
 				CONTROL(1).value_060 = 0;
 				CONTROL(2).value_060 = 1;
@@ -557,8 +557,8 @@ int d2_RunCardGameDialog(void)
 				CONTROL(1).value_05c = 0;
 				CONTROL(1).flags_1d0 = 0;
 				d2_SetForm(d2_CardGameFormId.form_id, 4);
-				io_FormatTextBuffer(text_buf, 0x4252, d2_CardGameState.pot);
-				io_AppendText(text_buf);
+				io_sprintf(text_buf, 0x4252, d2_CardGameState.pot);
+				io_Text(text_buf);
 				if (d2_CardGameState.players[1].fixed != -1) {
 					sprintf(
 						text_buf,
@@ -566,7 +566,7 @@ int d2_RunCardGameDialog(void)
 						d2_CardGameState.players[1].info + 0x30,
 						d2_CardGameState.players[1].info + 0x40
 					);
-					io_AppendText(text_buf);
+					io_Text(text_buf);
 				}
 				else {
 					sprintf(
@@ -575,7 +575,7 @@ int d2_RunCardGameDialog(void)
 						d2_CardGameState.players[1].info + 0x30,
 						d2_CardGameState.players[1].info + 0x40
 					);
-					io_AppendText(text_buf);
+					io_Text(text_buf);
 				}
 				if (d2_CardGameState.players[2].fixed != -1) {
 					sprintf(
@@ -584,7 +584,7 @@ int d2_RunCardGameDialog(void)
 						d2_CardGameState.players[2].info + 0x30,
 						d2_CardGameState.players[2].info + 0x40
 					);
-					io_AppendText(text_buf);
+					io_Text(text_buf);
 				}
 				else {
 					sprintf(
@@ -593,7 +593,7 @@ int d2_RunCardGameDialog(void)
 						d2_CardGameState.players[2].info + 0x30,
 						d2_CardGameState.players[2].info + 0x40
 					);
-					io_AppendText(text_buf);
+					io_Text(text_buf);
 				}
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CardGameButtonIds[3] == d2_CurrentElementId) {
 					flags = gm_StepCardGameRound();
@@ -601,16 +601,16 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 8:
 				d2_SetForm(d2_CardGameFormId.form_id, 4);
-				io_FormatTextBuffer(text_buf, 0x4252, d2_CardGameState.pot);
-				io_AppendText(text_buf);
-				io_FormatTextBuffer(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4258);
-				io_AppendText(text_buf);
+				io_sprintf(text_buf, 0x4252, d2_CardGameState.pot);
+				io_Text(text_buf);
+				io_sprintf(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4258);
+				io_Text(text_buf);
 				if (d2_CardGameState.active) {
-					io_FormatTextBuffer(text_buf, 0x425a, d2_CardGameState.bet);
-					io_AppendText(text_buf);
+					io_sprintf(text_buf, 0x425a, d2_CardGameState.bet);
+					io_Text(text_buf);
 				}
 				else {
-					io_AppendText(txt_TextTable.txt_TextEntries[0x4259]);
+					io_Text(txt_TextTable.txt_TextEntries[0x4259]);
 				}
 				d2_LayoutCardGameRow(1, 5, d2_CardGameState.players[1].cards);
 				d2_LayoutCardGameRow(2, 5, d2_CardGameState.players[2].cards);
@@ -641,10 +641,10 @@ int d2_RunCardGameDialog(void)
 				d2_LayoutCardGameRow(2, 5, d2_CardGameState.players[2].cards);
 				d2_SetForm(d2_CardGameFormId.form_id, 4);
 				if (!(unsigned short) d2_CardGameState.winner) {
-					io_FormatTextBuffer(text_buf, 0x4265, d2_CardGameState.hand + 0x4266, d2_CardGameState.pot);
+					io_sprintf(text_buf, 0x4265, d2_CardGameState.hand + 0x4266, d2_CardGameState.pot);
 				}
 				else {
-					io_FormatTextBuffer(
+					io_sprintf(
 						text_buf,
 						0x4264,
 						d2_CardGameState.players[(unsigned short) d2_CardGameState.winner].info + 0x30,
@@ -653,7 +653,7 @@ int d2_RunCardGameDialog(void)
 						d2_CardGameState.pot
 					);
 				}
-				io_AppendText(text_buf);
+				io_Text(text_buf);
 				break;
 			case 11:
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CardGameButtonIds[3] == d2_CurrentElementId) {
@@ -670,8 +670,8 @@ int d2_RunCardGameDialog(void)
 		return 0;
 	}
 	d2_CenterDialogWindows(d2_CardGameFormId.form_id);
-	io_FormatTextBuffer(text_buf, 0x4239, 0x4238);
-	io_AppendText(text_buf);
+	io_sprintf(text_buf, 0x4239, 0x4238);
+	io_Text(text_buf);
 	while (main_RunFrameLoop((void*) d2_RunCardGameDialog, 0x777c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) ||
 			(*(unsigned char*) ((char*) &control_QueueBuffers.ctr_KeyDown + 0x1))) {
@@ -705,7 +705,7 @@ void d2_LayoutCardGameRow(int row, int count, int* list)
 	unsigned char* info;
 
 	d2_CurrentWindowId = d2_CardGameRowWindows[row].win;
-	io_AppendText((char*) ((int) "$C"));
+	io_Text((char*) ((int) "$C"));
 	w = ((D2_CARD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].w;
 	h = ((D2_CARD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].h;
 	x = (w - 0xc4) / 2;
@@ -789,7 +789,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(window_id);
 	d2_SetForm(window_id, 1);
-	io_AppendText((char*) 0x423e);
+	io_Text((char*) 0x423e);
 	d2_SetForm(window_id, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, &close_button_id, 1, txt_TextTable.txt_TextEntries[16969]);
 	d2_SetForm(window_id, 2);
@@ -807,8 +807,8 @@ void d2_ShowPokerHandsDialog(void)
 		&spin_text_id
 	);
 	d2_SetForm(window_id, 2);
-	io_AppendText((char*) 0x4247);
-	io_AppendText((char*) 0x4248);
+	io_Text((char*) 0x4247);
+	io_Text((char*) 0x4248);
 	ui_index = d2_AddElementToWindow(5, 0xa0, 0x779, d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0xa0, 0x77a, d2_CurrentWindowId);
@@ -943,7 +943,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog_id);
 	d2_SetForm(dialog_id, 1);
-	io_AppendText((char*) 0x423e);
+	io_Text((char*) 0x423e);
 	d2_SetForm(dialog_id, 3);
 	d2_CreateButtonRow(
 		(d2_CurrentWindowId),
@@ -968,8 +968,8 @@ void d2_ShowPokerHandsDialog(void)
 		&scroll_count_label
 	);
 	d2_SetForm(dialog_id, 2);
-	io_AppendText((char*) 0x4247);
-	io_AppendText((char*) 0x4248);
+	io_Text((char*) 0x4247);
+	io_Text((char*) 0x4248);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0xa0, 0x779, (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0xa0, 0x77a, (d2_CurrentWindowId));

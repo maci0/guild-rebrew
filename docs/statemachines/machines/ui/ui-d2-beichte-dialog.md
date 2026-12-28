@@ -56,8 +56,8 @@ stateDiagram-v2
 | 1 | Check owner and crimes | automatic | `!has_owner` | Closed | The church has no owner, so nobody can hear the confession and no dialog appears. |  |  | `d2_OpenBeichteDialog:16` |
 | 2 | Check owner and crimes | automatic | `straftaten != 0` | Open with penance slider | The player has open crimes. The dialog appears with a penance slider plus confess and cancel buttons. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenBeichteDialog:29` |
 | 3 | Check owner and crimes | automatic |  | Open, nothing to confess | The player has no crimes. The dialog only says there is nothing to confess. |  |  | `d2_OpenBeichteDialog:37` |
-| 4 | Open with penance slider | confess | `blocker_ok` | Open with penance slider | The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified. | `confessed = 1`<br>`close_requested = 1` | `d2_GetControlValue` `d2_CheckActionBlocker` `gm_ModifyHealth` `he_NotifyConfession` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `d2_OpenBeichteDialog:45` |
-| 5 | Open with penance slider | confess |  | Open with penance slider | The player has fewer action points (+0x194) than the chosen penance. d2_CheckActionBlocker shows message 0x74 and the dialog stays open; nothing is spent or cleared. |  | `d2_GetControlValue` `d2_CheckActionBlocker` | `d2_OpenBeichteDialog:50` |
+| 4 | Open with penance slider | confess | `blocker_ok` | Open with penance slider | The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified. | `confessed = 1`<br>`close_requested = 1` | `d2_GetControlValue` `sv_CompareSpielerAps` `gm_ModifyHealth` `he_NotifyConfession` `gs_ClearTargetStraftaten` `sv_MessageBox` | `d2_OpenBeichteDialog:45` |
+| 5 | Open with penance slider | confess |  | Open with penance slider | The player has fewer action points (+0x194) than the chosen penance. sv_CompareSpielerAps shows message 0x74 and the dialog stays open; nothing is spent or cleared. |  | `d2_GetControlValue` `sv_CompareSpielerAps` | `d2_OpenBeichteDialog:50` |
 | 6 | Open with penance slider | cancel |  | Open with penance slider | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:76` |
 | 7 | Open with penance slider | right-click |  | Open with penance slider | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:41` |
 | 8 | Open, nothing to confess | right-click |  | Open, nothing to confess | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:41` |
@@ -79,7 +79,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `has_owner` | input | bool | 1 |  | The building owner slot at +0x27 is not 0xffff. |
 | `straftaten` | input | int | 1 | 0.. | gm_CountStraftatenForEntity for the local player. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, penance value) returned nonzero. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, penance value) returned nonzero. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `confessed` | output | bool | 0 |  | Action points were spent and Straftaten were cleared. |
 

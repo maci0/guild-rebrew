@@ -453,7 +453,7 @@
         "upkeep_days++"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_RegisterApEvent",
         "gm_AddTime",
         "cm_SendSetHE"

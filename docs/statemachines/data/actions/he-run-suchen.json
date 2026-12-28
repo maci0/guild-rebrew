@@ -158,7 +158,7 @@
         "gm_ResolveEntityById",
         "gm_RandomMod",
         "cm_SendSellObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
         "he_FreeAction"

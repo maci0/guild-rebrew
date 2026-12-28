@@ -177,7 +177,7 @@
       "guard": "building_ok && object_present",
       "calls": [
         "gm_ff_Objekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_FindBuildingOwner",
         "he_MessageBoxQuickjump",
         "gm_CheckEntityType",

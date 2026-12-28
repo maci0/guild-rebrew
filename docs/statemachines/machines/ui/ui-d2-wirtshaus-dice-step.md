@@ -53,9 +53,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not displaying | show |  | Pick display | A step is requested with a duration in game ticks. |  |  | `d2_ShowWirtshausDiceStep:16` |
-| 1 | Pick display | automatic | `fast \|\| mode == 3 \|\| mode == 4` | Still dice | Fast display, or mode 3 or 4: the result dice are drawn once. |  | `io_FormatTextBuffer` `d2_SetForm` `d2_RenderPlayerDiceIcons` | `d2_ShowWirtshausDiceStep:55` |
-| 2 | Pick display | automatic | `mode == 1` | Mode 1 text animation | The game announces who rolls the dice. Mode 1, text 0x1883. |  | `io_FormatTextBuffer` | `d2_ShowWirtshausDiceStep:20` |
-| 3 | Pick display | automatic | `mode == 2` | Mode 2 dice animation | The dice roll on the table. Mode 2, text 0x1884. |  | `io_FormatTextBuffer` | `d2_ShowWirtshausDiceStep:38` |
+| 1 | Pick display | automatic | `fast \|\| mode == 3 \|\| mode == 4` | Still dice | Fast display, or mode 3 or 4: the result dice are drawn once. |  | `io_sprintf` `d2_SetForm` `d2_RenderPlayerDiceIcons` | `d2_ShowWirtshausDiceStep:55` |
+| 2 | Pick display | automatic | `mode == 1` | Mode 1 text animation | The game announces who rolls the dice. Mode 1, text 0x1883. |  | `io_sprintf` | `d2_ShowWirtshausDiceStep:20` |
+| 3 | Pick display | automatic | `mode == 2` | Mode 2 dice animation | The dice roll on the table. Mode 2, text 0x1884. |  | `io_sprintf` | `d2_ShowWirtshausDiceStep:38` |
 | 4 | Pick display | automatic |  | Not displaying | Any other mode shows nothing. |  |  | `d2_ShowWirtshausDiceStep:18` |
 | 5 | Mode 1 text animation | frame | `time_up \|\| player_gone` | Not displaying | The time is over or the player left the game. |  |  | `d2_ShowWirtshausDiceStep:23` |
 | 6 | Mode 1 text animation | frame |  | Mode 1 text animation | When the current interval has passed the text is redrawn and the interval grows by half. |  | `main_RunFrameLoop` `d2_SetForm` `d2_RenderDialogIconsAndText` | `d2_ShowWirtshausDiceStep:29` |

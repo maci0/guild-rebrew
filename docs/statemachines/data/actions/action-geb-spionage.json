@@ -239,7 +239,7 @@
         "gm_GetBuildingTechEffect",
         "cm_RequestAllocWarEvent",
         "gm_FindBuildingOwner",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
         "he_FreeAction"

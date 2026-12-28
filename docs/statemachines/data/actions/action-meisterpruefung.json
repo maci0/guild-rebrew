@@ -139,7 +139,7 @@
         "d2_CreateActionPopupSlot",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d3snd_QueueSound"
       ],
       "doc": "Popup filled with text 0x411c and f_b8, sound _NACHRICHTEN_FRIEDHOF_07.",

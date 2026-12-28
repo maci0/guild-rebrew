@@ -172,7 +172,7 @@
         "gm_LookupEntityRecordById",
         "sb_GetSampleBankHandle",
         "d3snd_QueueSound",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "Sound bank by gender and job range (BERUF_TRAINING_SPIELER_MAENNLICH / WEIBLICH, ADDON_ prefix for job index above 12).",
       "src": "he_RunMeisterPruefungMsg:45"

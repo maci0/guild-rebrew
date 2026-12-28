@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock accepts the amount chosen on the slider."
+      "doc": "sv_CompareSpielerWaehrung accepts the amount chosen on the slider."
     },
     {
       "name": "close_requested",
@@ -170,7 +170,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The player's funds are below the minimum donation of 1 percent of both players' wealth. The form shows a refusal text only."
     },
@@ -181,7 +181,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_ClampAmountToRange",
         "d2_SetElementValue"
       ],
@@ -239,11 +239,11 @@
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "cm_RequestMoveCredits",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player donates. The money moves to the church object, the owner's opinion of the player rises with the size of the gift, every other person of the owner's faith (byte +0xc, 0 Catholic, 1 Protestant) is pleased a little, and a thank you box (text 0x198a) is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for each of the 0x300 slots with a valid id and the owner's faith, except the player and the owner."
     },
@@ -255,9 +255,9 @@
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock"
+        "sv_CompareSpielerWaehrung"
       ],
-      "doc": "The player pressed donate but holds less money than chosen. gm_CheckEntityStock shows text 0x75 in a message box; nothing is sent and the dialog stays open."
+      "doc": "The player pressed donate but holds less money than chosen. sv_CompareSpielerWaehrung shows text 0x75 in a message box; nothing is sent and the dialog stays open."
     },
     {
       "from": "open",

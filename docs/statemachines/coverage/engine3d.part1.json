@@ -100,10 +100,10 @@
     "machine": "d3-scene-context"
   },
   {
-    "functions": ["d3_CloseBookPagerDialog"],
+    "functions": ["sv_CloseBook"],
     "verdict": "part-of",
     "machine": "ui-d2-book-lifecycle",
-    "reason": "Direct3D 8 edition counterpart (GoldTL 0x00534f30, GOLDDETL 0x0051d820) of the GOLD d3_CloseBookPagerDialog modelled in ui-d2-book-lifecycle: finishes a pending page swap, destroys the page forms and buttons, frees the book record and plays the closing sound. The book dialog machines of the ui slice call it on their close transition."
+    "reason": "Direct3D 8 edition counterpart (GoldTL 0x00534f30, GOLDDETL 0x0051d820) of the GOLD sv_CloseBook modelled in ui-d2-book-lifecycle: finishes a pending page swap, destroys the page forms and buttons, frees the book record and plays the closing sound. The book dialog machines of the ui slice call it on their close transition."
   },
   {
     "functions": ["D3DXMatrixIdentity", "d3_CollectObjectScreenCorners"],

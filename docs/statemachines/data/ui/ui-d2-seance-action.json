@@ -182,7 +182,7 @@
       ],
       "src": "0x0058eeb1",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No rented grave was found, so a message box explains that the seance is not possible. Branch to 0x58eff9, call at 0x58f002."
     },
@@ -203,7 +203,7 @@
       "src": "0x0058ef24",
       "calls": [
         "gm_GetEntitySlotIndex",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_CreateRentAGraveDialog",
         "d2_RunSeanceMenu"
       ],
@@ -308,7 +308,7 @@
   ],
   "notes": [
     "All transitions were read from the GOLDTL listing at 0x0058ee70 (419 bytes). The control flow equals the C body.",
-    "d2_OpenSeanceDialog sets kind from the pressed ritual button times d2_CheckActionBlocker(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.",
+    "d2_OpenSeanceDialog sets kind from the pressed ritual button times sv_CompareSpielerAps(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.",
     "The only caller is d2_RunFriedhofSeanceMenu."
   ]
 }

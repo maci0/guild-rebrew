@@ -231,8 +231,8 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player already has this one-per-player kind of building and declines to build another.",
       "src": "0x00598986"
@@ -282,7 +282,7 @@
       "guard": "prefix_ok && sites <= 0",
       "calls": [
         "d3_CollectUnusedSceneObjects",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "Every site of this kind is taken, so the player is told there is no room.",
       "src": "0x00598be3"
@@ -447,8 +447,8 @@
       "guard": "near_site",
       "calls": [
         "gm_CalcBuildingCost",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player clicks while the ghost sits on a site and is asked to pay the cost.",
       "src": "0x00599194"

@@ -79,6 +79,11 @@ Gold diagnostics establish the case of `ch_Updatelowpoly` and `vfs_init`.
 links and four child nodes recursively. Keep the catalog and validated
 base addresses distinct in the evidence record.
 
+The Base v1.01 modal, green and master message boxes and the alert wrapper
+call `io_Text` to write to the active window. Gold retains those calls.
+`io_sprintf` formats into a caller-supplied buffer. Keep Gold-attested
+diagnostic spellings such as `txt_ParseRandomText`.
+
 Keep the nonstandard spellings in `d3_mirror.c`, including
 `CalcConvexHullGiftWrap`, `CreateClippingPlanes4Texture` and `mirror_func`.
 The engine uses the same rule for `enumcheck`, `DrawPolys_D3D`,

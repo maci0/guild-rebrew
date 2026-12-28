@@ -179,7 +179,7 @@
       ],
       "calls": [
         "gm_eval_SlotVoll",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestUpdateBuildingSmoke",
         "gm_AddTime"
@@ -208,7 +208,7 @@
         "message_id = owner_is_player ? 0x1bb2 : message_id"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestUpdateBuildingSmoke",
         "gm_AddTime"

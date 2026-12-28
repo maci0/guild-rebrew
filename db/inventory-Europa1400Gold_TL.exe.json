@@ -14090,7 +14090,7 @@
   {
     "va": 4371184,
     "size": 125,
-    "name": "fcn.0042b2f0",
+    "name": "io_GetCase",
     "extent_history": [
       {
         "old_size": null,
@@ -14146,7 +14146,7 @@
   {
     "va": 4372368,
     "size": 72,
-    "name": "fcn.0042b790",
+    "name": "io_Ltrim",
     "extent_history": [
       {
         "old_size": 80,
@@ -14160,12 +14160,12 @@
   {
     "va": 4372448,
     "size": 48,
-    "name": "fcn.0042b7e0"
+    "name": "io_Rtrim"
   },
   {
     "va": 4372496,
     "size": 1173,
-    "name": "fcn.0042b810",
+    "name": "io_ParseSubstitution",
     "extent_history": [
       {
         "old_size": 1173,
@@ -14263,7 +14263,7 @@
   {
     "va": 4380144,
     "size": 54,
-    "name": "fcn.0042d5f0",
+    "name": "io_CloseText",
     "extent_history": [
       {
         "old_size": 54,
@@ -14284,7 +14284,7 @@
   {
     "va": 4380208,
     "size": 58,
-    "name": "fcn.0042d630",
+    "name": "io_GetTextFile",
     "extent_history": [
       {
         "old_size": 64,
@@ -14298,7 +14298,7 @@
   {
     "va": 4380272,
     "size": 60,
-    "name": "fcn.0042d670",
+    "name": "io_FreeTextFile",
     "extent_history": [
       {
         "old_size": 60,
@@ -69602,7 +69602,7 @@
   {
     "va": 5340048,
     "size": 109,
-    "name": "fcn.00517b90",
+    "name": "io_GetDigitString",
     "extent_history": [
       {
         "old_size": 109,
@@ -69623,12 +69623,12 @@
   {
     "va": 5340160,
     "size": 2752,
-    "name": "fcn.00517c00"
+    "name": "io_SpielerName"
   },
   {
     "va": 5342912,
     "size": 2756,
-    "name": "fcn.005186c0",
+    "name": "io_SpielerNameMitUmbruch",
     "extent_history": [
       {
         "old_size": 2768,
@@ -69642,7 +69642,7 @@
   {
     "va": 5345680,
     "size": 7527,
-    "name": "fcn.00519190",
+    "name": "io_Text",
     "extent_history": [
       {
         "old_size": 7536,
@@ -69656,7 +69656,7 @@
   {
     "va": 5353216,
     "size": 6455,
-    "name": "fcn.0051af00",
+    "name": "io_sprintf",
     "extent_history": [
       {
         "old_size": 6464,
@@ -69684,7 +69684,7 @@
   {
     "va": 5359680,
     "size": 6043,
-    "name": "fcn.0051c840",
+    "name": "io_TextFake",
     "extent_history": [
       {
         "old_size": 6048,
@@ -71013,7 +71013,7 @@
   {
     "va": 5398368,
     "size": 75,
-    "name": "fcn.00525f60",
+    "name": "sv_CompareSpielerAps",
     "extent_history": [
       {
         "old_size": 80,
@@ -71027,7 +71027,7 @@
   {
     "va": 5398448,
     "size": 89,
-    "name": "fcn.00525fb0",
+    "name": "sv_MeisterAktiv",
     "extent_history": [
       {
         "old_size": 96,
@@ -71041,7 +71041,7 @@
   {
     "va": 5398544,
     "size": 91,
-    "name": "fcn.00526010",
+    "name": "sv_CompareSpielerWaehrung",
     "extent_history": [
       {
         "old_size": 96,
@@ -71055,7 +71055,7 @@
   {
     "va": 5398640,
     "size": 161,
-    "name": "fcn.00526070",
+    "name": "sv_CompareInventarBarvermoegen",
     "extent_history": [
       {
         "old_size": 176,
@@ -71069,7 +71069,7 @@
   {
     "va": 5398816,
     "size": 683,
-    "name": "fcn.00526120",
+    "name": "sv_MessageBox",
     "extent_history": [
       {
         "old_size": 688,
@@ -71083,7 +71083,7 @@
   {
     "va": 5399504,
     "size": 652,
-    "name": "fcn.005263d0",
+    "name": "sv_MessageBoxGreen",
     "extent_history": [
       {
         "old_size": 656,
@@ -71097,7 +71097,7 @@
   {
     "va": 5400160,
     "size": 601,
-    "name": "fcn.00526660",
+    "name": "sv_MessageBoxMaster",
     "extent_history": [
       {
         "old_size": 608,
@@ -71146,7 +71146,7 @@
   {
     "va": 5400768,
     "size": 83,
-    "name": "fcn.005268c0",
+    "name": "sv_AlertBox",
     "extent_history": [
       {
         "old_size": 83,
@@ -71244,7 +71244,7 @@
   {
     "va": 5401584,
     "size": 435,
-    "name": "fcn.00526bf0",
+    "name": "sv_HandleLoadingProgress",
     "extent_history": [
       {
         "old_size": 435,
@@ -71265,7 +71265,7 @@
   {
     "va": 5402032,
     "size": 591,
-    "name": "fcn.00526db0",
+    "name": "sv_OpenPanel",
     "extent_history": [
       {
         "old_size": 591,
@@ -73392,7 +73392,7 @@
   {
     "va": 5459008,
     "size": 741,
-    "name": "fcn.00534c40",
+    "name": "sv_OpenBook",
     "extent_history": [
       {
         "old_size": 752,
@@ -73420,7 +73420,7 @@
   {
     "va": 5459760,
     "size": 404,
-    "name": "fcn.00534f30",
+    "name": "sv_CloseBook",
     "extent_history": [
       {
         "old_size": 404,
@@ -73476,7 +73476,7 @@
   {
     "va": 5460592,
     "size": 727,
-    "name": "fcn.00535270",
+    "name": "sv_ChangeBookPage",
     "extent_history": [
       {
         "old_size": 736,
@@ -73490,17 +73490,17 @@
   {
     "va": 5461328,
     "size": 16,
-    "name": "fcn.00535550"
+    "name": "sv_NextBookPage"
   },
   {
     "va": 5461344,
     "size": 16,
-    "name": "fcn.00535560"
+    "name": "sv_PrevBookPage"
   },
   {
     "va": 5461360,
     "size": 125,
-    "name": "fcn.00535570",
+    "name": "sv_OpenScrollPerga",
     "extent_history": [
       {
         "old_size": 128,
@@ -73514,7 +73514,7 @@
   {
     "va": 5461488,
     "size": 50,
-    "name": "fcn.005355f0",
+    "name": "sv_CloseScrollPerga",
     "extent_history": [
       {
         "old_size": 50,
@@ -73535,7 +73535,7 @@
   {
     "va": 5461552,
     "size": 121,
-    "name": "fcn.00535630",
+    "name": "sv_UpdateScrollPerga",
     "extent_history": [
       {
         "old_size": 121,

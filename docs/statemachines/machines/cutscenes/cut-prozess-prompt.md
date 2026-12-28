@@ -80,26 +80,26 @@ stateDiagram-v2
 | 1 | Is it my decision? | automatic | `phase == 0 && role == 0` | Guilty or not guilty | The player is the defendant. |  | `d2_LoadForm` | `cut_PromptProzessChoice:30` |
 | 2 | Is it my decision? | automatic | `phase == 1 && role == 1` | Pay for torture? | The player is the accuser. |  | `d2_LoadForm` | `cut_PromptProzessChoice:58` |
 | 3 | Is it my decision? | automatic | `phase == 2 && role == 1` | Which instrument? | The player is the accuser and has paid. |  | `gm_GenerateShuffledIndices` `gm_CalcPersonWealth` | `cut_PromptProzessChoice:88` |
-| 4 | Is it my decision? | automatic | `phase == 3 && role == 4` | Go easy? | The player is the torturer. |  | `d2_LoadForm` | `cut_PromptProzessChoice:124` |
-| 5 | Is it my decision? | automatic | `phase == 4 && (role == 2 \|\| role == 3)` | Guilty or not? | The player sits on the bench. |  | `d2_LoadForm` | `cut_PromptProzessChoice:182` |
-| 6 | Is it my decision? | automatic | `phase == 5 && role == 2` | Which sentence? | The player is the judge. |  | `gm_CalcProzessBasePenalty` `gm_ValidateProzessCharge` | `cut_PromptProzessChoice:216` |
-| 7 | Is it my decision? | automatic | `phase == 6 && role == 0` | Unknown question | The player is the defendant. |  |  | `cut_PromptProzessChoice:153` |
+| 4 | Is it my decision? | automatic | `phase == 3 && role == 4` | Go easy? | The player is the torturer. |  | `d2_LoadForm` | `cut_PromptProzessChoice:121` |
+| 5 | Is it my decision? | automatic | `phase == 4 && (role == 2 \|\| role == 3)` | Guilty or not? | The player sits on the bench. |  | `d2_LoadForm` | `cut_PromptProzessChoice:179` |
+| 6 | Is it my decision? | automatic | `phase == 5 && role == 2` | Which sentence? | The player is the judge. |  | `gm_CalcProzessBasePenalty` `gm_ValidateProzessCharge` | `cut_PromptProzessChoice:213` |
+| 7 | Is it my decision? | automatic | `phase == 6 && role == 0` | Unknown question | The player is the defendant. |  |  | `cut_PromptProzessChoice:150` |
 | 8 | Is it my decision? | automatic |  | Answer given | Somebody else has to decide. |  |  | `cut_PromptProzessChoice:26` |
 | 9 | Guilty or not guilty | click |  | Answer given | Button 1 denies, button 2 confesses. | `answer = pick == 2 ? 1 : 0` |  | `cut_PromptProzessChoice:44` |
 | 10 | Pay for torture? | click |  | Answer given | Button 1 refuses, button 2 pays. | `answer = pick == 2 ? 1 : 0` |  | `cut_PromptProzessChoice:72` |
-| 11 | Which instrument? | click |  | Answer given | The player picks one of the three instruments. | `answer = (drawn + pick - 1) % 7` |  | `cut_PromptProzessChoice:111` |
-| 12 | Go easy? | click | `pick == 2` | Answer given | Button 2 spares the defendant. The relation between the two improves by 35 points. | `answer = 1` | `cm_RequestCopyEntityData` | `cut_PromptProzessChoice:141` |
-| 13 | Go easy? | click |  | Answer given | Button 1 shows no mercy. | `answer = 0` |  | `cut_PromptProzessChoice:138` |
-| 14 | Guilty or not? | click |  | Answer given | Button 1 says not guilty, button 2 guilty. | `answer = pick == 2 ? 0 : 1` |  | `cut_PromptProzessChoice:198` |
-| 15 | Which sentence? | click |  | Answer given | The judge picks the mild, middle or hard sentence. | `answer = base + pick - 1` |  | `cut_PromptProzessChoice:249` |
-| 16 | Unknown question | click |  | Answer given | Button 1 means yes, button 2 no. | `answer = pick == 1 ? 1 : 0` |  | `cut_PromptProzessChoice:167` |
+| 11 | Which instrument? | click |  | Answer given | The player picks one of the three instruments. | `answer = (drawn + pick - 1) % 7` |  | `cut_PromptProzessChoice:108` |
+| 12 | Go easy? | click | `pick == 2` | Answer given | Button 2 spares the defendant. The relation between the two improves by 35 points. | `answer = 1` | `cm_RequestCopyEntityData` | `cut_PromptProzessChoice:138` |
+| 13 | Go easy? | click |  | Answer given | Button 1 shows no mercy. | `answer = 0` |  | `cut_PromptProzessChoice:135` |
+| 14 | Guilty or not? | click |  | Answer given | Button 1 says not guilty, button 2 guilty. | `answer = pick == 2 ? 0 : 1` |  | `cut_PromptProzessChoice:195` |
+| 15 | Which sentence? | click |  | Answer given | The judge picks the mild, middle or hard sentence. | `answer = base + pick - 1` |  | `cut_PromptProzessChoice:246` |
+| 16 | Unknown question | click |  | Answer given | Button 1 means yes, button 2 no. | `answer = pick == 1 ? 1 : 0` |  | `cut_PromptProzessChoice:164` |
 | 17 | Guilty or not guilty | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:39` |
 | 18 | Pay for torture? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:67` |
-| 19 | Which instrument? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:105` |
-| 20 | Go easy? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:133` |
-| 21 | Guilty or not? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:193` |
-| 22 | Which sentence? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:244` |
-| 23 | Unknown question | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:162` |
+| 19 | Which instrument? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:102` |
+| 20 | Go easy? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:130` |
+| 21 | Guilty or not? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:190` |
+| 22 | Which sentence? | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:241` |
+| 23 | Unknown question | timeout |  | Answer given | The player took too long and the default answer counts. |  |  | `cut_PromptProzessChoice:159` |
 
 ## Events
 

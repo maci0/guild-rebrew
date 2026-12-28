@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local player, slider amount, town)."
+      "doc": "sv_CompareSpielerWaehrung(local player, slider amount, town)."
     },
     {
       "name": "ret",
@@ -139,7 +139,7 @@
       ],
       "calls": [
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "ahm_SendSetFloatValue",
         "cm_RequestMoveCredits"
       ],

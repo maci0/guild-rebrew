@@ -8,14 +8,14 @@
   "summary": "Books and lists: the 5 machines of this part of the game and what activates them. The player opens a book or a list, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d2_OpenJournalBook",
+      "function": "sv_OpenBook",
       "module": "GOLD",
       "va": "0x0052f390",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d2_OpenJournalBook",
+      "function": "sv_OpenBook",
       "module": "GOLDTL",
       "va": "0x00534c40",
       "basis": "source"
@@ -83,7 +83,7 @@
     {
       "id": "ui-d2-book-lifecycle",
       "label": "3D book open and close",
-      "doc": "GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenJournalBook builds the book record and its pages and plays the opening sound. d3_CloseBookPagerDialog restores the room object, frees the pages and plays the closing sound.",
+      "doc": "GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. sv_OpenBook builds the book record and its pages and plays the opening sound. sv_CloseBook restores the room object, frees the pages and plays the closing sound.",
       "machine": "ui-d2-book-lifecycle"
     },
     {

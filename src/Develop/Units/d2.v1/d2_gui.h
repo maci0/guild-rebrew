@@ -378,7 +378,7 @@ int d2_CreateRouteWareSlot(
 	int layer,
 	int* out
 );
-int d2_CreateScrollPerga(void);
+int sv_OpenScrollPerga(void);
 int d2_CreateShowTxtElement(D2_GUI_COORD xpos, D2_GUI_COORD ypos, char* name);
 int d2_CreateTextButton(int x, int y, int resourceId, int text);
 int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
@@ -399,7 +399,7 @@ void d2_DestroyElement(int index);
 void d2_DestroyHudForm(void);
 void d2_DestroyHudOverlay(void);
 void d2_DestroyMapDialog(int* obj);
-void d2_DestroyScrollPerga(void);
+void sv_CloseScrollPerga(void);
 void d2_DestroySelectionPanel(void);
 int d2_DestroyWindow(int win);
 extern int d2_DialogCloseRequested;
@@ -750,9 +750,9 @@ void d2_UpdateKanoneCamera(char* o, float dt);
 void d2_UpdateMouseCursorOffset(void);
 void d2_UpdateMouseHoverAndScroll(void);
 int d2_UpdateProgressBar(int h, int total, int reset);
-void d2_UpdateProgressOverlay(int phase, int cur, int max);
+void sv_HandleLoadingProgress(int phase, int cur, int max);
 int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int* controlIds, int* selectedIndex);
-void d2_UpdateScrollPerga(void);
+void sv_UpdateScrollPerga(void);
 int d2_UpdateSelectedControlDrag(void);
 void d2_UpdateSelectionPanel(void);
 void d2_UpdateSelectionPanels(void);

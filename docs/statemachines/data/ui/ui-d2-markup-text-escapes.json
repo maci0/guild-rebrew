@@ -52,7 +52,7 @@
     {
       "id": "begin",
       "label": "d2_RenderMarkupText(text)",
-      "doc": "Text is appended to the current window, usually through io_AppendText."
+      "doc": "Text is appended to the current window, usually through io_Text."
     },
     {
       "id": "char",

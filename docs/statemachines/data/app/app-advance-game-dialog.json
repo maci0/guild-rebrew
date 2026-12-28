@@ -126,7 +126,7 @@
         "d2_DispatchTutorialInput",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The player pressed End: time now runs at top speed and a small notice is shown.",
       "src": "main_RunAdvanceGameDialog:9"

@@ -251,7 +251,7 @@
       "to": "parents",
       "event": "intro-parents",
       "calls": [
-        "d2_OpenMessageBox",
+        "sv_AlertBox",
         "d2_RunParentProfessionSelection"
       ],
       "doc": "The player wants to choose parents.",

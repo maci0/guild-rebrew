@@ -28,14 +28,14 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The parchment exists (between d2_CreateScrollPerga and d2_DestroyScrollPerga)."
+      "doc": "The parchment exists (between sv_OpenScrollPerga and sv_CloseScrollPerga)."
     }
   ],
   "events": [
     {
       "id": "enter",
       "label": "d2_RunScrollPerga()",
-      "doc": "The game shows a scrolling parchment text, set up in d2_CreateScrollPerga and not visible here."
+      "doc": "The game shows a scrolling parchment text, set up in sv_OpenScrollPerga and not visible here."
     },
     {
       "id": "right-click",
@@ -58,7 +58,7 @@
     {
       "id": "scrolling",
       "label": "Scrolling",
-      "doc": "The parchment is on screen and its text scrolls. Frame mask 0x657c7. d2_UpdateScrollPerga runs every frame."
+      "doc": "The parchment is on screen and its text scrolls. Frame mask 0x657c7. sv_UpdateScrollPerga runs every frame."
     },
     {
       "id": "closed",
@@ -78,7 +78,7 @@
       ],
       "src": "d2_RunScrollPerga:3",
       "calls": [
-        "d2_CreateScrollPerga"
+        "sv_OpenScrollPerga"
       ],
       "doc": "The parchment is created and starts scrolling."
     },
@@ -102,7 +102,7 @@
       ],
       "src": "d2_RunScrollPerga:10",
       "calls": [
-        "d2_DestroyScrollPerga"
+        "sv_CloseScrollPerga"
       ],
       "doc": "The parchment is taken off the screen."
     },
@@ -112,7 +112,7 @@
       "event": "frame",
       "src": "d2_RunScrollPerga:5",
       "calls": [
-        "d2_UpdateScrollPerga"
+        "sv_UpdateScrollPerga"
       ],
       "doc": "The text moves on by one frame."
     }

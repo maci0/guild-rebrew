@@ -74,11 +74,11 @@ int d2_ShowChooseProfessionDialog(int flags);
 #if defined(REBREW_GOLDDE)
 int d2_ChooseProfession(int flags);
 #endif
-int d2_ShowModalMessageBox(char* text, int flags);
+int sv_MessageBox(char* text, int flags);
 void d2_UpdateRadioGroup(int group);
 int gm_GetRangeStatId(int range, int level);
-int io_AppendText(char* text, ...);
-void io_FormatTextBuffer(char* out, int id, ...);
+int io_Text(char* text, ...);
+void io_sprintf(char* out, int id, ...);
 LB_LOBBY_PLAYER_ID_TABLE* lb_GetPlayerList(void);
 LB_PLAYER_RECORD* lb_GetLocalPlayerRecord(void);
 LB_PLAYER_RECORD* lb_GetPlayerRecord(int client_id);
@@ -168,7 +168,7 @@ int d2_RunNetLobbySetup(void)
 	if (tp_d3_SceneState == 0) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_CenterDialogWindows(h);
-		io_AppendText((char*) 0x87);
+		io_Text((char*) 0x87);
 		d2_MouseInputTables.d2_DialogButtonAction = -1;
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1) {
@@ -243,8 +243,8 @@ int d2_RunNetLobbySetup(void)
 		cm_StepCommandQueue();
 	}
 	if (cm_GetCommandStatus(d) == 2) {
-		io_FormatTextBuffer(err_buf, 0x88);
-		d2_ShowModalMessageBox(err_buf, 0x100);
+		io_sprintf(err_buf, 0x88);
+		sv_MessageBox(err_buf, 0x100);
 		return -1;
 	}
 	d = lb_RequestPlayerList();
@@ -259,7 +259,7 @@ int d2_RunNetLobbySetup(void)
 	if ((*(LB_PLAYER_RECORD**) (&lobby_Storage.d2_LobbyLocalPlayerEntry)) == 0) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_CenterDialogWindows(h);
-		io_AppendText((char*) 0x87);
+		io_Text((char*) 0x87);
 		d2_MouseInputTables.d2_DialogButtonAction = -1;
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1) {
@@ -547,7 +547,7 @@ void d2_DrawCityCoatOfArms(void)
 	int x;
 
 	d2_SetForm(d2_NetLobbyForm, 2);
-	io_AppendText("$C");
+	io_Text("$C");
 	/* NOLINTNEXTLINE(bugprone-branch-clone): keep native branch layout. */
 	if (lobbycommands_MainState.d2_BrowserSelectedHost.slot_state == 0x3f) {
 		strcpy(s1, lobbycommands_MainState.d2_BrowserSelectedHost.info.player_name);
@@ -591,7 +591,7 @@ void d2_DrawNetLobbyPlayerInfo(void)
 		(*(LB_PLAYER_RECORD*) (&lobby_Storage.d2_NetLobbyPlayerProfile)).coat_of_arms = rec->coat_of_arms;
 	}
 	d2_SetForm(d2_NetLobbyForm, 3);
-	io_AppendText("$C");
+	io_Text("$C");
 	i = CONTROL(d2_AddElementToWindow(
 					5,
 					10,
@@ -674,7 +674,7 @@ void d2_PopulateNetLobbyPlayerList(void)
 
 	y = 10;
 	d2_SetForm(d2_NetLobbyForm, 1);
-	io_AppendText("$C");
+	io_Text("$C");
 	for (i = 0; i < 8; i++) {
 		p = lb_GetPlayerRecord(lb_LobbyPlayerList->ids[i]);
 		if (p != 0) {
@@ -770,12 +770,12 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	d2_CenterDialogWindows(h);
 	txt_GetCitySelectInfo(lobbycommands_MainState.d2_BrowserSelectedHost.info.player_name, text);
 	d2_SetForm(h, 1);
-	io_AppendText((char*) 0x1acf, text);
-	first = d2_GetWindowListItem(h, 1, io_AppendText((char*) 0x1ad0, 0x1ad2));
+	io_Text((char*) 0x1acf, text);
+	first = d2_GetWindowListItem(h, 1, io_Text((char*) 0x1ad0, 0x1ad2));
 	d2_SetForm(h, 2);
-	second = d2_GetWindowListItem(h, 2, io_AppendText((char*) 0x1ad1, 0x1ad3));
+	second = d2_GetWindowListItem(h, 2, io_Text((char*) 0x1ad1, 0x1ad3));
 	d2_SetForm(h, 3);
-	io_AppendText((char*) 0x1ad4);
+	io_Text((char*) 0x1ad4);
 	d2_CreateButtonRow(
 		d2_CurrentWindowId,
 		0x1c,
@@ -787,7 +787,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	sex0 = out[0];
 	sex1 = out[1];
 	d2_SetForm(h, 4);
-	io_AppendText((char*) 0x1ad7);
+	io_Text((char*) 0x1ad7);
 	d2_CreateButtonRow(
 		d2_CurrentWindowId,
 		0x1c,
@@ -799,7 +799,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	faith0 = out[0];
 	faith1 = out[1];
 	d2_SetForm(h, 5);
-	io_AppendText((char*) 0x1adb);
+	io_Text((char*) 0x1adb);
 	cols = (WINDOW(d2_CurrentWindowId).width - 0x20) / 0x30;
 	group = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
@@ -813,7 +813,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		d2_AddToRadioGroup(group, ids[i]);
 	}
 	d2_SetForm(h, 6);
-	elem6 = d2_GetWindowListItem(h, 6, io_AppendText((char*) 0x7e));
+	elem6 = d2_GetWindowListItem(h, 6, io_Text((char*) 0x7e));
 	d2_SetElementValue(first, (d2_NewGameSlots.d2_MenuPlayerSetup + 0x0a));
 	d2_SetElementValue(second, (d2_NewGameSlots.d2_MenuPlayerSetup + 0x2a));
 	for (i = 0; i < 8; i++) {
@@ -1045,7 +1045,7 @@ int d2_ChooseProfession(int flags)
 	window = d2_LoadForm(0, 0, "Menu\\CHOOSEPROFESSION");
 	d2_CenterDialogWindows(window);
 	d2_SetForm(window, 0);
-	io_AppendText((char*) 0x1afa);
+	io_Text((char*) 0x1afa);
 	list = d2_CreateRadioGroup(0);
 
 	i = 0;
@@ -1116,7 +1116,7 @@ int d2_ChooseProfession(int flags)
 	dlg = d2_LoadForm(0, 0, "Menu\\CHOOSEPROFESSION");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	io_AppendText((char*) 0x1afa);
+	io_Text((char*) 0x1afa);
 	grp = d2_CreateRadioGroup(0);
 	for (i = 0; i < 11; i++) {
 		t = types[i];
@@ -1170,7 +1170,7 @@ void d2_RefreshNetLobbyChatLog(void)
 	e = (TEXT_LOG_RECORD*) lb_GetFirstChatRecord();
 	d2_SetForm(d2_NetLobbyForm, 5);
 	h = WINDOW_LIMIT(d2_CurrentWindowId);
-	io_AppendText("$C");
+	io_Text("$C");
 	d2_LobbyChatLineCount = 0;
 	while (e != 0) {
 		d2_LobbyChatLineCount++;
@@ -1191,7 +1191,7 @@ void d2_RefreshNetLobbyChatLog(void)
 		else {
 			sprintf(buf, "$%dFF%s: %s$A", n, e->text, e->name);
 		}
-		last = io_AppendText(buf);
+		last = io_Text(buf);
 		e = (TEXT_LOG_RECORD*) lb_GetNextChatRecord();
 	}
 	if (d2_LobbyChatLineCount > d2_LobbyChatPrevLineCount && last >= 0 && h > WINDOW(d2_CurrentWindowId).height) {

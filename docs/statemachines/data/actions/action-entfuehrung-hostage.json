@@ -123,7 +123,7 @@
       ],
       "doc": "The counter reached 0 and the victim is set free. Posts text 0x19da with kind 0x5fb to the victim, starts movement home with tag at 0x6a69c8 when the victim has a character object (+0x184) and he_GetEntityHomeTarget succeeds, sends -1 for building +0x65 and frees the record.",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "he_GetEntityHomeTarget",
         "ch_StartMovement",
@@ -164,7 +164,7 @@
       "doc": "The victim stays locked up, guarding costs the hideout owner 2 action points and the victim gets a message, but no ransom is demanded. he_RegisterApEvent(hideout owner index, [0x14b5280], -2, 0), where -2 is the change of action points, text 0x19c2 with kind 0x5f0 to the victim, then return.",
       "calls": [
         "he_RegisterApEvent",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "src": "0x0056991e"

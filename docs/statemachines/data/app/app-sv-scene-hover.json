@@ -206,8 +206,8 @@
       ],
       "calls": [
         "gm_GetEntityUiFlags",
-        "gm_FormatEntityTitleAndName",
-        "io_FormatTextBuffer"
+        "io_SpielerName",
+        "io_sprintf"
       ],
       "doc": "A person of role 0x1c that the player may act on: the tooltip switches to text 0x414c and the cursor to shape 0x2e. Role 0x1c is the job Gatherer (text 0x229 in the game's text data), the apprentice job (prototype byte +0x230) of Graveyard, God's Acre and Churchyard in A_Geb.dat.",
       "src": "0x00530047"
@@ -222,7 +222,7 @@
       ],
       "calls": [
         "gm_GetEntityUiFlags",
-        "gm_FormatEntityTitleAndName"
+        "io_SpielerName"
       ],
       "doc": "A person the player can click to select or address.",
       "src": "0x0052ffd2"

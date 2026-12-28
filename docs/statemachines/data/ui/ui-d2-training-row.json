@@ -80,7 +80,7 @@
         "d2_AddElementToWindow",
         "d2_CreateChildWindow",
         "d2_SetElementFont",
-        "io_AppendText",
+        "io_Text",
         "gm_MapEntityToCategorySlot"
       ],
       "doc": "Created in the second loop, after the row count for this call was taken.",
@@ -108,7 +108,7 @@
         "rows = 1"
       ],
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_DrawSegmentedBar",
         "gm_ff_Objekt",
         "gm_GetEntityHealthRatio",

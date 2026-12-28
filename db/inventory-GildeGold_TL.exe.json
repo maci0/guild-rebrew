@@ -3981,22 +3981,22 @@
   {
     "va": 4347552,
     "size": 125,
-    "name": "fcn.004256a0"
+    "name": "io_GetCase"
   },
   {
     "va": 4347680,
     "size": 80,
-    "name": "fcn.00425720"
+    "name": "io_Ltrim"
   },
   {
     "va": 4347760,
     "size": 48,
-    "name": "fcn.00425770"
+    "name": "io_Rtrim"
   },
   {
     "va": 4347808,
     "size": 1173,
-    "name": "fcn.004257a0"
+    "name": "io_ParseSubstitution"
   },
   {
     "va": 4348992,
@@ -4016,17 +4016,17 @@
   {
     "va": 4355472,
     "size": 54,
-    "name": "fcn.00427590"
+    "name": "io_CloseText"
   },
   {
     "va": 4355536,
     "size": 64,
-    "name": "fcn.004275d0"
+    "name": "io_GetTextFile"
   },
   {
     "va": 4355600,
     "size": 60,
-    "name": "fcn.00427610"
+    "name": "io_FreeTextFile"
   },
   {
     "va": 4355664,
@@ -18500,22 +18500,22 @@
   {
     "va": 5252608,
     "size": 109,
-    "name": "fcn.00502600"
+    "name": "io_GetDigitString"
   },
   {
     "va": 5252720,
     "size": 2752,
-    "name": "fcn.00502670"
+    "name": "io_SpielerName"
   },
   {
     "va": 5255472,
     "size": 2768,
-    "name": "fcn.00503130"
+    "name": "io_SpielerNameMitUmbruch"
   },
   {
     "va": 5258240,
     "size": 7527,
-    "name": "fcn.00503c00",
+    "name": "io_Text",
     "extent_history": [
       {
         "old_size": 7536,
@@ -18529,7 +18529,7 @@
   {
     "va": 5265776,
     "size": 6455,
-    "name": "fcn.00505970"
+    "name": "io_sprintf"
   },
   {
     "va": 5272240,
@@ -18821,27 +18821,27 @@
   {
     "va": 5304864,
     "size": 80,
-    "name": "fcn.0050f220"
+    "name": "sv_CompareSpielerAps"
   },
   {
     "va": 5304944,
     "size": 96,
-    "name": "fcn.0050f270"
+    "name": "sv_MeisterAktiv"
   },
   {
     "va": 5305040,
     "size": 96,
-    "name": "fcn.0050f2d0"
+    "name": "sv_CompareSpielerWaehrung"
   },
   {
     "va": 5305136,
     "size": 176,
-    "name": "fcn.0050f330"
+    "name": "sv_CompareInventarBarvermoegen"
   },
   {
     "va": 5305312,
     "size": 683,
-    "name": "fcn.0050f3e0",
+    "name": "sv_MessageBox",
     "extent_history": [
       {
         "old_size": 43,
@@ -18861,17 +18861,17 @@
   {
     "va": 5306000,
     "size": 656,
-    "name": "fcn.0050f690"
+    "name": "sv_MessageBoxGreen"
   },
   {
     "va": 5306656,
     "size": 608,
-    "name": "fcn.0050f920"
+    "name": "sv_MessageBoxMaster"
   },
   {
     "va": 5307264,
     "size": 83,
-    "name": "fcn.0050fb80"
+    "name": "sv_AlertBox"
   },
   {
     "va": 5307360,
@@ -18921,12 +18921,12 @@
   {
     "va": 5308064,
     "size": 435,
-    "name": "fcn.0050fea0"
+    "name": "sv_HandleLoadingProgress"
   },
   {
     "va": 5308512,
     "size": 591,
-    "name": "fcn.00510060"
+    "name": "sv_OpenPanel"
   },
   {
     "va": 5309104,
@@ -19470,12 +19470,12 @@
   {
     "va": 5362992,
     "size": 752,
-    "name": "fcn.0051d530"
+    "name": "sv_OpenBook"
   },
   {
     "va": 5363744,
     "size": 404,
-    "name": "fcn.0051d820"
+    "name": "sv_CloseBook"
   },
   {
     "va": 5364160,
@@ -19485,32 +19485,32 @@
   {
     "va": 5364432,
     "size": 736,
-    "name": "fcn.0051dad0"
+    "name": "sv_ChangeBookPage"
   },
   {
     "va": 5365168,
     "size": 16,
-    "name": "fcn.0051ddb0"
+    "name": "sv_NextBookPage"
   },
   {
     "va": 5365184,
     "size": 16,
-    "name": "fcn.0051ddc0"
+    "name": "sv_PrevBookPage"
   },
   {
     "va": 5365200,
     "size": 128,
-    "name": "fcn.0051ddd0"
+    "name": "sv_OpenScrollPerga"
   },
   {
     "va": 5365328,
     "size": 50,
-    "name": "fcn.0051de50"
+    "name": "sv_CloseScrollPerga"
   },
   {
     "va": 5365392,
     "size": 121,
-    "name": "fcn.0051de90"
+    "name": "sv_UpdateScrollPerga"
   },
   {
     "va": 5365520,

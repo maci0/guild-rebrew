@@ -27,13 +27,13 @@
       "basis": "source"
     },
     {
-      "function": "txt_ReleaseTextBank",
+      "function": "io_FreeTextFile",
       "module": "GOLDDETL",
       "va": "0x00427610",
       "basis": "source"
     },
     {
-      "function": "txt_ReleaseTextBanks",
+      "function": "io_CloseText",
       "module": "GOLDTL",
       "va": "0x0042d5f0",
       "basis": "source"
@@ -82,7 +82,7 @@
     },
     {
       "id": "release",
-      "label": "txt_ReleaseTextBank(name)",
+      "label": "io_FreeTextFile(name)",
       "doc": "Free the string buffer of a bank found by name; txt_ResetHistoryTextBanks calls it for every history bank."
     },
     {
@@ -92,7 +92,7 @@
     },
     {
       "id": "release-all",
-      "label": "txt_ReleaseTextBanks()",
+      "label": "io_CloseText()",
       "doc": "Shutdown of the game modules (main_ShutdownGameModules)."
     }
   ],
@@ -149,22 +149,22 @@
       "to": "released",
       "event": "release",
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "m_free_debug"
       ],
       "doc": "The string buffer is freed and the pointer cleared; the rest of the slot is left as is.",
-      "src": "txt_ReleaseTextBank:10"
+      "src": "io_FreeTextFile:10"
     },
     {
       "from": "released",
       "to": "released",
       "event": "release",
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "m_free_debug"
       ],
       "doc": "Releasing an already released bank passes the null buffer to m_free_debug again and changes nothing.",
-      "src": "txt_ReleaseTextBank:8"
+      "src": "io_FreeTextFile:8"
     },
     {
       "from": "released",
@@ -172,7 +172,7 @@
       "event": "reload",
       "guard": "file_ok",
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "sprintf",
         "vfs_Tfopen",
         "vfs_fseek",
@@ -190,7 +190,7 @@
       "event": "reload",
       "guard": "!file_ok",
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "sprintf",
         "vfs_Tfopen"
       ],
@@ -203,7 +203,7 @@
       "event": "reload",
       "guard": "file_ok",
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "sprintf",
         "vfs_Tfopen",
         "vfs_fseek",
@@ -224,18 +224,18 @@
         "memset"
       ],
       "doc": "The buffer is freed and the whole 0x74 byte slot is cleared.",
-      "src": "txt_ReleaseTextBanks:6"
+      "src": "io_CloseText:6"
     },
     {
       "from": "released",
       "to": "released",
       "event": "release-all",
       "doc": "Slots without a buffer are skipped, so a released bank keeps its name after the final cleanup.",
-      "src": "txt_ReleaseTextBanks:6"
+      "src": "io_CloseText:6"
     }
   ],
   "notes": [
-    "txt_FindTextBank (txt_FindTextBank:1) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).",
+    "io_GetTextFile (io_GetTextFile:1) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).",
     "txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine:20).",
     "txt_LoadTextFileDefinition collects at most 0x80 #include names and stops at the first bank that fails to load, returning 0.",
     "txt_ReloadTextFile always uses the \"german\" folder (native string confirmed at GOLDTL 0x0042d6ef); txt_loadTextFile uses main_IniLanguage. The GOLD loader txt_LoadTextPointerTable also uses \"german\".",

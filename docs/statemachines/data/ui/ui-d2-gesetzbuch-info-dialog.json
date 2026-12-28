@@ -55,7 +55,7 @@
    "calls": [
     "d2_LoadForm",
     "d2_CenterDialogWindows",
-    "io_AppendText"
+    "io_Text"
    ],
    "doc": "A law line was clicked in the law book.",
    "src": "d2_RunGesetzbuchInfoDialog:5"

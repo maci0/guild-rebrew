@@ -210,7 +210,7 @@ int gm_GetBuildingTechEffect(char*, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
-void io_FormatTextBuffer(char*, int, ...);
+void io_sprintf(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 int gm_CompareGameTime(void* first_time, void* second_time);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
@@ -228,7 +228,7 @@ OBJECT_INSTANCE* gm_fn_Objekt(void);
 void gm_CollectTradeItemsByKind(int);
 void d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void d2_SetForm(int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int);
 int cm_SendCopyEntityData(char*);
 int gm_CanTradeWithObject(char*, char*);
@@ -497,7 +497,7 @@ void he_RunAbbau(char* self)
 				q = gm_ff_Objekt(((OBJECT_INSTANCE*) o1)->children, 1, 0, ((HE_ACTION_RECORD*) self)->f_ac.u16);
 				gm_ResolveEntityById(0, (void**) &o2, 0, ((HE_ACTION_RECORD*) self)->f_c0);
 				if (q == 0) {
-					io_FormatTextBuffer(buf, 0x1bb7, ((HE_ACTION_RECORD*) self)->f_ac.u16 * 2 + 0x9a8, node);
+					io_sprintf(buf, 0x1bb7, ((HE_ACTION_RECORD*) self)->f_ac.u16 * 2 + 0x9a8, node);
 					he_MessageBoxQuickjump(
 						*(int*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 								 ((HE_ACTION_RECORD*) self)->house * sizeof(ENTITY_RECORD) + 4),
@@ -599,7 +599,7 @@ void he_AllocProduktion(char* e)
 	if (*(unsigned short*) (e + 8) == 0xffff) {
 		g = (char*) gm_SearchTable67(*(int*) (e + 0xbc));
 		if (g != 0) {
-			io_FormatTextBuffer(buf, (int) "he_AllocProduktion(): geb:%G", g);
+			io_sprintf(buf, (int) "he_AllocProduktion(): geb:%G", g);
 		}
 	}
 	r = (char*) gm_SearchTable67(*(int*) (e + 0xbc));
@@ -662,7 +662,7 @@ void he_RunProduktion(char* action)
 	if (((HE_ACTION_RECORD*) action)->house == 0xffff) {
 		gebaeude = (BUILDING_RECORD*) gm_SearchTable67(((HE_ACTION_RECORD*) action)->f_bc);
 		if (gebaeude != 0) {
-			io_FormatTextBuffer(debug, (int) "he_RunProduktion(): geb:%G", gebaeude);
+			io_sprintf(debug, (int) "he_RunProduktion(): geb:%G", gebaeude);
 		}
 	}
 	else {
@@ -701,18 +701,18 @@ void he_RunProduktion(char* action)
 					haushalt = gm_FindBuildingPrimarySlot((char*) gebaeude);
 					if (gm_ff_Objekt(lager->children, 1, 0, ((HE_ACTION_RECORD*) action)->f_ac.u16) != 0 &&
 						!gm_eval_SlotVoll((char*) lager, ((HE_ACTION_RECORD*) action)->f_ac.u16, 1)) {
-						io_FormatTextBuffer(text, 0x1bb3, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
+						io_sprintf(text, 0x1bb3, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
 						strcpy(bild, "_NACHRICHTEN_HS_04");
 					}
 					else if (!gm_eval_SlotVoll((char*) lager, ((HE_ACTION_RECORD*) action)->f_ac.u16, 1)) {
-						io_FormatTextBuffer(text, 0x1bb4, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
+						io_sprintf(text, 0x1bb4, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
 						strcpy(bild, "_NACHRICHTEN_HS_05");
 					}
 					else {
 						if (command_StatusBlock.cm_CommandStatusQueue[((HE_ACTION_RECORD*) action)->f_c4.s32].f1 != 8) {
 							goto warten;
 						}
-						io_FormatTextBuffer(text, 0x1bb2, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
+						io_sprintf(text, 0x1bb2, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
 						if (*typ == 7) {
 							strcpy(bild, "_NACHRICHTEN_ROHSTOFFMANGEL_HS_01");
 						}
@@ -902,11 +902,11 @@ void he_RunProduktion(char* action)
 			}
 			if (gm_ff_Objekt(lager->children, 1, 0, ((HE_ACTION_RECORD*) action)->f_ac.u16) != 0 &&
 				!gm_eval_SlotVoll((char*) lager, ((HE_ACTION_RECORD*) action)->f_ac.u16, 1)) {
-				io_FormatTextBuffer(text, 0x1bb3, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
+				io_sprintf(text, 0x1bb3, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
 				strcpy(bild, "_NACHRICHTEN_HS_04");
 			}
 			else if (!gm_eval_SlotVoll((char*) lager, ((HE_ACTION_RECORD*) action)->f_ac.u16, 1)) {
-				io_FormatTextBuffer(text, 0x1bb4, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
+				io_sprintf(text, 0x1bb4, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
 				strcpy(bild, "_NACHRICHTEN_HS_05");
 			}
 			else {
@@ -917,12 +917,7 @@ void he_RunProduktion(char* action)
 							gm_ff_Objekt(lager->children, 1, 0, *(unsigned short*) (rezept + 0x2e + i * 2));
 						if (eintrag == 0 || gm_GetMsgField((char*) lager, (char*) eintrag) <
 												*(unsigned short*) (rezept + 0x26 + i * 2)) {
-							io_FormatTextBuffer(
-								text,
-								0x1bb2,
-								gebaeude,
-								((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8
-							);
+							io_sprintf(text, 0x1bb2, gebaeude, ((HE_ACTION_RECORD*) action)->f_ac.u16 * 2 + 0x9a8);
 							if (*typ == 7) {
 								strcpy(bild, "_NACHRICHTEN_ROHSTOFFMANGEL_HS_01");
 							}
@@ -1184,7 +1179,7 @@ void he_RunVorkommenSuchen(char* e)
 			gm_ActiveTownIndex,
 			0
 		);
-		io_FormatTextBuffer(buf, 0x1bb8, ((HE_ACTION_RECORD*) e)->f_ac.u16 * 2 + 0x9a8, r, amt);
+		io_sprintf(buf, 0x1bb8, ((HE_ACTION_RECORD*) e)->f_ac.u16 * 2 + 0x9a8, r, amt);
 		he_MessageBoxQuickjump(
 			(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[r->slot_index.u16].entity_id),
 			-1,
@@ -1323,7 +1318,7 @@ void he_RunResourceSuchen(char* obj)
 					 ((OBJECT_PROTOTYPE*) rec)->value_036 * 0x1e) *
 					(((HE_ACTION_RECORD*) obj)->f_18 + ((HE_ACTION_RECORD*) obj)->f_14);
 				cm_SendSellObjekt(((HE_ACTION_RECORD*) obj)->f_b4.s32, -1, ent->type.u16, total, gm_ActiveTownIndex, 0);
-				io_FormatTextBuffer(msg, 0x1bb8, ent->type.u16 * 2 + 0x9a8, (int) ref1, total);
+				io_sprintf(msg, 0x1bb8, ent->type.u16 * 2 + 0x9a8, (int) ref1, total);
 				he_MessageBoxQuickjump(
 					*(int*) (((char*) &(
 								 (ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -1384,7 +1379,7 @@ void he_RunNeueVorkommenSuchen(char* e)
 		id = ((HE_ACTION_RECORD*) e)->f_ac.s32;
 		d2_CreateActionPopupSlot(e, 0, 0, "Misc\\EventMessagebox", 0x5f2);
 		d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
-		io_AppendText("HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!", id * 2 + 0x9a8);
+		io_Text("HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!", id * 2 + 0x9a8);
 		((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
 		return;
 	case 1:
@@ -1882,7 +1877,7 @@ void he_AllocGebaeudeBauen(char* u)
 			return;
 		}
 	}
-	io_FormatTextBuffer(text, (int) "he_AllocGebaeudeBauen: %1N1", ((HE_ACTION_RECORD*) u)->house);
+	io_sprintf(text, (int) "he_AllocGebaeudeBauen: %1N1", ((HE_ACTION_RECORD*) u)->house);
 	d3_SelectSceneContext(saved, 1);
 	((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 }
@@ -2688,7 +2683,7 @@ void gm_HandleHausbau(char* action_record)
 											0x2))[((BUILDING_RECORD*) construction_building)->slot_index.u16]
 						.kind == 6) {
 					if (*construction_building >= 4 && *construction_building <= 7) {
-						io_FormatTextBuffer(messageText, 0x1c2f, construction_building);
+						io_sprintf(messageText, 0x1c2f, construction_building);
 						he_MessageBoxQuickjump(
 							(
 								(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -2705,7 +2700,7 @@ void gm_HandleHausbau(char* action_record)
 						);
 					}
 					else {
-						io_FormatTextBuffer(messageText, 0x1c27, construction_building);
+						io_sprintf(messageText, 0x1c27, construction_building);
 						he_MessageBoxQuickjump(
 							(
 								(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -2737,7 +2732,7 @@ void gm_HandleHausbau(char* action_record)
 								((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))
 									[((BUILDING_RECORD*) construction_building)->slot_index.u16]
 										.entity_id) {
-							io_FormatTextBuffer(
+							io_sprintf(
 								messageText,
 								0x1c30,
 								((BUILDING_RECORD*) construction_building)->slot_index.u16,

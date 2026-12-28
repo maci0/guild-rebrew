@@ -70,9 +70,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Owner check | The player opens the dialog that puts workers of a building on trade jobs, one job per ware. | `rows = 0`<br>`close_requested = 0`<br>`request_sent = 0`<br>`assigned = 0`<br>`form_destroyed = 0` | `d2_CheckOwnerBlocked` | `0x0059ba52` |
+| 0 | Not running | enter |  | Owner check | The player opens the dialog that puts workers of a building on trade jobs, one job per ware. | `rows = 0`<br>`close_requested = 0`<br>`request_sent = 0`<br>`assigned = 0`<br>`form_destroyed = 0` | `sv_MeisterAktiv` | `0x0059ba52` |
 | 1 | Owner check | automatic | `owner_blocked` | Rejected | The owner may not act right now, so the dialog does not open. |  |  | `0x0059ba5c` |
-| 2 | Owner check | automatic |  | Room lookups | The dialog appears with the player bar, the ware list and its scrollbar. Header text 0xca, panel frame 0x70b to 0x742, scrollbar at 0x270, 0x15e. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_InitPlayerBar` `d2_SetForm` `io_AppendText` `d2_ResetBuildingUiSlots` `d2_DrawPanelFrame` `d2_CreateWindowScrollbar` | `0x0059ba6b` |
+| 2 | Owner check | automatic |  | Room lookups | The dialog appears with the player bar, the ware list and its scrollbar. Header text 0xca, panel frame 0x70b to 0x742, scrollbar at 0x270, 0x15e. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_InitPlayerBar` `d2_SetForm` `io_Text` `d2_ResetBuildingUiSlots` `d2_DrawPanelFrame` `d2_CreateWindowScrollbar` | `0x0059ba6b` |
 | 3 | Room lookups | automatic | `!rooms_ok` | Aborted | The building lost a room the dialog needs, for example because it was destroyed. The function gives up at once. Exits at 0x0059bb5f, 0x0059bb7f or 0x0059bb9e. |  |  | `0x0059bb5f` |
 | 4 | Room lookups | automatic |  | Open, no worker selected | The building still has its rooms, so the frame goes on to handle input. |  |  | `0x0059bba4` |
 | 5 | Open, no worker selected | select-worker |  | Open, workers selected | The player picked a worker portrait. From now on a ware click means an order. |  |  | `0x0059bbdf` |
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `rooms_ok` | input | bool | 1 |  | All three gm_ff_Objekt lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff), (1, 0, 0xfe) and (2, 6, 0, 0x2a). |
 | `workers_on_ware` | input | bool | 1 |  | At least one listed worker has an assigned action of type 3 in this building whose ware id (+0xac) equals the row's ware. |
 | `action_exists` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 3, 3, building id) finds a type 3 action for the row's ware. |

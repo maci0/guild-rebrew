@@ -133,7 +133,7 @@
         "d3snd_StopTrackedVoices",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "A special mission starts. Running voices are stopped and the briefing form opens."

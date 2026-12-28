@@ -146,11 +146,11 @@
       "to": "s1",
       "event": "tick",
       "guard": "lookups_ok && owner_is_player",
-      "doc": "d2_CreateActionPopupSlot(action, 0, 0, \"misc\\EventMessagebox_NULL\", 0x5ec), d2_SetForm, io_AppendText(0x17e8, bidder, building, offer), action_state++ (0x5647f3).",
+      "doc": "d2_CreateActionPopupSlot(action, 0, 0, \"misc\\EventMessagebox_NULL\", 0x5ec), d2_SetForm, io_Text(0x17e8, bidder, building, offer), action_state++ (0x5647f3).",
       "calls": [
         "d2_CreateActionPopupSlot",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "0x005647b2"
     },
@@ -179,7 +179,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",
         "gm_CalcEntityFavor",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
         "cm_RequestTransferCurrencyNoKill",
@@ -200,7 +200,7 @@
       "calls": [
         "gm_CalculateGebaeudeValue",
         "gm_CalcEntityFavor",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
         "d2_CloseActionPopup",
@@ -226,7 +226,7 @@
       ],
       "doc": "Same accept sequence as for an AI owner, then d2_CloseActionPopup and he_FreeAction (0x56490b).",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
         "cm_RequestTransferCurrencyNoKill",
@@ -246,7 +246,7 @@
       ],
       "doc": "Text 0x17ea to the bidder, clears building flag 0x200, d2_CloseActionPopup, he_FreeAction (0x5649a8).",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
         "d2_CloseActionPopup",

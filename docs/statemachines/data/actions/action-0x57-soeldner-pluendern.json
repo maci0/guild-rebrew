@@ -188,7 +188,7 @@
         "gm_GetMsgField",
         "cm_SendSellObjekt",
         "gm_GetSeasonPrice",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],

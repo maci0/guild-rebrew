@@ -179,7 +179,7 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_AddWindowValueGauge",
         "d2_UpdateProgressBar"
@@ -195,7 +195,7 @@
         "close_requested = 1"
       ],
       "doc": "The countdown ran out before the player clicked. The vote the AI computed for the player is used.",
-      "src": "cut_ShowSessionDialog:58"
+      "src": "cut_ShowSessionDialog:57"
     },
     {
       "from": "voting",
@@ -207,7 +207,7 @@
         "close_requested = 1"
       ],
       "doc": "The result becomes the entity id of the clicked candidate (record +4).",
-      "src": "cut_ShowSessionDialog:63"
+      "src": "cut_ShowSessionDialog:62"
     },
     {
       "from": "voting",
@@ -218,7 +218,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The prompt window is removed and the session continues.",
-      "src": "cut_ShowSessionDialog:71"
+      "src": "cut_ShowSessionDialog:70"
     }
   ],
   "notes": [

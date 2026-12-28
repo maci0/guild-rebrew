@@ -117,7 +117,7 @@
     {
       "id": "scroll",
       "label": "Scroll open",
-      "doc": "The player reads the balance scroll of the past round: income, costs, loan interest, office income, taxes and the resulting money. A narrator voice plays. Scroll perga form with scroll buttons, backdrop 0x79d, voice RollenKurz_s_01. d2_UpdateScrollPerga runs every frame."
+      "doc": "The player reads the balance scroll of the past round: income, costs, loan interest, office income, taxes and the resulting money. A narrator voice plays. Scroll perga form with scroll buttons, backdrop 0x79d, voice RollenKurz_s_01. sv_UpdateScrollPerga runs every frame."
     },
     {
       "id": "fold",
@@ -212,12 +212,12 @@
         "d2_SetOverlayAnimation",
         "d2_DestroyHudOverlay",
         "d2_UpdateViewportCenter",
-        "d2_CreateScrollPerga",
+        "sv_OpenScrollPerga",
         "d2_CenterDialogWindows",
         "d2_ReleaseOverlaySprite",
         "d2_StartScreenFade",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "gm_PackGameTime",
         "gm_StartFilteredEntitySearch",
         "gm_GetBuildingTypeCategory",
@@ -253,7 +253,7 @@
       "guard": "close_requested",
       "src": "0x00541e95",
       "calls": [
-        "d2_DestroyScrollPerga"
+        "sv_CloseScrollPerga"
       ],
       "doc": "The scroll is rolled up and destroyed."
     },
@@ -263,7 +263,7 @@
       "event": "frame",
       "src": "0x00541e95",
       "calls": [
-        "d2_UpdateScrollPerga"
+        "sv_UpdateScrollPerga"
       ],
       "doc": "The player is still reading. The scroll animation is advanced."
     },

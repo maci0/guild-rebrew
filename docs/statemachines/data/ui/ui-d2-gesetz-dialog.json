@@ -94,7 +94,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(actor, 2) != 0."
+      "doc": "sv_CompareSpielerAps(actor, 2) != 0."
     },
     {
       "name": "cmdOk",
@@ -257,7 +257,7 @@
       "event": "call",
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetElementValue"
       ],
       "src": "0x005d66a9",
@@ -283,7 +283,7 @@
         "usedFlag = level == 1 ? 0x80000 : 0x100000"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "d2_GetControlValue",
         "gm_SetLawValue",
         "cm_GetCommandStatus",

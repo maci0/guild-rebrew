@@ -53,7 +53,7 @@ stateDiagram-v2
 | 0 | Not open | open |  | Alchemist hired? | The player chooses to pay the alchemist a bonus. | `ret = 0` | `ahm_CalcWorkshopOutputScore` `ahm_GetWorkshopOwner` | `d2_RunDomizilSkillDialog:16` |
 | 1 | Alchemist hired? | automatic | `!owner` | Returned 0 | No alchemist is under contract, so there is nobody to pay and no dialog opens. |  |  | `d2_RunDomizilSkillDialog:19` |
 | 2 | Alchemist hired? | automatic |  | Amount slider shown | An alchemist is under contract, so the player is asked how much bonus to pay. The slider dialog opens. |  | `ahm_GetEssenceValue` `d2_LoadForm` `d2_SetElementValue` | `d2_RunDomizilSkillDialog:22` |
-| 3 | Amount slider shown | click-ok | `can_pay` | Returned 1 | The player pays the chosen bonus. The value sent is amount / score * essence value 3 * 0.75. | `ret = 1` | `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `ahm_SendSetFloatValue` `cm_RequestMoveCredits` | `d2_RunDomizilSkillDialog:54` |
+| 3 | Amount slider shown | click-ok | `can_pay` | Returned 1 | The player pays the chosen bonus. The value sent is amount / score * essence value 3 * 0.75. | `ret = 1` | `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` `ahm_SendSetFloatValue` `cm_RequestMoveCredits` | `d2_RunDomizilSkillDialog:54` |
 | 4 | Amount slider shown | click-ok |  | Amount slider shown | The player cannot afford the chosen amount; the dialog stays. |  |  | `d2_RunDomizilSkillDialog:55` |
 | 5 | Amount slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunDomizilSkillDialog:74` |
 | 6 | Amount slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillDialog:49` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `owner` | input | bool | 1 |  | ahm_GetWorkshopOwner(e) is not null: the country seat has an alchemist under contract. Read again every frame. |
-| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, slider amount, town). |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(local player, slider amount, town). |
 | `ret` | output | int | 0 |  | Return value: 1 when the bonus was paid. |
 
 ## Sources

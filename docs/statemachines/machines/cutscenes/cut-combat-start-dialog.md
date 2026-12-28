@@ -85,8 +85,8 @@ stateDiagram-v2
 | 13 | Computer victim decides | automatic | `(escorts == 0 \|\| ai_roll5 > escort_level) && ai_roll4 == 1` | Escape roll | Same test, roll 1: drop 90 percent. | `offer = 90` |  | `cut_RunCombatStartDialog:269` |
 | 14 | Computer victim decides | automatic | `escorts == 0 \|\| ai_roll5 > escort_level` | Escape roll | Same test, roll 2 or 3: drop 50 percent. | `offer = 50` |  | `cut_RunCombatStartDialog:272` |
 | 15 | Computer victim decides | automatic |  | Fight | The computer owner trusts its escort and fights. | `answer = 1` |  | `cut_RunCombatStartDialog:263` |
-| 16 | Escape roll | automatic | `accept_roll + 10 <= offer` | Escaped | The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 "The escape is successful!". | `resolved = 1`<br>`plundered = 1`<br>`answer = 0` | `gm_RandomMod` `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `d2_ShowMessageBox` `cut_PlunderBuildingCarts` | `cut_RunCombatStartDialog:222` |
-| 17 | Escape roll | automatic |  | Fight | The escape fails and the fight follows. A human victim reads 0x1143 "The load is too heavy!"; for a computer victim the amount is set to -1. | `answer = 1`<br>`plundered = victim_human ? 0 : -1` | `gm_RandomMod` `io_FormatTextBuffer` `d2_ShowMessageBox` | `cut_RunCombatStartDialog:237` |
+| 16 | Escape roll | automatic | `accept_roll + 10 <= offer` | Escaped | The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 "The escape is successful!". | `resolved = 1`<br>`plundered = 1`<br>`answer = 0` | `gm_RandomMod` `gm_StartFilteredEntitySearch` `io_sprintf` `d2_ShowMessageBox` `cut_PlunderBuildingCarts` | `cut_RunCombatStartDialog:222` |
+| 17 | Escape roll | automatic |  | Fight | The escape fails and the fight follows. A human victim reads 0x1143 "The load is too heavy!"; for a computer victim the amount is set to -1. | `answer = 1`<br>`plundered = victim_human ? 0 : -1` | `gm_RandomMod` `io_sprintf` `d2_ShowMessageBox` | `cut_RunCombatStartDialog:237` |
 
 ## Events
 

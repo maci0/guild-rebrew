@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | reset |  | No votes shown | The window is cleared, the three labels are written in font 0x54 and all counters return to 0. | `n0 = 0`<br>`n1 = 0`<br>`n2 = 0` | `d2_ClearWindowChildren` `io_FormatTextBuffer` `d2_ShowTxt` `d2_SetElementFont` | `d2_UpdateVoteTallyIcons:8` |
+| 0 | any state | reset |  | No votes shown | The window is cleared, the three labels are written in font 0x54 and all counters return to 0. | `n0 = 0`<br>`n1 = 0`<br>`n2 = 0` | `d2_ClearWindowChildren` `io_sprintf` `d2_ShowTxt` `d2_SetElementFont` | `d2_UpdateVoteTallyIcons:8` |
 | 1 | any state | vote | `row == 0` | Votes shown | A marker is added to the first row at x (count * 5 + 40) * 2. | `n0++` | `d2_AddElementToWindow` | `d2_UpdateVoteTallyIcons:25` |
 | 2 | any state | vote | `row == 1` | Votes shown | A marker is added to the second row. | `n1++` | `d2_AddElementToWindow` | `d2_UpdateVoteTallyIcons:30` |
 | 3 | any state | vote | `row == 2` | Votes shown | A marker is added to the third row. | `n2++` | `d2_AddElementToWindow` | `d2_UpdateVoteTallyIcons:35` |

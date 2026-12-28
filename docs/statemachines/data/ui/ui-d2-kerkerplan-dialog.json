@@ -125,7 +125,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "gm_IsActiveWithoutThievesGuild"
       ],
       "doc": "The roster opens. It lists every held person (byte +0x1b1 nonzero) who is not a hostage in a thieves guild building, numbered from 1 with the person's name index, or a placeholder line (text 0x19af) when there is none. The list is not limited to this building."

@@ -183,7 +183,7 @@
       "calls": [
         "gm_GetHireWage",
         "gm_AccumulateTyped2",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
@@ -263,7 +263,7 @@
       ],
       "calls": [
         "gm_GetHireWage",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestTransferCurrencyNoKill",
         "gm_ff_Objekt",
@@ -286,7 +286,7 @@
       ],
       "calls": [
         "gm_GetHireWage",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestTransferCurrencyNoKill",
         "gm_ff_Objekt",

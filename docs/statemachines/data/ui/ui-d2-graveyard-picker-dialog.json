@@ -149,7 +149,7 @@
     "d2_CenterDialogWindows",
     "d2_SetForm",
     "d2_InitWindowBounds",
-    "io_AppendText",
+    "io_Text",
     "d2_InitGraveyardSelectionList",
     "d2_PopulateBuildingSlotList",
     "d2_PopulateHireCandidateRows"

@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_ShowModalMessageBox result of the disc prompt. Nonzero shows the prompt again after one second."
+      "doc": "sv_MessageBox result of the disc prompt. Nonzero shows the prompt again after one second."
     },
     {
       "name": "dll_ok",
@@ -253,8 +253,8 @@
       "from": "host-disc-check",
       "to": "disc-prompt",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "No disc found; the player is asked to insert it.",
       "src": "0x00543923"
@@ -275,8 +275,8 @@
       "to": "disc-prompt",
       "calls": [
         "CheckGameDisc",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "No disc found; the player is asked to insert it.",
       "src": "0x00543b01"
@@ -314,7 +314,7 @@
         "exit_loop = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The server DLL could not be loaded or started; the player sees an error box and returns to the menu.",
       "src": "0x0054397e"
@@ -391,7 +391,7 @@
       "to": "aborted-runtime",
       "guard": "(mode & 0x41) && !socket_ok",
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "gm_ShutdownGameRuntime",
         "main_FadeOutToBlack"
       ],
@@ -469,7 +469,7 @@
       ],
       "calls": [
         "ls_LoadSavegame",
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "gm_ShutdownGameRuntime",
         "main_FadeOutToBlack"
       ],
@@ -499,7 +499,7 @@
         "hst_LoadHistoryText",
         "d2_LoadCityMapImage",
         "main_FadeOutToBlack",
-        "d2_InitHudPanels",
+        "sv_OpenPanel",
         "d3_RebuildWorldScene",
         "d3_RebuildSceneQuadtree",
         "d2_InitDefaultBookmarks",
@@ -527,7 +527,7 @@
       "to": "ended",
       "event": "next",
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "d2_ShutdownTutorial",
         "gm_ShutdownGameRuntime"
       ],

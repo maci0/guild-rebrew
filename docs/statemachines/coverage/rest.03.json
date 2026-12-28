@@ -542,7 +542,7 @@
     "reason": "Reports for a list of special object ids which ones a person carries and whether each is free to use or blocked by its flag mask or an active use, with totals."
   },
   {
-    "functions": ["gm_CheckEntityStock"],
+    "functions": ["sv_CompareSpielerWaehrung"],
     "verdict": "stateless",
     "reason": "Shows a message box and returns 0 when the person holds less than the required amount of an item, else returns 1."
   },

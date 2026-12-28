@@ -226,15 +226,15 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 char* gm_FindCityItemHolder(int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void d2_TurnBookPagesForward(int);
-void d2_TurnBookPagesBack(int);
+void sv_NextBookPage(int);
+void sv_PrevBookPage(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 int amt_SelectOfficeCandidates(EntityStruct* slot, int mode, int* out);
 void d2_CreateActionPopupSlot(int, int, int, char*, int);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetFormVisibility(int, int);
 int d2_LoadForm(int, int, char*);
@@ -1547,11 +1547,11 @@ int d2_AdvanceTutCh3BookCue(void)
 
 	g = d2_TutorialState;
 	if (g[16] == 2 && g[20] != 0) {
-		d2_TurnBookPagesForward(g[20]);
+		sv_NextBookPage(g[20]);
 		return 0;
 	}
 	if (g[16] == 3 && g[20] != 0) {
-		d2_TurnBookPagesBack(g[20]);
+		sv_PrevBookPage(g[20]);
 	}
 	return 0;
 }
@@ -1710,7 +1710,7 @@ int d2_OpenTutorialMainDialog(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3);
 	d2_TutorialState[8] =
-		d2_GetWindowListItem(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3, io_AppendText("$Z%s", 0x7d));
+		d2_GetWindowListItem(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3, io_Text("$Z%s", 0x7d));
 	return 0;
 }
 
@@ -1746,9 +1746,9 @@ int d2_ClearTutorialText(void)
 		return -4;
 	}
 	d2_SetForm(*(int*) (p + 8), 1);
-	io_AppendText((void*) str_dollar_C);
+	io_Text((void*) str_dollar_C);
 	d2_SetForm(*(int*) (*(int*) (*(int*) ((int) d2_TutorialState + 0x1c) + 0x74) + 8), 2);
-	io_AppendText((void*) str_dollar_C);
+	io_Text((void*) str_dollar_C);
 	return 0;
 }
 
@@ -1769,15 +1769,15 @@ int d2_ShowTutorialPage(void)
 		 ((struct page_fsm*) d2_TutorialState)->page->mode == 2) &&
 		(((struct page_fsm*) d2_TutorialState)->next == 0xa || ((struct page_fsm*) d2_TutorialState)->next == 0xb)) {
 		d2_SetForm(*(int*) (*(char**) (((struct page_fsm*) d2_TutorialState)->dlg + 0x74) + 8), 1);
-		io_AppendText((char*) (0x3fd3));
+		io_Text((char*) (0x3fd3));
 		d2_SetForm(*(int*) (*(char**) (((struct page_fsm*) d2_TutorialState)->dlg + 0x74) + 8), 2);
-		io_AppendText((char*) (0x3fd4));
+		io_Text((char*) (0x3fd4));
 		return 0;
 	}
 	d2_SetForm(*(int*) (*(char**) (((struct page_fsm*) d2_TutorialState)->dlg + 0x74) + 8), 1);
-	io_AppendText((char*) (((struct page_fsm*) d2_TutorialState)->page->text));
+	io_Text((char*) (((struct page_fsm*) d2_TutorialState)->page->text));
 	d2_SetForm(*(int*) (*(char**) (((struct page_fsm*) d2_TutorialState)->dlg + 0x74) + 8), 2);
-	io_AppendText((char*) (((struct page_fsm*) d2_TutorialState)->page->text + 1));
+	io_Text((char*) (((struct page_fsm*) d2_TutorialState)->page->text + 1));
 	if (((struct page_fsm*) d2_TutorialState)->page->voice != 0) {
 		if (((struct page_fsm*) d2_TutorialState)->sound != 0) {
 			if (sb_IsSamplePlaying(((struct page_fsm*) d2_TutorialState)->sound) != 0) {
@@ -1838,8 +1838,8 @@ void d2_ShowTutorialInlineForm(void)
 	if (d2_TutorialState[6] != 0 && *(int*) (d2_TutorialState[6] + 0x14) != 0) {
 		d2_ShowStatusBanner("");
 		d2_SetForm(d2_TutorialState[9], 0);
-		io_AppendText(str_dollar_C);
-		io_AppendText(*(char**) (d2_TutorialState[6] + 0x14));
+		io_Text(str_dollar_C);
+		io_Text(*(char**) (d2_TutorialState[6] + 0x14));
 		d2_SetFormVisibility(d2_TutorialState[9], 1);
 		if (*(int*) (d2_TutorialState[6] + 0x18) != 0) {
 			if (d2_TutorialState[5] != 0) {
@@ -1860,7 +1860,7 @@ void d2_ShowTutorialInlineForm(void)
 void d2_HideTutorialHint(void)
 {
 	d2_SetForm(*(int*) (*(int*) &d2_TutorialState + 0x24), 0);
-	io_AppendText((char*) ((int) &str_dollar_C));
+	io_Text((char*) ((int) &str_dollar_C));
 	d2_SetFormVisibility(*(int*) (*(int*) &d2_TutorialState + 0x24), 0);
 }
 
@@ -1873,8 +1873,8 @@ void d2_ShowTutorialStepMessage(void)
 	if (d2_TutorialState[6] != 0 && *(int*) (d2_TutorialState[6] + 0x1c) != 0) {
 		d2_ShowStatusBanner("");
 		d2_SetForm(d2_TutorialState[13], 0);
-		io_AppendText(str_dollar_C);
-		io_AppendText(*(char**) (d2_TutorialState[6] + 0x1c));
+		io_Text(str_dollar_C);
+		io_Text(*(char**) (d2_TutorialState[6] + 0x1c));
 		d2_SetFormVisibility(d2_TutorialState[13], 1);
 		if (*(int*) (d2_TutorialState[6] + 0x20) != 0) {
 			if (d2_TutorialState[5] != 0) {
@@ -1895,7 +1895,7 @@ void d2_ShowTutorialStepMessage(void)
 void d2_HideTutorialPrompt(void)
 {
 	d2_SetForm(d2_TutorialState[13], 0);
-	io_AppendText(str_dollar_C);
+	io_Text(str_dollar_C);
 	d2_SetFormVisibility(d2_TutorialState[13], 0);
 	if (d2_TutorialState[5] != 0) {
 		if (sb_IsSamplePlaying(d2_TutorialState[5]) != 0) {
@@ -2010,9 +2010,9 @@ int d2_ShowTutorialStep(void)
 		if (((struct tutor*) d2_TutorialState)->state ==
 			((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].kind) {
 			d2_SetForm(((struct tutor*) d2_TutorialState)->dlg, 1);
-			io_AppendText("$C");
+			io_Text("$C");
 			d2_SetForm(((struct tutor*) d2_TutorialState)->dlg, 2);
-			io_AppendText("$C");
+			io_Text("$C");
 		}
 		else {
 			if (((struct tutor*) d2_TutorialState)->dlg != -1) {
@@ -2044,12 +2044,12 @@ int d2_ShowTutorialStep(void)
 				((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].kind;
 		}
 		d2_SetForm(((struct tutor*) d2_TutorialState)->dlg, 1);
-		io_AppendText(
+		io_Text(
 			(char*) (((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].text)
 		);
 		d2_SetForm(((struct tutor*) d2_TutorialState)->dlg, 2);
 		((struct tutor*) d2_TutorialState)->button =
-			d2_GetWindowListItem(((struct tutor*) d2_TutorialState)->dlg, 2, io_AppendText("$Z%s", 0x7d));
+			d2_GetWindowListItem(((struct tutor*) d2_TutorialState)->dlg, 2, io_Text("$Z%s", 0x7d));
 		if (((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].sound != 0) {
 			if (((struct tutor*) d2_TutorialState)->sound != 0) {
 				if (sb_IsSamplePlaying(((struct tutor*) d2_TutorialState)->sound) != 0) {

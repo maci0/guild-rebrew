@@ -82,7 +82,7 @@ stateDiagram-v2
 | 6 | Mission dialog | mission-back |  | Speed options | The player backed out of the mission list. |  | `d2_SetFormVisibility` | `0x0053de7a` |
 | 7 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. | `again = 1` | `d2_RunChooseCharacterIntroDialog` | `0x0053def0` |
 | 8 | Player data wizard | player-back |  | Mission dialog | Script Startmenu/A_Stadtwahl.esc plays and retry is set, so the next frame runs the accept path again without input. | `again = 0` | `cut_PlayEventScript` `cut_WaitForScript` `hst_SetHistoryScrollModeFlag` `d2_RunChooseMissionDialog` | `0x0053dec7` |
-| 9 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `d2_OpenMessageBox` `d2_RunParentProfessionSelection` | `0x0053defd` |
+| 9 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `sv_AlertBox` `d2_RunParentProfessionSelection` | `0x0053defd` |
 | 10 | Creation mode dialog | intro-profession |  | Profession dialog | The player wants to pick a profession directly. |  | `d2_ShowChooseProfessionDialog` | `0x0053df33` |
 | 11 | Creation mode dialog | intro-back |  | Speed options, resume pending | The player steps back from the creation mode question. | `again = 0` |  | `0x0053dfac` |
 | 12 | Parent profession selection | parents-ok |  | Returned nonzero | Parents and profession are chosen; the setup is complete. | `ret = 1` |  | `0x0053df85` |

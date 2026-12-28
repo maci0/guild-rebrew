@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The mission menu appears with the free game entry preselected. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `GOLD.d2_RunChooseMissionDialog:17` |
+| 0 | Not running | enter |  | Menu loop | The mission menu appears with the free game entry preselected. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_GetWindowListItem` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `GOLD.d2_RunChooseMissionDialog:17` |
 | 1 | Menu loop | cancel |  | Menu loop | The player backs out of the mission menu. The caller receives 0xff, which means no choice. | `result = 0xff`<br>`close_requested = 1` |  | `GOLD.d2_RunChooseMissionDialog:47` |
 | 2 | Menu loop | pick-free-game |  | Menu loop | The player picks the free game without a mission. Mission index -1 stands for no mission. | `selected_mission = -1`<br>`result = 0`<br>`close_requested = 1` |  | `GOLD.d2_RunChooseMissionDialog:53` |
 | 3 | Menu loop | pick-mission | `mission_slot < 5 \|\| multiplayer` | Menu loop | The player picks a mission. The mission briefing (d2_ChooseMission) runs; if the player backs out the menu stays open, otherwise it closes with the briefing result. | `selected_mission = mission_slot`<br>`result = choose_result`<br>`close_requested = choose_result != 0xff` | `d2_SelectRadioGroup` `d2_ChooseMission` | `GOLD.d2_RunChooseMissionDialog:58` |

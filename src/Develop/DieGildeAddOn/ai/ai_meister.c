@@ -153,7 +153,7 @@ float hp_GetProdSellPriceFactor(void* a);
 int hp_PickWeightedProdItem(int);
 int init_AllocateGebaeudeSceneSlot(void*);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void io_FormatTextBuffer(void* out, int id, ...);
+void io_sprintf(void* out, int id, ...);
 #endif
 int plt_CheckZoneAvailability(int, unsigned int, unsigned int, int);
 char* plt_FindPlantInfo(int);
@@ -3661,7 +3661,7 @@ unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
 int he_CountActiveTradeActions(void);
 void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
 float hp_GetProdSellPriceFactor(void* a);
-void io_FormatTextBuffer(void* out, int id, ...);
+void io_sprintf(void* out, int id, ...);
 void ai_StartGrabpflege(char* obj);
 void ai_ClearWorkerAiFlag(struct Ent4833a0* entity);
 void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good);
@@ -3786,7 +3786,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
 void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
-void io_FormatTextBuffer(void* out, int id, ...);
+void io_sprintf(void* out, int id, ...);
 #endif
 /* ================================================================ */
 /* [13] ai_StartGrabpflege.c (0x004831f0) */
@@ -6515,18 +6515,18 @@ void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chan
 	/* NOLINTNEXTLINE(bugprone-branch-clone) */
 	case 0:
 		if (n == 1) {
-			io_FormatTextBuffer(buf, 0x1bbc, owner->entity_index.u16, owner->home_building.p);
+			io_sprintf(buf, 0x1bbc, owner->entity_index.u16, owner->home_building.p);
 		}
 		else {
-			io_FormatTextBuffer(buf, 0x1bbd, owner->entity_index.u16, owner->home_building.p, n);
+			io_sprintf(buf, 0x1bbd, owner->entity_index.u16, owner->home_building.p, n);
 		}
 		break;
 	case 1:
 		if (n == 1) {
-			io_FormatTextBuffer(buf, 0x1bbc, owner->entity_index.u16, owner->home_building.p);
+			io_sprintf(buf, 0x1bbc, owner->entity_index.u16, owner->home_building.p);
 		}
 		else {
-			io_FormatTextBuffer(buf, 0x1bbd, owner->entity_index.u16, owner->home_building.p, n);
+			io_sprintf(buf, 0x1bbd, owner->entity_index.u16, owner->home_building.p, n);
 		}
 		break;
 	}

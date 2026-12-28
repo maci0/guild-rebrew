@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Page 1 start | A special mission starts. Running voices are stopped and the briefing form opens. | `page = 1` | `d3snd_StopTrackedVoices` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_GetWindowListItem` | `d2_ShowMissionSuccessCongrats:10` |
+| 0 | Not running | enter |  | Page 1 start | A special mission starts. Running voices are stopped and the briefing form opens. | `page = 1` | `d3snd_StopTrackedVoices` `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_GetWindowListItem` | `d2_ShowMissionSuccessCongrats:10` |
 | 1 | Page 1 start | automatic | `sound_ready && !voice_started` | Page 2 start | Sound is on but the narration for page 1 did not start, so the page is passed over at once. | `page = 2` |  | `d2_ShowMissionSuccessCongrats:20` |
 | 2 | Page 1 start | automatic |  | Page 1 shown | Page 1 of the general mission introduction appears and its narration starts. |  | `sbs_IsInitialized` `d3snd_PlaySoundEffect` `sb_IsSamplePlaying` | `d2_ShowMissionSuccessCongrats:18` |
 | 3 | Page 1 shown | skip |  | Page 2 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 2` | `sb_Stop` | `d2_ShowMissionSuccessCongrats:23` |

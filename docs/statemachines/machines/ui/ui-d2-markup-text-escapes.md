@@ -125,7 +125,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `begin` | d2_RenderMarkupText(text) | Text is appended to the current window, usually through io_AppendText. |
+| `begin` | d2_RenderMarkupText(text) | Text is appended to the current window, usually through io_Text. |
 | `char` | Ordinary character | Any character other than $. |
 | `dollar` | $ or % character | Start of a command: a $ or a % (0x0046c700). |
 | `end` | End of string | The terminating zero byte. |

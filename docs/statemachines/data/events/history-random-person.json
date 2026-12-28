@@ -269,7 +269,7 @@
         "saved = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "returns": "1",
       "doc": "The person is remembered in the slot so that later text and commands can refer to him.",
@@ -279,7 +279,7 @@
       "from": "picked",
       "to": "named",
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "returns": "1",
       "doc": "The person is named once and not remembered.",

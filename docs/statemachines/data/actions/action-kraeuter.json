@@ -395,7 +395,7 @@
         "gm_eval_SlotVoll",
         "gm_FindBuildingOwner",
         "cm_SendSellObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],

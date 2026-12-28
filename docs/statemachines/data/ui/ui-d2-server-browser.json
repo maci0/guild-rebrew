@@ -131,7 +131,7 @@
       "event": "frame",
       "guard": "refresh",
       "calls": [
-        "d2_OpenMessageBox",
+        "sv_AlertBox",
         "bc_LookupServer"
       ],
       "doc": "A scan is due, at entry or after a refresh request, so the game listens for server announcements.",
@@ -142,7 +142,7 @@
       "to": "scanning",
       "event": "ticks1500",
       "calls": [
-        "d2_OpenMessageBox",
+        "sv_AlertBox",
         "bc_LookupServer"
       ],
       "doc": "The list is older than 1500 game ticks and is refreshed automatically.",
@@ -170,7 +170,7 @@
         "d2_AddToRadioGroup",
         "d2_CreateChildWindow",
         "d2_SetElementFont",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The list is rebuilt from the announcements. Open lobbies (announcement state 0x3f) are listed only for a new game and are greyed out when full. Running saved games (state 0x7f) are listed only in load mode and only if the local copy Gamedata\\network\\<name>.SAV exists and its player ids match the announcement.",
       "src": "0x00539a84"

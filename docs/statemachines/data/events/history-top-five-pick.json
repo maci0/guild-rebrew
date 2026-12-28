@@ -197,7 +197,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "returns": "1",
       "doc": "One of the five places is drawn at random and that person named, so it is not always the richest.",

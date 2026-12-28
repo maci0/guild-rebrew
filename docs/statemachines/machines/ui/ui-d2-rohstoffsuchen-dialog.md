@@ -61,12 +61,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Owner check | The dialog starts and looks up the building's storage. | `good = -1`<br>`sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` | `gm_ff_Objekt` | `0x0058d5f0` |
-| 1 | Owner check | automatic | `owner_blocked` | Rejected | The owner check failed, for example because the building is not under the player's control. |  | `d2_CheckOwnerBlocked` | `0x0058d69d` |
-| 2 | Owner check | automatic |  | Dialog loop | The dialog opens with two or three raw material buttons, depending on the building level. |  | `he_StartHandlungSearch` `he_fn_Handlung` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_DrawPanelFrame` `io_AppendText` `d2_InitPlayerBar` `d2_ResetBuildingUiSlots` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` `d2_SetOverlayAnimation` | `0x0058d713` |
+| 1 | Owner check | automatic | `owner_blocked` | Rejected | The owner check failed, for example because the building is not under the player's control. |  | `sv_MeisterAktiv` | `0x0058d69d` |
+| 2 | Owner check | automatic |  | Dialog loop | The dialog opens with two or three raw material buttons, depending on the building level. |  | `he_StartHandlungSearch` `he_fn_Handlung` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_DrawPanelFrame` `io_Text` `d2_InitPlayerBar` `d2_ResetBuildingUiSlots` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` `d2_SetOverlayAnimation` | `0x0058d713` |
 | 3 | Dialog loop | press-good-0 |  | Build order | The player orders a search for the first raw material. | `good = 0` |  | `0x0058da56` |
 | 4 | Dialog loop | press-good-1 |  | Build order | The player orders a search for the second raw material. | `good = 1` |  | `0x0058da56` |
 | 5 | Dialog loop | press-good-2 | `level_ge_2` | Build order | The player orders a search for the third raw material. | `good = 2` |  | `0x0058da56` |
-| 6 | Build order | automatic | `!has_workers` | Dialog loop | No worker is free to go, so the player gets a message and nothing is sent. | `msgbox = 1` | `d2_ShowModalMessageBox` `sv_ClearObjectSelection` | `0x0058db1d` |
+| 6 | Build order | automatic | `!has_workers` | Dialog loop | No worker is free to go, so the player gets a message and nothing is sent. | `msgbox = 1` | `sv_MessageBox` `sv_ClearObjectSelection` | `0x0058db1d` |
 | 7 | Build order | automatic | `!send_ok` | Dialog loop | The order was handed over but no acknowledgement can be awaited, so the dialog continues at once. Handle -1 skips the wait. main_LoopFlags is still set to 0x677c7. | `sent++` | `cm_SendCopyEntityData` `sv_ClearObjectSelection` | `0x0058db30` |
 | 8 | Build order | automatic |  | Wait for command status | The search order with up to four workers is sent to the server. | `sent++` | `cm_SendCopyEntityData` | `0x0058db24` |
 | 9 | Wait for command status | frame | `cmd_done` | Dialog loop | The server acknowledged the order and the player can use the dialog again. main_LoopFlags is set back to 0x677c7. |  | `cm_GetCommandStatus` `sv_ClearObjectSelection` | `0x0058db3d` |
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `category_1f` | input | bool | 0 |  | Building prototype category byte equals 0x1f. Goods are then 0x293, 0x294, 0x295 instead of 0x225, 0x226, 0x227, and the texts 0x421e to 0x4220 replace 0x4128 to 0x412a. |
 | `level_ge_2` | input | bool | 0 |  | Prototype byte +0x247 is 2 or more. Adds the third goods button. |
 | `has_workers` | input | bool | 1 |  | At least one entity slot has a nonzero byte at id field +0x184. Up to four of their ids go into the packet. |

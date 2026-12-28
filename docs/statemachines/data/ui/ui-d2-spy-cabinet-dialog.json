@@ -46,7 +46,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(local slot, price) returned 1."
+      "doc": "sv_CompareSpielerAps(local slot, price) returned 1."
     },
     {
       "name": "no_assassin",
@@ -180,7 +180,7 @@
         "d2_ShowTxt",
         "d2_AddWindowValueGauge",
         "d2_SetValueGaugeStepLabels",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "A target was chosen; the dialog shows the intensity gauge and the price."
@@ -207,7 +207,7 @@
       ],
       "src": "0x0058a4a7",
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "he_HasNoActiveAssassinAction",
         "gm_ModifyHealth",
         "ai_FindEntityInFavorRange",

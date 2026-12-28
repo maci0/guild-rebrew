@@ -61,7 +61,7 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "A fresh chat line exists: the box is loaded and filled.",
       "src": "d2_UpdateQuickChatOverlay:8"
@@ -73,7 +73,7 @@
       "guard": "recent && !console_open",
       "calls": [
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The box is refilled with the current buffer.",
       "src": "d2_UpdateQuickChatOverlay:14"

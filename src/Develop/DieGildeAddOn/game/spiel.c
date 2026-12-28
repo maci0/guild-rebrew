@@ -145,13 +145,13 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void hp_AddProdSetting(char* building);
 void hp_RemoveProdEntry(int building_key);
-void io_FormatTextBuffer(char*, int, ...);
+void io_sprintf(char*, int, ...);
 void* ahm_GetWorkshopOwner(unsigned char* e);
 int gm_CheckPrivilege(int, unsigned short*, unsigned int*);
 int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
 float amt_CalcOfficeFavor(void*, void*, int, unsigned int);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
-void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
+void io_SpielerName(int id, int a, int b, char* out);
 int gm_SumQueryEntryValues(int list, unsigned char town);
 void he_PostEntityMessage(int, int, int, int, int, char*);
 
@@ -6513,7 +6513,7 @@ void gm_BuyBuilding(int search, int buyer, int price, Order* o, int notify)
 	office = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[s->type];
 	cm_SendLogAction((int) "buy_building");
 	if (s->owner != 0xffff) {
-		io_FormatTextBuffer(msg, 0x17e6, s, u->slot, price);
+		io_sprintf(msg, 0x17e6, s, u->slot, price);
 		he_MessageBoxQuickjump(
 			((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[s->owner].entity_id,
 			-1,
@@ -10476,7 +10476,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	int gm_SumTreasury(char*);
 	int gm_CalcPersonWealth(unsigned short);
 	void cm_RequestChangeAttribute(void);
-	void io_FormatTextBuffer(char*, int, ...);
+	void io_sprintf(char*, int, ...);
 	BUILDING_RECORD* ent;
 	int cnt;
 	void* found;
@@ -10573,7 +10573,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 										i * 0x21c - 2) == 7) &&
 					*(int*) ((char*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + i * 0x21c) !=
 						*(int*) ((char*) fromEntity + 4)) {
-					io_FormatTextBuffer(buf, 0x1c4d, *(unsigned short*) fromEntity);
+					io_sprintf(buf, 0x1c4d, *(unsigned short*) fromEntity);
 					he_PostEntityMessage(
 						*(int*) ((char*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + i * 0x21c),
 						-1,
@@ -10596,7 +10596,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 																		0x2))) == 7) &&
 					*(int*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 0x21c + j * 4 + 0x5c) ==
 						*(int*) ((char*) fromEntity + 4)) {
-					io_FormatTextBuffer(buf, 0x1c4e, *(unsigned short*) fromEntity);
+					io_sprintf(buf, 0x1c4e, *(unsigned short*) fromEntity);
 					he_PostEntityMessage(
 						*(int*) ((char*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + i * 0x21c),
 						-1,
@@ -10611,25 +10611,25 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		}
 		return;
 	}
-	io_FormatTextBuffer(out, 0x1c4a, *(unsigned short*) fromEntity);
+	io_sprintf(out, 0x1c4a, *(unsigned short*) fromEntity);
 	if (cnt != 0) {
-		io_FormatTextBuffer(buf, 0x1c4b);
+		io_sprintf(buf, 0x1c4b);
 		strcat(out, buf);
 		for (flag = 0; flag < cnt; flag++) {
 			if (flag >= 6) {
 				if (flag < cnt) {
-					io_FormatTextBuffer(buf, 0xb6, cnt - flag);
+					io_sprintf(buf, 0xb6, cnt - flag);
 					strcat(out, buf);
 				}
 				break;
 			}
 			if (((((unsigned char**) list)[flag])[0x5a] & 1) == 0) {
-				io_FormatTextBuffer(buf, (int) "%1G$A", list[flag]);
+				io_sprintf(buf, (int) "%1G$A", list[flag]);
 			}
 			strcat(out, buf);
 		}
 	}
-	io_FormatTextBuffer(buf, 0x1c4c, gm_SumTreasury(fromEntity));
+	io_sprintf(buf, 0x1c4c, gm_SumTreasury(fromEntity));
 	strcat(out, buf);
 	he_PostEntityMessage(*(int*) ((char*) toEntity + 4), -1, (int) out, 1, 0x5ff, "_NACHRICHTEN_HS_63");
 }
@@ -10834,33 +10834,28 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 		}
 		cm_SendSetAttribute();
 	}
-	io_FormatTextBuffer(
-		reportText,
-		0x1c4f,
-		subjectRecord->entity_index.u16,
-		gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex)
-	);
+	io_sprintf(reportText, 0x1c4f, subjectRecord->entity_index.u16, gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex));
 	if (prev != 0) {
-		io_FormatTextBuffer(buf, (int) "%1G$A", prev);
+		io_sprintf(buf, (int) "%1G$A", prev);
 		strcat(reportText, buf);
 	}
 	if (stop != 0) {
-		io_FormatTextBuffer(buf, (int) "%1G$A", stop);
+		io_sprintf(buf, (int) "%1G$A", stop);
 		strcat(reportText, buf);
 	}
 	if (n == 0) {
 		return;
 	}
-	io_FormatTextBuffer(buf, 0x1c50);
+	io_sprintf(buf, 0x1c50);
 	strcat(reportText, buf);
 	for (i = 0; i < n; i++) {
 		if (i < 6) {
-			io_FormatTextBuffer(buf, (int) "%1G$A", list[i]);
+			io_sprintf(buf, (int) "%1G$A", list[i]);
 			strcat(reportText, buf);
 		}
 		else {
 			if (i < n) {
-				io_FormatTextBuffer(buf, 0xb6, n - i);
+				io_sprintf(buf, 0xb6, n - i);
 				strcat(reportText, buf);
 			}
 			return;
@@ -14818,7 +14813,7 @@ int gm_CheckAndCollectEntityDebt(DEBT_ENTITY* e, int extra)
 	if (!(abs(v) / d > 0.07)) {
 		return 0;
 	}
-	io_FormatTextBuffer(msg, 0x42c3);
+	io_sprintf(msg, 0x42c3);
 	got = gm_CollectPaymentOrLiquidate(e->id, (char*) e, amount, msg);
 	he_PostEntityMessage(e->id, e->id, (int) msg, 1, 0x5ff, "_NACHRICHTEN_HS_69");
 	return got <= amount / 2;
@@ -14903,8 +14898,8 @@ void gm_SortEntitiesByName(int n, int* arr, int flag)
 	}
 	for (i = 0; i < n - 1; i++) {
 		for (j = i + 1; j < n; j++) {
-			gm_FormatEntityTitleAndName(arr[i], 1, 1, a);
-			gm_FormatEntityTitleAndName(arr[j], 1, 1, b);
+			io_SpielerName(arr[i], 1, 1, a);
+			io_SpielerName(arr[j], 1, 1, b);
 			/* NOLINTNEXTLINE(bugprone-suspicious-string-compare): native compares with 1 */
 			if (strcmp(a, b) == 1) {
 				t = arr[i];
@@ -15861,7 +15856,7 @@ int d2_CloseWindow(int);
 void d2_DrawLine(int, int, int, int, int, int, int);
 int d2_LoadForm(int a, int b, int c);
 void d2_SetForm(int h, int mode);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 
 /* ADDRESS: GOLDDETL 0x004f94c0 */
 /* ADDRESS: GOLDDE 0x0050b2f0 */
@@ -16328,8 +16323,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 +
-										   0x9a8));
+					io_Text((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
 			}
 			else if (st == 2) {
@@ -16376,8 +16370,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 +
-										   0x9a8));
+					io_Text((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
 			}
 			else {
@@ -16426,8 +16419,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 +
-										   0x9a8));
+					io_Text((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
 				*(&(
 					   (D2_CONTROL_TL*) d2_GuiElementTable
@@ -16514,10 +16506,10 @@ int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
 	)[*(int*) ((int) d2_TemplatePool.d2_Forms + 0x10 + d2_DepGraphPanel * DIAGRAM_FORM_STRIDE)];
 	d2_SetForm(0, 1);
 	if (*b == 0xfd) {
-		io_AppendText("$[%s$]", 0x19, *a * 14 + 0x48e);
+		io_Text("$[%s$]", 0x19, *a * 14 + 0x48e);
 	}
 	else {
-		io_AppendText("$[%s$]", 0x19, *b * 2 + 0x9a8);
+		io_Text("$[%s$]", 0x19, *b * 2 + 0x9a8);
 	}
 	d2_SetForm(0, 3);
 	if (d2_BuildDependencyDiagram(a, b, s->width, s->height)) {
@@ -16884,11 +16876,11 @@ void gm_AdjustGebaeudeCondition(char* o, int delta)
 				 p += sizeof(ENTITY_RECORD)) {
 				if (*(unsigned char*) (p - 2) == 6 || *(unsigned char*) (p - 2) == 7) {
 					if (*(unsigned short*) (p - 4) != *(unsigned short*) (o + 0x27)) {
-						io_FormatTextBuffer(other, 0x1c52, *(unsigned short*) (o + 0x27), o);
+						io_sprintf(other, 0x1c52, *(unsigned short*) (o + 0x27), o);
 						he_PostEntityMessage(*(int*) p, -1, (int) other, 0, 0x5fe, "_NACHRICHTEN_HS_67");
 					}
 					else {
-						io_FormatTextBuffer(same, 0x1c53, o);
+						io_sprintf(same, 0x1c53, o);
 						he_PostEntityMessage(*(int*) p, -1, (int) same, 0, 0x5fe, "_NACHRICHTEN_HS_66");
 					}
 				}

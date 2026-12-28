@@ -80,7 +80,7 @@
     "machine": "ui-d2-meisterpruefung-dialog"
   },
   {
-    "functions": ["d2_RunMessageBox"],
+    "functions": ["sv_MessageBoxMaster"],
     "verdict": "machine",
     "machine": "ui-d2-message-box",
     "reason": "Primary source of ui-d2-message-box. Also a source of ui-d2-message-box-active-lock."

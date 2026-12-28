@@ -92,7 +92,7 @@
       "calls": [
         "d2_CreateActionPopupSlot",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "he_RunNeueVorkommenSuchen:11",
       "doc": "The player is shown the message that a deposit of the named resource was found."

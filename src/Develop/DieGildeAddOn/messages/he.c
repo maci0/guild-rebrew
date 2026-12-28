@@ -549,7 +549,7 @@ void cm_RequestChangeAttribute(void);
 int gm_GetRangeStatId(int k, int b);
 int gm_CalculateGebaeudeValue(unsigned char* building, int condition_percent);
 void gm_ReplenishPersonFunds(void);
-void io_FormatTextBuffer(char*, int, ...);
+void io_sprintf(char*, int, ...);
 int he_Register(int index, int create_handler, int dispatch_handler);
 void he_FreeAction(HE_ACTION* u);
 
@@ -3308,7 +3308,7 @@ void gm_RolloverBuilding0x16Stats(void)
 				if ((double) *(short*) (((char*) e) + 0x6b) / e->f_69.s16 < 0.5) {
 					char text[0x200];
 
-					io_FormatTextBuffer(text, 0x18a1, e, e->f_69.s16, e->f_65.s32);
+					io_sprintf(text, 0x18a1, e, e->f_69.s16, e->f_65.s32);
 					he_MessageBoxQuickjump(
 						(&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16])
 							->entity_id,
@@ -3325,7 +3325,7 @@ void gm_RolloverBuilding0x16Stats(void)
 				else {
 					char text2[0x200];
 
-					io_FormatTextBuffer(text2, 0x18a2, e, e->f_69.s16, e->f_65.s32);
+					io_sprintf(text2, 0x18a2, e, e->f_69.s16, e->f_65.s32);
 					he_MessageBoxQuickjump(
 						(&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16])
 							->entity_id,

@@ -193,7 +193,7 @@
         "message_id = 0x1a9b"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "cm_SendSetHE",
         "he_RegisterApEvent"
       ],
@@ -210,7 +210,7 @@
         "message_id = 0x1a9b"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "cm_SendSetHE",
         "he_RegisterApEvent"
       ],
@@ -232,7 +232,7 @@
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "cm_RequestSetEntityLevel",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],

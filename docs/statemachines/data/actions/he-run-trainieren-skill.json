@@ -214,7 +214,7 @@
       "calls": [
         "gm_ff_Objekt",
         "gm_SetupEntityQuery",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
         "he_FreeAction"

@@ -116,7 +116,7 @@
         "d2_GetWindowListItem",
         "d2_SetElementValue",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The dialog opens. A stored count below 2 is raised to 2 and shown as the start value.",
       "src": "d2_ChoosePlayerCount:9"

@@ -159,7 +159,7 @@
         "cm_SendCopyEntityData",
         "cm_RequestMoveCredits",
         "main_GetLanguage",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendTraceEnd"
       ],

@@ -197,7 +197,7 @@
       ],
       "calls": [
         "gm_ResolveEntityById",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
         "cm_AppendPacketFieldDelta",

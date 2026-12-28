@@ -488,7 +488,7 @@
     "reason": "Zeroes the four right button release fields in the live, polled and third input state copies."
   },
   {
-    "functions": ["io_CopyTrailingDigits"],
+    "functions": ["io_GetDigitString"],
     "verdict": "stateless",
     "reason": "Copies the run of digits that ends at index end of s into out and returns its start index."
   },
@@ -529,7 +529,7 @@
     "reason": "Writes main_MessageFilterMask as a decimal string to the INI key Game/message_filter_mask."
   },
   {
-    "functions": ["io_SelectDelimitedString"],
+    "functions": ["io_GetCase"],
     "verdict": "lookup",
     "reason": "Returns the index-th string of a packed string list, with fallbacks to the first entry (mode 4) or to entry 4 or 6 (mode 8)."
   },

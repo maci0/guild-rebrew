@@ -509,7 +509,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 	default_good = (int) d2_LoadForm(0, 0, "misc\\routing_choose_good_enhanced");
 	d2_CenterDialogWindows(default_good);
 	d2_SetForm(default_good, 4);
-	d2_GetWindowListItem(default_good, 4, io_AppendText((char*) (0x7d)));
+	d2_GetWindowListItem(default_good, 4, io_Text((char*) (0x7d)));
 	d2_SetForm(default_good, 2);
 	win = default_good;
 	if ((((BUILDING_PROTOTYPE*) src)->category) == 0x1c) {
@@ -646,7 +646,7 @@ int d2_RunChooseRoutingGoodDialog(char* ctx, D2_ROUTE_NODE* list)
 	menu = d2_LoadForm(0, 0, "misc\\routing_choose_good_enhanced");
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 4);
-	active = d2_GetWindowListItem(menu, 4, io_AppendText((char*) (0x7d)));
+	active = d2_GetWindowListItem(menu, 4, io_Text((char*) (0x7d)));
 	d2_SetForm(menu, 2);
 	for (i = 0; i < count; i++) {
 		entry = d2_AddElementToWindow((i % 4) << 6, (i / 4) << 6, values[i] + 0xdf, d2_CurrentWindowId);
@@ -719,9 +719,9 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 	g = d2_LoadForm(0, 0, "misc\\routing_choose_good_enhanced");
 	d2_CenterDialogWindows(g);
 	d2_SetForm(g, 1);
-	io_AppendText("$Z%2N3$A%1G", route_building->slot_index.u16, route_building);
+	io_Text("$Z%2N3$A%1G", route_building->slot_index.u16, route_building);
 	d2_SetForm(g, 4);
-	closeButton = d2_GetWindowListItem(g, 4, io_AppendText((char*) (0x7d)));
+	closeButton = d2_GetWindowListItem(g, 4, io_Text((char*) (0x7d)));
 	d2_SetForm(g, 3);
 	k = d2_CreateRadioGroup(0);
 	n = 4;
@@ -932,7 +932,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	first = d2_GetFormWindow(h, 2);
 	d2_GetFormWindow(h, 1);
 	d2_SetForm(h, 1);
-	io_AppendText("$Z%2N3$A%1G", *(unsigned short*) (tbl + 0x27), tbl);
+	io_Text("$Z%2N3$A%1G", *(unsigned short*) (tbl + 0x27), tbl);
 	d2_SetForm(h, 3);
 	d2_CreateButtonRow(
 		d2_CurrentWindowId,
@@ -1153,10 +1153,10 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 	dlg = d2_LoadForm(0, 0, "misc\\routing_settings");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x42e2));
+	io_Text((char*) (0x42e2));
 	list = d2_GetWindowListItem(dlg, 2, 0);
 	d2_SetForm(dlg, 4);
-	io_AppendText((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
+	io_Text((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
 	d2_SetForm(dlg, 3);
 	d2_CreateButtonRow(
 		d2_CurrentWindowId,
@@ -1188,7 +1188,7 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_SetForm(dlg, 4);
-		io_AppendText((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
+		io_Text((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
 		d2_SetControlText(
 			flip,
 			(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_SWITCH + *(unsigned char*) (p + 0x33)]
@@ -1681,7 +1681,7 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* transport, char town_index)
 		if (fitting_quantity > 0) {
 			if (gm_GetSeasonTreasury((short*) transport_owner, town_index) < fitting_quantity * unit_price) {
 				txt_GetCitySelectInfo(gm_TownBaseBlock.gm_TownTable + town_index * 756, name);
-				io_FormatTextBuffer(text, 0x42f0, name, 0xc14, name, town_index);
+				io_sprintf(text, 0x42f0, name, 0xc14, name, town_index);
 				he_PostEntityMessage(((ENTITY_SLOT*) transport_owner)->entity_id.s32, -1, text, 0, 0x5ef, "");
 			}
 			cm_SendSellObjekt(

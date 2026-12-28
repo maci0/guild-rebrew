@@ -188,7 +188,7 @@
       "calls": [
         "gm_GetHireWage",
         "gm_AccumulateTyped2",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
@@ -292,7 +292,7 @@
       "calls": [
         "gm_GetHireWage",
         "gm_FindBuildingOwner",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestTransferCurrencyNoKill",
         "gm_GetEntityTableEntry",
@@ -314,7 +314,7 @@
       "calls": [
         "gm_GetHireWage",
         "gm_FindBuildingOwner",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestTransferCurrencyNoKill",
         "gm_GetEntityTableEntry",

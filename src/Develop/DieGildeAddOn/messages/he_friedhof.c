@@ -423,7 +423,7 @@ void he_StartAction0x88(char* u)
 		if (((char*) o) != u && o->house == ((HE_ACTION_RECORD*) u)->house &&
 			o->f_b0 == ((HE_ACTION_RECORD*) u)->f_b0) {
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
-			io_FormatTextBuffer(text, 0x4096, ((HE_ACTION_RECORD*) u)->f_b0);
+			io_sprintf(text, 0x4096, ((HE_ACTION_RECORD*) u)->f_b0);
 			he_PostEntityMessage(
 				(&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((HE_ACTION_RECORD*) u)->house])
 					->entity_id,
@@ -584,7 +584,7 @@ void he_StartHauchDesVerfalls(char* e)
 		if (((char*) o) != e && o->house == ((HE_ACTION_RECORD*) e)->house &&
 			o->f_b0 == ((HE_ACTION_RECORD*) e)->f_b0) {
 			if (p != 0) {
-				io_FormatTextBuffer(buf, 0x40a2, p->entity_index.u16);
+				io_sprintf(buf, 0x40a2, p->entity_index.u16);
 				he_PostEntityMessage(
 					(&(
 						 (ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -993,7 +993,7 @@ void he_AcceptDeathPactPayment(void* recipient, void* entity)
 		*(int*) ((char*) recipient + 0xc)
 	);
 	cm_RequestChangeBits(*(int*) ((char*) entity + 4), 0x1cc, 4, 1, 0);
-	io_FormatTextBuffer(buf, 0x40fe, *(unsigned short*) entity, *(int*) ((char*) recipient + 0xc));
+	io_sprintf(buf, 0x40fe, *(unsigned short*) entity, *(int*) ((char*) recipient + 0xc));
 	he_PostEntityMessage(*(int*) recipient, -1, buf, 1, 0x5f4, 0);
 }
 
@@ -1003,7 +1003,7 @@ void he_DeclineDeathPactPayment(void* recipient, void* entity)
 {
 	char buf[0x400];
 
-	io_FormatTextBuffer(buf, 0x40ff, *(unsigned short*) entity);
+	io_sprintf(buf, 0x40ff, *(unsigned short*) entity);
 	he_PostEntityMessage(*(int*) recipient, -1, buf, 1, 0x5f4, 0);
 }
 
@@ -1039,8 +1039,8 @@ void he_HandleDeathPactPrompt(char* u)
 		}
 		d2_CenterDialogWindows(*(int*) (*(char**) (u + 0x74) + 8));
 		d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
-		io_AppendText((char*) ((int) str_dollar_C));
-		io_AppendText((char*) (0x40fd), h->entity_index.u16, ((HE_ACTION_RECORD*) u)->f_b8);
+		io_Text((char*) ((int) str_dollar_C));
+		io_Text((char*) (0x40fd), h->entity_index.u16, ((HE_ACTION_RECORD*) u)->f_b8);
 		d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_09", -1, 0);
 		((HE_ACTION_RECORD*) u)->action_state = 1;
 		break;
@@ -1265,23 +1265,23 @@ void he_RunRohstoffsuchen(char* event)
 					0
 				);
 				if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1f) {
-					io_FormatTextBuffer(text, 0x4222, 0x421e, 0x22c, (void*) search);
+					io_sprintf(text, 0x4222, 0x421e, 0x22c, (void*) search);
 					strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
 					if (minutes == 1) {
-						io_FormatTextBuffer(line, 0x4223, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+						io_sprintf(line, 0x4223, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
 					}
 					else {
-						io_FormatTextBuffer(line, 0x4224, minutes, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+						io_sprintf(line, 0x4224, minutes, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
 					}
 				}
 				else {
-					io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
+					io_sprintf(text, 0x412c, 0x4128, 0x228, (void*) search);
 					strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
 					if (minutes == 1) {
-						io_FormatTextBuffer(line, 0x412d, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+						io_sprintf(line, 0x412d, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
 					}
 					else {
-						io_FormatTextBuffer(line, 0x412e, minutes, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+						io_sprintf(line, 0x412e, minutes, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
 					}
 				}
 				strcat(text, line);
@@ -1304,11 +1304,11 @@ void he_RunRohstoffsuchen(char* event)
 			}
 			else {
 				if (*(char*) row == 0x1f) {
-					io_FormatTextBuffer(text, 0x4225, 0x421e, 0x22c, (void*) search);
+					io_sprintf(text, 0x4225, 0x421e, 0x22c, (void*) search);
 					strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
 				}
 				else {
-					io_FormatTextBuffer(text, 0x412f, 0x4128, 0x228, (void*) search);
+					io_sprintf(text, 0x412f, 0x4128, 0x228, (void*) search);
 					strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
 				}
 				i = ((HE_ACTION_RECORD*) event)->house * 0x21c;
@@ -1448,7 +1448,7 @@ void he_RunGrabpflege(char* action)
 			return;
 		}
 		fig = gm_FindBuildingOwner(rec);
-		io_FormatTextBuffer(text, 0x4126, 0x411e, entity->entity_index.u16, rec);
+		io_sprintf(text, 0x4126, 0x411e, entity->entity_index.u16, rec);
 		row = (int) (((HE_ACTION_RECORD*) action)->house) * 0x21c;
 		if ((((char*) spiel_ActorSlots.gm_EntitySlotTable)[row + 2] == 6 ||
 			 ((char*) spiel_ActorSlots.gm_EntitySlotTable)[row + 2] == 7) &&
@@ -1623,7 +1623,7 @@ void he_RunUpgraden(char* e)
 				s = gm_SetupEntityQuery(q);
 			}
 			if (s != 0) {
-				io_FormatTextBuffer(buf, 0x1bc8, ((ENTITY_SLOT*) who)->entity_index.u16, q);
+				io_sprintf(buf, 0x1bc8, ((ENTITY_SLOT*) who)->entity_index.u16, q);
 				he_MessageBoxQuickjump(
 					(
 						(struct house_he_RunUpgraden*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -1913,7 +1913,7 @@ void he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
 					 he_ResolveAccidentOutcome)(0, u, house, b, v, tmp);
 			}
 			else if (role == 1 && (u->type == 6 || u->type == 7)) {
-				io_FormatTextBuffer(buf, 0x163c, v + 0x1632);
+				io_sprintf(buf, 0x163c, v + 0x1632);
 				he_PostEntityMessage(u->owner, -1, buf, 0, 0x5f7, "");
 			}
 		}
@@ -2158,8 +2158,8 @@ void he_RunMeisterpruefung(char* a)
 		}
 		d2_CenterDialogWindows(*(int*) (*(int*) (a + 0x74) + 8));
 		d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
-		io_AppendText((char*) ((int) &str_dollar_C));
-		io_AppendText((char*) (0x411c), ((HE_ACTION_RECORD*) a)->f_b8);
+		io_Text((char*) ((int) &str_dollar_C));
+		io_Text((char*) (0x411c), ((HE_ACTION_RECORD*) a)->f_b8);
 		d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_07", -1, 0);
 		((HE_ACTION_RECORD*) a)->action_state = 1;
 	}
@@ -2355,7 +2355,7 @@ void he_RunFriedhofStealAction(char* action_record)
 				switch (main_GetLanguage()) {
 				case 0:
 				case 2:
-					io_FormatTextBuffer(
+					io_sprintf(
 						message,
 						0x414b,
 						0x229,
@@ -2364,7 +2364,7 @@ void he_RunFriedhofStealAction(char* action_record)
 					);
 					break;
 				case 1:
-					io_FormatTextBuffer(
+					io_sprintf(
 						message,
 						0x414b,
 						0x229,

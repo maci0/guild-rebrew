@@ -229,7 +229,7 @@ stateDiagram-v2
 | `d2_UpdateHudVisibility` | C source | EXACT | GOLDTL `0x005270c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_OpenBuildingInfoPanel` | C source | EXACT | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_UpdateActiveItemSlots` | C source | EXACT | GOLDTL `0x005c5e70` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
-| `d2_UpdateProgressOverlay` | C source | EXACT | GOLDTL `0x00526bf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_HandleLoadingProgress` | C source | EXACT | GOLDTL `0x00526bf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_HandleMarketSquareObjects` | C source | EXACT | GOLD `0x0059a950` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_HandleMarketSquareObjects` | C source | EXACT | GOLDTL `0x005a3b30` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_EnterMenuScreen` | C source | EXACT | GOLD `0x005d70f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |

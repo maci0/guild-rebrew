@@ -141,7 +141,7 @@
       "calls": [
         "d2_LoadForm",
         "d3snd_QueueSound",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The spirit does not come. The player gets nothing."
     },
@@ -159,7 +159,7 @@
         "gm_IncreaseEntityStat",
         "d2_LoadForm",
         "d3snd_QueueSound",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The spirit reveals a treasure worth a quarter of the player's wealth within fixed limits. The purpose of the 0x8e event message is not established here. gm_IncreaseEntityStat(local slot, 3). The money and the message are sent before the form is loaded."
     },

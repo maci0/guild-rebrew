@@ -121,7 +121,7 @@
       "calls": [
         "gm_GetEntityMood",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetElementValue"
       ],
       "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
@@ -192,7 +192,7 @@
       "calls": [
         "gm_GetEntityMood",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetElementValue"
       ],
       "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
@@ -263,7 +263,7 @@
       "calls": [
         "gm_GetEntityMood",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetElementValue"
       ],
       "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
@@ -334,7 +334,7 @@
       "calls": [
         "gm_GetEntityMood",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetElementValue"
       ],
       "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
@@ -405,7 +405,7 @@
       "calls": [
         "gm_GetEntityMood",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetElementValue"
       ],
       "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
@@ -476,7 +476,7 @@
       "calls": [
         "gm_GetEntityMood",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetElementValue"
       ],
       "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",

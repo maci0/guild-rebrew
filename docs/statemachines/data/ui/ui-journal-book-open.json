@@ -9,7 +9,7 @@
   "stateVar": "journalBook (0x274 byte record), page loop index",
   "sources": [
     {
-      "function": "d2_OpenJournalBook",
+      "function": "sv_OpenBook",
       "module": "GOLDTL",
       "va": "0x00534c40",
       "basis": "source"
@@ -92,7 +92,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_OpenJournalBook(objectName, createInstance, pageCount, forms...)",
+      "label": "sv_OpenBook(objectName, createInstance, pageCount, forms...)",
       "doc": "A screen opens a 3D book, such as a journal, and passes one form per page."
     }
   ],
@@ -142,7 +142,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d2_OpenJournalBook:13",
+      "src": "sv_OpenBook:13",
       "doc": "Allocation failed: return null."
     },
     {
@@ -159,7 +159,7 @@
         "m_alloc",
         "d3t_FindObject"
       ],
-      "src": "d2_OpenJournalBook:16",
+      "src": "sv_OpenBook:16",
       "doc": "Allocate the 0x274 byte record and look up the scene object by name."
     },
     {
@@ -178,7 +178,7 @@
         "d3t_FindObject"
       ],
       "doc": "Each call builds an independent record. Nothing here checks for an existing book.",
-      "src": "d2_OpenJournalBook:16"
+      "src": "sv_OpenBook:16"
     },
     {
       "from": "find-object",
@@ -188,7 +188,7 @@
         "m_free_debug"
       ],
       "doc": "Object missing: free the record and return null.",
-      "src": "d2_OpenJournalBook:18"
+      "src": "sv_OpenBook:18"
     },
     {
       "from": "find-object",
@@ -199,13 +199,13 @@
         "d3_CreateSceneModelObject"
       ],
       "doc": "Hide the scene object, keep it in +0x04, and create a model object from its model (+0x1fc), position (+0x4c) and rotation (+0x84). Bit 0x08 of the object's byte +0x215 is cleared.",
-      "src": "d2_OpenJournalBook:22"
+      "src": "sv_OpenBook:22"
     },
     {
       "from": "find-object",
       "to": "page-loop",
       "doc": "The pages use the book already standing in the scene, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared.",
-      "src": "d2_OpenJournalBook:34"
+      "src": "sv_OpenBook:34"
     },
     {
       "from": "page-loop",
@@ -214,13 +214,13 @@
       "calls": [
         "d2_CreateRenderableForm"
       ],
-      "src": "d2_OpenJournalBook:47",
+      "src": "sv_OpenBook:47",
       "doc": "Create the renderable form for the next page name and store its handle at +0x228 + page * 4."
     },
     {
       "from": "page-loop",
       "to": "finish",
-      "src": "d2_OpenJournalBook:97",
+      "src": "sv_OpenBook:97",
       "doc": "All pages of the book are ready, so the opening is finished with fog and sound."
     },
     {
@@ -231,7 +231,7 @@
         "m_free_debug"
       ],
       "doc": "Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene.",
-      "src": "d2_OpenJournalBook:50"
+      "src": "sv_OpenBook:50"
     },
     {
       "from": "page-form",
@@ -248,7 +248,7 @@
         "d2_SetFormControlsEnabled"
       ],
       "doc": "Texture names use page number index + 1. Each material of the book model whose name equals the top or bottom name has its texture (+0x50) saved into the form record (+0x110 or +0x114, stride 700) and replaced by the form's render texture. The form is rendered. Forms with loop index above 2 are hidden.",
-      "src": "d2_OpenJournalBook:54"
+      "src": "sv_OpenBook:54"
     },
     {
       "from": "finish",
@@ -262,7 +262,7 @@
         "d3_SetZEnableMode",
         "sb_PlayByName"
       ],
-      "src": "d2_OpenJournalBook:98",
+      "src": "sv_OpenBook:98",
       "doc": "W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound."
     },
     {
@@ -275,11 +275,11 @@
         "sb_PlayByName"
       ],
       "doc": "Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f.",
-      "src": "d2_OpenJournalBook:102"
+      "src": "sv_OpenBook:102"
     }
   ],
   "notes": [
-    "The page turn state is initialized here and used by RELOC functions: byte +0x270 is the first shown page and +0x271 the page count. d2_TurnBookPages (0x00535270) moves +0x270 by 2 forward or back, refuses to pass the last pair or go below 0 and refuses while a turn animation runs, and swaps the page textures. +0x268 and +0x26c are element ids of the forward and back hotspots that d2_UpdatePagedPanel (0x005350d0) tests against d2_CurrentElementId on a left click; this function sets both to -1 and no other writer was found in the sources. Button actions 0x767 and 0x768 turn pages through d2_HandleBookPageButton (0x00534c20). d3_CloseBookPagerDialog (0x00534f30) closes the book: it removes the animation, restores the original scene object and resets the page forms.",
+    "The page turn state is initialized here and used by RELOC functions: byte +0x270 is the first shown page and +0x271 the page count. sv_ChangeBookPage (0x00535270) moves +0x270 by 2 forward or back, refuses to pass the last pair or go below 0 and refuses while a turn animation runs, and swaps the page textures. +0x268 and +0x26c are element ids of the forward and back hotspots that d2_UpdatePagedPanel (0x005350d0) tests against d2_CurrentElementId on a left click; this function sets both to -1 and no other writer was found in the sources. Button actions 0x767 and 0x768 turn pages through d2_HandleBookPageButton (0x00534c20). sv_CloseBook (0x00534f30) closes the book: it removes the animation, restores the original scene object and resets the page forms.",
     "The form table base is 0x10382e4 in GOLDTL and 0xfdd744 in GOLDDETL (0x0051d530). GOLD and GOLDDE compile another body of this function (0x0052f390 and 0x0052f360), modelled in ui-d2-book-lifecycle."
   ]
 }

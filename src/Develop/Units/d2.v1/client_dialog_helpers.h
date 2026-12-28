@@ -94,7 +94,7 @@ int d2_CreateWindow(short a, short b, short c, int d, unsigned int e);
 #else
 int d2_CreateWindow(unsigned int a, unsigned int b, unsigned int c, int d, unsigned int e);
 #endif
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void d2_DestroyForm(int handle);
 int d2_GetControlValue(int handle);
@@ -109,7 +109,7 @@ int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amoun
 
 /* Dialog text output. Variadic at every TL call site; see the conflict
  * note above. */
-void io_FormatTextBuffer(char* out, int id, ...);
+void io_sprintf(char* out, int id, ...);
 
 /* inferred: seven stack arguments counted at row 0x00549c50 */
 int he_MessageBoxQuickjump(

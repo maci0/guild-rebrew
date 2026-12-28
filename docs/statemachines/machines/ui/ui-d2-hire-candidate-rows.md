@@ -47,10 +47,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Panes outdated | populate |  | Candidate list rebuilt | Candidates whose id is not -1 are collected and drawn. Showing the same group again keeps the scroll position. | `action_button = -1` | `d2_SetForm` `io_AppendText` `d2_CreateWindowScrollbar` `d2_AddElementToWindow` `d2_FormatWorkerFullName` `d2_FormatCandidateRolePair` `d2_ShowTxt` `d2_SetElementFont` `io_FormatTextBuffer` `d2_DrawSegmentedBar` | `0x0058b486` |
-| 1 | Candidate list rebuilt | automatic | `slot_empty` | Info pane: free slot | Nobody occupies the selected slot, so only the 'free' text is shown. |  | `io_FormatTextBuffer` `io_AppendText` | `0x0058b7ff` |
-| 2 | Candidate list rebuilt | automatic | `picker_mode == 1` | Info pane with action button | The slot is occupied and the picker was opened to act on it. The three info lines and the action button are added. | `action_button = 1` | `gm_LookupEntityRecordById` `io_FormatTextBuffer` `d2_FormatWorkerFullName` `io_AppendText` `d2_AddWindowTextButton` `d2_SetElementWidth` | `0x0058b96c` |
-| 3 | Candidate list rebuilt | automatic |  | Info pane: occupied slot | The slot is occupied and the picker is view only. The name comes from the entity record or, if that is gone, from the matching candidate row. |  | `gm_LookupEntityRecordById` `io_FormatTextBuffer` `d2_FormatWorkerFullName` `io_AppendText` | `0x0058b92d` |
+| 0 | Panes outdated | populate |  | Candidate list rebuilt | Candidates whose id is not -1 are collected and drawn. Showing the same group again keeps the scroll position. | `action_button = -1` | `d2_SetForm` `io_Text` `d2_CreateWindowScrollbar` `d2_AddElementToWindow` `d2_FormatWorkerFullName` `d2_FormatCandidateRolePair` `d2_ShowTxt` `d2_SetElementFont` `io_sprintf` `d2_DrawSegmentedBar` | `0x0058b486` |
+| 1 | Candidate list rebuilt | automatic | `slot_empty` | Info pane: free slot | Nobody occupies the selected slot, so only the 'free' text is shown. |  | `io_sprintf` `io_Text` | `0x0058b7ff` |
+| 2 | Candidate list rebuilt | automatic | `picker_mode == 1` | Info pane with action button | The slot is occupied and the picker was opened to act on it. The three info lines and the action button are added. | `action_button = 1` | `gm_LookupEntityRecordById` `io_sprintf` `d2_FormatWorkerFullName` `io_Text` `d2_AddWindowTextButton` `d2_SetElementWidth` | `0x0058b96c` |
+| 3 | Candidate list rebuilt | automatic |  | Info pane: occupied slot | The slot is occupied and the picker is view only. The name comes from the entity record or, if that is gone, from the matching candidate row. |  | `gm_LookupEntityRecordById` `io_sprintf` `d2_FormatWorkerFullName` `io_Text` | `0x0058b92d` |
 
 ## Events
 

@@ -99,7 +99,7 @@ extern int d2_SmapDebugObjectCount;
 int d2_CreateWindow(int, int, int, int, int);
 void d2_SetElementFont(int, int);
 void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, int context);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 void d3r_World(char*, char*, float*);
 int main_RunFrameLoop(void*, int);
 int d2_UpdateWindowDrag(char*);
@@ -168,8 +168,8 @@ void d2_ShowSmapDiagnostics(void)
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].slot, 0x54);
 	d2_SmapDebugObjectCount = 0;
 	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0x100, (void*) d2_CollectDebugObject, 0);
-	io_AppendText("Dummy\t\t\t\t\t\t\t\t\t\tInfo$A");
-	io_AppendText("========================================$A");
+	io_Text("Dummy\t\t\t\t\t\t\t\t\t\tInfo$A");
+	io_Text("========================================$A");
 	for (i = 0; i < d2_SmapDebugObjectCount; i++) {
 		memset(buf, 0, sizeof(buf));
 		d2_CurrentWindowId = w;
@@ -185,7 +185,7 @@ void d2_ShowSmapDiagnostics(void)
 		else {
 			strcat(buf, "No smap or pos out of range  ");
 		}
-		io_AppendText("%s:$6T%s$A", d2_SmapDebugObjects[i], buf);
+		io_Text("%s:$6T%s$A", d2_SmapDebugObjects[i], buf);
 	}
 	if (main_RunFrameLoop((void*) d2_ShowSmapDiagnostics, 0x657c7) != 0) {
 		win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w];
@@ -217,20 +217,20 @@ void d2_ShowScriptMemory(void)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_CurrentWindowId = h;
-		io_AppendText("$C");
-		io_AppendText("Scripts running no:%i$N", evt_GetScriptCnt());
-		io_AppendText("Id       Name     \t\t\t      FunctionCnt  VarCnt   UsedMem$A");
-		io_AppendText("============================================================$A");
+		io_Text("$C");
+		io_Text("Scripts running no:%i$N", evt_GetScriptCnt());
+		io_Text("Id       Name     \t\t\t      FunctionCnt  VarCnt   UsedMem$A");
+		io_Text("============================================================$A");
 		total = 0;
 		for (i = 0; i < 128; i++) {
 			e = (EVT_SCRIPT_RECORD*) (evt_ScriptSlots + i * 0xc98);
 			if ((((char*) e)[0] != 0 && e->f_100 != -1) || (e->f_124 & 1)) {
 				sprintf(buf, "%i  %s   %i   %i   %i$A", e->f_100, e, e->f_110, e->f_114, evt_GetScriptMemory(e));
-				io_AppendText(buf);
+				io_Text(buf);
 				total += evt_GetScriptMemory(e);
 			}
 		}
-		io_AppendText("Total-Memory:%i$N", total);
+		io_Text("Total-Memory:%i$N", total);
 		d2_UpdateWindowDrag((char*) w);
 	}
 	d2_CloseWindow(h);
@@ -253,36 +253,36 @@ void d2_ShowMemoryStats(void)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_CurrentWindowId = h;
-		io_AppendText((char*) ((int) "$C"));
-		io_AppendText("Memory used in this universe:$A");
+		io_Text((char*) ((int) "$C"));
+		io_Text("Memory used in this universe:$A");
 		total = d3_GetSceneMemorySize(0x1ff, 0x80, 0);
-		io_AppendText("Textures:$4T%i Bytes$A", total);
+		io_Text("Textures:$4T%i Bytes$A", total);
 		v = d3_GetSceneMemorySize(0x1ff, 1, 0);
 		total += v;
-		io_AppendText("Object-Instances:$4T%i Bytes$A", v);
+		io_Text("Object-Instances:$4T%i Bytes$A", v);
 		v = d3_GetSceneMemorySize(0x1ff, 2, 0);
 		total += v;
-		io_AppendText("StockObjects:$4T%i Bytes$A", v);
+		io_Text("StockObjects:$4T%i Bytes$A", v);
 		v = d3sm_GetMemorySize(*(int*) (((char*) d3_ActiveScene) + 0xb0));
 		total += v;
-		io_AppendText("Supermap:$4T%i Bytes$A", v);
+		io_Text("Supermap:$4T%i Bytes$A", v);
 		v = d3_GetTerrainMemorySize((D3_TERRAIN_TEX*) d3_CurrentFloor, 1);
 		total += v;
-		io_AppendText("Floor:$4T%i Bytes$A", v);
+		io_Text("Floor:$4T%i Bytes$A", v);
 		v = d3_GetSceneMemorySize(0x1ff, 0x28, 0);
 		total += v;
-		io_AppendText("Animations:$4T%i Bytes$A", v);
+		io_Text("Animations:$4T%i Bytes$A", v);
 		n = 0;
 		for (p = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160));
 			 p != d3_SceneCtxData.d3_AnimListSentinel;
 			 p = *(char**) (p + 0x160)) {
 			n += d3_GetAnimSize(p);
 		}
-		io_AppendText("Animations total:$4T%i Bytes$A", n);
-		io_AppendText("Total:$4T%i Bytes$2A", total);
-		io_AppendText("Charactercount:$4T%i$A", ch_GetCharacterCount(-1, 1));
-		io_AppendText("Playercount:$4T%i$A", gm_ActiveCharacterCount);
-		io_AppendText("Objectcount:$4T%i$A", gm_ActiveObjectCount);
+		io_Text("Animations total:$4T%i Bytes$A", n);
+		io_Text("Total:$4T%i Bytes$2A", total);
+		io_Text("Charactercount:$4T%i$A", ch_GetCharacterCount(-1, 1));
+		io_Text("Playercount:$4T%i$A", gm_ActiveCharacterCount);
+		io_Text("Objectcount:$4T%i$A", gm_ActiveObjectCount);
 		d2_UpdateWindowDrag((char*) w);
 	}
 	d2_CloseWindow(h);
@@ -312,7 +312,7 @@ void d2_ShowLagerInventoryDebug(void)
 				d2_DialogCloseRequested = 1;
 			}
 			d2_CurrentWindowId = window_id;
-			io_AppendText(str_dollar_C);
+			io_Text(str_dollar_C);
 			/* First stock slot + 0x1c. The linked market table is a stub. */
 			town_slot_start = (char*) &spiel_MarketCoreArea.gm_SeasonTable + 0x10 + 0x1c;
 			town = gm_TownBaseBlock.gm_TownTable;
@@ -320,8 +320,8 @@ void d2_ShowLagerInventoryDebug(void)
 				if (*town == 0) {
 					break;
 				}
-				io_AppendText("$N%s:$A", town);
-				io_AppendText("=================$A");
+				io_Text("$N%s:$A", town);
+				io_Text("=================$A");
 				slots_remaining = 0x55;
 				slot_cursor = town_slot_start;
 				do {
@@ -332,7 +332,7 @@ void d2_ShowLagerInventoryDebug(void)
 						third_stat = ((SEASON_SLOT*) stock_slot)->market_bought_count;
 						fourth_stat = ((SEASON_SLOT*) stock_slot)->market_sold_count;
 
-						io_AppendText(
+						io_Text(
 							"%s:$3T %i $5T %2f$7T %T$9T %T  %i %i %i %i$A",
 							prototype + 1,
 							(int) stock_slot->basis,
@@ -373,16 +373,16 @@ void d2_RunTheatreCutscenePicker(void)
 	item[7] = d2_LoadForm(0, 0, "misc\\theatre");
 	d2_CenterDialogWindows(item[7]);
 	d2_SetForm(item[7], 0);
-	item[2] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Hochzeit]$N"));
-	item[4] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Tod]$N"));
-	item[8] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Pleite]$N"));
-	item[9] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Hinrichtung]$N"));
-	item[6] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Pacht]$N"));
-	item[10] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Geburt]$N"));
-	item[0] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Pest]$N"));
-	item[1] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Brand]$N"));
-	item[3] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Sturm]$N"));
-	item[5] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Duell]$N"));
+	item[2] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Hochzeit]$N"));
+	item[4] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Tod]$N"));
+	item[8] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Pleite]$N"));
+	item[9] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Hinrichtung]$N"));
+	item[6] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Pacht]$N"));
+	item[10] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Geburt]$N"));
+	item[0] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Pest]$N"));
+	item[1] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Brand]$N"));
+	item[3] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Sturm]$N"));
+	item[5] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Duell]$N"));
 	while (main_RunFrameLoop((void*) d2_RunTheatreCutscenePicker, 0x657c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
@@ -608,14 +608,14 @@ void d2_RunTheatreCutscenePicker(void)
 
 void d2_RunScrollPerga(void)
 {
-	d2_CreateScrollPerga();
+	sv_OpenScrollPerga();
 	while (main_RunFrameLoop(d2_RunScrollPerga, 0x657c7) != 0) {
-		d2_UpdateScrollPerga();
+		sv_UpdateScrollPerga();
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	d2_DestroyScrollPerga();
+	sv_CloseScrollPerga();
 }
 
 /* ADDRESS: GOLDTL 0x005b44b0 */
@@ -661,7 +661,7 @@ void d2_ShowPlayerObjektCounts(void)
 				d2_DialogCloseRequested = 1;
 			}
 			d2_CurrentWindowId = w;
-			io_AppendText("$C");
+			io_Text("$C");
 			for (i = 0; i < 768; i++) {
 				if (((Player*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].x0 != 0xffff) {
 					n = 0;
@@ -670,14 +670,11 @@ void d2_ShowPlayerObjektCounts(void)
 						 e = gm_fn_Objekt()) {
 						if (gm_LookupSpecialObject(e->type.u16) != 0 && e->f_21.s32 != 0) {
 							if (n == 0) {
-								io_AppendText(
-									"$N%s:$A",
-									((Player*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].name
-								);
-								io_AppendText("=================$A");
+								io_Text("$N%s:$A", ((Player*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].name);
+								io_Text("=================$A");
 							}
 							n++;
-							io_AppendText("%s$3T %i$A", e->type.u16 * 2 + 0x9a8, e->f_1c.s32);
+							io_Text("%s$3T %i$A", e->type.u16 * 2 + 0x9a8, e->f_1c.s32);
 						}
 					}
 				}
@@ -724,12 +721,12 @@ void d2_RunCharacterDebugDialog(ENTITY_SLOT* e)
 	flags = hud_State.main_LoopFlags;
 	flags &= 0xffffffc7;
 	dialog = d2_LoadForm(0, 0, "misc\\Messagebox_BIG");
-	io_AppendText("$Z$[%1N4$]$N$L", e->entity_index.u16);
-	io_AppendText("Mode:%s$A", names[e->entity_state.u8]);
-	hKill = d2_GetWindowListItem(dialog, 0, io_AppendText("%it[Kill player]$A"));
-	hShow = d2_GetWindowListItem(dialog, 0, io_AppendText("%it[Show He]$A"));
-	hMarriage = d2_GetWindowListItem(dialog, 0, io_AppendText("%it[Marriage]$A"));
-	hChild = d2_GetWindowListItem(dialog, 0, io_AppendText("%it[Get Child]$A"));
+	io_Text("$Z$[%1N4$]$N$L", e->entity_index.u16);
+	io_Text("Mode:%s$A", names[e->entity_state.u8]);
+	hKill = d2_GetWindowListItem(dialog, 0, io_Text("%it[Kill player]$A"));
+	hShow = d2_GetWindowListItem(dialog, 0, io_Text("%it[Show He]$A"));
+	hMarriage = d2_GetWindowListItem(dialog, 0, io_Text("%it[Marriage]$A"));
+	hChild = d2_GetWindowListItem(dialog, 0, io_Text("%it[Get Child]$A"));
 	d2_CenterDialogWindows(dialog);
 	while (main_RunFrameLoop((void*) d2_RunCharacterDebugDialog, flags) != 0) {
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
@@ -832,11 +829,11 @@ void d2_ShowCharacterActionDebug(void)
 			if (fill) {
 				d2_CurrentWindowId = left;
 				saved = *(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[left].pad3c[0x21c];
-				io_AppendText((char*) ((int) "$C"));
+				io_Text((char*) ((int) "$C"));
 				ids[0] = d2_GetWindowListItem(
 					-1,
 					d2_CurrentWindowId,
-					io_AppendText((char*) ((int) "%ib[NIEMAND]$6THeCnt:%i$A"), 2, he_CountActiveHandlungen(0))
+					io_Text((char*) ((int) "%ib[NIEMAND]$6THeCnt:%i$A"), 2, he_CountActiveHandlungen(0))
 				);
 				((D2_CONTROL_TL*) d2_GuiElementTable)[ids[0]].associated_object = 0;
 				((D2_CONTROL_TL*) d2_GuiElementTable)[ids[0]].value_05c = 1;
@@ -850,7 +847,7 @@ void d2_ShowCharacterActionDebug(void)
 						ids[i] = d2_GetWindowListItem(
 							-1,
 							d2_CurrentWindowId,
-							io_AppendText(
+							io_Text(
 								(char*) ((int) "%it[%1N4]$6THeCnt:%i$A"),
 								((Ent_5b4c80*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].slot,
 								he_CountActiveHandlungen(
@@ -868,7 +865,7 @@ void d2_ShowCharacterActionDebug(void)
 							break;
 						}
 						d2_CurrentWindowId = right;
-						io_AppendText((char*) ((int) "$C"));
+						io_Text((char*) ((int) "$C"));
 						n = 0;
 					}
 				}
@@ -911,13 +908,13 @@ void d2_RunSceneChecker(void)
 	d = d2_LoadForm(0, 0, "misc\\scenechecker");
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 0);
-	h1 = d2_GetWindowListItem(d, 0, io_AppendText("%ib Dummies checken...$N", 2));
-	h2 = d2_GetWindowListItem(d, 0, io_AppendText("%ib Script-Info$N", 2));
-	h3 = d2_GetWindowListItem(d, 0, io_AppendText("%ib Memory-Info$N", 2));
-	h4 = d2_GetWindowListItem(d, 0, io_AppendText("%ib Market-Info$N", 2));
-	h5 = d2_GetWindowListItem(d, 0, io_AppendText("%ib[Theatre]$N", 2));
-	h6 = d2_GetWindowListItem(d, 0, io_AppendText("%ib[Show potions]$N", 2));
-	h7 = d2_GetWindowListItem(d, 0, io_AppendText("%ib[Show player]$N", 2));
+	h1 = d2_GetWindowListItem(d, 0, io_Text("%ib Dummies checken...$N", 2));
+	h2 = d2_GetWindowListItem(d, 0, io_Text("%ib Script-Info$N", 2));
+	h3 = d2_GetWindowListItem(d, 0, io_Text("%ib Memory-Info$N", 2));
+	h4 = d2_GetWindowListItem(d, 0, io_Text("%ib Market-Info$N", 2));
+	h5 = d2_GetWindowListItem(d, 0, io_Text("%ib[Theatre]$N", 2));
+	h6 = d2_GetWindowListItem(d, 0, io_Text("%ib[Show potions]$N", 2));
+	h7 = d2_GetWindowListItem(d, 0, io_Text("%ib[Show player]$N", 2));
 	while (main_RunFrameLoop(d2_RunSceneChecker, t) != 0) {
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == h1) {

@@ -15,7 +15,7 @@
       "status": "RELOC"
     },
     {
-      "function": "io_AppendText",
+      "function": "io_Text",
       "module": "GOLDTL",
       "va": "0x00519190",
       "basis": "native",
@@ -50,7 +50,7 @@
       "status": "RELOC"
     },
     {
-      "function": "io_FormatEntityNameMarkup",
+      "function": "io_SpielerNameMitUmbruch",
       "module": "GOLDTL",
       "va": "0x005186c0",
       "basis": "source",
@@ -64,7 +64,7 @@
       "status": "RELOC"
     },
     {
-      "function": "io_FormatTextBuffer",
+      "function": "io_sprintf",
       "module": "GOLDTL",
       "va": "0x0051af00",
       "basis": "native",
@@ -88,7 +88,7 @@
     {
       "id": "to-app-io-append-text-directives",
       "label": "Dialog text directives",
-      "doc": "A dialog adds a game text to its window: Dialog text directives (io_AppendText)."
+      "doc": "A dialog adds a game text to its window: Dialog text directives (io_Text)."
     },
     {
       "id": "to-app-frame-loop",
@@ -113,7 +113,7 @@
     {
       "id": "to-app-io-entity-name-format",
       "label": "Person name layouts",
-      "doc": "A text needs the name of a person: Person name layouts (io_FormatEntityNameMarkup)."
+      "doc": "A text needs the name of a person: Person name layouts (io_SpielerNameMitUmbruch)."
     },
     {
       "id": "to-app-io-registry-key",
@@ -123,7 +123,7 @@
     {
       "id": "to-app-io-format-text-directives",
       "label": "Text formatting directives",
-      "doc": "The game fills names and numbers into a text: Text formatting directives (io_FormatTextBuffer)."
+      "doc": "The game fills names and numbers into a text: Text formatting directives (io_sprintf)."
     },
     {
       "id": "to-app-rainier-protection-check",
@@ -152,7 +152,7 @@
     {
       "id": "app-io-append-text-directives",
       "label": "Dialog text directives",
-      "doc": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it.",
+      "doc": "io_Text(text, ...) expands a game text like io_sprintf and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it.",
       "machine": "app-io-append-text-directives"
     },
     {
@@ -194,7 +194,7 @@
     {
       "id": "app-io-format-text-directives",
       "label": "Text formatting directives",
-      "doc": "io_FormatTextBuffer(output, text, ...) expands a game text into a buffer. The text is a text number below 0x4800 or a string.",
+      "doc": "io_sprintf(output, text, ...) expands a game text into a buffer. The text is a text number below 0x4800 or a string.",
       "machine": "app-io-format-text-directives"
     },
     {

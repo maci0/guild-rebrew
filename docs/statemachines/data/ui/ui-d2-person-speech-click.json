@@ -271,7 +271,7 @@
       "calls": [
         "gm_SearchTable67",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Angriff (attack) and says so, naming which building and whose it is.",
       "src": "0x00531ef2"
@@ -286,7 +286,7 @@
       "calls": [
         "gm_SearchTable67",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Razzia (raid by the watch) and says so, naming the building and its owner.",
       "src": "0x00531f38"
@@ -300,7 +300,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Ernten (harvest) and says so.",
       "src": "0x00531f7e"
@@ -315,7 +315,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Entfuehren (kidnapping) and says so, naming the victim.",
       "src": "0x00531fa2"
@@ -330,7 +330,7 @@
       "calls": [
         "gm_SearchTable67",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Sabotage and says so, naming the building and its owner.",
       "src": "0x00532059"
@@ -344,7 +344,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Schutzgeld (protection money) and says so.",
       "src": "0x0053209f"
@@ -359,7 +359,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Spionage (spying) and says so, naming the person spied on.",
       "src": "0x005320c3"
@@ -374,7 +374,7 @@
       "calls": [
         "gm_SearchTable67",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind GebSpionage (building espionage) and says so, naming the building and its owner; buildings without an owner give no line.",
       "src": "0x00532107"
@@ -388,7 +388,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Streife (patrol) and says so.",
       "src": "0x0053215c"
@@ -402,7 +402,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Taschendieb (pickpocket) and says so.",
       "src": "0x00532180"
@@ -416,7 +416,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Ueberfall (highway ambush) and says so.",
       "src": "0x005321a4"
@@ -431,7 +431,7 @@
       "calls": [
         "gm_SearchTable67",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Betriebspruefung (business inspection) and says so, naming the building and its owner.",
       "src": "0x005321c8"
@@ -445,7 +445,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind patrol of the surrounding land (he_RunUmlandPatrol) and says so.",
       "src": "0x0053220e"
@@ -460,7 +460,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Pruegel (hired beating) and says so, naming the victim.",
       "src": "0x00532232"
@@ -475,7 +475,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind Hauch des Verfalls (breath of decay) and says so, naming the target person.",
       "src": "0x005322bc"
@@ -489,7 +489,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind collecting on a Pakt mit dem Tod (death pact) and says so.",
       "src": "0x00532300"
@@ -503,7 +503,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is on a job of kind the travelling circus troupe event and says so.",
       "src": "0x00532324"
@@ -518,7 +518,7 @@
       "calls": [
         "gm_SearchTable67",
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is out for an Einbruch (burglary) or a Raubzug (robbery raid) and names the building and its owner.",
       "src": "0x00532276"
@@ -532,7 +532,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "A herb gatherer (Kraeuter) working for a tailor (class 0x20) talks about raw materials for the new collection; for all other employers about looking for herbs.",
       "src": "0x00531fe6"
@@ -546,7 +546,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "Somebody searching raw materials (Rohstoffsuchen) speaks by employer: for a graveyard (class 0x1d) he looks for bones, for a Vagabonds' Camp (class 0x1f) he lies in wait for a hare; others stay silent.",
       "src": "0x00532348"

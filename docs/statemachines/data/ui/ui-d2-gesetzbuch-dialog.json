@@ -108,7 +108,7 @@
    "to": "book",
    "guard": "cmd >= 0x111 && cmd <= 0x113",
    "calls": [
-    "d2_OpenJournalBook",
+    "sv_OpenBook",
     "gm_FormatLawName",
     "d2_GetWindowListItem"
    ],
@@ -144,7 +144,7 @@
    "to": "closed",
    "event": "right-click",
    "calls": [
-    "d3_CloseBookPagerDialog",
+    "sv_CloseBook",
     "d3_EndCameraAndUiMode"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",

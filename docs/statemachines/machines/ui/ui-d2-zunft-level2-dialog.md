@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `canPay` | input | bool | 1 |  | gm_CheckEntityStock(player, cost, town) != 0. |
+| `canPay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, cost, town) != 0. |
 | `executed` | output | bool | 0 |  | gm_ExecZunftAufruhr ran. |
 | `closeCode` | output | int | 0 |  | Value written to d2_DialogCloseRequested. |
 | `result` | output | int | 0 |  | Value returned to the caller. |

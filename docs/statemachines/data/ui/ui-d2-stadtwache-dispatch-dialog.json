@@ -151,7 +151,7 @@
       ],
       "src": "d2_RunStadtwacheDispatchDialog:23",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No unit is selected; the player is told so in a message box."
     },
@@ -164,7 +164,7 @@
         "d2_CenterDialogWindows",
         "d2_SetOverlayAnimation",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The confirmation question with the target's name appears."
@@ -193,8 +193,8 @@
       "calls": [
         "cm_SendCopyEntityData",
         "d3snd_PlayWorkerOrderVoice",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The guards are sent: up to six selected units get the order, a worker voice confirms it, and the player is warned when more than six were selected. Packet type 0x44, x36 = 2, x8 = local player entity id, x58 = the id read at param+1 (the target), x5c = the id read at d2_VisitedBuilding+1, ids = first 6 selected entity ids."
     },

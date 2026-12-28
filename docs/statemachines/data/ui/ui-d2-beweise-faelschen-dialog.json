@@ -37,14 +37,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, price[level], town) returned nonzero."
+      "doc": "sv_CompareSpielerWaehrung(player, price[level], town) returned nonzero."
     },
     {
       "name": "blocker_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, points[level]) returned 1."
+      "doc": "sv_CompareSpielerAps(player, points[level]) returned 1."
     },
     {
       "name": "no_assassin",
@@ -166,8 +166,8 @@
         "sent = 1"
       ],
       "calls": [
-        "gm_CheckEntityStock",
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerWaehrung",
+        "sv_CompareSpielerAps",
         "he_HasNoActiveAssassinAction",
         "gm_GetEntityTableEntry",
         "cm_RequestTransferCurrencyNoKill",
@@ -225,7 +225,7 @@
   ],
   "notes": [
     "The early return without a target does not call d3_EndCameraAndUiMode (d2_RunBeweiseFaelschenDialog:27).",
-    "A failed check leaves the dialog open. The checks show their own message boxes: gm_CheckEntityStock text 0x75, d2_CheckActionBlocker text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.",
+    "A failed check leaves the dialog open. The checks show their own message boxes: sv_CompareSpielerWaehrung text 0x75, sv_CompareSpielerAps text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.",
     "The target picker state links to ui-d2-target-picker, which keeps its own parent."
   ]
 }

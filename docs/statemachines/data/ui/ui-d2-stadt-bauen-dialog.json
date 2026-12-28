@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckFundsAndNotify(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_ff_Objekt(guild hall +0x5d, 2, 6, 0, 0x115)."
+      "doc": "sv_CompareInventarBarvermoegen(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_ff_Objekt(guild hall +0x5d, 2, 6, 0, 0x115)."
     },
     {
       "name": "placed",
@@ -162,7 +162,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "gm_CalcBuildingCost",
         "d2_AddElementToWindow",
         "d2_FormatCurrencyString",
@@ -179,7 +179,7 @@
       "src": "0x00599d4c",
       "calls": [
         "gm_CalcBuildingCost",
-        "d2_CheckFundsAndNotify"
+        "sv_CompareInventarBarvermoegen"
       ],
       "doc": "The player chose a building; it becomes the highlighted entry."
     },

@@ -160,7 +160,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],

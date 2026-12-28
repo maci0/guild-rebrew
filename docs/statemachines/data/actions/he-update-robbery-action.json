@@ -657,7 +657,7 @@
         "gm_RandomMod",
         "cm_SendCancelCharacterActions",
         "gm_ConvertUnitsToAmount",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_AddTime"
       ],
       "doc": "The shift ends and the house is paid. Members walk back to the start building (+0xb0, object 0x146). If at least one member has a character instance, the house receives a random amount scaled by each such member's level: cm_RequestMoveCredits(house, -1, town, amount), receiver first (message 0x1a6a). cm_SendSetHE(-1).",

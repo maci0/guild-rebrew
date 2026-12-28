@@ -154,7 +154,7 @@ extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 unsigned int vfs_fread(char* buf, int size, int count, char* stream);
 int amt_FindOfficeSlotByType(int, void*);
 unsigned short* gm_LookupEntityRecordById(int);
-void io_FormatTextBuffer(void*, int, ...);
+void io_sprintf(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 char* gm_LookupHistoricalEntry(int, int*);
 void cm_RequestAllocSpieler(int, int, int, char*, int, int, int, int);
@@ -696,7 +696,7 @@ void amt_RetireExpiredRulers(void)
 			amt_SendOfficeCommand(a.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(a.id, 1);
 			if (e1 != 0) {
-				io_FormatTextBuffer(buf, 0x42b2, *e1);
+				io_sprintf(buf, 0x42b2, *e1);
 				for (i = 0; i < 768; i++) {
 					if (((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 6 ||
 						((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 7) {
@@ -719,7 +719,7 @@ void amt_RetireExpiredRulers(void)
 			amt_SendOfficeCommand(b.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(b.id, 1);
 			if (e2 != 0) {
-				io_FormatTextBuffer(buf, 0x42b4, *e2);
+				io_sprintf(buf, 0x42b4, *e2);
 				for (i = 0; i < 768; i++) {
 					if (((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 6 ||
 						((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 7) {
@@ -890,7 +890,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 		}
 		cm_RequestChangeBits(hits[i].p->entity_id, 0x1cc, 4, nomination_flag_mask, 0);
 		if ((char) hits[i].p->entity_state == 6 || (char) hits[i].p->entity_state == 7) {
-			io_FormatTextBuffer(text, 0x42b1, (hits[i].p->gender != 0 ? 0x27b : 0x253) + office_id);
+			io_sprintf(text, 0x42b1, (hits[i].p->gender != 0 ? 0x27b : 0x253) + office_id);
 			he_PostEntityMessage(hits[i].p->entity_id, -1, text, 0, 0x5fd, "_NACHRICHTEN_NEU_14");
 		}
 	}
@@ -1292,7 +1292,7 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	strcpy(g->title, p + 0x1c);
 	if (mode == 0x15) {
 		if ((*(int*) &gm_ClockTimestampNow) > 0 && k != 0xffff) {
-			io_FormatTextBuffer(buf, 0x42b3, g->id);
+			io_sprintf(buf, 0x42b3, g->id);
 			he_PostEntityMessage(
 				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k].entity_id,
 				-1,
@@ -1307,7 +1307,7 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	}
 	else {
 		if ((*(int*) &gm_ClockTimestampNow) > 0 && k != 0xffff) {
-			io_FormatTextBuffer(buf, 0x42b5, g->id);
+			io_sprintf(buf, 0x42b5, g->id);
 			he_PostEntityMessage(
 				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k].entity_id,
 				-1,

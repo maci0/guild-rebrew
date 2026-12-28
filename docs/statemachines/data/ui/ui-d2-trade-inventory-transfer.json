@@ -169,7 +169,7 @@
       "event": "click-cart",
       "guard": "storagePicked && !cartPicked && !deliver && !free",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowStatusBanner"
       ],
       "doc": "Banner 0xee with the building name: the player has no right to move goods of this building.",
@@ -238,8 +238,8 @@
       "event": "click-storage",
       "guard": "invPicked",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "Message box 0xef: inventory goods cannot be put into a storage that is not the player's own.",
       "src": "0x005bc5c1"
@@ -250,7 +250,7 @@
       "event": "click-inventory",
       "guard": "storagePicked && !invPicked && !cartPicked && !deliver && !free",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowStatusBanner"
       ],
       "doc": "Banner 0xee: the player may not take goods out of this building.",
@@ -291,8 +291,8 @@
       "event": "click-storage",
       "guard": "cartPicked && !accepted",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "Message box 0xeb with the name of the good: this storage does not take that good.",
       "src": "0x005bca90"

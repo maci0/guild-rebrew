@@ -64,9 +64,9 @@ stateDiagram-v2
 | 1 | Entry | call | `!human && points < 4` | Returned 0x20: AI lacks action points | A computer controlled office holder lacks the action points this privilege costs, so nothing happens. | `result = 0x20` | `amt_ProcessPrivilegeIncome` `gm_RandomMod` | `0x005d6cf1` |
 | 2 | Entry | call | `!human` | AI path done | A computer controlled office holder takes the money at once and pays 4 action points. | `taken = 1`<br>`result = 0` | `amt_ProcessPrivilegeIncome` `gm_RandomMod` `cm_RequestTransferCurrencyNoKill` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `0x005d6d12` |
 | 3 | Entry | call |  | Form privillegien\unterschlagung open | The player is asked whether to embezzle. |  | `amt_ProcessPrivilegeIncome` `gm_RandomMod` `d2_LoadForm` | `0x005d6d54` |
-| 4 | Form privillegien\unterschlagung open | btn2 | `blockerOk` | Waiting for command status | The player agrees and has the 4 action points; the money moves and the privilege is marked as used. | `taken = 1` | `d2_CheckActionBlocker` `cm_RequestTransferCurrencyNoKill` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `0x005d6dad` |
+| 4 | Form privillegien\unterschlagung open | btn2 | `blockerOk` | Waiting for command status | The player agrees and has the 4 action points; the money moves and the privilege is marked as used. | `taken = 1` | `sv_CompareSpielerAps` `cm_RequestTransferCurrencyNoKill` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `0x005d6dad` |
 | 5 | Waiting for command status | step | `!acked` | Waiting for command status | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `cm_StepCommandQueue` | `0x005d6dfc` |
-| 6 | Waiting for command status | step | `acked` | Message 0x1dc3 with the amount | The server confirmed and the player sees the amount. | `result = 0x90` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005d6e25` |
+| 6 | Waiting for command status | step | `acked` | Message 0x1dc3 with the amount | The server confirmed and the player sees the amount. | `result = 0x90` | `io_sprintf` `sv_MessageBox` | `0x005d6e25` |
 | 7 | Message 0x1dc3 with the amount | ok |  | Form destroyed | The player closes the message; code 0x90 reports the privilege as carried out. |  | `d2_DestroyForm` | `0x005d6e40` |
 | 8 | Form privillegien\unterschlagung open | btn1 |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `0x005d6e3b` |
 | 9 | Form privillegien\unterschlagung open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `0x005d6e53` |
@@ -90,7 +90,7 @@ stateDiagram-v2
 | `haveOther` | input | bool | 1 |  | Request field +0x21c is not null (kind 4 only). |
 | `human` | input | bool | 1 |  | Actor type byte +2 equals 6. |
 | `points` | input | int | 4 | 0..30 | Actor action points (+0x194). |
-| `blockerOk` | input | bool | 1 |  | d2_CheckActionBlocker(actor, 4) != 0. |
+| `blockerOk` | input | bool | 1 |  | sv_CompareSpielerAps(actor, 4) != 0. |
 | `acked` | input | bool | 1 |  | cm_GetCommandStatus(handle) != 0. |
 | `taken` | output | bool | 0 |  | Money transfer to the actor (source -1) and mask 0x400000 in field 0x1c8 were requested. The mask goes to the office holder the request names: the actor for kind 3, the person at request +0x21c for kind 4 (0x005d6d22, 0x005d6dd6). |
 | `result` | output | int | 0 |  | Value returned to the caller. |

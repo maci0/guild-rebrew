@@ -8,7 +8,7 @@
   "summary": "Generic modal message box. The flag word picks the form, the frame mask, an optional progress gauge and an optional timeout. Button action 2 returns 1, button action 1 returns 0, a right click closes with the current result. A global lock stops a second box from opening while one runs.",
   "sources": [
     {
-      "function": "d2_RunMessageBox",
+      "function": "sv_MessageBoxMaster",
       "module": "GOLDTL",
       "va": "0x00526660",
       "status": "RELOC",
@@ -64,7 +64,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunMessageBox(text, flags)",
+      "label": "sv_MessageBoxMaster(text, flags)",
       "doc": "The game calls this function to open the screen."
     },
     {
@@ -135,14 +135,14 @@
         "layout = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunMessageBox:12",
+      "src": "sv_MessageBoxMaster:12",
       "doc": "Some part of the game wants to show a message or ask a yes or no question."
     },
     {
       "from": "check-lock",
       "to": "refused",
       "guard": "locked",
-      "src": "d2_RunMessageBox:15",
+      "src": "sv_MessageBoxMaster:15",
       "doc": "A message box is already running. The new request is ignored."
     },
     {
@@ -151,10 +151,10 @@
       "actions": [
         "layout = (flags & 2) ? 2 : (flags & 0x10) ? 3 : (flags & 0x20) ? 4 : 1"
       ],
-      "src": "d2_RunMessageBox:19",
+      "src": "sv_MessageBoxMaster:19",
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -171,7 +171,7 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunMessageBox:70",
+      "src": "sv_MessageBoxMaster:70",
       "doc": "The player presses the yes or OK button."
     },
     {
@@ -182,7 +182,7 @@
         "result = 0",
         "close_requested = 1"
       ],
-      "src": "d2_RunMessageBox:65",
+      "src": "sv_MessageBoxMaster:65",
       "doc": "The player presses the no or cancel button."
     },
     {
@@ -192,7 +192,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunMessageBox:74",
+      "src": "sv_MessageBoxMaster:74",
       "doc": "The player right clicks. The box closes with whatever answer was set so far, normally 0."
     },
     {
@@ -203,14 +203,14 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunMessageBox:80",
+      "src": "sv_MessageBoxMaster:80",
       "doc": "A timed box has been up for 0x1f4 game ticks and closes by itself."
     },
     {
       "from": "open",
       "to": "open",
       "event": "timeout",
-      "src": "d2_RunMessageBox:79",
+      "src": "sv_MessageBoxMaster:79",
       "doc": "Time passes on a box without the timeout flag. It stays open. Without flag 4 the elapsed time only moves the gauge."
     },
     {
@@ -218,7 +218,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunMessageBox:85",
+      "src": "sv_MessageBoxMaster:85",
       "calls": [
         "d2_ClearRadioGroup",
         "d2_DestroyForm"
@@ -229,7 +229,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunMessageBox:58",
+      "src": "sv_MessageBoxMaster:58",
       "calls": [
         "d2_UpdateRadioGroup",
         "d2_BringFormToFront",

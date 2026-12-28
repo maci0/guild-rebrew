@@ -178,7 +178,7 @@
       ],
       "src": "0x005947de",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The store is full. The player sees the general no room message."
     },
@@ -191,7 +191,7 @@
       ],
       "src": "0x005947f4",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The store cannot take this ware, which is of kind 0x25 or 0x17 and has its own message. What those two kinds are is not established here."
     },
@@ -211,7 +211,7 @@
       "src": "0x00594856",
       "calls": [
         "gm_ff_Objekt",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "An ingredient is missing or too scarce. The player sees the missing materials message."
     },

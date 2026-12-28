@@ -56,14 +56,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Allowed? | The player clicks the homage contact. | `favour = 0` |  | `d2_RunEhrerbietungDialog:20` |
 | 1 | Allowed? | automatic | `!has_owner` | Not opened | The building has no owner, so the action ends silently and the camera mode ends. |  | `d3_EndCameraAndUiMode` | `d2_RunEhrerbietungDialog:20` |
-| 2 | Allowed? | automatic | `already_done` | Not opened | The player has paid homage already; a green message box says so. The camera mode is not ended on this path. |  | `d2_ShowGreenMessageBox` | `d2_RunEhrerbietungDialog:24` |
-| 3 | Allowed? | automatic |  | Target picked? | The player is asked to pick a person. |  | `d2_OpenTargetPicker` | `d2_RunEhrerbietungDialog:40` |
-| 4 | Target picked? | automatic | `!target_picked` | Not opened | The player picked nobody to pay homage to, so the dialog does not open. |  | `d3_EndCameraAndUiMode` | `d2_RunEhrerbietungDialog:41` |
-| 5 | Target picked? | automatic |  | Gauge shown | The player picked a person and now sets how many points to spend on the homage. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_CreateButtonRow` | `d2_RunEhrerbietungDialog:45` |
-| 6 | Gauge shown | click-ok | `can_pay` | Closed | The player spends the points. The used flag is set and a player controlled target gets message 0x420e. | `favour = amount * 5` | `d2_CheckActionBlocker` `cm_RequestChangeBits` `gm_ModifyHealth` `cm_RequestCopyEntityData` `he_PostEntityMessage` | `d2_RunEhrerbietungDialog:72` |
-| 7 | Gauge shown | click-ok |  | Gauge shown | The player lacks the points; the dialog stays. |  |  | `d2_RunEhrerbietungDialog:72` |
-| 8 | Gauge shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunEhrerbietungDialog:107` |
-| 9 | Gauge shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunEhrerbietungDialog:67` |
+| 2 | Allowed? | automatic | `already_done` | Not opened | The player has paid homage already; a green message box says so. The camera mode is not ended on this path. |  | `sv_MessageBoxGreen` | `d2_RunEhrerbietungDialog:24` |
+| 3 | Allowed? | automatic |  | Target picked? | The player is asked to pick a person. |  | `d2_OpenTargetPicker` | `d2_RunEhrerbietungDialog:36` |
+| 4 | Target picked? | automatic | `!target_picked` | Not opened | The player picked nobody to pay homage to, so the dialog does not open. |  | `d3_EndCameraAndUiMode` | `d2_RunEhrerbietungDialog:37` |
+| 5 | Target picked? | automatic |  | Gauge shown | The player picked a person and now sets how many points to spend on the homage. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_CreateButtonRow` | `d2_RunEhrerbietungDialog:41` |
+| 6 | Gauge shown | click-ok | `can_pay` | Closed | The player spends the points. The used flag is set and a player controlled target gets message 0x420e. | `favour = amount * 5` | `sv_CompareSpielerAps` `cm_RequestChangeBits` `gm_ModifyHealth` `cm_RequestCopyEntityData` `he_PostEntityMessage` | `d2_RunEhrerbietungDialog:68` |
+| 7 | Gauge shown | click-ok |  | Gauge shown | The player lacks the points; the dialog stays. |  |  | `d2_RunEhrerbietungDialog:68` |
+| 8 | Gauge shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunEhrerbietungDialog:103` |
+| 9 | Gauge shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunEhrerbietungDialog:63` |
 
 ## Events
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 | `already_done` | input | bool | 0 |  | Mask 0x20 of the local player's entity flags (+0x1cc): the player has paid homage already. |
 | `target_picked` | input | bool | 1 |  | d2_OpenTargetPicker returned a person. |
 | `amount` | input | int | 2 | 2..8 | Gauge value. |
-| `can_pay` | input | bool | 1 |  | d2_CheckActionBlocker(local player, amount) == 1. |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerAps(local player, amount) == 1. |
 | `favour` | output | int | 0 |  | Value passed to cm_RequestCopyEntityData. |
 
 ## Sources
@@ -94,5 +94,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The points are action points (+0x194): d2_CheckActionBlocker tests them and gm_ModifyHealth takes them off.
+- The points are action points (+0x194): sv_CompareSpielerAps tests them and gm_ModifyHealth takes them off.
 - GoldTL and GoldDETL at these addresses; GOLD has its own copy (0x005d96f0). Loop flags 0x677c7.

@@ -94,7 +94,7 @@
         "d2_AddElementToWindow",
         "gm_StartFilteredEntitySearch",
         "gm_EntityAccumulate",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowTxt",
         "d2_SetElementFont",
         "d2_SetControlText"
@@ -112,7 +112,7 @@
         "d2_AddElementToWindow",
         "gm_StartFilteredEntitySearch",
         "gm_EntityAccumulate",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowTxt",
         "d2_SetElementFont"
       ],
@@ -127,7 +127,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_EntityAccumulate",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetLabelText",
         "d2_AddElementToWindow",
         "d2_SetElementFont",
@@ -144,7 +144,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_EntityAccumulate",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetLabelText",
         "d2_SetControlText"
       ],

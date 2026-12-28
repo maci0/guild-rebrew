@@ -157,7 +157,7 @@
     "category": "bug",
     "machine": "ui-d2-blutrache-curse-dialog",
     "text": "The fortune teller's blood feud curse costs 32000 per level, but the money check asks only for as many coins as the curse level (0 to 5). A nearly broke player therefore passes the check, and the full price is then requested from him anyway.",
-    "evidence": ["GOLDTL 0x005e5cdb", "GOLDTL 0x005e5d37", "gm_CheckEntityStock"],
+    "evidence": ["GOLDTL 0x005e5cdb", "GOLDTL 0x005e5d37", "sv_CompareSpielerWaehrung"],
     "basis": "native"
   },
   {
@@ -609,7 +609,7 @@
       "d2_UpdateHoverTooltip:30",
       "d2_UpdateHoverTooltip:57",
       "d2_UpdateHoverTooltip:81",
-      "d2_UpdateHoverTooltip:271",
+      "d2_UpdateHoverTooltip:255",
       "gm_RandomMod:1"
     ],
     "basis": "source"
@@ -724,7 +724,7 @@
       "GOLDTL 0x00526bf0",
       "GOLDTL 0x004730c0",
       "GOLDTL 0x00473320",
-      "d2_UpdateProgressOverlay:94",
+      "sv_HandleLoadingProgress:94",
       "d2_StartScreenFade:19"
     ],
     "basis": "source"
@@ -952,7 +952,7 @@
     "category": "bug",
     "machine": "ui-d2-sabotage-dialog",
     "text": "The order prompt names the building's current holder from its field at +0x27. The confirmation receipt uses the field at +0x25, so it can name someone else when those fields differ.",
-    "evidence": ["GOLDTL 0x005bf0d0", "d2_RunSabotageDialog:93", "d2_RunSabotageDialog:127"],
+    "evidence": ["GOLDTL 0x005bf0d0", "d2_RunSabotageDialog:93", "d2_RunSabotageDialog:121"],
     "basis": "source"
   },
   {
@@ -1108,7 +1108,7 @@
     "category": "bug",
     "machine": "action-kredit",
     "text": "When the interest update finds that the borrower is missing, it notifies the bank owner and queues state -1. On the next run the cleanup branch posts the same notice if the borrower is still missing, then frees the loan.",
-    "evidence": ["GOLDTL 0x00564b90", "he_RunKredit:31", "he_RunKredit:123"],
+    "evidence": ["GOLDTL 0x00564b90", "he_RunKredit:31", "he_RunKredit:117"],
     "basis": "source"
   },
   {
@@ -1602,7 +1602,7 @@
       "GOLDTL 0x0056e3c0",
       "he_RunDeathAnimation:31",
       "he_RunDeathAnimation:46",
-      "he_RunCharacterDeath:73"
+      "he_RunCharacterDeath:68"
     ],
     "basis": "source"
   },

@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Hire check | call | `canHire == 0` | Message 0x4135: cannot hire | Hiring is refused for a reason that can be explained, so a message with the detail value is shown. |  | `gv_CanHireGraveyardWorker` `d2_ShowModalMessageBox` | `d2_ShowFriedhofGehilfenDialog:18` |
+| 0 | Hire check | call | `canHire == 0` | Message 0x4135: cannot hire | Hiring is refused for a reason that can be explained, so a message with the detail value is shown. |  | `gv_CanHireGraveyardWorker` `sv_MessageBox` | `d2_ShowFriedhofGehilfenDialog:18` |
 | 1 | Message 0x4135: cannot hire | ok |  | Returned 0 without a form | The player closes the refusal message. |  |  | `d2_ShowFriedhofGehilfenDialog:22` |
 | 2 | Hire check | call | `canHire != 1` | Returned 0 without a form | Hiring is refused without an explanation. |  | `gv_CanHireGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog:17` |
 | 3 | Hire check | call |  | Form open | A helper can be hired and the offer scroll opens. |  | `d2_LoadForm` | `d2_ShowFriedhofGehilfenDialog:24` |

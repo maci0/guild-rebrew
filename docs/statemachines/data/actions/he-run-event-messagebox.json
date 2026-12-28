@@ -248,7 +248,7 @@
       "calls": [
         "d2_CreateActionPopupSlot",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "sb_PlayByName",
         "d3snd_QueueSound",
         "gm_AddTime"

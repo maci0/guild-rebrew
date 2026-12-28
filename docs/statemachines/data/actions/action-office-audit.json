@@ -132,7 +132,7 @@
         "announced = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -153,7 +153,7 @@
         "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -174,7 +174,7 @@
         "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -195,7 +195,7 @@
         "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -216,7 +216,7 @@
         "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -237,7 +237,7 @@
         "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -258,7 +258,7 @@
         "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],

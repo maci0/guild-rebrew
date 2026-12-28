@@ -165,7 +165,7 @@
         "rejected_msg = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
@@ -201,7 +201,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
@@ -217,7 +217,7 @@
         "rejected_msg = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],

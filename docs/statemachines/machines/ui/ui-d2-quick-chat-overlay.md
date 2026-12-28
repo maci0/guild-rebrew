@@ -38,8 +38,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No box | update | `recent && !console_open` | Chat line shown | A fresh chat line exists: the box is loaded and filled. |  | `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` | `d2_UpdateQuickChatOverlay:8` |
-| 1 | Chat line shown | update | `recent && !console_open` | Chat line shown | The box is refilled with the current buffer. |  | `d2_SetForm` `io_AppendText` | `d2_UpdateQuickChatOverlay:14` |
+| 0 | No box | update | `recent && !console_open` | Chat line shown | A fresh chat line exists: the box is loaded and filled. |  | `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_Text` | `d2_UpdateQuickChatOverlay:8` |
+| 1 | Chat line shown | update | `recent && !console_open` | Chat line shown | The box is refilled with the current buffer. |  | `d2_SetForm` `io_Text` | `d2_UpdateQuickChatOverlay:14` |
 | 2 | Chat line shown | update |  | No box | The line is old or the console was opened: the box is destroyed. |  | `d2_DestroyForm` | `d2_UpdateQuickChatOverlay:22` |
 | 3 | No box | update |  | No box | No chat line arrived in the last moments or the full chat console is open, so no box appears. |  |  | `d2_UpdateQuickChatOverlay:19` |
 

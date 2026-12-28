@@ -124,7 +124,7 @@ typedef int (*GM_ENTITY_MESSAGE_HANDLER)();
 
 void* gm_LookupEntityRecordById(int id);
 unsigned short gm_RandomMod(int n);
-void io_FormatTextBuffer(char*, int, ...);
+void io_sprintf(char*, int, ...);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 int amt_FindOfficeSlotsByKind(int, int, void*);
@@ -390,7 +390,7 @@ int rndm_ExSteuerplus(int* a)
 	}
 	d = gm_RandomMod(3) + 1.0;
 	n = (gm_CalcPersonWealth(t->entity_index.u16) * d * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) (a + 1) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) (a + 1) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(a[0], -1, ((char) gm_ActiveTownIndex), n);
 	he_PostEntityMessage(
 		t->entity_id.s32,
@@ -426,7 +426,7 @@ int rndm_ExSpekulationplus(int* noticeRequest)
 	d = (double) v + 2.0;
 	w = gm_CalcPersonWealth(ent->entity_index.s16);
 	v = (((double) w * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, v);
+	io_sprintf(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, v);
 	cm_RequestTransferCurrencyNoKill(*noticeRequest, -1, gm_ActiveTownIndex, v);
 	he_PostEntityMessage(ent->entity_id.s32, ent->entity_id.s32, buf, 0x100 < strlen(buf), 0x603, 0);
 	return 0;
@@ -501,7 +501,7 @@ found:
 	d = (double) v + 2.0;
 	w = gm_CalcPersonWealth(hit->entity_index.s16);
 	v = (((double) w * d) * 0.01);
-	io_FormatTextBuffer(
+	io_sprintf(
 		buf,
 		*(unsigned short*) ((char*) request + 4) + 0x12e7,
 		hit->entity_index.u16,
@@ -538,7 +538,7 @@ int rndm_ExGluecksspiel(int* request)
 	d = (double) r + 1.0;
 	t = (double) gm_CalcPersonWealth(f->entity_index.u16) * d;
 	n = (t * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(request[0], -1, *(unsigned char*) &gm_ActiveTownIndex, n);
 	he_PostEntityMessage(f->entity_id.s32, f->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -565,7 +565,7 @@ int rndm_ExKirchenzehntPlus(int* request)
 	v = 0xffff & (gm_RandomMod) (4);
 	d = (double) v + 1.0;
 	v = ((double) gm_CalcPersonWealth(((ENTITY_SLOT*) ent)->entity_index.s16) * d * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, v);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, v);
 	cm_RequestTransferCurrencyNoKill(*request, -1, gm_ActiveTownIndex, v);
 	he_PostEntityMessage(1 [ent], ent[1], buf, 0x100 < strlen(buf), 0x603, 0);
 	return 0;
@@ -590,7 +590,7 @@ int rndm_ExErbschaft(void* request)
 	pct = (double) n + 2.0;
 	n = gm_CalcPersonWealth(entity->entity_index.s16);
 	amount = (((double) n * pct) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, (gm_RandomMod(6) & 0xffff) + 3, amount);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, (gm_RandomMod(6) & 0xffff) + 3, amount);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, gm_ActiveTownIndex, amount);
 	len = strlen(buf);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, 0x100 < len, 0x603, 0);
@@ -615,7 +615,7 @@ __inline static int RandomMoneyTransfer(void* request, double increment, double 
 	d = (double) n + increment;
 	n = gm_CalcPersonWealth(entity->entity_index.s16);
 	amount = (((double) n * d) * scale);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, amount);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, amount);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, gm_ActiveTownIndex, amount);
 	len = strlen(buf);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, 0x100 < len, 0x603, 0);
@@ -670,7 +670,7 @@ int rndm_ExMallorca(void* request)
 		d = (double) n + 2.0;
 		n = gm_CalcPersonWealth(p->entity_index.s16);
 		r = (((double) n * d) * 0.01);
-		io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, r);
+		io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, r);
 		cm_RequestTransferCurrencyNoKill(*(int*) request, -1, gm_ActiveTownIndex, r);
 		len = strlen(buf);
 		he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, 0x100 < len, 0x603, 0);
@@ -708,7 +708,7 @@ int gm_HandleDebitPercentMsg(void* noticeRequest)
 	d = (double) n + 2.0;
 	n = gm_CalcPersonWealth(p->entity_index.s16);
 	r = (((double) n * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, r);
+	io_sprintf(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, r);
 	cm_RequestTransferCurrencyNoKill(*(int*) noticeRequest, -1, gm_ActiveTownIndex, r);
 	len = strlen(buf);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, 0x100 < len, 0x603, 0);
@@ -733,7 +733,7 @@ int rndm_ExSchmuggel(void* request)
 	roll = gm_RandomMod(2);
 	d = (double) roll + 1.0;
 	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) * 0.0125);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, ((char) gm_ActiveTownIndex), n);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -762,7 +762,7 @@ int rndm_ExScherben(void* request)
 	v = gm_RandomMod(3);
 	d = (double) v + 2.0;
 	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) * (1.0 / 120.0));
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, *(char*) &gm_ActiveTownIndex, n);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -796,7 +796,7 @@ int rndm_ExSteuermin(void* request)
 	v = gm_RandomMod(3);
 	d = (double) v + 1.0;
 	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, ((char) gm_ActiveTownIndex), n);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -835,7 +835,7 @@ int rndm_ExSpekulationmin(void* request)
 	v = gm_RandomMod(3);
 	d = (double) v + 2.0;
 	n = (((double) gm_CalcPersonWealth(entity->entity_index.u16) * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, ((char) gm_ActiveTownIndex), n);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -862,7 +862,7 @@ int rndm_ExTaschendieb(int* request)
 	if (amount > gm_CalcPersonWealth(entity->entity_index.u16)) {
 		return 0;
 	}
-	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, amount);
+	io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, amount);
 	cm_RequestTransferCurrencyNoKill(-1, request[0], gm_ActiveTownIndex, amount);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -891,7 +891,7 @@ int rndm_ExKirchenzehntMin(void* record)
 	roll = gm_RandomMod(4);
 	pct = (double) roll + 1.0;
 	amount = (((double) gm_CalcPersonWealth(entity->entity_index.u16) * pct) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) record + 4) + 0x12e7, amount);
+	io_sprintf(buf, *(unsigned short*) ((char*) record + 4) + 0x12e7, amount);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) record, ((char) gm_ActiveTownIndex), amount);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -920,7 +920,7 @@ int rndm_ExWohltat(void* request)
 	v = gm_RandomMod(4);
 	d = (double) v + 1.0;
 	amount = (((double) gm_CalcPersonWealth(entity->entity_index.u16) * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, amount);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, amount);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, ((char) gm_ActiveTownIndex), amount);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -961,7 +961,7 @@ int rndm_ExLieder(int* request)
 	d = (double) (gm_RandomMod(3) & 0xffff) + 1.0;
 	r = ((double) gm_CalcPersonWealth(((ENTITY_SLOT*) h)->entity_index.u16) * d * 0.01);
 	w = *(unsigned short*) ((char*) request + 4);
-	io_FormatTextBuffer(buf, w + 0x12e7, y, r);
+	io_sprintf(buf, w + 0x12e7, y, r);
 	cm_RequestTransferCurrencyNoKill(-1, *request, gm_ActiveTownIndex, r);
 	e = (char*) ((ENTITY_SLOT*) h)->entity_id.s32;
 	he_PostEntityMessage((int) e, (int) e, buf, strlen(buf) > 0x100, 0x603, 0);
@@ -990,7 +990,7 @@ int gm_ApplyWealthPercentCredit(void* request)
 	roll = gm_RandomMod(2);
 	d = (double) roll + 1.0;
 	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, *(char*) &gm_ActiveTownIndex, n);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -1018,7 +1018,7 @@ int gm_ApplyWealthPercentDebit(void* noticeRequest)
 	v = gm_RandomMod(2);
 	d = (double) v + 1.0;
 	n = (((double) gm_CalcPersonWealth(entity->entity_index.u16) * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) noticeRequest, *(char*) &gm_ActiveTownIndex, n);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -1041,7 +1041,7 @@ int rndm_ExLaendereien(int* request)
 		return 0x400;
 	}
 	fineAmount = ((gm_RandomMod(3) + 1.0) * gm_CalcPersonWealth(entity->entity_index.u16) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, gm_RandomMod(0xf) + 2, fineAmount);
+	io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, gm_RandomMod(0xf) + 2, fineAmount);
 	cm_RequestTransferCurrencyNoKill(-1, request[0], gm_ActiveTownIndex, fineAmount);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
@@ -1072,7 +1072,7 @@ int rndm_ExAnschlag(int* request)
 	code = (gm_RandomMod(4) & 0xffff) * 2 + 4;
 	cm_RequestCopyEntityData(ent[1], slot->entity_id.s32, code, 1);
 	id = slot->entity_index.u16;
-	io_FormatTextBuffer(text, *(unsigned short*) ((char*) request + 4) + 0x12e7, id, id);
+	io_sprintf(text, *(unsigned short*) ((char*) request + 4) + 0x12e7, id, id);
 	he_PostEntityMessage(ent[1], ent[1], text, 0x100 < strlen(text), 0x603, 0);
 	return 0;
 }
@@ -1099,12 +1099,7 @@ int rndm_ExBeinkleid(void* request)
 	e = (void*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 540 * w1);
 	n = 2 * gm_RandomMod(5) + 6;
 	cm_RequestCopyEntityData(p->entity_id.s32, e->entity_id.s32, n, 1);
-	io_FormatTextBuffer(
-		buf,
-		*(unsigned short*) ((char*) request + 4) + 0x12e7,
-		e->entity_index.u16,
-		e->entity_index.u16
-	);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, e->entity_index.u16, e->entity_index.u16);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
@@ -1131,12 +1126,7 @@ int rndm_ExUeberfall(void* request)
 	e = (void*) ((int) ((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[w1]));
 	n = 2 * gm_RandomMod(7) + 6;
 	cm_RequestCopyEntityData(p->entity_id.s32, e->entity_id.s32, n, 1);
-	io_FormatTextBuffer(
-		buf,
-		*(unsigned short*) ((char*) request + 4) + 0x12e7,
-		e->entity_index.u16,
-		e->entity_index.u16
-	);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, e->entity_index.u16, e->entity_index.u16);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
@@ -1203,7 +1193,7 @@ int rndm_ExWaisenhaus(unsigned int* request)
 	v = gm_RandomMod(4);
 	d = (double) v + 2.0;
 	n = (((double) gm_CalcPersonWealth(ent->entity_index.u16) * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	he_PostEntityMessage(ent->entity_id.s32, ent->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, gm_ActiveTownIndex, n);
 	return 0;
@@ -1271,7 +1261,7 @@ int rndm_ExGildenausstellung(int* request)
 	else {
 		return 0x400;
 	}
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, mode + 0x2a3, r);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, mode + 0x2a3, r);
 	he_PostEntityMessage(rec->entity_id.s32, rec->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
@@ -1310,7 +1300,7 @@ int rndm_ExKleidung(int* obj)
 	neg = r * 2 + 6;
 	cm_RequestCopyEntityData(h->f4, t->entity_id.s32, -neg, 1);
 	s = buf;
-	io_FormatTextBuffer(
+	io_sprintf(
 		s,
 		*(unsigned short*) ((char*) obj + 4) + 0x12e7,
 		t->entity_index.u16,
@@ -1352,7 +1342,7 @@ int rndm_ExTomate(void* request)
 	}
 	delta = 2 * gm_RandomMod(0xf) + 10;
 	cm_RequestCopyEntityData(entity->entity_id.s32, target->entity_id.s32, -delta, 1);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, target->entity_index.u16);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, target->entity_index.u16);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
@@ -1384,12 +1374,7 @@ int rndm_ExGestank(void* msg)
 	target = (void*) (((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[w1]));
 	n = 2 * gm_RandomMod(8) + 4;
 	cm_RequestCopyEntityData(actor->entity_id.s32, target->entity_id.s32, -n, 1);
-	io_FormatTextBuffer(
-		buf,
-		*(unsigned short*) ((char*) msg + 4) + 0x12e7,
-		target->entity_index.u16,
-		target->entity_index.u16
-	);
+	io_sprintf(buf, *(unsigned short*) ((char*) msg + 4) + 0x12e7, target->entity_index.u16, target->entity_index.u16);
 	he_PostEntityMessage(actor->entity_id.s32, actor->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
@@ -1451,7 +1436,7 @@ int rndm_ExPersonalUnfall(int* input)
 		return 0x400;
 	}
 	if (gm_RandomMod(2) != 0) {
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			*(unsigned short*) (input + 1) + 0x12e7,
 			chosen,
@@ -1529,7 +1514,7 @@ int rndm_ExPersonalTod(int* request)
 		return 0x400;
 	}
 	if (gm_RandomMod(2) != 0) {
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			*(unsigned short*) (request + 1) + 0x12e7,
 			chosen,
@@ -1592,7 +1577,7 @@ int rndm_ExSpielerUnfall(int* request)
 		return 0x400;
 	}
 	if (gm_RandomMod(2) != 0) {
-		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, chosen);
+		io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, chosen);
 		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 		a = (e->scale.f32 * 0.25);
 		b = (e->scale.f32 * 0.05);
@@ -1622,7 +1607,7 @@ int rndm_ExSpielerApMinus(int* request)
 	if (e->f_194.s32 < n) {
 		return 0x400;
 	}
-	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, n);
+	io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, n);
 	he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	gm_ModifyHealth(e->entity_id.s32, -n);
 	return 0;
@@ -1642,7 +1627,7 @@ int rndm_ExSpielerApPlus(int* request)
 	if (p == 0) {
 		return 1;
 	}
-	io_FormatTextBuffer(
+	io_sprintf(
 		buf,
 		0x12e7 + *(unsigned short*) ((char*) request + 4),
 		gm_ConvertUnitsToAmount(1, gm_ActiveTownIndex),
@@ -1705,7 +1690,7 @@ int rndm_ExFernUnwetter(int* msg)
 	cm_AppendPacketFieldDelta(1, 1, 0x12, &val);
 	cm_RequestChangeAttribute();
 	if (*b == 0x47) {
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			*(unsigned short*) ((char*) msg + 4) + 0x12e7,
 			((Dyn*) gm_TownBaseBlock.gm_TownTable)[((BUILDING_RECORD*) b)->f_65.s32].name,
@@ -1713,7 +1698,7 @@ int rndm_ExFernUnwetter(int* msg)
 		);
 	}
 	else {
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			*(unsigned short*) ((char*) msg + 4) + 0x12e7,
 			((Dyn*) gm_TownBaseBlock.gm_TownTable)[0].name,
@@ -1787,7 +1772,7 @@ int rndm_ExFernBrichtZusammen(int* msg)
 	gm_ResolveEntityById((void**) (&a), 0, 0, *(int*) (task + 0xb4));
 	if (b != 0 && a != 0) {
 		if (*b == 0x47) {
-			io_FormatTextBuffer(
+			io_sprintf(
 				buf,
 				*(unsigned short*) (msg + 1) + 0x12e7,
 				((Dyn*) gm_TownBaseBlock.gm_TownTable)[((BUILDING_RECORD*) b)->f_65.s32].name,
@@ -1796,7 +1781,7 @@ int rndm_ExFernBrichtZusammen(int* msg)
 			);
 		}
 		else {
-			io_FormatTextBuffer(
+			io_sprintf(
 				buf,
 				*(unsigned short*) (msg + 1) + 0x12e7,
 				((Dyn*) gm_TownBaseBlock.gm_TownTable)[0].name,
@@ -1871,7 +1856,7 @@ int rndm_ExFernBauern(char* request)
 	o2 = (char*) resolved_second_participant;
 	if (*o1 == 0x47) {
 		k = *(int*) (o1 + 0x65);
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			*(unsigned short*) (request + 4) + 0x12e7,
 			gm_TownBaseBlock.gm_TownTable + ((k << 6) - k) * 3 * 4,
@@ -1881,7 +1866,7 @@ int rndm_ExFernBauern(char* request)
 	}
 	else {
 		k = *(int*) (o2 + 0x65);
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			*(unsigned short*) (request + 4) + 0x12e7,
 			gm_TownBaseBlock.gm_TownTable,
@@ -1950,10 +1935,10 @@ int rndm_ExFernAchsenbruch(Cmd* cmd)
 	gm_ResolveEntityById((void**) (&work), 0, 0, o->shop);
 	if (shop != 0 && work != 0) {
 		if (*shop == 'G') {
-			io_FormatTextBuffer(text, cmd->text + 0x12e7, ((Player*) gm_TownBaseBlock.gm_TownTable)[0].name);
+			io_sprintf(text, cmd->text + 0x12e7, ((Player*) gm_TownBaseBlock.gm_TownTable)[0].name);
 		}
 		else {
-			io_FormatTextBuffer(
+			io_sprintf(
 				text,
 				cmd->text + 0x12e7,
 				((Player*) gm_TownBaseBlock.gm_TownTable)[((BUILDING_RECORD*) work)->f_65.s32].name,
@@ -2015,7 +2000,7 @@ int rndm_ExUmlandRadbruch(int* request)
 	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
 	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 	if (x2 != 0 && x1 != 0) {
-		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, x2, x1, cnt);
+		io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, x2, x1, cnt);
 		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x5ef, 0);
 	}
 	return 0;
@@ -2068,7 +2053,7 @@ int rndm_ExUmlandGuteWege(int* request)
 	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (action + 0xb0));
 	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (action + 0xb4));
 	if (x2 != 0 && x1 != 0) {
-		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, x2, x1, days);
+		io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, x2, x1, days);
 		he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x5ef, 0);
 	}
 	return 0;
@@ -2143,7 +2128,7 @@ int rndm_ExFernVerfahren(int* msg)
 	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 	if (x2 != 0 && x1 != 0) {
 		if (*x2 == 'G') {
-			io_FormatTextBuffer(
+			io_sprintf(
 				buf,
 				*(unsigned short*) (msg + 1) + 0x12e7,
 				gm_TownBaseBlock.gm_TownTable + ((BUILDING_RECORD*) x2)->f_65.s32 * 756,
@@ -2153,7 +2138,7 @@ int rndm_ExFernVerfahren(int* msg)
 			);
 		}
 		else {
-			io_FormatTextBuffer(
+			io_sprintf(
 				buf,
 				*(unsigned short*) (msg + 1) + 0x12e7,
 				gm_TownBaseBlock.gm_TownTable,
@@ -2221,7 +2206,7 @@ int rndm_ExFernWinde(int* msg)
 	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
 	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 	if (*x2 == 'G') {
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			*(unsigned short*) (msg + 1) + 0x12e7,
 			gm_TownBaseBlock.gm_TownTable + ((BUILDING_RECORD*) x2)->f_65.s32 * 756,
@@ -2231,7 +2216,7 @@ int rndm_ExFernWinde(int* msg)
 		);
 	}
 	else {
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			*(unsigned short*) (msg + 1) + 0x12e7,
 			gm_TownBaseBlock.gm_TownTable,
@@ -2310,7 +2295,7 @@ int rndm_ExPersonalVerlaesst(Req* r)
 	if (!((float) gm_RandomMod(50) > dist)) {
 		return 0x400;
 	}
-	io_FormatTextBuffer(
+	io_sprintf(
 		buf,
 		r->x4 + 0x12e7,
 		(player[9] ? 0x230 : 0x20d) + *(unsigned char*) (player + 0x165),
@@ -2389,14 +2374,7 @@ int rndm_ExPersonalGeschenk(int* input)
 		return 0x400;
 	}
 	x = (sel[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (sel + 0x165);
-	io_FormatTextBuffer(
-		buf,
-		*(unsigned short*) (input + 1) + 0x12e7,
-		x,
-		*(unsigned short*) sel,
-		*(unsigned short*) sel,
-		x
-	);
+	io_sprintf(buf, *(unsigned short*) (input + 1) + 0x12e7, x, *(unsigned short*) sel, *(unsigned short*) sel, x);
 	he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
@@ -2534,7 +2512,7 @@ int rndm_ExMeisterTalentPlus(int* request)
 		1,
 		(char) (amount < gm_RandomMod(10) + 5 ? amount : gm_RandomMod(10) + 5)
 	);
-	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, 0x16b8, rec->entity_index.u16, chosen);
+	io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, 0x16b8, rec->entity_index.u16, chosen);
 	he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
@@ -2599,7 +2577,7 @@ int rndm_ExMeisterTalentMinus(unsigned short* request)
 							v = (gm_RandomMod(10) & 0xffff) + 5;
 						}
 						cm_RequestModifyEntityLevel(slot->entity_id.s32, 1, -(int) (signed char) v);
-						io_FormatTextBuffer(
+						io_sprintf(
 							buf,
 							*(unsigned short*) ((char*) request + 4) + 0x12e7,
 							slot->entity_index.u16,
@@ -2705,7 +2683,7 @@ int rndm_ExKarrenPlus(int* noticeRequest)
 			return 0x400;
 		}
 		cm_SendSellObjekt(*(int*) (chosen + 1), -1, gm_RandomMod(2) + 0x134, 1, gm_ActiveTownIndex, 0);
-		io_FormatTextBuffer(buf, *(unsigned short*) (noticeRequest + 1) + 0x12e7, *(unsigned short*) found);
+		io_sprintf(buf, *(unsigned short*) (noticeRequest + 1) + 0x12e7, *(unsigned short*) found);
 		he_MessageBoxQuickjump(
 			entity->entity_id.s32,
 			entity->entity_id.s32,
@@ -2800,7 +2778,7 @@ int rndm_ExMilitaerzwecke(int* request)
 	}
 	building = gm_StartFilteredEntitySearch(1, 1, id);
 	if (building != 0) {
-		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, building, (int) (ratio * 100.0f));
+		io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, building, (int) (ratio * 100.0f));
 		he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 		return 0;
 	}
@@ -2834,7 +2812,7 @@ int rndm_ExGammel(GM_MSG33_REQUEST* request)
 		if (rndu_HandleLagerMinus((unsigned short*) q, &v, f0) != 0) {
 			h = gm_StartFilteredEntitySearch(1, 1, v);
 			if (h != 0) {
-				io_FormatTextBuffer(buf, request->f4 + 0x12e7, h, (int) (f0 * 1e+02f));
+				io_sprintf(buf, request->f4 + 0x12e7, h, (int) (f0 * 1e+02f));
 				len = strlen(buf);
 				he_MessageBoxQuickjump(
 					q->entity_id.s32,
@@ -2883,7 +2861,7 @@ int rndm_ExWarendiebstahl(void* request)
 
 				cur_scale = scale;
 				scaled_val = (cur_scale * 100.0f);
-				io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, scaled_val, target);
+				io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, scaled_val, target);
 				len = strlen(buf);
 				he_MessageBoxQuickjump(
 					entity->entity_id.s32,
@@ -2962,7 +2940,7 @@ int rndm_TaschendiebGelungen(int* request)
 	}
 	e = found[gm_RandomMod(n)];
 	cm_SendSellObjekt(-1, p->entity_id.s32, *e, 1, gm_ActiveTownIndex, 0);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, *e * 2 + 0x9a8);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, *e * 2 + 0x9a8);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, 0x100 < strlen(buf), 0x603, 0);
 	return 0;
 }
@@ -2992,7 +2970,7 @@ int rndm_TaschendiebMisslungen(int* request)
 	v = gm_RandomMod(3) & 0xffff;
 	d = (double) v + 1.0;
 	v = (((double) gm_CalcPersonWealth(ent->entity_index.s16) * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, v);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, v);
 	he_PostEntityMessage(ent->entity_id.s32, ent->entity_id.s32, buf, 0x100 < strlen(buf), 0x603, 0);
 	cm_RequestTransferCurrencyNoKill(request[0], -1, gm_ActiveTownIndex, v);
 	return 0;
@@ -3023,7 +3001,7 @@ int rndm_TalentPlus(int* request)
 		skill,
 		(char) MIN(room, gm_RandomMod(0x11) + 8)
 	);
-	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, skill + 0x16b7);
+	io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, skill + 0x16b7);
 	he_PostEntityMessage(
 		((ENTITY_SLOT*) entity)->entity_id.s32,
 		((ENTITY_SLOT*) entity)->entity_id.s32,
@@ -3066,7 +3044,7 @@ int rndm_TalentMinus(unsigned short* param)
 		n = (gm_RandomMod(0xc) & 0xffff) + 6;
 	}
 	cm_RequestModifyEntityLevel(rec->entity_id.s32, id, -((char) n));
-	io_FormatTextBuffer(buf, param[2] + 0x12e7, id + 0x16b7);
+	io_sprintf(buf, param[2] + 0x12e7, id + 0x16b7);
 	he_PostEntityMessage(rec->entity_id.s32, rec->entity_id.s32, buf, (strlen(buf) > 0x100), 0x603, 0);
 	return 0;
 }
@@ -3095,7 +3073,7 @@ int rndm_GesundheitPlus1(void* record)
 	d = (double) n + 1.0;
 	n = gm_CalcPersonWealth(p->entity_index.s16);
 	r = (((double) n * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) record + 4) + 0x12e7, r);
+	io_sprintf(buf, *(unsigned short*) ((char*) record + 4) + 0x12e7, r);
 	len = strlen(buf);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, 0x100 < len, 0x603, 0);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) record, gm_ActiveTownIndex, r);
@@ -3123,7 +3101,7 @@ int rndm_GesundheitPlus2(int* msg)
 	}
 	st = (*&gm_ClockTimestampNow);
 	gm_PackGameTime(&st, &d);
-	io_FormatTextBuffer(buf, *(unsigned short*) (msg + 1) + 0x12e7, gm_GetSeasonFromDate((char*) &d) + 0x4c);
+	io_sprintf(buf, *(unsigned short*) (msg + 1) + 0x12e7, gm_GetSeasonFromDate((char*) &d) + 0x4c);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }
@@ -3150,7 +3128,7 @@ unsigned int rndm_Krankheit1(void* request)
 	if (gm_ApplyRandomEntityDefect((int*) entity) == 0) {
 		return 0x400;
 	}
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, h);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, h);
 	len = strlen(buf);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, 0x100 < len, 0x603, 0);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, gm_ActiveTownIndex, h);
@@ -3176,7 +3154,7 @@ int rndm_Krankheit2(int* request)
 	if (gm_ApplyRandomAffliction(entity) == 0) {
 		return 0x400;
 	}
-	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7);
+	io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7);
 	he_PostEntityMessage(
 		((ENTITY_SLOT*) entity)->entity_id.s32,
 		((ENTITY_SLOT*) entity)->entity_id.s32,
@@ -3205,7 +3183,7 @@ int rndm_Gesundung1(int* request)
 	if (gm_ConsumeRandomEntitySlotBit((char*) p) == 0) {
 		return 0x400;
 	}
-	io_FormatTextBuffer(buf, 0x12e7 + *(unsigned short*) ((char*) request + 4));
+	io_sprintf(buf, 0x12e7 + *(unsigned short*) ((char*) request + 4));
 	len = strlen(buf);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, len > 0x100, 0x603, 0);
 	return 0;
@@ -3227,7 +3205,7 @@ int rndm_Gesundung2(int* request)
 	if (gm_ClearRandomSicknessBit((char*) entity) == 0) {
 		return 0x400;
 	}
-	io_FormatTextBuffer(buf, 0x12e7 + *(unsigned short*) ((char*) request + 4));
+	io_sprintf(buf, 0x12e7 + *(unsigned short*) ((char*) request + 4));
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, 0x100 < strlen(buf), 0x603, 0);
 	return 0;
 }
@@ -3246,7 +3224,7 @@ int gm_HandleMsg42PostNews(int* request)
 	if (entity == 0) {
 		return 1;
 	}
-	io_FormatTextBuffer(buf, 0x12e7 + *(unsigned short*) ((char*) request + 4));
+	io_sprintf(buf, 0x12e7 + *(unsigned short*) ((char*) request + 4));
 	len = strlen(buf);
 	big = (unsigned int) len > 0x100u;
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, big, 0x603, 0);
@@ -3264,7 +3242,7 @@ int gm_HandleMsg43PostNews(void* record)
 	if (p == 0) {
 		return 1;
 	}
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) record + 4) + 0x12e7);
+	io_sprintf(buf, *(unsigned short*) ((char*) record + 4) + 0x12e7);
 	len = strlen(buf);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, len > 0x100, 0x603, 0);
 	return 0;
@@ -3280,7 +3258,7 @@ int rndm_Kaesetoast(void* request)
 	if (entity == 0) {
 		return 1;
 	}
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7);
+	io_sprintf(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7);
 	len = strlen(buf);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, len > 0x100, 0x603, 0);
 	return 0;

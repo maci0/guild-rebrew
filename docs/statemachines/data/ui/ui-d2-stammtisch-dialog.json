@@ -136,7 +136,7 @@
       "calls": [
         "d2_SetForm",
         "d2_ClearWindowChildren",
-        "io_AppendText",
+        "io_Text",
         "d2_BuildPersonStatusDesc",
         "d2_DrawPersonCard"
       ],

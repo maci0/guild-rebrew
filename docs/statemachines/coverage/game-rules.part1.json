@@ -188,9 +188,9 @@
     "reason": "Random search for entities similar to a given one. Its counters are locals."
   },
   {
-    "functions": ["gm_FormatEntityTitleAndName"],
+    "functions": ["io_SpielerName"],
     "verdict": "lookup",
-    "reason": "Text formatter: GOLDTL and GOLDDETL twin of gm_FormatEntityTitleAndName with the same nine modes. Native GOLDTL 0x00517c00 checked: no global writes."
+    "reason": "Text formatter: GOLDTL and GOLDDETL twin of io_SpielerName with the same nine modes. Native GOLDTL 0x00517c00 checked: no global writes."
   },
   {
     "functions": ["gm_FormatLawName"],

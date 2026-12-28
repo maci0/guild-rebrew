@@ -92,7 +92,7 @@ char d3t_PartUpdSphereFlow(unsigned char* P, int pos);
 #endif
 
 #ifndef REBREW_SERVER
-int d2_TurnBookPages(void* book, signed char dir);
+int sv_ChangeBookPage(void* book, signed char dir);
 #endif
 
 #ifndef REBREW_SERVER

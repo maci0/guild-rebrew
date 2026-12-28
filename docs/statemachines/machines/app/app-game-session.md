@@ -105,30 +105,30 @@ stateDiagram-v2
 | 1 | Mode check | automatic | `mode & 4` | nt_InitTCP(host, port) | The player joins a network game hosted elsewhere. |  | `hst_SetHistoryScrollModeFlag` | `0x00543a85` |
 | 2 | Mode check | automatic |  | nt_InitTCP(0, 0) and disc check | Single player game: no network server is involved. |  | `nt_InitTCP` | `0x00543af0` |
 | 3 | Host: disc check | automatic | `disc_ok` | Host: start server DLL | The disc is present; the server DLL can be loaded. |  |  | `0x0054396a` |
-| 4 | Host: disc check | automatic |  | Insert disc prompt | No disc found; the player is asked to insert it. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00543923` |
+| 4 | Host: disc check | automatic |  | Insert disc prompt | No disc found; the player is asked to insert it. |  | `io_sprintf` `sv_MessageBox` | `0x00543923` |
 | 5 | nt_InitTCP(0, 0) and disc check | automatic | `disc_ok` | Network lobby | The disc is present; the session continues. |  | `CheckGameDisc` `cm_ResetCommandQueue` | `0x00543aff` |
-| 6 | nt_InitTCP(0, 0) and disc check | automatic |  | Insert disc prompt | No disc found; the player is asked to insert it. |  | `CheckGameDisc` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00543b01` |
+| 6 | nt_InitTCP(0, 0) and disc check | automatic |  | Insert disc prompt | No disc found; the player is asked to insert it. |  | `CheckGameDisc` `io_sprintf` `sv_MessageBox` | `0x00543b01` |
 | 7 | Insert disc prompt | answer | `retry` | Insert disc prompt | Sleep(1000) then the prompt is shown again. The disc is not checked again inside this loop. |  | `d2_RenderAndPresentFrame` `Sleep` | `0x0054395c` |
 | 8 | Insert disc prompt | answer |  | Returned before loading | The player gave up on the disc prompt; the session is cancelled and the menu returns. | `quit_app = 0`<br>`exit_loop = 1` |  | `0x00543a16` |
-| 9 | Host: start server DLL | next | `!dll_ok` | Returned before loading | The server DLL could not be loaded or started; the player sees an error box and returns to the menu. | `quit_app = 0`<br>`exit_loop = 1` | `d2_ShowModalMessageBox` | `0x0054397e` |
+| 9 | Host: start server DLL | next | `!dll_ok` | Returned before loading | The server DLL could not be loaded or started; the player sees an error box and returns to the menu. | `quit_app = 0`<br>`exit_loop = 1` | `sv_MessageBox` | `0x0054397e` |
 | 10 | Host: start server DLL | next |  | nt_InitTCP(host, port) | The host's server is running, so the host announces the game on the network and connects to it. It waits 2.5 seconds first (Sleep(0x9c4)), opens the broadcast socket on port 0x3039 and sets gm_GameSessionRunning = 1. |  | `bc_Init` | `0x00543a6b` |
 | 11 | nt_InitTCP(host, port) | next |  | Network lobby | The connection attempt is made and the small wait box is removed. |  | `nt_InitTCP` `d2_DestroyForm` `cm_ResetCommandQueue` | `0x00543a91` |
 | 12 | Network lobby | next | `(mode & 0x44) && lobby_cancel` | Returned before loading | A loaded server DLL is freed after Sleep(1000). | `quit_app = 0`<br>`exit_loop = 1` | `d2_RunNetLobbySetup` `FreeLibrary` | `0x00543ac4` |
 | 13 | Network lobby | next |  | Loading screen | No lobby is needed or the lobby finished; the loading screen appears and the session data is reset. |  | `d2_ShowLoadingScreen` `d2_SetForm` `d2_SetProgressPercent` `main_PumpWindowMessages` `gm_InitGameSession` `gm_CreateSetupFamily` | `0x00543b54` |
 | 14 | Loading screen | next |  | World source | Session data is initialised; next the world is loaded according to the mode. |  |  | `0x00543bc9` |
 | 15 | World source | automatic | `(mode & 0x41) && !(mode & 4)` | New game from city file | New single player game: the chosen town is loaded from its city file. |  |  | `0x00543be1` |
-| 16 | World source | automatic | `(mode & 0x41) && !socket_ok` | Returned after runtime shutdown | Message txt_TextEntries[0x1cac]: no connection. |  | `d2_ShowModalMessageBox` `gm_ShutdownGameRuntime` `main_FadeOutToBlack` | `0x00543cb6` |
+| 16 | World source | automatic | `(mode & 0x41) && !socket_ok` | Returned after runtime shutdown | Message txt_TextEntries[0x1cac]: no connection. |  | `sv_MessageBox` `gm_ShutdownGameRuntime` `main_FadeOutToBlack` | `0x00543cb6` |
 | 17 | World source | automatic | `mode & 0x41` | Network game data | Network game with a live connection: the world comes from the server. | `difficulty = 2` |  | `0x00543c7a` |
 | 18 | World source | automatic | `mode & 2` | Load savegame | The player chose a savegame in the menu. |  |  | `0x00543d0f` |
 | 19 | World source | automatic |  | World and HUD setup | No mode bit asks for world data, so setup continues with whatever is already in memory. |  |  | `0x00543d81` |
 | 20 | New game from city file | next | `!load_ok` | main_ShutdownEngine | The city file is missing or broken; the whole engine is shut down. |  | `ls_LoadSavegame` `main_ShutdownEngine` | `0x00543c1d` |
 | 21 | New game from city file | next |  | World and HUD setup | The town is loaded and the player's family, market and starting buildings are created. |  | `ls_LoadSavegame` `gm_CreateSetupFamily` `gm_InitCityAndTradeState` `init_LocalData` `gm_RestockTownMarket` `gm_InitStartingBuildingsAndWorkers` | `0x00543c22` |
 | 22 | Network game data | next |  | World and HUD setup | The network world data arrived; setup continues like a local game. |  | `ls_LoadNetworkGame` `ls_StartNetworkGame` | `0x00543c83` |
-| 23 | Load savegame | next | `!load_ok` | Returned after runtime shutdown | The savegame could not be loaded. The player sees message txt_TextEntries[0x1cc4] and returns to the menu. main_LoopFlags = 0x46086. | `exit_loop = 1` | `ls_LoadSavegame` `d2_ShowModalMessageBox` `gm_ShutdownGameRuntime` `main_FadeOutToBlack` | `0x00543d31` |
+| 23 | Load savegame | next | `!load_ok` | Returned after runtime shutdown | The savegame could not be loaded. The player sees message txt_TextEntries[0x1cc4] and returns to the menu. main_LoopFlags = 0x46086. | `exit_loop = 1` | `ls_LoadSavegame` `sv_MessageBox` `gm_ShutdownGameRuntime` `main_FadeOutToBlack` | `0x00543d31` |
 | 24 | Load savegame | next |  | World and HUD setup | The savegame loaded; time of day and season are restored from it. |  | `ls_LoadSavegame` `gm_UpdateDaylightSchedule` `gm_QuerySeason` | `0x00543d65` |
-| 25 | World and HUD setup | next |  | Round loop | The world is ready, the loading screen fades out and the first round starts. |  | `init_AllocateKind0bSceneSlot` `cm_RequestSysMessage` `cm_RequestMoveCredits` `hst_LoadHistoryText` `d2_LoadCityMapImage` `main_FadeOutToBlack` `d2_InitHudPanels` `d3_RebuildWorldScene` `d3_RebuildSceneQuadtree` `d2_InitDefaultBookmarks` `gm_ApplyGameSettings` `d3_SetViewVolume` `gm_UpdateWeatherAndSky` `init_LoadObjektScene` `init_LoadGebaeudeScene` `d2_EnterBuildingObjekt` `d2_StartTutorial` `cm_SendCopyEntityData` | `0x00543d81` |
+| 25 | World and HUD setup | next |  | Round loop | The world is ready, the loading screen fades out and the first round starts. |  | `init_AllocateKind0bSceneSlot` `cm_RequestSysMessage` `cm_RequestMoveCredits` `hst_LoadHistoryText` `d2_LoadCityMapImage` `main_FadeOutToBlack` `sv_OpenPanel` `d3_RebuildWorldScene` `d3_RebuildSceneQuadtree` `d2_InitDefaultBookmarks` `gm_ApplyGameSettings` `d3_SetViewVolume` `gm_UpdateWeatherAndSky` `init_LoadObjektScene` `init_LoadGebaeudeScene` `d2_EnterBuildingObjekt` `d2_StartTutorial` `cm_SendCopyEntityData` | `0x00543d81` |
 | 26 | Round loop | round-loop-ends |  | Teardown | The round loop ended: the player quit, lost, was disconnected or the round limit was reached. |  |  | `0x005446e9` |
-| 27 | Teardown | next |  | Returned | Tutorial and game runtime are shut down and the function returns. |  | `d2_ShowModalMessageBox` `d2_ShutdownTutorial` `gm_ShutdownGameRuntime` | `0x00544747` |
+| 27 | Teardown | next |  | Returned | Tutorial and game runtime are shut down and the function returns. |  | `sv_MessageBox` `d2_ShutdownTutorial` `gm_ShutdownGameRuntime` | `0x00544747` |
 
 ## Events
 
@@ -144,7 +144,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `mode` | input | int | 1 |  | gm_ClientModeFlags (0x7747b0). Bits read here: 0x01 new game from a city file, 0x02 load a savegame, 0x04 network game, 0x08 tested with the game clock and the Markt supervisor restart (meaning not named in the code), 0x10 this client also hosts (loads the server DLL), 0x40 load a network savegame, 0x80 tutorial. |
 | `disc_ok` | input | bool | 1 |  | CheckGameDisc() == 1. |
-| `retry` | input | bool | 0 |  | d2_ShowModalMessageBox result of the disc prompt. Nonzero shows the prompt again after one second. |
+| `retry` | input | bool | 0 |  | sv_MessageBox result of the disc prompt. Nonzero shows the prompt again after one second. |
 | `dll_ok` | input | bool | 1 |  | LoadLibraryA(nt_ServerDllPath), GetProcAddress("Init") and Init(nt_LocalSessionInfo) all succeeded. |
 | `lobby_cancel` | input | bool | 0 |  | d2_RunNetLobbySetup() returned nonzero. |
 | `load_ok` | input | bool | 1 |  | ls_LoadSavegame() result for the city file or the savegame. |

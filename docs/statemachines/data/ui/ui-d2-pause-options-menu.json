@@ -304,7 +304,7 @@
       ],
       "src": "d2_RunPauseOptionsMenu:91",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ConfirmTextIdMessageBox",
         "cm_SendQuitGameCommand",
         "cm_GetCommandStatus",

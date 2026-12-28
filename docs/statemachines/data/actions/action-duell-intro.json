@@ -176,7 +176,7 @@
         "d2_CreateActionPopupSlot",
         "sb_PlayByName",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_BuildPersonStatusDesc",
         "d2_DrawPersonTile",
         "gm_AddTime"

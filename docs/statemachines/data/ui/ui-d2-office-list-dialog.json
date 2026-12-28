@@ -218,7 +218,7 @@
       "guard": "sel",
       "src": "0x005cae1f",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_DrawOfficeCandidateGrid",
         "d2_DrawPersonCardGrid"
       ],
@@ -229,7 +229,7 @@
       "to": "list",
       "src": "0x005cae1f",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_DrawOfficeCandidateGrid",
         "d2_DrawPersonCardGrid"
       ],

@@ -35,16 +35,16 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Empty | `0` | initial | The position is vacant. Name label shows the text at 0x14abc28, value label is blank. |  |
-| 1 Staffed | `1` | normal | A mercenary holds the position; the row shows him and how he stands towards the employer. Portrait, name from gm_FormatEntityTitleAndName and a gauge fed by gm_GetEntityRelation. |  |
+| 1 Staffed | `1` | normal | A mercenary holds the position; the row shows him and how he stands towards the employer. Portrait, name from io_SpielerName and a gauge fed by gm_GetEntityRelation. |  |
 | 2 Hire pending | `2` | normal | A hiring for this position is under way. Name label shows the text at 0x14abbb0. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Empty | refresh | `has_entity` | 1 Staffed | A mercenary took the vacant position and appears in the row. | `widgets = 1` | `d2_SetForm` `d2_AddElementToWindow` `gm_FormatEntityTitleAndName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b7fee` |
+| 0 | 0 Empty | refresh | `has_entity` | 1 Staffed | A mercenary took the vacant position and appears in the row. | `widgets = 1` | `d2_SetForm` `d2_AddElementToWindow` `io_SpielerName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b7fee` |
 | 1 | 0 Empty | refresh | `hire_pending` | 2 Hire pending | The player ordered a hiring for this position; the row says so. |  | `d2_SetLabelText` | `0x005b8116` |
-| 2 | 2 Hire pending | refresh | `has_entity` | 1 Staffed | The hiring succeeded and the new mercenary appears. | `widgets = 1` | `d2_SetForm` `d2_AddElementToWindow` `gm_FormatEntityTitleAndName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b7fee` |
+| 2 | 2 Hire pending | refresh | `has_entity` | 1 Staffed | The hiring succeeded and the new mercenary appears. | `widgets = 1` | `d2_SetForm` `d2_AddElementToWindow` `io_SpielerName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b7fee` |
 | 3 | 2 Hire pending | refresh | `!hire_pending` | 0 Empty | The hiring ended without a new mercenary; the row is vacant again. |  | `d2_DestroyElement` `d2_SetLabelText` | `0x005b8182` |
 | 4 | 1 Staffed | refresh | `!has_entity && hire_pending` | 2 Hire pending | The mercenary left and a new hiring is already under way. The diff pass at 0x005b7f29 destroys the widgets of a row whose entity changed. | `widgets = 0` |  | `0x005b8116` |
 | 5 | 1 Staffed | refresh | `!has_entity` | 0 Empty | The mercenary left or was dismissed; the row is vacant again. | `widgets = 0` | `d2_DestroyElement` `d2_SetLabelText` | `0x005b8182` |

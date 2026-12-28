@@ -87,8 +87,8 @@ stateDiagram-v2
 | 7 | Next participant | automatic | `exists == 0` | Next participant | This person is gone. The place is struck off the list. | `i++` | `gm_LookupEntityRecordById` | `0x004e52bd` |
 | 8 | Next participant | automatic | `human` | Player decides | The player is asked and gets a full turn of time. |  |  | `0x004e52fb` |
 | 9 | Next participant | automatic |  | Computer decides | A computer character is asked. |  |  | `0x004e531e` |
-| 10 | Player decides | decided |  | Next participant | The answer of the player appears in the text window. | `i++` | `d2_SetForm` `io_AppendText` | `0x004e5332` |
-| 11 | Computer decides | decided |  | Next participant | The answer of the computer character appears in the text window. | `i++` | `d2_SetForm` `io_AppendText` | `0x004e5332` |
+| 10 | Player decides | decided |  | Next participant | The answer of the player appears in the text window. | `i++` | `d2_SetForm` `io_Text` | `0x004e5332` |
+| 11 | Computer decides | decided |  | Next participant | The answer of the computer character appears in the text window. | `i++` | `d2_SetForm` `io_Text` | `0x004e5332` |
 | 12 | Host plays the AI | decided | `local_takes_part` | Own decision | The host has sent the answers of the computer characters. Other machines skip this part. |  | `gm_LookupEntityRecordById` `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` `d2_AppendPendingPlayerNames` `main_RunFrameLoop` | `0x004e54e8` |
 | 13 | Host plays the AI | decided |  | Waiting for the others | The local player only watches this event. |  |  | `0x004e5527` |
 | 14 | Own decision | decided |  | Waiting for the others | The own answer goes out to all machines. |  | `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` | `0x004e55bd` |

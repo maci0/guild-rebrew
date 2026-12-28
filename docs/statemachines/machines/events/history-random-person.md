@@ -64,8 +64,8 @@ stateDiagram-v2
 | 7 | Walking the people list | next-person | `left > 1` | Walking the people list | This person does not fit and the search goes on. | `left = left - 1` |  | `hst_HandleRndGildenmeister:75` |
 | 8 | Walking the people list | next-person | `npc_found \|\| (fits && who == 2)` | Person found | The whole list was searched without a fitting player, so the reserve computer character is used. | `left = 0` |  | `hst_HandleRndGildenmeister:117` |
 | 9 | Walking the people list | next-person |  | Nobody fits | Nobody in town fits the placeholder. | `left = 0`<br>returns `0` |  | `hst_HandleRndGildenmeister:120` |
-| 10 | Person found | automatic | `mode == 0` | Name written | The person is remembered in the slot so that later text and commands can refer to him. | `saved = 1`<br>returns `1` | `io_FormatTextBuffer` | `hst_HandleRndGildenmeister:124` |
-| 11 | Person found | automatic |  | Name written | The person is named once and not remembered. | returns `1` | `io_FormatTextBuffer` | `hst_HandleRndGildenmeister:127` |
+| 10 | Person found | automatic | `mode == 0` | Name written | The person is remembered in the slot so that later text and commands can refer to him. | `saved = 1`<br>returns `1` | `io_sprintf` | `hst_HandleRndGildenmeister:124` |
+| 11 | Person found | automatic |  | Name written | The person is named once and not remembered. | returns `1` | `io_sprintf` | `hst_HandleRndGildenmeister:127` |
 
 ## Events
 

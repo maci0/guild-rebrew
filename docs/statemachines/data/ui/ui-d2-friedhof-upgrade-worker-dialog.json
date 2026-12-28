@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(who) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+      "doc": "sv_MeisterAktiv(who) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "season_ok",
@@ -148,7 +148,7 @@
       ],
       "calls": [
         "gm_GetSeason",
-        "d2_CheckOwnerBlocked",
+        "sv_MeisterAktiv",
         "he_StartHandlungSearch"
       ],
       "doc": "The owner clicks the improve helpers contact.",
@@ -166,7 +166,7 @@
       "to": "refused",
       "guard": "!season_ok || running",
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "d3_EndCameraAndUiMode"
       ],
       "doc": "Wrong season (message 0x413b, skipped when gm_AllEntitiesControllable is set) or an upgrade action 0x8f already runs for this building (message 0x413c). The message is shown and the camera mode ends.",
@@ -188,7 +188,7 @@
       "event": "click-skill1",
       "guard": "!helper_selected",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No helper is selected; a message asks for one.",
       "src": "d2_RunFriedhofUpgradeWorkerDialog:88"
@@ -199,7 +199,7 @@
       "event": "click-skill2",
       "guard": "!helper_selected",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No helper is selected; a message asks for one.",
       "src": "d2_RunFriedhofUpgradeWorkerDialog:88"
@@ -210,7 +210,7 @@
       "event": "click-skill4",
       "guard": "!helper_selected",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No helper is selected; a message asks for one.",
       "src": "d2_RunFriedhofUpgradeWorkerDialog:88"

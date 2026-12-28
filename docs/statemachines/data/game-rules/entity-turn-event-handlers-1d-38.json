@@ -943,7 +943,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity gets a news message about the workers. Nothing else changes.",
-      "src": "rndm_ExPersonalGeschenk:58"
+      "src": "rndm_ExPersonalGeschenk:51"
     },
     {
       "from": "route",

@@ -218,7 +218,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The winner is known and the result page is written from the viewpoint of the local player.",
       "src": "0x004d6493"
@@ -228,7 +228,7 @@
       "to": "participants-page",
       "event": "next",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_DrawCombatParticipants"
       ],
       "doc": "The player has read the result and turns to the list of fighters.",
@@ -239,7 +239,7 @@
       "to": "outcome",
       "event": "next",
       "calls": [
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The player turns to the settlement page.",
       "src": "0x004d6635"
@@ -260,7 +260,7 @@
       "to": "choice-box",
       "guard": "flags == 2 && winnerD && localWon",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowMessageBox"
       ],
       "doc": "The local player conquered a building and is asked what to do with it.",

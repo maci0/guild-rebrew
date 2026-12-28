@@ -76,11 +76,11 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "gm_SumBuildingComponentValues",
         "d2_AddElementToWindow",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetControlText",
         "d2_AddWindowValueGauge",
         "d2_SetElementValue"
@@ -118,9 +118,9 @@
       "to": "explain",
       "event": "label-click",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetFormControlsEnabled",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The dialog is hidden and the explanation for the clicked effect is shown.",
       "src": "0x005c3bc4"

@@ -79,7 +79,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_BuildDependencyDiagram"
       ],
       "doc": "The diagram form opens in the screen center. The game tick is remembered and the title names the building or the good.",

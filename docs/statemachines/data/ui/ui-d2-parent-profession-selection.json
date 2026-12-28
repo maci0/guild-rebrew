@@ -228,7 +228,7 @@
       "src": "0x0053c8b0",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d3_FreeObjectAnimation",
         "d3t_SetObject"
       ],

@@ -349,7 +349,7 @@
     "reason": "Primary source of ui-d2-graphics-options."
   },
   {
-    "functions": ["d2_ShowGreenMessageBox"],
+    "functions": ["sv_MessageBoxGreen"],
     "verdict": "machine",
     "machine": "ui-d2-green-message-box",
     "reason": "Primary source of ui-d2-green-message-box."
@@ -373,7 +373,7 @@
     "reason": "Primary source of ui-d2-show-mission-dialog."
   },
   {
-    "functions": ["d2_ShowModalMessageBox"],
+    "functions": ["sv_MessageBox"],
     "verdict": "machine",
     "machine": "ui-d2-modal-message-box",
     "reason": "Primary source of ui-d2-modal-message-box."

@@ -44,7 +44,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Owner allowed? |  | choice | The owner check decides whether the dialog opens at all. |  |
-| Not opened |  | final | The building's master runs the business, so the training form does not open; d2_CheckOwnerBlocked shows message 0x78 with the master's name instead. |  |
+| Not opened |  | final | The building's master runs the business, so the training form does not open; sv_MeisterAktiv shows message 0x78 with the master's name instead. |  |
 | No row selected |  | normal | The rows are shown and no selection is pending. A right click now closes the dialog. |  |
 | Rows selected |  | normal | At least one display counter is in use. A right click or the reset button only clears the row element values and the counters. |  |
 | Closed |  | final | The form is destroyed and the camera mode ends. |  |
@@ -53,8 +53,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Owner allowed? | The player opens the training in the guild. |  | `d2_CheckOwnerBlocked` | `d2_RunDiebesgildeTraining:6` |
-| 1 | Owner allowed? | automatic | `owner_blocked` | Not opened | The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it. |  | `gm_FindBuildingOwner` `d2_ShowModalMessageBox` | `d2_RunDiebesgildeTraining:6` |
+| 0 | Not open | open |  | Owner allowed? | The player opens the training in the guild. |  | `sv_MeisterAktiv` | `d2_RunDiebesgildeTraining:6` |
+| 1 | Owner allowed? | automatic | `owner_blocked` | Not opened | The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it. |  | `gm_FindBuildingOwner` `sv_MessageBox` | `d2_RunDiebesgildeTraining:6` |
 | 2 | Owner allowed? | automatic |  | No row selected | The form locations\diebesgilde\diebesgilde_trainieren appears with fresh rows. |  | `d2_LoadForm` `d2_ResetTrainingRows` `d2_SetOverlayAnimation` | `d2_RunDiebesgildeTraining:7` |
 | 3 | No row selected | select-row |  | Rows selected | The player ticks a training row. |  | `d2_UpdateTrainingRows` | `d2_RunDiebesgildeTraining:11` |
 | 4 | Rows selected | select-row |  | Rows selected | The player ticks another row. |  | `d2_UpdateTrainingRows` | `d2_RunDiebesgildeTraining:11` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 
 ## Sources
 

@@ -92,7 +92,7 @@
         "notices = first_found + second_found"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "he_FreeAction"
       ],

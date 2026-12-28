@@ -121,7 +121,7 @@
         "gm_RandomMod",
         "gm_GetSeasonPrice",
         "cm_SendSellObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
@@ -140,7 +140,7 @@
         "gm_fn_Objekt",
         "he_FreeAction"
       ],
-      "src": "he_RunPersonalStehlen:77",
+      "src": "he_RunPersonalStehlen:71",
       "doc": "No theft: the employee is gone or content enough, or the storage is missing or empty."
     }
   ],

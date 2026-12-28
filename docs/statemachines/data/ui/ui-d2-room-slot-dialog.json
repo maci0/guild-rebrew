@@ -143,7 +143,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The form is loaded and gets its heading."
     },
@@ -156,7 +156,7 @@
       ],
       "src": "d2_RunRoomSlotDialog:30",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "Room type 0x116 has a single slot kind. It is offered unless the building type's limit for it is reached."
@@ -170,7 +170,7 @@
       ],
       "src": "d2_RunRoomSlotDialog:15",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "Other rooms have two slot kinds. Each is offered unless the building type's limit for that kind is reached."

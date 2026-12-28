@@ -53,7 +53,7 @@ stateDiagram-v2
 | 3 | 1 Searching | step | `workers == 0` | Freed | No workers: freed without releasing slots. |  | `he_FreeAction` | `he_RunVorkommenSuchen:14` |
 | 4 | 1 Searching | step | `!due` | 1 Searching | The workers are still searching; the due time has not come. |  |  | `he_RunVorkommenSuchen:17` |
 | 5 | 1 Searching | step | `!building_ok` | -1/-2 Cancel requested | The workers' building no longer exists, so the search ends without goods. action_state = -1, handled on the next call. |  | `gm_ResolveEntityById` | `he_RunVorkommenSuchen:22` |
-| 6 | 1 Searching | step |  | Freed | The workers come back with goods and the owner is told. Amount = (random below v + v) * workers with v = 40 * prototype field +0x36 of object f_ac. Message 0x1bb8, icon 0x5f1, sound _NACHRICHTEN_HS_08. The workers are reassigned to the building. | `credited = 1` | `gm_ResolveEntityById` `gm_RandomMod` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunVorkommenSuchen:59` |
+| 6 | 1 Searching | step |  | Freed | The workers come back with goods and the owner is told. Amount = (random below v + v) * workers with v = 40 * prototype field +0x36 of object f_ac. Message 0x1bb8, icon 0x5f1, sound _NACHRICHTEN_HS_08. The workers are reassigned to the building. | `credited = 1` | `gm_ResolveEntityById` `gm_RandomMod` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunVorkommenSuchen:59` |
 
 ## Events
 

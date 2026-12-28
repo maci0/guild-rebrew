@@ -29,7 +29,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "d2_ShowModalMessageBox(buf, 0x101) != 0."
+   "doc": "sv_MessageBox(buf, 0x101) != 0."
   },
   {
    "name": "sold",
@@ -91,8 +91,8 @@
    "event": "call",
    "calls": [
     "eval_ObjektPreis2Credits",
-    "io_FormatTextBuffer",
-    "d2_ShowModalMessageBox"
+    "io_sprintf",
+    "sv_MessageBox"
    ],
    "src": "d2_SellObjectsDialog:12",
    "doc": "The game offers 40 percent of the combined object value and asks the player to confirm."

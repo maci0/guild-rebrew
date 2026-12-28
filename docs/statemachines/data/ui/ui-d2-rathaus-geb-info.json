@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, price, town) returned nonzero."
+      "doc": "sv_CompareSpielerWaehrung(player, price, town) returned nonzero."
     },
     {
       "name": "close_requested",
@@ -145,7 +145,7 @@
         "entered = 1"
       ],
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "d2_EnterBuildingObjekt"
       ],
       "doc": "The player clicks a building that belongs to someone else and has enough money for it. The game enters that building.",
@@ -157,9 +157,9 @@
       "event": "row-click",
       "guard": "!own_building",
       "calls": [
-        "gm_CheckEntityStock"
+        "sv_CompareSpielerWaehrung"
       ],
-      "doc": "The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays.",
+      "doc": "The player clicks a foreign building but has less money than its price (action +0xb0). sv_CompareSpielerWaehrung shows message 0x75 and the list stays.",
       "src": "d2_OpenRathausGebInfo:76"
     },
     {

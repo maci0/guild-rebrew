@@ -93,14 +93,14 @@
       ],
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CreateWindowScrollbar",
         "d2_AddElementToWindow",
         "d2_FormatWorkerFullName",
         "d2_FormatCandidateRolePair",
         "d2_ShowTxt",
         "d2_SetElementFont",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_DrawSegmentedBar"
       ],
       "doc": "Candidates whose id is not -1 are collected and drawn. Showing the same group again keeps the scroll position.",
@@ -111,8 +111,8 @@
       "to": "empty-info",
       "guard": "slot_empty",
       "calls": [
-        "io_FormatTextBuffer",
-        "io_AppendText"
+        "io_sprintf",
+        "io_Text"
       ],
       "doc": "Nobody occupies the selected slot, so only the 'free' text is shown.",
       "src": "0x0058b7ff"
@@ -126,9 +126,9 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_FormatWorkerFullName",
-        "io_AppendText",
+        "io_Text",
         "d2_AddWindowTextButton",
         "d2_SetElementWidth"
       ],
@@ -140,9 +140,9 @@
       "to": "occupied-info",
       "calls": [
         "gm_LookupEntityRecordById",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_FormatWorkerFullName",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The slot is occupied and the picker is view only. The name comes from the entity record or, if that is gone, from the matching candidate row.",
       "src": "0x0058b92d"

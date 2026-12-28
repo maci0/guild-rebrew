@@ -120,7 +120,7 @@
         "cm_RequestMoveObjekt",
         "cm_SendCreateAction0x38",
         "cm_RequestChangeBits",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"

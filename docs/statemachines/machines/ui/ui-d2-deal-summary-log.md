@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `due && pending && has_targets` | Result shown | A pending row with targets: each building is listed with text 0x406d (with owner) or 0x406c (city owned), and wording 0x4071, 0x4072 or 0x4073 by hit kind and strength. The row is marked done with -1. |  | `gm_ResolveEntityById` `io_AppendText` `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog:20` |
-| 1 | any state | update | `due && pending` | Result shown | A pending row without any target: text 0x406e is shown and the row is marked done. |  | `io_AppendText` `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog:54` |
+| 0 | any state | update | `due && pending && has_targets` | Result shown | A pending row with targets: each building is listed with text 0x406d (with owner) or 0x406c (city owned), and wording 0x4071, 0x4072 or 0x4073 by hit kind and strength. The row is marked done with -1. |  | `gm_ResolveEntityById` `io_Text` `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog:20` |
+| 1 | any state | update | `due && pending` | Result shown | A pending row without any target: text 0x406e is shown and the row is marked done. |  | `io_Text` `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog:54` |
 | 2 | Result shown | update | `due` | Box hidden | Nothing is pending at the next refresh, so the box is hidden. |  | `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog:63` |
 | 3 | Box hidden | update |  | Box hidden | No shot result is waiting, so the box stays hidden. |  |  | `d2_UpdateDealSummaryLog:10` |
 | 4 | Result shown | update |  | Result shown | The refresh interval has not passed, the text stays. |  |  | `d2_UpdateDealSummaryLog:10` |

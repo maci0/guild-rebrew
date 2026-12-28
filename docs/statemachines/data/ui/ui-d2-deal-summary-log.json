@@ -66,7 +66,7 @@
       "guard": "due && pending && has_targets",
       "calls": [
         "gm_ResolveEntityById",
-        "io_AppendText",
+        "io_Text",
         "d2_SetFormVisibility"
       ],
       "doc": "A pending row with targets: each building is listed with text 0x406d (with owner) or 0x406c (city owned), and wording 0x4071, 0x4072 or 0x4073 by hit kind and strength. The row is marked done with -1.",
@@ -78,7 +78,7 @@
       "event": "update",
       "guard": "due && pending",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_SetFormVisibility"
       ],
       "doc": "A pending row without any target: text 0x406e is shown and the row is marked done.",

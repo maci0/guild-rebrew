@@ -186,7 +186,7 @@
     "machine": "ui-d2-message-filter-mask"
   },
   {
-    "functions": ["d2_TurnBookPages"],
+    "functions": ["sv_ChangeBookPage"],
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
     "reason": "Moves the visible pair of pages and starts the page turn animation."
@@ -325,7 +325,7 @@
     "machine": "ui-d2-produktion-slot-tile"
   },
   {
-    "functions": ["d2_UpdateProgressOverlay"],
+    "functions": ["sv_HandleLoadingProgress"],
     "verdict": "machine",
     "machine": "ui-d2-progress-overlay"
   },
@@ -627,7 +627,7 @@
     "reason": "Jump table on scancode, read from GOLDTL bytes."
   },
   {
-    "functions": ["d2_OpenJournalBook"],
+    "functions": ["sv_OpenBook"],
     "verdict": "machine",
     "machine": "ui-journal-book-open",
     "reason": "Book record creation with per page form loop and failure exits."

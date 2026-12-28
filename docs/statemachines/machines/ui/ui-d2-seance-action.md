@@ -64,9 +64,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Grave slot check | The game looks for the player's rented grave in this building. | `ap_paid = 0`<br>`bit_requested = 0`<br>`msgbox = 0` | `gv_FindSlotEntryFiltered` | `0x0058eea5` |
-| 1 | Grave slot check | automatic | `!slot_found` | Rejected | No rented grave was found, so a message box explains that the seance is not possible. Branch to 0x58eff9, call at 0x58f002. | `msgbox = 1` | `d2_ShowModalMessageBox` | `0x0058eeb1` |
+| 1 | Grave slot check | automatic | `!slot_found` | Rejected | No rented grave was found, so a message box explains that the seance is not possible. Branch to 0x58eff9, call at 0x58f002. | `msgbox = 1` | `sv_MessageBox` | `0x0058eeb1` |
 | 2 | Grave slot check | automatic | `!form_ok` | Ended | The grave list could not be built, so the seance ends without a menu. Tail jump at 0x58ef14. |  | `d2_CreateRentAGraveDialog` `d3_EndCameraAndUiMode` | `0x0058ef0a` |
-| 3 | Grave slot check | automatic |  | Seance menu | The grave list is shown and the seance menu starts. |  | `gm_GetEntitySlotIndex` `io_FormatTextBuffer` `d2_CreateRentAGraveDialog` `d2_RunSeanceMenu` | `0x0058ef24` |
+| 3 | Grave slot check | automatic |  | Seance menu | The grave list is shown and the seance menu starts. |  | `gm_GetEntitySlotIndex` `io_sprintf` `d2_CreateRentAGraveDialog` `d2_RunSeanceMenu` | `0x0058ef24` |
 | 4 | Seance menu | menu-cancelled |  | Ended | The player backed out; nothing is charged. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x0058ef3a` |
 | 5 | Seance menu | menu-accepted |  | Charge and dispatch | The player committed to a ritual, is marked as having held a seance (status bit 0x800000, exact meaning not established) and pays the ritual's price in action points. gm_ModifyHealth at 0x58ef93 is skipped when cost is 0 (test at 0x58ef73). | `bit_requested = 1`<br>`ap_paid = cost` | `d2_DestroyForm` `cm_RequestChangeBits` `gm_ModifyHealth` | `0x0058ef67` |
 | 6 | Charge and dispatch | automatic | `kind == 1` | 1 Evidence seance | Ritual 1 was chosen: the evidence seance runs. Call at 0x58efe4. |  | `d2_RunSeanceDialog` | `0x0058efa0` |
@@ -115,5 +115,5 @@ stateDiagram-v2
 ## Notes
 
 - All transitions were read from the GOLDTL listing at 0x0058ee70 (419 bytes). The control flow equals the C body.
-- d2_OpenSeanceDialog sets kind from the pressed ritual button times d2_CheckActionBlocker(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.
+- d2_OpenSeanceDialog sets kind from the pressed ritual button times sv_CompareSpielerAps(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.
 - The only caller is d2_RunFriedhofSeanceMenu.

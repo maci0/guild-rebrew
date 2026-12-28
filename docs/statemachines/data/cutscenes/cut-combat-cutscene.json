@@ -327,7 +327,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_ff_Objekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatCutscene:88",

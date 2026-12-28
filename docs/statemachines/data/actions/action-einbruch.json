@@ -396,7 +396,7 @@
         "gm_LookupEntityRecordById",
         "gm_RandomMod",
         "gm_ConvertUnitsToAmount",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestTransferCurrencyNoKill",
         "cm_BeginPacketFieldDelta",
@@ -477,7 +477,7 @@
         "gm_RandomFloat01",
         "he_HasNoActiveAction0x62",
         "gm_TryRecordCrime",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendRemoveLinkedObject",
         "he_FreeAction"

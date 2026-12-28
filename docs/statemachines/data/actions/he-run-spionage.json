@@ -296,7 +296,7 @@
       "to": "s2",
       "event": "step",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_LookupEntityRecordById",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
@@ -414,7 +414,7 @@
         "report = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],

@@ -196,9 +196,9 @@
         "d2_CreateActionPopupSlot",
         "d2_SetForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "cm_RequestSetEntityLevel",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared.",

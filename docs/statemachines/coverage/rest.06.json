@@ -557,19 +557,19 @@
     "reason": "GOLD: centres a window horizontally (flag 1) and/or vertically (flag 2) on the screen."
   },
   {
-    "functions": ["d2_CheckActionBlocker"],
+    "functions": ["sv_CompareSpielerAps"],
     "verdict": "part-of",
     "machine": "abbitte-action",
     "reason": "Guard shared by the privilege actions: when the actor's action points (+0x194) are below a nonzero cost it shows text 0x74 and returns 0."
   },
   {
-    "functions": ["d2_CheckFundsAndNotify"],
+    "functions": ["sv_CompareInventarBarvermoegen"],
     "verdict": "part-of",
     "machine": "ui-d2-building-upgrade-dialog",
     "reason": "Guard: when the account sum is below a nonzero price it shows text 0x76, 0x77 or 0x75 by container type and returns 0."
   },
   {
-    "functions": ["d2_CheckOwnerBlocked"],
+    "functions": ["sv_MeisterAktiv"],
     "verdict": "part-of",
     "machine": "ui-d2-entfuehrung-start",
     "reason": "Guard: when the building owner has flag 1 in +0x1b4 it names him in text 0x78, shows it and returns 1 (blocked)."
@@ -1116,7 +1116,7 @@
     "reason": "Wrapper that releases the 2D quad vertex buffer through d2_ReleaseQuadVertexBuffer."
   },
   {
-    "functions": ["d2_DestroyScrollPerga"],
+    "functions": ["sv_CloseScrollPerga"],
     "verdict": "part-of",
     "machine": "ui-d2-scroll-perga",
     "reason": "Destroys the scroll parchment form when open and resets its form and top and bottom element ids to -1."

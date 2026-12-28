@@ -150,7 +150,7 @@
       ],
       "src": "d2_RunSeanceItemsDialog:91",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "The spirit does not come. The player gets nothing."
@@ -166,7 +166,7 @@
       "calls": [
         "cm_SendSellObjekt",
         "gm_IncreaseEntityStat",
-        "io_AppendText",
+        "io_Text",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2)."
@@ -180,7 +180,7 @@
       "src": "d2_RunSeanceItemsDialog:80",
       "calls": [
         "cm_RequestMoveCredits",
-        "io_AppendText",
+        "io_Text",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5."

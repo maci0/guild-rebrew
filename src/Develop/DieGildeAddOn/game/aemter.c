@@ -309,7 +309,7 @@ void* gm_StartFilteredEntitySearch(int filter_count, int filter_tag, int filter_
 void* gm_FindNextFilteredEntity(void);
 int gm_RandomMod(unsigned short);
 float gm_RandomFloat01(void);
-void io_FormatTextBuffer(char* buf, int id, ...);
+void io_sprintf(char* buf, int id, ...);
 void he_PostEntityMessage(int id, int message_arg, void* p, int flags, int message_value, void* p6);
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 char* gm_AddObjekt(void);
@@ -336,7 +336,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void gm_GenerateShuffledIndices(int count, int* arr);
 char* gm_FindSlotById(int market_table_index, int item_id);
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind);
-int d2_ShowModalMessageBox(char* text, int arg);
+int sv_MessageBox(char* text, int arg);
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 int cm_SendAssignOffice(CM_ASSIGN_OFFICE_BODY* info);
@@ -3924,7 +3924,7 @@ void amt_NotifyOfficeAppointed(unsigned char* e, int k)
 	if (e[2] != 6 && e[2] != 7 && e[2] != 5) {
 		return;
 	}
-	io_FormatTextBuffer(buf, 0x1c19, *(unsigned short*) e, 0x1c1b, (e[9] != 0 ? 0x27b : 0x253) + k);
+	io_sprintf(buf, 0x1c19, *(unsigned short*) e, 0x1c1b, (e[9] != 0 ? 0x27b : 0x253) + k);
 	for (i = 0; i < 0x300; i++) {
 		if ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4))[i * 0x21c - 2] == 6) {
 			he_PostEntityMessage(
@@ -3964,12 +3964,7 @@ void amt_NotifyOfficeLost(void* entity, int role)
 	}
 	kind = *(char*) ((char*) entity + 2);
 	if (kind == 6 || kind == 7 || kind == 5) {
-		io_FormatTextBuffer(
-			buf,
-			0x1c21,
-			*(unsigned short*) entity,
-			role + (*(char*) ((char*) entity + 9) ? 0x27b : 0x253)
-		);
+		io_sprintf(buf, 0x1c21, *(unsigned short*) entity, role + (*(char*) ((char*) entity + 9) ? 0x27b : 0x253));
 		slot = (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 		do {
 			if (*(char*) (slot - 2) == 6) {
@@ -4901,12 +4896,12 @@ found:
 		gm_ModifyHealth(*(int*) (self + 4), -3);
 		found = gm_RandomMod(3);
 		if (packet[2] == 1) {
-			io_FormatTextBuffer(buf1, (found & 0xffff) + 0x1656, packet[1] + 0x1648);
-			io_FormatTextBuffer(buf2, 0x1655, buf1, firstId * 2 + 0x9a8, secondId * 2 + 0x9a8);
+			io_sprintf(buf1, (found & 0xffff) + 0x1656, packet[1] + 0x1648);
+			io_sprintf(buf2, 0x1655, buf1, firstId * 2 + 0x9a8, secondId * 2 + 0x9a8);
 		}
 		else {
-			io_FormatTextBuffer(buf1, (found & 0xffff) + 0x165a, packet[1] + 0x1648);
-			io_FormatTextBuffer(buf2, 0x1659, buf1, firstId * 2 + 0x9a8, secondId * 2 + 0x9a8);
+			io_sprintf(buf1, (found & 0xffff) + 0x165a, packet[1] + 0x1648);
+			io_sprintf(buf2, 0x1659, buf1, firstId * 2 + 0x9a8, secondId * 2 + 0x9a8);
 		}
 		for (q = (unsigned char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 4;
 			 (int) q < (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x65404;
@@ -4916,7 +4911,7 @@ found:
 			}
 		}
 		if (*(unsigned char*) (self + 2) == 6) {
-			d2_ShowModalMessageBox(buf2, 0x10);
+			sv_MessageBox(buf2, 0x10);
 		}
 	}
 	return 0;
@@ -4982,7 +4977,7 @@ int gm_ExecZunftAufruhr(char* e, int* msg)
 	cm_RequestChangeBits(*(int*) (e + 4), 0x1c8, 4, 0x8000000, 0);
 	if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].entity_type == 7 ||
 		((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].entity_type == 6) {
-		io_FormatTextBuffer(buf, 0x1663, h);
+		io_sprintf(buf, 0x1663, h);
 		he_MessageBoxQuickjump(
 			((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].entity_id,
 			-1,
@@ -4995,7 +4990,7 @@ int gm_ExecZunftAufruhr(char* e, int* msg)
 			""
 		);
 	}
-	io_FormatTextBuffer(buf, 0x1662, h->slot_index.u16, h);
+	io_sprintf(buf, 0x1662, h->slot_index.u16, h);
 	for (i = 0; i < 0x300; i++) {
 		if ((((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 7 ||
 			 ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 6) &&
@@ -5013,8 +5008,8 @@ int gm_ExecZunftAufruhr(char* e, int* msg)
 		}
 	}
 	if (e[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1661, h->slot_index.u16, h);
-		d2_ShowModalMessageBox(buf, 0);
+		io_sprintf(buf, 0x1661, h->slot_index.u16, h);
+		sv_MessageBox(buf, 0);
 	}
 	return 1;
 }
@@ -5068,10 +5063,10 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 		cm_RequestChangeBits(e->entity_id.s32, 0x1c8, 4, 0x10000000, 0);
 		if (f > 0.3f) {
 			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
-				io_FormatTextBuffer(buf, 0x1684);
+				io_sprintf(buf, 0x1684);
 				he_PostEntityMessage(h->entity_id.s32, -1, buf, 0, 0x5fb, "");
 			}
-			io_FormatTextBuffer(buf, 0x1682, h->entity_index.u16, h->entity_index.u16);
+			io_sprintf(buf, 0x1682, h->entity_index.u16, h->entity_index.u16);
 			p = (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 			do {
 				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != e->entity_id.s32) {
@@ -5080,16 +5075,16 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 				p += 0x21c;
 			} while ((int) p < (int) ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x65400));
 			if (e->entity_state.c == 6) {
-				io_FormatTextBuffer(buf, 0x1680, h->entity_index.u16, h->entity_index.u16);
-				d2_ShowModalMessageBox(buf, 0);
+				io_sprintf(buf, 0x1680, h->entity_index.u16, h->entity_index.u16);
+				sv_MessageBox(buf, 0);
 			}
 		}
 		else {
 			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
-				io_FormatTextBuffer(buf, 0x1685);
+				io_sprintf(buf, 0x1685);
 				he_PostEntityMessage(h->entity_id.s32, -1, buf, 0, 0x5fb, "");
 			}
-			io_FormatTextBuffer(buf, 0x1683, h->entity_index.u16, h->entity_index.u16);
+			io_sprintf(buf, 0x1683, h->entity_index.u16, h->entity_index.u16);
 			p = (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 			do {
 				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != e->entity_id.s32) {
@@ -5098,8 +5093,8 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 				p += 0x21c;
 			} while ((int) p < (int) ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x65400));
 			if (e->entity_state.c == 6) {
-				io_FormatTextBuffer(buf, 0x1681, h->entity_index.u16, h->entity_index.u16);
-				d2_ShowModalMessageBox(buf, 0);
+				io_sprintf(buf, 0x1681, h->entity_index.u16, h->entity_index.u16);
+				sv_MessageBox(buf, 0);
 			}
 		}
 		return sign;
@@ -5130,7 +5125,7 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 		gm_ModifyHealth(e->entity_id.s32, -8);
 		cm_RequestChangeBits(e->entity_id.s32, 0x1c8, 4, 0x10000000, 0);
 		if (f > 0.3f) {
-			io_FormatTextBuffer(buf, 0x167a, target[1] + 0x1663);
+			io_sprintf(buf, 0x167a, target[1] + 0x1663);
 			p = (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 			do {
 				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != e->entity_id.s32) {
@@ -5139,12 +5134,12 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 				p += 0x21c;
 			} while ((int) p < (int) ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x65400));
 			if (e->entity_state.c == 6) {
-				io_FormatTextBuffer(buf, 0x1678, target[1] + 0x1663);
-				d2_ShowModalMessageBox(buf, 0);
+				io_sprintf(buf, 0x1678, target[1] + 0x1663);
+				sv_MessageBox(buf, 0);
 			}
 		}
 		else {
-			io_FormatTextBuffer(buf, 0x167b, target[1] + 0x1663);
+			io_sprintf(buf, 0x167b, target[1] + 0x1663);
 			p = (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 			do {
 				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != e->entity_id.s32) {
@@ -5153,8 +5148,8 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 				p += 0x21c;
 			} while ((int) p < (int) ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x65400));
 			if (e->entity_state.c == 6) {
-				io_FormatTextBuffer(buf, 0x1679, target[1] + 0x1663);
-				d2_ShowModalMessageBox(buf, 0);
+				io_sprintf(buf, 0x1679, target[1] + 0x1663);
+				sv_MessageBox(buf, 0);
 			}
 		}
 	}
@@ -5192,8 +5187,8 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 		gm_ModifyHealth(e->entity_id.s32, -8);
 		cm_RequestChangeBits(e->entity_id.s32, 0x1c8, 4, 0x10000000, 0);
 		if (f > 0.3f) {
-			io_FormatTextBuffer(buf, 0x1672, target[1] + 0x1663);
-			io_FormatTextBuffer(buf2, 0x1670, target[1] + 0x1663);
+			io_sprintf(buf, 0x1672, target[1] + 0x1663);
+			io_sprintf(buf2, 0x1670, target[1] + 0x1663);
 			p = (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 			do {
 				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != e->entity_id.s32) {
@@ -5209,14 +5204,14 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 				p += 0x21c;
 			} while ((int) p < (int) ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x65400));
 			if (e->entity_state.c == 6) {
-				io_FormatTextBuffer(buf, 0x166e, target[1] + 0x1663);
-				d2_ShowModalMessageBox(buf, 0);
+				io_sprintf(buf, 0x166e, target[1] + 0x1663);
+				sv_MessageBox(buf, 0);
 				return sign;
 			}
 		}
 		else {
-			io_FormatTextBuffer(buf, 0x1673, target[1] + 0x1663);
-			io_FormatTextBuffer(buf2, 0x1671, target[1] + 0x1663);
+			io_sprintf(buf, 0x1673, target[1] + 0x1663);
+			io_sprintf(buf2, 0x1671, target[1] + 0x1663);
 			p = (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 			do {
 				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != e->entity_id.s32) {
@@ -5232,8 +5227,8 @@ unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 				p += 0x21c;
 			} while ((int) p < (int) ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + 0x65400));
 			if (e->entity_state.c == 6) {
-				io_FormatTextBuffer(buf, 0x166f, target[1] + 0x1663);
-				d2_ShowModalMessageBox(buf, 0);
+				io_sprintf(buf, 0x166f, target[1] + 0x1663);
+				sv_MessageBox(buf, 0);
 			}
 		}
 	}
@@ -5476,10 +5471,10 @@ void amt_NotifyLowRankEligibility(ENTITY_SLOT* entity)
 		return;
 	}
 	memset(buf, 0, 0x800);
-	io_FormatTextBuffer(buf, 0x13ac);
+	io_sprintf(buf, 0x13ac);
 	if (n > 0) {
 		for (i = 0; i < n; i++) {
-			io_FormatTextBuffer(buf + strlen(buf), (int) "%s$A", *(int*) (items + i * 0xc) + 0x253);
+			io_sprintf(buf + strlen(buf), (int) "%s$A", *(int*) (items + i * 0xc) + 0x253);
 		}
 	}
 	he_PostEntityMessage(entity->entity_id.s32, -1, buf, 1, 0x5ec, (void*) 0);

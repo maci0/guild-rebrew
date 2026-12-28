@@ -406,7 +406,7 @@
       "calls": [
         "gm_RandomMod",
         "gm_StartFilteredEntitySearch",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowMessageBox",
         "cut_PlunderBuildingCarts"
       ],
@@ -422,7 +422,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatStartDialog:237",

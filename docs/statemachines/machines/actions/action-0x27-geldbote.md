@@ -47,7 +47,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Being created | create | `building_found` | 0 In transit | The messenger sets off. The money will arrive in 24 hours. |  | `gm_GetBuildingTechEffect` `gm_AddTime` | `he_StartAction0x27:8` |
 | 1 | Being created | create |  | Freed | The building that should receive the money does not exist, so no messenger is sent. |  | `he_FreeAction` | `he_StartAction0x27:13` |
-| 2 | 0 In transit | tick | `building_found` | Freed | The messenger arrives: the owner reads how much money came from which town and the amount is booked. | `delivered = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSellObjekt` `he_FreeAction` | `he_RunAction0x27:8` |
+| 2 | 0 In transit | tick | `building_found` | Freed | The messenger arrives: the owner reads how much money came from which town and the amount is booked. | `delivered = 1` | `io_sprintf` `he_PostEntityMessage` `cm_SendSellObjekt` `he_FreeAction` | `he_RunAction0x27:8` |
 | 3 | 0 In transit | tick |  | Freed | Building gone: free without delivery. |  | `he_FreeAction` | `he_RunAction0x27:34` |
 | 4 | 0 In transit | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x27 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 5 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x27:38` |

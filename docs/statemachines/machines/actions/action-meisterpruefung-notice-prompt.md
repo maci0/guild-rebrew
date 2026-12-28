@@ -51,7 +51,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:12` |
-| 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is shown the offer. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` | `he_RunMeisterpruefungNoticePrompt:23` |
+| 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is shown the offer. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` | `he_RunMeisterpruefungNoticePrompt:23` |
 | 2 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer within two hours. The popup closes and the offer counts as not accepted. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNoticePrompt:26` |
 | 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The popup window disappeared without an answer, so the action goes back and opens it again. |  |  | `he_RunMeisterpruefungNoticePrompt:32` |
 | 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungNoticePrompt:35` |

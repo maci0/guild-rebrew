@@ -207,7 +207,7 @@ void d3r_WorldNormal(int, const void*, void*);
 int d2_GetControlValue(int);
 int d2_SetForm(int, int);
 void d2_SetFormVisibility(int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 float gm_CalcArtilleryVolleyCost(int, int, int);
 void gm_GetArtilleryLimits(char*, int*, int*);
 void d2_SetElementValue(int, ...);
@@ -215,7 +215,7 @@ void d2_SetElementEnabled(int, int);
 int gm_CanFireCannonShot(char*, int, int, int, int*, int*);
 float gm_GetNormalizedWeatherStrength(void);
 void d2_SetElementFont(int, int);
-void io_FormatTextBuffer(char*, char*, ...);
+void io_sprintf(char*, char*, ...);
 int gm_GetSeasonTreasury(char*, unsigned char);
 int gm_SendCannonVolleys(
 	char* a0,
@@ -1057,18 +1057,18 @@ void d2_UpdateDealSummaryLog(char* w)
 				}
 			}
 			if (j != 0) {
-				io_AppendText((char*) ((int) "$A"));
+				io_Text((char*) ((int) "$A"));
 			}
 			else {
-				io_AppendText((char*) ((int) "$C"));
+				io_Text((char*) ((int) "$C"));
 			}
 			if (o->slot_index.u16 != 0xffff &&
 				&((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[o->slot_index.u16] !=
 					((ENTITY_RECORD*) gm_CityEntity)) {
-				io_AppendText((char*) (0x406d), o->slot_index.u16, o, msg);
+				io_Text((char*) (0x406d), o->slot_index.u16, o, msg);
 			}
 			else {
-				io_AppendText((char*) (0x406c), o, msg);
+				io_Text((char*) (0x406c), o, msg);
 			}
 			cnt++;
 		}
@@ -1081,8 +1081,8 @@ void d2_UpdateDealSummaryLog(char* w)
 		if (d2_DealSummaryDirty != 0) {
 			d2_DealSummaryDirty = 0;
 			((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].state = -1;
-			io_AppendText((char*) ((int) "$C"));
-			io_AppendText((char*) (0x406e));
+			io_Text((char*) ((int) "$C"));
+			io_Text((char*) (0x406e));
 			d2_SetFormVisibility(*(int*) (w + 0x74), 1);
 			return;
 		}
@@ -1141,7 +1141,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementValue(panel->f_ac, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
 	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (cannon + 8 + panel->f_a0 * 4) * 100.0f), 1);
 	d2_SetForm(panel->f_c0, 2);
-	io_AppendText((char*) ((int) &str_dollar_C));
+	io_Text((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
@@ -1149,7 +1149,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(text, "%T %a", gold_cost, ap_cost);
+	io_sprintf(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
@@ -1171,7 +1171,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(
+	io_sprintf(
 		text,
 		"%T %a",
 		gm_GetSeasonTreasury(
@@ -1253,7 +1253,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementValue(panel->f_ac, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
 	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (cannon + 8 + panel->f_a0 * 4) * 100.0f), 1);
 	d2_SetForm(panel->f_c0, 2);
-	io_AppendText((char*) ((int) &str_dollar_C));
+	io_Text((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
@@ -1261,7 +1261,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(text, "%T %a", gold_cost, ap_cost);
+	io_sprintf(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
@@ -1283,7 +1283,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(
+	io_sprintf(
 		text,
 		"%T %a",
 		gm_GetSeasonTreasury(

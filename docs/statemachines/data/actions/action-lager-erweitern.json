@@ -177,7 +177,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_FindBuildingOwner",
         "gm_FindBuildingPrimarySlot",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],

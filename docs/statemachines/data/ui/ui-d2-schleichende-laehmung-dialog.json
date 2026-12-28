@@ -35,14 +35,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local slot, price, town) is nonzero."
+      "doc": "sv_CompareSpielerWaehrung(local slot, price, town) is nonzero."
     },
     {
       "name": "points_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(local slot, 0x10) returns 1."
+      "doc": "sv_CompareSpielerAps(local slot, 0x10) returns 1."
     },
     {
       "name": "no_assassin",
@@ -187,8 +187,8 @@
       ],
       "src": "0x0058a71c",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The victim is already the target of this action (kind 0x9b), so a message box says so and nothing is ordered. This test runs before the null test and reads the word at target+0."
     },
@@ -210,7 +210,7 @@
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "d2_InitWindowBounds",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The price is worked out from both fortunes and the offer is shown."
@@ -235,8 +235,8 @@
       ],
       "src": "0x0058a8ac",
       "calls": [
-        "gm_CheckEntityStock",
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerWaehrung",
+        "sv_CompareSpielerAps",
         "he_HasNoActiveAssassinAction",
         "gm_GetEntityTableEntry",
         "cm_RequestTransferCurrencyNoKill",
@@ -252,12 +252,12 @@
       "event": "confirm",
       "src": "0x0058a86f",
       "calls": [
-        "gm_CheckEntityStock",
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerWaehrung",
+        "sv_CompareSpielerAps",
         "he_HasNoActiveAssassinAction",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
-      "doc": "The player accepts but lacks money or action points, or an assassination is already running from this building. Nothing is paid or sent and the dialog stays open. Each failed check shows its own message box from inside the checker: gm_CheckEntityStock text 0x75, d2_CheckActionBlocker text 0x74, he_HasNoActiveAssassinAction the text at he_AssassinActionActiveMessage."
+      "doc": "The player accepts but lacks money or action points, or an assassination is already running from this building. Nothing is paid or sent and the dialog stays open. Each failed check shows its own message box from inside the checker: sv_CompareSpielerWaehrung text 0x75, sv_CompareSpielerAps text 0x74, he_HasNoActiveAssassinAction the text at he_AssassinActionActiveMessage."
     },
     {
       "from": "open",

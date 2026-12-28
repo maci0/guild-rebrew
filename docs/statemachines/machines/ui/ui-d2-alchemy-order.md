@@ -46,7 +46,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Applicant selected |  | initial | The player picked one of the offered alchemists in the alchemist contract dialog. |  |
-| Money and workshop check |  | choice | Without enough money the player only gets the money notice from gm_CheckEntityStock. A player who already employs an alchemist gets a notice instead of the question. |  |
+| Money and workshop check |  | choice | Without enough money the player only gets the money notice from sv_CompareSpielerWaehrung. A player who already employs an alchemist gets a notice instead of the question. |  |
 | Already under contract notice |  | normal | A message box with one button (style 0x100) shows text 0x4048 "You already have an alchemist under contract." |  |
 | Confirm hiring |  | normal | A yes or no box asks "Do you want to engage >%s %s<?" (text 0x4044) with the alchemist's name: a first name from texts 0x417a.. (row of the slot, e.g. Arminius) and an epithet from texts 0x4193.. (column, e.g. the Wise). |  |
 | Waiting for the command |  | normal | The hiring command is on its way. The screen runs with frame mask 0x20007 until it has a status. |  |
@@ -57,10 +57,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Applicant selected | order |  | Money and workshop check | The dialog asks to hire the selected alchemist. | `ret = 0` | `ahm_GetWorkshopOwner` `gm_CheckEntityStock` | `d2_DispatchAlchemyOrder:7` |
-| 1 | Money and workshop check | automatic | `!can_pay` | Nobody hired | The player cannot pay the price. gm_CheckEntityStock shows message box text 0x75 with the amount, and the function returns 0 without asking. |  |  | `d2_DispatchAlchemyOrder:9` |
-| 2 | Money and workshop check | automatic | `workshop_busy` | Already under contract notice | The country seat (building class 0x1e) already has an alchemist bound through its field +0x65. |  | `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder:14` |
-| 3 | Money and workshop check | automatic |  | Confirm hiring | Hiring is possible, so the player is asked to confirm it. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder:17` |
+| 0 | Applicant selected | order |  | Money and workshop check | The dialog asks to hire the selected alchemist. | `ret = 0` | `ahm_GetWorkshopOwner` `sv_CompareSpielerWaehrung` | `d2_DispatchAlchemyOrder:7` |
+| 1 | Money and workshop check | automatic | `!can_pay` | Nobody hired | The player cannot pay the price. sv_CompareSpielerWaehrung shows message box text 0x75 with the amount, and the function returns 0 without asking. |  |  | `d2_DispatchAlchemyOrder:9` |
+| 2 | Money and workshop check | automatic | `workshop_busy` | Already under contract notice | The country seat (building class 0x1e) already has an alchemist bound through its field +0x65. |  | `sv_MessageBox` | `d2_DispatchAlchemyOrder:14` |
+| 3 | Money and workshop check | automatic |  | Confirm hiring | Hiring is possible, so the player is asked to confirm it. |  | `io_sprintf` `sv_MessageBox` | `d2_DispatchAlchemyOrder:17` |
 | 4 | Already under contract notice | answered |  | Nobody hired | The player closed the notice. |  |  | `d2_DispatchAlchemyOrder:41` |
 | 5 | Confirm hiring | answered | `!confirmed` | Nobody hired | The player answered no, so nobody is hired and nothing is charged. |  |  | `d2_DispatchAlchemyOrder:23` |
 | 6 | Confirm hiring | answered | `command_valid` | Waiting for the command | The player answered yes and the hiring command was queued. |  | `ahm_DispatchAlchemistCommand` | `d2_DispatchAlchemyOrder:24` |
@@ -81,9 +81,9 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, cost, town) is nonzero. When it is zero, gm_CheckEntityStock itself has already shown message box text 0x75 (not enough money). |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(local player, cost, town) is nonzero. When it is zero, sv_CompareSpielerWaehrung itself has already shown message box text 0x75 (not enough money). |
 | `workshop_busy` | input | bool | 0 |  | ahm_GetWorkshopOwner(building) is not null: the country seat already has an alchemist under contract. |
-| `confirmed` | input | bool | 1 |  | d2_ShowModalMessageBox(question, 1) returned nonzero. |
+| `confirmed` | input | bool | 1 |  | sv_MessageBox(question, 1) returned nonzero. |
 | `command_valid` | input | bool | 1 |  | ahm_DispatchAlchemistCommand returned an id other than -1. |
 | `status` | input | int | 1 | 0 = 0 pending, 1 = 1 accepted, 2 = other: refused | cm_GetCommandStatus(id). |
 | `ret` | output | bool | 0 |  | Return value: 1 when the alchemist was hired and paid. |

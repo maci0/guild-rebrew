@@ -47,7 +47,7 @@
     "reason": "Reads two fields of the tutorial state record (index 16 values 2 and 3) and turns the book pages forward or back. Changes no tutorial state."
   },
   {
-    "functions": ["d2_AppendPlaceholderMarkup"],
+    "functions": ["io_TextFake"],
     "verdict": "machine",
     "machine": "ui-d2-placeholder-markup-dispatch",
     "reason": "Primary source of ui-d2-placeholder-markup-dispatch."

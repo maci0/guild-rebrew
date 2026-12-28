@@ -175,7 +175,7 @@
       "calls": [
         "cm_SendSetGebBesitzer",
         "cm_RequestMoveCredits",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_GetEntityReturnTarget",
         "ch_StartMovement",

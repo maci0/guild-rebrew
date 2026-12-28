@@ -198,7 +198,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -219,7 +219,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -240,7 +240,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -262,7 +262,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -282,7 +282,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",

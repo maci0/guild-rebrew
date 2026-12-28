@@ -58,8 +58,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not called | open |  | Eligible? | The player uses the privilege action. |  | `amt_CheckHighOfficeEligibility` | `d2_RunHighOfficePrivilegeDialog:7` |
-| 1 | Eligible? | automatic | `eligibility == -1` | Returned | The standard 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_RunHighOfficePrivilegeDialog:12` |
-| 2 | Eligible? | automatic | `eligibility != 1` | Returned | With fewer than 8 player points at +0x194, d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing. |  | `d2_CheckActionBlocker` | `d2_RunHighOfficePrivilegeDialog:16` |
+| 1 | Eligible? | automatic | `eligibility == -1` | Returned | The standard 'action failed' message is shown. |  | `sv_MessageBox` | `d2_RunHighOfficePrivilegeDialog:12` |
+| 2 | Eligible? | automatic | `eligibility != 1` | Returned | With fewer than 8 player points at +0x194, sv_CompareSpielerAps(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing. |  | `sv_CompareSpielerAps` | `d2_RunHighOfficePrivilegeDialog:16` |
 | 3 | Eligible? | automatic |  | Which title? | The player may use the privilege. The guild master title now decides which dialog opens. |  |  | `d2_RunHighOfficePrivilegeDialog:21` |
 | 4 | Which title? | automatic | `grade == 0x1e` | d2_OpenTargetPicker | This master may dismiss an office holder. |  | `d2_OpenTargetPicker` | `d2_RunHighOfficePrivilegeDialog:29` |
 | 5 | Which title? | automatic | `grade == 0x1f \|\| grade == 0x21` | d2_RunAmtChamberMenu (discord) | These masters may sow discord in an office chamber. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:35` |

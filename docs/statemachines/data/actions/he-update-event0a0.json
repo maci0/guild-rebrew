@@ -94,7 +94,7 @@
         "gm_SearchTable67",
         "gm_ff_Objekt",
         "gm_AddTime",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "init_EnsureObjektSceneContext",
         "d3_SelectSceneContext",

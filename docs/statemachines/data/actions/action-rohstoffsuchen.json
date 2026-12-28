@@ -309,7 +309,7 @@
         "gm_FindBuildingOwner",
         "gm_eval_SlotVoll",
         "cm_SendSellObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
         "he_FreeAction"
@@ -352,7 +352,7 @@
         "gm_FindBuildingOwner",
         "gm_eval_SlotVoll",
         "cm_SendSellObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
         "he_FreeAction"

@@ -178,7 +178,7 @@
         "d2_CenterDialogWindows",
         "d2_GetWindowListItem",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear.",
       "src": "d2_ChoosePlayerCount:9"

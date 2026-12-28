@@ -92,7 +92,7 @@ Machine: [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.
 
 The fortune teller's blood feud curse costs 32000 per level, but the money check asks only for as many coins as the curse level (0 to 5). A nearly broke player therefore passes the check, and the full price is then requested from him anyway.
 
-Machine: [Zigeuner Blutrache (curse) dialog](machines/ui/ui-d2-blutrache-curse-dialog.md) · Evidence: `GOLDTL 0x005e5cdb`, `GOLDTL 0x005e5d37`, `gm_CheckEntityStock` · Basis: read in the shipped program's code
+Machine: [Zigeuner Blutrache (curse) dialog](machines/ui/ui-d2-blutrache-curse-dialog.md) · Evidence: `GOLDTL 0x005e5cdb`, `GOLDTL 0x005e5d37`, `sv_CompareSpielerWaehrung` · Basis: read in the shipped program's code
 
 ### Damaging a conquered building repairs it
 
@@ -314,7 +314,7 @@ Machine: [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/ac
 
 When the progress overlay finishes, it starts a fade with flag 2 and discards the returned pointer. The sweep frees overlays marked with flag 8, so this path leaves its slot occupied. The fade allocator returns null when all 32 slots are in use.
 
-Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `d2_UpdateProgressOverlay:94`, `d2_StartScreenFade:19` · Basis: byte-verified C source
+Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `sv_HandleLoadingProgress:94`, `d2_StartScreenFade:19` · Basis: byte-verified C source
 
 ### A trade order can pass the reserve check below reserve
 
@@ -362,7 +362,7 @@ Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot
 
 The order prompt names the building's current holder from its field at +0x27. The confirmation receipt uses the field at +0x25, so it can name someone else when those fields differ.
 
-Machine: [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) · Evidence: `GOLDTL 0x005bf0d0`, `d2_RunSabotageDialog:93`, `d2_RunSabotageDialog:127` · Basis: byte-verified C source
+Machine: [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) · Evidence: `GOLDTL 0x005bf0d0`, `d2_RunSabotageDialog:93`, `d2_RunSabotageDialog:121` · Basis: byte-verified C source
 
 ### A secret-room cost tier compares wealth to action-point thresholds
 
@@ -404,7 +404,7 @@ Machine: [Gottesdienst (church service) with Predigt (sermon)](machines/actions/
 
 When the interest update finds that the borrower is missing, it notifies the bank owner and queues state -1. On the next run the cleanup branch posts the same notice if the borrower is still missing, then frees the loan.
 
-Machine: [Kredit (loan) action](machines/actions/action-kredit.md) · Evidence: `GOLDTL 0x00564b90`, `he_RunKredit:31`, `he_RunKredit:123` · Basis: byte-verified C source
+Machine: [Kredit (loan) action](machines/actions/action-kredit.md) · Evidence: `GOLDTL 0x00564b90`, `he_RunKredit:31`, `he_RunKredit:117` · Basis: byte-verified C source
 
 ### The first illness writes into the fourth illness slot
 
@@ -584,7 +584,7 @@ Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-reco
 
 The integer width branch uses the template %0%ii to construct a second format string. It passes that result directly to the next formatting call.
 
-Machine: [Text formatting directives (io_FormatTextBuffer)](machines/app/app-io-format-text-directives.md) · Evidence: `GOLDTL 0x0051b52e`, `GOLDTL 0x0051b534`, `GOLDTL 0x0051b547`, `GOLDTL 0x006a2354` · Basis: read in the shipped program's code
+Machine: [Text formatting directives (io_sprintf)](machines/app/app-io-format-text-directives.md) · Evidence: `GOLDTL 0x0051b52e`, `GOLDTL 0x0051b534`, `GOLDTL 0x0051b547`, `GOLDTL 0x006a2354` · Basis: read in the shipped program's code
 
 ### An unknown terrain texture matches the empty surface name
 
@@ -614,7 +614,7 @@ Machine: [Handlung search: filtered iterator over the action slots](machines/act
 
 The grouped integer width path reserves one separator for every three rendered characters. It copies backward and inserts separators only between groups, so a positive number with exactly three characters can leave the original percent sign at the front.
 
-Machine: [Text formatting directives (io_FormatTextBuffer)](machines/app/app-io-format-text-directives.md) · Evidence: `GOLDTL 0x0051b6fa`, `GOLDTL 0x0051b71d`, `GOLDTL 0x0051b731`, `GOLDTL 0x0051b754`, `GOLDTL 0x0051b798` · Basis: read in the shipped program's code
+Machine: [Text formatting directives (io_sprintf)](machines/app/app-io-format-text-directives.md) · Evidence: `GOLDTL 0x0051b6fa`, `GOLDTL 0x0051b71d`, `GOLDTL 0x0051b731`, `GOLDTL 0x0051b754`, `GOLDTL 0x0051b798` · Basis: read in the shipped program's code
 
 ### A deposit search can reuse an earlier goods list
 
@@ -900,7 +900,7 @@ Machine: [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.m
 
 The person-remark handler makes a random draw and discards the result before picking a topic. Topic and text selection can draw again from the same game random stream.
 
-Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `d2_UpdateHoverTooltip:30`, `d2_UpdateHoverTooltip:57`, `d2_UpdateHoverTooltip:81`, `d2_UpdateHoverTooltip:271`, `gm_RandomMod:1` · Basis: byte-verified C source
+Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `d2_UpdateHoverTooltip:30`, `d2_UpdateHoverTooltip:57`, `d2_UpdateHoverTooltip:81`, `d2_UpdateHoverTooltip:255`, `gm_RandomMod:1` · Basis: byte-verified C source
 
 ### Employee deaths and accidents share a message filter
 
@@ -1206,7 +1206,7 @@ Machine: [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-tar
 
 The death handler clears the workplace reference before the figure finishes its animation. The person remains in the table until the later removal command.
 
-Machine: [Player character death animation, action 0x71](machines/actions/action-death-animation.md) · Evidence: `GOLDTL 0x0056e170`, `GOLDTL 0x0056e3c0`, `he_RunDeathAnimation:31`, `he_RunDeathAnimation:46`, `he_RunCharacterDeath:73` · Basis: byte-verified C source
+Machine: [Player character death animation, action 0x71](machines/actions/action-death-animation.md) · Evidence: `GOLDTL 0x0056e170`, `GOLDTL 0x0056e3c0`, `he_RunDeathAnimation:31`, `he_RunDeathAnimation:46`, `he_RunCharacterDeath:68` · Basis: byte-verified C source
 
 ### Message filters can change local action serials
 

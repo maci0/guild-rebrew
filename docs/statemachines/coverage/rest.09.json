@@ -55,16 +55,16 @@
     "reason": "Saves the four mouse clip bounds and widens them to +-32000, or restores the saved values; a save and restore pair with no state tested elsewhere."
   },
   {
-    "functions": ["d2_TurnBookPagesBack"],
+    "functions": ["sv_PrevBookPage"],
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
-    "reason": "Wrapper that turns the open book two pages back through d2_TurnBookPages."
+    "reason": "Wrapper that turns the open book two pages back through sv_ChangeBookPage."
   },
   {
-    "functions": ["d2_TurnBookPagesForward"],
+    "functions": ["sv_NextBookPage"],
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
-    "reason": "Wrapper that turns the open book two pages forward through d2_TurnBookPages."
+    "reason": "Wrapper that turns the open book two pages forward through sv_ChangeBookPage."
   },
   {
     "functions": ["d2_TutorialAllowsFlag"],
@@ -150,7 +150,7 @@
     "reason": "Opens the inventory panel once (only while d2_InventoryPanelWindowId is -1) and resets its six item buttons; also holds the Gelage (feast) dialog launched from the workshop HUDs, which sends the chosen amount as packet type 0x38."
   },
   {
-    "functions": ["d2_CreateScrollPerga", "d2_UpdateScrollPerga"],
+    "functions": ["sv_OpenScrollPerga", "sv_UpdateScrollPerga"],
     "verdict": "part-of",
     "machine": "ui-d2-scroll-perga",
     "reason": "Creates the parchment scroll form only while d2_ScrollPergaForm is -1 and animates its top and bottom roll frames from the window scroll offset."

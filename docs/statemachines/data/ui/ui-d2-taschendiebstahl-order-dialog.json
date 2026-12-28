@@ -147,7 +147,7 @@
         "msgbox = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog stays open.",
       "src": "d2_OpenTaschendiebstahlDialog:69"

@@ -1,4 +1,4 @@
-# Person name layouts (io_FormatEntityNameMarkup)
+# Person name layouts (io_SpielerNameMitUmbruch)
 
 Generated from [`data/app/app-io-entity-name-format.json`](../../data/app/app-io-entity-name-format.json). Do not edit.
 
@@ -14,7 +14,7 @@ Builds the display name of a character in one of nine layouts selected by the fo
 
 Reviewed: a second reader compared every transition with the code.
 
-![Person name layouts (io_FormatEntityNameMarkup)](../../svg/app/app-io-entity-name-format.svg)
+![Person name layouts (io_SpielerNameMitUmbruch)](../../svg/app/app-io-entity-name-format.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -81,33 +81,33 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Validate entity | format | `!valid` | Invalid entity | No such entity: a placeholder text is written. | `ret = 0` |  | `io_FormatEntityNameMarkup:9` |
-| 1 | Validate entity | format | `is_town` | Town name | The entity is the town, so its name comes from the town table. | `ret = 1` |  | `io_FormatEntityNameMarkup:21` |
-| 2 | Validate entity | format | `fmt == 1` | 1 First name | The caller asked for name layout 1. | `ret = 1` |  | `io_FormatEntityNameMarkup:29` |
-| 3 | Validate entity | format | `fmt == 2` | 2 Title and first name | The caller asked for name layout 2. | `ret = 1` |  | `io_FormatEntityNameMarkup:41` |
-| 4 | Validate entity | format | `fmt == 3` | 3 Office, first and family name | The caller asked for name layout 3. | `ret = 1` |  | `io_FormatEntityNameMarkup:54` |
-| 5 | Validate entity | format | `fmt == 4` | 4 Role and first name | The caller asked for name layout 4. | `ret = 1` |  | `io_FormatEntityNameMarkup:98` |
-| 6 | Validate entity | format | `fmt == 5` | 5 Office title only | The caller asked for name layout 5. | `ret = 1` |  | `io_FormatEntityNameMarkup:136` |
-| 7 | Validate entity | format | `fmt == 6` | 6 Family name | The caller asked for name layout 6. | `ret = 1` |  | `io_FormatEntityNameMarkup:143` |
-| 8 | Validate entity | format | `fmt == 7` | 7 First and family name | The caller asked for name layout 7. | `ret = 1` |  | `io_FormatEntityNameMarkup:161` |
-| 9 | Validate entity | format | `fmt == 8` | 8 Office or title with name | The caller asked for name layout 8. | `ret = 1` |  | `io_FormatEntityNameMarkup:185` |
-| 10 | Validate entity | format | `fmt == 9` | 9 Status title with name | The caller asked for name layout 9. | `ret = 1` |  | `io_FormatEntityNameMarkup:213` |
-| 11 | 1 First name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:29` |
-| 12 | 2 Title and first name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:41` |
-| 13 | 3 Office, first and family name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:54` |
-| 14 | 4 Role and first name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:98` |
-| 15 | 5 Office title only | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:136` |
-| 16 | 6 Family name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:143` |
-| 17 | 7 First and family name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:161` |
-| 18 | 8 Office or title with name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:185` |
-| 19 | 9 Status title with name | done |  | Name written | The text for this layout is complete. |  |  | `io_FormatEntityNameMarkup:213` |
-| 20 | Validate entity | format |  | Name written | An unknown layout number writes nothing but still returns 1. | `ret = 1` |  | `io_FormatEntityNameMarkup:28` |
+| 0 | Validate entity | format | `!valid` | Invalid entity | No such entity: a placeholder text is written. | `ret = 0` |  | `io_SpielerNameMitUmbruch:9` |
+| 1 | Validate entity | format | `is_town` | Town name | The entity is the town, so its name comes from the town table. | `ret = 1` |  | `io_SpielerNameMitUmbruch:21` |
+| 2 | Validate entity | format | `fmt == 1` | 1 First name | The caller asked for name layout 1. | `ret = 1` |  | `io_SpielerNameMitUmbruch:29` |
+| 3 | Validate entity | format | `fmt == 2` | 2 Title and first name | The caller asked for name layout 2. | `ret = 1` |  | `io_SpielerNameMitUmbruch:41` |
+| 4 | Validate entity | format | `fmt == 3` | 3 Office, first and family name | The caller asked for name layout 3. | `ret = 1` |  | `io_SpielerNameMitUmbruch:54` |
+| 5 | Validate entity | format | `fmt == 4` | 4 Role and first name | The caller asked for name layout 4. | `ret = 1` |  | `io_SpielerNameMitUmbruch:98` |
+| 6 | Validate entity | format | `fmt == 5` | 5 Office title only | The caller asked for name layout 5. | `ret = 1` |  | `io_SpielerNameMitUmbruch:136` |
+| 7 | Validate entity | format | `fmt == 6` | 6 Family name | The caller asked for name layout 6. | `ret = 1` |  | `io_SpielerNameMitUmbruch:143` |
+| 8 | Validate entity | format | `fmt == 7` | 7 First and family name | The caller asked for name layout 7. | `ret = 1` |  | `io_SpielerNameMitUmbruch:161` |
+| 9 | Validate entity | format | `fmt == 8` | 8 Office or title with name | The caller asked for name layout 8. | `ret = 1` |  | `io_SpielerNameMitUmbruch:185` |
+| 10 | Validate entity | format | `fmt == 9` | 9 Status title with name | The caller asked for name layout 9. | `ret = 1` |  | `io_SpielerNameMitUmbruch:213` |
+| 11 | 1 First name | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:29` |
+| 12 | 2 Title and first name | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:41` |
+| 13 | 3 Office, first and family name | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:54` |
+| 14 | 4 Role and first name | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:98` |
+| 15 | 5 Office title only | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:136` |
+| 16 | 6 Family name | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:143` |
+| 17 | 7 First and family name | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:161` |
+| 18 | 8 Office or title with name | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:185` |
+| 19 | 9 Status title with name | done |  | Name written | The text for this layout is complete. |  |  | `io_SpielerNameMitUmbruch:213` |
+| 20 | Validate entity | format |  | Name written | An unknown layout number writes nothing but still returns 1. | `ret = 1` |  | `io_SpielerNameMitUmbruch:28` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `format` | io_FormatEntityNameMarkup() | Some text code asks for the display name of an entity in a given layout. |
+| `format` | io_SpielerNameMitUmbruch() | Some text code asks for the display name of an entity in a given layout. |
 | `done` | Layout written | The selected layout has written its text to the output buffer. |
 
 ## Variables
@@ -123,7 +123,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_FormatEntityNameMarkup` | C source | EXACT | GOLDTL `0x005186c0` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `io_SpielerNameMitUmbruch` | C source | EXACT | GOLDTL `0x005186c0` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 
 ## Notes
 

@@ -173,7 +173,7 @@
         "gm_GetBuildingTechEffect",
         "gm_RandomMod",
         "cm_SendSellObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump"
       ],
       "doc": "The catch is brought into the building's storage and the owner is told. cm_SendSellObjekt(object, -1, goods at +0xae, quantity, town, 0), then the message when notify holds.",

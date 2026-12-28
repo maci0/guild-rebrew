@@ -178,7 +178,7 @@
         "gm_LookupMissionSpec",
         "d2_LoadForm",
         "d2_ShowMissionSuccessCongrats",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "d2_DispatchMissionBriefing:4",
       "doc": "Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog:9-20)."

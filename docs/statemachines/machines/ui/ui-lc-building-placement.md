@@ -80,12 +80,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Duplicate check | automatic | `owns_same_type2 && !confirm_dup` | Cancelled | The player already has this one-per-player kind of building and declines to build another. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00598986` |
+| 0 | Duplicate check | automatic | `owns_same_type2 && !confirm_dup` | Cancelled | The player already has this one-per-player kind of building and declines to build another. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `io_sprintf` `sv_MessageBox` | `0x00598986` |
 | 1 | Duplicate check | automatic | `!owns_same_type2 \|\| confirm_dup` | Find variants | No duplicate, or the player wants a second one anyway. |  |  | `0x0059898c` |
 | 2 | Find variants | automatic | `groups == 0` | Model missing | Neither the base model file nor the first lettered variant (_A) exists. A missing base file alone does not stop the search (0x00598ac7). |  | `vfs_TFindFileName` `err_Inform` | `0x00598afd` |
 | 3 | Find variants | automatic | `groups > 0` | Collect sites | The variant paths are stored and the result variant is chosen. |  | `vfs_TFindFileName` `gm_RandomMod` | `0x00598b36` |
 | 4 | Collect sites | automatic | `!prefix_ok` | Cancelled | The building type has no construction site kind; the function returns 0 without a message. |  | `lc_GetBauplatzPrefix` | `0x00598b94` |
-| 5 | Collect sites | automatic | `prefix_ok && sites <= 0` | No free site | Every site of this kind is taken, so the player is told there is no room. |  | `d3_CollectUnusedSceneObjects` `d2_ShowModalMessageBox` | `0x00598be3` |
+| 5 | Collect sites | automatic | `prefix_ok && sites <= 0` | No free site | Every site of this kind is taken, so the player is told there is no room. |  | `d3_CollectUnusedSceneObjects` `sv_MessageBox` | `0x00598be3` |
 | 6 | Collect sites | automatic | `prefix_ok && sites > 0` | Load ghost | Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects. |  | `d3_CollectUnusedSceneObjects` `d3r_World` `d3_LoadObjectFile` `d3_ChangeObjectTransparency` `d3t_HighlightObjectTreeColored` `d3t_StartAnimation` | `0x00598be9` |
 | 7 | Load ghost | automatic | `!load_ok` | Model missing | The chosen variant model fails to load; the pennants are removed. |  | `err_Inform` `d3_DestroyObject` | `0x00598dc0` |
 | 8 | Load ghost | automatic | `load_ok` | City scroll map | The ghost appears and the first frame goes straight to the city map because of the preset scancode. | `colour = near_site ? 1 : 2` | `d3l_Calc` `io_ClearInputButtonFlags` `gm_RandomMod` `d3_LoadObjectFile` `d3t_DropObject` `d3_FindNearestSceneObject` `d3t_HighlightObjectTreeColored` `d3_ComputeObjectWorldBounds` | `0x00598ee5` |
@@ -96,7 +96,7 @@ stateDiagram-v2
 | 13 | Placing ghost | frame | `!near_site` | Placing ghost | No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1]. | `colour = 2` | `d3_FindNearestSceneObject` `d2_ShowStatusBanner` `d3t_HighlightObjectTreeColored` `d3_UpdateCameraController` `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `d3_SetObjectPosition` `d3t_DropObject` `vMatCalculateRotation` `main_RunFrameLoop` | `0x00598ff5` |
 | 14 | Placing ghost | map-button |  | City scroll map | The player opens the city scroll map to jump to another site. |  |  | `0x00598ee5` |
 | 15 | Placing ghost | right-release |  | Closing | Right click gives up placement. | `close_req = 1`<br>`result = 0` |  | `0x0059902d` |
-| 16 | Placing ghost | left-click | `near_site` | Cost confirmation | The player clicks while the ghost sits on a site and is asked to pay the cost. |  | `gm_CalcBuildingCost` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00599194` |
+| 16 | Placing ghost | left-click | `near_site` | Cost confirmation | The player clicks while the ghost sits on a site and is asked to pay the cost. |  | `gm_CalcBuildingCost` `io_sprintf` `sv_MessageBox` | `0x00599194` |
 | 17 | Placing ghost | left-click | `!near_site` | Placing ghost | A click away from any site does nothing. |  |  | `0x005991a2` |
 | 18 | Cost confirmation | automatic | `confirm_cost` | Closing | The player accepts the cost; the site the ghost last snapped to becomes the result. | `close_req = 1`<br>`result = 1` |  | `0x00599226` |
 | 19 | Cost confirmation | automatic | `!confirm_cost` | Closing | The player declines the cost; placement ends without building. | `close_req = 1`<br>`result = 0` |  | `0x00599230` |

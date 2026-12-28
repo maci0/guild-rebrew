@@ -141,7 +141,7 @@
         "d2_CenterForm",
         "d2_SetForm",
         "d2_InitWindowBounds",
-        "io_AppendText",
+        "io_Text",
         "d2_PopulateSaveSlotList",
         "d2_SetElementEnabled"
       ],
@@ -201,7 +201,7 @@
       ],
       "src": "d2_RunSaveGameDialog:120",
       "calls": [
-        "d2_OpenMessageBox",
+        "sv_AlertBox",
         "ls_SaveGame",
         "d2_DestroyForm",
         "d2_SetSlotVisibility"
@@ -218,7 +218,7 @@
       ],
       "src": "d2_RunSaveGameDialog:120",
       "calls": [
-        "d2_OpenMessageBox",
+        "sv_AlertBox",
         "ls_SaveGame",
         "d2_DestroyForm",
         "d2_SetSlotVisibility"

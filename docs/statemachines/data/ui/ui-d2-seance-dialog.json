@@ -149,7 +149,7 @@
       ],
       "src": "d2_RunSeanceDialog:63",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d3snd_QueueSound"
       ],
       "doc": "The spirit does not come. The player gets nothing."
@@ -165,7 +165,7 @@
       "calls": [
         "cm_RequestLinkEvidence",
         "gm_IncreaseEntityStat",
-        "io_AppendText",
+        "io_Text",
         "d3snd_QueueSound"
       ],
       "doc": "The spirit links up to 4 pieces of evidence against the target to the player. gm_IncreaseEntityStat(local slot, 1)."
@@ -179,7 +179,7 @@
       "src": "d2_RunSeanceDialog:52",
       "calls": [
         "cm_RequestMoveCredits",
-        "io_AppendText",
+        "io_Text",
         "d3snd_QueueSound"
       ],
       "doc": "The spirit comes but there is nobody to accuse, so it leaves money instead: (gm_RandomMod(0x200) + 0x200) << 5."

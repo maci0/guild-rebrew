@@ -160,7 +160,7 @@
       ],
       "calls": [
         "tb_PauseFunction",
-        "d2_RunMessageBox",
+        "sv_MessageBoxMaster",
         "main_ExitToFrameHandler"
       ],
       "doc": "The day is over: the player sees message box txt_TextEntries[0x81] (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags |= 0x100000 and unwinds to main_RunGameLoop.",

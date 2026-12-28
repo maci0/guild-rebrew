@@ -210,11 +210,11 @@ int gm_HandleCourtshipCommand(int entity, int* command)
 				if (e->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c +
 											(int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)))) {
 					p = gm_LookupEntityRecordById(e->f_b0);
-					io_FormatTextBuffer((char*) command + 0x14, 0x1ce2, p->entity_index.u16);
+					io_sprintf((char*) command + 0x14, 0x1ce2, p->entity_index.u16);
 					goto done;
 				}
 			}
-			io_FormatTextBuffer((char*) command + 0x14, (int) str_fmt_s, 0x1ce1);
+			io_sprintf((char*) command + 0x14, (int) str_fmt_s, 0x1ce1);
 		}
 	done:
 		return r;
@@ -243,11 +243,11 @@ int gm_HandleRankBelow3Privilege(char* entity, int* command)
 	}
 	if (result == 2) {
 		if (*command == 3 && entity[2] == 6) {
-			io_FormatTextBuffer(buf, 0x1d34, (entity[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (entity + 0xd));
+			io_sprintf(buf, 0x1d34, (entity[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (entity + 0xd));
 			d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		}
 		else if (*command == 1 && entity[2] == 6) {
-			io_FormatTextBuffer((char*) command + 0x14, (int) str_fmt_s, 0x1d33);
+			io_sprintf((char*) command + 0x14, (int) str_fmt_s, 0x1d33);
 		}
 	}
 	return result;
@@ -270,7 +270,7 @@ int gm_HandleChooseProfessionCommand(void* entity, void* context)
 		result = d2_RunProfessionSelectDialog(entity, context) | 2;
 	}
 	else if (*(int*) context == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1d35);
+		io_sprintf((char*) context + 0x14, (int) "%s", 0x1d35);
 	}
 	return result;
 }
@@ -290,7 +290,7 @@ int he_HandleMedicusRequest(void* entity, void* request)
 					return ((int (*)(char*, int*)) d2_ShowMedicusDialog)(entity, request);
 				}
 				if (mode == 1 && *((char*) entity + 2) == 6) {
-					io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d3a);
+					io_sprintf((char*) request + 0x14, (int) "%s", 0x1d3a);
 				}
 				return 2;
 			}
@@ -323,7 +323,7 @@ int he_HandleBeweiseSichtenRequest(void* entity, void* request)
 		return 2;
 	}
 	if (*(int*) request == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d44);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1d44);
 	}
 	return 2;
 }
@@ -346,7 +346,7 @@ int he_HandleErpressungRequest(void* entity, void* request)
 		return 2;
 	}
 	if (mode == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d54);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1d54);
 	}
 	return 2;
 }
@@ -367,12 +367,12 @@ int gm_CheckPrivRank3Building(unsigned char* entity, int* request)
 		return 1;
 	}
 	if (*request == 3 && entity[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1d5f, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
+		io_sprintf(buf, 0x1d5f, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*request == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d5e);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1d5e);
 	}
 	return 2;
 }
@@ -395,7 +395,7 @@ int gm_HandleIntimidationPrivilege(void* entity, void* command)
 		return 2;
 	}
 	if (kind == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) command + 0x14, (int) "%s", 0x1d60);
+		io_sprintf((char*) command + 0x14, (int) "%s", 0x1d60);
 	}
 	return 2;
 }
@@ -414,7 +414,7 @@ int gm_HandleDuelChallengeCommand(void* entity, void* params)
 				return 2;
 			}
 			if (mode == 1 && *((char*) entity + 2) == 6) {
-				io_FormatTextBuffer((char*) params + 0x14, (int) "%s", 0x1d65);
+				io_sprintf((char*) params + 0x14, (int) "%s", 0x1d65);
 			}
 			return 2;
 		}
@@ -438,12 +438,12 @@ int gm_HandleResidence3Privilege(unsigned char* entity, int* command)
 		return 1;
 	}
 	if (*command == 3 && entity[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1d85, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
+		io_sprintf(buf, 0x1d85, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*command == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) command + 0x14, (int) "%s", 0x1d84);
+		io_sprintf((char*) command + 0x14, (int) "%s", 0x1d84);
 	}
 	return 2;
 }
@@ -466,12 +466,12 @@ int gm_HandleSkill3Rank4Privilege(void* entity, void* request)
 	}
 	if (*(int*) request == 3 && *((char*) entity + 2) == 6) {
 		n = (*((char*) entity + 9) ? 0x11e : 0x114) + (*(unsigned char*) ((char*) entity + 0xd) & 0xff);
-		io_FormatTextBuffer(buf, 0x1d87, n);
+		io_sprintf(buf, 0x1d87, n);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	else if (*(int*) request == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d86);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1d86);
 	}
 	return 2;
 }
@@ -494,12 +494,12 @@ int gm_CheckPrivRank4Credit(void* entity, void* params)
 	}
 	if (*(int*) params == 3 && *((char*) entity + 2) == 6) {
 		n = (*((char*) entity + 9) ? 0x11e : 0x114) + (*(unsigned char*) ((char*) entity + 0xd) & 0xff);
-		io_FormatTextBuffer(buf, 0x1d89, n);
+		io_sprintf(buf, 0x1d89, n);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
 	}
 	else if (*(int*) params == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) params + 0x14, (int) "%s", 0x1d88);
+		io_sprintf((char*) params + 0x14, (int) "%s", 0x1d88);
 	}
 	return 2;
 }
@@ -517,12 +517,12 @@ int gm_HandleRank5DomizilPrivilege(unsigned char* entity, int* command)
 		return 1;
 	}
 	if (*command == 3 && entity[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1d8b, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
+		io_sprintf(buf, 0x1d8b, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*command == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) command + 0x14, (int) "%s", 0x1d8a);
+		io_sprintf((char*) command + 0x14, (int) "%s", 0x1d8a);
 	}
 	return 2;
 }
@@ -540,12 +540,12 @@ int gm_HandleSkill3Rank5Privilege(unsigned char* obj, int* request)
 		return 1;
 	}
 	if (*request == 3 && obj[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1d8d, (obj[9] != 0 ? 0x11e : 0x114) + obj[0xd]);
+		io_sprintf(buf, 0x1d8d, (obj[9] != 0 ? 0x11e : 0x114) + obj[0xd]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*request == 1 && obj[2] == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d8c);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1d8c);
 	}
 	return 2;
 }
@@ -589,7 +589,7 @@ int he_HandleDivorceRequest(unsigned char* entity, int* request)
 		return ((int (*)(char*, int*)) d2_RunDivorceAction)(entity, request);
 	}
 	if (*request == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d8e);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1d8e);
 	}
 	return 2;
 }
@@ -609,12 +609,12 @@ int gm_HandleLoanCapRank6Privilege(void* entity, void* context)
 	}
 	if (*(int*) context == 3 && *((char*) entity + 2) == 6) {
 		n = (*((char*) entity + 9) ? 0x11e : 0x114) + (*(unsigned char*) ((char*) entity + 0xd) & 0xff);
-		io_FormatTextBuffer(buf, 0x1d93, n);
+		io_sprintf(buf, 0x1d93, n);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
 	}
 	else if (*(int*) context == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1d92);
+		io_sprintf((char*) context + 0x14, (int) "%s", 0x1d92);
 	}
 	return 2;
 }
@@ -634,12 +634,12 @@ int gm_CheckPrivRank6Courtship(void* entity, void* request)
 	}
 	if (*(int*) request == 3 && *((char*) entity + 2) == 6) {
 		n = (*((char*) entity + 9) ? 0x11e : 0x114) + (*(unsigned char*) ((char*) entity + 0xd) & 0xff);
-		io_FormatTextBuffer(buf, 0x1d95, n);
+		io_sprintf(buf, 0x1d95, n);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
 	}
 	else if (*(int*) request == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d94);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1d94);
 	}
 	return 2;
 }
@@ -663,20 +663,20 @@ int gm_HandleOfficeIncomePrivilege(unsigned char* entity, int* context)
 		amt_ProcessPrivilegeIncome(*(short*) entity, 0, &info);
 		memset(buf, 0, sizeof(buf));
 		base = (entity[9] != 0 ? 0x28 : 0) + 0x253;
-		io_FormatTextBuffer(buf, (int) "$Z%s$N", 0x1d96);
+		io_sprintf(buf, (int) "$Z%s$N", 0x1d96);
 		if (entity[0x166] != 0) {
-			io_FormatTextBuffer(buf + strlen(buf), 0x1d97, entity[0x166] + base, info.f4);
+			io_sprintf(buf + strlen(buf), 0x1d97, entity[0x166] + base, info.f4);
 		}
 		if (entity[0x169] != 0) {
-			io_FormatTextBuffer(buf + strlen(buf), 0x1d97, entity[0x169] + base, info.f8);
+			io_sprintf(buf + strlen(buf), 0x1d97, entity[0x169] + base, info.f8);
 		}
 		if (info.b2 != 0) {
-			io_FormatTextBuffer(buf + strlen(buf), 0x1d97, info.b2 + base, info.fc);
+			io_sprintf(buf + strlen(buf), 0x1d97, info.b2 + base, info.fc);
 		}
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 	}
 	else if (*context == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1d96);
+		io_sprintf((char*) context + 0x14, (int) "%s", 0x1d96);
 	}
 	return 2;
 }
@@ -697,7 +697,7 @@ int gm_HandleAbsetzenPrivilege(char* e, int* s)
 			return 1;
 		}
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1d98);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1d98);
 		}
 		if (*(int*) (e + 0x1c8) & 0x200) {
 			return 9;
@@ -724,7 +724,7 @@ int gm_HandleAbsetzenPrivilege(char* e, int* s)
 			r = d2_ShowAbsetzenDialog(e, s);
 		}
 		else if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1d98);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1d98);
 		}
 		return r | 10;
 	}
@@ -865,12 +865,12 @@ int gm_HandleOffice0x0bPrivilege(char* entity, int* command)
 	}
 	if (*command == 3 && entity[2] == 6) {
 		memset(buf, 0, sizeof(buf));
-		io_FormatTextBuffer(buf, 0x1da0, entity[9] != 0 ? 0x286 : 0x25e);
+		io_sprintf(buf, 0x1da0, entity[9] != 0 ? 0x286 : 0x25e);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*command == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) (command + 5), (int) "%s", 0x1d9f);
+		io_sprintf((char*) (command + 5), (int) "%s", 0x1d9f);
 	}
 	return 2;
 }
@@ -892,12 +892,12 @@ int gm_HandleTrialImmunityPrivilege(char* entity, int* request)
 	}
 	if (*request == 3 && entity[2] == 6) {
 		memset(buf, 0, 0x200);
-		io_FormatTextBuffer(buf, 0x1da2, (entity[9] ? 0x27b : 0x253) + (unsigned char) entity[0x166]);
+		io_sprintf(buf, 0x1da2, (entity[9] ? 0x27b : 0x253) + (unsigned char) entity[0x166]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*request == 1 && entity[2] == 6) {
-		io_FormatTextBuffer(((char*) request) + 0x14, (int) &str_fmt_s, 0x1da1);
+		io_sprintf(((char*) request) + 0x14, (int) &str_fmt_s, 0x1da1);
 	}
 	return 2;
 }
@@ -918,12 +918,12 @@ int gm_HandlePrivilegeSlot23(char* obj, int* msg)
 		char buf[0x200];
 
 		memset(buf, 0, sizeof buf);
-		io_FormatTextBuffer(buf, 0x1da4, obj[9] ? 0x297 : 0x26f);
+		io_sprintf(buf, 0x1da4, obj[9] ? 0x297 : 0x26f);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*msg == 1 && obj[2] == 6) {
-		io_FormatTextBuffer((char*) msg + 0x14, (int) &str_fmt_s, 0x1da3);
+		io_sprintf((char*) msg + 0x14, (int) &str_fmt_s, 0x1da3);
 	}
 	return 2;
 }
@@ -944,11 +944,11 @@ int gm_HandlePrivilege24(char* dx, int* si)
 	}
 	if (si[0] == 3 && dx[2] == 6) {
 		memset(buf, 0, 0x200);
-		io_FormatTextBuffer(buf, 0x1da6, dx[9] ? 0x298 : 0x270);
+		io_sprintf(buf, 0x1da6, dx[9] ? 0x298 : 0x270);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 	}
 	else if (si[0] == 1 && dx[2] == 6) {
-		io_FormatTextBuffer((char*) (si + 5), (int) str_fmt_s, 0x1da5);
+		io_sprintf((char*) (si + 5), (int) str_fmt_s, 0x1da5);
 	}
 	return 2;
 }
@@ -969,11 +969,11 @@ int gm_HandlePrivilege25(char* dx, int* si)
 	}
 	if (si[0] == 3 && dx[2] == 6) {
 		memset(buf, 0, 0x200);
-		io_FormatTextBuffer(buf, 0x1da8, dx[9] ? 0x29d : 0x275);
+		io_sprintf(buf, 0x1da8, dx[9] ? 0x29d : 0x275);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 	}
 	else if (si[0] == 1 && dx[2] == 6) {
-		io_FormatTextBuffer((char*) (si + 5), (int) str_fmt_s, 0x1da7);
+		io_sprintf((char*) (si + 5), (int) str_fmt_s, 0x1da7);
 	}
 	return 2;
 }
@@ -994,12 +994,12 @@ int gm_HandleImperialRankPrivilege(unsigned char* entity, int* request)
 	}
 	if (*request == 3 && entity[2] == 6) {
 		memset(buf, 0, sizeof(buf));
-		io_FormatTextBuffer(buf, 0x1daa, (entity[9] ? 0x27b : 0x253) + entity[0x169]);
+		io_sprintf(buf, 0x1daa, (entity[9] ? 0x27b : 0x253) + entity[0x169]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*request == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1da9);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1da9);
 	}
 	return 2;
 }
@@ -1020,12 +1020,12 @@ int gm_HandleOfficeAppealPrivilege(unsigned char* entity, int* context)
 	}
 	if (*context == 3 && entity[2] == 6) {
 		memset(buf, 0, sizeof(buf));
-		io_FormatTextBuffer(buf, 0x1dac, (entity[9] ? 0x27b : 0x253) + entity[0x166]);
+		io_sprintf(buf, 0x1dac, (entity[9] ? 0x27b : 0x253) + entity[0x166]);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
 	}
 	if (*context == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1dab);
+		io_sprintf((char*) context + 0x14, (int) "%s", 0x1dab);
 	}
 	return 2;
 }
@@ -1040,7 +1040,7 @@ int gm_HandleBecircenPrivilege(char* e, int* s)
 
 	if (*s == 3 || *s == 1) {
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dad);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dad);
 		}
 		if (e[0x166] != 0x16 && e[0x166] != 0x19 && e[0x166] != 0x12) {
 			return 1;
@@ -1065,7 +1065,7 @@ int gm_HandleBecircenPrivilege(char* e, int* s)
 			return 10;
 		}
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dad);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dad);
 		}
 		return 10;
 	}
@@ -1082,7 +1082,7 @@ int gm_HandleGegenspionagePrivilege(char* entity, int* request)
 
 	if (*request == 3 || *request == 1) {
 		if (entity[2] == 6) {
-			io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1db6);
+			io_sprintf((char*) request + 0x14, (int) "%s", 0x1db6);
 		}
 		if (entity[0x166] != 0x13 && entity[0x166] != 0x14 && entity[0x166] != 0x18 && entity[0x166] != 0x1a) {
 			return 1;
@@ -1107,7 +1107,7 @@ int gm_HandleGegenspionagePrivilege(char* entity, int* request)
 			return 10;
 		}
 		if (entity[2] == 6) {
-			io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1db6);
+			io_sprintf((char*) request + 0x14, (int) "%s", 0x1db6);
 		}
 		return 10;
 	}
@@ -1129,12 +1129,12 @@ int gm_HandleKerkermeisterPrivilege(unsigned char* entity, int* context)
 	}
 	if (*context == 3 && entity[2] == 6) {
 		memset(buf, 0, sizeof(buf));
-		io_FormatTextBuffer(buf, 0x1dbc, entity[9] != 0 ? 0x28c : 0x264);
+		io_sprintf(buf, 0x1dbc, entity[9] != 0 ? 0x28c : 0x264);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
 	}
 	if (*context == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1dbb);
+		io_sprintf((char*) context + 0x14, (int) "%s", 0x1dbb);
 	}
 	return 2;
 }
@@ -1157,14 +1157,14 @@ int gm_HandleKerkermeisterSecondaryPrivilege(char* entity, int* command)
 	if (*command == 3) {
 		if (*(unsigned char*) (entity + 2) == sep) {
 			memset(buf, 0, 0x400);
-			io_FormatTextBuffer(buf, 0x1dbe, *(unsigned char*) (entity + 9) ? 0x28c : 0x264);
+			io_sprintf(buf, 0x1dbe, *(unsigned char*) (entity + 9) ? 0x28c : 0x264);
 			d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 			return 2;
 		}
 	}
 	if (*command == 1) {
 		if (*(unsigned char*) (entity + 2) == sep) {
-			io_FormatTextBuffer((char*) command + 0x14, (int) str_fmt_s, 0x1dbd);
+			io_sprintf((char*) command + 0x14, (int) str_fmt_s, 0x1dbd);
 		}
 	}
 	return 2;
@@ -1187,14 +1187,14 @@ int gm_HandlePrivilegeSlot32(char* entity, int* context)
 	if (context[0] == 3) {
 		if (*(unsigned char*) (entity + 2) == 6) {
 			memset(buf, 0, sizeof(buf));
-			io_FormatTextBuffer(buf, 0x1dc0, *(unsigned short*) entity);
+			io_sprintf(buf, 0x1dc0, *(unsigned short*) entity);
 			d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 			return 2;
 		}
 	}
 	if (context[0] == 1) {
 		if (*(unsigned char*) (entity + 2) == 6) {
-			io_FormatTextBuffer((char*) context + 0x14, (int) &str_fmt_s, 0x1dbf);
+			io_sprintf((char*) context + 0x14, (int) &str_fmt_s, 0x1dbf);
 			return 2;
 		}
 	}
@@ -1213,7 +1213,7 @@ int gm_HandleUnterschlagungPrivilege(char* e, int* s)
 	r = 0;
 	if (*s == 3 || *s == 1) {
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dc1);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dc1);
 		}
 		if (e[0x166] != 0xe) {
 			return 1;
@@ -1243,7 +1243,7 @@ int gm_HandleUnterschlagungPrivilege(char* e, int* s)
 			r = d2_RunUnterschlagungDialog(e, s);
 		}
 		else if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dc1);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dc1);
 		}
 		return r | 10;
 	}
@@ -1264,12 +1264,12 @@ int gm_HandleBaumeisterPrivilege(unsigned char* entity, int* request)
 	}
 	if (*request == 3 && entity[2] == 6) {
 		memset(buf, 0, sizeof(buf));
-		((void (*)(void*, int, short)) io_FormatTextBuffer)(buf, 0x1dc5, *(short*) entity);
+		((void (*)(void*, int, short)) io_sprintf)(buf, 0x1dc5, *(short*) entity);
 		d2_ShowPrivilegMessage(buf, 2, 0x657c7);
 		return 2;
 	}
 	if (*request == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1dc4);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1dc4);
 	}
 	return 2;
 }
@@ -1288,12 +1288,12 @@ int gm_HandleBuergermeisterPrivilege(unsigned char* entity, int* command)
 	}
 	if (*command == 3 && entity[2] == 6) {
 		memset(buf, 0, sizeof(buf));
-		((void (*)(void*, int, short)) io_FormatTextBuffer)(buf, 0x1dc7, *(short*) entity);
+		((void (*)(void*, int, short)) io_sprintf)(buf, 0x1dc7, *(short*) entity);
 		d2_ShowPrivilegMessage(buf, 2, 0x657c7);
 		return 2;
 	}
 	if (*command == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) command + 0x14, (int) "%s", 0x1dc6);
+		io_sprintf((char*) command + 0x14, (int) "%s", 0x1dc6);
 	}
 	return 2;
 }
@@ -1308,7 +1308,7 @@ int gm_HandleSeniorGegenspionagePrivilege(char* e, int* s)
 
 	if (*s == 3 || *s == 1) {
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dc8);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dc8);
 		}
 		if (e[0x166] != 0xf && e[0x166] != 0x15 && e[0x166] != 0x1b) {
 			return 1;
@@ -1333,7 +1333,7 @@ int gm_HandleSeniorGegenspionagePrivilege(char* e, int* s)
 			return 10;
 		}
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dc8);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dc8);
 		}
 		return 10;
 	}
@@ -1354,7 +1354,7 @@ int gm_HandleIncitingHatredPrivilege(unsigned int* player, unsigned char* msg)
 	state = *(int*) msg;
 	if (state == 3 || state == 1) {
 		if (*((char*) player + 2) == 6) {
-			io_FormatTextBuffer((char*) msg + 0x14, (int) str_fmt_s, 0x1dce);
+			io_sprintf((char*) msg + 0x14, (int) str_fmt_s, 0x1dce);
 		}
 		if (*((char*) player + 0x166) != 0x18) {
 			return 1;
@@ -1380,7 +1380,7 @@ int gm_HandleIncitingHatredPrivilege(unsigned int* player, unsigned char* msg)
 					return 0xa;
 				}
 				if (*((char*) player + 2) == 6) {
-					io_FormatTextBuffer((char*) msg + 0x14, (int) str_fmt_s, 0x1dce);
+					io_sprintf((char*) msg + 0x14, (int) str_fmt_s, 0x1dce);
 				}
 				return 0xa;
 			}
@@ -1404,12 +1404,12 @@ int gm_HandleSpionageDurationPrivilege(unsigned char* entity, int* request)
 	}
 	if (*request == 3 && entity[2] == 6) {
 		memset(buf, 0, sizeof(buf));
-		io_FormatTextBuffer(buf, 0x1dd5, (entity[9] != 0 ? 0x27b : 0x253) + entity[0x166]);
+		io_sprintf(buf, 0x1dd5, (entity[9] != 0 ? 0x27b : 0x253) + entity[0x166]);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
 	}
 	if (*request == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1dd4);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1dd4);
 	}
 	return 2;
 }
@@ -1424,7 +1424,7 @@ int gm_HandleDrainTargetApPrivilege(char* e, int* s)
 
 	if (*s == 3 || *s == 1) {
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dd6);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dd6);
 		}
 		if (e[0x166] != 0x17 && e[0x166] != 0x13 && e[0x166] != 0x14 && e[0x166] != 0xd) {
 			return 1;
@@ -1449,7 +1449,7 @@ int gm_HandleDrainTargetApPrivilege(char* e, int* s)
 			return 10;
 		}
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dd6);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dd6);
 		}
 		return 10;
 	}
@@ -1466,7 +1466,7 @@ int gm_ObjExpelWorker(char* e, int* s)
 
 	if (*s == 3 || *s == 1) {
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1ddb);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1ddb);
 		}
 		if (e[0x166] != 0x16 && e[0x166] != 0x19) {
 			return 1;
@@ -1491,7 +1491,7 @@ int gm_ObjExpelWorker(char* e, int* s)
 			return 10;
 		}
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1ddb);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1ddb);
 		}
 		return 10;
 	}
@@ -1508,7 +1508,7 @@ int gm_DispatchBekehrenAction(char* e, int* s)
 
 	if (*s == 3 || *s == 1) {
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1de0);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1de0);
 		}
 		if (e[0x166] != 0x15 && e[0x166] != 0x1a) {
 			return 1;
@@ -1533,7 +1533,7 @@ int gm_DispatchBekehrenAction(char* e, int* s)
 			return 10;
 		}
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1de0);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1de0);
 		}
 		return 10;
 	}
@@ -1551,7 +1551,7 @@ int gm_HandleFriedenStiftenPrivilege(char* rec, int* ctx)
 	action = *ctx;
 	if (action == 3 || action == 1) {
 		if (rec[2] == 6) {
-			io_FormatTextBuffer((char*) &ctx[5], (int) &str_fmt_s, 0x1de3);
+			io_sprintf((char*) &ctx[5], (int) &str_fmt_s, 0x1de3);
 		}
 		if (rec[0x166] != 0x1b) {
 			return 1;
@@ -1576,7 +1576,7 @@ int gm_HandleFriedenStiftenPrivilege(char* rec, int* ctx)
 			return 10;
 		}
 		if (rec[2] == 6) {
-			io_FormatTextBuffer((char*) &ctx[5], (int) &str_fmt_s, 0x1de3);
+			io_sprintf((char*) &ctx[5], (int) &str_fmt_s, 0x1de3);
 		}
 		return 10;
 	}
@@ -1594,7 +1594,7 @@ int gm_HandleAbbittePrivilege(char* rec, int* ctx)
 	action = *ctx;
 	if (action == 3 || action == 1) {
 		if (rec[2] == 6) {
-			io_FormatTextBuffer((char*) &ctx[5], (int) &str_fmt_s, 0x1de9);
+			io_sprintf((char*) &ctx[5], (int) &str_fmt_s, 0x1de9);
 		}
 		if (rec[0x166] != 0x18) {
 			return 1;
@@ -1619,7 +1619,7 @@ int gm_HandleAbbittePrivilege(char* rec, int* ctx)
 			return 10;
 		}
 		if (rec[2] == 6) {
-			io_FormatTextBuffer((char*) &ctx[5], (int) &str_fmt_s, 0x1de9);
+			io_sprintf((char*) &ctx[5], (int) &str_fmt_s, 0x1de9);
 		}
 		return 10;
 	}
@@ -1636,7 +1636,7 @@ int gm_DispatchCourtTrialAction(char* e, int* s)
 
 	if (*s == 3 || *s == 1) {
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dec);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dec);
 		}
 		if (e[0x166] != 0x12 && e[0x166] != 0x16) {
 			return 1;
@@ -1661,7 +1661,7 @@ int gm_DispatchCourtTrialAction(char* e, int* s)
 			return 10;
 		}
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1dec);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1dec);
 		}
 		return 10;
 	}
@@ -1679,7 +1679,7 @@ int gm_HandleWunderPrivilege(char* rec, int* ctx)
 	action = *ctx;
 	if (action == 3 || action == 1) {
 		if (rec[2] == 6) {
-			io_FormatTextBuffer((char*) &ctx[5], (int) &str_fmt_s, 0x1df5);
+			io_sprintf((char*) &ctx[5], (int) &str_fmt_s, 0x1df5);
 		}
 		if (rec[0x166] != 0x1a) {
 			return 1;
@@ -1704,7 +1704,7 @@ int gm_HandleWunderPrivilege(char* rec, int* ctx)
 			return 10;
 		}
 		if (rec[2] == 6) {
-			io_FormatTextBuffer((char*) &ctx[5], (int) &str_fmt_s, 0x1df5);
+			io_sprintf((char*) &ctx[5], (int) &str_fmt_s, 0x1df5);
 		}
 		return 10;
 	}
@@ -1727,12 +1727,12 @@ int gm_CheckPriv46Rank7(unsigned char* obj, int* request)
 		return 1;
 	}
 	if (*request == 3 && obj[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1e02, (obj[9] != 0 ? 0x11e : 0x114) + obj[0xd]);
+		io_sprintf(buf, 0x1e02, (obj[9] != 0 ? 0x11e : 0x114) + obj[0xd]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*request == 1 && obj[2] == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1e01);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1e01);
 	}
 	return 2;
 }
@@ -1753,12 +1753,12 @@ int gm_HandleRank8Privilege(unsigned char* entity, int* context)
 		return 1;
 	}
 	if (*context == 3 && entity[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1e04, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
+		io_sprintf(buf, 0x1e04, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*context == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1e03);
+		io_sprintf((char*) context + 0x14, (int) "%s", 0x1e03);
 	}
 	return 2;
 }
@@ -1776,12 +1776,12 @@ int gm_HandleRank9Privilege(unsigned char* entity, int* command)
 		return 1;
 	}
 	if (*command == 3 && entity[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1e06, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
+		io_sprintf(buf, 0x1e06, (entity[9] != 0 ? 0x11e : 0x114) + entity[0xd]);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*command == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*) command + 0x14, (int) "%s", 0x1e05);
+		io_sprintf((char*) command + 0x14, (int) "%s", 0x1e05);
 	}
 	return 2;
 }
@@ -1802,7 +1802,7 @@ int gm_HandleOfficeSupportPrivilege(char* e, int* s)
 			return 1;
 		}
 		if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1e07);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1e07);
 		}
 		if (*(int*) (e + 0x1c8) & 0x200) {
 			return 9;
@@ -1829,7 +1829,7 @@ int gm_HandleOfficeSupportPrivilege(char* e, int* s)
 			r = amt_HandleOfficeSupport(e, s);
 		}
 		else if (e[2] == 6) {
-			io_FormatTextBuffer((char*) s + 0x14, (int) "%s", 0x1e07);
+			io_sprintf((char*) s + 0x14, (int) "%s", 0x1e07);
 		}
 		return r | 10;
 	}
@@ -1854,7 +1854,7 @@ int gm_DispatchVerhoerAction(int actor, int req)
 			return 1;
 		}
 		if (*(char*) (actor + 2) == 6) {
-			io_FormatTextBuffer((char*) (req + 0x14), (int) "%s", 0x1e0d);
+			io_sprintf((char*) (req + 0x14), (int) "%s", 0x1e0d);
 		}
 		if (*(int*) (actor + 0x1c8) & 0x200) {
 			return 9;
@@ -1882,7 +1882,7 @@ int gm_DispatchVerhoerAction(int actor, int req)
 			res = gm_HandleVerhoer((char*) actor, (char*) req);
 		}
 		else if (*(char*) (actor + 2) == 6) {
-			io_FormatTextBuffer((char*) (req + 0x14), (int) "%s", 0x1e0d);
+			io_sprintf((char*) (req + 0x14), (int) "%s", 0x1e0d);
 		}
 		return res | 0xa;
 	}
@@ -1911,14 +1911,14 @@ int gm_HandlePrivilege51(char* entity, int* request)
 	kind = 6;
 	if (*pa == 3) {
 		if (*(unsigned char*) (entity + 2) == kind) {
-			io_FormatTextBuffer(buf, 0x1e12, *(unsigned char*) (entity + 9) ? 0x2a0 : 0x278);
+			io_sprintf(buf, 0x1e12, *(unsigned char*) (entity + 9) ? 0x2a0 : 0x278);
 			d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 			return 2;
 		}
 	}
 	if (*pa == 1) {
 		if (*(unsigned char*) (entity + 2) == kind) {
-			io_FormatTextBuffer((char*) pa + 0x14, (int) &str_fmt_s, 0x1e11);
+			io_sprintf((char*) pa + 0x14, (int) &str_fmt_s, 0x1e11);
 		}
 	}
 	return 2;
@@ -1939,12 +1939,12 @@ int gm_HandlePrivilege52(void* entity, void* request)
 		return 1;
 	}
 	if (*(int*) request == 3 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer(buf, 0x1e14, 0x278 + (*((char*) entity + 9) != 0 ? 0x28 : 0), 0x16b9);
+		io_sprintf(buf, 0x1e14, 0x278 + (*((char*) entity + 9) != 0 ? 0x28 : 0), 0x16b9);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*(int*) request == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1e13);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1e13);
 	}
 	return 2;
 }
@@ -1967,7 +1967,7 @@ int gm_HandleVerhoerPrivilege(void* entity, void* request)
 		return 1;
 	}
 	if (*((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1e15);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1e15);
 	}
 	if ((*(unsigned int*) ((char*) entity + 0x1c8) & 0x200) != 0) {
 		return 9;
@@ -1996,12 +1996,12 @@ int gm_HandleHighRolePrivilege(void* entity, void* params)
 		return 1;
 	}
 	if (*(int*) params == 3 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer(buf, 0x1e1b, 0x276 + (*((char*) entity + 9) != 0 ? 0x28 : 0), 0x16ba);
+		io_sprintf(buf, 0x1e1b, 0x276 + (*((char*) entity + 9) != 0 ? 0x28 : 0), 0x16ba);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*(int*) params == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) params + 0x14, (int) "%s", 0x1e1a);
+		io_sprintf((char*) params + 0x14, (int) "%s", 0x1e1a);
 	}
 	return 2;
 }
@@ -2026,7 +2026,7 @@ int gm_HandleVerhoerMode2Privilege(void* obj, void* request)
 		return 1;
 	}
 	if (*((char*) obj + 2) == 6) {
-		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1e1c);
+		io_sprintf((char*) request + 0x14, (int) "%s", 0x1e1c);
 	}
 	if ((*(unsigned int*) ((char*) obj + 0x1c8) & 0x200) != 0) {
 		return 9;
@@ -2055,12 +2055,12 @@ int gm_HandlePrivilegeSlot56(void* entity, void* context)
 		return 1;
 	}
 	if (*(int*) context == 3 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer(buf, 0x1e22, 0x277 + (*((char*) entity + 9) != 0 ? 0x28 : 0), 0x16bb);
+		io_sprintf(buf, 0x1e22, 0x277 + (*((char*) entity + 9) != 0 ? 0x28 : 0), 0x16bb);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
 	if (*(int*) context == 1 && *((char*) entity + 2) == 6) {
-		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1e21);
+		io_sprintf((char*) context + 0x14, (int) "%s", 0x1e21);
 	}
 	return 2;
 }
@@ -2077,7 +2077,7 @@ int he_HandleExpelWorkersRequest(unsigned char* entity, int* context)
 			return ((int (*)(char*, int*)) d2_ShowExpelWorkersDialog)(entity, context);
 		}
 		if (*context == 1 && entity[2] == 6) {
-			io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1e23);
+			io_sprintf((char*) context + 0x14, (int) "%s", 0x1e23);
 			return 2;
 		}
 	}
@@ -2120,7 +2120,7 @@ void d2_ShowPrivilegMessage(char* x, int mode, int y)
 	}
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(x);
+	io_Text(x);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	while (main_RunFrameLoop((int) d2_ShowPrivilegMessage, y)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {

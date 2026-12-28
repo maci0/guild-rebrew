@@ -79,7 +79,7 @@ void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 void d2_CreateButtonRow(int, int, int*, int, int, int);
 void d2_ResetSelectionAndInput(void);
 void d2_ClearRadioGroup(int);
@@ -93,7 +93,7 @@ int d2_AddElementToWindow(int, int, int, int);
 void d2_AddToRadioGroup(int, int);
 void* gm_SearchTable67(int);
 void* gm_FindRecordById(int);
-int io_FormatTextBuffer(char*, int, ...);
+int io_sprintf(char*, int, ...);
 #if !defined(REBREW_GOLD)
 int d2_ShowTxt(int, int, char*, int);
 #endif
@@ -228,10 +228,10 @@ void d2_SaveBookmarkSlot(int index)
 		((Tip*) main_CameraBookmarks)[index].x8 = -1;
 	}
 	if (t != 0 && *(unsigned short*) t != 0xfd) {
-		io_FormatTextBuffer(buf, (int) "%s = %G, %s", index + 0x205e, e, *(unsigned short*) t * 2 + 0x9a8);
+		io_sprintf(buf, (int) "%s = %G, %s", index + 0x205e, e, *(unsigned short*) t * 2 + 0x9a8);
 	}
 	else {
-		io_FormatTextBuffer(buf, (int) "%s = %G", index + 0x205e, e);
+		io_sprintf(buf, (int) "%s = %G", index + 0x205e, e);
 	}
 	d2_ShowStatusBanner(buf);
 }
@@ -279,7 +279,7 @@ void d2_RunGebHotkeysDialog(void)
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(form_id, 2);
-	io_AppendText((char*) (0x205b));
+	io_Text((char*) (0x205b));
 	d2_SetForm(form_id, 0);
 	D2_WINDOW_SCROLLBAR(
 		0x214,
@@ -330,7 +330,7 @@ void d2_RunGebHotkeysDialog(void)
 				if (building != 0) {
 					d2_AddElementToWindow(0x60, (i * 0x38 + 9) - 9, building->type.u8 + 0x427, *&d2_CurrentWindowId);
 					building_slot = building->slot_index.u16;
-					io_FormatTextBuffer(label_text, ((int) "%2N8~ %1G"), building_slot, building);
+					io_sprintf(label_text, ((int) "%2N8~ %1G"), building_slot, building);
 					text_control_id = d2_ShowTxt(0x9c, i * 0x38 + 9, label_text, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[text_control_id].width = 0x80;
 					D2_CTRL_ARR[text_control_id].font = 0x54;
@@ -346,7 +346,7 @@ void d2_RunGebHotkeysDialog(void)
 				}
 				if (entity_type != 0 && *entity_type != 0xfd) {
 					d2_AddElementToWindow(0x128, (i * 0x38 + 9) - 9, *entity_type + 0xdf, *&d2_CurrentWindowId);
-					io_FormatTextBuffer(label_text, ((int) "%1s"), (int) *entity_type * 2 + 0x9a8);
+					io_sprintf(label_text, ((int) "%1s"), (int) *entity_type * 2 + 0x9a8);
 					text_control_id = d2_ShowTxt(0x164, (i * 0x38 + 9) + 9, label_text, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[text_control_id].width = 0x80;
 					D2_CTRL_ARR[text_control_id].font = 0x54;

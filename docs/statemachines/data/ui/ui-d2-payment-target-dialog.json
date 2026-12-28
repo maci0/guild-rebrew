@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The local player has the chosen amount (gm_CheckEntityStock)."
+      "doc": "The local player has the chosen amount (sv_CompareSpielerWaehrung)."
     },
     {
       "name": "target_kind",
@@ -147,7 +147,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetOverlayAnimation",
-        "io_AppendText",
+        "io_Text",
         "gm_CalcPersonWealth",
         "gm_AccumulateTyped2",
         "d2_ClampAmountToRange",
@@ -180,7 +180,7 @@
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "gm_GetEntityTableEntry",
         "cm_RequestMoveCredits",
         "cm_RequestCopyEntityData",
@@ -197,7 +197,7 @@
       "event": "accept",
       "src": "0x005c049e",
       "calls": [
-        "gm_CheckEntityStock"
+        "sv_CompareSpielerWaehrung"
       ],
       "doc": "The player cannot afford the amount: nothing happens and the parchment stays open so the amount can be lowered."
     },

@@ -161,7 +161,7 @@
         "ret = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_SendCmdMessage"
       ],
       "src": "gm_NotifyGeburt:18",
@@ -224,7 +224,7 @@
         "cut_WaitForTimeoutOrInput",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_SetBildArgument",
         "d2_SelectControl"
@@ -240,7 +240,7 @@
         "cut_WaitForTimeoutOrInput",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_SetBildArgument",
         "d2_SelectControl"

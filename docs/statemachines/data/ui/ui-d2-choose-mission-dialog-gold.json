@@ -119,7 +119,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_CreateRadioGroup",
         "d2_SelectRadioGroup",

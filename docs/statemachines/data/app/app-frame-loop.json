@@ -387,7 +387,7 @@
       "event": "step",
       "calls": [
         "tb_PauseFunction",
-        "d2_RunMessageBox",
+        "sv_MessageBoxMaster",
         "main_ExitToFrameHandler",
         "d2_ShowMissionDoneDialog"
       ],
