@@ -117,7 +117,7 @@
         "first -= 2"
       ],
       "calls": [
-        "d3_RemoveObjectAnimation",
+        "d3a_Detach",
         "d2_SetFormTextures",
         "d3t_StartAnimation",
         "d2_HandleBookPageButton",
@@ -142,7 +142,7 @@
         "first += 2"
       ],
       "calls": [
-        "d3_RemoveObjectAnimation",
+        "d3a_Detach",
         "d2_SetFormTextures",
         "d3t_StartAnimation",
         "d2_HandleBookPageButton",

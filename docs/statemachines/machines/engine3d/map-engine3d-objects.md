@@ -154,7 +154,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ReleaseAnim` | C source | EXACT | GOLDTL `0x00434760` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_Delete` | C source | EXACT | GOLDTL `0x00434760` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `ecmd_PreloadAnim` | C source | EXACT | GOLDTL `0x0040eed0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
 | `d3_UpdateConquerFlag` | native disassembly | EXACT | GOLDTL `0x004d87f0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `d3_GetObjectMesh` | native disassembly | EXACT | GOLDTL `0x00436930` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
@@ -173,7 +173,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Animation cache](d3-anim-cache.md): Life of one loaded .baf animation in the global animation list. Attaching it to an object slot adds a reference and stamps the use tick. When the last reference goes, d3_ReleaseAnim keeps the animation cached as long as all unreferenced animations fit d3_AnimCacheBudget; otherwise d3_ReleaseUnusedAnimations frees the least recently used ones, and if that cannot make room the animation itself is unlinked and freed. Scene reset and shutdown free every animation.
+- [Animation cache](d3-anim-cache.md): Life of one loaded .baf animation in the global animation list. Attaching it to an object slot adds a reference and stamps the use tick. When the last reference goes, d3a_Delete keeps the animation cached as long as all unreferenced animations fit d3_AnimCacheBudget; otherwise MakeAnimCacheSpace frees the least recently used ones, and if that cannot make room the animation itself is unlinked and freed. Scene reset and shutdown free every animation.
 - [Animation stream preload and attach](d3-anim-stream-preload.md): Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and ch_AniPreloadLowPoly attach and immediately remove it again, which leaves the stream cached for later use; ecmd_AttachAnimLoopedToAllHelper leaves it playing.
 - [Battle flag point marker](d3-conquer-flag.md): In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.
 - [Blended mesh of an animated model](d3-blended-mesh-lifecycle.md): A model with vertex animation (flag 2 in its flags, original mesh present) gets a second Direct3D mesh at model+0x268 into which the animated vertex positions are blended each time an animated object is drawn. The mesh is created lazily when an animation is attached or the object is first drawn animated, released when a device reset drops device objects, and released for good when the model is freed.

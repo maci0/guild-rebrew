@@ -15534,7 +15534,7 @@
   {
     "va": 4395424,
     "size": 390,
-    "name": "fcn.004311a0",
+    "name": "d3a_UpdateObject",
     "extent_history": [
       {
         "old_size": 390,
@@ -15555,7 +15555,7 @@
   {
     "va": 4395824,
     "size": 648,
-    "name": "fcn.00431330",
+    "name": "d3a_UpdateObjectManual",
     "extent_history": [
       {
         "old_size": 648,
@@ -15576,7 +15576,7 @@
   {
     "va": 4396480,
     "size": 250,
-    "name": "fcn.004315c0",
+    "name": "d3a_UpdateDummyIndices",
     "extent_history": [
       {
         "old_size": 250,
@@ -15597,7 +15597,7 @@
   {
     "va": 4396736,
     "size": 1697,
-    "name": "fcn.004316c0",
+    "name": "d3a_UpdateDummies",
     "extent_history": [
       {
         "old_size": 1712,
@@ -15611,7 +15611,7 @@
   {
     "va": 4398448,
     "size": 92,
-    "name": "fcn.00431d70",
+    "name": "d3a_GetObjectPos",
     "extent_history": [
       {
         "old_size": 92,
@@ -15632,7 +15632,7 @@
   {
     "va": 4398544,
     "size": 836,
-    "name": "fcn.00431dd0",
+    "name": "d3a_GetRealPos",
     "extent_history": [
       {
         "old_size": 848,
@@ -15660,7 +15660,7 @@
   {
     "va": 4399392,
     "size": 119,
-    "name": "fcn.00432120",
+    "name": "d3a_GetObjectPosLocal",
     "extent_history": [
       {
         "old_size": 119,
@@ -15681,7 +15681,7 @@
   {
     "va": 4399520,
     "size": 65,
-    "name": "fcn.004321a0",
+    "name": "d3a_GetNextBaseFrame",
     "extent_history": [
       {
         "old_size": 80,
@@ -15695,7 +15695,7 @@
   {
     "va": 4399600,
     "size": 533,
-    "name": "fcn.004321f0",
+    "name": "GetHermiteS",
     "extent_history": [
       {
         "old_size": 533,
@@ -15744,7 +15744,7 @@
   {
     "va": 4400256,
     "size": 4850,
-    "name": "fcn.00432480",
+    "name": "d3a_AdvanceObject",
     "extent_history": [
       {
         "old_size": null,
@@ -15772,12 +15772,12 @@
   {
     "va": 4405120,
     "size": 64,
-    "name": "fcn.00433780"
+    "name": "d3a_DeleteObject"
   },
   {
     "va": 4405184,
     "size": 535,
-    "name": "fcn.004337c0",
+    "name": "PrepareObjectAnim",
     "extent_history": [
       {
         "old_size": 544,
@@ -15805,7 +15805,7 @@
   {
     "va": 4405728,
     "size": 446,
-    "name": "fcn.004339e0",
+    "name": "d3a_CreateObject",
     "extent_history": [
       {
         "old_size": 446,
@@ -15826,7 +15826,7 @@
   {
     "va": 4406176,
     "size": 58,
-    "name": "fcn.00433ba0",
+    "name": "d3a_Find",
     "extent_history": [
       {
         "old_size": 64,
@@ -15840,7 +15840,7 @@
   {
     "va": 4406240,
     "size": 2824,
-    "name": "fcn.00433be0",
+    "name": "d3a_CreateMorph",
     "extent_history": [
       {
         "old_size": 2824,
@@ -15861,12 +15861,12 @@
   {
     "va": 4409072,
     "size": 112,
-    "name": "fcn.004346f0"
+    "name": "d3a_GetAnimStreamSize"
   },
   {
     "va": 4409184,
     "size": 390,
-    "name": "fcn.00434760",
+    "name": "d3a_Delete",
     "extent_history": [
       {
         "old_size": 400,
@@ -15880,7 +15880,7 @@
   {
     "va": 4409584,
     "size": 115,
-    "name": "fcn.004348f0",
+    "name": "MakeAnimCacheSpace",
     "extent_history": [
       {
         "old_size": 128,
@@ -15894,7 +15894,7 @@
   {
     "va": 4409712,
     "size": 553,
-    "name": "fcn.00434970",
+    "name": "d3a_Attach",
     "extent_history": [
       {
         "old_size": 560,
@@ -15943,7 +15943,7 @@
   {
     "va": 4412336,
     "size": 83,
-    "name": "fcn.004353b0",
+    "name": "GetAnimRadius",
     "extent_history": [
       {
         "old_size": 83,
@@ -15985,7 +15985,7 @@
   {
     "va": 4412672,
     "size": 206,
-    "name": "fcn.00435500",
+    "name": "d3a_Detach",
     "extent_history": [
       {
         "old_size": 206,
@@ -16006,7 +16006,7 @@
   {
     "va": 4412880,
     "size": 95,
-    "name": "fcn.004355d0",
+    "name": "d3a_Pause",
     "extent_history": [
       {
         "old_size": 95,
@@ -16027,7 +16027,7 @@
   {
     "va": 4412976,
     "size": 141,
-    "name": "fcn.00435630",
+    "name": "d3a_Unpause",
     "extent_history": [
       {
         "old_size": 141,
@@ -16048,7 +16048,7 @@
   {
     "va": 4413120,
     "size": 69,
-    "name": "fcn.004356c0",
+    "name": "d3a_GetStrongest",
     "extent_history": [
       {
         "old_size": 69,

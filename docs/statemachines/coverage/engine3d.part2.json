@@ -391,7 +391,7 @@
     "machine": "d3-shadow-map-slot"
   },
   {
-    "functions": ["d3_UpdateObjectAnimPose"],
+    "functions": ["d3a_UpdateDummies"],
     "verdict": "machine",
     "machine": "d3-child-anim-pose"
   },

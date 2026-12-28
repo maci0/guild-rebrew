@@ -585,7 +585,7 @@ void PreparePNormals(char* object, char* mesh)
 		return;
 	}
 	d3r_MakeMatrix((int) object, (char*) (object[0x210] & 0x80 ? 0 : d3_ActiveCamera), 1, matrix);
-	slot = d3_SelectBaseMorphSlot(mesh);
+	slot = d3a_GetStrongest(mesh);
 	if (slot != 0) {
 		frame = *(char**) (*(char**) (slot + 0x68) + 0x15c) + *(int*) slot * 0xc0;
 		if (frame != 0) {

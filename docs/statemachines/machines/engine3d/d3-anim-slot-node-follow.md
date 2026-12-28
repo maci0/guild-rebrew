@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | attach |  | Unarmed | A newly attached animation has no follow window. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `d3_AttachAnimationToContext:44` |
+| 0 | any state | attach |  | Unarmed | A newly attached animation has no follow window. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `d3a_Attach:44` |
 | 1 | Unarmed | arm |  | Armed | Code marks a frame range, a track and a node that the animation will carry, for example an item held in a hand. What uses this in the game is unknown. Values are examples. Native evidence is only the four tests against -1 and null. | `start = 2`<br>`end = 4`<br>`track = 0`<br>`node = 1` |  | `0x00432a24` |
 | 2 | Armed | update | `frame >= start && frame < end` | Following | Playback entered the marked range. The node's current position (node+0x4c..0x54) is stored in slot+0x20..0x28 and the node is moved by the track point's offset from the start frame. | `moved = 1` | `vInterpolate` `d3r_WorldNormal` `d3_SetObjectPosition` | `0x00432a86` |
 | 3 | Following | update | `frame >= start && frame < end` | Following | Playback went back before the marked range, so the node is left alone for now. | `moved = 1` | `vInterpolate` `d3r_WorldNormal` `d3_SetObjectPosition` | `0x00432aa1` |
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `attach` | d3_AttachAnimationToContext | A new animation is bound to the slot. |
+| `attach` | d3a_Attach | A new animation is bound to the slot. |
 | `arm` | window armed | The writer of slot+0x14, +0x18, +0x1c and +0x30 is not covered by this machine. Sample values are used. |
 | `update` | scene update | One scene update for the owning object. |
 
@@ -75,5 +75,5 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectAnimCallback` | native disassembly | EXACT | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_AttachAnimationToContext` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_AdvanceObject` | native disassembly | EXACT | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_Attach` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |

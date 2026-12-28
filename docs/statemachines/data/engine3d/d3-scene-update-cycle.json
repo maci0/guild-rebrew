@@ -101,7 +101,7 @@
     {
       "id": "walk-active",
       "label": "Walk active scene",
-      "doc": "Models, cameras and effects of the scene the player sees are animated. d3_EnumObjectsUniverse(d3_ActiveScene, 0, flags | 0x181, d3_UpdateSceneObjectAnimCallback, now).",
+      "doc": "Models, cameras and effects of the scene the player sees are animated. d3_EnumObjectsUniverse(d3_ActiveScene, 0, flags | 0x181, d3a_AdvanceObject, now).",
       "machine": "d3-anim-slot-playback"
     },
     {
@@ -174,7 +174,7 @@
       "event": "step",
       "calls": [
         "d3_EnumObjectsUniverse",
-        "d3_UpdateSceneObjectAnimCallback"
+        "d3a_AdvanceObject"
       ],
       "src": "0x0043b1e2",
       "doc": "Every object of the visible scene gets its animations and path movement advanced."
@@ -189,7 +189,7 @@
       ],
       "calls": [
         "d3_EnumObjectsUniverse",
-        "d3_UpdateSceneObjectAnimCallback"
+        "d3a_AdvanceObject"
       ],
       "src": "0x0043b236",
       "doc": "The caller asked for a deep update, so scenes not shown (other rooms and maps) keep animating too."

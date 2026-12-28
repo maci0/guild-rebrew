@@ -16,7 +16,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_AttachAnimationToContext",
+      "function": "d3a_Attach",
       "module": "GOLDTL",
       "va": "0x00434970",
       "status": "RELOC",
@@ -63,7 +63,7 @@
   "events": [
     {
       "id": "attach",
-      "label": "d3_AttachAnimationToContext",
+      "label": "d3a_Attach",
       "doc": "An animation starts on an object that uses the model."
     },
     {
@@ -111,7 +111,7 @@
         "d3_CreateObjectMesh"
       ],
       "doc": "Attaching an animation creates the blend target in advance.",
-      "src": "d3_AttachAnimationToContext:81"
+      "src": "d3a_Attach:81"
     },
     {
       "from": "none",
@@ -167,7 +167,7 @@
       "to": "created",
       "event": "attach",
       "doc": "The blend target already exists.",
-      "src": "d3_AttachAnimationToContext:80"
+      "src": "d3a_Attach:80"
     },
     {
       "from": "created",

@@ -4228,7 +4228,7 @@ void d3_ResetScene(void)
 								 0x1ec))((*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)));
 	}
 	while ((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) != d3_SceneCtxData.d3_AnimListSentinel) {
-		d3_ReleaseAnim((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
+		d3a_Delete((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
 	}
 	d3_ShutdownTextures();
 }
@@ -4338,7 +4338,7 @@ void d3_Close(void)
 		(*(void (**)(char*))(temp + 0x1e8))(temp);
 	}
 	while ((temp = *(char**) (d3_AnimListTailSentinel + 0x160)) != d3_SceneCtxData.d3_AnimListSentinel) {
-		d3_ReleaseAnim(temp, 1);
+		d3a_Delete(temp, 1);
 	}
 	if (*(int*) d3_MirrorClipContext != 0 && (temp = (char*) d3_SceneResourceTable) != 0) {
 		m_free_debug(temp);
@@ -4443,7 +4443,7 @@ void d3_Close(void)
 							 0x1ec))((*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)));
 	}
 	while ((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) != d3_SceneCtxData.d3_AnimListSentinel) {
-		d3_ReleaseAnim((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
+		d3a_Delete((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
 	}
 	m_pool_free_all((void*) &d3_RenderNodePool);
 	d3sky_Done();
@@ -4705,7 +4705,7 @@ void d3_ClearObject(D3_OBJECT_VIEW_TL* o)
 typedef void (*dispose_fn_4398d0)(char* obj);
 
 /* Kept to preserve MSVC6 stack-slot parity in GOLDDETL 0x00433050 (d3_CloneObject). */
-void d3_FreeObjectAnimation(char* obj);
+void d3a_DeleteObject(char* obj);
 
 void d3snd_DisposalUpdate(int a);
 
@@ -4760,7 +4760,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		}
 	}
 	if (obj->f_1d0 != 0) {
-		d3_FreeObjectAnimation((char*) obj);
+		d3a_DeleteObject((char*) obj);
 	}
 	if (obj->f_210.u8 & 2) {
 		d3_UnregisterObject((D3_OBJECT*) obj);
@@ -4844,7 +4844,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 		}
 	}
 	if (obj->f_1d0.s32 != 0) {
-		d3_FreeObjectAnimation((char*) obj);
+		d3a_DeleteObject((char*) obj);
 	}
 	if (obj->flags0.u8 & 2) {
 		d3_UnregisterObject((D3_OBJECT*) obj);
@@ -5109,7 +5109,7 @@ void FreeOneLOD(char* part)
 	anims = (D3_RELEASE_SLOT*) (part + PART_ANIMS);
 	for (i = 0; i < 3; i++) {
 		if (anims[i].name != 0) {
-			d3_ReleaseAnim(anims[i].name, 0);
+			d3a_Delete(anims[i].name, 0);
 			anims[i].name = 0;
 		}
 	}
@@ -5906,8 +5906,8 @@ char d3_LinkSubObject2Dummy(D3_ANIM_OBJ* o, char* name)
 				}
 				if (i < l->count) {
 					strcpy(o->ov->name, name);
-					d3_BindAnimTrackNodes((char*) p);
-					d3_UpdateObjectAnimPose((int) p);
+					d3a_UpdateDummyIndices((char*) p);
+					d3a_UpdateDummies((int) p);
 					return 1;
 				}
 			}
@@ -6971,7 +6971,7 @@ extern unsigned int d3_SceneLastFrameTick;
 extern unsigned int d3_SceneLastShortTick;
 extern unsigned int d3_SceneShortFrameCount;
 #ifdef REBREW_GOLD
-char d3_UpdateSceneObjectAnimCallback(char* object, void* ctx);
+char d3a_AdvanceObject(char* object, void* ctx);
 #endif
 
 typedef struct {
@@ -7008,7 +7008,7 @@ void d3_Advance(unsigned int flags, char force, unsigned int mode, char deep)
 		now = gm_GameTicks;
 		d3_UpdateTextureScrollOffsets(now);
 		fl = flags | 0x181;
-		d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, fl, d3_UpdateSceneObjectAnimCallback, (void*) now);
+		d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, fl, d3a_AdvanceObject, (void*) now);
 		if (deep) {
 			i = 0;
 			entry = (D3_SCENE_CTX_ENTRY*) ((int) ((char (*)[992])(&d3_SceneCtxData.d3_Universes)) + 0x80);
@@ -7021,7 +7021,7 @@ void d3_Advance(unsigned int flags, char force, unsigned int mode, char deep)
 								(char*) d3_ActiveScene,
 								node,
 								fl,
-								d3_UpdateSceneObjectAnimCallback,
+								d3a_AdvanceObject,
 								(void*) (now | 0x80000000)
 							);
 							node = *(char**) (node + OBJECT_NEXT);

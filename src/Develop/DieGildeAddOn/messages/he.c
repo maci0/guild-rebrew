@@ -499,10 +499,10 @@ char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 
 #if defined(REBREW_GOLD)
 void d3_ChangeObjectTransparency(char* obj, char* context, MarkerColor color);
-int d3_CreateObjectAnimation(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
+int d3a_CreateObject(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
 #else
 void d3_ChangeObjectTransparency(char* a, char* b, COLOR546590 c);
-int d3_CreateObjectAnimation(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
+int d3a_CreateObject(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
 #endif
 void d3_SelectSceneContext(int, int);
 char* gm_SearchTable67(int id);
@@ -1755,7 +1755,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		frames[1].pos[1] = 0.0f;
 		frames[1].pos[2] = 0.0f;
 		frames[1].rot[1] = 201.061935f;
-		d3_CreateObjectAnimation(obj, flags, 2, frames);
+		d3a_CreateObject(obj, flags, 2, frames);
 		he_ArrangeEntityMarkers(entity);
 	}
 	return obj;
@@ -1805,7 +1805,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		frames[1].pos[1] = 0.0f;
 		frames[1].pos[2] = 0.0f;
 		frames[1].rot[1] = 201.061935f;
-		d3_CreateObjectAnimation(obj, flags, 2, frames);
+		d3a_CreateObject(obj, flags, 2, frames);
 		he_ArrangeEntityMarkers(entity);
 	}
 	return obj;

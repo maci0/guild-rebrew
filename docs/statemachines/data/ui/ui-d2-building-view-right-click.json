@@ -367,7 +367,7 @@
         "close_levels = 1"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
+        "d3a_DeleteObject",
         "d3_AnimateCameraToStoredTransform",
         "sv_ResetSelectionState"
       ],
@@ -451,7 +451,7 @@
         "close_levels = 1"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
+        "d3a_DeleteObject",
         "d3_AnimateCameraToStoredTransform",
         "sv_ResetSelectionState"
       ],

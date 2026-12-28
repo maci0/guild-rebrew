@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 698 498" width="698" height="498" role="img" aria-labelledby="t d" data-machine="d3-camera-animation" data-key="98bb6e78d468" data-body="0 74 698 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 698 498" width="698" height="498" role="img" aria-labelledby="t d" data-machine="d3-camera-animation" data-key="25e424e8e6ed" data-body="0 74 698 424">
 <title id="t">Scripted camera animation</title><desc id="d">A cutscene or script can take the camera from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3t_Update frees the finished animation and returns control.</desc>
 <style>
 .fa-bg{fill:#0a1130}

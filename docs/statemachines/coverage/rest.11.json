@@ -154,7 +154,7 @@
     "reason": "When dynamic light sorting is on, ranks directional and nearby point lights by their weight at nine probe points, enables the strongest up to the device limit and disables the rest; the sort list is rebuilt on every call."
   },
   {
-    "functions": ["d3_SelectBaseMorphSlot"],
+    "functions": ["d3a_GetStrongest"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-weight-fade",
     "reason": "Returns the attached animation slot with the highest current weight (slot +0x40); the Gold build of the file also holds the texture pixel format choice and d3d_SelectRenderDevice, which runs the dd device enumeration and asks with the selection dialog until a device is known."
@@ -289,7 +289,7 @@
     "reason": "Packs three scale values and calls d3_SetNodeScale."
   },
   {
-    "functions": ["d3_SetObjectAnimationActive"],
+    "functions": ["d3a_Unpause"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Restarts the part's animation clock at the current game tick and sets or clears the play bit 0x02 of slot +0x74 on each of the three slots whose animation has the given name."

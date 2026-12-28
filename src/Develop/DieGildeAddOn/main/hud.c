@@ -5131,7 +5131,7 @@ void d3_AdjustCameraHeight(void)
 /* removed dup: extern int d3_CameraTargetRotZ; */
 
 int vCmp(float*, float*, float);
-void d3_FreeObjectAnimation(char*);
+void d3a_DeleteObject(char*);
 void d3t_SetObject(char*, void*, void*, int, int);
 
 /* ADDRESS: GOLD 0x00526030 */
@@ -5268,7 +5268,7 @@ void d3_UpdateCameraAtScreenEdges(void)
 	(*(int*) &hud_State.d3_CameraTargetRotation) = next[0];
 	(*(int*) &(*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x4))) = next[1];
 	(*(int*) &(*(float*) ((char*) hud_State.d3_CameraTargetRotation + 0x8))) = next[2];
-	d3_FreeObjectAnimation(d3_ActiveCamera);
+	d3a_DeleteObject(d3_ActiveCamera);
 	d3_CameraAnimating = 0;
 	d3_ActiveCameraAnimation = 0;
 	d3t_SetObject(d3_ActiveCamera, cur, next, d3_CameraAnimDuration, 8);
@@ -6148,7 +6148,7 @@ typedef struct {
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 /* removed conflicting: void d3r_World(char* e, char* pos, float* out); */
-void d3_FreeObjectAnimation(char* cam);
+void d3a_DeleteObject(char* cam);
 /* removed dup: void d3t_SetObject(char* cam, float* a, float* b, int d, int e); */
 
 /* ADDRESS: GOLDTL 0x0052cbb0 */
@@ -6205,7 +6205,7 @@ void d3_FocusCameraOnEntity(H50_Ent* entity)
 	*(int*) &rot[0] = *(int*) (cam + 0x84);
 	*(int*) &rot[1] = *(int*) (cam + 0x88);
 	*(int*) &rot[2] = *(int*) (cam + 0x8c);
-	d3_FreeObjectAnimation(cam);
+	d3a_DeleteObject(cam);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	h = d3t_GetFloorHeight(q);
@@ -6339,7 +6339,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 	*(int*) &rot.x = *(int*) &((H51_View*) d3_ActiveCamera)->rot.x;
 	*(int*) &rot.y = *(int*) &((H51_View*) d3_ActiveCamera)->rot.y;
 	*(int*) &rot.z = *(int*) &((H51_View*) d3_ActiveCamera)->rot.z;
-	d3_FreeObjectAnimation((char*) d3_ActiveCamera);
+	d3a_DeleteObject((char*) d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	h2 = d3t_GetFloorHeight((float*) &q);
@@ -6492,7 +6492,7 @@ void d3_AnimateCameraToObject(char* entity)
 	t[0] = *(float*) (cam + 0x84);
 	t[1] = *(float*) (cam + 0x88);
 	t[2] = *(float*) (cam + 0x8c);
-	d3_FreeObjectAnimation(cam);
+	d3a_DeleteObject(cam);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	h = d3t_GetFloorHeight(w);
@@ -10721,7 +10721,7 @@ void d3_EndCameraAndUiMode(void)
 	done = 0;
 	if (d3_ActiveCameraAnimation != 0) {
 		if (vCmp(d3_CameraTargetPos, hud_State.d3_SavedCameraPos, 0.1f)) {
-			d3_FreeObjectAnimation((char*) d3_ActiveCamera);
+			d3a_DeleteObject((char*) d3_ActiveCamera);
 			d3_ActiveCameraAnimation = 0;
 			d3_CameraAnimating = 0;
 			done = 1;
@@ -10729,7 +10729,7 @@ void d3_EndCameraAndUiMode(void)
 			d3_SetObjectAngle(((H96_View*) d3_ActiveCamera), hud_State.d3_CameraTargetRotation);
 		}
 		else {
-			d3_FreeObjectAnimation((char*) d3_ActiveCamera);
+			d3a_DeleteObject((char*) d3_ActiveCamera);
 			d3_ActiveCameraAnimation = 0;
 			d3_CameraAnimating = 0;
 		}
@@ -10906,7 +10906,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 					goto done;
 				}
 				if (vCmp((float*) &d3_CameraTargetPos, (float*) hud_State.d3_SavedCameraPos, 0.1f)) {
-					d3_FreeObjectAnimation(d3_ActiveCamera);
+					d3a_DeleteObject(d3_ActiveCamera);
 					d3_ActiveCameraAnimation = 0;
 					d3_CameraAnimating = 0;
 					camera_restored = 1;
@@ -10914,7 +10914,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 					d3_SetObjectAngle(d3_ActiveCamera, hud_State.d3_CameraTargetRotation);
 				}
 				else {
-					d3_FreeObjectAnimation(d3_ActiveCamera);
+					d3a_DeleteObject(d3_ActiveCamera);
 					d3_ActiveCameraAnimation = 0;
 					d3_CameraAnimating = 0;
 				}
@@ -12796,7 +12796,7 @@ int sv_ChangeBookPage(void* book_ptr, signed char dir)
 			if (!(pg->flags & 0x20)) {
 				return 0;
 			}
-			d3_RemoveObjectAnimation(book->model->pages->sounds, book->model->pages->pages[i].name);
+			d3a_Detach(book->model->pages->sounds, book->model->pages->pages[i].name);
 		}
 		strcpy(name, "buch\\Buch_zurueckblaettern.baf");
 		r = bio_strip(name);
@@ -12804,7 +12804,7 @@ int sv_ChangeBookPage(void* book_ptr, signed char dir)
 			if (!(pg->flags & 0x20) && dir > 0) {
 				return 0;
 			}
-			d3_RemoveObjectAnimation(book->model->pages->sounds, book->model->pages->pages[i].name);
+			d3a_Detach(book->model->pages->sounds, book->model->pages->pages[i].name);
 		}
 	}
 	for (i = 0; i < 3; i++) {
@@ -12867,7 +12867,7 @@ int sv_ChangeBookPage(void* b_ptr, signed char dir)
 			if (!(pg->flags & 0x20)) {
 				return 0;
 			}
-			d3_RemoveObjectAnimation(b->model->pages->sounds, b->model->pages->pages[i].name);
+			d3a_Detach(b->model->pages->sounds, b->model->pages->pages[i].name);
 		}
 		strcpy(name, "buch\\Buch_zurueckblaettern.baf");
 		r = bio_strip(name);
@@ -12875,7 +12875,7 @@ int sv_ChangeBookPage(void* b_ptr, signed char dir)
 			if (!(pg->flags & 0x20) && dir > 0) {
 				return 0;
 			}
-			d3_RemoveObjectAnimation(b->model->pages->sounds, b->model->pages->pages[i].name);
+			d3a_Detach(b->model->pages->sounds, b->model->pages->pages[i].name);
 		}
 	}
 	for (i = 0; i < 3; i++) {

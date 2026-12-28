@@ -7502,7 +7502,7 @@ typedef struct {
 	int text;
 	unsigned char count;
 } FEST_PARTY_PREVIEW;
-int d3_FreeObjectAnimation();
+int d3a_DeleteObject();
 int d3_SetObjectPosition();
 int d3_SetObjectAngle();
 

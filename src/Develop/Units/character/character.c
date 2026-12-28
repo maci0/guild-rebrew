@@ -978,7 +978,7 @@ extern int ch_RenderSectorId;
  * signatures than the GOLD-branch prototypes below; include only the type. */
 #include "Develop/Units/d3/d3_animation_options.h"
 int vCmp(float*, float*, float);
-char* d3_AttachAnimationToContext(char*, char*, D3_ANIMATION_OPTIONS);
+char* d3a_Attach(char*, char*, D3_ANIMATION_OPTIONS);
 #define I32(p) (*(int*) (p))
 #define F32(p) (*(float*) (p))
 /* ADDRESS: GOLD 0x00402ba0 */
@@ -1088,11 +1088,10 @@ void ch_Updatelowpoly(char* character)
 				opt.mode = 0;
 				opt.reverse = 0;
 				opt.loop = 0;
-				if (!d3_FindAnimByName(name)) {
+				if (!d3a_Find(name)) {
 					d3_LoadAnimStream(path, name, 1);
 				}
-				attached =
-					d3_AttachAnimationToContext(*(char**) (*(char**) (character + 0x22c) + 0x1ec) + 0xf4, name, opt);
+				attached = d3a_Attach(*(char**) (*(char**) (character + 0x22c) + 0x1ec) + 0xf4, name, opt);
 				if (!attached) {
 					sprintf(error, "ch_Updatelowpoly(): Could not attach ani: %s", path);
 					*(unsigned short*) (character + 0x8c) |= 0x80;
@@ -1241,10 +1240,10 @@ void ch_Updatelowpoly(char* obj)
 				opt.mode = 0;
 				opt.reverse = 0;
 				opt.loop = 0;
-				if (d3_FindAnimByName(ani) == 0) {
+				if (d3a_Find(ani) == 0) {
 					d3_LoadAnimStream(path, ani, 1);
 				}
-				anim = d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, ani, opt);
+				anim = d3a_Attach(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, ani, opt);
 				if (anim == 0) {
 					sprintf(msg, "ch_Updatelowpoly(): Could not attach ani: %s", path);
 					*(unsigned short*) (obj + 0x8c) |= 0x80;
@@ -1667,10 +1666,10 @@ char* ch_AttachMotion(char* obj, int kind)
 		*(int*) &opt = 0;
 		opt.layer = 0x18;
 		opt.mode = 0;
-		if (d3_FindAnimByName(ani) == 0) {
+		if (d3a_Find(ani) == 0) {
 			d3_LoadAnimStream(path, ani, 1);
 		}
-		anim = d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani, opt);
+		anim = d3a_Attach(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani, opt);
 		if (anim == 0) {
 			sprintf(msg, "ch_AttachMotion(): Could not attach ani: %s", path);
 			return 0;
@@ -1741,7 +1740,7 @@ char* ch_AttachNextAni(char* obj, char* name, char slot)
 	sprintf(path, "character/%s/%s_%s.baf", obj + 0x130, name, obj + 0x130);
 	sprintf(ani, "%s_%s", name, obj + 0x130);
 	vfs_ConvertSlashes(ani);
-	ani_obj = d3_FindAnimByName(ani);
+	ani_obj = d3a_Find(ani);
 	if (strcmpi(name, "bewegung/gehen") == 0 || strcmpi(name, "bewegung/karren_ziehen") == 0) {
 		looped = 1;
 	}
@@ -1761,7 +1760,7 @@ char* ch_AttachNextAni(char* obj, char* name, char slot)
 
 /* --- ch_character_motions.c --- */
 
-char* d3_CreateMorphAnimation(char*, char*, char*, int, int, char*, char*, int);
+char* d3a_CreateMorph(char*, char*, char*, int, int, char*, char*, int);
 
 /* The option padding is left as in the native partially initialized view. */
 /* ADDRESS: GOLDDETL 0x00403940 */
@@ -1779,7 +1778,7 @@ void ch_CreateMorph(char* obj)
 		return;
 	}
 	sprintf(name, "morph_%i", (int) obj);
-	if (d3_FindAnimByName(name) != 0) {
+	if (d3a_Find(name) != 0) {
 		return;
 	}
 	if (*(char**) (node + 0x1cc) != 0) {
@@ -1789,7 +1788,7 @@ void ch_CreateMorph(char* obj)
 		stream = *(char**) (*(char**) (node + 0x1cc) + 0x318);
 #endif
 		ani = *(char**) (obj + 0x70);
-		if (d3_CreateMorphAnimation(
+		if (d3a_CreateMorph(
 				stream,
 				*(char**) (ani + 0x68),
 				*(char**) (*(char**) (ani + 0x68) + 0x15c) + 0xc0 * *(int*) ani,
@@ -1804,7 +1803,7 @@ void ch_CreateMorph(char* obj)
 			opt.reverse = 0;
 			opt.loop = 0;
 			opt.layer = 0x18;
-			*(char**) (obj + 0x7c) = d3_AttachAnimationToContext(*(char**) (node + 0x1ec) + 0xf4, name, opt);
+			*(char**) (obj + 0x7c) = d3a_Attach(*(char**) (node + 0x1ec) + 0xf4, name, opt);
 			if (*(char**) (obj + 0x7c) != 0) {
 				if (d3t_GetUniverseByPtr(*(char**) (obj + 0x88)) == 0) {
 					*(int*) (*(char**) (obj + 0x7c) + 0x3c) = -1;
@@ -1817,9 +1816,9 @@ void ch_CreateMorph(char* obj)
 	}
 	ani = *(char**) (obj + 0x70);
 	if ((*(char**) (ani + 0x68))[0x169] == 0 && (ani[0x70] & 3) != 0) {
-		d3_ApplyAnimDelta(node, ani, 0, *(int*) ani, 3);
+		d3a_UpdateObject(node, ani, 0, *(int*) ani, 3);
 	}
-	d3_RemoveObjectAnimation(*(char**) (node + 0x1ec) + 0xf4, *(char**) (ani + 0x68));
+	d3a_Detach(*(char**) (node + 0x1ec) + 0xf4, *(char**) (ani + 0x68));
 	*(char**) (obj + 0x70) = 0;
 }
 
@@ -1834,9 +1833,9 @@ void ch_KillMorph(char* p)
 
 	if (*(int*) (p + 0x7c) != 0) {
 		sprintf(buf, "morph_%i", p);
-		d3_RemoveObjectAnimation(*(char**) (*(char**) (p + 0x34) + 0x1ec) + 0xf4, buf);
-		x = d3_FindAnimByName(buf);
-		d3_ReleaseAnim(x, 1);
+		d3a_Detach(*(char**) (*(char**) (p + 0x34) + 0x1ec) + 0xf4, buf);
+		x = d3a_Find(buf);
+		d3a_Delete(x, 1);
 		*(int*) (p + 0x7c) = 0;
 	}
 }
@@ -1887,18 +1886,18 @@ void ch_CheckAniMorph(char* obj)
 	if (src != 0 && (src[0x6d] & 0x20) != 0 && (src[0x74] & 8) == 0 && (obj[0x8c] & 2) == 0) {
 		frames = *(char**) (src + 0x68);
 		if (frames[0x169] == 0 && (src[0x70] & 3) != 0) {
-			d3_ApplyAnimDelta(entity, src, 0, *(int*) src, 3);
+			d3a_UpdateObject(entity, src, 0, *(int*) src, 3);
 		}
 		frames = *(char**) (src + 0x68);
-		d3_RemoveObjectAnimation(*(char**) (entity + 0x1ec) + 0xf4, frames);
+		d3a_Detach(*(char**) (entity + 0x1ec) + 0xf4, frames);
 		*(char**) (obj + 0x70) = 0;
 	}
 	if (*(char**) (obj + 0x7c) != 0) {
 		if ((*(char**) (obj + 0x7c))[0x6d] & 0x20) {
 			sprintf(buf, "morph_%i", obj);
-			d3_RemoveObjectAnimation(*(char**) (entity + 0x1ec) + 0xf4, buf);
-			anim = d3_FindAnimByName(buf);
-			d3_ReleaseAnim(anim, 1);
+			d3a_Detach(*(char**) (entity + 0x1ec) + 0xf4, buf);
+			anim = d3a_Find(buf);
+			d3a_Delete(anim, 1);
 			*(char**) (obj + 0x7c) = 0;
 			cleared = 1;
 		}
@@ -1918,7 +1917,7 @@ void ch_CheckAniMorph(char* obj)
 		d = (*(int*) (*(char**) (frames + 0x15c) + (*(int*) (frames + 0x148) - 1) * 0xc0) + d) / 2;
 		interp = (float) d + 0.5f;
 		if (*(char**) (entity + 0x1cc) != 0) {
-			if (d3_CreateMorphAnimation(
+			if (d3a_CreateMorph(
 					*(char**) (*(char**) (entity + 0x1cc) + MORPH_MODEL_STREAM),
 					frames,
 					(*(char**) (frames + 0x15c) + *(int*) *(char**) (obj + 0x70) * 0xc0),
@@ -1934,7 +1933,7 @@ void ch_CheckAniMorph(char* obj)
 				opt.mode = 0;
 				*(int*) &opt = 0;
 				opt.layer = 0x18;
-				anim = d3_AttachAnimationToContext(*(char**) (entity + 0x1ec) + 0xf4, buf, opt);
+				anim = d3a_Attach(*(char**) (entity + 0x1ec) + 0xf4, buf, opt);
 				*(char**) (obj + 0x7c) = anim;
 				if (anim != 0) {
 					if (d3t_GetUniverseByPtr(*(char**) (obj + 0x88)) == 0) {
@@ -1951,10 +1950,10 @@ void ch_CheckAniMorph(char* obj)
 		}
 		frames = *(char**) (src + 0x68);
 		if (frames[0x169] == 0 && (src[0x70] & 3) != 0) {
-			d3_ApplyAnimDelta(entity, src, 0, *(int*) src, 3);
+			d3a_UpdateObject(entity, src, 0, *(int*) src, 3);
 		}
 		frames = *(char**) (src + 0x68);
-		d3_RemoveObjectAnimation(*(char**) (entity + 0x1ec) + 0xf4, frames);
+		d3a_Detach(*(char**) (entity + 0x1ec) + 0xf4, frames);
 		name = *(char**) (entity + 0x1cc);
 		if (name != 0 && *(int*) (name + MORPH_MODEL_FIELD1) != 0 && *(int*) (name + MORPH_MODEL_FIELD2) != 0) {
 			err_Inform("ch_CheckAniMorph(): huston we got a problem...");
@@ -1976,11 +1975,11 @@ void ch_CheckAniMorph(char* obj)
 		opt.loop = 0;
 		opt.reverse = 0;
 		*(int*) (anim + 0x14c) = *(int*) (anim + 0x14c) - 1;
-		if (d3_FindAnimByName(*(char**) (obj + 0x80)) == 0) {
+		if (d3a_Find(*(char**) (obj + 0x80)) == 0) {
 			sprintf(path, "character/%s/%s.baf", obj + 0x130, *(char**) (obj + 0x80), obj + 0x130);
 			d3_LoadAnimStream(path, *(char**) (obj + 0x80), 0);
 		}
-		anim = d3_AttachAnimationToContext(*(char**) (entity + 0x1ec) + 0xf4, *(char**) (obj + 0x80), opt);
+		anim = d3a_Attach(*(char**) (entity + 0x1ec) + 0xf4, *(char**) (obj + 0x80), opt);
 		*(char**) (obj + 0x70) = anim;
 		obj[0x85] = -1;
 		if (anim != 0) {
@@ -1994,7 +1993,7 @@ void ch_CheckAniMorph(char* obj)
 			if (frame != -1 && cleared != 0) {
 				*(int*) *(char**) (obj + 0x70) = frame;
 				*(int*) (*(char**) (obj + 0x70) + 4) = frame + 1;
-				d3_UpdateObjectAnimPose(*(int*) (obj + 0x34));
+				d3a_UpdateDummies(*(int*) (obj + 0x34));
 			}
 		}
 		else {
@@ -2031,7 +2030,7 @@ void ch_AniPreload(char* obj, int n, ...)
 		sprintf(path, "character/%s/%s_%s.baf", obj + 0x130, name, obj + 0x130);
 		sprintf(ani, "%s_%s", name, obj + 0x130);
 		vfs_ConvertSlashes(ani);
-		if (d3_FindAnimByName(ani) != 0) {
+		if (d3a_Find(ani) != 0) {
 			continue;
 		}
 		d3_LoadAnimStream(path, ani, looped);
@@ -2042,8 +2041,8 @@ void ch_AniPreload(char* obj, int n, ...)
 		*(int*) &opt = 0;
 		opt.layer = 0x18;
 		opt.mode = 0;
-		d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani, opt);
-		d3_RemoveObjectAnimation(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani);
+		d3a_Attach(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani, opt);
+		d3a_Detach(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani);
 	}
 	va_end(ap);
 }
@@ -2071,7 +2070,7 @@ void ch_AniPreloadLowPoly(char* obj, int n, ...)
 		sprintf(path, "lowpolycharacter/%s/%s_%s_LOW.baf", obj + 0x230, name, obj + 0x230);
 		sprintf(low, "%s_%s_LOW.baf", name, obj + 0x230);
 		vfs_ConvertSlashes(low);
-		animation = d3_FindAnimByName(low);
+		animation = d3a_Find(low);
 		memset(&opt, 0, sizeof(opt));
 		opt.queue = 1;
 		opt.reverse = 0;
@@ -2083,8 +2082,8 @@ void ch_AniPreloadLowPoly(char* obj, int n, ...)
 			animation = d3_LoadAnimStream(path, low, 1);
 		}
 		if (animation != 0) {
-			d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low, opt);
-			d3_RemoveObjectAnimation(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low);
+			d3a_Attach(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low, opt);
+			d3a_Detach(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low);
 		}
 	}
 	va_end(ap);
@@ -2109,7 +2108,7 @@ void ch_PreloadModelMotions(char* model, int n, ...)
 		sprintf(path, "character/%s/%s_%s.baf", model, name, model);
 		sprintf(ani, "%s_%s", name, model);
 		vfs_ConvertSlashes(ani);
-		if (d3_FindAnimByName(ani) != 0) {
+		if (d3a_Find(ani) != 0) {
 			continue;
 		}
 		d3_LoadAnimStream(path, ani, 0);
@@ -2120,8 +2119,8 @@ void ch_PreloadModelMotions(char* model, int n, ...)
 		*(int*) &opt = 0;
 		opt.layer = 0x18;
 		opt.mode = 0;
-		d3_AttachAnimationToContext(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani, opt);
-		d3_RemoveObjectAnimation(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani);
+		d3a_Attach(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani, opt);
+		d3a_Detach(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani);
 	}
 	va_end(ap);
 }
@@ -2152,7 +2151,7 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 		opt.layer |= 0x10;
 		opt.loop = 1;
 		opt.reverse = 1;
-		if (!d3_FindAnimByName(ani)) {
+		if (!d3a_Find(ani)) {
 			if (strcmp(name, "bewegung/gehen") == 0 || strcmp(name, "bewegung/karren_ziehen") == 0) {
 				d3_LoadAnimStream(path, ani, 1);
 			}
@@ -2160,7 +2159,7 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 				d3_LoadAnimStream(path, ani, 0);
 			}
 		}
-		anim = d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani, opt);
+		anim = d3a_Attach(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani, opt);
 		if (!anim) {
 			sprintf(msg, "ch_AttachAni(): Could not attach ani: %s", name);
 			return 0;
@@ -2211,12 +2210,12 @@ int ch_UpdateAni(char* ev)
 	if ((an[0x6d] & 0x20) != 0) {
 		frames = *(char**) (an + 0x68);
 		if (frames[0x169] == 0 && (an[0x70] & 3) != 0) {
-			d3_ApplyAnimDelta(*(char**) (obj + 0x34), an, 0, *(int*) an, 3);
+			d3a_UpdateObject(*(char**) (obj + 0x34), an, 0, *(int*) an, 3);
 		}
 		if ((obj[0x8c] & 2) != 0) {
 			goto clear_anim;
 		}
-		d3_RemoveObjectAnimation(
+		d3a_Detach(
 			*(char**) (*(char**) (*(char**) (ev + 0x14) + 0x34) + 0x1ec) + 0xf4,
 			*(char**) (*(char**) (obj + 0x70) + 0x68)
 		);
@@ -2230,12 +2229,12 @@ int ch_UpdateAni(char* ev)
 	if (ev[0x190] != 0) {
 		frames = *(char**) (an + 0x68);
 		if (frames[0x169] == 0 && (an[0x70] & 3) != 0) {
-			d3_ApplyAnimDelta(*(char**) (obj + 0x34), an, 0, *(int*) an, 3);
+			d3a_UpdateObject(*(char**) (obj + 0x34), an, 0, *(int*) an, 3);
 		}
 		if ((obj[0x8c] & 2) != 0) {
 			goto clear_anim;
 		}
-		d3_RemoveObjectAnimation(
+		d3a_Detach(
 			*(char**) (*(char**) (*(char**) (ev + 0x14) + 0x34) + 0x1ec) + 0xf4,
 			*(char**) (*(char**) (obj + 0x70) + 0x68)
 		);
@@ -2548,8 +2547,8 @@ int ch_UpdateAction(char* e)
 #endif
 
 /* --- ch_animation_camera.c --- */
-void d3_DeactivateObjectAnimation(char*, const char*);
-void d3_SetObjectAnimationActive(char*, char*, char);
+void d3a_Pause(char*, const char*);
+void d3a_Unpause(char*, char*, char);
 
 /* ADDRESS: GOLDTL 0x00405540 */
 /* ADDRESS: GOLDDETL 0x00404950 */
@@ -2567,18 +2566,11 @@ void ch_PauseCharacter(unsigned char* object, int paused)
 		return;
 	}
 	if (paused) {
-		d3_DeactivateObjectAnimation(
-			*(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4,
-			*(const char**) (animation + 0x68)
-		);
+		d3a_Pause(*(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4, *(const char**) (animation + 0x68));
 		*(unsigned short*) (object + 0x8c) |= 4;
 	}
 	else {
-		d3_SetObjectAnimationActive(
-			*(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4,
-			*(char**) (animation + 0x68),
-			1
-		);
+		d3a_Unpause(*(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4, *(char**) (animation + 0x68), 1);
 		*(unsigned short*) (object + 0x8c) &= ~4;
 	}
 }
@@ -2650,7 +2642,7 @@ void ch_SetCamera(char* object, int view)
 }
 
 /* --- ch_MoveCamera.c --- */
-void d3_FreeObjectAnimation(void*);
+void d3a_DeleteObject(void*);
 void d3t_SetObject(char*, float*, float*, int, int);
 
 /* ADDRESS: GOLDDETL 0x00404b00 */
@@ -2662,7 +2654,7 @@ void ch_MoveCamera(char* object, int view, int mode)
 
 	if (object != 0) {
 		ch_GetCameraPos(object, view, position, rotation);
-		d3_FreeObjectAnimation(d3_ActiveCamera);
+		d3a_DeleteObject(d3_ActiveCamera);
 		d3_CameraAnimating = 0;
 		d3_ActiveCameraAnimation = 0;
 		d3t_SetObject(d3_ActiveCamera, position, rotation, mode, 0x28);
@@ -3028,10 +3020,7 @@ int ch_Update(void)
 		ch_CheckAniMorph(*p);
 		if (t != 0) {
 			if ((*(*p + 0x8d) & 0x20) != 0 && *(char**) (*p + 0x70) != 0) {
-				d3_RemoveObjectAnimation(
-					*(char**) (*(char**) (*p + 0x34) + 0x1ec) + 0xf4,
-					*(char**) (*(char**) (*p + 0x70) + 0x68)
-				);
+				d3a_Detach(*(char**) (*(char**) (*p + 0x34) + 0x1ec) + 0xf4, *(char**) (*(char**) (*p + 0x70) + 0x68));
 				*(char**) (*p + 0x70) = 0;
 				*(*p + 0x8d) &= 0xdf;
 			}
@@ -3142,10 +3131,7 @@ int ch_CancelActionQueueWithMotion(char* e)
 	}
 	if (t->art == 0x2e) {
 		if (*(int*) (e + 0x70) != 0) {
-			d3_RemoveObjectAnimation(
-				*(char**) (*(char**) (e + 0x34) + 0x1ec) + 0xf4,
-				*(char**) (*(char**) (e + 0x70) + 0x68)
-			);
+			d3a_Detach(*(char**) (*(char**) (e + 0x34) + 0x1ec) + 0xf4, *(char**) (*(char**) (e + 0x70) + 0x68));
 			*(int*) (e + 0x70) = 0;
 		}
 		ch_DeleteAction((char*) (t));
@@ -3374,7 +3360,7 @@ void ch_StandUp(unsigned char* ch)
 			}
 			animation = *(char**) (*(char**) (ch + 0x74) + 0x68);
 			if (animation != 0) {
-				d3_RemoveObjectAnimation(*(char**) (*(char**) (ch + 0x34) + 0x1ec) + 0xf4, animation);
+				d3a_Detach(*(char**) (*(char**) (ch + 0x34) + 0x1ec) + 0xf4, animation);
 			}
 			*(void**) (ch + 0x74) = 0;
 		}
@@ -4351,8 +4337,7 @@ void ch_Drehen(char* task)
 			frames[1].position[0] = 0.0f;
 			frames[1].position[1] = 0.0f;
 			frames[1].position[2] = 0.0f;
-			*(int*) (owner + 0x78) =
-				d3_CreateObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34), flags, 2, frames);
+			*(int*) (owner + 0x78) = d3a_CreateObject(*(char**) (*(char**) (task + 0x14) + 0x34), flags, 2, frames);
 			return;
 		}
 		frames[0].unbekannt_000 = 8;
@@ -4373,11 +4358,11 @@ void ch_Drehen(char* task)
 		frames[1].position[0] = 0.0f;
 		frames[1].position[1] = 0.0f;
 		frames[1].position[2] = 0.0f;
-		*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34), flags, 2, frames);
+		*(int*) (owner + 0x78) = d3a_CreateObject(*(char**) (*(char**) (task + 0x14) + 0x34), flags, 2, frames);
 		return;
 	}
 	if (*(int*) (owner + 0x78) != 0 && (*(unsigned char*) (*(char**) (owner + 0x78) + 0x2d) & 0x20) != 0) {
-		d3_FreeObjectAnimation(*(char**) (owner + 0x34));
+		d3a_DeleteObject(*(char**) (owner + 0x34));
 		*(int*) (owner + 0x78) = 0;
 		if (*(char**) (owner + 0x70) == 0) {
 			ch_DeleteAction(task);
@@ -4385,12 +4370,12 @@ void ch_Drehen(char* task)
 		}
 	}
 	if (*(char**) (owner + 0x70) != 0 && (*(unsigned char*) (*(char**) (owner + 0x70) + 0x6d) & 0x20) != 0) {
-		d3_RemoveObjectAnimation(
+		d3a_Detach(
 			*(char**) (*(char**) (*(char**) (task + 0x14) + 0x34) + 0x1ec) + 0xf4,
 			*(char**) (*(char**) (owner + 0x70) + 0x68)
 		);
 		d3_SetObjectAngle(*(char**) (*(char**) (task + 0x14) + 0x34), (float*) (task + 0x18));
-		d3_FreeObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34));
+		d3a_DeleteObject(*(char**) (*(char**) (task + 0x14) + 0x34));
 		*(int*) (owner + 0x78) = 0;
 		ch_DeleteAction(task);
 		return;
@@ -5397,7 +5382,7 @@ int ch_StartTurn90Animation(char* owner, float angle)
 		frames[1].position[0] = 0.0f;
 		frames[1].position[1] = 0.0f;
 		frames[1].position[2] = 0.0f;
-		*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (owner + 0x34), flags, 2, frames);
+		*(int*) (owner + 0x78) = d3a_CreateObject(*(char**) (owner + 0x34), flags, 2, frames);
 		return 1;
 	}
 	frames[0].unbekannt_000 = 8;
@@ -5418,7 +5403,7 @@ int ch_StartTurn90Animation(char* owner, float angle)
 	frames[1].position[0] = 0.0f;
 	frames[1].position[1] = 0.0f;
 	frames[1].position[2] = 0.0f;
-	*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (owner + 0x34), flags, 2, frames);
+	*(int*) (owner + 0x78) = d3a_CreateObject(*(char**) (owner + 0x34), flags, 2, frames);
 	return 1;
 }
 #endif
@@ -5454,9 +5439,9 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 	obj = *(int*) (rec + 0x14);
 	if (*(int*) (obj + 0x7c) != 0) {
 		sprintf(buf, "morph_%i", obj);
-		d3_RemoveObjectAnimation((char*) (*(int*) (*(int*) (obj + 0x34) + 0x1ec) + 0xf4), buf);
-		r = (int) d3_FindAnimByName(buf);
-		d3_ReleaseAnim((char*) r, 1);
+		d3a_Detach((char*) (*(int*) (*(int*) (obj + 0x34) + 0x1ec) + 0xf4), buf);
+		r = (int) d3a_Find(buf);
+		d3a_Delete((char*) r, 1);
 		*(int*) (obj + 0x7c) = 0;
 	}
 	d3t_KillAllAnimations(*(int*) (obj + 0x34));
@@ -5722,9 +5707,9 @@ int ch_WalkOnPathAttachAni(char* ev, char* step)
 	*(int*) (obj + 0x80) = 0;
 	if (*(int*) (obj + 0x7c) != 0) {
 		sprintf(name, "morph_%i", (int) obj);
-		d3_RemoveObjectAnimation(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, name);
-		morph = d3_FindAnimByName(name);
-		d3_ReleaseAnim(morph, 1);
+		d3a_Detach(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, name);
+		morph = d3a_Find(name);
+		d3a_Delete(morph, 1);
 		*(int*) (obj + 0x7c) = 0;
 	}
 	d3t_KillAllAnimations(*(void**) (obj + 0x34));
@@ -6190,10 +6175,7 @@ void ch_WalkOnPath(char* obj)
 		vfs_ConvertSlashes(buf);
 		anim = *(char**) (inst + 0x70);
 		if (anim != 0) {
-			d3_RemoveObjectAnimation(
-				*(char**) (*(char**) (*(char**) (obj + 0x14) + 0x34) + 0x1ec) + 0xf4,
-				*(char**) (anim + 0x68)
-			);
+			d3a_Detach(*(char**) (*(char**) (*(char**) (obj + 0x14) + 0x34) + 0x1ec) + 0xf4, *(char**) (anim + 0x68));
 		}
 		*(char**) (inst + 0x70) = 0;
 		ch_SetCharacterHeight(obj);
@@ -6234,8 +6216,8 @@ void ch_WalkOnPath(char* obj)
 		if (*(unsigned int*) (obj + 0x160) & 0x40) {
 			anim = *(char**) (inst + 0x70);
 			if (anim != 0 && (anim[0x6d] & 0x20) != 0) {
-				d3_RemoveObjectAnimation(*(char**) (*(char**) (inst + 0x34) + 0x1ec) + 0xf4, *(char**) (anim + 0x68));
-				d3_FreeObjectAnimation(*(char**) (inst + 0x34));
+				d3a_Detach(*(char**) (*(char**) (inst + 0x34) + 0x1ec) + 0xf4, *(char**) (anim + 0x68));
+				d3a_DeleteObject(*(char**) (inst + 0x34));
 				*(int*) (inst + 0x78) = 0;
 				*(unsigned int*) (obj + 0x160) &= ~0x40;
 			}
@@ -6376,9 +6358,9 @@ void ch_WalkOnPathRC(char* obj)
 	if (*(int*) (obj + 0xc) == 0) {
 		if (*(int*) (inst + 0x7c) != 0) {
 			sprintf(buf, "morph_%i", (int) inst);
-			d3_RemoveObjectAnimation((char*) (*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4), buf);
-			r = (int) d3_FindAnimByName(buf);
-			d3_ReleaseAnim((char*) r, 1);
+			d3a_Detach((char*) (*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4), buf);
+			r = (int) d3a_Find(buf);
+			d3a_Delete((char*) r, 1);
 			*(int*) (inst + 0x7c) = 0;
 		}
 		d3t_KillAllAnimations(*(char**) (inst + 0x34));
@@ -6443,9 +6425,9 @@ void ch_WalkOnPathRC(char* obj)
 			*(int*) (inst + 0x80) = 0;
 			if (*(int*) (inst + 0x7c) != 0) {
 				sprintf(buf, "morph_%i", (int) inst);
-				d3_RemoveObjectAnimation((char*) (*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4), buf);
-				r = (int) d3_FindAnimByName(buf);
-				d3_ReleaseAnim((char*) r, 1);
+				d3a_Detach((char*) (*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4), buf);
+				r = (int) d3a_Find(buf);
+				d3a_Delete((char*) r, 1);
 				*(int*) (inst + 0x7c) = 0;
 			}
 			d3t_KillAllAnimations(*(char**) (inst + 0x34));
@@ -6495,7 +6477,7 @@ void ch_WalkOnPathRC(char* obj)
 		sprintf(name, "%s_%s", "bewegung/gehen", *(char**) (obj + 0x14) + 0x130);
 		vfs_ConvertSlashes(name);
 		if (*(int*) (inst + 0x70) != 0) {
-			d3_RemoveObjectAnimation(
+			d3a_Detach(
 				(char*) (*(int*) (*(int*) (*(char**) (obj + 0x14) + 0x34) + 0x1ec) + 0xf4),
 				*(char**) (*(int*) (inst + 0x70) + 0x68)
 			);

@@ -48,7 +48,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_AttachAnimationToContext was called."
+      "doc": "d3a_Attach was called."
     }
   ],
   "events": [
@@ -86,9 +86,9 @@
         "attached = valid"
       ],
       "calls": [
-        "d3_FindAnimByName",
+        "d3a_Find",
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "doc": "The .baf animation is loaded if needed and queued on the character. Because the script is in blocking mode it goes to sleep until the animation ends.",
       "src": "ecmd_AttachAnim:54"
@@ -101,9 +101,9 @@
         "attached = valid"
       ],
       "calls": [
-        "d3_FindAnimByName",
+        "d3a_Find",
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "doc": "The animation is queued on the character and the script carries on at once.",
       "src": "ecmd_AttachAnim:51"

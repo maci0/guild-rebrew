@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-anim-slot-playback.json`](../../data/engine3d/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_Advance)](d3-scene-update-cycle.md)
 
-Playback state of one animation slot (0x7c bytes, three per draw part) of a scene object. d3_AttachAnimationToContext fills a free slot. On every scene update the callback advances the slot clock, moves the frame cursor forward or backward, and at the range end either stops, turns around (ping-pong), or wraps. A stopped slot is removed or kept frozen.
+Playback state of one animation slot (0x7c bytes, three per draw part) of a scene object. d3a_Attach fills a free slot. On every scene update the callback advances the slot clock, moves the frame cursor forward or backward, and at the range end either stops, turns around (ping-pong), or wraps. A stopped slot is removed or kept frozen.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-anim-slot-playback)
 
@@ -73,29 +73,29 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free slot | attach |  | Attach | A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count; otherwise returns 0 and nothing changes. | `hold = opt_once`<br>`frame = opt_reverse ? count - 1 : 0`<br>`next = opt_reverse ? (frame > first ? frame - 1 : first + 1) : 1` | `d3_FindAnimByName` `CalculateAnimNormals` `d3_StepAnimFrame` `d3_BindAnimTrackNodes` `d3_UpdateObjectAnimPose` | `d3_AttachAnimationToContext:21` |
-| 1 | Attach | automatic | `!opt_play` | Attached, not playing | The animation is bound but its play flag is off, so the model shows the first frame and waits. |  |  | `d3_AttachAnimationToContext:40` |
-| 2 | Attach | automatic | `opt_reverse` | Playing backward | The animation was requested backward, so it starts at its last frame. |  |  | `d3_AttachAnimationToContext:60` |
-| 3 | Attach | automatic |  | Playing forward | Normal case: the animation starts at frame 0 and plays forward. |  |  | `d3_AttachAnimationToContext:71` |
-| 4 | Playing forward | frame-end | `frame + 1 < (hold ? count - 1 : last)` | Playing forward | The current frame is over and more frames follow, so the cursor moves to the next frame. | `hi = hold ? count - 1 : last`<br>`frame++`<br>`next = frame >= hi ? (hold ? min(frame + 1, count - 1) : (pingpong ? frame - 1 : first)) : frame + 1` | `d3_StepAnimFrame` | `0x004328ce` |
-| 5 | Playing forward | frame-end | `hold` | Stop | A one-shot animation reached its last frame and ends there. Clock is set to the frame duration minus 1 and the stop flag is raised. |  | `d3_StepAnimFrame` | `0x00432816` |
-| 6 | Playing forward | frame-end | `pingpong` | Playing backward | A back-and-forth animation reached its end and turns around. Sets bit 0x02 of slot+0x6d. The clock restarts at duration - 1 - play bit. | `hi = last`<br>`frame = next`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`next = frame > first ? frame - 1 : first + 1` | `d3_StepAnimFrame` | `0x00432830` |
-| 7 | Playing forward | frame-end |  | Playing forward | A looping animation reached its end and starts over at its first frame. Wrap to first_frame. Clears bit 0x10 of slot+0x74. d3_ApplyAnimDelta runs when anim+0x169 is 0. | `hi = last`<br>`frame = first`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`next = frame >= hi ? first : frame + 1` | `d3_ApplyAnimDelta` `d3_StepAnimFrame` | `0x0043286b` |
-| 8 | Playing backward | clock-underflow | `next > first` | Playing backward | Backward play reached the start of the current frame, so the cursor moves one frame down. | `frame--`<br>`next = frame > first ? frame - 1 : first + 1` | `d3_StepAnimFrame` | `0x00432796` |
-| 9 | Playing backward | clock-underflow | `pingpong` | Playing forward | A back-and-forth animation reached its start and plays forward again. Clears bit 0x02 of slot+0x6d and bit 0x10 of slot+0x74. The clock becomes its own negation. | `hi = hold ? count - 1 : last`<br>`frame = first`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`next = frame >= hi ? (hold ? min(frame + 1, count - 1) : frame - 1) : frame + 1`<br>`hold = loops == 1 ? 1 : hold` | `d3_StepAnimFrame` | `0x004326e0` |
-| 10 | Playing backward | clock-underflow |  | Playing backward | A looping backward animation reached its start and wraps to the upper bound. The duration of that frame is added to the clock. | `hi = hold ? count - 1 : last`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`frame = hi`<br>`next = frame > first ? frame - 1 : first + 1` | `d3_StepAnimFrame` | `0x00432741` |
+| 0 | Free slot | attach |  | Attach | A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count; otherwise returns 0 and nothing changes. | `hold = opt_once`<br>`frame = opt_reverse ? count - 1 : 0`<br>`next = opt_reverse ? (frame > first ? frame - 1 : first + 1) : 1` | `d3a_Find` `CalculateAnimNormals` `d3a_GetNextBaseFrame` `d3a_UpdateDummyIndices` `d3a_UpdateDummies` | `d3a_Attach:21` |
+| 1 | Attach | automatic | `!opt_play` | Attached, not playing | The animation is bound but its play flag is off, so the model shows the first frame and waits. |  |  | `d3a_Attach:40` |
+| 2 | Attach | automatic | `opt_reverse` | Playing backward | The animation was requested backward, so it starts at its last frame. |  |  | `d3a_Attach:60` |
+| 3 | Attach | automatic |  | Playing forward | Normal case: the animation starts at frame 0 and plays forward. |  |  | `d3a_Attach:71` |
+| 4 | Playing forward | frame-end | `frame + 1 < (hold ? count - 1 : last)` | Playing forward | The current frame is over and more frames follow, so the cursor moves to the next frame. | `hi = hold ? count - 1 : last`<br>`frame++`<br>`next = frame >= hi ? (hold ? min(frame + 1, count - 1) : (pingpong ? frame - 1 : first)) : frame + 1` | `d3a_GetNextBaseFrame` | `0x004328ce` |
+| 5 | Playing forward | frame-end | `hold` | Stop | A one-shot animation reached its last frame and ends there. Clock is set to the frame duration minus 1 and the stop flag is raised. |  | `d3a_GetNextBaseFrame` | `0x00432816` |
+| 6 | Playing forward | frame-end | `pingpong` | Playing backward | A back-and-forth animation reached its end and turns around. Sets bit 0x02 of slot+0x6d. The clock restarts at duration - 1 - play bit. | `hi = last`<br>`frame = next`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`next = frame > first ? frame - 1 : first + 1` | `d3a_GetNextBaseFrame` | `0x00432830` |
+| 7 | Playing forward | frame-end |  | Playing forward | A looping animation reached its end and starts over at its first frame. Wrap to first_frame. Clears bit 0x10 of slot+0x74. d3a_UpdateObject runs when anim+0x169 is 0. | `hi = last`<br>`frame = first`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`next = frame >= hi ? first : frame + 1` | `d3a_UpdateObject` `d3a_GetNextBaseFrame` | `0x0043286b` |
+| 8 | Playing backward | clock-underflow | `next > first` | Playing backward | Backward play reached the start of the current frame, so the cursor moves one frame down. | `frame--`<br>`next = frame > first ? frame - 1 : first + 1` | `d3a_GetNextBaseFrame` | `0x00432796` |
+| 9 | Playing backward | clock-underflow | `pingpong` | Playing forward | A back-and-forth animation reached its start and plays forward again. Clears bit 0x02 of slot+0x6d and bit 0x10 of slot+0x74. The clock becomes its own negation. | `hi = hold ? count - 1 : last`<br>`frame = first`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`next = frame >= hi ? (hold ? min(frame + 1, count - 1) : frame - 1) : frame + 1`<br>`hold = loops == 1 ? 1 : hold` | `d3a_GetNextBaseFrame` | `0x004326e0` |
+| 10 | Playing backward | clock-underflow |  | Playing backward | A looping backward animation reached its start and wraps to the upper bound. The duration of that frame is added to the clock. | `hi = hold ? count - 1 : last`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`frame = hi`<br>`next = frame > first ? frame - 1 : first + 1` | `d3a_GetNextBaseFrame` | `0x00432741` |
 | 11 | Playing forward | fade-out-done |  | Stop | The animation was blended out to zero weight, so it no longer affects the model and is stopped. |  |  | `0x0043260c` |
 | 12 | Playing backward | fade-out-done |  | Stop | The animation was blended out to zero weight while playing backward, so it is stopped. |  |  | `0x0043260c` |
 | 13 | Playing forward | target-reached |  | Stop | The moving model arrived at its target position, so the animation ends. Sets bit 0x08 of slot+0x74. |  |  | `0x004329e1` |
 | 14 | Playing backward | target-reached |  | Stop | The moving model arrived at its target position while playing backward, so the animation ends. Sets bit 0x08 of slot+0x74. |  |  | `0x004329e1` |
 | 15 | Stop | automatic | `keep` | Finished, kept | The finished animation is kept so the model holds its last pose. slot+0x74 &= ~0x02, slot+0x6d \|= 0x20. |  |  | `0x00432c71` |
-| 16 | Stop | automatic |  | Free slot | The finished animation is removed from the model and the slot becomes free. slot+0x74 &= ~0x02. d3_ApplyAnimDelta runs when anim+0x169 is 0. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `0x00432c67` |
-| 17 | Attached, not playing | set-frame |  | Attached, not playing | Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame. |  | `d3_StepAnimFrame` `d3_InvalidateObject` | `d3_SetAnimFrame:20` |
-| 18 | Finished, kept | set-frame |  | Finished, kept | Code pins a finished animation to a chosen frame, for example to show a specific pose. |  | `d3_StepAnimFrame` `d3_InvalidateObject` | `d3_SetAnimFrame:20` |
-| 19 | Attached, not playing | release |  | Free slot | The model is torn down, so its waiting animation is given back. |  | `d3_ReleaseAnim` | `FreeOneLOD:50` |
-| 20 | Finished, kept | release |  | Free slot | The model is torn down, so its frozen animation is given back. |  | `d3_ReleaseAnim` | `FreeOneLOD:50` |
-| 21 | Playing forward | release |  | Free slot | The model is torn down while the animation plays. The slot is emptied. |  | `d3_ReleaseAnim` | `FreeOneLOD:50` |
-| 22 | Playing backward | release |  | Free slot | The model is torn down while the animation plays backward. The slot is emptied. |  | `d3_ReleaseAnim` | `FreeOneLOD:50` |
+| 16 | Stop | automatic |  | Free slot | The finished animation is removed from the model and the slot becomes free. slot+0x74 &= ~0x02. d3a_UpdateObject runs when anim+0x169 is 0. |  | `d3a_UpdateObject` `d3a_Detach` | `0x00432c67` |
+| 17 | Attached, not playing | set-frame |  | Attached, not playing | Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame. |  | `d3a_GetNextBaseFrame` `d3_InvalidateObject` | `d3_SetAnimFrame:20` |
+| 18 | Finished, kept | set-frame |  | Finished, kept | Code pins a finished animation to a chosen frame, for example to show a specific pose. |  | `d3a_GetNextBaseFrame` `d3_InvalidateObject` | `d3_SetAnimFrame:20` |
+| 19 | Attached, not playing | release |  | Free slot | The model is torn down, so its waiting animation is given back. |  | `d3a_Delete` | `FreeOneLOD:50` |
+| 20 | Finished, kept | release |  | Free slot | The model is torn down, so its frozen animation is given back. |  | `d3a_Delete` | `FreeOneLOD:50` |
+| 21 | Playing forward | release |  | Free slot | The model is torn down while the animation plays. The slot is emptied. |  | `d3a_Delete` | `FreeOneLOD:50` |
+| 22 | Playing backward | release |  | Free slot | The model is torn down while the animation plays backward. The slot is emptied. |  | `d3a_Delete` | `FreeOneLOD:50` |
 | 23 | Attached, not playing | walk-resume | `opt_reverse` | Playing backward | A walking character starts moving again and its walk animation plays backward from where it stood. |  |  | `0x0040ad32` |
 | 24 | Attached, not playing | walk-resume |  | Playing forward | A walking character starts moving again and its walk animation plays on from where it stood. |  |  | `0x0040b227` |
 | 25 | Finished, kept | walk-resume | `opt_reverse` | Playing backward | A walking character starts moving again and its walk animation plays backward from where it stood. |  |  | `0x0040ad32` |
@@ -107,7 +107,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `attach` | d3_AttachAnimationToContext | Game code starts a named animation on a model (walk, work, door, flag and so on). |
+| `attach` | d3a_Attach | Game code starts a named animation on a model (walk, work, door, flag and so on). |
 | `frame-end` | clock passed the frame duration | Forward play: slot+0x08 reached the duration of the current frame (frame_data + frame * 0xc0 + 4). |
 | `clock-underflow` | clock fell below zero | Reverse play: slot+0x08 is negative. |
 | `fade-out-done` | blend weight reached a zero target | See d3-anim-slot-weight-fade. |
@@ -132,16 +132,16 @@ stateDiagram-v2
 | `loops` | internal | int | 0 | 0..255 | Loop counter byte at slot+0x6c. 0 means unlimited. |
 | `hold` | internal | bool | 0 |  | Bit 0x10 of slot+0x6d: stop at the end of this pass. |
 | `frame` | internal | int | 0 |  | Frame cursor at slot+0x00. |
-| `next` | internal | int | 1 |  | Blend target frame at slot+0x04, from d3_StepAnimFrame. |
+| `next` | internal | int | 1 |  | Blend target frame at slot+0x04, from d3a_GetNextBaseFrame. |
 | `hi` | internal | int | 4 |  | Upper bound used by this update: frame_count - 1 when hold is set, else last_frame. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectAnimCallback` | native disassembly | EXACT | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_AttachAnimationToContext` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_AdvanceObject` | native disassembly | EXACT | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_Attach` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_GetNextBaseFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_SetAnimFrame` | C source | EXACT | GOLDTL `0x00436a00` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `FreeOneLOD` | C source | EXACT | GOLDTL `0x00439c90` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `ch_WalkOnPathRC` | native disassembly | EXACT | GOLDTL `0x0040aa00` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
@@ -158,5 +158,5 @@ stateDiagram-v2
 - The upper bound is chosen once per update from bit 0x10 as it was on entry. A loop counter that reaches 1 during the update sets bit 0x10 but the new bound applies from the next update.
 - When the loop counter byte at slot+0x6c reaches 1 the slot gets bit 0x10, so the following pass is the last one.
 - Bit 0x20 of slot+0x6d is cleared at the start of every processed update (0x004325b6) and at attach.
-- Restart of a held or paused slot: ch_WalkOnPathRC (GOLDTL 0x0040aa00) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3_UpdateSceneObjectAnimCallback and d3_AttachAnimationToContext. d3_ApplyAnimDelta (0x004311a0) and d3_AccumulateAnimDelta (0x00431330) are RELOC, so their C float math is the program's. d3_EvalAnimSlotPosition (0x00431dd0) only feeds the target-reached test; its float math was not read natively.
-- Gold stores the slots at context+0x1c instead of context+0x328 and has no blended mesh step in d3_AttachAnimationToContext. GOLDDETL matches GoldTL.
+- Restart of a held or paused slot: ch_WalkOnPathRC (GOLDTL 0x0040aa00) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3a_AdvanceObject and d3a_Attach. d3a_UpdateObject (0x004311a0) and d3a_UpdateObjectManual (0x00431330) are RELOC, so their C float math is the program's. d3a_GetRealPos (0x00431dd0) only feeds the target-reached test; its float math was not read natively.
+- Gold stores the slots at context+0x1c instead of context+0x328 and has no blended mesh step in d3a_Attach. GOLDDETL matches GoldTL.

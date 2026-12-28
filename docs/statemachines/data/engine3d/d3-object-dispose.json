@@ -169,7 +169,7 @@
       "event": "step",
       "calls": [
         "d3ps_Delete",
-        "d3_FreeObjectAnimation"
+        "d3a_DeleteObject"
       ],
       "doc": "Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set.",
       "src": "d3_DisposeObject:31"

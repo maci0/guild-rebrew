@@ -194,7 +194,7 @@
   "size": 739,
   "verdict": "part-of",
   "machine": "d3-object-lighting-update",
-  "reason": "Lights one animated object with the same steps. d3_UpdateSceneObjectAnimCallback calls it when the animation frame changes."
+  "reason": "Lights one animated object with the same steps. d3a_AdvanceObject calls it when the animation frame changes."
  },
  {
   "module": "GOLD",

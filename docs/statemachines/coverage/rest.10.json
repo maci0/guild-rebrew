@@ -1,20 +1,14 @@
 [
   {
-    "functions": ["d3_EvalAnimSlotPosition"],
+    "functions": ["d3a_GetRealPos"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
-    "reason": "Computes the world position an animation slot reaches at a given segment and offset from the slot's current segment index and offset (path mode when info+0x169 is set); d3_UpdateSceneObjectAnimCallback uses it for the arrival test that sets bit 8 of slot+0x74."
+    "reason": "Both renderer families compute the world position an animation slot reaches at a given segment and offset from the slot's current segment index and offset (path mode when info+0x169 is set); d3a_AdvanceObject uses it for the arrival test that sets bit 8 of slot+0x74."
   },
   {
     "functions": ["Hermite"],
     "verdict": "stateless",
     "reason": "Evaluates a cubic Hermite blend of two points and two tangents at parameter t; pure arithmetic."
-  },
-  {
-    "functions": ["d3_EvaluateAnimationPosition"],
-    "verdict": "part-of",
-    "machine": "d3-anim-slot-playback",
-    "reason": "GOLD body of the same slot position evaluation as d3_EvalAnimSlotPosition, reading the slot's current segment index and offset and the path-active byte."
   },
   {
     "functions": ["d3t_CalcBBoxAlongAxisRec"],
@@ -47,9 +41,9 @@
     "reason": "Empty function (EXACT at GOLDTL 0x004e4720); does nothing."
   },
   {
-    "functions": ["d3_FindAnimByName"],
+    "functions": ["d3a_Find"],
     "verdict": "stateless",
-    "reason": "d3_FindAnimByName searches the loaded animation list for a case-insensitive name; the GOLD-only d3_CreateMorphAnimation allocates and fills a two-frame morph animation from source and target meshes. Neither keeps state."
+    "reason": "d3a_Find searches the loaded animation list for a case-insensitive name; the GOLD-only d3a_CreateMorph allocates and fills a two-frame morph animation from source and target meshes. Neither keeps state."
   },
   {
     "functions": ["d3_FindAnimTrackIndex"],
@@ -204,7 +198,7 @@
     "reason": "Clears the counted marks with mask 0x14 and sums d3_GetTextureMemorySize over every referenced texture bank entry."
   },
   {
-    "functions": ["d3_GetAnimFrameOffset"],
+    "functions": ["d3a_GetObjectPos"],
     "verdict": "stateless",
     "reason": "Adds the track offset of a given animation frame to the object's rotation fields and writes the sum to out."
   },
@@ -215,7 +209,7 @@
     "reason": "Returns an animation's size only when its counted byte +0x16a is clear, then sets the byte so a later visit adds nothing."
   },
   {
-    "functions": ["d3_GetAnimSize"],
+    "functions": ["d3a_GetAnimStreamSize"],
     "verdict": "stateless",
     "reason": "Computes an animation's byte size from vertex count, frame count and which per-frame buffers exist."
   },
@@ -280,7 +274,7 @@
     "reason": "Getter for the rendered vertex count at 0x6b8044."
   },
   {
-    "functions": ["d3_GetMaxVertexDistance"],
+    "functions": ["GetAnimRadius"],
     "verdict": "stateless",
     "reason": "Returns the largest vertex distance from the origin; the GOLD d3_BuildMorphFrameNormals in the same file computes per-frame normals and bounds of a morph animation at load time."
   },
@@ -532,7 +526,7 @@
     "functions": ["d3_LoadAnimStream"],
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload",
-    "reason": "Returns a cached animation of that name if d3_FindAnimByName finds one, otherwise loads the .baf stream from the animations folder and appends it to the cache list."
+    "reason": "Returns a cached animation of that name if d3a_Find finds one, otherwise loads the .baf stream from the animations folder and appends it to the cache list."
   },
   {
     "functions": ["d3_LoadBinaryAnimStream"],
@@ -886,7 +880,7 @@
     "reason": "GOLD software rasterizer that fills one projected face into the locked shadow texture (8 or 16 bit), using the edge scratch globals per call."
   },
   {
-    "functions": ["d3_ReadAnimFramePose"],
+    "functions": ["d3a_GetObjectPosLocal"],
     "verdict": "stateless",
     "reason": "Copies the position and rotation of one animation frame record."
   },
@@ -1101,7 +1095,7 @@
     "reason": "Supermap rebuild pass that relabels inner grid cells from one value to another when all four neighbours already hold either value."
   },
   {
-    "functions": ["d3_ReleaseAnim"],
+    "functions": ["d3a_Delete"],
     "verdict": "machine",
     "machine": "d3-anim-cache"
   },
@@ -1160,7 +1154,7 @@
     "reason": "TL: releases the chunk and sub-chunk vertex and index buffers of all 64 floor chunks."
   },
   {
-    "functions": ["d3_ReleaseUnusedAnimations"],
+    "functions": ["MakeAnimCacheSpace"],
     "verdict": "part-of",
     "machine": "d3-anim-cache",
     "reason": "Frees the least recently used unreferenced animations until the cached bytes fit the budget; fails when none is left to free."
@@ -1218,7 +1212,7 @@
     "reason": "Removes the animation named in each of the three draw part records of an object from its animation slots."
   },
   {
-    "functions": ["d3_RemoveObjectAnimation"],
+    "functions": ["d3a_Detach"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Frees every animation slot playing the named animation, clears the animated flag when no slot is left and rebinds the track nodes and pose."

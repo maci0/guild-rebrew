@@ -126,7 +126,7 @@
         "animating = 1"
       ],
       "calls": [
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "doc": "A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (d3_StartCameraAnimation:45); its meaning was not traced.",
       "src": "d3_StartCameraAnimation:43"
@@ -139,7 +139,7 @@
         "animating = 1"
       ],
       "calls": [
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "doc": "A new move replaces the one that was playing.",
       "src": "d3_StartCameraAnimation:43"
@@ -155,7 +155,7 @@
       ],
       "calls": [
         "d3_FindSceneObject",
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "doc": "A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots.",
       "src": "d3t_CameraFly:177"
@@ -191,7 +191,7 @@
         "animating = 0"
       ],
       "calls": [
-        "d3_FreeObjectAnimation"
+        "d3a_DeleteObject"
       ],
       "doc": "The animation reached its last key. It is freed and the player gets the camera back.",
       "src": "d3t_Update:5"
@@ -221,7 +221,7 @@
         "animating = 0"
       ],
       "calls": [
-        "d3_FreeObjectAnimation"
+        "d3a_DeleteObject"
       ],
       "doc": "The animation is cancelled and the player regains control at once.",
       "src": "StopCameraFlight:5"
@@ -234,7 +234,7 @@
         "animating = 0"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
+        "d3a_DeleteObject",
         "d3t_SetObject"
       ],
       "doc": "An edge view change frees any running animation and clears the flag. Its own short move is not registered as the active camera animation, so the mouse is not blocked by it.",

@@ -43,6 +43,7 @@ Prefix witnesses in the current source tree:
 | `sfx_` | Base `Units/sfx/sfx.c`. Compare handle checks, arguments and callers against Gold's Miles imports. |
 | `d3snd_`, `d3sndw_` | Base `Units/d3_sound/d3sound.c` and Gold allocation tags `d3snd_Init` and `d3sndw_Init` |
 | `tr_` | Base `Units/tracker/tracker.c`; Gold retains the trace buffer lifecycle, record stride and validation checks |
+| `d3a_` | Base v1.01 `Units/d3/d3_anim.c` names object animation, path sampling and stream cache routines. Gold retains their call relationships in `d3_core.c`. Keep attested helpers such as `GetHermiteS`, `PrepareObjectAnim`, `MakeAnimCacheSpace` and `GetAnimRadius`. |
 | `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
 | `d3t_` | Base `Units/d3_tools/d3_tools.c` and Gold's scene-slot, camera, terrain and particle call sequences. Preserve attested helpers such as `iHermite` and `HighlightColoredHelper`. |
 | `d3r_`, `vMat` | Base `Units/d3/d3_rotate.c` and `d3_math.c`. Match coordinate spaces and matrix operations. `vMatInverse` transposes the matrix. `vMatInverseReal` computes the general inverse. |

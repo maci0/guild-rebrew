@@ -6015,7 +6015,7 @@ void cut_FadeToBlack(void)
 typedef void (*hook_4e4910)(char*, int, char*, int);
 
 void d3sm_Destroy(char*);
-void d3_FreeObjectAnimation(void*);
+void d3a_DeleteObject(void*);
 
 /* ADDRESS: GOLDTL 0x004e4910 */
 /* ADDRESS: GOLDDETL 0x004d12b0 */
@@ -6060,7 +6060,7 @@ void cut_CleanupCutscene(void)
 		d3sm_Destroy(*(char**) (((char*) d3_ActiveScene) + 0xb0));
 		*(int*) (((char*) d3_ActiveScene) + 0xb0) = 0;
 	}
-	d3_FreeObjectAnimation(d3_ActiveCamera);
+	d3a_DeleteObject(d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	d3_ClearSceneState();

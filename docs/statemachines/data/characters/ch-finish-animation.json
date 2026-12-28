@@ -139,7 +139,7 @@
         "ret = -1"
       ],
       "calls": [
-        "d3_ApplyAnimDelta"
+        "d3a_UpdateObject"
       ],
       "src": "ch_UpdateAni:27",
       "doc": "The clip ended during an animation event. The character keeps its end position and the clip stays for the event handler to remove."
@@ -153,8 +153,8 @@
         "ret = -1"
       ],
       "calls": [
-        "d3_ApplyAnimDelta",
-        "d3_RemoveObjectAnimation"
+        "d3a_UpdateObject",
+        "d3a_Detach"
       ],
       "src": "ch_UpdateAni:34",
       "doc": "The clip ended. The character keeps its end position and the clip is removed."
@@ -168,7 +168,7 @@
         "ret = -1"
       ],
       "calls": [
-        "d3_ApplyAnimDelta"
+        "d3a_UpdateObject"
       ],
       "src": "ch_UpdateAni:46",
       "doc": "The action was cancelled during an animation event, so the animation counts as finished."
@@ -182,8 +182,8 @@
         "ret = -1"
       ],
       "calls": [
-        "d3_ApplyAnimDelta",
-        "d3_RemoveObjectAnimation"
+        "d3a_UpdateObject",
+        "d3a_Detach"
       ],
       "src": "ch_UpdateAni:54",
       "doc": "The action was cancelled, so the clip is removed and the animation counts as finished."

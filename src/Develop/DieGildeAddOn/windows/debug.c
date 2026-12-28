@@ -276,7 +276,7 @@ void d2_ShowMemoryStats(void)
 		for (p = (*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160));
 			 p != d3_SceneCtxData.d3_AnimListSentinel;
 			 p = *(char**) (p + 0x160)) {
-			n += d3_GetAnimSize(p);
+			n += d3a_GetAnimStreamSize(p);
 		}
 		io_Text("Animations total:$4T%i Bytes$A", n);
 		io_Text("Total:$4T%i Bytes$2A", total);

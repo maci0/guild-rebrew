@@ -5,24 +5,24 @@
   "parent": "d3-scene-update-cycle",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Playback state of one animation slot (0x7c bytes, three per draw part) of a scene object. d3_AttachAnimationToContext fills a free slot. On every scene update the callback advances the slot clock, moves the frame cursor forward or backward, and at the range end either stops, turns around (ping-pong), or wraps. A stopped slot is removed or kept frozen.",
+  "summary": "Playback state of one animation slot (0x7c bytes, three per draw part) of a scene object. d3a_Attach fills a free slot. On every scene update the callback advances the slot clock, moves the frame cursor forward or backward, and at the range end either stops, turns around (ping-pong), or wraps. A stopped slot is removed or kept frozen.",
   "stateVar": "slot+0x6d, slot+0x74",
   "sources": [
     {
-      "function": "d3_UpdateSceneObjectAnimCallback",
+      "function": "d3a_AdvanceObject",
       "module": "GOLDTL",
       "va": "0x00432480",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_AttachAnimationToContext",
+      "function": "d3a_Attach",
       "module": "GOLDTL",
       "va": "0x00434970",
       "basis": "source"
     },
     {
-      "function": "d3_StepAnimFrame",
+      "function": "d3a_GetNextBaseFrame",
       "module": "GOLDTL",
       "va": "0x004321a0",
       "basis": "source"
@@ -135,7 +135,7 @@
       "role": "internal",
       "type": "int",
       "init": 1,
-      "doc": "Blend target frame at slot+0x04, from d3_StepAnimFrame."
+      "doc": "Blend target frame at slot+0x04, from d3a_GetNextBaseFrame."
     },
     {
       "name": "hi",
@@ -148,7 +148,7 @@
   "events": [
     {
       "id": "attach",
-      "label": "d3_AttachAnimationToContext",
+      "label": "d3a_Attach",
       "doc": "Game code starts a named animation on a model (walk, work, door, flag and so on)."
     },
     {
@@ -245,33 +245,33 @@
         "next = opt_reverse ? (frame > first ? frame - 1 : first + 1) : 1"
       ],
       "calls": [
-        "d3_FindAnimByName",
+        "d3a_Find",
         "CalculateAnimNormals",
-        "d3_StepAnimFrame",
-        "d3_BindAnimTrackNodes",
-        "d3_UpdateObjectAnimPose"
+        "d3a_GetNextBaseFrame",
+        "d3a_UpdateDummyIndices",
+        "d3a_UpdateDummies"
       ],
       "doc": "A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count; otherwise returns 0 and nothing changes.",
-      "src": "d3_AttachAnimationToContext:21"
+      "src": "d3a_Attach:21"
     },
     {
       "from": "attach-mode",
       "to": "paused",
       "guard": "!opt_play",
-      "src": "d3_AttachAnimationToContext:40",
+      "src": "d3a_Attach:40",
       "doc": "The animation is bound but its play flag is off, so the model shows the first frame and waits."
     },
     {
       "from": "attach-mode",
       "to": "reverse",
       "guard": "opt_reverse",
-      "src": "d3_AttachAnimationToContext:60",
+      "src": "d3a_Attach:60",
       "doc": "The animation was requested backward, so it starts at its last frame."
     },
     {
       "from": "attach-mode",
       "to": "forward",
-      "src": "d3_AttachAnimationToContext:71",
+      "src": "d3a_Attach:71",
       "doc": "Normal case: the animation starts at frame 0 and plays forward."
     },
     {
@@ -285,7 +285,7 @@
         "next = frame >= hi ? (hold ? min(frame + 1, count - 1) : (pingpong ? frame - 1 : first)) : frame + 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "src": "0x004328ce",
       "doc": "The current frame is over and more frames follow, so the cursor moves to the next frame."
@@ -296,7 +296,7 @@
       "event": "frame-end",
       "guard": "hold",
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A one-shot animation reached its last frame and ends there. Clock is set to the frame duration minus 1 and the stop flag is raised.",
       "src": "0x00432816"
@@ -314,7 +314,7 @@
         "next = frame > first ? frame - 1 : first + 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A back-and-forth animation reached its end and turns around. Sets bit 0x02 of slot+0x6d. The clock restarts at duration - 1 - play bit.",
       "src": "0x00432830"
@@ -331,10 +331,10 @@
         "next = frame >= hi ? first : frame + 1"
       ],
       "calls": [
-        "d3_ApplyAnimDelta",
-        "d3_StepAnimFrame"
+        "d3a_UpdateObject",
+        "d3a_GetNextBaseFrame"
       ],
-      "doc": "A looping animation reached its end and starts over at its first frame. Wrap to first_frame. Clears bit 0x10 of slot+0x74. d3_ApplyAnimDelta runs when anim+0x169 is 0.",
+      "doc": "A looping animation reached its end and starts over at its first frame. Wrap to first_frame. Clears bit 0x10 of slot+0x74. d3a_UpdateObject runs when anim+0x169 is 0.",
       "src": "0x0043286b"
     },
     {
@@ -347,7 +347,7 @@
         "next = frame > first ? frame - 1 : first + 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "src": "0x00432796",
       "doc": "Backward play reached the start of the current frame, so the cursor moves one frame down."
@@ -365,7 +365,7 @@
         "hold = loops == 1 ? 1 : hold"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A back-and-forth animation reached its start and plays forward again. Clears bit 0x02 of slot+0x6d and bit 0x10 of slot+0x74. The clock becomes its own negation.",
       "src": "0x004326e0"
@@ -382,7 +382,7 @@
         "next = frame > first ? frame - 1 : first + 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A looping backward animation reached its start and wraps to the upper bound. The duration of that frame is added to the clock.",
       "src": "0x00432741"
@@ -426,10 +426,10 @@
       "from": "stopping",
       "to": "free",
       "calls": [
-        "d3_ApplyAnimDelta",
-        "d3_RemoveObjectAnimation"
+        "d3a_UpdateObject",
+        "d3a_Detach"
       ],
-      "doc": "The finished animation is removed from the model and the slot becomes free. slot+0x74 &= ~0x02. d3_ApplyAnimDelta runs when anim+0x169 is 0.",
+      "doc": "The finished animation is removed from the model and the slot becomes free. slot+0x74 &= ~0x02. d3a_UpdateObject runs when anim+0x169 is 0.",
       "src": "0x00432c67"
     },
     {
@@ -437,7 +437,7 @@
       "to": "paused",
       "event": "set-frame",
       "calls": [
-        "d3_StepAnimFrame",
+        "d3a_GetNextBaseFrame",
         "d3_InvalidateObject"
       ],
       "doc": "Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame.",
@@ -448,7 +448,7 @@
       "to": "held",
       "event": "set-frame",
       "calls": [
-        "d3_StepAnimFrame",
+        "d3a_GetNextBaseFrame",
         "d3_InvalidateObject"
       ],
       "src": "d3_SetAnimFrame:20",
@@ -459,7 +459,7 @@
       "to": "free",
       "event": "release",
       "calls": [
-        "d3_ReleaseAnim"
+        "d3a_Delete"
       ],
       "src": "FreeOneLOD:50",
       "doc": "The model is torn down, so its waiting animation is given back."
@@ -469,7 +469,7 @@
       "to": "free",
       "event": "release",
       "calls": [
-        "d3_ReleaseAnim"
+        "d3a_Delete"
       ],
       "src": "FreeOneLOD:50",
       "doc": "The model is torn down, so its frozen animation is given back."
@@ -479,7 +479,7 @@
       "to": "free",
       "event": "release",
       "calls": [
-        "d3_ReleaseAnim"
+        "d3a_Delete"
       ],
       "src": "FreeOneLOD:50",
       "doc": "The model is torn down while the animation plays. The slot is emptied."
@@ -489,7 +489,7 @@
       "to": "free",
       "event": "release",
       "calls": [
-        "d3_ReleaseAnim"
+        "d3a_Delete"
       ],
       "src": "FreeOneLOD:50",
       "doc": "The model is torn down while the animation plays backward. The slot is emptied."
@@ -545,7 +545,7 @@
     "The upper bound is chosen once per update from bit 0x10 as it was on entry. A loop counter that reaches 1 during the update sets bit 0x10 but the new bound applies from the next update.",
     "When the loop counter byte at slot+0x6c reaches 1 the slot gets bit 0x10, so the following pass is the last one.",
     "Bit 0x20 of slot+0x6d is cleared at the start of every processed update (0x004325b6) and at attach.",
-    "Restart of a held or paused slot: ch_WalkOnPathRC (GOLDTL 0x0040aa00) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3_UpdateSceneObjectAnimCallback and d3_AttachAnimationToContext. d3_ApplyAnimDelta (0x004311a0) and d3_AccumulateAnimDelta (0x00431330) are RELOC, so their C float math is the program's. d3_EvalAnimSlotPosition (0x00431dd0) only feeds the target-reached test; its float math was not read natively.",
-    "Gold stores the slots at context+0x1c instead of context+0x328 and has no blended mesh step in d3_AttachAnimationToContext. GOLDDETL matches GoldTL."
+    "Restart of a held or paused slot: ch_WalkOnPathRC (GOLDTL 0x0040aa00) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3a_AdvanceObject and d3a_Attach. d3a_UpdateObject (0x004311a0) and d3a_UpdateObjectManual (0x00431330) are RELOC, so their C float math is the program's. d3a_GetRealPos (0x00431dd0) only feeds the target-reached test; its float math was not read natively.",
+    "Gold stores the slots at context+0x1c instead of context+0x328 and has no blended mesh step in d3a_Attach. GOLDDETL matches GoldTL."
   ]
 }

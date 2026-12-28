@@ -4271,87 +4271,87 @@
   {
     "va": 4396480,
     "size": 390,
-    "name": "fcn.004315c0"
+    "name": "d3a_UpdateObject"
   },
   {
     "va": 4396880,
     "size": 648,
-    "name": "fcn.00431750"
+    "name": "d3a_UpdateObjectManual"
   },
   {
     "va": 4397536,
     "size": 250,
-    "name": "fcn.004319e0"
+    "name": "d3a_UpdateDummyIndices"
   },
   {
     "va": 4397792,
     "size": 1697,
-    "name": "fcn.00431ae0"
+    "name": "d3a_UpdateDummies"
   },
   {
     "va": 4399504,
     "size": 836,
-    "name": "fcn.00432190"
+    "name": "d3a_GetRealPos"
   },
   {
     "va": 4400352,
     "size": 80,
-    "name": "fcn.004324e0"
+    "name": "d3a_GetNextBaseFrame"
   },
   {
     "va": 4400432,
     "size": 533,
-    "name": "fcn.00432530"
+    "name": "GetHermiteS"
   },
   {
     "va": 4400976,
     "size": 5056,
-    "name": "fcn.00432750"
+    "name": "d3a_AdvanceObject"
   },
   {
     "va": 4406032,
     "size": 64,
-    "name": "fcn.00433b10"
+    "name": "d3a_DeleteObject"
   },
   {
     "va": 4406096,
     "size": 535,
-    "name": "fcn.00433b50"
+    "name": "PrepareObjectAnim"
   },
   {
     "va": 4406640,
     "size": 455,
-    "name": "fcn.00433d70"
+    "name": "d3a_CreateObject"
   },
   {
     "va": 4407104,
     "size": 58,
-    "name": "fcn.00433f40"
+    "name": "d3a_Find"
   },
   {
     "va": 4407168,
     "size": 2814,
-    "name": "fcn.00433f80"
+    "name": "d3a_CreateMorph"
   },
   {
     "va": 4409984,
     "size": 112,
-    "name": "fcn.00434a80"
+    "name": "d3a_GetAnimStreamSize"
   },
   {
     "va": 4410096,
     "size": 128,
-    "name": "fcn.00434af0"
+    "name": "MakeAnimCacheSpace"
   },
   {
     "va": 4410224,
     "size": 390,
-    "name": "fcn.00434b70"
+    "name": "d3a_Delete"
   },
   {
     "va": 4410624,
     "size": 83,
-    "name": "fcn.00434d00"
+    "name": "GetAnimRadius"
   },
   {
     "va": 4410720,
@@ -4361,27 +4361,27 @@
   {
     "va": 4412752,
     "size": 487,
-    "name": "fcn.00435550"
+    "name": "d3a_Attach"
   },
   {
     "va": 4413248,
     "size": 203,
-    "name": "fcn.00435740"
+    "name": "d3a_Detach"
   },
   {
     "va": 4413456,
     "size": 95,
-    "name": "fcn.00435810"
+    "name": "d3a_Pause"
   },
   {
     "va": 4413552,
     "size": 134,
-    "name": "fcn.00435870"
+    "name": "d3a_Unpause"
   },
   {
     "va": 4413696,
     "size": 69,
-    "name": "fcn.00435900"
+    "name": "d3a_GetStrongest"
   },
   {
     "va": 4413776,

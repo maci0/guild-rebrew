@@ -9,14 +9,14 @@
   "stateVar": "state+0x2d, state+0x34",
   "sources": [
     {
-      "function": "d3_UpdateSceneObjectAnimCallback",
+      "function": "d3a_AdvanceObject",
       "module": "GOLDTL",
       "va": "0x00432480",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_StepAnimFrame",
+      "function": "d3a_GetNextBaseFrame",
       "module": "GOLDTL",
       "va": "0x004321a0",
       "basis": "source"
@@ -114,7 +114,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The path is gone. The object stays where it was put. d3_FreeObjectAnimation(object).",
+      "doc": "The path is gone. The object stays where it was put. d3a_DeleteObject(object).",
       "kind": "final"
     }
   ],
@@ -129,7 +129,7 @@
         "next = cur > 0 ? cur - 1 : 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A back-and-forth path reached its last point and the object turns around. Sets bit 0x02 of state+0x2d. Clock = duration of the old record - play bit - 1.",
       "src": "0x00433534"
@@ -144,10 +144,10 @@
         "next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1"
       ],
       "calls": [
-        "d3_ComputeSplineTangents",
-        "d3_StepAnimFrame"
+        "GetHermiteS",
+        "d3a_GetNextBaseFrame"
       ],
-      "doc": "The object passed a path point and heads for the next one. d3_ComputeSplineTangents runs first when bit 0x10 of state+0x34 is set, bits 0x11 of state+0x2d are clear and bit 0x04 is set. It then clears bit 0x10 of state+0x34.",
+      "doc": "The object passed a path point and heads for the next one. GetHermiteS runs first when bit 0x10 of state+0x34 is set, bits 0x11 of state+0x2d are clear and bit 0x04 is set. It then clears bit 0x10 of state+0x34.",
       "src": "0x00433568"
     },
     {
@@ -160,7 +160,7 @@
         "next = min(cur + 1, count - 1)"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A one-shot path reached its last point and ends. The cursor moves to the last record (count - 1, the record count itself is not changed) and the clock to that record's duration minus 1.",
       "src": "0x004335c1"
@@ -176,7 +176,7 @@
         "next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A looping path reached its last point and the object jumps back to the first. Wrap to record 0. The old record duration is subtracted from the clock.",
       "src": "0x004335e3"
@@ -191,7 +191,7 @@
         "next = cur > 0 ? cur - 1 : 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "src": "0x004334a6",
       "doc": "A one-shot path played backward arrives at its first point and ends there."
@@ -206,7 +206,7 @@
         "next = cur > 0 ? cur - 1 : 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "Travelling backward, the object passed a path point and heads for the one before it. Adds record[next].duration to the clock and clears bit 0x10 of state+0x34.",
       "src": "0x004334b3"
@@ -221,7 +221,7 @@
         "next = cur > 0 ? cur - 1 : 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "src": "0x00433437",
       "doc": "A one-shot path played backward has run past its first point and ends there."
@@ -238,7 +238,7 @@
         "next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A back-and-forth path reached its first point and the object moves forward again. Clock is negated. Clears bit 0x02 of state+0x2d and bit 0x10 of state+0x34.",
       "src": "0x0043344b"
@@ -254,7 +254,7 @@
         "next = cur > 0 ? cur - 1 : 1"
       ],
       "calls": [
-        "d3_StepAnimFrame"
+        "d3a_GetNextBaseFrame"
       ],
       "doc": "A looping backward path reached its first point and the object jumps to the last. Wrap to the last record.",
       "src": "0x00433479"
@@ -276,7 +276,7 @@
       "calls": [
         "d3_SetObjectPosition",
         "d3_SetObjectAngle",
-        "d3_FreeObjectAnimation"
+        "d3a_DeleteObject"
       ],
       "src": "0x004336f5",
       "doc": "The object stays at the end point and the path data is thrown away."

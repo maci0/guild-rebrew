@@ -4313,87 +4313,87 @@
   {
     "va": 4368560,
     "size": 390,
-    "name": "fcn.0042a8b0"
+    "name": "d3a_UpdateObject"
   },
   {
     "va": 4368960,
     "size": 648,
-    "name": "fcn.0042aa40"
+    "name": "d3a_UpdateObjectManual"
   },
   {
     "va": 4369616,
     "size": 250,
-    "name": "fcn.0042acd0"
+    "name": "d3a_UpdateDummyIndices"
   },
   {
     "va": 4369872,
     "size": 1712,
-    "name": "fcn.0042add0"
+    "name": "d3a_UpdateDummies"
   },
   {
     "va": 4371584,
     "size": 848,
-    "name": "fcn.0042b480"
+    "name": "d3a_GetRealPos"
   },
   {
     "va": 4372432,
     "size": 80,
-    "name": "fcn.0042b7d0"
+    "name": "d3a_GetNextBaseFrame"
   },
   {
     "va": 4372512,
     "size": 533,
-    "name": "fcn.0042b820"
+    "name": "GetHermiteS"
   },
   {
     "va": 4373056,
     "size": 4864,
-    "name": "fcn.0042ba40"
+    "name": "d3a_AdvanceObject"
   },
   {
     "va": 4377920,
     "size": 64,
-    "name": "fcn.0042cd40"
+    "name": "d3a_DeleteObject"
   },
   {
     "va": 4377984,
     "size": 544,
-    "name": "fcn.0042cd80"
+    "name": "PrepareObjectAnim"
   },
   {
     "va": 4378528,
     "size": 446,
-    "name": "fcn.0042cfa0"
+    "name": "d3a_CreateObject"
   },
   {
     "va": 4378976,
     "size": 64,
-    "name": "fcn.0042d160"
+    "name": "d3a_Find"
   },
   {
     "va": 4379040,
     "size": 2824,
-    "name": "fcn.0042d1a0"
+    "name": "d3a_CreateMorph"
   },
   {
     "va": 4381872,
     "size": 112,
-    "name": "fcn.0042dcb0"
+    "name": "d3a_GetAnimStreamSize"
   },
   {
     "va": 4381984,
     "size": 400,
-    "name": "fcn.0042dd20"
+    "name": "d3a_Delete"
   },
   {
     "va": 4382384,
     "size": 128,
-    "name": "fcn.0042deb0"
+    "name": "MakeAnimCacheSpace"
   },
   {
     "va": 4382512,
     "size": 560,
-    "name": "fcn.0042df30"
+    "name": "d3a_Attach"
   },
   {
     "va": 4383072,
@@ -4403,7 +4403,7 @@
   {
     "va": 4385136,
     "size": 83,
-    "name": "fcn.0042e970"
+    "name": "GetAnimRadius"
   },
   {
     "va": 4385232,
@@ -4413,22 +4413,22 @@
   {
     "va": 4385472,
     "size": 206,
-    "name": "fcn.0042eac0"
+    "name": "d3a_Detach"
   },
   {
     "va": 4385680,
     "size": 95,
-    "name": "fcn.0042eb90"
+    "name": "d3a_Pause"
   },
   {
     "va": 4385776,
     "size": 141,
-    "name": "fcn.0042ebf0"
+    "name": "d3a_Unpause"
   },
   {
     "va": 4385920,
     "size": 69,
-    "name": "fcn.0042ec80"
+    "name": "d3a_GetStrongest"
   },
   {
     "va": 4386000,

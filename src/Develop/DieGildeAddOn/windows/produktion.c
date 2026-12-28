@@ -1720,7 +1720,7 @@ void d2_ShowWirtshausDiceStep(
 int d2_ShowWirtshausRoundResult();
 int d2_ShowWirtshausRoundResultTail();
 float gm_RandomFloat01(void);
-int d3_FreeObjectAnimation();
+int d3a_DeleteObject();
 void d2_RunStammtischDialog(int gebaeude, int* objekt);
 int cm_RequestRegularsTableAction(int*);
 void d2_RunPlayerStammtischDialog(int building, int table);

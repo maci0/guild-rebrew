@@ -224,7 +224,7 @@
       "event": "tick",
       "guard": "cancel",
       "calls": [
-        "d3_RemoveObjectAnimation",
+        "d3a_Detach",
         "ch_SetCharacterHeight",
         "m_free_debug",
         "ch_DeleteAction"
@@ -237,7 +237,7 @@
       "to": "blocked-wait",
       "event": "tick",
       "guard": "!block_elapsed",
-      "src": "ch_WalkOnPath:46",
+      "src": "ch_WalkOnPath:43",
       "doc": "The wait after a blocked step is not over yet."
     },
     {
@@ -245,7 +245,7 @@
       "to": "walking",
       "event": "tick",
       "doc": "Animation speed (+0x60) is reset to 1.0 and the time stamp to -1. The call continues with the walking step.",
-      "src": "ch_WalkOnPath:53"
+      "src": "ch_WalkOnPath:50"
     },
     {
       "from": "new",
@@ -255,7 +255,7 @@
       "calls": [
         "ch_DeleteAction"
       ],
-      "src": "ch_WalkOnPath:60",
+      "src": "ch_WalkOnPath:57",
       "doc": "The scene's path grid is locked, so the walk is given up before it starts."
     },
     {
@@ -295,14 +295,14 @@
         "ch_WalkOnPathAttachAni"
       ],
       "doc": "Path build and animation start happen in the same call, then the first walking step runs.",
-      "src": "ch_WalkOnPath:96"
+      "src": "ch_WalkOnPath:93"
     },
     {
       "from": "turn-wait",
       "to": "turn-wait",
       "event": "tick",
       "guard": "turn_anim == 1",
-      "src": "ch_WalkOnPath:78",
+      "src": "ch_WalkOnPath:75",
       "doc": "The turn animation is still playing."
     },
     {
@@ -311,17 +311,17 @@
       "event": "tick",
       "guard": "turn_anim == 2",
       "calls": [
-        "d3_RemoveObjectAnimation",
-        "d3_FreeObjectAnimation"
+        "d3a_Detach",
+        "d3a_DeleteObject"
       ],
       "doc": "The finished turn clip and the turn transform animation (+0x78) are released.",
-      "src": "ch_WalkOnPath:71"
+      "src": "ch_WalkOnPath:68"
     },
     {
       "from": "turn-wait",
       "to": "walking",
       "event": "tick",
-      "src": "ch_WalkOnPath:80",
+      "src": "ch_WalkOnPath:77",
       "doc": "The turn animation ended and the character walks on."
     },
     {
@@ -332,7 +332,7 @@
       "calls": [
         "ch_DeleteAction"
       ],
-      "src": "ch_WalkOnPath:60",
+      "src": "ch_WalkOnPath:57",
       "doc": "A new path was requested while the path grid is locked, so the walk is given up."
     },
     {
@@ -370,7 +370,7 @@
         "ch_WalkOnPathAttachAni"
       ],
       "doc": "Flag 0x20 resets the call counter to 0, which rebuilds the path.",
-      "src": "ch_WalkOnPath:56"
+      "src": "ch_WalkOnPath:53"
     },
     {
       "from": "walking",
@@ -426,7 +426,7 @@
         "ch_WalkOnPathHandlePath",
         "ch_WalkOnPathRotation"
       ],
-      "src": "ch_WalkOnPath:119",
+      "src": "ch_WalkOnPath:116",
       "doc": "A normal walk frame: the character follows the ground, footsteps sound, the waypoint advances and the character turns toward it."
     },
     {
@@ -436,14 +436,14 @@
       "actions": [
         "rebuild_flag = 1"
       ],
-      "src": "ch_WalkOnPath:55",
+      "src": "ch_WalkOnPath:52",
       "doc": "Something changed on the map, so the walker is told to compute its path again."
     },
     {
       "from": "walking",
       "to": "turn-wait",
       "event": "turn-request",
-      "src": "ch_WalkOnPath:68",
+      "src": "ch_WalkOnPath:65",
       "doc": "The next waypoint lies at a sharp angle, so the character turns on the spot first."
     },
     {
@@ -457,7 +457,7 @@
         "ch_UpdateCharacterHeight"
       ],
       "doc": "The character has reached its target and stops walking. Flag 0x80 is set and the character is placed exactly on the end position.",
-      "src": "ch_WalkOnPath:131"
+      "src": "ch_WalkOnPath:128"
     },
     {
       "from": "final-approach",
@@ -466,13 +466,13 @@
       "calls": [
         "ch_WalkOnPathRotation"
       ],
-      "src": "ch_WalkOnPath:141",
+      "src": "ch_WalkOnPath:138",
       "doc": "The character keeps turning and walking toward the exact end position. With flag 0x10 cleared this repeats until the walk is cancelled or rebuilt, because the freed buffer keeps ch_WalkOnPathHandlePath from running and nothing else ends the walk."
     }
   ],
   "notes": [
     "No reconstructed C file sets flags 0x20 or 0x40 of +0x160. They are modeled as external events.",
-    "ch_WalkOnPath:101-138 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_WalkOnPathInit zeroes +0x70, so this was not reached in the paths traced here.",
+    "ch_WalkOnPath:98-135 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_WalkOnPathInit zeroes +0x70, so this was not reached in the paths traced here.",
     "Walk animation speed (+0x60) per call: speed_scale * +0x1a0 * +0x1a4 * factor, factor 1.7 or 1.9 for slow walkers (flag 0x8 at +4) and 2.2 or 2.5 otherwise; the larger factor applies on cell types 6 and 0xb. Cell types 0 and 0xd leave the speed unchanged.",
     "The speed ramp +0x1a4 grows by 0.01 per call up to 1.0. ch_GetNewPath lowers it near blockers.",
     "ch_SceneDebugSwitch makes every removal path set flag 0x8 on the character.",

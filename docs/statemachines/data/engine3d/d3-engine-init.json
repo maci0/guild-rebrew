@@ -112,7 +112,7 @@
         "m_free_debug",
         "d3_ReleaseRenderVertexBuffer",
         "d3_ReleaseAGFMesh",
-        "d3_ReleaseAnim",
+        "d3a_Delete",
         "m_pool_free_all",
         "d3sky_Done",
         "d3s_ReleaseCache",

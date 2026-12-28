@@ -206,7 +206,7 @@
     }
   ],
   "notes": [
-    "Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, d3l_Calc, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
+    "Other files not covered by this machine also change the counter (d3a_Attach, d3_Advance, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, d3l_Calc, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
     "scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_Draw returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.",
     "The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, read from bytes)."
   ]

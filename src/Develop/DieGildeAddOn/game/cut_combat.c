@@ -365,7 +365,7 @@ void d3sm_SuperMap23D(char*, int, int, float*);
 void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, void* context);
 #endif
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
-int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, Ent4cf450* ents);
+int d3a_CreateObject(char* obj, Flags4cf450 fl, int n, Ent4cf450* ents);
 int* sb_PlayByName(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 int d3t_PartCreateExpSmoke(
 	int attached_scene_object,
@@ -1415,7 +1415,7 @@ found:
 	ents[1].type = 0x12;
 	ents[2].type = 1;
 	((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].handle =
-		d3_CreateObjectAnimation(((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].obj, fl, 4, ents);
+		d3a_CreateObject(((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].obj, fl, 4, ents);
 	((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].a = x;
 	((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].b = y;
 	return &((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i];

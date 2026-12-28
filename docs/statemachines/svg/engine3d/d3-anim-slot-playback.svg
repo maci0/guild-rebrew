@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1313 1380" width="1313" height="1380" role="img" aria-labelledby="t d" data-machine="d3-anim-slot-playback" data-key="75e601810452" data-body="0 74 1313 1306">
-<title id="t">Model animation slot playback</title><desc id="d">Playback state of one animation slot (0x7c bytes, three per draw part) of a scene object. d3_AttachAnimationToContext fills a free slot. On every scene update the callback advances the slot clock, moves the frame cursor forward or backward, and at the range end either stops, turns around (ping-pong), or wraps. A stopped slot is removed or kept frozen.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1313 1380" width="1313" height="1380" role="img" aria-labelledby="t d" data-machine="d3-anim-slot-playback" data-key="5123716c9161" data-body="0 74 1313 1306">
+<title id="t">Model animation slot playback</title><desc id="d">Playback state of one animation slot (0x7c bytes, three per draw part) of a scene object. d3a_Attach fills a free slot. On every scene update the callback advances the slot clock, moves the frame cursor forward or backward, and at the range end either stops, turns around (ping-pong), or wraps. A stopped slot is removed or kept frozen.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

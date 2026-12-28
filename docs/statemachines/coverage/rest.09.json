@@ -337,7 +337,7 @@
     "machine": "ch-character-slot-lifecycle"
   },
   {
-    "functions": ["d3_AccumulateAnimDelta"],
+    "functions": ["d3a_UpdateObjectManual"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Moves a node by the summed keyframe position deltas between the slot's stored key and time and the new ones, then stores the new key and time in the slot (+0xc, +0x10)."
@@ -467,7 +467,7 @@
     "reason": "Resolves \"*\" plus two path parts against the object base directory into d3_ResolvedAssetPath."
   },
   {
-    "functions": ["d3_ApplyAnimDelta"],
+    "functions": ["d3a_UpdateObject"],
     "verdict": "stateless",
     "reason": "Moves and turns a node by the position and rotation difference between two keyframes of an animation, per flag bits 1 and 2."
   },
@@ -542,7 +542,7 @@
     "reason": "Links a node as the first or appended child of a parent, or registers it as a scene root when there is no parent."
   },
   {
-    "functions": ["d3_BindAnimTrackNodes"],
+    "functions": ["d3a_UpdateDummyIndices"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "For each of the three animation slots, records up to four indices of animation tracks whose names match child nodes of the object (-1 first)."
@@ -912,7 +912,7 @@
     "reason": "Returns the bounding box of all mesh objects of the active scene."
   },
   {
-    "functions": ["d3_ComputeSplineTangents"],
+    "functions": ["GetHermiteS"],
     "verdict": "stateless",
     "reason": "Computes the Hermite position and rotation tangents of a spline key from its neighbours, weighted by key durations."
   },
@@ -965,7 +965,7 @@
     "reason": "Places an sp_STADTTURM tower marker on the map table between its two corner dummies at a scaled town position and starts its pennant animation."
   },
   {
-    "functions": ["d3_CreateMorphAnimation"],
+    "functions": ["d3a_CreateMorph"],
     "verdict": "part-of",
     "machine": "ch-ani-morph",
     "reason": "Builds a two frame morph animation from a source frame to a target model or animation frame (point and bone deltas, quantized) and links it into the animation list."
@@ -1003,7 +1003,7 @@
     "reason": "Unless cut_SkipMode is set, creates the cutscene rain effect and stores it in d3_ActiveRain."
   },
   {
-    "functions": ["d3_DeactivateObjectAnimation"],
+    "functions": ["d3a_Pause"],
     "verdict": "part-of",
     "machine": "ch-animation-pause",
     "reason": "Clears the active bit of every one of the object's three animation slots whose name matches the given animation."

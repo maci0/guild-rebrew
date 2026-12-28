@@ -138,7 +138,7 @@
       "to": "animating",
       "event": "transform-anim",
       "calls": [
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "doc": "A flight to the given position and rotation starts: a track with a zero first keyframe and the target as second, spline, last pass and running bits set. Both camera flags are set because the object is the active camera.",
       "src": "StartObjectTransformAnimation:30"
@@ -159,7 +159,7 @@
         "d2_DispatchTutorialInput",
         "d3t_SetObject",
         "d3t_SetObjectDirect",
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "doc": "The player pressed '1' in the world view: the camera keeps its position and flies to a rotation whose +0x88 component is 0 (duration argument 0x1e, flag argument 0x28). The tutorial is told about input 0x16.",
       "src": "d3_HandleCameraLevelKey:14"
@@ -200,7 +200,7 @@
       "event": "end-ui-mode",
       "guard": "at_target",
       "calls": [
-        "d3_FreeObjectAnimation",
+        "d3a_DeleteObject",
         "d3_SetObjectPosition",
         "d3_SetObjectAngle",
         "sv_ResetSelectionState"
@@ -213,7 +213,7 @@
       "to": "return",
       "event": "end-ui-mode",
       "calls": [
-        "d3_FreeObjectAnimation"
+        "d3a_DeleteObject"
       ],
       "doc": "A flight to some other place is cancelled where it is and both flags are cleared.",
       "src": "d3_EndCameraAndUiMode:18"
@@ -232,7 +232,7 @@
       "calls": [
         "d3_AnimateCameraToStoredTransform",
         "d3t_SetObjectDirect",
-        "d3_CreateObjectAnimation",
+        "d3a_CreateObject",
         "sv_ResetSelectionState"
       ],
       "doc": "The camera flies back to the stored transform over d3_CameraAnimDuration. The scene object the camera was focused on gets its callback at +0x18c with code 3 and is forgotten, and a selected item is deselected. Inside a nested dialog loop this happens only when that loop owns the camera focus.",

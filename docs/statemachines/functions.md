@@ -1557,11 +1557,6 @@ Game functions cited as the source of a machine.
 | `d3_ApplyGraphicsOptions` | [Apply graphics options to the engine](machines/engine3d/d3-graphics-options-apply.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
 | `d3_AttachModelPart` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_BeginScenePass` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
 | `d3_BeginScenePass` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
@@ -1675,12 +1670,8 @@ Game functions cited as the source of a machine.
 | `d3_ReleaseAGFMesh` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
 | `d3_ReleaseAGFMesh` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_ReleaseAllRenderTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
-| `d3_ReleaseAnim` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
-| `d3_ReleaseAnim` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
-| `d3_ReleaseAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_ReleaseLightSlot` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
 | `d3_ReleaseTextureData` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
-| `d3_ReleaseUnusedAnimations` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
@@ -1724,8 +1715,6 @@ Game functions cited as the source of a machine.
 | `d3_SpawnObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_StartAnimWeightBlend` | [Animation weight blend start](machines/engine3d/d3-anim-weight-blend-start.md) | source | EXACT |
 | `d3_StartCameraAnimation` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
-| `d3_StepAnimFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
-| `d3_StepAnimFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
 | `d3_StepBallisticProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
 | `d3_StepObjectBasisTransform` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | source | EXACT |
 | `d3_StepProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
@@ -1775,17 +1764,11 @@ Game functions cited as the source of a machine.
 | `d3_UpdateMineExplosions` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
 | `d3_UpdateMineExplosions` | [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md) | native | EXACT |
 | `d3_UpdateMouseDragCamera` | [Right button drag latch of d3_UpdateMouseDragCamera](machines/engine3d/d3-camera-debug-drag.md) | native | EXACT |
-| `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
-| `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
 | `d3_UpdateObjectMatrices` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain mesh detail step](machines/engine3d/d3-floor-detail-level.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateSceneLightFlickers` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | EXACT |
-| `d3_UpdateSceneObjectAnimCallback` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | native | EXACT |
-| `d3_UpdateSceneObjectAnimCallback` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | native | EXACT |
-| `d3_UpdateSceneObjectAnimCallback` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | EXACT |
-| `d3_UpdateSceneObjectAnimCallback` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | native | EXACT |
 | `d3_UpdateSceneObjectLodAndBounds` | [Object LOD and bounds refresh](machines/engine3d/d3-object-lod-bounds-refresh.md) | native | EXACT |
 | `d3_UpdateSceneObjectLodAndBounds` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | native | EXACT |
 | `d3_UpdateSceneObjectLodAndBounds` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
@@ -1802,6 +1785,22 @@ Game functions cited as the source of a machine.
 | `d3_WriteEventTable` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3_WriteSceneNodeTree` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_WriteSceneNodeTree` | [Scene tree writer record types](machines/engine3d/d3-scene-node-tree-writer.md) | source | EXACT |
+| `d3a_AdvanceObject` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | native | EXACT |
+| `d3a_AdvanceObject` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | native | EXACT |
+| `d3a_AdvanceObject` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | EXACT |
+| `d3a_AdvanceObject` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | native | EXACT |
+| `d3a_Attach` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
+| `d3a_Attach` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | source | EXACT |
+| `d3a_Attach` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | source | EXACT |
+| `d3a_Attach` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
+| `d3a_Attach` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
+| `d3a_Delete` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
+| `d3a_Delete` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
+| `d3a_Delete` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `d3a_GetNextBaseFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
+| `d3a_GetNextBaseFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
+| `d3a_UpdateDummies` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
+| `d3a_UpdateDummies` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
 | `d3d_ApplyRenderOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
 | `d3d_ApplyRenderOptions` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
 | `d3d_BeginScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
@@ -3087,6 +3086,7 @@ Game functions cited as the source of a machine.
 | `main_WindowProc` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
 | `main_WindowProc` | [Main window message dispatch (main_WindowProc)](machines/app/app-window-messages.md) | source | EXACT |
 | `main_WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
+| `MakeAnimCacheSpace` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
 | `mDDEnumCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
 | `msx_CloseWaveStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_Exit` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |

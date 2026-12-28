@@ -553,7 +553,7 @@ void d3_InvalidateObject(Model*, int);
 void d3_ClearSceneObjectCache(void);
 void d3_InitSkyLayer(char*);
 void d3_BlendSceneLightingPreset(int, int, float, int);
-void d3_FreeObjectAnimation(void*);
+void d3a_DeleteObject(void*);
 void d3t_SetObject(char*, Vec3*, Vec3*, int, int);
 void d3_DestroySkyLayer(void);
 void d3t_StartAnimation(char*, char*, int);
@@ -4240,7 +4240,7 @@ int d2_RunParentProfessionSelection(void)
 					parentB.b = *(float*) (d3_ActiveCamera + 0xf4);
 					parentB.c = *(float*) (d3_ActiveCamera + 0xf8);
 				}
-				d3_FreeObjectAnimation(d3_ActiveCamera);
+				d3a_DeleteObject(d3_ActiveCamera);
 				d3_CameraAnimating = (int) obj2;
 				d3_ActiveCameraAnimation = (int) obj2;
 				d3t_SetObject(d3_ActiveCamera, (Vec3*) parentA, &parentB, 0x50, 8);
@@ -4297,7 +4297,7 @@ int d2_RunParentProfessionSelection(void)
 			d2_SetForm(obj, (int) obj2);
 			io_Text(str_dollar_C);
 			d2_SetFormVisibility(obj, (int) obj2);
-			d3_FreeObjectAnimation(d3_ActiveCamera);
+			d3a_DeleteObject(d3_ActiveCamera);
 			d3_CameraAnimating = (int) obj2;
 			d3_ActiveCameraAnimation = (int) obj2;
 			d3t_SetObject(
@@ -4391,7 +4391,7 @@ int d2_RunParentProfessionSelection(void)
 			}
 		}
 	}
-	d3_FreeObjectAnimation(d3_ActiveCamera);
+	d3a_DeleteObject(d3_ActiveCamera);
 	d3_CameraAnimating = (int) obj2;
 	d3_ActiveCameraAnimation = (int) obj2;
 	if (spr != (char*) obj2) {

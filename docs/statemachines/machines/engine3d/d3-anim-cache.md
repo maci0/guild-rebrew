@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-anim-cache.json`](../../data/engine3d/d3-anim-
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-Life of one loaded .baf animation in the global animation list. Attaching it to an object slot adds a reference and stamps the use tick. When the last reference goes, d3_ReleaseAnim keeps the animation cached as long as all unreferenced animations fit d3_AnimCacheBudget; otherwise d3_ReleaseUnusedAnimations frees the least recently used ones, and if that cannot make room the animation itself is unlinked and freed. Scene reset and shutdown free every animation.
+Life of one loaded .baf animation in the global animation list. Attaching it to an object slot adds a reference and stamps the use tick. When the last reference goes, d3a_Delete keeps the animation cached as long as all unreferenced animations fit d3_AnimCacheBudget; otherwise MakeAnimCacheSpace frees the least recently used ones, and if that cannot make room the animation itself is unlinked and freed. Scene reset and shutdown free every animation.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-anim-cache)
 
@@ -45,7 +45,7 @@ stateDiagram-v2
 | Not loaded |  | initial | The animation is not in memory. |  |
 | Cached, unused |  | normal | The animation is in the list with no slot playing it. It is kept so a later attach does not reload the file, and is a candidate for eviction. |  |
 | In use |  | normal | At least one object animation slot plays the animation. |  |
-| Last reference dropped |  | choice | The reference count reached zero and d3_ReleaseAnim decides between keeping and freeing. |  |
+| Last reference dropped |  | choice | The reference count reached zero and d3a_Delete decides between keeping and freeing. |  |
 | Freed |  | final | The animation is unlinked from the list and its frame buffers and record are freed. |  |
 
 ## Transitions
@@ -53,24 +53,24 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not loaded | load |  | Cached, unused | The loaded animation is linked behind d3_AnimListTail without a reference. | `refs = 0` | `d3_LoadBinaryAnimStream` | `d3_LoadAndRegisterBinaryAnim:9` |
-| 1 | Cached, unused | attach | `attach_ok` | In use | An object starts playing the cached animation; the use tick is set to d3_CurrentTick. | `refs++` |  | `d3_AttachAnimationToContext:30` |
-| 2 | In use | attach | `attach_ok` | In use | Another slot starts playing the same animation. | `refs++` |  | `d3_AttachAnimationToContext:30` |
-| 3 | In use | release | `refs > 1` | In use | One of several slots stops playing the animation. | `refs--` |  | `d3_ReleaseAnim:7` |
-| 4 | In use | release | `force` | Freed | A forced release of the last reference unlinks the animation and frees its frame data at once. | `refs = 0` | `m_free_debug` | `d3_ReleaseAnim:9` |
-| 5 | In use | release |  | Last reference dropped | The last slot stopped playing the animation. | `refs = 0` |  | `d3_ReleaseAnim:31` |
-| 6 | Last reference dropped | automatic | `fits` | Cached, unused | All unreferenced animations still fit the budget, so this one stays cached. |  |  | `d3_ReleaseAnim:40` |
-| 7 | Last reference dropped | automatic | `self_oldest` | Freed | The eviction scan also sees this animation, whose count is already 0, and frees it first when its use tick is the oldest. If enough room results the call returns; otherwise d3_ReleaseAnim loops on the freed record. |  | `d3_ReleaseUnusedAnimations` | `d3_ReleaseUnusedAnimations:32` |
-| 8 | Last reference dropped | automatic | `evicted_enough` | Cached, unused | Other unused animations are freed, oldest use tick first, until the rest fits; this one stays cached. |  | `d3_ReleaseUnusedAnimations` | `d3_ReleaseAnim:43` |
-| 9 | Last reference dropped | automatic |  | Freed | Nothing older could be freed, so the loop repeats with force set and frees this animation. |  |  | `d3_ReleaseAnim:46` |
-| 10 | Cached, unused | release | `force` | Freed | Eviction by d3_ReleaseUnusedAnimations, d3_ResetScene, d3_Close or a character dropping its morph animation frees an unused animation. |  | `m_free_debug` | `d3_ReleaseUnusedAnimations:32` |
+| 1 | Cached, unused | attach | `attach_ok` | In use | An object starts playing the cached animation; the use tick is set to d3_CurrentTick. | `refs++` |  | `d3a_Attach:30` |
+| 2 | In use | attach | `attach_ok` | In use | Another slot starts playing the same animation. | `refs++` |  | `d3a_Attach:30` |
+| 3 | In use | release | `refs > 1` | In use | One of several slots stops playing the animation. | `refs--` |  | `d3a_Delete:7` |
+| 4 | In use | release | `force` | Freed | A forced release of the last reference unlinks the animation and frees its frame data at once. | `refs = 0` | `m_free_debug` | `d3a_Delete:9` |
+| 5 | In use | release |  | Last reference dropped | The last slot stopped playing the animation. | `refs = 0` |  | `d3a_Delete:31` |
+| 6 | Last reference dropped | automatic | `fits` | Cached, unused | All unreferenced animations still fit the budget, so this one stays cached. |  |  | `d3a_Delete:40` |
+| 7 | Last reference dropped | automatic | `self_oldest` | Freed | The eviction scan also sees this animation, whose count is already 0, and frees it first when its use tick is the oldest. If enough room results the call returns; otherwise d3a_Delete loops on the freed record. |  | `MakeAnimCacheSpace` | `MakeAnimCacheSpace:32` |
+| 8 | Last reference dropped | automatic | `evicted_enough` | Cached, unused | Other unused animations are freed, oldest use tick first, until the rest fits; this one stays cached. |  | `MakeAnimCacheSpace` | `d3a_Delete:43` |
+| 9 | Last reference dropped | automatic |  | Freed | Nothing older could be freed, so the loop repeats with force set and frees this animation. |  |  | `d3a_Delete:46` |
+| 10 | Cached, unused | release | `force` | Freed | Eviction by MakeAnimCacheSpace, d3_ResetScene, d3_Close or a character dropping its morph animation frees an unused animation. |  | `m_free_debug` | `MakeAnimCacheSpace:32` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `load` | d3_LoadAndRegisterBinaryAnim | A .baf stream is loaded and the new animation is appended to the end of the global animation list. |
-| `attach` | d3_AttachAnimationToContext | An object starts playing the animation in one of its three animation slots. |
-| `release` | d3_ReleaseAnim(anim, force) | An animation slot stops playing the animation, or eviction, scene reset, shutdown or a character dropping its morph animation frees it with force set. |
+| `attach` | d3a_Attach | An object starts playing the animation in one of its three animation slots. |
+| `release` | d3a_Delete(anim, force) | An animation slot stops playing the animation, or eviction, scene reset, shutdown or a character dropping its morph animation frees it with force set. |
 
 ## Variables
 
@@ -78,25 +78,25 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `refs` | internal | int | 0 | 0.. | Number of object animation slots that currently play this animation (reference_count, +0x14c). |
 | `fits` | input | bool | 1 |  | The size of this animation plus the bytes of all unreferenced animations is within d3_AnimCacheBudget. |
-| `evicted_enough` | input | bool | 1 |  | d3_ReleaseUnusedAnimations freed enough older unreferenced animations to fit the budget (it returns 1). |
-| `force` | input | bool | 0 |  | Second argument of d3_ReleaseAnim: 1 frees the animation at once instead of caching it. |
-| `self_oldest` | input | bool | 0 |  | This animation, already counted as unreferenced, has the oldest use tick of all unreferenced animations, so d3_ReleaseUnusedAnimations picks it first. |
-| `attach_ok` | input | bool | 1 |  | d3_AttachAnimationToContext got a context, found the animation by name, its vertex count equals the object mesh's (+0x310) and one of the three slots at +0x390 is free. |
+| `evicted_enough` | input | bool | 1 |  | MakeAnimCacheSpace freed enough older unreferenced animations to fit the budget (it returns 1). |
+| `force` | input | bool | 0 |  | Second argument of d3a_Delete: 1 frees the animation at once instead of caching it. |
+| `self_oldest` | input | bool | 0 |  | This animation, already counted as unreferenced, has the oldest use tick of all unreferenced animations, so MakeAnimCacheSpace picks it first. |
+| `attach_ok` | input | bool | 1 |  | d3a_Attach got a context, found the animation by name, its vertex count equals the object mesh's (+0x310) and one of the three slots at +0x390 is free. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ReleaseAnim` | C source | EXACT | GOLDTL `0x00434760` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_ReleaseUnusedAnimations` | C source | EXACT | GOLDTL `0x004348f0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_Delete` | C source | EXACT | GOLDTL `0x00434760` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `MakeAnimCacheSpace` | C source | EXACT | GOLDTL `0x004348f0` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_LoadAndRegisterBinaryAnim` | C source | EXACT | GOLDTL `0x00418b40` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
-| `d3_AttachAnimationToContext` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_Attach` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 
 ## Notes
 
-- d3_ReleaseAnim sets the reference count to 0 (d3_ReleaseAnim:31) before it sums the unreferenced animations (d3_ReleaseAnim:32-38), so the released animation is counted in that sum and again as size at d3_ReleaseAnim:39.
-- d3_ReleaseUnusedAnimations receives d3_AnimCacheBudget minus the size of the released animation; a negative value makes it return 0 at once, which forces the free.
+- d3a_Delete sets the reference count to 0 (d3a_Delete:31) before it sums the unreferenced animations (d3a_Delete:32-38), so the released animation is counted in that sum and again as size at d3a_Delete:39.
+- MakeAnimCacheSpace receives d3_AnimCacheBudget minus the size of the released animation; a negative value makes it return 0 at once, which forces the free.
 - A release without force while refs is already 0 decrements to -1 and runs the budget check again. The initial reference count after loading comes from the new record; that it starts at 0 is assumed and not checked in d3_LoadBinaryAnimStream.
 - GOLD (0x00434b70, 0x00434af0) has the same logic with the list head at 0xfc26e0 and sentinel 0xfe7440.
-- Callers that release without force: d3_RemoveObjectAnimation, FreeOneLOD. With force: d3_ReleaseUnusedAnimations, d3_ResetScene:61, GOLD.d3_Close:76, and for per-character morph animations ch_KillMorph:10, ch_CheckAniMorph:35, ch_WalkOnPathAttachAni:14, ch_WalkOnPathRC:39,106, ch_WalkOnPathInit:15.
-- d3_ReleaseAnim passes d3_ReleaseUnusedAnimations a sum that includes the released animation (reference count already 0), and the eviction loop (d3_ReleaseUnusedAnimations:10-27) does not skip it. If it is the oldest it is freed inside that call; when the call then returns 0, d3_ReleaseAnim:7 decrements the count in the freed record and continues with it (use after free).
+- Callers that release without force: d3a_Detach, FreeOneLOD. With force: MakeAnimCacheSpace, d3_ResetScene:61, GOLD.d3_Close:76, and for per-character morph animations ch_KillMorph:10, ch_CheckAniMorph:35, ch_WalkOnPathAttachAni:14, ch_WalkOnPathRC:39,106, ch_WalkOnPathInit:15.
+- d3a_Delete passes MakeAnimCacheSpace a sum that includes the released animation (reference count already 0), and the eviction loop (MakeAnimCacheSpace:10-27) does not skip it. If it is the oldest it is freed inside that call; when the call then returns 0, d3a_Delete:7 decrements the count in the freed record and continues with it (use after free).

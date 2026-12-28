@@ -521,7 +521,7 @@ void d3t_DeleteSnow(D3_SNOW* snow);
 
 void d3_SetObjectAngle(void* object, void* rotation);
 void d3_InvalidateObject(char*, int);
-void d3_FreeObjectAnimation(void*);
+void d3a_DeleteObject(void*);
 void d3_UpdateObjectMatrices(char* e, char* cam, int f);
 char* d3r_BoundingBox(char* e, int h, char* p);
 int d3t_GetFloorHeightInLine(Map* map, int* lo, int* hi, int x0, int x1, int y);
@@ -615,7 +615,7 @@ int* d3_StartCameraAnimation(char* obj, float* pos, int id)
 	frames[4].drehung[1] = pos[1] - *(float*) (d3_ActiveCamera + 0x88);
 	frames[4].drehung[2] = pos[2] - *(float*) (d3_ActiveCamera + 0x8c);
 	r = (unsigned char*) ((int* (*)(char*, flags_00412900, int, frame_00412900*) )
-							  d3_CreateObjectAnimation)(d3_ActiveCamera, flags, 5, frames);
+							  d3a_CreateObject)(d3_ActiveCamera, flags, 5, frames);
 	d3_CameraAnimating = 1;
 	d3_ActiveCameraAnimation = (int) r;
 	r[0x2d] |= 8;
@@ -727,7 +727,7 @@ unsigned int d3t_SetObjectDirect(
 	frames[1].position[2] = delta[2];
 	frames[0].parameter = duration;
 	animation_record = ((int* (*)(char*, D3_ANIMATION_OPTIONS, int, void*) )
-							d3_CreateObjectAnimation)(object, *(D3_ANIMATION_OPTIONS*) &z, 2, frames);
+							d3a_CreateObject)(object, *(D3_ANIMATION_OPTIONS*) &z, 2, frames);
 	if (object != (char*) d3_ActiveCamera) {
 		return 1;
 	}
@@ -783,7 +783,7 @@ int StartObjectTransformAnimation(char* objekt, float x, float y, float z, float
 	frames[0].position[0] = 0.0f;
 	frames[0].position[1] = 0.0f;
 	frames[0].position[2] = 0.0f;
-	ergebnis = d3_CreateObjectAnimation(objekt, flags, 2, frames);
+	ergebnis = d3a_CreateObject(objekt, flags, 2, frames);
 	if (objekt == d3_ActiveCamera) {
 		d3_CameraAnimating = 1;
 		d3_ActiveCameraAnimation = ergebnis;
@@ -844,7 +844,7 @@ int d3t_StartAnimation(char* obj, char* name, int flags)
 	}
 	strcpy(buf, name);
 	stream = bio_strip(buf);
-	if (d3_FindAnimByName(stream) == 0) {
+	if (d3a_Find(stream) == 0) {
 		d3_LoadAnimStream(name, stream, 0);
 	}
 	{
@@ -906,7 +906,7 @@ int d3t_StartAnimation(char* obj, char* name, int flags)
 	}
 	opt.queue = 1;
 	if (*(int*) (obj + 0x1ec) != 0) {
-		if (d3_AttachAnimationToContext(*(char**) (obj + 0x1ec) + 0xf4, stream, opt) != 0) {
+		if (d3a_Attach(*(char**) (obj + 0x1ec) + 0xf4, stream, opt) != 0) {
 			return 1;
 		}
 	}
@@ -953,7 +953,7 @@ int d3t_KillAnimation(char* sceneObject, int animationName)
 			slotAnimationName = *(int*) (animationList + i * 0x7c + 0x484);
 			if (slotAnimationName != 0 && strcmpi((const char*) slotAnimationName, (const char*) animationName) == 0) {
 #endif
-				d3_RemoveObjectAnimation(*(char**) (sceneObject + 0x1ec) + 0xf4, (char*) animationName);
+				d3a_Detach(*(char**) (sceneObject + 0x1ec) + 0xf4, (char*) animationName);
 				d3_InvalidateObject(sceneObject, 0);
 			}
 		}
@@ -974,7 +974,7 @@ int d3t_KillAllAnimations(char* model)
 		if (pages != 0) {
 			name = pages->pages[i].name;
 			if (name != 0) {
-				d3_RemoveObjectAnimation(pages->sounds, name);
+				d3a_Detach(pages->sounds, name);
 			}
 		}
 	}
@@ -991,7 +991,7 @@ int d3t_KillAllAnimations(char* p)
 	for (i = 0; i < 3; i++) {
 		q = *(char**) (p + 0x1ec);
 		if (q != 0 && *(int*) (q + i * 0x7c + 0x484) != 0) {
-			d3_RemoveObjectAnimation(q + 0xf4, (char*) *(int*) (q + i * 0x7c + 0x484));
+			d3a_Detach(q + 0xf4, (char*) *(int*) (q + i * 0x7c + 0x484));
 		}
 	}
 	return 1;
@@ -1112,7 +1112,7 @@ void d3t_Update(void)
 	if ((*(char**) &d3_ActiveCameraAnimation) != 0) {
 		d3_CameraAnimating = 1;
 		if ((*(char**) &d3_ActiveCameraAnimation)[0x2d] & 0x20) {
-			d3_FreeObjectAnimation(d3_ActiveCamera);
+			d3a_DeleteObject(d3_ActiveCamera);
 			d3_CameraAnimating = 0;
 			(*(char**) &d3_ActiveCameraAnimation) = 0;
 		}
@@ -2585,7 +2585,7 @@ int d3t_CameraFly(int duration, int count, ...)
 	keyframes[keyframe_index].type = 0;
 	d3_ActiveCameraAnimation = ((
 		int (*)(char*, Flags4cf450, int, void*)
-	) d3_CreateObjectAnimation)((char*) active_camera, animation_flags, resolved_waypoint_count + 1, keyframes);
+	) d3a_CreateObject)((char*) active_camera, animation_flags, resolved_waypoint_count + 1, keyframes);
 	d3_CameraAnimating = 1;
 	return 1;
 }
@@ -2733,7 +2733,7 @@ int d3t_ObjectFlight(int* object, int duration, int count, void** waypoints)
 		}
 	}
 	frames[filled].duration = 0;
-	return d3_CreateObjectAnimation(obj, options, count + 1, (D3_OBJ_ANIM_FRAME*) frames);
+	return d3a_CreateObject(obj, options, count + 1, (D3_OBJ_ANIM_FRAME*) frames);
 }
 
 #if !defined(REBREW_GOLD)
@@ -2745,7 +2745,7 @@ int d3_GetObjectTransform(char* this_, char* firstOut, char* secondOut)
 	p = *(char**) (this_ + 0x1EC);
 	if (p != 0 && *(int*) (p + 0x484) != 0) {
 		p += 0x41C;
-		d3_GetAnimFrameOffset(this_, p, *(int*) p, (int) firstOut, (float*) secondOut);
+		d3a_GetObjectPos(this_, p, *(int*) p, (int) firstOut, (float*) secondOut);
 		return 1;
 	}
 	*(int*) firstOut = *(int*) (this_ + 0x4C);
@@ -2781,8 +2781,8 @@ int d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
 		return 1;
 	}
 	blend = (int*) (*(char**) (obj + 0x1ec) + 0x41c);
-	d3_ReadAnimFramePose((int) obj, (char*) blend, blend[0], (int*) pos0, (int*) rot0);
-	d3_ReadAnimFramePose((int) obj, (char*) blend, blend[1], (int*) pos1, (int*) rot1);
+	d3a_GetObjectPosLocal((int) obj, (char*) blend, blend[0], (int*) pos0, (int*) rot0);
+	d3a_GetObjectPosLocal((int) obj, (char*) blend, blend[1], (int*) pos1, (int*) rot1);
 	vInterpolate(pos0, pos1, (float) blend[2] / *(int*) (*(char**) (blend[0x1a] + 0x15c) + blend[0] * 0xc0 + 4), pos);
 	vMatCalculateRotation(rot0, m0);
 	vMatCalculateRotation(rot1, m1);

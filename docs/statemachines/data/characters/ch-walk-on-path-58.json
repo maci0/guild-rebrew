@@ -171,7 +171,7 @@
       "event": "tick",
       "guard": "!ctx_match",
       "calls": [
-        "d3_RemoveObjectAnimation",
+        "d3a_Detach",
         "d3t_KillAllAnimations",
         "d3t_GetUniverseByPtr",
         "ch_DeleteAction"
@@ -216,7 +216,7 @@
       "guard": "cancel",
       "calls": [
         "ch_AttachAni",
-        "d3_RemoveObjectAnimation",
+        "d3a_Detach",
         "ch_SetCharacterHeight",
         "m_free_debug",
         "ch_DeleteAction"
@@ -252,7 +252,7 @@
       "event": "tick",
       "guard": "cancel",
       "calls": [
-        "d3_RemoveObjectAnimation",
+        "d3a_Detach",
         "ch_SetCharacterHeight",
         "m_free_debug",
         "ch_DeleteAction"
@@ -266,7 +266,7 @@
       "event": "tick",
       "guard": "cancel",
       "calls": [
-        "d3_RemoveObjectAnimation",
+        "d3a_Detach",
         "ch_SetCharacterHeight",
         "m_free_debug",
         "ch_DeleteAction"

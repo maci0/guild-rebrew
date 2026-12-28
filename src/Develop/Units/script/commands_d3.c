@@ -315,7 +315,7 @@ void d3t_ObjectFlight(int, int, int, int*);
 int d3t_DeleteRain(int value);
 extern Emitter* d3ps_Create(int, const char*, Flags, float, int, void (*)(void));
 /* StopCameraFlight: d3_FreeObjectAnimation(d3_ActiveCamera); zero [0x6310e8] and [0x6310e4]. */
-void d3_FreeObjectAnimation(void*);
+void d3a_DeleteObject(void*);
 extern EMITTER_CONFIG evt_DefaultEmitterConfig;
 void d3ps_CreateEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
 
@@ -800,7 +800,7 @@ int ecmd_AttachAnim(char** character, char** animation, int* kind)
 	} while (copied != 0);
 	bio_strip(name);
 	if (path[0] != 0 && object != 0 && *(char**) (object + 0x1cc) != 0) {
-		if (d3_FindAnimByName(name) == 0) {
+		if (d3a_Find(name) == 0) {
 			d3_LoadAnimStream(path, name, 0);
 		}
 		memset(&options, 0, sizeof(options));
@@ -811,7 +811,7 @@ int ecmd_AttachAnim(char** character, char** animation, int* kind)
 		options.mode = 0;
 		options.reverse = 0;
 		options.loop = 1;
-		d3_AttachAnimationToContext(*(char**) (object + 0x1cc), name, options);
+		d3a_Attach(*(char**) (object + 0x1cc), name, options);
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(void**) (evt_CurrentScript + 0xc60) = (void*) ecmd_AttachAnim;
@@ -837,7 +837,7 @@ int ecmd_PreloadAnim(char*** arg1, char** arg2)
 	strcpy(buf2, buf1);
 	anim = bio_strip(buf2);
 	if (buf1[0] != 0 && obj != 0 && *(char**) (obj + 0x1cc) != 0) {
-		if (d3_FindAnimByName(buf2) == 0) {
+		if (d3a_Find(buf2) == 0) {
 			d3_LoadAnimStream(buf1, buf2, 0);
 		}
 		memset(&opt, 0, sizeof(opt));
@@ -847,8 +847,8 @@ int ecmd_PreloadAnim(char*** arg1, char** arg2)
 		opt.mode = 0;
 		opt.reverse = 0;
 		opt.loop = 1;
-		d3_AttachAnimationToContext(*(char**) (obj + 0x1cc), anim, opt);
-		d3_RemoveObjectAnimation(*(char**) (obj + 0x1cc), anim);
+		d3a_Attach(*(char**) (obj + 0x1cc), anim, opt);
+		d3a_Detach(*(char**) (obj + 0x1cc), anim);
 	}
 	return 0;
 }
@@ -900,7 +900,7 @@ int ecmd_AttachAnimLooped(char** character, char** animation, int* kind)
 		strcpy(resolved, short_name);
 	}
 	if (path[0] != 0 && object != 0 && *(char**) (object + 0x1cc) != 0) {
-		if (d3_FindAnimByName(name) == 0) {
+		if (d3a_Find(name) == 0) {
 			d3_LoadAnimStream(path, name, 0);
 		}
 		memset(&options, 0, sizeof(options));
@@ -910,7 +910,7 @@ int ecmd_AttachAnimLooped(char** character, char** animation, int* kind)
 		options.mode = *kind;
 		options.reverse = 0;
 		options.loop = 1;
-		if (d3_AttachAnimationToContext(*(char**) (object + 0x1cc), name, options) == 0) {
+		if (d3a_Attach(*(char**) (object + 0x1cc), name, options) == 0) {
 			evt_ScriptError(
 				evt_CurrentScript,
 				*(unsigned int*) (evt_CurrentScript + 0x118),
@@ -960,7 +960,7 @@ char ecmd_AttachAnimLoopedToAllHelper(char* scene_object, char* motion_record)
 		strcpy(resolved, short_name);
 	}
 	if (path[0] != 0 && object != 0 && *(char**) (object + 0x1cc) != 0) {
-		if (d3_FindAnimByName(name) == 0) {
+		if (d3a_Find(name) == 0) {
 			d3_LoadAnimStream(path, name, 0);
 		}
 		memset(&options, 0, sizeof(options));
@@ -970,7 +970,7 @@ char ecmd_AttachAnimLoopedToAllHelper(char* scene_object, char* motion_record)
 		options.mode = *(int*) (motion + 0xc0);
 		options.reverse = 0;
 		options.loop = 1;
-		anim = d3_AttachAnimationToContext(*(char**) (object + 0x1cc), name, options);
+		anim = d3a_Attach(*(char**) (object + 0x1cc), name, options);
 		if (anim != 0 && *(int*) (motion + 0xc4) != 0) {
 			frame = rand() % (*(int*) (((D3_BUILDING_ANIM_SLOT*) anim)->f_68.s32 + 0x148) - 1);
 			((D3_BUILDING_ANIM_SLOT*) anim)->f_0 = frame;
@@ -1450,7 +1450,7 @@ int emcd_SetCameraToDummy(char** name)
 /* ADDRESS: GOLDDE 0x0040eea0 */
 void StopCameraFlight(void)
 {
-	d3_FreeObjectAnimation(d3_ActiveCamera);
+	d3a_DeleteObject(d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 }
@@ -1460,7 +1460,7 @@ void StopCameraFlight(void)
 /* ADDRESS: GOLDDETL 0x0040ebb0 */
 void StopCameraFlight(void)
 {
-	d3_FreeObjectAnimation(d3_ActiveCamera);
+	d3a_DeleteObject(d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 }

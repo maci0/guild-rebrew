@@ -9,14 +9,14 @@
   "stateVar": "slot+0x74 mask 0x40",
   "sources": [
     {
-      "function": "d3_UpdateSceneObjectAnimCallback",
+      "function": "d3a_AdvanceObject",
       "module": "GOLDTL",
       "va": "0x00432480",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_AttachAnimationToContext",
+      "function": "d3a_Attach",
       "module": "GOLDTL",
       "va": "0x00434970",
       "basis": "source"
@@ -70,7 +70,7 @@
   "events": [
     {
       "id": "attach",
-      "label": "d3_AttachAnimationToContext",
+      "label": "d3a_Attach",
       "doc": "A new animation is bound to the slot."
     },
     {
@@ -115,7 +115,7 @@
         "node = 0",
         "moved = 0"
       ],
-      "src": "d3_AttachAnimationToContext:44",
+      "src": "d3a_Attach:44",
       "doc": "A newly attached animation has no follow window."
     },
     {

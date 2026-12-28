@@ -38,8 +38,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Script running | command | `blocking` | Waiting for animation | The .baf animation is loaded if needed and queued on the character. Because the script is in blocking mode it goes to sleep until the animation ends. | `attached = valid` | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ecmd_AttachAnim:54` |
-| 1 | Script running | command |  | Script running | The animation is queued on the character and the script carries on at once. | `attached = valid` | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ecmd_AttachAnim:51` |
+| 0 | Script running | command | `blocking` | Waiting for animation | The .baf animation is loaded if needed and queued on the character. Because the script is in blocking mode it goes to sleep until the animation ends. | `attached = valid` | `d3a_Find` `d3_LoadAnimStream` `d3a_Attach` | `ecmd_AttachAnim:54` |
+| 1 | Script running | command |  | Script running | The animation is queued on the character and the script carries on at once. | `attached = valid` | `d3a_Find` `d3_LoadAnimStream` `d3a_Attach` | `ecmd_AttachAnim:51` |
 | 2 | Waiting for animation | poll | `slots_busy` | Waiting for animation | The character is still animating, so the wait function is registered again and the script stays asleep. |  |  | `ecmd_AttachAnim:24` |
 | 3 | Waiting for animation | poll |  | Script running | All three animation slots are empty. The wait is not renewed and the script resumes with its next command. |  |  | `ecmd_AttachAnim:28` |
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `blocking` | input | bool | 1 |  | Dword +0xc84 of evt_CurrentScript is 1: script commands wait for their animation. |
 | `valid` | input | bool | 1 |  | The animation name is not empty and the character has an animation context (+0x1cc). |
 | `slots_busy` | input | bool | 1 |  | One of the 3 animation slot pointers of the character's draw data is set (offset 0x484, 0x178 in Gold, stride 0x7c). |
-| `attached` | output | bool | 0 |  | d3_AttachAnimationToContext was called. |
+| `attached` | output | bool | 0 |  | d3a_Attach was called. |
 
 ## Sources
 

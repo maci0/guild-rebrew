@@ -45,16 +45,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (d3_StartCameraAnimation:45); its meaning was not traced. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:43` |
-| 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation:43` |
-| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3_CreateObjectAnimation` | `d3t_CameraFly:177` |
+| 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (d3_StartCameraAnimation:45); its meaning was not traced. | `animating = 1` | `d3a_CreateObject` | `d3_StartCameraAnimation:43` |
+| 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` | `d3a_CreateObject` | `d3_StartCameraAnimation:43` |
+| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3a_CreateObject` | `d3t_CameraFly:177` |
 | 3 | Player control | start-flight |  | Player control | A waypoint name does not exist in this scene, so the flight is refused and the script is told. | `ret = 0`<br>returns `0` |  | `d3t_CameraFly:133` |
 | 4 | Animation playing | start-flight |  | Animation playing | A flight is refused while another camera animation is still playing. | `ret = 0`<br>returns `0` |  | `d3t_CameraFly:34` |
-| 5 | Animation playing | frame | `finished` | Player control | The animation reached its last key. It is freed and the player gets the camera back. | `animating = 0` | `d3_FreeObjectAnimation` | `d3t_Update:5` |
+| 5 | Animation playing | frame | `finished` | Player control | The animation reached its last key. It is freed and the player gets the camera back. | `animating = 0` | `d3a_DeleteObject` | `d3t_Update:5` |
 | 6 | Animation playing | frame |  | Animation playing | The animation is still running; the flag is refreshed every frame. | `animating = 1` |  | `d3t_Update:4` |
 | 7 | Player control | frame |  | Player control | No animation is registered, so there is nothing to check. |  |  | `d3t_Update:3` |
-| 8 | any state | stop |  | Player control | The animation is cancelled and the player regains control at once. | `animating = 0` | `d3_FreeObjectAnimation` | `StopCameraFlight:5` |
-| 9 | any state | preset |  | Player control | An edge view change frees any running animation and clears the flag. Its own short move is not registered as the active camera animation, so the mouse is not blocked by it. | `animating = 0` | `d3_FreeObjectAnimation` `d3t_SetObject` | `0x0052b1e3` |
+| 8 | any state | stop |  | Player control | The animation is cancelled and the player regains control at once. | `animating = 0` | `d3a_DeleteObject` | `StopCameraFlight:5` |
+| 9 | any state | preset |  | Player control | An edge view change frees any running animation and clears the flag. Its own short move is not registered as the active camera animation, so the mouse is not blocked by it. | `animating = 0` | `d3a_DeleteObject` `d3t_SetObject` | `0x0052b1e3` |
 
 ## Events
 

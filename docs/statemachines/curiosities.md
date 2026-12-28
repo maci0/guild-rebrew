@@ -66,9 +66,9 @@ Machine: [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.m
 
 ### An animation freed while it is being released
 
-Releasing the last reference to an animation can free that animation in the middle of the release. The cache trim counts it as unused and may evict it as the oldest entry; when the trim then still cannot get under the budget it returns 0, and d3_ReleaseAnim goes on working with the freed record.
+Releasing the last reference to an animation can free that animation in the middle of the release. The cache trim counts it as unused and may evict it as the oldest entry; when the trim then still cannot get under the budget it returns 0, and d3a_Delete goes on working with the freed record.
 
-Machine: [Animation cache](machines/engine3d/d3-anim-cache.md) · Evidence: `d3_ReleaseAnim:43`, `d3_ReleaseUnusedAnimations:22` · Basis: byte-verified C source
+Machine: [Animation cache](machines/engine3d/d3-anim-cache.md) · Evidence: `d3a_Delete:43`, `MakeAnimCacheSpace:22` · Basis: byte-verified C source
 
 ### "Show all improvements" opens something else
 

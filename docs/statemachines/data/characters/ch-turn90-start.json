@@ -93,7 +93,7 @@
       ],
       "calls": [
         "ch_AttachAni",
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "src": "0x0040930f",
       "doc": "The angle is clearly positive, so the left turn clip accompanies the rotation."
@@ -108,7 +108,7 @@
       ],
       "calls": [
         "ch_AttachAni",
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "src": "0x00409306",
       "doc": "The angle is clearly negative, so the right turn clip accompanies the rotation."
@@ -123,7 +123,7 @@
       ],
       "calls": [
         "ch_AttachAni",
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "doc": "The character rotates without a turn clip, because the clip could not be attached. ch_AttachAni failed and +0x70 is null.",
       "src": "0x004093e4"
@@ -137,7 +137,7 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "doc": "No clip is attached in the dead zone. The clip already in +0x70 supplies the key time.",
       "src": "0x00409322"
@@ -150,7 +150,7 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_CreateObjectAnimation"
+        "d3a_CreateObject"
       ],
       "src": "0x004093e4",
       "doc": "The angle is too small for a turn clip and nothing else plays, so the character just rotates."

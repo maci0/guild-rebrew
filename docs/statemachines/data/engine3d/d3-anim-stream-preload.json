@@ -42,7 +42,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d3_FindAnimByName finds the stream."
+      "doc": "d3a_Find finds the stream."
     },
     {
       "name": "load_ok",
@@ -142,7 +142,7 @@
       "to": "attached",
       "event": "step",
       "calls": [
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "doc": "The animation is put on the model with queue = 1, which also leaves it in memory for later. ecmd_PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06).",
       "src": "ecmd_PreloadAnim:25"
@@ -152,7 +152,7 @@
       "to": "idle",
       "event": "step",
       "calls": [
-        "d3_RemoveObjectAnimation"
+        "d3a_Detach"
       ],
       "doc": "Preloading only wanted the side effects of attaching, so the animation is removed at once. The player never sees it play.",
       "src": "ecmd_PreloadAnim:26"

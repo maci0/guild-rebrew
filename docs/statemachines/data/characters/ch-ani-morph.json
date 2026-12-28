@@ -71,14 +71,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The model has animation data (+0x1cc), d3_CreateMorphAnimation succeeded and the morph clip could be attached."
+      "doc": "The model has animation data (+0x1cc), d3a_CreateMorph succeeded and the morph clip could be attached."
     },
     {
       "name": "attach_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_AttachAnimationToContext returned a clip."
+      "doc": "d3a_Attach returned a clip."
     }
   ],
   "events": [
@@ -154,8 +154,8 @@
       "event": "check",
       "guard": "cur_finished && !anim_event",
       "calls": [
-        "d3_ApplyAnimDelta",
-        "d3_RemoveObjectAnimation"
+        "d3a_UpdateObject",
+        "d3a_Detach"
       ],
       "src": "ch_CheckAniMorph:21",
       "doc": "The clip played to its end, so the character keeps the clip's final position and the clip is removed."
@@ -173,9 +173,9 @@
       "event": "check",
       "guard": "cur_finished && !anim_event && attach_ok",
       "calls": [
-        "d3_RemoveObjectAnimation",
+        "d3a_Detach",
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "doc": "The ended clip is removed and the pending stream attached in the same call, without a morph.",
       "src": "ch_CheckAniMorph:117"
@@ -186,7 +186,7 @@
       "event": "check",
       "guard": "cur_finished && !anim_event",
       "calls": [
-        "d3_RemoveObjectAnimation"
+        "d3a_Detach"
       ],
       "src": "ch_CheckAniMorph:135",
       "doc": "The clip ended on its own before the waiting animation took over, so the slots are cleared."
@@ -197,10 +197,10 @@
       "event": "check",
       "guard": "morph_ok",
       "calls": [
-        "d3_CreateMorphAnimation",
-        "d3_AttachAnimationToContext",
-        "d3_ApplyAnimDelta",
-        "d3_RemoveObjectAnimation"
+        "d3a_CreateMorph",
+        "d3a_Attach",
+        "d3a_UpdateObject",
+        "d3a_Detach"
       ],
       "doc": "Morph length: half of the summed remaining time of the old clip and start time of the new one.",
       "src": "ch_CheckAniMorph:55"
@@ -210,7 +210,7 @@
       "to": "pending-only",
       "event": "check",
       "calls": [
-        "d3_RemoveObjectAnimation"
+        "d3a_Detach"
       ],
       "src": "ch_CheckAniMorph:83",
       "doc": "The playing clip is cut off so that the waiting animation can start."
@@ -221,10 +221,10 @@
       "event": "check",
       "guard": "morph_finished && attach_ok",
       "calls": [
-        "d3_RemoveObjectAnimation",
-        "d3_ReleaseAnim",
-        "d3_AttachAnimationToContext",
-        "d3_UpdateObjectAnimPose"
+        "d3a_Detach",
+        "d3a_Delete",
+        "d3a_Attach",
+        "d3a_UpdateDummies"
       ],
       "doc": "The new clip starts at the stream's start frame (+0x150) when that is not -1.",
       "src": "ch_CheckAniMorph:31"
@@ -235,8 +235,8 @@
       "event": "check",
       "guard": "morph_finished",
       "calls": [
-        "d3_RemoveObjectAnimation",
-        "d3_ReleaseAnim"
+        "d3a_Detach",
+        "d3a_Delete"
       ],
       "src": "ch_CheckAniMorph:135",
       "doc": "The blend finished and the blend clip is released."
@@ -255,7 +255,7 @@
       "guard": "attach_ok",
       "calls": [
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "src": "ch_CheckAniMorph:117",
       "doc": "The waiting animation is attached and becomes the playing clip."
@@ -273,8 +273,8 @@
       "event": "check",
       "guard": "morph_finished",
       "calls": [
-        "d3_RemoveObjectAnimation",
-        "d3_ReleaseAnim"
+        "d3a_Detach",
+        "d3a_Delete"
       ],
       "src": "ch_CheckAniMorph:31",
       "doc": "The blend to the standing pose finished and the character is at rest."
@@ -321,7 +321,7 @@
       "guard": "attach_ok",
       "calls": [
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "src": "ch_AttachAni:43",
       "doc": "Game code attaches a clip directly and the character starts playing it."
@@ -339,9 +339,9 @@
       "event": "finish-ani",
       "guard": "morph_ok",
       "calls": [
-        "d3_CreateMorphAnimation",
-        "d3_AttachAnimationToContext",
-        "d3_RemoveObjectAnimation"
+        "d3a_CreateMorph",
+        "d3a_Attach",
+        "d3a_Detach"
       ],
       "doc": "A morph of length 4 from the current frame to the model's rest stream.",
       "src": "ch_CreateMorph:39"
@@ -351,8 +351,8 @@
       "to": "idle",
       "event": "finish-ani",
       "calls": [
-        "d3_ApplyAnimDelta",
-        "d3_RemoveObjectAnimation"
+        "d3a_UpdateObject",
+        "d3a_Detach"
       ],
       "src": "ch_CreateMorph:55",
       "doc": "The clip is ended early. The character keeps the position it reached and the clip is removed."
@@ -363,10 +363,10 @@
       "event": "finish-ani",
       "guard": "morph_ok",
       "calls": [
-        "d3_CreateMorphAnimation",
-        "d3_AttachAnimationToContext",
-        "d3_ApplyAnimDelta",
-        "d3_RemoveObjectAnimation"
+        "d3a_CreateMorph",
+        "d3a_Attach",
+        "d3a_UpdateObject",
+        "d3a_Detach"
       ],
       "src": "ch_CreateMorph:39",
       "doc": "The clip is ended while a motion waits: the morph to the rest pose starts and the waiting motion is attached when that morph finishes."
@@ -376,8 +376,8 @@
       "to": "pending-only",
       "event": "finish-ani",
       "calls": [
-        "d3_ApplyAnimDelta",
-        "d3_RemoveObjectAnimation"
+        "d3a_UpdateObject",
+        "d3a_Detach"
       ],
       "src": "ch_CreateMorph:55",
       "doc": "The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check."
@@ -388,8 +388,8 @@
       "event": "walk-start",
       "guard": "attach_ok",
       "calls": [
-        "d3_RemoveObjectAnimation",
-        "d3_ReleaseAnim",
+        "d3a_Detach",
+        "d3a_Delete",
         "d3t_KillAllAnimations",
         "ch_AttachAni"
       ],

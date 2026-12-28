@@ -51801,12 +51801,12 @@ measured_at = "2026-12-26T17:04:27+00:00"
 ["GOLD.0x004315c0"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_ApplyAnimDelta"
+symbol = "_d3a_UpdateObject"
 kind = "FUNCTION"
-name = "d3_ApplyAnimDelta"
+name = "d3a_UpdateObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyAnimDelta.c"
 
@@ -51835,12 +51835,12 @@ measured_at = "2026-12-27T14:28:15+00:00"
 ["GOLD.0x00431750"]
 size = 648
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_AccumulateAnimDelta"
+symbol = "_d3a_UpdateObjectManual"
 kind = "FUNCTION"
-name = "d3_AccumulateAnimDelta"
+name = "d3a_UpdateObjectManual"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AccumulateAnimDelta.c"
 
@@ -51869,11 +51869,11 @@ measured_at = "2026-12-27T14:28:15+00:00"
 ["GOLD.0x004319e0"]
 size = 250
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_BindAnimTrackNodes"
-symbol = "_d3_BindAnimTrackNodes"
+name = "d3a_UpdateDummyIndices"
+symbol = "_d3a_UpdateDummyIndices"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BindAnimTrackNodes.c"
@@ -51975,11 +51975,11 @@ updated_by = "test"
 ["GOLD.0x00431ae0"]
 size = 1697
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:41+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_UpdateObjectAnimPose"
-symbol = "_d3_UpdateObjectAnimPose"
+name = "d3a_UpdateDummies"
+symbol = "_d3a_UpdateDummies"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateObjectAnimPose.c"
@@ -52081,11 +52081,11 @@ updated_by = "test"
 ["GOLD.0x00432190"]
 size = 836
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:32:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:14:58+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_EvaluateAnimationPosition"
-symbol = "_d3_EvaluateAnimationPosition"
+name = "d3a_GetRealPos"
+symbol = "_d3a_GetRealPos"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_EvaluateAnimationPosition.c"
@@ -52187,11 +52187,11 @@ updated_by = "verify"
 ["GOLD.0x004324e0"]
 size = 65
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_StepAnimFrame"
-symbol = "_d3_StepAnimFrame"
+name = "d3a_GetNextBaseFrame"
+symbol = "_d3a_GetNextBaseFrame"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
@@ -52294,11 +52294,11 @@ kind = "FUNCTION"
 ["GOLD.0x00432530"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ComputeSplineTangents"
-symbol = "_d3_ComputeSplineTangents"
+name = "GetHermiteS"
+symbol = "_GetHermiteS"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeSplineTangents.c"
@@ -52394,11 +52394,11 @@ kind = "FUNCTION"
 ["GOLD.0x00432750"]
 size = 5056
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:56+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_UpdateSceneObjectAnimCallback"
-symbol = "_d3_UpdateSceneObjectAnimCallback"
+name = "d3a_AdvanceObject"
+symbol = "_d3a_AdvanceObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
@@ -52499,12 +52499,12 @@ updated_by = "test"
 ["GOLD.0x00433b10"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_FreeObjectAnimation"
+symbol = "_d3a_DeleteObject"
 kind = "FUNCTION"
-name = "d3_FreeObjectAnimation"
+name = "d3a_DeleteObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -52533,11 +52533,11 @@ measured_at = "2026-12-27T14:28:15+00:00"
 ["GOLD.0x00433b50"]
 size = 535
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_BuildAnimSplineTangents"
-symbol = "_d3_BuildAnimSplineTangents"
+name = "PrepareObjectAnim"
+symbol = "_PrepareObjectAnim"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
@@ -52676,11 +52676,11 @@ kind = "FUNCTION"
 ["GOLD.0x00433d70"]
 size = 455
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:54+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_CreateObjectAnimation"
-symbol = "_d3_CreateObjectAnimation"
+name = "d3a_CreateObject"
+symbol = "_d3a_CreateObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
@@ -52788,11 +52788,11 @@ updated_by = "test"
 ["GOLD.0x00433f40"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_FindAnimByName"
-symbol = "_d3_FindAnimByName"
+name = "d3a_Find"
+symbol = "_d3a_Find"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindAnimByName.c"
@@ -52887,11 +52887,11 @@ kind = "FUNCTION"
 ["GOLD.0x00433f80"]
 size = 2814
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-26T15:06:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:14:23+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_CreateMorphAnimation"
-symbol = "_d3_CreateMorphAnimation"
+name = "d3a_CreateMorph"
+symbol = "_d3a_CreateMorph"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindAnimByName.c"
@@ -53010,11 +53010,11 @@ updated_by = "test"
 ["GOLD.0x00434a80"]
 size = 112
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_GetAnimSize"
-symbol = "_d3_GetAnimSize"
+name = "d3a_GetAnimStreamSize"
+symbol = "_d3a_GetAnimStreamSize"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetAnimSize.c"
@@ -53109,12 +53109,12 @@ kind = "FUNCTION"
 ["GOLD.0x00434af0"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:04+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_ReleaseUnusedAnimations"
+symbol = "_MakeAnimCacheSpace"
 kind = "FUNCTION"
-name = "d3_ReleaseUnusedAnimations"
+name = "MakeAnimCacheSpace"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseUnusedAnimations.c"
 
@@ -53143,11 +53143,11 @@ measured_at = "2026-12-27T14:28:15+00:00"
 ["GOLD.0x00434b70"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ReleaseAnim"
-symbol = "_d3_ReleaseAnim"
+name = "d3a_Delete"
+symbol = "_d3a_Delete"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseAnim.c"
@@ -53242,12 +53242,12 @@ kind = "FUNCTION"
 ["GOLD.0x00434d00"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_GetMaxVertexDistance"
+symbol = "_GetAnimRadius"
 kind = "FUNCTION"
-name = "d3_GetMaxVertexDistance"
+name = "GetAnimRadius"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
 
@@ -53400,11 +53400,11 @@ updated_by = "test"
 ["GOLD.0x00435550"]
 size = 487
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_AttachAnimationToContext"
-symbol = "_d3_AttachAnimationToContext"
+name = "d3a_Attach"
+symbol = "_d3a_Attach"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
@@ -53506,11 +53506,11 @@ updated_by = "test"
 ["GOLD.0x00435740"]
 size = 203
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_RemoveObjectAnimation"
-symbol = "_d3_RemoveObjectAnimation"
+name = "d3a_Detach"
+symbol = "_d3a_Detach"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RemoveObjectAnimation.c"
@@ -53617,11 +53617,11 @@ kind = "FUNCTION"
 ["GOLD.0x00435810"]
 size = 95
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_DeactivateObjectAnimation"
-symbol = "_d3_DeactivateObjectAnimation"
+name = "d3a_Pause"
+symbol = "_d3a_Pause"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DeactivateObjectAnimation.c"
@@ -53722,11 +53722,11 @@ kind = "FUNCTION"
 ["GOLD.0x00435870"]
 size = 134
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SetObjectAnimationActive"
-symbol = "_d3_SetObjectAnimationActive"
+name = "d3a_Unpause"
+symbol = "_d3a_Unpause"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectAnimationActive.c"
@@ -53863,11 +53863,11 @@ kind = "FUNCTION"
 ["GOLD.0x00435900"]
 size = 69
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:17+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SelectBaseMorphSlot"
-symbol = "_d3_SelectBaseMorphSlot"
+name = "d3a_GetStrongest"
+symbol = "_d3a_GetStrongest"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SelectBaseMorphSlot.c"
@@ -395245,12 +395245,12 @@ measured_at = "2026-12-26T17:05:11+00:00"
 ["GOLDDE.0x004315c0"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ApplyAnimDelta"
+name = "d3a_UpdateObject"
 kind = "FUNCTION"
-symbol = "_d3_ApplyAnimDelta"
+symbol = "_d3a_UpdateObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyAnimDelta.c"
 
@@ -395279,12 +395279,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00431750"]
 size = 648
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_AccumulateAnimDelta"
+name = "d3a_UpdateObjectManual"
 kind = "FUNCTION"
-symbol = "_d3_AccumulateAnimDelta"
+symbol = "_d3a_UpdateObjectManual"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AccumulateAnimDelta.c"
 
@@ -395313,12 +395313,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x004319e0"]
 size = 250
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_BindAnimTrackNodes"
+name = "d3a_UpdateDummyIndices"
 kind = "FUNCTION"
-symbol = "_d3_BindAnimTrackNodes"
+symbol = "_d3a_UpdateDummyIndices"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BindAnimTrackNodes.c"
 
@@ -395347,12 +395347,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00431ae0"]
 size = 1697
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:41+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_UpdateObjectAnimPose"
+name = "d3a_UpdateDummies"
 kind = "FUNCTION"
-symbol = "_d3_UpdateObjectAnimPose"
+symbol = "_d3a_UpdateDummies"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateObjectAnimPose.c"
 
@@ -395387,12 +395387,12 @@ updated_by = "test"
 ["GOLDDE.0x00432190"]
 size = 836
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T22:32:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:14:58+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_EvaluateAnimationPosition"
+name = "d3a_GetRealPos"
 kind = "FUNCTION"
-symbol = "_d3_EvaluateAnimationPosition"
+symbol = "_d3a_GetRealPos"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_EvaluateAnimationPosition.c"
 
@@ -395421,12 +395421,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x004324e0"]
 size = 65
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_StepAnimFrame"
+name = "d3a_GetNextBaseFrame"
 kind = "FUNCTION"
-symbol = "_d3_StepAnimFrame"
+symbol = "_d3a_GetNextBaseFrame"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -395455,12 +395455,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00432530"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ComputeSplineTangents"
+name = "GetHermiteS"
 kind = "FUNCTION"
-symbol = "_d3_ComputeSplineTangents"
+symbol = "_GetHermiteS"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeSplineTangents.c"
 
@@ -395489,12 +395489,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00432750"]
 size = 5056
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:56+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_UpdateSceneObjectAnimCallback"
+name = "d3a_AdvanceObject"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSceneObjectAnimCallback"
+symbol = "_d3a_AdvanceObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -395528,12 +395528,12 @@ updated_by = "test"
 ["GOLDDE.0x00433b10"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_FreeObjectAnimation"
+name = "d3a_DeleteObject"
 kind = "FUNCTION"
-symbol = "_d3_FreeObjectAnimation"
+symbol = "_d3a_DeleteObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -395562,12 +395562,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00433b50"]
 size = 535
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_BuildAnimSplineTangents"
+name = "PrepareObjectAnim"
 kind = "FUNCTION"
-symbol = "_d3_BuildAnimSplineTangents"
+symbol = "_PrepareObjectAnim"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -395596,12 +395596,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00433d70"]
 size = 455
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:54+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_CreateObjectAnimation"
+name = "d3a_CreateObject"
 kind = "FUNCTION"
-symbol = "_d3_CreateObjectAnimation"
+symbol = "_d3a_CreateObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -395642,12 +395642,12 @@ updated_by = "test"
 ["GOLDDE.0x00433f40"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_FindAnimByName"
+name = "d3a_Find"
 kind = "FUNCTION"
-symbol = "_d3_FindAnimByName"
+symbol = "_d3a_Find"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindAnimByName.c"
 
@@ -395676,12 +395676,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00433f80"]
 size = 2814
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-26T15:07:04+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:14:23+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_CreateMorphAnimation"
+name = "d3a_CreateMorph"
 kind = "FUNCTION"
-symbol = "_d3_CreateMorphAnimation"
+symbol = "_d3a_CreateMorph"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindAnimByName.c"
 
@@ -395733,12 +395733,12 @@ updated_by = "test"
 ["GOLDDE.0x00434a80"]
 size = 112
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_GetAnimSize"
+name = "d3a_GetAnimStreamSize"
 kind = "FUNCTION"
-symbol = "_d3_GetAnimSize"
+symbol = "_d3a_GetAnimStreamSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetAnimSize.c"
 
@@ -395767,12 +395767,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00434af0"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:04+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ReleaseUnusedAnimations"
+name = "MakeAnimCacheSpace"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseUnusedAnimations"
+symbol = "_MakeAnimCacheSpace"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseUnusedAnimations.c"
 
@@ -395801,12 +395801,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00434b70"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ReleaseAnim"
+name = "d3a_Delete"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseAnim"
+symbol = "_d3a_Delete"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseAnim.c"
 
@@ -395835,12 +395835,12 @@ measured_at = "2026-12-27T14:28:46+00:00"
 ["GOLDDE.0x00434d00"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_GetMaxVertexDistance"
+name = "GetAnimRadius"
 kind = "FUNCTION"
-symbol = "_d3_GetMaxVertexDistance"
+symbol = "_GetAnimRadius"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
 
@@ -395921,12 +395921,12 @@ updated_by = "test"
 ["GOLDDE.0x00435550"]
 size = 487
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_AttachAnimationToContext"
+name = "d3a_Attach"
 kind = "FUNCTION"
-symbol = "_d3_AttachAnimationToContext"
+symbol = "_d3a_Attach"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -395955,12 +395955,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x00435740"]
 size = 203
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_RemoveObjectAnimation"
+name = "d3a_Detach"
 kind = "FUNCTION"
-symbol = "_d3_RemoveObjectAnimation"
+symbol = "_d3a_Detach"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RemoveObjectAnimation.c"
 
@@ -395989,12 +395989,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x00435810"]
 size = 95
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_DeactivateObjectAnimation"
+name = "d3a_Pause"
 kind = "FUNCTION"
-symbol = "_d3_DeactivateObjectAnimation"
+symbol = "_d3a_Pause"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DeactivateObjectAnimation.c"
 
@@ -396023,12 +396023,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x00435870"]
 size = 134
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SetObjectAnimationActive"
+name = "d3a_Unpause"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectAnimationActive"
+symbol = "_d3a_Unpause"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectAnimationActive.c"
 
@@ -396057,12 +396057,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x00435900"]
 size = 69
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:17+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SelectBaseMorphSlot"
+name = "d3a_GetStrongest"
 kind = "FUNCTION"
-symbol = "_d3_SelectBaseMorphSlot"
+symbol = "_d3a_GetStrongest"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SelectBaseMorphSlot.c"
 
@@ -562617,12 +562617,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0042a8b0"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ApplyAnimDelta"
+name = "d3a_UpdateObject"
 kind = "FUNCTION"
-symbol = "_d3_ApplyAnimDelta"
+symbol = "_d3a_UpdateObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyAnimDelta.c"
 
@@ -562651,12 +562651,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042aa40"]
 size = 648
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_AccumulateAnimDelta"
+name = "d3a_UpdateObjectManual"
 kind = "FUNCTION"
-symbol = "_d3_AccumulateAnimDelta"
+symbol = "_d3a_UpdateObjectManual"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AccumulateAnimDelta.c"
 
@@ -562685,12 +562685,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042acd0"]
 size = 250
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_BindAnimTrackNodes"
+name = "d3a_UpdateDummyIndices"
 kind = "FUNCTION"
-symbol = "_d3_BindAnimTrackNodes"
+symbol = "_d3a_UpdateDummyIndices"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BindAnimTrackNodes.c"
 
@@ -562726,12 +562726,12 @@ updated_by = "test"
 size = 1697
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:41+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_UpdateObjectAnimPose"
+name = "d3a_UpdateDummies"
 kind = "FUNCTION"
-symbol = "_d3_UpdateObjectAnimPose"
+symbol = "_d3a_UpdateDummies"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_UpdateObjectAnimPose.c"
 
@@ -562766,12 +562766,12 @@ updated_by = "test"
 ["GOLDDETL.0x0042b480"]
 size = 836
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:15:39+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_EvalAnimSlotPosition"
+name = "d3a_GetRealPos"
 kind = "FUNCTION"
-symbol = "_d3_EvalAnimSlotPosition"
+symbol = "_d3a_GetRealPos"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_EvalAnimSlotPosition.c"
 
@@ -562806,12 +562806,12 @@ updated_by = "test"
 ["GOLDDETL.0x0042b7d0"]
 size = 65
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_StepAnimFrame"
+name = "d3a_GetNextBaseFrame"
 kind = "FUNCTION"
-symbol = "_d3_StepAnimFrame"
+symbol = "_d3a_GetNextBaseFrame"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -562840,12 +562840,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042b820"]
 size = 533
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ComputeSplineTangents"
+name = "GetHermiteS"
 kind = "FUNCTION"
-symbol = "_d3_ComputeSplineTangents"
+symbol = "_GetHermiteS"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeSplineTangents.c"
 
@@ -562874,12 +562874,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042ba40"]
 size = 4850
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:56+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_UpdateSceneObjectAnimCallback"
+name = "d3a_AdvanceObject"
 kind = "FUNCTION"
-symbol = "_d3_UpdateSceneObjectAnimCallback"
+symbol = "_d3a_AdvanceObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -562913,12 +562913,12 @@ updated_by = "test"
 ["GOLDDETL.0x0042cd40"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_FreeObjectAnimation"
+name = "d3a_DeleteObject"
 kind = "FUNCTION"
-symbol = "_d3_FreeObjectAnimation"
+symbol = "_d3a_DeleteObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -562947,12 +562947,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042cd80"]
 size = 535
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_BuildAnimSplineTangents"
+name = "PrepareObjectAnim"
 kind = "FUNCTION"
-symbol = "_d3_BuildAnimSplineTangents"
+symbol = "_PrepareObjectAnim"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -562987,12 +562987,12 @@ updated_by = "test"
 ["GOLDDETL.0x0042cfa0"]
 size = 446
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:54+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_CreateObjectAnimation"
+name = "d3a_CreateObject"
 kind = "FUNCTION"
-symbol = "_d3_CreateObjectAnimation"
+symbol = "_d3a_CreateObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -563033,12 +563033,12 @@ updated_by = "test"
 ["GOLDDETL.0x0042d160"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_FindAnimByName"
+name = "d3a_Find"
 kind = "FUNCTION"
-symbol = "_d3_FindAnimByName"
+symbol = "_d3a_Find"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindAnimByName.c"
 
@@ -563068,12 +563068,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 size = 2824
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "verify"
-updated_at = "2026-12-27T14:28:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:14:23+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_CreateMorphAnimation"
+name = "d3a_CreateMorph"
 kind = "FUNCTION"
-symbol = "_d3_CreateMorphAnimation"
+symbol = "_d3a_CreateMorph"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateMorphAnimation.c"
 
@@ -563131,12 +563131,12 @@ updated_by = "verify"
 ["GOLDDETL.0x0042dcb0"]
 size = 112
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_GetAnimSize"
+name = "d3a_GetAnimStreamSize"
 kind = "FUNCTION"
-symbol = "_d3_GetAnimSize"
+symbol = "_d3a_GetAnimStreamSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetAnimSize.c"
 
@@ -563165,12 +563165,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042dd20"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ReleaseAnim"
+name = "d3a_Delete"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseAnim"
+symbol = "_d3a_Delete"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseAnim.c"
 
@@ -563199,12 +563199,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042deb0"]
 size = 115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:04+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_ReleaseUnusedAnimations"
+name = "MakeAnimCacheSpace"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseUnusedAnimations"
+symbol = "_MakeAnimCacheSpace"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseUnusedAnimations.c"
 
@@ -563233,12 +563233,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042df30"]
 size = 553
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_AttachAnimationToContext"
+name = "d3a_Attach"
 kind = "FUNCTION"
-symbol = "_d3_AttachAnimationToContext"
+symbol = "_d3a_Attach"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -563331,12 +563331,12 @@ updated_by = "test"
 ["GOLDDETL.0x0042e970"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_GetMaxVertexDistance"
+name = "GetAnimRadius"
 kind = "FUNCTION"
-symbol = "_d3_GetMaxVertexDistance"
+symbol = "_GetAnimRadius"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
 
@@ -563400,12 +563400,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042eac0"]
 size = 206
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_RemoveObjectAnimation"
+name = "d3a_Detach"
 kind = "FUNCTION"
-symbol = "_d3_RemoveObjectAnimation"
+symbol = "_d3a_Detach"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RemoveObjectAnimation.c"
 
@@ -563434,12 +563434,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042eb90"]
 size = 95
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_DeactivateObjectAnimation"
+name = "d3a_Pause"
 kind = "FUNCTION"
-symbol = "_d3_DeactivateObjectAnimation"
+symbol = "_d3a_Pause"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DeactivateObjectAnimation.c"
 
@@ -563468,12 +563468,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042ebf0"]
 size = 141
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SetObjectAnimationActive"
+name = "d3a_Unpause"
 kind = "FUNCTION"
-symbol = "_d3_SetObjectAnimationActive"
+symbol = "_d3a_Unpause"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetObjectAnimationActive.c"
 
@@ -563502,12 +563502,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042ec80"]
 size = 69
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:17+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_SelectBaseMorphSlot"
+name = "d3a_GetStrongest"
 kind = "FUNCTION"
-symbol = "_d3_SelectBaseMorphSlot"
+symbol = "_d3a_GetStrongest"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SelectBaseMorphSlot.c"
 
@@ -768636,12 +768636,12 @@ updated_by = "verify"
 ["GOLDTL.0x004311a0"]
 size = 390
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:09:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_ApplyAnimDelta"
+symbol = "_d3a_UpdateObject"
 kind = "FUNCTION"
-name = "d3_ApplyAnimDelta"
+name = "d3a_UpdateObject"
 moved_from = "src/Develop/Units/d3/d3_ApplyAnimDelta.c"
 
 ["GOLDTL.0x004311a0".verification]
@@ -768683,12 +768683,12 @@ updated_by = "verify"
 ["GOLDTL.0x00431330"]
 size = 648
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:09:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_AccumulateAnimDelta"
+symbol = "_d3a_UpdateObjectManual"
 kind = "FUNCTION"
-name = "d3_AccumulateAnimDelta"
+name = "d3a_UpdateObjectManual"
 moved_from = "src/Develop/Units/d3/d3_AccumulateAnimDelta.c"
 
 ["GOLDTL.0x00431330".verification]
@@ -768730,11 +768730,11 @@ updated_by = "verify"
 ["GOLDTL.0x004315c0"]
 size = 250
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_BindAnimTrackNodes"
-name = "d3_BindAnimTrackNodes"
+symbol = "_d3a_UpdateDummyIndices"
+name = "d3a_UpdateDummyIndices"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BindAnimTrackNodes.c"
@@ -768783,11 +768783,11 @@ updated_by = "test"
 size = 1697
 status = "EXACT"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "verify"
-updated_at = "2026-12-27T10:09:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:41+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_UpdateObjectAnimPose"
-name = "d3_UpdateObjectAnimPose"
+symbol = "_d3a_UpdateDummies"
+name = "d3a_UpdateDummies"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_UpdateObjectAnimPose.c"
 
@@ -768842,12 +768842,12 @@ updated_by = "verify"
 ["GOLDTL.0x00431d70"]
 size = 92
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_GetAnimFrameOffset"
+symbol = "_d3a_GetObjectPos"
 kind = "FUNCTION"
-name = "d3_GetAnimFrameOffset"
+name = "d3a_GetObjectPos"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetAnimFrameOffset.c"
 
@@ -768876,11 +768876,11 @@ measured_at = "2026-12-27T14:27:42+00:00"
 ["GOLDTL.0x00431dd0"]
 size = 836
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:09:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:15:39+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_EvalAnimSlotPosition"
-name = "d3_EvalAnimSlotPosition"
+symbol = "_d3a_GetRealPos"
+name = "d3a_GetRealPos"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_EvalAnimSlotPosition.c"
 
@@ -768941,12 +768941,12 @@ updated_by = "verify"
 ["GOLDTL.0x00432120"]
 size = 119
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_ReadAnimFramePose"
+symbol = "_d3a_GetObjectPosLocal"
 kind = "FUNCTION"
-name = "d3_ReadAnimFramePose"
+name = "d3a_GetObjectPosLocal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReadAnimFramePose.c"
 
@@ -768975,11 +768975,11 @@ measured_at = "2026-12-27T14:27:42+00:00"
 ["GOLDTL.0x004321a0"]
 size = 65
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_StepAnimFrame"
-symbol = "_d3_StepAnimFrame"
+name = "d3a_GetNextBaseFrame"
+symbol = "_d3a_GetNextBaseFrame"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
@@ -769070,11 +769070,11 @@ updated_by = "test"
 ["GOLDTL.0x004321f0"]
 size = 533
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_ComputeSplineTangents"
-name = "d3_ComputeSplineTangents"
+symbol = "_GetHermiteS"
+name = "GetHermiteS"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ComputeSplineTangents.c"
 
@@ -769165,11 +769165,11 @@ measured_at = "2026-12-27T14:27:42+00:00"
 size = 4850
 status = "EXACT"
 note = "Goal72 separate native entry: Large following update callback; no detailed role/name adopted in this bounded mapping batch. Reviewed split of old 4976-byte span at 432410:111-byte lookup plus1NOP, then4850-byte callback plus14NOP. Independent frames/returns, bounded branches and two callback PUSH references; no former source/status claim was truncated. Evidence .scratch/goal72/large/boundary-manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
-name = "d3_UpdateSceneObjectAnimCallback"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:56+00:00"
+name = "d3a_AdvanceObject"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_UpdateSceneObjectAnimCallback"
+symbol = "_d3a_AdvanceObject"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -769224,12 +769224,12 @@ updated_by = "verify"
 ["GOLDTL.0x00433780"]
 size = 64
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_FreeObjectAnimation"
+symbol = "_d3a_DeleteObject"
 kind = "FUNCTION"
-name = "d3_FreeObjectAnimation"
+name = "d3a_DeleteObject"
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
 ["GOLDTL.0x00433780".verification]
@@ -769271,11 +769271,11 @@ updated_by = "verify"
 ["GOLDTL.0x004337c0"]
 size = 535
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_BuildAnimSplineTangents"
-name = "d3_BuildAnimSplineTangents"
+symbol = "_PrepareObjectAnim"
+name = "PrepareObjectAnim"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -769336,11 +769336,11 @@ updated_by = "verify"
 ["GOLDTL.0x004339e0"]
 size = 446
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:54+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_CreateObjectAnimation"
-name = "d3_CreateObjectAnimation"
+symbol = "_d3a_CreateObject"
+name = "d3a_CreateObject"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -769401,12 +769401,12 @@ updated_by = "verify"
 ["GOLDTL.0x00433ba0"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_FindAnimByName"
+symbol = "_d3a_Find"
 kind = "FUNCTION"
-name = "d3_FindAnimByName"
+name = "d3a_Find"
 moved_from = "src/Develop/Units/d3/d3_FindAnimByName.c"
 
 ["GOLDTL.0x00433ba0".verification]
@@ -769449,11 +769449,11 @@ updated_by = "verify"
 size = 2824
 status = "EXACT"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:14:23+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_CreateMorphAnimation"
-name = "d3_CreateMorphAnimation"
+symbol = "_d3a_CreateMorph"
+name = "d3a_CreateMorph"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_CreateMorphAnimation.c"
 
@@ -769520,12 +769520,12 @@ updated_by = "verify"
 ["GOLDTL.0x004346f0"]
 size = 112
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_GetAnimSize"
+symbol = "_d3a_GetAnimStreamSize"
 kind = "FUNCTION"
-name = "d3_GetAnimSize"
+name = "d3a_GetAnimStreamSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetAnimSize.c"
 
@@ -769554,12 +769554,12 @@ measured_at = "2026-12-27T14:27:42+00:00"
 ["GOLDTL.0x00434760"]
 size = 390
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_ReleaseAnim"
+symbol = "_d3a_Delete"
 kind = "FUNCTION"
-name = "d3_ReleaseAnim"
+name = "d3a_Delete"
 moved_from = "src/Develop/Units/d3/d3_ReleaseAnim.c"
 
 ["GOLDTL.0x00434760".verification]
@@ -769601,12 +769601,12 @@ updated_by = "verify"
 ["GOLDTL.0x004348f0"]
 size = 115
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:04+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_ReleaseUnusedAnimations"
+symbol = "_MakeAnimCacheSpace"
 kind = "FUNCTION"
-name = "d3_ReleaseUnusedAnimations"
+name = "MakeAnimCacheSpace"
 moved_from = "src/Develop/Units/d3/d3_ReleaseUnusedAnimations.c"
 
 ["GOLDTL.0x004348f0".verification]
@@ -769648,11 +769648,11 @@ updated_by = "verify"
 ["GOLDTL.0x00434970"]
 size = 553
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_AttachAnimationToContext"
-name = "d3_AttachAnimationToContext"
+symbol = "_d3a_Attach"
+name = "d3a_Attach"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_anim_frames.c"
 
@@ -769790,12 +769790,12 @@ updated_by = "verify"
 ["GOLDTL.0x004353b0"]
 size = 83
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_GetMaxVertexDistance"
+symbol = "_GetAnimRadius"
 kind = "FUNCTION"
-name = "d3_GetMaxVertexDistance"
+name = "GetAnimRadius"
 moved_from = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
 
 ["GOLDTL.0x004353b0".verification]
@@ -769885,12 +769885,12 @@ updated_by = "verify"
 ["GOLDTL.0x00435500"]
 size = 206
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_RemoveObjectAnimation"
+symbol = "_d3a_Detach"
 kind = "FUNCTION"
-name = "d3_RemoveObjectAnimation"
+name = "d3a_Detach"
 moved_from = "src/Develop/Units/d3/d3_RemoveObjectAnimation.c"
 
 ["GOLDTL.0x00435500".verification]
@@ -769932,12 +769932,12 @@ updated_by = "verify"
 ["GOLDTL.0x004355d0"]
 size = 95
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_DeactivateObjectAnimation"
+symbol = "_d3a_Pause"
 kind = "FUNCTION"
-name = "d3_DeactivateObjectAnimation"
+name = "d3a_Pause"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DeactivateObjectAnimation.c"
 
@@ -769966,12 +769966,12 @@ measured_at = "2026-12-27T14:27:42+00:00"
 ["GOLDTL.0x00435630"]
 size = 141
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:12:42+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_SetObjectAnimationActive"
+symbol = "_d3a_Unpause"
 kind = "FUNCTION"
-name = "d3_SetObjectAnimationActive"
+name = "d3a_Unpause"
 moved_from = "src/Develop/Units/d3/d3_SetObjectAnimationActive.c"
 
 ["GOLDTL.0x00435630".verification]
@@ -770025,12 +770025,12 @@ updated_by = "verify"
 ["GOLDTL.0x004356c0"]
 size = 69
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:13:17+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_SelectBaseMorphSlot"
+symbol = "_d3a_GetStrongest"
 kind = "FUNCTION"
-name = "d3_SelectBaseMorphSlot"
+name = "d3a_GetStrongest"
 moved_from = "src/Develop/Units/d3/d3_SelectBaseMorphSlot.c"
 
 ["GOLDTL.0x004356c0".verification]
@@ -1397705,35 +1397705,35 @@ source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_SetObjectDirect.GOLD]
-source_hash = "6ac1f7f42077bfb60749449ce3e373aa3efbcacb6be78c98e10afa4ed01dc467"
+source_hash = "1e3111d679f0c8e888bfb831d3e49842fede5e10208f8bb2a87712a7eb7bf744"
 evidence = "Gold native 0x4116b6..0x4116d6 is the fixed-EBX zero-fill core (mov edi,[ebp-0x1c]; mov ebx,[ebp+8]; xor eax,eax; lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; jle; rep stosb; mov ecx,ebx; and ebx,3; shr ecx,2; rep stosd), byte for byte the TL core at 0x412b46..0x412b66. The LEA/AND 3 head is not MSVC 6 memset output; checked with rebrew binary asm show on both targets."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_SetObjectDirect.GOLDDE]
-source_hash = "6ac1f7f42077bfb60749449ce3e373aa3efbcacb6be78c98e10afa4ed01dc467"
+source_hash = "1e3111d679f0c8e888bfb831d3e49842fede5e10208f8bb2a87712a7eb7bf744"
 evidence = "The German GildeGold.exe body at 0x00411680 equals Gold 0x00411680 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4116be. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_StartAnimation.GOLDTL]
-source_hash = "e67be87cf57a054302f6900329e65e0c0dbbfff36d9bb14511c5aee63d2353d9"
+source_hash = "efa7b3a298ac31854fdfa8e3fba7ad40bc0b7d9beeee04d2ff21dac8514ec4d4"
 evidence = "native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_StartAnimation.GOLDDETL]
-source_hash = "e67be87cf57a054302f6900329e65e0c0dbbfff36d9bb14511c5aee63d2353d9"
+source_hash = "efa7b3a298ac31854fdfa8e3fba7ad40bc0b7d9beeee04d2ff21dac8514ec4d4"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDTL]
-source_hash = "389e39099db180581a5329326a97fc4d663b8596f638743c8c046572f8ae1ecb"
+source_hash = "b9a1c3483b11eb500f1999fb3446f43a78302cac042f6a3f81c1d7eb5db2e246"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414fd8, 0x415007, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLD]
-source_hash = "389e39099db180581a5329326a97fc4d663b8596f638743c8c046572f8ae1ecb"
+source_hash = "b9a1c3483b11eb500f1999fb3446f43a78302cac042f6a3f81c1d7eb5db2e246"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDDE]
-source_hash = "389e39099db180581a5329326a97fc4d663b8596f638743c8c046572f8ae1ecb"
+source_hash = "b9a1c3483b11eb500f1999fb3446f43a78302cac042f6a3f81c1d7eb5db2e246"
 evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDDETL]
-source_hash = "389e39099db180581a5329326a97fc4d663b8596f638743c8c046572f8ae1ecb"
+source_hash = "b9a1c3483b11eb500f1999fb3446f43a78302cac042f6a3f81c1d7eb5db2e246"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413588, 0x4135b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CreateSnow.GOLD]
@@ -1397761,19 +1397761,19 @@ source_hash = "bf3d23802a721d13cf533e2e9b36d4de6f6490a28cc1d95bb60ca90f63d80fd1"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDTL]
-source_hash = "35c15ceb6110ea3be107f8fc39ba85a853c4bdcbcf40959874a22f81d7d60d70"
+source_hash = "1eedb37ddc2f42b8534d0a9e38cc713b21abcdc503beb56cf6b5c888926b0565"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414d93, 0x414dc2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLD]
-source_hash = "35c15ceb6110ea3be107f8fc39ba85a853c4bdcbcf40959874a22f81d7d60d70"
+source_hash = "1eedb37ddc2f42b8534d0a9e38cc713b21abcdc503beb56cf6b5c888926b0565"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413743, 0x413772, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDDE]
-source_hash = "35c15ceb6110ea3be107f8fc39ba85a853c4bdcbcf40959874a22f81d7d60d70"
+source_hash = "1eedb37ddc2f42b8534d0a9e38cc713b21abcdc503beb56cf6b5c888926b0565"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413743, 0x413772, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDDETL]
-source_hash = "35c15ceb6110ea3be107f8fc39ba85a853c4bdcbcf40959874a22f81d7d60d70"
+source_hash = "1eedb37ddc2f42b8534d0a9e38cc713b21abcdc503beb56cf6b5c888926b0565"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413343, 0x413372, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_HasMmx.GOLD]
@@ -1398639,41 +1398639,9 @@ evidence = "The native GOLD body at 0x00555db0 has one int 3 (byte 0xCC) in the 
 source_hash = "6c0cb520f401c8f12c786a8e041c015f6a14c01c241f9c2a0a0798110bea33a9"
 evidence = "The native GOLDDE body at 0x00555b60 has one int 3 (byte 0xCC) at 0x00556055, in the branch taken when no transporter is found; its 417 instructions have the same offsets and mnemonics as GOLD 0x00555db0. MSVC 6 C has no construct that emits a bare 0xCC."
 
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_CreateObjectAnimation.GOLDTL]
-source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
-evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433a9a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_CreateObjectAnimation.GOLDDETL]
-source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
-evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x42d05a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_CreateObjectAnimation.GOLD]
-source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
-evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433e33, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_CreateObjectAnimation.GOLDDE]
-source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
-evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433e33, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3_CreateFloor.GOLDTL]
 source_hash = "c7b1c94b6b5f1466e7f195b044e1896d1e920e942ffdae2fb5b5956362974508"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44011a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_UpdateObjectAnimPose.GOLD]
-source_hash = "7b11c80a651c9d01824c2ce9adf62e7a6b2f03477fbe97d7a45020a173738133"
-evidence = "Native 0x00431b36 to 0x00431b56: destination and byte count 0x290 are first stored in the frame, then lea ecx,[edi+edi*2]; and ecx,3; rep stosb; rep stosd; rep stosb. Same block as GOLDTL 0x00431716 to 0x00431736; no memset spelling of MSVC 6 emits it."
-
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_UpdateObjectAnimPose.GOLDDE]
-source_hash = "7b11c80a651c9d01824c2ce9adf62e7a6b2f03477fbe97d7a45020a173738133"
-evidence = "Native 0x00431b36 to 0x00431b56: destination and byte count 0x290 are first stored in the frame, then lea ecx,[edi+edi*2]; and ecx,3; rep stosb; rep stosd; rep stosb. Same block as GOLDTL 0x00431716 to 0x00431736; no memset spelling of MSVC 6 emits it."
-
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_CreateMorphAnimation.GOLD]
-source_hash = "ce708dd76d50425fde19defcfef8d3096dd296edaa70a8aa5caa87dd8304185b"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4340ed, 0x43419a, 0x434972, 0x4349d0, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_CreateMorphAnimation.GOLDDE]
-source_hash = "ce708dd76d50425fde19defcfef8d3096dd296edaa70a8aa5caa87dd8304185b"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4340ed, 0x43419a, 0x434972, 0x4349d0, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3_RenderSortedTrianglesHW.GOLD]
 source_hash = "98dd387ee4e337618bf4291b19baaec96281016649d9dad99d1bd9496cd3a66c"
@@ -1398690,6 +1398658,38 @@ evidence = "The native body has six equal copies of the plain vertex output, the
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3_EmitVertex.GOLDDE]
 source_hash = "e0e7d30d5f8bf611857bbad7f806db940809bb2cf2b17e2362ff1b6e181611fc"
 evidence = "The native body has six equal copies of the plain vertex output, the first at 0x43aa6b: each reloads its pointers from the stack into edi, esi and edx and moves the fields through eax. The compiler emits no such reload in inlined C (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
+
+[source.definitions."src/Develop/Units/d3/d3_core.c".d3a_UpdateDummies.GOLD]
+source_hash = "7b11c80a651c9d01824c2ce9adf62e7a6b2f03477fbe97d7a45020a173738133"
+evidence = "Native 0x00431b36 to 0x00431b56: destination and byte count 0x290 are first stored in the frame, then lea ecx,[edi+edi*2]; and ecx,3; rep stosb; rep stosd; rep stosb. Same block as GOLDTL 0x00431716 to 0x00431736; no memset spelling of MSVC 6 emits it."
+
+[source.definitions."src/Develop/Units/d3/d3_core.c".d3a_UpdateDummies.GOLDDE]
+source_hash = "7b11c80a651c9d01824c2ce9adf62e7a6b2f03477fbe97d7a45020a173738133"
+evidence = "Native 0x00431b36 to 0x00431b56: destination and byte count 0x290 are first stored in the frame, then lea ecx,[edi+edi*2]; and ecx,3; rep stosb; rep stosd; rep stosb. Same block as GOLDTL 0x00431716 to 0x00431736; no memset spelling of MSVC 6 emits it."
+
+[source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateObject.GOLDTL]
+source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
+evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433a9a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateObject.GOLDDETL]
+source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
+evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x42d05a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateObject.GOLD]
+source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
+evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433e33, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateObject.GOLDDE]
+source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
+evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433e33, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateMorph.GOLD]
+source_hash = "ce708dd76d50425fde19defcfef8d3096dd296edaa70a8aa5caa87dd8304185b"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4340ed, 0x43419a, 0x434972, 0x4349d0, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateMorph.GOLDDE]
+source_hash = "ce708dd76d50425fde19defcfef8d3096dd296edaa70a8aa5caa87dd8304185b"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4340ed, 0x43419a, 0x434972, 0x4349d0, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_DispatchDisasterCommand.GOLD]
 source_hash = "662bdd29497a44ba23f8d9f357c78ae2d7fc99e502eb5d1eb93b8c750294b1a5"
@@ -1399233,11 +1399233,11 @@ source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
 evidence = "The German GildeGold.exe body at 0x00404860 equals Gold 0x00404860 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00404877, 0x00404884, 0x0040489b remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLD]
-source_hash = "78c6894453e363527b02bcaea130732b70d11841e5d4d5a97038ad64ae1c60ee"
+source_hash = "d4bc54c574db10a8bbe783fb7ff1920b513bf29cffa556743e5ebada57502c91"
 evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLDDE]
-source_hash = "78c6894453e363527b02bcaea130732b70d11841e5d4d5a97038ad64ae1c60ee"
+source_hash = "d4bc54c574db10a8bbe783fb7ff1920b513bf29cffa556743e5ebada57502c91"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLD]

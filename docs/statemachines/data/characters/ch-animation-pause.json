@@ -64,7 +64,7 @@
       "event": "pause",
       "guard": "has_action && cur_anim",
       "calls": [
-        "d3_DeactivateObjectAnimation"
+        "d3a_Pause"
       ],
       "src": "ch_PauseCharacter:13",
       "doc": "A character that is busy with an animated action is frozen in place."
@@ -80,7 +80,7 @@
       "from": "paused",
       "to": "paused",
       "event": "pause",
-      "src": "ch_PauseCharacter:17",
+      "src": "ch_PauseCharacter:14",
       "doc": "The character is already frozen."
     },
     {
@@ -89,9 +89,9 @@
       "event": "resume",
       "guard": "has_action && cur_anim",
       "calls": [
-        "d3_SetObjectAnimationActive"
+        "d3a_Unpause"
       ],
-      "src": "ch_PauseCharacter:20",
+      "src": "ch_PauseCharacter:17",
       "doc": "The frozen clip plays on from where it stopped."
     },
     {
@@ -105,7 +105,7 @@
       "from": "running",
       "to": "running",
       "event": "resume",
-      "src": "ch_PauseCharacter:25",
+      "src": "ch_PauseCharacter:18",
       "doc": "The character was not frozen, so the resume changes nothing."
     }
   ],

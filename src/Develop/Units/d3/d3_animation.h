@@ -7,15 +7,15 @@
 extern unsigned int d3_AnimCacheBudget;
 
 /* Reconstructed animation byte views; no allocation ownership is implied. */
-char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
-char* d3_FindAnimByName(const char* name);
+char* d3a_Attach(char* context, char* name, D3_ANIMATION_OPTIONS options);
+char* d3a_Find(const char* name);
 char* d3_LoadAnimStream(char* path, char* name, char loop);
 char* d3_LoadBinaryAnimStream(char* path, char* name, char loop);
-void d3_ReleaseAnim(char* animation, char force);
+void d3a_Delete(char* animation, char force);
 char ecmd_AttachAnimLoopedToAllHelper(char* scene_object, char* motion_record);
 
 #ifndef REBREW_SERVER
-char d3_ReleaseUnusedAnimations(int need, int have);
+char MakeAnimCacheSpace(int need, int have);
 #endif
 unsigned int d3t_SetObjectDirect(
 	char* object,

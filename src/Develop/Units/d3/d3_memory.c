@@ -135,7 +135,7 @@ int d3_GetAnimMemorySize(char* a)
 
 	r = 0;
 	if (a != 0 && a[0x16a] == 0) {
-		r = d3_GetAnimSize(a);
+		r = d3a_GetAnimStreamSize(a);
 		a[0x16a] = 1;
 	}
 	return r;

@@ -46,11 +46,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | call | `angle_mrad >= 200 && attach_ok` | bewegung/dreh_90_links attached | The angle is clearly positive, so the left turn clip accompanies the rotation. | `ret = 1` | `ch_AttachAni` `d3_CreateObjectAnimation` | `0x0040930f` |
-| 1 | any state | call | `angle_mrad < -200 && attach_ok` | bewegung/dreh_90_rechts attached | The angle is clearly negative, so the right turn clip accompanies the rotation. | `ret = 1` | `ch_AttachAni` `d3_CreateObjectAnimation` | `0x00409306` |
-| 2 | any state | call | `angle_mrad >= 200 \|\| angle_mrad < -200` | Rotation only, no clip | The character rotates without a turn clip, because the clip could not be attached. ch_AttachAni failed and +0x70 is null. | `ret = 1` | `ch_AttachAni` `d3_CreateObjectAnimation` | `0x004093e4` |
-| 3 | any state | call | `cur_anim` | Rotation timed by the existing clip | No clip is attached in the dead zone. The clip already in +0x70 supplies the key time. | `ret = 1` | `d3_CreateObjectAnimation` | `0x00409322` |
-| 4 | any state | call |  | Rotation only, no clip | The angle is too small for a turn clip and nothing else plays, so the character just rotates. | `ret = 1` | `d3_CreateObjectAnimation` | `0x004093e4` |
+| 0 | any state | call | `angle_mrad >= 200 && attach_ok` | bewegung/dreh_90_links attached | The angle is clearly positive, so the left turn clip accompanies the rotation. | `ret = 1` | `ch_AttachAni` `d3a_CreateObject` | `0x0040930f` |
+| 1 | any state | call | `angle_mrad < -200 && attach_ok` | bewegung/dreh_90_rechts attached | The angle is clearly negative, so the right turn clip accompanies the rotation. | `ret = 1` | `ch_AttachAni` `d3a_CreateObject` | `0x00409306` |
+| 2 | any state | call | `angle_mrad >= 200 \|\| angle_mrad < -200` | Rotation only, no clip | The character rotates without a turn clip, because the clip could not be attached. ch_AttachAni failed and +0x70 is null. | `ret = 1` | `ch_AttachAni` `d3a_CreateObject` | `0x004093e4` |
+| 3 | any state | call | `cur_anim` | Rotation timed by the existing clip | No clip is attached in the dead zone. The clip already in +0x70 supplies the key time. | `ret = 1` | `d3a_CreateObject` | `0x00409322` |
+| 4 | any state | call |  | Rotation only, no clip | The angle is too small for a turn clip and nothing else plays, so the character just rotates. | `ret = 1` | `d3a_CreateObject` | `0x004093e4` |
 
 ## Events
 

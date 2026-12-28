@@ -582,8 +582,8 @@ void* d3_LoadOrReuseTexture(char* name, BGF_TEXTURE_STYLE style, unsigned char f
 char* d3_LoadAGF();
 void d3r_BoundingBox(void);
 
-void d3_FreeObjectAnimation(void*);
-int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
+void d3a_DeleteObject(void*);
+int d3a_GetNextBaseFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 
 #if !defined(REBREW_GOLD)
 void cfg_SetInt(int, char*, int);
@@ -2443,7 +2443,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 
 	r = 0;
 	if (*(char**) (object + 0x1d0)) {
-		d3_FreeObjectAnimation(object);
+		d3a_DeleteObject(object);
 	}
 	p = ((char* (*)(char*, char*) ) d3_AppendVfsAssetPath)(path, ".oam");
 	if ((p && *(int*) (object + 0x218) == 4) || *(int*) (object + 0x218) == 3) {
@@ -2476,7 +2476,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 				i = n - 1;
 				((D3_OBJECT_ANIMATION*) r)->f_4 = i;
 				((D3_OBJECT_ANIMATION*) r)->f_c = *(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + i * 0x58) - 1;
-				((D3_OBJECT_ANIMATION*) r)->f_8 = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
+				((D3_OBJECT_ANIMATION*) r)->f_8 = d3a_GetNextBaseFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
 			}
 			else {
 				((D3_OBJECT_ANIMATION*) r)->f_8 = 1;
@@ -2501,7 +2501,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 
 	strcpy(buf, d3_AnimationBaseDir);
 	strcat(buf, name);
-	o = d3_FindAnimByName(a);
+	o = d3a_Find(a);
 	if (o != 0) {
 		sprintf(buf, "d3_LoadAnimStream(): animation already in stock: %s", name);
 		return o;
@@ -2544,7 +2544,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 
 	strcpy(buf, d3_AnimationBaseDir);
 	strcat(buf, name);
-	o = d3_FindAnimByName(a);
+	o = d3a_Find(a);
 	if (o != 0) {
 		sprintf(buf, "d3_LoadAnimStream(): animation already in stock: %s", name);
 		return o;

@@ -26,6 +26,6 @@ typedef struct {
 	char unbekannt_020[0x58 - 0x20];
 } D3_OBJ_ANIM_FRAME;
 
-int d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
+int d3a_CreateObject(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
 
 #endif /* D3_OBJECT_ANIM_H */

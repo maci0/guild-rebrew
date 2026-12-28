@@ -62,17 +62,17 @@
   },
   {
     "functions": [
-      "d3_AttachAnimationToContext",
-      "d3_BuildAnimSplineTangents",
-      "d3_CreateObjectAnimation",
-      "d3_FreeObjectAnimation",
+      "d3a_Attach",
+      "PrepareObjectAnim",
+      "d3a_CreateObject",
+      "d3a_DeleteObject",
       "d3_SetAnimFrame",
-      "d3_StepAnimFrame",
-      "d3_UpdateSceneObjectAnimCallback"
+      "d3a_GetNextBaseFrame",
+      "d3a_AdvanceObject"
     ],
     "verdict": "machine",
     "machine": "d3-anim-slot-playback",
-    "reason": "d3_UpdateSceneObjectAnimCallback of all four clients; d3-anim-slot-node-follow and d3-path-anim-playback model its other halves. Part of d3-path-anim-playback: d3_CreateObjectAnimation replaces an object's path animation at +0x1d0 with one built from keyframes, setting the start record, step and clock forward or, for reverse play, from the last key. GOLD and GOLDDE also accept object kind 4 at +0x21c. d3_FreeObjectAnimation frees the keyframe path at object+0x1d0 and clears the pointer. d3_BuildAnimSplineTangents is stateless: it wraps key rotations and computes or clears key tangents."
+    "reason": "d3a_AdvanceObject of all four clients; d3-anim-slot-node-follow and d3-path-anim-playback model its other halves. Part of d3-path-anim-playback: d3a_CreateObject replaces an object's path animation at +0x1d0 with one built from keyframes, setting the start record, step and clock forward or, for reverse play, from the last key. GOLD and GOLDDE also accept object kind 4 at +0x21c. d3a_DeleteObject frees the keyframe path at object+0x1d0 and clears the pointer. PrepareObjectAnim is stateless: it wraps key rotations and computes or clears key tangents."
   },
   {
     "functions": ["d3_HandleDebugObjectInput", "d3_SelectDebugLightAxis"],

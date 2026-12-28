@@ -84,8 +84,8 @@
     "title": "An animation freed while it is being released",
     "category": "bug",
     "machine": "d3-anim-cache",
-    "text": "Releasing the last reference to an animation can free that animation in the middle of the release. The cache trim counts it as unused and may evict it as the oldest entry; when the trim then still cannot get under the budget it returns 0, and d3_ReleaseAnim goes on working with the freed record.",
-    "evidence": ["d3_ReleaseAnim:43", "d3_ReleaseUnusedAnimations:22"],
+    "text": "Releasing the last reference to an animation can free that animation in the middle of the release. The cache trim counts it as unused and may evict it as the oldest entry; when the trim then still cannot get under the budget it returns 0, and d3a_Delete goes on working with the freed record.",
+    "evidence": ["d3a_Delete:43", "MakeAnimCacheSpace:22"],
     "basis": "source"
   },
   {

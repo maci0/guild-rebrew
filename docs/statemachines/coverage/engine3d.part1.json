@@ -82,7 +82,7 @@
   {
     "functions": ["d3_BlendMeshVertices", "GetAnimOffsets"],
     "verdict": "stateless",
-    "reason": "Per-vertex blending of animation frames into the render vertices. The branches pick one of three unrolled emission blocks by the number of visible morph layers (1 to 3). Native GOLDTL 0x00435910 checked: no global writes, only float constant reads and calls to d3_SelectBaseMorphSlot and GetAnimOffsets."
+    "reason": "Per-vertex blending of animation frames into the render vertices. The branches pick one of three unrolled emission blocks by the number of visible morph layers (1 to 3). Native GOLDTL 0x00435910 checked: no global writes, only float constant reads and calls to d3a_GetStrongest and GetAnimOffsets."
   },
   {
     "functions": ["fltx_CalcAlphaTable"],

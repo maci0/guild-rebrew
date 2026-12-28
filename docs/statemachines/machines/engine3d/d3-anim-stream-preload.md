@@ -49,8 +49,8 @@ stateDiagram-v2
 | 1 | No request | preload | `cached` | Stream in cache | The stream was loaded earlier and is reused. |  |  | `ecmd_PreloadAnim:15` |
 | 2 | No request | preload | `load_ok` | Stream in cache | First use: the .baf file is read into the animation cache. | `cached = 1` | `d3_LoadAnimStream` | `ecmd_PreloadAnim:16` |
 | 3 | No request | preload |  | No request | The low poly preload skips a name whose file cannot be loaded and goes on with the next name. |  |  | `ch_AniPreloadLowPoly:31` |
-| 4 | Stream in cache | step |  | Attached to the model | The animation is put on the model with queue = 1, which also leaves it in memory for later. ecmd_PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06). |  | `d3_AttachAnimationToContext` | `ecmd_PreloadAnim:25` |
-| 5 | Attached to the model | step |  | No request | Preloading only wanted the side effects of attaching, so the animation is removed at once. The player never sees it play. |  | `d3_RemoveObjectAnimation` | `ecmd_PreloadAnim:26` |
+| 4 | Stream in cache | step |  | Attached to the model | The animation is put on the model with queue = 1, which also leaves it in memory for later. ecmd_PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06). |  | `d3a_Attach` | `ecmd_PreloadAnim:25` |
+| 5 | Attached to the model | step |  | No request | Preloading only wanted the side effects of attaching, so the animation is removed at once. The player never sees it play. |  | `d3a_Detach` | `ecmd_PreloadAnim:26` |
 | 6 | Attached to the model | keep |  | Left playing | The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one. |  |  | `ecmd_AttachAnimLoopedToAllHelper:44` |
 
 ## Events
@@ -66,7 +66,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `valid` | input | bool | 1 |  | Path is not empty and the object has a mesh context at +0x1cc. |
-| `cached` | internal | bool | 0 |  | d3_FindAnimByName finds the stream. |
+| `cached` | internal | bool | 0 |  | d3a_Find finds the stream. |
 | `load_ok` | input | bool | 1 |  | d3_LoadAnimStream returns a stream. |
 | `random_start` | input | bool | 0 |  | Motion record field +0xc4 is nonzero (ecmd_AttachAnimLoopedToAllHelper only). |
 
