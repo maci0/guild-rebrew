@@ -48,7 +48,7 @@ unsigned char* gm_AddObjekt(void);
 unsigned char* gm_FindNextFilteredEntity(void);
 int gm_CheckEntityType(unsigned char*);
 int gm_IsWarehouse(unsigned char*);
-void d3_TransformPoint(int, int, void*);
+void d3r_World(int, int, void*);
 void ch_Action(char*, int, int);
 int ch_PlayAnimation(char*, char*, int);
 void d3_GridPointToWorld(char*, int, int, float*);
@@ -253,15 +253,15 @@ void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
 		}
 	}
 	chosen = ents[gm_RandomMod(n)];
-	d3_TransformPoint(*(int*) (chosen + 0x61), *(int*) (chosen + 0x61) + 0x4c, &pa);
+	d3r_World(*(int*) (chosen + 0x61), *(int*) (chosen + 0x61) + 0x4c, &pa);
 	cnt = 0;
 	for (i = 0; i < n; i++) {
 		if (cnt >= 0x10) {
 			break;
 		}
 		b = ents[i];
-		d3_TransformPoint(*(int*) (b + 0x61), *(int*) (b + 0x61) + 0x4c, &pb);
-		if (b != chosen && CompareVector3WithinTolerance((float*) &pa, (float*) &pb, 6000.0f) != 0) {
+		d3r_World(*(int*) (b + 0x61), *(int*) (b + 0x61) + 0x4c, &pb);
+		if (b != chosen && vCmp((float*) &pa, (float*) &pb, 6000.0f) != 0) {
 			pts[cnt++].x = pb.x;
 			pts[cnt++].y = pb.y;
 			pts[cnt++].z = pb.z;
@@ -327,7 +327,7 @@ void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
 	if (o == 0) {
 		return;
 	}
-	d3_TransformPoint((int) o, (int) (o + 0x4c), v);
+	d3r_World((int) o, (int) (o + 0x4c), v);
 	s->objekt = ch_Load("schaf_SCHAF", v);
 	if (s->objekt == 0) {
 		return;
@@ -353,7 +353,7 @@ void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
 	if (o == 0) {
 		return;
 	}
-	d3_TransformPoint((int) o, (int) (o + 0x4c), v);
+	d3r_World((int) o, (int) (o + 0x4c), v);
 	s->objekt = ch_Load("kuh_KUH", v);
 	if (s->objekt == 0) {
 		return;
@@ -384,7 +384,7 @@ void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 	if (ent == 0) {
 		return;
 	}
-	d3_TransformPoint((int) ent, (int) (ent + 0x4c), pos);
+	d3r_World((int) ent, (int) (ent + 0x4c), pos);
 	if (kind == 3) {
 		strcpy(buf, "kuh_KUH");
 	}
@@ -513,11 +513,11 @@ int gm_PickRandomBuildingPoint(float* out)
 	e = list[gm_RandomMod(n)];
 	r = d3_FindSceneObject((char*) *(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
 	if (r != 0) {
-		d3_TransformPoint((int) r, (int) (r + 0x4c), out);
+		d3r_World((int) r, (int) (r + 0x4c), out);
 	}
 	else {
 		e = *(char**) (e + 0x61);
-		d3_TransformPoint((int) e, (int) (e + 0x4c), out);
+		d3r_World((int) e, (int) (e + 0x4c), out);
 	}
 	return 1;
 }

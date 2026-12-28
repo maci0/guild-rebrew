@@ -334,7 +334,7 @@ enum {
 
 char* bio_rd_string(void* stream, char* text);
 void d3_SetObjectPosition(char*, float*);
-void d3_BuildBasisMatrixFromDir(int b, int c, float* m);
+void vDir2Matrix(int b, int c, float* m);
 void d3_SetObjectAngle(char* p, float* v);
 void d3_ComposeObserverMatrix(char*, char*, int, float*);
 char d3_UpdateDriftEmitter();
@@ -353,7 +353,7 @@ extern EFFECT_SORT_ENTRY* d3_PolyListWritePtr;
 SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 int bio_rd_int(void* a, void* b);
-void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
+void d3r_MakeMatrix(char* source, char* view, int flags, float* out);
 char* d3_CreateParticleSystem(
 	unsigned int entryCount,
 	char* assetName,
@@ -737,8 +737,8 @@ void d3_SetEffectDirection(char* effect, int dir, int angle)
 	float v[3];
 
 	if (effect != 0) {
-		d3_BuildBasisMatrixFromDir(dir, angle, m);
-		d3_MatrixToEulerAngles(m, v);
+		vDir2Matrix(dir, angle, m);
+		vMatGetAngle(m, v);
 		d3_SetObjectAngle(effect + 0xe8, v);
 	}
 }
@@ -779,7 +779,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 	}
 	d3_FrameSubmittedFaceCount += obj->count * 2;
 	d3_FrameSubmittedVertexCount += obj->count * 4;
-	d3_BuildViewMatrix(obj->matrix, (obj->flags & 0x80) ? 0 : (char*) d3_ActiveCamera, 0, matrix);
+	d3r_MakeMatrix(obj->matrix, (obj->flags & 0x80) ? 0 : (char*) d3_ActiveCamera, 0, matrix);
 	for (i = 0; i < obj->count; i++) {
 		p = &obj->particles[i];
 		visible = 0;
@@ -1179,7 +1179,7 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			scratch_vector[0] = RANDOM_UNIT() - 0.5f;
 			scratch_vector[1] = RANDOM_UNIT() - 0.5f;
 			scratch_vector[2] = RANDOM_UNIT() - 0.5f;
-			d3_NormalizeVector(scratch_vector);
+			vNormalize(scratch_vector);
 			if (!(emitter->animationAndSpawnFlags & 0x60)) {
 				particle->birthTick = tick;
 				particle->positionX = scratch_vector[0] * (emitter->startRadius * 1.0f);
@@ -1384,7 +1384,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 			scratch_vector[0] = RANDOM_UNIT() - 0.5f;
 			scratch_vector[1] = RANDOM_UNIT() - 0.5f;
 			scratch_vector[2] = 0.0f;
-			d3_NormalizeVector(scratch_vector);
+			vNormalize(scratch_vector);
 			if (!(((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x60)) {
 				((D3_EMITTER_PARTICLE*) particle)->birthTick.u32 = tick;
 				spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->f_68);
@@ -1406,7 +1406,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				scratch_vector[0] -= ((D3_EMITTER_PARTICLE*) particle)->positionX;
 				scratch_vector[1] -= ((D3_EMITTER_PARTICLE*) particle)->positionY;
 				scratch_vector[2] -= ((D3_EMITTER_PARTICLE*) particle)->positionZ;
-				d3_NormalizeVector(scratch_vector);
+				vNormalize(scratch_vector);
 				((D3_EMITTER_PARTICLE*) particle)->velocityX = scratch_vector[0] * drift_speed;
 				((D3_EMITTER_PARTICLE*) particle)->velocityY = scratch_vector[1] * drift_speed;
 				((D3_EMITTER_PARTICLE*) particle)->velocityZ = scratch_vector[2] * drift_speed;
@@ -1431,7 +1431,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				scratch_vector[0] -= ((D3_EMITTER_PARTICLE*) particle)->positionX;
 				scratch_vector[1] -= ((D3_EMITTER_PARTICLE*) particle)->positionY;
 				scratch_vector[2] -= ((D3_EMITTER_PARTICLE*) particle)->positionZ;
-				d3_NormalizeVector(scratch_vector);
+				vNormalize(scratch_vector);
 				spawn_scale = RANDOM_UNIT();
 				((D3_EMITTER_PARTICLE*) particle)->birthTick.s32 =
 					((double) tick - (float) ((D3_PARTICLE_EMITTER*) emitter)->lifetimeEndAge * spawn_scale);

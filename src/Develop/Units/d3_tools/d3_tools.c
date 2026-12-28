@@ -523,10 +523,10 @@ void d3_SetObjectAngle(void* object, void* rotation);
 void d3_InvalidateObject(char*, int);
 void d3_FreeObjectAnimation(void*);
 void d3_UpdateObjectMatrices(char* e, char* cam, int f);
-char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
+char* d3r_BoundingBox(char* e, int h, char* p);
 int d3t_GetFloorHeightInLine(Map* map, int* lo, int* hi, int x0, int x1, int y);
 void d3_SetObjectAngleDirect(char*, int, int, int);
-void d3_TransformPoint(char*, const float*, float*);
+void d3r_World(char*, const float*, float*);
 int* d3_CreateParticleSystem(
 	int count,
 	const char* texture_name,
@@ -709,7 +709,7 @@ unsigned int d3t_SetObjectDirect(
 	rotation[1] = targetRotY;
 	rotation[2] = targetRotZ;
 	if ((flags & 8) != 0) {
-		d3_WrapEulerAnglesPi((float*) (object + 0x84), rotation, (float*) wrapped_rotation, rotation);
+		vAngleSimplify((float*) (object + 0x84), rotation, (float*) wrapped_rotation, rotation);
 		d3_SetObjectAngle(object, wrapped_rotation);
 	}
 	if (object == (char*) d3_ActiveCamera) {
@@ -1100,7 +1100,7 @@ void d3_ScreenRayToHeight(float x, float y, float y0, float y1, float* out)
 	v[0] = x - d3_SceneCtxData.d3_ViewportCenterX;
 	v[1] = -(y - d3_ViewportCenterY);
 	v[2] = d3_FrameDepthBuffers.d3_ProjectionDist;
-	d3_NormalizeVector(v);
+	vNormalize(v);
 	dx = m[8] * v[2] + m[4] * v[1] + m[0] * v[0];
 	dy = m[9] * v[2] + m[5] * v[1] + m[1] * v[0];
 	v[2] = m[10] * v[2] + m[6] * v[1] + m[2] * v[0];
@@ -1145,7 +1145,7 @@ int d3t_GetObjectExtentY(char* e, float* lo, float* hi)
 	*lo = 0.0f;
 	if (*(int*) (e + 0x218) == 4) {
 		d3_UpdateObjectMatrices(e, d3_ActiveCamera, 0);
-		p = d3_ComputeNodeBoundsBox(e, *(int*) (e + 0x1cc), *(char**) (e + 0x1ec) + 8);
+		p = d3r_BoundingBox(e, *(int*) (e + 0x1cc), *(char**) (e + 0x1ec) + 8);
 		if (p != 0) {
 			q = (float*) (p + 4);
 			*lo = *q;
@@ -1255,19 +1255,19 @@ int d3t_GetObjectBaseBBox(
 	t[0] = lo[0];
 	t[1] = lo[1];
 	t[2] = lo[2];
-	d3_TransformToWorldSpace(obj, t, min_x_min_z);
+	d3r_WorldMember(obj, t, min_x_min_z);
 	t[0] = hi[0];
 	t[1] = lo[1];
 	t[2] = lo[2];
-	d3_TransformToWorldSpace(obj, t, max_x_min_z);
+	d3r_WorldMember(obj, t, max_x_min_z);
 	t[0] = hi[0];
 	t[1] = lo[1];
 	t[2] = hi[2];
-	d3_TransformToWorldSpace(obj, t, max_x_max_z);
+	d3r_WorldMember(obj, t, max_x_max_z);
 	t[0] = lo[0];
 	t[1] = lo[1];
 	t[2] = hi[2];
-	d3_TransformToWorldSpace(obj, t, min_x_max_z);
+	d3r_WorldMember(obj, t, min_x_max_z);
 	return 0;
 }
 
@@ -2717,7 +2717,7 @@ int d3t_ObjectFlight(int* object, int duration, int count, void** waypoints)
 	for (; i < count; i++) {
 		waypoint = waypoints[i];
 		if (waypoint != 0) {
-			d3_TransformPoint(waypoint, (float*) (waypoint + 0x4c), frame->position);
+			d3r_World(waypoint, (float*) (waypoint + 0x4c), frame->position);
 			/* A null waypoint leaves the output frame where it is. The test for a
 			 * step and for room in frames is inferred: equal arms leave no compare
 			 * behind, but the native registers need the step read first, then the
@@ -2790,11 +2790,11 @@ int d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
 	blend = (int*) (*(char**) (obj + 0x1ec) + 0x41c);
 	d3_ReadAnimFramePose((int) obj, (char*) blend, blend[0], (int*) pos0, (int*) rot0);
 	d3_ReadAnimFramePose((int) obj, (char*) blend, blend[1], (int*) pos1, (int*) rot1);
-	d3_LerpVec3(pos0, pos1, (float) blend[2] / *(int*) (*(char**) (blend[0x1a] + 0x15c) + blend[0] * 0xc0 + 4), pos);
-	d3_BuildEulerRotationMatrix(rot0, m0);
-	d3_BuildEulerRotationMatrix(rot1, m1);
+	vInterpolate(pos0, pos1, (float) blend[2] / *(int*) (*(char**) (blend[0x1a] + 0x15c) + blend[0] * 0xc0 + 4), pos);
+	vMatCalculateRotation(rot0, m0);
+	vMatCalculateRotation(rot1, m1);
 	D3DXMatrixMultiply(m, m0, m1);
-	d3_MatrixToEulerAngles(m, rot);
+	vMatGetAngle(m, rot);
 	return 1;
 }
 
@@ -3035,7 +3035,7 @@ void d3t_UpdateRain(D3_RAIN* rain, float dt)
 	in.x = rain->x - *(float*) (d3_ActiveCamera + 0x84);
 	in.y = rain->y - *(float*) (d3_ActiveCamera + 0x88);
 	in.z = rain->z - *(float*) (d3_ActiveCamera + 0x8c);
-	d3_BuildEulerRotationMatrix(&in.x, out);
+	vMatCalculateRotation(&in.x, out);
 	b.x = out[0] * 0.0f + out[4] * 0.0f + out[8] * 2.5f;
 	b.y = out[1] * 0.0f + out[5] * 0.0f + out[9] * 2.5f;
 	rain->x = *(float*) (d3_ActiveCamera + 0x84);
@@ -3615,7 +3615,7 @@ void d3t_UpdateSnow(D3_SNOW* self, float dt)
 	in[0] = self->x - *(float*) (d3_ActiveCamera + 0x84);
 	in[1] = self->y - *(float*) (d3_ActiveCamera + 0x88);
 	in[2] = self->z - *(float*) (d3_ActiveCamera + 0x8c);
-	d3_BuildEulerRotationMatrix(in, out);
+	vMatCalculateRotation(in, out);
 	v[0] = 0.0f;
 	v[1] = 0.0f;
 	v[2] = 1.9f;
@@ -3907,7 +3907,7 @@ double d3_SnowFadeScaleDiscarded(double a, double b)
 char d3t_PartUpdSphereFlow(unsigned char* P, int pos)
 {
 	unsigned char* P_local = P;
-	float normal[4]; /* 16-byte slot: d3_NormalizeVector normalizes v3[0..2] */
+	float normal[4]; /* 16-byte slot: vNormalize normalizes v3[0..2] */
 	unsigned char* E;
 	int spawned;
 	int killed;
@@ -3955,7 +3955,7 @@ char d3t_PartUpdSphereFlow(unsigned char* P, int pos)
 				normal[0] = vx;
 				normal[1] = vy;
 				normal[2] = vz;
-				d3_NormalizeVector(normal);
+				vNormalize(normal);
 				if (normal[1] < 0.0f) {
 					E[0x51] &= ~1u;
 				}
@@ -5307,7 +5307,7 @@ void d3t_UpdateSun(char* object)
 	position[1] = a;
 	a = *(float*) (d3_ActiveCamera + 0x54);
 	position[2] = a;
-	if (!CompareVector3WithinTolerance(position, (float*) (object + 0x4c), 0.0001f)) {
+	if (!vCmp(position, (float*) (object + 0x4c), 0.0001f)) {
 #if defined(REBREW_GOLD)
 		((void (*)(char*, float*)) d3_SetObjectPosition)(object, position);
 #else

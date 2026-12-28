@@ -458,8 +458,8 @@ void ch_SetPosition(char* obj, float* pos, int flag)
 /* --- ch_MoveToDummy.c --- */
 
 extern float d3_UnitAxisVectors[3];
-void d3_TransformPoint(char* src, char* pos, float* out);
-void d3_TransformDirection(char* src, float* v, float* out);
+void d3r_World(char* src, char* pos, float* out);
+void d3r_WorldNormal(char* src, float* v, float* out);
 
 /* ADDRESS: GOLDDETL 0x004023b0 */
 /* ADDRESS: GOLDDE 0x00402640 */
@@ -470,12 +470,12 @@ void ch_MoveToDummy(char* obj, char* src)
 	float a[4];
 
 	if (obj != 0) {
-		d3_TransformPoint(src, src + 0x4c, a);
+		d3r_World(src, src + 0x4c, a);
 		v[0] = 0.0f;
 		v[1] = 0.0f;
 		v[2] = 0.0f;
-		d3_TransformDirection(src, d3_UnitAxisVectors, b);
-		v[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, b);
+		d3r_WorldNormal(src, d3_UnitAxisVectors, b);
+		v[1] = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, b);
 		d3_SetObjectAngle(*(char**) (obj + 0x34), v);
 		ch_SetPosition(obj, a, 1);
 	}
@@ -550,11 +550,7 @@ int ch_GetCharacterCountRadius(int universe_index, int include_stationary, float
 			if (universe_index == -1 ||
 				*(int*) ((char*) e + 0x88) == (int) (d3_SceneCtxData.d3_Universes + universe_index * 0x3e0)) {
 				if (include_stationary != 0 || *(int*) (*(int*) ((char*) e + 0x34) + 0x218) != 1) {
-					if (CompareVector3WithinTolerance(
-							(float*) (*(char**) ((char*) e + 0x34) + 0x4c),
-							position,
-							tolerance
-						) != 0) {
+					if (vCmp((float*) (*(char**) ((char*) e + 0x34) + 0x4c), position, tolerance) != 0) {
 						count++;
 					}
 				}
@@ -581,11 +577,7 @@ int ch_GetCharacterCountRadius(int universe_index, int include_stationary, float
 			if (universe_index == -1 ||
 				*(int*) ((char*) obj + 0x88) == (int) (d3_SceneCtxData.d3_Universes + universe_index * 0x3dc)) {
 				if (include_stationary != 0 || *(int*) (*(int*) ((char*) obj + 0x34) + 0x218) != 1) {
-					if (CompareVector3WithinTolerance(
-							(float*) (*(char**) ((char*) obj + 0x34) + 0x4c),
-							position,
-							tolerance
-						) != 0) {
+					if (vCmp((float*) (*(char**) ((char*) obj + 0x34) + 0x4c), position, tolerance) != 0) {
 						count++;
 					}
 				}
@@ -678,11 +670,7 @@ void ch_ApplyCharacterSeparation(char* character)
 					continue;
 				}
 			}
-			if (CompareVector3WithinTolerance(
-					(float*) (*(char**) (character + 0x34) + 0x4c),
-					(float*) (s + 0x4c),
-					limit
-				) != 0) {
+			if (vCmp((float*) (*(char**) (character + 0x34) + 0x4c), (float*) (s + 0x4c), limit) != 0) {
 				list[i] = (int) ((char**) ch_Storage.ch_CharacterSlots)[j];
 				i++;
 			}
@@ -710,7 +698,7 @@ void ch_ApplyCharacterSeparation(char* character)
 		direction[0] = -direction[0];
 		direction[1] = -direction[1];
 		direction[2] = -direction[2];
-		d3_NormalizeVector(direction);
+		vNormalize(direction);
 		k = weight * 3.0f;
 		dx = k * direction[0];
 		dz = k * direction[2];
@@ -989,7 +977,7 @@ extern int ch_RenderSectorId;
 /* d3_animation.h declares d3_FindAnimByName/d3_LoadAnimStream with different
  * signatures than the GOLD-branch prototypes below; include only the type. */
 #include "Develop/Units/d3/d3_animation_options.h"
-int CompareVector3WithinTolerance(float*, float*, float);
+int vCmp(float*, float*, float);
 char* d3_AttachAnimationToContext(char*, char*, D3_ANIMATION_OPTIONS);
 #define I32(p) (*(int*) (p))
 #define F32(p) (*(float*) (p))
@@ -1056,14 +1044,14 @@ void ch_Updatelowpoly(char* character)
 				d3_SetObjectVisible(*(char**) (character + 0x22c), 0);
 			}
 			if (I32(*(char**) (character + 0x22c) + 0x218) != 1 && I32(*(char**) (character + 0x22c) + 0x1cc) &&
-				!CompareVector3WithinTolerance(
+				!vCmp(
 					(float*) (*(char**) (character + 0x22c) + 0x4c),
 					(float*) (*(char**) (character + 0x34) + 0x4c),
 					2.0f
 				)) {
 				d3_SetObjectPosition(*(char**) (character + 0x22c), (float*) (*(char**) (character + 0x34) + 0x4c));
 			}
-			if (I32(*(char**) (character + 0x34) + 0x1cc) && !CompareVector3WithinTolerance(
+			if (I32(*(char**) (character + 0x34) + 0x1cc) && !vCmp(
 																 (float*) (*(char**) (character + 0x22c) + 0x84),
 																 (float*) (*(char**) (character + 0x34) + 0x84),
 																 0.05f
@@ -1219,18 +1207,11 @@ void ch_Updatelowpoly(char* obj)
 				}
 				if (*(int*) (*(char**) (obj + 0x22c) + 0x218) != 1 &&
 					*(char**) (*(char**) (obj + 0x22c) + 0x1cc) != 0 &&
-					!CompareVector3WithinTolerance(
-						(float*) (*(char**) (obj + 0x22c) + 0x4c),
-						(float*) (*(char**) (obj + 0x34) + 0x4c),
-						2.0f
-					)) {
+					!vCmp((float*) (*(char**) (obj + 0x22c) + 0x4c), (float*) (*(char**) (obj + 0x34) + 0x4c), 2.0f)) {
 					d3_SetObjectPosition(*(char**) (obj + 0x22c), (int*) (*(char**) (obj + 0x34) + 0x4c));
 				}
-				if (*(char**) (*(char**) (obj + 0x34) + 0x1cc) != 0 && !CompareVector3WithinTolerance(
-																		   (float*) (*(char**) (obj + 0x22c) + 0x84),
-																		   (float*) (*(char**) (obj + 0x34) + 0x84),
-																		   0.05f
-																	   )) {
+				if (*(char**) (*(char**) (obj + 0x34) + 0x1cc) != 0 &&
+					!vCmp((float*) (*(char**) (obj + 0x22c) + 0x84), (float*) (*(char**) (obj + 0x34) + 0x84), 0.05f)) {
 					d3_SetObjectAngle(*(char**) (obj + 0x22c), (float*) (*(char**) (obj + 0x34) + 0x84));
 				}
 			}
@@ -1575,8 +1556,7 @@ void ch_UpdateTransport(char* obj, unsigned char force)
 		return;
 	}
 	attachment = **(char***) (obj + 0x124);
-	if (CompareVector3WithinTolerance((float*) (model + 0x4c), (float*) (*(char**) (obj + 0x124) + 4), 0.01f) &&
-		!force) {
+	if (vCmp((float*) (model + 0x4c), (float*) (*(char**) (obj + 0x124) + 4), 0.01f) && !force) {
 		return;
 	}
 	position[0] = *(float*) (*(char**) (obj + 0x34) + 0x78) + *(float*) (*(char**) (obj + 0x34) + 0x4c);
@@ -2649,7 +2629,7 @@ void ch_GetCameraPos(char* obj, int view, float* pos, float* rot)
 	if (obj[0x8c] & 0x10) {
 		pos[1] = (pos[1] - 15.0);
 	}
-	d3_TransformToWorldSpace(*(char**) (obj + 0x34), pos, pos);
+	d3r_WorldMember(*(char**) (obj + 0x34), pos, pos);
 	rot[0] = *(float*) (*(char**) (obj + 0x34) + 0x84) + rot[0];
 	rot[1] = *(float*) (*(char**) (obj + 0x34) + 0x88) + rot[1];
 	rot[2] = *(float*) (*(char**) (obj + 0x34) + 0x8c) + rot[2];
@@ -2714,7 +2694,7 @@ void ch_StepToTargetPosition(unsigned char* e)
 	v[0] = *(float*) (e + 0x114) - v[0];
 	v[1] = *(float*) (e + 0x118) - sy;
 	v[2] = *(float*) (e + 0x11c) - sz;
-	d3_NormalizeVector(v);
+	vNormalize(v);
 	p = *(char**) (e + 0x34);
 	v[0] *= 0.4f;
 	v[1] *= 0.4f;
@@ -2730,7 +2710,7 @@ void ch_StepToTargetPosition(unsigned char* e)
 	if (e[0x110] > 0) {
 		e[0x110]--;
 	}
-	if (CompareVector3WithinTolerance(v, (float*) (e + 0x114), 0.4f) == 0) {
+	if (vCmp(v, (float*) (e + 0x114), 0.4f) == 0) {
 		return;
 	}
 	e[0x110] = 0;
@@ -2994,11 +2974,7 @@ int ch_CheckForSamePosition(char* self, char** out, float range)
 				n = *(char**) (e + 0x34);
 				if (*(int*) (n + 0x218) != 1 ||
 					(*(char**) (e + 0x22c) != 0 && *(int*) (*(char**) (e + 0x22c) + 0x218) != 1)) {
-					if (CompareVector3WithinTolerance(
-							(float*) (*(char**) (self + 0x34) + 0x4c),
-							(float*) (n + 0x4c),
-							range
-						)) {
+					if (vCmp((float*) (*(char**) (self + 0x34) + 0x4c), (float*) (n + 0x4c), range)) {
 						out[count] = *p;
 						count++;
 					}
@@ -3476,7 +3452,7 @@ struct room_4066d0 {
 	char pad[0x3d8];
 };
 
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 
 #if defined(REBREW_GOLD)
 /* Native405bb0..405bbd select the 992-byte Gold scene record. */
@@ -3520,7 +3496,7 @@ void ch_UsingGate(char* ev)
 	door = d3_FindSceneObject(0, 0x120, 0, ev + 0x130);
 	if (door != 0) {
 		map = GATE_SCENE_MAP(room);
-		d3_TransformPoint(door, door + 0x4c, pos);
+		d3r_World(door, door + 0x4c, pos);
 		if (d3sm_3D2SuperMap((float*) map, pos, &col, &row, &height)) {
 			ch_InsertAction(obj, ev, 0x2d, col, row, room);
 		}
@@ -3820,7 +3796,7 @@ int ch_DropObjectLeft(char* e, const char* name, const char* name2, int param)
 }
 
 /* --- ch_LookAt.c --- */
-void d3_WrapEulerAnglesPi(float*, float*, float*, float*);
+void vAngleSimplify(float*, float*, float*, float*);
 
 /* Starts a turn-towards event: queues a turn by the angle between the
  * character and the event's target object. */
@@ -3840,12 +3816,12 @@ void ch_LookAt(char* ev)
 
 	target = *(char**) (ev + 0x30);
 	actor = *(char**) (ev + 0x14);
-	d3_TransformPoint(target, target + 0x4c, target_position);
+	d3r_World(target, target + 0x4c, target_position);
 	yaw_radians = d3_ComputeYawToTarget(*(void**) (actor + 0x34), target_position);
 	turn_angles[1] = yaw_radians;
 	turn_angles[0] = 0.0f;
 	turn_angles[2] = 0.0f;
-	d3_WrapEulerAnglesPi(turn_angles, (float*) (*(char**) (actor + 0x34) + 0x84), wrapped_turn, wrapped_rotation);
+	vAngleSimplify(turn_angles, (float*) (*(char**) (actor + 0x34) + 0x84), wrapped_turn, wrapped_rotation);
 	turn_angles[0] += *(float*) (*(char**) (actor + 0x34) + 0x84);
 	turn_angles[1] += *(float*) (*(char**) (actor + 0x34) + 0x88);
 	turn_angles[2] += *(float*) (*(char**) (actor + 0x34) + 0x8c);
@@ -4062,7 +4038,7 @@ void ch_Move2Universe(char* handlung_rec)
 			entrance_object = d3_FindSceneObject(0, 0x100, 0, entrance_name);
 			if (entrance_object != 0 || (entrance_object = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
 				(entrance_object = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0) {
-				d3_TransformPoint(entrance_object, entrance_object + 0x4c, (float*) entrance_position);
+				d3r_World(entrance_object, entrance_object + 0x4c, (float*) entrance_position);
 				ch_SetPosition(character, (float*) entrance_position, 0);
 			}
 		}
@@ -4295,7 +4271,7 @@ typedef struct {
 	char unbekannt_038[0xc0 - 0x38];
 } TURN_ANIM_FRAME;
 
-void d3_TransformDirection(char*, float*, float*);
+void d3r_WorldNormal(char*, float*, float*);
 
 /* ADDRESS: GOLDTL 0x004079f0 */
 /* ADDRESS: GOLDDETL 0x00406b90 */
@@ -4320,8 +4296,8 @@ void ch_Drehen(char* task)
 		if (*(int*) (task + 0x34) != 0) {
 			VEC4_4079f0 dir;
 
-			d3_TransformDirection(*(char**) (owner + 0x34), d3_UnitAxisVectors, dir.v);
-			angle = -d3_SignedPlanarAngle(d3_UnitAxisVectors, dir.v) - angle;
+			d3r_WorldNormal(*(char**) (owner + 0x34), d3_UnitAxisVectors, dir.v);
+			angle = -vGetYAngleBetweenOneWay(d3_UnitAxisVectors, dir.v) - angle;
 			if (angle > 3.1415927f) {
 				angle -= 6.2831855f;
 			}
@@ -4447,11 +4423,7 @@ int ch_CheckForCollision(char* self, char** out)
 			n = *(char**) (e + 0x34);
 			if (*(int*) (n + 0x218) != 1 ||
 				(*(char**) (e + 0x22c) != 0 && *(int*) (*(char**) (e + 0x22c) + 0x218) != 1)) {
-				if (CompareVector3WithinTolerance(
-						(float*) (*(char**) (self + 0x34) + 0x4c),
-						(float*) (n + 0x4c),
-						300.0f
-					)) {
+				if (vCmp((float*) (*(char**) (self + 0x34) + 0x4c), (float*) (n + 0x4c), 300.0f)) {
 					out[count] = *p;
 					count++;
 				}
@@ -5632,7 +5604,7 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 			*(float*) (rec + 0x128) = ch_WalkPathWorldOffset[1] + *(float*) (rec + 0x128);
 			*(float*) (rec + 0x12c) = ch_WalkPathWorldOffset[2] + *(float*) (rec + 0x12c);
 			if (*(unsigned char*) (rec + 0x160) & 0x10) {
-				if (CompareVector3WithinTolerance((void*) (rec + 0x134), (void*) (rec + 0x144), 30.0f) == 0) {
+				if (vCmp((void*) (rec + 0x134), (void*) (rec + 0x144), 30.0f) == 0) {
 					*(int*) (rec + 0x144) = *(int*) (rec + 0x134);
 					*(int*) (rec + 0x148) = *(int*) (rec + 0x138);
 					*(int*) (rec + 0x14c) = *(int*) (rec + 0x13c);
@@ -5809,7 +5781,7 @@ int ch_WalkOnPathAttachAni(char* ev, char* step)
 extern int ch_UpdateTime;
 
 /* Keep the native declaration order. */
-int CompareVector3WithinTolerance(float* a, float* b, float eps);
+int vCmp(float* a, float* b, float eps);
 
 /* ADDRESS: GOLDTL 0x00409c90 */
 /* ADDRESS: GOLDDETL 0x00408b90 */
@@ -5918,7 +5890,7 @@ Lafter:
 	}
 	if (*(unsigned char*) (eventEntry + 0x160) & 8) {
 		if (*(int*) (eventEntry + 0xf8) % 4 == 0) {
-			if (!CompareVector3WithinTolerance(
+			if (!vCmp(
 					(void*) (eventEntry + 0x134),
 					(void*) (*(int*) (*(int*) (eventEntry + 0x110) + 0x34) + 0x4c),
 					70.0f
@@ -5944,11 +5916,7 @@ Lafter:
 				*(unsigned char*) (eventEntry + 0x158) > 4) {
 				*(unsigned int*) (eventEntry + 0x160) = *(unsigned int*) (eventEntry + 0x160) & 0xffffffef;
 			}
-			if (!CompareVector3WithinTolerance(
-					(void*) (*(int*) (character + 0x34) + 0x4c),
-					(void*) (eventEntry + 0x144),
-					5.0f
-				)) {
+			if (!vCmp((void*) (*(int*) (character + 0x34) + 0x4c), (void*) (eventEntry + 0x144), 5.0f)) {
 				delay_or_x_delta_or_distance = *(float*) (eventEntry + 0x144);
 				*(float*) (eventEntry + 0x124) = delay_or_x_delta_or_distance;
 				*(int*) (eventEntry + 0x128) = *(int*) (eventEntry + 0x148);
@@ -6849,7 +6817,7 @@ char* ch_WalkToDummy(char* owner, char* target_object)
 	int c;
 
 	walk_action = 0;
-	d3_TransformPoint(target_object, target_object + 0x4c, world_position);
+	d3r_World(target_object, target_object + 0x4c, world_position);
 	supermap = *(char**) (*(char**) (target_object + CH_SCENE_OFF) + 0xb0);
 	if (supermap == 0) {
 		supermap = (char*) ch_GetSupermapForUniverse(*(char**) (target_object + CH_SCENE_OFF));
@@ -6899,7 +6867,7 @@ void ch_WalkToRandomDummy(char* ev)
 	d3_SelectSceneContext(room, 1);
 	door = ch_GetPossibleEntryDummy();
 	if (door != 0 && map != 0) {
-		d3_TransformPoint(door, door + 0x4c, pos);
+		d3r_World(door, door + 0x4c, pos);
 		if (d3sm_3D2SuperMap((float*) map, pos, &col, &row, &height)) {
 			walk = (CH_ACTION_RECORD*) ch_InsertAction(*(char**) (ev + 0x14), ev, 0x2d, col, row, room);
 			walk->f_160 |= 0x10;
@@ -6938,9 +6906,9 @@ void ch_WalkToDummyAndRotate(char* owner, char* e)
 	float ang;
 
 	g = (char*) ch_GetSupermap(owner);
-	d3_TransformPoint(e, e + 0x4c, a);
-	d3_TransformDirection(e, d3_UnitAxisVectors, b);
-	ang = d3_SignedPlanarAngle(d3_UnitAxisVectors, b);
+	d3r_World(e, e + 0x4c, a);
+	d3r_WorldNormal(e, d3_UnitAxisVectors, b);
+	ang = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, b);
 	if (d3sm_3D2SuperMap((float*) g, a, &x, &y, (float*) &z)) {
 		r = ch_Action(owner, 0x2d, x, y, d3t_GetUniverseByPtr(SCENE_CONTEXT(e)));
 		((CH_ACTION_RECORD*) r)->f_160 |= 0x10;

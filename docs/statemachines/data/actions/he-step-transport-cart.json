@@ -115,7 +115,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_FindRecordById",
         "he_ApplyTransportSpeedModifiers",
-        "CompareVector3WithinTolerance",
+        "vCmp",
         "gm_IsWarehouse",
         "cm_RequestMoveObjekt",
         "cm_SendCreateAction0x38",

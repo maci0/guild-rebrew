@@ -79729,11 +79729,11 @@ updated_by = "test"
 ["GOLD.0x004506e0"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CheckVfsHeaderFlag"
-symbol = "_d3_CheckVfsHeaderFlag"
+name = "d3_ShouldRemovePoints"
+symbol = "_d3_ShouldRemovePoints"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CheckVfsHeaderFlag.c"
@@ -79877,11 +79877,11 @@ kind = "FUNCTION"
 ["GOLD.0x00450790"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "vfs_OpenFastChunk"
-symbol = "_vfs_OpenFastChunk"
+name = "d3_GoToFastChunk"
+symbol = "_d3_GoToFastChunk"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/vfs_OpenFastChunk.c"
@@ -80089,12 +80089,12 @@ updated_by = "test"
 ["GOLD.0x00450db0"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CalculateMeshNormals"
+name = "FSCalculatePointNormals"
 kind = "FUNCTION"
-symbol = "_d3_CalculateMeshNormals"
+symbol = "_FSCalculatePointNormals"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalculateMeshNormals.c"
 
@@ -80123,12 +80123,12 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00450eb0"]
 size = 696
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-symbol = "_d3_ComputeBoundsAndBox"
+symbol = "_FSCalculateObjectSize"
 kind = "FUNCTION"
-name = "d3_ComputeBoundsAndBox"
+name = "FSCalculateObjectSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeBoundsAndBox.c"
 
@@ -80157,12 +80157,12 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00451170"]
 size = 203
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-symbol = "_d3_CalcMeshBinarySize"
+symbol = "_d3_GetFastChunkSize"
 kind = "FUNCTION"
-name = "d3_CalcMeshBinarySize"
+name = "d3_GetFastChunkSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalcMeshBinarySize.c"
 
@@ -80192,11 +80192,11 @@ measured_at = "2026-12-27T14:12:22+00:00"
 size = 3117
 status = "RELOC"
 blocker = "inline __asm block-copy/fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_AddFLChunk"
-symbol = "_d3_AddFLChunk"
+name = "d3_AddFastLoadChunk2BGF"
+symbol = "_d3_AddFastLoadChunk2BGF"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AddFLChunk.c"
@@ -81885,11 +81885,11 @@ updated_by = "test"
 ["GOLD.0x004539a0"]
 size = 57
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_LerpVec3"
-symbol = "_d3_LerpVec3"
+name = "vInterpolate"
+symbol = "_vInterpolate"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LerpVec3.c"
@@ -81984,11 +81984,11 @@ kind = "FUNCTION"
 ["GOLD.0x004539e0"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_SignedPlanarAngle"
-symbol = "_d3_SignedPlanarAngle"
+name = "vGetYAngleBetweenOneWay"
+symbol = "_vGetYAngleBetweenOneWay"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SignedPlanarAngle.c"
@@ -82090,12 +82090,12 @@ updated_by = "test"
 ["GOLD.0x00453b30"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_WrapYawDelta"
+symbol = "_vGetYAngleBetween"
 kind = "FUNCTION"
-name = "d3_WrapYawDelta"
+name = "vGetYAngleBetween"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_WrapYawDelta.c"
 
@@ -82124,11 +82124,11 @@ measured_at = "2026-12-24T22:14:48+00:00"
 ["GOLD.0x00453b60"]
 size = 483
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_BuildBasisMatrixFromDir"
-symbol = "_d3_BuildBasisMatrixFromDir"
+name = "vDir2Matrix"
+symbol = "_vDir2Matrix"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c"
@@ -82224,12 +82224,12 @@ kind = "FUNCTION"
 ["GOLD.0x00453d50"]
 size = 188
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_WrapEulerAnglesPi"
+symbol = "_vAngleSimplify"
 kind = "FUNCTION"
-name = "d3_WrapEulerAnglesPi"
+name = "vAngleSimplify"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_WrapEulerAnglesPi.c"
 
@@ -82258,11 +82258,11 @@ measured_at = "2026-12-24T20:27:30+00:00"
 ["GOLD.0x00453e10"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_EvalHermiteSpline"
-symbol = "_d3_EvalHermiteSpline"
+name = "Hermite"
+symbol = "_Hermite"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_EvalHermiteSpline.c"
@@ -82357,11 +82357,11 @@ kind = "FUNCTION"
 ["GOLD.0x00453e70"]
 size = 84
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "CompareVector3WithinTolerance"
-symbol = "_CompareVector3WithinTolerance"
+name = "vCmp"
+symbol = "_vCmp"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/CompareVector3WithinTolerance.c"
@@ -82468,11 +82468,11 @@ kind = "FUNCTION"
 ["GOLD.0x00453ed0"]
 size = 342
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_MultiplyAffineMatrices"
-symbol = "_d3_MultiplyAffineMatrices"
+name = "vMatConcenate"
+symbol = "_vMatConcenate"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MultiplyAffineMatrices.c"
@@ -82574,11 +82574,11 @@ updated_by = "test"
 ["GOLD.0x00454030"]
 size = 46
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_TransposeMatrix4x4"
-symbol = "_d3_TransposeMatrix4x4"
+name = "vMatInverse"
+symbol = "_vMatInverse"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransposeMatrix4x4.c"
@@ -82703,11 +82703,11 @@ kind = "FUNCTION"
 ["GOLD.0x00454060"]
 size = 1176
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_InvertMatrix4x4"
-symbol = "_d3_InvertMatrix4x4"
+name = "vMatInverseReal"
+symbol = "_vMatInverseReal"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InvertMatrix4x4.c"
@@ -82815,11 +82815,11 @@ updated_by = "test"
 ["GOLD.0x00454500"]
 size = 72
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:25:37+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_SetIdentityMatrix4x4"
-symbol = "_d3_SetIdentityMatrix4x4"
+name = "vMatIdentity"
+symbol = "_vMatIdentity"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetIdentityMatrix4x4.c"
@@ -82921,11 +82921,11 @@ kind = "FUNCTION"
 ["GOLD.0x00454550"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_NormalizeVector"
-symbol = "_d3_NormalizeVector"
+name = "vNormalize"
+symbol = "_vNormalize"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_NormalizeVector.c"
@@ -83020,12 +83020,12 @@ kind = "FUNCTION"
 ["GOLD.0x004545b0"]
 size = 198
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_BuildEulerRotationMatrix"
+symbol = "_vMatCalculateRotation"
 kind = "FUNCTION"
-name = "d3_BuildEulerRotationMatrix"
+name = "vMatCalculateRotation"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildEulerRotationMatrix.c"
 
@@ -83054,12 +83054,12 @@ measured_at = "2026-12-24T20:27:30+00:00"
 ["GOLD.0x00454680"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_MatrixToEulerAngles"
+symbol = "_vMatGetAngle"
 kind = "FUNCTION"
-name = "d3_MatrixToEulerAngles"
+name = "vMatGetAngle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatrixToEulerAngles.c"
 
@@ -83088,12 +83088,12 @@ measured_at = "2026-12-24T20:27:30+00:00"
 ["GOLD.0x004546f0"]
 size = 121
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_CalculateTriangleNormal"
+symbol = "_vNormal"
 kind = "FUNCTION"
-name = "d3_CalculateTriangleNormal"
+name = "vNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalculateTriangleNormal.c"
 
@@ -85623,12 +85623,12 @@ kind = "FUNCTION"
 ["GOLD.0x00458800"]
 size = 247
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformDirection"
+symbol = "_d3r_WorldNormal"
 kind = "FUNCTION"
-name = "d3_TransformDirection"
+name = "d3r_WorldNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformDirection.c"
 
@@ -85657,11 +85657,11 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00458900"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_GetObjectEulerRotation"
-symbol = "_d3_GetObjectEulerRotation"
+name = "d3r_WorldAngle"
+symbol = "_d3r_WorldAngle"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectEulerRotation.c"
@@ -85756,12 +85756,12 @@ kind = "FUNCTION"
 ["GOLD.0x00458940"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformDirectionToView"
+symbol = "_d3r_CamNormal"
 kind = "FUNCTION"
-name = "d3_TransformDirectionToView"
+name = "d3r_CamNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformDirectionToView.c"
 
@@ -85790,11 +85790,11 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00458a10"]
 size = 254
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformPoint"
-symbol = "_d3_TransformPoint"
+name = "d3r_World"
+symbol = "_d3r_World"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformPoint.c"
@@ -85895,11 +85895,11 @@ updated_by = "test"
 ["GOLD.0x00458b10"]
 size = 229
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformPointToRef"
-symbol = "_d3_TransformPointToRef"
+name = "d3r_Cam"
+symbol = "_d3r_Cam"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformPointToRef.c"
@@ -86002,11 +86002,11 @@ updated_by = "test"
 size = 194
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:08+00:00"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformToWorldSpace"
+symbol = "_d3r_WorldMember"
 kind = "FUNCTION"
-name = "d3_TransformToWorldSpace"
+name = "d3r_WorldMember"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformToObjectSpace.c"
 
@@ -86035,11 +86035,11 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00458cd0"]
 size = 192
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_ComposeNodeMatrix"
-symbol = "_d3_ComposeNodeMatrix"
+name = "MakeRotationMatrixHelper"
+symbol = "_MakeRotationMatrixHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComposeNodeMatrix.c"
@@ -86135,11 +86135,11 @@ kind = "FUNCTION"
 ["GOLD.0x00458d90"]
 size = 193
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_BuildViewMatrix"
-symbol = "_d3_BuildViewMatrix"
+name = "d3r_MakeMatrix"
+symbol = "_d3r_MakeMatrix"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildViewMatrix.c"
@@ -86246,11 +86246,11 @@ kind = "FUNCTION"
 ["GOLD.0x00458e60"]
 size = 811
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_GenerateEnvironmentTexCoords"
-symbol = "_d3_GenerateEnvironmentTexCoords"
+name = "PreparePNormals"
+symbol = "_PreparePNormals"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GenerateEnvironmentTexCoords.c"
@@ -86358,11 +86358,11 @@ updated_by = "test"
 ["GOLD.0x00459190"]
 size = 342
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:52:09+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_CalcMorphFrameWeights"
-symbol = "_d3_CalcMorphFrameWeights"
+name = "GetAnimOffsets"
+symbol = "_GetAnimOffsets"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -86469,11 +86469,11 @@ kind = "FUNCTION"
 ["GOLD.0x004592f0"]
 size = 1484
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_BlendObjectMorphVertices"
-symbol = "_d3_BlendObjectMorphVertices"
+name = "d3r_Object"
+symbol = "_d3r_Object"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BlendObjectMorphVertices.c"
@@ -86575,11 +86575,11 @@ updated_by = "test"
 ["GOLD.0x004598c0"]
 size = 167
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformMeshNormalsToView"
-symbol = "_d3_TransformMeshNormalsToView"
+name = "d3r_PNormals"
+symbol = "_d3r_PNormals"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformMeshNormalsToView.c"
@@ -86681,11 +86681,11 @@ updated_by = "test"
 ["GOLD.0x00459970"]
 size = 303
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformMorphNormalsToView"
-symbol = "_d3_TransformMorphNormalsToView"
+name = "d3r_AnimPNormals"
+symbol = "_d3r_AnimPNormals"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformMorphNormalsToView.c"
@@ -86793,11 +86793,11 @@ updated_by = "test"
 ["GOLD.0x00459aa0"]
 size = 711
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_ComputeNodeBoundsBox"
-symbol = "_d3_ComputeNodeBoundsBox"
+name = "d3r_BoundingBox"
+symbol = "_d3r_BoundingBox"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformMorphBoundsCorners.c"
@@ -407923,12 +407923,12 @@ updated_by = "test"
 ["GOLDDE.0x004506f0"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CheckVfsHeaderFlag"
+name = "d3_ShouldRemovePoints"
 kind = "FUNCTION"
-symbol = "_d3_CheckVfsHeaderFlag"
+symbol = "_d3_ShouldRemovePoints"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CheckVfsHeaderFlag.c"
 
@@ -407957,12 +407957,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004507a0"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "vfs_OpenFastChunk"
+name = "d3_GoToFastChunk"
 kind = "FUNCTION"
-symbol = "_vfs_OpenFastChunk"
+symbol = "_d3_GoToFastChunk"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/vfs_OpenFastChunk.c"
 
@@ -408031,12 +408031,12 @@ updated_by = "test"
 ["GOLDDE.0x00450dc0"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CalculateMeshNormals"
+name = "FSCalculatePointNormals"
 kind = "FUNCTION"
-symbol = "_d3_CalculateMeshNormals"
+symbol = "_FSCalculatePointNormals"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalculateMeshNormals.c"
 
@@ -408065,12 +408065,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00450ec0"]
 size = 696
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_ComputeBoundsAndBox"
+name = "FSCalculateObjectSize"
 kind = "FUNCTION"
-symbol = "_d3_ComputeBoundsAndBox"
+symbol = "_FSCalculateObjectSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeBoundsAndBox.c"
 
@@ -408099,12 +408099,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00451180"]
 size = 203
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CalcMeshBinarySize"
+name = "d3_GetFastChunkSize"
 kind = "FUNCTION"
-symbol = "_d3_CalcMeshBinarySize"
+symbol = "_d3_GetFastChunkSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalcMeshBinarySize.c"
 
@@ -408134,12 +408134,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 size = 3117
 status = "RELOC"
 blocker = "inline __asm block-copy/fill prelude at 0x45128b, 0x451633, 0x4517a9, 0x45181b, 0x4518d0 (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_AddFLChunk"
+name = "d3_AddFastLoadChunk2BGF"
 kind = "FUNCTION"
-symbol = "_d3_AddFLChunk"
+symbol = "_d3_AddFastLoadChunk2BGF"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AddFLChunk.c"
 
@@ -408801,12 +408801,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004539b0"]
 size = 57
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_LerpVec3"
+name = "vInterpolate"
 kind = "FUNCTION"
-symbol = "_d3_LerpVec3"
+symbol = "_vInterpolate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LerpVec3.c"
 
@@ -408835,12 +408835,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x004539f0"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_SignedPlanarAngle"
+name = "vGetYAngleBetweenOneWay"
 kind = "FUNCTION"
-symbol = "_d3_SignedPlanarAngle"
+symbol = "_vGetYAngleBetweenOneWay"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SignedPlanarAngle.c"
 
@@ -408869,12 +408869,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00453b40"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_WrapYawDelta"
+name = "vGetYAngleBetween"
 kind = "FUNCTION"
-symbol = "_d3_WrapYawDelta"
+symbol = "_vGetYAngleBetween"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_WrapYawDelta.c"
 
@@ -408903,12 +408903,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00453b70"]
 size = 483
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_BuildBasisMatrixFromDir"
+name = "vDir2Matrix"
 kind = "FUNCTION"
-symbol = "_d3_BuildBasisMatrixFromDir"
+symbol = "_vDir2Matrix"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c"
 
@@ -408937,12 +408937,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00453d60"]
 size = 188
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_WrapEulerAnglesPi"
+name = "vAngleSimplify"
 kind = "FUNCTION"
-symbol = "_d3_WrapEulerAnglesPi"
+symbol = "_vAngleSimplify"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_WrapEulerAnglesPi.c"
 
@@ -408971,12 +408971,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00453e20"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_EvalHermiteSpline"
+name = "Hermite"
 kind = "FUNCTION"
-symbol = "_d3_EvalHermiteSpline"
+symbol = "_Hermite"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_EvalHermiteSpline.c"
 
@@ -409005,12 +409005,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00453e80"]
 size = 84
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "CompareVector3WithinTolerance"
+name = "vCmp"
 kind = "FUNCTION"
-symbol = "_CompareVector3WithinTolerance"
+symbol = "_vCmp"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/CompareVector3WithinTolerance.c"
 
@@ -409039,12 +409039,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00453ee0"]
 size = 342
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_MultiplyAffineMatrices"
+name = "vMatConcenate"
 kind = "FUNCTION"
-symbol = "_d3_MultiplyAffineMatrices"
+symbol = "_vMatConcenate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MultiplyAffineMatrices.c"
 
@@ -409073,12 +409073,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00454040"]
 size = 46
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_TransposeMatrix4x4"
+name = "vMatInverse"
 kind = "FUNCTION"
-symbol = "_d3_TransposeMatrix4x4"
+symbol = "_vMatInverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransposeMatrix4x4.c"
 
@@ -409107,12 +409107,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00454070"]
 size = 1176
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_InvertMatrix4x4"
+name = "vMatInverseReal"
 kind = "FUNCTION"
-symbol = "_d3_InvertMatrix4x4"
+symbol = "_vMatInverseReal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InvertMatrix4x4.c"
 
@@ -409147,12 +409147,12 @@ updated_by = "test"
 ["GOLDDE.0x00454510"]
 size = 72
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:25:37+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_SetIdentityMatrix4x4"
+name = "vMatIdentity"
 kind = "FUNCTION"
-symbol = "_d3_SetIdentityMatrix4x4"
+symbol = "_vMatIdentity"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetIdentityMatrix4x4.c"
 
@@ -409181,12 +409181,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00454560"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_NormalizeVector"
+name = "vNormalize"
 kind = "FUNCTION"
-symbol = "_d3_NormalizeVector"
+symbol = "_vNormalize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_NormalizeVector.c"
 
@@ -409215,12 +409215,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004545c0"]
 size = 198
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_BuildEulerRotationMatrix"
+name = "vMatCalculateRotation"
 kind = "FUNCTION"
-symbol = "_d3_BuildEulerRotationMatrix"
+symbol = "_vMatCalculateRotation"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildEulerRotationMatrix.c"
 
@@ -409249,12 +409249,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00454690"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_MatrixToEulerAngles"
+name = "vMatGetAngle"
 kind = "FUNCTION"
-symbol = "_d3_MatrixToEulerAngles"
+symbol = "_vMatGetAngle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatrixToEulerAngles.c"
 
@@ -409283,12 +409283,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00454700"]
 size = 121
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_CalculateTriangleNormal"
+name = "vNormal"
 kind = "FUNCTION"
-symbol = "_d3_CalculateTriangleNormal"
+symbol = "_vNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalculateTriangleNormal.c"
 
@@ -410437,12 +410437,12 @@ measured_at = "2026-12-26T17:05:11+00:00"
 ["GOLDDE.0x00458810"]
 size = 247
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformDirection"
+name = "d3r_WorldNormal"
 kind = "FUNCTION"
-symbol = "_d3_TransformDirection"
+symbol = "_d3r_WorldNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformDirection.c"
 
@@ -410471,12 +410471,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00458910"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_GetObjectEulerRotation"
+name = "d3r_WorldAngle"
 kind = "FUNCTION"
-symbol = "_d3_GetObjectEulerRotation"
+symbol = "_d3r_WorldAngle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectEulerRotation.c"
 
@@ -410505,12 +410505,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00458950"]
 size = 196
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformDirectionToView"
+name = "d3r_CamNormal"
 kind = "FUNCTION"
-symbol = "_d3_TransformDirectionToView"
+symbol = "_d3r_CamNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformDirectionToView.c"
 
@@ -410539,12 +410539,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00458a20"]
 size = 254
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformPoint"
+name = "d3r_World"
 kind = "FUNCTION"
-symbol = "_d3_TransformPoint"
+symbol = "_d3r_World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformPoint.c"
 
@@ -410573,12 +410573,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00458b20"]
 size = 229
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformPointToRef"
+name = "d3r_Cam"
 kind = "FUNCTION"
-symbol = "_d3_TransformPointToRef"
+symbol = "_d3r_Cam"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformPointToRef.c"
 
@@ -410608,11 +410608,11 @@ measured_at = "2026-12-27T14:14:24+00:00"
 size = 194
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:08+00:00"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformToWorldSpace"
+name = "d3r_WorldMember"
 kind = "FUNCTION"
-symbol = "_d3_TransformToWorldSpace"
+symbol = "_d3r_WorldMember"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformToObjectSpace.c"
 
@@ -410641,12 +410641,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00458ce0"]
 size = 192
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_ComposeNodeMatrix"
+name = "MakeRotationMatrixHelper"
 kind = "FUNCTION"
-symbol = "_d3_ComposeNodeMatrix"
+symbol = "_MakeRotationMatrixHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComposeNodeMatrix.c"
 
@@ -410675,12 +410675,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00458da0"]
 size = 193
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_BuildViewMatrix"
+name = "d3r_MakeMatrix"
 kind = "FUNCTION"
-symbol = "_d3_BuildViewMatrix"
+symbol = "_d3r_MakeMatrix"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildViewMatrix.c"
 
@@ -410709,12 +410709,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00458e70"]
 size = 811
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_GenerateEnvironmentTexCoords"
+name = "PreparePNormals"
 kind = "FUNCTION"
-symbol = "_d3_GenerateEnvironmentTexCoords"
+symbol = "_PreparePNormals"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GenerateEnvironmentTexCoords.c"
 
@@ -410749,12 +410749,12 @@ updated_by = "test"
 ["GOLDDE.0x004591a0"]
 size = 342
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T23:52:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_CalcMorphFrameWeights"
+name = "GetAnimOffsets"
 kind = "FUNCTION"
-symbol = "_d3_CalcMorphFrameWeights"
+symbol = "_GetAnimOffsets"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -410783,12 +410783,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00459300"]
 size = 1484
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_BlendObjectMorphVertices"
+name = "d3r_Object"
 kind = "FUNCTION"
-symbol = "_d3_BlendObjectMorphVertices"
+symbol = "_d3r_Object"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BlendObjectMorphVertices.c"
 
@@ -410823,12 +410823,12 @@ updated_by = "test"
 ["GOLDDE.0x004598d0"]
 size = 167
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformMeshNormalsToView"
+name = "d3r_PNormals"
 kind = "FUNCTION"
-symbol = "_d3_TransformMeshNormalsToView"
+symbol = "_d3r_PNormals"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformMeshNormalsToView.c"
 
@@ -410857,12 +410857,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00459980"]
 size = 303
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformMorphNormalsToView"
+name = "d3r_AnimPNormals"
 kind = "FUNCTION"
-symbol = "_d3_TransformMorphNormalsToView"
+symbol = "_d3r_AnimPNormals"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformMorphNormalsToView.c"
 
@@ -410903,12 +410903,12 @@ updated_by = "test"
 ["GOLDDE.0x00459ab0"]
 size = 711
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_ComputeNodeBoundsBox"
+name = "d3r_BoundingBox"
 kind = "FUNCTION"
-symbol = "_d3_ComputeNodeBoundsBox"
+symbol = "_d3r_BoundingBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformMorphBoundsCorners.c"
 
@@ -563536,12 +563536,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0042ecd0"]
 size = 342
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T21:33:17+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-name = "d3_CalcMorphFrameWeights"
+name = "GetAnimOffsets"
 kind = "FUNCTION"
-symbol = "_d3_CalcMorphFrameWeights"
+symbol = "_GetAnimOffsets"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
 
@@ -573399,12 +573399,12 @@ updated_by = "test"
 ["GOLDDETL.0x00444d00"]
 size = 161
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CheckVfsHeaderFlag"
+name = "d3_ShouldRemovePoints"
 kind = "FUNCTION"
-symbol = "_d3_CheckVfsHeaderFlag"
+symbol = "_d3_ShouldRemovePoints"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CheckVfsHeaderFlag.c"
 
@@ -573433,12 +573433,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00444db0"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "vfs_OpenFastChunk"
+name = "d3_GoToFastChunk"
 kind = "FUNCTION"
-symbol = "_vfs_OpenFastChunk"
+symbol = "_d3_GoToFastChunk"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/vfs_OpenFastChunk.c"
 
@@ -573507,12 +573507,12 @@ updated_by = "test"
 ["GOLDDETL.0x00445400"]
 size = 244
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CalculateMeshNormals"
+name = "FSCalculatePointNormals"
 kind = "FUNCTION"
-symbol = "_d3_CalculateMeshNormals"
+symbol = "_FSCalculatePointNormals"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalculateMeshNormals.c"
 
@@ -573541,12 +573541,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00445500"]
 size = 696
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_ComputeBoundsAndBox"
+name = "FSCalculateObjectSize"
 kind = "FUNCTION"
-symbol = "_d3_ComputeBoundsAndBox"
+symbol = "_FSCalculateObjectSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeBoundsAndBox.c"
 
@@ -573575,12 +573575,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x004457c0"]
 size = 203
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CalcMeshBinarySize"
+name = "d3_GetFastChunkSize"
 kind = "FUNCTION"
-symbol = "_d3_CalcMeshBinarySize"
+symbol = "_d3_GetFastChunkSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalcMeshBinarySize.c"
 
@@ -573610,12 +573610,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 size = 3117
 status = "RELOC"
 blocker = "inline __asm block-copy/fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_AddFLChunk"
+name = "d3_AddFastLoadChunk2BGF"
 kind = "FUNCTION"
-symbol = "_d3_AddFLChunk"
+symbol = "_d3_AddFastLoadChunk2BGF"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_AddFLChunk.c"
 
@@ -574024,12 +574024,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x00446f20"]
 size = 57
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_LerpVec3"
+name = "vInterpolate"
 kind = "FUNCTION"
-symbol = "_d3_LerpVec3"
+symbol = "_vInterpolate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LerpVec3.c"
 
@@ -574058,12 +574058,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x00446f60"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_SignedPlanarAngle"
+name = "vGetYAngleBetweenOneWay"
 kind = "FUNCTION"
-symbol = "_d3_SignedPlanarAngle"
+symbol = "_vGetYAngleBetweenOneWay"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SignedPlanarAngle.c"
 
@@ -574098,12 +574098,12 @@ updated_by = "test"
 ["GOLDDETL.0x004470b0"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_WrapYawDelta"
+name = "vGetYAngleBetween"
 kind = "FUNCTION"
-symbol = "_d3_WrapYawDelta"
+symbol = "_vGetYAngleBetween"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_WrapYawDelta.c"
 
@@ -574132,12 +574132,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004470e0"]
 size = 530
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_BuildBasisMatrixFromDir"
+name = "vDir2Matrix"
 kind = "FUNCTION"
-symbol = "_d3_BuildBasisMatrixFromDir"
+symbol = "_vDir2Matrix"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c"
 
@@ -574178,12 +574178,12 @@ updated_by = "test"
 ["GOLDDETL.0x00447300"]
 size = 188
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_WrapEulerAnglesPi"
+name = "vAngleSimplify"
 kind = "FUNCTION"
-symbol = "_d3_WrapEulerAnglesPi"
+symbol = "_vAngleSimplify"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_WrapEulerAnglesPi.c"
 
@@ -574212,12 +574212,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x004473c0"]
 size = 83
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_EvalHermiteSpline"
+name = "Hermite"
 kind = "FUNCTION"
-symbol = "_d3_EvalHermiteSpline"
+symbol = "_Hermite"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_EvalHermiteSpline.c"
 
@@ -574246,12 +574246,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x00447420"]
 size = 84
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "CompareVector3WithinTolerance"
+name = "vCmp"
 kind = "FUNCTION"
-symbol = "_CompareVector3WithinTolerance"
+symbol = "_vCmp"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/CompareVector3WithinTolerance.c"
 
@@ -574280,12 +574280,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x00447480"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_NormalizeVector"
+name = "vNormalize"
 kind = "FUNCTION"
-symbol = "_d3_NormalizeVector"
+symbol = "_vNormalize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_NormalizeVector.c"
 
@@ -574314,12 +574314,12 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004474e0"]
 size = 198
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_BuildEulerRotationMatrix"
+name = "vMatCalculateRotation"
 kind = "FUNCTION"
-symbol = "_d3_BuildEulerRotationMatrix"
+symbol = "_vMatCalculateRotation"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildEulerRotationMatrix.c"
 
@@ -574348,12 +574348,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x004475b0"]
 size = 109
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_MatrixToEulerAngles"
+name = "vMatGetAngle"
 kind = "FUNCTION"
-symbol = "_d3_MatrixToEulerAngles"
+symbol = "_vMatGetAngle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MatrixToEulerAngles.c"
 
@@ -574382,12 +574382,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x00447620"]
 size = 121
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-name = "d3_CalculateTriangleNormal"
+name = "vNormal"
 kind = "FUNCTION"
-symbol = "_d3_CalculateTriangleNormal"
+symbol = "_vNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalculateTriangleNormal.c"
 
@@ -575452,12 +575452,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0044a9f0"]
 size = 247
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformDirection"
+name = "d3r_WorldNormal"
 kind = "FUNCTION"
-symbol = "_d3_TransformDirection"
+symbol = "_d3r_WorldNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformDirection.c"
 
@@ -575486,12 +575486,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044aaf0"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_GetObjectEulerRotation"
+name = "d3r_WorldAngle"
 kind = "FUNCTION"
-symbol = "_d3_GetObjectEulerRotation"
+symbol = "_d3r_WorldAngle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectEulerRotation.c"
 
@@ -575554,12 +575554,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044ac00"]
 size = 254
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformPoint"
+name = "d3r_World"
 kind = "FUNCTION"
-symbol = "_d3_TransformPoint"
+symbol = "_d3r_World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformPoint.c"
 
@@ -575588,12 +575588,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044ad00"]
 size = 230
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformPointToRef"
+name = "d3r_Cam"
 kind = "FUNCTION"
-symbol = "_d3_TransformPointToRef"
+symbol = "_d3r_Cam"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformPointToRef.c"
 
@@ -575623,11 +575623,11 @@ measured_at = "2026-12-27T14:09:30+00:00"
 size = 194
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:08+00:00"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_TransformToWorldSpace"
+name = "d3r_WorldMember"
 kind = "FUNCTION"
-symbol = "_d3_TransformToWorldSpace"
+symbol = "_d3r_WorldMember"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformToObjectSpace.c"
 
@@ -575656,12 +575656,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044aec0"]
 size = 187
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_BuildViewMatrix"
+name = "d3r_MakeMatrix"
 kind = "FUNCTION"
-symbol = "_d3_BuildViewMatrix"
+symbol = "_d3r_MakeMatrix"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildViewMatrix.c"
 
@@ -575724,12 +575724,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0044b0d0"]
 size = 892
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-name = "d3_ComputeNodeBoundsBox"
+name = "d3r_BoundingBox"
 kind = "FUNCTION"
-symbol = "_d3_ComputeNodeBoundsBox"
+symbol = "_d3r_BoundingBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeNodeBoundsBox.c"
 
@@ -770119,12 +770119,12 @@ updated_by = "verify"
 ["GOLDTL.0x004357b0"]
 size = 342
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-27T10:16:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_core.c"
-symbol = "_d3_CalcMorphFrameWeights"
+symbol = "_GetAnimOffsets"
 kind = "FUNCTION"
-name = "d3_CalcMorphFrameWeights"
+name = "GetAnimOffsets"
 moved_from = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
 
 ["GOLDTL.0x004357b0".verification]
@@ -791788,12 +791788,12 @@ updated_by = "verify"
 ["GOLDTL.0x0044f0e0"]
 size = 161
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-symbol = "_d3_CheckVfsHeaderFlag"
+symbol = "_d3_ShouldRemovePoints"
 kind = "FUNCTION"
-name = "d3_CheckVfsHeaderFlag"
+name = "d3_ShouldRemovePoints"
 moved_from = "src/Develop/Units/d3/d3_CheckVfsHeaderFlag.c"
 
 ["GOLDTL.0x0044f0e0".verification]
@@ -791823,12 +791823,12 @@ updated_by = "verify"
 ["GOLDTL.0x0044f190"]
 size = 184
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-symbol = "_vfs_OpenFastChunk"
+symbol = "_d3_GoToFastChunk"
 kind = "FUNCTION"
-name = "vfs_OpenFastChunk"
+name = "d3_GoToFastChunk"
 moved_from = "src/Develop/Units/d3/vfs_OpenFastChunk.c"
 
 ["GOLDTL.0x0044f190".verification]
@@ -791905,11 +791905,11 @@ updated_by = "verify"
 ["GOLDTL.0x0044f7e0"]
 size = 244
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-name = "d3_CalculateMeshNormals"
-symbol = "_d3_CalculateMeshNormals"
+name = "FSCalculatePointNormals"
+symbol = "_FSCalculatePointNormals"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_CalculateMeshNormals.c"
 
@@ -792265,12 +792265,12 @@ updated_by = "verify"
 ["GOLDTL.0x0044f8e0"]
 size = 696
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-symbol = "_d3_ComputeBoundsAndBox"
+symbol = "_FSCalculateObjectSize"
 kind = "FUNCTION"
-name = "d3_ComputeBoundsAndBox"
+name = "FSCalculateObjectSize"
 moved_from = "src/Develop/Units/d3/d3_ComputeBoundsAndBox.c"
 
 ["GOLDTL.0x0044f8e0".verification]
@@ -792300,12 +792300,12 @@ updated_by = "verify"
 ["GOLDTL.0x0044fba0"]
 size = 203
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-symbol = "_d3_CalcMeshBinarySize"
+symbol = "_d3_GetFastChunkSize"
 kind = "FUNCTION"
-name = "d3_CalcMeshBinarySize"
+name = "d3_GetFastChunkSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CalcMeshBinarySize.c"
 
@@ -792335,11 +792335,11 @@ measured_at = "2026-12-28T04:41:48+00:00"
 size = 3117
 status = "EXACT"
 blocker = "inline __asm block-copy/fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_io_fl.c"
-symbol = "_d3_AddFLChunk"
-name = "d3_AddFLChunk"
+symbol = "_d3_AddFastLoadChunk2BGF"
+name = "d3_AddFastLoadChunk2BGF"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_AddFLChunk.c"
 
@@ -792861,12 +792861,12 @@ updated_by = "verify"
 ["GOLDTL.0x00451340"]
 size = 57
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_LerpVec3"
+symbol = "_vInterpolate"
 kind = "FUNCTION"
-name = "d3_LerpVec3"
+name = "vInterpolate"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_LerpVec3.c"
 
@@ -792895,11 +792895,11 @@ measured_at = "2026-12-27T09:46:06+00:00"
 ["GOLDTL.0x00451380"]
 size = 334
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_SignedPlanarAngle"
-name = "d3_SignedPlanarAngle"
+symbol = "_vGetYAngleBetweenOneWay"
+name = "vGetYAngleBetweenOneWay"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_SignedPlanarAngle.c"
 similarity = 100.0
@@ -792966,12 +792966,12 @@ updated_by = "verify"
 ["GOLDTL.0x004514d0"]
 size = 38
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_WrapYawDelta"
+symbol = "_vGetYAngleBetween"
 kind = "FUNCTION"
-name = "d3_WrapYawDelta"
+name = "vGetYAngleBetween"
 moved_from = "src/Develop/Units/d3/d3_WrapYawDelta.c"
 similarity = 100.0
 
@@ -793007,11 +793007,11 @@ updated_by = "verify"
 ["GOLDTL.0x00451500"]
 size = 530
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_BuildBasisMatrixFromDir"
-name = "d3_BuildBasisMatrixFromDir"
+symbol = "_vDir2Matrix"
+name = "vDir2Matrix"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c"
 similarity = 100.0
@@ -793066,12 +793066,12 @@ updated_by = "verify"
 ["GOLDTL.0x00451720"]
 size = 188
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_WrapEulerAnglesPi"
+symbol = "_vAngleSimplify"
 kind = "FUNCTION"
-name = "d3_WrapEulerAnglesPi"
+name = "vAngleSimplify"
 moved_from = "src/Develop/Units/d3/d3_WrapEulerAnglesPi.c"
 similarity = 100.0
 
@@ -793107,12 +793107,12 @@ updated_by = "verify"
 ["GOLDTL.0x004517e0"]
 size = 83
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_EvalHermiteSpline"
+symbol = "_Hermite"
 kind = "FUNCTION"
-name = "d3_EvalHermiteSpline"
+name = "Hermite"
 moved_from = "src/Develop/Units/d3/d3_EvalHermiteSpline.c"
 similarity = 100.0
 
@@ -793148,12 +793148,12 @@ updated_by = "verify"
 ["GOLDTL.0x00451840"]
 size = 84
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_CompareVector3WithinTolerance"
+symbol = "_vCmp"
 kind = "FUNCTION"
-name = "CompareVector3WithinTolerance"
+name = "vCmp"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/CompareVector3WithinTolerance.c"
 
@@ -793182,12 +793182,12 @@ measured_at = "2026-12-27T09:46:06+00:00"
 ["GOLDTL.0x004518a0"]
 size = 89
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_NormalizeVector"
+symbol = "_vNormalize"
 kind = "FUNCTION"
-name = "d3_NormalizeVector"
+name = "vNormalize"
 moved_from = "src/Develop/Units/d3/d3_NormalizeVector.c"
 similarity = 100.0
 
@@ -793223,12 +793223,12 @@ updated_by = "verify"
 ["GOLDTL.0x00451900"]
 size = 198
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_BuildEulerRotationMatrix"
+symbol = "_vMatCalculateRotation"
 kind = "FUNCTION"
-name = "d3_BuildEulerRotationMatrix"
+name = "vMatCalculateRotation"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BuildEulerRotationMatrix.c"
 
@@ -793257,12 +793257,12 @@ measured_at = "2026-12-27T09:46:06+00:00"
 ["GOLDTL.0x004519d0"]
 size = 109
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_MatrixToEulerAngles"
+symbol = "_vMatGetAngle"
 kind = "FUNCTION"
-name = "d3_MatrixToEulerAngles"
+name = "vMatGetAngle"
 moved_from = "src/Develop/Units/d3/d3_MatrixToEulerAngles.c"
 similarity = 100.0
 
@@ -793351,12 +793351,12 @@ updated_by = "verify"
 ["GOLDTL.0x00451d70"]
 size = 121
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_math.c"
-symbol = "_d3_CalculateTriangleNormal"
+symbol = "_vNormal"
 kind = "FUNCTION"
-name = "d3_CalculateTriangleNormal"
+name = "vNormal"
 moved_from = "src/Develop/Units/d3/d3_CalculateTriangleNormal.c"
 similarity = 100.0
 
@@ -794919,12 +794919,12 @@ updated_by = "verify"
 ["GOLDTL.0x00455140"]
 size = 247
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformDirection"
+symbol = "_d3r_WorldNormal"
 kind = "FUNCTION"
-name = "d3_TransformDirection"
+name = "d3r_WorldNormal"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformDirection.c"
 
@@ -794953,12 +794953,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x00455240"]
 size = 63
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_GetObjectEulerRotation"
+symbol = "_d3r_WorldAngle"
 kind = "FUNCTION"
-name = "d3_GetObjectEulerRotation"
+name = "d3r_WorldAngle"
 moved_from = "src/Develop/Units/d3/d3_GetObjectEulerRotation.c"
 
 ["GOLDTL.0x00455240".verification]
@@ -795275,12 +795275,12 @@ updated_by = "verify"
 ["GOLDTL.0x00455350"]
 size = 254
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformPoint"
+symbol = "_d3r_World"
 kind = "FUNCTION"
-name = "d3_TransformPoint"
+name = "d3r_World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformPoint.c"
 
@@ -795309,12 +795309,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x00455450"]
 size = 230
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformPointToRef"
+symbol = "_d3r_Cam"
 kind = "FUNCTION"
-name = "d3_TransformPointToRef"
+name = "d3r_Cam"
 moved_from = "src/Develop/Units/d3/d3_TransformPointToRef.c"
 
 ["GOLDTL.0x00455450".verification]
@@ -795596,12 +795596,12 @@ updated_by = "verify"
 ["GOLDTL.0x00455540"]
 size = 194
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_TransformToWorldSpace"
+symbol = "_d3r_WorldMember"
 kind = "FUNCTION"
-name = "d3_TransformToWorldSpace"
+name = "d3r_WorldMember"
 moved_from = "src/Develop/Units/d3/d3_TransformToObjectSpace.c"
 
 ["GOLDTL.0x00455540".verification]
@@ -796170,12 +796170,12 @@ updated_by = "verify"
 ["GOLDTL.0x00455700"]
 size = 187
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_BuildViewMatrix"
+symbol = "_d3r_MakeMatrix"
 kind = "FUNCTION"
-name = "d3_BuildViewMatrix"
+name = "d3r_MakeMatrix"
 moved_from = "src/Develop/Units/d3/d3_BuildViewMatrix.c"
 
 ["GOLDTL.0x00455700".verification]
@@ -796240,11 +796240,11 @@ updated_by = "verify"
 ["GOLDTL.0x00455910"]
 size = 892
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T11:26:14+00:00"
 file = "src/Develop/Units/d3/d3_rotate.c"
-symbol = "_d3_ComputeNodeBoundsBox"
-name = "d3_ComputeNodeBoundsBox"
+symbol = "_d3r_BoundingBox"
+name = "d3r_BoundingBox"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ComputeNodeBoundsBox.c"
 
@@ -1397705,11 +1397705,11 @@ source_hash = "79a00618269173f175a052d52e1aa6e6f71b355a6df5b410cdef83896f72e800"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_SetObjectDirect.GOLD]
-source_hash = "25806d58aff85e626a04a937e71715d37409ad2577eab8e25a1eba6c4fa87d99"
+source_hash = "6ac1f7f42077bfb60749449ce3e373aa3efbcacb6be78c98e10afa4ed01dc467"
 evidence = "Gold native 0x4116b6..0x4116d6 is the fixed-EBX zero-fill core (mov edi,[ebp-0x1c]; mov ebx,[ebp+8]; xor eax,eax; lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; jle; rep stosb; mov ecx,ebx; and ebx,3; shr ecx,2; rep stosd), byte for byte the TL core at 0x412b46..0x412b66. The LEA/AND 3 head is not MSVC 6 memset output; checked with rebrew binary asm show on both targets."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_SetObjectDirect.GOLDDE]
-source_hash = "25806d58aff85e626a04a937e71715d37409ad2577eab8e25a1eba6c4fa87d99"
+source_hash = "6ac1f7f42077bfb60749449ce3e373aa3efbcacb6be78c98e10afa4ed01dc467"
 evidence = "The German GildeGold.exe body at 0x00411680 equals Gold 0x00411680 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4116be. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_StartAnimation.GOLDTL]
@@ -1397721,19 +1397721,19 @@ source_hash = "e67be87cf57a054302f6900329e65e0c0dbbfff36d9bb14511c5aee63d2353d9"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDTL]
-source_hash = "dde9739889f3602b0b06da82786ee193a7ba01742e809ec8d63fde5acaea1556"
+source_hash = "389e39099db180581a5329326a97fc4d663b8596f638743c8c046572f8ae1ecb"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414fd8, 0x415007, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLD]
-source_hash = "dde9739889f3602b0b06da82786ee193a7ba01742e809ec8d63fde5acaea1556"
+source_hash = "389e39099db180581a5329326a97fc4d663b8596f638743c8c046572f8ae1ecb"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDDE]
-source_hash = "dde9739889f3602b0b06da82786ee193a7ba01742e809ec8d63fde5acaea1556"
+source_hash = "389e39099db180581a5329326a97fc4d663b8596f638743c8c046572f8ae1ecb"
 evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_ObjectFlight.GOLDDETL]
-source_hash = "dde9739889f3602b0b06da82786ee193a7ba01742e809ec8d63fde5acaea1556"
+source_hash = "389e39099db180581a5329326a97fc4d663b8596f638743c8c046572f8ae1ecb"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413588, 0x4135b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CreateSnow.GOLD]
@@ -1398377,12 +1398377,13 @@ evidence = "Gold native 0x42b8f2 and 0x42b92c are the reviewed fixed-EBX fill co
 source_hash = "47a4d13d6e7b43a32f3c2786fb8b16cd1bd87c54502f4e37710320bb82e62b7b"
 evidence = "The German GildeGold.exe body at 0x0042b7c0 equals Gold 0x0042b7c0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x42b8f2, 0x42b92c. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/Units/d3/d3_math.c".d3_SetIdentityMatrix4x4.GOLD]
-source_hash = "afaa10d335a32479ecb8f71a9f450a457e7672313fbcfd378c6b9b46af19afa5"
+
+[source.definitions."src/Develop/Units/d3/d3_math.c".vMatIdentity.GOLD]
+source_hash = "736a52f163a521eb7d2a991d2a4d1de861126822d5383a47fe7a04af91dfbf09"
 evidence = "native 0x45450d..0x45452f is the reviewed fixed-EBX fill core (destination from [ebp+8], count from [ebp-4]; LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX then rep stosb/stosd/stosb), which MSVC6 memset never emits; same reviewed inline fill exception as fcn_00424420 and fcn_00423e10"
 
-[source.definitions."src/Develop/Units/d3/d3_math.c".d3_SetIdentityMatrix4x4.GOLDDE]
-source_hash = "afaa10d335a32479ecb8f71a9f450a457e7672313fbcfd378c6b9b46af19afa5"
+[source.definitions."src/Develop/Units/d3/d3_math.c".vMatIdentity.GOLDDE]
+source_hash = "736a52f163a521eb7d2a991d2a4d1de861126822d5383a47fe7a04af91dfbf09"
 evidence = "The German GildeGold.exe body at 0x00454510 equals Gold 0x00454500 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x454525. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d3/d3_scan.c".d3_FillFlatTriangleRows.GOLD]
@@ -1399119,19 +1399120,19 @@ source_hash = "cf557b2263a869a4be8b29004e0e60237afb57f77054323fd7d090e54834ff24"
 evidence = "The native GOLD body contains the breakpoint instruction int 3 (0xcc) at 0x48d06f, inside the function. No C statement of MSVC 6 emits it."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateOutlineFromPoints.GOLD]
-source_hash = "95b21e2cf79fcdc11504ca0f72d904f008d6c0959861a63ad03573a55fc83008"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45490e, 0x454b3c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "a2f2e54f94bf20d7c26175c11f7da1fa6bf4f50f8f76f6a86f6b078c3d010654"
+evidence = "Original Gold at 0x45490e and 0x454b3c uses LEA ECX,[EDI+EDI*2], AND ECX,3, and SUB EBX,ECX before its byte, dword and byte REP STOS runs. These fixed-EBX cores remain intact in both source assembly blocks after the 2026-12-28 math renames."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateOutlineFromPoints.GOLDDE]
-source_hash = "95b21e2cf79fcdc11504ca0f72d904f008d6c0959861a63ad03573a55fc83008"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45491e, 0x454b4c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "a2f2e54f94bf20d7c26175c11f7da1fa6bf4f50f8f76f6a86f6b078c3d010654"
+evidence = "Original GildeGold at 0x45491e and 0x454b4c uses LEA ECX,[EDI+EDI*2], AND ECX,3, and SUB EBX,ECX before its byte, dword and byte REP STOS runs. These fixed-EBX cores remain intact in both source assembly blocks after the 2026-12-28 math renames."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateClippingPlanes4Texture.GOLD]
-source_hash = "aa63ec4c482545d3e5e8872344f231fbbd95d4ece3a283dbf12c41fdf04b976a"
+source_hash = "92bc6a93590b7b052d54cabf60e1ad9a35669add34db0b7a6677e004ebdc07af"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x454e80, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateClippingPlanes4Texture.GOLDDE]
-source_hash = "aa63ec4c482545d3e5e8872344f231fbbd95d4ece3a283dbf12c41fdf04b976a"
+source_hash = "92bc6a93590b7b052d54cabf60e1ad9a35669add34db0b7a6677e004ebdc07af"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x454e90, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_mirror.c".HandleMirror.GOLD]

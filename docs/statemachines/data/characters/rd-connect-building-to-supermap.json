@@ -226,7 +226,7 @@
       "to": "plot-located",
       "event": "next",
       "calls": [
-        "d3_TransformToWorldSpace",
+        "d3r_WorldMember",
         "d3_EnumObjectsUniverse",
         "rd_GetBKSize",
         "rd_ProjectWorldToSupermap"
@@ -301,7 +301,7 @@
       ],
       "calls": [
         "d3_FindSceneObject",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
         "d3sm_Destroy"

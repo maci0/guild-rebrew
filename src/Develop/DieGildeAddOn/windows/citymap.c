@@ -119,7 +119,7 @@ extern char* d2_CityScrollMapObjects;
 extern char* d2_CurrentWindow;
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
-void d3_TransformPoint(char*, float*, float*);
+void d3r_World(char*, float*, float*);
 void d2_PositionControl(D2_GUI_COORD, D2_GUI_COORD, int);
 void d3_SelectSceneContext(int, int);
 extern int d2_CityMapPreviewSurface;
@@ -349,7 +349,7 @@ void d2_BuildCityScrollMap(char* town)
 	for (i = 0; i < g_town_count(town); i++) {
 		if (*(char**) (CITY_SLOTS[i].ent + 0x61) != 0) {
 			p = CITY_SLOTS[i].ent;
-			d3_TransformPoint(*(char**) (p + 0x61), (float*) (*(char**) (p + 0x61) + 0x4c), pos);
+			d3r_World(*(char**) (p + 0x61), (float*) (*(char**) (p + 0x61) + 0x4c), pos);
 			d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
 			slot = &CITY_SLOTS[i];
 			slot->x = bld_x;
@@ -493,7 +493,7 @@ void d2_BuildCityScrollMap(char* town)
 		for (i = 0; i < 8; i++) {
 			obj = d3_FindSceneObject(0, 0x100, 0, g_AmbushLocationNames[i]);
 			if (obj != 0) {
-				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
+				d3r_World(obj, (float*) (obj + 0x4c), pos);
 				d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
 				tmp.x = bld_x;
 				tmp.y = bld_y;
@@ -523,7 +523,7 @@ void d2_BuildCityScrollMap(char* town)
 			obj = *(char**) (d2_CityScrollMapObjects + count);
 #endif
 			if (obj != 0) {
-				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
+				d3r_World(obj, (float*) (obj + 0x4c), pos);
 				d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
 				tmp.x = bld_x;
 				tmp.y = bld_y;
@@ -548,10 +548,10 @@ void d2_BuildCityScrollMap(char* town)
 	}
 	if (obj != 0 && *(int*) (obj + 0x61) != 0) {
 		handle = *(int*) (obj + 0x61);
-		d3_TransformPoint((char*) handle, (float*) (handle + 0x4c), pos);
+		d3r_World((char*) handle, (float*) (handle + 0x4c), pos);
 	}
 	else {
-		d3_TransformPoint((char*) dir, (float*) (dir + 0x4c), pos);
+		d3r_World((char*) dir, (float*) (dir + 0x4c), pos);
 	}
 
 	d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
@@ -912,7 +912,7 @@ void d2_UpdateCityScrollMap(int* state)
 			goto check;
 		}
 		e = *(char**) (obj + 0x34);
-		d3_TransformPoint(e, (float*) (e + 0x4c), pos);
+		d3r_World(e, (float*) (e + 0x4c), pos);
 		x =
 			(((double) pos[0] - *(float*) view) / *(float*) (view + 0x10) -
 			 *(int*) (*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) + 0x20) * 0.5);

@@ -39,7 +39,7 @@ const char d3_ZeroRotationVec4[16] =
 /* ADDRESS: GOLDTL 0x00451340 */
 /* ADDRESS: GOLDDETL 0x00446f20 */
 /* ADDRESS: GOLDDE 0x004539b0 */
-void d3_LerpVec3(float* start, float* end, float t, float* out)
+void vInterpolate(float* start, float* end, float t, float* out)
 {
 	out[0] = (end[0] - start[0]) * t + start[0];
 	out[1] = (end[1] - start[1]) * t + start[1];
@@ -49,7 +49,7 @@ void d3_LerpVec3(float* start, float* end, float t, float* out)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004539e0 */
 /* ADDRESS: GOLDDE 0x004539f0 */
-float d3_SignedPlanarAngle(float* a, float* b)
+float vGetYAngleBetweenOneWay(float* a, float* b)
 {
 	float first[4];
 	float second[4];
@@ -65,16 +65,16 @@ float d3_SignedPlanarAngle(float* a, float* b)
 	first[1] = 0.0f;
 	second[0] = b[0];
 	*secondZ = b[2];
-	d3_NormalizeVector(first);
-	d3_NormalizeVector(second);
-	if (CompareVector3WithinTolerance(first, second, 1.0e-7f)) {
+	vNormalize(first);
+	vNormalize(second);
+	if (vCmp(first, second, 1.0e-7f)) {
 		return 0.0f;
 	}
 
 	opposite[0] = -second[0];
 	opposite[1] = -second[1];
 	opposite[2] = -second[2];
-	if (CompareVector3WithinTolerance(first, opposite, 1.0e-7f)) {
+	if (vCmp(first, opposite, 1.0e-7f)) {
 		return -3.1415927f;
 	}
 
@@ -91,7 +91,7 @@ float d3_SignedPlanarAngle(float* a, float* b)
 #else
 /* ADDRESS: GOLDTL 0x00451380 */
 /* ADDRESS: GOLDDETL 0x00446f60 */
-float d3_SignedPlanarAngle(float* vecA, float* vecB)
+float vGetYAngleBetweenOneWay(float* vecA, float* vecB)
 {
 	float va[4];
 	float vb[4];
@@ -107,15 +107,15 @@ float d3_SignedPlanarAngle(float* vecA, float* vecB)
 	va[2] = vecA[2];
 	vb[0] = vecB[0];
 	*vbZ = vecB[2];
-	d3_NormalizeVector(va);
-	d3_NormalizeVector(vb);
-	if (CompareVector3WithinTolerance(va, vb, 1.0e-7f)) {
+	vNormalize(va);
+	vNormalize(vb);
+	if (vCmp(va, vb, 1.0e-7f)) {
 		return 0.0f;
 	}
 	nvb[0] = -vb[0];
 	nvb[1] = -vb[1];
 	nvb[2] = -vb[2];
-	if (CompareVector3WithinTolerance(va, nvb, 1.0e-7f)) {
+	if (vCmp(va, nvb, 1.0e-7f)) {
 		return -3.1415927f;
 	}
 	cr[0] = vb[2] * va[1] - vb[1] * va[2];
@@ -133,11 +133,11 @@ float d3_SignedPlanarAngle(float* vecA, float* vecB)
 /* ADDRESS: GOLDTL 0x004514d0 */
 /* ADDRESS: GOLDDETL 0x004470b0 */
 /* ADDRESS: GOLDDE 0x00453b40 */
-float d3_WrapYawDelta(int left, int right)
+float vGetYAngleBetween(int left, int right)
 {
 	float value;
 
-	value = d3_SignedPlanarAngle((float*) left, (float*) right);
+	value = vGetYAngleBetweenOneWay((float*) left, (float*) right);
 	if (value < -3.1415927f) {
 		value = value + 6.2831855f;
 	}
@@ -147,7 +147,7 @@ float d3_WrapYawDelta(int left, int right)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00453b60 */
 /* ADDRESS: GOLDDE 0x00453b70 */
-void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
+void vDir2Matrix(int dirArg, int angleArg, float* mat)
 {
 	float* dir = (float*) dirArg;
 	float s;
@@ -164,7 +164,7 @@ void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 	mat[8] = dir[0];
 	mat[9] = dir[1];
 	mat[10] = dir[2];
-	d3_NormalizeVector(mat + 8);
+	vNormalize(mat + 8);
 	dotOffset = -(v[0] * mat[8] + v[2] * mat[10] + v[1] * mat[9]);
 	mat[4] = dotOffset * mat[8] + v[0];
 	mat[5] = dotOffset * mat[9] + v[1];
@@ -180,12 +180,12 @@ void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 			mat[5] = t * mat[9] + d3_UnitAxisVectors[1];
 			mat[6] = t * mat[10] + d3_UnitAxisVectors[2];
 			if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < 1.0e-7f) {
-				d3_SetIdentityMatrix4x4(mat);
+				vMatIdentity(mat);
 				return;
 			}
 		}
 	}
-	d3_NormalizeVector(mat + 4);
+	vNormalize(mat + 4);
 	mat[0xb] = 0.0f;
 	mat[7] = 0.0f;
 	mat[3] = 0.0f;
@@ -198,7 +198,7 @@ void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 #else
 /* ADDRESS: GOLDTL 0x00451500 */
 /* ADDRESS: GOLDDETL 0x004470e0 */
-void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
+void vDir2Matrix(float* dir, float angle, float* mat)
 {
 	float s;
 	float c;
@@ -214,7 +214,7 @@ void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
 	mat[8] = dir[0];
 	mat[9] = dir[1];
 	mat[10] = dir[2];
-	d3_NormalizeVector(mat + 8);
+	vNormalize(mat + 8);
 	dotOffset = -(v[0] * mat[8] + v[2] * mat[10] + v[1] * mat[9]);
 	mat[4] = dotOffset * mat[8] + v[0];
 	mat[5] = dotOffset * mat[9] + v[1];
@@ -250,7 +250,7 @@ void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
 			}
 		}
 	}
-	d3_NormalizeVector(mat + 4);
+	vNormalize(mat + 4);
 	mat[0xb] = 0.0f;
 	mat[7] = 0.0f;
 	mat[3] = 0.0f;
@@ -263,7 +263,7 @@ void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
 #endif
 /* ADDRESS: GOLDDETL 0x00447300 */
 /* ADDRESS: GOLDDE 0x00453d60 */
-void d3_WrapEulerAnglesPi(float* a, float* b, float* oa, float* ob)
+void vAngleSimplify(float* a, float* b, float* oa, float* ob)
 {
 	int k;
 	float t;
@@ -292,7 +292,7 @@ void d3_WrapEulerAnglesPi(float* a, float* b, float* oa, float* ob)
 /* ADDRESS: GOLDTL 0x004517e0 */
 /* ADDRESS: GOLDDETL 0x004473c0 */
 /* ADDRESS: GOLDDE 0x00453e20 */
-float d3_EvalHermiteSpline(float p0, float p1, float m0, float m1, float t)
+float Hermite(float p0, float p1, float m0, float m1, float t)
 {
 	float t2;
 	float t3;
@@ -306,7 +306,7 @@ float d3_EvalHermiteSpline(float p0, float p1, float m0, float m1, float t)
 /* ADDRESS: GOLDTL 0x00451840 */
 /* ADDRESS: GOLDDETL 0x00447420 */
 /* ADDRESS: GOLDDE 0x00453e80 */
-int CompareVector3WithinTolerance(float* a, float* b, float eps)
+int vCmp(float* a, float* b, float eps)
 {
 	if (!(fabs(b[0] - a[0]) <= eps) || !(fabs(b[1] - a[1]) <= eps) || !(fabs(b[2] - a[2]) <= eps)) {
 		return 0;
@@ -317,7 +317,7 @@ int CompareVector3WithinTolerance(float* a, float* b, float eps)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00453ed0 */
 /* ADDRESS: GOLDDE 0x00453ee0 */
-void d3_MultiplyAffineMatrices(float* a, float* b, float* out)
+void vMatConcenate(float* a, float* b, float* out)
 {
 	out[0] = a[0] * b[0] + a[1] * b[4] + a[2] * b[8];
 	out[1] = a[1] * b[5] + b[1] * a[0] + b[9] * a[2];
@@ -339,7 +339,7 @@ void d3_MultiplyAffineMatrices(float* a, float* b, float* out)
 
 /* ADDRESS: GOLD 0x00454030 */
 /* ADDRESS: GOLDDE 0x00454040 */
-void d3_TransposeMatrix4x4(int* src, int* dst)
+void vMatInverse(int* src, int* dst)
 {
 	int i;
 	int j;
@@ -353,14 +353,14 @@ void d3_TransposeMatrix4x4(int* src, int* dst)
 
 /* ADDRESS: GOLD 0x00454060 */
 /* ADDRESS: GOLDDE 0x00454070 */
-void d3_InvertMatrix4x4(float* a, float* out)
+void vMatInverseReal(float* a, float* out)
 {
 	float determinant, scale;
 
 	determinant = A(0, 0) * MINOR(1, 2, 3, 1, 2, 3) - A(1, 0) * MINOR(0, 2, 3, 1, 2, 3) +
 				  A(2, 0) * MINOR(0, 1, 3, 1, 2, 3) - A(3, 0) * MINOR(0, 1, 2, 1, 2, 3);
 	if (fabs(determinant) < 1.0e-7f) {
-		d3_TransposeMatrix4x4((int*) a, (int*) out);
+		vMatInverse((int*) a, (int*) out);
 		return;
 	}
 	scale = 1.0f / determinant;
@@ -384,7 +384,7 @@ void d3_InvertMatrix4x4(float* a, float* out)
 
 /* ADDRESS: GOLD 0x00454500 */
 /* ADDRESS: GOLDDE 0x00454510 */
-void d3_SetIdentityMatrix4x4(float* m)
+void vMatIdentity(float* m)
 {
 	int n;
 
@@ -434,7 +434,7 @@ void d3_SetIdentityMatrix4x4(float* m)
 /* ADDRESS: GOLDTL 0x004518a0 */
 /* ADDRESS: GOLDDETL 0x00447480 */
 /* ADDRESS: GOLDDE 0x00454560 */
-void d3_NormalizeVector(float* v)
+void vNormalize(float* v)
 {
 	float x;
 	float y;
@@ -460,7 +460,7 @@ void d3_NormalizeVector(float* v)
 
 /* ADDRESS: GOLDDETL 0x004474e0 */
 /* ADDRESS: GOLDDE 0x004545c0 */
-void d3_BuildEulerRotationMatrix(float* a, float* m)
+void vMatCalculateRotation(float* a, float* m)
 {
 	float sx;
 	float sy;
@@ -498,7 +498,7 @@ void d3_BuildEulerRotationMatrix(float* a, float* m)
 
 /* ADDRESS: GOLDDETL 0x004475b0 */
 /* ADDRESS: GOLDDE 0x00454690 */
-void d3_MatrixToEulerAngles(float* m, float* e)
+void vMatGetAngle(float* m, float* e)
 {
 	float c;
 
@@ -564,7 +564,7 @@ void d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* angle
 	basis[0] = t[0];
 	basis[1] = t[1];
 	basis[2] = t[2];
-	d3_NormalizeVector(basis + 0);
+	vNormalize(basis + 0);
 
 	u[0] = corners[0x1c] - corners[0x14];
 	u[1] = corners[0x1d] - corners[0x15];
@@ -590,7 +590,7 @@ void d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* angle
 	basis[4] = t[0];
 	basis[5] = t[1];
 	basis[6] = t[2];
-	d3_NormalizeVector(basis + 4);
+	vNormalize(basis + 4);
 
 	u[0] = corners[4] - corners[0x14];
 	u[1] = corners[5] - corners[0x15];
@@ -616,9 +616,9 @@ void d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* angle
 	basis[8] = t[0];
 	basis[9] = t[1];
 	basis[10] = t[2];
-	d3_NormalizeVector(basis + 8);
+	vNormalize(basis + 8);
 
-	d3_MatrixToEulerAngles(basis, anglesOut);
+	vMatGetAngle(basis, anglesOut);
 
 	u[0] = 0.0f;
 	u[1] = 0.0f;
@@ -635,7 +635,7 @@ void d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* angle
 
 /* ADDRESS: GOLDDETL 0x00447620 */
 /* ADDRESS: GOLDDE 0x00454700 */
-void d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n)
+void vNormal(float* a, float* b, float* c, float* n)
 {
 	float dx;
 	float dy;
@@ -651,5 +651,5 @@ void d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n)
 	n[0] = dy * e[2] - dz * e[1];
 	n[1] = dz * e[0] - dx * e[2];
 	n[2] = dx * e[1] - dy * e[0];
-	d3_NormalizeVector(n);
+	vNormalize(n);
 }

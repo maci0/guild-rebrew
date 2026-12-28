@@ -145,7 +145,7 @@
       "doc": "Scans the 16 ids, skipping -1 and the current building, and keeps the candidate with the smallest distance between the scene object positions (start value 1.0e8). Writes its id or -1 to +0xec (0x56cc28 / 0x56cc30), copies gm_GameTime to +0x52, action_state++ (0x56cc65).",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "d3_TransformPoint"
+        "d3r_World"
       ],
       "src": "0x0056cb4b"
     },

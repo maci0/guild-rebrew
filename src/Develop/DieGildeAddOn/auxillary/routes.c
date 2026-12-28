@@ -180,7 +180,7 @@ void d2_DestroyControlPanel(void* dialog);
 #endif
 int d2_CreateRadioGroup(int n, ...);
 int gm_CollectTradeItemsByKind(unsigned char* p);
-void d3_TransformPoint(char*, float*, float*);
+void d3r_World(char*, float*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 
 #if defined(REBREW_GOLD)
@@ -430,7 +430,7 @@ int d2_AddRoutePointMarker(int* town, char* building, char* routeHead, char* poi
 		return -1;
 	}
 	obj = *(char**) (obj + 0x61);
-	d3_TransformPoint(obj, (float*) (obj + 0x4c), out);
+	d3r_World(obj, (float*) (obj + 0x4c), out);
 	/* The native fourth argument slot also holds the height output. */
 	if (!d3sm_3D2SuperMap(map, out, &p.col, &p.row, (float*) &point)) {
 		return -1;

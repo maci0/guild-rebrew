@@ -960,7 +960,7 @@ Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md
 
 The visitor camera for someone else's category 1 or 8 building uses the sixth position and rotation pair only if each vector has a component more than 0.1 from zero. A position alone leaves the original camera in place.
 
-Machine: [Gebaeude (building) visit](machines/game-rules/gebaeude-visit.md) · Evidence: `GOLDTL 0x005a76b0`, `GOLDTL 0x00451840`, `gm_RunGebaeudeVisit:91`, `CompareVector3WithinTolerance:3` · Basis: byte-verified C source
+Machine: [Gebaeude (building) visit](machines/game-rules/gebaeude-visit.md) · Evidence: `GOLDTL 0x005a76b0`, `GOLDTL 0x00451840`, `gm_RunGebaeudeVisit:91`, `vCmp:3` · Basis: byte-verified C source
 
 ### Tied church donors share the lower rank
 

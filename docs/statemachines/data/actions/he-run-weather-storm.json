@@ -103,7 +103,7 @@
         "gm_CheckEntityType",
         "gm_IsWarehouse",
         "gm_RandomMod",
-        "CompareVector3WithinTolerance"
+        "vCmp"
       ],
       "doc": "The storm picks a center building and the neighbours within its radius to damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now.",
       "src": "he_StartWeatherStorm:12"

@@ -241,7 +241,7 @@
     "reason": "Blocking scene script command: starts a six waypoint camera flight, parks the script on itself through +0xc60 in wait mode, and on later polls keeps waiting while d3_CameraAnimating or d3_ActiveCameraAnimation is set."
   },
   {
-    "functions": ["CompareVector3WithinTolerance"],
+    "functions": ["vCmp"],
     "verdict": "stateless",
     "reason": "Returns 1 when all three components of two vectors differ by at most eps."
   },
@@ -392,7 +392,7 @@
     "reason": "Reserves a gm_CannonTowers slot for an id, returning 1 if the id already holds one; because the test is free >= -1, a full table writes the id to index -1."
   },
   {
-    "functions": ["d3_AddFLChunk"],
+    "functions": ["d3_AddFastLoadChunk2BGF"],
     "verdict": "stateless",
     "reason": "Converts a fast mesh file: merges duplicate points, removes duplicate and unused materials, rotates points and texture corners and appends the rebuilt mesh chunk to the file."
   },
@@ -548,7 +548,7 @@
     "reason": "For each of the three animation slots, records up to four indices of animation tracks whose names match child nodes of the object (-1 first)."
   },
   {
-    "functions": ["d3_BlendObjectMorphVertices"],
+    "functions": ["d3r_Object"],
     "verdict": "stateless",
     "reason": "GOLD: sums the weighted morph frame deltas of the three animation layers into a mesh's vertices, transforms them by the matrix (tracking frame depth extremes for flag 0x20 objects) and regenerates environment UVs."
   },
@@ -569,12 +569,12 @@
     "reason": "GOLD: writes 16 bit floor pixels as a weighted mix of four source textures, or a straight color lookup when all four sources are the same."
   },
   {
-    "functions": ["d3_BuildBasisMatrixFromDir"],
+    "functions": ["vDir2Matrix"],
     "verdict": "stateless",
     "reason": "Builds an orthonormal basis matrix from a direction and a roll angle, falling back to other up vectors and then to identity when degenerate."
   },
   {
-    "functions": ["d3_BuildEulerRotationMatrix"],
+    "functions": ["vMatCalculateRotation"],
     "verdict": "stateless",
     "reason": "Builds a 4x4 rotation matrix from three Euler angles."
   },
@@ -610,7 +610,7 @@
     "reason": "Builds a D3DX mesh for a stock object from its vertices and faces, welds and optimizes it and clones it to FVF 0x112."
   },
   {
-    "functions": ["d3_BuildViewMatrix"],
+    "functions": ["d3r_MakeMatrix"],
     "verdict": "stateless",
     "reason": "Multiplies a node's matrix up its parent chain into a world or view matrix (TL also refreshes the node's translation fields; GOLD subtracts the view node position)."
   },
@@ -630,7 +630,7 @@
     "reason": "Returns the world distance between two terrain grid points of the active scene."
   },
   {
-    "functions": ["d3_CalcMeshBinarySize"],
+    "functions": ["d3_GetFastChunkSize"],
     "verdict": "stateless",
     "reason": "Computes the byte size of a mesh chunk from its point, face, material and bone counts and name lengths."
   },
@@ -645,7 +645,7 @@
     "reason": "Divides two speeds by the mass at +0x10 and scales them by a constant."
   },
   {
-    "functions": ["d3_CalculateMeshNormals"],
+    "functions": ["FSCalculatePointNormals"],
     "verdict": "stateless",
     "reason": "Computes each face normal and sets every vertex normal to the normalized sum of the normals of its faces."
   },
@@ -655,7 +655,7 @@
     "reason": "Sums the memory used by the object parts selected by flags (draw data, meshes, animations, textures, path, extra block)."
   },
   {
-    "functions": ["d3_CalculateTriangleNormal"],
+    "functions": ["vNormal"],
     "verdict": "stateless",
     "reason": "Returns the normalized cross product normal of a triangle."
   },
@@ -857,7 +857,7 @@
     "reason": "qsort comparator ordering lights by weight, largest first."
   },
   {
-    "functions": ["d3_ComposeNodeMatrix"],
+    "functions": ["MakeRotationMatrixHelper"],
     "verdict": "stateless",
     "reason": "GOLD: multiplies a node's matrix up its parent chain, refreshing each node's translation fields from position and offsets unless flags is set."
   },
@@ -867,12 +867,12 @@
     "reason": "Builds a node's world matrix and, with an observer, converts it into the observer's view space."
   },
   {
-    "functions": ["d3_ComputeBoundsAndBox"],
+    "functions": ["FSCalculateObjectSize"],
     "verdict": "stateless",
     "reason": "Stores a mesh's bounding radius at +0x1d4 and writes its eight bounding box corners after the last vertex."
   },
   {
-    "functions": ["d3_ComputeNodeBoundsBox"],
+    "functions": ["d3r_BoundingBox"],
     "verdict": "stateless",
     "reason": "Transforms the eight bound corners of a mesh node by a matrix, using the morph frame bounds of the playing animations when the node is animated."
   },

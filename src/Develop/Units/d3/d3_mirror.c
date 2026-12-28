@@ -146,7 +146,7 @@ void* d3_MirrorObject;
 void m_free_debug(void* block);
 unsigned char d3_ObjectMirrorVisible(char* object, char* context);
 
-void d3_TransformDirectionToView(Object*, char*, Vec3*, Vec3*);
+void d3r_CamNormal(Object*, char*, Vec3*, Vec3*);
 void* CreateClippingPlanes4Texture(char* object, char* material);
 void mirror_func(float* points, int count);
 
@@ -170,7 +170,7 @@ unsigned char CalcConvexHullGiftWrap(
 			j = 0;
 			do {
 				if (i != j && flags[i * count + j] == 0) {
-					d3_CalculateTriangleNormal(d3_ZeroVec4, points[i], points[j], normal);
+					vNormal(d3_ZeroVec4, points[i], points[j], normal);
 					k = 0;
 					do {
 						if (k != i && k != j &&
@@ -277,7 +277,7 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 		direction.x = end[0] - start[0];
 		direction.y = end[1] - start[1];
 		direction.z = end[2] - start[2];
-		d3_NormalizeVector(&direction.x);
+		vNormalize(&direction.x);
 		do {
 			for (i = 0; i < edge_count; i += 2) {
 				if (tried[i] == 0 && edges[i] == end) {
@@ -286,12 +286,11 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 					v.x = a[0] - b[0];
 					v.y = a[1] - b[1];
 					v.z = a[2] - b[2];
-					d3_NormalizeVector(&v.x);
+					vNormalize(&v.x);
 					reversed.x = -v.x;
 					reversed.y = -v.y;
 					reversed.z = -v.z;
-					if (CompareVector3WithinTolerance(&direction.x, &v.x, 0.001f) ||
-						CompareVector3WithinTolerance(&direction.x, &reversed.x, 0.001f)) {
+					if (vCmp(&direction.x, &v.x, 0.001f) || vCmp(&direction.x, &reversed.x, 0.001f)) {
 						tried[i] = 1;
 						used[last] = 1;
 						last = i;
@@ -305,12 +304,11 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 					v.x = a[0] - b[0];
 					v.y = a[1] - b[1];
 					v.z = a[2] - b[2];
-					d3_NormalizeVector(&v.x);
+					vNormalize(&v.x);
 					reversed.x = -v.x;
 					reversed.y = -v.y;
 					reversed.z = -v.z;
-					if (CompareVector3WithinTolerance(&direction.x, &v.x, 0.001f) ||
-						CompareVector3WithinTolerance(&direction.x, &reversed.x, 0.001f)) {
+					if (vCmp(&direction.x, &v.x, 0.001f) || vCmp(&direction.x, &reversed.x, 0.001f)) {
 						tried[i] = 1;
 						used[first] = 1;
 						first = i;
@@ -378,7 +376,7 @@ unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsign
 					direction.x = end[0] - start[0];
 					direction.y = end[1] - start[1];
 					direction.z = end[2] - start[2];
-					d3_NormalizeVector(&direction.x);
+					vNormalize(&direction.x);
 					break;
 				}
 			}
@@ -464,7 +462,7 @@ void* CreateClippingPlanes4Texture(char* object, char* material)
 		float* point = points[i];
 
 		for (k = 0; k < point_count; k++) {
-			if (outline[k] == 0 || outline[k] == point || CompareVector3WithinTolerance(outline[k], point, 0.001f)) {
+			if (outline[k] == 0 || outline[k] == point || vCmp(outline[k], point, 0.001f)) {
 				break;
 			}
 		}
@@ -493,7 +491,7 @@ void* CreateClippingPlanes4Texture(char* object, char* material)
 	set->count = frustum->count + outline_count;
 	set->owned = 1;
 	for (i = 0; i < outline_count; i++) {
-		d3_CalculateTriangleNormal(d3_ZeroVec4, outline[i * 2], outline[i * 2 + 1], &set->planes[i].x);
+		vNormal(d3_ZeroVec4, outline[i * 2], outline[i * 2 + 1], &set->planes[i].x);
 		set->planes[i].distance =
 			(set->planes[i].x * outline[i * 2][0] +
 			 (set->planes[i].y * outline[i * 2][1] + set->planes[i].z * outline[i * 2][2]));
@@ -908,7 +906,7 @@ found_material:
 			direction = (Vec3*) (*(char**) (selected_face + 0x10) + 0x2c);
 			camera = d3_ActiveCamera;
 			normal = &context->normal;
-			d3_TransformDirectionToView(object, camera, direction, normal);
+			d3r_CamNormal(object, camera, direction, normal);
 			selected_face = context->face;
 			selected_material = context->material;
 			owner = context->object;

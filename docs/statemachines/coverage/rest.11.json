@@ -256,7 +256,7 @@
     "reason": "Gold switch byte 0x00633450 between hardware and software rendering, rebuilding the scene cache, textures and lighting when it changes after init."
   },
   {
-    "functions": ["d3_SetIdentityMatrix4x4"],
+    "functions": ["vMatIdentity"],
     "verdict": "stateless",
     "reason": "Clears a 4x4 matrix and sets its diagonal to 1."
   },
@@ -443,7 +443,7 @@
     "reason": "Moves one entry of the colour octree heap down until its key is not larger than its children's keys."
   },
   {
-    "functions": ["d3_SignedPlanarAngle"],
+    "functions": ["vGetYAngleBetweenOneWay"],
     "verdict": "stateless",
     "reason": "Returns the signed angle between two vectors projected onto the ground plane."
   },
@@ -522,7 +522,7 @@
     "reason": "Transforms the eight corners of an axis aligned box by a matrix into a shared corner buffer and returns it."
   },
   {
-    "functions": ["d3_TransformDirection"],
+    "functions": ["d3r_WorldNormal"],
     "verdict": "stateless",
     "reason": "Rotates a direction by a node's matrix and every parent's matrix."
   },
@@ -532,27 +532,27 @@
     "reason": "Rotates a direction into world space and then into a reference node's frame unless the node is flagged as already in that frame."
   },
   {
-    "functions": ["d3_TransformDirectionToView"],
+    "functions": ["d3r_CamNormal"],
     "verdict": "stateless",
     "reason": "Gold twin of d3_TransformDirectionToRef using flag byte +0x210 bit 0x80."
   },
   {
-    "functions": ["d3_TransformMeshNormalsToView"],
+    "functions": ["d3r_PNormals"],
     "verdict": "stateless",
     "reason": "Gold function that rotates the source normals of every 0x50 byte mesh vertex into view space."
   },
   {
-    "functions": ["d3_TransformPoint"],
+    "functions": ["d3r_World"],
     "verdict": "stateless",
     "reason": "Transforms a local point to world space through the node and all its parents."
   },
   {
-    "functions": ["d3_TransformPointToRef"],
+    "functions": ["d3r_Cam"],
     "verdict": "stateless",
     "reason": "Transforms a point to world space and then into a reference node's frame unless the node is flagged as already in that frame."
   },
   {
-    "functions": ["d3_TransformToWorldSpace"],
+    "functions": ["d3r_WorldMember"],
     "verdict": "stateless",
     "reason": "Applies an object's own pivot rotation and position to a point and then the parent chain transform."
   },
@@ -567,7 +567,7 @@
     "reason": "Converts a world position and rotation matrix into the parent's local position and Euler angles."
   },
   {
-    "functions": ["d3_TransposeMatrix4x4"],
+    "functions": ["vMatInverse"],
     "verdict": "stateless",
     "reason": "Transposes a 4x4 matrix."
   },
@@ -634,12 +634,12 @@
     "reason": "Walks a scene subtree (or all top level objects) calling a callback with a context for each node whose kind matches, stopping when the callback returns 0."
   },
   {
-    "functions": ["d3_WrapEulerAnglesPi"],
+    "functions": ["vAngleSimplify"],
     "verdict": "stateless",
     "reason": "Reduces two angle triples modulo 2 pi and shifts each angle of the first by one turn when that brings it closer to the second."
   },
   {
-    "functions": ["d3_WrapYawDelta"],
+    "functions": ["vGetYAngleBetween"],
     "verdict": "stateless",
     "reason": "Returns the signed ground plane angle between two vectors, adding 2 pi when it is below -pi."
   },

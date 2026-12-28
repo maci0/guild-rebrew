@@ -39,7 +39,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | New entry (call counter 0) | tick | `!ctx_match` | Entry removed | The character is no longer in the room (scene context) the action was queued for, so the action is dropped. |  | `ch_DeleteAction` | `ch_WalkToRandomDummy:20` |
-| 1 | New entry (call counter 0) | tick | `dummy_found && cell_found` | Entry removed | A walk to a random dummy marker of the room is queued in front of this entry, labeled Walk2RndDummy at +0x70, and this entry leaves the queue. | `walk_inserted = 1` | `d3_SelectSceneContext` `ch_GetPossibleEntryDummy` `d3_TransformPoint` `d3sm_3D2SuperMap` `ch_InsertAction` `ch_DeleteAction` | `ch_WalkToRandomDummy:28` |
+| 1 | New entry (call counter 0) | tick | `dummy_found && cell_found` | Entry removed | A walk to a random dummy marker of the room is queued in front of this entry, labeled Walk2RndDummy at +0x70, and this entry leaves the queue. | `walk_inserted = 1` | `d3_SelectSceneContext` `ch_GetPossibleEntryDummy` `d3r_World` `d3sm_3D2SuperMap` `ch_InsertAction` `ch_DeleteAction` | `ch_WalkToRandomDummy:28` |
 | 2 | New entry (call counter 0) | tick |  | Entry removed | The room has no dummy marker, the character has no supermap, or the marker lies off the supermap, so no walk is queued and the action is dropped. |  | `d3_SelectSceneContext` `ch_GetPossibleEntryDummy` `ch_DeleteAction` | `ch_WalkToRandomDummy:36` |
 
 ## Events

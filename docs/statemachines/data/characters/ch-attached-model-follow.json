@@ -104,7 +104,7 @@
       "actions": [
         "height_mode = 0"
       ],
-      "src": "ch_UpdateTransport:26",
+      "src": "ch_UpdateTransport:25",
       "doc": "The character did not move and no forced update was asked for, so the model stays."
     },
     {
@@ -132,7 +132,7 @@
         "d3_SetObjectAngle",
         "d3sm_3D2SuperMap"
       ],
-      "src": "ch_UpdateTransport:64",
+      "src": "ch_UpdateTransport:63",
       "doc": "The model is placed behind the character on flat ground and keeps its height."
     },
     {
@@ -150,7 +150,7 @@
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
-      "src": "ch_UpdateTransport:76",
+      "src": "ch_UpdateTransport:75",
       "doc": "A forced update places the model and snaps it to the floor height at once."
     },
     {
@@ -168,7 +168,7 @@
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
-      "src": "ch_UpdateTransport:86",
+      "src": "ch_UpdateTransport:85",
       "doc": "The model is placed behind the character and its height eases toward the floor."
     },
     {
@@ -184,13 +184,13 @@
         "d3_SetObjectAngle",
         "d3sm_3D2SuperMap"
       ],
-      "src": "ch_UpdateTransport:89",
+      "src": "ch_UpdateTransport:88",
       "doc": "The model's place is outside the map grid, so it is moved without a height correction."
     }
   ],
   "notes": [
     "The model is turned to face the character.",
-    "On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateTransport:76).",
-    "The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateTransport:76); the code is modeled as written."
+    "On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateTransport:75).",
+    "The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateTransport:75); the code is modeled as written."
   ]
 }

@@ -318,7 +318,7 @@ void he_NotifyOfficeAction(void* setter, void* recipient);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int packet);
 int d3_SelectSceneContext(int, int);
-int d3_TransformPoint(char*, char*, int*);
+int d3r_World(char*, char*, int*);
 void lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, int*);
 int ai_SelectOfficeCandidate(int, unsigned short*, int*, int*);
@@ -4363,7 +4363,7 @@ void amt_calc_zuenfte(unsigned int kind)
 					i++;
 				}
 				if (rec != 0) {
-					d3_TransformPoint(rec, rec + 0x4c, (int*) info.position);
+					d3r_World(rec, rec + 0x4c, (int*) info.position);
 					d3_ComputeObjectYawToTarget(rotation, (int) rec);
 					d3_SelectSceneContext((int) found, 1);
 					strcpy((char*) cand, "gb_");

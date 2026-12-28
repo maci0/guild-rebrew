@@ -43,8 +43,8 @@ typedef struct {
 } Bytes4;
 
 extern float d3_UnitAxisVectors[3];
-void d3_TransformPoint(char*, char*, float*);
-void d3_TransformDirection(char*, float*, float*);
+void d3r_World(char*, char*, float*);
+void d3r_WorldNormal(char*, float*, float*);
 void d3_SetObjectAngle(void*, float*);
 void d3_SetObjectPosition(void*, float*);
 int ch_PlayAnimation(char* e, char* name, int param);
@@ -116,7 +116,7 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 		);
 		return 0;
 	}
-	d3_TransformPoint(*dummy, *dummy + 0x4c, pos);
+	d3r_World(*dummy, *dummy + 0x4c, pos);
 	ch = ch_Load(*file, pos);
 	if (ch != 0) {
 		strcpy(ch + 8, *name);
@@ -124,8 +124,8 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 		rot[0] = 0.0f;
 		rot[1] = 0.0f;
 		rot[2] = 0.0f;
-		d3_TransformDirection(*dummy, d3_UnitAxisVectors, dir);
-		rot[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, dir);
+		d3r_WorldNormal(*dummy, d3_UnitAxisVectors, dir);
+		rot[1] = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, dir);
 		d3_SetObjectAngle(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, rot);
 		d3_SetObjectPosition(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, pos);
 		((CH_CHARACTER_RECORD*) ch)->f_30 = *(int*) (evt_CurrentScript + 0x104);
@@ -885,18 +885,17 @@ char* DummyBlocked(char** dummy, int* range)
 		return 0;
 	}
 	slot_index = 0;
-	d3_TransformPoint(*dummy, *dummy + 0x4c, dummy_position);
+	d3r_World(*dummy, *dummy + 0x4c, dummy_position);
 	for (; slot_index < 0x300; slot_index++) {
 		character = ((char**) ch_Storage.ch_CharacterSlots)[slot_index];
 		if (character != 0 && *(char**) (character + 0x88) == ((char*) d3_ActiveScene) &&
 			*(int*) (character + 0x2c) == evt_ActiveContextId) {
-			if (CompareVector3WithinTolerance((float*) (*(char**) (character + 0x34) + 0x4c), dummy_position, *range)) {
+			if (vCmp((float*) (*(char**) (character + 0x34) + 0x4c), dummy_position, *range)) {
 				blocking_character = ((char**) ch_Storage.ch_CharacterSlots)[slot_index];
 				break;
 			}
 			action = *(char**) (((char**) ch_Storage.ch_CharacterSlots)[slot_index] + 0x128);
-			if (action != 0 && action[9] == 0x2d &&
-				CompareVector3WithinTolerance((float*) (action + 0x134), dummy_position, *range)) {
+			if (action != 0 && action[9] == 0x2d && vCmp((float*) (action + 0x134), dummy_position, *range)) {
 				blocking_character = ((char**) ch_Storage.ch_CharacterSlots)[slot_index];
 				break;
 			}
@@ -949,7 +948,7 @@ int LookAtCharacter(char** character, char** target_character)
 	turn_angles[0] = 0.0f;
 	turn_angles[1] = yaw_radians;
 	turn_angles[2] = 0.0f;
-	d3_WrapEulerAnglesPi(turn_angles, *(char**) (*character + 0x34) + 0x84, wrapped_turn, wrapped_rotation);
+	vAngleSimplify(turn_angles, *(char**) (*character + 0x34) + 0x84, wrapped_turn, wrapped_rotation);
 	actor = *character;
 	turn_angles[0] += *(float*) (*(char**) (actor + 0x34) + 0x84);
 	turn_angles[1] += *(float*) (*(char**) (actor + 0x34) + 0x88);
@@ -973,7 +972,7 @@ int LookAtObject(char** character, char** target_object)
 		);
 		return 1;
 	}
-	d3_TransformPoint(*target_object, *target_object + 0x4c, target_position);
+	d3r_World(*target_object, *target_object + 0x4c, target_position);
 	yaw_degrees = d3_ComputeYawToTarget(*(int*) (*character + 0x34), target_position) * 57.295776f;
 	ch_Action(*character, 7, (int) yaw_degrees, 0);
 	return 0;
@@ -995,13 +994,13 @@ int SetCharacterToDummy(char** character, char** dummy)
 		);
 		return 1;
 	}
-	d3_TransformPoint(*dummy, *dummy + 0x4c, position);
+	d3r_World(*dummy, *dummy + 0x4c, position);
 	ch_SetPosition(*character, position, 1);
 	rotation[0] = 0.0f;
 	rotation[1] = 0.0f;
 	rotation[2] = 0.0f;
-	d3_TransformDirection(*dummy, d3_UnitAxisVectors, dummy_direction);
-	rotation[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, dummy_direction);
+	d3r_WorldNormal(*dummy, d3_UnitAxisVectors, dummy_direction);
+	rotation[1] = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, dummy_direction);
 	d3_SetObjectAngle(*(char**) (*character + 0x34), rotation);
 	return 0;
 }

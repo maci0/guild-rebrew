@@ -8332,12 +8332,12 @@
   {
     "va": 4523744,
     "size": 161,
-    "name": "fcn.004506e0"
+    "name": "d3_ShouldRemovePoints"
   },
   {
     "va": 4523920,
     "size": 184,
-    "name": "fcn.00450790",
+    "name": "d3_GoToFastChunk",
     "extent_history": [
       {
         "old_size": 192,
@@ -8356,22 +8356,22 @@
   {
     "va": 4525488,
     "size": 244,
-    "name": "fcn.00450db0"
+    "name": "FSCalculatePointNormals"
   },
   {
     "va": 4525744,
     "size": 696,
-    "name": "fcn.00450eb0"
+    "name": "FSCalculateObjectSize"
   },
   {
     "va": 4526448,
     "size": 203,
-    "name": "fcn.00451170"
+    "name": "d3_GetFastChunkSize"
   },
   {
     "va": 4526656,
     "size": 3117,
-    "name": "fcn.00451240",
+    "name": "d3_AddFastLoadChunk2BGF",
     "extent_history": [
       {
         "old_size": 3120,
@@ -8501,12 +8501,12 @@
   {
     "va": 4536736,
     "size": 57,
-    "name": "fcn.004539a0"
+    "name": "vInterpolate"
   },
   {
     "va": 4536800,
     "size": 334,
-    "name": "fcn.004539e0",
+    "name": "vGetYAngleBetweenOneWay",
     "extent_history": [
       {
         "old_size": 336,
@@ -8520,12 +8520,12 @@
   {
     "va": 4537136,
     "size": 38,
-    "name": "fcn.00453b30"
+    "name": "vGetYAngleBetween"
   },
   {
     "va": 4537184,
     "size": 483,
-    "name": "fcn.00453b60",
+    "name": "vDir2Matrix",
     "extent_history": [
       {
         "old_size": 496,
@@ -8539,17 +8539,17 @@
   {
     "va": 4537680,
     "size": 188,
-    "name": "fcn.00453d50"
+    "name": "vAngleSimplify"
   },
   {
     "va": 4537872,
     "size": 83,
-    "name": "fcn.00453e10"
+    "name": "Hermite"
   },
   {
     "va": 4537968,
     "size": 84,
-    "name": "fcn.00453e70",
+    "name": "vCmp",
     "extent_history": [
       {
         "old_size": 96,
@@ -8563,42 +8563,42 @@
   {
     "va": 4538064,
     "size": 342,
-    "name": "fcn.00453ed0"
+    "name": "vMatConcenate"
   },
   {
     "va": 4538416,
     "size": 46,
-    "name": "fcn.00454030"
+    "name": "vMatInverse"
   },
   {
     "va": 4538464,
     "size": 1176,
-    "name": "fcn.00454060"
+    "name": "vMatInverseReal"
   },
   {
     "va": 4539648,
     "size": 72,
-    "name": "fcn.00454500"
+    "name": "vMatIdentity"
   },
   {
     "va": 4539728,
     "size": 96,
-    "name": "fcn.00454550"
+    "name": "vNormalize"
   },
   {
     "va": 4539824,
     "size": 198,
-    "name": "fcn.004545b0"
+    "name": "vMatCalculateRotation"
   },
   {
     "va": 4540032,
     "size": 112,
-    "name": "fcn.00454680"
+    "name": "vMatGetAngle"
   },
   {
     "va": 4540144,
     "size": 121,
-    "name": "fcn.004546f0"
+    "name": "vNormal"
   },
   {
     "va": 4540272,
@@ -8843,27 +8843,27 @@
   {
     "va": 4556800,
     "size": 247,
-    "name": "fcn.00458800"
+    "name": "d3r_WorldNormal"
   },
   {
     "va": 4557056,
     "size": 63,
-    "name": "fcn.00458900"
+    "name": "d3r_WorldAngle"
   },
   {
     "va": 4557120,
     "size": 208,
-    "name": "fcn.00458940"
+    "name": "d3r_CamNormal"
   },
   {
     "va": 4557328,
     "size": 254,
-    "name": "fcn.00458a10"
+    "name": "d3r_World"
   },
   {
     "va": 4557584,
     "size": 229,
-    "name": "fcn.00458b10",
+    "name": "d3r_Cam",
     "extent_history": [
       {
         "old_size": 240,
@@ -8877,17 +8877,17 @@
   {
     "va": 4557824,
     "size": 194,
-    "name": "fcn.00458c00"
+    "name": "d3r_WorldMember"
   },
   {
     "va": 4558032,
     "size": 192,
-    "name": "fcn.00458cd0"
+    "name": "MakeRotationMatrixHelper"
   },
   {
     "va": 4558224,
     "size": 193,
-    "name": "fcn.00458d90",
+    "name": "d3r_MakeMatrix",
     "extent_history": [
       {
         "old_size": 208,
@@ -8901,7 +8901,7 @@
   {
     "va": 4558432,
     "size": 811,
-    "name": "fcn.00458e60",
+    "name": "PreparePNormals",
     "extent_history": [
       {
         "old_size": 816,
@@ -8915,12 +8915,12 @@
   {
     "va": 4559248,
     "size": 352,
-    "name": "fcn.00459190"
+    "name": "GetAnimOffsets"
   },
   {
     "va": 4559600,
     "size": 1484,
-    "name": "fcn.004592f0",
+    "name": "d3r_Object",
     "extent_history": [
       {
         "old_size": 1488,
@@ -8934,12 +8934,12 @@
   {
     "va": 4561088,
     "size": 167,
-    "name": "fcn.004598c0"
+    "name": "d3r_PNormals"
   },
   {
     "va": 4561264,
     "size": 303,
-    "name": "d3_TransformMorphNormalsToView",
+    "name": "d3r_AnimPNormals",
     "extent_history": [
       {
         "old_size": 304,
@@ -8953,7 +8953,7 @@
   {
     "va": 4561568,
     "size": 711,
-    "name": "fcn.00459aa0",
+    "name": "d3r_BoundingBox",
     "extent_history": [
       {
         "old_size": 720,

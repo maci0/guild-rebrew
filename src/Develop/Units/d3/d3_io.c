@@ -580,7 +580,7 @@ BGF_OBJ* d3_LoadFastChunk(char* name, char* objectName, char* nametab, int names
 void* d3_LoadOrReuseTexture(char* name, BGF_TEXTURE_STYLE style, unsigned char flags, unsigned char control);
 #endif
 char* d3_LoadAGF();
-void d3_ComputeNodeBoundsBox(void);
+void d3r_BoundingBox(void);
 
 void d3_FreeObjectAnimation(void*);
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
@@ -1093,7 +1093,7 @@ void d3_RecalculateMeshNormals(char* m)
 
 	f = *(Face**) (m + 0x48);
 	for (i = 0; i < *(int*) (m + 0x4c); i++) {
-		d3_CalculateTriangleNormal(
+		vNormal(
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[0]],
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[1]],
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[2]],
@@ -1113,7 +1113,7 @@ void d3_RecalculateMeshNormals(char* m)
 				n[2] += f[i].n.z;
 			}
 		}
-		d3_NormalizeVector(n);
+		vNormalize(n);
 		v[j].n.x = n[0];
 		v[j].n.y = n[1];
 		v[j].n.z = n[2];
@@ -1359,7 +1359,7 @@ void d3_RecalculateAndSmoothMesh(int a, char b)
 {
 	d3_RecalculateObjectBounds((void*) a);
 	if (b != 0) {
-		d3_CalculateMeshNormals((char*) a);
+		FSCalculatePointNormals((char*) a);
 	}
 }
 
@@ -1378,7 +1378,7 @@ void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 	d3_RecalculateObjectBounds(mesh);
 	if (recalculateNormals) {
 #if defined(REBREW_GOLDDETL)
-		((void (*)(StockObjectData*)) d3_CalculateMeshNormals)(mesh);
+		((void (*)(StockObjectData*)) FSCalculatePointNormals)(mesh);
 #else
 		((void (*)(StockObjectData*)) d3_RecalculateMeshNormals)(mesh);
 #endif
@@ -1788,21 +1788,21 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
-	d3_AddFLChunk(buf, d3_CheckVfsHeaderFlag(buf));
+	d3_AddFastLoadChunk2BGF(buf, d3_ShouldRemovePoints(buf));
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
 #else
-	ok = d3_CheckVfsHeaderFlag(buf);
+	ok = d3_ShouldRemovePoints(buf);
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		obj->recalculated = ok == 0;
 		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
-	d3_AddFLChunk(buf, ok);
+	d3_AddFastLoadChunk2BGF(buf, ok);
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		obj->recalculated = ok == 0;
@@ -1868,7 +1868,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		if (hdr.flags == 0) {
 			for (i = 0; i < hdr.anzahl_poi; i++) {
 				for (j = 0; j < hdr.anzahl_poi;) {
-					if (i != j && CompareVector3WithinTolerance(hdr.poi[i].pos, hdr.poi[j].pos, 0.001f)) {
+					if (i != j && vCmp(hdr.poi[i].pos, hdr.poi[j].pos, 0.001f)) {
 						for (k = 0; k < hdr.anzahl_pol; k++) {
 							for (n = 0; n < 3; n++) {
 								if (hdr.pol[k].ecken[n] == j) {
@@ -2267,7 +2267,7 @@ float d3_GetModelRadius(int unused, char* node)
 }
 
 #if defined(REBREW_GOLD)
-void d3_TransformMeshNormalsToView(char* object, char* mesh);
+void d3r_PNormals(char* object, char* mesh);
 #endif
 
 /* ADDRESS: GOLD 0x0044df40 */
@@ -2303,10 +2303,10 @@ char* d3_LoadCachedModel(char* path, char* name)
 			}
 			model->release = (void*) RELEASE_MODEL;
 #ifdef REBREW_GOLD
-			model->transform_normals = (void*) d3_TransformMeshNormalsToView;
-			model->blend_vertices = (void*) d3_BlendObjectMorphVertices;
+			model->transform_normals = (void*) d3r_PNormals;
+			model->blend_vertices = (void*) d3r_Object;
 #endif
-			model->compute_bounds = (void*) d3_ComputeNodeBoundsBox;
+			model->compute_bounds = (void*) d3r_BoundingBox;
 			model->get_radius = (void*) d3_GetModelRadius;
 		}
 		else if (loaded_set != 0) {

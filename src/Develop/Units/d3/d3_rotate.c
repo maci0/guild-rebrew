@@ -19,7 +19,7 @@
 #define OBJECT_WORLD_SPACE_FLAG 0x20
 #endif
 
-/* GOLD twin of GOLDTL d3_TransformDirection: the parent link sits at 0x1f8, not 0x1fc. */
+/* GOLD twin of GOLDTL d3r_WorldNormal: the parent link sits at 0x1f8, not 0x1fc. */
 /* The per-parent temporary is a 16-byte vector; with a 12-byte one or a float
  * array c2 keeps all three results on the x87 stack and drops the frame. */
 typedef struct D3_XFORM_NODE {
@@ -155,7 +155,7 @@ typedef struct {
 	char animated;
 } D3_BOUNDS_MESH;
 
-void d3_BuildViewMatrix(int source, char* view, int flags, float* out);
+void d3r_MakeMatrix(int source, char* view, int flags, float* out);
 #else
 typedef struct {
 	float m[4][4];
@@ -183,18 +183,18 @@ typedef struct {
 	char animated;
 } D3_BOUNDS_NODE;
 
-void d3_ComposeNodeMatrix(int, int, float*, float*);
-void d3_TransformDirection(D3_DIR_XFORM_NODE* node, float* in, float* out);
-void d3_TransformPoint(char* object, float* in, float* out);
-void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out);
+void MakeRotationMatrixHelper(int, int, float*, float*);
+void d3r_WorldNormal(D3_DIR_XFORM_NODE* node, float* in, float* out);
+void d3r_World(char* object, float* in, float* out);
+void d3r_MakeMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out);
 void d3_ComposeObserverMatrix(char* node, char* observer, int flag, D3_MAT4X4* out);
-int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix);
+int d3r_BoundingBox(int unused, int node, float* matrix);
 #endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458800 */
 /* ADDRESS: GOLDDE 0x00458810 */
-void d3_TransformDirection(D3_XFORM_NODE* n, float* in, float* out)
+void d3r_WorldNormal(D3_XFORM_NODE* n, float* in, float* out)
 {
 	D3_XFORM_NODE* p;
 	D3_XFORM_VEC4 t;
@@ -217,7 +217,7 @@ void d3_TransformDirection(D3_XFORM_NODE* n, float* in, float* out)
 #else
 /* ADDRESS: GOLDTL 0x00455140 */
 /* ADDRESS: GOLDDETL 0x0044a9f0 */
-void d3_TransformDirection(D3_DIR_XFORM_NODE* node, float* in, float* out)
+void d3r_WorldNormal(D3_DIR_XFORM_NODE* node, float* in, float* out)
 {
 	D3_DIR_XFORM_NODE* p;
 	D3_XFORM_VEC4 t;
@@ -242,19 +242,18 @@ void d3_TransformDirection(D3_DIR_XFORM_NODE* node, float* in, float* out)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458900 */
 /* ADDRESS: GOLDDE 0x00458910 */
-void d3_GetObjectEulerRotation(void* obj, int out_angles)
+void d3r_WorldAngle(void* obj, int out_angles)
 {
 	char view_matrix[0x40];
 
-	((
-		void (*)(void*, char*, int, void*)
-	) d3_BuildViewMatrix)(obj, (*(unsigned char*) ((char*) obj + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 1, view_matrix);
-	((void (*)(void*, int)) d3_MatrixToEulerAngles)(view_matrix, out_angles);
+	((void (*)(void*, char*, int, void*))
+		 d3r_MakeMatrix)(obj, (*(unsigned char*) ((char*) obj + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 1, view_matrix);
+	((void (*)(void*, int)) vMatGetAngle)(view_matrix, out_angles);
 }
 
 #else
 /* ADDRESS: GOLDDETL 0x0044aaf0 */
-void d3_GetObjectEulerRotation(void* obj, int out_angles)
+void d3r_WorldAngle(void* obj, int out_angles)
 {
 	char view_matrix[0x40];
 
@@ -264,25 +263,25 @@ void d3_GetObjectEulerRotation(void* obj, int out_angles)
 		1,
 		view_matrix
 	);
-	((void (*)(void*, int)) d3_MatrixToEulerAngles)(view_matrix, out_angles);
+	((void (*)(void*, int)) vMatGetAngle)(view_matrix, out_angles);
 }
 
 #endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLDDE 0x00458950 */
-void d3_TransformDirectionToView(char* o, char* ref, Vec3* v, Vec3* out)
+void d3r_CamNormal(char* o, char* ref, Vec3* v, Vec3* out)
 {
 	float t[4];
 
 	if ((o[0x210] & 0x80) == 0 && ref != 0) {
-		d3_TransformDirection((D3_XFORM_NODE*) o, (float*) v, t);
+		d3r_WorldNormal((D3_XFORM_NODE*) o, (float*) v, t);
 		out->x = t[0] * *(float*) (ref + 0x18c) + t[1] * *(float*) (ref + 0x19c) + t[2] * *(float*) (ref + 0x1ac);
 		out->y = t[0] * *(float*) (ref + 0x190) + t[1] * *(float*) (ref + 0x1a0) + t[2] * *(float*) (ref + 0x1b0);
 		out->z = t[0] * *(float*) (ref + 0x194) + t[1] * *(float*) (ref + 0x1a4) + t[2] * *(float*) (ref + 0x1b4);
 	}
 	else {
-		d3_TransformDirection((D3_XFORM_NODE*) o, (float*) v, (float*) out);
+		d3r_WorldNormal((D3_XFORM_NODE*) o, (float*) v, (float*) out);
 	}
 }
 
@@ -293,13 +292,13 @@ void d3_TransformDirectionToRef(char* node, char* ref, Vec3* dir, Vec3* out)
 	float t[4];
 
 	if ((node[0x214] & 0x20) == 0 && ref != 0) {
-		d3_TransformDirection((D3_DIR_XFORM_NODE*) node, (float*) dir, t);
+		d3r_WorldNormal((D3_DIR_XFORM_NODE*) node, (float*) dir, t);
 		out->x = t[0] * *(float*) (ref + 0x18c) + t[1] * *(float*) (ref + 0x19c) + t[2] * *(float*) (ref + 0x1ac);
 		out->y = t[0] * *(float*) (ref + 0x190) + t[1] * *(float*) (ref + 0x1a0) + t[2] * *(float*) (ref + 0x1b0);
 		out->z = t[0] * *(float*) (ref + 0x194) + t[1] * *(float*) (ref + 0x1a4) + t[2] * *(float*) (ref + 0x1b4);
 	}
 	else {
-		d3_TransformDirection((D3_DIR_XFORM_NODE*) node, (float*) dir, (float*) out);
+		d3r_WorldNormal((D3_DIR_XFORM_NODE*) node, (float*) dir, (float*) out);
 	}
 }
 
@@ -308,7 +307,7 @@ void d3_TransformDirectionToRef(char* node, char* ref, Vec3* dir, Vec3* out)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458a10 */
 /* ADDRESS: GOLDDE 0x00458a20 */
-void d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
+void d3r_World(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
 {
 	float x;
 	float y;
@@ -341,7 +340,7 @@ void d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
 #else
 /* ADDRESS: GOLDTL 0x00455350 */
 /* ADDRESS: GOLDDETL 0x0044ac00 */
-void d3_TransformPoint(char* object, float* in, float* out)
+void d3r_World(char* object, float* in, float* out)
 {
 	Node* n;
 	float x;
@@ -377,15 +376,15 @@ void d3_TransformPoint(char* object, float* in, float* out)
 /* ADDRESS: GOLD 0x00458b10 */
 /* ADDRESS: GOLDDETL 0x0044ad00 */
 /* ADDRESS: GOLDDE 0x00458b20 */
-void d3_TransformPointToRef(char* node, char* ref, Vec3* point, Vec3* out)
+void d3r_Cam(char* node, char* ref, Vec3* point, Vec3* out)
 {
 	float t[4];
 
 	if ((node[OBJECT_FLAGS_OFF] & OBJECT_WORLD_SPACE_FLAG) == 0 && ref != 0) {
 #if defined(REBREW_GOLD)
-		d3_TransformPoint((D3_OBJECT_VIEW_GOLD*) node, (const float*) point, t);
+		d3r_World((D3_OBJECT_VIEW_GOLD*) node, (const float*) point, t);
 #else
-		d3_TransformPoint(node, (float*) point, t);
+		d3r_World(node, (float*) point, t);
 #endif
 		t[0] -= *(float*) (ref + 0x4c);
 		t[1] -= *(float*) (ref + 0x50);
@@ -399,16 +398,16 @@ void d3_TransformPointToRef(char* node, char* ref, Vec3* point, Vec3* out)
 	}
 	else {
 #if defined(REBREW_GOLD)
-		d3_TransformPoint((D3_OBJECT_VIEW_GOLD*) node, (const float*) point, (float*) out);
+		d3r_World((D3_OBJECT_VIEW_GOLD*) node, (const float*) point, (float*) out);
 #else
-		d3_TransformPoint(node, (float*) point, (float*) out);
+		d3r_World(node, (float*) point, (float*) out);
 #endif
 	}
 }
 
 /* ADDRESS: GOLDDETL 0x0044adf0 */
 /* ADDRESS: GOLDDE 0x00458c10 */
-void d3_TransformToWorldSpace(char* o, float* v, float* out)
+void d3r_WorldMember(char* o, float* v, float* out)
 {
 	float t[4];
 	float a;
@@ -428,9 +427,9 @@ void d3_TransformToWorldSpace(char* o, float* v, float* out)
 	t[1] += *(float*) (o + 0x50);
 	t[2] += *(float*) (o + 0x54);
 #if defined(REBREW_GOLD)
-	d3_TransformPoint((D3_OBJECT_VIEW_GOLD*) o, t, out);
+	d3r_World((D3_OBJECT_VIEW_GOLD*) o, t, out);
 #else
-	d3_TransformPoint(o, t, out);
+	d3r_World(o, t, out);
 #endif
 }
 
@@ -440,7 +439,7 @@ void d3_TransformToWorldSpace(char* o, float* v, float* out)
  * translation of m and the pivot (+0x1bc) is position - offset + base. */
 /* ADDRESS: GOLD 0x00458cd0 */
 /* ADDRESS: GOLDDE 0x00458ce0 */
-void d3_ComposeNodeMatrix(D3_OBJECT_VIEW_GOLD* o, int flags, float* m, float* out)
+void MakeRotationMatrixHelper(D3_OBJECT_VIEW_GOLD* o, int flags, float* m, float* out)
 {
 	float t[16];
 	char* parent;
@@ -460,11 +459,11 @@ void d3_ComposeNodeMatrix(D3_OBJECT_VIEW_GOLD* o, int flags, float* m, float* ou
 		o->matrixTranslationZ.f32 = o->positionZ.f32 - o->transformOffsetZ.f32 + o->positionOffsetZ.f32;
 	}
 	if (parent != 0) {
-		d3_MultiplyAffineMatrices(m, (float*) (((char*) o) + 0x18c), t);
-		d3_ComposeNodeMatrix((D3_OBJECT_VIEW_GOLD*) parent, flags, t, out);
+		vMatConcenate(m, (float*) (((char*) o) + 0x18c), t);
+		MakeRotationMatrixHelper((D3_OBJECT_VIEW_GOLD*) parent, flags, t, out);
 	}
 	else {
-		d3_MultiplyAffineMatrices(m, (float*) (((char*) o) + 0x18c), out);
+		vMatConcenate(m, (float*) (((char*) o) + 0x18c), out);
 	}
 }
 
@@ -476,7 +475,7 @@ void d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* poin
 	float t[4];
 
 	if ((node[0x214] & 0x20) == 0 && ref != 0) {
-		d3_TransformToWorldSpace(node, point, t);
+		d3r_WorldMember(node, point, t);
 		t[0] -= ref->positionX.f32;
 		t[1] -= ref->positionY.f32;
 		t[2] -= ref->positionZ.f32;
@@ -488,7 +487,7 @@ void d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* poin
 		out[2] = t[0] * ref->transformXZ + t[1] * ref->transformYZ + t[2] * ref->transformZZ;
 	}
 	else {
-		d3_TransformToWorldSpace(node, point, out);
+		d3r_WorldMember(node, point, out);
 	}
 }
 
@@ -497,30 +496,30 @@ void d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* poin
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458d90 */
 /* ADDRESS: GOLDDE 0x00458da0 */
-void d3_BuildViewMatrix(int source, char* view, int flags, float* out)
+void d3r_MakeMatrix(int source, char* view, int flags, float* out)
 {
 	float identity[16];
 	float transform[16];
 
-	d3_SetIdentityMatrix4x4(identity);
+	vMatIdentity(identity);
 	if (view != 0) {
-		((void (*)(int, int, float*, float*)) d3_ComposeNodeMatrix)(source, flags, identity, transform);
+		((void (*)(int, int, float*, float*)) MakeRotationMatrixHelper)(source, flags, identity, transform);
 		transform[12] -= *(float*) (view + 0x4c);
 		transform[13] -= *(float*) (view + 0x50);
 		transform[14] -= *(float*) (view + 0x54);
 		transform[12] -= *(float*) (view + 0x78);
 		transform[13] -= *(float*) (view + 0x7c);
 		transform[14] -= *(float*) (view + 0x80);
-		d3_MultiplyAffineMatrices(transform, (float*) (view + 0x18c), out);
+		vMatConcenate(transform, (float*) (view + 0x18c), out);
 	}
 	else {
-		((void (*)(int, int, float*, float*)) d3_ComposeNodeMatrix)(source, flags, identity, out);
+		((void (*)(int, int, float*, float*)) MakeRotationMatrixHelper)(source, flags, identity, out);
 	}
 }
 #else
 /* ADDRESS: GOLDTL 0x00455700 */
 /* ADDRESS: GOLDDETL 0x0044aec0 */
-void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out)
+void d3r_MakeMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out)
 {
 	float tmp[16];
 	char* parent;
@@ -541,7 +540,7 @@ void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* o
 	}
 	if (parent != 0) {
 		D3DXMatrixMultiply(tmp, mat, (float*) (((char*) node) + 0x18c));
-		d3_BuildViewMatrix((D3_OBJECT_VIEW_TL*) parent, flag, tmp, out);
+		d3r_MakeMatrix((D3_OBJECT_VIEW_TL*) parent, flag, tmp, out);
 	}
 	else {
 		D3DXMatrixMultiply(out, mat, (float*) (((char*) node) + 0x18c));
@@ -554,7 +553,7 @@ void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* o
 /* Inferred name: environment UVs from static or active morph normals. */
 /* ADDRESS: GOLD 0x00458e60 */
 /* ADDRESS: GOLDDE 0x00458e70 */
-void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
+void PreparePNormals(char* object, char* mesh)
 {
 	float matrix[16];
 	float viewNormal[4];
@@ -585,7 +584,7 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	if (i >= count) {
 		return;
 	}
-	d3_BuildViewMatrix((int) object, (char*) (object[0x210] & 0x80 ? 0 : d3_ActiveCamera), 1, matrix);
+	d3r_MakeMatrix((int) object, (char*) (object[0x210] & 0x80 ? 0 : d3_ActiveCamera), 1, matrix);
 	slot = d3_SelectBaseMorphSlot(mesh);
 	if (slot != 0) {
 		frame = *(char**) (*(char**) (slot + 0x68) + 0x15c) + *(int*) slot * 0xc0;
@@ -605,7 +604,7 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 					reflected[0] = factor * viewNormal[0] + *(float*) vertex;
 					reflected[1] = factor * viewNormal[1] + *(float*) (vertex + 4);
 					reflected[2] = factor * viewNormal[2] + *(float*) (vertex + 8);
-					d3_NormalizeVector(reflected);
+					vNormalize(reflected);
 					*(float*) (vertex + 0x20) = (reflected[0] + 1.0f) * 0.5f;
 					*(float*) (vertex + 0x24) = (reflected[1] + 1.0f) * 0.5f;
 				}
@@ -626,7 +625,7 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 			reflected[0] = factor * viewNormal[0] + *(float*) vertex;
 			reflected[1] = factor * viewNormal[1] + *(float*) (vertex + 4);
 			reflected[2] = factor * viewNormal[2] + *(float*) (vertex + 8);
-			d3_NormalizeVector(reflected);
+			vNormalize(reflected);
 			*(float*) (vertex + 0x20) = (reflected[0] + 1.0f) * 0.5f;
 			*(float*) (vertex + 0x24) = (reflected[1] + 1.0f) * 0.5f;
 		}
@@ -672,7 +671,7 @@ typedef struct MORPH_LAYER {
 
 /* ADDRESS: GOLD 0x00459190 */
 /* ADDRESS: GOLDDE 0x004591a0 */
-void d3_CalcMorphFrameWeights(MORPH_LAYER* layer, float* next_weight, float* weight)
+void GetAnimOffsets(MORPH_LAYER* layer, float* next_weight, float* weight)
 {
 	MORPH_ANIM* an;
 	float step;
@@ -730,7 +729,7 @@ void d3_CalcMorphFrameWeights(MORPH_LAYER* layer, float* next_weight, float* wei
 /* Inferred name: blend position deltas, transform, then generate environment UVs. */
 /* ADDRESS: GOLD 0x004592f0 */
 /* ADDRESS: GOLDDE 0x00459300 */
-void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
+void d3r_Object(char* object, char* mesh, float* matrix)
 {
 	char* current;
 	char* next;
@@ -820,7 +819,7 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 					f = MORPH_SLOT[layer].amount;
 					bias1[2] = f * bias1[2];
 				}
-				d3_CalcMorphFrameWeights((MORPH_LAYER*) &MORPH_SLOT[layer], &nextWeight, &currentWeight);
+				GetAnimOffsets((MORPH_LAYER*) &MORPH_SLOT[layer], &nextWeight, &currentWeight);
 				if (first) {
 					vertex = *(char**) mesh;
 					for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
@@ -983,20 +982,20 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 			}
 		}
 	}
-	d3_GenerateEnvironmentTexCoords(object, mesh);
+	PreparePNormals(object, mesh);
 }
 
 /* Inferred name: view-space normals in native 0x50-byte vertex records. */
 /* ADDRESS: GOLD 0x004598c0 */
 /* ADDRESS: GOLDDE 0x004598d0 */
-void d3_TransformMeshNormalsToView(char* object, char* mesh)
+void d3r_PNormals(char* object, char* mesh)
 {
 	float matrix[16];
 	char* vertex;
 	float* source;
 	int i;
 
-	d3_BuildViewMatrix((int) object, (*(unsigned char*) (object + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0, matrix);
+	d3r_MakeMatrix((int) object, (*(unsigned char*) (object + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0, matrix);
 	vertex = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 		source = *(float**) (vertex + 0x48);
@@ -1010,7 +1009,7 @@ void d3_TransformMeshNormalsToView(char* object, char* mesh)
  * or through the model's own routine when there is no morph frame. */
 /* ADDRESS: GOLD 0x00459970 */
 /* ADDRESS: GOLDDE 0x00459980 */
-void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame)
+void d3r_AnimPNormals(char* object, char* mesh, char* morph_frame)
 {
 	D3_LIT_VERTEX* vertex;
 	float x;
@@ -1023,7 +1022,7 @@ void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame)
 		(*(void (**)(char*, char*))(*(char**) (mesh + 0x10) + 0x1ec))(object, mesh);
 		return;
 	}
-	d3_BuildViewMatrix((int) object, (object[0x210] & 0x80) ? 0 : d3_ActiveCamera, 1, m);
+	d3r_MakeMatrix((int) object, (object[0x210] & 0x80) ? 0 : d3_ActiveCamera, 1, m);
 	vertex = *(D3_LIT_VERTEX**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++) {
 		x = ((*(unsigned char**) (morph_frame + 0xb8))[3 * i] - 128.0f) * (1.0f / 127.5f);
@@ -1039,7 +1038,7 @@ void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame)
 /* Transforms the eight bounds corners of the mesh and returns the first. */
 /* ADDRESS: GOLD 0x00459aa0 */
 /* ADDRESS: GOLDDE 0x00459ab0 */
-D3_BOUNDS_VERTEX* d3_ComputeNodeBoundsBox(char* object, D3_BOUNDS_MESH* n, float* matrix)
+D3_BOUNDS_VERTEX* d3r_BoundingBox(char* object, D3_BOUNDS_MESH* n, float* matrix)
 {
 	float corners[8][4];
 	D3_BOUNDS_BOX box;
@@ -1144,7 +1143,7 @@ void d3_ComposeObserverMatrix(char* node, char* observer, int flag, D3_MAT4X4* o
 		id.m[3][0] = id.m[3][1] = id.m[3][2] = 0.0f;
 	id.m[0][0] = id.m[1][1] = id.m[2][2] = id.m[3][3] = 1.0f;
 	if (observer != 0) {
-		((void (*)(char*, int, D3_MAT4X4*, D3_MAT4X4*)) d3_BuildViewMatrix)(node, flag, &id, &tmp);
+		((void (*)(char*, int, D3_MAT4X4*, D3_MAT4X4*)) d3r_MakeMatrix)(node, flag, &id, &tmp);
 		tmp.m[3][0] -= *(float*) (observer + 0x4c);
 		tmp.m[3][1] -= *(float*) (observer + 0x50);
 		tmp.m[3][2] -= *(float*) (observer + 0x54);
@@ -1154,13 +1153,13 @@ void d3_ComposeObserverMatrix(char* node, char* observer, int flag, D3_MAT4X4* o
 		D3DXMatrixMultiply((float*) out, (float*) &tmp, (float*) (observer + 0x18c));
 	}
 	else {
-		((void (*)(char*, int, D3_MAT4X4*, D3_MAT4X4*)) d3_BuildViewMatrix)(node, flag, &id, out);
+		((void (*)(char*, int, D3_MAT4X4*, D3_MAT4X4*)) d3r_MakeMatrix)(node, flag, &id, out);
 	}
 }
 
 /* ADDRESS: GOLDTL 0x00455910 */
 /* ADDRESS: GOLDDETL 0x0044b0d0 */
-int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix)
+int d3r_BoundingBox(int unused, int node, float* matrix)
 {
 	D3_BOUNDS_VEC4 corners[8];
 	D3_BOUNDS_BOX box;

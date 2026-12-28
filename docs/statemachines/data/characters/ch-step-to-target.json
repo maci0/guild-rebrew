@@ -144,7 +144,7 @@
         "steps--"
       ],
       "calls": [
-        "d3_NormalizeVector",
+        "vNormalize",
         "d3_SetObjectPostCenter"
       ],
       "src": "ch_StepToTargetPosition:37",

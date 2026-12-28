@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No offset pending | separate | `neighbors && cell_walkable` | Offset pending | A neighbor stands too close and the cell in the push direction is free, so a push is stored. | `applied = 0` | `CompareVector3WithinTolerance` `d3_NormalizeVector` `d3sm_3D2SuperMap` | `0x00402f62` |
+| 0 | No offset pending | separate | `neighbors && cell_walkable` | Offset pending | A neighbor stands too close and the cell in the push direction is free, so a push is stored. | `applied = 0` | `vCmp` `vNormalize` `d3sm_3D2SuperMap` | `0x00402f62` |
 | 1 | Offset pending | separate | `neighbors && cell_walkable` | Offset pending | The character is still too close to a neighbor, so the stored push is replaced by a new one. |  |  | `0x00402f62` |
 | 2 | Offset pending | separate | `neighbors` | No offset pending | The flag is set and cleared again because the target cell is not walkable. |  |  | `0x00402fcd` |
 | 3 | No offset pending | separate |  | No offset pending | Nobody is too close, or the push would lead into a blocked cell, so nothing is stored. |  |  | `0x00402d17` |

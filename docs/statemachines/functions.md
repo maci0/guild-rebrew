@@ -1655,6 +1655,7 @@ Game functions cited as the source of a machine.
 | `d3_GetObjectMesh` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
 | `d3_GetTerrainSurfaceType` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | RELOC |
 | `d3_GetTextureMemorySize` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
+| `d3_GoToFastChunk` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
 | `d3_HandleCameraLevelKey` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `d3_HandleDebugCameraHotkeys` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | native | EXACT |
 | `d3_HandleDebugCameraHotkeys` | [Debug render hotkeys](machines/engine3d/d3-debug-camera-hotkeys.md) | native | EXACT |
@@ -3463,7 +3464,6 @@ Game functions cited as the source of a machine.
 | `vfs_mopen` | [Open mode letters](machines/runtime/runtime-vfs-open-mode-flags.md) | source | EXACT |
 | `vfs_mopen` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |
 | `vfs_mopen` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | native | EXACT |
-| `vfs_OpenFastChunk` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
 | `vfs_ReadDir` | [Mount of one path](machines/runtime/runtime-vfs-mount-path.md) | source | EXACT |
 | `vfs_RemoveFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
 | `vfs_RemoveFile` | [File entry source override](machines/runtime/runtime-vfs-file-entry-override.md) | source | EXACT |

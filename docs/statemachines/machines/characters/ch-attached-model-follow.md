@@ -45,12 +45,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Cache equals character position | owner-moved |  | Character moved since the last update | The character moved away from the position the model was last placed for. |  |  | `ch_UpdateTransport:24` |
 | 1 | Character moved since the last update | owner-moved |  | Character moved since the last update | The character moved again before the model caught up. |  |  | `ch_UpdateTransport:24` |
-| 2 | Cache equals character position | update | `!has_record \|\| !force` | Cache equals character position | The character did not move and no forced update was asked for, so the model stays. | `height_mode = 0` |  | `ch_UpdateTransport:26` |
+| 2 | Cache equals character position | update | `!has_record \|\| !force` | Cache equals character position | The character did not move and no forced update was asked for, so the model stays. | `height_mode = 0` |  | `ch_UpdateTransport:25` |
 | 3 | Character moved since the last update | update | `!has_record` | Character moved since the last update | The character pulls nothing, so there is no model to move. | `height_mode = 0` |  | `ch_UpdateTransport:21` |
-| 4 | any state | update | `cell_found && plain_cell` | Cache equals character position | The model is placed behind the character on flat ground and keeps its height. | `height_mode = 0` | `d3_SetObjectPosition` `d3_ComputeYawToTarget` `d3_SetObjectAngle` `d3sm_3D2SuperMap` | `ch_UpdateTransport:64` |
-| 5 | any state | update | `cell_found && force` | Cache equals character position | A forced update places the model and snaps it to the floor height at once. | `height_mode = 1` | `d3_SetObjectPosition` `d3_ComputeYawToTarget` `d3_SetObjectAngle` `d3sm_3D2SuperMap` `d3_GetFloorHeight` | `ch_UpdateTransport:76` |
-| 6 | any state | update | `cell_found` | Cache equals character position | The model is placed behind the character and its height eases toward the floor. | `height_mode = 2` | `d3_SetObjectPosition` `d3_ComputeYawToTarget` `d3_SetObjectAngle` `d3sm_3D2SuperMap` `d3_GetFloorHeight` | `ch_UpdateTransport:86` |
-| 7 | any state | update |  | Cache equals character position | The model's place is outside the map grid, so it is moved without a height correction. | `height_mode = 0` | `d3_SetObjectPosition` `d3_ComputeYawToTarget` `d3_SetObjectAngle` `d3sm_3D2SuperMap` | `ch_UpdateTransport:89` |
+| 4 | any state | update | `cell_found && plain_cell` | Cache equals character position | The model is placed behind the character on flat ground and keeps its height. | `height_mode = 0` | `d3_SetObjectPosition` `d3_ComputeYawToTarget` `d3_SetObjectAngle` `d3sm_3D2SuperMap` | `ch_UpdateTransport:63` |
+| 5 | any state | update | `cell_found && force` | Cache equals character position | A forced update places the model and snaps it to the floor height at once. | `height_mode = 1` | `d3_SetObjectPosition` `d3_ComputeYawToTarget` `d3_SetObjectAngle` `d3sm_3D2SuperMap` `d3_GetFloorHeight` | `ch_UpdateTransport:75` |
+| 6 | any state | update | `cell_found` | Cache equals character position | The model is placed behind the character and its height eases toward the floor. | `height_mode = 2` | `d3_SetObjectPosition` `d3_ComputeYawToTarget` `d3_SetObjectAngle` `d3sm_3D2SuperMap` `d3_GetFloorHeight` | `ch_UpdateTransport:85` |
+| 7 | any state | update |  | Cache equals character position | The model's place is outside the map grid, so it is moved without a height correction. | `height_mode = 0` | `d3_SetObjectPosition` `d3_ComputeYawToTarget` `d3_SetObjectAngle` `d3sm_3D2SuperMap` | `ch_UpdateTransport:88` |
 
 ## Events
 
@@ -78,5 +78,5 @@ stateDiagram-v2
 ## Notes
 
 - The model is turned to face the character.
-- On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateTransport:76).
-- The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateTransport:76); the code is modeled as written.
+- On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateTransport:75).
+- The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateTransport:75); the code is modeled as written.

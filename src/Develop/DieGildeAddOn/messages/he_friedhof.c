@@ -305,7 +305,7 @@ int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out);
 EVT_SCRIPT_RECORD* evt_FindScriptById(int);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
 void d3_SelectSceneContext(int, int);
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 void evt_CallScriptFunction(char* o, int n, ...);
 void evt_RequestScriptExit(char*);
 extern float gv_GraveOwnerShare[];
@@ -2018,7 +2018,7 @@ void he_UpdateNecromancerFog(char* u)
 	o->f_4 = ((HE_ACTION_RECORD*) u)->f_10;
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	d3_TransformPoint(e->scene_object.p, e->scene_object.p + 0x4c, pos);
+	d3r_World(e->scene_object.p, e->scene_object.p + 0x4c, pos);
 	pos[1] += 500.0f;
 	evt_CallScriptFunction((char*) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
 	o->f_104 = 0;

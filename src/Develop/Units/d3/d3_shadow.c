@@ -643,8 +643,8 @@ long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int,
 #endif
 extern float d3_UnitAxisVectors[3];
 void d3_UpdateObjectMatrices(char*, char*, int);
-void d3_TransformPoint(char*, void*, void*);
-void d3_TransformDirection(char*, float*, D3_SHADOW_PROJ_VEC4*);
+void d3r_World(char*, void*, void*);
+void d3r_WorldNormal(char*, float*, D3_SHADOW_PROJ_VEC4*);
 unsigned char d3_IsBBoxVisible(float*, int, int);
 extern int d3s_ShadowsDrawn;
 extern void* dd_LockedPixels;
@@ -1459,7 +1459,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 
 	res = 0.0f;
 	found = 0;
-	d3_TransformPoint((char*) o, &o->x4c, &pos);
+	d3r_World((char*) o, &o->x4c, &pos);
 	if (o->parent != 0) {
 		for (p = o->parent; p != 0; p = p->parent) {
 			if ((p->flags & 4) && p->ov != 0) {
@@ -1536,7 +1536,7 @@ void d3_RenderObjectShadowMap(
 	maxZ = -1e+10f;
 	maxX = -1e+10f;
 	if (*(char*) &decal[0x1f] != 0) {
-		d3_TransformPoint(obj, (int*) ((char*) obj + 0x4c), pt);
+		d3r_World(obj, (int*) ((char*) obj + 0x4c), pt);
 		planeY += 3.0f;
 		minX = pt[0] - 16.0f;
 		maxX = pt[0] + 16.0f;
@@ -1810,19 +1810,19 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		if (m->f11f4 > 0 && m->f11f0 > 0) {
 			p1 = m->shadow_mesh;
 		}
-		d3_TransformPoint((char*) other, (float*) ((char*) other + 0x4c), vb);
+		d3r_World((char*) other, (float*) ((char*) other + 0x4c), vb);
 		if ((other->flags & NODE_DIRECTIONAL_LIGHT) != 0) {
 			tol = 0.01f;
-			((void (*)(char*, float*, float*)) d3_TransformDirection)((char*) other, d3_UnitAxisVectors, va);
+			((void (*)(char*, float*, float*)) d3r_WorldNormal)((char*) other, d3_UnitAxisVectors, va);
 		}
 		else {
 			tol = 1.0f;
-			d3_TransformPoint((char*) node, (float*) ((char*) node + 0x4c), vc);
+			d3r_World((char*) node, (float*) ((char*) node + 0x4c), vc);
 			va[0] = vc[0] - vb[0];
 			va[1] = vc[1] - vb[1];
 			va[2] = vc[2] - vb[2];
 		}
-		r = CompareVector3WithinTolerance(va, (float*) &rec->f1c, tol);
+		r = vCmp(va, (float*) &rec->f1c, tol);
 		b = (r != 0 && q->f4a0 == 0) ? 0 : 1;
 		if (grid != 0) {
 			unsigned char mx;
@@ -2297,8 +2297,8 @@ void d3_ProjectNodeShadows(char* node)
 		if (ctx == 0) {
 			break;
 		}
-		d3_TransformPoint(s, s + 0x4c, &position);
-		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
+		d3r_World(s, s + 0x4c, &position);
+		d3r_WorldNormal(s, d3_UnitAxisVectors, &direction);
 		h = ((float (*)(char*, char*, char*)) d3_GetShadowPlaneHeight)(node, ctx, s);
 		base = (*(float* (**)(char*, char*, char*) )(*(char**) (ctx + 0x10) + 0x1f4))(
 			node,
@@ -2356,8 +2356,8 @@ void d3_ProjectNodeShadows(char* node)
 		if (ctx == 0) {
 			break;
 		}
-		d3_TransformPoint(s, s + 0x4c, &position);
-		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
+		d3r_World(s, s + 0x4c, &position);
+		d3r_WorldNormal(s, d3_UnitAxisVectors, &direction);
 		h = ((float (*)(char*, char*, char*)) d3_GetShadowPlaneHeight)(node, ctx, s);
 		base = ((D3_SHADOW_QUERY_API*) *(char**) (ctx + 0x318))->query(node, ctx, *(char**) (node + 0x1ec) + 8);
 		q = base;
@@ -2494,7 +2494,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 
 	res = 0.0f;
 	found = 0;
-	d3_TransformPoint((char*) node, &node->x4c, &pos);
+	d3r_World((char*) node, &node->x4c, &pos);
 	if (node->parent != 0) {
 		for (p = node->parent; p != 0; p = p->parent) {
 			if ((p->flags & 1) && p->ov != 0) {
@@ -2643,20 +2643,20 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		if (m->f11f4 > 0 && m->f11f0 > 0) {
 			p1 = m->shadow_mesh;
 		}
-		d3_TransformPoint((char*) other, (float*) ((char*) other + 0x4c), vb);
+		d3r_World((char*) other, (float*) ((char*) other + 0x4c), vb);
 		if ((other->flags & NODE_DIRECTIONAL_LIGHT) != 0) {
 			tol = 0.01f;
 			((void (*)(char*, float*, float*))
-				 d3_TransformDirection)((char*) other, (float*) &(*(char (*)[1]) d3_UnitAxisVectors), va);
+				 d3r_WorldNormal)((char*) other, (float*) &(*(char (*)[1]) d3_UnitAxisVectors), va);
 		}
 		else {
 			tol = 1.0f;
-			d3_TransformPoint((char*) node, (float*) ((char*) node + 0x4c), vc);
+			d3r_World((char*) node, (float*) ((char*) node + 0x4c), vc);
 			va[0] = vc[0] - vb[0];
 			va[1] = vc[1] - vb[1];
 			va[2] = vc[2] - vb[2];
 		}
-		r = CompareVector3WithinTolerance(va, (float*) &rec->f1c, tol);
+		r = vCmp(va, (float*) &rec->f1c, tol);
 		b = (r != 0 && q->f4a0 == 0) ? 0 : 1;
 		if (grid != 0) {
 			unsigned char mx;
@@ -3281,7 +3281,7 @@ void d3_RenderProjectedShadow(
 	maxz = -1.0e10f;
 	maxx = -1.0e10f;
 	if (*(unsigned char*) &rec[0x26] != 0) {
-		d3_TransformPoint(object, (float*) (object + 0x4c), d);
+		d3r_World(object, (float*) (object + 0x4c), d);
 		height = height + 5.0f;
 		minx = d[0] - 16.0f;
 		maxx = d[0] + 16.0f;

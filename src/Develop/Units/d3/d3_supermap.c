@@ -542,7 +542,7 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 			a = face->verts[0];
 			b = face->verts[1];
 			c = face->verts[2];
-			d3_CalculateTriangleNormal((void*) a, (void*) b, (void*) c, invScale);
+			vNormal((void*) a, (void*) b, (void*) c, invScale);
 			if (fabs(invScale[1]) < 0.05f && !o->noExtrude) {
 				face->upright = 1;
 				face->visible = 1;
@@ -872,7 +872,7 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* object, D3SM_VIEWPORT_CTX* map)
 		p1 = &pts[mesh->arrays->index[i * 3 + 1]];
 		p2 = &pts[mesh->arrays->index[i * 3 + 2]];
 
-		d3_CalculateTriangleNormal((float*) p0, (float*) p1, (float*) p2, plane);
+		vNormal((float*) p0, (float*) p1, (float*) p2, plane);
 
 		if (fabs(plane[1]) < 0.05f && !o->noExtrude) {
 			ext = 1;
@@ -1267,7 +1267,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 					mini = k;
 				}
 			}
-			d3_CalculateTriangleNormal((float*) face->verts[0], (float*) face->verts[1], (float*) face->verts[2], org);
+			vNormal((float*) face->verts[0], (float*) face->verts[1], (float*) face->verts[2], org);
 			if (fabs(
 					face->verts[d3_TriangleVertexNeighbors[mini].next]->y +
 					face->verts[d3_TriangleVertexNeighbors[mini].previous]->y - dmin * 2.0f
@@ -1724,7 +1724,7 @@ char d3sm_RaycastScreenPoint(float* smap, int sx, int sy, int* outX, int* outY)
 	o.z = o.z / smap[6];
 	uv.x = ((float) sx - d3_SceneCtxData.d3_ViewportCenterX) / d3_FrameDepthBuffers.d3_ProjectionDist;
 	uv.y = ((float) sy - d3_ViewportCenterY) / d3_ScanHeadStorage.d3_ProjectionScaleY;
-	((void (*)(float*, float*)) d3_TransposeMatrix4x4)((float*) (cam + 0x18c), m);
+	((void (*)(float*, float*)) vMatInverse)((float*) (cam + 0x18c), m);
 	p.x = m[4] * uv.y + m[0] * uv.x + m[8];
 	p.y = m[5] * uv.y + m[1] * uv.x + m[9];
 	p.z = m[6] * uv.y + m[2] * uv.x + m[10];

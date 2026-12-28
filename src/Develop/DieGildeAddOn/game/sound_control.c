@@ -96,7 +96,7 @@ int sb_SetVolume(int* voice, int vol);
 void sb_Stop(int* voice, int fade);
 int _ftol(void);
 int ch_GetCharacterCountRadius(int a, int b, char* buf, int d);
-void d3_TransformPoint(int a, int b, char* buf);
+void d3r_World(int a, int b, char* buf);
 void d3snd_SetSampleBasevolume(int a, int b);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 unsigned short gm_RandomMod(int);
@@ -1171,7 +1171,7 @@ void gm_UpdateAmbientAudio(void)
 		}
 		if (((int) snd_MarketAmbientVoice) != 0 && ((int*) gm_MarketEntity) != 0) {
 			i = *(int*) ((char*) ((int*) gm_MarketEntity) + 0x61);
-			d3_TransformPoint(i, i + 0x4c, buf);
+			d3r_World(i, i + 0x4c, buf);
 			i = ch_GetCharacterCountRadius(0, 0, buf, 0x44610000) * 0x14;
 			if (i >= 0x7f) {
 				i = 0x7f;

@@ -284,7 +284,7 @@ int vfs_SeekFastChunkOffset(char* pathOrChunkSize)
 #endif
 /* ADDRESS: GOLDDETL 0x00444d00 */
 /* ADDRESS: GOLDDE 0x004506f0 */
-char d3_CheckVfsHeaderFlag(char* name)
+char d3_ShouldRemovePoints(char* name)
 {
 	int v;
 	int magic;
@@ -318,7 +318,7 @@ char d3_CheckVfsHeaderFlag(char* name)
 #endif
 /* ADDRESS: GOLDDETL 0x00444db0 */
 /* ADDRESS: GOLDDE 0x004507a0 */
-void* vfs_OpenFastChunk(char* asset_path)
+void* d3_GoToFastChunk(char* asset_path)
 {
 	int file_header_dword;
 	int chunk_id;
@@ -377,7 +377,7 @@ int d3_LoadFastChunk(
 
 	chunk = 0;
 	uses_shared_texture_names = 0;
-	inputStream = vfs_OpenFastChunk((char*) chunkPath);
+	inputStream = d3_GoToFastChunk((char*) chunkPath);
 	if (inputStream != 0) {
 		chunk = m_alloc(sizeof(FAST_CHUNK_MESH), "d3_io_fl:LoadFastChunk(obj)");
 		strncpy((char*) chunk, (char*) chunkName, 0x3f);
@@ -534,7 +534,7 @@ int d3_LoadFastChunk(
 /* ADDRESS: GOLDTL 0x0044f7e0 */
 /* ADDRESS: GOLDDETL 0x00445400 */
 /* ADDRESS: GOLDDE 0x00450dc0 */
-void d3_CalculateMeshNormals(char* m)
+void FSCalculatePointNormals(char* m)
 {
 	float n[4];
 	Face* f;
@@ -544,7 +544,7 @@ void d3_CalculateMeshNormals(char* m)
 
 	f = *(Face**) (m + 0x48);
 	for (i = 0; i < *(int*) (m + 0x4c); i++) {
-		d3_CalculateTriangleNormal(
+		vNormal(
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[0]],
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[1]],
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[2]],
@@ -564,7 +564,7 @@ void d3_CalculateMeshNormals(char* m)
 				n[2] += f[i].n.z;
 			}
 		}
-		d3_NormalizeVector(n);
+		vNormalize(n);
 		v[j].n.x = n[0];
 		v[j].n.y = n[1];
 		v[j].n.z = n[2];
@@ -577,7 +577,7 @@ void d3_CalculateMeshNormals(char* m)
 /* ADDRESS: GOLDTL 0x0044f8e0 */
 /* ADDRESS: GOLDDETL 0x00445500 */
 /* ADDRESS: GOLDDE 0x00450ec0 */
-void d3_ComputeBoundsAndBox(D3_MESH* o)
+void FSCalculateObjectSize(D3_MESH* o)
 {
 	float bb[6];
 	float r;
@@ -654,7 +654,7 @@ void d3_ComputeBoundsAndBox(D3_MESH* o)
 
 /* ADDRESS: GOLDDETL 0x004457c0 */
 /* ADDRESS: GOLDDE 0x00451180 */
-int d3_CalcMeshBinarySize(char* mesh, char* obj)
+int d3_GetFastChunkSize(char* mesh, char* obj)
 {
 	int sz;
 	int n;
@@ -696,7 +696,7 @@ int d3_CalcMeshBinarySize(char* mesh, char* obj)
 /* ADDRESS: GOLDTL 0x0044fc70 */
 /* ADDRESS: GOLDDETL 0x00445890 */
 /* ADDRESS: GOLDDE 0x00451250 */
-void d3_AddFLChunk(char* name, char flag)
+void d3_AddFastLoadChunk2BGF(char* name, char flag)
 {
 	FL_INFO info;
 	char pfad[0x100];
@@ -769,7 +769,7 @@ void d3_AddFLChunk(char* name, char flag)
 		if (info.f01 == 0 && flag != 0) {
 			for (i = 0; i < info.anzahl_poi; i++) {
 				for (j = 0; j < info.anzahl_poi;) {
-					if (i != j && CompareVector3WithinTolerance(info.poi[i].pos, info.poi[j].pos, 0.001f)) {
+					if (i != j && vCmp(info.poi[i].pos, info.poi[j].pos, 0.001f)) {
 						for (k = 0; k < info.anzahl_pol; k++) {
 							for (n = 0; n < 3; n++) {
 								if (info.pol[k].idx[n] == j) {
@@ -1056,8 +1056,8 @@ void d3_AddFLChunk(char* name, char flag)
 		}
 		obj->anzahl_mat = info.anzahl_mat;
 		obj->f1e8 = 0;
-		d3_ComputeBoundsAndBox((D3_MESH*) obj);
-		d3_CalculateMeshNormals((char*) obj);
+		FSCalculateObjectSize((D3_MESH*) obj);
+		FSCalculatePointNormals((char*) obj);
 		len = 1;
 	}
 	else {
@@ -1076,7 +1076,7 @@ void d3_AddFLChunk(char* name, char flag)
 	vfs_fwrite(buf, len, 1, stream);
 	m_free_debug(buf);
 	bio_wr_byte(stream, 0x2d);
-	bio_wr_int(stream, d3_CalcMeshBinarySize((char*) obj, (char*) &info));
+	bio_wr_int(stream, d3_GetFastChunkSize((char*) obj, (char*) &info));
 	bio_wr_int(stream, 0xfab50005);
 	bio_wr_int(stream, obj->anzahl_mat);
 	bio_wr_int(stream, obj->anzahl_poi);

@@ -293,7 +293,7 @@
       "guard": "prefix_ok && sites > 0",
       "calls": [
         "d3_CollectUnusedSceneObjects",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3_LoadObjectFile",
         "d3_ChangeObjectTransparency",
         "d3t_HighlightObjectTreeColored",
@@ -383,7 +383,7 @@
       ],
       "calls": [
         "d3_FindNearestSceneObject",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3_SetObjectPosition",
         "d3_ComputeObjectYawToTarget",
         "d3_SetObjectAngle",
@@ -393,7 +393,7 @@
         "d3sm_RaycastScreenPoint",
         "d3_GridPointToWorld",
         "d3t_DropObject",
-        "d3_BuildEulerRotationMatrix",
+        "vMatCalculateRotation",
         "main_RunFrameLoop"
       ],
       "doc": "The ghost is on or next to a free site: it snaps to it, takes its rotation and is green.",
@@ -416,7 +416,7 @@
         "d3_GridPointToWorld",
         "d3_SetObjectPosition",
         "d3t_DropObject",
-        "d3_BuildEulerRotationMatrix",
+        "vMatCalculateRotation",
         "main_RunFrameLoop"
       ],
       "doc": "No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1].",

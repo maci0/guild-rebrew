@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The room's byte in init_SceneContextIndices is 0xfe. Then the whole scene setup of gm_RunGebaeudeVisit:52-121 is skipped, including the write of d2_VisitedBuilding and the camera placement; what 0xfe stands for is not established."
+      "doc": "The room's byte in init_SceneContextIndices is 0xfe. Then the whole scene setup of gm_RunGebaeudeVisit:52-118 is skipped, including the write of d2_VisitedBuilding and the camera placement; what 0xfe stands for is not established."
     },
     {
       "name": "visited_cleared",
@@ -221,7 +221,7 @@
         "d3_DeflateUniverse"
       ],
       "doc": "The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close.",
-      "src": "gm_RunGebaeudeVisit:280"
+      "src": "gm_RunGebaeudeVisit:277"
     },
     {
       "from": "room",
@@ -233,7 +233,7 @@
         "d3_CleanupBuildingScene"
       ],
       "doc": "The player went to another room: gm_ChangeBuildingRoom stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up.",
-      "src": "gm_RunGebaeudeVisit:277"
+      "src": "gm_RunGebaeudeVisit:274"
     },
     {
       "from": "tick",
@@ -241,7 +241,7 @@
       "event": "frame",
       "guard": "loop_alive",
       "doc": "The visit continues with the next room.",
-      "src": "gm_RunGebaeudeVisit:284"
+      "src": "gm_RunGebaeudeVisit:281"
     },
     {
       "from": "tick",
@@ -260,7 +260,7 @@
         "sb_PlayByName"
       ],
       "doc": "The visit ends: the city scene and the saved camera are restored and the leaving sound plays.",
-      "src": "gm_RunGebaeudeVisit:304"
+      "src": "gm_RunGebaeudeVisit:301"
     }
   ],
   "notes": [

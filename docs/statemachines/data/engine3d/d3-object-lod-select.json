@@ -200,7 +200,7 @@
       ],
       "calls": [
         "d3_GetActiveLOD",
-        "d3_BuildViewMatrix"
+        "d3r_MakeMatrix"
       ],
       "src": "d3_FillCameCoordObject:10",
       "doc": "The fresh object gets its first mesh page and its view matrix."
@@ -215,7 +215,7 @@
       ],
       "calls": [
         "d3_GetActiveLOD",
-        "d3_BuildViewMatrix"
+        "d3r_MakeMatrix"
       ],
       "src": "d3_FillCameCoordObject:10",
       "doc": "The mesh update stores the newly selected page, so the object now shows the coarser or finer mesh."
@@ -226,7 +226,7 @@
       "event": "update-mesh",
       "calls": [
         "d3_GetActiveLOD",
-        "d3_BuildViewMatrix"
+        "d3r_MakeMatrix"
       ],
       "doc": "Mesh callback +0x1f0 of the page runs and bit 2 of +0x210 is set whenever a page was returned.",
       "src": "d3_FillCameCoordObject:18"

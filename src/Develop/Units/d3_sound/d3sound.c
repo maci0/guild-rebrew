@@ -78,7 +78,7 @@ extern float d3_UnitAxisVectors[3];
 #if !defined(REBREW_GOLD)
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 void sb_SetPan(void*, int);
 void sb_SetVolume(char*, int);
 
@@ -458,18 +458,18 @@ void d3snd_CalcPanning(SOUND_SOURCE* srcArg)
 		return;
 	}
 #if defined(REBREW_GOLD)
-	d3_TransposeMatrix4x4((int*) ((d3_ActiveCamera) + 0x18c), (int*) m);
+	vMatInverse((int*) ((d3_ActiveCamera) + 0x18c), (int*) m);
 #else
 	D3DXMatrixTranspose(m, (float*) ((d3_ActiveCamera) + 0x18c));
 #endif
 	fwd[0] = d3_UnitAxisVectors[0] * m[0] + d3_UnitAxisVectors[1] * m[4] + d3_UnitAxisVectors[2] * m[8];
 	fwd[1] = d3_UnitAxisVectors[0] * m[1] + d3_UnitAxisVectors[1] * m[5] + d3_UnitAxisVectors[2] * m[9];
 	fwd[2] = d3_UnitAxisVectors[0] * m[2] + d3_UnitAxisVectors[1] * m[6] + d3_UnitAxisVectors[2] * m[10];
-	d3_TransformPoint(*(char**) (src + 0x38), *(char**) (src + 0x38) + 0x4c, pos);
+	d3r_World(*(char**) (src + 0x38), *(char**) (src + 0x38) + 0x4c, pos);
 	dir[0] = pos[0] - *(float*) ((d3_ActiveCamera) + 0x4c);
 	dir[1] = pos[1] - *(float*) ((d3_ActiveCamera) + 0x50);
 	dir[2] = pos[2] - *(float*) ((d3_ActiveCamera) + 0x54);
-	sb_SetPan(*(void**) (src + 0x34), (sin(d3_SignedPlanarAngle(dir, fwd)) * 63.5 + 63.0));
+	sb_SetPan(*(void**) (src + 0x34), (sin(vGetYAngleBetweenOneWay(dir, fwd)) * 63.5 + 63.0));
 }
 
 /* ADDRESS: GOLDDETL 0x00416e10 */
@@ -485,7 +485,7 @@ void d3snd_CalcVolume(SOUND_SOURCE* source)
 	if (source == 0 || source->objekt == 0) {
 		return;
 	}
-	d3_TransformPoint(source->objekt, source->objekt + 0x4c, position);
+	d3r_World(source->objekt, source->objekt + 0x4c, position);
 	x = position[0] - *(float*) (d3_ActiveCamera + 0x4c);
 	y = position[1] - *(float*) (d3_ActiveCamera + 0x50);
 	z = position[2] - *(float*) (d3_ActiveCamera + 0x54);
@@ -885,7 +885,7 @@ unsigned int d3sndw_GetHandleForWaterSound(int sampleIndex, int* cacheSlot)
 #pragma data_seg(".text")
 
 #else
-#define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*) (src), (int*) (dst))
+#define D3DXMatrixTranspose(dst, src) vMatInverse((int*) (src), (int*) (dst))
 #endif
 /* ADDRESS: GOLDTL 0x00419990 */
 /* ADDRESS: GOLDDETL 0x004176d0 */
@@ -965,7 +965,7 @@ void d3sndw_WaterUpdate(void)
 				 (d3_UnitAxisVectors[1] * matrix[1][0] + d3_UnitAxisVectors[2] * matrix[2][0]);
 		dir[2] = d3_UnitAxisVectors[0] * matrix[0][2] +
 				 (d3_UnitAxisVectors[1] * matrix[1][2] + d3_UnitAxisVectors[2] * matrix[2][2]);
-		d3_NormalizeVector(dir);
+		vNormalize(dir);
 		run = d3_GetFloorWaterType(((int*) d3_CurrentFloor), raw_x, raw_y);
 		if (run < 0) {
 			goto fill_one;

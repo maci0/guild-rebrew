@@ -6,7 +6,7 @@
     "reason": "Computes the world position an animation slot reaches at a given segment and offset from the slot's current segment index and offset (path mode when info+0x169 is set); d3_UpdateSceneObjectAnimCallback uses it for the arrival test that sets bit 8 of slot+0x74."
   },
   {
-    "functions": ["d3_EvalHermiteSpline"],
+    "functions": ["Hermite"],
     "verdict": "stateless",
     "reason": "Evaluates a cubic Hermite blend of two points and two tangents at parameter t; pure arithmetic."
   },
@@ -301,7 +301,7 @@
     "reason": "Computes an object's bounding sphere center and radius from its eight transformed box corners, or from its position and radius field for kind 0."
   },
   {
-    "functions": ["d3_GetObjectEulerRotation"],
+    "functions": ["d3r_WorldAngle"],
     "verdict": "stateless",
     "reason": "Builds the object's view matrix (relative to the active camera unless the object is camera-independent) and converts it to Euler angles."
   },
@@ -518,7 +518,7 @@
     "reason": "Runs the refresh-marking visitor (InvalidateObject, GOLD 0x43b670) over one node's subtree."
   },
   {
-    "functions": ["d3_InvertMatrix4x4"],
+    "functions": ["vMatInverseReal"],
     "verdict": "stateless",
     "reason": "Inverts a 4x4 matrix by cofactors, falling back to the transpose when the determinant is near zero."
   },
@@ -529,7 +529,7 @@
     "reason": "d3_IsFloorBlockUniform tests whether a terrain block uses one texture layer; d3_BuildFloorGeometry in the same file computes diagonal split and uniform bits, water, per-chunk height bounds and then sets the floor dirty bit 0 of renderFlags."
   },
   {
-    "functions": ["d3_LerpVec3"],
+    "functions": ["vInterpolate"],
     "verdict": "stateless",
     "reason": "Linear interpolation of two 3D points."
   },
@@ -638,7 +638,7 @@
     "reason": "Visitor that stores the object in d3_FoundSceneObject and stops the walk when its name matches; the search result is reset by each caller."
   },
   {
-    "functions": ["d3_MatrixToEulerAngles"],
+    "functions": ["vMatGetAngle"],
     "verdict": "stateless",
     "reason": "Converts a rotation matrix to Euler angles with atan2, handling the gimbal case."
   },
@@ -648,12 +648,12 @@
     "reason": "Returns 1; an empty visitor."
   },
   {
-    "functions": ["d3_MultiplyAffineMatrices"],
+    "functions": ["vMatConcenate"],
     "verdict": "stateless",
     "reason": "Multiplies two affine 4x4 matrices."
   },
   {
-    "functions": ["d3_ExtractBoxCenterAndAngles", "d3_NormalizeVector"],
+    "functions": ["d3_ExtractBoxCenterAndAngles", "vNormalize"],
     "verdict": "stateless",
     "reason": "Normalizes a 3D vector (zero for zero length); d3_ExtractBoxCenterAndAngles in the same file derives the center and Euler angles of a box from its eight corners."
   },
@@ -1348,7 +1348,7 @@
     "reason": "Computes the start value and step of one shadow edge; no state is kept."
   },
   {
-    "functions": ["d3_TransformMorphNormalsToView"],
+    "functions": ["d3r_AnimPNormals"],
     "verdict": "stateless",
     "reason": "Rotates the normals of a morph frame into view space; no state is kept."
   },

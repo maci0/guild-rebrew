@@ -221,7 +221,7 @@ void cut_DestroyAllCharacters(void)
 #endif
 
 /* --- cut_SpawnCutsceneSpectator.c --- */
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 #if defined(REBREW_GOLD)
 void* cut_CreateCharacterIfActive(char*, float*);
 #endif
@@ -249,7 +249,7 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 	if (w == 0) {
 		goto fail;
 	}
-	d3_TransformPoint(w, w + 0x4c, pos);
+	d3r_World(w, w + 0x4c, pos);
 	r = gm_SelectEntityHeadSet(*entity);
 	if (r == 0) {
 		k = cut_rnd(3);
@@ -5149,7 +5149,7 @@ void cut_RunAuction(char* arg_c)
 	}
 	npc = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_AUKTIONATOR");
 	if (npc != 0) {
-		d3_TransformPoint((char*) npc, (char*) (npc + 0x4c), bid);
+		d3r_World((char*) npc, (char*) (npc + 0x4c), bid);
 	}
 	auctioneer = (int) cut_CreateCharacterAtPosition(line, bid);
 	if (auctioneer != 0) {
@@ -5161,7 +5161,7 @@ void cut_RunAuction(char* arg_c)
 		sprintf(temp, "dummy_RP_%02i", i);
 		npc2 = d3_FindSceneObject(0, 0x100, 0, temp);
 		if (npc2 != 0) {
-			d3_TransformPoint((char*) npc2, (char*) ((int) npc2 + 0x4c), bid);
+			d3r_World((char*) npc2, (char*) ((int) npc2 + 0x4c), bid);
 		}
 		who = bidders[i];
 		if (who != 0 && (foundName = (int) gm_SelectEntityHeadSet(*(unsigned short*) who)) != 0) {

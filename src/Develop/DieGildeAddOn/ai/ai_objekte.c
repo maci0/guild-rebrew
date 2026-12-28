@@ -180,7 +180,7 @@ void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
 void err_Inform(const char*);
 int d3_SelectSceneContext(int, int);
-int d3_TransformPoint(char*, char*, void*);
+int d3r_World(char*, char*, void*);
 int amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
 void amt_NotifyOfficeAppointed(void*, unsigned int);
 void amt_NotifyOfficeLost(void*, unsigned int);
@@ -1045,12 +1045,12 @@ char* ai_PickBuildingSite(char* u, int key)
 		if (n != 0) {
 			if (*(char**) (u + 0x170) != 0 && *(char**) (*(char**) (u + 0x170) + 0x61) != 0 && gm_RandomMod(3) != 0) {
 				ref = *(char**) (*(char**) (u + 0x170) + 0x61);
-				d3_TransformPoint(ref, ref + 0x4c, p1);
+				d3r_World(ref, ref + 0x4c, p1);
 				found = 0;
 				best = 1.00000002e+21f;
 				for (i = 0; i < n; i++) {
 					if (list[i] != 0) {
-						d3_TransformPoint(list[i], list[i] + 0x4c, p2);
+						d3r_World(list[i], list[i] + 0x4c, p2);
 						d[0] = p2[0] - p1[0];
 						d[1] = p2[1] - p1[1];
 						d[2] = p2[2] - p1[2];
@@ -1067,12 +1067,12 @@ char* ai_PickBuildingSite(char* u, int key)
 			}
 			if (gm_MarketEntity != 0 && *(char**) (gm_MarketEntity + 0x61) != 0) {
 				ref = *(char**) (gm_MarketEntity + 0x61);
-				d3_TransformPoint(ref, ref + 0x4c, p1);
+				d3r_World(ref, ref + 0x4c, p1);
 				found = 0;
 				best = 1.00000002e+21f;
 				for (i = 0; i < n; i++) {
 					if (list[i] != 0) {
-						d3_TransformPoint(list[i], list[i] + 0x4c, p2);
+						d3r_World(list[i], list[i] + 0x4c, p2);
 						d[0] = p2[0] - p1[0];
 						d[1] = p2[1] - p1[1];
 						d[2] = p2[2] - p1[2];
@@ -1945,10 +1945,10 @@ int gm_GetCannonShotEndpoints(char* a, float* pa, char* b, float* pb)
 		return -1;
 	}
 	d3_SelectSceneContext(0, 1);
-	d3_TransformPoint(*(char**) (a + 0x61), *(char**) (a + 0x61) + 0x4c, pa);
+	d3r_World(*(char**) (a + 0x61), *(char**) (a + 0x61) + 0x4c, pa);
 	d3_ComputeObjectWorldBounds(&v.n[0], &v.m[0], *(char**) (a + 0x61));
 	pa[1] += (v.m[1] - v.n[1]) * 0.8f;
-	d3_TransformPoint(*(char**) (b + 0x61), *(char**) (b + 0x61) + 0x4c, pb);
+	d3r_World(*(char**) (b + 0x61), *(char**) (b + 0x61) + 0x4c, pb);
 	d3_SelectSceneContext(saved, 1);
 	return 0;
 }

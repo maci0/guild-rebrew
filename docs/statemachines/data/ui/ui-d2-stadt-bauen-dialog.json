@@ -214,7 +214,7 @@
       "src": "0x00599ec6",
       "calls": [
         "gm_CalcBuildingCost",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3_ComputeObjectYawToTarget",
         "cm_SendCopyEntityData"
       ],

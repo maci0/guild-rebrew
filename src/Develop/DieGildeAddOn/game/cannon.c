@@ -195,7 +195,7 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_SetObjectPosition(char*, int*);
 
-void d3_TransformPoint(char* obj, float* in, float* out);
+void d3r_World(char* obj, float* in, float* out);
 int d3t_PartCreateExpSmoke(
 	int a1,
 	float* pos,
@@ -884,7 +884,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		if (*(int*) (rec + 0x61) == 0) {
 			continue;
 		}
-		d3_TransformPoint((char*) *(int*) (rec + 0x61), (float*) ((char*) *(int*) (rec + 0x61) + 0x4c), pv);
+		d3r_World((char*) *(int*) (rec + 0x61), (float*) ((char*) *(int*) (rec + 0x61) + 0x4c), pv);
 		dx = cp[0] - pv[0];
 		dy = cp[1] - pv[1];
 		dz = cp[2] - pv[2];

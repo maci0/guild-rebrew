@@ -769,20 +769,15 @@ extern VECTOR3 d3_SceneLightingVec;
 extern int* d3_InteriorSupermap;
 void d3sm_Rebuild(void*, int);
 char d3_GetObjectRadius(char*, char*, float*, float*);
-void d3_TransformPointToRef(
-	char* object,
-	char* camera,
-	Vec3_d3_GetObjectScreenRect* position,
-	Vec3_d3_GetObjectScreenRect* out
-);
+void d3r_Cam(char* object, char* camera, Vec3_d3_GetObjectScreenRect* position, Vec3_d3_GetObjectScreenRect* out);
 void d3_UpdateObjectMatrices(char* object, char* parent, int force);
 void d3_SetObjectAngleDirect(char* o, float x, float y, float z);
 void d3_ElementalDraw(int, int, int);
-void d3_TransformPoint(char* src, char* pos, float* out);
+void d3r_World(char* src, char* pos, float* out);
 extern float d3_UnitAxisVectors[3];
 int d3_FindSceneObjectMatchCallback(char*, char**);
-void d3_BuildViewMatrix(Obj04497f0* o, int a, int b, Mat04497f0* out);
-void d3_InvertMatrix4x4(Mat04497f0*, Mat04497f0*);
+void d3r_MakeMatrix(Obj04497f0* o, int a, int b, Mat04497f0* out);
+void vMatInverseReal(Mat04497f0*, Mat04497f0*);
 void d3_ComposeObserverMatrix(D3_NODE* o, char* a, int b, D3_MAT44* out);
 D3_MAT44* __stdcall D3DXMatrixInverse(D3_MAT44* out, float* det, D3_MAT44* in);
 D3_MAT44* __stdcall D3DXMatrixTranspose(D3_MAT44* out, D3_MAT44* in);
@@ -2439,12 +2434,7 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 		return 0;
 	}
 	if (*(int*) (e + 0x218) == 0) {
-		d3_TransformPointToRef(
-			e,
-			d3_ActiveCamera,
-			(Vec3_d3_GetObjectScreenRect*) (e + 0x4c),
-			(Vec3_d3_GetObjectScreenRect*) v
-		);
+		d3r_Cam(e, d3_ActiveCamera, (Vec3_d3_GetObjectScreenRect*) (e + 0x4c), (Vec3_d3_GetObjectScreenRect*) v);
 		inv = 1.0f / v[2];
 		x = d3_FrameDepthBuffers.d3_ProjectionDist * v[0] * inv + d3_SceneCtxData.d3_ViewportCenterX;
 		y = d3_ScanHeadStorage.d3_ProjectionScaleY * v[1] * inv + d3_ViewportCenterY;
@@ -2786,16 +2776,16 @@ float d3_ComputeYawToTarget(char* obj, float* target)
 	float s;
 	float c;
 
-	d3_TransformToWorldSpace(obj, d3_UnitAxisVectors, a);
-	d3_TransformPoint(obj, obj + 0x4c, pos);
+	d3r_WorldMember(obj, d3_UnitAxisVectors, a);
+	d3r_World(obj, obj + 0x4c, pos);
 	a[0] -= pos[0];
 	a[2] -= pos[2];
 	a[1] = 0.0f;
 	td[0] = target[0] - pos[0];
 	td[2] = target[2] - pos[2];
 	td[1] = 0.0f;
-	d3_NormalizeVector(td);
-	d3_NormalizeVector(a);
+	vNormalize(td);
+	vNormalize(a);
 	y = td[1] * a[1];
 	dot = (td[0] * a[0] + td[2] * a[2]) + y;
 	ang = (float) acos(((-1.0f > dot ? -1.0f : dot) < 1.0f) ? (-1.0f > dot ? -1.0f : dot) : 1.0f);
@@ -3380,21 +3370,21 @@ void d3_TransformWorldToParent(
 		parentPosition->x = worldPosition->x;
 		parentPosition->y = worldPosition->y;
 		parentPosition->z = worldPosition->z;
-		d3_MatrixToEulerAngles(direction, (float*) outAngles);
+		vMatGetAngle(direction, (float*) outAngles);
 		return;
 	}
-	d3_BuildViewMatrix(parentObject, 0, 0, &m);
-	d3_InvertMatrix4x4(&m, &inv);
+	d3r_MakeMatrix(parentObject, 0, 0, &m);
+	vMatInverseReal(&m, &inv);
 	parentPosition->x =
 		inv.m[1][0] * worldPosition->y + inv.m[0][0] * worldPosition->x + inv.m[2][0] * worldPosition->z + inv.m[3][0];
 	parentPosition->y =
 		inv.m[1][1] * worldPosition->y + inv.m[0][1] * worldPosition->x + inv.m[2][1] * worldPosition->z + inv.m[3][1];
 	parentPosition->z =
 		inv.m[1][2] * worldPosition->y + inv.m[0][2] * worldPosition->x + inv.m[2][2] * worldPosition->z + inv.m[3][2];
-	d3_BuildViewMatrix(parentObject, 0, 1, &m);
-	d3_TransposeMatrix4x4((int*) &m, (int*) &inv);
-	d3_MultiplyAffineMatrices(direction, (float*) &inv, (float*) &m);
-	d3_MatrixToEulerAngles((float*) &m, (float*) outAngles);
+	d3r_MakeMatrix(parentObject, 0, 1, &m);
+	vMatInverse((int*) &m, (int*) &inv);
+	vMatConcenate(direction, (float*) &inv, (float*) &m);
+	vMatGetAngle((float*) &m, (float*) outAngles);
 }
 #else
 /* ADDRESS: GOLDTL 0x00445760 */
@@ -3410,7 +3400,7 @@ void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* o
 		out->x = in->x;
 		out->y = in->y;
 		out->z = in->z;
-		d3_MatrixToEulerAngles(dir, (float*) outAngles);
+		vMatGetAngle(dir, (float*) outAngles);
 		return;
 	}
 	d3_ComposeObserverMatrix(p, 0, 0, &m);
@@ -3421,7 +3411,7 @@ void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* o
 	d3_ComposeObserverMatrix(p, 0, 1, &m);
 	D3DXMatrixTranspose(&inv, &m);
 	D3DXMatrixMultiply(&m, dir, &inv);
-	d3_MatrixToEulerAngles((float*) &m, (float*) outAngles);
+	vMatGetAngle((float*) &m, (float*) outAngles);
 }
 #endif
 
@@ -3469,19 +3459,19 @@ char d3_ReparentObject(Ent_d3_ReparentObject* e, Ent_d3_ReparentObject* parent)
 		v.y = e->x84.y;
 		v.z = e->x84.z;
 		for (i = 0; i < 7; i++) {
-			d3_TransformPoint((char*) e, (char*) &e->slots[i], (float*) &tmp[i]);
+			d3r_World((char*) e, (char*) &e->slots[i], (float*) &tmp[i]);
 			d3_SetObjectAngle(e, e->slots[i].xc);
 #ifdef REBREW_GOLD
-			d3_BuildViewMatrix((Obj04497f0*) e, 0, 1, (Mat04497f0*) &mats[i]);
+			d3r_MakeMatrix((Obj04497f0*) e, 0, 1, (Mat04497f0*) &mats[i]);
 #else
 			d3_ComposeObserverMatrix((D3_NODE*) e, 0, 1, (D3_MAT44*) &mats[i]);
 #endif
 		}
 		d3_SetObjectAngle(e, &v);
 	}
-	d3_TransformPoint((char*) e, (char*) &e->pos, (float*) &wpos);
+	d3r_World((char*) e, (char*) &e->pos, (float*) &wpos);
 #ifdef REBREW_GOLD
-	d3_BuildViewMatrix((Obj04497f0*) e, 0, 1, (Mat04497f0*) &wm);
+	d3r_MakeMatrix((Obj04497f0*) e, 0, 1, (Mat04497f0*) &wm);
 #else
 	d3_ComposeObserverMatrix((D3_NODE*) e, 0, 1, (D3_MAT44*) &wm);
 #endif

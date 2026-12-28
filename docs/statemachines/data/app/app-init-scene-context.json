@@ -156,10 +156,10 @@
         "ch_GetSupermapForUniverse",
         "d3sm_Rebuild",
         "d3_EnumObjectsUniverseNoUserData",
-        "CompareVector3WithinTolerance",
+        "vCmp",
         "ch_GetPossibleEntryDummy",
         "d3_FindSceneObject",
-        "d3_TransformPoint",
+        "d3r_World",
         "ch_SetPosition"
       ],
       "doc": "The scene is reloaded into the same context and its walk map rebuilt. Characters in that context keep their position; those still at the origin are placed at dummy_TRANSPORTER, a random dummy, dummy_EINGANG (entrance) or dummy_TRANSPORTER_ENTRY.",

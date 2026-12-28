@@ -68,5 +68,5 @@ stateDiagram-v2
 ## Notes
 
 - InvalidateObject (GOLDTL 0x00438a80, EXACT) clears the masks: 0x40 always, 0x20 only when asked. It runs through d3_EnumObjectsUniverse from d3_InvalidateObject and d3_InvalidateAll. ResetObject masks +0x216 with 0xf0, which leaves masks 0x20 and 0x40 untouched.
-- GOLD (0x00439870) keeps the bits at 0x80 of +0x212 and 1 of +0x213 and uses d3_BuildViewMatrix and d3_MultiplyAffineMatrices. GOLDDETL twin at 0x00431350.
+- GOLD (0x00439870) keeps the bits at 0x80 of +0x212 and 1 of +0x213 and uses d3r_MakeMatrix and vMatConcenate. GOLDDETL twin at 0x00431350.
 - d3_UpdateCharacterBoxSelection calls it for every candidate character before projecting its bounds.

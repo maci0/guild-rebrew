@@ -629,7 +629,7 @@ instruction, and edition differences.
 
 ### [Hausbrand (house fire) action](machines/actions/action-hausbrand.md)
 
-- he_RunEvtBrand:191 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunEvtBrand:227 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.
+- he_RunEvtBrand:191 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunEvtBrand:223 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.
 - cm_SendSetHE(-1, action) is a network command; the machine applies the state at once and folds the wait into blocked.
 - When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (he_RunEvtBrand:118-122). gm_FindNearestBuildingByKind (RELOC, GOLDTL 0x00504c90) then returns 0 at once, so the loop is skipped and no helper is stored.
 - he_StartHausbrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.
@@ -1151,7 +1151,7 @@ instruction, and edition differences.
 
 - GOLD 0x005633d0, GOLDTL 0x0056b700, GOLDDETL 0x00551700. The state dispatch (jump table 0x0056bf74, index action_state + 2), all state writes and all exits were read from GOLDTL native code and agree with the C body.
 - The attack roll does not depend on victims being present. Victim selection only fills the packet: when all raiders are within 25000.0 of the point, transport actions (kind 0x0f) of other houses whose cargo value fits a band chosen by +0xe4 * flt_inv_42 (0: 101..499, 1: 201..749, 2: 301..999, 3: 501..1499, 4: 601..1749, 5: above 700), or that are within 1500.0 of the point, are taken, at most 3 and all from the first victim's house. The value bands were compared with the native constants at 0x0056ba20..0x0056ba94.
-- A selected transport action gets byte +0xf0 = 1 so that it is not picked again (he_RunUeberfall:238). No reset of this flag was found in the files read.
+- A selected transport action gets byte +0xf0 = 1 so that it is not picked again (he_RunUeberfall:230). No reset of this flag was found in the files read.
 - Without authority, state 1 skips the attack logic and only runs the deadline test.
 
 ### [Umland (countryside) patrol action (kind 101)](machines/actions/he-run-umland-patrol.md)
@@ -2319,7 +2319,7 @@ instruction, and edition differences.
 
 - A minimized window sets the counter to 1 at the start of every frame, so nothing is drawn while minimized.
 - init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen.
-- Other writers, not modelled as events: gm_RunGebaeudeVisit:278 and d2_UpdateProgressOverlay:50,108 set 1, d2_RestoreHudAfterPause:21,23 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt:56-63 saves the count, sets it to 0 for a load and restores it.
+- Other writers, not modelled as events: gm_RunGebaeudeVisit:275 and d2_UpdateProgressOverlay:50,108 set 1, d2_RestoreHudAfterPause:21,23 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt:56-63 saves the count, sets it to 0 for a load and restores it.
 
 ### [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md)
 
@@ -2517,8 +2517,8 @@ instruction, and edition differences.
 ### [Attached model follow (cart)](machines/characters/ch-attached-model-follow.md)
 
 - The model is turned to face the character.
-- On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateTransport:76).
-- The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateTransport:76); the code is modeled as written.
+- On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateTransport:75).
+- The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateTransport:75); the code is modeled as written.
 
 ### [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md)
 
@@ -2544,7 +2544,7 @@ instruction, and edition differences.
 - Mask 0x0400 is set by d3_UpdateConquerFlag:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.
 - Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:131 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:189 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPathRC:47 clears 0x0008 when that walk starts.
 - Bit 0x0002 is also set and cleared by ch_PlayAni:12,18 and set by ch_ChangeMesh:11, bit 0x0004 by ch_PauseCharacter:17. Those files are outside this slice's candidate list.
-- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:35,104,133, ch_WalkOnPathHandlePath:89,170, ch_WalkOnPathAttachAni:29, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.
+- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:35,104,133, ch_WalkOnPathHandlePath:89,166, ch_WalkOnPathAttachAni:29, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.
 - In ch_ApplyCharacterSeparation the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.
@@ -2642,7 +2642,7 @@ instruction, and edition differences.
 - Visibility is only switched when the node's field +0x218 shows that a change is needed (1 means currently hidden).
 - GOLD (0x00402ba0, GOLD.ch_Updatelowpoly) also calls d3_UpdateObjectLighting after showing a model and uses model offsets +0x200, +0x84, +0x1c and +0x7c where GOLDTL uses +0x204, +0x390, +0x328 and +0x388.
 - ch_LeaveLowPolyUnchanged (GOLDTL 0x00403870) is a three byte function that returns 0.
-- The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly:79) runs on every city path, also when the near camera shows the detailed model, but not on the forced path, which returns at ch_Updatelowpoly:25.
+- The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly:72) runs on every city path, also when the near camera shows the detailed model, but not on the forced path, which returns at ch_Updatelowpoly:25.
 - ch_SetVisible calls ch_Updatelowpoly after changing flag 0x20 (ch_SetVisible:20).
 
 ### [Low poly walk clip](machines/characters/ch-lowpoly-walk-anim.md)
@@ -3419,7 +3419,7 @@ instruction, and edition differences.
 
 ### [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md)
 
-- d3_UpdateObjectAnimPose is RELOC in the four clients (1697 bytes). The GOLDTL bytes 0x004316c0 to 0x00431d60 were compared with d3_UpdateObjectAnimPose instruction by instruction and agree: early exits on a missing object, model data or attach list (+0x40c), the test of byte +0x594, three track slots of 0x7c bytes from +0x41c with their block at +0x68, four lanes each with 0xff as empty, up to four attach point records of 0xa4 bytes, the rest position lookup in the attach list (count byte +0x2a0, entries of 0x58 bytes), the blend factor weight / frame length, the lerped and weighted target, the lerped rotation matrices summed per record and divided by the record count (1.0 at 0x006628a0) before d3_MatrixToEulerAngles, and the two child loops over +0x200 / +0x1f4.
+- d3_UpdateObjectAnimPose is RELOC in the four clients (1697 bytes). The GOLDTL bytes 0x004316c0 to 0x00431d60 were compared with d3_UpdateObjectAnimPose instruction by instruction and agree: early exits on a missing object, model data or attach list (+0x40c), the test of byte +0x594, three track slots of 0x7c bytes from +0x41c with their block at +0x68, four lanes each with 0xff as empty, up to four attach point records of 0xa4 bytes, the rest position lookup in the attach list (count byte +0x2a0, entries of 0x58 bytes), the blend factor weight / frame length, the lerped and weighted target, the lerped rotation matrices summed per record and divided by the record count (1.0 at 0x006628a0) before vMatGetAngle, and the two child loops over +0x200 / +0x1f4.
 - GOLD d3_UpdateObjectAnimPose (0x00431ae0, also GOLDDE) shares the file: its 1697 bytes have the same instruction sequence as GOLDTL 0x004316c0, differing only in the offsets (attach list +0x104, track flag byte +0x288, track slots from +0x110 with block at +0x178, attach count byte +0x208, child list +0x1fc / +0x1f0) and the address of the 1.0 constant (0x005eb780). It is listed as a native source without transitions of its own.
 - GOLD 0x0043d6c0 and GOLDDETL 0x004334e0 are RELOC twins of d3_LinkSubObject2Dummy. The attach list holds 4 entries in GOLD and 6 in GOLDTL.
 
@@ -3871,7 +3871,7 @@ instruction, and edition differences.
 ### [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md)
 
 - InvalidateObject (GOLDTL 0x00438a80, EXACT) clears the masks: 0x40 always, 0x20 only when asked. It runs through d3_EnumObjectsUniverse from d3_InvalidateObject and d3_InvalidateAll. ResetObject masks +0x216 with 0xf0, which leaves masks 0x20 and 0x40 untouched.
-- GOLD (0x00439870) keeps the bits at 0x80 of +0x212 and 1 of +0x213 and uses d3_BuildViewMatrix and d3_MultiplyAffineMatrices. GOLDDETL twin at 0x00431350.
+- GOLD (0x00439870) keeps the bits at 0x80 of +0x212 and 1 of +0x213 and uses d3r_MakeMatrix and vMatConcenate. GOLDDETL twin at 0x00431350.
 - d3_UpdateCharacterBoxSelection calls it for every candidate character before projecting its bounds.
 
 ### [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md)
@@ -3886,7 +3886,7 @@ instruction, and edition differences.
 - Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3t_PartUpdExpSpray is not covered by this machine (see d3-rock-debris-particles).
 - d3t_PartCreateExpSpray creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.
 - d3t_UpdateRain is not a +0x310 callback and is not a source of this machine: its only caller is d3t_DrawRain (call at 0x00415e7c) and it returns nothing. Read natively at 0x00415710: it moves the rain anchor to the camera, adds wind and camera motion to every drop and wraps each coordinate into the range -1 to 1 by steps of 2 (constants at 0x00662a50, 0x00662a48, 0x006629c8). A coordinate beyond -1000 or 1000 is formatted into a local buffer (Drop %li: X is %f, 0x00415a60) and set to 0. It keeps no state outside the rain record.
-- GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3_FreeMeshObject 0x0045632c, GOLDTL d3_FreeMeshObject 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3_BuildViewMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from d3_FindTextureVariant or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too.
+- GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3_FreeMeshObject 0x0045632c, GOLDTL d3_FreeMeshObject 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3r_MakeMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from d3_FindTextureVariant or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too.
 
 ### [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md)
 
@@ -3984,8 +3984,8 @@ instruction, and edition differences.
 ### [Right button camera drag](machines/engine3d/d3-camera-mouse-drag.md)
 
 - GOLD 0x00526d30, GOLDDETL 0x00514d80. Read from GOLDTL bytes: the early return at 0x0052c07f, pan flag 0x00774774 set at 0x0052c0ec with CursorOsBypass cleared at 0x0052c0f6, orbit flag 0x0077475c set at 0x0052c154 and cleared at 0x0052c211, pan end at 0x0052c2b3 to 0x0052c2de, the height call at 0x0052c55f and the moved flag at 0x0052c976.
-- The motion arithmetic from 0x0052c308 to 0x0052c976 was compared with d3_UpdateCameraFromMouse:100-260 instruction by instruction and agrees, including the constants 5.0 (0x00662a98), 0.0015 (0x00665e04), 0.0035 (0x00665e00), 0.1 (0x00662a3c), 2/33 (0x00665df8) and 20.0 (0x0066430c) and the tolerances 0.1 and 0.001. The both-buttons branch calls d3_SetObjectPosition and d3_SetObjectAngle (0x0052c439, 0x0052c44a) and changes yaw, pitch and height; the right-button-only branch calls only d3_SetObjectPosition (0x0052c8b3) and slides the camera. The z clamp keeps z at or above the far bound ((cells - 20) * +0x18) and below the near bound (20 * +0x18) as written (0x0052c87b to 0x0052c89f), which is a clamp only when the cell size +0x18 is negative; the value of +0x18 was not read.
-- The return value is moved flag - wheel up + wheel down + orbit flag (d3_UpdateCameraFromMouse:257).
+- The motion arithmetic from 0x0052c308 to 0x0052c976 was compared with d3_UpdateCameraFromMouse:100-256 instruction by instruction and agrees, including the constants 5.0 (0x00662a98), 0.0015 (0x00665e04), 0.0035 (0x00665e00), 0.1 (0x00662a3c), 2/33 (0x00665df8) and 20.0 (0x0066430c) and the tolerances 0.1 and 0.001. The both-buttons branch calls d3_SetObjectPosition and d3_SetObjectAngle (0x0052c439, 0x0052c44a) and changes yaw, pitch and height; the right-button-only branch calls only d3_SetObjectPosition (0x0052c8b3) and slides the camera. The z clamp keeps z at or above the far bound ((cells - 20) * +0x18) and below the near bound (20 * +0x18) as written (0x0052c87b to 0x0052c89f), which is a clamp only when the cell size +0x18 is negative; the value of +0x18 was not read.
+- The return value is moved flag - wheel up + wheel down + orbit flag (d3_UpdateCameraFromMouse:253).
 - The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: ctr_MouseButtonEvent sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and ctr_Update copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only.
 
 ### [Right button drag latch of d3_UpdateMouseDragCamera](machines/engine3d/d3-camera-debug-drag.md)
@@ -4011,7 +4011,7 @@ instruction, and edition differences.
 
 - d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.
 - The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.
-- Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:269) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.
+- Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:266) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.
 - d3e_EventHandlerResolver is set to evt_GetLoadAndRunGfxScriptFunc in main_OpenEngine.
 - The object table is freed in d3_DisposeObject, see d3-object-dispose.
 
@@ -4034,7 +4034,7 @@ instruction, and edition differences.
 ### [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md)
 
 - Only a GOLDTL address is listed. Read from bytes: the selected node test, CursorOsBypass cleared at 0x0044923f (left drag) and 0x00449311 (right drag) and set at 0x00449455.
-- The whole GOLDTL body 0x00449130 to 0x004495f2 was read against d3_UpdateFreeCameraInput: the wheel branch (rotate z +100 or -100 from 0x00662cf8, 0x0044948c), the Tab key (adds 0x28 to rotate y), the modifier axis selection and the delta scaling agree. d3_StepObjectBasisTransform (0x00448cc0, 1111 bytes) was scanned: it writes no global (its only absolute operands are reads of 0x006b8484, 0x006b85a0 and float constants) and calls only CompareVector3WithinTolerance, d3_ComposeObserverMatrix, D3DXMatrixTranspose, d3_WrapYawDelta, d3_BuildEulerRotationMatrix, two math helpers at 0x005eb970 and d3_MatrixToEulerAngles, so it keeps no state; its arithmetic was not compared with the C. GOLDTL never calls d3_UpdateFreeCameraInput (no reference or stored pointer to 0x00449130).
+- The whole GOLDTL body 0x00449130 to 0x004495f2 was read against d3_UpdateFreeCameraInput: the wheel branch (rotate z +100 or -100 from 0x00662cf8, 0x0044948c), the Tab key (adds 0x28 to rotate y), the modifier axis selection and the delta scaling agree. d3_StepObjectBasisTransform (0x00448cc0, 1111 bytes) was scanned: it writes no global (its only absolute operands are reads of 0x006b8484, 0x006b85a0 and float constants) and calls only vCmp, d3_ComposeObserverMatrix, D3DXMatrixTranspose, vGetYAngleBetween, vMatCalculateRotation, two math helpers at 0x005eb970 and vMatGetAngle, so it keeps no state; its arithmetic was not compared with the C. GOLDTL never calls d3_UpdateFreeCameraInput (no reference or stored pointer to 0x00449130).
 - The three fixed cameras are the top, front and side views of the four pane layout in d3-render-scene-cameras.
 - After the input, a left click or a right button release calls UpdateSceneLighting(0), and d3_HandleDebugCameraHotkeys runs every frame with a node selected (0x004495ac, 0x004495c2, 0x004495cf).
 - d3_UpdateFreeCameraInput (0x00449130) has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.
@@ -4143,7 +4143,7 @@ instruction, and edition differences.
 
 ### [Screen edge preset camera views](machines/engine3d/d3-camera-edge-preset-view.md)
 
-- GOLD 0x00526030, GOLDDETL 0x00514090. Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (CompareVector3WithinTolerance against zero with tolerance 0.2) and the tail from d3_FreeObjectAnimation at 0x0052b1e3 to the cooldown write at 0x0052b214.
+- GOLD 0x00526030, GOLDDETL 0x00514090. Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (vCmp against zero with tolerance 0.2) and the tail from d3_FreeObjectAnimation at 0x0052b1e3 to the cooldown write at 0x0052b214.
 - A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.
 - When the cursor y equals exactly the top or bottom limit the vertical branch leaves the step unchanged, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (d3_UpdateCameraAtScreenEdges:57-69, native 0x0052afed to 0x0052b002). Not modelled.
 - d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.
@@ -5838,7 +5838,7 @@ instruction, and edition differences.
 
 - GetTag returns 0x2b when no byte could be read and maps bytes below 0 or from 0x3b up to 0x27 (GetTag:5 to GetTag:11).
 - The same loop is in vfs_SeekFastChunkOffset:13 to vfs_SeekFastChunkOffset:32, with failure value -1.
-- vfs_OpenFastChunk has exactly one call reference, at 0x0044f26a in d3_LoadFastChunk (d3_LoadFastChunk:22). The tag bytes are the token ids of the binary chunk format; the generic reader LoadBFHelper (0x0044d7e0, RELOC) treats 0x27 as end of block (also returned for bytes outside 0 to 0x3a), 0x2b as end of file, 0x2f as a stop and 0x28 as a final entry, and looks every other id up in a handler table. No string or table names the ids, so their names remain unknown.
+- d3_GoToFastChunk has exactly one call reference, at 0x0044f26a in d3_LoadFastChunk (d3_LoadFastChunk:22). The tag bytes are the token ids of the binary chunk format; the generic reader LoadBFHelper (0x0044d7e0, RELOC) treats 0x27 as end of block (also returned for bytes outside 0 to 0x3a), 0x2b as end of file, 0x2f as a stop and 0x28 as a final entry, and looks every other id up in a handler table. No string or table names the ids, so their names remain unknown.
 - vfs_SeekFastChunkOffset takes vfs_ftell before every tag read, so the returned offset points at the tag byte of the fast chunk (vfs_SeekFastChunkOffset:14).
 
 ### [File entry source override](machines/runtime/runtime-vfs-file-entry-override.md)
@@ -6431,7 +6431,7 @@ instruction, and edition differences.
 
 ### [Building interior idle loops](machines/ui/ui-d2-building-interior-idle-loop.md)
 
-- All three editions have the three copies. gm_RunGebaeudeVisit switches on the first word of the record that gm_ff_Objekt returns for the building (gm_RunGebaeudeVisit:49,123). In GOLD the jump table at 0x0059ee08 with index bytes at 0x0059ee50 sends 0xd6 to 0x00596140, 0xbb to 0x005a4040 and 0x4d to 0x005a50a0, so the GOLD name d2_RunIdleBuildingInterior0xbb belongs to the 0xbb copy. GOLDTL: 0x0059f320 (0xd6), 0x005ad360 (0xbb), 0x005ae3c0 (0x4d); GOLDDETL: 0x005841a0, 0x00591e70, 0x00592ed0. The switch value is the object id of the room being visited. In the object prototype data (A_Obj.dat, names read from the game's text data) 0xd6 is Kraeuterladen_Labor 'Laboratory' (herb shop), 0xbb Gefaengnis_Folterkammer 'Torture Chamber' (prison) and 0x4d Diebesgilde_Gangsystem 'Passage System of the Thieves' Guild', all of class 2.
+- All three editions have the three copies. gm_RunGebaeudeVisit switches on the first word of the record that gm_ff_Objekt returns for the building (gm_RunGebaeudeVisit:49,120). In GOLD the jump table at 0x0059ee08 with index bytes at 0x0059ee50 sends 0xd6 to 0x00596140, 0xbb to 0x005a4040 and 0x4d to 0x005a50a0, so the GOLD name d2_RunIdleBuildingInterior0xbb belongs to the 0xbb copy. GOLDTL: 0x0059f320 (0xd6), 0x005ad360 (0xbb), 0x005ae3c0 (0x4d); GOLDDETL: 0x005841a0, 0x00591e70, 0x00592ed0. The switch value is the object id of the room being visited. In the object prototype data (A_Obj.dat, names read from the game's text data) 0xd6 is Kraeuterladen_Labor 'Laboratory' (herb shop), 0xbb Gefaengnis_Folterkammer 'Torture Chamber' (prison) and 0x4d Diebesgilde_Gangsystem 'Passage System of the Thieves' Guild', all of class 2.
 
 ### [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md)
 

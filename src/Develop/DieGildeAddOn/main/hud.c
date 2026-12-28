@@ -260,7 +260,7 @@ int d3_LastDaylightContextIndex;
 extern void d3_RenderDefaultFrame();
 extern void d3t_DrawRain();
 extern void d3_SetZEnableMode(int on);
-extern void d3_TransformPoint(char*, char*, float*);
+extern void d3r_World(char*, char*, float*);
 extern const float d3_UnitAxisVectors[3];
 extern void d3t_Update();
 extern void d3_UpdateCannonProjectiles();
@@ -3773,7 +3773,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 
 /* --- gm_IsEntityAtBuilding.c --- */
 /* removed dup: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 
 /* ADDRESS: GOLDDETL 0x00512880 */
 /* ADDRESS: GOLDDE 0x00524770 */
@@ -3790,13 +3790,12 @@ int gm_IsEntityAtBuilding(char* a, char* b)
 		}
 		x = d3_FindSceneObject(*(char**) (b + 0x61), 0x100, 0, "dummy_TUER");
 		if (x != 0) {
-			d3_TransformPoint(x, x + 0x4c, pos);
+			d3r_World(x, x + 0x4c, pos);
 		}
 		else {
-			d3_TransformPoint(*(char**) (b + 0x61), *(char**) (b + 0x61) + 0x4c, pos);
+			d3r_World(*(char**) (b + 0x61), *(char**) (b + 0x61) + 0x4c, pos);
 		}
-		if (CompareVector3WithinTolerance((float*) (*(char**) (d + 0x34) + 0x4c), pos, 750.0f) != 0 &&
-			*(int*) (d + 0x128) == 0) {
+		if (vCmp((float*) (*(char**) (d + 0x34) + 0x4c), pos, 750.0f) != 0 && *(int*) (d + 0x128) == 0) {
 			return 1;
 		}
 	}
@@ -3809,7 +3808,7 @@ int gm_IsEntityAtBuilding(char* a, char* b)
 /* --- ch_IsEntityNearBuildingDoor.c --- */
 
 /* removed dup: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 
 /* ADDRESS: GOLDDETL 0x00512920 */
 /* ADDRESS: GOLDDE 0x00524810 */
@@ -3832,13 +3831,13 @@ int ch_IsEntityNearBuildingDoor(OBJECT_INSTANCE* actor, unsigned char* building)
 		if (*(char**) (fig + 0x88) == d3_SceneCtxData.d3_Universes) {
 			door = d3_FindSceneObject(*(char**) (building + 0x61), 0x100, 0, "dummy_TUER");
 			if (door != 0) {
-				d3_TransformPoint(door, door + 0x4c, pos);
+				d3r_World(door, door + 0x4c, pos);
 			}
 			else {
-				d3_TransformPoint(*(char**) (building + 0x61), *(char**) (building + 0x61) + 0x4c, pos);
+				d3r_World(*(char**) (building + 0x61), *(char**) (building + 0x61) + 0x4c, pos);
 				radius = 3250.0f;
 			}
-			if (CompareVector3WithinTolerance((float*) (*(char**) (fig + 0x34) + 0x4c), pos, radius) != 0) {
+			if (vCmp((float*) (*(char**) (fig + 0x34) + 0x4c), pos, radius) != 0) {
 				return 1;
 			}
 		}
@@ -5131,7 +5130,7 @@ void d3_AdjustCameraHeight(void)
 /* removed dup: extern int d3_CameraTargetRotY; */
 /* removed dup: extern int d3_CameraTargetRotZ; */
 
-int CompareVector3WithinTolerance(float*, float*, float);
+int vCmp(float*, float*, float);
 void d3_FreeObjectAnimation(char*);
 void d3t_SetObject(char*, void*, void*, int, int);
 
@@ -5211,7 +5210,7 @@ void d3_UpdateCameraAtScreenEdges(void)
 	}
 
 	if (d3_CameraHorizontalIndex == -1) {
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xe4), ref, 0.2f)) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xe4), ref, 0.2f)) {
 			return;
 		}
 		cur[0] = *(int*) (d3_ActiveCamera + 0xe4);
@@ -5230,7 +5229,7 @@ void d3_UpdateCameraAtScreenEdges(void)
 		next[2] = *(int*) (d3_ActiveCamera + 0x98);
 	}
 	else if (d3_CameraHorizontalIndex == 1) {
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xfc), ref, 0.2f)) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xfc), ref, 0.2f)) {
 			return;
 		}
 		cur[0] = *(int*) (d3_ActiveCamera + 0xfc);
@@ -5241,7 +5240,7 @@ void d3_UpdateCameraAtScreenEdges(void)
 		next[2] = *(int*) (d3_ActiveCamera + 0x110);
 	}
 	else if (d3_CameraVerticalStep == -1) {
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xb4), ref, 0.2f)) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xb4), ref, 0.2f)) {
 			return;
 		}
 		cur[0] = *(int*) (d3_ActiveCamera + 0xb4);
@@ -5252,7 +5251,7 @@ void d3_UpdateCameraAtScreenEdges(void)
 		next[2] = *(int*) (d3_ActiveCamera + 0xc8);
 	}
 	else if (d3_CameraVerticalStep == 1) {
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xcc), ref, 0.2f)) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xcc), ref, 0.2f)) {
 			return;
 		}
 		cur[0] = *(int*) (d3_ActiveCamera + 0xcc);
@@ -5413,7 +5412,7 @@ int d3_UpdateMouseDragCamera(void)
 			v.z = v.z + *(float*) (d3_ActiveCamera + 0x54);
 			v.y = *(float*) (d3_ActiveCamera + 0x50);
 		}
-		r = CompareVector3WithinTolerance((float*) &d3_CamDragLastPos, (float*) &v, 0.1f);
+		r = vCmp((float*) &d3_CamDragLastPos, (float*) &v, 0.1f);
 		if (r == 0) {
 			d3_SetObjectPosition(d3_ActiveCamera, (float*) &v);
 			if (main_FrameLoopDepth == main_BaseFrameLoopDepth &&
@@ -5442,8 +5441,8 @@ int d3_UpdateMouseDragCamera(void)
 /* removed conflicting: extern int d2_VisitedBuilding; */
 
 #if defined(REBREW_GOLD)
-void d3_TransposeMatrix4x4(int* src, int* dst);
-#define TRANSPOSE_MATRIX(out, in) d3_TransposeMatrix4x4((int*) (in), (int*) (out))
+void vMatInverse(int* src, int* dst);
+#define TRANSPOSE_MATRIX(out, in) vMatInverse((int*) (in), (int*) (out))
 #else
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 #undef TRANSPOSE_MATRIX
@@ -5669,7 +5668,7 @@ done:
 		q[2] = mat[2] * v[0] + mat[6] * v[1] + mat[10] * v[2];
 	}
 	else {
-		step = -d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) &q[0]);
+		step = -vGetYAngleBetween((int) d3_UnitAxisVectors, (int) &q[0]);
 		v[0] = d[0];
 		v[1] = 0.0f;
 		v[2] = d[1];
@@ -5680,7 +5679,7 @@ done:
 	v[0] = *(float*) ((char*) d3_ActiveCamera + 0x4c) + q[0];
 	v[1] = *(float*) ((char*) d3_ActiveCamera + 0x50);
 	v[2] = *(float*) ((char*) d3_ActiveCamera + 0x54) + q[2];
-	if (CompareVector3WithinTolerance(d3_LastCameraPos, v, 0.1f) == 0) {
+	if (vCmp(d3_LastCameraPos, v, 0.1f) == 0) {
 		char* obj;
 		float t;
 		float u;
@@ -5758,17 +5757,17 @@ typedef struct {
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
 
 void ctr_SetMouse(int, int);
-int CompareVector3WithinTolerance(float*, float*, float);
+int vCmp(float*, float*, float);
 /* removed dup: void d3_SetObjectPosition(void*, void*); */
 /* removed dup: void d3_SetObjectAngle(void*, void*); */
 /* removed conflicting char* gm_GetEntityTableEntry(void*); */
 void d3_SetCameraHeightFraction(float);
 #if defined(REBREW_GOLD)
-void d3_TransposeMatrix4x4(int* src, int* dst);
+void vMatInverse(int* src, int* dst);
 #else
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif
-/* removed dup: float d3_WrapYawDelta(float*, float*); */
+/* removed dup: float vGetYAngleBetween(float*, float*); */
 
 /* ADDRESS: GOLDTL 0x0052c060 */
 /* ADDRESS: GOLDDETL 0x00514d80 */
@@ -5893,12 +5892,8 @@ int d3_UpdateCameraFromMouse(void)
 	t = (d3_CameraMaxPitch - d3_CameraMinPitch) * t2 + d3_CameraMinPitch;
 	rotation.x = t;
 	rotation.y = d3_CamOrbitStartYaw - ((int) (*(short*) &control_QueueBuffers.ctr_MouseIntern) - n) * 0.0035f;
-	if (CompareVector3WithinTolerance((float*) &cam->position, (float*) &pos, 0.1f) == 0 ||
-		CompareVector3WithinTolerance(
-			(float*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation,
-			(float*) &rotation,
-			0.001f
-		) == 0) {
+	if (vCmp((float*) &cam->position, (float*) &pos, 0.1f) == 0 ||
+		vCmp((float*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation, (float*) &rotation, 0.001f) == 0) {
 		d3_SetObjectPosition((void*) d3_ActiveCamera, &pos);
 		d3_SetObjectAngle((void*) d3_ActiveCamera, &rotation);
 		ent = (char*) gm_GetEntityTableEntry(
@@ -5974,7 +5969,7 @@ predict:
 		q.z = transformMatrix[2] * v.x + transformMatrix[6] * v.y + transformMatrix[10] * v.z;
 	}
 	else {
-		ang = -d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) &q.x);
+		ang = -vGetYAngleBetween((int) d3_UnitAxisVectors, (int) &q.x);
 		v.x = d.x;
 		v.y = 0.0f;
 		v.z = d.y;
@@ -5985,7 +5980,7 @@ predict:
 	v.x = ((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.x + q.x;
 	v.y = ((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.y;
 	v.z = ((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.z + q.z;
-	if (CompareVector3WithinTolerance(&d3_CamLastTrackedPosX, (float*) &v, 0.1f) == 0) {
+	if (vCmp(&d3_CamLastTrackedPosX, (float*) &v, 0.1f) == 0) {
 		ent = *(char**) ((char*) d3_ActiveScene + 0xb0);
 		if (ent != 0) {
 			t = *(float*) ent + *(float*) (ent + 0x10) * 20.0f;
@@ -6152,7 +6147,7 @@ typedef struct {
 #pragma pack(pop)
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-/* removed conflicting: void d3_TransformPoint(char* e, char* pos, float* out); */
+/* removed conflicting: void d3r_World(char* e, char* pos, float* out); */
 void d3_FreeObjectAnimation(char* cam);
 /* removed dup: void d3t_SetObject(char* cam, float* a, float* b, int d, int e); */
 
@@ -6185,7 +6180,7 @@ void d3_FocusCameraOnEntity(H50_Ent* entity)
 	obj = entity->obj;
 	d3t_GetObjectExtentY(obj, &lo, &hi);
 #if defined(REBREW_GOLD)
-	d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) m);
+	vMatInverse((int*) (d3_ActiveCamera + 0x18c), (int*) m);
 #else
 	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 #endif
@@ -6195,7 +6190,7 @@ void d3_FocusCameraOnEntity(H50_Ent* entity)
 	off[0] = m[8] * c + m[4] * b + m[0] * a;
 	off[1] = m[9] * c + m[5] * b + m[1] * a;
 	off[2] = m[10] * c + m[6] * b + m[2] * a;
-	d3_TransformPoint(obj, obj + 0x4c, p);
+	d3r_World(obj, obj + 0x4c, p);
 	q[0] = p[0] + off[0];
 	q[1] = p[1] + off[1];
 	q[2] = p[2] + off[2];
@@ -6291,7 +6286,7 @@ typedef struct H51_House {
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
 
 /* removed dup: float* __stdcall D3DXMatrixTranspose(float* out, float* in); */
-/* removed dup: void d3_TransformPoint(char* src, char* pos, H51_Vec3* out); */
+/* removed dup: void d3r_World(char* src, char* pos, H51_Vec3* out); */
 /* removed dup: void d3_FreeObjectAnimation(H51_View* v); */
 void d3_SetObjectPosition(void*, void*);
 void d3_SetObjectAngle(void*, void*);
@@ -6320,7 +6315,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 	obj = entity->obj;
 	d3t_GetObjectExtentY(obj, &lo, &hi);
 #ifdef REBREW_GOLD
-	d3_TransposeMatrix4x4((int*) ((H51_View*) d3_ActiveCamera)->mat, (int*) m);
+	vMatInverse((int*) ((H51_View*) d3_ActiveCamera)->mat, (int*) m);
 #else
 	D3DXMatrixTranspose(m, ((H51_View*) d3_ActiveCamera)->mat);
 #endif
@@ -6330,7 +6325,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 	off.x = a * m[0] + b * m[4] + c * m[8];
 	off.y = a * m[1] + b * m[5] + c * m[9];
 	off.z = a * m[2] + b * m[6] + c * m[10];
-	d3_TransformPoint(obj, obj + 0x4c, (float*) &p);
+	d3r_World(obj, obj + 0x4c, (float*) &p);
 	q.x = p.x + off.x;
 	q.y = p.y + off.y;
 	q.z = p.z + off.z;
@@ -6376,7 +6371,7 @@ void d3_SnapCameraToEntity(H51_Ent* entity)
 #if !defined(REBREW_GOLD)
 /* removed conflicting: extern void d3t_SetObject(int, float*, float*, int, int); */
 
-/* Emit one oriented effect for a node. d3_TransformPoint resolves the node's anchor offset, which
+/* Emit one oriented effect for a node. d3r_World resolves the node's anchor offset, which
  * is shifted by 600 units of the anchor span plus the 900 unit height offset. Two arccosines derive
  * the heading/pitch pair from the horizontal delta; arguments outside [-1,1] clamp to the domain
  * edge and the sign of the delta selects the branch. */
@@ -6391,7 +6386,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	float dot;
 	float s[4];
 
-	d3_TransformPoint(effectNode, effectNode + 0x4c, base);
+	d3r_World(effectNode, effectNode + 0x4c, base);
 	level[0] = 0.0f;
 	level[1] = 0.0f;
 	level[2] = -1.0f;
@@ -6414,7 +6409,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	pos[1] = pos[1] + 900.0f;
 	dir[0] = base[0] - pos[0];
 	dir[2] = base[2] - pos[2];
-	d3_NormalizeVector(dir);
+	vNormalize(dir);
 	dot = (d3_UnitAxisVectors[2] * dir[2] + d3_UnitAxisVectors[1] * dir[1]) + d3_UnitAxisVectors[0] * dir[0];
 	angles[1] = acos(__min(__max(-1.0, dot), 1.0));
 	if (dir[0] > 0.0) {
@@ -6426,8 +6421,8 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	level[0] = base[0] - pos[0];
 	level[1] = 0.0f;
 	level[2] = base[2] - pos[2];
-	d3_NormalizeVector(dir);
-	d3_NormalizeVector(level);
+	vNormalize(dir);
+	vNormalize(level);
 	dot = (dir[2] * level[2] + dir[1] * level[1]) + dir[0] * level[0];
 	angles[0] = acos(__min(__max(-1.0, dot), 1.0));
 	if (dir[1] < 0.0) {
@@ -6443,7 +6438,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 /* removed conflicting extern float d3_UnitAxisVectors[3]; */
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-/* removed conflicting: void d3_TransformPoint(char*, void*, float*); */
+/* removed conflicting: void d3r_World(char*, void*, float*); */
 /* removed conflicting: void d3_FreeObjectAnimation(void* cam); */
 void d3t_SetObject(char* cam, void* a, void* b, int d, int e);
 
@@ -6472,7 +6467,7 @@ void d3_AnimateCameraToObject(char* entity)
 
 	d3t_GetObjectExtentY(entity, &lo, &hi);
 #if defined(REBREW_GOLD)
-	d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) m);
+	vMatInverse((int*) (d3_ActiveCamera + 0x18c), (int*) m);
 #else
 	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 #endif
@@ -6482,7 +6477,7 @@ void d3_AnimateCameraToObject(char* entity)
 	r[0] = m[8] * offsetZ + m[4] * offsetY + m[0] * offsetX;
 	r[1] = m[9] * offsetZ + m[5] * offsetY + m[1] * offsetX;
 	r[2] = m[10] * offsetZ + m[6] * offsetY + m[2] * offsetX;
-	d3_TransformPoint(entity, entity + 0x4c, p);
+	d3r_World(entity, entity + 0x4c, p);
 	w[0] = p[0] + r[0];
 	w[1] = p[1] + r[1];
 	w[2] = p[2] + r[2];
@@ -6566,7 +6561,7 @@ void d3_AnimateCameraToStoredTransform(void)
 
 /* --- d3_CreatePennantAtFlagDummy.c --- */
 int strcmpi(const char*, const char*);
-/* removed conflicting: void d3_TransformPoint(char*, float*, float*); */
+/* removed conflicting: void d3r_World(char*, float*, float*); */
 int d3_CreateSceneModelObject(void*, void*, void*, const char*);
 void d3_ApplyWorldTransformToObject(void*, void*, void*);
 char SelectTextureSet(void*, int, unsigned char, char);
@@ -6589,12 +6584,12 @@ char d3_CreatePennantAtFlagDummy(char* e, char* o)
 	rot[0] = 0;
 	rot[1] = 0;
 	rot[2] = 0;
-	d3_TransformPoint(e, (char*) (e + 0x4c), (float*) name);
+	d3r_World(e, (char*) (e + 0x4c), (float*) name);
 	obj = (void*) d3_CreateSceneModelObject(*(void**) (o + 0x61), name, rot, "sp_WIMPEL");
 	rot[0] = 0;
 	rot[1] = 3.14159274f;
 	rot[2] = 0;
-	d3_BuildEulerRotationMatrix(rot, m);
+	vMatCalculateRotation(rot, m);
 	d3_ApplyWorldTransformToObject(obj, name, m);
 	if (*(unsigned short*) (o + 0x27) != 0xffff) {
 		SelectTextureSet(
@@ -6773,7 +6768,7 @@ int gm_GetSeason(int*);
 /* removed conflicting: int evt_CallScriptFunction(void*, int, int, int, int); */
 /* removed conflicting: void* evt_FindScriptById(int); */
 /* removed conflicting: void evt_RequestScriptExit(void*); */
-/* removed conflicting: void d3_TransformPoint(char*, float*, float*); */
+/* removed conflicting: void d3r_World(char*, float*, float*); */
 /* ADDRESS: GOLDTL 0x0052db70 */
 /* ADDRESS: GOLDDETL 0x00516500 */
 /* ADDRESS: GOLDDE 0x00528490 */
@@ -6835,7 +6830,7 @@ create:
 	if (pScene != 0) {
 		pScript = evt_LoadGfxScript("effekte\\Schornstein_dunkel.esc");
 		if (pScript != 0) {
-			d3_TransformPoint(pScene, (char*) (pScene + 0x4c), v);
+			d3r_World(pScene, (char*) (pScene + 0x4c), v);
 			if (evt_CallScriptFunction(pScript, 3, (int) v[0], (int) v[1], (int) v[2]) != 0) {
 				*(int*) (b + 0x95) = *(int*) ((char*) pScript + 0x100);
 			}
@@ -10619,41 +10614,41 @@ void d2_DrawCameraScrollArrows(void)
 	resource = (int) d2_GetResourceData(0x52c);
 	if (d3_CameraHorizontalIndex == -1) {
 		rightState = 1;
-		if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xfc), (float*) d3_ZeroVec4, 0.2f)) {
+		if (!vCmp((float*) (d3_ActiveCamera + 0xfc), (float*) d3_ZeroVec4, 0.2f)) {
 			rightState = 2;
 		}
 	}
 	else if (d3_CameraHorizontalIndex == 1) {
 		leftState = 1;
-		if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xe4), (float*) d3_ZeroVec4, 0.2f)) {
+		if (!vCmp((float*) (d3_ActiveCamera + 0xe4), (float*) d3_ZeroVec4, 0.2f)) {
 			leftState = 2;
 		}
 	}
 	else if (d3_CameraHorizontalIndex == 0) {
-		if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xe4), (float*) d3_ZeroVec4, 0.2f)) {
+		if (!vCmp((float*) (d3_ActiveCamera + 0xe4), (float*) d3_ZeroVec4, 0.2f)) {
 			leftState = 1;
 		}
-		if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xfc), (float*) d3_ZeroVec4, 0.2f)) {
+		if (!vCmp((float*) (d3_ActiveCamera + 0xfc), (float*) d3_ZeroVec4, 0.2f)) {
 			rightState = 1;
 		}
 	}
 	if (d3_CameraVerticalStep == -1) {
 		bottomState = 1;
-		if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xb4), (float*) d3_ZeroVec4, 0.2f)) {
+		if (!vCmp((float*) (d3_ActiveCamera + 0xb4), (float*) d3_ZeroVec4, 0.2f)) {
 			bottomState = 2;
 		}
 	}
 	else if (d3_CameraVerticalStep == 1) {
 		topState = 1;
-		if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xcc), (float*) d3_ZeroVec4, 0.2f)) {
+		if (!vCmp((float*) (d3_ActiveCamera + 0xcc), (float*) d3_ZeroVec4, 0.2f)) {
 			topState = 2;
 		}
 	}
 	else if (d3_CameraVerticalStep == 0) {
-		if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xb4), (float*) d3_ZeroVec4, 0.2f)) {
+		if (!vCmp((float*) (d3_ActiveCamera + 0xb4), (float*) d3_ZeroVec4, 0.2f)) {
 			bottomState = 1;
 		}
-		if (!CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xcc), (float*) d3_ZeroVec4, 0.2f)) {
+		if (!vCmp((float*) (d3_ActiveCamera + 0xcc), (float*) d3_ZeroVec4, 0.2f)) {
 			topState = 1;
 		}
 	}
@@ -10750,7 +10745,7 @@ void d3_EndCameraAndUiMode(void)
 
 	done = 0;
 	if (d3_ActiveCameraAnimation != 0) {
-		if (CompareVector3WithinTolerance(d3_CameraTargetPos, hud_State.d3_SavedCameraPos, 0.1f)) {
+		if (vCmp(d3_CameraTargetPos, hud_State.d3_SavedCameraPos, 0.1f)) {
 			d3_FreeObjectAnimation((char*) d3_ActiveCamera);
 			d3_ActiveCameraAnimation = 0;
 			d3_CameraAnimating = 0;
@@ -10781,8 +10776,8 @@ void d3_EndCameraAndUiMode(void)
 		}
 	}
 	else if (
-		(!CompareVector3WithinTolerance(((H96_View*) d3_ActiveCamera)->rot, hud_State.d3_CameraTargetRotation, 0.1f) ||
-		 !CompareVector3WithinTolerance(((H96_View*) d3_ActiveCamera)->pos, hud_State.d3_SavedCameraPos, 0.1f)) &&
+		(!vCmp(((H96_View*) d3_ActiveCamera)->rot, hud_State.d3_CameraTargetRotation, 0.1f) ||
+		 !vCmp(((H96_View*) d3_ActiveCamera)->pos, hud_State.d3_SavedCameraPos, 0.1f)) &&
 		done == 0
 	) {
 		d3_AnimateCameraToStoredTransform();
@@ -10935,11 +10930,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 				if (d2_VisitedBuilding == 0 && d2_InteriorBuilding == 0) {
 					goto done;
 				}
-				if (CompareVector3WithinTolerance(
-						(float*) &d3_CameraTargetPos,
-						(float*) hud_State.d3_SavedCameraPos,
-						0.1f
-					)) {
+				if (vCmp((float*) &d3_CameraTargetPos, (float*) hud_State.d3_SavedCameraPos, 0.1f)) {
 					d3_FreeObjectAnimation(d3_ActiveCamera);
 					d3_ActiveCameraAnimation = 0;
 					d3_CameraAnimating = 0;
@@ -10972,17 +10963,8 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 				sv_ResetSelectionState();
 			}
 			else {
-				if (!CompareVector3WithinTolerance(
-						(float*) (d3_ActiveCamera + 0x84),
-						hud_State.d3_CameraTargetRotation,
-						0.1f
-					) &&
-					!CompareVector3WithinTolerance(
-						(float*) (d3_ActiveCamera + 0x4c),
-						hud_State.d3_SavedCameraPos,
-						0.1f
-					) &&
-					!camera_restored) {
+				if (!vCmp((float*) (d3_ActiveCamera + 0x84), hud_State.d3_CameraTargetRotation, 0.1f) &&
+					!vCmp((float*) (d3_ActiveCamera + 0x4c), hud_State.d3_SavedCameraPos, 0.1f) && !camera_restored) {
 					if (d2_VisitedBuilding != 0 || d2_InteriorBuilding != 0) {
 						d3_AnimateCameraToStoredTransform();
 					}

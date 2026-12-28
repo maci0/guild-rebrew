@@ -79,7 +79,7 @@
       "event": "create",
       "guard": "!create_ok",
       "calls": [
-        "d3_TransformPoint",
+        "d3r_World",
         "ch_Load"
       ],
       "src": "ch_CreateCharacterAtSceneObject:13",
@@ -95,10 +95,10 @@
       ],
       "calls": [
         "d3_FindSceneObject",
-        "d3_TransformPoint",
+        "d3r_World",
         "ch_Load",
-        "d3_TransformDirection",
-        "d3_SignedPlanarAngle",
+        "d3r_WorldNormal",
+        "vGetYAngleBetweenOneWay",
         "d3_SetObjectAngle",
         "ch_UpdateCharacterHeight",
         "d3_InvalidateObject",

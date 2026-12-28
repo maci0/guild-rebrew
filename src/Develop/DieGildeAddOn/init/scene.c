@@ -494,7 +494,7 @@ void d3_SelectSceneContext(int, int);
 int gm_AllocGebaeude(int geb_type, int owner);
 void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 void d3sm_Rebuild(char*, int);
-void d3_TransformPoint(char*, void*, float*);
+void d3r_World(char*, void*, float*);
 void ch_SetPosition(char*, float*, int);
 int init_GetGebaeudeSceneName(int idx, char* out);
 void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
@@ -1342,8 +1342,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 					character = *characterSlot;
 					if (character != 0 &&
 						*(int*) (character + 0x88) == (int) (d3_SceneCtxData.d3_Universes + contextIndex * 0xf8 * 4)) {
-						if (CompareVector3WithinTolerance((float*) (character + 0x38), (float*) d3_ZeroVec4, 0.5f) !=
-							0) {
+						if (vCmp((float*) (character + 0x38), (float*) d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
 								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_GetPossibleEntryDummy()) != 0 ||
@@ -1355,7 +1354,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 
 									dst = (float*) placementPosition;
 									src = (float*) (placementNode + 0x4c);
-									d3_TransformPoint(placementNode, src, dst);
+									d3r_World(placementNode, src, dst);
 								}
 								ch_SetPosition(character, (float*) placementPosition, 1);
 							}
@@ -1467,7 +1466,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 					character = *characterSlot;
 					if (character != 0 &&
 						*(int*) (character + 0x88) == (int) (d3_SceneCtxData.d3_Universes + contextIndex * 0xf7 * 4)) {
-						if (CompareVector3WithinTolerance((float*) (character + 0x38), d3_ZeroVec4, 0.5f) != 0) {
+						if (vCmp((float*) (character + 0x38), d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
 								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_GetPossibleEntryDummy()) != 0 ||
@@ -1479,7 +1478,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 
 									dst = (float*) placementPosition;
 									src = (float*) (placementNode + 0x4c);
-									d3_TransformPoint(placementNode, src, dst);
+									d3r_World(placementNode, src, dst);
 								}
 								ch_SetPosition(character, (float*) placementPosition, 1);
 							}
@@ -1648,7 +1647,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		char* e = *(char**) v;
 
 		if (e != 0 && *(int*) (e + 0x88) == obj * 0x3e0 + (int) d3_SceneCtxData.d3_Universes) {
-			if (CompareVector3WithinTolerance((float*) (e + 0x38), (float*) d3_ZeroVec4, 0.5f)) {
+			if (vCmp((float*) (e + 0x38), (float*) d3_ZeroVec4, 0.5f)) {
 				char* d;
 
 				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
@@ -1657,7 +1656,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
 					continue;
 				}
-				d3_TransformPoint(d, d + 0x4c, (float*) pos);
+				d3r_World(d, d + 0x4c, (float*) pos);
 				((void (*)(int, void*, int)) ch_SetPosition)((int) e, pos, 1);
 			}
 			else {
@@ -1796,7 +1795,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		char* e = *(char**) v;
 
 		if (e != 0 && *(int*) (e + 0x88) == obj * 0x3dc + (int) d3_SceneCtxData.d3_Universes) {
-			if (CompareVector3WithinTolerance((float*) (e + 0x38), (float*) d3_ZeroVec4, 0.5f)) {
+			if (vCmp((float*) (e + 0x38), (float*) d3_ZeroVec4, 0.5f)) {
 				char* d;
 
 				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
@@ -1805,7 +1804,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
 					continue;
 				}
-				d3_TransformPoint(d, d + 0x4c, (float*) pos);
+				d3r_World(d, d + 0x4c, (float*) pos);
 				((void (*)(int, void*, int)) ch_SetPosition)((int) e, pos, 1);
 			}
 			else {
@@ -2812,7 +2811,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 						}
 						j++;
 					}
-					d3_TransformPoint(
+					d3r_World(
 						(char*) scene_object_candidates[j],
 						(char*) (scene_object_candidates[j] + 0x4c),
 						(float*) path
@@ -3257,7 +3256,7 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 		}
 		if (i >= g_aux_entity_count) {
 #if defined(REBREW_GOLD)
-			d3_SetIdentityMatrix4x4(m);
+			vMatIdentity(m);
 			v = (*(BoxFn*) (*(char**) (*(char**) (o + 0x1cc) + 0x10) + 0x1f4))(o, *(char**) (o + 0x1cc), m);
 #else
 			m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;

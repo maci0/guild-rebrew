@@ -103,7 +103,7 @@
         "io_FormatTextBuffer",
         "d2_ShowStatusBanner",
         "d3_DestroyObject",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3_CreateSceneModelObject",
         "d3t_StartAnimation",
         "SelectTextureSet"

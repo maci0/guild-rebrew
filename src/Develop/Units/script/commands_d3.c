@@ -295,7 +295,7 @@ char d3_UpdateObjectLighting(char* o);
 #else
 void d3_CreateSceneModelObject(int, int*, float*, int);
 #endif
-void d3_TransformPoint(char*, char*, char*);
+void d3r_World(char*, char*, char*);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetObjectPosition(char* h, float* pos);
 void d3_SetObjectAngle(char* h, float* v);
@@ -502,7 +502,7 @@ int ecmd_CreateObjectAtDummy(int* name, char** dummy)
 	if (*dummy == 0) {
 		return 0;
 	}
-	d3_TransformPoint(*dummy, *dummy + 0x4c, transformedPosition);
+	d3r_World(*dummy, *dummy + 0x4c, transformedPosition);
 #if defined(REBREW_GOLD)
 	createdObject =
 		((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *name);
@@ -527,10 +527,10 @@ int CreateObjectGroupAtDummy(char** name, char** a)
 	if (*a == 0) {
 		return 0;
 	}
-	d3_TransformPoint(*a, *a + 0x4c, pos);
+	d3r_World(*a, *a + 0x4c, pos);
 	h = d3_LoadObjectFile(*name, 0, 0);
 	d3_SetObjectPosition((char*) h, pos);
-	d3_GetObjectEulerRotation(*a, rot);
+	d3r_WorldAngle(*a, rot);
 	d3_SetObjectAngle((char*) h, rot);
 #if defined(REBREW_GOLD)
 	if (h != 0) {

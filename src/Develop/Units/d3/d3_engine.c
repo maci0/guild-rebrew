@@ -603,28 +603,28 @@ void SetupClippingPlanes(void)
 	a[0] = -angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
-	d3_BuildEulerRotationMatrix(a, m);
+	vMatCalculateRotation(a, m);
 	d3_ScanHeadStorage.d3_FrustumCornerRays[0] = m[0] * 0.0f + m[4] * 0.0f + m[8];
 	d3_ScanHeadStorage.d3_FrustumCornerRays[1] = m[1] * 0.0f + m[5] * 0.0f + m[9];
 	d3_ScanHeadStorage.d3_FrustumCornerRays[2] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = -angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
-	d3_BuildEulerRotationMatrix(a, m);
+	vMatCalculateRotation(a, m);
 	d3_ScanHeadStorage.d3_FrustumCornerRays[4] = m[0] * 0.0f + m[4] * 0.0f + m[8];
 	d3_ScanHeadStorage.d3_FrustumCornerRays[5] = m[1] * 0.0f + m[5] * 0.0f + m[9];
 	d3_ScanHeadStorage.d3_FrustumCornerRays[6] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
-	d3_BuildEulerRotationMatrix(a, m);
+	vMatCalculateRotation(a, m);
 	d3_ScanHeadStorage.d3_FrustumCornerRays[8] = m[0] * 0.0f + m[4] * 0.0f + m[8];
 	d3_ScanHeadStorage.d3_FrustumCornerRays[9] = m[1] * 0.0f + m[5] * 0.0f + m[9];
 	d3_ScanHeadStorage.d3_FrustumCornerRays[10] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
-	d3_BuildEulerRotationMatrix(a, m);
+	vMatCalculateRotation(a, m);
 	d3_ScanHeadStorage.d3_FrustumCornerRays[12] = m[0] * 0.0f + m[4] * 0.0f + m[8];
 	d3_ScanHeadStorage.d3_FrustumCornerRays[13] = m[1] * 0.0f + m[5] * 0.0f + m[9];
 	d3_ScanHeadStorage.d3_FrustumCornerRays[14] = m[2] * 0.0f + m[6] * 0.0f + m[10];
@@ -868,28 +868,28 @@ void SetupClippingPlanes(void)
 	a[0] = -angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
-	d3_BuildEulerRotationMatrix(a, m);
+	vMatCalculateRotation(a, m);
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[0] = m[0] * 0.0f + m[4] * 0.0f + m[8];
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[1] = m[1] * 0.0f + m[5] * 0.0f + m[9];
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[2] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = -angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
-	d3_BuildEulerRotationMatrix(a, m);
+	vMatCalculateRotation(a, m);
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[4] = m[0] * 0.0f + m[4] * 0.0f + m[8];
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[5] = m[1] * 0.0f + m[5] * 0.0f + m[9];
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[6] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
-	d3_BuildEulerRotationMatrix(a, m);
+	vMatCalculateRotation(a, m);
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[8] = m[0] * 0.0f + m[4] * 0.0f + m[8];
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[9] = m[1] * 0.0f + m[5] * 0.0f + m[9];
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[10] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
-	d3_BuildEulerRotationMatrix(a, m);
+	vMatCalculateRotation(a, m);
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[16] = 0.0f;
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[17] = 0.0f;
 	((float*) d3_ScanHeadStorage.d3_FrustumCornerRays)[18] = 1.0f;
@@ -984,7 +984,7 @@ unsigned char d3_IsBBoxVisible(float* p, float* pmin, float* pmax)
 #endif
 
 /* --- d3_UpdateObjectMatrices.c --- */
-void d3_BuildViewMatrix(char* object, int a, int b, float* output);
+void d3r_MakeMatrix(char* object, int a, int b, float* output);
 void d3_ComposeObserverMatrix(char* obj, char* a, int b, char* m);
 float* __stdcall D3DXMatrixMultiply(float* out, const float* a, const float* b);
 
@@ -999,7 +999,7 @@ void d3_UpdateObjectMatrices(char* object, char* parent, int force)
 	char* source2;
 	char* destination2;
 	if (!(object[0x212] & 0x80) || (char) force != 0) {
-		d3_BuildViewMatrix(object, 0, 0, (float*) (*(char**) (object + 0x1ec) + 8));
+		d3r_MakeMatrix(object, 0, 0, (float*) (*(char**) (object + 0x1ec) + 8));
 		object[0x212] |= 0x80;
 	}
 	if ((object[0x213] & 1) && (char) force == 0 && *(char**) (*(char**) (object + 0x1ec) + 4) == parent) {
@@ -1051,7 +1051,7 @@ void d3_UpdateObjectMatrices(char* object, char* parent, int force)
 		matrix[12] = matrix[12] - *(float*) (parent + 0x78);
 		matrix[13] = matrix[13] - *(float*) (parent + 0x7c);
 		matrix[14] = matrix[14] - *(float*) (parent + 0x80);
-		d3_MultiplyAffineMatrices(matrix, (float*) (parent + 0x18c), (float*) (*(char**) (object + 0x1ec) + 0x48));
+		vMatConcenate(matrix, (float*) (parent + 0x18c), (float*) (*(char**) (object + 0x1ec) + 0x48));
 	}
 	else {
 		force = 0x40;
@@ -1761,7 +1761,7 @@ char d3_AddObject2DrawingQueue(char* object, void* context)
 					(*(void (**)(char*, char*, char*))(*(char**) (mesh + 0x10) + 0x1f0))(object, mesh, bounds + 0x48);
 				}
 				else {
-					d3_BlendObjectMorphVertices(object, mesh, (float*) (bounds + 0x48));
+					d3r_Object(object, mesh, (float*) (bounds + 0x48));
 				}
 				ClipObject(mask, *(char**) mesh, *(int*) (mesh + 8), *(char**) (mesh + 4), *(int*) (mesh + 0xc));
 				TransformPoints(object);
@@ -3376,7 +3376,7 @@ void d3_SetObjectPositionXYZ(int a, int b, int c, int d)
 /* --- d3_SetObjectAngle.c --- */
 
 /* forward decl removed: d3_InvalidateObject defined above */
-/* forward decl removed: d3_BuildEulerRotationMatrix defined above */
+/* forward decl removed: vMatCalculateRotation defined above */
 /* forward decl removed: d3_EnumObjectsUniverseNoUserData defined above */
 /* forward decl removed: d3_ClearAuxSlotState from header */
 
@@ -3393,7 +3393,7 @@ void d3_SetObjectAngle(char* o, int* v)
 	*(int*) (o + 0x88) = v[1];
 	*(int*) (o + 0x8c) = v[2];
 	if (*(int*) (o + 0x218) != 3) {
-		d3_BuildEulerRotationMatrix(p, (float*) (o + 0x18c));
+		vMatCalculateRotation(p, (float*) (o + 0x18c));
 		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, o, 0xc0, (void (*)(char*)) d3_ClearAuxSlotState);
 		return;
 	}
@@ -3403,7 +3403,7 @@ void d3_SetObjectAngle(char* o, int* v)
 	n[0] = -p[0];
 	n[1] = -*(float*) (o + 0x88);
 	n[2] = -*(float*) (o + 0x8c);
-	d3_BuildEulerRotationMatrix(n, (float*) (o + 0x18c));
+	vMatCalculateRotation(n, (float*) (o + 0x18c));
 }
 
 /* --- d3_SetObjectAngleDirect.c --- */
@@ -5938,7 +5938,7 @@ void d3_FillCameCoordObject(void* obj)
 		if ((int) r != *(int*) ((char*) obj + 0x1cc)) {
 			*(int*) ((char*) obj + 0x1cc) = (int) r;
 		}
-		d3_BuildViewMatrix(
+		d3r_MakeMatrix(
 			(char*) obj,
 			(*(unsigned char*) ((char*) obj + 0x210) & 0x80) ? 0 : (int) d3_ActiveCamera,
 			0,
@@ -6006,7 +6006,7 @@ struct D3_BOUNDING_OBJ {
 	int x218;
 };
 
-void d3_TransformPointToRef(D3_BOUNDING_OBJ* o, char* arg, int* p, D3_SPHERE_VEC4* out);
+void d3r_Cam(D3_BOUNDING_OBJ* o, char* arg, int* p, D3_SPHERE_VEC4* out);
 
 /* ADDRESS: GOLD 0x0043d860 */
 /* ADDRESS: GOLDDE 0x0043d860 */
@@ -6030,7 +6030,7 @@ char d3_GetObjectRadius(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE_VEC4* out, floa
 	ok = 0;
 	if (o != 0 && (out != 0 || radius != 0)) {
 		if (o->x218 == 0) {
-			d3_TransformPointToRef(o, arg, &o->x4c, &c);
+			d3r_Cam(o, arg, &o->x4c, &c);
 			r = o->radius;
 			goto done;
 		}

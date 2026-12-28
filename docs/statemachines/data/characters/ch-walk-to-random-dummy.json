@@ -89,7 +89,7 @@
       "calls": [
         "d3_SelectSceneContext",
         "ch_GetPossibleEntryDummy",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3sm_3D2SuperMap",
         "ch_InsertAction",
         "ch_DeleteAction"

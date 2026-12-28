@@ -1489,12 +1489,12 @@ char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* vi
 int d3_SelectDebugLightAxis(int a);
 char d3_HandleDebugCameraHotkeys(void);
 
-int CompareVector3WithinTolerance(float*, float*, float);
+int vCmp(float*, float*, float);
 void d3_ComposeObserverMatrix(void*, void*, int, float*);
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-void d3_BuildEulerRotationMatrix(float*, float*);
+void vMatCalculateRotation(float*, float*);
 float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
-void d3_MatrixToEulerAngles(float*, float*);
+void vMatGetAngle(float*, float*);
 
 /* ADDRESS: GOLDTL 0x00448a00 */
 void SaveGroup(void* name, int count, ITEM_448a00** list)
@@ -1677,9 +1677,9 @@ char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* vi
 	v.y = 0.0f;
 	v.z = 0.0f;
 	v.w = 0.0f;
-	same = (CompareVector3WithinTolerance(dir, &v.x, 0.001f) == 0);
+	same = (vCmp(dir, &v.x, 0.001f) == 0);
 	written = 0;
-	valid = (CompareVector3WithinTolerance(pos, &v.x, 0.001f) == 0 && self->flags2.s32 != 0);
+	valid = (vCmp(pos, &v.x, 0.001f) == 0 && self->flags2.s32 != 0);
 	flag = 0;
 	if (self->eltern.s32 != 0) {
 		d3_ComposeObserverMatrix(self->eltern.vp, ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
@@ -1714,7 +1714,7 @@ char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* vi
 					z += 0.0f * m[2][2];
 				}
 				else {
-					ang = -d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) &t.x);
+					ang = -vGetYAngleBetween((int) d3_UnitAxisVectors, (int) &t.x);
 					y = dir[1];
 					t.x = dir[0];
 					t.z = y;
@@ -1775,14 +1775,14 @@ char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* vi
 		}
 		if (valid) {
 			d3_ComposeObserverMatrix(self, ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
-			d3_BuildEulerRotationMatrix(pos, r);
+			vMatCalculateRotation(pos, r);
 			D3DXMatrixMultiply(q, p, r);
 			if (!(self->flags0.u8 & 0x20)) {
 				D3DXMatrixMultiply(p, q, m[0]);
-				d3_MatrixToEulerAngles(p, outB);
+				vMatGetAngle(p, outB);
 			}
 			else {
-				d3_MatrixToEulerAngles(q, outB);
+				vMatGetAngle(q, outB);
 			}
 			flag = 1;
 		}

@@ -145,7 +145,7 @@
       ],
       "calls": [
         "rand",
-        "d3_NormalizeVector"
+        "vNormalize"
       ],
       "doc": "A new particle is born, still invisible, with random colour, direction, phases and wave offsets. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it.",
       "src": "d3_UpdateDirectedEmitter:49"

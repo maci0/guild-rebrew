@@ -1607,7 +1607,7 @@ char* gm_FindSlotById(int, int);
 extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(char*);
-void d3_TransformPoint(char* src, char* pos, float* out);
+void d3r_World(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
@@ -1616,7 +1616,7 @@ void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, int 
 char d3_SetSubtreeVisible(int, unsigned char);
 void d3_SelectSceneContext(int, int);
 extern float d3_UnitAxisVectors[3];
-void d3_TransformDirection(int, float*, float*);
+void d3r_WorldNormal(int, float*, float*);
 void d3_SetObjectPosition(char*, float*);
 extern int vfs_RootDir;
 extern char* d2_CityScrollMapObjects;
@@ -4425,13 +4425,13 @@ char d3_CollectPrefixSceneObjects(char* e, char* pfx)
 			return 1;
 		}
 	}
-	d3_TransformPoint(e, e + 0x4c, pa);
+	d3r_World(e, e + 0x4c, pa);
 	p = gm_StartFilteredEntitySearch(1, 6);
 	while (p != 0) {
 		q = p->scene_object.p;
 		if (q != 0) {
-			d3_TransformPoint(q, q + 0x4c, pb);
-			if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
+			d3r_World(q, q + 0x4c, pb);
+			if (vCmp(pb, pa, 100.0f)) {
 				return 1;
 			}
 		}
@@ -4465,13 +4465,13 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 		}
 		o = *(char**) (e + 0x1f8);
 		if (o != 0) {
-			d3_TransformPoint(o, o + 0x4c, pa);
+			d3r_World(o, o + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
 				q = p->scene_object.p;
 				if (q != 0) {
-					d3_TransformPoint(q, q + 0x4c, pb);
-					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
+					d3r_World(q, q + 0x4c, pb);
+					if (vCmp(pb, pa, 100.0f)) {
 						(*(char***) (&produktion_Storage.d3_PrefixObjectList))[i] = 0;
 						break;
 					}
@@ -4481,13 +4481,13 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 		}
 		for (e = *(char**) (e + 0x1fc); e != 0; e = *(char**) (e + 0x1f0)) {
 			if (strncmp(e, "bk_", 3) == 0) {
-				d3_TransformPoint(e, e + 0x4c, pa);
+				d3r_World(e, e + 0x4c, pa);
 				p = gm_StartFilteredEntitySearch(1, 6);
 				while (p != 0) {
 					q = p->scene_object.p;
 					if (q != 0) {
-						d3_TransformPoint(q, q + 0x4c, pb);
-						if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
+						d3r_World(q, q + 0x4c, pb);
+						if (vCmp(pb, pa, 100.0f)) {
 							(*(char***) (&produktion_Storage.d3_PrefixObjectList))[i] = 0;
 							goto next;
 						}
@@ -4523,13 +4523,13 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 		}
 		o = *(char**) (e + 0x1fc);
 		if (o != 0) {
-			d3_TransformPoint(o, o + 0x4c, pa);
+			d3r_World(o, o + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
 				q = p->scene_object.p;
 				if (q != 0) {
-					d3_TransformPoint(q, q + 0x4c, pb);
-					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
+					d3r_World(q, q + 0x4c, pb);
+					if (vCmp(pb, pa, 100.0f)) {
 						(*(char***) (&produktion_Storage.d3_PrefixObjectList))[i] = 0;
 						break;
 					}
@@ -4539,13 +4539,13 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 		}
 		for (e = *(char**) (e + 0x200); e != 0; e = *(char**) (e + 0x1f4)) {
 			if (strncmp(e, "bk_", 3) == 0) {
-				d3_TransformPoint(e, e + 0x4c, pa);
+				d3r_World(e, e + 0x4c, pa);
 				p = gm_StartFilteredEntitySearch(1, 6);
 				while (p != 0) {
 					q = p->scene_object.p;
 					if (q != 0) {
-						d3_TransformPoint(q, q + 0x4c, pb);
-						if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
+						d3r_World(q, q + 0x4c, pb);
+						if (vCmp(pb, pa, 100.0f)) {
 							(*(char***) (&produktion_Storage.d3_PrefixObjectList))[i] = 0;
 							goto next;
 						}
@@ -4615,13 +4615,13 @@ void lc_UpdateBuildingVegetation(char* e)
 	ok = 1;
 	o = *(char**) (e + OBJECT_PARENT_OFF);
 	if (o != 0) {
-		d3_TransformPoint(o, o + 0x4c, pa);
+		d3r_World(o, o + 0x4c, pa);
 		p = gm_StartFilteredEntitySearch(1, 6);
 		while (p != 0) {
 			q = p->scene_object.p;
 			if (q != 0) {
-				d3_TransformPoint(q, q + 0x4c, pb);
-				if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
+				d3r_World(q, q + 0x4c, pb);
+				if (vCmp(pb, pa, 100.0f)) {
 					ok = 0;
 					break;
 				}
@@ -4631,13 +4631,13 @@ void lc_UpdateBuildingVegetation(char* e)
 	}
 	for (s = *(char**) (e + OBJECT_PARENT_OFF + 4); s != 0; s = NEXT_OBJECT(s)) {
 		if (strncmp(s, "bk_", 3) == 0 || strncmp(s, "!bk_", 4) == 0) {
-			d3_TransformPoint(s, s + 0x4c, pa);
+			d3r_World(s, s + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
 				q = p->scene_object.p;
 				if (q != 0) {
-					d3_TransformPoint(q, q + 0x4c, pb);
-					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
+					d3r_World(q, q + 0x4c, pb);
+					if (vCmp(pb, pa, 100.0f)) {
 						ok = 0;
 						goto done;
 					}
@@ -4677,8 +4677,8 @@ char lc_MatchGebaeudeBauplatzNode(char* object, void* context)
 
 	result = context;
 	if (strnicmp(object, "bk_", 3) == 0 || strnicmp(object + 1, "bk_", 3) == 0) {
-		d3_TransformPoint(object, object + 0x4c, position);
-		if (CompareVector3WithinTolerance(result->position, position, 100.0f)) {
+		d3r_World(object, object + 0x4c, position);
+		if (vCmp(result->position, position, 100.0f)) {
 			result->node = object;
 			name = strstr(object, "bk_");
 			if (name != 0) {
@@ -4707,11 +4707,7 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 		d3_SelectSceneContext(old, 1);
 		return 0;
 	}
-	d3_TransformPoint(
-		((BUILDING_RECORD*) obj)->scene_object.p,
-		((BUILDING_RECORD*) obj)->scene_object.p + 0x4c,
-		out->position
-	);
+	d3r_World(((BUILDING_RECORD*) obj)->scene_object.p, ((BUILDING_RECORD*) obj)->scene_object.p + 0x4c, out->position);
 	sprintf(
 		buf,
 		"lc_GetGebaeudeBauplatz(): FindPos->Pos:%f  %f  %f",
@@ -4741,7 +4737,7 @@ void d3_GetObjectWorldPosition(float* result, char* object)
 	v[0] = 0;
 	v[1] = 0;
 	v[2] = 0;
-	d3_TransformToWorldSpace(object, v, result);
+	d3r_WorldMember(object, v, result);
 	d3_SelectSceneContext(saved, 1);
 }
 
@@ -4760,8 +4756,8 @@ void d3_ComputeObjectYawToTarget(float* out, int obj)
 	out[0] = 0;
 	out[1] = 0;
 	out[2] = 0;
-	d3_TransformDirection(obj, d3_UnitAxisVectors, v);
-	out[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, v);
+	d3r_WorldNormal(obj, d3_UnitAxisVectors, v);
+	out[1] = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, v);
 	d3_SelectSceneContext(save, 1);
 }
 
@@ -4786,7 +4782,7 @@ int d3_FindNearestSceneObject(float* pos, int* list)
 	p[2] = pos[2];
 	for (i = 0; i < 256; i++) {
 		if (list[i] != 0) {
-			d3_TransformPoint((char*) list[i], (char*) list[i] + 0x4c, v);
+			d3r_World((char*) list[i], (char*) list[i] + 0x4c, v);
 			v[1] = 0;
 			dx = v[0] - p[0];
 			dy = v[1] - p[1];
@@ -4809,7 +4805,7 @@ void d3_SetObjectGroundPosition(char* obj, float* pos)
 
 	d3_SetObjectPosition(obj, pos);
 	d3t_DropObject(obj, 1, 0);
-	d3_TransformPoint(obj, obj + 0x4c, v);
+	d3r_World(obj, obj + 0x4c, v);
 	if (v[1] < pos[1]) {
 		d3_SetObjectPosition(obj, pos);
 	}
@@ -4960,7 +4956,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			if (pNaechster != 0) {
 				Key4_5988b0 key;
 
-				d3_TransformPoint(pNaechster, pNaechster + 0x4c, fPos);
+				d3r_World(pNaechster, pNaechster + 0x4c, fPos);
 				sprintf(cBafPfad, "%s*sp_BAU_WIMPEL.ogr", d3_GroupsPath);
 				pObjekte[i] = (char*) d3_LoadObjectFile(cBafPfad, 0, 0);
 				d3t_InflateGroup(pObjekte[i]);
@@ -5054,7 +5050,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				pTemp = d2_RunCityScrollMapDialog(8, 0, (int) txt_TextTable.txt_TextEntries[6124], 0, 0);
 				if (pTemp != 0) {
 					d3_AnimateCameraToObject(pTemp);
-					d3_TransformPoint(pTemp, pTemp + 0x4c, fPos);
+					d3r_World(pTemp, pTemp + 0x4c, fPos);
 					d3_SetObjectGroundPosition(pAktuell, fPos);
 				}
 				else {
@@ -5068,7 +5064,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				if (pNaechster != 0) {
 					if (pNaechster != pPrev) {
 						pPrev = pNaechster;
-						d3_TransformPoint(pNaechster, pNaechster + 0x4c, fPos);
+						d3r_World(pNaechster, pNaechster + 0x4c, fPos);
 						d3_SetObjectPosition(pAktuell, fPos);
 						d3_ComputeObjectYawToTarget(fAusrichtung, (int) pNaechster);
 						d3_SetObjectAngle(pAktuell, fAusrichtung);
@@ -5157,7 +5153,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					fVec[1] = *(float*) (pAktuell + 0x88);
 					fVec[2] = *(float*) (pAktuell + 0x8c);
 					fVec[1] = fVec[1] + 3.1415927f;
-					d3_BuildEulerRotationMatrix(fVec, fMatrix);
+					vMatCalculateRotation(fVec, fMatrix);
 				}
 				if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0 && iFrei != 0) {
 					pRow = &((GebRow_5988b0*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp];
@@ -5457,7 +5453,7 @@ void d2_ShowBuildingMenu(void)
 					(int) (unsigned char*) &((char*) spiel_ActorSlots.gm_EntitySlotTable)[gm_LocalPlayerSlot * 0x21c],
 					i
 				);
-				d3_TransformPoint(obj, (char*) (float*) (obj + 0x4c), msg.pos);
+				d3r_World(obj, (char*) (float*) (obj + 0x4c), msg.pos);
 				d3_ComputeObjectYawToTarget(msg.rot, (int) obj);
 				strncpy(msg.name, path, 0x3f);
 				cm_SendCopyEntityData((char*) &msg);
@@ -5598,7 +5594,7 @@ void d2_RunStadtBauenDialog(void)
 							gm_LocalPlayerSlot * sizeof(ENTITY_RECORD),
 						cat
 					);
-					d3_TransformPoint((char*) ent, (char*) (ent + 0x4c), msg.location);
+					d3r_World((char*) ent, (char*) (ent + 0x4c), msg.location);
 					d3_ComputeObjectYawToTarget(msg.rotation, ent);
 					{
 						int k = 0;
@@ -5743,7 +5739,7 @@ void d3_HandleCameraLevelKey(void)
 		v[1] = 0;
 		x = *(float*) (d3_ActiveCamera + 0x8c);
 		v[2] = x;
-		if (CompareVector3WithinTolerance(v, (float*) (d3_ActiveCamera + 0x84), 0.1f) == 0) {
+		if (vCmp(v, (float*) (d3_ActiveCamera + 0x84), 0.1f) == 0) {
 			d3t_SetObject(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x4c), v, 0x1e, 0x28);
 		}
 	}
@@ -12293,7 +12289,7 @@ char* d3_SpawnCityMarkerObject(char* name)
 	if (e == 0) {
 		return 0;
 	}
-	d3_TransformPoint(e, e + 0x4c, pos);
+	d3r_World(e, e + 0x4c, pos);
 	o = (Obj*) d3_CreateSceneModelObject(0, pos, d3_ZeroVec4, MARKER_MODEL);
 #if defined(REBREW_GOLD)
 	o->flags_211 |= 4;
@@ -14844,12 +14840,9 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				if (*(u16*) (o + 0x27) != *(u16*) &gm_LocalPlayerSlot) {
 					i = gm_GetBuildingTypeCategory(*(u8*) o);
 					if (i == 1 || i == 8) {
-						if (CompareVector3WithinTolerance(
-								(float*) ((char*) *(void**) &d3_ActiveCamera + 0x114),
-								(void*) &d3_ZeroVec4,
-								0.1f
-							) == 0) {
-							if (CompareVector3WithinTolerance(
+						if (vCmp((float*) ((char*) *(void**) &d3_ActiveCamera + 0x114), (void*) &d3_ZeroVec4, 0.1f) ==
+							0) {
+							if (vCmp(
 									(float*) ((char*) *(void**) &d3_ActiveCamera + 0x120),
 									(void*) &d3_ZeroVec4,
 									0.1f
@@ -15153,16 +15146,8 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 			building_category = gm_GetBuildingTypeCategory(*buildingPtr);
 			building_prototype = *(int*) &gm_QueryBaseRegistry.lpGebaeudePROT + *buildingPtr + *buildingPtr * 0x24c;
 			if (building_category == 2) {
-				if (CompareVector3WithinTolerance(
-						(float*) (*(int*) &d3_ActiveCamera + 0x114),
-						(float*) &d3_ZeroVec4,
-						0.1f
-					) == 0 &&
-					CompareVector3WithinTolerance(
-						(float*) (*(int*) &d3_ActiveCamera + 0x120),
-						(float*) &d3_ZeroVec4,
-						0.1f
-					) == 0) {
+				if (vCmp((float*) (*(int*) &d3_ActiveCamera + 0x114), (float*) &d3_ZeroVec4, 0.1f) == 0 &&
+					vCmp((float*) (*(int*) &d3_ActiveCamera + 0x120), (float*) &d3_ZeroVec4, 0.1f) == 0) {
 					d3_SetObjectPosition(
 						(char*) *(int*) &d3_ActiveCamera,
 						(float*) (int*) (*(int*) &d3_ActiveCamera + 0x114)
@@ -15181,16 +15166,8 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 					d3_SetObjectAngle((char*) (*(int*) &d3_ActiveCamera), (float*) rotation_vector);
 				}
 				else if (
-					CompareVector3WithinTolerance(
-						(float*) (*(int*) &d3_ActiveCamera + 0x114),
-						(float*) &d3_ZeroVec4,
-						0.1f
-					) == 0 &&
-					CompareVector3WithinTolerance(
-						(float*) (*(int*) &d3_ActiveCamera + 0x120),
-						(float*) &d3_ZeroVec4,
-						0.1f
-					) == 0
+					vCmp((float*) (*(int*) &d3_ActiveCamera + 0x114), (float*) &d3_ZeroVec4, 0.1f) == 0 &&
+					vCmp((float*) (*(int*) &d3_ActiveCamera + 0x120), (float*) &d3_ZeroVec4, 0.1f) == 0
 				) {
 					d3_SetObjectPosition(
 						(char*) *(int*) &d3_ActiveCamera,
@@ -15464,7 +15441,7 @@ void d3_FocusObjectAndRunInterior(char* object)
 	v.offset[0] = *(float*) (sv_ClickedObjekt + 0x4c) - *(float*) (d3_ActiveCamera + 0x4c);
 	v.offset[1] = *(float*) (sv_ClickedObjekt + 0x50) - *(float*) (d3_ActiveCamera + 0x50);
 	v.offset[2] = *(float*) (sv_ClickedObjekt + 0x54) - *(float*) (d3_ActiveCamera + 0x54);
-	d3_NormalizeVector(v.offset);
+	vNormalize(v.offset);
 	v.offset[0] *= 300.0;
 	v.offset[1] *= 300.0;
 	v.offset[2] *= 300.0;

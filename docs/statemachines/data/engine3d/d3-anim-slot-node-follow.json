@@ -140,8 +140,8 @@
         "moved = 1"
       ],
       "calls": [
-        "d3_LerpVec3",
-        "d3_TransformDirection",
+        "vInterpolate",
+        "d3r_WorldNormal",
         "d3_SetObjectPosition"
       ],
       "doc": "Playback entered the marked range. The node's current position (node+0x4c..0x54) is stored in slot+0x20..0x28 and the node is moved by the track point's offset from the start frame.",
@@ -156,8 +156,8 @@
         "moved = 1"
       ],
       "calls": [
-        "d3_LerpVec3",
-        "d3_TransformDirection",
+        "vInterpolate",
+        "d3r_WorldNormal",
         "d3_SetObjectPosition"
       ],
       "src": "0x00432aa1",

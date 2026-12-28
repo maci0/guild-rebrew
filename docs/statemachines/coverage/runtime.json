@@ -180,7 +180,7 @@
   },
   {
     "functions": [
-      "vfs_OpenFastChunk"
+      "d3_GoToFastChunk"
     ],
     "verdict": "machine",
     "machine": "runtime-vfs-fast-chunk-scan"

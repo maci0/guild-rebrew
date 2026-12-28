@@ -150,7 +150,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Fast chunk scan in an asset file](runtime-vfs-fast-chunk-scan.md): Asset files are a list of tagged chunks. vfs_OpenFastChunk and vfs_SeekFastChunkOffset open such a file and step through the chunks until they meet id 0xfab50005, the precomputed (fast) form of the asset. The first returns the stream positioned inside that chunk, the second returns the chunk's file position and closes the file.
+- [Fast chunk scan in an asset file](runtime-vfs-fast-chunk-scan.md): Asset files are a list of tagged chunks. d3_GoToFastChunk and vfs_SeekFastChunkOffset open such a file and step through the chunks until they meet id 0xfab50005, the precomputed (fast) form of the asset. The first returns the stream positioned inside that chunk, the second returns the chunk's file position and closes the file.
 - [Open mode letters](runtime-vfs-open-mode-flags.md): vfs_Tfopen reads its mode string one letter at a time, ignoring case and unknown letters. The letters set three options: direction (R or W), binary or text (B or T) and gzip layer on or off (Z or N). Later letters override earlier ones.
 - [Stream read dispatch](runtime-vfs-read-dispatch.md): vfs_fread checks the stream and the request, then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. It returns the number of bytes or items read, or -1 for a bad call.
 - [Stream seek dispatch](runtime-vfs-seek-dispatch.md): vfs_fseek moves the read position. Plain and gzip files use their library seek. A zip member cannot seek, so the function reads and discards bytes to move forward and reopens the member to move backward. Memory streams and write streams are not supported.

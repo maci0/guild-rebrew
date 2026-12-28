@@ -97,7 +97,7 @@
         "gm_StartFilteredEntitySearch",
         "d3_SelectSceneContext",
         "he_PickRandomTransporterDummy",
-        "d3_TransformPoint",
+        "d3r_World",
         "gm_IsWarehouse",
         "gm_ff_Objekt",
         "gm_FindRecordById",
@@ -119,7 +119,7 @@
         "gm_StartFilteredEntitySearch",
         "d3_SelectSceneContext",
         "he_PickRandomTransporterDummy",
-        "d3_TransformPoint",
+        "d3r_World",
         "gm_IsWarehouse",
         "gm_FindRecordById",
         "gm_ff_Objekt"
@@ -136,7 +136,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_ff_Objekt",
         "he_ApplyTransportSpeedModifiers",
-        "CompareVector3WithinTolerance",
+        "vCmp",
         "cm_RequestChangeBits",
         "gm_IsWarehouse",
         "cm_SendCreateAction0x38",
@@ -158,7 +158,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_ff_Objekt",
         "he_ApplyTransportSpeedModifiers",
-        "CompareVector3WithinTolerance"
+        "vCmp"
       ],
       "doc": "The transporter is still on the road, busy with a character action, or cannot be found, so the transport keeps waiting. A found transporter gets its speed modifiers applied again.",
       "src": "0x0055e246"

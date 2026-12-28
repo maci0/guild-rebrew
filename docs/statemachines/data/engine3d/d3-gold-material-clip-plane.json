@@ -119,7 +119,7 @@
         "buffer = 1"
       ],
       "calls": [
-        "d3_TransformDirectionToView",
+        "d3r_CamNormal",
         "CreateClippingPlanes4Texture"
       ],
       "doc": "The object qualifies. When it is flagged for refresh the old buffer is freed, the plane normal is taken from the first matching face and turned into view space, the plane distance is computed from the face's first vertex and a new clipping buffer is built for the visible mirror faces. Otherwise the buffer from an earlier frame is reused.",

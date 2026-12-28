@@ -2559,7 +2559,7 @@ void cm_CompleteAction0x0f(char* e)
 }
 
 /* --- gm_CanTradeWithObject.c --- */
-void d3_TransformPoint(int, int, float*);
+void d3r_World(int, int, float*);
 
 /* ADDRESS: GOLDDETL 0x0059c820 */
 /* ADDRESS: GOLDDE 0x005ae8e0 */
@@ -2577,9 +2577,8 @@ int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 		return 0;
 	}
 	if (building->scene_object.s32 != 0) {
-		d3_TransformPoint(building->scene_object.s32, building->scene_object.s32 + 0x4c, pos);
-		if (CompareVector3WithinTolerance((float*) (*(char**) (s + 0x34) + 0x4c), pos, 1350.0f) != 0 &&
-			*(int*) (s + 0x128) == 0) {
+		d3r_World(building->scene_object.s32, building->scene_object.s32 + 0x4c, pos);
+		if (vCmp((float*) (*(char**) (s + 0x34) + 0x4c), pos, 1350.0f) != 0 && *(int*) (s + 0x128) == 0) {
 			return 1;
 		}
 	}
@@ -5098,7 +5097,7 @@ int d3_CollectTreeSceneObjects(char* name, int* o)
 
 extern float d3_UnitAxisVectors[3];
 
-void d3_TransformDirection(char* node, float* in, float* out);
+void d3r_WorldNormal(char* node, float* in, float* out);
 
 /* ADDRESS: GOLDTL 0x005bd970 */
 int d3_CollectMapLandmarkNodes(char* node, char* entries)
@@ -5107,8 +5106,8 @@ int d3_CollectMapLandmarkNodes(char* node, char* entries)
 	float angle;
 
 	if (strstr(node, "ob_BRUECKE_FLUSS") != 0) {
-		d3_TransformDirection(node, d3_UnitAxisVectors, transformed_unit_axis);
-		angle = -d3_SignedPlanarAngle(d3_UnitAxisVectors, transformed_unit_axis);
+		d3r_WorldNormal(node, d3_UnitAxisVectors, transformed_unit_axis);
+		angle = -vGetYAngleBetweenOneWay(d3_UnitAxisVectors, transformed_unit_axis);
 		*(unsigned int*) (entries + *(int*) (entries + 0x400) * 4) = (unsigned int) node;
 		if (angle >= 0.0 && angle < 0.39269909262657166) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1a;
@@ -9815,7 +9814,7 @@ void d2_AddToRadioGroup(int a, int b);
 int d2_CreateRadioGroup(int a, ...);
 int d3_PickFloorPoint(char* a, int b, int c, float d, float* out);
 #if defined(REBREW_GOLD)
-void d3_TransposeMatrix4x4(int* src, int* dst);
+void vMatInverse(int* src, int* dst);
 #else
 /* The stock archive exports the public entry. The native dispatch body is c_D3DXMatrixTranspose. */
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
@@ -9971,7 +9970,7 @@ void ob_HandleBepflanzung(char* building)
 			plant_grid_x = texture_index_or_floor_pick & 0xffff;
 			plant_grid_y = (int) texture_index_or_floor_pick >> 0x10;
 #if defined(REBREW_GOLD)
-			d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) matrix);
+			vMatInverse((int*) (d3_ActiveCamera + 0x18c), (int*) matrix);
 #else
 			D3DXMatrixTranspose(matrix, (float*) (d3_ActiveCamera + 0x18c));
 #endif

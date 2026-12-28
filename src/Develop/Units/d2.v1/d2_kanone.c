@@ -183,7 +183,7 @@ void d3_SetViewVolume(float, float, float, float, float, float, float, int, int)
 void d3_SelectSceneContext(int, char);
 void d3_InvalidateSkyGrid(char*, char);
 void d3_ComputeObjectWorldBounds(float*, float*, char*);
-void d3_TransformPoint(char*, float*, float*);
+void d3r_World(char*, float*, float*);
 char* d3_CreateSceneModelObject(int, const float*, float*, char*);
 int d3t_StartAnimation(char*, char*, int);
 int gfx_Clear(void*);
@@ -197,13 +197,13 @@ void d3_SetObjectAngle(void*, float*);
 void d3_UpdateSceneDetailLevel(int, int);
 void d3_PrecacheAllSceneTextures(int);
 #if defined(REBREW_GOLD)
-void d3_TransposeMatrix4x4(int* src, int* dst);
-#define TRANSPOSE_MATRIX(out, in) d3_TransposeMatrix4x4((int*) (in), (int*) (out))
+void vMatInverse(int* src, int* dst);
+#define TRANSPOSE_MATRIX(out, in) vMatInverse((int*) (in), (int*) (out))
 #else
 extern void __stdcall D3DXMatrixTranspose(float*, float*);
 #define TRANSPOSE_MATRIX D3DXMatrixTranspose
 #endif
-void d3_TransformDirection(int, const void*, void*);
+void d3r_WorldNormal(int, const void*, void*);
 int d2_GetControlValue(int);
 int d2_SetForm(int, int);
 void d2_SetFormVisibility(int, int);
@@ -471,7 +471,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		d2_ActiveCannonUiState[4] = *(int*) &v[2];
 	}
 
-	d3_TransformPoint((char*) obj->scene_object.s32, (float*) (obj->scene_object.p + 0x4c), (float*) S);
+	d3r_World((char*) obj->scene_object.s32, (float*) (obj->scene_object.p + 0x4c), (float*) S);
 	dt = (f1[1] - f0[1]) * 0.800000012f;
 	S_record->f_10.s32 = d2_ActiveCannonUiState[2];
 	S_record->f_14.s32 = d2_ActiveCannonUiState[3];
@@ -891,7 +891,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 
 		c = d3_GetDefaultParticleColor();
 		TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
-		rot[1] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - 1.5707964f - o->f_14.f32;
+		rot[1] = vGetYAngleBetween((int) d3_UnitAxisVectors, (int) c) - 1.5707964f - o->f_14.f32;
 		rot[0] = rot[2] = 0.0f;
 		d3_SetObjectAngle(o->f_9c, rot);
 	}
@@ -912,7 +912,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		pos[2] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[2] * d3_UnitAxisVectors[0] +
 				 ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[6] * d3_UnitAxisVectors[1] +
 				 ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[10] * d3_UnitAxisVectors[2];
-		d3_NormalizeVector(pos);
+		vNormalize(pos);
 
 		v[0] = pos[0] * 30.0f;
 		v[1] = pos[1] * 30.0f;
@@ -967,7 +967,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 			pos[0] = o->f_24;
 			pos[2] = o->f_2c;
 			pos[1] = 0.0f;
-			d3_NormalizeVector(pos);
+			vNormalize(pos);
 			u = 1.0f;
 			if (o->f_10.f32 > 0.0f) {
 				u = 1.0f - o->f_10.f32 / d3_CannonPitchMax;
@@ -997,9 +997,9 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 /* ADDRESS: GOLDDE 0x0057f5d0 */
 void d3_UpdateCannonAimMatrices(char* obj)
 {
-	d3_TransformDirection(*(int*) (obj + 0x8c), d3_UnitAxisVectors, obj + 0x24);
-	d3_TransformDirection(*(int*) (obj + 0x8c), &d3_BasisUpX, obj + 0x44);
-	d3_TransformDirection(*(int*) (obj + 0x8c), (d3_UnitAxisVectors + 4), obj + 0x34);
+	d3r_WorldNormal(*(int*) (obj + 0x8c), d3_UnitAxisVectors, obj + 0x24);
+	d3r_WorldNormal(*(int*) (obj + 0x8c), &d3_BasisUpX, obj + 0x44);
+	d3r_WorldNormal(*(int*) (obj + 0x8c), (d3_UnitAxisVectors + 4), obj + 0x34);
 }
 
 /* ADDRESS: GOLDDETL 0x0056dc50 */
@@ -1362,7 +1362,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			vec[0] = state->f_24;
 			vec[2] = state->f_2c;
 			vec[1] = 0.0f;
-			d3_NormalizeVector(vec);
+			vNormalize(vec);
 			factor = flt_100_0_d2;
 			factor *= f;
 			vec[0] *= factor;
@@ -1401,7 +1401,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			vec[2] = state->f_2c;
 			vec[1] = 0.0f;
 			f = 1.0f - f;
-			d3_NormalizeVector(vec);
+			vNormalize(vec);
 			factor = flt_100_0_d2;
 			factor *= f;
 			vec[0] *= factor;

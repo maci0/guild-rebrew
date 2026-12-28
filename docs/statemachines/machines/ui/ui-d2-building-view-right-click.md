@@ -115,7 +115,7 @@ stateDiagram-v2
 | `modal_confirm` | output | bool | 0 |  | d2_UiActionModalActive: 1 asks the popup's own handler to treat the input as its confirmation. |
 | `close_levels` | output | int | 0 |  | Value written to d2_DialogCloseRequested: how many nested frame loops should end. |
 | `nested_loop` | input | bool | 0 |  | main_FrameLoopDepth is greater than main_BaseFrameLoopDepth: a frame loop runs nested inside the base loop of this view. |
-| `camera_off_home` | input | bool | 0 |  | Both the camera rotation (+0x84) and its position (+0x4c) differ from the stored transform d3_CameraTargetRotation / d3_SavedCameraPos by more than 0.1 on some axis (CompareVector3WithinTolerance returns 0 for both). If either one is at home the leave logic runs. |
+| `camera_off_home` | input | bool | 0 |  | Both the camera rotation (+0x84) and its position (+0x4c) differ from the stored transform d3_CameraTargetRotation / d3_SavedCameraPos by more than 0.1 on some axis (vCmp returns 0 for both). If either one is at home the leave logic runs. |
 | `visited_view` | input | bool | 0 |  | The open building is d2_VisitedBuilding (its current room is stored at building +0x29), not d2_InteriorBuilding. |
 
 ## Sources

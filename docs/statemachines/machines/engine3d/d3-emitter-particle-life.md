@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dead slot | update | `can_spawn` | Fading in | A new particle is born, still invisible, with random colour, direction, phases and wave offsets. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it. | `alpha = 0` | `rand` `d3_NormalizeVector` | `d3_UpdateDirectedEmitter:49` |
+| 0 | Dead slot | update | `can_spawn` | Fading in | A new particle is born, still invisible, with random colour, direction, phases and wave offsets. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it. | `alpha = 0` | `rand` `vNormalize` | `d3_UpdateDirectedEmitter:49` |
 | 1 | Fading in | update |  | Classify by age | A frame passes for a young particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
 | 2 | Full opacity wave | update |  | Classify by age | A frame passes for a fully visible particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
 | 3 | Fading out | update |  | Classify by age | A frame passes for a fading particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |

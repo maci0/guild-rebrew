@@ -359,7 +359,7 @@ extern char d2_CombatUnitCardFormId[];
  * External function declarations
  * ======================================================================== */
 
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 void d3_GridPointToWorld(char*, int, int, float*);
 #if !defined(REBREW_GOLD)
 void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, void* context);
@@ -472,7 +472,7 @@ int gm_CheckEntityType(void*);
 void d3_ReleaseModelIfUsed(int);
 void d2_SetMouseTooltip(char*);
 extern int ch_FindUnblocked(void*, float*, float*, int, int, int*, int*, int, int);
-extern int d3_TransformDirection(void*, float*, float*);
+extern int d3r_WorldNormal(void*, float*, float*);
 extern void d3_SetObjectAngle(void*, float*);
 unsigned short gm_RandomMod(int);
 char* evt_LoadGfxScript(char*);
@@ -1014,7 +1014,7 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 	y2 = 0;
 	found = 0;
 	i = 0;
-	d3_TransformPoint(originNode, originNode + 0x4c, start);
+	d3r_World(originNode, originNode + 0x4c, start);
 	if (!d3sm_3D2SuperMap((float*) m, start, &col, &row, &height)) {
 		return 0;
 	}
@@ -2033,7 +2033,7 @@ void cut_UpdateCombatEffects(void)
 		if (s != 0 && *(int*) (s + 4) == 2 && s[0x1d] != 0) {
 			g = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
 			if (g != 0) {
-				if (CompareVector3WithinTolerance(
+				if (vCmp(
 						(float*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x4c),
 						(float*) (*(char**) (*(char**) ((char*) g + 0x184) + 0x34) + 0x4c),
 						10.0f
@@ -2067,7 +2067,7 @@ void cut_UpdateCombatEffects(void)
  * depending on whether the camera vector already sits at its limit. */
 #if defined(REBREW_GOLD)
 #define CAM(off) ((float*) (d3_ActiveCamera + (off)))
-#define SAME(off) CompareVector3WithinTolerance(CAM(off), (float*) d3_ZeroVec4, 0.2f)
+#define SAME(off) vCmp(CAM(off), (float*) d3_ZeroVec4, 0.2f)
 #define HALF_W ((*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) / 2)
 #define HALF_H (d2_ViewportWidth / 2)
 
@@ -2173,41 +2173,41 @@ void d2_DrawCameraPanArrows(void)
 	res = (int) d2_GetResourceData(0x52c);
 	if (d3_CameraHorizontalIndex == -1) {
 		right = 1;
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xfc), (float*) d3_ZeroVec4, 0.2f) == 0) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xfc), (float*) d3_ZeroVec4, 0.2f) == 0) {
 			right = 2;
 		}
 	}
 	else if (d3_CameraHorizontalIndex == 1) {
 		left = 1;
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xe4), (float*) d3_ZeroVec4, 0.2f) == 0) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xe4), (float*) d3_ZeroVec4, 0.2f) == 0) {
 			left = 2;
 		}
 	}
 	else if (d3_CameraHorizontalIndex == 0) {
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xe4), (float*) d3_ZeroVec4, 0.2f) == 0) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xe4), (float*) d3_ZeroVec4, 0.2f) == 0) {
 			left = 1;
 		}
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xfc), (float*) d3_ZeroVec4, 0.2f) == 0) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xfc), (float*) d3_ZeroVec4, 0.2f) == 0) {
 			right = 1;
 		}
 	}
 	if (d3_CameraVerticalStep == -1) {
 		up = 1;
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xb4), (float*) d3_ZeroVec4, 0.2f) == 0) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xb4), (float*) d3_ZeroVec4, 0.2f) == 0) {
 			up = 2;
 		}
 	}
 	else if (d3_CameraVerticalStep == 1) {
 		down = 1;
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xcc), (float*) d3_ZeroVec4, 0.2f) == 0) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xcc), (float*) d3_ZeroVec4, 0.2f) == 0) {
 			down = 2;
 		}
 	}
 	else if (d3_CameraVerticalStep == 0) {
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xb4), (float*) d3_ZeroVec4, 0.2f) == 0) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xb4), (float*) d3_ZeroVec4, 0.2f) == 0) {
 			up = 1;
 		}
-		if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xcc), (float*) d3_ZeroVec4, 0.2f) == 0) {
+		if (vCmp((float*) (d3_ActiveCamera + 0xcc), (float*) d3_ZeroVec4, 0.2f) == 0) {
 			down = 1;
 		}
 	}
@@ -2898,7 +2898,7 @@ int gm_IssueEscapeOrder(char* rec, char* e, char* obj)
 	if (obj == 0 || e == 0 || rec == 0) {
 		return -1;
 	}
-	d3_TransformPoint(obj, obj + 0x4c, v);
+	d3r_World(obj, obj + 0x4c, v);
 	if (d3sm_3D2SuperMap((float*) h, v, &x, &y, (float*) &z) == 0) {
 		return -1;
 	}
@@ -2929,7 +2929,7 @@ int cut_AssignConquerTarget(char* rec, char* e, char* obj)
 
 	h = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	gm_GetEquippedCombatGear(e);
-	d3_TransformPoint(obj, obj + 0x4c, v);
+	d3r_World(obj, obj + 0x4c, v);
 	if (d3sm_3D2SuperMap((float*) h, v, &c, &a, (float*) &b) == 0) {
 		return 0;
 	}
@@ -2958,7 +2958,7 @@ int he_QueueTradeWareCommand(char* rec, char* e, char* obj)
 
 	h = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	gm_GetEquippedCombatGear(e);
-	d3_TransformPoint(obj, obj + 0x4c, v);
+	d3r_World(obj, obj + 0x4c, v);
 	if (d3sm_3D2SuperMap((float*) h, v, &c, &a, (float*) &b) == 0 || *(int*) (e + 0x1ac) != 0) {
 		return -1;
 	}
@@ -3348,7 +3348,7 @@ char d3_SpawnCombatFlagObjects(char* dummy)
 		dir[0] = 0.0f;
 		dir[1] = 0.0f;
 		dir[2] = 0.0f;
-		d3_TransformPoint(dummy, (char*) (dummy + 0x4c), pos);
+		d3r_World(dummy, (char*) (dummy + 0x4c), pos);
 		obj = d3_CreateSceneModelObject(0, pos, dir, "ub_FLUCHTFLAGGE");
 		cut_combat_Globals.d3_CombatFlagObjects[cut_CombatUnitCount] = obj;
 		strcpy(obj, "sp_ESCAPE");
@@ -3372,7 +3372,7 @@ char d3_SpawnCombatFlagObjects(char* dummy)
 		dir[0] = 0.0f;
 		dir[1] = 0.0f;
 		dir[2] = 0.0f;
-		d3_TransformPoint(dummy, (char*) (dummy + 0x4c), pos);
+		d3r_World(dummy, (char*) (dummy + 0x4c), pos);
 		obj = d3_CreateSceneModelObject(0, pos, dir, "ub_CONQUER");
 		cut_combat_Globals.d3_CombatFlagObjects[cut_CombatUnitCount] = obj;
 		SelectTextureSet(obj, FLAG_CONTEXT(obj), 1, 1);
@@ -3832,7 +3832,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 						state_count++;
 						m = (int) gm_fn_Objekt();
 					} while (state_count < 3);
-					d3_TransformPoint((void*) h, (void*) (h + 0x4c), (float*) cart_spawn_position);
+					d3r_World((void*) h, (void*) (h + 0x4c), (float*) cart_spawn_position);
 					if (*(short*) ent == 0x134) {
 						sprintf(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", d3_GroupsPath);
 					}
@@ -4006,7 +4006,7 @@ void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 		if (dummy == 0) {
 			continue;
 		}
-		d3_TransformPoint(dummy, (char*) dummy + 0x4c, position);
+		d3r_World(dummy, (char*) dummy + 0x4c, position);
 		ok = d3sm_3D2SuperMap(floor, position, &col, &row, &height);
 		if (!ok) {
 			return;
@@ -4021,8 +4021,8 @@ void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 			rotation[0] = 0.0f;
 			rotation[1] = 0.0f;
 			rotation[2] = 0.0f;
-			d3_TransformDirection(dummy, d3_UnitAxisVectors, direction);
-			rotation[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
+			d3r_WorldNormal(dummy, d3_UnitAxisVectors, direction);
+			rotation[1] = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, direction);
 			d3_SetObjectAngle(*(void**) ((char*) ((ENTITY_SLOT*) actor)->character_instance.vp + 0x34), rotation);
 		}
 	}
@@ -4363,7 +4363,7 @@ char* d3_FindNearestEscapeNode(ENTITY_SLOT* e)
 	d3_CollectedNodeCount = 0;
 	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0xc0, d3_CollectEscapePointsCallback, list);
 	c = *(char**) (e->character_instance.p + 0x34);
-	d3_TransformPoint(c, c + 0x4c, pos);
+	d3r_World(c, c + 0x4c, pos);
 	for (i = 0; i < d3_CollectedNodeCount; i++) {
 		c = list[i];
 		dx = pos[0] - *(float*) (c + 0x4c);
@@ -4414,7 +4414,7 @@ char* d3_FindNearestEnemyWare(ENTITY_SLOT* e)
 	d3_CollectedNodeCount = 0;
 	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0x40, d3_CollectEnemyWareNode, e);
 	c = *(char**) (e->character_instance.p + 0x34);
-	d3_TransformPoint(c, c + 0x4c, pos);
+	d3r_World(c, c + 0x4c, pos);
 	for (i = 0; i < d3_CollectedNodeCount; i++) {
 		c = cut_combat_Globals.d3_CollectedNodes[i];
 		dx = pos[0] - *(float*) (c + 0x4c);
@@ -4469,7 +4469,7 @@ char* d3_FindNearestConquerNode(char* e)
 	d3_CollectedNodeCount = 0;
 	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0x40, d3_CollectConquerNode, e);
 	c = *(char**) (((ENTITY_SLOT*) e)->character_instance.p + 0x34);
-	d3_TransformPoint(c, c + 0x4c, pos);
+	d3r_World(c, c + 0x4c, pos);
 	for (; i < d3_CollectedNodeCount; i++) {
 		c = cut_combat_Globals.d3_CollectedNodes[i];
 		dx = pos[0] - *(float*) (c + 0x4c);
@@ -4726,7 +4726,7 @@ int cut_GetCombatActionWeights(int id)
 	for (i = 0; i < cut_CombatUnitCount; i++) {
 		if (strstr((char*) *(int*) ((char*) cut_combat_Globals.d3_CombatFlagObjects + i * 4), "sp_CONQUER")) {
 			ent = *(int*) ((char*) cut_combat_Globals.d3_CombatFlagObjects + i * 4);
-			d3_TransformPoint((char*) ent, (char*) (ent + 0x4c), pos);
+			d3r_World((char*) ent, (char*) (ent + 0x4c), pos);
 			ent = *(int*) (*(int*) ((char*) cut_combat_Globals.d3_CombatFlagObjects + i * 4) + SCENE_ENTITY_OFF);
 			if (ent != 0 && *(int*) (ent + 0x16c) == (int) cut_CombatDefenderEntity) {
 				cnt++;
@@ -5105,7 +5105,7 @@ void cut_UpdateCombatTeamOrders(COMBAT_TEAM* team)
 		else {
 			map = *(int*) (d3_ActiveScene + 0xb0);
 			node = d3_FindNearestEscapeNode((ENTITY_SLOT*) unit);
-			d3_TransformPoint(node, node + 0x4c, pos);
+			d3r_World(node, node + 0x4c, pos);
 			if (d3sm_3D2SuperMap((float*) map, pos, &col, &row, &height) == 0) {
 				order = (COMBAT_ORDER*) gm_FindOrCreateEntitySlot((int) team, unit);
 				order->id = ((ENTITY_SLOT*) unit)->entity_id.s32;
@@ -5547,7 +5547,7 @@ char* cut_ResolveCombatWinner(COMBAT_WORLD* world)
 	if (cut_CombatUnitCount > 0) {
 		do {
 			if (strstr(cut_combat_Globals.d3_CombatFlagObjects[i], "sp_CONQUER") != 0) {
-				d3_TransformPoint(
+				d3r_World(
 					cut_combat_Globals.d3_CombatFlagObjects[i],
 					cut_combat_Globals.d3_CombatFlagObjects[i] + 0x4c,
 					out
@@ -5785,7 +5785,7 @@ int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEn
 int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, unsigned int text, unsigned int windowId);
 float gm_GetEntityHealthRatio(char* ent);
-void d3_TransformPoint(char* node, char* pt, float* out);
+void d3r_World(char* node, char* pt, float* out);
 
 #pragma pack(push, 1)
 typedef struct CombatStoreItem {
@@ -7386,7 +7386,7 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 				float height;
 				scene = *(int*) (d3_ActiveScene + 0xb0);
 				targetPtr = d3_FindNearestEscapeNode((ENTITY_SLOT*) s);
-				d3_TransformPoint(targetPtr, targetPtr + 0x4c, point);
+				d3r_World(targetPtr, targetPtr + 0x4c, point);
 				status = d3sm_3D2SuperMap((float*) scene, point, &ctx, &map_y, &height);
 				if (status != 0) {
 					continue;
@@ -7730,7 +7730,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			rotation[0] = 0.0f;
 			rotation[1] = 0.0f;
 			rotation[2] = 0.0f;
-			d3_TransformPoint(info, info + 0x4c, position);
+			d3r_World(info, info + 0x4c, position);
 			obj = (char*) d3_CreateSceneModelObject(0, position, rotation, "ub_FLUCHTFLAGGE");
 			cut_combat_Globals.d3_CombatFlagObjects[cut_CombatUnitCount] =
 				(char*) d3_CreateSceneModelObject(0, position, rotation, "");
@@ -7991,11 +7991,7 @@ void gm_UpdateTaskProgress(char* kontext)
 				}
 				else {
 					d3_GridPointToWorld(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
-					if (!CompareVector3WithinTolerance(
-							welt_vec,
-							(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-							30.0f
-						)) {
+					if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 30.0f)) {
 						break;
 					}
 					nachricht.f[0] = *(int*) (ziel_objekt + 4);
@@ -8084,11 +8080,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					}
 					else if (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 && aufgabe->c0c) {
 						d3_GridPointToWorld(szenen_basis, aufgabe->f14, aufgabe->f18, welt_vec);
-						if (CompareVector3WithinTolerance(
-								welt_vec,
-								(float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c),
-								120.0f
-							)) {
+						if (vCmp(welt_vec, (float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c), 120.0f)) {
 							bereit = 1;
 						}
 						else {
@@ -8308,11 +8300,7 @@ void gm_UpdateTaskProgress(char* kontext)
 				}
 				aufgabe->timer = -1;
 				if (!aufgabe->c0c) {
-					if (!CompareVector3WithinTolerance(
-							welt_vec,
-							(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-							50.0f
-						)) {
+					if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 50.0f)) {
 						if (gm_FindNearestWalkableTile(
 								aufgabe->f10,
 								aufgabe->f14,
@@ -8327,11 +8315,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					}
 				}
 				d3_GridPointToWorld(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
-				if (!CompareVector3WithinTolerance(
-						welt_vec,
-						(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-						50.0f
-					)) {
+				if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 50.0f)) {
 					break;
 				}
 				cm_SendCutCommand55(ziel_objekt, 1, nachricht.f);
@@ -8377,7 +8361,7 @@ void gm_UpdateTaskProgress(char* kontext)
 							*((unsigned char*) aufgabe + 0x21),
 							welt_vec
 						);
-						if (!CompareVector3WithinTolerance(
+						if (!vCmp(
 								welt_vec,
 								(float*) ((*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34)) + 0x4c),
 								50.0f
@@ -8399,7 +8383,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					else {
 						entity_zeiger = d3_FindSceneObject(0, 0x100, 0, "dummy_sp_DEF_WARENSAVE");
 					}
-					d3_TransformPoint(entity_zeiger, entity_zeiger + 0x4c, welt_vec);
+					d3r_World(entity_zeiger, entity_zeiger + 0x4c, welt_vec);
 					if (!d3sm_3D2SuperMap(
 							(float*) szenen_basis,
 							welt_vec,
@@ -8435,11 +8419,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						*((unsigned char*) aufgabe + 0x21),
 						welt_vec
 					);
-					if (!CompareVector3WithinTolerance(
-							welt_vec,
-							(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-							50.0f
-						)) {
+					if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 50.0f)) {
 						break;
 					}
 					cm_SendCutCommand55(ziel_objekt, 5, nachricht.f);
@@ -8456,23 +8436,19 @@ void gm_UpdateTaskProgress(char* kontext)
 				entity_zeiger = d3_FindSceneObject(0, 0x40, 0, (char*) &aufgabe->f10);
 				if (entity_zeiger) {
 					ziel_entity_oder_null = *(int*) (entity_zeiger + SCENE_ENTITY_OFF);
-					d3_TransformPoint(entity_zeiger, entity_zeiger + 0x4c, welt_vec);
+					d3r_World(entity_zeiger, entity_zeiger + 0x4c, welt_vec);
 				}
 				if (entity_zeiger &&
 					(!ziel_entity_oder_null ||
 					 (gm_EntitiesDifferByOwnerPtr(ziel_objekt, (char*) ziel_entity_oder_null) &&
 					  (*((unsigned char*) ziel_entity_oder_null + 8) == 0 ||
-					   !CompareVector3WithinTolerance(
+					   !vCmp(
 						   welt_vec,
 						   (float*) ((*(int*) (*(int*) ((char*) ziel_entity_oder_null + 0x184) + 0x34)) + 0x4c),
 						   49.5f
 					   ))))) {
 					if (!aufgabe->c0c) {
-						if (!CompareVector3WithinTolerance(
-								welt_vec,
-								(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-								49.5f
-							)) {
+						if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 49.5f)) {
 							if (gm_FindNearestWalkableTile(
 									aufgabe->f20,
 									aufgabe->f24,
@@ -8494,19 +8470,11 @@ void gm_UpdateTaskProgress(char* kontext)
 						}
 					}
 					if (aufgabe->c0c == 1 && *(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 &&
-						!CompareVector3WithinTolerance(
-							welt_vec,
-							(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-							49.5f
-						)) {
+						!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 49.5f)) {
 						aufgabe->c0c = 0;
 						goto after2;
 					}
-					if (!CompareVector3WithinTolerance(
-							welt_vec,
-							(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-							49.5f
-						)) {
+					if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 49.5f)) {
 						break;
 					}
 					cm_SendCutCommand55(ziel_objekt, 3, nachricht.f);
@@ -8516,10 +8484,10 @@ void gm_UpdateTaskProgress(char* kontext)
 					break;
 				}
 				else {
-					d3_TransformPoint(entity_zeiger, entity_zeiger + 0x4c, welt_vec);
+					d3r_World(entity_zeiger, entity_zeiger + 0x4c, welt_vec);
 					if (gm_EntitiesDifferByOwnerPtr(ziel_objekt, (char*) *(int*) (entity_zeiger + SCENE_ENTITY_OFF))) {
 						if (*((unsigned char*) ziel_entity_oder_null + 8) > 0) {
-							if (CompareVector3WithinTolerance(
+							if (vCmp(
 									welt_vec,
 									(float*) (*(int*) (*(int*) (ziel_entity_oder_null + 0x184) + 0x34) + 0x4c),
 									49.5f
@@ -8562,11 +8530,7 @@ void gm_UpdateTaskProgress(char* kontext)
 				}
 				else {
 					d3_GridPointToWorld(szenen_basis, aufgabe->f10, aufgabe->f14, welt_vec);
-					if (!CompareVector3WithinTolerance(
-							welt_vec,
-							(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-							30.0f
-						)) {
+					if (!vCmp(welt_vec, (float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c), 30.0f)) {
 						break;
 					}
 					nachricht.f[0] = *(int*) (ziel_objekt + 4);

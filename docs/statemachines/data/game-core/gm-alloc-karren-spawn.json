@@ -210,7 +210,7 @@
       "event": "step",
       "calls": [
         "d3_FindSceneObject",
-        "d3_TransformPoint",
+        "d3r_World",
         "gm_RandomMod",
         "ch_Load",
         "ch_AniPreload",

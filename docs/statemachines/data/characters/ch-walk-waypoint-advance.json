@@ -254,7 +254,7 @@
         "blocked = 0"
       ],
       "calls": [
-        "CompareVector3WithinTolerance",
+        "vCmp",
         "ch_BuildWalkPathBuffer",
         "d3_GridPointToWorld",
         "d3_ComputeYawToTarget"
@@ -296,7 +296,7 @@
         "ch_DeleteAction"
       ],
       "doc": "With flag 0x10 and the character near the end position it is snapped there.",
-      "src": "ch_WalkOnPathHandlePath:168"
+      "src": "ch_WalkOnPathHandlePath:164"
     },
     {
       "from": "en-route",

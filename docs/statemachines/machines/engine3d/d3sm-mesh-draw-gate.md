@@ -48,7 +48,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not drawing | draw-mesh | `has_data && (!excluded \|\| always)` | Mesh accepted | The mesh takes part in this pass. A temporary point buffer of 0x50 bytes per vertex is allocated. | `drawn = 0` | `m_alloc` | `0x0045aa12` |
 | 1 | Not drawing | draw-mesh |  | Not drawing | No mesh data, or the object is excluded from this pass. The function returns 1 without drawing. |  |  | `0x0045aa0e` |
-| 2 | Mesh accepted | triangle |  | Triangle test | The triangle's plane is computed. |  | `d3_CalculateTriangleNormal` | `0x0045ac8e` |
+| 2 | Mesh accepted | triangle |  | Triangle test | The triangle's plane is computed. |  | `vNormal` | `0x0045ac8e` |
 | 3 | Triangle test | automatic | `steep && !no_widen && on_image` | Mesh accepted | A wall like face would cover almost no pixels. One corner is pushed against the normal and the other two along it by 0.875 pixels, so the face leaves a visible strip. | `drawn++` | `d3_RasterizeHeightTriangle` | `0x0045aca2` |
 | 4 | Triangle test | automatic | `steep && !no_widen` | Mesh accepted | A steep triangle with a corner outside the image is dropped. |  |  | `0x0045adf7` |
 | 5 | Triangle test | automatic | `!front` | Mesh accepted | The triangle faces away from the viewport and is culled. |  |  | `0x0045acf4` |

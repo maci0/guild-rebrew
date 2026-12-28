@@ -403,7 +403,7 @@ void d3_UpdateObjectAnimPose(int obj)
 								}
 							}
 							w = (float) edge->weight / *(int*) (*(char**) (nblock + 0x15c) + edge->from * 0xc0 + 4);
-							d3_LerpVec3(
+							vInterpolate(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x54),
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x54),
 								w,
@@ -418,23 +418,23 @@ void d3_UpdateObjectAnimPose(int obj)
 							rec[count].target[0] = (float) ((double) rec[count].target[0] + rec[count].pos[0]);
 							rec[count].target[1] = rec[count].pos[1] + rec[count].target[1];
 							rec[count].target[2] += rec[count].pos[2];
-							d3_BuildEulerRotationMatrix(
+							vMatCalculateRotation(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x60),
 								left
 							);
-							d3_BuildEulerRotationMatrix(
+							vMatCalculateRotation(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x60),
 								right
 							);
 							for (k = 0; k < 3; k++) {
-								d3_LerpVec3(left + k * 4, right + k * 4, w, rec[count].mat[k]);
+								vInterpolate(left + k * 4, right + k * 4, w, rec[count].mat[k]);
 							}
 							rec[count].flag = 1;
 							count++;
 						}
 						else {
 							w = (float) edge->weight / *(int*) (*(char**) (nblock + 0x15c) + edge->from * 0xc0 + 4);
-							d3_LerpVec3(
+							vInterpolate(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x54),
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x54),
 								w,
@@ -446,16 +446,16 @@ void d3_UpdateObjectAnimPose(int obj)
 							rec[j].target[0] = (float) ((double) edge->k * out[0] + rec[j].target[0]);
 							rec[j].target[1] = (float) ((double) edge->k * out[1]) + rec[j].target[1];
 							rec[j].target[2] += (double) edge->k * out[2];
-							d3_BuildEulerRotationMatrix(
+							vMatCalculateRotation(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x60),
 								left
 							);
-							d3_BuildEulerRotationMatrix(
+							vMatCalculateRotation(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x60),
 								right
 							);
 							for (k = 0; k < 3; k++) {
-								d3_LerpVec3(left + k * 4, right + k * 4, w, out);
+								vInterpolate(left + k * 4, right + k * 4, w, out);
 								rec[j].mat[k][0] = out[0] + rec[j].mat[k][0];
 								rec[j].mat[k][1] = out[1] + rec[j].mat[k][1];
 								rec[j].mat[k][2] = out[2] + rec[j].mat[k][2];
@@ -495,7 +495,7 @@ void d3_UpdateObjectAnimPose(int obj)
 				rec[i].mat[k][1] = w * rec[i].mat[k][1];
 				rec[i].mat[k][2] = w * rec[i].mat[k][2];
 			}
-			d3_MatrixToEulerAngles(rec[i].mat[0], q);
+			vMatGetAngle(rec[i].mat[0], q);
 			for (child = *(int*) (obj + POSE_FIRST_CHILD); child != 0; child = *(int*) (child + POSE_NEXT_CHILD)) {
 				if (*(int*) (child + 0x1ec) != 0 &&
 					strcmp(rec[i].name, (char*) (*(int*) (child + 0x1ec) + 0xb4)) == 0) {
@@ -911,7 +911,7 @@ void d3_EvalAnimSlotPosition(
 
 /* forward decl removed: d3_SetObjectPosition defined below */
 /* forward decl removed: d3_SetObjectAngle defined below */
-void d3_TransformDirection(char*, float*, float*);
+void d3r_WorldNormal(char*, float*, float*);
 typedef struct D3_SPLINE_KEY D3_SPLINE_KEY;
 void d3_ComputeSplineTangents(D3_SPLINE_KEY*, D3_SPLINE_KEY*, D3_SPLINE_KEY*);
 
@@ -1299,7 +1299,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 									slot->node_position[1] = *(float*) (node + 0x50);
 									slot->node_position[2] = *(float*) (node + 0x54);
 								}
-								d3_LerpVec3(
+								vInterpolate(
 									((ANIM_FRAME*) (anim)->frame_data)[slot->frame].tracks[slot->track].position,
 									((ANIM_FRAME*) (anim)->frame_data)[slot->next_frame].tracks[slot->track].position,
 									(float) slot->time /
@@ -1318,7 +1318,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								offset[0] = grab[0] - point[0];
 								offset[1] = grab[1] - point[1];
 								offset[2] = grab[2] - point[2];
-								d3_TransformDirection(o, offset, world);
+								d3r_WorldNormal(o, offset, world);
 								offset[0] = world[0] * *(float*) (node + 0x18c) + world[1] * *(float*) (node + 0x19c) +
 											world[2] * *(float*) (node + 0x1ac);
 								offset[1] = world[0] * *(float*) (node + 0x190) + world[1] * *(float*) (node + 0x1a0) +
@@ -1404,21 +1404,21 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				out[0] = -walk->keys[walk->next_frame].position_out[0];
 				out[1] = -walk->keys[walk->next_frame].position_out[1];
 				out[2] = -walk->keys[walk->next_frame].position_out[2];
-				out[0] = d3_EvalHermiteSpline(
+				out[0] = Hermite(
 					walk->keys[walk->frame].position[0],
 					walk->keys[walk->next_frame].position[0],
 					out[0],
 					in[0],
 					current
 				);
-				out[1] = d3_EvalHermiteSpline(
+				out[1] = Hermite(
 					walk->keys[walk->frame].position[1],
 					walk->keys[walk->next_frame].position[1],
 					out[1],
 					in[1],
 					current
 				);
-				out[2] = d3_EvalHermiteSpline(
+				out[2] = Hermite(
 					walk->keys[walk->frame].position[2],
 					walk->keys[walk->next_frame].position[2],
 					out[2],
@@ -1436,21 +1436,21 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					out[0] = -walk->keys[walk->next_frame].rotation_out[0];
 					out[1] = -walk->keys[walk->next_frame].rotation_out[1];
 					out[2] = -walk->keys[walk->next_frame].rotation_out[2];
-					out[0] = d3_EvalHermiteSpline(
+					out[0] = Hermite(
 						walk->keys[walk->frame].rotation[0],
 						walk->keys[walk->next_frame].rotation[0],
 						out[0],
 						in[0],
 						current
 					);
-					out[1] = d3_EvalHermiteSpline(
+					out[1] = Hermite(
 						walk->keys[walk->frame].rotation[1],
 						walk->keys[walk->next_frame].rotation[1],
 						out[1],
 						in[1],
 						current
 					);
-					out[2] = d3_EvalHermiteSpline(
+					out[2] = Hermite(
 						walk->keys[walk->frame].rotation[2],
 						walk->keys[walk->next_frame].rotation[2],
 						out[2],
@@ -1464,21 +1464,21 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				}
 			}
 			else {
-				vec[0] = d3_EvalHermiteSpline(
+				vec[0] = Hermite(
 					walk->keys[walk->frame].position[0],
 					walk->keys[walk->next_frame].position[0],
 					walk->keys[walk->frame].position_in[0],
 					walk->keys[walk->frame].position_out[0],
 					current
 				);
-				vec[1] = d3_EvalHermiteSpline(
+				vec[1] = Hermite(
 					walk->keys[walk->frame].position[1],
 					walk->keys[walk->next_frame].position[1],
 					walk->keys[walk->frame].position_in[1],
 					walk->keys[walk->frame].position_out[1],
 					current
 				);
-				vec[2] = d3_EvalHermiteSpline(
+				vec[2] = Hermite(
 					walk->keys[walk->frame].position[2],
 					walk->keys[walk->next_frame].position[2],
 					walk->keys[walk->frame].position_in[2],
@@ -1490,21 +1490,21 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				vec[2] += walk->position[2];
 				d3_SetObjectPosition(o, (int*) vec);
 				if ((*(int*) ((o) + 0x218)) < 5) {
-					vec[0] = d3_EvalHermiteSpline(
+					vec[0] = Hermite(
 						walk->keys[walk->frame].rotation[0],
 						walk->keys[walk->next_frame].rotation[0],
 						walk->keys[walk->frame].rotation_in[0],
 						walk->keys[walk->frame].rotation_out[0],
 						current
 					);
-					vec[1] = d3_EvalHermiteSpline(
+					vec[1] = Hermite(
 						walk->keys[walk->frame].rotation[1],
 						walk->keys[walk->next_frame].rotation[1],
 						walk->keys[walk->frame].rotation_in[1],
 						walk->keys[walk->frame].rotation_out[1],
 						current
 					);
-					vec[2] = d3_EvalHermiteSpline(
+					vec[2] = Hermite(
 						walk->keys[walk->frame].rotation[2],
 						walk->keys[walk->next_frame].rotation[2],
 						walk->keys[walk->frame].rotation_in[2],
@@ -1530,7 +1530,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			vec[0] += part[0];
 			vec[1] += part[1];
 			vec[2] += part[2];
-			if (!CompareVector3WithinTolerance(vec, (float*) d3_ZeroVec4, 0.0f)) {
+			if (!vCmp(vec, (float*) d3_ZeroVec4, 0.0f)) {
 				vec[0] += walk->position[0];
 				vec[1] += walk->position[1];
 				vec[2] += walk->position[2];
@@ -1768,7 +1768,7 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 		if (walk->count > 0) {
 			for (; i < walk->count; i++) {
 				if (((*(unsigned char*) ((char*) &(walk)->options + 8)) & 1) != 0 && i < walk->count - 1) {
-					d3_WrapEulerAnglesPi(
+					vAngleSimplify(
 						walk->keys[i + 1].rotation,
 						walk->keys[i].rotation,
 						walk->keys[i + 1].rotation,
@@ -1793,7 +1793,7 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 	else {
 		for (i = 0; i < walk->count; i++) {
 			if (((*(unsigned char*) ((char*) &(walk)->options + 8)) & 1) != 0 && i < walk->count - 1) {
-				d3_WrapEulerAnglesPi(
+				vAngleSimplify(
 					walk->keys[i + 1].rotation,
 					walk->keys[i].rotation,
 					walk->keys[i + 1].rotation,
@@ -3192,7 +3192,7 @@ void CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 		*(float*) (frame + 0x38) =
 			mesh->f_1d4 - d3_GetMaxVertexDistance((D3_DISTANCE_VERTEX*) points, mesh->vertexCount);
 		for (vertex_or_face_index = 0; vertex_or_face_index < mesh->triangleCount; vertex_or_face_index++) {
-			d3_CalculateTriangleNormal(
+			vNormal(
 				points + *(MESH_INDEX*) (mesh->MESH_TRIANGLES + vertex_or_face_index * MESH_TRIANGLE_SIZE +
 										 MESH_TRIANGLE_INDEX(0)) *
 							 4,
@@ -3245,7 +3245,7 @@ void CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 					working_vector[2] = working_vector[2] + normals[adjacent_face_index * 4 + 2];
 				}
 			}
-			d3_NormalizeVector(working_vector);
+			vNormalize(working_vector);
 			working_vector[0] = working_vector[0] + 1.0f;
 			working_vector[1] = working_vector[1] + 1.0f;
 			working_vector[2] = working_vector[2] + 1.0f;
@@ -3835,7 +3835,7 @@ void d3_StartAnimWeightBlend(char* o, float a, float b, unsigned int t0, unsigne
 /* --- d3_BlendMeshVertices.c --- */
 /* Blend visible morph layers (3 layers x cur/next byte pos/normal frames) into vertex buffer;
  * d3_SelectBaseMorphSlot provides slot 0 and output normals; vertices duplicate per UV pair.
- * Keep d3_CalcMorphFrameWeights above caller so MSVC6 knows layer fields survive the call. */
+ * Keep GetAnimOffsets above caller so MSVC6 knows layer fields survive the call. */
 
 /* SIZE 0xc0 */
 typedef struct MORPH_FRAME {
@@ -3898,7 +3898,7 @@ char* d3_SelectBaseMorphSlot(char* a);
 
 /* ADDRESS: GOLDTL 0x004357b0 */
 /* ADDRESS: GOLDDETL 0x0042ecd0 */
-void d3_CalcMorphFrameWeights(MORPH_LAYER* layer, float* next_weight, float* weight)
+void GetAnimOffsets(MORPH_LAYER* layer, float* next_weight, float* weight)
 {
 	MORPH_ANIM* an;
 	float step;
@@ -4006,7 +4006,7 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 			((offset[index][1])[0] = (anim->frames[layer->next_frame].offset)[0] * (layer->weight),
 			 (offset[index][1])[1] = (anim->frames[layer->next_frame].offset)[1] * (layer->weight),
 			 (offset[index][1])[2] = (anim->frames[layer->next_frame].offset)[2] * (layer->weight));
-			d3_CalcMorphFrameWeights(layer, &weight[index][1], &weight[index][0]);
+			GetAnimOffsets(layer, &weight[index][1], &weight[index][0]);
 			((scale[index][0])[0] = (scale[index][0])[0] * (weight[index][0]),
 			 (scale[index][0])[1] = (scale[index][0])[1] * (weight[index][0]),
 			 (scale[index][0])[2] = (scale[index][0])[2] * (weight[index][0]));

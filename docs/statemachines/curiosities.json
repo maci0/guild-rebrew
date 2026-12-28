@@ -862,7 +862,7 @@
     "category": "odd",
     "machine": "gebaeude-visit",
     "text": "The visitor camera for someone else's category 1 or 8 building uses the sixth position and rotation pair only if each vector has a component more than 0.1 from zero. A position alone leaves the original camera in place.",
-    "evidence": ["GOLDTL 0x005a76b0", "GOLDTL 0x00451840", "gm_RunGebaeudeVisit:91", "CompareVector3WithinTolerance:3"],
+    "evidence": ["GOLDTL 0x005a76b0", "GOLDTL 0x00451840", "gm_RunGebaeudeVisit:91", "vCmp:3"],
     "basis": "source"
   },
   {

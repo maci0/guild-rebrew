@@ -16083,7 +16083,7 @@
   {
     "va": 4413360,
     "size": 342,
-    "name": "fcn.004357b0",
+    "name": "GetAnimOffsets",
     "extent_history": [
       {
         "old_size": 352,
@@ -21715,7 +21715,7 @@
   {
     "va": 4518112,
     "size": 161,
-    "name": "fcn.0044f0e0",
+    "name": "d3_ShouldRemovePoints",
     "extent_history": [
       {
         "old_size": 161,
@@ -21736,7 +21736,7 @@
   {
     "va": 4518288,
     "size": 184,
-    "name": "fcn.0044f190",
+    "name": "d3_GoToFastChunk",
     "extent_history": [
       {
         "old_size": 192,
@@ -21771,7 +21771,7 @@
   {
     "va": 4519904,
     "size": 244,
-    "name": "fcn.0044f7e0",
+    "name": "FSCalculatePointNormals",
     "extent_history": [
       {
         "old_size": 244,
@@ -21792,7 +21792,7 @@
   {
     "va": 4520160,
     "size": 696,
-    "name": "fcn.0044f8e0",
+    "name": "FSCalculateObjectSize",
     "extent_history": [
       {
         "old_size": 696,
@@ -21813,7 +21813,7 @@
   {
     "va": 4520864,
     "size": 203,
-    "name": "fcn.0044fba0",
+    "name": "d3_GetFastChunkSize",
     "extent_history": [
       {
         "old_size": 203,
@@ -21834,7 +21834,7 @@
   {
     "va": 4521072,
     "size": 3117,
-    "name": "fcn.0044fc70",
+    "name": "d3_AddFastLoadChunk2BGF",
     "extent_history": [
       {
         "old_size": 3120,
@@ -22100,7 +22100,7 @@
   {
     "va": 4526912,
     "size": 57,
-    "name": "fcn.00451340",
+    "name": "vInterpolate",
     "extent_history": [
       {
         "old_size": 57,
@@ -22121,7 +22121,7 @@
   {
     "va": 4526976,
     "size": 334,
-    "name": "fcn.00451380",
+    "name": "vGetYAngleBetweenOneWay",
     "extent_history": [
       {
         "old_size": 336,
@@ -22149,7 +22149,7 @@
   {
     "va": 4527312,
     "size": 38,
-    "name": "fcn.004514d0",
+    "name": "vGetYAngleBetween",
     "extent_history": [
       {
         "old_size": 38,
@@ -22170,7 +22170,7 @@
   {
     "va": 4527360,
     "size": 530,
-    "name": "fcn.00451500",
+    "name": "vDir2Matrix",
     "extent_history": [
       {
         "old_size": 544,
@@ -22198,7 +22198,7 @@
   {
     "va": 4527904,
     "size": 188,
-    "name": "fcn.00451720",
+    "name": "vAngleSimplify",
     "extent_history": [
       {
         "old_size": 188,
@@ -22219,7 +22219,7 @@
   {
     "va": 4528096,
     "size": 83,
-    "name": "fcn.004517e0",
+    "name": "Hermite",
     "extent_history": [
       {
         "old_size": 83,
@@ -22240,7 +22240,7 @@
   {
     "va": 4528192,
     "size": 84,
-    "name": "fcn.00451840",
+    "name": "vCmp",
     "extent_history": [
       {
         "old_size": 96,
@@ -22254,7 +22254,7 @@
   {
     "va": 4528288,
     "size": 89,
-    "name": "fcn.004518a0",
+    "name": "vNormalize",
     "extent_history": [
       {
         "old_size": 96,
@@ -22268,7 +22268,7 @@
   {
     "va": 4528384,
     "size": 198,
-    "name": "fcn.00451900",
+    "name": "vMatCalculateRotation",
     "extent_history": [
       {
         "old_size": 198,
@@ -22289,7 +22289,7 @@
   {
     "va": 4528592,
     "size": 109,
-    "name": "fcn.004519d0",
+    "name": "vMatGetAngle",
     "extent_history": [
       {
         "old_size": 112,
@@ -22308,7 +22308,7 @@
   {
     "va": 4529520,
     "size": 121,
-    "name": "fcn.00451d70",
+    "name": "vNormal",
     "extent_history": [
       {
         "old_size": 121,
@@ -22892,7 +22892,7 @@
   {
     "va": 4542784,
     "size": 247,
-    "name": "fcn.00455140",
+    "name": "d3r_WorldNormal",
     "extent_history": [
       {
         "old_size": 247,
@@ -22913,7 +22913,7 @@
   {
     "va": 4543040,
     "size": 63,
-    "name": "fcn.00455240",
+    "name": "d3r_WorldAngle",
     "extent_history": [
       {
         "old_size": 63,
@@ -22948,7 +22948,7 @@
   {
     "va": 4543312,
     "size": 254,
-    "name": "fcn.00455350",
+    "name": "d3r_World",
     "extent_history": [
       {
         "old_size": 254,
@@ -22969,7 +22969,7 @@
   {
     "va": 4543568,
     "size": 230,
-    "name": "fcn.00455450",
+    "name": "d3r_Cam",
     "extent_history": [
       {
         "old_size": 240,
@@ -22983,7 +22983,7 @@
   {
     "va": 4543808,
     "size": 194,
-    "name": "fcn.00455540",
+    "name": "d3r_WorldMember",
     "extent_history": [
       {
         "old_size": 194,
@@ -23018,7 +23018,7 @@
   {
     "va": 4544256,
     "size": 187,
-    "name": "fcn.00455700",
+    "name": "d3r_MakeMatrix",
     "extent_history": [
       {
         "old_size": 192,
@@ -23037,7 +23037,7 @@
   {
     "va": 4544784,
     "size": 892,
-    "name": "fcn.00455910",
+    "name": "d3r_BoundingBox",
     "extent_history": [
       {
         "old_size": 896,

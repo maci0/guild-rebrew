@@ -88,7 +88,7 @@
       "event": "frame",
       "guard": "elapsed < 4",
       "calls": [
-        "d3_NormalizeVector",
+        "vNormalize",
         "d3_SetObjectPosition"
       ],
       "doc": "The kick ramps up over the first four ticks so the jolt is visible but not instant. The aim vectors are not rebuilt while the flag is set.",
@@ -99,7 +99,7 @@
       "to": "settle",
       "event": "frame",
       "calls": [
-        "d3_NormalizeVector",
+        "vNormalize",
         "d3_SetObjectPosition"
       ],
       "doc": "Tick 4 is the peak of the push back; from here the cannon starts to return.",
@@ -124,7 +124,7 @@
       "to": "settle",
       "event": "frame",
       "calls": [
-        "d3_NormalizeVector",
+        "vNormalize",
         "d3_SetObjectPosition"
       ],
       "doc": "The cannon is still returning to its place.",

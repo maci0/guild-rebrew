@@ -271,7 +271,7 @@
       "event": "tick",
       "guard": "building_found && site_found",
       "calls": [
-        "d3_TransformPoint",
+        "d3r_World",
         "gm_FindNextFilteredEntity",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement"

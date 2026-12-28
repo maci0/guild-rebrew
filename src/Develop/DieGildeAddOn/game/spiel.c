@@ -3746,7 +3746,7 @@ int gm_GetDefaultObjektResult(void)
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
 void d3_SelectSceneContext(int, int);
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
-void d3_TransformPoint(char*, float*, float*);
+void d3r_World(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_AniPreload(char*, int, ...);
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
@@ -3978,7 +3978,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 			found = d3_FindSceneObject(*(char**) ((char*) existing + 0x61), 0x100, NULL, "dummy_TRANSPORTER");
 		}
 		if (found != NULL) {
-			d3_TransformPoint(found, (float*) (found + 0x4c), position);
+			d3r_World(found, (float*) (found + 0x4c), position);
 		}
 		else if (*(char**) ((char*) existing + 0x61) != NULL) {
 			position[0] = *(float*) (*(char**) ((char*) existing + 0x61) + 0x4c);
@@ -5682,8 +5682,8 @@ unsigned char* gm_FindNearestBuildingByKind(BUILDING_RECORD* me, int kind)
 		rec = (unsigned char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[e->type.u8];
 		if (!gm_CheckEntityType((unsigned char*) e) && !gm_IsWarehouse((unsigned char*) e) && e->scene_object.p != 0 &&
 			e != me && (((BUILDING_PROTOTYPE*) rec)->category) == kind) {
-			d3_TransformPoint(e->scene_object.p, (float*) (e->scene_object.p + 0x4c), &a.x);
-			d3_TransformPoint(me->scene_object.p, (float*) (me->scene_object.p + 0x4c), &b.x);
+			d3r_World(e->scene_object.p, (float*) (e->scene_object.p + 0x4c), &a.x);
+			d3r_World(me->scene_object.p, (float*) (me->scene_object.p + 0x4c), &b.x);
 			dx = a.x - b.x;
 			dy = a.y - b.y;
 			dz = a.z - b.z;

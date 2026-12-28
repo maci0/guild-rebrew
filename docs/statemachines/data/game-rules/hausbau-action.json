@@ -391,7 +391,7 @@
         "d3_SelectSceneContext",
         "gm_ResolveEntityById",
         "lc_GetGebaeudeBauplatz",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3_FindSceneObject",
         "cm_SendSetHE"
       ],

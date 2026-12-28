@@ -862,7 +862,7 @@ int gm_AccumulateTyped2(int);
 void d3snd_QueueSound(int a, int b, char* name, int c, int d);
 int gm_CalculateGebaeudeValue(char*, int);
 int gm_GetEntityMood(char* e);
-void d3_TransformPoint(char*, char*, void*);
+void d3r_World(char*, char*, void*);
 void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home, float health, int silent);
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
@@ -882,7 +882,7 @@ extern float d3_UnitAxisVectors[3];
 int d3_CreateSceneModelObject(int parent, float* position, float* rotation, char* model_id);
 void d3t_StartAnimation(int object, char* name, int flags);
 void d3_SetObjectPosition(char*, float*);
-void d3_TransformDirection(void*, void*, float*);
+void d3r_WorldNormal(void*, void*, float*);
 void d3t_SetObject(void*, float*, float*, int, int);
 void msx_StartMusicIfAllowed(char* name);
 void gm_RankPlayers(int*, char*);
@@ -6947,7 +6947,7 @@ void he_RunUmlandPatrol(char* obj)
 				if (rec != 0) {
 					float pos[4];
 
-					d3_TransformPoint(rec, rec + 0x4c, pos);
+					d3r_World(rec, rec + 0x4c, pos);
 					he_CharacterBehavior(obj, (int) pos);
 				}
 			}
@@ -9262,10 +9262,10 @@ int he_SpawnSensenmann(char* action)
 		dst_obj = obj;
 
 		if (((HE_ACTION_RECORD*) action_addr)->f_c4.s32 == 0) {
-			d3_TransformPoint((char*) *(int*) (src_obj + 0x61), (char*) (*(int*) (src_obj + 0x61) + 0x4c), &cur.x);
+			d3r_World((char*) *(int*) (src_obj + 0x61), (char*) (*(int*) (src_obj + 0x61) + 0x4c), &cur.x);
 			cur.y = cur.y + *(float*) (*(int*) (*(int*) (*(int*) (src_obj + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) +
 					80.0f;
-			d3_TransformPoint((char*) *(int*) (dst_obj + 0x61), (char*) (*(int*) (dst_obj + 0x61) + 0x4c), &pos.x);
+			d3r_World((char*) *(int*) (dst_obj + 0x61), (char*) (*(int*) (dst_obj + 0x61) + 0x4c), &pos.x);
 			pos.y = pos.y + *(float*) (*(int*) (*(int*) (*(int*) (dst_obj + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) +
 					80.0f;
 			rot.x = 0;
@@ -9274,7 +9274,7 @@ int he_SpawnSensenmann(char* action)
 			dir.x = pos.x - cur.x;
 			dir.y = pos.y - cur.y;
 			dir.z = pos.z - cur.z;
-			rot.y = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) &dir.x);
+			rot.y = vGetYAngleBetween((int) d3_UnitAxisVectors, (int) &dir.x);
 		}
 		else {
 			*(int*) &rot.x = *(int*) (action_addr + 0xe0);
@@ -9283,7 +9283,7 @@ int he_SpawnSensenmann(char* action)
 			*(int*) &cur.x = ((HE_ACTION_RECORD*) action_addr)->f_d0.s32;
 			*(int*) &cur.y = *(int*) (action_addr + 0xd4);
 			*(int*) &cur.z = *(int*) (action_addr + 0xd8);
-			d3_TransformPoint((char*) *(int*) (dst_obj + 0x61), (char*) (*(int*) (dst_obj + 0x61) + 0x4c), &pos.x);
+			d3r_World((char*) *(int*) (dst_obj + 0x61), (char*) (*(int*) (dst_obj + 0x61) + 0x4c), &pos.x);
 			pos.y = pos.y + *(float*) (*(int*) (*(int*) (*(int*) (dst_obj + 0x61) + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) +
 					80.0f;
 			dir.x = pos.x - cur.x;
@@ -9363,9 +9363,9 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 							d3_SelectSceneContext(saved, 1);
 							return 1;
 						}
-						d3_TransformPoint((char*) rec, (char*) rec + 0x4c, pos1);
+						d3r_World((char*) rec, (char*) rec + 0x4c, pos1);
 						block = action->f_c8.s32;
-						d3_TransformPoint((char*) block, (char*) block + 0x4c, pos2);
+						d3r_World((char*) block, (char*) block + 0x4c, pos2);
 						dir[0] = pos1[0] - pos2[0];
 						dir[1] = pos1[1] - pos2[1];
 						dir[1] = 0.0f;
@@ -9405,7 +9405,7 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 							speed = gm_GetGameSpeedSetting();
 							action->f_ec = gm_GameTicks;
 							scale = ((float) (unsigned int) speed * 0.25f + 0.5f) * scale;
-							d3_NormalizeVector(dir);
+							vNormalize(dir);
 							dir[0] = scale * dir[0];
 							dir[1] = scale * dir[1];
 							dir[2] = scale * dir[2];
@@ -9457,14 +9457,14 @@ int he_AimSensenmann(HE_ACTION_RECORD* u)
 		gm_ResolveEntityById((void**) (&x), 0, 0, u->f_b4.s32);
 		if (x != 0 && x->scene_object.p != 0 && *(char**) (x->scene_object.p + 0x1cc) != 0 &&
 			*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENS_MODEL_OFS) != 0) {
-			d3_TransformPoint(x->scene_object.p, x->scene_object.p + 0x4c, &a);
+			d3r_World(x->scene_object.p, x->scene_object.p + 0x4c, &a);
 			a.y =
 				(a.y + *(float*) (*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENS_MODEL_OFS) + 0x1d4)) + 80.0f;
-			d3_TransformPoint(u->f_c8.p, u->f_c8.p + 0x4c, &b);
+			d3r_World(u->f_c8.p, u->f_c8.p + 0x4c, &b);
 			d.x = a.x - b.x;
 			d.y = a.y - b.y;
 			d.z = a.z - b.z;
-			d3_WrapYawDelta((int) &d, (int) (u->f_c8.p + 0x84));
+			vGetYAngleBetween((int) &d, (int) (u->f_c8.p + 0x84));
 			u->f_e0 = *(int*) (u->f_c8.p + 0x84);
 			u->f_e4 = *(int*) (u->f_c8.p + 0x88);
 			u->f_e8 = *(int*) (u->f_c8.p + 0x8c);
@@ -9528,17 +9528,17 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 		goto fail;
 	}
 	view = ent->scene_object.p;
-	d3_TransformPoint(view, view + 0x4c, from);
+	d3r_World(view, view + 0x4c, from);
 
 	from[1] = from[1] + *(float*) (*(char**) (*(char**) (ent->scene_object.p + 0x1cc) + SENS_MODEL_OFS) + 0x1d4);
 	from[1] = from[1] + 80.0f;
 
-	d3_TransformPoint(eventRecord->f_c8.p, eventRecord->f_c8.p + 0x4c, to);
+	d3r_World(eventRecord->f_c8.p, eventRecord->f_c8.p + 0x4c, to);
 	delta[0] = from[0] - to[0];
 	delta[1] = from[1] - to[1];
 	delta[2] = from[2] - to[2];
-	d3_TransformDirection(eventRecord->f_c8.p, (char*) &d3_UnitAxisVectors, aim);
-	angle = d3_WrapYawDelta((int) aim, (int) delta);
+	d3r_WorldNormal(eventRecord->f_c8.p, (char*) &d3_UnitAxisVectors, aim);
+	angle = vGetYAngleBetween((int) aim, (int) delta);
 	view = eventRecord->f_c8.p;
 	if (view == 0) {
 		goto fail;

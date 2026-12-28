@@ -133,7 +133,7 @@
       "to": "classify",
       "event": "triangle",
       "calls": [
-        "d3_CalculateTriangleNormal"
+        "vNormal"
       ],
       "doc": "The triangle's plane is computed.",
       "src": "0x0045ac8e"

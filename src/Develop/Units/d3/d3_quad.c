@@ -50,7 +50,7 @@ void* d3_QuadtreeNodePool = 0;
 void* d3_QuadtreeLinkPool = 0;
 
 void d3_UpdateObjectMatrices(char* e, char* cam, int f);
-char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
+char* d3r_BoundingBox(char* e, int h, char* p);
 #ifndef REBREW_GOLD
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 #endif
@@ -158,7 +158,7 @@ char d3q_GetObjectExtents(char* e, float* lo, float* hi)
 	}
 #undef D3Q_NEEDS_OBJECT_TRANSFORM
 	h = *(int*) (e + 0x1ec);
-	q = (float*) d3_ComputeNodeBoundsBox(e, h + 0xf4, (char*) (h + 8));
+	q = (float*) d3r_BoundingBox(e, h + 0xf4, (char*) (h + 8));
 	if (q != 0) {
 		*lo = 1.0e10f;
 		lo[1] = 1.0e10f;

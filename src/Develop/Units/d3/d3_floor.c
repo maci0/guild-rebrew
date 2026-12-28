@@ -590,9 +590,9 @@ void d3_AddRefTexture(void* tex, char all);
 
 /* forward decl removed: d3_RebuildFloorMeshes defined above */
 
-void d3_TransformPoint(char* object, float* in, float* out);
+void d3r_World(char* object, float* in, float* out);
 extern float d3_UnitAxisVectors[3];
-void d3_TransformDirection(char* node, float* input, float* output);
+void d3r_WorldNormal(char* node, float* input, float* output);
 
 #if defined(REBREW_GOLD)
 /* Gold 44217a..4421a0 uses the resolver's result as a pathname pointer. */
@@ -1269,7 +1269,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		angles.x = 0.0f;
 		angles.y = 0.0f;
 		angles.z = turn;
-		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		vMatCalculateRotation(&angles.x, matrix);
 		face = tile + 0;
 		face->u1 = x;
 		face->v1 = y;
@@ -1287,7 +1287,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		angles.x = 0.0f;
 		angles.y = 0.0f;
 		angles.z = turn;
-		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		vMatCalculateRotation(&angles.x, matrix);
 		face = tile + 1;
 		rotated = d3_RotateAtlasPoint(matrix, &unit_right);
 		face->u0 = rotated.x * scale + x;
@@ -1306,7 +1306,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		angles.x = 0.0f;
 		angles.y = 0.0f;
 		angles.z = turn;
-		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		vMatCalculateRotation(&angles.x, matrix);
 		face = tile + 2;
 		face->u0 = x;
 		face->v0 = y;
@@ -1324,7 +1324,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		angles.x = 0.0f;
 		angles.y = 0.0f;
 		angles.z = turn;
-		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		vMatCalculateRotation(&angles.x, matrix);
 		face = tile + 3;
 		face->u0 = x;
 		face->v0 = y;
@@ -4151,7 +4151,7 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 	}
 	sc = (Scene*) it->obj;
 	light_radius = *(float*) (node + 0x90);
-	d3_TransformPoint(node, (float*) (node + 0x4c), pt);
+	d3r_World(node, (float*) (node + 0x4c), pt);
 	if (!(unsigned char)
 			d3_GetFloorHeight(&sc->width, pt, 0, (unsigned int*) &centerX, (unsigned int*) &centerY, &val)) {
 		return 1;
@@ -4281,7 +4281,7 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 		self->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
 		self->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
 		self->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
-		d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+		d3r_WorldNormal(search.light, d3_UnitAxisVectors, direction);
 		wrap = size - 1;
 		heights = self->heightMap.up;
 		slope_x_scale = self->negativeCellStep;
@@ -5084,7 +5084,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 			floor->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
 			floor->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
 			floor->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
-			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+			d3r_WorldNormal(search.light, d3_UnitAxisVectors, direction);
 			wrap = size - 1;
 			heights = floor->heightMap.up;
 			slope_x_scale = floor->cellYAxisZ.f32 * floor->cellZAxisY.f32;
@@ -5895,7 +5895,7 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 	offset[0] = d3_FloorAxisZ[0];
 	offset[1] = d3_FloorAxisZ[1];
 	offset[2] = d3_FloorAxisZ[2];
-	d3_NormalizeVector(offset);
+	vNormalize(offset);
 	side = floor->heightGridSide.s32;
 	mask = floor->gridWrapMask;
 	heights = floor->waterHeightMap.up;
@@ -7031,7 +7031,7 @@ void d3_RenderFloorCellWater(char* floor, void* cellArg)
 	cell_normal[0] = FLOOR_AXIS_Z[0];
 	cell_normal[1] = FLOOR_AXIS_Z[1];
 	cell_normal[2] = FLOOR_AXIS_Z[2];
-	d3_NormalizeVector(cell_normal);
+	vNormalize(cell_normal);
 	height_map_stride = *(int*) floor;
 	height_map_mask = *(int*) (floor + 0xc);
 	height_map = *(char**) (floor + 0x18);
@@ -7884,7 +7884,7 @@ void d3_ResampleHeightMapRegion(
 					}
 					if (row + offset >= 0) {
 						pixels[(row + offset) * image_size + column] =
-							(unsigned char) ((255.0f) < (((d3_EvalHermiteSpline(
+							(unsigned char) ((255.0f) < (((Hermite(
 															  start_height,
 															  end_height,
 															  start_tangent,
@@ -7892,7 +7892,7 @@ void d3_ResampleHeightMapRegion(
 															  parameter
 														  )) < (0.0f)
 															  ? (0.0f)
-															  : (d3_EvalHermiteSpline(
+															  : (Hermite(
 																	start_height,
 																	end_height,
 																	start_tangent,
@@ -7900,7 +7900,7 @@ void d3_ResampleHeightMapRegion(
 																	parameter
 																))))
 												 ? (255.0f)
-												 : (((d3_EvalHermiteSpline(
+												 : (((Hermite(
 														 start_height,
 														 end_height,
 														 start_tangent,
@@ -7908,7 +7908,7 @@ void d3_ResampleHeightMapRegion(
 														 parameter
 													 )) < (0.0f)
 														 ? (0.0f)
-														 : (d3_EvalHermiteSpline(
+														 : (Hermite(
 															   start_height,
 															   end_height,
 															   start_tangent,
@@ -7947,7 +7947,7 @@ void d3_ResampleHeightMapRegion(
 					break;
 				}
 				if (column + offset >= 0) {
-					pixels[row_offset + column + offset] = (unsigned char) ((255.0f) < (((d3_EvalHermiteSpline(
+					pixels[row_offset + column + offset] = (unsigned char) ((255.0f) < (((Hermite(
 																							 start_height,
 																							 end_height,
 																							 start_tangent,
@@ -7955,7 +7955,7 @@ void d3_ResampleHeightMapRegion(
 																							 parameter
 																						 )) < (0.0f)
 																							 ? (0.0f)
-																							 : (d3_EvalHermiteSpline(
+																							 : (Hermite(
 																								   start_height,
 																								   end_height,
 																								   start_tangent,
@@ -7963,7 +7963,7 @@ void d3_ResampleHeightMapRegion(
 																								   parameter
 																							   ))))
 																				? (255.0f)
-																				: (((d3_EvalHermiteSpline(
+																				: (((Hermite(
 																						start_height,
 																						end_height,
 																						start_tangent,
@@ -7971,7 +7971,7 @@ void d3_ResampleHeightMapRegion(
 																						parameter
 																					)) < (0.0f)
 																						? (0.0f)
-																						: (d3_EvalHermiteSpline(
+																						: (Hermite(
 																							  start_height,
 																							  end_height,
 																							  start_tangent,

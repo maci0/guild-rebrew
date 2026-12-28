@@ -74,7 +74,7 @@
       "event": "frame",
       "guard": "in_town && !hidden && !in_vehicle && house_kind >= 5 && house_kind <= 7",
       "calls": [
-        "d3_TransformPoint",
+        "d3r_World",
         "d2_CreateElement"
       ],
       "doc": "A visible character in town whose employer (the related object's field +0x16c) is a house of kind 5, 6 or 7 gets that house's emblem on the map.",
@@ -86,7 +86,7 @@
       "event": "frame",
       "guard": "in_town && in_vehicle && house_kind >= 5 && house_kind <= 7",
       "calls": [
-        "d3_TransformPoint",
+        "d3r_World",
         "gm_ResolveParentEntity",
         "d2_CreateElement"
       ],
@@ -110,7 +110,7 @@
       "event": "frame",
       "guard": "in_town",
       "calls": [
-        "d3_TransformPoint",
+        "d3r_World",
         "d2_PositionControl"
       ],
       "doc": "The emblem follows the person and the scrolled map.",

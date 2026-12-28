@@ -76,7 +76,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Both the camera rotation (+0x84) and its position (+0x4c) differ from the stored transform d3_CameraTargetRotation / d3_SavedCameraPos by more than 0.1 on some axis (CompareVector3WithinTolerance returns 0 for both). If either one is at home the leave logic runs."
+      "doc": "Both the camera rotation (+0x84) and its position (+0x4c) differ from the stored transform d3_CameraTargetRotation / d3_SavedCameraPos by more than 0.1 on some axis (vCmp returns 0 for both). If either one is at home the leave logic runs."
     },
     {
       "name": "visited_view",

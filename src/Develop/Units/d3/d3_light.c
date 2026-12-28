@@ -189,15 +189,15 @@ typedef struct D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting {
 } D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting;
 
 extern unsigned char d3_HardwareRendering;
-void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
-void d3_TransformPointToRef(char*, char*, float*, float*);
+void d3r_MakeMatrix(char* source, char* view, int flags, float* out);
+void d3r_Cam(char*, char*, float*, float*);
 int d3_EnumObjectsUniverseNoUserData(int, int, int, int);
 void d3_RestoreItemStates(struct Context* context);
 void d3_ApplyLightFlicker();
 char* d3_GetActiveLOD(char* object);
-void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
+void d3r_CamNormal(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
 char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
-void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame);
+void d3r_AnimPNormals(char* object, char* mesh, char* morph_frame);
 char d3_FreeObjectLightNodes(char* obj, int id);
 #else
 typedef struct D3_FLICKER_ANIM {
@@ -309,7 +309,7 @@ typedef int(__stdcall* D3D8_SET_LIGHT_FN)(D3D_DEVICE_VIEW*, int, D3_D3DLIGHT8*);
 
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, int context);
 void d3_TransformDirectionToRef(char* o, char* a, float* v, char* m);
-void d3_TransformPointToRef(char* o, char* a, char* v, char* m);
+void d3r_Cam(char* o, char* a, char* v, char* m);
 void __stdcall D3DXVec3TransformCoord(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
 void __stdcall D3DXVec3TransformNormal(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
 #endif
@@ -562,7 +562,7 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 				vec[2] = vert[2] - *(float*) (light + 0x1e0);
 				distSq = vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2];
 				if (distSq < radiusSq) {
-					d3_NormalizeVector(vec);
+					vNormalize(vec);
 					dot = vec[2] * vert[10] + vec[1] * vert[9] + vec[0] * vert[8];
 					if (dot < 0.0) {
 						d3_FloatToInt(&idx, dot * -1023.0f);
@@ -604,7 +604,7 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 	}
 	if (i < q->count) {
 		if (((D3_OBJECT*) o)->scene_kind == 1) {
-			d3_BuildViewMatrix(
+			d3r_MakeMatrix(
 				o,
 				(char*) ((unsigned int) d3_ActiveCamera & ~((*(unsigned char*) (o + 0x210) & 0x80) ? -1 : 0)),
 				1,
@@ -631,7 +631,7 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 					delta[0] = mat[0] * vec[0] + mat[4] * vec[1] + mat[8] * vec[2];
 					delta[1] = mat[1] * vec[0] + mat[5] * vec[1] + mat[9] * vec[2];
 					delta[2] = mat[2] * vec[0] + mat[6] * vec[1] + mat[10] * vec[2];
-					d3_NormalizeVector(delta);
+					vNormalize(delta);
 					dot = normal[2] * delta[2] + normal[1] * delta[1] + normal[0] * delta[0];
 					if (dot < 0.0) {
 						d3_FloatToInt(&idx, dot * -1023.0f);
@@ -649,7 +649,7 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 		else {
 			face = (float*) mesh[1];
 			for (j = 0; j < mesh[3]; j++, face += 10) {
-				d3_CalculateTriangleNormal(*(float**) face, *(float**) (face + 1), *(float**) (face + 2), normal);
+				vNormal(*(float**) face, *(float**) (face + 1), *(float**) (face + 2), normal);
 				accum[0] = 0.0f;
 				accum[1] = 0.0f;
 				accum[2] = 0.0f;
@@ -698,7 +698,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	if (mesh == 0) {
 		return 1;
 	}
-	d3_TransformPointToRef(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
+	d3r_Cam(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
 
 	range_squared = d3_MorphLightRadius;
 	*(float*) (object + 0x1e4) = (range_squared + *(float*) (*(char**) (mesh + 0x10) + 0x1d4)) *
@@ -727,7 +727,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			if (!(distance_squared < range_squared)) {
 				continue;
 			}
-			d3_NormalizeVector(delta);
+			vNormalize(delta);
 			dot = delta[2] * *(float*) (vertex + 0x28) + delta[1] * *(float*) (vertex + 0x24) +
 				  delta[0] * *(float*) (vertex + 0x20);
 			if (!(dot < 0.0)) {
@@ -830,7 +830,7 @@ char d3_UpdateChildObjectLightCallback(char* light, char* obj)
 	ctx.flag = (*(unsigned char*) (obj + 0x210) >> 5) & 1;
 	d3_FreeObjectLightNodes(light, (int) obj);
 	if (*(float*) (light + 0x94) != 0.0) {
-		d3_TransformPointToRef(light, *(void**) &d3_ActiveCamera, (float*) (light + 0x4c), (float*) (light + 0x1d8));
+		d3r_Cam(light, *(void**) &d3_ActiveCamera, (float*) (light + 0x4c), (float*) (light + 0x1d8));
 		*(float*) (light + 0x1e4) = *(float*) (light + 0x90) * *(float*) (light + 0x90);
 		d3_CollectObjectPointLighting(obj, (char*) &ctx);
 	}
@@ -903,7 +903,7 @@ void d3_UpdateObjectLodAndLighting(char* o)
 			return;
 		}
 	}
-	d3_TransformPointToRef(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
+	d3r_Cam(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 	rec = *(char**) (o + 0x1cc);
 	vt = *(char**) (rec + 0x10);
 	if (vt != 0) {
@@ -1013,10 +1013,10 @@ char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 
 	if (q->list == 0) {
 		*(*(char**) (o + 0x1e8) + 0x1a8) = 0;
-		d3_TransformPointToRef(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
+		d3r_Cam(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 		if (*(int*) (o + 0x218) == 7) {
 			if (*(float*) (o + 0x94) != 0.0 && (*(unsigned char*) (o + 0x211) & 0x10) == 0) {
-				d3_TransformDirectionToView(
+				d3r_CamNormal(
 					o,
 					d3_ActiveCamera,
 					(D3_LIGHT_VEC3*) d3_UnitAxisVectors,
@@ -1173,7 +1173,7 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 	}
 	mesh = *(char**) (object + 0x1cc);
 	d3_SceneRenderLock++;
-	d3_TransformPointToRef(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
+	d3r_Cam(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
 	if (morph_frame != 0) {
 		d3_MorphLightRadius = *(float*) (morph_frame + 0x38);
 	}
@@ -1182,7 +1182,7 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 	}
 	radius = d3_MorphLightRadius + *(float*) (*(char**) (mesh + 0x10) + 0x1d4);
 	*(float*) (object + 0x1e4) = radius * radius;
-	d3_TransformMorphNormalsToView(object, mesh, morph_frame);
+	d3r_AnimPNormals(object, mesh, morph_frame);
 	vertex = *(D3_LIT_VERTEX**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex++) {
 		vertex->color.r = ((float*) &d3_SceneAmbientColor)[0];
@@ -1524,7 +1524,7 @@ char d3_ClassifySceneRenderNode(char* node, char* cam)
 		return 1;
 	}
 	if (*(float*) (node + 0x94) > 0.0f) {
-		d3_TransformPointToRef(node, cam, node + 0x4c, node + 0x1d8);
+		d3r_Cam(node, cam, node + 0x4c, node + 0x1d8);
 		*(char**) (node + 0x1f0) = d3_SceneLightListHead;
 		d3_SceneLightListHead = node;
 		d3_PointLightCount++;

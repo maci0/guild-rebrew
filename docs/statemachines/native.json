@@ -178,7 +178,7 @@
   "size": 3117,
   "verdict": "twin",
   "twin": "GOLDTL 0x0044fc70",
-  "function": "d3_AddFLChunk",
+  "function": "d3_AddFastLoadChunk2BGF",
   "reason": "Same calls, constants and texts."
  },
  {

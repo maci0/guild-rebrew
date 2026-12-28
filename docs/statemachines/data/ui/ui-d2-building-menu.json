@@ -247,7 +247,7 @@
         "treasuryMode = 0"
       ],
       "calls": [
-        "d3_TransformPoint",
+        "d3r_World",
         "d3_ComputeObjectYawToTarget",
         "cm_SendCopyEntityData",
         "d2_DestroyForm",

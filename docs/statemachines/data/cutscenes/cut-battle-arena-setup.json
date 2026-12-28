@@ -406,7 +406,7 @@
         "gm_ff_Objekt",
         "gm_FindRecordById",
         "gm_fn_Objekt",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3_LoadObjectFile",
         "d3_SetObjectPosition",
         "d3_SetSubtreeVisible"

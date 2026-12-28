@@ -80,9 +80,9 @@
     "machine": "d3-bind-entity-scene-object"
   },
   {
-    "functions": ["d3_BlendMeshVertices", "d3_CalcMorphFrameWeights"],
+    "functions": ["d3_BlendMeshVertices", "GetAnimOffsets"],
     "verdict": "stateless",
-    "reason": "Per-vertex blending of animation frames into the render vertices. The branches pick one of three unrolled emission blocks by the number of visible morph layers (1 to 3). Native GOLDTL 0x00435910 checked: no global writes, only float constant reads and calls to d3_SelectBaseMorphSlot and d3_CalcMorphFrameWeights."
+    "reason": "Per-vertex blending of animation frames into the render vertices. The branches pick one of three unrolled emission blocks by the number of visible morph layers (1 to 3). Native GOLDTL 0x00435910 checked: no global writes, only float constant reads and calls to d3_SelectBaseMorphSlot and GetAnimOffsets."
   },
   {
     "functions": ["d3_BuildFloorBlendWeights"],
@@ -200,7 +200,7 @@
     "machine": "d3-text-block-parser"
   },
   {
-    "functions": ["d3_GenerateEnvironmentTexCoords"],
+    "functions": ["PreparePNormals"],
     "verdict": "stateless",
     "reason": "GOLD: computes environment map texture coordinates from morph or static normals; arithmetic only. Native GOLD 0x00458e60 checked: no global writes, only constant reads."
   },

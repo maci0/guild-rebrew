@@ -547,8 +547,8 @@ unsigned char gm_GetRangeStatId(int, int);
 unsigned short gm_RandomMod(int);
 
 void d3_UpdateEntityStageMeshes(char* e, char* q, int a);
-void d3_TransformPoint(char*, float*, float*);
-void d3_TransformDirection(char*, char*, float*);
+void d3r_World(char*, float*, float*);
+void d3r_WorldNormal(char*, char*, float*);
 void d3_InvalidateObject(Model*, int);
 void d3_ClearSceneObjectCache(void);
 void d3_InitSkyLayer(char*);
@@ -3482,7 +3482,7 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 	if (h == 0) {
 		return 0;
 	}
-	d3_TransformPoint(h, (float*) (h + 0x4c), box);
+	d3r_World(h, (float*) (h + 0x4c), box);
 	f = (Figure*) ch_Load(kind, box);
 	if (f != 0) {
 		float pos[3];
@@ -3491,8 +3491,8 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 		pos[0] = 0.0f;
 		pos[1] = 0.0f;
 		pos[2] = 0.0f;
-		d3_TransformDirection(h, ((char*) d3_UnitAxisVectors), at);
-		pos[1] = d3_SignedPlanarAngle((float*) d3_UnitAxisVectors, at);
+		d3r_WorldNormal(h, ((char*) d3_UnitAxisVectors), at);
+		pos[1] = vGetYAngleBetweenOneWay((float*) d3_UnitAxisVectors, at);
 		d3_SetObjectAngle((char*) f->model, pos);
 		ch_UpdateCharacterHeight(f, 0);
 #if defined(REBREW_GOLD)
@@ -3969,7 +3969,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 
 	dummy_spieler = d3_FindSceneObject(0, 0x100, 0, "dummy_SPIELER");
 	if (dummy_spieler != 0) {
-		d3_TransformPoint(dummy_spieler, (float*) ((char*) dummy_spieler + 0x4c), pos);
+		d3r_World(dummy_spieler, (float*) ((char*) dummy_spieler + 0x4c), pos);
 	}
 
 	next_btn = d2_CreateElement(
@@ -5529,7 +5529,7 @@ char* d3_SpawnCityMapMarker(char* name)
 	if (p == 0) {
 		return 0;
 	}
-	d3_TransformPoint(p, (float*) (p + 0x4c), (float*) &v);
+	d3r_World(p, (float*) (p + 0x4c), (float*) &v);
 	r = (char*) d3_CreateSceneModelObject(0, &v, &(*(struct vec4*) d3_ZeroVec4), "sp_STADTPUNKT_K");
 	r[0x215] |= 1;
 #if defined(REBREW_GOLD)

@@ -110,8 +110,8 @@ int d3_ActiveSky = 0;
 int d3_SceneLightingColors[6];
 
 extern const float d3_UnitAxisVectors[3];
-void d3_LerpVec3(float* start, float* end, float t, float* out);
-void d3_NormalizeVector(float* v);
+void vInterpolate(float* start, float* end, float t, float* out);
+void vNormalize(float* v);
 
 #ifdef REBREW_GOLD
 extern unsigned char d3_HardwareRendering;
@@ -400,11 +400,11 @@ void d3_RebuildSkyDomeMesh(SKY_DOME* dome)
 		   d3_UnitAxisVectors[1] * *(float*) (d3_ActiveCamera + 0x1a4) +
 		   d3_UnitAxisVectors[2] * *(float*) (d3_ActiveCamera + 0x1b4);
 
-	dome->angle = (float) fmod(d3_SignedPlanarAngle((float*) d3_UnitAxisVectors, v), 6.2831854820251465);
+	dome->angle = (float) fmod(vGetYAngleBetweenOneWay((float*) d3_UnitAxisVectors, v), 6.2831854820251465);
 	dome->vertex_count = SKY_SAMPLES;
 
 #ifdef REBREW_GOLD
-	d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) m);
+	vMatInverse((int*) (d3_ActiveCamera + 0x18c), (int*) m);
 #else
 	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 #endif
@@ -448,12 +448,12 @@ void d3_RebuildSkyDomeMesh(SKY_DOME* dome)
 
 	for (r = 0; r < SKY_ROWS; r++) {
 		t = (float) r * 0.2f;
-		d3_LerpVec3(corners[0], corners[2], t, edges[0]);
-		d3_LerpVec3(corners[1], corners[3], t, edges[1]);
+		vInterpolate(corners[0], corners[2], t, edges[0]);
+		vInterpolate(corners[1], corners[3], t, edges[1]);
 		for (c = 0; c < SKY_COLUMNS; c++) {
 			sample = c + r * SKY_COLUMNS;
-			d3_LerpVec3(edges[0], edges[1], (float) c * 0.14285715f, dome->samples[sample]);
-			d3_NormalizeVector(dome->samples[sample]);
+			vInterpolate(edges[0], edges[1], (float) c * 0.14285715f, dome->samples[sample]);
+			vNormalize(dome->samples[sample]);
 			SKY_VISIBLE(dome, sample) = dome->samples[sample][1] > dome->min_height ? 1 : 0;
 			SKY_ALPHA(dome, sample) = (unsigned char) (int)
 				D3_MIN(255.0f, D3_MAX(0.0f, (dome->samples[sample][1] - dome->fade_height) * dome->fade_scale));
@@ -584,13 +584,13 @@ void d3_InvalidateSkyGrid(char* sky, char flags)
 	screen_y = d3_RootData.d3_ViewportRect[1];
 	for (row = 0; row < SKY_ROWS; row++) {
 		row_fraction = (float) row * 0.2f;
-		d3_LerpVec3(
+		vInterpolate(
 			&d3_ScanHeadStorage.d3_FrustumCornerRays[12],
 			&d3_ScanHeadStorage.d3_FrustumCornerRays[4],
 			row_fraction,
 			edges[0]
 		);
-		d3_LerpVec3(
+		vInterpolate(
 			&d3_ScanHeadStorage.d3_FrustumCornerRays[8],
 			d3_ScanHeadStorage.d3_FrustumCornerRays,
 			row_fraction,
@@ -598,8 +598,8 @@ void d3_InvalidateSkyGrid(char* sky, char flags)
 		);
 		screen_x = d3_RootData.d3_ViewportRect[0];
 		for (column = 0; column < SKY_COLUMNS; column++) {
-			d3_LerpVec3(edges[0], edges[1], (float) column * 0.14285715f, direction);
-			d3_NormalizeVector(direction);
+			vInterpolate(edges[0], edges[1], (float) column * 0.14285715f, direction);
+			vNormalize(direction);
 			dome->samples[row * SKY_COLUMNS + column][3] = atan2(direction[0], direction[2]);
 			dome->vertices[row * SKY_COLUMNS + column].x = screen_x;
 			dome->vertices[row * SKY_COLUMNS + column].y = screen_y;
@@ -699,21 +699,21 @@ void d3_InvalidateSkyGrid(char* sky, char flags)
 	}
 	for (row = 0; row < SKY_ROWS; row++) {
 		row_fraction = row * 0.2f;
-		d3_LerpVec3(
+		vInterpolate(
 			&d3_ScanHeadStorage.d3_FrustumCornerRays[12],
 			&d3_ScanHeadStorage.d3_FrustumCornerRays[4],
 			row_fraction,
 			edges[0]
 		);
-		d3_LerpVec3(
+		vInterpolate(
 			&d3_ScanHeadStorage.d3_FrustumCornerRays[8],
 			d3_ScanHeadStorage.d3_FrustumCornerRays,
 			row_fraction,
 			edges[1]
 		);
 		for (column = 0; column < SKY_COLUMNS; column++) {
-			d3_LerpVec3(edges[0], edges[1], column * 0.14285715f, direction);
-			d3_NormalizeVector(direction);
+			vInterpolate(edges[0], edges[1], column * 0.14285715f, direction);
+			vNormalize(direction);
 			dome->samples[row * SKY_COLUMNS + column][3] = atan2(direction[0], direction[2]);
 		}
 	}

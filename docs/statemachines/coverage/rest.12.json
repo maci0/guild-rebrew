@@ -145,13 +145,13 @@
     "functions": ["d3_LoadAGF"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
-    "reason": "Loads a .BGF model through its fast chunk; on a miss it appends the chunk with d3_AddFLChunk and retries, and only then parses the raw points, polygons and textures."
+    "reason": "Loads a .BGF model through its fast chunk; on a miss it appends the chunk with d3_AddFastLoadChunk2BGF and retries, and only then parses the raw points, polygons and textures."
   },
   {
     "functions": ["d3_LoadFastChunk"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
-    "reason": "Opens the 0xfab50005 fast chunk through vfs_OpenFastChunk and reads the precomputed points, triangles and texture records into a mesh object."
+    "reason": "Opens the 0xfab50005 fast chunk through d3_GoToFastChunk and reads the precomputed points, triangles and texture records into a mesh object."
   },
   {
     "functions": ["d3_LoadFloorTexture"],
@@ -428,7 +428,7 @@
     "reason": "Writes a length and then the buffer bytes to a stream."
   },
   {
-    "functions": ["d3_CheckVfsHeaderFlag"],
+    "functions": ["d3_ShouldRemovePoints"],
     "verdict": "stateless",
     "reason": "Reads a model file header and returns 0 when the type byte is 2 and its flag byte has bit 2, else 1."
   },

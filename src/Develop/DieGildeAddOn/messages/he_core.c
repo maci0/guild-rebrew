@@ -264,7 +264,7 @@ void evt_CallScriptFunction(int, int, ...);
 int evt_RequestScriptExit(int);
 void evt_RunGfxScript(int);
 void d3q_AddObjectTree(int, int);
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 void cm_BeginPacketFieldDelta(char* base, int entity_id);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
@@ -2375,7 +2375,7 @@ void gm_HandleHausbau(char* action_record)
 			neighbor_building_or_anchor = &spiel_BuildingStateData.lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9];
 			if (neighbor_building_or_anchor != construction_building && *neighbor_building_or_anchor &&
 				(object_or_script_handle = *(int*) (neighbor_building_or_anchor + 0x61)) != 0) {
-				d3_TransformPoint(
+				d3r_World(
 					(char*) object_or_script_handle,
 					(char*) (object_or_script_handle + 0x4c),
 					position_delta_or_sphere_center
@@ -2510,7 +2510,7 @@ void gm_HandleHausbau(char* action_record)
 			sprintf(object_name_or_message_payload, (char*) ((int) "he_%i"), ((HE_ACTION_RECORD*) buildAction)->serial);
 			state_or_stage_result = (int)
 				d3_FindSceneObject((char*) command_id_or_scene_selection, 0x1c0, 0, object_name_or_message_payload);
-			d3_TransformPoint(
+			d3r_World(
 				(char*) state_or_stage_result,
 				(char*) (state_or_stage_result + 0x4c),
 				(float*) world_position_or_game_time
@@ -2523,7 +2523,7 @@ void gm_HandleHausbau(char* action_record)
 					&spiel_BuildingStateData.lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9];
 				if (neighbor_building_or_anchor != construction_building && *neighbor_building_or_anchor &&
 					(object_or_script_handle = *(int*) (neighbor_building_or_anchor + 0x61)) != 0) {
-					d3_TransformPoint(
+					d3r_World(
 						(char*) object_or_script_handle,
 						(char*) (object_or_script_handle + 0x4c),
 						position_delta_or_sphere_center

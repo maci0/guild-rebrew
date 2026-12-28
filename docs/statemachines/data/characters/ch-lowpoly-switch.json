@@ -107,7 +107,7 @@
       "to": "none",
       "event": "update",
       "guard": "mode == 0 && hidden",
-      "src": "ch_Updatelowpoly:132",
+      "src": "ch_Updatelowpoly:125",
       "doc": "Simple models are switched off and the character is hidden, so nothing is drawn."
     },
     {
@@ -118,7 +118,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "ch_Updatelowpoly:132",
+      "src": "ch_Updatelowpoly:125",
       "doc": "Simple models are switched off, so the detailed model is always used."
     },
     {
@@ -137,7 +137,7 @@
       "to": "none",
       "event": "update",
       "guard": "in_city && mode == 1 && camera_near && hidden",
-      "src": "ch_Updatelowpoly:72",
+      "src": "ch_Updatelowpoly:65",
       "doc": "The camera is close in the city but the character is hidden, so nothing is drawn."
     },
     {
@@ -148,7 +148,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "ch_Updatelowpoly:72",
+      "src": "ch_Updatelowpoly:65",
       "doc": "The camera is close to the character in the city, so the detailed model is used."
     },
     {
@@ -183,7 +183,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "ch_Updatelowpoly:122",
+      "src": "ch_Updatelowpoly:115",
       "doc": "The character is in a drawn indoor scene, so the detailed model is used."
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "ch_Updatelowpoly:127",
+      "src": "ch_Updatelowpoly:120",
       "doc": "The character is hidden or outside the drawn scene, so both models are off."
     }
   ],
@@ -201,7 +201,7 @@
     "Visibility is only switched when the node's field +0x218 shows that a change is needed (1 means currently hidden).",
     "GOLD (0x00402ba0, GOLD.ch_Updatelowpoly) also calls d3_UpdateObjectLighting after showing a model and uses model offsets +0x200, +0x84, +0x1c and +0x7c where GOLDTL uses +0x204, +0x390, +0x328 and +0x388.",
     "ch_LeaveLowPolyUnchanged (GOLDTL 0x00403870) is a three byte function that returns 0.",
-    "The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly:79) runs on every city path, also when the near camera shows the detailed model, but not on the forced path, which returns at ch_Updatelowpoly:25.",
+    "The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly:72) runs on every city path, also when the near camera shows the detailed model, but not on the forced path, which returns at ch_Updatelowpoly:25.",
     "ch_SetVisible calls ch_Updatelowpoly after changing flag 0x20 (ch_SetVisible:20)."
   ]
 }

@@ -127,7 +127,7 @@
         "evt_FindScriptById",
         "evt_LoadGfxScript",
         "d3_SelectSceneContext",
-        "d3_TransformPoint",
+        "d3r_World",
         "evt_CallScriptFunction"
       ],
       "doc": "Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0.",
@@ -175,7 +175,7 @@
         "evt_FindScriptById",
         "evt_LoadGfxScript",
         "d3_SelectSceneContext",
-        "d3_TransformPoint",
+        "d3r_World",
         "evt_CallScriptFunction"
       ],
       "doc": "Script lost: a new one is loaded in the same call.",

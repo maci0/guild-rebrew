@@ -492,7 +492,7 @@ void d2_PositionControl(D2_COORD x, D2_COORD y, int slot);
 char* gm_LookupEntityRecordById(int);
 int cm_SendRawEntityPacket(void*, int, char*);
 HE_ACTION* he_fn_Handlung(void);
-void d3_TransformPoint(char*, float*, float*);
+void d3r_World(char*, float*, float*);
 void d3_SetObjectPosition(char*, int*);
 
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
@@ -1684,7 +1684,7 @@ void he_ArrangeEntityMarkers(char* entity)
 	if (count != 1) {
 		t = 100.0f;
 	}
-	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
+	d3r_World(entity, (float*) (entity + 0x4c), pos);
 	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
 	for (i = 0; i < count; i++) {
@@ -1718,7 +1718,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	float hi;
 	char* obj;
 
-	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
+	d3r_World(entity, (float*) (entity + 0x4c), pos);
 	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
 	obj = d3_CreateSceneModelObject(0, pos, (float*) d3_ZeroVec4, name);
@@ -1768,7 +1768,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	float hi;
 	char* obj;
 
-	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
+	d3r_World(entity, (float*) (entity + 0x4c), pos);
 	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
 	obj = d3_CreateSceneModelObject(0, pos, d3_ZeroVec4, name);

@@ -4433,7 +4433,7 @@
   {
     "va": 4386000,
     "size": 352,
-    "name": "fcn.0042ecd0"
+    "name": "GetAnimOffsets"
   },
   {
     "va": 4386352,
@@ -5780,12 +5780,12 @@
   {
     "va": 4476160,
     "size": 161,
-    "name": "fcn.00444d00"
+    "name": "d3_ShouldRemovePoints"
   },
   {
     "va": 4476336,
     "size": 192,
-    "name": "fcn.00444db0"
+    "name": "d3_GoToFastChunk"
   },
   {
     "va": 4476528,
@@ -5795,22 +5795,22 @@
   {
     "va": 4477952,
     "size": 244,
-    "name": "fcn.00445400"
+    "name": "FSCalculatePointNormals"
   },
   {
     "va": 4478208,
     "size": 696,
-    "name": "fcn.00445500"
+    "name": "FSCalculateObjectSize"
   },
   {
     "va": 4478912,
     "size": 203,
-    "name": "fcn.004457c0"
+    "name": "d3_GetFastChunkSize"
   },
   {
     "va": 4479120,
     "size": 3120,
-    "name": "fcn.00445890"
+    "name": "d3_AddFastLoadChunk2BGF"
   },
   {
     "va": 4482240,
@@ -5870,57 +5870,57 @@
   {
     "va": 4484896,
     "size": 57,
-    "name": "fcn.00446f20"
+    "name": "vInterpolate"
   },
   {
     "va": 4484960,
     "size": 336,
-    "name": "fcn.00446f60"
+    "name": "vGetYAngleBetweenOneWay"
   },
   {
     "va": 4485296,
     "size": 38,
-    "name": "fcn.004470b0"
+    "name": "vGetYAngleBetween"
   },
   {
     "va": 4485344,
     "size": 544,
-    "name": "fcn.004470e0"
+    "name": "vDir2Matrix"
   },
   {
     "va": 4485888,
     "size": 188,
-    "name": "fcn.00447300"
+    "name": "vAngleSimplify"
   },
   {
     "va": 4486080,
     "size": 83,
-    "name": "fcn.004473c0"
+    "name": "Hermite"
   },
   {
     "va": 4486176,
     "size": 96,
-    "name": "fcn.00447420"
+    "name": "vCmp"
   },
   {
     "va": 4486272,
     "size": 96,
-    "name": "fcn.00447480"
+    "name": "vNormalize"
   },
   {
     "va": 4486368,
     "size": 198,
-    "name": "fcn.004474e0"
+    "name": "vMatCalculateRotation"
   },
   {
     "va": 4486576,
     "size": 112,
-    "name": "fcn.004475b0"
+    "name": "vMatGetAngle"
   },
   {
     "va": 4486688,
     "size": 121,
-    "name": "fcn.00447620"
+    "name": "vNormal"
   },
   {
     "va": 4486816,
@@ -6065,12 +6065,12 @@
   {
     "va": 4499952,
     "size": 247,
-    "name": "fcn.0044a9f0"
+    "name": "d3r_WorldNormal"
   },
   {
     "va": 4500208,
     "size": 63,
-    "name": "fcn.0044aaf0"
+    "name": "d3r_WorldAngle"
   },
   {
     "va": 4500272,
@@ -6080,22 +6080,22 @@
   {
     "va": 4500480,
     "size": 254,
-    "name": "fcn.0044ac00"
+    "name": "d3r_World"
   },
   {
     "va": 4500736,
     "size": 240,
-    "name": "fcn.0044ad00"
+    "name": "d3r_Cam"
   },
   {
     "va": 4500976,
     "size": 194,
-    "name": "fcn.0044adf0"
+    "name": "d3r_WorldMember"
   },
   {
     "va": 4501184,
     "size": 192,
-    "name": "fcn.0044aec0"
+    "name": "d3r_MakeMatrix"
   },
   {
     "va": 4501376,
@@ -6105,7 +6105,7 @@
   {
     "va": 4501712,
     "size": 896,
-    "name": "fcn.0044b0d0"
+    "name": "d3r_BoundingBox"
   },
   {
     "va": 4502608,

@@ -590,7 +590,7 @@
         "d3_SelectSceneContext",
         "gm_RandomMod",
         "cm_SendCopyEntityData",
-        "d3_TransformPoint",
+        "d3r_World",
         "d3t_PartCreateExpSmoke",
         "d3t_PartCreateExpSpray",
         "d3t_PartCreateExp",

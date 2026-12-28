@@ -1106,7 +1106,7 @@ typedef struct TransportStats {
 	char* list;
 } TransportStats;
 
-void d3_TransformPoint(char*, float*, float*);
+void d3r_World(char*, float*, float*);
 int gm_CalcEntityInventoryStats(char*, void*);
 
 typedef struct Span14 {
@@ -1177,7 +1177,7 @@ void he_AllocTransport(char* action)
 		(query->f_20.u8 & 1) != 0) {
 		best = second;
 		fbest = 1e8f;
-		d3_TransformPoint(
+		d3r_World(
 			(char*) search.first->scene_object.s32,
 			(float*) (search.first->scene_object.s32 + 0x4c),
 			points.pold
@@ -1185,7 +1185,7 @@ void he_AllocTransport(char* action)
 		p = gm_StartFilteredEntitySearch(1, 5, 10);
 		if (p != 0) {
 			do {
-				d3_TransformPoint((char*) p->scene_object.s32, (float*) (p->scene_object.s32 + 0x4c), points.pnew);
+				d3r_World((char*) p->scene_object.s32, (float*) (p->scene_object.s32 + 0x4c), points.pnew);
 				dx = (double) points.pnew[0] - points.pold[0];
 				dy = (double) points.pnew[1] - points.pold[1];
 				dz = (double) points.pnew[2] - points.pold[2];
@@ -1481,11 +1481,7 @@ void he_StepTransportCart(char* action)
 		transport_scene_object = transport->scene_object;
 		if (transport_scene_object != 0 && *(int*) (transport_scene_object + 0x128) == 0 &&
 			((*(int*) (transport_scene_object + 0x88) == (int) &d3_SceneCtxData.d3_Universes &&
-			  CompareVector3WithinTolerance(
-				  (float*) (*(char**) (transport_scene_object + 0x34) + 0x4c),
-				  (float*) (action + 0xd8),
-				  100.0f
-			  )) ||
+			  vCmp((float*) (*(char**) (transport_scene_object + 0x34) + 0x4c), (float*) (action + 0xd8), 100.0f)) ||
 			 ((HE_ACTION_RECORD*) action)->f_d4 > 6)) {
 			if (!gm_IsWarehouse(destination_building)) {
 				((HE_ACTION_RECORD*) action)->f_ec = cm_RequestMoveObjekt(
@@ -1794,10 +1790,10 @@ void he_TransportStadtStadt(char* transportEvent)
 		d3_SelectSceneContext(0, 1);
 		dummy = he_PickRandomTransporterDummy(destination_building->scene_object.p);
 		if (dummy) {
-			d3_TransformPoint(dummy, (float*) (dummy + 0x4c), loc.destination);
+			d3r_World(dummy, (float*) (dummy + 0x4c), loc.destination);
 		}
 		else {
-			d3_TransformPoint(
+			d3r_World(
 				destination_building->scene_object.p,
 				(float*) (destination_building->scene_object.p + 0x4c),
 				loc.destination
@@ -1831,7 +1827,7 @@ void he_TransportStadtStadt(char* transportEvent)
 				if (*(int*) (source_building + 0x61)) {
 					dummy = he_PickRandomTransporterDummy(*(char**) (source_building + 0x61));
 					if (dummy) {
-						d3_TransformPoint(dummy, (float*) (dummy + 0x4c), loc.secondary);
+						d3r_World(dummy, (float*) (dummy + 0x4c), loc.secondary);
 					}
 					else {
 						dummy = destination_building->scene_object.p;
@@ -1879,11 +1875,7 @@ void he_TransportStadtStadt(char* transportEvent)
 			return;
 		}
 		arrival_position = (int) (transportEvent + 0xd8);
-		if (!CompareVector3WithinTolerance(
-				(float*) (*(int*) (scene_object + 0x34) + 0x4c),
-				(float*) arrival_position,
-				300.0f
-			) &&
+		if (!vCmp((float*) (*(int*) (scene_object + 0x34) + 0x4c), (float*) arrival_position, 300.0f) &&
 			((HE_ACTION_RECORD*) transportEvent)->f_d4 <= 6) {
 			return;
 		}
@@ -1946,11 +1938,7 @@ void he_TransportStadtStadt(char* transportEvent)
 		((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 = ((HE_ACTION_RECORD*) transportEvent)->f_b4.s32;
 		((HE_ACTION_RECORD*) transportEvent)->pending_command_id = cm_SendSetHE(3, transportEvent);
 		if (!*(int*) (scene_object + 0x128) && ((HE_ACTION_RECORD*) transportEvent)->f_d4 > 6 &&
-			!CompareVector3WithinTolerance(
-				(float*) (*(int*) (scene_object + 0x34) + 0x4c),
-				(float*) arrival_position,
-				100.0f
-			)) {
+			!vCmp((float*) (*(int*) (scene_object + 0x34) + 0x4c), (float*) arrival_position, 100.0f)) {
 			sprintf(
 				diagnostic_message,
 				"he_TransportStadtStadt(): character-action not attached but target should be reached : %s",
@@ -3235,13 +3223,13 @@ void he_RunKraeuter(char* action)
 					goto nearest_failed;
 				}
 				best = 1.0e8f;
-				d3_TransformPoint((char*) cur->scene_object.s32, (float*) (cur->scene_object.s32 + 0x4c), here);
+				d3r_World((char*) cur->scene_object.s32, (float*) (cur->scene_object.s32 + 0x4c), here);
 				cur = gm_StartFilteredEntitySearch(1, 5, 0xb);
 				if (!cur) {
 					goto nearest_failed;
 				}
 				do {
-					d3_TransformPoint((char*) cur->scene_object.s32, (float*) (cur->scene_object.s32 + 0x4c), nextp);
+					d3r_World((char*) cur->scene_object.s32, (float*) (cur->scene_object.s32 + 0x4c), nextp);
 					dx = nextp[0] - here[0];
 					dy = nextp[1] - here[1];
 					dz = nextp[2] - here[2];
@@ -4242,14 +4230,14 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 				else {
 					object = d3_FindSceneObject(building->scene_object.p, 0x100, 0, names[gm_RandomMod(3)]);
 					if (object != 0) {
-						d3_TransformPoint(object, (float*) (object + 0x4c), position);
+						d3r_World(object, (float*) (object + 0x4c), position);
 					}
 					else {
 						object = d3_FindSceneObject(building->scene_object.p, 0x100, 0, "dummy_TUER");
 					}
 				}
 				if (object != 0 && context == 0) {
-					d3_TransformPoint(object, (float*) (object + 0x4c), position);
+					d3r_World(object, (float*) (object + 0x4c), position);
 					position[0] = gm_RandomMod(64) + position[0] - 32.0f;
 					position[1] = gm_RandomMod(64) + position[1];
 					position[2] = gm_RandomMod(64) + position[2] - 32.0f;
@@ -7737,7 +7725,7 @@ void he_RunSimPersonal(char* action)
 								((DAILY_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].instance[11]
 							);
 							if (other != 0 && other->scene_object.s32 != 0) {
-								d3_TransformPoint(
+								d3r_World(
 									((DAILY_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]
 										.building->scene_object.p,
 									(float*) (((DAILY_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]
@@ -7745,7 +7733,7 @@ void he_RunSimPersonal(char* action)
 											  0x4c),
 									home_world_position
 								);
-								d3_TransformPoint(
+								d3r_World(
 									other->scene_object.p,
 									(float*) (other->scene_object.p + 0x4c),
 									current_building_world_position
@@ -10123,7 +10111,7 @@ extern int gm_AllEntitiesControllable;
 extern int d3_CurrentContextIndex;
 
 extern void* cut_FindCutscene(int, int);
-extern int CompareVector3WithinTolerance(float*, float*, float);
+extern int vCmp(float*, float*, float);
 /* ADDRESS: GOLDTL 0x0056b700 */
 /* ADDRESS: GOLDDETL 0x00551700 */
 /* ADDRESS: GOLD 0x005633d0 */
@@ -10263,7 +10251,7 @@ check_raid_proximity:
 		d3_SelectSceneContext(0, 1);
 		door = d3_FindSceneObject(0, 0x100, 0, obj + 0xac);
 		if (door != 0) {
-			d3_TransformPoint(door, (float*) (door + 0x4c), (float*) &pos);
+			d3r_World(door, (float*) (door + 0x4c), (float*) &pos);
 		}
 		i = 0;
 		iter = obj + 0x8c;
@@ -10271,11 +10259,7 @@ check_raid_proximity:
 		if (*(int*) iter != -1) {
 			cur = gm_LookupEntityRecordById(*(int*) iter);
 			if (cur != 0) {
-				if (!CompareVector3WithinTolerance(
-						(float*) (*(int*) (*(int*) (cur + 0x184) + 0x34) + 0x4c),
-						(float*) &pos,
-						25000.0f
-					)) {
+				if (!vCmp((float*) (*(int*) (*(int*) (cur + 0x184) + 0x34) + 0x4c), (float*) &pos, 25000.0f)) {
 					nearby = 0;
 					goto nearby_done;
 				}
@@ -10302,11 +10286,7 @@ check_raid_proximity:
 						goto next;
 					}
 					iter = *(char**) (cur + 0x3b);
-					if (CompareVector3WithinTolerance(
-							(float*) (*(char**) (iter + 0x34) + 0x4c),
-							(float*) &pos,
-							1500.0f
-						)) {
+					if (vCmp((float*) (*(char**) (iter + 0x34) + 0x4c), (float*) &pos, 1500.0f)) {
 						r = 1;
 					}
 					gm_CalcEntityInventoryStats(cur, &buf.stats);
@@ -10806,9 +10786,9 @@ void he_StartFireEvent(char* u)
 	}
 	for (i = 0; i < n && m < 0x10; i++) {
 		e = list[i];
-		d3_TransformPoint(*(char**) (e + 0x61), (float*) (*(char**) (e + 0x61) + 0x4c), sourcePos);
-		d3_TransformPoint(*(char**) (pick + 0x61), (float*) (*(char**) (pick + 0x61) + 0x4c), targetPos);
-		if (e != pick && CompareVector3WithinTolerance(sourcePos, targetPos, *(int*) (u + 0xf0)) != 0) {
+		d3r_World(*(char**) (e + 0x61), (float*) (*(char**) (e + 0x61) + 0x4c), sourcePos);
+		d3r_World(*(char**) (pick + 0x61), (float*) (*(char**) (pick + 0x61) + 0x4c), targetPos);
+		if (e != pick && vCmp(sourcePos, targetPos, *(int*) (u + 0xf0)) != 0) {
 			((int*) (u + 0xac))[m++] = *(int*) (e + 1);
 		}
 	}
@@ -10877,8 +10857,8 @@ void he_RunEvtGrossBrand(char* action)
 			if (cand == 0) {
 				continue;
 			}
-			d3_TransformPoint((char*) *(int*) (rec + 0x61), (float*) (*(int*) (rec + 0x61) + 0x4c), p1);
-			d3_TransformPoint((char*) cand->scene_object.s32, (float*) (cand->scene_object.s32 + 0x4c), p2);
+			d3r_World((char*) *(int*) (rec + 0x61), (float*) (*(int*) (rec + 0x61) + 0x4c), p1);
+			d3r_World((char*) cand->scene_object.s32, (float*) (cand->scene_object.s32 + 0x4c), p2);
 			dx = p1[0] - p2[0];
 			dy = p1[1] - p2[1];
 			dz = p1[2] - p2[2];
@@ -11016,9 +10996,9 @@ void he_StartHausbrand(char* obj)
 	building = gm_FindNearestBuildingByKind(entity, 3);
 	if (building != 0) {
 		a = *(char**) (entity + 0x61);
-		d3_TransformPoint(a, (float*) (a + 0x4c), posA);
+		d3r_World(a, (float*) (a + 0x4c), posA);
 		b = *(char**) (building + 0x61);
-		d3_TransformPoint(b, (float*) (b + 0x4c), posB);
+		d3r_World(b, (float*) (b + 0x4c), posB);
 		x = posA[0] - posB[0];
 		y = posA[1] - posB[1];
 		z = posA[2] - posB[2];
@@ -11134,13 +11114,13 @@ void he_RunEvtBrand(char* action)
 						&names[((HE_ACTION_RECORD*) action)->f_b4.u8][0]
 					);
 					if (r != 0) {
-						d3_TransformPoint(r, (float*) (r + 0x4c), pos);
+						d3r_World(r, (float*) (r + 0x4c), pos);
 					}
 					else {
 						r = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, "dummy_FAHNE");
 					}
 					if (r != 0) {
-						d3_TransformPoint(r, (float*) (r + 0x4c), pos);
+						d3r_World(r, (float*) (r + 0x4c), pos);
 						pos[0] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[0] - 32.0f;
 						pos[2] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[2] - 32.0f;
 						pos[1] = pos[1] - 20.0;
@@ -11265,12 +11245,8 @@ void he_RunEvtBrand(char* action)
 						if (r != 0 && (m = *(char**) (r + 0x184)) != 0 && *(int*) (m + 0x2c) == -1 &&
 							*(int*) (m + 0x128) == 0 &&
 							(m = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, "dummy_TUER")) != 0) {
-							d3_TransformPoint(m, (float*) (m + 0x4c), pos);
-							if (CompareVector3WithinTolerance(
-									(float*) (*(int*) (*(int*) (r + 0x184) + 0x34) + 0x4c),
-									pos,
-									80.0f
-								) == 0) {
+							d3r_World(m, (float*) (m + 0x4c), pos);
+							if (vCmp((float*) (*(int*) (*(int*) (r + 0x184) + 0x34) + 0x4c), pos, 80.0f) == 0) {
 								ch_StartMovement(*p, e->entity_id.s32, -1, 0, 1, "Brand");
 							}
 							else {
@@ -11358,11 +11334,9 @@ void he_StartWeatherStorm(char* u)
 			break;
 		}
 		e = list[i];
-		if (e != p && CompareVector3WithinTolerance(
-						  (float*) (*(char**) (e + 0x61) + 0x4c),
-						  (float*) (*(char**) (p + 0x61) + 0x4c),
-						  *(int*) (u + 0xf0)
-					  ) != 0) {
+		if (e != p &&
+			vCmp((float*) (*(char**) (e + 0x61) + 0x4c), (float*) (*(char**) (p + 0x61) + 0x4c), *(int*) (u + 0xf0)) !=
+				0) {
 			*(int*) (u + 0xac + k++ * 4) = *(int*) (e + 1);
 		}
 	}

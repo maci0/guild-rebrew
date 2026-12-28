@@ -721,7 +721,7 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-void d3_TransformPoint(int, int, float*);
+void d3r_World(int, int, float*);
 int gm_GetEntityRelation(int a, int i);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
 int gfx_GetBMP24Size(const char* name);
@@ -3798,7 +3798,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 	}
 	if (found || pos != 0 || rot != 0) {
 		if (found) {
-			d3_TransformPoint(dummy_or_head_set, (int) ((char*) dummy_or_head_set + 0x4c), opt);
+			d3r_World(dummy_or_head_set, (int) ((char*) dummy_or_head_set + 0x4c), opt);
 		}
 		else {
 			*(int*) &opt[0] = pos[0];
@@ -5398,12 +5398,12 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 			if ((unsigned short) *(unsigned char*) (candidate_building + 0x65) < (unsigned short) current.word[0] &&
 				(*(unsigned char*) (candidate_building + 0x5a) & 1) == 0) {
 				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && *(int*) (candidate_building + 0x61) != 0) {
-					d3_TransformPoint(
+					d3r_World(
 						*(int*) (candidate_building + 0x61),
 						*(int*) (candidate_building + 0x61) + 0x4c,
 						building_position
 					);
-					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, near_position);
+					d3r_World(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, near_position);
 					building_position[0] -= near_position[0];
 					building_position[1] -= near_position[1];
 					building_position[2] -= near_position[2];

@@ -105,8 +105,8 @@
         "applied = 0"
       ],
       "calls": [
-        "CompareVector3WithinTolerance",
-        "d3_NormalizeVector",
+        "vCmp",
+        "vNormalize",
         "d3sm_3D2SuperMap"
       ],
       "src": "0x00402f62",

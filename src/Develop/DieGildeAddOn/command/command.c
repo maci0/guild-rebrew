@@ -683,7 +683,7 @@ int ch_FindCharacter(void* name);
 int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
 void d3_UpdateEntityTextureVariant(char*);
-void d3_TransformPoint(char*, char*, char*);
+void d3r_World(char*, char*, char*);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
 int d3t_GetUniverseByPtr(int);
 char* ch_UseGate(char*, char*, char*, int, int, int);
@@ -704,7 +704,7 @@ void gv_UpgradeField(uchar*);
 #if !defined(REBREW_SERVER)
 int vfs_TFindFileName(char* path, int a, int b, char* out);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_TransformDirection(char*, float*, float*);
+void d3r_WorldNormal(char*, float*, float*);
 void d3_SetObjectPosition(int h, void* p);
 void d3_SetObjectAngle(int h, void* p);
 void d3q_RemoveObjectTree(int, int*);
@@ -11471,7 +11471,7 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 				d3_SelectSceneContext(0, 1);
 				m = d3_FindSceneObject((char*) s->scene_object.s32, 0x100, 0, x + 0x1c);
 				if (m != 0) {
-					d3_TransformPoint(m, m + 0x4c, r + 0x180);
+					d3r_World(m, m + 0x4c, r + 0x180);
 					r[0x17c] = 1;
 				}
 				else {
@@ -11663,7 +11663,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			u = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY");
 			if (u != 0) {
 				m = *(char**) (((char*) d3_SceneCtxData.d3_Universes + 0xb0) + k * PATHGRID_STRIDE * 4);
-				d3_TransformPoint(u, u + 0x4c, (char*) pos);
+				d3r_World(u, u + 0x4c, (char*) pos);
 				if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
 					r = ch_Action(o, 0x2d, col, row, k);
 					if (r != 0) {
@@ -11687,10 +11687,10 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 					u = d3_FindSceneObjectByPtrOrName(B->scene_object.p, 0x100, 0, "dummy_TUER");
 				}
 				if (u != 0) {
-					d3_TransformPoint(u, u + 0x4c, (char*) pos);
+					d3r_World(u, u + 0x4c, (char*) pos);
 				}
 				else {
-					d3_TransformPoint(C->scene_object.p, C->scene_object.p + 0x4c, (char*) pos);
+					d3r_World(C->scene_object.p, C->scene_object.p + 0x4c, (char*) pos);
 				}
 				*(float*) (r + 0x180) = pos[0];
 				*(float*) (r + 0x184) = pos[1];
@@ -11711,7 +11711,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			u = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG");
 			if (u != 0) {
 				m = *(char**) (((char*) d3_SceneCtxData.d3_Universes + 0xb0) + k * PATHGRID_STRIDE * 4);
-				d3_TransformPoint(u, u + 0x4c, (char*) pos);
+				d3r_World(u, u + 0x4c, (char*) pos);
 				if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
 					r = ch_Action(o, 0x2d, col, row, k);
 					if (r != 0) {
@@ -11735,10 +11735,10 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				if (C != 0) {
 					u = d3_FindSceneObject((char*) C->scene_object.s32, 0x100, 0, "dummy_TUER");
 					if (u != 0) {
-						d3_TransformPoint(u, u + 0x4c, (char*) pos);
+						d3r_World(u, u + 0x4c, (char*) pos);
 					}
 					else if (C->scene_object.s32 != 0) {
-						d3_TransformPoint(C->scene_object.p, C->scene_object.p + 0x4c, (char*) pos);
+						d3r_World(C->scene_object.p, C->scene_object.p + 0x4c, (char*) pos);
 					}
 					else {
 						err_Inform("cm_ExChrGotoBuilding(): start->D3Object is NULL!");
@@ -11773,7 +11773,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 		}
 		if (u != 0) {
 			m = *(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0);
-			d3_TransformPoint(u, u + 0x4c, (char*) pos);
+			d3r_World(u, u + 0x4c, (char*) pos);
 			if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
 				r = ch_Action(o, 0x2d, col, row, 0);
 				if (r != 0) {
@@ -11822,7 +11822,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			}
 			if (u != 0) {
 				m = *(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0);
-				d3_TransformPoint(u, u + 0x4c, (char*) pos);
+				d3r_World(u, u + 0x4c, (char*) pos);
 				if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
 					r = ch_Action(o, 0x2d, col, row, 0);
 					if (r != 0) {
@@ -11878,7 +11878,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				goto saved_exit;
 			}
 			m = *(char**) (((char*) d3_SceneCtxData.d3_Universes + 0xb0) + k * PATHGRID_STRIDE * 4);
-			d3_TransformPoint(u, u + 0x4c, (char*) pos);
+			d3r_World(u, u + 0x4c, (char*) pos);
 			if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
 				r = ch_Action(o, 0x2d, col, row, k);
 				if (r != 0) {
@@ -12190,7 +12190,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	h = upgradeBuilding->scene_object.s32;
-	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (char*) vec);
+	d3r_World((char*) h, (char*) (h + 0x4c), (char*) vec);
 	obj = d3_LoadObjectFile(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
@@ -12200,11 +12200,11 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	else {
 		float radius;
 
-		d3_TransformDirection((char*) upgradeBuilding->scene_object.s32, d3_UnitAxisVectors, direction);
+		d3r_WorldNormal((char*) upgradeBuilding->scene_object.s32, d3_UnitAxisVectors, direction);
 		angles[0] = 0;
 		angles[1] = 0;
 		angles[2] = 0;
-		angles[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
+		angles[1] = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, direction);
 		d3_SetObjectPosition(obj, (int*) vec);
 		d3_SetObjectAngle(obj, (int*) angles);
 		d3_SetObjectGroundPosition((char*) obj, vec);
@@ -12356,7 +12356,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	h = upgradeBuilding->scene_object.s32;
-	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (char*) (int*) vec);
+	d3r_World((char*) h, (char*) (h + 0x4c), (char*) (int*) vec);
 	obj = d3_LoadObjectFile(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
@@ -12366,11 +12366,11 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	else {
 		float radius;
 
-		d3_TransformDirection((char*) upgradeBuilding->scene_object.s32, d3_UnitAxisVectors, direction);
+		d3r_WorldNormal((char*) upgradeBuilding->scene_object.s32, d3_UnitAxisVectors, direction);
 		angles[0] = 0;
 		angles[1] = 0;
 		angles[2] = 0;
-		angles[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
+		angles[1] = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, direction);
 		d3_SetObjectPosition((int) (char*) obj, (int*) vec);
 		d3_SetObjectAngle((int) (char*) obj, (int*) angles);
 		d3_SetObjectGroundPosition((char*) obj, vec);
@@ -14122,18 +14122,10 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 void cut_SyncEntityTransform(ENTITY_SLOT* entity, float* pos, float* rot, int state)
 {
 	if (entity != 0 && entity->character_instance.p != 0) {
-		if (CompareVector3WithinTolerance(
-				(float*) (*(char**) (entity->character_instance.p + 0x34) + 0x4c),
-				pos,
-				8.0f
-			) == 0) {
+		if (vCmp((float*) (*(char**) (entity->character_instance.p + 0x34) + 0x4c), pos, 8.0f) == 0) {
 			d3_SetObjectPosition((int) *(char**) (entity->character_instance.p + 0x34), pos);
 		}
-		if (CompareVector3WithinTolerance(
-				(float*) (*(char**) (entity->character_instance.p + 0x34) + 0x84),
-				rot,
-				8.0f
-			) == 0) {
+		if (vCmp((float*) (*(char**) (entity->character_instance.p + 0x34) + 0x84), rot, 8.0f) == 0) {
 			d3_SetObjectAngle((int) *(char**) (entity->character_instance.p + 0x34), rot);
 		}
 		entity->f_24 = state;

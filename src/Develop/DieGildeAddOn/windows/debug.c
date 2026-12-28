@@ -100,7 +100,7 @@ int d2_CreateWindow(int, int, int, int, int);
 void d2_SetElementFont(int, int);
 void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, int context);
 int io_AppendText(char*, ...);
-void d3_TransformPoint(char*, char*, float*);
+void d3r_World(char*, char*, float*);
 int main_RunFrameLoop(void*, int);
 int d2_UpdateWindowDrag(char*);
 void d2_CloseWindow(int);
@@ -175,7 +175,7 @@ void d2_ShowSmapDiagnostics(void)
 		d2_CurrentWindowId = w;
 		map = *(char**) (((char*) d3_ActiveScene) + 0xb0);
 		e = d2_SmapDebugObjects[i];
-		d3_TransformPoint(e, e + 0x4c, v);
+		d3r_World(e, e + 0x4c, v);
 		if (map != 0 && d3sm_3D2SuperMap((float*) map, v, &x, &y, (float*) &z)) {
 			c = *(int*) (*(char**) (map + 0x24) + (*(int*) (map + 0x20) * y + x) * 28);
 			if (c == 0 || c == 10) {

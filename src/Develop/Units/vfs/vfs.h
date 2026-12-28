@@ -40,7 +40,7 @@ void vfs_Done(char verbose);
 void d3snd_LockSample(int stream, unsigned int value);
 char* bio_strip(char* path);
 int ahm_LoadAlchemyData(void);
-char d3_CheckVfsHeaderFlag(char* name);
+char d3_ShouldRemovePoints(char* name);
 long vfs_ftell(char* a);
 int ls_SaveAlchemyDrawSlots(void* file);
 int ls_SaveAvatarStates(int stream);

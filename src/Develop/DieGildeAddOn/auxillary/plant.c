@@ -149,7 +149,7 @@ void d3_SetObjectPosition(void*, float*);
 void d3_SetSubtreeVisible(void*, int);
 char* d3sm_CreateMap(int* floor, int n, int mode);
 int lc_GetBauplatzPrefix(int key, char* out);
-int d3_TransformPoint(char* object, char* pos, float* result);
+int d3r_World(char* object, char* pos, float* result);
 char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
 int d3_CollectUnusedSceneObjects(int, int*);
 void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab);
@@ -870,7 +870,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[0] = 0.0f;
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
-	d3_TransformToWorldSpace((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
+	d3r_WorldMember((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
 	*(int*) (ctx + 0x50) = 0;
 	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
 	if (*(int*) (ctx + 0x50) == 0) {
@@ -954,7 +954,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	if (dst == 0) {
 		dst = (char*) sceneObjectArg;
 	}
-	d3_TransformPoint(dst, dst + 0x4c, pos);
+	d3r_World(dst, dst + 0x4c, pos);
 	if (d3sm_3D2SuperMap((float*) SUPERMAP->map, pos, &i, &j, 0) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
@@ -1136,8 +1136,8 @@ char d3_MatchObjectByNameAndPos(char* e, char* obj)
 	float v[4];
 
 	if (strnicmp(e, obj, strlen(obj)) == 0 || strnicmp(e + 1, obj, strlen(obj)) == 0) {
-		d3_TransformPoint(e, e + 0x4c, v);
-		if (CompareVector3WithinTolerance((float*) (obj + 0x40), v, 100.0f) != 0) {
+		d3r_World(e, e + 0x4c, v);
+		if (vCmp((float*) (obj + 0x40), v, 100.0f) != 0) {
 			*(char**) (obj + 0x50) = e;
 			return 0;
 		}
@@ -1169,7 +1169,7 @@ void rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* obje
 {
 	float v[4];
 
-	d3_TransformToWorldSpace(object, position, v);
+	d3r_WorldMember(object, position, v);
 #ifdef REBREW_GOLD
 	*ox = (v[0] - *(float*) (*ctx + 0x90)) / *(float*) (*ctx + 0xa0);
 	*oy = (v[2] - *(float*) (*ctx + 0x98)) / *(float*) (*ctx + 0xb8);

@@ -389,6 +389,11 @@ and writers in `Units/basic_io/basic_io.c`. The four-byte writer is `bio_wr_int`
 English Gold T&L also has a separate `vfs_WriteInt32` entry. The German T&L
 link folds both names to the same address.
 
+Base `d3_io_fastload.c` and `d3_io_fastsave.c` identify the chunk helpers in
+Gold's `Units/d3/d3_io_fl.c`. The loader checks the flag and seeks to the
+chunk. The saver computes normals, bounds and the byte count before
+serializing the chunk. Keep these definitions in their current Gold unit.
+
 The `evt:` and `evt_t:` tags identify the unit at GOLD `0x4273d0` to
 `0x42b720`, reconstructed as `Units/evt/evt_world.c`. The original Gold
 folder remains open.

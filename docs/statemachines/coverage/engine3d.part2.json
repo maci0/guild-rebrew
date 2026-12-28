@@ -87,7 +87,7 @@
   {
     "functions": ["d3_ResampleHeightMapRegion"],
     "verdict": "stateless",
-    "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to d3_EvalHermiteSpline."
+    "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to Hermite."
   },
   {
     "functions": ["d3_ResetWorldSceneState"],
