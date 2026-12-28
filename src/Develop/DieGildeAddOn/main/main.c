@@ -6501,7 +6501,7 @@ void gm_InitGameSession(void)
 	ch_Init();
 	d2_ResetBookmarkSlots();
 	d3_ResetSceneContextIndices();
-	cut_InitCutsceneRegistry();
+	cut_Open();
 }
 
 #if defined(REBREW_GOLDDETL)

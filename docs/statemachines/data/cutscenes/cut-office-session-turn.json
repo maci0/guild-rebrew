@@ -9,13 +9,13 @@
   "stateVar": "m[0]",
   "sources": [
     {
-      "function": "cut_HandleOfficeSessionStep",
+      "function": "cut_RoundSitzung",
       "module": "GOLDTL",
       "va": "0x004dc5f0",
       "basis": "source"
     },
     {
-      "function": "cut_HandleOfficeSessionEvent",
+      "function": "cut_AISitzung",
       "module": "GOLDTL",
       "va": "0x004dc6e0",
       "basis": "source"
@@ -161,21 +161,21 @@
       "actions": [
         "vote = -1"
       ],
-      "src": "cut_HandleOfficeSessionStep:11",
+      "src": "cut_RoundSitzung:11",
       "doc": "The vote is called."
     },
     {
       "from": "entitled",
       "to": "done",
       "guard": "guest || holds_office == 0 || blocked",
-      "src": "cut_HandleOfficeSessionStep:15",
+      "src": "cut_RoundSitzung:15",
       "doc": "Guests, people whose record is gone, people without office and blocked people have no vote; both answer fields stay -1."
     },
     {
       "from": "entitled",
       "to": "done",
       "guard": "request == 1 && parties_exist == 0",
-      "src": "cut_HandleOfficeSessionStep:21",
+      "src": "cut_RoundSitzung:21",
       "doc": "One of the two people concerned is gone."
     },
     {
@@ -185,7 +185,7 @@
       "calls": [
         "d2_RunCouncilVoteDialog"
       ],
-      "src": "cut_HandleOfficeSessionStep:24",
+      "src": "cut_RoundSitzung:24",
       "doc": "The player decides about the office holder."
     },
     {
@@ -195,7 +195,7 @@
       "calls": [
         "ai_CompareOfficeCandidates"
       ],
-      "src": "cut_HandleOfficeSessionEvent:30",
+      "src": "cut_AISitzung:30",
       "doc": "The computer character decides about the office holder."
     },
     {
@@ -205,7 +205,7 @@
       "calls": [
         "amt_IsNextOfficeStep"
       ],
-      "src": "cut_HandleOfficeSessionStep:30",
+      "src": "cut_RoundSitzung:30",
       "doc": "The own office does not entitle to vote on this one."
     },
     {
@@ -215,7 +215,7 @@
       "calls": [
         "cut_ShowSessionDialog"
       ],
-      "src": "cut_HandleOfficeSessionStep:34",
+      "src": "cut_RoundSitzung:34",
       "doc": "The player elects."
     },
     {
@@ -225,13 +225,13 @@
       "calls": [
         "ai_SelectOfficeCandidate"
       ],
-      "src": "cut_HandleOfficeSessionEvent:48",
+      "src": "cut_AISitzung:48",
       "doc": "The computer character elects."
     },
     {
       "from": "entitled",
       "to": "done",
-      "src": "cut_HandleOfficeSessionStep:39",
+      "src": "cut_RoundSitzung:39",
       "doc": "Nothing to vote on."
     },
     {
@@ -241,7 +241,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionStep:25",
+      "src": "cut_RoundSitzung:25",
       "doc": "The vote is stored and will be read out."
     },
     {
@@ -251,7 +251,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionEvent:36",
+      "src": "cut_AISitzung:36",
       "doc": "The vote is stored and will be read out."
     },
     {
@@ -261,7 +261,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionStep:35",
+      "src": "cut_RoundSitzung:35",
       "doc": "The vote is stored and will be read out."
     },
     {
@@ -271,7 +271,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionEvent:49",
+      "src": "cut_AISitzung:49",
       "doc": "The vote is stored and will be read out."
     }
   ],

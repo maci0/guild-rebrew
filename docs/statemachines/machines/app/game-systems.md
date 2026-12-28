@@ -185,7 +185,7 @@ stateDiagram-v2
 | `ob_HandleBepflanzung` | C source | EXACT | GOLDTL `0x005c5310` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 | `gs_RemoveStraftat` | C source | EXACT | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `evt_Open` | native disassembly | EXACT | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `cut_RunAuction` | native disassembly | EXACT | GOLDTL `0x004e33a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_MainPacht` | native disassembly | EXACT | GOLDTL `0x004e33a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `ahm_ExAllocAlchemist` | C source | EXACT | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `plt_SetPlantMapSlot` | C source | EXACT | GOLDTL `0x004bcda0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
 | `msx_StopOutdoorTrackOnSeason` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |

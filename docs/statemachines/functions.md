@@ -768,12 +768,18 @@ Game functions cited as the source of a machine.
 | `ctr_Update` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
 | `ctr_Update` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | EXACT |
 | `ctr_Update` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | EXACT |
+| `cut_AIDuell` | [Duel (Duell)](machines/cutscenes/cut-duel.md) | source | EXACT |
+| `cut_AIPacht` | [Bid of a computer character](machines/cutscenes/cut-auction-ai-bid.md) | source | EXACT |
+| `cut_AIProzess` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
+| `cut_AISitzung` | [Vote of one council member](machines/cutscenes/cut-office-session-turn.md) | source | EXACT |
 | `cut_AreAllPlayersDone` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | source | EXACT |
 | `cut_AssignCombatTeamOrders` | [Task mix of a computer-led party](machines/cutscenes/cut-combat-team-mode-assignment.md) | source | EXACT |
 | `cut_AssignCombatUnitOrder` | [Order of one fighter](machines/cutscenes/cut-combat-unit-order.md) | source | EXACT |
 | `cut_AssignGuardOrder` | [Order of one fighter](machines/cutscenes/cut-combat-unit-order.md) | source | EXACT |
-| `cut_CheckDeathCutscene` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | EXACT |
 | `cut_CheckMaster` | [Attendance check before a cutscene](machines/cutscenes/cut-cutscene-ready.md) | source | EXACT |
+| `cut_ChkGeburt` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | EXACT |
+| `cut_ChkProzess` | [Summons to court](machines/cutscenes/cut-prozess-notify.md) | source | EXACT |
+| `cut_ChkTod` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | EXACT |
 | `cut_CutsceneReady` | [Attendance check before a cutscene](machines/cutscenes/cut-cutscene-ready.md) | source | EXACT |
 | `cut_DispatchTacticalOrder` | [Order by mouse click](machines/cutscenes/cut-combat-order-click.md) | source | EXACT |
 | `cut_EvaluateTortureStep` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | EXACT |
@@ -788,24 +794,30 @@ Game functions cited as the source of a machine.
 | `cut_FormatProzessPunishment` | [Carrying out a sentence](machines/cutscenes/cut-prozess-punishment.md) | source | EXACT |
 | `cut_FreeCutscene` | [Cutscene queue scheduler](machines/cutscenes/cut-cutscene-scheduler.md) | source | EXACT |
 | `cut_getrandseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
-| `cut_HandleAuctionEvent` | [Bid of a computer character](machines/cutscenes/cut-auction-ai-bid.md) | source | EXACT |
 | `cut_HandleDuellOfficeLoss` | [Duel nobody watches](machines/cutscenes/cut-duel-office-loss.md) | source | EXACT |
-| `cut_HandleOfficeSessionEvent` | [Vote of one council member](machines/cutscenes/cut-office-session-turn.md) | source | EXACT |
-| `cut_HandleOfficeSessionStep` | [Vote of one council member](machines/cutscenes/cut-office-session-turn.md) | source | EXACT |
-| `cut_HandleProzessEvent` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `cut_InitShufflePool` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | EXACT |
 | `cut_InitShufflePool` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | EXACT |
 | `cut_MainDuell` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
 | `cut_MainDuell` | [Duel (Duell)](machines/cutscenes/cut-duel.md) | source | EXACT |
+| `cut_MainGeburt` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | EXACT |
+| `cut_MainHinrichtung` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
+| `cut_MainHinrichtung` | [Execution (Hinrichtung)](machines/cutscenes/cut-hinrichtung.md) | source | EXACT |
+| `cut_MainHochzeit` | [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) | source | EXACT |
+| `cut_MainPacht` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
+| `cut_MainPacht` | [Auction of a lease (Auktion)](machines/cutscenes/cut-auction.md) | native | EXACT |
+| `cut_MainPacht` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | EXACT |
+| `cut_MainPleite` | [Bankruptcy scene (Pleite)](machines/cutscenes/cut-pleite-cutscene.md) | source | EXACT |
+| `cut_MainPleite` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
+| `cut_MainProzess` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | native | EXACT |
+| `cut_MainProzess` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | EXACT |
+| `cut_MainProzess` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | native | EXACT |
+| `cut_MainSitzung` | [Council session cutscene sequence](machines/ui/ui-cut-office-sessions.md) | native | EXACT |
+| `cut_MainSitzung` | [Office, title and council screens](machines/ui/map-ui-office.md) | native | EXACT |
+| `cut_MainTest` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
+| `cut_MainTest` | [Toby test cutscene](machines/cutscenes/cut-toby-cutscene.md) | source | EXACT |
+| `cut_MainTod` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
+| `cut_MainTod` | [Death of a family head (Tod)](machines/cutscenes/cut-death-cutscene.md) | source | EXACT |
 | `cut_NoopTobyCutsceneStep` | [Toby test cutscene](machines/cutscenes/cut-toby-cutscene.md) | source | EXACT |
-| `cut_NotifyProzess` | [Summons to court](machines/cutscenes/cut-prozess-notify.md) | source | EXACT |
-| `cut_PlayBirthCutscene` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | EXACT |
-| `cut_PlayDeathCutscene` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
-| `cut_PlayDeathCutscene` | [Death of a family head (Tod)](machines/cutscenes/cut-death-cutscene.md) | source | EXACT |
-| `cut_PlayHinrichtung` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
-| `cut_PlayHinrichtung` | [Execution (Hinrichtung)](machines/cutscenes/cut-hinrichtung.md) | source | EXACT |
-| `cut_PlayHochzeitCutscene` | [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) | source | EXACT |
-| `cut_PromptProzessChoice` | [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.md) | source | EXACT |
 | `cut_randseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_randseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_ReleaseSceneContexts` | [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) | source | EXACT |
@@ -814,10 +826,9 @@ Game functions cited as the source of a machine.
 | `cut_ResolveDuelShot` | [Action of one duellist](machines/cutscenes/cut-duel-move.md) | source | EXACT |
 | `cut_rnd` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_rndfloat` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
-| `cut_RunAuction` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
-| `cut_RunAuction` | [Auction of a lease (Auktion)](machines/cutscenes/cut-auction.md) | native | EXACT |
-| `cut_RunAuction` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | EXACT |
-| `cut_RunAuctionBidDialog` | [Auction bid prompt](machines/ui/ui-cut-auction-bid-dialog.md) | source | EXACT |
+| `cut_RoundPacht` | [Auction bid prompt](machines/ui/ui-cut-auction-bid-dialog.md) | source | EXACT |
+| `cut_RoundProzess` | [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.md) | source | EXACT |
+| `cut_RoundSitzung` | [Vote of one council member](machines/cutscenes/cut-office-session-turn.md) | source | EXACT |
 | `cut_RunBattleFrameLoop` | [Waiting for battle effects](machines/cutscenes/cut-combat-busy-loops.md) | source | EXACT |
 | `cut_RunCombatCutscene` | [Combat cutscene (Kampf) main sequence](machines/cutscenes/cut-combat-cutscene.md) | source | EXACT |
 | `cut_RunCombatCutscene` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
@@ -826,22 +837,12 @@ Game functions cited as the source of a machine.
 | `cut_RunCombatTickLoop` | [Waiting for battle effects](machines/cutscenes/cut-combat-busy-loops.md) | source | EXACT |
 | `cut_RunDuelTurn` | [Action of one duellist](machines/cutscenes/cut-duel-move.md) | source | EXACT |
 | `cut_RunGfxCutscene` | [Combat intro flight and battle music](machines/cutscenes/cut-gfx-combat-intro.md) | source | EXACT |
-| `cut_RunOfficeSessions` | [Council session cutscene sequence](machines/ui/ui-cut-office-sessions.md) | native | EXACT |
-| `cut_RunOfficeSessions` | [Office, title and council screens](machines/ui/map-ui-office.md) | native | EXACT |
 | `cut_RunPendingCutscenes` | [Cutscenes played at the round change](machines/cutscenes/cut-pending-cutscenes.md) | source | EXACT |
-| `cut_RunPleiteCutscene` | [Bankruptcy scene (Pleite)](machines/cutscenes/cut-pleite-cutscene.md) | source | EXACT |
-| `cut_RunPleiteCutscene` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
-| `cut_RunProzess` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | native | EXACT |
-| `cut_RunProzess` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | EXACT |
-| `cut_RunProzess` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | native | EXACT |
 | `cut_RunTacticalCombat` | [Battle pause switch](machines/cutscenes/cut-combat-pause.md) | source | EXACT |
 | `cut_RunTacticalCombat` | [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md) | source | EXACT |
-| `cut_RunTobyCutscene` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | EXACT |
-| `cut_RunTobyCutscene` | [Toby test cutscene](machines/cutscenes/cut-toby-cutscene.md) | source | EXACT |
 | `cut_RunTurnRound` | [Turn clock of a cutscene](machines/cutscenes/cut-turn-clock.md) | native | EXACT |
 | `cut_RunTurnRound` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | native | EXACT |
 | `cut_ScoreCombatUnitMode` | [Task mix of a computer-led party](machines/cutscenes/cut-combat-team-mode-assignment.md) | source | EXACT |
-| `cut_SelectDuellResponse` | [Duel (Duell)](machines/cutscenes/cut-duel.md) | source | EXACT |
 | `cut_SetupBattleArena` | [Battle arena setup](machines/cutscenes/cut-battle-arena-setup.md) | native | EXACT |
 | `cut_ShowSessionDialog` | [Office candidate vote prompt](machines/ui/ui-d2-office-candidate-election.md) | source | EXACT |
 | `cut_SkipCombatCutscene` | [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md) | source | EXACT |
@@ -2130,7 +2131,6 @@ Game functions cited as the source of a machine.
 | `gm_NextCyclicShuffledIndex` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | EXACT |
 | `gm_NextQueryItemMatch` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | UNKNOWN |
 | `gm_NextRandMod` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
-| `gm_NotifyGeburt` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [Market availability refresh (gm_ObjectsAvailble)](machines/game-core/gm-market-availability-refresh.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [Market availability refresh (gm_ObjectsAvailble)](machines/game-core/gm-market-availability-refresh.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |

@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `format` | gs_FormatStraftatText(out, record, times) | cut_RunProzess asks for the wording of one charge. |
+| `format` | gs_FormatStraftatText(out, record, times) | cut_MainProzess asks for the wording of one charge. |
 
 ## Variables
 

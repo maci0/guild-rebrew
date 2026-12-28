@@ -100,7 +100,7 @@
     "reason": "Maps the kind of sentence to a text id: 0x1538 for mode 1 and 0x153e for mode 3, both with a fine of 3 percent of the wealth; 0x1535 + 3 * mode for other modes. No state is kept."
   },
   {
-    "functions": ["cut_HandleAuctionEvent"],
+    "functions": ["cut_AIPacht"],
     "verdict": "machine",
     "machine": "cut-auction-ai-bid"
   },
@@ -110,17 +110,17 @@
     "machine": "cut-duel-office-loss"
   },
   {
-    "functions": ["cut_HandleOfficeSessionEvent"],
+    "functions": ["cut_AISitzung"],
     "verdict": "machine",
     "machine": "cut-office-session-turn"
   },
   {
-    "functions": ["cut_HandleOfficeSessionStep"],
+    "functions": ["cut_RoundSitzung"],
     "verdict": "machine",
     "machine": "cut-office-session-turn"
   },
   {
-    "functions": ["cut_HandleProzessEvent"],
+    "functions": ["cut_AIProzess"],
     "verdict": "machine",
     "machine": "cut-prozess-ai-choice"
   },
@@ -135,12 +135,12 @@
     "machine": "cut-toby-cutscene"
   },
   {
-    "functions": ["cut_NotifyProzess"],
+    "functions": ["cut_ChkProzess"],
     "verdict": "machine",
     "machine": "cut-prozess-notify"
   },
   {
-    "functions": ["cut_PlayDeathCutscene"],
+    "functions": ["cut_MainTod"],
     "verdict": "machine",
     "machine": "cut-death-cutscene"
   },
@@ -150,12 +150,12 @@
     "machine": "cut-duel-move"
   },
   {
-    "functions": ["cut_PlayHinrichtung"],
+    "functions": ["cut_MainHinrichtung"],
     "verdict": "machine",
     "machine": "cut-hinrichtung"
   },
   {
-    "functions": ["cut_PromptProzessChoice"],
+    "functions": ["cut_RoundProzess"],
     "verdict": "machine",
     "machine": "cut-prozess-prompt"
   },
@@ -175,7 +175,7 @@
     "machine": "cut-duel-move"
   },
   {
-    "functions": ["cut_RunAuction"],
+    "functions": ["cut_MainPacht"],
     "verdict": "machine",
     "machine": "cut-auction"
   },
@@ -215,12 +215,12 @@
     "machine": "cut-pending-cutscenes"
   },
   {
-    "functions": ["cut_RunPleiteCutscene"],
+    "functions": ["cut_MainPleite"],
     "verdict": "machine",
     "machine": "cut-pleite-cutscene"
   },
   {
-    "functions": ["cut_RunProzess"],
+    "functions": ["cut_MainProzess"],
     "verdict": "machine",
     "machine": "cut-prozess-trial"
   },
@@ -230,7 +230,7 @@
     "machine": "cut-combat-tactical-loop"
   },
   {
-    "functions": ["cut_RunTobyCutscene"],
+    "functions": ["cut_MainTest"],
     "verdict": "machine",
     "machine": "cut-toby-cutscene"
   },
@@ -245,7 +245,7 @@
     "machine": "cut-combat-team-mode-assignment"
   },
   {
-    "functions": ["cut_SelectDuellResponse"],
+    "functions": ["cut_AIDuell"],
     "verdict": "part-of",
     "machine": "cut-duel"
   },

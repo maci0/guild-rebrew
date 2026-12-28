@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-birth-cutscene.json`](../../data/cutscenes/c
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Cutscene queue scheduler](cut-cutscene-scheduler.md) / [Playing one cutscene](cut-execute-cutscene.md)
 
-gm_NotifyGeburt checks a birth event: without a living spouse the child is killed again, otherwise players of kind 6 or 7 get message 0x11c1. cut_PlayBirthCutscene sets the child's kind byte to 8, plays the Geburt scene with a parent and child dependent birth sound and two to five cries, then shows a naming form until the player confirms a non-empty name, and writes the name into the child record. cut_CheckDeathCutscene reports whether the entity of a death event has no health left.
+cut_ChkGeburt checks a birth event: without a living spouse the child is killed again, otherwise players of kind 6 or 7 get message 0x11c1. cut_MainGeburt sets the child's kind byte to 8, plays the Geburt scene with a parent and child dependent birth sound and two to five cries, then shows a naming form until the player confirms a non-empty name, and writes the name into the child record. cut_ChkTod reports whether the entity of a death event has no health left.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-birth-cutscene)
 
@@ -44,8 +44,8 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No birth is being handled. |  |
-| Birth accepted |  | normal | gm_NotifyGeburt returned 1. |  |
-| Birth cancelled |  | normal | gm_NotifyGeburt returned 0; when the spouse was missing the child was killed. |  |
+| Birth accepted |  | normal | cut_ChkGeburt returned 1. |  |
+| Birth cancelled |  | normal | cut_ChkGeburt returned 0; when the spouse was missing the child was killed. |  |
 | Birth scene |  | normal | Sample bank GEBURT.sbf, Geburt.mp3, Geburt.ed3 and enter_Geburt.esc are running; the cutscene waits 0x1964 units, plays the birth sound, waits 1000, queues two to five cries and waits 7000. |  |
 | Naming form |  | normal | The cutscenes\geburt form asks for the name, text 0x1aae 'What should your son be named?' (child byte 9 clear) or 0x1aaf 'What should your daughter be named?' (set), and shows an edit field holding the child's current name. |  |
 | Cutscene finished |  | final | The name was sent to the child record, the form destroyed, the script stopped, the voices and sample bank released and the cutscene cleaned up. |  |
@@ -54,24 +54,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | notify | `!both_found` | Birth cancelled | Parent or child is missing. | `ret = 0` |  | `gm_NotifyGeburt:11` |
-| 1 | Idle | notify | `both_found && !spouse_ok` | Birth cancelled | The parent has no spouse or the spouse has kind 0xf, so the child is removed with cm_RequestKillSpieler. | `ret = 0` | `cm_RequestKillSpieler` | `gm_NotifyGeburt:15` |
-| 2 | Idle | notify | `both_found && spouse_ok` | Birth accepted | The birth stands; parents of kind 6 or 7 are sent message 0x11c1. | `ret = 1` | `io_sprintf` `he_SendCmdMessage` | `gm_NotifyGeburt:18` |
-| 3 | Idle | play | `!both_found` | Idle | Parent or child is missing, so no cutscene is played. |  |  | `cut_PlayBirthCutscene:15` |
-| 4 | Birth accepted | play | `!both_found` | Idle | Parent or child disappeared before the cutscene. |  |  | `cut_PlayBirthCutscene:15` |
-| 5 | Idle | play | `both_found` | Birth scene | The child's kind byte is set to 8, the event loop flags become 0x702c6, the overlay is suppressed and the scene starts. |  | `cm_RequestChangeAttribute` `sb_LoadLocalizedSampleBankIfAllowed` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `cut_PlayEventScript` | `cut_PlayBirthCutscene:21` |
-| 6 | Birth accepted | play | `both_found` | Birth scene | The accepted birth is shown: the child's kind byte is set to 8 and the scene starts. |  | `cm_RequestChangeAttribute` `sb_LoadLocalizedSampleBankIfAllowed` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `cut_PlayEventScript` | `cut_PlayBirthCutscene:21` |
-| 7 | Birth scene | automatic | `!skipped` | Naming form | The birth sound _GEBURT variant 0 to 7 is picked from byte 9 of parent and child plus a random bit, then cut_rnd(4) + 2 cries _GEBURT_GESCHREI are queued with random variant and delay, and the naming form opens after the 7000 wait. |  | `d3snd_QueueSoundIfAllowed` `cut_rnd` `gm_RandomMod` `cut_WaitForTimeoutOrInput` `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_GetWindowListItem` `d2_SetBildArgument` `io_SetCurrentInput` | `cut_PlayBirthCutscene:34` |
-| 8 | Birth scene | automatic | `skipped` | Naming form | A right click during a wait skips the rest of the sounds and opens the naming form at once. |  | `cut_WaitForTimeoutOrInput` `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_GetWindowListItem` `d2_SetBildArgument` `io_SetCurrentInput` | `cut_PlayBirthCutscene:53` |
-| 9 | Naming form | automatic | `!confirmed && !loop_ended` | Naming form | The name is empty or not yet confirmed; the edit field is selected again and the next frame runs. |  | `d2_GetControlValue` `io_SetCurrentInput` `main_RunFrameLoop` | `cut_PlayBirthCutscene:72` |
-| 10 | Naming form | automatic | `confirmed \|\| loop_ended` | Cutscene finished | The 16 byte name buffer is sent as a field change of the child (cm_AppendPacketFieldDelta(1, 0x10, 0x30, buf), the name at +0x30) and the cutscene is torn down. |  | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_DestroyForm` `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3snd_StopTrackedVoices` `cut_UnloadSampleBank` `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `cut_PlayBirthCutscene:78` |
+| 0 | Idle | notify | `!both_found` | Birth cancelled | Parent or child is missing. | `ret = 0` |  | `cut_ChkGeburt:11` |
+| 1 | Idle | notify | `both_found && !spouse_ok` | Birth cancelled | The parent has no spouse or the spouse has kind 0xf, so the child is removed with cm_RequestKillSpieler. | `ret = 0` | `cm_RequestKillSpieler` | `cut_ChkGeburt:15` |
+| 2 | Idle | notify | `both_found && spouse_ok` | Birth accepted | The birth stands; parents of kind 6 or 7 are sent message 0x11c1. | `ret = 1` | `io_sprintf` `he_SendCmdMessage` | `cut_ChkGeburt:18` |
+| 3 | Idle | play | `!both_found` | Idle | Parent or child is missing, so no cutscene is played. |  |  | `cut_MainGeburt:15` |
+| 4 | Birth accepted | play | `!both_found` | Idle | Parent or child disappeared before the cutscene. |  |  | `cut_MainGeburt:15` |
+| 5 | Idle | play | `both_found` | Birth scene | The child's kind byte is set to 8, the event loop flags become 0x702c6, the overlay is suppressed and the scene starts. |  | `cm_RequestChangeAttribute` `sb_LoadLocalizedSampleBankIfAllowed` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `cut_PlayEventScript` | `cut_MainGeburt:21` |
+| 6 | Birth accepted | play | `both_found` | Birth scene | The accepted birth is shown: the child's kind byte is set to 8 and the scene starts. |  | `cm_RequestChangeAttribute` `sb_LoadLocalizedSampleBankIfAllowed` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `cut_PlayEventScript` | `cut_MainGeburt:21` |
+| 7 | Birth scene | automatic | `!skipped` | Naming form | The birth sound _GEBURT variant 0 to 7 is picked from byte 9 of parent and child plus a random bit, then cut_rnd(4) + 2 cries _GEBURT_GESCHREI are queued with random variant and delay, and the naming form opens after the 7000 wait. |  | `d3snd_QueueSoundIfAllowed` `cut_rnd` `gm_RandomMod` `cut_WaitForTimeoutOrInput` `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_GetWindowListItem` `d2_SetBildArgument` `io_SetCurrentInput` | `cut_MainGeburt:34` |
+| 8 | Birth scene | automatic | `skipped` | Naming form | A right click during a wait skips the rest of the sounds and opens the naming form at once. |  | `cut_WaitForTimeoutOrInput` `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_GetWindowListItem` `d2_SetBildArgument` `io_SetCurrentInput` | `cut_MainGeburt:53` |
+| 9 | Naming form | automatic | `!confirmed && !loop_ended` | Naming form | The name is empty or not yet confirmed; the edit field is selected again and the next frame runs. |  | `d2_GetControlValue` `io_SetCurrentInput` `main_RunFrameLoop` | `cut_MainGeburt:72` |
+| 10 | Naming form | automatic | `confirmed \|\| loop_ended` | Cutscene finished | The 16 byte name buffer is sent as a field change of the child (cm_AppendPacketFieldDelta(1, 0x10, 0x30, buf), the name at +0x30) and the cutscene is torn down. |  | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_DestroyForm` `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3snd_StopTrackedVoices` `cut_UnloadSampleBank` `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `cut_MainGeburt:78` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `notify` | gm_NotifyGeburt(event) | A birth event is checked before its cutscene. |
-| `play` | cut_PlayBirthCutscene(event) | The birth cutscene is played. |
+| `notify` | cut_ChkGeburt(event) | A birth event is checked before its cutscene. |
+| `play` | cut_MainGeburt(event) | The birth cutscene is played. |
 
 ## Variables
 
@@ -83,20 +83,20 @@ stateDiagram-v2
 | `skipped` | input | bool | 0 |  | A wait in the scene part returned nonzero (right click with no callback). |
 | `confirmed` | input | bool | 0 |  | Enter (scancode 0x1c) was pressed or the name control lost the selection, and the name field is not empty. |
 | `loop_ended` | input | bool | 0 |  | main_RunFrameLoop returned 0 or he_Event0x85Enabled is set. |
-| `ret` | output | int | 0 |  | Result of gm_NotifyGeburt: 1 when the birth stands, 0 otherwise. |
+| `ret` | output | int | 0 |  | Result of cut_ChkGeburt: 1 when the birth stands, 0 otherwise. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_NotifyGeburt` | C source | EXACT | GOLDTL `0x004e27b0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_PlayBirthCutscene` | C source | EXACT | GOLDTL `0x004e2890` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_CheckDeathCutscene` | C source | EXACT | GOLDTL `0x004e2b40` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_ChkGeburt` | C source | EXACT | GOLDTL `0x004e27b0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_MainGeburt` | C source | EXACT | GOLDTL `0x004e2890` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_ChkTod` | C source | EXACT | GOLDTL `0x004e2b40` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
-- cut_CheckDeathCutscene returns 1 when sim_GetPlayerHealth of the event's first entity is 0 or less, else 0 (cut_CheckDeathCutscene:3). It has no state of its own.
+- cut_ChkTod returns 1 when sim_GetPlayerHealth of the event's first entity is 0 or less, else 0 (cut_ChkTod:3). It has no state of its own.
 - The waits in the scene part pass no callback, so a right click only makes them return 1; the code then skips to the naming form instead of tearing down.
 - The name edit field gets limit argument 15 through d2_SetBildArgument, matching the 16 byte buffer.
-- When the frame loop ends or he_Event0x85Enabled is set before a name was confirmed, the name buffer holds an empty string if an empty name was tried before, otherwise uninitialised stack bytes, and that buffer is sent as the child's name (cut_PlayBirthCutscene:67-79).
+- When the frame loop ends or he_Event0x85Enabled is set before a name was confirmed, the name buffer holds an empty string if an empty name was tried before, otherwise uninitialised stack bytes, and that buffer is sent as the child's name (cut_MainGeburt:67-79).
 - _GEBURT variants: 0 or 1 when parent byte 9 and child byte 9 are both 0, 2 or 3 when only the child's is set, 4 or 5 when only the parent's is set, 6 or 7 when both are set. Text 0x1aae is used when the child's byte 9 is 0, 0x1aaf otherwise; byte 9 is the gender flag: the game text data words 0x1aae (_CUT_GEBURT+0) as the question for a son and 0x1aaf (_CUT_GEBURT+1) for a daughter, so a set byte 9 means female.

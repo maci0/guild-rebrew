@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "cut_RunOfficeSessions",
+      "function": "cut_MainSitzung",
       "module": "GOLDTL",
       "va": "0x004da690",
       "basis": "native"

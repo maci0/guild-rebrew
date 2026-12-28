@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunProzess` | native disassembly | EXACT | GOLDTL `0x004dcf50` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_MainProzess` | native disassembly | EXACT | GOLDTL `0x004dcf50` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `cut_EvaluateTortureStep` | C source | EXACT | GOLDTL `0x00493920` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 | `gm_CalcTrialTortureRounds` | C source | EXACT | GOLDTL `0x004938c0` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 

@@ -165,7 +165,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | cut_RunOfficeSessions(event) | The yearly council session event fires for this client at the start of the session phase. |
+| `start` | cut_MainSitzung(event) | The yearly council session event fires for this client at the start of the session phase. |
 | `step` | Next blocking step returns | A script wait, cut_WaitMilliseconds, a vote round or a command wait finished. |
 
 ## Variables
@@ -191,7 +191,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunOfficeSessions` | native disassembly | EXACT | GOLDTL `0x004da690` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_MainSitzung` | native disassembly | EXACT | GOLDTL `0x004da690` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 

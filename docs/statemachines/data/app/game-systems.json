@@ -71,7 +71,7 @@
       "basis": "native"
     },
     {
-      "function": "cut_RunAuction",
+      "function": "cut_MainPacht",
       "module": "GOLDTL",
       "va": "0x004e33a0",
       "basis": "native"

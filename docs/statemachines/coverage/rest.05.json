@@ -357,16 +357,16 @@
     "reason": "At the cart's current route stop, sells up to three listed wares from the cart into the market, Lager or building stock, at the season price unless the stop belongs to the cart owner, when the owner can pay."
   },
   {
-    "functions": ["cut_InitCutsceneRegistry", "cut_RegisterEventCallbacks"],
+    "functions": ["cut_Open", "cut_RegisterEventCallbacks"],
     "verdict": "part-of",
     "machine": "cut-cutscene-scheduler",
-    "reason": "cut_InitCutsceneRegistry clears the 96 cutscene slots to id -1 and fills the 12 entry he_EventCallbacks table (run, prompt, event, check handler and flag per cutscene type) through cut_RegisterEventCallbacks."
+    "reason": "cut_Open clears the 96 cutscene slots to id -1 and fills the 12 entry he_EventCallbacks table (run, prompt, event, check handler and flag per cutscene type) through cut_RegisterEventCallbacks."
   },
   {
-    "functions": ["cut_SwitchEntityScene", "he_RunSalonEvent"],
+    "functions": ["cut_SwitchEntityScene", "cut_MainFest"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
-    "reason": "he_RunSalonEvent is the handler of cutscene type 11 (salon): it shows the salon scene and exchanges data kind 0xa between the host and up to four guests; cut_SwitchEntityScene loads and selects a building or object interior scene and ends the black fade."
+    "reason": "cut_MainFest is the handler of cutscene type 11 (salon): it shows the salon scene and exchanges data kind 0xa between the host and up to four guests; cut_SwitchEntityScene loads and selects a building or object interior scene and ends the black fade."
   },
   {
     "functions": ["hst_IsCandidateUnlisted"],

@@ -203443,11 +203443,11 @@ kind = "FUNCTION"
 size = 7089
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x004da690. Council election/removal session cutscene controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.906471 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "rehome"
-updated_at = "2026-12-26T06:29:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunOfficeSessions"
-symbol = "_cut_RunOfficeSessions"
+name = "cut_MainSitzung"
+symbol = "_cut_MainSitzung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
@@ -203761,11 +203761,11 @@ kind = "FUNCTION"
 ["GOLD.0x004dada0"]
 size = 233
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleOfficeSessionStep"
-symbol = "_cut_HandleOfficeSessionStep"
+name = "cut_RoundSitzung"
+symbol = "_cut_RoundSitzung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionStep.c"
@@ -203860,11 +203860,11 @@ kind = "FUNCTION"
 ["GOLD.0x004dae90"]
 size = 233
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleOfficeSessionEvent"
-symbol = "_cut_HandleOfficeSessionEvent"
+name = "cut_AISitzung"
+symbol = "_cut_AISitzung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c"
@@ -204032,11 +204032,11 @@ kind = "FUNCTION"
 ["GOLD.0x004daf80"]
 size = 1920
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyProzess"
-symbol = "_cut_NotifyProzess"
+name = "cut_ChkProzess"
+symbol = "_cut_ChkProzess"
 kind = "FUNCTION"
 similarity = 98.096632
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyProzess.c"
@@ -204137,12 +204137,12 @@ kind = "FUNCTION"
 ["GOLD.0x004db700"]
 size = 8798
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunProzess"
+name = "cut_MainProzess"
 kind = "FUNCTION"
-symbol = "_cut_RunProzess"
+symbol = "_cut_MainProzess"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunProzess.c"
 
@@ -204171,11 +204171,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004dd960"]
 size = 2528
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:45+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PromptProzessChoice"
-symbol = "_cut_PromptProzessChoice"
+name = "cut_RoundProzess"
+symbol = "_cut_RoundProzess"
 kind = "FUNCTION"
 similarity = 98.5
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PromptProzessChoice.c"
@@ -204277,13 +204277,13 @@ kind = "FUNCTION"
 ["GOLD.0x004de340"]
 size = 364
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 similarity = 90.196078
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleProzessEvent"
+name = "cut_AIProzess"
 kind = "FUNCTION"
-symbol = "_cut_HandleProzessEvent"
+symbol = "_cut_AIProzess"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleProzessEvent.c"
 
 ["GOLD.0x004de340".verification]
@@ -205090,11 +205090,11 @@ updated_by = "test"
 ["GOLD.0x004dfa20"]
 size = 641
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:30:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyDuell"
-symbol = "_cut_NotifyDuell"
+name = "cut_ChkDuell"
+symbol = "_cut_ChkDuell"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyDuell.c"
@@ -205402,12 +205402,12 @@ updated_by = "test"
 ["GOLD.0x004dff80"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:06+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_SelectDuellResponse"
+symbol = "_cut_AIDuell"
 kind = "FUNCTION"
-name = "cut_SelectDuellResponse"
+name = "cut_AIDuell"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c"
 
@@ -205448,11 +205448,11 @@ updated_by = "test"
 ["GOLD.0x004dfff0"]
 size = 19
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "d2_RunDuellPromptDialog"
-symbol = "_d2_RunDuellPromptDialog"
+name = "cut_RoundDuell"
+symbol = "_cut_RoundDuell"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_duell_prompts.c"
@@ -205554,12 +205554,12 @@ updated_by = "test"
 ["GOLD.0x004e0010"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunTobyCutscene"
+name = "cut_MainTest"
 kind = "FUNCTION"
-symbol = "_cut_RunTobyCutscene"
+symbol = "_cut_MainTest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c"
 
@@ -205588,12 +205588,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e0040"]
 size = 414
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyHinrichtung"
+name = "cut_ChkHinrichtung"
 kind = "FUNCTION"
-symbol = "_cut_NotifyHinrichtung"
+symbol = "_cut_ChkHinrichtung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyHinrichtung.c"
 
@@ -205622,12 +205622,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e01e0"]
 size = 920
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:30+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayHinrichtung"
+name = "cut_MainHinrichtung"
 kind = "FUNCTION"
-symbol = "_cut_PlayHinrichtung"
+symbol = "_cut_MainHinrichtung"
 similarity = 96.576576
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c"
 
@@ -205656,12 +205656,12 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e0580"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_gm_NotifyHochzeit"
+symbol = "_cut_ChkHochzeit"
 kind = "FUNCTION"
-name = "gm_NotifyHochzeit"
+name = "cut_ChkHochzeit"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_NotifyHochzeit.c"
 
@@ -205724,11 +205724,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e0770"]
 size = 1817
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayHochzeitCutscene"
-symbol = "_cut_PlayHochzeitCutscene"
+name = "cut_MainHochzeit"
+symbol = "_cut_MainHochzeit"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayHochzeitCutscene.c"
@@ -205824,12 +205824,12 @@ kind = "FUNCTION"
 ["GOLD.0x004e0e90"]
 size = 219
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_gm_NotifyGeburt"
+symbol = "_cut_ChkGeburt"
 kind = "FUNCTION"
-name = "gm_NotifyGeburt"
+name = "cut_ChkGeburt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
@@ -205858,11 +205858,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e0f70"]
 size = 674
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayBirthCutscene"
-symbol = "_cut_PlayBirthCutscene"
+name = "cut_MainGeburt"
+symbol = "_cut_MainGeburt"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
@@ -205957,11 +205957,11 @@ kind = "FUNCTION"
 ["GOLD.0x004e1220"]
 size = 46
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_CheckDeathCutscene"
-symbol = "_cut_CheckDeathCutscene"
+name = "cut_ChkTod"
+symbol = "_cut_ChkTod"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
@@ -206056,12 +206056,12 @@ kind = "FUNCTION"
 ["GOLD.0x004e1250"]
 size = 1199
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayDeathCutscene"
+name = "cut_MainTod"
 kind = "FUNCTION"
-symbol = "_cut_PlayDeathCutscene"
+symbol = "_cut_MainTod"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c"
 
@@ -206096,12 +206096,12 @@ updated_by = "test"
 ["GOLD.0x004e1700"]
 size = 671
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunPleiteCutscene"
+name = "cut_MainPleite"
 kind = "FUNCTION"
-symbol = "_cut_RunPleiteCutscene"
+symbol = "_cut_MainPleite"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c"
 
@@ -206136,12 +206136,12 @@ updated_by = "test"
 ["GOLD.0x004e19a0"]
 size = 218
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_BroadcastCutsceneNotice"
+name = "cut_ChkPacht"
 kind = "FUNCTION"
-symbol = "_cut_BroadcastCutsceneNotice"
+symbol = "_cut_ChkPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_BroadcastCutsceneNotice.c"
 
@@ -206170,11 +206170,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e1a80"]
 size = 2616
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunAuction"
-symbol = "_cut_RunAuction"
+name = "cut_MainPacht"
+symbol = "_cut_MainPacht"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunAuction.c"
@@ -206276,11 +206276,11 @@ updated_by = "test"
 ["GOLD.0x004e24c0"]
 size = 514
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunAuctionBidDialog"
-symbol = "_cut_RunAuctionBidDialog"
+name = "cut_RoundPacht"
+symbol = "_cut_RoundPacht"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunAuctionBidDialog.c"
@@ -206382,11 +206382,11 @@ updated_by = "test"
 ["GOLD.0x004e26d0"]
 size = 393
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleAuctionEvent"
-symbol = "_cut_HandleAuctionEvent"
+name = "cut_AIPacht"
+symbol = "_cut_AIPacht"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c"
@@ -206481,11 +206481,11 @@ kind = "FUNCTION"
 ["GOLD.0x004e2860"]
 size = 165
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "he_RunSalonEvent"
-symbol = "_he_RunSalonEvent"
+name = "cut_MainFest"
+symbol = "_cut_MainFest"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_salon_scenes.c"
@@ -210315,11 +210315,11 @@ kind = "FUNCTION"
 ["GOLD.0x004e5770"]
 size = 354
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:39:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_InitCutsceneRegistry"
-symbol = "_cut_InitCutsceneRegistry"
+name = "cut_Open"
+symbol = "_cut_Open"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_registry.c"
@@ -461473,12 +461473,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004d8e20"]
 size = 7089
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:29:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunOfficeSessions"
+name = "cut_MainSitzung"
 kind = "FUNCTION"
-symbol = "_cut_RunOfficeSessions"
+symbol = "_cut_MainSitzung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
@@ -461587,12 +461587,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004dada0"]
 size = 233
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleOfficeSessionStep"
+name = "cut_RoundSitzung"
 kind = "FUNCTION"
-symbol = "_cut_HandleOfficeSessionStep"
+symbol = "_cut_RoundSitzung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionStep.c"
 
@@ -461621,12 +461621,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004dae90"]
 size = 233
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleOfficeSessionEvent"
+name = "cut_AISitzung"
 kind = "FUNCTION"
-symbol = "_cut_HandleOfficeSessionEvent"
+symbol = "_cut_AISitzung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c"
 
@@ -461655,12 +461655,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004daf80"]
 size = 1920
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyProzess"
+name = "cut_ChkProzess"
 kind = "FUNCTION"
-symbol = "_cut_NotifyProzess"
+symbol = "_cut_ChkProzess"
 similarity = 98.096632
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyProzess.c"
 
@@ -461689,12 +461689,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004db700"]
 size = 8798
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunProzess"
+name = "cut_MainProzess"
 kind = "FUNCTION"
-symbol = "_cut_RunProzess"
+symbol = "_cut_MainProzess"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunProzess.c"
 
@@ -461723,12 +461723,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004dd960"]
 size = 2528
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:45+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PromptProzessChoice"
+name = "cut_RoundProzess"
 kind = "FUNCTION"
-symbol = "_cut_PromptProzessChoice"
+symbol = "_cut_RoundProzess"
 similarity = 98.5
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PromptProzessChoice.c"
 
@@ -461757,12 +461757,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004de340"]
 size = 364
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleProzessEvent"
+name = "cut_AIProzess"
 kind = "FUNCTION"
-symbol = "_cut_HandleProzessEvent"
+symbol = "_cut_AIProzess"
 similarity = 90.196078
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleProzessEvent.c"
 
@@ -462081,12 +462081,12 @@ updated_by = "test"
 ["GOLDDE.0x004dfa20"]
 size = 641
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:30:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyDuell"
+name = "cut_ChkDuell"
 kind = "FUNCTION"
-symbol = "_cut_NotifyDuell"
+symbol = "_cut_ChkDuell"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyDuell.c"
 
@@ -462183,12 +462183,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004dff80"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:06+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_SelectDuellResponse"
+name = "cut_AIDuell"
 kind = "FUNCTION"
-symbol = "_cut_SelectDuellResponse"
+symbol = "_cut_AIDuell"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c"
 
@@ -462217,12 +462217,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004dfff0"]
 size = 19
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "d2_RunDuellPromptDialog"
+name = "cut_RoundDuell"
 kind = "FUNCTION"
-symbol = "_d2_RunDuellPromptDialog"
+symbol = "_cut_RoundDuell"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_duell_prompts.c"
 
@@ -462251,12 +462251,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e0010"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunTobyCutscene"
+name = "cut_MainTest"
 kind = "FUNCTION"
-symbol = "_cut_RunTobyCutscene"
+symbol = "_cut_MainTest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c"
 
@@ -462285,12 +462285,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e0040"]
 size = 414
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyHinrichtung"
+name = "cut_ChkHinrichtung"
 kind = "FUNCTION"
-symbol = "_cut_NotifyHinrichtung"
+symbol = "_cut_ChkHinrichtung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyHinrichtung.c"
 
@@ -462319,12 +462319,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e01e0"]
 size = 920
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:30+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayHinrichtung"
+name = "cut_MainHinrichtung"
 kind = "FUNCTION"
-symbol = "_cut_PlayHinrichtung"
+symbol = "_cut_MainHinrichtung"
 similarity = 96.576576
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c"
 
@@ -462353,12 +462353,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e0580"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "gm_NotifyHochzeit"
+name = "cut_ChkHochzeit"
 kind = "FUNCTION"
-symbol = "_gm_NotifyHochzeit"
+symbol = "_cut_ChkHochzeit"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_NotifyHochzeit.c"
 
@@ -462421,12 +462421,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e0770"]
 size = 1817
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayHochzeitCutscene"
+name = "cut_MainHochzeit"
 kind = "FUNCTION"
-symbol = "_cut_PlayHochzeitCutscene"
+symbol = "_cut_MainHochzeit"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayHochzeitCutscene.c"
 
@@ -462455,12 +462455,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e0e90"]
 size = 219
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "gm_NotifyGeburt"
+name = "cut_ChkGeburt"
 kind = "FUNCTION"
-symbol = "_gm_NotifyGeburt"
+symbol = "_cut_ChkGeburt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
@@ -462489,12 +462489,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e0f70"]
 size = 674
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayBirthCutscene"
+name = "cut_MainGeburt"
 kind = "FUNCTION"
-symbol = "_cut_PlayBirthCutscene"
+symbol = "_cut_MainGeburt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
@@ -462523,12 +462523,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e1220"]
 size = 46
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_CheckDeathCutscene"
+name = "cut_ChkTod"
 kind = "FUNCTION"
-symbol = "_cut_CheckDeathCutscene"
+symbol = "_cut_ChkTod"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
@@ -462569,12 +462569,12 @@ updated_by = "verify"
 ["GOLDDE.0x004e1250"]
 size = 1187
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayDeathCutscene"
+name = "cut_MainTod"
 kind = "FUNCTION"
-symbol = "_cut_PlayDeathCutscene"
+symbol = "_cut_MainTod"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c"
 
@@ -462603,12 +462603,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e1700"]
 size = 671
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunPleiteCutscene"
+name = "cut_MainPleite"
 kind = "FUNCTION"
-symbol = "_cut_RunPleiteCutscene"
+symbol = "_cut_MainPleite"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c"
 
@@ -462643,12 +462643,12 @@ updated_by = "test"
 ["GOLDDE.0x004e19a0"]
 size = 218
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_BroadcastCutsceneNotice"
+name = "cut_ChkPacht"
 kind = "FUNCTION"
-symbol = "_cut_BroadcastCutsceneNotice"
+symbol = "_cut_ChkPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_BroadcastCutsceneNotice.c"
 
@@ -462677,12 +462677,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e1a80"]
 size = 2616
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunAuction"
+name = "cut_MainPacht"
 kind = "FUNCTION"
-symbol = "_cut_RunAuction"
+symbol = "_cut_MainPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunAuction.c"
 
@@ -462717,12 +462717,12 @@ updated_by = "test"
 ["GOLDDE.0x004e24c0"]
 size = 514
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunAuctionBidDialog"
+name = "cut_RoundPacht"
 kind = "FUNCTION"
-symbol = "_cut_RunAuctionBidDialog"
+symbol = "_cut_RoundPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunAuctionBidDialog.c"
 
@@ -462751,12 +462751,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e26d0"]
 size = 393
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleAuctionEvent"
+name = "cut_AIPacht"
 kind = "FUNCTION"
-symbol = "_cut_HandleAuctionEvent"
+symbol = "_cut_AIPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c"
 
@@ -462785,12 +462785,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e2860"]
 size = 165
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "he_RunSalonEvent"
+name = "cut_MainFest"
 kind = "FUNCTION"
-symbol = "_he_RunSalonEvent"
+symbol = "_cut_MainFest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_salon_scenes.c"
 
@@ -464872,12 +464872,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e5770"]
 size = 354
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:39:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_InitCutsceneRegistry"
+name = "cut_Open"
 kind = "FUNCTION"
-symbol = "_cut_InitCutsceneRegistry"
+symbol = "_cut_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_registry.c"
 
@@ -628254,12 +628254,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c7160"]
 size = 7057
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:29:10+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunOfficeSessions"
+name = "cut_MainSitzung"
 kind = "FUNCTION"
-symbol = "_cut_RunOfficeSessions"
+symbol = "_cut_MainSitzung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
@@ -628368,12 +628368,12 @@ updated_by = "test"
 ["GOLDDETL.0x004c90c0"]
 size = 233
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleOfficeSessionStep"
+name = "cut_RoundSitzung"
 kind = "FUNCTION"
-symbol = "_cut_HandleOfficeSessionStep"
+symbol = "_cut_RoundSitzung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionStep.c"
 
@@ -628402,12 +628402,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c91b0"]
 size = 233
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleOfficeSessionEvent"
+name = "cut_AISitzung"
 kind = "FUNCTION"
-symbol = "_cut_HandleOfficeSessionEvent"
+symbol = "_cut_AISitzung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c"
 
@@ -628436,12 +628436,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c92a0"]
 size = 1920
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:33+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyProzess"
+name = "cut_ChkProzess"
 kind = "FUNCTION"
-symbol = "_cut_NotifyProzess"
+symbol = "_cut_ChkProzess"
 similarity = 98.168498
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyProzess.c"
 
@@ -628470,11 +628470,11 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004c9a20"]
 size = 8798
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunProzess"
-symbol = "_cut_RunProzess"
+name = "cut_MainProzess"
+symbol = "_cut_MainProzess"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunProzess.c"
@@ -628531,12 +628531,12 @@ updated_by = "test"
 ["GOLDDETL.0x004cbc80"]
 size = 2536
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:45+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PromptProzessChoice"
+name = "cut_RoundProzess"
 kind = "FUNCTION"
-symbol = "_cut_PromptProzessChoice"
+symbol = "_cut_RoundProzess"
 similarity = 98.746867
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PromptProzessChoice.c"
 
@@ -628565,12 +628565,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004cc670"]
 size = 364
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:29:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleProzessEvent"
+name = "cut_AIProzess"
 kind = "FUNCTION"
-symbol = "_cut_HandleProzessEvent"
+symbol = "_cut_AIProzess"
 similarity = 93.877551
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleProzessEvent.c"
 
@@ -628913,12 +628913,12 @@ updated_by = "test"
 ["GOLDDETL.0x004cdd50"]
 size = 641
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:30:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyDuell"
+name = "cut_ChkDuell"
 kind = "FUNCTION"
-symbol = "_cut_NotifyDuell"
+symbol = "_cut_ChkDuell"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyDuell.c"
 
@@ -629015,12 +629015,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004ce2b0"]
 size = 104
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:06+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_SelectDuellResponse"
+name = "cut_AIDuell"
 kind = "FUNCTION"
-symbol = "_cut_SelectDuellResponse"
+symbol = "_cut_AIDuell"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c"
 
@@ -629049,12 +629049,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004ce320"]
 size = 19
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "d2_RunDuellPromptDialog"
+name = "cut_RoundDuell"
 kind = "FUNCTION"
-symbol = "_d2_RunDuellPromptDialog"
+symbol = "_cut_RoundDuell"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_duell_prompts.c"
 
@@ -629083,12 +629083,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004ce340"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:12+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunTobyCutscene"
+name = "cut_MainTest"
 kind = "FUNCTION"
-symbol = "_cut_RunTobyCutscene"
+symbol = "_cut_MainTest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c"
 
@@ -629117,12 +629117,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004ce370"]
 size = 414
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyHinrichtung"
+name = "cut_ChkHinrichtung"
 kind = "FUNCTION"
-symbol = "_cut_NotifyHinrichtung"
+symbol = "_cut_ChkHinrichtung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyHinrichtung.c"
 
@@ -629151,12 +629151,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004ce510"]
 size = 920
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:30+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayHinrichtung"
+name = "cut_MainHinrichtung"
 kind = "FUNCTION"
-symbol = "_cut_PlayHinrichtung"
+symbol = "_cut_MainHinrichtung"
 similarity = 96.936936
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c"
 
@@ -629197,12 +629197,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ce8b0"]
 size = 334
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "gm_NotifyHochzeit"
+name = "cut_ChkHochzeit"
 kind = "FUNCTION"
-symbol = "_gm_NotifyHochzeit"
+symbol = "_cut_ChkHochzeit"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_NotifyHochzeit.c"
 
@@ -629265,12 +629265,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004ceaa0"]
 size = 1817
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayHochzeitCutscene"
+name = "cut_MainHochzeit"
 kind = "FUNCTION"
-symbol = "_cut_PlayHochzeitCutscene"
+symbol = "_cut_MainHochzeit"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayHochzeitCutscene.c"
 
@@ -629299,12 +629299,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004cf1c0"]
 size = 219
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "gm_NotifyGeburt"
+name = "cut_ChkGeburt"
 kind = "FUNCTION"
-symbol = "_gm_NotifyGeburt"
+symbol = "_cut_ChkGeburt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
@@ -629333,12 +629333,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004cf2a0"]
 size = 674
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayBirthCutscene"
+name = "cut_MainGeburt"
 kind = "FUNCTION"
-symbol = "_cut_PlayBirthCutscene"
+symbol = "_cut_MainGeburt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
@@ -629367,12 +629367,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004cf550"]
 size = 46
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:31:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_CheckDeathCutscene"
+name = "cut_ChkTod"
 kind = "FUNCTION"
-symbol = "_cut_CheckDeathCutscene"
+symbol = "_cut_ChkTod"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
@@ -629401,12 +629401,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004cf580"]
 size = 1187
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayDeathCutscene"
+name = "cut_MainTod"
 kind = "FUNCTION"
-symbol = "_cut_PlayDeathCutscene"
+symbol = "_cut_MainTod"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c"
 
@@ -629459,12 +629459,12 @@ updated_by = "test"
 ["GOLDDETL.0x004cfa30"]
 size = 671
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunPleiteCutscene"
+name = "cut_MainPleite"
 kind = "FUNCTION"
-symbol = "_cut_RunPleiteCutscene"
+symbol = "_cut_MainPleite"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c"
 
@@ -629499,12 +629499,12 @@ updated_by = "test"
 ["GOLDDETL.0x004cfcd0"]
 size = 218
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_BroadcastCutsceneNotice"
+name = "cut_ChkPacht"
 kind = "FUNCTION"
-symbol = "_cut_BroadcastCutsceneNotice"
+symbol = "_cut_ChkPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_BroadcastCutsceneNotice.c"
 
@@ -629533,12 +629533,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004cfdb0"]
 size = 2616
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunAuction"
+name = "cut_MainPacht"
 kind = "FUNCTION"
-symbol = "_cut_RunAuction"
+symbol = "_cut_MainPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunAuction.c"
 
@@ -629573,12 +629573,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d07f0"]
 size = 514
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunAuctionBidDialog"
+name = "cut_RoundPacht"
 kind = "FUNCTION"
-symbol = "_cut_RunAuctionBidDialog"
+symbol = "_cut_RoundPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunAuctionBidDialog.c"
 
@@ -629607,12 +629607,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d0a00"]
 size = 393
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_HandleAuctionEvent"
+name = "cut_AIPacht"
 kind = "FUNCTION"
-symbol = "_cut_HandleAuctionEvent"
+symbol = "_cut_AIPacht"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c"
 
@@ -629641,12 +629641,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d0b90"]
 size = 165
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:32:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "he_RunSalonEvent"
+name = "cut_MainFest"
 kind = "FUNCTION"
-symbol = "_he_RunSalonEvent"
+symbol = "_cut_MainFest"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_salon_scenes.c"
 
@@ -631726,12 +631726,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3940"]
 size = 354
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:39:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_InitCutsceneRegistry"
+name = "cut_Open"
 kind = "FUNCTION"
-symbol = "_cut_InitCutsceneRegistry"
+symbol = "_cut_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/cut_registry.c"
 
@@ -875456,11 +875456,11 @@ updated_by = "verify"
 size = 7057
 status = "EXACT"
 note = "Goal63 native mapping. Council election/removal session cutscene controller. Coordinates Sitzung scene creation, AMTSWAHL/ABSETZUNG script resources, chamber votes and result scenes. The six location-specific Sitzung scenes and create/exit cutscenes provide a specific role. Evidence: 0x4dac50 -> cutscenes\\sitzung_main. retain fcn_004da690; role mapping only. Gold counterpart GOLD.0x004d8e20, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.906471 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunOfficeSessions"
-symbol = "_cut_RunOfficeSessions"
+name = "cut_MainSitzung"
+symbol = "_cut_MainSitzung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 
@@ -875665,12 +875665,12 @@ updated_by = "verify"
 ["GOLDTL.0x004dc5f0"]
 size = 233
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_HandleOfficeSessionStep"
+symbol = "_cut_RoundSitzung"
 kind = "FUNCTION"
-name = "cut_HandleOfficeSessionStep"
+name = "cut_RoundSitzung"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionStep.c"
 
 ["GOLDTL.0x004dc5f0".verification]
@@ -875700,11 +875700,11 @@ updated_by = "verify"
 ["GOLDTL.0x004dc6e0"]
 size = 233
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_HandleOfficeSessionEvent"
-name = "cut_HandleOfficeSessionEvent"
+symbol = "_cut_AISitzung"
+name = "cut_AISitzung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c"
 
@@ -875747,12 +875747,12 @@ updated_by = "verify"
 ["GOLDTL.0x004dc7d0"]
 size = 1920
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_NotifyProzess"
+name = "cut_ChkProzess"
 kind = "FUNCTION"
-symbol = "_cut_NotifyProzess"
+symbol = "_cut_ChkProzess"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyProzess.c"
 
 [["GOLDTL.0x004dc7d0".status_history]]
@@ -875788,11 +875788,11 @@ measured_at = "2026-12-28T07:58:38+00:00"
 ["GOLDTL.0x004dcf50"]
 size = 8798
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunProzess"
-symbol = "_cut_RunProzess"
+name = "cut_MainProzess"
+symbol = "_cut_MainProzess"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunProzess.c"
 
@@ -875847,12 +875847,12 @@ updated_by = "verify"
 ["GOLDTL.0x004df1b0"]
 size = 2536
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PromptProzessChoice"
+name = "cut_RoundProzess"
 kind = "FUNCTION"
-symbol = "_cut_PromptProzessChoice"
+symbol = "_cut_RoundProzess"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PromptProzessChoice.c"
 
 ["GOLDTL.0x004df1b0".verification]
@@ -875930,12 +875930,12 @@ updated_by = "verify"
 ["GOLDTL.0x004dfba0"]
 size = 364
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_HandleProzessEvent"
+symbol = "_cut_AIProzess"
 kind = "FUNCTION"
-name = "cut_HandleProzessEvent"
+name = "cut_AIProzess"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleProzessEvent.c"
 
 ["GOLDTL.0x004dfba0".verification]
@@ -876347,12 +876347,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e1330"]
 size = 641
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_NotifyDuell"
+symbol = "_cut_ChkDuell"
 kind = "FUNCTION"
-name = "cut_NotifyDuell"
+name = "cut_ChkDuell"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyDuell.c"
 
 ["GOLDTL.0x004e1330".verification]
@@ -876452,12 +876452,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e1890"]
 size = 104
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_SelectDuellResponse"
+symbol = "_cut_AIDuell"
 kind = "FUNCTION"
-name = "cut_SelectDuellResponse"
+name = "cut_AIDuell"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c"
 
 ["GOLDTL.0x004e1890".verification]
@@ -876487,12 +876487,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e1900"]
 size = 19
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_d2_RunDuellPromptDialog"
+symbol = "_cut_RoundDuell"
 kind = "FUNCTION"
-name = "d2_RunDuellPromptDialog"
+name = "cut_RoundDuell"
 moved_from = "src/Develop/Units/d2.v1/d2_duell_prompts.c"
 
 ["GOLDTL.0x004e1900".verification]
@@ -876523,12 +876523,12 @@ updated_by = "verify"
 size = 47
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_RunTobyCutscene"
-symbol = "_cut_RunTobyCutscene"
+name = "cut_MainTest"
+symbol = "_cut_MainTest"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c"
 
 [["GOLDTL.0x004e1920".status_history]]
@@ -876610,12 +876610,12 @@ updated_by = "test"
 ["GOLDTL.0x004e1960"]
 size = 414
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_NotifyHinrichtung"
+symbol = "_cut_ChkHinrichtung"
 kind = "FUNCTION"
-name = "cut_NotifyHinrichtung"
+name = "cut_ChkHinrichtung"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_NotifyHinrichtung.c"
 
 ["GOLDTL.0x004e1960".verification]
@@ -876645,11 +876645,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e1b00"]
 size = 920
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayHinrichtung"
-symbol = "_cut_PlayHinrichtung"
+name = "cut_MainHinrichtung"
+symbol = "_cut_MainHinrichtung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c"
 
@@ -876692,12 +876692,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e1ea0"]
 size = 334
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_gm_NotifyHochzeit"
+symbol = "_cut_ChkHochzeit"
 kind = "FUNCTION"
-name = "gm_NotifyHochzeit"
+name = "cut_ChkHochzeit"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_NotifyHochzeit.c"
 
 ["GOLDTL.0x004e1ea0".verification]
@@ -876762,11 +876762,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e2090"]
 size = 1817
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_PlayHochzeitCutscene"
-name = "cut_PlayHochzeitCutscene"
+symbol = "_cut_MainHochzeit"
+name = "cut_MainHochzeit"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayHochzeitCutscene.c"
 
@@ -876809,12 +876809,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e27b0"]
 size = 219
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_gm_NotifyGeburt"
+symbol = "_cut_ChkGeburt"
 kind = "FUNCTION"
-name = "gm_NotifyGeburt"
+name = "cut_ChkGeburt"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
 ["GOLDTL.0x004e27b0".verification]
@@ -876844,12 +876844,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e2890"]
 size = 674
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_PlayBirthCutscene"
+symbol = "_cut_MainGeburt"
 kind = "FUNCTION"
-name = "cut_PlayBirthCutscene"
+name = "cut_MainGeburt"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
 ["GOLDTL.0x004e2890".verification]
@@ -876879,12 +876879,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e2b40"]
 size = 46
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_CheckDeathCutscene"
+symbol = "_cut_ChkTod"
 kind = "FUNCTION"
-name = "cut_CheckDeathCutscene"
+name = "cut_ChkTod"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c"
 
 ["GOLDTL.0x004e2b40".verification]
@@ -876915,12 +876915,12 @@ updated_by = "verify"
 size = 1199
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_PlayDeathCutscene"
-symbol = "_cut_PlayDeathCutscene"
+name = "cut_MainTod"
+symbol = "_cut_MainTod"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c"
 
 [["GOLDTL.0x004e2b70".status_history]]
@@ -877036,11 +877036,11 @@ measured_at = "2026-10-26T06:06:02+00:00"
 ["GOLDTL.0x004e3020"]
 size = 671
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_RunPleiteCutscene"
-name = "cut_RunPleiteCutscene"
+symbol = "_cut_MainPleite"
+name = "cut_MainPleite"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c"
 
@@ -877077,11 +877077,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e32c0"]
 size = 218
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-name = "cut_BroadcastCutsceneNotice"
-symbol = "_cut_BroadcastCutsceneNotice"
+name = "cut_ChkPacht"
+symbol = "_cut_ChkPacht"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_BroadcastCutsceneNotice.c"
 
@@ -877130,11 +877130,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e33a0"]
 size = 2616
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_RunAuction"
-name = "cut_RunAuction"
+symbol = "_cut_MainPacht"
+name = "cut_MainPacht"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunAuction.c"
 
@@ -877177,12 +877177,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e3de0"]
 size = 514
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_RunAuctionBidDialog"
+symbol = "_cut_RoundPacht"
 kind = "FUNCTION"
-name = "cut_RunAuctionBidDialog"
+name = "cut_RoundPacht"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_RunAuctionBidDialog.c"
 
 ["GOLDTL.0x004e3de0".verification]
@@ -877212,12 +877212,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e3ff0"]
 size = 393
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_HandleAuctionEvent"
+symbol = "_cut_AIPacht"
 kind = "FUNCTION"
-name = "cut_HandleAuctionEvent"
+name = "cut_AIPacht"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c"
 
 ["GOLDTL.0x004e3ff0".verification]
@@ -877247,12 +877247,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e4180"]
 size = 165
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_he_RunSalonEvent"
+symbol = "_cut_MainFest"
 kind = "FUNCTION"
-name = "he_RunSalonEvent"
+name = "cut_MainFest"
 moved_from = "src/Develop/DieGildeAddOn/game/he_salon_scenes.c"
 
 ["GOLDTL.0x004e4180".verification]
@@ -880001,12 +880001,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e71a0"]
 size = 354
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T19:54:39+00:00"
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
-symbol = "_cut_InitCutsceneRegistry"
+symbol = "_cut_Open"
 kind = "FUNCTION"
-name = "cut_InitCutsceneRegistry"
+name = "cut_Open"
 moved_from = "src/Develop/DieGildeAddOn/game/cut_registry.c"
 
 ["GOLDTL.0x004e71a0".verification]

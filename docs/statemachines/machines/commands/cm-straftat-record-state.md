@@ -105,4 +105,4 @@ stateDiagram-v2
 - On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (cm_ExAddStraftat:14-18).
 - When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (cm_ExAddStraftat:20-21, cm_ExAddStraftat:97); the crime id counter has already advanced.
 - Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat:26-43).
-- Callers of the claim: he_AllocProzess passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices.
+- Callers of the claim: he_AllocProzess passes its action id. cut_ChkProzess and he_ClearEntityActions send the release. Those files belong to other slices.

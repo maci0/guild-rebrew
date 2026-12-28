@@ -110,7 +110,7 @@
     "reason": "Advances an LCG word held in the caller's record (rng[1]) and returns a float in [0,1); the generator state belongs to the caller."
   },
   {
-    "functions": ["gm_NotifyHochzeit"],
+    "functions": ["cut_ChkHochzeit"],
     "verdict": "part-of",
     "machine": "action-courtship",
     "reason": "Wedding cutscene (type 6) notify callback: tells the couple and every other dynasty of the wedding; if it cannot go ahead it clears the engagement bit 0x40000 at +0x1c8 on both."

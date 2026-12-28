@@ -99,7 +99,7 @@
     "functions": ["ai_SelectRandomTorture"],
     "verdict": "part-of",
     "machine": "cut-prozess-ai-choice",
-    "reason": "Returns a random torture instrument index 0 to 6, which cut_HandleProzessEvent stores as the computer accuser's choice at context +0x94."
+    "reason": "Returns a random torture instrument index 0 to 6, which cut_AIProzess stores as the computer accuser's choice at context +0x94."
   },
   {
     "functions": ["amt_SelectPlayerCsh"],
@@ -675,7 +675,7 @@
     "reason": "Builds an attack order (task 2) for a fighter against a target character from the equipped weapon kind, checking ammunition for throwing and firing weapons, and sends it with cm_SendUpdateCutsceneEntitySlot."
   },
   {
-    "functions": ["cut_BroadcastCutsceneNotice"],
+    "functions": ["cut_ChkPacht"],
     "verdict": "part-of",
     "machine": "cut-auction",
     "reason": "Notify callback of cutscene type 10 (auction): formats text 0x3fd9 for the auctioned item and sends it to every human participant."
@@ -816,13 +816,13 @@
     "reason": "Notify callback of fight cutscenes: checks both parties exist and differ, for a cart raid (flag 1) that the carts still hold goods, then sends both sides the message pair for raid, building attack (flag 2) or ambush (flag 4)."
   },
   {
-    "functions": ["cut_NotifyDuell"],
+    "functions": ["cut_ChkDuell"],
     "verdict": "part-of",
     "machine": "cut-duel",
     "reason": "Notify callback of the duel: refuses with a message when either side is busy or dead, otherwise tells the human participants about the challenge (text 0x11ca) and records crime 0x14 between the two."
   },
   {
-    "functions": ["cut_NotifyHinrichtung"],
+    "functions": ["cut_ChkHinrichtung"],
     "verdict": "part-of",
     "machine": "cut-hinrichtung",
     "reason": "Notify callback of the execution: tells the condemned (when byte +0x7d is 0 and he is human) text 0x11c5 and every other human participant text 0x11c8."
@@ -852,7 +852,7 @@
     "reason": "Hit by a cannon shot: stops the target's timer, takes 40 to 99 health, and unless the hit defeats it spawns blood and queues a random grab-arm or grab-belly animation."
   },
   {
-    "functions": ["cut_PlayHochzeitCutscene"],
+    "functions": ["cut_MainHochzeit"],
     "verdict": "machine",
     "machine": "cut-hochzeit-cutscene"
   },
@@ -992,7 +992,7 @@
     "reason": "Modal wait registered as frame handler that requests its level to close once cut_CurrentTick has advanced by the duration; skipped in skip mode."
   },
   {
-    "functions": ["cut_CheckDeathCutscene", "cut_PlayBirthCutscene", "gm_NotifyGeburt"],
+    "functions": ["cut_ChkTod", "cut_MainGeburt", "cut_ChkGeburt"],
     "verdict": "machine",
     "machine": "cut-birth-cutscene"
   },

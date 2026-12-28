@@ -456,7 +456,7 @@ instruction, and edition differences.
 ### [Event 0x85: automatic building tour](machines/actions/action-event-0x85.md)
 
 - GOLD 0x00568000, GOLDTL 0x005703b0 and GOLDDETL 0x00556370 are RELOC with the same size.
-- The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_PlayBirthCutscene, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn:126 and cut_PlayBirthCutscene:74.
+- The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_MainGeburt, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn:126 and cut_MainGeburt:74.
 - Externally written -1 or -2 also free the record (he_RunEvent0x85:50); no writer was found in this slice.
 - he_StartEvent0x85 sets +0x52 to gm_GameTime with the short at +0x56 = 7 and +0x58 = 0 (he_StartEvent0x85:4).
 
@@ -2389,7 +2389,7 @@ instruction, and edition differences.
 
 - msx_RestoreMusicVolume tests only msx_MusicEnabled, not the frequency.
 - msx_PlayOrFadeTrack is the same body without the override flag and the ambient switch.
-- msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_RunProzess, cut_PlayHinrichtung, cut_RunAuction (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_PlayHochzeitCutscene, cut_RunPleiteCutscene, cut_PlayDeathCutscene, he_RunSensenmann, and with track 0 he_salon_scenes and cut_RunOfficeSessions.
+- msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_MainProzess, cut_MainHinrichtung, cut_MainPacht (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_MainHochzeit, cut_MainPleite, cut_MainTod, he_RunSensenmann, and with track 0 he_salon_scenes and cut_MainSitzung.
 - The scheduler skips its location check while tp_msx_CurrentTrack == tp_msx_MusicTrack.
 
 ### [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md)
@@ -3027,7 +3027,7 @@ instruction, and edition differences.
 - On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (cm_ExAddStraftat:14-18).
 - When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (cm_ExAddStraftat:20-21, cm_ExAddStraftat:97); the crime id counter has already advanced.
 - Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat:26-43).
-- Callers of the claim: he_AllocProzess passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices.
+- Callers of the claim: he_AllocProzess passes its action id. cut_ChkProzess and he_ClearEntityActions send the release. Those files belong to other slices.
 
 ### [System message dispatch (command 0x20)](machines/commands/cm-ex-sysmessage.md)
 
@@ -3158,19 +3158,19 @@ instruction, and edition differences.
 
 - The movement and attack steps of a single fighter are described in combat-unit-task, the frame update in ui-d2-combat-turn-frame.
 - Before the loop the function rolls gm_RandomMod(100) to start ambient track Kampfathmo_1 (roll < 50) or Kampfathmo_2, refreshes the context characters, builds the combat HUD and clears the pause flag (cut_RunTacticalCombat:9-20). A set cut_CombatResolved ends the loop at the top of a frame before the pause key and the picture are handled (cut_RunTacticalCombat:22).
-- Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (cut_InitCutsceneRegistry), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene:3).
+- Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (cut_Open), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene:3).
 
 ### [Bid of a computer character](machines/cutscenes/cut-auction-ai-bid.md)
 
-- The result is raised by its remainder modulo 32 (cut_HandleAuctionEvent:45); the model leaves this out.
-- The wealth share is rolled twice (cut_HandleAuctionEvent:31-32), once for the comparison and once for the value, so the final limit can differ a little from the compared one.
+- The result is raised by its remainder modulo 32 (cut_AIPacht:45); the model leaves this out.
+- The wealth share is rolled twice (cut_AIPacht:31-32), once for the comparison and once for the value, so the final limit can differ a little from the compared one.
 
 ### [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md)
 
-- cut_CheckDeathCutscene returns 1 when sim_GetPlayerHealth of the event's first entity is 0 or less, else 0 (cut_CheckDeathCutscene:3). It has no state of its own.
+- cut_ChkTod returns 1 when sim_GetPlayerHealth of the event's first entity is 0 or less, else 0 (cut_ChkTod:3). It has no state of its own.
 - The waits in the scene part pass no callback, so a right click only makes them return 1; the code then skips to the naming form instead of tearing down.
 - The name edit field gets limit argument 15 through d2_SetBildArgument, matching the 16 byte buffer.
-- When the frame loop ends or he_Event0x85Enabled is set before a name was confirmed, the name buffer holds an empty string if an empty name was tried before, otherwise uninitialised stack bytes, and that buffer is sent as the child's name (cut_PlayBirthCutscene:67-79).
+- When the frame loop ends or he_Event0x85Enabled is set before a name was confirmed, the name buffer holds an empty string if an empty name was tried before, otherwise uninitialised stack bytes, and that buffer is sent as the child's name (cut_MainGeburt:67-79).
 - _GEBURT variants: 0 or 1 when parent byte 9 and child byte 9 are both 0, 2 or 3 when only the child's is set, 4 or 5 when only the parent's is set, 6 or 7 when both are set. Text 0x1aae is used when the child's byte 9 is 0, 0x1aaf otherwise; byte 9 is the gender flag: the game text data words 0x1aae (_CUT_GEBURT+0) as the question for a son and 0x1aaf (_CUT_GEBURT+1) for a daughter, so a set byte 9 means female.
 
 ### [Carrying out a sentence](machines/cutscenes/cut-prozess-punishment.md)
@@ -3212,7 +3212,7 @@ instruction, and edition differences.
 - When a human accuser gets an office holder sentenced to level 4 or more, his mission counter 0x13 goes up (0x004debf1). Sentences 4, 6 and 8 (the three blocking terms) against an office holder also raise field +0x6c of the accuser's per dynasty record (table 0x85a0a0, 0xac bytes per entry, reached through gm_GetEntityTableEntry; 0x004ded07). Nothing in GOLDTL reads that field except the save and load code (ls_SaveDynamicEntities 0x51f398, loader 0x522cf6): a scan of every .text reference into the table and of the code after all 56 calls of gm_GetEntityTableEntry found no other access, so it is a saved statistic without effect on play.
 - If the defendant carries special object 0x22e, the relation between him and each of the three judges drops by 26 points, while that between the accuser and each judge rises by 26 (0x004df01b to 0x004df093), and the base sentence is one level lower (gm_CalcProzessBasePenalty:58). Object 0x22e is the Necromancer's Robe (Nekromantenrobe), read from the object prototype data and the game's text data; its help text promises a better standing with judge and assessors and a worse one with the prosecutor during a trial, reversed after it. It is the last product of building type 0x4a Churchyard, the top level of the line 0x48 Graveyard, 0x49 God's Acre, 0x4a Churchyard (gm_ProducerInitDataTable:72, gm_DefaultBuildingItems:33), it is one of the ten protective objects the AI buys (am_PssblUseObjSicherheit:19), and an AI assessor deciding a vote shifts 0.1 of favour from the accuser to a defendant who carries it (ai_ShouldAcquitTrial:24). gm_HasActiveSpecialObject counts it only while its use counter at +0x21 is nonzero.
 - The votes of the assessors are read from the two answer slots directly after the judge (0x004de998, 0x004dea60), so the parties must stay in their usual order.
-- The final cleanup releases one sample bank twice and another one never (0x004df19a, cut_RunProzess:908). Native code and C agree.
+- The final cleanup releases one sample bank twice and another one never (0x004df19a, cut_MainProzess:908). Native code and C agree.
 
 ### [Cutscene queue scheduler](machines/cutscenes/cut-cutscene-scheduler.md)
 
@@ -3242,7 +3242,7 @@ instruction, and edition differences.
 
 ### [Duel (Duell)](machines/cutscenes/cut-duel.md)
 
-- Computer duellists cheat in one of five cases. In later rounds they shoot about half of the time, taunt about a third and dodge otherwise (cut_SelectDuellResponse:6-21).
+- Computer duellists cheat in one of five cases. In later rounds they shoot about half of the time, taunt about a third and dodge otherwise (cut_AIDuell:6-21).
 - A cheater's early shot can already end the duel. The flag for a finished duel is cleared after the paces (0x004e0d04), so the first round is still played.
 - Mechanics of the health added after the duel, checked in native code (0x004e0f38 to 0x004e0f5e, factor 5.0 at 0x664e78): each hit in cut_ResolveDuelShot (RELOC) adds its damage percentage n (15 to 44, or 5 to 19 with reduced damage) to a byte counter per fighter and takes max health * n / 100 at once through gm_ApplyEntityHealthDelta. After the duel a fighter who did not cheat gets 5 * (counter & 0xff) back through gm_ApplyEntityHealthDelta and text 0x111e; a fighter who cheated gets text 0x1120 or 0x1121 and nothing. The refund is the doctor's treatment, read from the game's text data (Text_J_Duell): 0x111e "The doctor heals some of the wounds", 0x111f the doctor finds no injuries, 0x1120 the doctor refuses to treat the wounds because of cheating, 0x1121 a cheater who is not injured.
 
@@ -3254,7 +3254,7 @@ instruction, and edition differences.
 ### [Execution (Hinrichtung)](machines/cutscenes/cut-hinrichtung.md)
 
 - The order of the actors comes from the trial code, which puts the Catholic and the Protestant judge (gm_RichterKatholisch, gm_RichterEvangelisch) at places two and three. Their parts in this scene are inferred from the script arguments.
-- Rain is created only for weather 1 but removed for weather 1 and 2 (cut_PlayHinrichtung:99).
+- Rain is created only for weather 1 but removed for weather 1 and 2 (cut_MainHinrichtung:99).
 
 ### [Give up, attack or flee (turn-based party AI)](machines/cutscenes/cut-combat-team-ai.md)
 
@@ -3296,14 +3296,14 @@ instruction, and edition differences.
 ### [Playing one cutscene](machines/cutscenes/cut-execute-cutscene.md)
 
 - The shipped code at 0x004e5b86 (cut_ExecuteCutscene:130) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
-- The handler table is filled in cut_InitCutsceneRegistry:9-49.
+- The handler table is filled in cut_Open:9-27.
 - cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision.
 
 ### [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.md)
 
 - In the GOLD edition the second button has the number 0 instead of 2 (GOLD.CUT_OK_ACTION:1).
 - The offered instruments are a shuffled list; the model continues from the first one instead.
-- The plea also stores the health of the defendant for the torture that may follow (cut_PromptProzessChoice:29).
+- The plea also stores the health of the defendant for the torture that may follow (cut_RoundProzess:29).
 
 ### [Selecting fighters with the mouse](machines/cutscenes/cut-combat-selection-box.md)
 
@@ -3312,7 +3312,7 @@ instruction, and edition differences.
 
 ### [Summons to court](machines/cutscenes/cut-prozess-notify.md)
 
-- The check of the defendant looks at the blocked byte of the accuser by mistake (cut_NotifyProzess:39). A blocked defendant is therefore not noticed. The shipped code does the same.
+- The check of the defendant looks at the blocked byte of the accuser by mistake (cut_ChkProzess:39). A blocked defendant is therefore not noticed. The shipped code does the same.
 - The text 0x11d7 is appended to every summons.
 
 ### [Task mix of a computer-led party](machines/cutscenes/cut-combat-team-mode-assignment.md)
@@ -3326,7 +3326,7 @@ instruction, and edition differences.
 
 ### [Toby test cutscene](machines/cutscenes/cut-toby-cutscene.md)
 
-- The registration in cut_InitCutsceneRegistry:9 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.
+- The registration in cut_Open:9 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.
 - The scene is not reachable in GOLDTL. Cutscene entries are created only from packets sent through cm_EnqueueStagedPacket (0x004c5980; cm_RequestCreateCutscene 0x004c59b0 has no caller). All 21 call sites were read and every one sets a nonzero type at +8: 1 (main_RunGameLoop), 2 (he_RunProzess), 3 (raids, attacks, patrols, d2_BroadcastCutscene0xa2), 4 (duel, debug hotkey 0x00535f02), 5 (executions, Prozess punishment), 6 (courtship 0x0054d5ed, debug hotkey 0x00536416), 7 (births), 8 (character death), 0xa (Pacht), and 4 to 0xa from d2_RunTheatreCutscenePicker. Type 0 could only come back from a savegame entry. Who Toby is cannot be read from the code: the only trace is the scene file name cutscene_toby.ed3.
 
 ### [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md)
@@ -3343,7 +3343,7 @@ instruction, and edition differences.
 
 - After his own turn in the one-by-one mode the host keeps answering for computer characters; the model folds this into the wait-all state.
 - The random seed is saved at the start and restored at the end (0x004e595e), so thinking time does not change the story.
-- A network game whose event type table byte (he_EventCallbacks +0xc) is neither 0 nor 1, or a game with neither mode flag 8 nor 4 in gm_ClientModeFlags, asks nobody and goes straight to the counter increment (0x004e5362, 0x004e562a). cut_InitCutsceneRegistry registers only 0 and 1 (1 for types 3 and 10), so the first case does not occur; the model has no transition for either.
+- A network game whose event type table byte (he_EventCallbacks +0xc) is neither 0 nor 1, or a game with neither mode flag 8 nor 4 in gm_ClientModeFlags, asks nobody and goes straight to the counter increment (0x004e5362, 0x004e562a). cut_Open registers only 0 and 1 (1 for types 3 and 10), so the first case does not occur; the model has no transition for either.
 - Types without an AI handler (combat type 3 among them) skip the AI call; the computer participant's slot is still marked done and, in network games, sent.
 
 ### [Vote of one council member](machines/cutscenes/cut-office-session-turn.md)
@@ -4843,7 +4843,7 @@ instruction, and edition differences.
 
 - gm_TryRecordCrime is the Gold edition body of the same function (GOLD 0x004f2e30, name inferred). It differs only in how the time stamp is copied and in reading the 0.5 from a global double.
 - The Straftat record itself and its later states are documented in gs-straftat-record-state (offices slice). The record is created with field h = 1, which that machine treats as active.
-- Callers pass the deed kind as law index, for example 4 insult (action 0x47, HE_BELEIDIGUNG), 0x16 blackmail (action 0x45, HE_ERPRESSUNG), 0x14 duel (cut_NotifyDuell), 0xe loan (param is a loan figure), 0x13 threat (action 0x2e, HE_DROHEN) and 0x1c from action 0x9d.
+- Callers pass the deed kind as law index, for example 4 insult (action 0x47, HE_BELEIDIGUNG), 0x16 blackmail (action 0x45, HE_ERPRESSUNG), 0x14 duel (cut_ChkDuell), 0xe loan (param is a loan figure), 0x13 threat (action 0x2e, HE_DROHEN) and 0x1c from action 0x9d.
 - Special object 0x22a is the Skull Candle (Schaedelkerze), read from the object prototype data and the game's text data; its help text says it works for 2 years. It is a craftable item of the producer group with target 0x2db, the occult market stall (gm_ProducerInitDataTable:68, beside 0x228 to 0x22e) and one of the ten protective objects the AI buys in am_PssblUseObjSicherheit (am_PssblUseObjSicherheit:20).
 - The function name gm_CalcCrimeReportChance suggests a report chance, but a higher value makes the drop more likely; it is modelled as the chance to stay unnoticed.
 
@@ -5010,7 +5010,7 @@ instruction, and edition differences.
 
 ### [Mission deed counter](machines/game-rules/mission-action-counter.md)
 
-- Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_RunProzess (0x13), d2_ShowCombatEndCutscene for the defender (0x1c), cut_PlayHochzeitCutscene for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).
+- Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_MainProzess (0x13), d2_ShowCombatEndCutscene for the defender (0x1c), cut_MainHochzeit for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).
 - Named non counting kinds in the source: HAS_THREE_FULLY_EQUIPPED_BUILDINGS, CHECK_SECONDARY_AMOUNT_THRESHOLD, HAS_MIN_ENTITY_GOLD, HAS_THREE_TYPE7_ENTITIES, HAS_THREE_ENTITY_HOLDINGS, HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP.
 
 ### [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md)
@@ -5080,7 +5080,7 @@ instruction, and edition differences.
 
 - The table is named "age weights" but indexed by the number of living children (0 to 4).
 - When the husband is of kind 6 or 7 the limit is checked again on his family slots 3 to 7, with a limit of five.
-- Byte +0x1b1 is the block counter changed by cm_SendBlockCharacter (command cmdt_MODIFY_STAMINA, applied by cm_ExModifyStamina cm_ExModifyStamina:1): a court sentence sets it to 1, 2, 3 or 0xff (cut_ExecuteProzessPunishment:72-90), kidnapping to 5 (he_RunEntfuehren:182), ransom or release subtracts it back to 0 (he_RunLoesegeld:67). Flag 0x40000 of +0x1c8 marks an engaged person: set on both partners by he_RunWerbung:142-143, cleared at the wedding (cut_PlayHochzeitCutscene:29-30) or when the courtship breaks (he_RunWerbung:300,308).
+- Byte +0x1b1 is the block counter changed by cm_SendBlockCharacter (command cmdt_MODIFY_STAMINA, applied by cm_ExModifyStamina cm_ExModifyStamina:1): a court sentence sets it to 1, 2, 3 or 0xff (cut_ExecuteProzessPunishment:72-90), kidnapping to 5 (he_RunEntfuehren:182), ransom or release subtracts it back to 0 (he_RunLoesegeld:67). Flag 0x40000 of +0x1c8 marks an engaged person: set on both partners by he_RunWerbung:142-143, cleared at the wedding (cut_MainHochzeit:29-30) or when the courtship breaks (he_RunWerbung:300,308).
 - The last argument of cm_RequestAllocSpieler is the gender of the child: 2 lets gm_AllocSpieler roll it with gm_RandomMod(2), any other value is written to byte +9 (server gm_AllocSpieler, gm_AllocSpieler:236-240, SERVER 0x10018850 EXACT). The first child of a player family therefore gets the gender of the player parent.
 - Kind of the new record: see entity-kind-lifecycle.
 - fertility = -25 stands for the random result rand01 * -0.5 (between -0.5 and 0).
@@ -5573,10 +5573,10 @@ instruction, and edition differences.
 
 - gs_RemoveStraftat lowers a positive count first. A nonzero count without force returns 2. Then a state other than 1 returns 1 unless the removal is forced and the state is not 0.
 - The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GOLDTL 0x004f4f60), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime:71, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.
-- Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, am_ExecAblassKaufen, lc_KircheAblass, lc_KircheBeichte) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
+- Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, am_ExecAblassKaufen, lc_KircheAblass, lc_KircheBeichte) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_MainProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
 - cm_ExKillStraftat maps the result: 0 sets the output byte to 1 and returns 0; 1, 2 and 3 are returned unchanged.
 - cm_PruneCompletedStraftaten waits for the last command after every 32 removals.
-- gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_RunProzess uses it with the action id to get the crimes of a trial.
+- gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_MainProzess uses it with the action id to get the crimes of a trial.
 - cm_InitCrimeRecords sets all 512 records to free and the id counter to 0.
 - ls_LoadCrimeRecords also writes the state: it reads every record, state included, from the save game, so a loaded record can start in any state.
 - The cm_ files are candidates of the commands slice. They are sources here because they write the same state field.
@@ -5585,7 +5585,7 @@ instruction, and edition differences.
 
 - Groups are processed in the fixed order 6, 5, 4, 3, 2, 1. Once one group needs a session, AI no longer resolves lower groups in this call, even if they involve no human.
 - The applicant scan walks the character table from its type byte (+2), so the tested byte is +0x168 (applied office) and the blocking byte is +0x1b1. Byte +0x1b1 is the block counter of a jailed or kidnapped character, changed by cm_SendBlockCharacter and applied by cm_ExModifyStamina (cm_ExModifyStamina:1; set by cut_ExecuteProzessPunishment:72-90 and he_RunEntfuehren:182). A nonzero value excludes the character from voting and from the human test.
-- amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_RunOfficeSessions uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (amt_GetGroupVacancyFlags:1) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and ls_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.
+- amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_MainSitzung uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (amt_GetGroupVacancyFlags:1) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and ls_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.
 - amt_IsCandidateInOffice(group, slot) applies that motion test to a single slot.
 - amt_ProcessOfficeElections: GOLD 0x004e8160, GOLDDE 0x004e8160, GOLDTL 0x004e9ee0 and GOLDDETL 0x004d6330.
 
@@ -5714,9 +5714,9 @@ instruction, and edition differences.
 ### [Start of a court trial (Prozess)](machines/offices/gs-court-trial-start.md)
 
 - Callers: d2_RunBeweiseSichtenDialog and d2_RunBeweiseDetailsTrialDialog with mode 0, d2_RunBeweiseSichtenAltDialog and d2_RunBeweiseDetailsAltTrialDialog with mode 1.
-- Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog:13-43), and prvc_FolterVortaeuschen requires office 0x11 (prvc_FolterVortaeuschen:8). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).
+- Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog:13-43), and prvc_FolterVortaeuschen requires office 0x11 (prvc_FolterVortaeuschen:8). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_MainProzess (cutscenes slice).
 - The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial:74-79).
-- The trial itself is cut_RunProzess in the cutscenes slice and he-start-court-trial in the actions slice.
+- The trial itself is cut_MainProzess in the cutscenes slice and he-start-court-trial in the actions slice.
 
 ### [Starting office holders of a new game](machines/offices/amt-office-holders-init.md)
 
@@ -8163,7 +8163,7 @@ instruction, and edition differences.
 - Read from the GOLDTL listing and decompile of 0x005d0660 to 0x005d1785; the C body was used for names only.
 - The person shown never changes inside this function. A click on a relative opens d2_ShowSpielerInfoDialog for that relative; it does not move the tree.
 - In mode 0xa (bit 8) the dialog ends only through d2_DialogCloseRequested. main_RunFrameLoop (RELOC, main_RunFrameLoop:87) treats it as a count of nested dialog loops to end: each loop call with a nonzero value decrements it and returns 0. d2_ShowSpielerInfoDialog (0x005d1790, RELOC) sets 1 on a right click, which ends only the sheet, and 2 after the player confirms text 0x1f51 and cm_SendChangePlayerIdentity is sent (d2_ShowSpielerInfoDialog:354-361), which ends the sheet and then the tree.
-- Callers: main_RunFrameLoop passes mode 0x11 and frame mask 0x657c7 for the HUD button, cut_PlayDeathCutscene passes mode 0xa.
+- Callers: main_RunFrameLoop passes mode 0x11 and frame mask 0x657c7 for the HUD button, cut_MainTod passes mode 0xa.
 - The tree layout code 0x005d0730 to 0x005d15f1 was read from the decompile only. Its coordinates are not modeled. Which relatives the lists hold (parents, siblings, children) is inferred from the row layout and is not named in the code.
 - The partner at +0x5c is drawn only when neither record has bit 0x40000 in the flags at +0x1c8. Bottom row records need byte +2 at most 9 (compare at 0x005d08a1).
 - GOLD 0x005c42a0 is 4542 bytes against 4389 here. It has the calls, conditional branches and strings of GOLDTL in the same order, lacks one unconditional jump and uses the GOLD helper names. The extra bytes are data moves and address arithmetic (522 mov or lea instructions against 485), not calls or branches.

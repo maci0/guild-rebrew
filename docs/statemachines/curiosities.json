@@ -262,7 +262,7 @@
     "category": "odd",
     "machine": "cut-duel",
     "text": "A computer duellist turns early (cheats) in about one duel in five. After the duel the doctor gives an honest fighter back 5 health per damage point he took, but refuses to treat a cheater, whose only reward is a remark about the cheating.",
-    "evidence": ["cut_SelectDuellResponse:6", "GOLDTL 0x004e0f4a", "GOLDTL 0x004e0fb4"],
+    "evidence": ["cut_AIDuell:6", "GOLDTL 0x004e0f4a", "GOLDTL 0x004e0fb4"],
     "basis": "native"
   },
   {
@@ -1060,7 +1060,7 @@
     "category": "odd",
     "machine": "cut-birth-cutscene",
     "text": "The birth scene draws a game random number for each cry. If input interrupts either of the two waits before the cries, the loop and its draws are skipped.",
-    "evidence": ["GOLDTL 0x004e2890", "cut_PlayBirthCutscene:31", "cut_PlayBirthCutscene:46"],
+    "evidence": ["GOLDTL 0x004e2890", "cut_MainGeburt:31", "cut_MainGeburt:46"],
     "basis": "source"
   },
   {
@@ -1382,7 +1382,7 @@
     "category": "bug",
     "machine": "cut-hochzeit-cutscene",
     "text": "The wedding waits while each voice is reported playing. With no sound driver the voice check always reports playing, so at the first voice the scene can advance only through the input exit.",
-    "evidence": ["GOLDTL 0x004e2090", "GOLDTL 0x00423460", "cut_PlayHochzeitCutscene:59", "sb_IsSamplePlaying:9"],
+    "evidence": ["GOLDTL 0x004e2090", "GOLDTL 0x00423460", "cut_MainHochzeit:59", "sb_IsSamplePlaying:9"],
     "basis": "source"
   },
   {

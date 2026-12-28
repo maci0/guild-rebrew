@@ -74,7 +74,7 @@
     {
       "id": "format",
       "label": "gs_FormatStraftatText(out, record, times)",
-      "doc": "cut_RunProzess asks for the wording of one charge."
+      "doc": "cut_MainProzess asks for the wording of one charge."
     }
   ],
   "initial": "idle",

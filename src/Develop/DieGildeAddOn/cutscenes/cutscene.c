@@ -448,7 +448,7 @@ void d2_UpdateVoteTallyMarkers(int unused, int resetMarkers, int voteRowIndex)
 }
 #endif
 
-/* --- cut_RunOfficeSessions.c --- */
+/* --- cut_MainSitzung.c --- */
 
 /* Entity record as this function reads it. */
 typedef struct {
@@ -529,7 +529,7 @@ void d2_AddPageCounterElement(int a1, void* ctx);
 /* ADDRESS: GOLDDETL 0x004c7160 */
 /* ADDRESS: GOLDDE 0x004d8e20 */
 /* ADDRESS: GOLD 0x004d8e20 */
-void cut_RunOfficeSessions(char* event)
+void cut_MainSitzung(char* event)
 {
 	/* Declared before the string tables: the native body emits these six
 	   stores scattered into the fill stalls of the sitzung copies. */
@@ -1385,14 +1385,14 @@ int cut_ShowSessionDialog(int officeKey, unsigned short* referenceId, int* entit
 	return result;
 }
 
-/* --- cut_HandleOfficeSessionStep.c --- */
+/* --- cut_RoundSitzung.c --- */
 
 /* ADDRESS: GOLD 0x4dada0 */
 
 /* ADDRESS: GOLDDETL 0x004c90c0 */
 /* ADDRESS: GOLD 0x004dada0 */
 /* ADDRESS: GOLDDE 0x004dada0 */
-void cut_HandleOfficeSessionStep(char* o, int* m)
+void cut_RoundSitzung(char* o, int* m)
 {
 	char* a;
 	char* p;
@@ -1432,7 +1432,7 @@ void cut_HandleOfficeSessionStep(char* o, int* m)
 	}
 }
 
-/* --- cut_HandleOfficeSessionEvent.c --- */
+/* --- cut_AISitzung.c --- */
 int sprintf(char* buf, const char* fmt, ...);
 
 int ai_CompareOfficeCandidates(
@@ -1446,7 +1446,7 @@ int ai_CompareOfficeCandidates(
 /* ADDRESS: GOLD 0x004dae90 */
 /* ADDRESS: GOLDDETL 0x004c91b0 */
 /* ADDRESS: GOLDDE 0x004dae90 */
-void cut_HandleOfficeSessionEvent(char* obj, int* request)
+void cut_AISitzung(char* obj, int* request)
 {
 	char* entity;
 	char* firstEntity;
@@ -1502,7 +1502,7 @@ void cut_HandleOfficeSessionEvent(char* obj, int* request)
 	}
 }
 
-/* --- cut_NotifyProzess.c --- */
+/* --- cut_ChkProzess.c --- */
 
 struct unit;
 struct unit* he_StartHandlungSearch(int, ...);
@@ -1513,7 +1513,7 @@ void he_SendCmdMessage(int*, char*, char*, char*);
 /* ADDRESS: GOLDTL 0x004dc7d0 */
 /* ADDRESS: GOLDDETL 0x004c92a0 */
 /* ADDRESS: GOLDDE 0x004daf80 */
-int cut_NotifyProzess(char* cmd)
+int cut_ChkProzess(char* cmd)
 {
 	ENTITY_SLOT* a;
 	ENTITY_SLOT* b;
@@ -1726,7 +1726,7 @@ int cut_NotifyProzess(char* cmd)
 	return 0;
 }
 
-/* --- cut_RunProzess.c --- */
+/* --- cut_MainProzess.c --- */
 int d3snd_PlaySoundEffectIfAllowed(int a1, int a2, char* name, int mode);
 #if !defined(REBREW_GOLD)
 int cut_rnd(int straftat_zahl);
@@ -1790,7 +1790,7 @@ typedef struct TrialLaw {
 /* ADDRESS: GOLDTL 0x004dcf50 */
 /* ADDRESS: GOLD 0x004db700 */
 /* ADDRESS: GOLDDE 0x004db700 */
-void cut_RunProzess(char* event_arg)
+void cut_MainProzess(char* event_arg)
 {
 	int event;
 	CMsg msg;
@@ -2707,7 +2707,7 @@ void cut_RunProzess(char* event_arg)
 void* cut_FindLowestIdFlaggedCutscene(void);
 #endif
 
-/* --- cut_PromptProzessChoice.c --- */
+/* --- cut_RoundProzess.c --- */
 
 void gm_GenerateShuffledIndices(unsigned char, int*);
 int gm_CalcProzessBasePenalty(char*);
@@ -2717,7 +2717,7 @@ void d2_SetElementEnabled(int, int);
 /* ADDRESS: GOLDTL 0x004df1b0 */
 /* ADDRESS: GOLDDETL 0x004cbc80 */
 /* ADDRESS: GOLDDE 0x004dd960 */
-void cut_PromptProzessChoice(char* participant, int* action)
+void cut_RoundProzess(char* participant, int* action)
 {
 	/* Reference allocator order needs extra register candidates here. */
 	register int _dummy_19 = 0;
@@ -2754,7 +2754,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 		*(int*) (participant + 0x94) = 0;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_PromptProzessChoice, cut_EventLoopFlags)) {
+		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2782,7 +2782,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 		*(int*) (participant + 0x94) = 0;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_PromptProzessChoice, cut_EventLoopFlags)) {
+		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2817,7 +2817,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 		*(int*) (participant + 0x94) = order[cut_rnd(3)];
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_PromptProzessChoice, cut_EventLoopFlags)) {
+		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2845,7 +2845,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 		*(int*) (participant + 0x94) = 0;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_PromptProzessChoice, cut_EventLoopFlags)) {
+		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2874,7 +2874,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 		*(int*) (participant + 0x94) = 0;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_PromptProzessChoice, cut_EventLoopFlags)) {
+		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2905,7 +2905,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 		*(int*) (participant + 0x94) = 1;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_PromptProzessChoice, cut_EventLoopFlags)) {
+		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2956,7 +2956,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 		d2_MouseInputTables.d2_DialogButtonAction = -1;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_PromptProzessChoice, cut_EventLoopFlags)) {
+		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2978,7 +2978,7 @@ void cut_PromptProzessChoice(char* participant, int* action)
 	}
 }
 
-/* --- cut_HandleProzessEvent.c --- */
+/* --- cut_AIProzess.c --- */
 
 int ai_ShouldConfessTrialTorture(int*);
 int ai_SelectRandomTorture(int*);
@@ -2989,7 +2989,7 @@ int ai_ChooseProzessSentence(char*, int*);
 /* ADDRESS: GOLD 0x004de340 */
 /* ADDRESS: GOLDDETL 0x004cc670 */
 /* ADDRESS: GOLDDE 0x004de340 */
-void cut_HandleProzessEvent(char* context, int* ev)
+void cut_AIProzess(char* context, int* ev)
 {
 	char* e;
 
@@ -3797,7 +3797,7 @@ fail:
 	return;
 }
 
-/* --- cut_NotifyDuell.c --- */
+/* --- cut_ChkDuell.c --- */
 
 typedef struct Ent {
 	unsigned short id;
@@ -3821,7 +3821,7 @@ typedef struct DuelCmd {
 /* ADDRESS: GOLDDETL 0x004cdd50 */
 /* ADDRESS: GOLD 0x004dfa20 */
 /* ADDRESS: GOLDDE 0x004dfa20 */
-int cut_NotifyDuell(char* event)
+int cut_ChkDuell(char* event)
 {
 	DuelCmd* cmd;
 	char buf[0x200];
@@ -4007,11 +4007,11 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 	d2_DestroyForm(h);
 }
 
-/* --- cut_SelectDuellResponse.c --- */
+/* --- cut_AIDuell.c --- */
 
 /* ADDRESS: GOLDDETL 0x004ce2b0 */
 /* ADDRESS: GOLDDE 0x004dff80 */
-void cut_SelectDuellResponse(char* state)
+void cut_AIDuell(char* state)
 {
 	int r;
 
@@ -4041,7 +4041,7 @@ void cut_SelectDuellResponse(char* state)
 /* ADDRESS: GOLDTL 0x004e1900 */
 /* ADDRESS: GOLDDETL 0x004ce320 */
 /* ADDRESS: GOLDDE 0x004dfff0 */
-void d2_RunDuellPromptDialog(void)
+void cut_RoundDuell(void)
 {
 	if (cut_DuelTurnCounter == 0) {
 		((void (*)(void)) d2_PromptDuellCheatDialog)();
@@ -4051,13 +4051,13 @@ void d2_RunDuellPromptDialog(void)
 	}
 }
 
-/* --- cut_RunTobyCutscene.c --- */
+/* --- cut_MainTest.c --- */
 
 /* ADDRESS: GOLD 0x004e0010 */
 /* ADDRESS: GOLDTL 0x004e1920 */
 /* ADDRESS: GOLDDETL 0x004ce340 */
 /* ADDRESS: GOLDDE 0x004e0010 */
-void cut_RunTobyCutscene(char* cutscene)
+void cut_MainTest(char* cutscene)
 {
 	cut_StartSceneCutscene("cutscene_toby.ed3");
 	cut_RunTurnRound((unsigned char*) cutscene, 0);
@@ -4074,13 +4074,13 @@ void cut_NoopTobyCutsceneStep(void)
 }
 #endif
 
-/* --- cut_NotifyHinrichtung.c --- */
+/* --- cut_ChkHinrichtung.c --- */
 
 /* ADDRESS: GOLD 0x004e0040 */
 /* ADDRESS: GOLDTL 0x004e1960 */
 /* ADDRESS: GOLDDETL 0x004ce370 */
 /* ADDRESS: GOLDDE 0x004e0040 */
-int cut_NotifyHinrichtung(char* x)
+int cut_ChkHinrichtung(char* x)
 {
 	char buf[0x200];
 	char* a;
@@ -4120,7 +4120,7 @@ int cut_NotifyHinrichtung(char* x)
 	return 1;
 }
 
-/* --- cut_PlayHinrichtung.c --- */
+/* --- cut_MainHinrichtung.c --- */
 
 struct CHARACTER_PORTRAIT_SPEC;
 
@@ -4138,7 +4138,7 @@ void d3_DestroySkyLayer(void);
 /* ADDRESS: GOLDDETL 0x004ce510 */
 /* ADDRESS: GOLD 0x004e01e0 */
 /* ADDRESS: GOLDDE 0x004e01e0 */
-void cut_PlayHinrichtung(char* eventRecord_arg)
+void cut_MainHinrichtung(char* eventRecord_arg)
 {
 	int eventRecord;
 	unsigned int mode;
@@ -4246,14 +4246,14 @@ void cut_PlayHinrichtung(char* eventRecord_arg)
 	msx_RestoreMusicIfAllowed();
 }
 
-/* --- gm_NotifyHochzeit.c --- */
+/* --- cut_ChkHochzeit.c --- */
 /* Owned (both targets) by src/Develop/DieGildeAddOn/game/he_SetActionSubject.c. */
 
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004ce8b0 */
 /* ADDRESS: GOLDDE 0x004e0580 */
-int gm_NotifyHochzeit(char* event)
+int cut_ChkHochzeit(char* event)
 {
 	char buf[0x200];
 	ENTITY_SLOT* e1;
@@ -4330,7 +4330,7 @@ int cut_ReleaseSceneContexts(int* scene)
 	return 1;
 }
 
-/* --- cut_PlayHochzeitCutscene.c --- */
+/* --- cut_MainHochzeit.c --- */
 
 int cut_WaitForTimeoutOrInput(int, int, int);
 int d3snd_PlaySoundEffectIfAllowed(int, int, char*, int);
@@ -4340,7 +4340,7 @@ int cut_WaitForScriptOrInput(int, void*, int*);
 /* ADDRESS: GOLDTL 0x004e2090 */
 /* ADDRESS: GOLDDETL 0x004ceaa0 */
 /* ADDRESS: GOLDDE 0x004e0770 */
-void cut_PlayHochzeitCutscene(char* event_arg)
+void cut_MainHochzeit(char* event_arg)
 {
 	int event;
 	ENTITY_SLOT* entity1;
@@ -4539,7 +4539,7 @@ float sim_GetPlayerHealth(char*);
 /* ADDRESS: GOLDTL 0x004e27b0 */
 /* ADDRESS: GOLDDETL 0x004cf1c0 */
 /* ADDRESS: GOLDDE 0x004e0e90 */
-int gm_NotifyGeburt(char* event)
+int cut_ChkGeburt(char* event)
 {
 	char buf[0x200];
 	char* parent;
@@ -4567,7 +4567,7 @@ int gm_NotifyGeburt(char* event)
 /* ADDRESS: GOLDTL 0x004e2890 */
 /* ADDRESS: GOLDDETL 0x004cf2a0 */
 /* ADDRESS: GOLDDE 0x004e0f70 */
-void cut_PlayBirthCutscene(char* event)
+void cut_MainGeburt(char* event)
 {
 	char buf[0x10];
 	char* parent;
@@ -4663,7 +4663,7 @@ void cut_PlayBirthCutscene(char* event)
 /* ADDRESS: GOLDTL 0x004e2b40 */
 /* ADDRESS: GOLDDETL 0x004cf550 */
 /* ADDRESS: GOLDDE 0x004e1220 */
-int cut_CheckDeathCutscene(char* event)
+int cut_ChkTod(char* event)
 {
 	if (sim_GetPlayerHealth(gm_LookupEntityRecordById(*(int*) (event + 0x34))) > 0.0f) {
 		return 0;
@@ -4671,7 +4671,7 @@ int cut_CheckDeathCutscene(char* event)
 	return 1;
 }
 
-/* --- cut_PlayDeathCutscene.c --- */
+/* --- cut_MainTod.c --- */
 extern void main_RunGameLoop(int skipBuildingInit);
 /* TOD cutscene setup handler, 0x4e2b70..0x4e301e (1199 bytes).  Registered
  * with id 8 through cut_RegisterEventCallbacks at 0x4e7299; frame is a 0x23EC-byte local
@@ -4687,7 +4687,7 @@ void d3snd_StopTrackedVoices(void);
 /* ADDRESS: GOLD 0x004e1250 */
 /* ADDRESS: GOLDDETL 0x004cf580 */
 /* ADDRESS: GOLDDE 0x004e1250 */
-void cut_PlayDeathCutscene(char* arg)
+void cut_MainTod(char* arg)
 {
 	int yslot;
 	int xslot;
@@ -4839,7 +4839,7 @@ void cut_PlayDeathCutscene(char* arg)
 	cut_StartTick = 0;
 }
 
-/* --- cut_RunPleiteCutscene.c --- */
+/* --- cut_MainPleite.c --- */
 /* Pleite cutscene setup handler, 0x4e3020..0x4e32be (671 bytes).  Registered
  * with id 9 through cut_RegisterEventCallbacks at 0x4e72b9; frame is a 0x22D0-byte local
  * block with two `add esp,0x22D0; ret` exits at 0x4e329c/0x4e32a2 and
@@ -4855,7 +4855,7 @@ typedef struct {
 /* ADDRESS: GOLDDETL 0x004cfa30 */
 /* ADDRESS: GOLDDE 0x004e1700 */
 /* ADDRESS: GOLD 0x004e1700 */
-void cut_RunPleiteCutscene(char* arg)
+void cut_MainPleite(char* arg)
 {
 	int table[6];
 	PLEITE_CUTSCENE_FRAME f;
@@ -4940,7 +4940,7 @@ void cut_RunPleiteCutscene(char* arg)
 	}
 }
 
-/* --- cut_BroadcastCutsceneNotice.c --- */
+/* --- cut_ChkPacht.c --- */
 
 void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra);
 
@@ -4948,7 +4948,7 @@ void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra);
 /* ADDRESS: GOLDDETL 0x004cfcd0 */
 /* ADDRESS: GOLDDE 0x004e19a0 */
 /* ADDRESS: GOLD 0x004e19a0 */
-int cut_BroadcastCutsceneNotice(char* cutscene)
+int cut_ChkPacht(char* cutscene)
 {
 	char buf[0x200];
 	void* info;
@@ -4975,7 +4975,7 @@ int cut_BroadcastCutsceneNotice(char* cutscene)
 	return 1;
 }
 
-/* --- cut_RunAuction.c --- */
+/* --- cut_MainPacht.c --- */
 /* Auction house dialog. Opens the "Versteigerung" cutscene set, builds the
  * auctioneer and bidder actors, runs the bidding rounds and cleans the
  * scene up again. arg is the auction record: player at +0x30 (bidder
@@ -4986,7 +4986,7 @@ typedef struct {
 	unsigned char kind;
 	unsigned char unknown01[0x24c];
 } Building4e33a0;
-/* Bid block cut_RunTurnRound hands to cut_RunAuctionBidDialog as one int array. */
+/* Bid block cut_RunTurnRound hands to cut_RoundPacht as one int array. */
 typedef struct {
 	int states[8];  /* +0x00: bid per bidder, -1 when out */
 	int price;      /* +0x20: minimum bid */
@@ -5018,7 +5018,7 @@ void* cut_CreateCharacterIfActive(char* name, float* b);
 /* ADDRESS: GOLDTL 0x004e33a0 */
 /* ADDRESS: GOLDDETL 0x004cfdb0 */
 /* ADDRESS: GOLDDE 0x004e1a80 */
-void cut_RunAuction(char* arg_c)
+void cut_MainPacht(char* arg_c)
 {
 	int* arg;
 	int i;
@@ -5327,7 +5327,7 @@ void cut_RunAuction(char* arg_c)
 	msx_RestoreMusicIfAllowed();
 }
 
-/* --- cut_RunAuctionBidDialog.c --- */
+/* --- cut_RoundPacht.c --- */
 
 int gm_AccumulateTyped2(char*);
 void d2_ClampAmountToRange(int, int, int, int*);
@@ -5338,7 +5338,7 @@ int gm_ConvertUnitsToAmount(char*, unsigned char);
 /* ADDRESS: GOLD 0x004e24c0 */
 /* ADDRESS: GOLDDETL 0x004d07f0 */
 /* ADDRESS: GOLDDE 0x004e24c0 */
-void cut_RunAuctionBidDialog(char* a, int* b)
+void cut_RoundPacht(char* a, int* b)
 {
 	int i;
 	int val;
@@ -5390,7 +5390,7 @@ void cut_RunAuctionBidDialog(char* a, int* b)
 	bar = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 0x12c) / 2 - 8, 8, 0x12c, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(bar, 0x5dc, 1);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
-	while (main_RunFrameLoop((int) cut_RunAuctionBidDialog, cut_EventLoopFlags) != 0) {
+	while (main_RunFrameLoop((int) cut_RoundPacht, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(bar, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -5408,13 +5408,13 @@ void cut_RunAuctionBidDialog(char* a, int* b)
 	d2_DestroyForm(dlg);
 }
 
-/* --- cut_HandleAuctionEvent.c --- */
+/* --- cut_AIPacht.c --- */
 float cut_rndfloat(void);
 
 /* ADDRESS: GOLDTL 0x004e3ff0 */
 /* ADDRESS: GOLDDETL 0x004d0a00 */
 /* ADDRESS: GOLDDE 0x004e26d0 */
-void cut_HandleAuctionEvent(char* participant, int* bidCtx)
+void cut_AIPacht(char* participant, int* bidCtx)
 {
 	int i;
 	int val;
@@ -5521,7 +5521,7 @@ void d3_InflateUniverse(char);
 /* ADDRESS: GOLDTL 0x004e4180 */
 /* ADDRESS: GOLDDETL 0x004d0b90 */
 /* ADDRESS: GOLDDE 0x004e2860 */
-void he_RunSalonEvent(char* event)
+void cut_MainFest(char* event)
 {
 	int* m;
 	void* dyn;
@@ -8126,9 +8126,9 @@ struct CUTSCENE_EVENT_SLOT {
 	char rest[0x110];
 };
 
-void cut_HandleOfficeSessionEvent(char* obj, int* request);
+void cut_AISitzung(char* obj, int* request);
 
-void cut_RunAuctionBidDialog(char* a, int* b);
+void cut_RoundPacht(char* a, int* b);
 
 /* ADDRESS: GOLD 0x004e5730 */
 /* ADDRESS: GOLDTL 0x004e7160 */
@@ -8163,7 +8163,7 @@ void d2_NoOp(void);
 /* ADDRESS: GOLDTL 0x004e71a0 */
 /* ADDRESS: GOLDDETL 0x004d3940 */
 /* ADDRESS: GOLDDE 0x004e5770 */
-void cut_InitCutsceneRegistry(void)
+void cut_Open(void)
 {
 	int i;
 
@@ -8171,23 +8171,9 @@ void cut_InitCutsceneRegistry(void)
 	for (i = 0; i < 96; i++) {
 		((struct CUTSCENE_EVENT_SLOT*) cut_Cutscenes)[i].id = -1;
 	}
-	cut_RegisterEventCallbacks(0, cut_RunTobyCutscene, (void*) cut_NoopTobyCutsceneStep, 0, 0, 0);
-	cut_RegisterEventCallbacks(
-		1,
-		cut_RunOfficeSessions,
-		(void*) cut_HandleOfficeSessionStep,
-		(void*) cut_HandleOfficeSessionEvent,
-		0,
-		0
-	);
-	cut_RegisterEventCallbacks(
-		2,
-		cut_RunProzess,
-		(void*) cut_PromptProzessChoice,
-		(void*) cut_HandleProzessEvent,
-		cut_NotifyProzess,
-		0
-	);
+	cut_RegisterEventCallbacks(0, cut_MainTest, (void*) cut_NoopTobyCutsceneStep, 0, 0, 0);
+	cut_RegisterEventCallbacks(1, cut_MainSitzung, (void*) cut_RoundSitzung, (void*) cut_AISitzung, 0, 0);
+	cut_RegisterEventCallbacks(2, cut_MainProzess, (void*) cut_RoundProzess, (void*) cut_AIProzess, cut_ChkProzess, 0);
 	cut_RegisterEventCallbacks(
 		3,
 		cut_RunCombatCutscene,
@@ -8196,27 +8182,13 @@ void cut_InitCutsceneRegistry(void)
 		cut_NotifyCombatCutscene,
 		1
 	);
-	cut_RegisterEventCallbacks(
-		4,
-		cut_MainDuell,
-		(void*) d2_RunDuellPromptDialog,
-		(void*) cut_SelectDuellResponse,
-		cut_NotifyDuell,
-		0
-	);
-	cut_RegisterEventCallbacks(5, cut_PlayHinrichtung, 0, 0, cut_NotifyHinrichtung, 0);
-	cut_RegisterEventCallbacks(6, cut_PlayHochzeitCutscene, 0, 0, gm_NotifyHochzeit, 0);
-	cut_RegisterEventCallbacks(7, cut_PlayBirthCutscene, 0, 0, gm_NotifyGeburt, 0);
-	cut_RegisterEventCallbacks(8, cut_PlayDeathCutscene, 0, 0, cut_CheckDeathCutscene, 0);
-	cut_RegisterEventCallbacks(9, cut_RunPleiteCutscene, 0, 0, 0, 0);
-	cut_RegisterEventCallbacks(
-		10,
-		cut_RunAuction,
-		(void*) cut_RunAuctionBidDialog,
-		(void*) cut_HandleAuctionEvent,
-		cut_BroadcastCutsceneNotice,
-		1
-	);
-	cut_RegisterEventCallbacks(11, he_RunSalonEvent, 0, 0, 0, 0);
+	cut_RegisterEventCallbacks(4, cut_MainDuell, (void*) cut_RoundDuell, (void*) cut_AIDuell, cut_ChkDuell, 0);
+	cut_RegisterEventCallbacks(5, cut_MainHinrichtung, 0, 0, cut_ChkHinrichtung, 0);
+	cut_RegisterEventCallbacks(6, cut_MainHochzeit, 0, 0, cut_ChkHochzeit, 0);
+	cut_RegisterEventCallbacks(7, cut_MainGeburt, 0, 0, cut_ChkGeburt, 0);
+	cut_RegisterEventCallbacks(8, cut_MainTod, 0, 0, cut_ChkTod, 0);
+	cut_RegisterEventCallbacks(9, cut_MainPleite, 0, 0, 0, 0);
+	cut_RegisterEventCallbacks(10, cut_MainPacht, (void*) cut_RoundPacht, (void*) cut_AIPacht, cut_ChkPacht, 1);
+	cut_RegisterEventCallbacks(11, cut_MainFest, 0, 0, 0, 0);
 	cut_ResetEventSlots(0);
 }

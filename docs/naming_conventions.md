@@ -78,6 +78,7 @@ Prefix witnesses in the current source tree:
 | `plt_`, `rd_` | Base `F3/f3_plant.c` and `f3_road.c` names follow plant slot fields, path setup and building-site projection into Gold `auxillary/plant.c`. `rd_AllBauplatzToSupermap` collects sites and calls `rd_BauplatzToSupermap` for each site. |
 | `stt_` | Base `F3/f3_stats.c` names the debug hierarchy retained in Gold `cutscenes/debug_dump.c`. Match the six formatter calls and entity field offsets. |
 | `ls_` | Base `F3/loadsave.c` names save dispatch and record readers. Match the stream fields and callers in Gold. Preserve the archive spelling `ls_memread`. |
+| `cut_` | Base `F3/f3_cuts.c` names cutscene callbacks by registry slot and role. Gold retains the matching callbacks in `DieGildeAddOn/cutscenes/cutscene.c`. |
 | `opt_` | Base options names follow the form paths, save and load calls, and settings setters into Gold `windows/options.c`. The screenshot role has separate DirectDraw and T&L implementations. |
 | `mis_`, `gs_fio_` | Base `F3/f3_mission.c` names follow the condition slots, dialog paths and job records into Gold `ai/gm_mission.c`. Keep both bodies of `mis_ChooseMissionLevel` and the wider Gold save IDs. |
 | `dd_`, `d3d_` | Base `Units/dd_vesa/dd_vesa.c` and Gold display setup, buffer locks and pixel conversions. Preserve attested exceptions such as `mDDEnumCallback`. Check the renderer before binding a shared name. |

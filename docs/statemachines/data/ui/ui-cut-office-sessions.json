@@ -8,7 +8,7 @@
   "summary": "Plays the yearly council sessions (Sitzungen) for the six office groups in the fixed order 6, 5, 4, 3, 2, 1 with the scenes Wohnsitz, Kirche, Rat, Diebe, Wache and Zunft. A group without human office holders is resolved silently. Otherwise the scene is flown in, every open dismissal motion (slot kind 2) is presented and voted on, then every vacant office (slot kind 3) is filled by acclamation, by lot or by vote. Results are sent as office commands by the machine that hosts the event.",
   "sources": [
     {
-      "function": "cut_RunOfficeSessions",
+      "function": "cut_MainSitzung",
       "module": "GOLDTL",
       "va": "0x004da690",
       "basis": "native"
@@ -128,7 +128,7 @@
   "events": [
     {
       "id": "start",
-      "label": "cut_RunOfficeSessions(event)",
+      "label": "cut_MainSitzung(event)",
       "doc": "The yearly council session event fires for this client at the start of the session phase."
     },
     {

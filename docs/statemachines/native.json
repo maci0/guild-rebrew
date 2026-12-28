@@ -813,7 +813,7 @@
   "size": 920,
   "verdict": "twin",
   "twin": "GOLDTL 0x004e1b00",
-  "function": "cut_PlayHinrichtung",
+  "function": "cut_MainHinrichtung",
   "reason": "Same 267 instructions; the GoldTL extent is 21 bytes longer only because it runs into the following fill."
  },
  {
@@ -1999,7 +1999,7 @@
   "size": 8798,
   "verdict": "twin",
   "twin": "GOLDTL 0x004dcf50",
-  "function": "cut_RunProzess",
+  "function": "cut_MainProzess",
   "reason": "Same calls, same constants and the same texts."
  },
  {

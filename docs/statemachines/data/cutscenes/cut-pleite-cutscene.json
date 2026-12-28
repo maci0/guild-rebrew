@@ -8,7 +8,7 @@
   "summary": "Shows the ruin of a family that has run out of money. In single player games the game ends, in network games the property is dissolved.",
   "sources": [
     {
-      "function": "cut_RunPleiteCutscene",
+      "function": "cut_MainPleite",
       "module": "GOLDTL",
       "va": "0x004e3020",
       "basis": "source"
@@ -113,7 +113,7 @@
         "evt_StartGfxScript",
         "cut_WaitForTimeoutOrInput"
       ],
-      "src": "cut_RunPleiteCutscene:33",
+      "src": "cut_MainPleite:33",
       "doc": "The scene opens."
     },
     {
@@ -123,7 +123,7 @@
       "calls": [
         "d3snd_QueueSoundIfAllowed"
       ],
-      "src": "cut_RunPleiteCutscene:40",
+      "src": "cut_MainPleite:40",
       "doc": "The speaker begins."
     },
     {
@@ -133,7 +133,7 @@
       "calls": [
         "d3_CreateSceneRain"
       ],
-      "src": "cut_RunPleiteCutscene:46",
+      "src": "cut_MainPleite:46",
       "doc": "The weather turns bad."
     },
     {
@@ -143,7 +143,7 @@
       "calls": [
         "d3snd_QueueSoundIfAllowed"
       ],
-      "src": "cut_RunPleiteCutscene:49",
+      "src": "cut_MainPleite:49",
       "doc": "The speaker goes on."
     },
     {
@@ -153,7 +153,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene:64",
+      "src": "cut_MainPleite:64",
       "doc": "The scene is over."
     },
     {
@@ -163,7 +163,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene:39",
+      "src": "cut_MainPleite:39",
       "doc": "The player has seen enough."
     },
     {
@@ -173,7 +173,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene:44",
+      "src": "cut_MainPleite:44",
       "doc": "The player has seen enough."
     },
     {
@@ -183,7 +183,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene:47",
+      "src": "cut_MainPleite:47",
       "doc": "The player has seen enough."
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene:52",
+      "src": "cut_MainPleite:52",
       "doc": "The player has seen enough."
     },
     {
@@ -216,7 +216,7 @@
         "msx_RestoreMusicIfAllowed",
         "main_ExitToFrameHandler"
       ],
-      "src": "cut_RunPleiteCutscene:78",
+      "src": "cut_MainPleite:78",
       "doc": "The scene is torn down, the family head's health is set to 0 and the game is left for the main menu."
     },
     {
@@ -238,7 +238,7 @@
         "msx_RestoreMusicIfAllowed",
         "gm_LiquidateEntityAssets"
       ],
-      "src": "cut_RunPleiteCutscene:82",
+      "src": "cut_MainPleite:82",
       "doc": "The scene is torn down and house and goods of the family are sold off."
     }
   ]

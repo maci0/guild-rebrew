@@ -453,7 +453,7 @@
   "notes": [
     "After his own turn in the one-by-one mode the host keeps answering for computer characters; the model folds this into the wait-all state.",
     "The random seed is saved at the start and restored at the end (0x004e595e), so thinking time does not change the story.",
-    "A network game whose event type table byte (he_EventCallbacks +0xc) is neither 0 nor 1, or a game with neither mode flag 8 nor 4 in gm_ClientModeFlags, asks nobody and goes straight to the counter increment (0x004e5362, 0x004e562a). cut_InitCutsceneRegistry registers only 0 and 1 (1 for types 3 and 10), so the first case does not occur; the model has no transition for either.",
+    "A network game whose event type table byte (he_EventCallbacks +0xc) is neither 0 nor 1, or a game with neither mode flag 8 nor 4 in gm_ClientModeFlags, asks nobody and goes straight to the counter increment (0x004e5362, 0x004e562a). cut_Open registers only 0 and 1 (1 for types 3 and 10), so the first case does not occur; the model has no transition for either.",
     "Types without an AI handler (combat type 3 among them) skip the AI call; the computer participant's slot is still marked done and, in network games, sent."
   ]
 }

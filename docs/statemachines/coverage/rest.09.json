@@ -99,7 +99,7 @@
     "reason": "Resets and clears the 11 main_CameraBookmarks slots (F1 to F11 scan codes) and runs the building hotkey dialog that saves or clears the selected slot; the hotkeys that use the slots live in app-frame-hotkeys."
   },
   {
-    "functions": ["d2_PromptDuellCheatDialog", "d2_PromptDuellChoiceDialog", "d2_RunDuellPromptDialog"],
+    "functions": ["d2_PromptDuellCheatDialog", "d2_PromptDuellChoiceDialog", "cut_RoundDuell"],
     "verdict": "part-of",
     "machine": "cut-duel-move",
     "reason": "Duel prompt dialogs under a turn timer: the first round asks accept (state[0x94] 1) or refuse (0), later rounds store the chosen move 2, 3 or 4 in state[0x94], which cut-duel-move reads as the choice."

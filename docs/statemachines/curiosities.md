@@ -530,7 +530,7 @@ Machine: [Seance formula playback](machines/ui/ui-d2-seance.md) · Evidence: `GO
 
 The wedding waits while each voice is reported playing. With no sound driver the voice check always reports playing, so at the first voice the scene can advance only through the input exit.
 
-Machine: [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) · Evidence: `GOLDTL 0x004e2090`, `GOLDTL 0x00423460`, `cut_PlayHochzeitCutscene:59`, `sb_IsSamplePlaying:9` · Basis: byte-verified C source
+Machine: [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) · Evidence: `GOLDTL 0x004e2090`, `GOLDTL 0x00423460`, `cut_MainHochzeit:59`, `sb_IsSamplePlaying:9` · Basis: byte-verified C source
 
 ### Loading shuffles the alchemist pool in its current order
 
@@ -834,7 +834,7 @@ Machine: [Action of one duellist](machines/cutscenes/cut-duel-move.md) · Eviden
 
 A computer duellist turns early (cheats) in about one duel in five. After the duel the doctor gives an honest fighter back 5 health per damage point he took, but refuses to treat a cheater, whose only reward is a remark about the cheating.
 
-Machine: [Duel (Duell)](machines/cutscenes/cut-duel.md) · Evidence: `cut_SelectDuellResponse:6`, `GOLDTL 0x004e0f4a`, `GOLDTL 0x004e0fb4` · Basis: read in the shipped program's code
+Machine: [Duel (Duell)](machines/cutscenes/cut-duel.md) · Evidence: `cut_AIDuell:6`, `GOLDTL 0x004e0f4a`, `GOLDTL 0x004e0fb4` · Basis: read in the shipped program's code
 
 ### A pact with death
 
@@ -1062,7 +1062,7 @@ Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evid
 
 The birth scene draws a game random number for each cry. If input interrupts either of the two waits before the cries, the loop and its draws are skipped.
 
-Machine: [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) · Evidence: `GOLDTL 0x004e2890`, `cut_PlayBirthCutscene:31`, `cut_PlayBirthCutscene:46` · Basis: byte-verified C source
+Machine: [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) · Evidence: `GOLDTL 0x004e2890`, `cut_MainGeburt:31`, `cut_MainGeburt:46` · Basis: byte-verified C source
 
 ### Dispatching a cart ends its pending messages before ordering transport
 

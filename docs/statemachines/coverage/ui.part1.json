@@ -18,13 +18,13 @@
     "reason": "Primary source of ui-video-window-proc."
   },
   {
-    "functions": ["cut_RunAuctionBidDialog"],
+    "functions": ["cut_RoundPacht"],
     "verdict": "machine",
     "machine": "ui-cut-auction-bid-dialog",
     "reason": "Primary source of ui-cut-auction-bid-dialog."
   },
   {
-    "functions": ["cut_RunOfficeSessions"],
+    "functions": ["cut_MainSitzung"],
     "verdict": "machine",
     "machine": "ui-cut-office-sessions",
     "reason": "Primary source of ui-cut-office-sessions."

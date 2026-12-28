@@ -596,7 +596,7 @@ void d2_RunContactMenu(void* a);
 int d2_RunCourtshipDialog(int entity, int* request);
 int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind);
 int d2_RunDomizilSkillDialog(char* e, int* unused);
-void d2_RunDuellPromptDialog(void);
+void cut_RoundDuell(void);
 void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry);
 int d2_RunErpressungDialog(void* entity, void* request);
 void d2_RunFriedhofActions(int arg);

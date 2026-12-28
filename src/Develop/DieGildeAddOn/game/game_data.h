@@ -123,7 +123,7 @@ extern char io_MessageFormatBuf[];
 extern char d3_GroupsPath[256];
 extern char cut_Cutscenes[];
 extern char* gm_CardGameState;
-/* Text table names below are unused. Their number decides operand order in cut_RunProzess and d3_CreateMorphAnimation. */
+/* Text table names below are unused. Their number decides operand order in cut_MainProzess and d3_CreateMorphAnimation. */
 extern char* g_14a5dbc[];
 extern char* gm_FemaleNames[];
 extern char* sbs_BankManager;
@@ -564,7 +564,7 @@ char* cut_FindFreeCutscene(void);
 void cut_HandleDuellOfficeLoss(char* duel);
 int cut_HandleUnitDefeat(char* e);
 void cut_InitCombatActionWeights(void);
-void cut_InitCutsceneRegistry(void);
+void cut_Open(void);
 void cut_InitShufflePool(int count);
 void cut_MainDuell(char* a0);
 void cut_NoopTobyCutsceneStep(void);
