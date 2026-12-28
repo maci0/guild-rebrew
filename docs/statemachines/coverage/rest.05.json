@@ -21,7 +21,7 @@
     "functions": ["he_NotifyLawChange"],
     "verdict": "part-of",
     "machine": "cm-command-dispatch-40-5f",
-    "reason": "Tells the local player (text 0x20c5) that another entity changed a law; called from gm_ApplyLawChange under the cm_ExSetLaw command."
+    "reason": "Tells the local player (text 0x20c5) that another entity changed a law; called from gm_ApplyLawChange under the cm_ExSetGesetz command."
   },
   {
     "functions": ["he_NotifyObjektMessage"],

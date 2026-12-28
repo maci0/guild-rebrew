@@ -46,7 +46,7 @@ stateDiagram-v2
 | 1 | Free | add | `table_full` | Free | All 2048 pairs are in use, so the witness gets no evidence. | `ret = 0`<br>returns `0` |  | `gs_AllocEvidenceSlot:27` |
 | 2 | Free | add |  | Evidence held | The first free pair is filled with the witness and the crime id. | `ret = 1`<br>returns `1` |  | `gs_AddBeweis:8` |
 | 3 | Evidence held | crime-removed |  | Free | The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced. |  | `he_NotifyStraftatExpired` | `gs_RemoveStraftat:40` |
-| 4 | Evidence held | evidence-spent |  | Free | The first pair with this owner and crime id is released. The crime record itself stays. |  |  | `cm_ExClearEvidenceLink:8` |
+| 4 | Evidence held | evidence-spent |  | Free | The first pair with this owner and crime id is released. The crime record itself stays. |  |  | `cm_ExKillBeweis:8` |
 | 5 | Evidence held | culprit-killed |  | Free | The evidence disappears together with the crimes of the dead culprit. |  |  | `gm_KillSpieler:48` |
 | 6 | any state | reset |  | Free | Owner and key of every pair are set to -1. |  |  | `cm_InitCrimeRecords:13` |
 
@@ -54,8 +54,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `add` | gs_AddBeweis(crime id, owner) | A witness of a new crime gets evidence: gs_AddBeweis directly, or the link evidence command (cm_ExLinkEvidence, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel) with the same slot search. |
-| `evidence-spent` | cm_ExClearEvidenceLink(key, owner) | One piece of evidence is used up. he_StartDuellChallenge sends it for up to 3 random pieces the challenger holds against the challenged character. |
+| `add` | gs_AddBeweis(crime id, owner) | A witness of a new crime gets evidence: gs_AddBeweis directly, or the link evidence command (cm_ExAddBeweis, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel) with the same slot search. |
+| `evidence-spent` | cm_ExKillBeweis(key, owner) | One piece of evidence is used up. he_StartDuellChallenge sends it for up to 3 random pieces the challenger holds against the challenged character. |
 | `culprit-killed` | gm_KillSpieler(culprit) | The character a crime record names at +0x16 dies. Every such crime record and all evidence for it are erased without a notice. |
 | `reset` | cm_InitCrimeRecords() | The crime and evidence tables are reset to empty. |
 | `crime-removed` | gs_RemoveStraftat() erases the crime | The crime this evidence belongs to is erased. |
@@ -75,8 +75,8 @@ stateDiagram-v2
 | `gs_AddBeweis` | C source | EXACT | GOLDTL `0x004f5770` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `gs_AllocEvidenceSlot` | C source | EXACT | GOLDTL `0x004f58b0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `gs_RemoveStraftat` | C source | EXACT | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
-| `cm_ExLinkEvidence` | C source | EXACT | GOLDTL `0x004c9c70` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExClearEvidenceLink` | C source | EXACT | GOLDTL `0x004c9cb0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExAddBeweis` | C source | EXACT | GOLDTL `0x004c9c70` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExKillBeweis` | C source | EXACT | GOLDTL `0x004c9cb0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `gm_KillSpieler` | C source | EXACT | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `cm_InitCrimeRecords` | C source | EXACT | GOLDTL `0x004f6740` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `gs_CollectEvidenceForTarget` | C source | EXACT | GOLDTL `0x004f6470` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |

@@ -230,6 +230,23 @@ These inherited units use the base paths in the source tree. Gold's link
 order and additional registrations remain in place. The separate `sinus`
 unit stays at `Units/cmd/cmd_a_math.c`.
 
+### Game command tables
+
+The base check and execution tables have 94 entries each. Gold has 106.
+The native table operands identify the client and server callbacks for
+each opcode. Confirm the packet fields and effects before carrying a
+name forward. Later builds share handlers between some slots and assign
+different operations to others.
+
+The base and Gold clients distinguish `cm_ExStartCutscene` at `0x27`
+from `cm_ExAllocCutscene` at `0x28`. Both copy the 0x114-byte cutscene
+payload. Start also uses the packet's ID and timestamp, which the Gold
+server writes. Slot `0x28` uses a shared no-op in the Gold servers.
+
+Both renderer families retain the base building upgrade at `0x3a`. The
+DirectDraw build compiles both bodies, so its selected callback keeps the
+`cm_ExUpgradeBuilding` spelling alongside T&L's `cm_ExGebUpgrade`.
+
 ### Order of the clients
 
 Each client links the engine units first, then the game units. Every cited

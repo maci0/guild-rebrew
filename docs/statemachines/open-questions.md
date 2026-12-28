@@ -2839,8 +2839,8 @@ instruction, and edition differences.
 - Client transitions cite the address of the table slot in the GOLDTL binary. Server transitions cite the table row in command.c.
 - State labels use the names from command_ids.h where one exists, otherwise the client handler name. The names in command_ids.h are inferred, not original.
 - cm_ChainNoop (server) and cm_ExNoop (client) return 0 and change nothing.
-- Oddity: cm_SetCharacterPosition returns 0 (success) after it moved the character, but writes 2, the failure mark, as the command status, so a caller polling the status would see a failed command. Handlers 0x2e, 0x30, 0x31, 0x33, 0x34, 0x36, 0x37 and 0x3e do the same.
-- Client cm_ExAllocCutscene reads byte 8 of the new record even when cut_AllocCutscene returned 0 (cm_ExAllocCutscene:30), and raises cut_NextCutsceneId on failure too.
+- Oddity: cm_ExChrSetPos returns 0 (success) after it moved the character, but writes 2, the failure mark, as the command status, so a caller polling the status would see a failed command. Handlers 0x2e, 0x30, 0x31, 0x33, 0x34, 0x36, 0x37 and 0x3e do the same.
+- Client cm_ExStartCutscene reads byte 8 of the new record even when cut_AllocCutscene returned 0 (cm_ExStartCutscene:30), and raises cut_NextCutsceneId on failure too.
 
 ### [Command ids 0x40 to 0x5f](machines/commands/cm-command-dispatch-40-5f.md)
 
@@ -2880,7 +2880,7 @@ instruction, and edition differences.
 
 ### [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md)
 
-- The server handles the release command 0x58 with cm_ChainNoop, so it never clears field +0x20c. Clients clear it in cut_RemoveCutsceneCommand (command 0x58, GOLDTL 0x004cd500, cut_RemoveCutsceneCommand:17) for each participant still holding that cutscene's id. Character creation (gm_AllocClientSpieler:80) and loading saves older than version 0x1003e (ls_LoadEntities:52) also set -1. At the end of a cutscene cut_ExecuteCutscene (GOLDTL 0x004e5a00) also writes -1 into +0x20c of the participants through cm_SendSetAttribute (command 0x17) at 0x004e6143 and 0x004e6197.
+- The server handles the release command 0x58 with cm_ChainNoop, so it never clears field +0x20c. Clients clear it in cm_ExKillCutscene (command 0x58, GOLDTL 0x004cd500, cm_ExKillCutscene:17) for each participant still holding that cutscene's id. Character creation (gm_AllocClientSpieler:80) and loading saves older than version 0x1003e (ls_LoadEntities:52) also set -1. At the end of a cutscene cut_ExecuteCutscene (GOLDTL 0x004e5a00) also writes -1 into +0x20c of the participants through cm_SendSetAttribute (command 0x17) at 0x004e6143 and 0x004e6197.
 - The handler calls the check itself (SERVER.cm_ExCutsceneReady:7), so the test also runs outside a group.
 - Client handler: the client branch of cm_ExCutsceneReady in command.c (GOLDTL 0x004cd590), not a candidate of this slice.
 
@@ -3020,7 +3020,7 @@ instruction, and edition differences.
 
 ### [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md)
 
-- cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExRemoveStraftat:3-14).
+- cm_ExKillStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExKillStraftat:3-14).
 - cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState:5-7).
 - gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate:104 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.
 - cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.
@@ -5573,7 +5573,7 @@ instruction, and edition differences.
 - gs_RemoveStraftat lowers a positive count first. A nonzero count without force returns 2. Then a state other than 1 returns 1 unless the removal is forced and the state is not 0.
 - The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GOLDTL 0x004f4f60), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime:71, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.
 - Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, ai_RunAblassKaufen, d2_RunAblassDialog, d2_OpenBeichteDialog) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
-- cm_ExRemoveStraftat maps the result: 0 sets the output byte to 1 and returns 0; 1, 2 and 3 are returned unchanged.
+- cm_ExKillStraftat maps the result: 0 sets the output byte to 1 and returns 0; 1, 2 and 3 are returned unchanged.
 - cm_PruneCompletedStraftaten waits for the last command after every 32 removals.
 - gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_RunProzess uses it with the action id to get the crimes of a trial.
 - cm_InitCrimeRecords sets all 512 records to free and the id counter to 0.
@@ -7786,7 +7786,7 @@ instruction, and edition differences.
 
 - The window slot is freed with d2_DestroyForm in every client.
 - d2_QuickChatLastTick starts at -1 (never).
-- Writers of d2_QuickChatLastTick: cm_ExBroadcastChatMessage:29 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole:19 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.
+- Writers of d2_QuickChatLastTick: cm_ExChatMessage:29 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole:19 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.
 
 ### [Radio group selection update](machines/ui/ui-radio-group-update.md)
 

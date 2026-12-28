@@ -100,7 +100,7 @@
 /INCLUDE:_cm_ExSysMessage
 /INCLUDE:_cm_ExKillSpieler
 /INCLUDE:_cm_ExAddStraftat
-/INCLUDE:_cm_ExAllocCutscene
+/INCLUDE:_cm_ExStartCutscene
 /INCLUDE:_cm_ExRemoveLinkedObject
 /INCLUDE:_cm_ChainRecordLookup
 /INCLUDE:_cm_ExAllocThemaPredigt

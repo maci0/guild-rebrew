@@ -82,9 +82,9 @@
     },
     {
       "id": "c42",
-      "label": "0x42 cm_ExUpdateBuildingSmoke",
+      "label": "0x42 cm_ExUpdateSmoke",
       "value": "0x42",
-      "doc": "Updates the chimney smoke shown on a building. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExUpdateBuildingSmoke. Server handler: cm_ChainNoop."
+      "doc": "Updates the chimney smoke shown on a building. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExUpdateSmoke. Server handler: cm_ChainNoop."
     },
     {
       "id": "c43",
@@ -108,7 +108,7 @@
       "id": "c46",
       "label": "0x46 cmdt_SET_LAW",
       "value": "0x46",
-      "doc": "Changes one of the city's laws. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSetLaw. Server handler: cm_ChainNoop."
+      "doc": "Changes one of the city's laws. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSetGesetz. Server handler: cm_ChainNoop."
     },
     {
       "id": "c47",
@@ -136,9 +136,9 @@
     },
     {
       "id": "c4b",
-      "label": "0x4b cm_ExBroadcastChatMessage",
+      "label": "0x4b cm_ExChatMessage",
       "value": "0x4b",
-      "doc": "Delivers a quick chat message to up to eight addressed players: a client appends the text at +0x30 to its quick chat buffer only when it sent the command or its player id is one of the eight ids at +0x10. Client handler: cm_ExBroadcastChatMessage. Server handler: cm_ExCondWrite."
+      "doc": "Delivers a quick chat message to up to eight addressed players: a client appends the text at +0x30 to its quick chat buffer only when it sent the command or its player id is one of the eight ids at +0x10. Client handler: cm_ExChatMessage. Server handler: cm_ExCondWrite."
     },
     {
       "id": "c4c",
@@ -148,9 +148,9 @@
     },
     {
       "id": "c4d",
-      "label": "0x4d cm_ExStopEntityScript",
+      "label": "0x4d cm_ExChrKillScript",
       "value": "0x4d",
-      "doc": "Stops the script that drives a character. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExStopEntityScript. Server handler: cm_ExCondWrite."
+      "doc": "Stops the script that drives a character. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExChrKillScript. Server handler: cm_ExCondWrite."
     },
     {
       "id": "c4e",
@@ -204,7 +204,7 @@
       "id": "c56",
       "label": "0x56 cmdt_COND_WRITE2",
       "value": "0x56",
-      "doc": "Client: runs a disaster command (the catastrophes of the add-on). (Meaning taken from the handler name. The body was not read for this slice.) The server only acknowledges it. Client handler: cm_ExDisasterCommand. Server handler: cm_ExCondWrite2."
+      "doc": "Client: runs a disaster command (the catastrophes of the add-on). (Meaning taken from the handler name. The body was not read for this slice.) The server only acknowledges it. Client handler: cm_ExSimDesaster. Server handler: cm_ExCondWrite2."
     },
     {
       "id": "c57",
@@ -214,9 +214,9 @@
     },
     {
       "id": "c58",
-      "label": "0x58 cut_RemoveCutsceneCommand",
+      "label": "0x58 cm_ExKillCutscene",
       "value": "0x58",
-      "doc": "Removes a cutscene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cut_RemoveCutsceneCommand. Server handler: cm_ChainNoop."
+      "doc": "Removes a cutscene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExKillCutscene. Server handler: cm_ChainNoop."
     },
     {
       "id": "c59",
@@ -326,7 +326,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x42",
       "calls": [
-        "cm_ExUpdateBuildingSmoke"
+        "cm_ExUpdateSmoke"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Updates the chimney smoke shown on a building. (Meaning taken from the handler name. The body was not read for this slice.)",
       "src": "0x0068aae8"
@@ -442,7 +442,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x46",
       "calls": [
-        "cm_ExSetLaw"
+        "cm_ExSetGesetz"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes one of the city's laws. (Meaning taken from the handler name. The body was not read for this slice.)",
       "src": "0x0068aaf8"
@@ -587,7 +587,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x4b",
       "calls": [
-        "cm_ExBroadcastChatMessage"
+        "cm_ExChatMessage"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Appends the quick chat text to the chat buffer, but only on the sender's machine and on machines whose player is one of the eight addressees.",
       "src": "0x0068ab0c"
@@ -645,7 +645,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x4d",
       "calls": [
-        "cm_ExStopEntityScript"
+        "cm_ExChrKillScript"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Stops the script that drives a character. (Meaning taken from the handler name. The body was not read for this slice.)",
       "src": "0x0068ab14"
@@ -906,7 +906,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x56",
       "calls": [
-        "cm_ExDisasterCommand"
+        "cm_ExSimDesaster"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Client: runs a disaster command (the catastrophes of the add-on). (Meaning taken from the handler name. The body was not read for this slice.) The server only acknowledges it.",
       "src": "0x0068ab38"
@@ -964,7 +964,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x58",
       "calls": [
-        "cut_RemoveCutsceneCommand"
+        "cm_ExKillCutscene"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Removes a cutscene. (Meaning taken from the handler name. The body was not read for this slice.)",
       "src": "0x0068ab40"

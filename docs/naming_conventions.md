@@ -49,6 +49,8 @@ Use `prefix_VerbNoun` for inferred function names, with the original module styl
 Keep English verbs and German game nouns where the binary uses them.
 `cm_Chk*` usually validates and `cm_Ex*` executes, but recover each actual contract;
 the names do not prove its signature or return values.
+Match command handlers by native table slot, packet fields and effect.
+Preserve callbacks shared by several opcodes and edition-specific roles.
 
 Use an earlier build's symbol spelling after matching the routine by behavior,
 call relationships and native order. Prefer an attested Gold spelling when it

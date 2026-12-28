@@ -131,7 +131,7 @@ typedef struct player_slot {
 #define cmdt_EX_SET_MARKT_SLOT 0x3f
 /* Opcode 0x41; cmdt_UPDATE_ECONOMY_STATS belongs in command_ids.h. */
 #define cmdt_UPDATE_ECONOMY_STATS 0x41
-/* Dispatch 0x58 -> cut_RemoveCutsceneCommand (ledger 1897). */
+/* Dispatch 0x58 -> cm_ExKillCutscene (ledger 1897). */
 #define cmdt_REMOVE_CUTSCENE 0x58
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -614,7 +614,7 @@ int cm_ExNoop();
 int cm_ExSysMessage();
 int cm_ExRemoveSpieler(char*, char*);
 int cm_ExAddStraftat();
-int cm_ExAllocCutscene();
+int cm_ExStartCutscene();
 int cm_ExRemoveLinkedObject();
 int cm_ChainRecordLookup();
 int cm_ExAllocThemaPredigt();
@@ -770,54 +770,54 @@ int cm_ClientExJoinLeaveElection();
 int cm_ClientExMoveCredits();
 int cm_CreateGebaeude();
 int cm_DispatchGraveyardCommand();
-int cm_ExAddCutsceneParticipant();
+int cm_ExAddPlayerToCutscene();
 int cm_ExAdjustResourceSlots();
 int cm_ExAdvanceGameTick();
 int cm_ExAllocObjektCmd();
 int cm_ExAssignResidence();
 int cm_ExBlockCharacter();
-int cm_ExBroadcastChatMessage();
-int cm_ExCancelCharacterActions();
+int cm_ExChatMessage();
+int cm_ExChrAbort();
 int cm_ExChangePlayerHe();
 int cm_ExChrGotoBuilding();
 int cm_ExChrGotoSceneObject();
 int cm_ExChrWalkToDummy();
-int cm_ExClearEvidenceLink();
+int cm_ExKillBeweis();
 int cm_ExClearObjektResources();
 int cm_ExClearStorageSlot();
 int cm_ExCreateAction0x38();
 int cm_ExCreateCutsceneCharAction();
-int cm_ExCreateCutsceneEntry();
+int cm_ExAllocCutscene();
 int cm_ExCreateEvent();
 int cm_ExDestroyEntityCharacter();
-int cm_ExDisasterCommand();
+int cm_ExSimDesaster();
 int cm_ExDispatchCutsceneAction();
 int cm_ExDispatchSlotNCt();
 int cm_ExExitToFrameLoop();
 int cm_ExExitToMainFrame();
 int cm_ExFreeEntity();
 int cm_ExGebUpgrade();
-int cm_ExLinkEvidence();
+int cm_ExAddBeweis();
 int cm_ExMarktSlotDelta();
 int cm_ExModifyEntityFieldBits();
 int cm_ExModifyEntityLevel();
-int cm_ExPlayCharacterAnimation();
+int cm_ExChrPlayAni();
 int cm_ExReduceLifespan();
-int cm_ExRemoveCutsceneParticipant();
-int cm_ExRemoveStraftat();
+int cm_ExDelPlayerInCutscene();
+int cm_ExKillStraftat();
 int cm_ExReplaceCharacterModel();
 int cm_ExSendCutCommand51();
 int cm_ExSendCutInfo();
 int cm_ExSetCutsceneState();
 int cm_ExSetEntityLevel();
 int cm_ExSetEntityRoute();
-int cm_ExSetLaw();
+int cm_ExSetGesetz();
 int cm_ExSetMarktSlot();
 int cm_ExSpawnBuildingCharacter();
-int cm_ExStopEntityScript();
+int cm_ExChrKillScript();
 int cm_ExSwapEntityModel();
 int cm_ExTransferCurrency();
-int cm_ExUpdateBuildingSmoke();
+int cm_ExUpdateSmoke();
 int cm_ExUpdateCharacterSubRecord();
 int cm_ExUpdateCityEconomy();
 int cm_ExUpdateCutsceneEntitySlot();
@@ -826,13 +826,13 @@ int cm_ExUpdateResidenceDecor();
 int cm_ExUpdateStraftatState();
 int cm_ExUpdateWarEvent();
 int cm_ExUpgradeBuilding();
-int cm_ExUseGate();
+int cm_ExChrUseGate();
 int cm_ExWalkToDummyAction();
 int cm_OrCommandFlags();
-int cm_SetCharacterPosition();
+int cm_ExChrSetPos();
 int cm_ValidateAttributeDelta();
 int cm_ValidateOfficeCandidateCmd();
-int cut_RemoveCutsceneCommand();
+int cm_ExKillCutscene();
 int lb_DispatchLobbyCommand();
 int plt_ExecutePlantSlotCommand();
 #endif
@@ -2632,7 +2632,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
-	(int (*)(unsigned char*, int)) cm_ExAllocCutscene,
+	(int (*)(unsigned char*, int)) cm_ExStartCutscene,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
@@ -2747,27 +2747,27 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ExSysMessage,
 	(int (*)(unsigned char*, int)) cm_ExRemoveSpieler,
 	(int (*)(unsigned char*, int)) cm_ExAddStraftat,
-	(int (*)(unsigned char*, int)) cm_ExRemoveStraftat,
-	(int (*)(unsigned char*, int)) cm_ExLinkEvidence,
-	(int (*)(unsigned char*, int)) cm_ExClearEvidenceLink,
+	(int (*)(unsigned char*, int)) cm_ExKillStraftat,
+	(int (*)(unsigned char*, int)) cm_ExAddBeweis,
+	(int (*)(unsigned char*, int)) cm_ExKillBeweis,
 	(int (*)(unsigned char*, int)) cm_ExSendCutInfo,
+	(int (*)(unsigned char*, int)) cm_ExStartCutscene,
 	(int (*)(unsigned char*, int)) cm_ExAllocCutscene,
-	(int (*)(unsigned char*, int)) cm_ExCreateCutsceneEntry,
-	(int (*)(unsigned char*, int)) cm_ExAddCutsceneParticipant,
-	(int (*)(unsigned char*, int)) cm_ExRemoveCutsceneParticipant,
+	(int (*)(unsigned char*, int)) cm_ExAddPlayerToCutscene,
+	(int (*)(unsigned char*, int)) cm_ExDelPlayerInCutscene,
 	(int (*)(unsigned char*, int)) cm_ExRemoveLinkedObject,
 	(int (*)(unsigned char*, int)) plt_ExecutePlantSlotCommand,
 	(int (*)(unsigned char*, int)) cm_ExAllocThemaPredigt,
 	(int (*)(unsigned char*, int)) cm_ExWalkToDummyAction,
 	(int (*)(unsigned char*, int)) cm_ExChrWalkToDummy,
 	(int (*)(unsigned char*, int)) cm_ExChrGotoSceneObject,
-	(int (*)(unsigned char*, int)) cm_ExCancelCharacterActions,
-	(int (*)(unsigned char*, int)) cm_SetCharacterPosition,
+	(int (*)(unsigned char*, int)) cm_ExChrAbort,
+	(int (*)(unsigned char*, int)) cm_ExChrSetPos,
 	(int (*)(unsigned char*, int)) cm_ExCreateAction0x38,
 	(int (*)(unsigned char*, int)) cm_ExSpawnBuildingCharacter,
 	(int (*)(unsigned char*, int)) cm_ExChrGotoBuilding,
-	(int (*)(unsigned char*, int)) cm_ExUseGate,
-	(int (*)(unsigned char*, int)) cm_ExPlayCharacterAnimation,
+	(int (*)(unsigned char*, int)) cm_ExChrUseGate,
+	(int (*)(unsigned char*, int)) cm_ExChrPlayAni,
 	(int (*)(unsigned char*, int)) cm_ExSetGebBesitzer,
 	(int (*)(unsigned char*, int)) cm_ExAssignResidence,
 #if defined(REBREW_GOLD)
@@ -2786,18 +2786,18 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ExSetMarktSlot,
 	(int (*)(unsigned char*, int)) cm_ExMarktSlotDelta,
 	(int (*)(unsigned char*, int)) cm_ExUpdateCityEconomy,
-	(int (*)(unsigned char*, int)) cm_ExUpdateBuildingSmoke,
+	(int (*)(unsigned char*, int)) cm_ExUpdateSmoke,
 	(int (*)(unsigned char*, int)) cm_ExUpdateResidenceDecor,
 	(int (*)(unsigned char*, int)) cm_ExAssignOffice,
 	(int (*)(unsigned char*, int)) cm_ClientExExecuteOffice,
-	(int (*)(unsigned char*, int)) cm_ExSetLaw,
+	(int (*)(unsigned char*, int)) cm_ExSetGesetz,
 	(int (*)(unsigned char*, int)) cm_ExChangePlayerHe,
 	(int (*)(unsigned char*, int)) cm_ExSetEntityLevel,
 	(int (*)(unsigned char*, int)) cm_ExAllocCharacter,
 	(int (*)(unsigned char*, int)) cm_ExKillTransporter,
-	(int (*)(unsigned char*, int)) cm_ExBroadcastChatMessage,
+	(int (*)(unsigned char*, int)) cm_ExChatMessage,
 	(int (*)(unsigned char*, int)) cm_ExCreateGeb,
-	(int (*)(unsigned char*, int)) cm_ExStopEntityScript,
+	(int (*)(unsigned char*, int)) cm_ExChrKillScript,
 	(int (*)(unsigned char*, int)) cm_ExCreateCutsceneCharAction,
 	(int (*)(unsigned char*, int)) cm_ExUpdateCharacterSubRecord,
 	(int (*)(unsigned char*, int)) cm_ExUpdateCutsceneEntitySlot,
@@ -2806,9 +2806,9 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ClientExElectionOrTrade,
 	(int (*)(unsigned char*, int)) cm_ClientExJoinLeaveElection,
 	(int (*)(unsigned char*, int)) cm_ExDispatchCutsceneAction,
-	(int (*)(unsigned char*, int)) cm_ExDisasterCommand,
+	(int (*)(unsigned char*, int)) cm_ExSimDesaster,
 	(int (*)(unsigned char*, int)) cm_ExDestroyEntityCharacter,
-	(int (*)(unsigned char*, int)) cut_RemoveCutsceneCommand,
+	(int (*)(unsigned char*, int)) cm_ExKillCutscene,
 	(int (*)(unsigned char*, int)) cm_ExCutsceneReady,
 	(int (*)(unsigned char*, int)) cm_ExModifyHealth,
 	(int (*)(unsigned char*, int)) cm_ExBlockCharacter,
@@ -10788,7 +10788,7 @@ int cm_ExAddStraftat(char* src, char* out)
 /* ADDRESS: GOLDTL 0x004c9c30 */
 /* ADDRESS: GOLDDETL 0x004b7410 */
 /* ADDRESS: GOLDDE 0x004c9090 */
-int cm_ExRemoveStraftat(char* request, char* output)
+int cm_ExKillStraftat(char* request, char* output)
 {
 	switch (gs_RemoveStraftat(*(int*) (request + 0x10), *(int*) (request + 0x14))) {
 	case 1:
@@ -10808,7 +10808,7 @@ int cm_ExRemoveStraftat(char* request, char* output)
 /* ADDRESS: GOLDTL 0x004c9c70 */
 /* ADDRESS: GOLDDETL 0x004b7450 */
 /* ADDRESS: GOLDDE 0x004c90d0 */
-int cm_ExLinkEvidence(CM_LINK_EVIDENCE_CMD* command, char* response)
+int cm_ExAddBeweis(CM_LINK_EVIDENCE_CMD* command, char* response)
 {
 	int index;
 
@@ -10827,7 +10827,7 @@ int cm_ExLinkEvidence(CM_LINK_EVIDENCE_CMD* command, char* response)
 /* ADDRESS: GOLDTL 0x004c9cb0 */
 /* ADDRESS: GOLDDETL 0x004b7490 */
 /* ADDRESS: GOLDDE 0x004c9110 */
-int cm_ExClearEvidenceLink(CM_CLEAR_EVIDENCE_LINK_CMD* command, char* response)
+int cm_ExKillBeweis(CM_CLEAR_EVIDENCE_LINK_CMD* command, char* response)
 {
 	int i;
 
@@ -10897,7 +10897,7 @@ int cm_ExSendCutInfo(char* cmd, char* out)
  * and the timestamp at 0x14, then advances the
  * server cutscene counter. */
 /* ADDRESS: SERVERDE 0x1000dfb0 */
-int cm_ExAllocCutscene(int cmd, char* result)
+int cm_ExStartCutscene(int cmd, char* result)
 {
 	DWORD timestamp;
 
@@ -10917,7 +10917,7 @@ int cm_ExAllocCutscene(int cmd, char* result)
 /* ADDRESS: GOLDDETL 0x004b7600 */
 /* ADDRESS: GOLD 0x004c9280 */
 /* ADDRESS: GOLDDE 0x004c9280 */
-int cm_ExAllocCutscene(int* obj, char* result)
+int cm_ExStartCutscene(int* obj, char* result)
 {
 	unsigned int payload[69];
 	char* entry;
@@ -10963,7 +10963,7 @@ int cm_ExAllocCutscene(int* obj, char* result)
 /* ADDRESS: GOLDTL 0x004c9ee0 */
 /* ADDRESS: GOLDDETL 0x004b76c0 */
 /* ADDRESS: GOLDDE 0x004c9340 */
-int cm_ExCreateCutsceneEntry(char* command, char* result)
+int cm_ExAllocCutscene(char* command, char* result)
 {
 	unsigned int payload[69];
 	char* entry;
@@ -10991,7 +10991,7 @@ int cm_ExCreateCutsceneEntry(char* command, char* result)
 /* ADDRESS: GOLDTL 0x004c9f50 */
 /* ADDRESS: GOLDDETL 0x004b7730 */
 /* ADDRESS: GOLDDE 0x004c93b0 */
-int cm_ExAddCutsceneParticipant(char* command, char* result)
+int cm_ExAddPlayerToCutscene(char* command, char* result)
 {
 	if ((char*) cut_FindCutsceneById(*(int*) (command + 0x10)) == 0) {
 		return 1;
@@ -11009,7 +11009,7 @@ int cm_ExAddCutsceneParticipant(char* command, char* result)
 /* ADDRESS: GOLDTL 0x004c9fa0 */
 /* ADDRESS: GOLDDETL 0x004b7780 */
 /* ADDRESS: GOLDDE 0x004c9400 */
-int cm_ExRemoveCutsceneParticipant(CM_CUTSCENE_PARTICIPANT_CMD* request, char* output)
+int cm_ExDelPlayerInCutscene(CM_CUTSCENE_PARTICIPANT_CMD* request, char* output)
 {
 	if ((char*) cut_FindCutsceneById(request->cutscene_id) == 0) {
 		return 1;
@@ -11560,7 +11560,7 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 /* ADDRESS: GOLDTL 0x004ca7c0 */
 /* ADDRESS: GOLDDETL 0x004b7fa0 */
 /* ADDRESS: GOLDDE 0x004c9c10 */
-int cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* command, char* result)
+int cm_ExChrAbort(CM_CANCEL_CHARACTER_ACTIONS_CMD* command, char* result)
 {
 	char buf[0x80];
 	char* character;
@@ -11583,7 +11583,7 @@ int cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* command, char* 
 /* ADDRESS: GOLDTL 0x004ca830 */
 /* ADDRESS: GOLDDETL 0x004b8010 */
 /* ADDRESS: GOLDDE 0x004c9c80 */
-int cm_SetCharacterPosition(char* packet, char* result)
+int cm_ExChrSetPos(char* packet, char* result)
 {
 	char character_name[0x80];
 	char* character;
@@ -11982,7 +11982,7 @@ end:
 /* ADDRESS: GOLDTL 0x004cb450 */
 /* ADDRESS: GOLDDETL 0x004b8c30 */
 /* ADDRESS: GOLDDE 0x004ca8a0 */
-int cm_ExUseGate(char* command, char* result)
+int cm_ExChrUseGate(char* command, char* result)
 {
 	char source_gate_name[0x80];
 	char character_lookup_name[0x80];
@@ -12043,7 +12043,7 @@ int cm_ExUseGate(char* command, char* result)
 /* ADDRESS: GOLDTL 0x004cb5d0 */
 /* ADDRESS: GOLDDETL 0x004b8db0 */
 /* ADDRESS: GOLDDE 0x004caa20 */
-int cm_ExPlayCharacterAnimation(void* s, char* out)
+int cm_ExChrPlayAni(void* s, char* out)
 {
 	char buf[0x80];
 	int r;
@@ -13078,7 +13078,7 @@ int cm_ExUpdateCityEconomy(char* p, char* out)
 /* ADDRESS: GOLDTL 0x004cc370 */
 /* ADDRESS: GOLDDETL 0x004b9b50 */
 /* ADDRESS: GOLDDE 0x004cb7f0 */
-int cm_ExUpdateBuildingSmoke(char* packet, char* reply)
+int cm_ExUpdateSmoke(char* packet, char* reply)
 {
 	char* building;
 
@@ -13276,7 +13276,7 @@ int cm_ClientExExecuteOffice(char* a, char* b)
 /* ADDRESS: GOLD 0x004cb910 */
 /* ADDRESS: GOLDDETL 0x004b9c70 */
 /* ADDRESS: GOLDDE 0x004cb910 */
-int cm_ExSetLaw(int cmd, char* result)
+int cm_ExSetGesetz(int cmd, char* result)
 {
 	int found;
 	CM_SET_LAW_BODY* body;
@@ -13577,7 +13577,7 @@ int cm_ExKillTransporter(char* input, char* response)
 /* ADDRESS: GOLDTL 0x004cc750 */
 /* ADDRESS: GOLDDETL 0x004b9f30 */
 /* ADDRESS: GOLDDE 0x004cbbd0 */
-int cm_ExBroadcastChatMessage(char* cmd, char* result)
+int cm_ExChatMessage(char* cmd, char* result)
 {
 	char* p;
 	int n;
@@ -13801,7 +13801,7 @@ done:
 /* ADDRESS: GOLDTL 0x004ccb70 */
 /* ADDRESS: GOLDDETL 0x004ba350 */
 /* ADDRESS: GOLDDE 0x004cbff0 */
-int cm_ExStopEntityScript(char* request, char* response)
+int cm_ExChrKillScript(char* request, char* response)
 {
 	ENTITY_SLOT* entity;
 	char* q;
@@ -14291,7 +14291,7 @@ int cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
 /* ADDRESS: GOLDTL 0x004cd460 */
 /* ADDRESS: GOLDDETL 0x004bac40 */
 /* ADDRESS: GOLDDE 0x004cc8e0 */
-int cm_ExDisasterCommand(void* command, char* result)
+int cm_ExSimDesaster(void* command, char* result)
 {
 	if (result != 0) {
 		((CM_COMMAND_REPLY*) result)->code = 2;
@@ -14337,7 +14337,7 @@ int cm_ExDestroyEntityCharacter(char* packet, char* reply)
 /* ADDRESS: GOLDTL 0x004cd500 */
 /* ADDRESS: GOLDDETL 0x004bace0 */
 /* ADDRESS: GOLDDE 0x004cc980 */
-int cut_RemoveCutsceneCommand(int* command, unsigned char* result)
+int cm_ExKillCutscene(int* command, unsigned char* result)
 {
 	unsigned char* cutscene;
 	int participant_id;

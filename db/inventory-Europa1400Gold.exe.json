@@ -19539,17 +19539,17 @@
   {
     "va": 5017744,
     "size": 64,
-    "name": "fcn.004c9090"
+    "name": "cm_ExKillStraftat"
   },
   {
     "va": 5017808,
     "size": 61,
-    "name": "fcn.004c90d0"
+    "name": "cm_ExAddBeweis"
   },
   {
     "va": 5017872,
     "size": 96,
-    "name": "fcn.004c9110"
+    "name": "cm_ExKillBeweis"
   },
   {
     "va": 5017968,
@@ -19559,7 +19559,7 @@
   {
     "va": 5018240,
     "size": 190,
-    "name": "fcn.004c9280",
+    "name": "cm_ExStartCutscene",
     "extent_history": [
       {
         "old_size": 384,
@@ -19573,7 +19573,7 @@
   {
     "va": 5018432,
     "size": 111,
-    "name": "fcn.004c9340",
+    "name": "cm_ExAllocCutscene",
     "extent_history": [
       {
         "old_size": null,
@@ -19587,7 +19587,7 @@
   {
     "va": 5018544,
     "size": 70,
-    "name": "fcn.004c93b0",
+    "name": "cm_ExAddPlayerToCutscene",
     "extent_history": [
       {
         "old_size": null,
@@ -19601,7 +19601,7 @@
   {
     "va": 5018624,
     "size": 80,
-    "name": "fcn.004c9400"
+    "name": "cm_ExDelPlayerInCutscene"
   },
   {
     "va": 5018704,
@@ -19690,12 +19690,12 @@
   {
     "va": 5020688,
     "size": 112,
-    "name": "fcn.004c9c10"
+    "name": "cm_ExChrAbort"
   },
   {
     "va": 5020800,
     "size": 128,
-    "name": "fcn.004c9c80"
+    "name": "cm_ExChrSetPos"
   },
   {
     "va": 5020928,
@@ -19724,7 +19724,7 @@
   {
     "va": 5023904,
     "size": 384,
-    "name": "fcn.004ca8a0",
+    "name": "cm_ExChrUseGate",
     "extent_history": [
       {
         "old_size": 512,
@@ -19738,7 +19738,7 @@
   {
     "va": 5024288,
     "size": 117,
-    "name": "fcn.004caa20",
+    "name": "cm_ExChrPlayAni",
     "extent_history": [
       {
         "old_size": null,
@@ -19829,7 +19829,7 @@
   {
     "va": 5027824,
     "size": 82,
-    "name": "fcn.004cb7f0"
+    "name": "cm_ExUpdateSmoke"
   },
   {
     "va": 5027920,
@@ -19867,7 +19867,7 @@
   {
     "va": 5028112,
     "size": 44,
-    "name": "fcn.004cb910"
+    "name": "cm_ExSetGesetz"
   },
   {
     "va": 5028160,
@@ -19892,7 +19892,7 @@
   {
     "va": 5028816,
     "size": 208,
-    "name": "fcn.004cbbd0"
+    "name": "cm_ExChatMessage"
   },
   {
     "va": 5029024,
@@ -19911,7 +19911,7 @@
   {
     "va": 5029872,
     "size": 96,
-    "name": "fcn.004cbff0"
+    "name": "cm_ExChrKillScript"
   },
   {
     "va": 5029968,
@@ -19997,7 +19997,7 @@
   {
     "va": 5032160,
     "size": 61,
-    "name": "fcn.004cc8e0",
+    "name": "cm_ExSimDesaster",
     "extent_history": [
       {
         "old_size": null,
@@ -20025,7 +20025,7 @@
   {
     "va": 5032320,
     "size": 143,
-    "name": "fcn.004cc980",
+    "name": "cm_ExKillCutscene",
     "extent_history": [
       {
         "old_size": null,

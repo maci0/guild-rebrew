@@ -680,7 +680,7 @@
     "functions": ["gm_ApplyLawChange", "gm_GetLawEntry", "gm_GetStraftatEvidenceOffer", "gm_SumStraftatSeverity"],
     "verdict": "part-of",
     "machine": "cm-command-dispatch-40-5f",
-    "reason": "gm_ApplyLawChange, reached from cm_ExSetLaw, writes the new value into the law table and notifies the changer; the rest copies law entries and prices or sums an entity's crime records."
+    "reason": "gm_ApplyLawChange, reached from cm_ExSetGesetz, writes the new value into the law table and notifies the changer; the rest copies law entries and prices or sums an entity's crime records."
   },
   {
     "functions": ["gm_IsLivingPersonKind0", "gm_IsSlotLivingPerson"],

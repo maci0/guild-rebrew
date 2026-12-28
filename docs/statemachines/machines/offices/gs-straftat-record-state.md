@@ -92,7 +92,7 @@ stateDiagram-v2
 | `cm_PruneCompletedStraftaten` | C source | EXACT | GOLDTL `0x004f5830` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_InitCrimeRecords` | C source | EXACT | GOLDTL `0x004f6740` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_ExAddStraftat` | C source | EXACT | GOLDTL `0x004c9a10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExRemoveStraftat` | C source | EXACT | GOLDTL `0x004c9c30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExKillStraftat` | C source | EXACT | GOLDTL `0x004c9c30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `gs_ClearTargetStraftaten` | C source | EXACT | GOLDTL `0x004f5e20` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `gs_ClearStraftatenByIds` | C source | EXACT | GOLDTL `0x004f5f30` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `gs_RemoveEntityStraftaten` | C source | EXACT | GOLDTL `0x004f5c70` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
@@ -108,7 +108,7 @@ stateDiagram-v2
 - gs_RemoveStraftat lowers a positive count first. A nonzero count without force returns 2. Then a state other than 1 returns 1 unless the removal is forced and the state is not 0.
 - The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GOLDTL 0x004f4f60), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime:71, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.
 - Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, ai_RunAblassKaufen, d2_RunAblassDialog, d2_OpenBeichteDialog) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.
-- cm_ExRemoveStraftat maps the result: 0 sets the output byte to 1 and returns 0; 1, 2 and 3 are returned unchanged.
+- cm_ExKillStraftat maps the result: 0 sets the output byte to 1 and returns 0; 1, 2 and 3 are returned unchanged.
 - cm_PruneCompletedStraftaten waits for the last command after every 32 removals.
 - gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_RunProzess uses it with the action id to get the crimes of a trial.
 - cm_InitCrimeRecords sets all 512 records to free and the id counter to 0.

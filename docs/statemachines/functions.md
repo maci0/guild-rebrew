@@ -573,14 +573,13 @@ Game functions cited as the source of a machine.
 | `cm_EnqueueCommand` | [Flush outgoing packets](machines/commands/cm-flush-command-queue.md) | source | EXACT |
 | `cm_EnqueueCommand` | [Fragment chain completion and reassembly](machines/commands/cm-fragment-reassembly.md) | source | EXACT |
 | `cm_EnqueueCommand` | [Poll incoming packets](machines/commands/cm-poll-command-queue.md) | source | EXACT |
+| `cm_ExAddBeweis` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ExAdvanceGameTick` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_ExAdvanceGameTick` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | EXACT |
-| `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
-| `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAllocGraveyardWorker` | [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md) | source | EXACT |
 | `cm_ExAllocObjekt` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
 | `cm_ExAllocRaum` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
@@ -591,7 +590,7 @@ Game functions cited as the source of a machine.
 | `cm_ExChangeAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
 | `cm_ExChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
 | `cm_ExChangePlayerHe` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | source | EXACT |
-| `cm_ExClearEvidenceLink` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
+| `cm_ExChrSetPos` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | EXACT |
 | `cm_ExCreateEvent` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_ExCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | EXACT |
@@ -611,14 +610,14 @@ Game functions cited as the source of a machine.
 | `cm_ExEmployWorker` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
 | `cm_ExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | EXACT |
 | `cm_ExJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
-| `cm_ExLinkEvidence` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
+| `cm_ExKillBeweis` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
+| `cm_ExKillStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | EXACT |
+| `cm_ExKillStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ExModifyEntityFieldBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
 | `cm_ExModifyHealth` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExModifyStamina` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExModifyStat` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExProdObjekt` | [Production step (command 0x12)](machines/commands/cm-prod-objekt.md) | source | EXACT |
-| `cm_ExRemoveStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | EXACT |
-| `cm_ExRemoveStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ExSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | EXACT |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
@@ -646,6 +645,8 @@ Game functions cited as the source of a machine.
 | `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | EXACT |
 | `cm_ExSimCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | EXACT |
+| `cm_ExStartCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
+| `cm_ExStartCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExSysMessage` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | native | EXACT |
 | `cm_ExSysMessage` | [Deferred save requests in the frame loop](machines/app/app-pending-save.md) | source | EXACT |
 | `cm_ExSysMessage` | [Game speed index](machines/commands/cm-game-speed.md) | source | EXACT |
@@ -707,7 +708,6 @@ Game functions cited as the source of a machine.
 | `cm_SendSetAttribute` | [Attribute packet builder](machines/commands/cm-attribute-delta-packet.md) | source | EXACT |
 | `cm_SendSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_SendSetHE` | [Razzia (raid on a building) action](machines/actions/action-razzia.md) | source | EXACT |
-| `cm_SetCharacterPosition` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_SetGameSpeedSetting` | [Game speed index](machines/commands/cm-game-speed.md) | source | EXACT |
 | `cm_StageRawPacketPayload` | [Raw payload staging buffer](machines/commands/cm-raw-payload-staging.md) | source | EXACT |
 | `cm_StepCommandQueue` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
