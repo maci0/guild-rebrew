@@ -113,6 +113,8 @@ call relationships and native order. Prefer an attested Gold spelling when it
 differs. Strip Watcom name decoration and resolve the Gold address independently.
 Base `d3_InitObjectDir_` supplies the DirectDraw setter spelling. Gold T&L
 keeps its separate `d3_SetObjectBasePath` name.
+A shared declaration spelling changes the English DirectDraw HUD instruction
+order and German T&L cutscene code size. Preserve both declaration slots.
 Gold diagnostics establish the case of `ch_Updatelowpoly`. The decoded Base
 symbol `vfs_Init_` establishes the initializer spelling. Base and Gold both
 use lowercase `vfs_init` in the diagnostic, whose literal bytes are preserved.
@@ -176,6 +178,14 @@ not make it a game routine or prove a selected archive provider.
   client. Keep its four-byte pointer in `d3_supermap.c`.
 - Keep attested table names and case, including `BFtextable`, `BFmattable`,
   `BFfacetable`, `BFmeshtable`, `BFobjtable`, `bgftable` and `rndv_ExFunc`.
+- Base `bauplatz_cnt` identifies the four-byte Gold `d3_PrefixObjectCount`
+  in `produktion.c`. Both DirectDraw links place it 16 bytes below its
+  native address. Keep the current spelling while that placement is open.
+- Base `d2_FadeStock` identifies the 32-pointer Gold `d2_IconTable`.
+  Keep the current COMMON spelling because the archived name would reorder
+  five allocations in each client.
+- Keep `err_LogPath` for the 260-byte Base `err_Path` directory under the
+  [recorded placement constraint](source-layout.md).
 - Inferred module globals use `<module>_CamelCase`. Heap table pointers use `lp`
   plus a German noun and PROT/INST where supported; typed pointers use `tp_`.
 - Actual file statics use `s_`. Packet/struct fields use German snake_case.
