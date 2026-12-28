@@ -258,6 +258,23 @@ source and use the archive names as lineage evidence.
 | `clip_point_buffer` | `d3_ClipVertices` | 10,240 bytes of clipped vertices |
 | `AllScreenClippingPlanes` | `d3_FrustumPlaneSets` | 64 sets of 104 bytes |
 
+Four floor texture allocations also keep their Gold spellings in
+`Units/d3/d3_floor.c`. The base calls at blend sizes 16, 32 and 64 and the
+destination row stride establish the names. The compound rename reordered
+MSVC COMMON symbols and moved all four allocations in both DirectDraw
+clients. COFF extents stayed the same.
+
+| Base v1.01 | Gold source | Bytes | Gold reference VA | Raw VA before trial | Trial raw VA |
+| --- | --- | ---: | --- | --- | --- |
+| `fltx_alpha_channel_16` | `d3_FloorBlendWeights16` | 1,024 | `0x00fbb900` | `0x00fbdcc0` | `0x00fbc8a0` |
+| `fltx_alpha_channel_32` | `d3_FloorBlendWeights32` | 4,096 | `0x00fbbd40` | `0x00fbcca0` | `0x00fbd0a0` |
+| `fltx_alpha_channel_64` | `d3_FloorBlendWeights64` | 16,384 | `0x00fbcd40` | `0x00fbe0e0` | `0x00fbe0a0` |
+| `fltx_dpitch` | `d3_FloorOutputPitch` | 4 | `0x00fbb874` | `0x00fbac60` | `0x00fbc480` |
+
+The new COFF order matches the MSVC name hashes. Each isolated spelling
+would cross an unchanged COMMON neighbor. Even the smallest predicted shift,
+the 32-by-32 table, crosses `d3_FloorOrigin`.
+
 Gold storage aggregates carry the former `d3_universes` and
 `ScreenCornerVectors` as interior fields. The DirectDraw animation reset
 uses the attested `ResetObjData` spelling. Keep `d3_ResetMorphExt` for the
