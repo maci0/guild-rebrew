@@ -43151,3 +43151,11 @@ Decision owner: user. Since 1.63.0: merged `wip/units` (130 of 154 client units 
 - 2026-12-28. Added clipboard copying for the launcher rule code and feedback on the seal. Decision owner is the user. The launcher rebuilt with the pinned compiler and linker.
 
 - 2026-12-28. Added decompilati.onl progress reporting and README badges. Decision owner: user. Reason: the project is registered at decompilati.onl and the GitHub App imports a `report` artifact from successful `main` runs. Change: `scripts/gen_decompilati_report.py` reads the six-binary counts in `docs/assets/reconstruction-status.svg`, which `scripts/refresh_readme_status.py` already refreshes, and writes one combined `report.json` with per-binary `areas`. `.github/workflows/decompilati-report.yml` generates and validates that file on `ubuntu-latest` and uploads it as `report` on `main`. The README shows the Decompiled and Matching badges. Verification: the script reports 8,953,085 / 8,957,507 code bytes (99.9506%); schema invariants hold; `tests/test_gen_decompilati_report.py` passes. No game source or metadata changed.
+## 2026-12-28 — Atlas home
+
+- Integrated the existing banner into the cover and added a random simulator link for machines with multiple states and transitions.
+- Reason: Give visitors a direct way to try the simulator.
+- Decision owner: Maintainer delegated the UI direction.
+- Verification: Atlas refs, check, build, typecheck and browser bundling passed. The graph test exceeded its 30-second limit; 52 other tests passed.
+
+- 2026-12-28. Integrated the archive names, atlas cover and navigation, launcher, and progress reporting on the release branch. Kept the published graph design where generated figures conflicted. Decision owner is the user. Baseline raw links matched for both servers and Gold T&L. The all-target lint gate reported a lobby binding conflict and warnings, so main remains at the published baseline.
