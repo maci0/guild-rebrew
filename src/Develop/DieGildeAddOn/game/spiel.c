@@ -14307,7 +14307,8 @@ int gm_SumQueryEntryValues(int list, unsigned char town)
 	}
 	return total;
 }
-#elif !defined(REBREW_GOLD)
+#endif
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0050d270 */
 int gm_SumContainerCredits(int containerId)
 {
