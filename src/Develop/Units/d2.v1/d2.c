@@ -61,6 +61,7 @@ int d2_CurrentFont = -1;
 unsigned char d2_ReservedFontFlags[2] = {1, 2};
 #else
 unsigned char d2_DirectDrawModeFlag = 1;
+unsigned char d2_ReservedFontFlag = 2;
 int d2_PixelFormatCode = 655;
 #endif
 int d2_DefaultFontSpaceWidth = 8;

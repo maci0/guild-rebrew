@@ -6980,6 +6980,17 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 
 #endif
 
+#if defined(REBREW_GOLD)
+/* /OPT:REF-discarded literal-placement evidence: in GOLD/GOLDDE orig,
+ * __real@40c00000 (6.0f, 0x5ebb1c) is emitted by d3_floor.c.obj between
+ * 16.0f (0x5ebb18) and 1e10d (0x5ebb20), with 0 xrefs in d3_floor.c.
+ * No surviving copy exists in any of the 6 binaries. */
+float d3_FloorScaleDiscarded(float a)
+{
+	return a * 6.0f;
+}
+#endif
+
 #if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x00440870 */

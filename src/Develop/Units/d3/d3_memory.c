@@ -8,6 +8,8 @@
 #include "Develop/Units/d3/d3_texture.h"
 /* clang-format on */
 
+#if !defined(REBREW_GOLD)
+
 /* SIZE 0x70 */
 typedef struct Item {
 	char pad[0x54];
@@ -403,3 +405,4 @@ int d3_GetSceneMemorySize(int mask, int flags, char keep)
 	}
 	return c.n;
 }
+#endif

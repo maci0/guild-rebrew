@@ -129,6 +129,14 @@ if(REBREW_BUILD_GOLD)
   list(FILTER GOLD_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLD_SOURCES)
   rebrew_add_client_scaffolds(GOLD_SOURCES gold)
+  # Include the 5 /OPT:REF-stripped shared client TUs present in the original
+  # VC6 project so Rich 48/9044 moves closer to the original 157 C TUs.
+  list(APPEND GOLD_SOURCES
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/windows/debug.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/Units/cmd/cmd_a_math.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/shp_surface.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/Units/d3/d3_memory.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/Units/evt/evt_world.c")
 
   # LINK writes the objects in the order of its command line.
   rebrew_order_sources(GOLD_SOURCES "Europa1400Gold.exe" GOLD
@@ -148,6 +156,11 @@ if(REBREW_BUILD_GOLD)
     --first-va uncompr.c=0x00467820
     --first-va unzip.c=0x00467830
     --first-va zutil.c=0x00468760
+    --first-va cmd_a_math.c=0x0040b500
+    --first-va evt_world.c=0x00422000
+    --first-va d3_memory.c=0x00451000
+    --first-va shp_surface.c=0x0047cc00
+    --first-va debug.c=0x00581000
     --first-va useobject.c=0x005cf970)
 
   if(GOLD_SOURCES)
@@ -249,6 +262,14 @@ if(REBREW_BUILD_GOLDDE)
   list(FILTER GOLDDE_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDE_SOURCES)
   rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde)
+  # Include the 5 /OPT:REF-stripped shared client TUs present in the original
+  # VC6 project so Rich 48/9044 moves closer to the original 157 C TUs.
+  list(APPEND GOLDDE_SOURCES
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/windows/debug.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/Units/cmd/cmd_a_math.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/shp_surface.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/Units/d3/d3_memory.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/Units/evt/evt_world.c")
   rebrew_order_sources(GOLDDE_SOURCES "GildeGold.exe" GOLDDE
     --first-va adler32.c=0x004616d0
     --first-va compress.c=0x004617f0
@@ -266,7 +287,12 @@ if(REBREW_BUILD_GOLDDE)
     --first-va uncompr.c=0x00467830
     --first-va unzip.c=0x00467840
     --first-va zutil.c=0x00468770
+    --first-va cmd_a_math.c=0x0040b500
+    --first-va evt_world.c=0x00422000
+    --first-va d3_memory.c=0x00451000
+    --first-va shp_surface.c=0x0047cc00
     --first-va he_events.c=0x00541280
+    --first-va debug.c=0x00581000
     --first-va useobject.c=0x005cf820)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
   rebrew_gold_libraries(gildegold LIBRARIES ${GOLDDE_EXTERNAL_LIBS})
