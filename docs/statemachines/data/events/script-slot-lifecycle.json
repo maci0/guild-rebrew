@@ -130,7 +130,7 @@
     {
       "id": "command-blocks",
       "label": "command stores itself at +0xc60",
-      "doc": "A script command such as Sleep or PlayAnimation asks to be called again later instead of finishing."
+      "doc": "A script command such as Sleep or PlayCharacterAni asks to be called again later instead of finishing."
     },
     {
       "id": "text-end",

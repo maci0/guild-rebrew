@@ -26,7 +26,7 @@
       "basis": "source"
     },
     {
-      "function": "AttachAnim",
+      "function": "ecmd_AttachAnim",
       "module": "GOLDTL",
       "va": "0x0040ed40",
       "basis": "source"
@@ -51,8 +51,8 @@
     },
     {
       "id": "to-script-attach-anim-wait",
-      "label": "Script command AttachAnim wait",
-      "doc": "A mission, a script command or a debug key is checked: Script command AttachAnim wait."
+      "label": "Script command ecmd_AttachAnim wait",
+      "doc": "A mission, a script command or a debug key is checked: Script command ecmd_AttachAnim wait."
     },
     {
       "id": "done",
@@ -87,8 +87,8 @@
     },
     {
       "id": "script-attach-anim-wait",
-      "label": "Script command AttachAnim wait",
-      "doc": "The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.",
+      "label": "Script command ecmd_AttachAnim wait",
+      "doc": "The scene script commands ecmd_AttachAnim and ecmd_AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.",
       "machine": "script-attach-anim-wait"
     }
   ],
@@ -139,7 +139,7 @@
       "from": "script-attach-anim-wait",
       "to": "idle",
       "event": "done",
-      "doc": "Script command AttachAnim wait has finished its step and control returns to the caller."
+      "doc": "Script command ecmd_AttachAnim wait has finished its step and control returns to the caller."
     }
   ],
   "notes": [

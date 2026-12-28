@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "PreloadAnim",
+      "function": "ecmd_PreloadAnim",
       "module": "GOLDTL",
       "va": "0x0040eed0",
       "status": "RELOC",

@@ -365,7 +365,7 @@
     "reason": "Builds a Direct3D material from the default diffuse colour, an ambient colour and an emissive colour, all scaled by the given factor, and sets it on the device."
   },
   {
-    "functions": ["d3_SetSceneLightColor"],
+    "functions": ["ecmd_SetAmbiente"],
     "verdict": "stateless",
     "reason": "Stores the scene ambient colour and relights the scene."
   },
@@ -1029,19 +1029,19 @@
     "functions": ["SetEmitterColor"],
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
-    "reason": "Writes the emitter's base blue, green, red and colour mask bytes (+0xd0..+0xd3) given to new particles."
+    "reason": "Writes the emitter's base blue, green, red and colour mask bytes (+0xd0..+0xd3) given to new particles. DirectDraw writes its colour bytes at +0xc8..+0xcb."
   },
   {
     "functions": ["SetEmitterDirection"],
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
-    "reason": "Writes the radial speed vector (+0x74..+0x7c) in hundredths that new particles start with."
+    "reason": "Writes the radial speed vector (+0x74..+0x7c) in hundredths that new particles start with. DirectDraw stores the vector at +0x6c..+0x74."
   },
   {
     "functions": ["SetEmitterInitFill"],
     "verdict": "part-of",
     "machine": "d3-particle-emitter-lifecycle",
-    "reason": "Sets or clears bit 0x20 of +0xd4, the prewarm flag that the first emitter update consumes."
+    "reason": "Sets or clears bit 0x20 of +0xd4, the prewarm flag that the first emitter update consumes. DirectDraw uses bit 5 of +0xcc."
   },
   {
     "functions": ["SetEmitterMaxTrigger"],
@@ -1059,13 +1059,13 @@
     "functions": ["SetEmitterRebirthFill"],
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
-    "reason": "Sets or clears bit 0x40 of +0xd4, one of the prewarm bits that give respawned particles a random age and radius."
+    "reason": "Sets or clears bit 0x40 of +0xd4, one of the prewarm bits that give respawned particles a random age and radius. DirectDraw uses bit 6 of +0xcc."
   },
   {
     "functions": ["SetEmitterSize"],
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
-    "reason": "Gold script command that writes three floats at +0x60..+0x68, which match the TL start and end radius fields after the 8 byte Gold layout shift."
+    "reason": "Gold script command that writes three floats at +0x60..+0x68, which match the TL start and end radius fields after the 8 byte Gold layout shift. T&L writes the three floats at +0x68..+0x70."
   },
   {
     "functions": ["SetEmitterTimeAndAlpha"],
@@ -1088,7 +1088,7 @@
     "functions": ["TriggerEmitter"],
     "verdict": "part-of",
     "machine": "d3-particle-emitter-lifecycle",
-    "reason": "Sets the trigger bit 0x02 of +0xd5 so a finite or gated emitter spawns another burst on its next update."
+    "reason": "Sets the trigger bit 0x02 of +0xd5 so a finite or gated emitter spawns another burst on its next update. DirectDraw sets bit 1 of +0xcd."
   },
   {
     "functions": ["bio_rd_array_debug"],

@@ -85,7 +85,7 @@ stateDiagram-v2
 | `load` | evt_LoadScript / evt_LoadGfxScript | Game code loads a script file into a free slot. |
 | `start` | evt_RunScript / evt_CallScriptFunction | The loaded script is started at its main function, with or without arguments. |
 | `tick` | evt_RunGfxScript(slot) | ProcessActiveContexts or another driver steps the script once. |
-| `command-blocks` | command stores itself at +0xc60 | A script command such as Sleep or PlayAnimation asks to be called again later instead of finishing. |
+| `command-blocks` | command stores itself at +0xc60 | A script command such as Sleep or PlayCharacterAni asks to be called again later instead of finishing. |
 | `text-end` | end token read | The interpreter reaches the end of the script text. |
 | `exit-request` | evt_RequestScriptExit(slot) | The script, a script error, the last closing brace of main or game code asks the script to end. |
 | `close-all` | evt_CloseAllScripts() | The engine frees every slot that holds a script. |
@@ -112,8 +112,8 @@ stateDiagram-v2
 | `evt_InvokeExternalCommand` | C source | EXACT | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_CloseAllScripts` | C source | EXACT | GOLDTL `0x004298e0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `ProcessActiveContexts` | C source | EXACT | GOLDTL `0x004297c0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `StopScript` | C source | EXACT | GOLD `0x0040b6f0` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
-| `ecmd_Sleep` | C source | EXACT | GOLDTL `0x0040c630` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `StopScript` | C source | EXACT | GOLD `0x0040b6f0` | [`command_sc.c`](../../../../src/Develop/Units/script/command_sc.c) |
+| `ecmd_Sleep` | C source | EXACT | GOLDTL `0x0040c630` | [`command_sc.c`](../../../../src/Develop/Units/script/command_sc.c) |
 
 ## Sub-machines
 

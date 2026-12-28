@@ -83,7 +83,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_UpdateDirectedEmitter` | C source | EXACT | GOLDTL `0x00452c60` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
 | `d3_UpdateDriftEmitter` | C source | EXACT | GOLDTL `0x00453470` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_UpdateParticleTimeAndAlpha` | C source | RELOC | GOLD `0x0040f4f0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `SetEmitterTimeAndAlpha` | C source | EXACT | GOLD `0x0040f4f0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
 
 ## Notes
 
@@ -91,4 +91,4 @@ stateDiagram-v2
 - When positionLimitZ is nonzero and the rendered z crosses it (below a negative limit, above a positive one), z is clamped to the limit and the velocity is multiplied by limitVelocityScale (d3_UpdateDirectedEmitter:148-154).
 - Bits 0x1f of +0xd4 give an animation frame period: frame = (age / period) % frameCount.
 - The drift variant runs the same phases at d3_UpdateDriftEmitter:248-252.
-- Gold only: d3_UpdateParticleTimeAndAlpha is a script call that writes three ints at emitter+0xbc, +0xc0, +0xc4 and a float at +0xb8. Gold's emitter layout is 8 bytes shorter before these fields, so they are the fade ages and the base opacity. That mapping is inferred from the offset shift, not from a Gold struct definition.
+- Gold only: SetEmitterTimeAndAlpha is a script call that writes three ints at emitter+0xbc, +0xc0, +0xc4 and a float at +0xb8. Gold's emitter layout is 8 bytes shorter before these fields, so they are the fade ages and the base opacity. That mapping is inferred from the offset shift, not from a Gold struct definition.

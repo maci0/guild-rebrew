@@ -3403,7 +3403,7 @@ instruction, and edition differences.
 
 ### [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md)
 
-- PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
+- ecmd_PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
 - d3_PreloadLowPolyAnims (GOLDTL 0x00404b60 is now RELOC; matches d3_PreloadLowPolyAnims): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.
 - d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (d3_AttachMatchingAnimation:17).
 - d3_PreloadLowPolyAnims loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0.
@@ -3482,7 +3482,7 @@ instruction, and edition differences.
 ### [Camera animation ownership](machines/engine3d/d3-camera-control.md)
 
 - d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (d3_AnimateObjectToTransform:22), turns the object at once to the wrapped target rotation when flag 8 is given (d3_AnimateObjectToTransform:75), records the camera target in d3_CameraTargetPos and d3_SavedCameraRotation, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (d3_AnimateObjectToTransform:105-107).
-- The normal end of a flight is in d3_UpdateCameraAnimAndSunRays (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3_StartCameraFlight, d3_StopCameraFlight and d3_RemoveCameraAnim. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
+- The normal end of a flight is in d3_UpdateCameraAnimAndSunRays (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3_StartCameraFlight, StopCameraFlight and StopCameraFlight. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).
 - main_RunFrameLoop:328,361 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).
 
 ### [Camera edge scrolling and scroll cursor](machines/engine3d/d3-camera-edge-pan.md)
@@ -3658,7 +3658,7 @@ instruction, and edition differences.
 - When positionLimitZ is nonzero and the rendered z crosses it (below a negative limit, above a positive one), z is clamped to the limit and the velocity is multiplied by limitVelocityScale (d3_UpdateDirectedEmitter:148-154).
 - Bits 0x1f of +0xd4 give an animation frame period: frame = (age / period) % frameCount.
 - The drift variant runs the same phases at d3_UpdateDriftEmitter:248-252.
-- Gold only: d3_UpdateParticleTimeAndAlpha is a script call that writes three ints at emitter+0xbc, +0xc0, +0xc4 and a float at +0xb8. Gold's emitter layout is 8 bytes shorter before these fields, so they are the fade ages and the base opacity. That mapping is inferred from the offset shift, not from a Gold struct definition.
+- Gold only: SetEmitterTimeAndAlpha is a script call that writes three ints at emitter+0xbc, +0xc0, +0xc4 and a float at +0xb8. Gold's emitter layout is 8 bytes shorter before these fields, so they are the fade ages and the base opacity. That mapping is inferred from the offset shift, not from a Gold struct definition.
 
 ### [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md)
 
@@ -3894,7 +3894,7 @@ instruction, and edition differences.
 - The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.
 - d3_UpdateDriftEmitter (d3_UpdateDriftEmitter:1) has the same flag handling as the directed variant (d3_UpdateDriftEmitter:18,54,274-284). It differs only in spawn geometry.
 - d3_StepParticleEmitter (mode 2) lives in another file and is not modeled here.
-- Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in d3_TriggerEmitter).
+- Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in TriggerEmitter).
 - TriggerEmitter (GOLDTL 0x004107b0, RELOC) sets the trigger bit for scripts after checking the handle with m_is_tracked. The update callback is the +0x310 callback of the particle system, so a 0 return makes d3_UpdateAndRenderEffect free the system itself (call at 0x00452ba5, see d3-particle-effect-lifecycle).
 
 ### [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md)
@@ -4152,7 +4152,7 @@ instruction, and edition differences.
 ### [Scripted camera animation](machines/engine3d/d3-camera-animation.md)
 
 - d3_StartCameraFlight (GOLDTL 0x00414d20 is now RELOC; GOLDDETL twin 0x004132d0). The GOLDTL bytes 0x00414d20 to 0x00414faa were read in full and agree with d3_StartCameraFlight: return 0 when already animating (0x00414d41), return 0 when a non-empty waypoint name is not found (0x00414e38), flags byte 1 |= 0x1c and byte 8 |= 0x02, one key per found waypoint whose object has bit 0x40 of +0x214, holding its position (+0x5c) and rotation (+0x90) minus those of the camera (+0x4c, +0x84), each key lasting duration / waypoint count, a terminating key of length 0, then the registration at 0x00414f86 and the flag at 0x00414f93. With no non-empty waypoint name the division at 0x00414e59 divides by 0.
-- d3_StopCameraFlight is the GOLD name (0x0040eea0) and d3_RemoveCameraAnim the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.
+- StopCameraFlight is the GOLD name (0x0040eea0) and StopCameraFlight the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.
 - d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (d3_UpdateCameraAnimAndSunRays:14); see d3-sun-rays-window.
 
 ### [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md)
@@ -4463,7 +4463,7 @@ instruction, and edition differences.
 
 ### [Script engine command call](machines/events/script-command-call.md)
 
-- During a repeat call evt_WaitingScriptTask points at the command descriptor. Commands test it to tell the repeat call from the first call (see ecmd_Sleep and PlayAnimation).
+- During a repeat call evt_WaitingScriptTask points at the command descriptor. Commands test it to tell the repeat call from the first call (see ecmd_Sleep and PlayCharacterAni).
 - ecmd_Sleep: the first call records gm_GameTicks at +0xc88 and sets the wait field. Repeat calls keep waiting until the tick counter reaches the recorded value plus ticks / 14; a tick count of -1 waits forever.
 - The line counter of the script (+0x118) is advanced once on entry and once more for commands without parameters.
 - The descriptor layout used here: name 0x20 bytes, parameter count at +0x20, parameter types at +0x24, function at +0x44, return type after it.
@@ -4492,8 +4492,8 @@ instruction, and edition differences.
 - Native check of evt_CallScriptFunction (GOLDTL 0x00428340): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.
 - evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_CallScriptFunction does not.
 - The script log is a ring of 31 entries (evt_ScriptErrorCount wraps to 0 above 0x1e).
-- GOLD uses the twins evt_RunScriptLine (same body) and ecmd_RunScriptInt (same body as ecmd_RunScriptInt). They were compared in C only.
-- ecmd_RunScriptInt is the script command that loads another script, copies the caller's context fields +0x104, +0xc8c and +0xc90 into it and starts it with one integer argument. evt_StartGfxScript loads a script and runs it through this line parser unless cutscene skip mode is on.
+- GOLD uses the twins evt_RunScriptLine (same body) and RunScriptInt (same body as RunScriptInt). They were compared in C only.
+- RunScriptInt is the script command that loads another script, copies the caller's context fields +0x104, +0xc8c and +0xc90 into it and starts it with one integer argument. evt_StartGfxScript loads a script and runs it through this line parser unless cutscene skip mode is on.
 
 ### [Script statement interpreter](machines/events/script-statement-dispatch.md)
 
@@ -4505,7 +4505,7 @@ instruction, and edition differences.
 ### [Script step mode](machines/events/script-step-mode.md)
 
 - Without an exit function an exit request frees the script and the mode no longer matters; that case has no transition here.
-- The single step test (+0xc84 == 1) appears in PlayAnimation, AttachAnim, AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ecmd_ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayAnimation and WaitForSample were read.
+- The single step test (+0xc84 == 1) appears in PlayCharacterAni, ecmd_AttachAnim, ecmd_AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayCharacterAni and WaitForSample were read.
 - evt_ExecuteCommand saves the command arguments for the later repeat call only when the mode is 1 and a wait was set, or when the waiting command is ecmd_Sleep.
 - evt_CallScriptFunction (start with arguments) does not reset the mode.
 
@@ -5205,11 +5205,11 @@ instruction, and edition differences.
 
 - A map of the parts below, showing what activates each. Parts that run independently of each other can be active at the same time in the game; the map follows one at a time.
 
-### [Script command AttachAnim wait](machines/game-rules/script-attach-anim-wait.md)
+### [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md)
 
-- AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped:54).
-- The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (AttachAnim:18).
-- AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped:24).
+- ecmd_AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. ecmd_AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'ecmd_AttachAnimLooped(): Could not find animation-file...' when the attach fails (ecmd_AttachAnimLooped:54).
+- The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (ecmd_AttachAnim:18).
+- ecmd_AttachAnimLooped also tests the draw data pointer for null in the poll loop (ecmd_AttachAnimLooped:24).
 
 ### [Shift hour latch](machines/game-rules/worker-hour-latch.md)
 
@@ -5944,7 +5944,7 @@ instruction, and edition differences.
 - m_is_tracked(0) returns 1, so a null handle passes the check and the write goes to a small address.
 - All four commands return 0 in every case.
 - SetEmitterMaxTrigger (GOLDTL 0x00410760, RELOC) writes the same float at +0xb4 from its integer argument without the 0.01 factor (SetEmitterMaxTrigger:14), so scale_percent is also overwritten by that command. Which meaning the field has for the particle code was not established here. TriggerEmitter sets mask 2 of +0xd5, the byte that holds trigger-once.
-- GOLD keeps the same bits 8 bytes lower. evt_SetEmitterFlags (0x0040f5d0, RELOC) writes the scale at +0xac and the five fields at +0xcc, SetEmitterTextureMode (0x0040f750) the texture mode at +0xcc, evt_SetEmitterTriggerOnce (0x0040f800, RELOC) bit 0 of +0xcd and d3_TriggerEmitter (0x0040f8a0, RELOC) bit 1 of +0xcd. SetEmitterIsTrigger, read natively at 0x0040f7a0, checks the handle and writes bit 7 of +0xcc (0x0040f7ea).
+- GOLD keeps the same bits 8 bytes lower. SetEmitterFlags (0x0040f5d0, RELOC) writes the scale at +0xac and the five fields at +0xcc, SetEmitterTextureMode (0x0040f750) the texture mode at +0xcc, SetEmitterTriggerOnce (0x0040f800, RELOC) bit 0 of +0xcd and TriggerEmitter (0x0040f8a0, RELOC) bit 1 of +0xcd. SetEmitterIsTrigger, read natively at 0x0040f7a0, checks the handle and writes bit 7 of +0xcc (0x0040f7ea).
 - A new emitter gets its bits from the settings block that CreateEmitter (GOLDTL 0x0040fea0, RELOC) builds and d3_CreateParticleEmitter copies to the system at +0x34: the block is zeroed and only its flag byte (block +0xa0, system +0xd4) gets 0x20. So a script emitter starts with flag5 set (the bit that d3-particle-emitter-lifecycle calls prewarm), texture mode 0, flag6, is-trigger, trigger-once and the trigger bit clear.
 
 ### [Pool item iterator](machines/runtime/runtime-m-pool-iterator.md)

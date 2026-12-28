@@ -217,6 +217,19 @@ Gold shares callbacks for `0x06`/`0x08`, `0x12`/`0x13`, and
 `0x42`–`0x44` in some editions. It also replaces some of the base return-only
 entries. Use the native table in each edition to establish callback ownership.
 
+### Script command units
+
+Base v1.01 places the core, character, scene and sound registrars in
+`Units/script/command_sc.c`, `commands_ch.c`, `commands_d3.c` and
+`commands_sfx.c`. All four Gold clients preserve 122 base command tokens
+with their return and argument descriptors. Their native registration
+calls establish the surviving callback bindings and show where Gold shares
+one callback between multiple tokens.
+
+These inherited units use the base paths in the source tree. Gold's link
+order and additional registrations remain in place. The separate `sinus`
+unit stays at `Units/cmd/cmd_a_math.c`.
+
 ### Order of the clients
 
 Each client links the engine units first, then the game units. Every cited
@@ -243,11 +256,9 @@ and last function proven for it, so they are lower bounds:
 | 0x5218f0 to 0x524040 | `DieGildeAddOn/loadsave/` | `loadsave.c` |
 | 0x524610 to 0x5e9da0 | `DieGildeAddOn/game/`, unit open | mostly `he_` and dialogs; behind `loadsave.c`, so not `game/` by path order; no string names the folder |
 
-In the engine part three modules are named by allocation tags or messages, but
-no string gives their original folder. Their sources are currently grouped under
-`Units/` by module name: `Units/ch/ch.c` (`ch:`, `ch_t:`, GOLD 0x4022e0 to 0x40b8a0),
-`Units/cmd/cmd_*.c` (script commands, messages `ecmd_...`, GOLD 0x40b8a0 to 0x411680),
-and `Units/evt/evt_world.c` (`evt:`, `evt_t:`, GOLD 0x4273d0 to 0x42b720).
+Allocation tags identify `Units/ch/ch.c` (`ch:`, `ch_t:`, GOLD 0x4022e0 to
+0x40b8a0) and `Units/evt/evt_world.c` (`evt:`, `evt_t:`, GOLD 0x4273d0 to
+0x42b720). Their original Gold folders remain open.
 
 Similarly, `DieGildeAddOn/ai/` holds the grouped `ai_` files even though no
 string attests the folder name `ai`:
@@ -316,7 +327,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `main_`, `init_`, `io_`, `sv_`, `am_`, `ob_` | `DieGildeAddOn/main/`, `init/`, `game/` | inferred: client entry and state; `WinMain` is in `main/main.c` |
 | `ch_` | `Units/ch/` | inferred folder; tag `ch:` / `ch_t:` |
 | `pf_` | `Units/pathfind/pathfind.c` | base symbols corroborated by Gold callers and search tables |
-| `ecmd_` | `Units/cmd/` | inferred folder; messages `ecmd_...` |
+| `ecmd_` | `Units/script/` | base unit paths and Gold script registrations |
 | `evt_` | `Units/evt/` | inferred folder; tag `evt:` / `evt_t:` |
 | `msx_` | `Units/Msx/` | attested audio unit; music selection of the game part is in `DieGildeAddOn/game/` |
 | `sb_`, `sbs_` | `Units/sb/` | inferred: sample banks of the audio unit |

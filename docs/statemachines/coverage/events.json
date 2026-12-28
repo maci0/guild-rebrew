@@ -5,7 +5,7 @@
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["PlayAnimation"],
+    "functions": ["PlayCharacterAni"],
     "verdict": "part-of",
     "machine": "script-step-mode"
   },
@@ -15,7 +15,7 @@
     "machine": "script-slot-lifecycle"
   },
   {
-    "functions": ["ecmd_RunScriptInt"],
+    "functions": ["RunScriptInt"],
     "verdict": "part-of",
     "machine": "script-run-line"
   },

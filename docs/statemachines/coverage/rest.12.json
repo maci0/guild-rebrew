@@ -181,12 +181,6 @@
     "reason": "Writes the floor name, water regions with their flag bits, patch and texture names to a scene stream; a serializer with no state of its own."
   },
   {
-    "functions": ["d3_TriggerEmitter", "evt_SetEmitterInitFill", "evt_SetEmitterTriggerOnce"],
-    "verdict": "part-of",
-    "machine": "runtime-emitter-mode-flags",
-    "reason": "GOLD script commands SetEmitterInitFill (bit 5 of +0xcc), SetEmitterTriggerOnce (trigger-once bit of +0xcc) and TriggerEmitter (bit 1 of +0xcd); each first checks the handle with m_is_tracked."
-  },
-  {
     "functions": ["copy_43fa10", "d3_InitFloorGrid", "d3_LoadFloorPatch", "fill0_d3_InitFloorGrid"],
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
@@ -273,33 +267,6 @@
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Parses one declaration while evt_ParseScript loads a script: a plain or initialized variable, a function header (records its body start) or an array, adding new symbols with evt_AllocVariable."
-  },
-  {
-    "functions": ["evt_SetEmitterColor"],
-    "verdict": "stateless",
-    "reason": "GOLD script command that writes the red, green, blue and alpha bytes at +0xc8 to +0xcb of an emitter after a handle check."
-  },
-  {
-    "functions": ["evt_SetEmitterDirection"],
-    "verdict": "stateless",
-    "reason": "GOLD script command that stores the emitter direction (hundredths) as floats at +0x6c to +0x74."
-  },
-  {
-    "functions": ["evt_SetEmitterFlags"],
-    "verdict": "part-of",
-    "machine": "runtime-emitter-mode-flags",
-    "reason": "GOLD SetEmitterFlags: stores the scale and the 5-bit kind and four flag bits of the emitter mode word at +0xcc."
-  },
-  {
-    "functions": ["evt_SetEmitterRebirthFill"],
-    "verdict": "part-of",
-    "machine": "runtime-emitter-mode-flags",
-    "reason": "GOLD script command that sets bit 6 of the emitter mode byte at +0xcc (rebirth fill) after a handle check."
-  },
-  {
-    "functions": ["evt_SetEmitterSize"],
-    "verdict": "stateless",
-    "reason": "Script command that stores three size values as floats at +0x68 to +0x70 of an emitter after a handle check."
   },
   {
     "functions": ["gm_AllocAmbientAnimals"],

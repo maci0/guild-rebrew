@@ -171,7 +171,7 @@ void WaitForSample(int* sample)
 /* ADDRESS: GOLDTL 0x00411130 */
 /* ADDRESS: GOLDDETL 0x0040ff30 */
 /* ADDRESS: GOLDDE 0x00410220 */
-void evt_RegisterSoundCommands(void)
+void ecmd_sfx_Open(void)
 {
 	evt_ImportCommand("LoadSampleBank", LoadSampleBank, 1, 1, 6);
 	evt_ImportCommand("KillSampleBank", KillSampleBank, 1, 1, 1);

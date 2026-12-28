@@ -155,7 +155,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_ReleaseAnim` | C source | EXACT | GOLDTL `0x00434760` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `PreloadAnim` | C source | EXACT | GOLDTL `0x0040eed0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `ecmd_PreloadAnim` | C source | EXACT | GOLDTL `0x0040eed0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
 | `d3_UpdateConquerFlag` | native disassembly | EXACT | GOLDTL `0x004d87f0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `d3_GetObjectMesh` | native disassembly | EXACT | GOLDTL `0x00436930` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 | `d3_UpdateBuildStageMeshes` | C source | EXACT | GOLDTL `0x00573e10` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
@@ -168,13 +168,13 @@ stateDiagram-v2
 | `d3_DisposeObject` | C source | EXACT | GOLDTL `0x004398d0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_SetObjectVisible` | C source | EXACT | GOLDDETL `0x0043b050` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_SpawnObject` | C source | EXACT | GOLDTL `0x00439750` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
-| `ecmd_SetTransient` | C source | RELOC | GOLD `0x0040ef40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `ecmd_SetTransient` | C source | EXACT | GOLD `0x0040ef40` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
 | `d3_EntangleObject` | C source | EXACT | GOLDTL `0x0043a0a0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Sub-machines
 
 - [Animation cache](d3-anim-cache.md): Life of one loaded .baf animation in the global animation list. Attaching it to an object slot adds a reference and stamps the use tick. When the last reference goes, d3_ReleaseAnim keeps the animation cached as long as all unreferenced animations fit d3_AnimCacheBudget; otherwise d3_ReleaseUnusedAnimations frees the least recently used ones, and if that cannot make room the animation itself is unlinked and freed. Scene reset and shutdown free every animation.
-- [Animation stream preload and attach](d3-anim-stream-preload.md): Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. PreloadAnim and d3_PreloadLowPolyAnims attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.
+- [Animation stream preload and attach](d3-anim-stream-preload.md): Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and d3_PreloadLowPolyAnims attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.
 - [Battle flag point marker](d3-conquer-flag.md): In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.
 - [Blended mesh of an animated model](d3-blended-mesh-lifecycle.md): A model with vertex animation (flag 2 in its flags, original mesh present) gets a second Direct3D mesh at model+0x268 into which the animated vertex positions are blended each time an animated object is drawn. The mesh is created lazily when an animation is attached or the object is first drawn animated, released when a device reset drops device objects, and released for good when the model is freed.
 - [Construction site stage meshes](d3-build-stage-meshes.md): A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.
@@ -187,7 +187,7 @@ stateDiagram-v2
 - [Scene object dispose sequence](d3-object-dispose.md): d3_DisposeObject releases one scene object: it switches to the object's universe if needed, runs the object's own dispose callback, drops attached effects and animation, unlinks it, recurses into children and unflagged siblings and frees the memory. Each step event is the next phase of the one call.
 - [Scene object hide and light kind toggle](d3-object-kind-toggle.md): Hiding a scene object saves its kind word at +0x218 to +0x21c and replaces it with d3_OBJECT_HIDDEN (1); showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. In Gold, d3_ToggleObjectHighlightCallback also switches a visible light object whose name starts with 'r' between kind 5 and kind 6.
 - [Scene object spawn and node kind](d3-object-spawn.md): d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art, +0x218). Requested kinds below 5 are kept. For 5 and above a 0x1ac byte extension block is added and the first letter of the name picks kind 5, 6, 7 or 8.
-- [Scene object supermap flags (GOLD)](d3-object-supermap-flags.md): In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the SetTransient and SetBlocked commands.
+- [Scene object supermap flags (GOLD)](d3-object-supermap-flags.md): In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the ecmd_SetTransient and ecmd_SetBlocked commands.
 - [Scene object unlink and teardown](d3-object-teardown.md): How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_EntangleObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. Helpers in the same file release what it owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.
 
 ## Notes

@@ -76,14 +76,14 @@ stateDiagram-v2
 | `evt_RunScript` | C source | EXACT | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_CallScriptFunction` | native disassembly | EXACT | GOLDTL `0x00428340` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_StartGfxScript` | C source | EXACT | GOLDTL `0x004e44b0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `ecmd_RunScriptInt` | C source | EXACT | GOLDTL `0x0040c4c0` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `RunScriptInt` | C source | EXACT | GOLDTL `0x0040c4c0` | [`command_sc.c`](../../../../src/Develop/Units/script/command_sc.c) |
 | `evt_RunScriptLine` | C source | EXACT | GOLD `0x00429c40` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `ecmd_RunScriptInt` | C source | EXACT | GOLD `0x0040b680` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `RunScriptInt` | C source | EXACT | GOLD `0x0040b680` | [`command_sc.c`](../../../../src/Develop/Units/script/command_sc.c) |
 
 ## Notes
 
 - Native check of evt_CallScriptFunction (GOLDTL 0x00428340): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.
 - evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_CallScriptFunction does not.
 - The script log is a ring of 31 entries (evt_ScriptErrorCount wraps to 0 above 0x1e).
-- GOLD uses the twins evt_RunScriptLine (same body) and ecmd_RunScriptInt (same body as ecmd_RunScriptInt). They were compared in C only.
-- ecmd_RunScriptInt is the script command that loads another script, copies the caller's context fields +0x104, +0xc8c and +0xc90 into it and starts it with one integer argument. evt_StartGfxScript loads a script and runs it through this line parser unless cutscene skip mode is on.
+- GOLD uses the twins evt_RunScriptLine (same body) and RunScriptInt (same body as RunScriptInt). They were compared in C only.
+- RunScriptInt is the script command that loads another script, copies the caller's context fields +0x104, +0xc8c and +0xc90 into it and starts it with one integer argument. evt_StartGfxScript loads a script and runs it through this line parser unless cutscene skip mode is on.

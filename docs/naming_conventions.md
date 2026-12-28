@@ -31,7 +31,7 @@ Prefix witnesses in the current source tree:
 | Prefix | Witness |
 | --- | --- |
 | `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
-| `ecmd_` | `src/Develop/Units/cmd/cmd_d3.c`, diagnostic naming `ecmd_LoadScene` |
+| `ecmd_` | `src/Develop/Units/script/commands_d3.c`, diagnostic naming `ecmd_LoadScene` and the base command catalog |
 | `hst_` | `src/Develop/DieGildeAddOn/game/hst_text.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` (`hst_ParseCommandline_1st_Pass`) |
 | `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |
 | `sbs_` | `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/sb/sb.c` |
@@ -61,6 +61,11 @@ Keep the nonstandard spellings in `d3_mirror.c`, including
 `CalcConvexHullGiftWrap`, `CreateClippingPlanes4Texture` and `mirror_func`.
 The engine uses the same rule for `enumcheck`, `DrawPolys_D3D`,
 `ClipPoly2ArbPlanes` and `d3_ElementalDraw`.
+
+For script callbacks, check the registered command token, return descriptor
+and argument descriptors in each edition. Preserve the native token and
+shared callback bindings. The token and C name can differ, as in
+`SetCameraToDummy` and `emcd_SetCameraToDummy`.
 
 Use CRT headers for library functions. A private runtime helper's identity does
 not make it a game routine or prove a selected archive provider.

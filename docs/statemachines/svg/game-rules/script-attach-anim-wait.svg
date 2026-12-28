@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 346" width="436" height="346" role="img" aria-labelledby="t d" data-machine="script-attach-anim-wait" data-key="8ae41fe188e2" data-body="0 74 436 272">
-<title id="t">Script command AttachAnim wait</title><desc id="d">The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 346" width="436" height="346" role="img" aria-labelledby="t d" data-machine="script-attach-anim-wait" data-key="33c50e29c46a" data-body="0 74 436 272">
+<title id="t">Script command ecmd_AttachAnim wait</title><desc id="d">The scene script commands ecmd_AttachAnim and ecmd_AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="436" height="346" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Protocol · level 4 · game-rules · 2 states · 4 transitions</text>
-<text class="fa-title" x="24" y="53">Script command AttachAnim wait</text>
+<text class="fa-title" x="24" y="53">Script command ecmd_AttachAnim wait</text>
 <line class="fa-rule" x1="24" y1="66" x2="202" y2="66"/><line class="fa-rule" x1="234" y1="66" x2="412" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="218.0" cy="66.0" r="7"/><circle cx="218.0" cy="66.0" r="2.4"/><line x1="225.0" y1="66.0" x2="228.0" y2="66.0"/><line x1="222.9" y1="70.9" x2="225.1" y2="73.1"/><line x1="218.0" y1="73.0" x2="218.0" y2="76.0"/><line x1="213.1" y1="70.9" x2="210.9" y2="73.1"/><line x1="211.0" y1="66.0" x2="208.0" y2="66.0"/><line x1="213.1" y1="61.1" x2="210.9" y2="58.9"/><line x1="218.0" y1="59.0" x2="218.0" y2="56.0"/><line x1="222.9" y1="61.1" x2="225.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

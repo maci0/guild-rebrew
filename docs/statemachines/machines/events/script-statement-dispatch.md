@@ -60,7 +60,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Read next token |  | initial | The interpreter is between tokens of a statement. |  |
 | Keyword | `10` | normal | A control keyword such as while, if or return, or one of the step mode directives. | [Script keyword dispatch](script-keyword-dispatch.md) |
-| Engine command | `4` | normal | A call to a registered engine command, for example PlayAnimation or Sleep. | [Script engine command call](script-command-call.md) |
+| Engine command | `4` | normal | A call to a registered engine command, for example PlayCharacterAni or Sleep. | [Script engine command call](script-command-call.md) |
 | Variable statement | `2` | normal | A statement that starts with a variable name: assignment, increment or decrement. | [Script variable statement](script-variable-assignment.md) |
 | Script function call | `3` | normal | A call to a function defined in the script. | [Script call frame stack](script-call-frame-stack.md) |
 | Variable declaration | `8` | normal | A type name starts a declaration of a local variable. |  |

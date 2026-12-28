@@ -27,13 +27,13 @@
       "basis": "source"
     },
     {
-      "function": "d3_StopCameraFlight",
+      "function": "StopCameraFlight",
       "module": "GOLD",
       "va": "0x0040eea0",
       "basis": "source"
     },
     {
-      "function": "d3_RemoveCameraAnim",
+      "function": "StopCameraFlight",
       "module": "GOLDTL",
       "va": "0x0040fdb0",
       "basis": "source"
@@ -84,7 +84,7 @@
     {
       "id": "start-flight",
       "label": "d3_StartCameraFlight()",
-      "doc": "Script commands CameraFlight, NewCameraFlight and CameraFlightEnhanced fly the camera between named waypoints."
+      "doc": "Script commands ecmd_CameraFlight, ecmd_NewCameraFlight and ecmd_CameraFlight2 fly the camera between named waypoints."
     },
     {
       "id": "frame",
@@ -93,7 +93,7 @@
     },
     {
       "id": "stop",
-      "label": "d3_RemoveCameraAnim() / d3_StopCameraFlight()",
+      "label": "StopCameraFlight() / StopCameraFlight()",
       "doc": "The animation is cancelled, for example when a cutscene is skipped."
     },
     {
@@ -224,7 +224,7 @@
         "d3_FreeObjectAnimation"
       ],
       "doc": "The animation is cancelled and the player regains control at once.",
-      "src": "d3_RemoveCameraAnim:5"
+      "src": "StopCameraFlight:5"
     },
     {
       "from": "*",
@@ -243,7 +243,7 @@
   ],
   "notes": [
     "d3_StartCameraFlight (GOLDTL 0x00414d20 is now RELOC; GOLDDETL twin 0x004132d0). The GOLDTL bytes 0x00414d20 to 0x00414faa were read in full and agree with d3_StartCameraFlight: return 0 when already animating (0x00414d41), return 0 when a non-empty waypoint name is not found (0x00414e38), flags byte 1 |= 0x1c and byte 8 |= 0x02, one key per found waypoint whose object has bit 0x40 of +0x214, holding its position (+0x5c) and rotation (+0x90) minus those of the camera (+0x4c, +0x84), each key lasting duration / waypoint count, a terminating key of length 0, then the registration at 0x00414f86 and the flag at 0x00414f93. With no non-empty waypoint name the division at 0x00414e59 divides by 0.",
-    "d3_StopCameraFlight is the GOLD name (0x0040eea0) and d3_RemoveCameraAnim the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.",
+    "StopCameraFlight is the GOLD name (0x0040eea0) and StopCameraFlight the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.",
     "d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (d3_UpdateCameraAnimAndSunRays:14); see d3-sun-rays-window."
   ]
 }

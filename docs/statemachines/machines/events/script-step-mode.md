@@ -35,7 +35,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Normal step | `0` | initial | One statement per step. Commands start an animation or a walk and the script goes on without waiting. |  |
-| Single step | `1` | normal | Scene commands such as PlayAnimation, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished. |  |
+| Single step | `1` | normal | Scene commands such as PlayCharacterAni, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished. |  |
 | Multi step | `2` | normal | A whole stretch of script runs in one frame, so the steps in between are not seen. evt_RunGfxScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript:30-33). |  |
 
 ## Transitions
@@ -77,11 +77,11 @@ stateDiagram-v2
 | `evt_RunGfxScript` | C source | EXACT | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_RunScript` | C source | EXACT | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_RequestScriptExit` | C source | EXACT | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `PlayAnimation` | C source | EXACT |  | [`cmd_ch.c`](../../../../src/Develop/Units/cmd/cmd_ch.c) |
+| `PlayCharacterAni` | C source | EXACT |  | [`commands_ch.c`](../../../../src/Develop/Units/script/commands_ch.c) |
 
 ## Notes
 
 - Without an exit function an exit request frees the script and the mode no longer matters; that case has no transition here.
-- The single step test (+0xc84 == 1) appears in PlayAnimation, AttachAnim, AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ecmd_ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayAnimation and WaitForSample were read.
+- The single step test (+0xc84 == 1) appears in PlayCharacterAni, ecmd_AttachAnim, ecmd_AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayCharacterAni and WaitForSample were read.
 - evt_ExecuteCommand saves the command arguments for the later repeat call only when the mode is 1 and a wait was set, or when the waiting command is ecmd_Sleep.
 - evt_CallScriptFunction (start with arguments) does not reset the mode.

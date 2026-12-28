@@ -60,7 +60,7 @@ stateDiagram-v2
 | Return | `3` | final | Return from a script function. The expression after the keyword is evaluated and stored in evt_ReturnValue, and the call frame is popped. Returning from main ends the script. |  |
 | Else | `4` | final | An else branch. evt_TrySkipIfFalseBlock reads the condition word of block slot count + 1 of the current frame (frame + count * 16 + 0x44, block slots start at +0x30), one slot above the entry the closed if wrote at slot count. If that word is nonzero the else body is skipped: a following if keyword skips a whole brace block, otherwise everything up to the next semicolon. The if's own condition is not read. |  |
 | #include | `5` | final | The #include directive pulls another script file in. evt_IncludeScript was not read. |  |
-| #singlestep | `6` | final | The #singlestep directive. From now on commands such as PlayAnimation make the script wait until the action is finished. |  |
+| #singlestep | `6` | final | The #singlestep directive. From now on commands such as PlayCharacterAni make the script wait until the action is finished. |  |
 | #normalstep | `7` | final | The #normalstep directive. Commands start their action and the script continues with one statement per step. |  |
 | #multistep | `8` | final | The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_RunGfxScript:30-33). |  |
 | Unsupported keyword |  | final | The keyword has no handler. The log gets Keyword is not surported (spelling as in the game) and the script is asked to end. |  |

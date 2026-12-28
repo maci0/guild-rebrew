@@ -230,12 +230,12 @@
     "reason": "Empty resource shutdown hook."
   },
   {
-    "functions": ["AttachAnimLoopedToAll"],
+    "functions": ["ecmd_AttachAnimLoopedToAll"],
     "verdict": "stateless",
     "reason": "Scene script command that copies two names and two ints into a query and runs d3_AttachMatchingAnimation over every object of the active scene."
   },
   {
-    "functions": ["CameraFlightEnhanced"],
+    "functions": ["ecmd_CameraFlight2"],
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Blocking scene script command: starts a six waypoint camera flight, parks the script on itself through +0xc60 in wait mode, and on later polls keeps waiting while d3_CameraAnimating or d3_ActiveCameraAnimation is set."
@@ -246,12 +246,12 @@
     "reason": "Returns 1 when all three components of two vectors differ by at most eps."
   },
   {
-    "functions": ["CreateObject"],
+    "functions": ["ecmd_CreateObject"],
     "verdict": "stateless",
     "reason": "Scene script command that spawns a model at x, y, z with zero rotation (GOLD also updates its lighting)."
   },
   {
-    "functions": ["CreateObjectAtDummy"],
+    "functions": ["ecmd_CreateObjectAtDummy"],
     "verdict": "stateless",
     "reason": "Scene script command that spawns a model at a dummy node's world position and rotation."
   },
@@ -261,22 +261,22 @@
     "reason": "Scene script command that loads an object file and places it at a dummy node's world position and rotation."
   },
   {
-    "functions": ["CreateParticle"],
+    "functions": ["ecmd_CreateParticle"],
     "verdict": "stateless",
     "reason": "Scene script command that creates a 100 particle blood system and seeds each particle's position, height and alpha."
   },
   {
-    "functions": ["CreateRain"],
+    "functions": ["ecmd_CreateRain"],
     "verdict": "stateless",
     "reason": "Scene script command wrapper around d3_CreateRain."
   },
   {
-    "functions": ["DeleteRain"],
+    "functions": ["ecmd_DeleteRain"],
     "verdict": "stateless",
     "reason": "Scene script command wrapper around d3_DestroyRain."
   },
   {
-    "functions": ["DetachAnimFromAll"],
+    "functions": ["ecmd_DetachAnimFromAll"],
     "verdict": "stateless",
     "reason": "Scene script command that removes animations whose name contains the argument from every object of the active scene."
   },
@@ -286,7 +286,7 @@
     "reason": "Maps a binary chunk tag to its index in the 0x40 entry handler table, returning 0x27 when the tag is not found before the 0x28 terminator."
   },
   {
-    "functions": ["GetObjectHandle"],
+    "functions": ["ecmd_GetObjectHandle"],
     "verdict": "stateless",
     "reason": "Scene script command that finds a scene object by id and logs a script error when it is missing."
   },
@@ -301,18 +301,18 @@
     "reason": "Returns the window handle of a video list node found by id, or 0."
   },
   {
-    "functions": ["LightCalc"],
+    "functions": ["ecmd_CalcLight"],
     "verdict": "stateless",
     "reason": "Scene script command wrapper that calls UpdateSceneLighting with its byte argument."
   },
   {
-    "functions": ["NewCameraFlight"],
+    "functions": ["ecmd_NewCameraFlight"],
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Blocking scene script command: starts a six waypoint camera flight (duration / 14), parks the script on itself through +0xc60 in wait mode and keeps it waiting while the camera still animates."
   },
   {
-    "functions": ["RenameObject"],
+    "functions": ["ecmd_RenameObject"],
     "verdict": "stateless",
     "reason": "Scene script command that copies the source name over the destination name buffer."
   },
@@ -327,7 +327,7 @@
     "reason": "Scene script command that selects the matching texture set on every object of the active scene whose name matches."
   },
   {
-    "functions": ["SetCameraToDummy"],
+    "functions": ["emcd_SetCameraToDummy"],
     "verdict": "stateless",
     "reason": "Scene script command that moves the active camera to a named dummy's position and rotation, logging a script error when it is missing."
   },

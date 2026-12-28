@@ -104,7 +104,7 @@
       "id": "command",
       "label": "Engine command",
       "value": "4",
-      "doc": "A call to a registered engine command, for example PlayAnimation or Sleep.",
+      "doc": "A call to a registered engine command, for example PlayCharacterAni or Sleep.",
       "machine": "script-command-call"
     },
     {

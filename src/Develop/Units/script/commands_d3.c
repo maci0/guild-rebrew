@@ -1,5 +1,5 @@
 /* clang-format off */
-#define CreateParticle CreateParticle_in_header
+#define ecmd_CreateParticle CreateParticle_in_header
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_scene_lookup.h"
@@ -28,7 +28,7 @@
 #include "Develop/rebrew_globals.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d3/d3_camera.h"
-#undef CreateParticle
+#undef ecmd_CreateParticle
 
 #if defined(REBREW_GOLD)
 #undef d3_EnumObjectsUniverse
@@ -314,42 +314,38 @@ int d3_StartCameraFlight(int duration, int count, ...);
 void d3_CreateFlightAnimation(int, int, int, int*);
 int d3_DestroyRain(int value);
 extern Emitter* d3_CreateParticleSystem(int, const char*, Flags, float, int, void (*)(void));
-/* d3_StopCameraFlight: d3_FreeObjectAnimation(d3_ActiveCamera); zero [0x6310e8] and [0x6310e4]. */
+/* StopCameraFlight: d3_FreeObjectAnimation(d3_ActiveCamera); zero [0x6310e8] and [0x6310e4]. */
 void d3_FreeObjectAnimation(void*);
 extern EMITTER_CONFIG evt_DefaultEmitterConfig;
 void d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
 
 #if !defined(REBREW_GOLD)
 int ecmd_KillParticle(int cmd);
-void ecmd_SetBlocked(void);
-void ecmd_SetTransient(void);
-void ecmd_KillEmitter(void);
-void evt_SetEmitterDirection(void);
-void SetEmitterSize(void);
-void d3_UpdateParticleTimeAndAlpha(void);
-void evt_SetEmitterColor(void);
-void evt_SetEmitterFlags(void);
-void evt_SetEmitterInitFill(void);
-void evt_SetEmitterRebirthFill(void);
-void evt_SetEmitterTriggerOnce(void);
-void d3_TriggerEmitter(void);
+int KillEmitter(int* allocation);
+int SetEmitterDirection(char** emitter, int* x, int* y, int* z);
+int SetEmitterSize(char** emitter, int* width, int* height, int* depth);
+int SetEmitterTimeAndAlpha(char** emitter, int* x, int* y, int* z, int* alpha);
+int SetEmitterColor(char** emitter, char* r, char* g, char* b, char* alpha);
+int SetEmitterFlags();
+int SetEmitterTriggerOnce(char** emitter, unsigned char* trigger_once);
+int TriggerEmitter(char** emitter);
 #endif
-void d3_RemoveCameraAnim();
-int SetBlocked();
-int SetTransient();
+void StopCameraFlight();
+int ecmd_SetBlocked();
+int ecmd_SetTransient();
 void CreateEmitter();
 int SetEmitterInitFill();
 int SetEmitterRebirthFill();
 
 #if !defined(REBREW_GOLD)
-void CreateObject(int* x, int* y, int* z, int* nameRef);
+void ecmd_CreateObject(int* x, int* y, int* z, int* nameRef);
 #endif
 
 EMITTER_CONFIG evt_DefaultEmitterConfig;
 
 /* ADDRESS: GOLDDETL 0x0040d3b0 */
 /* ADDRESS: GOLDDE 0x0040d680 */
-int GetObjectHandle(int* id)
+int ecmd_GetObjectHandle(int* id)
 {
 	char buf[0x200];
 	int r;
@@ -458,7 +454,7 @@ int ecmd_GetSubObjectHandle(int* parent, char** name)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040d8d0 */
 /* ADDRESS: GOLDDE 0x0040d8d0 */
-char* CreateObject(int* x, int* y, int* z, char** model)
+char* ecmd_CreateObject(int* x, int* y, int* z, char** model)
 {
 	int pos[4];
 	int rot[3];
@@ -479,7 +475,7 @@ char* CreateObject(int* x, int* y, int* z, char** model)
 
 #else
 /* ADDRESS: GOLDDETL 0x0040d600 */
-void CreateObject(int* x, int* y, int* z, int* nameRef)
+void ecmd_CreateObject(int* x, int* y, int* z, int* nameRef)
 {
 	float rotation[3];
 	int position[4];
@@ -496,7 +492,7 @@ void CreateObject(int* x, int* y, int* z, int* nameRef)
 #endif
 /* ADDRESS: GOLDDETL 0x0040d660 */
 /* ADDRESS: GOLDDE 0x0040d940 */
-int CreateObjectAtDummy(int* name, char** dummy)
+int ecmd_CreateObjectAtDummy(int* name, char** dummy)
 {
 	char transformedPosition[0x10];
 #if defined(REBREW_GOLD)
@@ -720,7 +716,7 @@ int ecmd_RotateObjectRelative(char** a, int* x, int* y, int* z, int* w)
 
 /* ADDRESS: GOLDDETL 0x0040da60 */
 /* ADDRESS: GOLDDE 0x0040dd50 */
-int d3_SetSceneLightColor(int* a, int* b, int* c)
+int ecmd_SetAmbiente(int* a, int* b, int* c)
 {
 	d3_SceneAmbientColor.x = *a;
 	d3_SceneAmbientColor.y = *b;
@@ -731,7 +727,7 @@ int d3_SetSceneLightColor(int* a, int* b, int* c)
 
 /* ADDRESS: GOLDDETL 0x0040daa0 */
 /* ADDRESS: GOLDDE 0x0040dd90 */
-int LightCalc(char* p)
+int ecmd_CalcLight(char* p)
 {
 	UpdateSceneLighting(*p);
 	return 1;
@@ -775,7 +771,7 @@ int ecmd_LoadScene(char** filename)
 /* ADDRESS: GOLDDETL 0x0040db40 */
 /* ADDRESS: GOLD 0x0040de30 */
 /* ADDRESS: GOLDDE 0x0040de30 */
-int AttachAnim(char** character, char** animation, int* kind)
+int ecmd_AttachAnim(char** character, char** animation, int* kind)
 {
 #if defined(REBREW_GOLD)
 #define ATTACH_ANIM_SLOTS 0x178
@@ -792,13 +788,13 @@ int AttachAnim(char** character, char** animation, int* kind)
 	char copied;
 
 	object = *character;
-	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) AttachAnim) {
+	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) ecmd_AttachAnim) {
 		draw = *(char**) (object + 0x1ec);
 		i = 0;
 		slot = (char**) (draw + ATTACH_ANIM_SLOTS);
 		for (; i < 3; i++, slot = (char**) ((char*) slot + 0x7c)) {
 			if (*slot != 0) {
-				*(void**) (evt_CurrentScript + 0xc60) = (void*) AttachAnim;
+				*(void**) (evt_CurrentScript + 0xc60) = (void*) ecmd_AttachAnim;
 				return 0;
 			}
 		}
@@ -828,7 +824,7 @@ int AttachAnim(char** character, char** animation, int* kind)
 		d3_AttachAnimationToContext(*(char**) (object + 0x1cc), name, options);
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(void**) (evt_CurrentScript + 0xc60) = (void*) AttachAnim;
+		*(void**) (evt_CurrentScript + 0xc60) = (void*) ecmd_AttachAnim;
 	}
 	return 0;
 #undef ATTACH_ANIM_SLOTS
@@ -837,7 +833,7 @@ int AttachAnim(char** character, char** animation, int* kind)
 /* ADDRESS: GOLDTL 0x0040eed0 */
 /* ADDRESS: GOLDDETL 0x0040dcd0 */
 /* ADDRESS: GOLDDE 0x0040dfc0 */
-int PreloadAnim(char*** arg1, char** arg2)
+int ecmd_PreloadAnim(char*** arg1, char** arg2)
 {
 	D3_ANIMATION_OPTIONS opt;
 	char buf1[0x100];
@@ -871,7 +867,7 @@ int PreloadAnim(char*** arg1, char** arg2)
 /* ADDRESS: GOLDTL 0x0040eff0 */
 /* ADDRESS: GOLDDETL 0x0040ddf0 */
 /* ADDRESS: GOLDDE 0x0040e0e0 */
-int AttachAnimLooped(char** character, char** animation, int* kind)
+int ecmd_AttachAnimLooped(char** character, char** animation, int* kind)
 {
 	D3_ANIMATION_OPTIONS options;
 	char path[256];
@@ -885,7 +881,7 @@ int AttachAnimLooped(char** character, char** animation, int* kind)
 	char copied;
 
 	object = *character;
-	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) AttachAnimLooped) {
+	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) ecmd_AttachAnimLooped) {
 		draw = *(char**) (object + 0x1ec);
 		/* Native pointer-cell views; complete slot records remain unresolved. */
 #ifdef REBREW_GOLD
@@ -895,7 +891,7 @@ int AttachAnimLooped(char** character, char** animation, int* kind)
 #endif
 		for (i = 0; i < 3; i++, slot = (char**) ((char*) slot + 0x7c)) {
 			if (draw != 0 && *slot != 0) {
-				*(void**) (evt_CurrentScript + 0xc60) = (void*) AttachAnimLooped;
+				*(void**) (evt_CurrentScript + 0xc60) = (void*) ecmd_AttachAnimLooped;
 				return 0;
 			}
 		}
@@ -933,7 +929,7 @@ int AttachAnimLooped(char** character, char** animation, int* kind)
 		}
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(void**) (evt_CurrentScript + 0xc60) = (void*) AttachAnimLooped;
+		*(void**) (evt_CurrentScript + 0xc60) = (void*) ecmd_AttachAnimLooped;
 	}
 	return 0;
 }
@@ -1007,7 +1003,7 @@ char d3_AttachMatchingAnimation(char* scene_object, char* motion_record)
 #endif
 /* ADDRESS: GOLDDETL 0x0040e140 */
 /* ADDRESS: GOLDDE 0x0040e430 */
-int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
+int ecmd_AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
 {
 	Query_AttachAnimLoopedToAll q;
 
@@ -1051,7 +1047,7 @@ char d3_RemoveAnimationIfNameContains(int a, int b)
 /* ADDRESS: GOLDTL 0x0040f400 */
 /* ADDRESS: GOLDDETL 0x0040e200 */
 /* ADDRESS: GOLDDE 0x0040e4f0 */
-int DetachAnimFromAll(char** args)
+int ecmd_DetachAnimFromAll(char** args)
 {
 	struct query_40f400 q;
 
@@ -1105,7 +1101,7 @@ int SelectAllTextureSets(char** args, char* pflag)
 /* ADDRESS: GOLDDETL 0x0040e330 */
 /* ADDRESS: GOLD 0x0040e620 */
 /* ADDRESS: GOLDDE 0x0040e620 */
-int SetNoTextures(int* value)
+int ecmd_NoTextures(int* value)
 {
 #if defined(REBREW_GOLD)
 	*(int*) ((int) &d3_TexturingDisabled) = *value;
@@ -1117,7 +1113,7 @@ int SetNoTextures(int* value)
 
 /* ADDRESS: GOLDDETL 0x0040e350 */
 /* ADDRESS: GOLDDE 0x0040e640 */
-int SetLightSet(int* preset)
+int ecmd_SetLightSet(int* preset)
 {
 	d3_BlendSceneLightingPreset(preset[0], 1.0f, 1.0f, 0);
 	return 1;
@@ -1125,7 +1121,7 @@ int SetLightSet(int* preset)
 
 /* ADDRESS: GOLDDETL 0x0040e380 */
 /* ADDRESS: GOLDDE 0x0040e670 */
-int SetFogSet(int* a, int* b, int* pct)
+int ecmd_SetFogSet(int* a, int* b, int* pct)
 {
 	d3_InterpolateSceneFog(*a, *b, MAX(MIN(*pct * 0.01f, 1.0f), 0.0f));
 	return 1;
@@ -1133,7 +1129,7 @@ int SetFogSet(int* a, int* b, int* pct)
 
 /* ADDRESS: GOLDDETL 0x0040e400 */
 /* ADDRESS: GOLDDE 0x0040e6f0 */
-int CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_name_2)
+int ecmd_CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_name_2)
 {
 	if (d3_StartCameraFlight(*script_duration / 17, 2, *waypoint_name_1, *waypoint_name_2) == 0) {
 		evt_LogScriptError(
@@ -1147,7 +1143,7 @@ int CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_name_
 
 /* ADDRESS: GOLDDETL 0x0040e460 */
 /* ADDRESS: GOLDDE 0x0040e750 */
-int CameraFlightEnhanced(
+int ecmd_CameraFlight2(
 	int* script_duration,
 	int* waypoint_name_1,
 	int* waypoint_name_2,
@@ -1157,15 +1153,15 @@ int CameraFlightEnhanced(
 	int* waypoint_name_6
 )
 {
-	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) CameraFlightEnhanced) {
+	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) ecmd_CameraFlight2) {
 		if (d3_CameraAnimating == 0 && d3_ActiveCameraAnimation == 0) {
 			return 0;
 		}
-		*(void**) (evt_CurrentScript + 0xc60) = (void*) CameraFlightEnhanced;
+		*(void**) (evt_CurrentScript + 0xc60) = (void*) ecmd_CameraFlight2;
 		return 0;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(void**) (evt_CurrentScript + 0xc60) = (void*) CameraFlightEnhanced;
+		*(void**) (evt_CurrentScript + 0xc60) = (void*) ecmd_CameraFlight2;
 	}
 	if (!d3_StartCameraFlight(
 			*script_duration / 17,
@@ -1192,7 +1188,7 @@ int CameraFlightEnhanced(
 /* ADDRESS: GOLDDETL 0x0040e520 */
 /* ADDRESS: GOLD 0x0040e810 */
 /* ADDRESS: GOLDDE 0x0040e810 */
-int NewCameraFlight(
+int ecmd_NewCameraFlight(
 	int* script_duration,
 	int* waypoint_name_1,
 	int* waypoint_name_2,
@@ -1202,15 +1198,15 @@ int NewCameraFlight(
 	int* waypoint_name_6
 )
 {
-	if (evt_WaitingScriptTask != 0 && *(int (**)())(evt_WaitingScriptTask + 0x44) == (int (*)()) NewCameraFlight) {
+	if (evt_WaitingScriptTask != 0 && *(int (**)())(evt_WaitingScriptTask + 0x44) == (int (*)()) ecmd_NewCameraFlight) {
 		if (d3_CameraAnimating == 0 && d3_ActiveCameraAnimation == 0) {
 			return 0;
 		}
-		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) NewCameraFlight;
+		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) ecmd_NewCameraFlight;
 		return 0;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) NewCameraFlight;
+		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) ecmd_NewCameraFlight;
 	}
 	d3_StartCameraFlight(
 		*script_duration / 14,
@@ -1288,19 +1284,19 @@ int ObjectFlight(
 /* ADDRESS: GOLDTL 0x0040f910 */
 /* ADDRESS: GOLDDETL 0x0040e710 */
 /* ADDRESS: GOLDDE 0x0040ea00 */
-int ecmd_ZoomOnObject(int* duration, int* object_name)
+int ZoomOnObject(int* duration, int* object_name)
 {
 	int handle;
 
-	if (evt_WaitingScriptTask != 0 && *(int*) (evt_WaitingScriptTask + 0x44) == (int) ecmd_ZoomOnObject) {
+	if (evt_WaitingScriptTask != 0 && *(int*) (evt_WaitingScriptTask + 0x44) == (int) ZoomOnObject) {
 		if (d3_CameraAnimating != 0 || d3_ActiveCameraAnimation != 0) {
-			*(int*) (evt_CurrentScript + 0xc60) = (int) ecmd_ZoomOnObject;
+			*(int*) (evt_CurrentScript + 0xc60) = (int) ZoomOnObject;
 			return 0;
 		}
 		return 0;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(int*) (evt_CurrentScript + 0xc60) = (int) ecmd_ZoomOnObject;
+		*(int*) (evt_CurrentScript + 0xc60) = (int) ZoomOnObject;
 	}
 	handle = (int) d3_FindSceneObject(0, 0x160, 0, (char*) *object_name);
 	if (handle != 0) {
@@ -1312,7 +1308,7 @@ int ecmd_ZoomOnObject(int* duration, int* object_name)
 /* ADDRESS: GOLDTL 0x0040f9a0 */
 /* ADDRESS: GOLDDETL 0x0040e7a0 */
 /* ADDRESS: GOLDDE 0x0040ea90 */
-int CreateRain(int* arg)
+int ecmd_CreateRain(int* arg)
 {
 	return d3_CreateRain(*arg);
 }
@@ -1320,7 +1316,7 @@ int CreateRain(int* arg)
 /* ADDRESS: GOLDTL 0x0040f9b0 */
 /* ADDRESS: GOLDDETL 0x0040e7b0 */
 /* ADDRESS: GOLDDE 0x0040eaa0 */
-int DeleteRain(int* arg)
+int ecmd_DeleteRain(int* arg)
 {
 	d3_DestroyRain(*arg);
 	return 0;
@@ -1372,7 +1368,7 @@ void d3_UpdateBloodParticles(PARTICLE_CTX* ctx, int current_time)
 /* ADDRESS: GOLDDETL 0x0040e980 */
 /* ADDRESS: GOLD 0x0040ec70 */
 /* ADDRESS: GOLDDE 0x0040ec70 */
-Emitter* CreateParticle(int* arg)
+Emitter* ecmd_CreateParticle(int* arg)
 {
 	Flags flags;
 	Emitter* emitter;
@@ -1443,7 +1439,7 @@ int ecmd_KillParticle(int cmd)
 /* ADDRESS: GOLDTL 0x0040fd20 */
 /* ADDRESS: GOLDDETL 0x0040eb20 */
 /* ADDRESS: GOLDDE 0x0040ee10 */
-int SetCameraToDummy(char** name)
+int emcd_SetCameraToDummy(char** name)
 {
 	char buf[0x80];
 	char* o;
@@ -1460,8 +1456,9 @@ int SetCameraToDummy(char** name)
 }
 
 #if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0040eea0 */
 /* ADDRESS: GOLDDE 0x0040eea0 */
-void d3_StopCameraFlight(void)
+void StopCameraFlight(void)
 {
 	d3_FreeObjectAnimation(d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
@@ -1469,8 +1466,9 @@ void d3_StopCameraFlight(void)
 }
 
 #else
+/* ADDRESS: GOLDTL 0x0040fdb0 */
 /* ADDRESS: GOLDDETL 0x0040ebb0 */
-void d3_RemoveCameraAnim(void)
+void StopCameraFlight(void)
 {
 	d3_FreeObjectAnimation(d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
@@ -1480,7 +1478,7 @@ void d3_RemoveCameraAnim(void)
 #endif
 /* ADDRESS: GOLDDETL 0x0040ebd0 */
 /* ADDRESS: GOLDDE 0x0040eec0 */
-int RenameObject(int* destinationNameRef, int* sourceNameRef)
+int ecmd_RenameObject(int* destinationNameRef, int* sourceNameRef)
 {
 	char* destinationName;
 
@@ -1536,8 +1534,9 @@ int ecmd_SetTransient(int* slot, unsigned char* tag)
 }
 
 #else
+/* ADDRESS: GOLDTL 0x0040fe00 */
 /* ADDRESS: GOLDDETL 0x0040ec00 */
-int SetBlocked(S40fe00** object, char* blocked)
+int ecmd_SetBlocked(S40fe00** object, char* blocked)
 {
 	S40fe00* p;
 
@@ -1554,8 +1553,9 @@ int SetBlocked(S40fe00** object, char* blocked)
 	return 1;
 }
 
+/* ADDRESS: GOLDTL 0x0040fe50 */
 /* ADDRESS: GOLDDETL 0x0040ec50 */
-int SetTransient(S40fe50** object, char* value)
+int ecmd_SetTransient(S40fe50** object, char* value)
 {
 	S40fe50* obj;
 
@@ -1655,7 +1655,7 @@ void CreateEmitter(
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040f0c0 */
 /* ADDRESS: GOLDDE 0x0040f0c0 */
-int ecmd_KillEmitter(int* p)
+int KillEmitter(int* p)
 {
 	int g;
 
@@ -1756,7 +1756,7 @@ int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040f250 */
 /* ADDRESS: GOLDDE 0x0040f250 */
-int evt_SetEmitterDirection(char** a, int* x, int* y, int* z)
+int SetEmitterDirection(char** a, int* x, int* y, int* z)
 {
 	char* e;
 	float fx;
@@ -1830,7 +1830,7 @@ int SetEmitterDirection(char** a, int* x, int* y, int* z)
 
 /* ADDRESS: GOLDTL 0x004101d0 */
 /* ADDRESS: GOLDDETL 0x0040efd0 */
-int evt_SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue)
+int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue)
 {
 	char* allocation;
 
@@ -1997,7 +1997,7 @@ int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* di
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040f4f0 */
 /* ADDRESS: GOLDDE 0x0040f4f0 */
-int d3_UpdateParticleTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
+int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 {
 	char* e;
 
@@ -2017,8 +2017,9 @@ int d3_UpdateParticleTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 	return 0;
 }
 
+/* ADDRESS: GOLD 0x0040f560 */
 /* ADDRESS: GOLDDE 0x0040f560 */
-int evt_SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
+int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 {
 	char* e;
 
@@ -2040,7 +2041,7 @@ int evt_SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 
 /* ADDRESS: GOLD 0x0040f5d0 */
 /* ADDRESS: GOLDDE 0x0040f5d0 */
-int evt_SetEmitterFlags(
+int SetEmitterFlags(
 	char** objectRef,
 	int* scale,
 	unsigned char* kind,
@@ -2072,7 +2073,7 @@ int evt_SetEmitterFlags(
 
 /* ADDRESS: GOLD 0x0040f690 */
 /* ADDRESS: GOLDDE 0x0040f690 */
-int evt_SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
+int SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 {
 	EMITTER_INIT_FILL* emitter;
 
@@ -2089,8 +2090,9 @@ int evt_SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 	return 0;
 }
 
+/* ADDRESS: GOLD 0x0040f6f0 */
 /* ADDRESS: GOLDDE 0x0040f6f0 */
-int evt_SetEmitterRebirthFill(S410600** objectRef, char* flag)
+int SetEmitterRebirthFill(S410600** objectRef, char* flag)
 {
 	S410600* p;
 
@@ -2266,7 +2268,7 @@ int SetEmitterIsTrigger(int* o, unsigned char* p)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040f800 */
 /* ADDRESS: GOLDDE 0x0040f800 */
-int evt_SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
+int SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 {
 	char* emitter;
 
@@ -2327,7 +2329,7 @@ int SetEmitterMaxTrigger(char** a, int* c)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040f8a0 */
 /* ADDRESS: GOLDDE 0x0040f8a0 */
-int d3_TriggerEmitter(char** emitterRef)
+int TriggerEmitter(char** emitterRef)
 {
 	char* emitter;
 
@@ -2341,6 +2343,7 @@ int d3_TriggerEmitter(char** emitterRef)
 }
 
 #else
+/* ADDRESS: GOLDTL 0x004107b0 */
 /* ADDRESS: GOLDDETL 0x0040f5b0 */
 int TriggerEmitter(char** emitterRef)
 {
@@ -2384,10 +2387,10 @@ int SetParticlePos(char** a, int* x, int* y, int* z)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040f960 */
 /* ADDRESS: GOLDDE 0x0040f960 */
-void evt_RegisterSceneCommands(void)
+void ecmd_d3_Open(void)
 {
-	evt_ImportCommand("CreateObject", (void*) CreateObject, 1, 4, 7, 7, 7, 6);
-	evt_ImportCommand("CreateObjectAtDummy", (void*) CreateObjectAtDummy, 1, 2, 6, 1);
+	evt_ImportCommand("CreateObject", (void*) ecmd_CreateObject, 1, 4, 7, 7, 7, 6);
+	evt_ImportCommand("CreateObjectAtDummy", (void*) ecmd_CreateObjectAtDummy, 1, 2, 6, 1);
 	evt_ImportCommand("CreateObjectGroupAtDummy", (void*) CreateObjectGroupAtDummy, 1, 2, 6, 1);
 	evt_ImportCommand("KillObject", (void*) ecmd_KillObject, 5, 1, 1);
 	evt_ImportCommand("SetPos", (void*) ecmd_SetPos, 5, 4, 1, 7, 7, 7);
@@ -2396,56 +2399,56 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand("RotateObject", (void*) ecmd_RotateObject, 5, 5, 1, 1, 1, 1, 1);
 	evt_ImportCommand("MoveObjectRelative", (void*) ecmd_MoveObjectRelative, 5, 5, 1, 1, 1, 1, 1);
 	evt_ImportCommand("RotateObjectRelative", (void*) ecmd_RotateObjectRelative, 5, 5, 1, 1, 1, 1, 1);
-	evt_ImportCommand("SetAmbiente", (void*) d3_SetSceneLightColor, 5, 3, 1, 1, 1);
-	evt_ImportCommand("LightCalc", (void*) LightCalc, 5, 1, 1);
+	evt_ImportCommand("SetAmbiente", (void*) ecmd_SetAmbiente, 5, 3, 1, 1, 1);
+	evt_ImportCommand("LightCalc", (void*) ecmd_CalcLight, 5, 1, 1);
 	evt_ImportCommand("ReplaceObject", (void*) ecmd_ReplaceObject, 1, 2, 1, 6);
 	evt_ImportCommand("LoadScene", (void*) ecmd_LoadScene, 5, 1, 6);
-	evt_ImportCommand("AttachAnim", (void*) AttachAnim, 1, 3, 1, 6, 1);
-	evt_ImportCommand("PreloadAnim", (void*) PreloadAnim, 1, 2, 1, 6);
-	evt_ImportCommand("AttachAnimLooped", (void*) AttachAnimLooped, 1, 3, 1, 6, 1);
-	evt_ImportCommand("AttachAnimLoopedToAll", (void*) AttachAnimLoopedToAll, 1, 4, 6, 6, 1, 1);
-	evt_ImportCommand("DetachAnimFromAll", (void*) DetachAnimFromAll, 5, 1, 6);
-	evt_ImportCommand("GetObjectHandle", (void*) GetObjectHandle, 1, 1, 6);
+	evt_ImportCommand("AttachAnim", (void*) ecmd_AttachAnim, 1, 3, 1, 6, 1);
+	evt_ImportCommand("PreloadAnim", (void*) ecmd_PreloadAnim, 1, 2, 1, 6);
+	evt_ImportCommand("AttachAnimLooped", (void*) ecmd_AttachAnimLooped, 1, 3, 1, 6, 1);
+	evt_ImportCommand("AttachAnimLoopedToAll", (void*) ecmd_AttachAnimLoopedToAll, 1, 4, 6, 6, 1, 1);
+	evt_ImportCommand("DetachAnimFromAll", (void*) ecmd_DetachAnimFromAll, 5, 1, 6);
+	evt_ImportCommand("GetObjectHandle", (void*) ecmd_GetObjectHandle, 1, 1, 6);
 	evt_ImportCommand("GetRndObjectHandle", (void*) GetRndObjectHandle, 1, 1, 6);
 	evt_ImportCommand("GetRndSubObjectHandle", (void*) GetRndSubObjectHandle, 1, 2, 1, 6);
 	evt_ImportCommand("GetSubObjectHandle", (void*) ecmd_GetSubObjectHandle, 1, 2, 1, 6);
-	evt_ImportCommand("SetNoTextures", (void*) SetNoTextures, 5, 1, 1);
-	evt_ImportCommand("SetLightSet", (void*) SetLightSet, 5, 1, 1);
-	evt_ImportCommand("SetFogSet", (void*) SetFogSet, 5, 3, 1, 1, 1);
-	evt_ImportCommand("CameraFlight", (void*) CameraFlight, 5, 3, 1, 6, 6);
-	evt_ImportCommand("ZoomOnObject", (void*) ecmd_ZoomOnObject, 5, 2, 1, 6);
-	evt_ImportCommand("CameraFlightEnhanced", (void*) CameraFlightEnhanced, 5, 7, 1, 6, 6, 6, 6, 6, 6);
-	evt_ImportCommand("NewCameraFlight", (void*) NewCameraFlight, 5, 7, 1, 6, 6, 6, 6, 6, 6);
+	evt_ImportCommand("SetNoTextures", (void*) ecmd_NoTextures, 5, 1, 1);
+	evt_ImportCommand("SetLightSet", (void*) ecmd_SetLightSet, 5, 1, 1);
+	evt_ImportCommand("SetFogSet", (void*) ecmd_SetFogSet, 5, 3, 1, 1, 1);
+	evt_ImportCommand("CameraFlight", (void*) ecmd_CameraFlight, 5, 3, 1, 6, 6);
+	evt_ImportCommand("ZoomOnObject", (void*) ZoomOnObject, 5, 2, 1, 6);
+	evt_ImportCommand("CameraFlightEnhanced", (void*) ecmd_CameraFlight2, 5, 7, 1, 6, 6, 6, 6, 6, 6);
+	evt_ImportCommand("NewCameraFlight", (void*) ecmd_NewCameraFlight, 5, 7, 1, 6, 6, 6, 6, 6, 6);
 	evt_ImportCommand("ObjectFlight", (void*) ObjectFlight, 5, 7, 1, 1, 6, 6, 6, 6, 6);
-	evt_ImportCommand("CreateRain", (void*) CreateRain, 1, 1, 1);
-	evt_ImportCommand("DeleteRain", (void*) DeleteRain, 1, 1, 1);
-	evt_ImportCommand("CreateParticle", (void*) CreateParticle, 5, 1, 1);
+	evt_ImportCommand("CreateRain", (void*) ecmd_CreateRain, 1, 1, 1);
+	evt_ImportCommand("DeleteRain", (void*) ecmd_DeleteRain, 1, 1, 1);
+	evt_ImportCommand("CreateParticle", (void*) ecmd_CreateParticle, 5, 1, 1);
 	evt_ImportCommand("KillParticle", (void*) ecmd_KillParticle, 5, 1, 1);
-	evt_ImportCommand("SetCameraToDummy", (void*) SetCameraToDummy, 5, 1, 6);
-	evt_ImportCommand("StopCameraFlight", (void*) d3_StopCameraFlight, 5, 0);
-	evt_ImportCommand("RenameObject", (void*) RenameObject, 1, 2, 1, 6);
+	evt_ImportCommand("SetCameraToDummy", (void*) emcd_SetCameraToDummy, 5, 1, 6);
+	evt_ImportCommand("StopCameraFlight", (void*) StopCameraFlight, 5, 0);
+	evt_ImportCommand("RenameObject", (void*) ecmd_RenameObject, 1, 2, 1, 6);
 	evt_ImportCommand("SetBlocked", (void*) ecmd_SetBlocked, 1, 2, 1, 1);
 	evt_ImportCommand("SetTransient", (void*) ecmd_SetTransient, 1, 2, 1, 1);
 	evt_ImportCommand("CreateEmitter", (void*) CreateEmitter, 1, 7, 1, 1, 1, 1, 6, 1, 1);
-	evt_ImportCommand("KillEmitter", (void*) ecmd_KillEmitter, 1, 1, 1);
+	evt_ImportCommand("KillEmitter", (void*) KillEmitter, 1, 1, 1);
 	evt_ImportCommand("SetEmitterAmplitude", (void*) SetEmitterAmplitude, 1, 6, 1, 1, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterPhasespeed", (void*) SetEmitterPhasespeed, 1, 6, 1, 1, 1, 1, 1, 1);
-	evt_ImportCommand("SetEmitterDirection", (void*) evt_SetEmitterDirection, 1, 4, 1, 1, 1, 1);
+	evt_ImportCommand("SetEmitterDirection", (void*) SetEmitterDirection, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterSize", (void*) SetEmitterSize, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterVelocity", (void*) SetEmitterVelocity, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterAcceleration", (void*) SetEmitterAcceleration, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterRndVelocity", (void*) SetEmitterRndVelocity, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterPlane", (void*) SetEmitterPlane, 1, 5, 1, 1, 1, 1, 1);
-	evt_ImportCommand("SetEmitterTimeAndAlpha", (void*) d3_UpdateParticleTimeAndAlpha, 1, 5, 1, 1, 1, 1, 1);
-	evt_ImportCommand("SetEmitterColor", (void*) evt_SetEmitterColor, 1, 5, 1, 1, 1, 1, 1);
-	evt_ImportCommand("SetEmitterFlags", (void*) evt_SetEmitterFlags, 1, 7, 1, 1, 1, 1, 1, 1, 1);
-	evt_ImportCommand("SetEmitterInitFill", (void*) evt_SetEmitterInitFill, 1, 2, 1, 1);
-	evt_ImportCommand("SetEmitterRebirthFill", (void*) evt_SetEmitterRebirthFill, 1, 2, 1, 1);
+	evt_ImportCommand("SetEmitterTimeAndAlpha", (void*) SetEmitterTimeAndAlpha, 1, 5, 1, 1, 1, 1, 1);
+	evt_ImportCommand("SetEmitterColor", (void*) SetEmitterColor, 1, 5, 1, 1, 1, 1, 1);
+	evt_ImportCommand("SetEmitterFlags", (void*) SetEmitterFlags, 1, 7, 1, 1, 1, 1, 1, 1, 1);
+	evt_ImportCommand("SetEmitterInitFill", (void*) SetEmitterInitFill, 1, 2, 1, 1);
+	evt_ImportCommand("SetEmitterRebirthFill", (void*) SetEmitterRebirthFill, 1, 2, 1, 1);
 	evt_ImportCommand("SetEmitterTextureMode", (void*) SetEmitterTextureMode, 1, 2, 1, 1);
 	evt_ImportCommand("SetEmitterIsTrigger", (void*) SetEmitterIsTrigger, 1, 2, 1, 1);
-	evt_ImportCommand("SetEmitterTriggerOnce", (void*) evt_SetEmitterTriggerOnce, 1, 2, 1, 1);
+	evt_ImportCommand("SetEmitterTriggerOnce", (void*) SetEmitterTriggerOnce, 1, 2, 1, 1);
 	evt_ImportCommand("SetEmitterMaxTrigger", (void*) SetEmitterMaxTrigger, 1, 2, 1, 1);
-	evt_ImportCommand("TriggerEmitter", (void*) d3_TriggerEmitter, 1, 1, 1);
+	evt_ImportCommand("TriggerEmitter", (void*) TriggerEmitter, 1, 1, 1);
 	evt_ImportCommand("SetParticlePos", (void*) SetParticlePos, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SelectAllTextureSets", (void*) SelectAllTextureSets, 1, 2, 6, 1);
 }
@@ -2454,10 +2457,10 @@ void evt_RegisterSceneCommands(void)
 /* Register every script command handled by this module. */
 /* ADDRESS: GOLDTL 0x00410870 */
 /* ADDRESS: GOLDDETL 0x0040f670 */
-void evt_RegisterSceneCommands(void)
+void ecmd_d3_Open(void)
 {
-	evt_ImportCommand("CreateObject", (void*) CreateObject, 1, 4, 7, 7, 7, 6);
-	evt_ImportCommand("CreateObjectAtDummy", (void*) CreateObjectAtDummy, 1, 2, 6, 1);
+	evt_ImportCommand("CreateObject", (void*) ecmd_CreateObject, 1, 4, 7, 7, 7, 6);
+	evt_ImportCommand("CreateObjectAtDummy", (void*) ecmd_CreateObjectAtDummy, 1, 2, 6, 1);
 	evt_ImportCommand("CreateObjectGroupAtDummy", (void*) CreateObjectGroupAtDummy, 1, 2, 6, 1);
 	evt_ImportCommand("KillObject", (void*) ecmd_KillObject, 5, 1, 1);
 	evt_ImportCommand("SetPos", (void*) ecmd_SetPos, 5, 4, 1, 7, 7, 7);
@@ -2466,42 +2469,42 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand("RotateObject", (void*) ecmd_RotateObject, 5, 5, 1, 1, 1, 1, 1);
 	evt_ImportCommand("MoveObjectRelative", (void*) ecmd_MoveObjectRelative, 5, 5, 1, 1, 1, 1, 1);
 	evt_ImportCommand("RotateObjectRelative", (void*) ecmd_RotateObjectRelative, 5, 5, 1, 1, 1, 1, 1);
-	evt_ImportCommand("SetAmbiente", (void*) d3_SetSceneLightColor, 5, 3, 1, 1, 1);
-	evt_ImportCommand("LightCalc", (void*) LightCalc, 5, 1, 1);
+	evt_ImportCommand("SetAmbiente", (void*) ecmd_SetAmbiente, 5, 3, 1, 1, 1);
+	evt_ImportCommand("LightCalc", (void*) ecmd_CalcLight, 5, 1, 1);
 	evt_ImportCommand("ReplaceObject", (void*) ecmd_ReplaceObject, 1, 2, 1, 6);
 	evt_ImportCommand("LoadScene", (void*) ecmd_LoadScene, 5, 1, 6);
-	evt_ImportCommand("AttachAnim", (void*) AttachAnim, 1, 3, 1, 6, 1);
-	evt_ImportCommand("PreloadAnim", (void*) PreloadAnim, 1, 2, 1, 6);
-	evt_ImportCommand("AttachAnimLooped", (void*) AttachAnimLooped, 1, 3, 1, 6, 1);
-	evt_ImportCommand("AttachAnimLoopedToAll", (void*) AttachAnimLoopedToAll, 1, 4, 6, 6, 1, 1);
-	evt_ImportCommand("DetachAnimFromAll", (void*) DetachAnimFromAll, 5, 1, 6);
-	evt_ImportCommand("GetObjectHandle", (void*) GetObjectHandle, 1, 1, 6);
+	evt_ImportCommand("AttachAnim", (void*) ecmd_AttachAnim, 1, 3, 1, 6, 1);
+	evt_ImportCommand("PreloadAnim", (void*) ecmd_PreloadAnim, 1, 2, 1, 6);
+	evt_ImportCommand("AttachAnimLooped", (void*) ecmd_AttachAnimLooped, 1, 3, 1, 6, 1);
+	evt_ImportCommand("AttachAnimLoopedToAll", (void*) ecmd_AttachAnimLoopedToAll, 1, 4, 6, 6, 1, 1);
+	evt_ImportCommand("DetachAnimFromAll", (void*) ecmd_DetachAnimFromAll, 5, 1, 6);
+	evt_ImportCommand("GetObjectHandle", (void*) ecmd_GetObjectHandle, 1, 1, 6);
 	evt_ImportCommand("GetRndObjectHandle", (void*) GetRndObjectHandle, 1, 1, 6);
 	evt_ImportCommand("GetRndSubObjectHandle", (void*) GetRndSubObjectHandle, 1, 2, 1, 6);
 	evt_ImportCommand("GetSubObjectHandle", (void*) ecmd_GetSubObjectHandle, 1, 2, 1, 6);
-	evt_ImportCommand("SetNoTextures", (void*) SetNoTextures, 5, 1, 1);
-	evt_ImportCommand("SetLightSet", (void*) SetLightSet, 5, 1, 1);
-	evt_ImportCommand("SetFogSet", (void*) SetFogSet, 5, 3, 1, 1, 1);
-	evt_ImportCommand("CameraFlight", (void*) CameraFlight, 5, 3, 1, 6, 6);
-	evt_ImportCommand("ZoomOnObject", (void*) ecmd_ZoomOnObject, 5, 2, 1, 6);
-	evt_ImportCommand("CameraFlightEnhanced", (void*) CameraFlightEnhanced, 5, 7, 1, 6, 6, 6, 6, 6, 6);
-	evt_ImportCommand("NewCameraFlight", (void*) NewCameraFlight, 5, 7, 1, 6, 6, 6, 6, 6, 6);
+	evt_ImportCommand("SetNoTextures", (void*) ecmd_NoTextures, 5, 1, 1);
+	evt_ImportCommand("SetLightSet", (void*) ecmd_SetLightSet, 5, 1, 1);
+	evt_ImportCommand("SetFogSet", (void*) ecmd_SetFogSet, 5, 3, 1, 1, 1);
+	evt_ImportCommand("CameraFlight", (void*) ecmd_CameraFlight, 5, 3, 1, 6, 6);
+	evt_ImportCommand("ZoomOnObject", (void*) ZoomOnObject, 5, 2, 1, 6);
+	evt_ImportCommand("CameraFlightEnhanced", (void*) ecmd_CameraFlight2, 5, 7, 1, 6, 6, 6, 6, 6, 6);
+	evt_ImportCommand("NewCameraFlight", (void*) ecmd_NewCameraFlight, 5, 7, 1, 6, 6, 6, 6, 6, 6);
 	evt_ImportCommand("ObjectFlight", (void*) ObjectFlight, 5, 7, 1, 1, 6, 6, 6, 6, 6);
-	evt_ImportCommand("CreateRain", (void*) CreateRain, 1, 1, 1);
-	evt_ImportCommand("DeleteRain", (void*) DeleteRain, 1, 1, 1);
-	evt_ImportCommand("CreateParticle", (void*) CreateParticle, 5, 1, 1);
+	evt_ImportCommand("CreateRain", (void*) ecmd_CreateRain, 1, 1, 1);
+	evt_ImportCommand("DeleteRain", (void*) ecmd_DeleteRain, 1, 1, 1);
+	evt_ImportCommand("CreateParticle", (void*) ecmd_CreateParticle, 5, 1, 1);
 	evt_ImportCommand("KillParticle", (void*) ecmd_KillParticle, 5, 1, 1);
-	evt_ImportCommand("SetCameraToDummy", (void*) SetCameraToDummy, 5, 1, 6);
-	evt_ImportCommand("StopCameraFlight", (void*) d3_RemoveCameraAnim, 5, 0);
-	evt_ImportCommand("RenameObject", (void*) RenameObject, 1, 2, 1, 6);
-	evt_ImportCommand("SetBlocked", (void*) SetBlocked, 1, 2, 1, 1);
-	evt_ImportCommand("SetTransient", (void*) SetTransient, 1, 2, 1, 1);
+	evt_ImportCommand("SetCameraToDummy", (void*) emcd_SetCameraToDummy, 5, 1, 6);
+	evt_ImportCommand("StopCameraFlight", (void*) StopCameraFlight, 5, 0);
+	evt_ImportCommand("RenameObject", (void*) ecmd_RenameObject, 1, 2, 1, 6);
+	evt_ImportCommand("SetBlocked", (void*) ecmd_SetBlocked, 1, 2, 1, 1);
+	evt_ImportCommand("SetTransient", (void*) ecmd_SetTransient, 1, 2, 1, 1);
 	evt_ImportCommand("CreateEmitter", (void*) CreateEmitter, 1, 7, 1, 1, 1, 1, 6, 1, 1);
 	evt_ImportCommand("KillEmitter", (void*) KillEmitter, 1, 1, 1);
 	evt_ImportCommand("SetEmitterAmplitude", (void*) SetEmitterAmplitude, 1, 6, 1, 1, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterPhasespeed", (void*) SetEmitterPhasespeed, 1, 6, 1, 1, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterDirection", (void*) SetEmitterDirection, 1, 4, 1, 1, 1, 1);
-	evt_ImportCommand("SetEmitterSize", (void*) evt_SetEmitterSize, 1, 4, 1, 1, 1, 1);
+	evt_ImportCommand("SetEmitterSize", (void*) SetEmitterSize, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterVelocity", (void*) SetEmitterVelocity, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterAcceleration", (void*) SetEmitterAcceleration, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand("SetEmitterRndVelocity", (void*) SetEmitterRndVelocity, 1, 4, 1, 1, 1, 1);

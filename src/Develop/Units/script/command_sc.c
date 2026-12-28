@@ -26,9 +26,9 @@ int evt_PrintStub();
 int PrintInt();
 int ecmd_PrintFloat();
 #endif
-int ecmd_Rnd();
-int GetTime();
-int KillLocalScripts();
+int ecmd_Random();
+int ecmd_GetTime();
+int ecmd_KillAllLocalScripts();
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0040c3f0 */
@@ -60,7 +60,7 @@ int ecmd_PrintFloat(void)
 #endif
 /* ADDRESS: GOLDDETL 0x0040b2b0 */
 /* ADDRESS: GOLDDE 0x0040b580 */
-int ecmd_Rnd(int* max_ptr)
+int ecmd_Random(int* max_ptr)
 {
 	if (*max_ptr == 0) {
 		return 0;
@@ -70,7 +70,7 @@ int ecmd_Rnd(int* max_ptr)
 
 /* ADDRESS: GOLDDETL 0x0040b2d0 */
 /* ADDRESS: GOLDDE 0x0040b5a0 */
-int GetTime(void)
+int ecmd_GetTime(void)
 {
 	return gm_GameTicks * tb_TimerDelay;
 }
@@ -112,7 +112,7 @@ char* RunScriptInt2(int* a, int* b, int* c)
 
 /* ADDRESS: GOLD 0x0040b680 */
 /* ADDRESS: GOLDDE 0x0040b680 */
-char* ecmd_RunScriptInt(int* script_name, int* argument)
+char* RunScriptInt(int* script_name, int* argument)
 {
 	EVT_SCRIPT_RECORD* script;
 
@@ -129,7 +129,7 @@ char* ecmd_RunScriptInt(int* script_name, int* argument)
 #else
 /* ADDRESS: GOLDTL 0x0040c4c0 */
 /* ADDRESS: GOLDDETL 0x0040b340 */
-char* ecmd_RunScriptInt(int* script_name, int* argument)
+char* RunScriptInt(int* script_name, int* argument)
 {
 	EVT_SCRIPT_RECORD* script;
 
@@ -216,7 +216,7 @@ int ecmd_Sleep(int* ticks)
 
 /* ADDRESS: GOLDDETL 0x0040b4d0 */
 /* ADDRESS: GOLDDE 0x0040b7a0 */
-int FindScript(int* a)
+int ecmd_FindScript(int* a)
 {
 	return evt_FindScriptByName(*a);
 }
@@ -227,7 +227,7 @@ int FindScript(int* a)
 /* ADDRESS: GOLDDETL 0x0040b4e0 */
 /* ADDRESS: GOLDDE 0x0040b7b0 */
 /* ADDRESS: GOLD 0x0040b7b0 */
-int KillLocalScripts(void)
+int ecmd_KillAllLocalScripts(void)
 {
 	int i;
 	int id;
@@ -291,7 +291,7 @@ int CallUserFunctionExtended(int** pp, int** pp2, int** pp3)
 /* ADDRESS: GOLDTL 0x0040c7c0 */
 /* ADDRESS: GOLDDETL 0x0040b5d0 */
 /* ADDRESS: GOLDDE 0x0040b8a0 */
-void evt_RegisterCoreCommands(void)
+void ecmd_sc_Open(void)
 {
 #if defined(REBREW_GOLD)
 	/* The Gold linker folded equal functions. */
@@ -310,20 +310,20 @@ void evt_RegisterCoreCommands(void)
 	evt_ImportCommand("PrintInt", (int (*)()) PrintInt, 5, 1, 1);
 	evt_ImportCommand("PrintFloat", (int (*)()) ecmd_PrintFloat, 5, 1, 7);
 #endif
-	evt_ImportCommand("rnd", ecmd_Rnd, 1, 1, 1);
-	evt_ImportCommand("GetTime", GetTime, 1, 0);
+	evt_ImportCommand("rnd", ecmd_Random, 1, 1, 1);
+	evt_ImportCommand("GetTime", ecmd_GetTime, 1, 0);
 	evt_ImportCommand("RunScript", RunScript, 1, 1, 6);
-	evt_ImportCommand("RunScriptInt", (int (*)()) ecmd_RunScriptInt, 1, 2, 6, 1);
+	evt_ImportCommand("RunScriptInt", (int (*)()) RunScriptInt, 1, 2, 6, 1);
 	evt_ImportCommand("RunScriptInt2", RunScriptInt2, 1, 3, 6, 1, 1);
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
-	evt_ImportCommand("RunScriptString", (int (*)()) ecmd_RunScriptInt, 1, 2, 6, 6);
+	evt_ImportCommand("RunScriptString", (int (*)()) RunScriptInt, 1, 2, 6, 6);
 #else
 	evt_ImportCommand("RunScriptString", (int (*)()) RunScriptString, 1, 2, 6, 6);
 #endif
 	evt_ImportCommand("StopScript", StopScript, 5, 1, 1);
 	evt_ImportCommand("Sleep", ecmd_Sleep, 5, 1, 1);
-	evt_ImportCommand("FindScript", FindScript, 1, 1, 6);
-	evt_ImportCommand("KillLocalScripts", KillLocalScripts, 1, 0);
+	evt_ImportCommand("FindScript", ecmd_FindScript, 1, 1, 6);
+	evt_ImportCommand("KillLocalScripts", ecmd_KillAllLocalScripts, 1, 0);
 	evt_ImportCommand("CallUserFunction", CallUserFunction, 1, 2, 1, 1);
 	evt_ImportCommand("CallUserFunctionExtended", CallUserFunctionExtended, 1, 3, 1, 1, 1);
 }

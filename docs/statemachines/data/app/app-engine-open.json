@@ -314,10 +314,10 @@
       ],
       "calls": [
         "evt_InitScriptEngine",
-        "evt_RegisterCoreCommands",
-        "evt_RegisterSceneCommands",
-        "ch_RegisterScriptCommands",
-        "evt_RegisterSoundCommands",
+        "ecmd_sc_Open",
+        "ecmd_d3_Open",
+        "ecmd_ch_Open",
+        "ecmd_sfx_Open",
         "gm_ApplyGameSettings",
         "main_PumpWindowMessages"
       ],

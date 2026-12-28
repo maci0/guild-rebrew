@@ -48,7 +48,7 @@ int ai_RunZunftLevel3(int a, char* e);
 void RunSimUnfall(char* s);
 
 int ahm_UnlockSlotRecipe(char* p, int id);
-int FindScript(int* a);
+int ecmd_FindScript(int* a);
 void LoadSampleBank(int* p);
 int ai_RunBeatUp(int actor, char* request);
 int StopScript(int* p);
@@ -112,7 +112,7 @@ void d2_RunTheaterInteriorHud(int a);
 void d2_RunUpgradeTechTreeHud(int a);
 void d2_ShowBuildingTurnSummary(unsigned char* a);
 void d2_ShowGebaeudeSaleDialog(char* e);
-int ecmd_ZoomOnObject(int* duration, int* object_name);
+int ZoomOnObject(int* duration, int* object_name);
 unsigned int gm_ApplyRandomAffliction(unsigned short* objectContext);
 int gm_ExecCannonFire(int* a, int flag);
 int gm_FindStraftatId(unsigned int key, int start, int* out);

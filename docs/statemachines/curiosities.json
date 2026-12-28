@@ -936,7 +936,7 @@
     "category": "odd",
     "machine": "d3-blood-spray-particles",
     "text": "The script particle callback adds each velocity component directly to its position once per update. Elapsed time since the particle spawned affects its vertical velocity and point size.",
-    "evidence": ["GOLDTL 0x0040fb80", "GOLDTL 0x0040f9d0", "CreateParticle:12", "d3_UpdateBloodParticles:9"],
+    "evidence": ["GOLDTL 0x0040fb80", "GOLDTL 0x0040f9d0", "ecmd_CreateParticle:12", "d3_UpdateBloodParticles:9"],
     "basis": "source"
   },
   {
@@ -1729,7 +1729,7 @@
       "GOLDTL 0x0040c400",
       "GOLDTL 0x0040c410",
       "GOLDTL 0x0040c420",
-      "evt_RegisterCoreCommands:16"
+      "ecmd_sc_Open:16"
     ],
     "basis": "source"
   },

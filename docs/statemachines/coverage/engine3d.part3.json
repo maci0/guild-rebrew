@@ -152,11 +152,6 @@
     "machine": "d3-particle-emitter-lifecycle"
   },
   {
-    "functions": ["d3_UpdateParticleTimeAndAlpha"],
-    "verdict": "part-of",
-    "machine": "d3-emitter-particle-life"
-  },
-  {
     "functions": ["d3_WriteSceneNodeTree"],
     "verdict": "machine",
     "machine": "d3-scene-node-tree-writer"

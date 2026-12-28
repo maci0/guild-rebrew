@@ -430,16 +430,10 @@
     "reason": "GOLD caller that fires the slot update for every active light."
   },
   {
-    "functions": ["d3_StopCameraFlight"],
+    "functions": ["StopCameraFlight"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
-    "reason": "GOLD name of the stop event."
-  },
-  {
-    "functions": ["d3_RemoveCameraAnim"],
-    "verdict": "part-of",
-    "machine": "d3-camera-animation",
-    "reason": "GOLDTL name of the stop event."
+    "reason": "Stops a scripted camera flight in both renderer families."
   },
   {
     "functions": ["d3_ToggleSceneObjFlag"],

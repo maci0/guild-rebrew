@@ -419,9 +419,6 @@ Game functions cited as the source of a machine.
 | `anm_QueueAnimalModel` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `anm_QueueDefaultAnimalModels` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
 | `anm_SpawnQueuedAnimals` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
-| `AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
-| `AttachAnim` | [Script command AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
-| `AttachAnimLooped` | [Script command AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
 | `ch_AdjustHeightToGround` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
 | `ch_AllocateCharacterSlot` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_ApplyCharacterSeparation` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | native | EXACT |
@@ -1716,7 +1713,6 @@ Game functions cited as the source of a machine.
 | `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_ReloadFloorTextureSlot` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_RemoveCameraAnim` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
 | `d3_RenderFloor` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | native | RELOC |
 | `d3_RenderFloor` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | RELOC |
 | `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
@@ -1783,7 +1779,6 @@ Game functions cited as the source of a machine.
 | `d3_StepProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
 | `d3_StepProjectileHeun` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
 | `d3_StepProjectilePhysics` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
-| `d3_StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | RELOC |
 | `d3_StoreSurfaceCacheSlot` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ToggleObjectHighlightCallback` | [Node kind 5 and 6 switch](machines/engine3d/d3-object-highlight-mode.md) | source | EXACT |
 | `d3_ToggleObjectHighlightCallback` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
@@ -1864,7 +1859,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateObjectShadowMaps` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | EXACT |
 | `d3_UpdateParticleSystem` | [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md) | native | EXACT |
-| `d3_UpdateParticleTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | RELOC |
 | `d3_UpdateRockDebrisParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
 | `d3_UpdateRockDebrisParticles` | [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain mesh detail step](machines/engine3d/d3-floor-detail-level.md) | source | EXACT |
@@ -1967,11 +1961,14 @@ Game functions cited as the source of a machine.
 | `DrawPolys_D3D` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NO_SOURCE |
 | `DrawPolys_D3D` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | NO_SOURCE |
 | `DumpErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
-| `ecmd_RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
-| `ecmd_RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
-| `ecmd_SetBlocked` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
-| `ecmd_SetTransient` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
-| `ecmd_SetTransient` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
+| `ecmd_AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
+| `ecmd_AttachAnim` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
+| `ecmd_AttachAnimLooped` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
+| `ecmd_PreloadAnim` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
+| `ecmd_PreloadAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `ecmd_SetBlocked` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
+| `ecmd_SetTransient` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
+| `ecmd_SetTransient` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `ecmd_Sleep` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `ecmd_Sleep` | [Script engine command call](machines/events/script-command-call.md) | source | EXACT |
 | `EmitCrashModuleLine` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | EXACT |
@@ -3181,7 +3178,7 @@ Game functions cited as the source of a machine.
 | `PauseVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `pf_DoFindPath` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
 | `pf_DoFindPath` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
-| `PlayAnimation` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
+| `PlayCharacterAni` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `PlayVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `plt_ExecutePlantSlotCommand` | [Plant slot command executor](machines/plants/plant-slot-command.md) | source | EXACT |
 | `plt_ExecutePlantSlotCommand` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
@@ -3192,8 +3189,6 @@ Game functions cited as the source of a machine.
 | `plt_SetPlantMapSlot` | [plt_SetPlantMapSlot slot search and write](machines/plants/plant-slot-set.md) | source | EXACT |
 | `plt_UpdatePlantStages` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `PopErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
-| `PreloadAnim` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
-| `PreloadAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `PrepareFloorWater` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `PrepareFloorWater` | [Floor tile water build](machines/runtime/runtime-d3-floor-water-prepare.md) | native | EXACT |
 | `PrepareFloorWater` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
@@ -3281,6 +3276,8 @@ Game functions cited as the source of a machine.
 | `rndv_ExFunc` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | native | UNKNOWN |
 | `rndv_ExFunc` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | native | UNKNOWN |
 | `RunForwardPathSearch` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
+| `RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
+| `RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `RunSimKrankheiten` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
 | `RunSimUnfall` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
 | `sb_AllocVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
@@ -3348,6 +3345,7 @@ Game functions cited as the source of a machine.
 | `SetEmitterFlags` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `SetEmitterIsTrigger` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
 | `SetEmitterTextureMode` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
+| `SetEmitterTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
 | `SetEmitterTriggerOnce` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
 | `SetMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `shp_CreateShapeFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | RELOC |
@@ -3410,6 +3408,8 @@ Game functions cited as the source of a machine.
 | `StartObjectTransformAnimation` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
 | `StartObjectTransformAnimation` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `StartSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
+| `StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
+| `StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
 | `StopScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `StopSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
 | `StopVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |

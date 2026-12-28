@@ -796,7 +796,7 @@ Machine: [Round change update](machines/game-rules/round-update.md) · Evidence:
 
 The script command table registers Print, PrintInt and PrintFloat. Each handler returns zero without producing output.
 
-Machine: [Script engine command call](machines/events/script-command-call.md) · Evidence: `GOLDTL 0x0040c7c0`, `GOLDTL 0x0040c400`, `GOLDTL 0x0040c410`, `GOLDTL 0x0040c420`, `evt_RegisterCoreCommands:16` · Basis: byte-verified C source
+Machine: [Script engine command call](machines/events/script-command-call.md) · Evidence: `GOLDTL 0x0040c7c0`, `GOLDTL 0x0040c400`, `GOLDTL 0x0040c410`, `GOLDTL 0x0040c420`, `ecmd_sc_Open:16` · Basis: byte-verified C source
 
 ### The history loader leaves comments with no active range
 
@@ -1002,7 +1002,7 @@ Machine: [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) 
 
 The script particle callback adds each velocity component directly to its position once per update. Elapsed time since the particle spawned affects its vertical velocity and point size.
 
-Machine: [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) · Evidence: `GOLDTL 0x0040fb80`, `GOLDTL 0x0040f9d0`, `CreateParticle:12`, `d3_UpdateBloodParticles:9` · Basis: byte-verified C source
+Machine: [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) · Evidence: `GOLDTL 0x0040fb80`, `GOLDTL 0x0040f9d0`, `ecmd_CreateParticle:12`, `d3_UpdateBloodParticles:9` · Basis: byte-verified C source
 
 ### The law book uses different keys for the name and details
 

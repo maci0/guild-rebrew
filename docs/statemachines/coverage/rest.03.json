@@ -10,11 +10,6 @@
     "reason": "Script command that looks up a named child object under a parent scene object and logs \"unknown object\" when the search fails."
   },
   {
-    "functions": ["ecmd_KillEmitter"],
-    "verdict": "stateless",
-    "reason": "Script command that destroys an effect emitter if its handle is still tracked by the allocator, otherwise logs a script error."
-  },
-  {
     "functions": ["ecmd_LoadScene"],
     "verdict": "stateless",
     "reason": "Script command that loads a scene file and logs a script error when the scene is not on disk."
@@ -25,12 +20,12 @@
     "reason": "Script command with an empty body that returns 0."
   },
   {
-    "functions": ["ecmd_Rnd"],
+    "functions": ["ecmd_Random"],
     "verdict": "stateless",
     "reason": "Script command returning rand() modulo the given maximum, or 0 for a zero maximum."
   },
   {
-    "functions": ["ecmd_ZoomOnObject"],
+    "functions": ["ZoomOnObject"],
     "verdict": "part-of",
     "machine": "script-step-mode",
     "reason": "Script command that, while a camera zoom it started is still running or the script is in single step mode, parks the script on itself through +0xc60, otherwise starts a camera flight to the named object."
@@ -48,10 +43,10 @@
     "reason": "Six script commands (SetAngle, MoveObject, RotateObject, the two relative variants, ReplaceObject) that write an object's rotation or hand absolute or relative targets to d3_AnimateObjectToTransform or d3_ReplaceObjectModel, logging an error for a missing object."
   },
   {
-    "functions": ["CallUserFunction", "CallUserFunctionExtended", "KillLocalScripts"],
+    "functions": ["CallUserFunction", "CallUserFunctionExtended", "ecmd_KillAllLocalScripts"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
-    "reason": "KillLocalScripts requests exit for every running script slot with the same owner as the current script; CallUserFunction and CallUserFunctionExtended call a function pointer passed in by the script."
+    "reason": "ecmd_KillAllLocalScripts requests exit for every running script slot with the same owner as the current script; CallUserFunction and CallUserFunctionExtended call a function pointer passed in by the script."
   },
   {
     "functions": ["evt_AllocateLocalVariable"],
@@ -190,12 +185,12 @@
     "reason": "Holds the lexer that advances the script text cursor and the brace depth, evt_ParseIfHead (pushes an if block level with its condition and skip flag) and evt_ParseFunctionArgs (records a function's parameter types and names)."
   },
   {
-    "functions": ["evt_RegisterCoreCommands"],
+    "functions": ["ecmd_sc_Open"],
     "verdict": "stateless",
-    "reason": "Registers the core script commands (Print, rnd, RunScript variants, StopScript, Sleep, KillLocalScripts, CallUserFunction) at engine start."
+    "reason": "Registers the core script commands (Print, rnd, RunScript variants, StopScript, Sleep, ecmd_KillAllLocalScripts, CallUserFunction) at engine start."
   },
   {
-    "functions": ["evt_RegisterSceneCommands"],
+    "functions": ["ecmd_d3_Open"],
     "verdict": "stateless",
     "reason": "Registers the scene script commands (object creation, movement, animation, scene loading, camera) at engine start, one evt_ImportCommand call each."
   },
@@ -205,7 +200,7 @@
     "reason": "Registers the sinus script command."
   },
   {
-    "functions": ["evt_RegisterSoundCommands"],
+    "functions": ["ecmd_sfx_Open"],
     "verdict": "stateless",
     "reason": "Registers the sound script commands and the SND_ voice constants as script variables."
   },
@@ -1209,13 +1204,13 @@
     "functions": ["ecmd_SetBlocked"],
     "verdict": "machine",
     "machine": "d3-object-supermap-flags",
-    "reason": "GOLD script command SetBlocked: copies bit 0 of the tag into bit 0x10 of scene object byte +0x212, which keeps the object in the supermap whatever its transient layer; logs a script error for a null object."
+    "reason": "GOLD script command ecmd_SetBlocked: copies bit 0 of the tag into bit 0x10 of scene object byte +0x212, which keeps the object in the supermap whatever its transient layer; logs a script error for a null object."
   },
   {
     "functions": ["ecmd_SetTransient"],
     "verdict": "machine",
     "machine": "d3-object-supermap-flags",
-    "reason": "GOLD script command SetTransient: copies the low two tag bits into bits 2 and 3 of scene object byte +0x212, the layer that supermaps with a matching mask skip; logs a script error for a null object."
+    "reason": "GOLD script command ecmd_SetTransient: copies the low two tag bits into bits 2 and 3 of scene object byte +0x212, the layer that supermaps with a matching mask skip; logs a script error for a null object."
   },
   {
     "functions": ["evt_LogScriptError"],

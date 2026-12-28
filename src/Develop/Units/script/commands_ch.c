@@ -282,11 +282,11 @@ int WalkToDummyVerified(char** character, char** dummy, int* range)
 
 /* ADDRESS: GOLDDETL 0x0040bbf0 */
 /* ADDRESS: GOLDDE 0x0040bec0 */
-int PlayAnimation(char** character, char** name, int* param)
+int PlayCharacterAni(char** character, char** name, int* param)
 {
-	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) PlayAnimation) {
+	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) PlayCharacterAni) {
 		if (*(int*) (*character + 0x128) != 0) {
-			*(void**) (evt_CurrentScript + 0xc60) = (void*) PlayAnimation;
+			*(void**) (evt_CurrentScript + 0xc60) = (void*) PlayCharacterAni;
 		}
 		return 0;
 	}
@@ -300,7 +300,7 @@ int PlayAnimation(char** character, char** name, int* param)
 	}
 	ch_QueuePlayAnimation(*character, *name, *param);
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(void**) (evt_CurrentScript + 0xc60) = (void*) PlayAnimation;
+		*(void**) (evt_CurrentScript + 0xc60) = (void*) PlayCharacterAni;
 	}
 	return 0;
 }
@@ -1176,7 +1176,7 @@ int FindInCharacterName(char** character, int* needle)
 /* ADDRESS: GOLDTL 0x0040e1a0 */
 /* ADDRESS: GOLDDETL 0x0040cfa0 */
 /* ADDRESS: GOLDDE 0x0040d270 */
-void ch_RegisterScriptCommands(void)
+void ecmd_ch_Open(void)
 {
 	evt_ImportCommand("CreateCharacter", (void*) CreateCharacter, 1, 4, 6, 7, 7, 7);
 	evt_ImportCommand("CreateCharacterAtDummy", (void*) CreateCharacterAtDummy, 1, 3, 6, 1, 6);
@@ -1185,7 +1185,7 @@ void ch_RegisterScriptCommands(void)
 	evt_ImportCommand("WalkToDummyRotate", (void*) WalkToDummyRotate, 5, 2, 1, 1);
 	evt_ImportCommand("WalkToDummyVerified", (void*) WalkToDummyVerified, 5, 3, 1, 1, 1);
 	evt_ImportCommand("WalkToDummyRotateVerified", (void*) WalkToDummyRotateVerified, 5, 3, 1, 1, 1);
-	evt_ImportCommand("PlayAnimation", (void*) PlayAnimation, 5, 3, 1, 6, 1);
+	evt_ImportCommand("PlayAnimation", (void*) PlayCharacterAni, 5, 3, 1, 6, 1);
 	evt_ImportCommand("PlayAnimationSound", (void*) PlayCharacterAniSound, 5, 5, 1, 6, 1, 1, 6);
 	evt_ImportCommand("PlayAnimationScript", (void*) PlayCharacterAniScript, 5, 5, 1, 6, 1, 1, 6);
 	evt_ImportCommand("PlayAnimationScriptInt", (void*) PlayCharacterAniScriptInt, 5, 6, 1, 6, 1, 1, 6, 1);

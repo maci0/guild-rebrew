@@ -594,7 +594,7 @@
     "reason": "ch_SelectRandomDummy visits the active scene, collects up to 32 objects whose names contain one of the fixed dummy names (WAIT, FEGEN, PAUSE, LAUFEN, STEHPLATZ) through ch_CollectMatchingDummyNodes, and returns a random one as the walk target."
   },
   {
-    "functions": ["MoveCharacterCamera", "PreloadSitMesh", "WalkToDummy", "ch_RegisterScriptCommands"],
+    "functions": ["MoveCharacterCamera", "PreloadSitMesh", "WalkToDummy", "ecmd_ch_Open"],
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Script commands: WalkToDummy queues a walk and in blocking mode stores itself in the script wait field +0xc60, repeating while the character still has an action; MoveCharacterCamera animates one of four named camera views; also registers the 41 character script commands."

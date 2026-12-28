@@ -10,7 +10,7 @@
     "machine": "evt-sensenmann"
   },
   {
-    "functions": ["PreloadAnim"],
+    "functions": ["ecmd_PreloadAnim"],
     "verdict": "machine",
     "machine": "d3-anim-stream-preload"
   },

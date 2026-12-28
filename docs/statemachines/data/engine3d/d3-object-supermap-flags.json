@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the SetTransient and SetBlocked commands.",
+  "summary": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the ecmd_SetTransient and ecmd_SetBlocked commands.",
   "stateVar": "obj[0x212] & 0x1c",
   "sources": [
     {
@@ -69,7 +69,7 @@
       "init": 0,
       "min": 0,
       "max": 255,
-      "doc": "Byte argument of the script command; SetTransient keeps its low two bits, SetBlocked its low bit."
+      "doc": "Byte argument of the script command; ecmd_SetTransient keeps its low two bits, ecmd_SetBlocked its low bit."
     },
     {
       "name": "map_mask",
@@ -103,13 +103,13 @@
     },
     {
       "id": "set-transient",
-      "label": "SetTransient(obj, tag)",
-      "doc": "Script command registered by evt_RegisterSceneCommands."
+      "label": "ecmd_SetTransient(obj, tag)",
+      "doc": "Script command registered by ecmd_d3_Open."
     },
     {
       "id": "set-blocked",
-      "label": "SetBlocked(obj, tag)",
-      "doc": "Script command registered by evt_RegisterSceneCommands."
+      "label": "ecmd_SetBlocked(obj, tag)",
+      "doc": "Script command registered by ecmd_d3_Open."
     },
     {
       "id": "mark-building",
@@ -164,7 +164,7 @@
         "layer = tag & 3"
       ],
       "doc": "A script puts the object on a transient layer.",
-      "src": "ecmd_SetTransient:16"
+      "src": "GOLD.ecmd_SetTransient:16"
     },
     {
       "from": "transient",
@@ -175,7 +175,7 @@
         "layer = tag & 3"
       ],
       "doc": "A script moves the object to another transient layer.",
-      "src": "ecmd_SetTransient:16"
+      "src": "GOLD.ecmd_SetTransient:16"
     },
     {
       "from": "transient",
@@ -186,7 +186,7 @@
         "layer = 0"
       ],
       "doc": "A script makes the object part of every supermap again.",
-      "src": "ecmd_SetTransient:16"
+      "src": "GOLD.ecmd_SetTransient:16"
     },
     {
       "from": "blocked",
@@ -196,7 +196,7 @@
         "layer = tag & 3"
       ],
       "doc": "The layer changes, but the blocked bit still keeps the object in the supermap.",
-      "src": "ecmd_SetTransient:16"
+      "src": "GOLD.ecmd_SetTransient:16"
     },
     {
       "from": "solid",
@@ -207,7 +207,7 @@
         "blocked = 1"
       ],
       "doc": "A script marks the object as an obstacle.",
-      "src": "ecmd_SetBlocked:16"
+      "src": "GOLD.ecmd_SetBlocked:16"
     },
     {
       "from": "transient",
@@ -218,7 +218,7 @@
         "blocked = 1"
       ],
       "doc": "A script marks a transient object as an obstacle.",
-      "src": "ecmd_SetBlocked:16"
+      "src": "GOLD.ecmd_SetBlocked:16"
     },
     {
       "from": "blocked",
@@ -229,7 +229,7 @@
         "blocked = 0"
       ],
       "doc": "The obstacle mark is removed and the transient layer applies again.",
-      "src": "ecmd_SetBlocked:16"
+      "src": "GOLD.ecmd_SetBlocked:16"
     },
     {
       "from": "blocked",
@@ -240,7 +240,7 @@
         "blocked = 0"
       ],
       "doc": "The obstacle mark is removed from an object on layer 0.",
-      "src": "ecmd_SetBlocked:16"
+      "src": "GOLD.ecmd_SetBlocked:16"
     },
     {
       "from": "solid",

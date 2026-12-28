@@ -141,7 +141,7 @@ void d3_RegisterObject(char* object);
 
 #ifndef REBREW_SERVER
 int GetBFTagID(int value, int* p);
-int PreloadAnim(char*** arg1, char** arg2);
+int ecmd_PreloadAnim(char*** arg1, char** arg2);
 void cut_CleanupCombatScene(int dlg);
 char d3_CollectConquerNode(int node);
 char d3_DisposeSceneContext(int idx);
@@ -520,7 +520,7 @@ void d3_SetRenderMaterialState(
 	unsigned char test,
 	unsigned char cull
 );
-int d3_SetSceneLightColor(int* a, int* b, int* c);
+int ecmd_SetAmbiente(int* a, int* b, int* c);
 void d3_SetViewportAndProjection(
 	float fov,
 	float aspect,
@@ -555,7 +555,7 @@ int* d3_SpawnBlutEffect(
 char* d3_SpawnCityMapMarker(char* name);
 char* d3_SpawnCityMarkerObject(char* name);
 char* d3_SpawnObject(int kind, char* name);
-void d3_StopCameraFlight(void);
+void StopCameraFlight(void);
 extern int d3_TerrainLayerSurfaceTypes[8];
 #if defined(REBREW_GOLD)
 extern char d3_TerrainSurfaceNames[15][9];
@@ -655,8 +655,8 @@ extern const char str_space[];
 extern int d3_TextureReloadResetState;
 extern char init_SceneContextIndices[];
 extern char str_D_develop_Units_d3_d3_d3d_c[];
-int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b);
-int CameraFlightEnhanced(
+int ecmd_AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b);
+int ecmd_CameraFlight2(
 	int* script_duration,
 	int* waypoint_name_1,
 	int* waypoint_name_2,
@@ -666,11 +666,11 @@ int CameraFlightEnhanced(
 	int* waypoint_name_6
 );
 int CreateObjectGroupAtDummy(char** name, char** a);
-int* CreateParticle(int* a1);
-int CreateRain(int* arg);
-int DetachAnimFromAll(char** args);
-int GetObjectHandle(int* id);
-int NewCameraFlight(
+int* ecmd_CreateParticle(int* a1);
+int ecmd_CreateRain(int* arg);
+int ecmd_DetachAnimFromAll(char** args);
+int ecmd_GetObjectHandle(int* id);
+int ecmd_NewCameraFlight(
 	int* script_duration,
 	int* waypoint_name_1,
 	int* waypoint_name_2,
@@ -679,7 +679,7 @@ int NewCameraFlight(
 	int* waypoint_name_5,
 	int* waypoint_name_6
 );
-int RenameObject(int* destinationNameRef, int* sourceNameRef);
+int ecmd_RenameObject(int* destinationNameRef, int* sourceNameRef);
 int SelectAllTextureSets(char** args, char* pflag);
 void d3_FillVertexRecordValues(int val, int n, int* out);
 int d3_FindMappedVertex(char* p, int position, int kind, unsigned char value);

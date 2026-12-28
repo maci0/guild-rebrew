@@ -126,7 +126,7 @@
     "reason": "Script command that maps d3_LeftHand, d3_RightHand or d3_Head to body slot 1, 2 or 3 and passes the model to ch_SetBodyAttachment."
   },
   {
-    "functions": ["CameraFlight"],
+    "functions": ["ecmd_CameraFlight"],
     "verdict": "stateless",
     "reason": "Script command that starts a camera flight between two waypoints with the duration divided by 17 and logs an error when it cannot start."
   },
@@ -196,7 +196,7 @@
     "reason": "Runs the forward or bidirectional search chosen by ch_PathUseForwardSearch and unrolls the returned chain into the caller's cell list."
   },
   {
-    "functions": ["FindScript"],
+    "functions": ["ecmd_FindScript"],
     "verdict": "stateless",
     "reason": "Script command wrapper around evt_FindScriptByName."
   },
@@ -212,7 +212,7 @@
     "reason": "Script command that finds a character by name and logs an error when none exists."
   },
   {
-    "functions": ["GetTime"],
+    "functions": ["ecmd_GetTime"],
     "verdict": "stateless",
     "reason": "Returns gm_GameTicks times tb_TimerDelay."
   },
@@ -335,11 +335,6 @@
     "reason": "Run handler of kind 0x66 that rolls accidents for 12 person slots per run along a random stride and reschedules every 30 minutes between 10:00 and 18:00."
   },
   {
-    "functions": ["SetBlocked"],
-    "verdict": "stateless",
-    "reason": "Script command that writes the blocked bit 0x04 of display flag byte +0x216 of a scene object; no reader of that bit was found."
-  },
-  {
     "functions": ["SetCharacterCamera"],
     "verdict": "stateless",
     "reason": "Script command that maps CLOSEUP, LEFT_SHOULDER, RIGHT_SHOULDER or EGO to camera view 0 to 3 of a character."
@@ -375,12 +370,12 @@
     "reason": "Script command that stores an emitter's random velocity vector scaled by 0.01 after checking the handle."
   },
   {
-    "functions": ["SetFogSet"],
+    "functions": ["ecmd_SetFogSet"],
     "verdict": "stateless",
     "reason": "Script command that blends between two fog sets by a percentage clamped to 0..100."
   },
   {
-    "functions": ["SetLightSet"],
+    "functions": ["ecmd_SetLightSet"],
     "verdict": "stateless",
     "reason": "Script command that applies a scene lighting preset at full weight."
   },
@@ -391,16 +386,10 @@
     "reason": "Script command that sets or clears flag 0x200 at +0x8c, the force flag that ch_Updatelowpoly tests."
   },
   {
-    "functions": ["SetNoTextures"],
+    "functions": ["ecmd_NoTextures"],
     "verdict": "part-of",
     "machine": "d3-debug-camera-hotkeys",
     "reason": "Script command that writes d3_NoTextures, the flag the debug camera hotkeys toggle."
-  },
-  {
-    "functions": ["SetTransient"],
-    "verdict": "part-of",
-    "machine": "d3-building-slot-visibility",
-    "reason": "Script command that writes bits 0..1 of display flag byte +0x216 of a scene object; a value of 1 keeps the node visible in building slot hiding."
   },
   {
     "functions": ["ShowPersonTooltip"],

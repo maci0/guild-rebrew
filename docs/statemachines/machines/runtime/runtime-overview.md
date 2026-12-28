@@ -149,7 +149,7 @@ stateDiagram-v2
 | `txt_OpenText` | native disassembly | EXACT | GOLDTL `0x0042bf20` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `main_CreateGameWindowAndDevice` | C source | EXACT | GOLDTL `0x00538850` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `ls_WaitAndLoadNetSave` | C source | EXACT | GOLDTL `0x00525b40` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `SetEmitterFlags` | C source | EXACT | GOLDTL `0x004104e0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `SetEmitterFlags` | C source | EXACT | GOLDTL `0x004104e0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
 | `sbs_Compile` | native disassembly | EXACT | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
 | `txt_loadTextFile` | C source | EXACT | GOLDTL `0x0042d880` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `d3sndw_Init` | C source | EXACT | GOLDTL `0x00419480` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |

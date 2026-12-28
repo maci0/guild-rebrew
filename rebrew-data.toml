@@ -930,15 +930,15 @@ built_va = "0x61f65c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f1b3c"]
-file = "src/Develop/Units/cmd/cmd_base.c"
+file = "src/Develop/Units/script/command_sc.c"
 name = "str_CallUserFunction_Invalid_userfunction"
 kind = "GLOBAL"
 type = "char[41]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:08+00:00"
 size = 41
-moved_from = "src/Develop/DieGildeAddOn/game/ecmd_user_functions.c"
+moved_from = "src/Develop/Units/cmd/cmd_base.c"
 
 ["GOLD.0x005f1b3c".verification]
 status = "DISPLACED"
@@ -949,15 +949,15 @@ built_va = "0x1cef1e6"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f1b68"]
-file = "src/Develop/Units/cmd/cmd_base.c"
+file = "src/Develop/Units/script/command_sc.c"
 name = "str_CallUserFunctionExtended_Invalid_userfunction"
 kind = "GLOBAL"
 type = "char[49]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:08+00:00"
 size = 49
-moved_from = "src/Develop/DieGildeAddOn/game/ecmd_user_functions.c"
+moved_from = "src/Develop/Units/cmd/cmd_base.c"
 
 ["GOLD.0x005f1b68".verification]
 status = "DISPLACED"
@@ -968,15 +968,15 @@ built_va = "0x1cef1e5"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f1f00"]
-file = "src/Develop/Units/cmd/cmd_ch.c"
+file = "src/Develop/Units/script/commands_ch.c"
 name = "str_GetCharacterHandle_not_found"
 kind = "GLOBAL"
 type = "char[47]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:21+00:00"
 size = 47
-moved_from = "src/Develop/DieGildeAddOn/game/GetCharacterHandle.c"
+moved_from = "src/Develop/Units/cmd/cmd_ch.c"
 
 ["GOLD.0x005f1f00".verification]
 status = "DISPLACED"
@@ -987,15 +987,15 @@ built_va = "0x1cef407"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f20fc"]
-file = "src/Develop/Units/cmd/cmd_ch.c"
+file = "src/Develop/Units/script/commands_ch.c"
 name = "str_PreloadAnimation_Invalid_character"
 kind = "GLOBAL"
 type = "char[38]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:21+00:00"
 size = 38
-moved_from = "src/Develop/DieGildeAddOn/game/PreloadAnimation.c"
+moved_from = "src/Develop/Units/cmd/cmd_ch.c"
 
 ["GOLD.0x005f20fc".verification]
 status = "DISPLACED"
@@ -1006,15 +1006,15 @@ built_va = "0x1cef774"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f2124"]
-file = "src/Develop/Units/cmd/cmd_ch.c"
+file = "src/Develop/Units/script/commands_ch.c"
 name = "str_CharacterIdle_Invalid_character"
 kind = "GLOBAL"
 type = "char[35]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:21+00:00"
 size = 35
-moved_from = "src/Develop/DieGildeAddOn/game/CharacterIdle.c"
+moved_from = "src/Develop/Units/cmd/cmd_ch.c"
 
 ["GOLD.0x005f2124".verification]
 status = "DISPLACED"
@@ -1025,15 +1025,15 @@ built_va = "0x5ba8a0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f216c"]
-file = "src/Develop/Units/cmd/cmd_ch.c"
+file = "src/Develop/Units/script/commands_ch.c"
 name = "str_DeleteCharacterAnimations_Invalid"
 kind = "GLOBAL"
 type = "char[47]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:21+00:00"
 size = 47
-moved_from = "src/Develop/DieGildeAddOn/game/KillCharacterAnimations.c"
+moved_from = "src/Develop/Units/cmd/cmd_ch.c"
 
 ["GOLD.0x005f216c".verification]
 status = "DISPLACED"
@@ -1044,16 +1044,16 @@ built_va = "0x1cef327"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f2614"]
-file = "src/Develop/Units/cmd/cmd_d3.c"
+file = "src/Develop/Units/script/commands_d3.c"
 name = "str_GetObjectHandle_not_found"
 kind = "GLOBAL"
 type = "char[44]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:31+00:00"
 storage_kind = "literal"
 size = 44
-moved_from = "src/Develop/Units/d3/GetObjectHandle.c"
+moved_from = "src/Develop/Units/cmd/cmd_d3.c"
 
 ["GOLD.0x005f2614".verification]
 status = "DISPLACED"
@@ -1064,15 +1064,15 @@ built_va = "0x1cef418"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f26a4"]
-file = "src/Develop/Units/cmd/cmd_d3.c"
+file = "src/Develop/Units/script/commands_d3.c"
 name = "str_ecmd_SetPos_Could_not_find"
 kind = "GLOBAL"
 type = "char[49]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:31+00:00"
 size = 49
-moved_from = "src/Develop/DieGildeAddOn/game/ecmd_SetPos.c"
+moved_from = "src/Develop/Units/cmd/cmd_d3.c"
 
 ["GOLD.0x005f26a4".verification]
 status = "DISPLACED"
@@ -1083,15 +1083,15 @@ built_va = "0x1cf02f8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f28a4"]
-file = "src/Develop/Units/cmd/cmd_d3.c"
+file = "src/Develop/Units/script/commands_d3.c"
 name = "evt_CameraFlightErrStr"
 kind = "GLOBAL"
 type = "char[50]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:31+00:00"
 size = 50
-moved_from = "src/Develop/DieGildeAddOn/game/CameraFlight.c"
+moved_from = "src/Develop/Units/cmd/cmd_d3.c"
 
 ["GOLD.0x005f28a4".verification]
 status = "DISPLACED"
@@ -1102,16 +1102,16 @@ built_va = "0x621730"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f2b7c"]
-file = "src/Develop/Units/cmd/cmd_d3.c"
+file = "src/Develop/Units/script/commands_d3.c"
 name = "str_SetEmitterInitFill_invalid"
 kind = "GLOBAL"
 type = "char[38]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:31+00:00"
 storage_kind = "literal"
 size = 38
-moved_from = "src/Develop/Units/m_alloc/d3_TriggerEmitter.c"
+moved_from = "src/Develop/Units/cmd/cmd_d3.c"
 
 ["GOLD.0x005f2b7c".verification]
 status = "DISPLACED"
@@ -1122,15 +1122,15 @@ built_va = "0x1cef8df"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f2ba4"]
-file = "src/Develop/Units/cmd/cmd_d3.c"
+file = "src/Develop/Units/script/commands_d3.c"
 name = "str_SetEmitterRebirthFill_invalid_handle"
 kind = "GLOBAL"
 type = "char[41]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_at = "2026-12-28T07:08:31+00:00"
 size = 41
-moved_from = "src/Develop/DieGildeAddOn/game/evt_SetEmitterRebirthFill.c"
+moved_from = "src/Develop/Units/cmd/cmd_d3.c"
 
 ["GOLD.0x005f2ba4".verification]
 status = "DISPLACED"
@@ -1141,14 +1141,14 @@ built_va = "0x1cef94a"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f2c78"]
-file = "src/Develop/Units/cmd/cmd_d3.c"
+file = "src/Develop/Units/script/commands_d3.c"
 name = "str_TriggerEmitter_invalid_handle"
 kind = "GLOBAL"
 type = "char[34]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-moved_from = "src/Develop/Units/m_alloc/d3_TriggerEmitter.c"
+updated_at = "2026-12-28T07:08:31+00:00"
+moved_from = "src/Develop/Units/cmd/cmd_d3.c"
 size = 34
 
 ["GOLD.0x005f2c78".verification]
@@ -5808,15 +5808,15 @@ built_va = "0x67536c"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006761a4"]
-file = "src/Develop/Units/cmd/cmd_ch.c"
+file = "src/Develop/Units/script/commands_ch.c"
 name = "str_CharacterIdle_Invalid_character"
 kind = "GLOBAL"
 type = "char[35]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T07:14:50+00:00"
 size = 35
-moved_from = "src/Develop/DieGildeAddOn/game/CharacterIdle.c"
+moved_from = "src/Develop/Units/cmd/cmd_ch.c"
 status = "EXACT"
 
 ["GOLDTL.0x006761a4".verification]
@@ -5828,15 +5828,15 @@ built_va = "0x6761a4"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006761c8"]
-file = "src/Develop/Units/cmd/cmd_ch.c"
+file = "src/Develop/Units/script/commands_ch.c"
 name = "evt_StopCharacterErrStr"
 kind = "GLOBAL"
 type = "char[35]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T07:14:50+00:00"
 size = 35
-moved_from = "src/Develop/DieGildeAddOn/game/StopCharacter.c"
+moved_from = "src/Develop/Units/cmd/cmd_ch.c"
 status = "EXACT"
 
 ["GOLDTL.0x006761c8".verification]
@@ -5848,16 +5848,16 @@ built_va = "0x6761c8"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006766f0"]
-file = "src/Develop/Units/cmd/cmd_d3.c"
+file = "src/Develop/Units/script/commands_d3.c"
 name = "str_ecmd_KillObject_not_found"
 kind = "GLOBAL"
 type = "char[50]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T07:14:53+00:00"
 storage_kind = "literal"
 size = 50
-moved_from = "src/Develop/DieGildeAddOn/game/ecmd_KillObject.c"
+moved_from = "src/Develop/Units/cmd/cmd_d3.c"
 status = "EXACT"
 
 ["GOLDTL.0x006766f0".verification]
@@ -25687,12 +25687,12 @@ measured_at = "2026-12-27T09:46:26+00:00"
 type = "float[4]"
 name = "d3_ZeroVec4"
 section = ".rdata"
-file = "src/Develop/Units/cmd/cmd_d3.c"
+file = "src/Develop/Units/script/commands_d3.c"
 note = "Type conflict canonicalized: majority .c declaration 'float[4]' (5 of 7 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T07:14:53+00:00"
 size = 16
-moved_from = "src/Develop/DieGildeAddOn/game/CreateEmitter.c"
+moved_from = "src/Develop/Units/cmd/cmd_d3.c"
 status = "EXACT"
 
 ["GOLDTL.0x00662d70".verification]
@@ -81655,9 +81655,9 @@ name = "evt_SoundVarW2"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLD.0x005f3108".verification]
 status = "DISPLACED"
@@ -81673,9 +81673,9 @@ name = "evt_SoundVarW1"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLD.0x005f310c".verification]
 status = "DISPLACED"
@@ -81691,9 +81691,9 @@ name = "evt_SoundVarM3"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLD.0x005f3110".verification]
 status = "DISPLACED"
@@ -81709,9 +81709,9 @@ name = "evt_SoundVarM2"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLD.0x005f3114".verification]
 status = "DISPLACED"
@@ -81727,9 +81727,9 @@ name = "evt_SoundVarM1"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLD.0x005f3118".verification]
 status = "DISPLACED"
@@ -81745,9 +81745,9 @@ name = "evt_SoundVarHS"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLD.0x005f311c".verification]
 status = "DISPLACED"
@@ -81763,9 +81763,9 @@ name = "evt_SoundVarNone"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLD.0x005f3120".verification]
 status = "DISPLACED"
@@ -81781,9 +81781,9 @@ name = "evt_SoundVarVar"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLD.0x005f3124".verification]
 status = "DISPLACED"
@@ -103682,9 +103682,9 @@ name = "evt_SoundVarW2"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:14:55+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 status = "EXACT"
 
 ["GOLDTL.0x00677188".verification]
@@ -103701,9 +103701,9 @@ name = "evt_SoundVarW1"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:14:55+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 status = "EXACT"
 
 ["GOLDTL.0x0067718c".verification]
@@ -103720,9 +103720,9 @@ name = "evt_SoundVarM3"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:14:55+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 status = "EXACT"
 
 ["GOLDTL.0x00677190".verification]
@@ -103739,9 +103739,9 @@ name = "evt_SoundVarM2"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:14:55+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 status = "EXACT"
 
 ["GOLDTL.0x00677194".verification]
@@ -103758,9 +103758,9 @@ name = "evt_SoundVarM1"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:14:55+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 status = "EXACT"
 
 ["GOLDTL.0x00677198".verification]
@@ -103777,9 +103777,9 @@ name = "evt_SoundVarHS"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:14:55+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 status = "EXACT"
 
 ["GOLDTL.0x0067719c".verification]
@@ -103796,9 +103796,9 @@ name = "evt_SoundVarNone"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:14:55+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 status = "EXACT"
 
 ["GOLDTL.0x006771a0".verification]
@@ -103815,9 +103815,9 @@ name = "evt_SoundVarVar"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:14:55+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 status = "EXACT"
 
 ["GOLDTL.0x006771a4".verification]
@@ -129294,9 +129294,9 @@ name = "evt_SoundVarW2"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x006220fc"]
 type = "int"
@@ -129304,9 +129304,9 @@ name = "evt_SoundVarW1"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x00622100"]
 type = "int"
@@ -129314,9 +129314,9 @@ name = "evt_SoundVarM3"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x00622104"]
 type = "int"
@@ -129324,9 +129324,9 @@ name = "evt_SoundVarM2"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x00622108"]
 type = "int"
@@ -129334,9 +129334,9 @@ name = "evt_SoundVarM1"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x0062210c"]
 type = "int"
@@ -129344,9 +129344,9 @@ name = "evt_SoundVarHS"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x00622110"]
 type = "int"
@@ -129354,9 +129354,9 @@ name = "evt_SoundVarNone"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x00622114"]
 type = "int"
@@ -129364,9 +129364,9 @@ name = "evt_SoundVarVar"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDETL.0x00622224"]
 type = "int"
@@ -176010,9 +176010,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDE.0x005f310c"]
 name = "evt_SoundVarW1"
@@ -176020,9 +176020,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDE.0x005f3110"]
 name = "evt_SoundVarM3"
@@ -176030,9 +176030,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDE.0x005f3114"]
 name = "evt_SoundVarM2"
@@ -176040,9 +176040,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDE.0x005f3118"]
 name = "evt_SoundVarM1"
@@ -176050,9 +176050,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDE.0x005f311c"]
 name = "evt_SoundVarHS"
@@ -176060,9 +176060,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDE.0x005f3120"]
 name = "evt_SoundVarNone"
@@ -176070,9 +176070,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDE.0x005f3124"]
 name = "evt_SoundVarVar"
@@ -176080,9 +176080,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
-file = "src/Develop/Units/cmd/cmd_snd.c"
-moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-28T07:08:44+00:00"
+file = "src/Develop/Units/script/commands_sfx.c"
+moved_from = "src/Develop/Units/cmd/cmd_snd.c"
 
 ["GOLDDE.0x005f320c"]
 name = "str_s_s_2"

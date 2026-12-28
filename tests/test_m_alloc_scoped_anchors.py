@@ -24,11 +24,12 @@ EXPECTED = {
             ("GOLDDE", "0x00455a20"),
         ]
     },
-    "Units/cmd/cmd_d3.c": {
-        "d3_TriggerEmitter": [("GOLD", "0x0040f8a0"), ("GOLDDE", "0x0040f8a0")],
-        "evt_SetEmitterFlags": [("GOLD", "0x0040f5d0"), ("GOLDDE", "0x0040f5d0")],
-        "evt_SetEmitterSize": [("GOLDTL", "0x004101d0"), ("GOLDDETL", "0x0040efd0")],
-        "d3_UpdateParticleTimeAndAlpha": [("GOLD", "0x0040f4f0"), ("GOLDDE", "0x0040f4f0")],
+    "Units/script/commands_d3.c": {
+        "TriggerEmitter": [("GOLD", "0x0040f8a0"), ("GOLDDE", "0x0040f8a0")],
+        "SetEmitterColor": [("GOLD", "0x0040f560"), ("GOLDDE", "0x0040f560")],
+        "SetEmitterFlags": [("GOLD", "0x0040f5d0"), ("GOLDDE", "0x0040f5d0")],
+        "SetEmitterSize": [("GOLDTL", "0x004101d0"), ("GOLDDETL", "0x0040efd0")],
+        "SetEmitterTimeAndAlpha": [("GOLD", "0x0040f4f0"), ("GOLDDE", "0x0040f4f0")],
     },
     "Units/d3/d3_shadow.c": {
         "d3s_AllocCache": [("GOLDTL", "0x00456530"), ("GOLDDETL", "0x0044bcf0")]

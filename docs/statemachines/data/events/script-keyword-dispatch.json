@@ -108,7 +108,7 @@
       "id": "singlestep",
       "label": "#singlestep",
       "value": "6",
-      "doc": "The #singlestep directive. From now on commands such as PlayAnimation make the script wait until the action is finished.",
+      "doc": "The #singlestep directive. From now on commands such as PlayCharacterAni make the script wait until the action is finished.",
       "kind": "final"
     },
     {

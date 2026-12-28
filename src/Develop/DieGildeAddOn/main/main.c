@@ -1729,10 +1729,10 @@ int main_OpenEngine(void)
 #endif
 	main_WindowActivated = 1;
 	evt_InitScriptEngine();
-	evt_RegisterCoreCommands();
-	evt_RegisterSceneCommands();
-	ch_RegisterScriptCommands();
-	evt_RegisterSoundCommands();
+	ecmd_sc_Open();
+	ecmd_d3_Open();
+	ecmd_ch_Open();
+	ecmd_sfx_Open();
 	d3e_EventHandlerResolver = (int) evt_GetLoadAndRunGfxScriptFunc;
 	d3_AnimCacheBudget = 0x400000;
 	gm_ApplyGameSettings();
@@ -1886,10 +1886,10 @@ int main_OpenEngine(void)
 #endif
 	(*(unsigned char*) &main_WindowActivated) = 1;
 	evt_InitScriptEngine();
-	evt_RegisterCoreCommands();
-	evt_RegisterSceneCommands();
-	ch_RegisterScriptCommands();
-	evt_RegisterSoundCommands();
+	ecmd_sc_Open();
+	ecmd_d3_Open();
+	ecmd_ch_Open();
+	ecmd_sfx_Open();
 	d3e_EventHandlerResolver = (int) evt_GetLoadAndRunGfxScriptFunc;
 	(*(int*) &d3_AnimCacheBudget) = 0x400000;
 	gm_ApplyGameSettings();

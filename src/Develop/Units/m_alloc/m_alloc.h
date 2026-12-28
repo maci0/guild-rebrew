@@ -122,7 +122,7 @@ void d3snd_Shutdown(void);
 void d3snd_StopTrackedVoices(void);
 void d3sndw_Shutdown(void);
 int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
-int evt_SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue);
+int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue);
 extern int d3_LightBufferResetSlot;
 void gm_AllocAmbientAnimals(void);
 void gm_FreeAmbientAnimalSlots(void);

@@ -695,12 +695,12 @@
   {
     "va": 4240768,
     "size": 26,
-    "name": "fcn.0040b580"
+    "name": "ecmd_Random"
   },
   {
     "va": 4240800,
     "size": 13,
-    "name": "fcn.0040b5a0"
+    "name": "ecmd_GetTime"
   },
   {
     "va": 4240816,
@@ -715,7 +715,7 @@
   {
     "va": 4241024,
     "size": 99,
-    "name": "fcn.0040b680"
+    "name": "RunScriptInt"
   },
   {
     "va": 4241136,
@@ -730,7 +730,7 @@
   {
     "va": 4241312,
     "size": 15,
-    "name": "fcn.0040b7a0",
+    "name": "ecmd_FindScript",
     "extent_history": [
       {
         "old_size": 113,
@@ -744,7 +744,7 @@
   {
     "va": 4241328,
     "size": 97,
-    "name": "fcn.0040b7b0",
+    "name": "ecmd_KillAllLocalScripts",
     "extent_history": [
       {
         "old_size": null,
@@ -768,7 +768,7 @@
   {
     "va": 4241568,
     "size": 360,
-    "name": "fcn.0040b8a0"
+    "name": "ecmd_sc_Open"
   },
   {
     "va": 4241936,
@@ -808,7 +808,7 @@
   {
     "va": 4243136,
     "size": 145,
-    "name": "fcn.0040bec0"
+    "name": "PlayCharacterAni"
   },
   {
     "va": 4243296,
@@ -988,12 +988,12 @@
   {
     "va": 4248176,
     "size": 1033,
-    "name": "fcn.0040d270"
+    "name": "ecmd_ch_Open"
   },
   {
     "va": 4249216,
     "size": 92,
-    "name": "fcn.0040d680"
+    "name": "ecmd_GetObjectHandle"
   },
   {
     "va": 4249312,
@@ -1018,12 +1018,12 @@
   {
     "va": 4249808,
     "size": 107,
-    "name": "fcn.0040d8d0"
+    "name": "ecmd_CreateObject"
   },
   {
     "va": 4249920,
     "size": 87,
-    "name": "fcn.0040d940"
+    "name": "ecmd_CreateObjectAtDummy"
   },
   {
     "va": 4250016,
@@ -1068,12 +1068,12 @@
   {
     "va": 4250960,
     "size": 52,
-    "name": "fcn.0040dd50"
+    "name": "ecmd_SetAmbiente"
   },
   {
     "va": 4251024,
     "size": 21,
-    "name": "fcn.0040dd90"
+    "name": "ecmd_CalcLight"
   },
   {
     "va": 4251056,
@@ -1088,17 +1088,17 @@
   {
     "va": 4251184,
     "size": 400,
-    "name": "fcn.0040de30"
+    "name": "ecmd_AttachAnim"
   },
   {
     "va": 4251584,
     "size": 288,
-    "name": "fcn.0040dfc0"
+    "name": "ecmd_PreloadAnim"
   },
   {
     "va": 4251872,
     "size": 464,
-    "name": "fcn.0040e0e0"
+    "name": "ecmd_AttachAnimLooped"
   },
   {
     "va": 4252336,
@@ -1108,7 +1108,7 @@
   {
     "va": 4252720,
     "size": 134,
-    "name": "fcn.0040e430"
+    "name": "ecmd_AttachAnimLoopedToAll"
   },
   {
     "va": 4252864,
@@ -1118,7 +1118,7 @@
   {
     "va": 4252912,
     "size": 111,
-    "name": "fcn.0040e4f0",
+    "name": "ecmd_DetachAnimFromAll",
     "extent_history": [
       {
         "old_size": 336,
@@ -1160,7 +1160,7 @@
   {
     "va": 4253216,
     "size": 18,
-    "name": "fcn.0040e620",
+    "name": "ecmd_NoTextures",
     "extent_history": [
       {
         "old_size": null,
@@ -1174,27 +1174,27 @@
   {
     "va": 4253248,
     "size": 33,
-    "name": "fcn.0040e640"
+    "name": "ecmd_SetLightSet"
   },
   {
     "va": 4253296,
     "size": 114,
-    "name": "fcn.0040e670"
+    "name": "ecmd_SetFogSet"
   },
   {
     "va": 4253424,
     "size": 84,
-    "name": "fcn.0040e6f0"
+    "name": "ecmd_CameraFlight"
   },
   {
     "va": 4253520,
     "size": 186,
-    "name": "fcn.0040e750"
+    "name": "ecmd_CameraFlight2"
   },
   {
     "va": 4253712,
     "size": 160,
-    "name": "fcn.0040e810"
+    "name": "ecmd_NewCameraFlight"
   },
   {
     "va": 4253872,
@@ -1204,17 +1204,17 @@
   {
     "va": 4254208,
     "size": 144,
-    "name": "fcn.0040ea00"
+    "name": "ZoomOnObject"
   },
   {
     "va": 4254352,
     "size": 16,
-    "name": "fcn.0040ea90"
+    "name": "ecmd_CreateRain"
   },
   {
     "va": 4254368,
     "size": 32,
-    "name": "fcn.0040eaa0"
+    "name": "ecmd_DeleteRain"
   },
   {
     "va": 4254400,
@@ -1224,7 +1224,7 @@
   {
     "va": 4254832,
     "size": 336,
-    "name": "fcn.0040ec70"
+    "name": "ecmd_CreateParticle"
   },
   {
     "va": 4255168,
@@ -1234,17 +1234,17 @@
   {
     "va": 4255248,
     "size": 137,
-    "name": "fcn.0040ee10"
+    "name": "emcd_SetCameraToDummy"
   },
   {
     "va": 4255392,
     "size": 27,
-    "name": "fcn.0040eea0"
+    "name": "StopCameraFlight"
   },
   {
     "va": 4255424,
     "size": 48,
-    "name": "fcn.0040eec0"
+    "name": "ecmd_RenameObject"
   },
   {
     "va": 4255472,
@@ -1264,7 +1264,7 @@
   {
     "va": 4255936,
     "size": 80,
-    "name": "fcn.0040f0c0"
+    "name": "KillEmitter"
   },
   {
     "va": 4256016,
@@ -1279,7 +1279,7 @@
   {
     "va": 4256336,
     "size": 101,
-    "name": "fcn.0040f250"
+    "name": "SetEmitterDirection"
   },
   {
     "va": 4256448,
@@ -1309,27 +1309,27 @@
   {
     "va": 4257008,
     "size": 102,
-    "name": "fcn.0040f4f0"
+    "name": "SetEmitterTimeAndAlpha"
   },
   {
     "va": 4257120,
     "size": 102,
-    "name": "fcn.0040f560"
+    "name": "SetEmitterColor"
   },
   {
     "va": 4257232,
     "size": 185,
-    "name": "fcn.0040f5d0"
+    "name": "SetEmitterFlags"
   },
   {
     "va": 4257424,
     "size": 96,
-    "name": "fcn.0040f690"
+    "name": "SetEmitterInitFill"
   },
   {
     "va": 4257520,
     "size": 96,
-    "name": "fcn.0040f6f0"
+    "name": "SetEmitterRebirthFill"
   },
   {
     "va": 4257616,
@@ -1362,7 +1362,7 @@
   {
     "va": 4257792,
     "size": 79,
-    "name": "fcn.0040f800",
+    "name": "SetEmitterTriggerOnce",
     "extent_history": [
       {
         "old_size": 160,
@@ -1390,7 +1390,7 @@
   {
     "va": 4257952,
     "size": 80,
-    "name": "fcn.0040f8a0"
+    "name": "TriggerEmitter"
   },
   {
     "va": 4258032,
@@ -1400,7 +1400,7 @@
   {
     "va": 4258144,
     "size": 1623,
-    "name": "fcn.0040f960"
+    "name": "ecmd_d3_Open"
   },
   {
     "va": 4259776,
@@ -1509,7 +1509,7 @@
   {
     "va": 4260384,
     "size": 382,
-    "name": "fcn.00410220"
+    "name": "ecmd_sfx_Open"
   },
   {
     "va": 4260768,

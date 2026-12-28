@@ -75,7 +75,7 @@ stateDiagram-v2
 | `create` | d3_CreateParticleEmitter | Game code creates a particle effect from a settings block. |
 | `update` | update callback with a new tick | The effect's per-frame update, called with the current game tick. |
 | `particle-expired` | a particle passed its lifetime | See d3-emitter-particle-life. |
-| `retrigger` | trigger bit set again | Bit 0x02 of +0xd5 set by the script command TriggerEmitter (GOLDTL 0x004107b0), registered in evt_RegisterSceneCommands. |
+| `retrigger` | trigger bit set again | Bit 0x02 of +0xd5 set by the script command TriggerEmitter (GOLDTL 0x004107b0), registered in ecmd_d3_Open. |
 
 ## Variables
 
@@ -110,5 +110,5 @@ stateDiagram-v2
 - The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.
 - d3_UpdateDriftEmitter (d3_UpdateDriftEmitter:1) has the same flag handling as the directed variant (d3_UpdateDriftEmitter:18,54,274-284). It differs only in spawn geometry.
 - d3_StepParticleEmitter (mode 2) lives in another file and is not modeled here.
-- Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in d3_TriggerEmitter).
+- Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in TriggerEmitter).
 - TriggerEmitter (GOLDTL 0x004107b0, RELOC) sets the trigger bit for scripts after checking the handle with m_is_tracked. The update callback is the +0x310 callback of the particle system, so a 0 return makes d3_UpdateAndRenderEffect free the system itself (call at 0x00452ba5, see d3-particle-effect-lifecycle).
