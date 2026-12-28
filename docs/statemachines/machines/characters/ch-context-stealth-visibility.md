@@ -44,9 +44,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | update | `!has_gear` | No gear effect | The character does not wear the special gear and is drawn as usual. |  |  | `0x004cf0d4` |
-| 1 | any state | update | `controlled` | Half transparent for the controlling player | The viewing player controls the wearer, so it stays visible as a half transparent figure. | `alpha = 128` | `gm_GetEntityControlMask` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004cf12a` |
-| 2 | any state | update | `nearest < 100` | Revealed by a close opponent | An opponent came close enough to notice the wearer, so it fades into view. | `alpha = 255 - nearest * 255 / 100` | `gm_EntitiesDifferByOwnerPtr` `gm_CalcEntityFlatDistance` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004cf247` |
-| 3 | any state | update |  | Invisible | No opponent is close, so the wearer is invisible to players who do not control it. |  | `d3_SetSubtreeVisible` | `0x004cf1e1` |
+| 1 | any state | update | `controlled` | Half transparent for the controlling player | The viewing player controls the wearer, so it stays visible as a half transparent figure. | `alpha = 128` | `gm_GetEntityControlMask` `d3_SetObjectTreeVisible` `d3_ChangeObjectTransparency` | `0x004cf12a` |
+| 2 | any state | update | `nearest < 100` | Revealed by a close opponent | An opponent came close enough to notice the wearer, so it fades into view. | `alpha = 255 - nearest * 255 / 100` | `gm_EntitiesDifferByOwnerPtr` `gm_CalcEntityFlatDistance` `d3_SetObjectTreeVisible` `d3_ChangeObjectTransparency` | `0x004cf247` |
+| 3 | any state | update |  | Invisible | No opponent is close, so the wearer is invisible to players who do not control it. |  | `d3_SetObjectTreeVisible` | `0x004cf1e1` |
 
 ## Events
 

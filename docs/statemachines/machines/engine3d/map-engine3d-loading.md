@@ -50,14 +50,14 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Between frames |  | initial | The engine has nothing to draw or load. |  |
-| Binary model chunk dispatcher |  | normal | d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call. | [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md) |
-| Cached AGF model reference count |  | normal | A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. | [Cached AGF model reference count](d3-cached-model-refcount.md) |
-| Octree color quantization |  | normal | Reduces a true color image to a palette when the file loader (vfs_LoadBmpBuffer:172; 256 colors) needs an 8-bit image. | [Octree color quantization](d3-octree-color-quantize.md) |
+| Binary model chunk dispatcher |  | normal | LoadBFHelper reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call. | [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md) |
+| Cached AGF model reference count |  | normal | A model loaded by d3_LoadObjHelper is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. | [Cached AGF model reference count](d3-cached-model-refcount.md) |
+| Octree color quantization |  | normal | Reduces a true color image to a palette when the file loader (bmp_GetData:172; 256 colors) needs an 8-bit image. | [Octree color quantization](d3-octree-color-quantize.md) |
 | Resource visit marks for memory count and |  | normal | Models, animations and texture slots carry a one-bit visit mark so that a scene walk counts or precaches each shared resource once. | [Resource visit marks for memory count and precache](d3-resource-visit-marks.md) |
 | Scene tree writer record types |  | normal | Writes a scene tree to a stream, one record per node, recursing first into the first saved child, then the next saved sibling. Only nodes with flag bit 0x80 are saved. | [Scene tree writer record types](d3-scene-node-tree-writer.md) |
 | Text model block parser |  | normal | d3_ParseTextBlock reads one brace block of a text model or material file line by line. The first word of a line selects a table entry: a leaf handler, or a nested block parsed recursively. Blocks with an unknown keyword are skipped by counting braces. | [Text model block parser](d3-text-block-parser.md) |
 | Texture bank reload and shutdown |  | normal | The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank. | [Texture bank reload and shutdown](d3-texture-bank-reload.md) |
-| Texture mip chain build |  | normal | GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call. | [Texture mip chain build (GOLD)](d3-gold-mip-chain-build.md) |
+| Texture mip chain build |  | normal | GOLD d3d_SetMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call. | [Texture mip chain build (GOLD)](d3-gold-mip-chain-build.md) |
 
 ## Transitions
 
@@ -98,25 +98,25 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DispatchBinaryChunks` | C source | EXACT | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
-| `d3_AcquireModel` | C source | EXACT | GOLDTL `0x0044c310` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
-| `d3_QuantizeImageOctree` | C source | EXACT | GOLDTL `0x0041bcd0` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
+| `LoadBFHelper` | C source | EXACT | GOLDTL `0x0044d7e0` | [`d3_io_b.c`](../../../../src/Develop/Units/d3/d3_io_b.c) |
+| `d3_PreloadStockObject` | C source | EXACT | GOLDTL `0x0044c310` | [`d3_io.c`](../../../../src/Develop/Units/d3/d3_io.c) |
+| `dl1quant` | C source | EXACT | GOLDTL `0x0041bcd0` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
 | `d3_ResetMemoryCountFlags` | C source | EXACT | GOLDTL `0x00459be0` | [`d3_memory.c`](../../../../src/Develop/Units/d3/d3_memory.c) |
-| `d3_WriteSceneNodeTree` | C source | EXACT | GOLDTL `0x00446540` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
+| `wr_object` | C source | EXACT | GOLDTL `0x00446540` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 | `d3_ParseTextBlock` | C source | EXACT | GOLDTL `0x0044cdb0` | [`d3_io_a.c`](../../../../src/Develop/Units/d3/d3_io_a.c) |
 | `d3_ReloadAllTextures` | C source | EXACT | GOLDTL `0x0045cfa0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
-| `d3_BuildTextureMipMaps` | native disassembly | RELOC | GOLD `0x004371d0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
+| `d3d_SetMipMaps` | native disassembly | RELOC | GOLD `0x004371d0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Sub-machines
 
-- [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md): d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.
-- [Cached AGF model reference count](d3-cached-model-refcount.md): A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachModelPart attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.
-- [Octree color quantization](d3-octree-color-quantize.md): Reduces a true color image to a palette when the file loader (vfs_LoadBmpBuffer:172; 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.
+- [Binary model chunk dispatcher](d3-binary-chunk-dispatch.md): LoadBFHelper reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.
+- [Cached AGF model reference count](d3-cached-model-refcount.md): A model loaded by d3_LoadObjHelper is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_PreloadStockObject loads it and each time d3_AttachStockHelper attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.
+- [Octree color quantization](d3-octree-color-quantize.md): Reduces a true color image to a palette when the file loader (bmp_GetData:172; 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.
 - [Resource visit marks for memory count and precache](d3-resource-visit-marks.md): Models, animations and texture slots carry a one-bit visit mark so that a walk over the scene counts or precaches each shared resource once. A pass starts by clearing the marks (d3_ResetMemoryCountFlags for memory counts, a bank loop for precache); each visit then acts only on an unmarked resource and marks it. The marks are model+0x2a1 bit 0, animation byte +0x16a, and texture flag bit 0x40 at +0x54 (GOLD precache: bit 0x80 at +0x68).
 - [Scene tree writer record types](d3-scene-node-tree-writer.md): Writes a scene tree to a stream, one record per node, recursing first into the first saved child and then into the next saved sibling. Only nodes with flag bit 0x80 are saved. The record body depends on the object kind: models, plain transform nodes, cameras, the root kind 0 and the light kinds 5 to 8 each have their own field list.
 - [Text model block parser](d3-text-block-parser.md): d3_ParseTextBlock reads one brace block of a text model or material file line by line. The first word of a line selects a table entry: a leaf handler, or a nested block parsed recursively. Blocks with an unknown keyword are skipped by counting braces.
 - [Texture bank reload and shutdown](d3-texture-bank-reload.md): The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank.
-- [Texture mip chain build (GOLD)](d3-gold-mip-chain-build.md): GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.
+- [Texture mip chain build (GOLD)](d3-gold-mip-chain-build.md): GOLD d3d_SetMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.
 
 ## Notes
 

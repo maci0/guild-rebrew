@@ -338,7 +338,7 @@
     "reason": "Same kind switch for drawing a form into book page textures, differences are in the notes."
   },
   {
-    "functions": ["d2_FindResourceByName", "d2_RenderMarkupText"],
+    "functions": ["d2_FindResourceByName", "d2_TextOut"],
     "verdict": "machine",
     "machine": "ui-d2-markup-text-escapes"
   },
@@ -353,7 +353,7 @@
     "machine": "ui-d2-produktion-stock-row-icon"
   },
   {
-    "functions": ["d2_OpenMessageBox"],
+    "functions": ["sv_AlertBox"],
     "verdict": "lookup",
     "reason": "Maps flag bit 0x10 or 0x20 to one of three message box form names and loads that form. No state is kept."
   },

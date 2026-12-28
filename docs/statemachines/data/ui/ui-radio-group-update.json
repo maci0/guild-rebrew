@@ -291,7 +291,7 @@
         "cur = (cur < 0 ? count - 1 : cur) % count"
       ],
       "calls": [
-        "io_SetMouseCursorPos"
+        "ctr_SetMouse"
       ],
       "doc": "Up or wheel down: previous entry, wrapping to the last. The cursor position is saved. When the wheel caused it the cursor warps to the center of the new control.",
       "src": "0x00469722"
@@ -306,7 +306,7 @@
         "cur = (cur < 0 ? count - 1 : cur) % count"
       ],
       "calls": [
-        "io_SetMouseCursorPos"
+        "ctr_SetMouse"
       ],
       "doc": "Down or wheel up: next entry, wrapping to the first.",
       "src": "0x0046971f"

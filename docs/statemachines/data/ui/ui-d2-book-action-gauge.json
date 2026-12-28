@@ -79,7 +79,7 @@
       "event": "refresh",
       "guard": "has_person",
       "calls": [
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
@@ -114,7 +114,7 @@
       "event": "refresh",
       "guard": "has_person",
       "calls": [
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
@@ -149,7 +149,7 @@
       "event": "refresh",
       "guard": "has_person",
       "calls": [
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",

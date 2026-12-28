@@ -5,7 +5,7 @@
   "parent": "voice-playback",
   "subsystem": "audio",
   "kind": "fsm",
-  "summary": "sb_StopAllVoices(duration) with a nonzero duration switches sb_UpdateVoices into a global mode that skips the normal per voice handling. Every playing voice is stopped once the duration has passed, and the mode ends on the first update that finds no playing voice.",
+  "summary": "sb_StopAllVoices(duration) with a nonzero duration switches sb_SampleWatcher into a global mode that skips the normal per voice handling. Every playing voice is stopped once the duration has passed, and the mode ends on the first update that finds no playing voice.",
   "stateVar": "sb_VoicesFadingOut",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "sb_UpdateVoices",
+      "function": "sb_SampleWatcher",
       "module": "GOLDTL",
       "va": "0x00422150",
       "basis": "source"
@@ -59,7 +59,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Voices stopped by sb_StopVoice(voice, 0) in the last step."
+      "doc": "Voices stopped by sb_Stop(voice, 0) in the last step."
     }
   ],
   "events": [
@@ -70,7 +70,7 @@
     },
     {
       "id": "tick",
-      "label": "sb_UpdateVoices()",
+      "label": "sb_SampleWatcher()",
       "doc": "The regular sound update. During the global stop it recomputes the loudness of each playing voice (which rises, see notes) and ends those whose time is over."
     }
   ],
@@ -99,7 +99,7 @@
         "stopped = playing"
       ],
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "Every playing voice is ended at once.",
       "src": "sb_StopAllVoices:14"
@@ -113,7 +113,7 @@
         "stopped = playing"
       ],
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "The fading flag is not cleared here.",
       "src": "sb_StopAllVoices:14"
@@ -137,7 +137,7 @@
       "actions": [
         "stopped = 0"
       ],
-      "src": "sb_UpdateVoices:111",
+      "src": "sb_SampleWatcher:111",
       "doc": "No sound is playing any more. Normal per voice handling resumes."
     },
     {
@@ -149,9 +149,9 @@
         "stopped = 0"
       ],
       "calls": [
-        "msx_SetSampleVolume"
+        "sfx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices:98",
+      "src": "sb_SampleWatcher:98",
       "doc": "The stop time is not over. Each playing sound keeps playing with its loudness recomputed from the elapsed time."
     },
     {
@@ -162,15 +162,15 @@
         "stopped = playing"
       ],
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "The flag stays 1 for this update because a voice was still playing when the loop saw it.",
-      "src": "sb_UpdateVoices:105"
+      "src": "sb_SampleWatcher:105"
     }
   ],
   "notes": [
     "During the fade the code sets the volume to elapsed / sb_StopAllFadeDuration * vol, which rises from 0 to vol. The body is RELOC matched, so this is what the game does.",
-    "Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its older fade_start_tick, so it is usually past the duration and ends on the next update (sb_UpdateVoices:96-105).",
-    "sb_UpdateVoices checks sb_VoicesFadingOut before sb_SampleFadeDuration, so this mode also runs when the normal fade duration is 0."
+    "Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its older fade_start_tick, so it is usually past the duration and ends on the next update (sb_SampleWatcher:96-105).",
+    "sb_SampleWatcher checks sb_VoicesFadingOut before sb_SampleFadeDuration, so this mode also runs when the normal fade duration is 0."
   ]
 }

@@ -1,8 +1,11 @@
 # Naming conventions
 
-Attested diagnostic/path spellings win, including original errors such as
-`gm_ObjectsAvailble` and German nouns such as `Objekt`. A semantic role or a
-community label does not establish the original name. Mark inferred names.
+Preserve attested spellings, including original errors such as
+`gm_ObjectsAvailble` and German nouns such as `Objekt`. Use an address-bound
+symbol when it identifies the same native definition as the source. Keep
+diagnostic text verbatim when it uses another name for that definition.
+A semantic role or a community label does not establish the original name.
+Mark inferred names.
 
 ## Module prefix system
 
@@ -14,12 +17,18 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | Prefixes | Subsystems |
 | --- | --- |
 | `cm_`, `gm_`, `lb_` | Commands, game/entities, lobby |
-| `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices, persistence, plants |
-| `m_`, `vfs_`, `srv_` | Allocation, virtual files, server |
+| `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices and AI method tools, persistence, plants |
+| `m_`, `err_`, `vfs_`, `srv_` | Allocation, diagnostics, virtual files, server |
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
-| `d2_`, `d3_`, `txt_`, `lc_`, `rd_` | UI, renderer, text, location, records |
+| `ain_`, `aimp_`, `aip_` | Instant AI decisions, privilege dispatch and purchases |
+| `pf_` | Grid pathfinding |
+| `cfg_`, `ctr_`, `bc_` | Registry settings, controls, broadcast discovery |
+| `tb_` | Timebase and multimedia timer callbacks |
+| `rndm_`, `rndu_`, `rndv_` | Random event handlers, inventory helper, and dispatch |
+| `d2_`, `d3_`, `d3q_`, `txt_`, `lc_`, `rd_` | UI, renderer, scene quadtree, text, location, records |
+| `d3sm_`, `d3ps_`, `d3s_` | Supermaps, particle systems, shadows |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
-| `evt_`, `ecmd_`, `hst_`, `msx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX audio, sample banks, D3 sound |
+| `evt_`, `ecmd_`, `hst_`, `msx_`, `sfx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX, sound effects, sample banks, D3 sound |
 
 Asset/config prefixes are not automatically function prefixes.
 
@@ -27,12 +36,42 @@ Prefix witnesses in the current source tree:
 
 | Prefix | Witness |
 | --- | --- |
+| `ain_` | Base `Develop/F3/f3_ai_instant.c` dice callbacks, retained in Gold `DieGildeAddOn/ai/ai_entscheidungen.c` |
+| `amt_` | Base `Develop/F3/f3_ai_mtools.c` method tools, including the shared score callback in Gold `DieGildeAddOn/ai/ai_objekte.c` |
+| `amt_` | Base `Develop/F3/f3_amt.c` office requests and slot lookups, retained in Gold `DieGildeAddOn/game/aemter.c` |
+| `aimp_`, `aip_` | Base `Develop/F3/f3_ai_politician.c` privilege dispatch and purchase helpers in Gold `DieGildeAddOn/ai/ai_privilegien.c` |
 | `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
-| `ecmd_` | `src/Develop/Units/cmd/cmd_d3.c`, diagnostic naming `ecmd_LoadScene` |
+| `ecmd_` | `src/Develop/Units/script/commands_d3.c`, diagnostic naming `ecmd_LoadScene` and the base command catalog |
 | `hst_` | `src/Develop/DieGildeAddOn/game/hst_text.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` (`hst_ParseCommandline_1st_Pass`) |
-| `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |
-| `sbs_` | `sbs:CreateSB` witness for `sbs_CreateSB`; definition in `src/Develop/Units/sb/sb.c` |
-| `d3snd_` | `src/Develop/Units/d3_tools/d3snd.c`, allocation tags `d3snd_Init` and `d3sndw_Init` |
+| `msx_` | Base v1.01 `Units/Msx/msx.c` names the thread, playback, and fade routines. Gold retains their call relationships. `msx_FindTrack` names the lookup entry. The archive range also covers two separately called helpers with inferred names. |
+| `sb_`, `sbs_` | Base `Units/sfx/sb.c`. Gold retains the sample-bank call sequence and the `sbs:CreateSB` diagnostic. |
+| `sfx_` | Base `Units/sfx/sfx.c`. Compare handle checks, arguments and callers against Gold's Miles imports. |
+| `d3snd_`, `d3sndw_` | Base `Units/d3_sound/d3sound.c` and Gold allocation tags `d3snd_Init` and `d3sndw_Init` |
+| `tr_` | Base `Units/tracker/tracker.c`; Gold retains the trace buffer lifecycle, record stride and validation checks |
+| `d3a_` | Base v1.01 `Units/d3/d3_anim.c` names object animation, path sampling and stream cache routines. Gold retains their call relationships in `d3_core.c`. Keep attested helpers such as `GetHermiteS`, `PrepareObjectAnim`, `MakeAnimCacheSpace` and `GetAnimRadius`. |
+| `d3q_` | German base v1.01 `gilde.dbg` names all eleven routines in `Units/d3/d3_quad.c`. Gold retains their order and call relationships. |
+| `d3t_` | Base `Units/d3_tools/d3_tools.c` and Gold's scene-slot, camera, terrain and particle call sequences. Preserve attested helpers such as `iHermite` and `HighlightColoredHelper`. |
+| `d3r_`, `vMat` | Base `Units/d3/d3_rotate.c` and `d3_math.c`. Match coordinate spaces and matrix operations. `vMatInverse` transposes the matrix. `vMatInverseReal` computes the general inverse. |
+| `d3l_`, `d3sky_` | Base `Units/d3/d3_light.c` and `d3_sky.c`. Corroborate lighting updates, sky mesh fields and layer transitions within each renderer. Preserve helper spellings such as `calclight` and `CreateLightCacheHelper`. |
+| `d3l_AmbColor`, `d3l_ACosTable` | Base lighting storage corroborated by Gold RGB reads and indexed attenuation. Preserve the four-float ambient allocation and the 1,024-entry falloff table. |
+| `d3s_size_table`, `d3s_pal` | Base shadow size thresholds and two-color palette. The thresholds are shared by all four Gold clients and the palette belongs to the software renderer. |
+| `d3fl_`, `fltx_` | Base floor geometry, LOD, water-region lookup and software tile cache, corroborated by Gold's call sequences and run records. Preserve the scalar `fltx_CreateTile` and MMX `fltx_MMXCreateTile` dispatch entries in Gold's `Units/d3/d3_floor.c`. |
+| `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
+| `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
+| `cfg_`, `ctr_` | Base `Units/config/config.c` and `Units/controls/controls.c`. Check registry modes, key translation, queue stride and mouse state against Gold. |
+| `ch_` | Base `Units/character/character.c` and Gold's character queue, movement and animation calls. Match the action allocator and dispatcher by call order and queue fields. |
+| `bio_` | Base `Units/basic_io/basic_io.c` and Gold's stream argument widths and calls. Preserve the attested lowercase suffixes and separate T&L entry points. |
+| `bc_`, `err_`, `vfs_` | Base broadcast socket roles, error channel tables and virtual stream operations. Check each client's and server's implementation before sharing a name. |
+| `shp_` | Base `Units/d2/shapes/` names the shape converters, bank operations and blitters. Check bank offsets, call targets and renderer-specific ownership. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
+| `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |
+| `d2_` | Base `Units/d2/d2.c` names the paintbox, buttons and markup renderer. Gold retains their call relationships in `Units/d2.v1/d2.c`. |
+| `ls_` | Base `F3/loadsave.c` names save dispatch and record readers. Match the stream fields and callers in Gold. Preserve the archive spelling `ls_memread`. |
+| `dd_`, `d3d_` | Base `Units/dd_vesa/dd_vesa.c` and Gold display setup, buffer locks and pixel conversions. Preserve attested exceptions such as `mDDEnumCallback`. Check the renderer before binding a shared name. |
+| `d3d_`, `can_mipmap` | Base `Units/d3/d3_d3d.c` names the DirectDraw device callbacks, texture routines and render-state setters. Match their COM calls and arguments in Gold. `can_mipmap` is the one-byte capability set from the mip filter and read by the texture loaders. |
+| `d3_`, `d3io_` | Base `Units/d3/d3_io.c` names the mesh and stock operations. Confirm shared roles from Gold call order, directory writes and reference counts. Preserve `d3_AnimDir` for the animation directory buffer and attested exceptions including `CalculateObjectSize` and `CalculatePointNormals`. |
+| `bmp_`, `dl1quant` | Base bitmap I/O and octree quantization names match Gold header checks, row writes and palette arguments. Preserve diagnostic labels inside their literals. |
+| `BFGet*` | Base `Units/d3/d3_io_binary.c` names the binary scene handlers. Confirm inherited callbacks by their tag and behavior in Gold. Preserve the spelling of the handlers and their parser helpers, including `LoadBF` and `GetBFTagID`. |
+| `rndm_`, `rndu_`, `rndv_` | Base `F3/f3_randomevents.c` names the 69-entry `rndv_ExFunc` table and its routines. Check the event ID, callback behavior, and shared entries in each Gold edition. |
 
 ## Function naming
 
@@ -40,6 +79,52 @@ Use `prefix_VerbNoun` for inferred function names, with the original module styl
 Keep English verbs and German game nouns where the binary uses them.
 `cm_Chk*` usually validates and `cm_Ex*` executes, but recover each actual contract;
 the names do not prove its signature or return values.
+Match command handlers by native table slot, packet fields and effect.
+Preserve callbacks shared by several opcodes and edition-specific roles.
+For events, distinguish the allocation and execution callbacks and
+corroborate each name with its effect or a surviving diagnostic.
+
+Use an earlier build's symbol spelling after matching the routine by behavior,
+call relationships and native order. Prefer an attested Gold spelling when it
+differs. Strip Watcom name decoration and resolve the Gold address independently.
+Base `d3_InitObjectDir_` supplies the DirectDraw setter spelling. Gold T&L
+keeps its separate `d3_SetObjectBasePath` name.
+Gold diagnostics establish the case of `ch_Updatelowpoly`. The decoded Base
+symbol `vfs_Init_` establishes the initializer spelling. Base and Gold both
+use lowercase `vfs_init` in the diagnostic, whose literal bytes are preserved.
+`d3q_Delete_` supplies `d3q_Delete` for the Gold routine that frees the object
+links and four child nodes recursively. Keep the catalog and validated
+base addresses distinct in the evidence record.
+
+The Base v1.01 modal, green and master message boxes and the alert wrapper
+call `io_Text` to write to the active window. Gold retains those calls.
+`io_sprintf` formats into a caller-supplied buffer. Keep Gold-attested
+diagnostic spellings such as `txt_ParseRandomText`.
+
+For history callbacks, use the native table slot and token to map Base
+context checks to `hchk_` and commands to `hexc_`. Preserve attested
+spellings such as `hchk_RndNPCEinwohner` and `hexc_Glaubenwechsel`.
+Mouse setup and teardown keep `io_Open` and `io_Close` where the
+paired overlay surface calls establish their scope.
+
+Keep the nonstandard spellings in `d3_mirror.c`, including
+`CalcConvexHullGiftWrap`, `CreateClippingPlanes4Texture` and `mirror_func`.
+The engine uses the same rule for `enumcheck`, `DrawPolys_D3D`,
+`ClipPoly2ArbPlanes` and `d3_ElementalDraw`.
+Keep `vMatConcenate`, `FSCalculatePointNormals` and `FSCalculateObjectSize`
+as spelled in the base catalog.
+Keep `LoadTextureSoft` for the DirectDraw palette loader. The T&L texture
+creation path has its own binding.
+Keep `wr_object`, `rd_floor` and `wr_floor` for the scene stream routines.
+Match object queries by their lookup arguments and traversal callbacks.
+The T&L callback uses `DeletePSystemHelper`. DirectDraw keeps
+`d3_RefreshObjectEffects` at the original shared declaration position to
+preserve byte identity.
+
+For script callbacks, check the registered command token, return descriptor
+and argument descriptors in each edition. Preserve the native token and
+shared callback bindings. The token and C name can differ, as in
+`SetCameraToDummy` and `emcd_SetCameraToDummy`.
 
 Use CRT headers for library functions. A private runtime helper's identity does
 not make it a game routine or prove a selected archive provider.
@@ -48,6 +133,13 @@ not make it a game routine or prove a selected archive provider.
 
 - Preserve attested globals such as `lpGebaeudePROT`, `lpObjekteINST`,
   `gm_ObjektNr2MinimalHersteller` and `cm_LastSyncCount` exactly.
+- Match an earlier global to Gold through its operands and owning storage.
+  Preserve the Gold layout and extent. `pf_TTCstTable` grew from five rows to
+  six in Gold and changed one inherited cost.
+- Match `shadow_supermap` through the destroy-and-clear sequence in each Gold
+  client. Keep its four-byte pointer in `d3_supermap.c`.
+- Keep attested table names and case, including `BFtextable`, `BFmattable`,
+  `BFfacetable`, `BFmeshtable`, `BFobjtable`, `bgftable` and `rndv_ExFunc`.
 - Inferred module globals use `<module>_CamelCase`. Heap table pointers use `lp`
   plus a German noun and PROT/INST where supported; typed pointers use `tp_`.
 - Actual file statics use `s_`. Packet/struct fields use German snake_case.
@@ -75,9 +167,35 @@ spelling is ambiguous. Preview scope, providers, callers and linker anchors;
 apply the reviewed digest, then verify affected targets. Naming does not earn a
 byte verdict. [Source layout](source-layout.md) owns placement guidance.
 
+When an included declaration is guarded by a temporary macro, review the
+matching `#define` and `#undef` together after a rename.
+For a cast wrapper, the macro name and its reference to the wrapped function
+must follow the rename too.
+
+Update affected [atlas descriptions and evidence](statemachines/AUTHORING.md)
+with source renames and moves. Run `bun run refs`, `bun run check`, and
+`bun run build` in `tools/fsm-atlas`. Commit the atlas changes with the source.
+When reusing a spelling for another definition, refresh references to the
+first definition before assigning the spelling again. Renderer-specific definitions
+may share an attested name when native callers establish the same role. Qualify
+body-level atlas references by edition where the implementations differ.
+
+Keep the current identifier when its rename changes the raw link. Record the
+attested spelling, backing storage or definition, and the observed drift in
+the subsystem's source layout. Uninitialized external definitions can move
+when their MSVC COMMON symbols are renamed.
+
 Recheck the current managed binding in `rebrew-functions.toml` before using a
 recorded name or address.
 
 ## Source file names
 
-Sources are consolidated into original subsystem/unit translation units under `src/Develop/DieGildeAddOn/...` and `src/Develop/Units/...` (for example `src/Develop/Units/ch/ch.c` and `src/Develop/Units/d2.v1/d2_dialogs.c`). Builds select sources via metadata (`rebrew build cmake-sources`), so filenames carry no target suffix. When renaming or moving a file, use `git mv`, then `rebrew source rehome --from OLD --to NEW` (repoints function and data rows) and `rebrew types bind` for any type entry naming the file.
+Sources are consolidated into subsystem translation units under
+`src/Develop/DieGildeAddOn/` and `src/Develop/Units/`. Follow the Gold and
+AddOn layout and keep their translation-unit boundaries. Change a path when
+later native evidence establishes it. Use earlier paths to document lineage.
+Builds select sources through `rebrew build cmake-sources`, so filenames
+carry no target suffix. Use a
+reviewed `rebrew source rename --file` or follow `git mv` with
+`rebrew source rehome --from OLD --to NEW`. Rebind affected stable type IDs
+with `rebrew types bind`.

@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Open diploma | `0` | initial | A character has passed the master exam and the diploma is about to be shown. he_InitMeisterpruefungPassed sets +0x52 to now and cancels a pending training notice (action 0x25) of the house. |  |
+| 0 Open diploma | `0` | initial | A character has passed the master exam and the diploma is about to be shown. he_AllocMeisterBestanden sets +0x52 to now and cancels a pending training notice (action 0x25) of the house. |  |
 | 1 Speak diploma | `1` | normal | Queues the fanfare (short, medium or long by level) and the spoken diploma lines. |  |
 | 2 Wait for close | `2` | normal | The diploma is on screen and its text has been spoken. The action waits for the player to close it. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
@@ -59,30 +59,30 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Open diploma | tick | `!local_ready` | 0 Open diploma | Only the owning player sees the diploma, and only in the world view after the scheduled time. Until then nothing happens. |  |  | `he_RunMeisterpruefungPassed:18` |
-| 1 | 1 Speak diploma | tick | `!local_ready` | 1 Speak diploma | Only the owning player sees the diploma, and only in the world view. Until then nothing happens. |  |  | `he_RunMeisterpruefungPassed:18` |
-| 2 | 2 Wait for close | tick | `!local_ready` | 2 Wait for close | Only the owning player sees the diploma, and only in the world view. Until then nothing happens. |  |  | `he_RunMeisterpruefungPassed:18` |
-| 3 | -1 / -2 Cancelled | tick | `!local_ready` | -1 / -2 Cancelled | The gates run before the state switch. |  |  | `he_RunMeisterpruefungPassed:18` |
-| 4 | 0 Open diploma | tick | `!popup_ok` | Freed | No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterpruefungPassed:38` |
-| 5 | 0 Open diploma | tick | `popup_ok` | 1 Speak diploma | Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared. | `level_set = 1` | `d2_CreateActionPopupSlot` `d2_SetForm` `d2_CenterDialogWindows` `io_AppendText` `cm_RequestSetEntityLevel` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_RunMeisterpruefungPassed:75` |
-| 6 | 1 Speak diploma | tick |  | 2 Wait for close | The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature. |  | `sb_FindBankByName` `d3snd_QueueSound` | `he_RunMeisterpruefungPassed:120` |
-| 7 | 2 Wait for close | tick | `!slot_alive` | 0 Open diploma | Popup slot lost: state written to 0, the diploma opens again. |  |  | `he_RunMeisterpruefungPassed:134` |
-| 8 | 2 Wait for close | tick | `!prompt_active && !(modal && hud_is_slot)` | 2 Wait for close | Another popup has the input and no menu forces this one shut, so the diploma stays open. |  |  | `he_RunMeisterpruefungPassed:137` |
-| 9 | 2 Wait for close | tick | `button == -1 && !(modal && hud_is_slot)` | 2 Wait for close | The player has not pressed anything yet, so the diploma stays open. |  |  | `he_RunMeisterpruefungPassed:145` |
-| 10 | 2 Wait for close | tick | `button == 2` | Freed | The player confirms the diploma and it closes. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPassed:154` |
-| 11 | 2 Wait for close | tick | `button == 1` | Freed | The player closes the diploma with the other button; a menu action waiting behind it is cleared too. | `modal_cleared = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPassed:159` |
-| 12 | 2 Wait for close | tick | `modal` | Freed | A modal UI action is active: the diploma is closed. | `modal_cleared = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPassed:171` |
-| 13 | 2 Wait for close | tick |  | 2 Wait for close | The pressed button is not one the diploma knows and no menu action is waiting, so it stays open. |  |  | `he_RunMeisterpruefungPassed:166` |
-| 14 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungPassed:124` |
-| 15 | 0 Open diploma | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungPassed:124` |
-| 16 | 1 Speak diploma | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungPassed:124` |
-| 17 | 2 Wait for close | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungPassed:124` |
+| 0 | 0 Open diploma | tick | `!local_ready` | 0 Open diploma | Only the owning player sees the diploma, and only in the world view after the scheduled time. Until then nothing happens. |  |  | `he_RunMeisterBestanden:18` |
+| 1 | 1 Speak diploma | tick | `!local_ready` | 1 Speak diploma | Only the owning player sees the diploma, and only in the world view. Until then nothing happens. |  |  | `he_RunMeisterBestanden:18` |
+| 2 | 2 Wait for close | tick | `!local_ready` | 2 Wait for close | Only the owning player sees the diploma, and only in the world view. Until then nothing happens. |  |  | `he_RunMeisterBestanden:18` |
+| 3 | -1 / -2 Cancelled | tick | `!local_ready` | -1 / -2 Cancelled | The gates run before the state switch. |  |  | `he_RunMeisterBestanden:18` |
+| 4 | 0 Open diploma | tick | `!popup_ok` | Freed | No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterBestanden:38` |
+| 5 | 0 Open diploma | tick | `popup_ok` | 1 Speak diploma | Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared. | `level_set = 1` | `d2_CreateActionPopupSlot` `d2_SetForm` `d2_CenterDialogWindows` `io_Text` `cm_RequestSetEntityLevel` `io_sprintf` `he_PostEntityMessage` | `he_RunMeisterBestanden:75` |
+| 6 | 1 Speak diploma | tick |  | 2 Wait for close | The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature. |  | `sb_GetSampleBankHandle` `d3snd_QueueSound` | `he_RunMeisterBestanden:120` |
+| 7 | 2 Wait for close | tick | `!slot_alive` | 0 Open diploma | Popup slot lost: state written to 0, the diploma opens again. |  |  | `he_RunMeisterBestanden:134` |
+| 8 | 2 Wait for close | tick | `!prompt_active && !(modal && hud_is_slot)` | 2 Wait for close | Another popup has the input and no menu forces this one shut, so the diploma stays open. |  |  | `he_RunMeisterBestanden:137` |
+| 9 | 2 Wait for close | tick | `button == -1 && !(modal && hud_is_slot)` | 2 Wait for close | The player has not pressed anything yet, so the diploma stays open. |  |  | `he_RunMeisterBestanden:145` |
+| 10 | 2 Wait for close | tick | `button == 2` | Freed | The player confirms the diploma and it closes. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterBestanden:154` |
+| 11 | 2 Wait for close | tick | `button == 1` | Freed | The player closes the diploma with the other button; a menu action waiting behind it is cleared too. | `modal_cleared = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterBestanden:159` |
+| 12 | 2 Wait for close | tick | `modal` | Freed | A modal UI action is active: the diploma is closed. | `modal_cleared = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterBestanden:171` |
+| 13 | 2 Wait for close | tick |  | 2 Wait for close | The pressed button is not one the diploma knows and no menu action is waiting, so it stays open. |  |  | `he_RunMeisterBestanden:166` |
+| 14 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterBestanden:124` |
+| 15 | 0 Open diploma | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterBestanden:124` |
+| 16 | 1 Speak diploma | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterBestanden:124` |
+| 17 | 2 Wait for close | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterBestanden:124` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunMeisterpruefungPassed(action) | One call from the action scheduler. |
+| `tick` | he_RunMeisterBestanden(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables
@@ -103,8 +103,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungPassed` | C source | EXACT | GOLDTL `0x00565350` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_InitMeisterpruefungPassed` | C source | EXACT | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunMeisterBestanden` | C source | EXACT | GOLDTL `0x00565350` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocMeisterBestanden` | C source | EXACT | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

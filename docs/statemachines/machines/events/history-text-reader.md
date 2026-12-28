@@ -53,8 +53,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Chronicle on | load | `!file_ok` | Chronicle off | The town has no history file, so there is no chronicle in this game. | `entries_passed = 0` | `txt_FindTextBank` `txt_ReloadTextFile` | `hst_LoadHistoryText:19` |
-| 1 | Chronicle on | load |  | Chronicle on | The cursor is set to the first entry of the town's file and the four person groups are emptied. | `entries_passed = 0` | `txt_FindTextBank` | `hst_LoadHistoryText:26` |
+| 0 | Chronicle on | load | `!file_ok` | Chronicle off | The town has no history file, so there is no chronicle in this game. | `entries_passed = 0` | `io_GetTextFile` `txt_ReloadTextFile` | `hst_LoadHistoryText:19` |
+| 1 | Chronicle on | load |  | Chronicle on | The cursor is set to the first entry of the town's file and the four person groups are emptied. | `entries_passed = 0` | `io_GetTextFile` | `hst_LoadHistoryText:26` |
 | 2 | Chronicle off | load |  | Chronicle off | Loading sets the cursor but never switches the chronicle on by itself. | `entries_passed = 0` |  | `hst_LoadHistoryText:26` |
 | 3 | Chronicle off | enable |  | Chronicle on | The chronicle is allowed to appear in this game. |  | `hst_SetHistoryScrollModeFlag` | `0x005452de` |
 | 4 | Chronicle on | disable |  | Chronicle off | The chronicle is suppressed for a session started with mask 4 of the client mode byte (test al, 4 at 0x005438f3). What this mask stands for is not decided here. |  | `hst_SetHistoryScrollModeFlag` | `0x00543905` |

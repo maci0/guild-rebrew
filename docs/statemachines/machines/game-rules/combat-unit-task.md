@@ -116,7 +116,7 @@ stateDiagram-v2
 | 15 | 2 Attack target | tick | `!cmd_done` | 2 Attack target | The last strike or walk is still running; wait. |  |  | `0x004d8f01` |
 | 16 | 2 Attack target | tick | `target_out` | 0 No task | The target is down or out of the fight, so the attack ends. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8fa9` |
 | 17 | 2 Attack target | tick | `no_ammo` | 0 No task | A ranged unit has run out of charges and gives up the attack. | `reports++` | `gm_FindEntityActiveItem` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8f77` |
-| 18 | 2 Attack target | tick |  | 2 Attack target | The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). Once a melee attacker is in range, hit or miss, a target whose own task record is free and whose active item still has charges gets a counter attack order (only when cut_ActivePlayerEntity +4 equals the value at 0x0068b79c, cut_CombatActive in the C). |  | `gm_CalcEntityFlatDistance` `gm_RandomMod` `cut_RandMod` `cm_RequestChTalkAction` `cm_SendCutCommand55` `cut_AssignTargetOrder` `gm_FindOrCreateEntitySlot` `gm_FindEntityActiveItem` `cm_RequestChangeBits` `gm_HasActiveSpecialObject` | `0x004d969f` |
+| 18 | 2 Attack target | tick |  | 2 Attack target | The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). Once a melee attacker is in range, hit or miss, a target whose own task record is free and whose active item still has charges gets a counter attack order (only when cut_ActivePlayerEntity +4 equals the value at 0x0068b79c, cut_CombatActive in the C). |  | `gm_CalcEntityFlatDistance` `gm_RandomMod` `cut_rnd` `cm_RequestChTalkAction` `cm_SendCutCommand55` `cut_AssignTargetOrder` `gm_FindOrCreateEntitySlot` `gm_FindEntityActiveItem` `cm_RequestChangeBits` `gm_HasActiveSpecialObject` | `0x004d969f` |
 | 19 | 3 Move and hide | tick | `unit_lost` | 0 No task | The unit died; the record is released. |  |  | `0x004d8da1` |
 | 20 | 3 Move and hide | tick | `!cmd_done` | 3 Move and hide | The last command is still running; wait. |  |  | `0x004d977a` |
 | 21 | 3 Move and hide | tick | `arrived` | 0 No task | The unit is at the hiding place: it is hidden and the task is done. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d986b` |
@@ -134,7 +134,7 @@ stateDiagram-v2
 | 33 | 5 Cancel | tick | `cmd_done` | 0 No task | The actor actions are cancelled and the task is reported as done. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8dee` |
 | 34 | 5 Cancel | tick |  | 5 Cancel | The last command is still running; wait. |  |  | `0x004d8dc4` |
 | 35 | 6 Carry loot | tick | `unit_lost` | 0 No task | The carrier died; the record is released. |  |  | `0x004d8da1` |
-| 36 | 6 Carry loot | tick | `cmd_done && loot_gone` | 0 No task | The loot item is no longer on the ground (someone else took it), so the task is reported as done. | `reports++` | `d3_FindSceneObject` `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d98d8` |
+| 36 | 6 Carry loot | tick | `cmd_done && loot_gone` | 0 No task | The loot item is no longer on the ground (someone else took it), so the task is reported as done. | `reports++` | `d3_FindObject` `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d98d8` |
 | 37 | 6 Carry loot | tick | `cmd_done && arrived && walking` | 0 No task | The last phase of the child machine finished: the loot is delivered. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d9b11` |
 | 38 | 6 Carry loot | tick |  | 6 Carry loot | One of the carry phases is in progress. |  |  | `0x004d98ec` |
 | 39 | 7 Move to tile, second kind | tick | `unit_lost` | 0 No task | The unit died; the record is released. |  |  | `0x004d8da1` |
@@ -191,7 +191,7 @@ stateDiagram-v2
 - The record of state 5 holds an entity id and is resolved with gm_LookupEntityRecordById; all other states use the 32 slot battle table.
 - cm_SendCutCommand55 codes are named in cutscene_action_ids.h: 1 QUEUE_HIDE_CHARACTER, 2 START_COMBAT_ATTACK, 3 UPDATE_CONQUER_FLAG, 4 START_GROUND_COLLECT_ACTION, 5 START_GROUND_PICKUP_ANIMATION, 6 CANCEL_ENTITY_ACTION_QUEUE, 7 CANCEL_ACTOR_ACTIONS.
 - A flag object that is missing from the scene is not handled in state 4: native and C both go on to read it. The machine has no transition for that case.
-- Quirk in native and C: the first distance test of state 3 reads the goal vector before d3_GridPointToWorld has filled it (0x004d97b3).
+- Quirk in native and C: the first distance test of state 3 reads the goal vector before d3sm_SuperMap23D has filled it (0x004d97b3).
 - In state 6 a missing loot object makes the code send the finish command and still run the phase code of that frame.
 - If cut_CombatCancelledEntity is set the whole update returns before touching any record.
 - The order event is modelled from the idle and halt states. Orders can overwrite any state; the writers are outside this file set.

@@ -28,7 +28,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_CheckEntityStock: the local player holds at least the slider amount of the town currency; otherwise it shows text 0x75 in a message box."
+   "doc": "sv_CompareSpielerWaehrung: the local player holds at least the slider amount of the town currency; otherwise it shows text 0x75 in a message box."
   }
  ],
  "events": [
@@ -89,11 +89,11 @@
    "to": "c-role",
    "event": "open",
    "calls": [
-    "gm_QueryEntities",
+    "gm_ff_Objekt",
     "gm_SumQueryEntryValues",
     "gm_AccumulateTyped2",
     "d2_LoadForm",
-    "io_AppendText"
+    "io_Text"
    ],
    "doc": "The player clicks the treasury chest in the guild house.",
    "src": "d2_RunGildenkasseDialog:18"
@@ -103,7 +103,7 @@
    "to": "deposit",
    "guard": "is_master",
    "calls": [
-    "io_AppendText",
+    "io_Text",
     "d2_ClampAmountToRange",
     "gm_AmountToUnits",
     "d2_SetElementValue"
@@ -139,7 +139,7 @@
    "calls": [
     "d2_GetControlValue",
     "gm_ConvertUnitsToAmount",
-    "gm_CheckEntityStock",
+    "sv_CompareSpielerWaehrung",
     "cm_RequestMoveCredits"
    ],
    "doc": "The chosen amount is taken from the guild master and added to the treasury by network command.",
@@ -152,9 +152,9 @@
    "calls": [
     "d2_GetControlValue",
     "gm_ConvertUnitsToAmount",
-    "gm_CheckEntityStock"
+    "sv_CompareSpielerWaehrung"
    ],
-   "doc": "The player holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box, nothing is paid and the dialog stays open.",
+   "doc": "The player holds less money than the chosen amount. sv_CompareSpielerWaehrung shows text 0x75 in a message box, nothing is paid and the dialog stays open.",
    "src": "d2_RunGildenkasseDialog:85"
   },
   {
@@ -167,7 +167,7 @@
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "cm_RequestMoveCredits(treasury id, player id, town, amount) sends cmdt_MOVE_CREDITS with the treasury as destination and the player as source. The server handler cm_ExMoveCredits (SERVER 0x1000d7f0, EXACT) calls gm_SubObjekt on the source and gm_AddObjekt on the destination with the town currency kind, so the money goes from the player into the treasury. gm_CheckEntityStock (GOLDTL 0x00526010, RELOC) compares gm_QueryEntitySum(player +0x178, town) with the amount and shows text 0x75 when it is smaller.",
+  "cm_RequestMoveCredits(treasury id, player id, town, amount) sends cmdt_MOVE_CREDITS with the treasury as destination and the player as source. The server handler cm_ExMoveCredits (SERVER 0x1000d7f0, EXACT) calls gm_SubObjekt on the source and gm_AddObjekt on the destination with the town currency kind, so the money goes from the player into the treasury. sv_CompareSpielerWaehrung (GOLDTL 0x00526010, RELOC) compares gm_QueryEntitySum(player +0x178, town) with the amount and shows text 0x75 when it is smaller.",
   "Loop flags 0x677c7."
  ]
 }

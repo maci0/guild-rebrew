@@ -62,7 +62,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Sample played by sb_PlayVoice.",
+      "doc": "Sample played by sb_PlayByName.",
       "values": {
         "0": "none",
         "1": "MausclickLinks_s_01",
@@ -124,7 +124,7 @@
         "sound = is_toggle ? 1 : (hit_action == 1 ? 2 : 1)"
       ],
       "calls": [
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "d2_SetElementValue"
       ],
       "doc": "The player clicked a button or other control, and the open dialog can react to it in this frame. io_MessageBoxClickPending is set to 1. If the control is in one of the 8 radio groups, every member is set to 0 except the clicked one.",
@@ -152,7 +152,7 @@
         "action = -1"
       ],
       "calls": [
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "The dialog code drops the latched click; d2_ResetSelectionAndInput also clears the input state and the last key scancode.",
       "src": "d2_ResetSelectionAndInput:3"

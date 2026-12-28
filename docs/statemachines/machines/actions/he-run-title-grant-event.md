@@ -63,8 +63,8 @@ stateDiagram-v2
 | 5 | 0 Show announcement | step | `!valid` | Freed | The house or the honoured character no longer exists, so there is nothing to announce. |  | `he_FreeAction` | `0x00554f7d` |
 | 6 | 1 Wait for confirmation | step | `!valid` | Freed | The house or the honoured character vanished while the popup was open: it is closed. |  | `d2_CloseActionPopup` `he_FreeAction` | `0x00554f7d` |
 | 7 | 0 Show announcement | step | `!popup_ok` | Freed | The popup could not be created; the announcement is dropped. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `0x00555046` |
-| 8 | 0 Show announcement | step | `own_character` | 1 Wait for confirmation | The player learns that his own character has a new title or citizenship, and the title takes effect. Popup SPECIAL\TITEL (0x5fd). If f_b4 is 0 the title byte f_ac is written to character field 0xd and f_b4 becomes 1. Text by title: 9 = 0x42a3, 8 = 0x42a1, 7 = 0x429f, 2 = 0x1618 (citizenship), else 0x1617. Fanfare short for titles up to 3, medium for 4 and 5, long from 6. | `applied = 1` | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `io_AppendText` `d3snd_QueueSound` | `0x0055540d` |
-| 9 | 0 Show announcement | step |  | 1 Wait for confirmation | The player learns that another character has a new title or citizenship. Popup SPECIAL\TITEL_ANDERE (0x5fe). Text by title: 9 = 0x42a4, 8 = 0x42a2, 7 = 0x42a0, 2 = 0x161b, else 0x161a. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_QueueSound` | `0x0055540d` |
+| 8 | 0 Show announcement | step | `own_character` | 1 Wait for confirmation | The player learns that his own character has a new title or citizenship, and the title takes effect. Popup SPECIAL\TITEL (0x5fd). If f_b4 is 0 the title byte f_ac is written to character field 0xd and f_b4 becomes 1. Text by title: 9 = 0x42a3, 8 = 0x42a1, 7 = 0x429f, 2 = 0x1618 (citizenship), else 0x1617. Fanfare short for titles up to 3, medium for 4 and 5, long from 6. | `applied = 1` | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `io_Text` `d3snd_QueueSound` | `0x0055540d` |
+| 9 | 0 Show announcement | step |  | 1 Wait for confirmation | The player learns that another character has a new title or citizenship. Popup SPECIAL\TITEL_ANDERE (0x5fe). Text by title: 9 = 0x42a4, 8 = 0x42a2, 7 = 0x42a0, 2 = 0x161b, else 0x161a. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_QueueSound` | `0x0055540d` |
 | 10 | 1 Wait for confirmation | step | `popup_lost` | 0 Show announcement | The announcement disappeared before the player confirmed it (slot pointer 0), so it is shown again: action_state = 0. |  |  | `0x00554fa4` |
 | 11 | 1 Wait for confirmation | step | `!prompt_active && !modal` | 1 Wait for confirmation | The popup is not the active prompt and no modal action is running: keep waiting. |  |  | `0x00554fbf` |
 | 12 | 1 Wait for confirmation | step | `button == 2` | Freed | The player pressed the confirm button: the popup closes and the event is over. |  | `d2_CloseActionPopup` `he_FreeAction` | `0x00554fd1` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `step` | he_RunTitleGrantEvent() | One call of the run handler for this action record. |
+| `step` | he_RunTitelVergabe() | One call of the run handler for this action record. |
 | `cancel` | action_state = -1 or -2 | A cancel (-1) or abort (-2) request is written to action_state from outside, for example by cm_SendSetHE(-1) or by the code that clears an entity's actions. |
 
 ## Variables
@@ -99,7 +99,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTitleGrantEvent` | native disassembly | EXACT | GOLDTL `0x00554f00` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunTitelVergabe` | native disassembly | EXACT | GOLDTL `0x00554f00` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Sub-machines
 
@@ -107,6 +107,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 have 1335 bytes. The GoldTL control flow was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitleGrantEvent. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared with the C body by string references only.
+- GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 have 1335 bytes. The GoldTL control flow was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitelVergabe. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared with the C body by string references only.
 - In state 0 an existing popup (slot pointer set) is reused instead of created.
 - The create handler he_InitAction0x69 is not covered by this machine.

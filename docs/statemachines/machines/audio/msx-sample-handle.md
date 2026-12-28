@@ -4,7 +4,7 @@ Generated from [`data/audio/msx-sample-handle.json`](../../data/audio/msx-sample
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md) / [Miles Sound System startup flag](msx-ail-lifecycle.md) / [Wave driver slot](msx-wave-driver.md)
 
-A sample handle allocated on a wave driver is recorded in msx_SampleHandles[driver][slot]. The start, stop, resume and end wrappers only forward to AIL when the handle is in that table. Whether the sample plays is AIL state, read back with msx_GetSampleStatus (4 means playing).
+A sample handle allocated on a wave driver is recorded in sfx_ppSamples[driver][slot]. The start, stop, resume and end wrappers only forward to AIL when the handle is in that table. Whether the sample plays is AIL state, read back with sfx_GetSampleStatus (4 means playing).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/msx-sample-handle)
 
@@ -59,38 +59,38 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start | `!ail_up` | same state | With the sound library down, every wrapper (start, stop, resume, end, release) returns -1 without touching the sample. Shown for start; the other events behave the same. | `ret = -1` |  | `msx_StartSample:14` |
-| 1 | any state | stop | `!ail_up` | same state | With the sound library down, stopping fails with -1. | `ret = -1` |  | `msx_StopSample:14` |
-| 2 | any state | resume | `!ail_up` | same state | With the sound library down, resuming fails with -1. | `ret = -1` |  | `msx_ResumeSample:14` |
-| 3 | any state | end | `!ail_up` | same state | With the sound library down, ending fails with -1. | `ret = -1` |  | `msx_EndSample:14` |
-| 4 | any state | release | `!ail_up` | same state | With the sound library down, the handle is not released and -1 is returned. | `ret = -1` |  | `msx_ReleaseSampleHandle:14` |
-| 5 | Not allocated | allocate | `ail_up && alloc_ok` | Allocated, not playing | A playback handle is reserved and registered with its driver. | `ret = 0` | `AIL_allocate_sample_handle` | `msx_AllocateSampleHandle:10` |
-| 6 | Not allocated | allocate |  | Not allocated | No handle could be reserved: library down, table full or the sound library has none left. | `ret = -1` |  | `msx_AllocateSampleHandle:14` |
-| 7 | Allocated, not playing | start | `ail_up` | Playing (status 4) | The sample starts playing from its beginning. | `ret = 0` | `AIL_start_sample` | `msx_StartSample:7` |
-| 8 | Playing (status 4) | start | `ail_up` | Playing (status 4) | The sound is asked for again while it plays, so it starts over from the beginning. | `ret = 0` | `AIL_start_sample` | `msx_StartSample:7` |
-| 9 | Stopped, can resume | start | `ail_up` | Playing (status 4) | A paused sample is started again from its beginning. | `ret = 0` | `AIL_start_sample` | `msx_StartSample:7` |
-| 10 | Playing (status 4) | stop | `ail_up` | Stopped, can resume | The sample is paused where it is. | `ret = 0` | `AIL_stop_sample` | `msx_StopSample:7` |
-| 11 | Stopped, can resume | resume | `ail_up` | Playing (status 4) | The paused sample continues. | `ret = 0` | `AIL_resume_sample` | `msx_ResumeSample:7` |
-| 12 | Playing (status 4) | end | `ail_up` | Allocated, not playing | The sample is cut off. The handle stays reserved for the next sound. | `ret = 0` | `AIL_end_sample` | `msx_EndSample:7` |
-| 13 | Stopped, can resume | end | `ail_up` | Allocated, not playing | A paused sample is discarded. The handle stays reserved. | `ret = 0` | `AIL_end_sample` | `msx_EndSample:7` |
-| 14 | Playing (status 4) | sample-done |  | Allocated, not playing | AIL behaviour, not game code. The game sees it as a status other than 4. |  |  | `sb_UpdateVoices:27` |
-| 15 | Allocated, not playing | release | `ail_up` | Not allocated | The unused handle is given back. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle:11` |
-| 16 | Playing (status 4) | release | `ail_up` | Not allocated | The handle is given back while its sample plays. The sound stops. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle:11` |
-| 17 | Stopped, can resume | release | `ail_up` | Not allocated | The handle of a paused sample is given back. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle:11` |
-| 18 | Not allocated | start |  | Not allocated | Starting a handle the game does not know fails with -1. | `ret = -1` |  | `msx_StartSample:10` |
-| 19 | Not allocated | end |  | Not allocated | Ending a handle the game does not know fails with -1. | `ret = -1` |  | `msx_EndSample:10` |
+| 0 | any state | start | `!ail_up` | same state | With the sound library down, every wrapper (start, stop, resume, end, release) returns -1 without touching the sample. Shown for start; the other events behave the same. | `ret = -1` |  | `sfx_StartSample:14` |
+| 1 | any state | stop | `!ail_up` | same state | With the sound library down, stopping fails with -1. | `ret = -1` |  | `sfx_StopSample:14` |
+| 2 | any state | resume | `!ail_up` | same state | With the sound library down, resuming fails with -1. | `ret = -1` |  | `sfx_ResumeSample:14` |
+| 3 | any state | end | `!ail_up` | same state | With the sound library down, ending fails with -1. | `ret = -1` |  | `sfx_EndSample:14` |
+| 4 | any state | release | `!ail_up` | same state | With the sound library down, the handle is not released and -1 is returned. | `ret = -1` |  | `sfx_DestroySample:14` |
+| 5 | Not allocated | allocate | `ail_up && alloc_ok` | Allocated, not playing | A playback handle is reserved and registered with its driver. | `ret = 0` | `AIL_allocate_sample_handle` | `sfx_CreateSample:10` |
+| 6 | Not allocated | allocate |  | Not allocated | No handle could be reserved: library down, table full or the sound library has none left. | `ret = -1` |  | `sfx_CreateSample:14` |
+| 7 | Allocated, not playing | start | `ail_up` | Playing (status 4) | The sample starts playing from its beginning. | `ret = 0` | `AIL_start_sample` | `sfx_StartSample:7` |
+| 8 | Playing (status 4) | start | `ail_up` | Playing (status 4) | The sound is asked for again while it plays, so it starts over from the beginning. | `ret = 0` | `AIL_start_sample` | `sfx_StartSample:7` |
+| 9 | Stopped, can resume | start | `ail_up` | Playing (status 4) | A paused sample is started again from its beginning. | `ret = 0` | `AIL_start_sample` | `sfx_StartSample:7` |
+| 10 | Playing (status 4) | stop | `ail_up` | Stopped, can resume | The sample is paused where it is. | `ret = 0` | `AIL_stop_sample` | `sfx_StopSample:7` |
+| 11 | Stopped, can resume | resume | `ail_up` | Playing (status 4) | The paused sample continues. | `ret = 0` | `AIL_resume_sample` | `sfx_ResumeSample:7` |
+| 12 | Playing (status 4) | end | `ail_up` | Allocated, not playing | The sample is cut off. The handle stays reserved for the next sound. | `ret = 0` | `AIL_end_sample` | `sfx_EndSample:7` |
+| 13 | Stopped, can resume | end | `ail_up` | Allocated, not playing | A paused sample is discarded. The handle stays reserved. | `ret = 0` | `AIL_end_sample` | `sfx_EndSample:7` |
+| 14 | Playing (status 4) | sample-done |  | Allocated, not playing | AIL behaviour, not game code. The game sees it as a status other than 4. |  |  | `sb_SampleWatcher:27` |
+| 15 | Allocated, not playing | release | `ail_up` | Not allocated | The unused handle is given back. | `ret = 0` | `AIL_release_sample_handle` | `sfx_DestroySample:11` |
+| 16 | Playing (status 4) | release | `ail_up` | Not allocated | The handle is given back while its sample plays. The sound stops. | `ret = 0` | `AIL_release_sample_handle` | `sfx_DestroySample:11` |
+| 17 | Stopped, can resume | release | `ail_up` | Not allocated | The handle of a paused sample is given back. | `ret = 0` | `AIL_release_sample_handle` | `sfx_DestroySample:11` |
+| 18 | Not allocated | start |  | Not allocated | Starting a handle the game does not know fails with -1. | `ret = -1` |  | `sfx_StartSample:10` |
+| 19 | Not allocated | end |  | Not allocated | Ending a handle the game does not know fails with -1. | `ret = -1` |  | `sfx_EndSample:10` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `allocate` | msx_AllocateSampleHandle(driver, out) | The voice pool reserves a playback handle on the sample driver. |
-| `start` | msx_StartSample(handle) | The game plays the sound from its beginning. |
-| `stop` | msx_StopSample(handle) | The game pauses the sound so that it can go on later. |
-| `resume` | msx_ResumeSample(handle) | The game continues a sound that was paused. |
-| `end` | msx_EndSample(handle) | The game cuts the sound off for good. |
+| `allocate` | sfx_CreateSample(driver, out) | The voice pool reserves a playback handle on the sample driver. |
+| `start` | sfx_StartSample(handle) | The game plays the sound from its beginning. |
+| `stop` | sfx_StopSample(handle) | The game pauses the sound so that it can go on later. |
+| `resume` | sfx_ResumeSample(handle) | The game continues a sound that was paused. |
+| `end` | sfx_EndSample(handle) | The game cuts the sound off for good. |
 | `sample-done` | AIL: sample played to its end | The sound has played to its end by itself. |
-| `release` | msx_ReleaseSampleHandle(handle) | Give the playback handle back to the sound library. |
+| `release` | sfx_DestroySample(handle) | Give the playback handle back to the sound library. |
 
 ## Variables
 
@@ -104,13 +104,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_AllocateSampleHandle` | C source | EXACT | GOLDTL `0x0042a510` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_ReleaseSampleHandle` | C source | EXACT | GOLDTL `0x0042a6a0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_StartSample` | C source | EXACT | GOLDTL `0x0042a7f0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_EndSample` | C source | EXACT | GOLDTL `0x0042a880` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_StopSample` | C source | EXACT | GOLDTL `0x0042a820` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_ResumeSample` | C source | EXACT | GOLDTL `0x0042a850` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_StartSamplePlayback` | C source | RELOC | GOLD `0x0042bd30` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `sfx_CreateSample` | C source | EXACT | GOLDTL `0x0042a510` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `sfx_DestroySample` | C source | EXACT | GOLDTL `0x0042a6a0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `sfx_StartSample` | C source | EXACT | GOLDTL `0x0042a7f0` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `sfx_EndSample` | C source | EXACT | GOLDTL `0x0042a880` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `sfx_StopSample` | C source | EXACT | GOLDTL `0x0042a820` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `sfx_ResumeSample` | C source | EXACT | GOLDTL `0x0042a850` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `sfx_StartSample` | C source | EXACT | GOLD `0x0042bd30` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
 
 ## Sub-machines
 
@@ -119,5 +119,5 @@ stateDiagram-v2
 ## Notes
 
 - The playing and stopped states are AIL's. The game keeps only the handle table.
-- msx_StartSamplePlayback is the GOLD build's twin of msx_StartSample (it calls msx_FindSampleHandleIndex). msx_StartSamplePlayback: GOLD 0x0042bd30 and GOLDDE 0x0042bd30. msx_StartSample: GOLDTL 0x0042a7f0 and GOLDDETL 0x00425020.
-- msx_ReleaseWaveDriverSamples (GOLDTL 0x0042a700, RELOC) and msx_ReleaseAllWaveSamples (0x0042a760, RELOC) walk the handle table of one driver or of every open driver up to its sample_handle_limit and call msx_ReleaseSampleHandle for each nonzero entry, so every recorded handle takes the release transition. msx_ReleaseWaveDriver (msx_ReleaseWaveDriver:10) instead frees the driver's whole handle table after AIL_waveOutClose without calling AIL_release_sample_handle per handle. They return -1 when the system is not initialised, the driver is unknown, or any single release returned -1, otherwise 0.
+- sfx_StartSample is the GOLD build's twin of sfx_StartSample (it calls getSampleSlotByHandle). sfx_StartSample: GOLD 0x0042bd30 and GOLDDE 0x0042bd30. sfx_StartSample: GOLDTL 0x0042a7f0 and GOLDDETL 0x00425020.
+- msx_ReleaseWaveDriverSamples (GOLDTL 0x0042a700, RELOC) and sfx_DestroyAllSamples (0x0042a760, RELOC) walk the handle table of one driver or of every open driver up to its sample_handle_limit and call sfx_DestroySample for each nonzero entry, so every recorded handle takes the release transition. sfx_CloseDigOutput (sfx_CloseDigOutput:10) instead frees the driver's whole handle table after AIL_waveOutClose without calling AIL_release_sample_handle per handle. They return -1 when the system is not initialised, the driver is unknown, or any single release returned -1, otherwise 0.

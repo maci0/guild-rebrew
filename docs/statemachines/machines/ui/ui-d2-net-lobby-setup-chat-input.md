@@ -41,7 +41,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Not typing | control-selected |  | 1 Typing | The player clicks into the chat line and starts typing. |  |  | `0x00592b5b` |
-| 1 | 0 Not typing | key-enter |  | 1 Typing | The player presses Enter to start a chat line; the chat control gets the keyboard focus. |  | `d2_SelectControl` | `0x00592b6a` |
+| 1 | 0 Not typing | key-enter |  | 1 Typing | The player presses Enter to start a chat line; the chat control gets the keyboard focus. |  | `io_SetCurrentInput` | `0x00592b6a` |
 | 2 | 1 Typing | control-deselected | `text_len != 0` | 0 Not typing | The player clicks away from the chat line. The typed text is sent to the chosen player, or to everyone when nobody is chosen. | `sent_to = target != -1 ? target : 0` | `d2_GetControlValue` `d2_SetElementValue` `lb_SendChatMessage` | `0x00592bd5` |
 | 3 | 1 Typing | control-deselected |  | 0 Not typing | The player clicks away from an empty chat line; nothing is sent. |  | `d2_GetControlValue` `d2_SetElementValue` | `0x00592ba7` |
 | 4 | 1 Typing | key-enter | `text_len != 0` | 0 Not typing | The player presses Enter to send the line to the chosen player, or to everyone when nobody is chosen. | `sent_to = target != -1 ? target : 0` | `d2_GetControlValue` `d2_SetElementValue` `lb_SendChatMessage` | `0x00592bd5` |

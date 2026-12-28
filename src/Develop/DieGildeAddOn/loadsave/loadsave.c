@@ -193,7 +193,7 @@ int main_GetLanguage(void)
 }
 
 /* Each failing step is written as if/else nesting, not a flat run of `if (x == 0) {cleanup; return 0;}`:
- * flat checks let MSVC6 merge the identical CloseVfsStream/ls_RebindSavedSceneRefs tails into one shared block,
+ * flat checks let MSVC6 merge the identical vfs_fclose/ls_RebindSavedSceneRefs tails into one shared block,
  * while the original keeps one inline cleanup per check. The last check carries the success tail in its else. */
 /* ADDRESS: GOLDTL 0x0051e080 */
 /* ADDRESS: GOLD 0x005190e0 */
@@ -209,7 +209,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 	}
 	strcpy(d2_NewGameSlots.ls_CurrentSaveTitle, slot);
 	ls_PrepareSavedSceneRefs();
-	if (ls_WriteSaveHeader(stream, flags) == 0) {
+	if (ls_SaveHeader(stream, flags) == 0) {
 		goto failure;
 	}
 	vfs_fwrite((void*) &gm_NextEntityId, 4, 1, stream);
@@ -224,122 +224,122 @@ int ls_SaveGame(char* name, char* slot, int flags)
 	vfs_fwrite((void*) &ai_NextTurnEntityIndex, 0x18, 1, stream);
 	vfs_fwrite((void*) &cut_NextCutsceneId, 4, 1, stream);
 	vfs_fwrite((void*) &cm_LastCrimeId, 4, 1, stream);
-	if (ls_fio_SaveObjekteINST(stream) == 0) {
-		CloseVfsStream(stream);
+	if (ls_SaveObjects(stream) == 0) {
+		vfs_fclose(stream);
 		ls_RebindSavedSceneRefs();
 		return 0;
 	}
 	else {
 		if (ls_WriteBuildingEntityState(stream) == 0) {
-			CloseVfsStream(stream);
+			vfs_fclose(stream);
 			ls_RebindSavedSceneRefs();
 			return 0;
 		}
 		else {
 			if (ls_SaveDynamicEntities(stream) == 0) {
-				CloseVfsStream(stream);
+				vfs_fclose(stream);
 				ls_RebindSavedSceneRefs();
 				return 0;
 			}
 			else {
 				if (ls_SaveEntities(stream) == 0) {
-					CloseVfsStream(stream);
+					vfs_fclose(stream);
 					ls_RebindSavedSceneRefs();
 					return 0;
 				}
 				else {
 					if (ls_SaveMarketsAndSeasons(stream) == 0) {
-						CloseVfsStream(stream);
+						vfs_fclose(stream);
 						ls_RebindSavedSceneRefs();
 						return 0;
 					}
 					else {
 						if (amt_fio_SaveAemter(stream) == 0) {
-							CloseVfsStream(stream);
+							vfs_fclose(stream);
 							ls_RebindSavedSceneRefs();
 							return 0;
 						}
 						else {
 							if (gm_SaveSceneSnapshot((int) stream) == 0) {
-								CloseVfsStream(stream);
+								vfs_fclose(stream);
 								ls_RebindSavedSceneRefs();
 								return 0;
 							}
 							if (!(flags & 2)) {
 								if (ls_SaveCrimeRecords((int) stream) == 0) {
-									CloseVfsStream(stream);
+									vfs_fclose(stream);
 									ls_RebindSavedSceneRefs();
 									return 0;
 								}
 								else {
 									if (ls_SaveRelationMatrices((int) stream) == 0) {
-										CloseVfsStream(stream);
+										vfs_fclose(stream);
 										ls_RebindSavedSceneRefs();
 										return 0;
 									}
 									else {
 										if (ls_SaveCityStatsAndCrimeGrid(stream) == 0) {
-											CloseVfsStream(stream);
+											vfs_fclose(stream);
 											ls_RebindSavedSceneRefs();
 											return 0;
 										}
 										else {
 											if (ls_SaveAvatarStatesThunk(stream) == 0) {
-												CloseVfsStream(stream);
+												vfs_fclose(stream);
 												ls_RebindSavedSceneRefs();
 												return 0;
 											}
 											else {
 												if (he_SaveEvents(stream) == 0) {
-													CloseVfsStream(stream);
+													vfs_fclose(stream);
 													ls_RebindSavedSceneRefs();
 													return 0;
 												}
 												else {
-													if (ls_SaveCutscenes((int) stream) == 0) {
-														CloseVfsStream(stream);
+													if (ls_SaveCuts((int) stream) == 0) {
+														vfs_fclose(stream);
 														ls_RebindSavedSceneRefs();
 														return 0;
 													}
 													else {
-														if (ls_SaveHistoryState(stream) == 0) {
-															CloseVfsStream(stream);
+														if (ls_SaveHistory(stream) == 0) {
+															vfs_fclose(stream);
 															ls_RebindSavedSceneRefs();
 															return 0;
 														}
 														else {
 															if (ls_SaveNodePools(stream) == 0) {
-																CloseVfsStream(stream);
+																vfs_fclose(stream);
 																ls_RebindSavedSceneRefs();
 																return 0;
 															}
 															else {
 																if (ls_SaveWeatherAndSlots((int) stream) == 0) {
-																	CloseVfsStream(stream);
+																	vfs_fclose(stream);
 																	ls_RebindSavedSceneRefs();
 																	return 0;
 																}
 																else {
 																	if (ls_SaveFiguresAndAnimQueue(stream) == 0) {
-																		CloseVfsStream(stream);
+																		vfs_fclose(stream);
 																		ls_RebindSavedSceneRefs();
 																		return 0;
 																	}
 																	else {
 																		if (ls_SaveMissionJobs(stream) == 0) {
-																			CloseVfsStream(stream);
+																			vfs_fclose(stream);
 																			ls_RebindSavedSceneRefs();
 																			return 0;
 																		}
 																		else {
 																			if (ls_SaveCameraBookmarks(stream) == 0) {
-																				CloseVfsStream(stream);
+																				vfs_fclose(stream);
 																				ls_RebindSavedSceneRefs();
 																				return 0;
 																			}
 																			else {
 																				if (ls_SaveProdSettings(stream) == 0) {
-																					CloseVfsStream(stream);
+																					vfs_fclose(stream);
 																					ls_RebindSavedSceneRefs();
 																					return 0;
 																				}
@@ -347,7 +347,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 																					if (ls_SaveAlchemyDrawSlots(
 																							stream
 																						) == 0) {
-																						CloseVfsStream(stream);
+																						vfs_fclose(stream);
 																						ls_RebindSavedSceneRefs();
 																						return 0;
 																					}
@@ -355,19 +355,19 @@ int ls_SaveGame(char* name, char* slot, int flags)
 																						if (ls_SaveHighOfficeTargets(
 																								stream
 																							) == 0) {
-																							CloseVfsStream(stream);
+																							vfs_fclose(stream);
 																							ls_RebindSavedSceneRefs();
 																							return 0;
 																						}
 																						else {
 																							if (ls_SaveRoutes(stream) ==
 																								0) {
-																								CloseVfsStream(stream);
+																								vfs_fclose(stream);
 																								ls_RebindSavedSceneRefs();
 																								return 0;
 																							}
 																							else {
-																								CloseVfsStream(stream);
+																								vfs_fclose(stream);
 																								ls_RebindSavedSceneRefs();
 																								return 1;
 																							}
@@ -387,7 +387,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 									}
 								}
 							}
-							CloseVfsStream(stream);
+							vfs_fclose(stream);
 							ls_RebindSavedSceneRefs();
 							return 1;
 						}
@@ -397,14 +397,14 @@ int ls_SaveGame(char* name, char* slot, int flags)
 		}
 	}
 failure:
-	CloseVfsStream(stream);
+	vfs_fclose(stream);
 	ls_RebindSavedSceneRefs();
 	return 0;
 }
 
-void gfx_UnpackPixelRgb(unsigned int, char*, char*, char*);
+void dd_UnColword(unsigned int, char*, char*, char*);
 #if !defined(REBREW_GOLDDETL)
-int d2_PackColorForPixelFormat(char a, char b, char c);
+int dd_Colword(char a, char b, char c);
 #endif
 int gm_CalcPersonWealth(unsigned short);
 int gm_AmountToUnits(int, unsigned char);
@@ -416,7 +416,7 @@ int cut_FindCutsceneById(int);
 /* ADDRESS: GOLD 0x005194f0 */
 /* ADDRESS: GOLDDETL 0x00507760 */
 /* ADDRESS: GOLDDE 0x005194c0 */
-int ls_WriteSaveHeader(void* f, int flags)
+int ls_SaveHeader(void* f, int flags)
 {
 	char b0;
 	char b1;
@@ -576,7 +576,7 @@ int ls_WriteSaveHeader(void* f, int flags)
 		p = buf + i * 3 + 1;
 		j = 0xa0;
 		do {
-			gfx_UnpackPixelRgb(ls_SavePreviewPixels[i], p - 1, p, p + 1);
+			dd_UnColword(ls_SavePreviewPixels[i], p - 1, p, p + 1);
 			i++;
 			p += 3;
 			j--;
@@ -588,7 +588,7 @@ int ls_WriteSaveHeader(void* f, int flags)
 		return 0;
 	}
 	if (buf != 0) {
-		m_FreeTracked(buf);
+		m_free_debug(buf);
 	}
 	vfs_fwrite(&gm_DifficultyLevel, 4, 1, f);
 	vfs_fwrite(d2_NewGameSlots.ls_CurrentSaveTitle, 0x60, 1, f);
@@ -603,7 +603,7 @@ int ls_WriteSaveHeader(void* f, int flags)
 
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 
 /* The scene objects and the command results name their records by id while the
  * savegame is written. */
@@ -618,7 +618,7 @@ void ls_PrepareSavedSceneRefs(void)
 	int referenceIndex;
 
 	savedContextIndex = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
 		if (((char*) spiel_BuildingStateData.lpGebaeudeINST)[buildingIndex * 0xa9] != 0 &&
 			*(char**) (((char*) spiel_BuildingStateData.lpGebaeudeINST) + buildingIndex * 0xa9 + 0x61) != 0) {
@@ -627,7 +627,7 @@ void ls_PrepareSavedSceneRefs(void)
 				*(int*) (((char*) spiel_BuildingStateData.lpGebaeudeINST) + buildingIndex * 0xa9 + 1);
 		}
 	}
-	d3_SelectSceneContext(savedContextIndex, 1);
+	d3_SelectUniverse(savedContextIndex, 1);
 	for (referenceIndex = 0; referenceIndex < 0x8000; referenceIndex++) {
 		if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result != 0) {
 			if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].f1 == 1) {
@@ -663,14 +663,14 @@ void ls_RebindSavedSceneRefs(void)
 	char* buildingRecord;
 
 	savedContextIndex = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
 		buildingRecord = ((char*) spiel_BuildingStateData.lpGebaeudeINST) + buildingIndex * 0xa9;
 		if (*buildingRecord != 0 && ((BUILDING_RECORD*) buildingRecord)->scene_object.p != 0) {
 			*(char**) (((BUILDING_RECORD*) buildingRecord)->scene_object.p + SCENE_OBJECT_ENTITY_ID) = buildingRecord;
 		}
 	}
-	d3_SelectSceneContext(savedContextIndex, 1);
+	d3_SelectUniverse(savedContextIndex, 1);
 	for (referenceIndex = 0; referenceIndex < 0x8000; referenceIndex++) {
 		if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result != 0) {
 			if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].f1 == 1) {
@@ -706,7 +706,7 @@ int gm_SaveSceneSnapshot(int a)
 	char* e;
 
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (i = 0; i < 0x100; i++) {
 		if (((char*) spiel_BuildingStateData.lpGebaeudeINST)[i * 0xa9] != 0 &&
 			*(char**) (((char*) spiel_BuildingStateData.lpGebaeudeINST) + i * 0xa9 + 0x61) != 0) {
@@ -722,7 +722,7 @@ int gm_SaveSceneSnapshot(int a)
 			*(char**) (((BUILDING_RECORD*) e)->scene_object.p + SCENE_OBJECT_ENTITY_ID) = e;
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectUniverse(save, 1);
 	return 1;
 }
 #endif
@@ -735,7 +735,7 @@ int gm_SaveSceneSnapshot(int a)
 /* ADDRESS: GOLD 0x00519c20 */
 /* ADDRESS: GOLDDETL 0x00507e90 */
 /* ADDRESS: GOLDDE 0x00519bf0 */
-int ls_fio_SaveObjekteINST(void* file)
+int ls_SaveObjects(void* file)
 {
 	int count;
 	int i;
@@ -1423,7 +1423,7 @@ unsigned int ch_GetQueueEntryIndex(unsigned int action)
 	unsigned int idx;
 
 	if (action != 0) {
-		idx = (action - (unsigned int) ch_ActionQueuePool) / 0x194u;
+		idx = (action - (unsigned int) ch_ActionQueue) / 0x194u;
 	}
 	else {
 		idx = 0xffffffffu;
@@ -1440,7 +1440,7 @@ CH_QUEUE_SLOT* ch_GetQueueEntryByIndex(int index)
 	if (index == -1) {
 		return 0;
 	}
-	return &((CH_QUEUE_SLOT*) ch_ActionQueuePool)[index];
+	return &((CH_QUEUE_SLOT*) ch_ActionQueue)[index];
 }
 
 #endif
@@ -1585,7 +1585,7 @@ int vfs_WriteFigure(Figure* figure, int linked_entity_id, void* stream)
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-int m_is_tracked(void* object);
+int m_is_valid_ptr(void* object);
 
 /* Entity field that holds the figure of an entity. */
 #define ENTITY_FIGURE ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x184)
@@ -1641,7 +1641,7 @@ int ls_SaveFiguresAndAnimQueue(void* handle)
 		}
 	}
 	for (i = 0; i < 0x7d0; i++) {
-		src = ch_ActionQueuePool + i * 0x194;
+		src = ch_ActionQueue + i * 0x194;
 		if (src[9] != 0) {
 			*(int*) (src + 0x14) = *(int*) *(int*) (src + 0x14);
 			*(int*) (src + 0x24) = ch_GetQueueEntryIndex(*(int*) (src + 0x24));
@@ -1654,11 +1654,11 @@ int ls_SaveFiguresAndAnimQueue(void* handle)
 	for (i = 0; i < 0x7d0; i++) {
 		flag = 0;
 		memset(&rec, 0, 0x194);
-		src = ch_ActionQueuePool + i * 0x194;
+		src = ch_ActionQueue + i * 0x194;
 		idx = *(int*) (src + 0x14);
 		if (idx >= 0 && idx < 0x300) {
-			object = *(char**) ((char*) ch_Storage.ch_CharacterSlots + idx * 4);
-			if (!m_is_tracked(object)) {
+			object = *(char**) ((char*) ch_Storage.ch_CharacterStock + idx * 4);
+			if (!m_is_valid_ptr(object)) {
 #ifdef NOASM
 				{
 					__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -1712,9 +1712,9 @@ int ls_SaveFiguresAndAnimQueue(void* handle)
 		}
 	}
 	for (i = 0; i < 0x7d0; i++) {
-		src = ch_ActionQueuePool + i * 0x194;
+		src = ch_ActionQueue + i * 0x194;
 		if (src[9] != 0) {
-			*(int*) (src + 0x14) = *(int*) ((char*) ch_Storage.ch_CharacterSlots + *(int*) (src + 0x14) * 4);
+			*(int*) (src + 0x14) = *(int*) ((char*) ch_Storage.ch_CharacterStock + *(int*) (src + 0x14) * 4);
 			*(int*) (src + 0x24) = (int) ch_GetQueueEntryByIndex(*(int*) (src + 0x24));
 			*(int*) (src + 0x28) = (int) ch_GetQueueEntryByIndex(*(int*) (src + 0x28));
 		}
@@ -2368,7 +2368,7 @@ typedef struct CUTSCENE_SLOT_RECORD {
 /* ADDRESS: GOLD 0x0051c320 */
 /* ADDRESS: GOLDDETL 0x0050a590 */
 /* ADDRESS: GOLDDE 0x0051c2f0 */
-int ls_SaveCutscenes(int saveStream)
+int ls_SaveCuts(int saveStream)
 {
 	int activeCutsceneCount;
 	int cutsceneIndex;
@@ -2440,7 +2440,7 @@ extern char hst_HistoryTextActive;
 /* ADDRESS: GOLD 0x0051c480 */
 /* ADDRESS: GOLDDETL 0x0050a6f0 */
 /* ADDRESS: GOLDDE 0x0051c450 */
-int ls_SaveHistoryState(void* file)
+int ls_SaveHistory(void* file)
 {
 	int v;
 	int i;
@@ -2661,17 +2661,17 @@ int ls_SaveWeatherAndSlots(int stream)
 }
 #endif
 
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fread(char* buf, int size, int count, char* stream);
 /* ADDRESS: GOLD 0x0051c950 */
 /* ADDRESS: GOLDTL 0x005218f0 */
 /* ADDRESS: GOLDDETL 0x0050abc0 */
 /* ADDRESS: SERVER 0x10012440 */
 /* ADDRESS: SERVERDE 0x10011170 */
 /* ADDRESS: GOLDDE 0x0051c920 */
-int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx)
+int ls_memread(void* outBuffer, int elementSize, int elementCount, void* streamCtx)
 {
-	/* vfs_ReadData wrapper: nonzero on success (unsigned > 0 carry idiom). */
-	return (unsigned int) vfs_ReadData(outBuffer, elementSize, elementCount, streamCtx) > 0;
+	/* vfs_fread wrapper: nonzero on success (unsigned > 0 carry idiom). */
+	return (unsigned int) vfs_fread(outBuffer, elementSize, elementCount, streamCtx) > 0;
 }
 
 #if !defined(REBREW_SERVER)
@@ -2687,7 +2687,7 @@ void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
 /* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDDETL 0x0050abf0 */
 /* ADDRESS: GOLDDE 0x0051c950 */
-int ls_LoadSavegame(char* savegamePath)
+int ls_LoadGame(char* savegamePath)
 {
 	void* stream;
 
@@ -2696,178 +2696,175 @@ int ls_LoadSavegame(char* savegamePath)
 		return 0;
 	}
 	gm_KillAllSpieler();
-	ch_ClearCharacters();
+	ch_KillAllCharacter();
 	gm_CityEntity = 0;
 	gm_RichterKatholisch = 0;
 	gm_RichterEvangelisch = 0;
 	d3_ClearAllSceneContexts();
-	if (ls_LoadSavegameHeader(stream, (char*) &loadsave_Storage.ls_LoadedHeaderVersion) == 0) {
-		CloseVfsStream(stream);
+	if (ls_LoadHeader(stream, (char*) &loadsave_Storage.ls_LoadedHeaderVersion) == 0) {
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (loadsave_Storage.ls_LoadedHeaderVersion > 0x1005a || loadsave_Storage.ls_LoadedHeaderVersion < 0x10026) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&gm_ClockTimestampNow, 0xe, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&gm_NextNonHumanFamilyId, 4, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&gm_ActiveCharacterCount, 4, 1, stream) == 0) {
-		CloseVfsStream(stream);
+	if (ls_memread(&gm_NextEntityId, 4, 1, stream) == 0 || ls_memread(&he_NextEventSerial, 4, 1, stream) == 0 ||
+		ls_memread(&gm_ClockTimestampNow, 0xe, 1, stream) == 0 || ls_memread(&gm_ActiveTownIndex, 1, 1, stream) == 0 ||
+		ls_memread(&gm_CityEntity, 4, 1, stream) == 0 || ls_memread(&gm_NextNonHumanFamilyId, 4, 1, stream) == 0 ||
+		ls_memread(&gm_CurrentHumanFamilyCount, 4, 1, stream) == 0 ||
+		ls_memread(&gm_ActiveCharacterCount, 4, 1, stream) == 0) {
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10022) {
-		ls_ReadVfsDataChecked(&g_6f1bcc, 4, 1, stream);
+		ls_memread(&g_6f1bcc, 4, 1, stream);
 	}
-	ls_ReadVfsDataChecked(&ai_NextTurnEntityIndex, 0x18, 1, stream);
+	ls_memread(&ai_NextTurnEntityIndex, 0x18, 1, stream);
 	app_RuntimeRecords.gm_SyncGameTime = gm_ClockTimestampNow;
 	if (((*(unsigned char*) ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x4)) & 2) == 0) {
 		gm_DifficultyLevel = (*(int*) ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x98));
 	}
 	if (ls_FileVersion >= 0x10030) {
-		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, stream);
+		ls_memread(&cut_NextCutsceneId, 4, 1, stream);
 	}
 	if (ls_FileVersion >= 0x1003d) {
-		ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, stream);
+		ls_memread(&cm_LastCrimeId, 4, 1, stream);
 	}
 	else {
 		cm_LastCrimeId = 1000000;
 	}
-	if (ls_LoadExistingEntities(stream) == 0) {
-		CloseVfsStream(stream);
+	if (ls_LoadObjects(stream) == 0) {
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_LoadClientBuildingEntityState(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_LoadDynamicEntities(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_LoadEntities(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_LoadTownData(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10045 && amt_fio_LoadAemter(stream, ls_FileVersion) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (d3_LoadSceneAndTerrain(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (((*(unsigned char*) ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x4)) & 2) != 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		gm_RichterKatholisch = 0;
 		gm_RichterEvangelisch = 0;
 		if (gm_RebuildLoadedReferences() == 0) {
-			CloseVfsStream(stream);
+			vfs_fclose(stream);
 			return 0;
 		}
 		return 1;
 	}
 	if (ls_FileVersion < 0x10045 && amt_fio_LoadAemter(stream, ls_FileVersion) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_LoadCrimeRecords(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10016 && ls_LoadGameMatrices(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_LoadStatsAndCrimeGrid((unsigned int) stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_FileVersion >= 0x1002a && ls_ReloadAvatarStatesWrapper(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_LoadActionsAndEvents(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
-	if (ls_LoadCutscenes(stream) == 0) {
-		CloseVfsStream(stream);
+	if (ls_LoadCuts(stream) == 0) {
+		vfs_fclose(stream);
 		return 0;
 	}
-	if (ls_LoadHistoryState(stream) == 0) {
-		CloseVfsStream(stream);
+	if (ls_LoadHistory(stream) == 0) {
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (ls_LoadCommandQueue(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		gm_RebuildLoadedReferences();
 		return 0;
 	}
 	if (ls_FileVersion >= 0x1002e && ls_LoadTabAndWeatherState(stream) == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
 	if (gm_RebuildLoadedReferences() == 0) {
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 0;
 	}
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3_RebuildWorldScene();
 	d3_RebuildSceneQuadtree();
 	if (ls_LoadCharacter(stream) == 0) {
-		CloseVfsStream(stream);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(stream);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	gm_RichterKatholisch = (char*) gm_LookupEntityRecordById((unsigned int) gm_RichterKatholisch);
 	gm_RichterEvangelisch = (char*) gm_LookupEntityRecordById((unsigned int) gm_RichterEvangelisch);
 	if (ls_LoadMissionJobs(stream) == 0) {
-		CloseVfsStream(stream);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(stream);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10029 && ls_LoadCameraBookmarks(stream) == 0) {
-		CloseVfsStream(stream);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(stream);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10047 && ls_LoadProdSettings(stream) == 0) {
-		CloseVfsStream(stream);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(stream);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10049 && ls_LoadAlchemyDrawSlots(stream) == 0) {
-		CloseVfsStream(stream);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(stream);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10052 && ls_LoadHighOfficeTargets(stream, ls_FileVersion) == 0) {
-		CloseVfsStream(stream);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(stream);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10053 && ls_LoadRoutePoints((int) stream) == 0) {
-		CloseVfsStream(stream);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(stream);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
-	CloseVfsStream(stream);
+	vfs_fclose(stream);
 	d3_RefreshBuildingPennants();
 	d3_RebuildWorldScene();
 	d3_ResetWorldSceneState();
@@ -2885,7 +2882,7 @@ int ls_LoadSavegame(char* savegamePath)
 unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 #endif
 #if defined(REBREW_GOLDDETL)
-int d2_PackColorForPixelFormat(char a, char b, char c);
+int dd_Colword(char a, char b, char c);
 #endif
 /* ADDRESS: GOLD 0x0051cf10 */
 /* ADDRESS: GOLDTL 0x00521eb0 */
@@ -2893,7 +2890,7 @@ int d2_PackColorForPixelFormat(char a, char b, char c);
 /* ADDRESS: SERVER 0x10012470 */
 /* ADDRESS: SERVERDE 0x100111a0 */
 /* ADDRESS: GOLDDE 0x0051cee0 */
-int ls_LoadSavegameHeader(void* stream, char* dest)
+int ls_LoadHeader(void* stream, char* dest)
 {
 #if defined(REBREW_SERVER)
 	void* buf;
@@ -2910,68 +2907,68 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 	n = 0;
 	buf = m_alloc(0xe100, "ls:tmp");
 #endif
-	if (!ls_ReadVfsDataChecked(dest, 4, 1, stream)) {
+	if (!ls_memread(dest, 4, 1, stream)) {
 		return 0;
 	}
 	ls_FileVersion = *(int*) dest;
-	if (!ls_ReadVfsDataChecked(dest + 4, 1, 1, stream)) {
+	if (!ls_memread(dest + 4, 1, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(dest + 5, 0x20, 1, stream)) {
+	if (!ls_memread(dest + 5, 0x20, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(dest + 0x28, 8, 1, stream)) {
+	if (!ls_memread(dest + 0x28, 8, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(dest + 0x30, 1, 1, stream)) {
+	if (!ls_memread(dest + 0x30, 1, 1, stream)) {
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10033) {
-		if (!ls_ReadVfsDataChecked(dest + 0x31, 1, 1, stream)) {
+		if (!ls_memread(dest + 0x31, 1, 1, stream)) {
 			return 0;
 		}
 	}
 	if (ls_FileVersion >= 0x10028) {
-		if (!ls_ReadVfsDataChecked(dest + 0x32, 0xe, 1, stream)) {
+		if (!ls_memread(dest + 0x32, 0xe, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(dest + 0x40, 0x10, 1, stream)) {
+		if (!ls_memread(dest + 0x40, 0x10, 1, stream)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x10054) {
-			if (!ls_ReadVfsDataChecked(dest + 0x50, 0x10, 1, stream)) {
+			if (!ls_memread(dest + 0x50, 0x10, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(dest + 0x63, 1, 1, stream)) {
+			if (!ls_memread(dest + 0x63, 1, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(dest + 0x64, 4, 1, stream)) {
+			if (!ls_memread(dest + 0x64, 4, 1, stream)) {
 				return 0;
 			}
 		}
-		if (!ls_ReadVfsDataChecked(dest + 0x60, 1, 1, stream)) {
+		if (!ls_memread(dest + 0x60, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(dest + 0x61, 1, 1, stream)) {
+		if (!ls_memread(dest + 0x61, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(dest + 0x62, 1, 1, stream)) {
+		if (!ls_memread(dest + 0x62, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(dest + 0x68, 4, 1, stream)) {
+		if (!ls_memread(dest + 0x68, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(dest + 0x6c, 1, 1, stream)) {
+		if (!ls_memread(dest + 0x6c, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(dest + 0x6d, 1, 1, stream)) {
+		if (!ls_memread(dest + 0x6d, 1, 1, stream)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x1002b) {
-			if (!ls_ReadVfsDataChecked(dest + 0x70, 4, 1, stream)) {
+			if (!ls_memread(dest + 0x70, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(dest + 0x74, 4, 1, stream)) {
+			if (!ls_memread(dest + 0x74, 4, 1, stream)) {
 				return 0;
 			}
 		}
@@ -2981,32 +2978,31 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 		}
 		if (ls_FileVersion >= 0x10034) {
 			for (i = 0; i < 8; i++) {
-				if (!ls_ReadVfsDataChecked(dest + 0x78 + i * 4, 4, 1, stream)) {
+				if (!ls_memread(dest + 0x78 + i * 4, 4, 1, stream)) {
 					return 0;
 				}
 			}
 		}
-		if (!ls_ReadVfsDataChecked(buf, 0xe100, 1, stream)) {
+		if (!ls_memread(buf, 0xe100, 1, stream)) {
 			return 0;
 		}
 #if !defined(REBREW_SERVER)
 		for (y = 0; y < 120; y++) {
 			for (x = 0; x < 160; x++) {
-				ls_SavePreviewPixels[n] =
-					(unsigned short) d2_PackColorForPixelFormat(buf[n * 3], buf[n * 3 + 1], buf[n * 3 + 2]);
+				ls_SavePreviewPixels[n] = (unsigned short) dd_Colword(buf[n * 3], buf[n * 3 + 1], buf[n * 3 + 2]);
 				n++;
 			}
 		}
 #endif
 	}
 	if (buf != 0) {
-		m_FreeTracked(buf);
+		m_free_debug(buf);
 	}
 	if (ls_FileVersion < 0x10025) {
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10038) {
-		if (!ls_ReadVfsDataChecked(dest + 0x98, 4, 1, stream)) {
+		if (!ls_memread(dest + 0x98, 4, 1, stream)) {
 			return 0;
 		}
 	}
@@ -3015,7 +3011,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 	}
 	if (ls_FileVersion >= 0x10039) {
 		dest += 0x9c;
-		if (!ls_ReadVfsDataChecked(dest, 0x60, 1, stream)) {
+		if (!ls_memread(dest, 0x60, 1, stream)) {
 			return 0;
 		}
 	}
@@ -3038,7 +3034,7 @@ extern unsigned int ls_ID2Ptr(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 extern char d3_FloorDetailStep;
-char d3_DisposeSceneContext(int idx);
+char d3_DeleteUniverse(int idx);
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 
 #if defined(REBREW_GOLD)
@@ -3049,9 +3045,9 @@ struct D3_FLOOR_HEADER_GOLD {
 	unsigned char lo : 2;
 	unsigned char mode : 3;
 };
-struct D3SM* d3sm_CreateMap(int, int, int);
-char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
-void d3_SetFloorTextureResolution(unsigned int);
+struct D3SM* d3sm_Create(int, int, int);
+char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*));
+void d3fl_SetTextureSize(unsigned int);
 
 /* Gold has a smaller floor layout and explicitly refreshes texture resolution. */
 /* ADDRESS: GOLD 0x0051d300 */
@@ -3060,31 +3056,41 @@ int d3_LoadSceneAndTerrain(void* stream)
 {
 	int save;
 
-	d3_SelectSceneContext(1, 0);
-	d3_DisposeSceneContext(0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_DeleteUniverse(0);
+	d3_SelectUniverse(0, 0);
 	d3_LoadScene(0, stream, (SCENE_PROGRESS) d2_UpdateSceneLoadProgress);
-	d3_SelectSceneContext(1, 0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_SelectUniverse(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x80) {
-		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap(d3_CurrentFloor, 0x100, 2);
+		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create(d3_CurrentFloor, 0x100, 2);
 	}
 	else if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x40) {
-		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap(d3_CurrentFloor, 0x80, 2);
+		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create(d3_CurrentFloor, 0x80, 2);
 	}
 	else {
-		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap(d3_CurrentFloor, 0x100, 2);
+		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create(d3_CurrentFloor, 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor) != 0) {
 		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
-		d3_SetFloorTextureResolution(0x80);
+		d3fl_SetTextureSize(0x80);
 	}
-	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0x1c0, (void (*)(char*)) d3_BindBuildingSceneObjects);
-	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) d3_ClearSceneObjectActiveFlag);
-	d3_SelectSceneContext(save, 0);
+	d3_EnumObjectsUniverseNoUserData(
+		*(char**) &d3_ActiveScene,
+		0,
+		0x1c0,
+		(void (*)(char*)) d3_BindBuildingSceneObjects
+	);
+	d3_EnumObjectsUniverseNoUserData(
+		*(char**) &d3_ActiveScene,
+		0,
+		0xc0,
+		(void (*)(char*)) d3_ClearSceneObjectActiveFlag
+	);
+	d3_SelectUniverse(save, 0);
 	return 1;
 }
 #else
@@ -3096,7 +3102,7 @@ struct D3_FLOOR_HEADER {
 	unsigned char mode : 3;
 };
 
-void d3_TraverseSceneObjects(int, int, int, void*);
+void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 
 /* ADDRESS: GOLDTL 0x005222a0 */
 /* ADDRESS: GOLDDETL 0x0050b570 */
@@ -3104,30 +3110,30 @@ int d3_LoadSceneAndTerrain(void* stream)
 {
 	int save;
 
-	d3_SelectSceneContext(1, 0);
-	d3_DisposeSceneContext(0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_DeleteUniverse(0);
+	d3_SelectUniverse(0, 0);
 	d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress);
-	d3_SelectSceneContext(1, 0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_SelectUniverse(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 	if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->kind == 0x80) {
-		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap((int*) d3_CurrentFloor, 0x100, 2);
+		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create((int*) d3_CurrentFloor, 0x100, 2);
 	}
 	else if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->kind == 0x40) {
-		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap((int*) d3_CurrentFloor, 0x80, 2);
+		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create((int*) d3_CurrentFloor, 0x80, 2);
 	}
 	else {
-		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_CreateMap((int*) d3_CurrentFloor, 0x100, 2);
+		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create((int*) d3_CurrentFloor, 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor) != 0) {
 		((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
 	}
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1c0, (void*) d3_BindBuildingSceneObjects);
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearSceneObjectActiveFlag);
-	d3_SelectSceneContext(save, 0);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1c0, (void*) d3_BindBuildingSceneObjects);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearSceneObjectActiveFlag);
+	d3_SelectUniverse(save, 0);
 	return 1;
 }
 #endif
@@ -3140,41 +3146,41 @@ void gm_CleanupObjectEntities(void);
 /* ADDRESS: SERVER 0x100127d0 */
 /* ADDRESS: SERVERDE 0x10011500 */
 /* ADDRESS: GOLDDE 0x0051d3d0 */
-int ls_LoadExistingEntities(void* stream_ctx)
+int ls_LoadObjects(void* stream_ctx)
 {
 	int count;
 	int i;
 	unsigned char* record_cursor;
 
 	gm_CleanupObjectEntities();
-	if (!ls_ReadVfsDataChecked(&count, 4, 1, stream_ctx)) {
+	if (!ls_memread(&count, 4, 1, stream_ctx)) {
 		return 0;
 	}
 	for (i = 0; i < count; i++) {
 		record_cursor = (unsigned char*) gm_QueryBaseRegistry.lpObjekteINST + i * 0x43;
-		if (!ls_ReadVfsDataChecked(record_cursor, 2, 1, stream_ctx)) {
+		if (!ls_memread(record_cursor, 2, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 2, 4, 1, stream_ctx)) {
+		if (!ls_memread(record_cursor + 2, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 6, 4, 1, stream_ctx)) {
+		if (!ls_memread(record_cursor + 6, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 0xa, 4, 1, stream_ctx)) {
+		if (!ls_memread(record_cursor + 0xa, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 0xe, 4, 1, stream_ctx)) {
+		if (!ls_memread(record_cursor + 0xe, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 0x12, 1, 1, stream_ctx)) {
+		if (!ls_memread(record_cursor + 0x12, 1, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 0x13, 1, 1, stream_ctx)) {
+		if (!ls_memread(record_cursor + 0x13, 1, 1, stream_ctx)) {
 			return 0;
 		}
 		record_cursor += 0x1c;
-		if (!ls_ReadVfsDataChecked(record_cursor, 0x1f, 1, stream_ctx)) {
+		if (!ls_memread(record_cursor, 0x1f, 1, stream_ctx)) {
 			return 0;
 		}
 	}
@@ -3236,7 +3242,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 
 	gm_ResetAllEntities();
 
-	if (!ls_ReadVfsDataChecked(&entityCount, 4, 1, stream)) {
+	if (!ls_memread(&entityCount, 4, 1, stream)) {
 		return 0;
 	}
 
@@ -3246,90 +3252,90 @@ int ls_LoadClientBuildingEntityState(void* stream)
 		while (entityIndex < entityCount) {
 			entityRecord = (char*) (spiel_BuildingStateData.lpGebaeudeINST + entityIndex * 0xa9);
 
-			if (!ls_ReadVfsDataChecked(entityRecord, 1, 1, stream)) {
+			if (!ls_memread(entityRecord, 1, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x01, 4, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x01, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x05, 0x20, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x05, 0x20, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x25, 2, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x25, 2, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x27, 2, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x27, 2, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x29, 2, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x29, 2, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x2b, 4, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x2b, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x2f, 1, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x2f, 1, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x34, 1, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x34, 1, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x35, 4, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x35, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x39, 4, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x39, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x3d, 4, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x3d, 4, 1, stream)) {
 				return 0;
 			}
 
 			stateField = (int*) (entityRecord + 0x41);
-			if (!ls_ReadVfsDataChecked(stateField, 4, 1, stream)) {
+			if (!ls_memread(stateField, 4, 1, stream)) {
 				return 0;
 			}
 			if (*stateField > 4) {
 				*stateField = 2;
 			}
 
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x45, 4, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x45, 4, 1, stream)) {
 				return 0;
 			}
 
 			if (ls_FileVersion >= 0x10028) {
-				if (!ls_ReadVfsDataChecked(entityRecord + 0x49, 4, 1, stream)) {
+				if (!ls_memread(entityRecord + 0x49, 4, 1, stream)) {
 					return 0;
 				}
 			}
 
 			if (ls_FileVersion < 0x10032) {
-				if (!ls_ReadVfsDataChecked(&legacyData, 4, 1, stream)) {
+				if (!ls_memread(&legacyData, 4, 1, stream)) {
 					return 0;
 				}
 			}
 
 			if (ls_FileVersion >= 0x10057) {
-				if (!ls_ReadVfsDataChecked(entityRecord + 0x4d, 4, 1, stream)) {
+				if (!ls_memread(entityRecord + 0x4d, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(entityRecord + 0x51, 4, 1, stream)) {
+				if (!ls_memread(entityRecord + 0x51, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(entityRecord + 0x55, 4, 1, stream)) {
+				if (!ls_memread(entityRecord + 0x55, 4, 1, stream)) {
 					return 0;
 				}
 			}
 
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x5a, 2, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x5a, 2, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(entityRecord + 0x5c, 1, 1, stream)) {
+			if (!ls_memread(entityRecord + 0x5c, 1, 1, stream)) {
 				return 0;
 			}
 
 			if (entityRecord[0] == 0x1e) {
 				((BUILDING_RECORD*) entityRecord)->plant_map.s32 = (int) m_alloc(0x600, "f3g:PlantMap");
 				for (load_result = 0; load_result < 0x40; load_result++) {
-					if (!ls_ReadVfsDataChecked(
+					if (!ls_memread(
 							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18),
 							4,
 							1,
@@ -3337,7 +3343,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
+					if (!ls_memread(
 							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 4),
 							4,
 							1,
@@ -3345,7 +3351,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
+					if (!ls_memread(
 							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 8),
 							1,
 							1,
@@ -3353,7 +3359,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
+					if (!ls_memread(
 							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 9),
 							1,
 							1,
@@ -3361,7 +3367,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
+					if (!ls_memread(
 							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0xa),
 							2,
 							1,
@@ -3369,7 +3375,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
+					if (!ls_memread(
 							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0x10),
 							4,
 							1,
@@ -3377,7 +3383,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
+					if (!ls_memread(
 							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0xc),
 							1,
 							1,
@@ -3385,7 +3391,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
+					if (!ls_memread(
 							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0xd),
 							1,
 							1,
@@ -3401,7 +3407,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 					load_result = ls_LoadGraveyardData(stream, (unsigned char*) entityRecord);
 				}
 				else {
-					if (!ls_ReadVfsDataChecked(entityRecord + 0x65, 0x30, 1, stream)) {
+					if (!ls_memread(entityRecord + 0x65, 0x30, 1, stream)) {
 						return 0;
 					}
 					((BUILDING_RECORD*) entityRecord)->f_65.s32 = gv_AllocGraveyardField((unsigned char*) entityRecord);
@@ -3417,7 +3423,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 				}
 				else {
 					int* ahm_info;
-					if (!ls_ReadVfsDataChecked(entityRecord + 0x65, 0x30, 1, stream)) {
+					if (!ls_memread(entityRecord + 0x65, 0x30, 1, stream)) {
 						return 0;
 					}
 					ahm_info = m_alloc(0x3c, "AHM_INFO");
@@ -3430,14 +3436,14 @@ int ls_LoadClientBuildingEntityState(void* stream)
 				}
 			}
 			else {
-				if (!ls_ReadVfsDataChecked(entityRecord + 0x65, 0x30, 1, stream)) {
+				if (!ls_memread(entityRecord + 0x65, 0x30, 1, stream)) {
 					return 0;
 				}
 			}
 
 		label_tail:
 			if (ls_FileVersion >= 0x10043) {
-				if (!ls_ReadVfsDataChecked(entityRecord + 0x99, 0x10, 1, stream)) {
+				if (!ls_memread(entityRecord + 0x99, 0x10, 1, stream)) {
 					return 0;
 				}
 			}
@@ -3453,19 +3459,19 @@ int ls_LoadClientBuildingEntityState(void* stream)
 		}
 	}
 
-	if (!ls_ReadVfsDataChecked(&g_aux_entity_count, 4, 1, stream)) {
+	if (!ls_memread(&g_aux_entity_count, 4, 1, stream)) {
 		return 0;
 	}
 
 	gm_AuxEntityBuffer = realloc((void*) gm_AuxEntityBuffer, g_aux_entity_count * 0x60);
 	for (load_result = 0; load_result < g_aux_entity_count; load_result++) {
-		if (!ls_ReadVfsDataChecked((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60), 0x40, 1, stream)) {
+		if (!ls_memread((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60), 0x40, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x40), 0x10, 1, stream)) {
+		if (!ls_memread((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x40), 0x10, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x50), 0x10, 1, stream)) {
+		if (!ls_memread((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x50), 0x10, 1, stream)) {
 			return 0;
 		}
 	}
@@ -3518,7 +3524,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 
 	gm_ResetAllEntities();
 
-	if (!ls_ReadVfsDataChecked(&entity_count, 4, 1, stream_ctx)) {
+	if (!ls_memread(&entity_count, 4, 1, stream_ctx)) {
 		return 0;
 	}
 
@@ -3528,146 +3534,111 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 		while (current_index < entity_count) {
 			esi = (char*) (spiel_BuildingStateData.lpGebaeudeINST + current_index * 0xa9);
 
-			if (!ls_ReadVfsDataChecked(esi, 1, 1, stream_ctx)) {
+			if (!ls_memread(esi, 1, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x01, 4, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x01, 4, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x05, 0x20, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x05, 0x20, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x25, 2, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x25, 2, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x27, 2, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x27, 2, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x29, 2, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x29, 2, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x2b, 4, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x2b, 4, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x2f, 1, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x2f, 1, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x34, 1, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x34, 1, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x35, 4, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x35, 4, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x39, 4, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x39, 4, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x3d, 4, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x3d, 4, 1, stream_ctx)) {
 				return 0;
 			}
 
 			ebx = (int*) (esi + 0x41);
-			if (!ls_ReadVfsDataChecked(ebx, 4, 1, stream_ctx)) {
+			if (!ls_memread(ebx, 4, 1, stream_ctx)) {
 				return 0;
 			}
 			if (*ebx > 4) {
 				*ebx = 2;
 			}
 
-			if (!ls_ReadVfsDataChecked(esi + 0x45, 4, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x45, 4, 1, stream_ctx)) {
 				return 0;
 			}
 
 			if (ls_FileVersion >= 0x10028) {
-				if (!ls_ReadVfsDataChecked(esi + 0x49, 4, 1, stream_ctx)) {
+				if (!ls_memread(esi + 0x49, 4, 1, stream_ctx)) {
 					return 0;
 				}
 			}
 
 			if (ls_FileVersion < 0x10032) {
-				if (!ls_ReadVfsDataChecked(&dummy, 4, 1, stream_ctx)) {
+				if (!ls_memread(&dummy, 4, 1, stream_ctx)) {
 					return 0;
 				}
 			}
 
 			if (ls_FileVersion >= 0x10057) {
-				if (!ls_ReadVfsDataChecked(esi + 0x4d, 4, 1, stream_ctx)) {
+				if (!ls_memread(esi + 0x4d, 4, 1, stream_ctx)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(esi + 0x51, 4, 1, stream_ctx)) {
+				if (!ls_memread(esi + 0x51, 4, 1, stream_ctx)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(esi + 0x55, 4, 1, stream_ctx)) {
+				if (!ls_memread(esi + 0x55, 4, 1, stream_ctx)) {
 					return 0;
 				}
 			}
 
-			if (!ls_ReadVfsDataChecked(esi + 0x5a, 2, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x5a, 2, 1, stream_ctx)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(esi + 0x5c, 1, 1, stream_ctx)) {
+			if (!ls_memread(esi + 0x5c, 1, 1, stream_ctx)) {
 				return 0;
 			}
 
 			if (esi[0] == 0x1e) {
 				*(int*) (esi + 0x71) = (int) m_alloc(0x600, "f3g:PlantMap");
 				for (load_result = 0; load_result < 0x40; load_result++) {
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (esi + 0x71) + load_result * 0x18), 4, 1, stream_ctx)) {
+					if (!ls_memread((void*) (*(int*) (esi + 0x71) + load_result * 0x18), 4, 1, stream_ctx)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
-							(void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 4),
-							4,
-							1,
-							stream_ctx
-						)) {
+					if (!ls_memread((void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 4), 4, 1, stream_ctx)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
-							(void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 8),
-							1,
-							1,
-							stream_ctx
-						)) {
+					if (!ls_memread((void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 8), 1, 1, stream_ctx)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
-							(void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 9),
-							1,
-							1,
-							stream_ctx
-						)) {
+					if (!ls_memread((void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 9), 1, 1, stream_ctx)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
-							(void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0xa),
-							2,
-							1,
-							stream_ctx
-						)) {
+					if (!ls_memread((void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0xa), 2, 1, stream_ctx)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
-							(void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0x10),
-							4,
-							1,
-							stream_ctx
-						)) {
+					if (!ls_memread((void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0x10), 4, 1, stream_ctx)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
-							(void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0xc),
-							1,
-							1,
-							stream_ctx
-						)) {
+					if (!ls_memread((void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0xc), 1, 1, stream_ctx)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked(
-							(void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0xd),
-							1,
-							1,
-							stream_ctx
-						)) {
+					if (!ls_memread((void*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0xd), 1, 1, stream_ctx)) {
 						return 0;
 					}
 					*(int*) (*(int*) (esi + 0x71) + load_result * 0x18 + 0x14) = 0;
@@ -3678,7 +3649,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 					load_result = ls_LoadGraveyardData(stream_ctx, (unsigned char*) esi);
 				}
 				else {
-					if (!ls_ReadVfsDataChecked(esi + 0x65, 0x30, 1, stream_ctx)) {
+					if (!ls_memread(esi + 0x65, 0x30, 1, stream_ctx)) {
 						return 0;
 					}
 					*(int*) (esi + 0x65) = gv_AllocGraveyardField((unsigned char*) esi);
@@ -3694,7 +3665,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 				}
 				else {
 					int* ahm_info;
-					if (!ls_ReadVfsDataChecked(esi + 0x65, 0x30, 1, stream_ctx)) {
+					if (!ls_memread(esi + 0x65, 0x30, 1, stream_ctx)) {
 						return 0;
 					}
 					ahm_info = (int*) m_alloc(0x3c, "AHM_INFO");
@@ -3707,14 +3678,14 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 				}
 			}
 			else {
-				if (!ls_ReadVfsDataChecked(esi + 0x65, 0x30, 1, stream_ctx)) {
+				if (!ls_memread(esi + 0x65, 0x30, 1, stream_ctx)) {
 					return 0;
 				}
 			}
 
 		load_versioned_entity_tail:
 			if (ls_FileVersion >= 0x10043) {
-				if (!ls_ReadVfsDataChecked(esi + 0x99, 0x10, 1, stream_ctx)) {
+				if (!ls_memread(esi + 0x99, 0x10, 1, stream_ctx)) {
 					return 0;
 				}
 			}
@@ -3730,29 +3701,19 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 		}
 	}
 
-	if (!ls_ReadVfsDataChecked(&g_aux_entity_count, 4, 1, stream_ctx)) {
+	if (!ls_memread(&g_aux_entity_count, 4, 1, stream_ctx)) {
 		return 0;
 	}
 
 	gm_AuxEntityBuffer = realloc((void*) gm_AuxEntityBuffer, g_aux_entity_count * 0x60);
 	for (load_result = 0; load_result < g_aux_entity_count; load_result++) {
-		if (!ls_ReadVfsDataChecked((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60), 0x40, 1, stream_ctx)) {
+		if (!ls_memread((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60), 0x40, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
-				(void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x40),
-				0x10,
-				1,
-				stream_ctx
-			)) {
+		if (!ls_memread((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x40), 0x10, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
-				(void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x50),
-				0x10,
-				1,
-				stream_ctx
-			)) {
+		if (!ls_memread((void*) ((char*) gm_AuxEntityBuffer + load_result * 0x60 + 0x50), 0x10, 1, stream_ctx)) {
 			return 0;
 		}
 	}
@@ -3780,78 +3741,78 @@ int ls_LoadDynamicEntities(void* file)
 
 	for (i = 0; i < 16; i++) {
 
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac - 2], 2, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac - 2], 2, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac], 0x10, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac], 0x10, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x12], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x12], 4, 1, file)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x1002c) {
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x26], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x26], 4, 1, file)) {
 				return 0;
 			}
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x1a], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x1a], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x1e], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x1e], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x2a], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x2a], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x2e], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x2e], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x32], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x32], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x36], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x36], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x3e], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x3e], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x42], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x42], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x46], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x46], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x4a], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x4a], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x4e], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x4e], 4, 1, file)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x10014) {
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x52], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x52], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x56], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x56], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x5a], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x5a], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x3a], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x3a], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x62], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x62], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x66], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x66], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x6a], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x6a], 4, 1, file)) {
 				return 0;
 			}
 		}
 		if (ls_FileVersion >= 0x10056) {
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x5e], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x5e], 4, 1, file)) {
 				return 0;
 			}
 		}
@@ -3861,25 +3822,25 @@ int ls_LoadDynamicEntities(void* file)
 		if (ls_FileVersion >= 0x10015) {
 			count = (ls_FileVersion < 0x10046) ? 0x0e : 0x11;
 			for (i2 = 0; i2 < count; i2++) {
-				if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x72 + i2], 1, 1, file)) {
+				if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x72 + i2], 1, 1, file)) {
 					return 0;
 				}
 			}
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x86], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x86], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x8a], 0x10, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x8a], 0x10, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x9a], 0x0c, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x9a], 0x0c, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0xa6], 4, 1, file)) {
+		if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0xa6], 4, 1, file)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x10018) {
-			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x6e], 4, 1, file)) {
+			if (!ls_memread(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x6e], 4, 1, file)) {
 				return 0;
 			}
 		}
@@ -3903,29 +3864,29 @@ int ls_LoadEntities(void* stream_ctx)
 	int entity_index;
 
 #if defined(REBREW_SERVER)
-	if (ls_ReadVfsDataChecked(&entity_id, 2, 1, stream_ctx) == 0) {
+	if (ls_memread(&entity_id, 2, 1, stream_ctx) == 0) {
 		return 0;
 	}
 #else
-	if (ls_ReadVfsDataChecked(&gm_LocalPlayerSlot, 2, 1, stream_ctx) == 0) {
+	if (ls_memread(&gm_LocalPlayerSlot, 2, 1, stream_ctx) == 0) {
 		return 0;
 	}
 #endif
-	if (ls_ReadVfsDataChecked(&entity_count, 4, 1, stream_ctx) == 0) {
+	if (ls_memread(&entity_count, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
 	gm_ActiveCharacterCount = entity_count;
-	if (ls_ReadVfsDataChecked(&gm_RichterKatholisch, 4, 1, stream_ctx) == 0) {
+	if (ls_memread(&gm_RichterKatholisch, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_RichterEvangelisch, 4, 1, stream_ctx) == 0) {
+	if (ls_memread(&gm_RichterEvangelisch, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
 
 	if (ls_FileVersion >= 0x10017) {
 		int* equipped_item_cursor = (int*) &gm_DuelistEquippedItems;
 		while ((int) equipped_item_cursor < (int) &gm_DuelistEquippedItems + 0x20) {
-			if (ls_ReadVfsDataChecked(equipped_item_cursor, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(equipped_item_cursor, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 			equipped_item_cursor = equipped_item_cursor + 1;
@@ -3933,14 +3894,14 @@ int ls_LoadEntities(void* stream_ctx)
 	}
 
 	for (entity_index = 0; entity_index < entity_count; entity_index = entity_index + 1) {
-		if (ls_ReadVfsDataChecked(&entity_id, 2, 1, stream_ctx) == 0) {
+		if (ls_memread(&entity_id, 2, 1, stream_ctx) == 0) {
 			return 0;
 		}
 		entity_slot = (char*) ((int) spiel_ActorSlots.gm_EntitySlotTable + ((int) (unsigned short) entity_id) * 0x21c);
 		*(short*) entity_slot = entity_id;
 
 		if (ls_FileVersion >= 0x1003e) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x20c, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x20c, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
@@ -3948,140 +3909,140 @@ int ls_LoadEntities(void* stream_ctx)
 			*(int*) (entity_slot + 0x20c) = -1;
 		}
 
-		if (ls_ReadVfsDataChecked(entity_slot + 2, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 2, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 4, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 4, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 8, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 8, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 9, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 9, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0xa, 2, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0xa, 2, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0xc, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0xc, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0xd, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0xd, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x10, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x10, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x14, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x14, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x18, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x18, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1c, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x20, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x20, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x24, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x24, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x1003b) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x28, 2, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x28, 2, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(entity_slot + 0x2c, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x2c, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
-		if (ls_ReadVfsDataChecked(entity_slot + 0x30, 0x10, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x30, 0x10, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10031) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x40, 0x10, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x40, 0x10, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
-		if (ls_ReadVfsDataChecked(entity_slot + 0x50, 2, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x50, 2, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x54, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x54, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 #if !defined(REBREW_SERVER)
 		*(int*) (entity_slot + 0x54) += 0x59a;
 #endif
-		if (ls_ReadVfsDataChecked(entity_slot + 0x58, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x58, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x5c, 0x20, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x5c, 0x20, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10024) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x7c, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x7c, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
-		if (ls_ReadVfsDataChecked(entity_slot + 0x80, 5, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x80, 5, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x88, 0xa8, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x88, 0xa8, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x164, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x164, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x165, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x165, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x166, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x166, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x167, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x167, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x168, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x168, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x169, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x169, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		*(int*) (entity_slot + 0x16c) = 0;
-		if (ls_ReadVfsDataChecked(entity_slot + 0x16c, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x16c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 		*(int*) (entity_slot + 0x170) = 0;
-		if (ls_ReadVfsDataChecked(entity_slot + 0x170, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x170, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10020) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x174, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x174, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 		else {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x174, 2, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x174, 2, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
 		*(int*) (entity_slot + 0x17c) = 0;
-		if (ls_ReadVfsDataChecked(entity_slot + 0x17c, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x17c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x180, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x180, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x18c, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x18c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 #if !defined(REBREW_SERVER)
@@ -4089,49 +4050,49 @@ int ls_LoadEntities(void* stream_ctx)
 #endif
 
 		slot_ext_ptr = (int*) (entity_slot + 0x190);
-		if (ls_ReadVfsDataChecked(slot_ext_ptr, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(slot_ext_ptr, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 		if (ls_FileVersion < 0x1003e) {
 			*slot_ext_ptr = 4;
 		}
 
-		if (ls_ReadVfsDataChecked(entity_slot + 0x194, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x194, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x198, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x198, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x19c, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x19c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1a0, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1a0, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1a4, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1a4, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1a8, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1a8, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1ac, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1ac, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1b0, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1b0, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1b1, 1, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1b1, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1b4, 0x10, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1b4, 0x10, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1c8, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1c8, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10049) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x1cc, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x1cc, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
@@ -4139,65 +4100,65 @@ int ls_LoadEntities(void* stream_ctx)
 			*(int*) (entity_slot + 0x1cc) = 0;
 		}
 
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1d0, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1d0, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1d4, 0x10, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1d4, 0x10, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1e4, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1e4, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1e8, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1e8, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(entity_slot + 0x1ec, 4, 1, stream_ctx) == 0) {
+		if (ls_memread(entity_slot + 0x1ec, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x1002a) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x1f0, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x1f0, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
 		if (ls_FileVersion >= 0x10021) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x1c5, 1, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x1c5, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
 		{
 			int field_184_value;
-			if (ls_ReadVfsDataChecked(&field_184_value, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(&field_184_value, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 			*(int*) (entity_slot + 0x184) = field_184_value;
 		}
 
 		if (ls_FileVersion >= 0x10021) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x1f4, 0x18, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x1f4, 0x18, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
 		if (ls_FileVersion >= 0x10036) {
-			if (ls_ReadVfsDataChecked(entity_slot + 0x210, 4, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x210, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(entity_slot + 0x214, 1, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x214, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(entity_slot + 0x215, 1, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x215, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(entity_slot + 0x216, 1, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x216, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(entity_slot + 0x217, 1, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + 0x217, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(entity_slot + ENTITY_METHOD_ELIGIBILITY_OFFSET, 1, 1, stream_ctx) == 0) {
+			if (ls_memread(entity_slot + ENTITY_METHOD_ELIGIBILITY_OFFSET, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
@@ -4208,7 +4169,7 @@ int ls_LoadEntities(void* stream_ctx)
 }
 
 #if !defined(REBREW_SERVER)
-Figure* ch_AllocateCharacterSlot(int);
+Figure* ch_CreateByHandle(int);
 
 /* ADDRESS: GOLDTL 0x00523710 */
 /* ADDRESS: GOLD 0x0051e780 */
@@ -4220,47 +4181,47 @@ Figure* ls_ReadCharacterRecord(void* stream)
 	char has_flag_20;
 	Figure* figure;
 
-	if (ls_ReadVfsDataChecked(&slot_index_or_linked_entity_id, 4, 1, stream) == 0) {
+	if (ls_memread(&slot_index_or_linked_entity_id, 4, 1, stream) == 0) {
 		return 0;
 	}
-	figure = ch_AllocateCharacterSlot(slot_index_or_linked_entity_id);
-	if (ls_ReadVfsDataChecked(figure->name, 0x20, 1, stream) == 0) {
+	figure = ch_CreateByHandle(slot_index_or_linked_entity_id);
+	if (ls_memread(figure->name, 0x20, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&figure->scene_building_id, 4, 1, stream) == 0) {
+	if (ls_memread(&figure->scene_building_id, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&figure->scene_object_entity_id, 4, 1, stream) == 0) {
+	if (ls_memread(&figure->scene_object_entity_id, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&figure->flags, 2, 1, stream) == 0) {
+	if (ls_memread(&figure->flags, 2, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(figure->character_resource_prefix, 0x30, 1, stream) == 0) {
+	if (ls_memread(figure->character_resource_prefix, 0x30, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(figure->character_resource_component, 0x40, 1, stream) == 0) {
+	if (ls_memread(figure->character_resource_component, 0x40, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(figure->position, 0x10, 1, stream) == 0) {
+	if (ls_memread(figure->position, 0x10, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(figure->rotation, 0xc, 1, stream) == 0) {
+	if (ls_memread(figure->rotation, 0xc, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&has_flag_20, 1, 1, stream) == 0) {
+	if (ls_memread(&has_flag_20, 1, 1, stream) == 0) {
 		return 0;
 	}
 	if (has_flag_20 == 1) {
 		figure->flags |= 0x20;
 	}
-	if (ls_ReadVfsDataChecked(&slot_index_or_linked_entity_id, 4, 1, stream) == 0) {
+	if (ls_memread(&slot_index_or_linked_entity_id, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_FileVersion >= 0x10013 && ls_ReadVfsDataChecked(figure->body_attachment_name, 0x40, 1, stream) == 0) {
+	if (ls_FileVersion >= 0x10013 && ls_memread(figure->body_attachment_name, 0x40, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_FileVersion >= 0x1005a && ls_ReadVfsDataChecked(figure->looping_animation_name, 0x40, 1, stream) == 0) {
+	if (ls_FileVersion >= 0x1005a && ls_memread(figure->looping_animation_name, 0x40, 1, stream) == 0) {
 		return 0;
 	}
 	figure->linked_entity_id = slot_index_or_linked_entity_id;
@@ -4277,14 +4238,14 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 
 int sprintf(char* buf, const char* fmt, ...);
-unsigned short* gm_QueryEntities(int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, ...);
 int gm_SelectEntityHeadSet(int);
-int vfs_ResolvePath(char*, void*, void*, char*);
+int vfs_TFindFileName(char*, void*, void*, char*);
 int ch_CreateMesh(void*, char*, void*);
 void ch_StartLoopingAnimation(void*, void*);
-void d3_SetObjectRotation(void*, void*);
-char* d3_CreateSceneModelObject(int, void*, void*, char*);
-char SelectTextureSet(void*, void*, unsigned char, char);
+void d3_SetObjectAngle(void*, void*);
+char* d3_CreateObject(int, void*, void*, char*);
+char d3_SelectTextureSet(void*, void*, unsigned char, char);
 int ch_AttachTransport(void*, void*);
 void ch_SetVisible(void*, int);
 int init_EnsureObjektSceneContext(char*);
@@ -4320,7 +4281,7 @@ int ls_LoadCharacter(void* stream)
 	alloc = 0;
 	count = 0;
 	total = d3_CurrentContextIndex;
-	if (!ls_ReadVfsDataChecked(&count, 4, 1, stream)) {
+	if (!ls_memread(&count, 4, 1, stream)) {
 		return 0;
 	}
 	i = 0;
@@ -4331,18 +4292,18 @@ int ls_LoadCharacter(void* stream)
 			i++;
 		} while (i < count);
 	}
-	if (!ls_ReadVfsDataChecked(&count, 4, 1, stream)) {
+	if (!ls_memread(&count, 4, 1, stream)) {
 		return 0;
 	}
 	i = 0;
 	if (count > 0) {
 		do {
 			e = (char*) ls_ReadCharacterRecord(stream);
-			*(unsigned short**) (e + 0x12c) = gm_QueryEntities(0, 2, 7, 1, *(unsigned int*) (e + 0x12c));
+			*(unsigned short**) (e + 0x12c) = gm_ff_Objekt(0, 2, 7, 1, *(unsigned int*) (e + 0x12c));
 			i++;
 		} while (i < count);
 	}
-	list = (unsigned int**) ch_Storage.ch_CharacterSlots;
+	list = (unsigned int**) ch_Storage.ch_CharacterStock;
 	do {
 		rec = (char*) *list;
 		if (rec != 0) {
@@ -4350,7 +4311,7 @@ int ls_LoadCharacter(void* stream)
 			found = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (rec + 0x2c));
 			if (found != 0) {
 				alloc = (OBJECT_INSTANCE*)
-					gm_QueryEntities(*(unsigned int*) ((char*) found + 0x5d), 2, 6, 1, *(unsigned int*) (rec + 0x30));
+					gm_ff_Objekt(*(unsigned int*) ((char*) found + 0x5d), 2, 6, 1, *(unsigned int*) (rec + 0x30));
 				if (alloc != 0 && alloc->type.s16 != 0xfd) {
 					v = init_EnsureObjektSceneContext((char*) alloc);
 				}
@@ -4361,14 +4322,14 @@ int ls_LoadCharacter(void* stream)
 			else {
 				v = 0;
 			}
-			d3_SelectSceneContext(v, 1);
+			d3_SelectUniverse(v, 1);
 			sprintf(name, "%s_%s", rec + 0x170, rec + 0x130);
 			if (strstr(name, "hozfaeller") != 0) {
 				sprintf(name, "holzfaeller_%s", rec + 0x130);
 			}
 			sprintf(path, "*%s.bgf", name);
 			strupr(path);
-			if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, text) == 0) {
+			if (vfs_TFindFileName(path, vfs_RootDir, vfs_RootDir, text) == 0) {
 				p = *(char**) (rec + 0x12c);
 				*(p + 0x1f4) = 0;
 				strcpy(rec + 0x170, (char*) (gm_SelectEntityHeadSet(*(unsigned short*) p) + 4));
@@ -4388,7 +4349,7 @@ int ls_LoadCharacter(void* stream)
 			}
 			if (*(int*) (rec + 0x34) != 0) {
 				if (rec[0x1a8] != 0) {
-					ch_SetBodyAttachment(rec, 2, rec + 0x1a8);
+					ch_AttachObject(rec, 2, rec + 0x1a8);
 				}
 				if (rec[0x1e8] != 0) {
 					p = strrchr(rec + 0x1e8, '_');
@@ -4400,7 +4361,7 @@ int ls_LoadCharacter(void* stream)
 				u = *(unsigned int**) (rec + 0x12c);
 				if (u != 0 && (unsigned int) u >= (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) &&
 					(unsigned int) u < (int) spiel_ActorSlots.g_entity_base) {
-					d3_SetObjectRotation(*(char**) (rec + 0x34), rec + 0x48);
+					d3_SetObjectAngle(*(char**) (rec + 0x34), rec + 0x48);
 					sprintf(*(char**) (rec + 0x34), "sp_%i", u[1]);
 					*(unsigned int*) (*(char**) (rec + 0x34) + SCENE_OBJECT_ENTITY_ID) = (unsigned int) u;
 					*(unsigned int*) (*(char**) (rec + 0x34) + 0x48) = (unsigned int) *(unsigned short*) u | 0x3000000;
@@ -4415,16 +4376,13 @@ int ls_LoadCharacter(void* stream)
 					sprintf(*(char**) (rec + 0x34), "sp_%i", *(unsigned int*) ((char*) u + 2));
 					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
 					if (*(unsigned short*) u == 0x134) {
-						found =
-							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_klein");
+						found = (unsigned short*) d3_CreateObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_klein");
 					}
 					else if (*(unsigned short*) u == 0x135) {
-						found =
-							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_mittel");
+						found = (unsigned short*) d3_CreateObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_mittel");
 					}
 					else if (*(unsigned short*) u == 0x136) {
-						found =
-							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_GROSS");
+						found = (unsigned short*) d3_CreateObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_GROSS");
 					}
 					else {
 						found = 0;
@@ -4439,7 +4397,7 @@ int ls_LoadCharacter(void* stream)
 						else {
 							*(unsigned char*) &tex = 0;
 						}
-						SelectTextureSet(found, *(void**) ((char*) found + 0x1cc), tex, 1);
+						d3_SelectTextureSet(found, *(void**) ((char*) found + 0x1cc), tex, 1);
 						ch_AttachTransport(rec, found);
 #if defined(REBREW_GOLD)
 						((SCENE_OBJECT_VIEW*) found)->pick_mask = 1;
@@ -4455,10 +4413,10 @@ int ls_LoadCharacter(void* stream)
 			}
 		}
 		list++;
-	} while ((int) list < (int) (ch_Storage.ch_CharacterSlots + 0x300));
-	d3_SelectSceneContext(total, 1);
+	} while ((int) list < (int) (ch_Storage.ch_CharacterStock + 0x300));
+	d3_SelectUniverse(total, 1);
 	{
-		*(unsigned int*) ch_ActionQueuePool = 0;
+		*(unsigned int*) ch_ActionQueue = 0;
 		n = 0;
 		if (ls_FileVersion < 0x10044) {
 			count = 0x300;
@@ -4471,34 +4429,34 @@ int ls_LoadCharacter(void* stream)
 		}
 		i = 0;
 		do {
-			u = (unsigned int*) (ch_ActionQueuePool + i);
+			u = (unsigned int*) (ch_ActionQueue + i);
 			memset(u, 0, 0x194);
-			if (!ls_ReadVfsDataChecked(&t, 1, 1, stream)) {
+			if (!ls_memread(&t, 1, 1, stream)) {
 				return 0;
 			}
 			*((char*) u + 9) = t;
-			if (!ls_ReadVfsDataChecked((char*) u + 0xc, 4, 1, stream)) {
+			if (!ls_memread((char*) u + 0xc, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x14, 4, 1, stream)) {
+			if (!ls_memread((char*) u + 0x14, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x30, 0x20, 1, stream)) {
+			if (!ls_memread((char*) u + 0x30, 0x20, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x50, 0x20, 1, stream)) {
+			if (!ls_memread((char*) u + 0x50, 0x20, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0xf0, 0xa0, 1, stream)) {
+			if (!ls_memread((char*) u + 0xf0, 0xa0, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x190, 1, 1, stream)) {
+			if (!ls_memread((char*) u + 0x190, 1, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x24, 4, 1, stream)) {
+			if (!ls_memread((char*) u + 0x24, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x28, 4, 1, stream)) {
+			if (!ls_memread((char*) u + 0x28, 4, 1, stream)) {
 				return 0;
 			}
 			n++;
@@ -4507,20 +4465,20 @@ int ls_LoadCharacter(void* stream)
 	}
 	i = 0;
 	do {
-		u = (unsigned int*) (ch_ActionQueuePool + i * 0x194);
+		u = (unsigned int*) (ch_ActionQueue + i * 0x194);
 		if (*((unsigned char*) u + 9) != 0) {
-			v = ((unsigned int*) ch_Storage.ch_CharacterSlots)[u[5]];
+			v = ((unsigned int*) ch_Storage.ch_CharacterStock)[u[5]];
 			u[5] = v;
 			if (v != 0) {
 				v = (int) ch_GetQueueEntryByIndex(u[9]);
 				u[9] = v;
 				u[10] = (int) ch_GetQueueEntryByIndex(u[10]);
-				*u = ((unsigned int*) ch_Storage.ch_ActionDefinitions)[*((unsigned char*) u + 9) * 19];
+				*u = ((unsigned int*) ch_Storage.ch_Functions)[*((unsigned char*) u + 9) * 19];
 				u[3] = 0;
 				if (v == 0) {
 					if (u[5] != 0) {
 						if (*(int*) ((char*) u[5] + 0x128) != 0) {
-							ch_ClearActionQueue((void*) u[5]);
+							ch_DeleteActionQueue((void*) u[5]);
 						}
 						*(unsigned int*) ((char*) u[5] + 0x128) = (unsigned int) u;
 					}
@@ -4537,7 +4495,7 @@ int ls_LoadCharacter(void* stream)
 				if (*((unsigned char*) u + 9) == 0x33) {
 					e = (char*) gm_StartFilteredEntitySearch(1, 1, u[0xd]);
 					if (e != 0) {
-						alloc = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (e + 0x5d), 2, 6, 1, u[0xe]);
+						alloc = (OBJECT_INSTANCE*) gm_ff_Objekt(*(unsigned int*) (e + 0x5d), 2, 6, 1, u[0xe]);
 						if (alloc != 0 && alloc->type.s16 != 0xfd) {
 							v = init_EnsureObjektSceneContext((char*) alloc);
 						}
@@ -4572,11 +4530,11 @@ int ls_LoadCharacter(void* stream)
 			u[10] = 0;
 			n = 0;
 			do {
-				if (*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x28) == (unsigned int) u) {
-					*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x28) = 0;
+				if (*(unsigned int*) (ch_ActionQueue + n * 0x194 + 0x28) == (unsigned int) u) {
+					*(unsigned int*) (ch_ActionQueue + n * 0x194 + 0x28) = 0;
 				}
-				if (*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x24) == (unsigned int) u) {
-					*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x24) = 0;
+				if (*(unsigned int*) (ch_ActionQueue + n * 0x194 + 0x24) == (unsigned int) u) {
+					*(unsigned int*) (ch_ActionQueue + n * 0x194 + 0x24) = 0;
 				}
 				n++;
 			} while (n < 2000);
@@ -4637,7 +4595,7 @@ int ls_LoadCharacter(void* stream)
  * with the counter: 1357 -> 1361/1361, RELOC.
  *
  * All 46 `~~` operands resolved: the only call target is 0x10012440
- * (ls_ReadVfsDataChecked, db/server.dll_functions.csv) and the only global
+ * (ls_memread, db/server.dll_functions.csv) and the only global
  * is 0x1002d4ec (g_file_version, rebrew_globals.h:18). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -4657,7 +4615,7 @@ int ls_LoadTownData(void* file)
 	stream_context = (void*) file;
 	count = 0x3e;
 	if (ls_FileVersion >= 0x10048) {
-		if (!ls_ReadVfsDataChecked(&count, 4, 1, stream_context)) {
+		if (!ls_memread(&count, 4, 1, stream_context)) {
 			return 0;
 		}
 	}
@@ -4670,16 +4628,16 @@ int ls_LoadTownData(void* file)
 		int record_index;
 #endif
 		char* building_slot_header = (char*) (building_slot_cursor - 8);
-		if (!ls_ReadVfsDataChecked(building_slot_header, 4, 1, stream_context)) {
+		if (!ls_memread(building_slot_header, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(building_slot_header + 4, 4, 1, stream_context)) {
+		if (!ls_memread(building_slot_header + 4, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(building_slot_header + 8, 4, 1, stream_context)) {
+		if (!ls_memread(building_slot_header + 8, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(building_slot_header + 0xc, 4, 1, stream_context)) {
+		if (!ls_memread(building_slot_header + 0xc, 4, 1, stream_context)) {
 			return 0;
 		}
 
@@ -4688,37 +4646,37 @@ int ls_LoadTownData(void* file)
 			record_cursor = (char*) (building_slot_cursor + 0x10);
 			do {
 				char* building_record = record_cursor - 8;
-				if (!ls_ReadVfsDataChecked(building_record, 2, 1, stream_context)) {
+				if (!ls_memread(building_record, 2, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 4, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 4, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 8, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 8, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 0xc, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 0xc, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 0x20, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 0x20, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 0x24, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 0x24, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 0x30, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 0x30, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 0x34, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 0x34, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 0x38, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 0x38, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 0x3c, 2, 1, stream_context)) {
+				if (!ls_memread(building_record + 0x3c, 2, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(building_record + 0x2c, 4, 1, stream_context)) {
+				if (!ls_memread(building_record + 0x2c, 4, 1, stream_context)) {
 					return 0;
 				}
 				record_index++;
@@ -4739,31 +4697,31 @@ int ls_LoadTownData(void* file)
 		int record_index;
 #endif
 
-		if (!ls_ReadVfsDataChecked(town_record_prefix - 0x40, 0x20, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix - 0x40, 0x20, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_prefix, 8, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix, 8, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_prefix + 8, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix + 8, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_prefix + 0xc, 4, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix + 0xc, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x10, 4, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix + 0x10, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x14, 2, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix + 0x14, 2, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x18, 8, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix + 0x18, 8, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x20, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix + 0x20, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x21, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_prefix + 0x21, 1, 1, stream_context)) {
 			return 0;
 		}
 
@@ -4771,7 +4729,7 @@ int ls_LoadTownData(void* file)
 		record_index = 0;
 		record_cursor = (char*) (town_record_cursor + 0x1c);
 		do {
-			if (!ls_ReadVfsDataChecked(record_cursor, 8, 1, stream_context)) {
+			if (!ls_memread(record_cursor, 8, 1, stream_context)) {
 				return 0;
 			}
 			record_index++;
@@ -4780,7 +4738,7 @@ int ls_LoadTownData(void* file)
 #else
 		record_cursor = (char*) (town_record_cursor + 0x1c);
 		for (record_index = 0; record_index < 10; record_index++, record_cursor += 8) {
-			if (!ls_ReadVfsDataChecked(record_cursor, 8, 1, stream_context)) {
+			if (!ls_memread(record_cursor, 8, 1, stream_context)) {
 				return 0;
 			}
 		}
@@ -4789,24 +4747,24 @@ int ls_LoadTownData(void* file)
 		record_index = 0;
 		record_cursor = town_record_base + 0xb4;
 		do {
-			if (!ls_ReadVfsDataChecked(record_cursor, 8, 1, stream_context)) {
+			if (!ls_memread(record_cursor, 8, 1, stream_context)) {
 				return 0;
 			}
 			record_index++;
 			record_cursor += 8;
 		} while (record_index < 10);
 
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x104, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x104, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x105, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x105, 1, 1, stream_context)) {
 			return 0;
 		}
 
 		record_index = 0;
 		record_cursor = town_record_base + 0x108;
 		do {
-			if (!ls_ReadVfsDataChecked(record_cursor, 4, 1, stream_context)) {
+			if (!ls_memread(record_cursor, 4, 1, stream_context)) {
 				return 0;
 			}
 			record_index++;
@@ -4816,76 +4774,76 @@ int ls_LoadTownData(void* file)
 		record_index = 0;
 		record_cursor = town_record_base + 0x118;
 		do {
-			if (!ls_ReadVfsDataChecked(record_cursor, 4, 1, stream_context)) {
+			if (!ls_memread(record_cursor, 4, 1, stream_context)) {
 				return 0;
 			}
 			record_index++;
 			record_cursor += 4;
 		} while (record_index < 4);
 
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x128, 4, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x128, 4, 1, stream_context)) {
 			return 0;
 		}
 
 		record_index = 0;
 		record_cursor = town_record_base + 0x12c;
 		do {
-			if (!ls_ReadVfsDataChecked(record_cursor, 1, 1, stream_context)) {
+			if (!ls_memread(record_cursor, 1, 1, stream_context)) {
 				return 0;
 			}
 			record_index++;
 			record_cursor++;
 		} while (record_index < 0xb);
 
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x137, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x137, 1, 1, stream_context)) {
 			return 0;
 		}
 
 		record_index = 0;
 		record_cursor = town_record_base + 0x138;
 		do {
-			if (!ls_ReadVfsDataChecked(record_cursor, 1, 1, stream_context)) {
+			if (!ls_memread(record_cursor, 1, 1, stream_context)) {
 				return 0;
 			}
 			record_index++;
 			record_cursor++;
 		} while (record_index < 7);
 
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x13f, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x13f, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x140, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x140, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x141, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x141, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x142, 1, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x142, 1, 1, stream_context)) {
 			return 0;
 		}
 
 		record_index = 0;
 		record_cursor = town_record_base + 0x144;
 		do {
-			if (!ls_ReadVfsDataChecked(record_cursor, 0x12, 1, stream_context)) {
+			if (!ls_memread(record_cursor, 0x12, 1, stream_context)) {
 				return 0;
 			}
 			record_index++;
 			record_cursor += 0x12;
 		} while (record_index < 8);
 
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x1d4, 4, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x1d4, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x1d8, 4, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x1d8, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record_base + 0x1dc, 0xd0, 1, stream_context)) {
+		if (!ls_memread(town_record_base + 0x1dc, 0xd0, 1, stream_context)) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10037) {
-			if (!ls_ReadVfsDataChecked(town_record_base + 0x2ec, 8, 1, stream_context)) {
+			if (!ls_memread(town_record_base + 0x2ec, 8, 1, stream_context)) {
 				return 0;
 			}
 		}
@@ -4911,7 +4869,7 @@ int ls_LoadTownData(void* stream)
 
 	season_entry_count = 0x3e;
 	if (ls_FileVersion >= 0x10048) {
-		if (!ls_ReadVfsDataChecked(&season_entry_count, 4, 1, stream)) {
+		if (!ls_memread(&season_entry_count, 4, 1, stream)) {
 			return 0;
 		}
 	}
@@ -4924,16 +4882,16 @@ int ls_LoadTownData(void* stream)
 		char* season_header;
 
 		season_header = (char*) (season_cursor_or_text_index - 8);
-		if (!ls_ReadVfsDataChecked(season_header, 4, 1, stream)) {
+		if (!ls_memread(season_header, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(season_header + 4, 4, 1, stream)) {
+		if (!ls_memread(season_header + 4, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(season_header + 8, 4, 1, stream)) {
+		if (!ls_memread(season_header + 8, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(season_header + 0xc, 4, 1, stream)) {
+		if (!ls_memread(season_header + 0xc, 4, 1, stream)) {
 			return 0;
 		}
 
@@ -4944,37 +4902,37 @@ int ls_LoadTownData(void* stream)
 				char* season_entry;
 
 				season_entry = record_field_cursor - 8;
-				if (!ls_ReadVfsDataChecked(season_entry, 2, 1, stream)) {
+				if (!ls_memread(season_entry, 2, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 4, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 4, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 8, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 8, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 0xc, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 0xc, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 0x20, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 0x20, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 0x24, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 0x24, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 0x30, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 0x30, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 0x34, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 0x34, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 0x38, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 0x38, 4, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 0x3c, 2, 1, stream)) {
+				if (!ls_memread(season_entry + 0x3c, 2, 1, stream)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(season_entry + 0x2c, 4, 1, stream)) {
+				if (!ls_memread(season_entry + 0x2c, 4, 1, stream)) {
 					return 0;
 				}
 				i++;
@@ -4992,38 +4950,38 @@ int ls_LoadTownData(void* stream)
 
 		town_position_fields = (char*) (town_header_cursor - 8);
 		town_record = (char*) (town_header_cursor - 0x48);
-		if (!ls_ReadVfsDataChecked(town_position_fields - 0x40, 0x20, 1, stream)) {
+		if (!ls_memread(town_position_fields - 0x40, 0x20, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_position_fields, 8, 1, stream)) {
+		if (!ls_memread(town_position_fields, 8, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_position_fields + 8, 1, 1, stream)) {
+		if (!ls_memread(town_position_fields + 8, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_position_fields + 0xc, 4, 1, stream)) {
+		if (!ls_memread(town_position_fields + 0xc, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_position_fields + 0x10, 4, 1, stream)) {
+		if (!ls_memread(town_position_fields + 0x10, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_position_fields + 0x14, 2, 1, stream)) {
+		if (!ls_memread(town_position_fields + 0x14, 2, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_position_fields + 0x18, 8, 1, stream)) {
+		if (!ls_memread(town_position_fields + 0x18, 8, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_position_fields + 0x20, 1, 1, stream)) {
+		if (!ls_memread(town_position_fields + 0x20, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_position_fields + 0x21, 1, 1, stream)) {
+		if (!ls_memread(town_position_fields + 0x21, 1, 1, stream)) {
 			return 0;
 		}
 
 		i = 0;
 		record_field_cursor = (char*) (town_header_cursor + 0x1c);
 		do {
-			if (!ls_ReadVfsDataChecked(record_field_cursor, 8, 1, stream)) {
+			if (!ls_memread(record_field_cursor, 8, 1, stream)) {
 				return 0;
 			}
 			i++;
@@ -5033,24 +4991,24 @@ int ls_LoadTownData(void* stream)
 		i = 0;
 		record_field_cursor = town_record + 0xb4;
 		do {
-			if (!ls_ReadVfsDataChecked(record_field_cursor, 8, 1, stream)) {
+			if (!ls_memread(record_field_cursor, 8, 1, stream)) {
 				return 0;
 			}
 			i++;
 			record_field_cursor += 8;
 		} while (i < 10);
 
-		if (!ls_ReadVfsDataChecked(town_record + 0x104, 1, 1, stream)) {
+		if (!ls_memread(town_record + 0x104, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record + 0x105, 1, 1, stream)) {
+		if (!ls_memread(town_record + 0x105, 1, 1, stream)) {
 			return 0;
 		}
 
 		i = 0;
 		record_field_cursor = town_record + 0x108;
 		do {
-			if (!ls_ReadVfsDataChecked(record_field_cursor, 4, 1, stream)) {
+			if (!ls_memread(record_field_cursor, 4, 1, stream)) {
 				return 0;
 			}
 			i++;
@@ -5060,67 +5018,67 @@ int ls_LoadTownData(void* stream)
 		i = 0;
 		record_field_cursor = town_record + 0x118;
 		do {
-			if (!ls_ReadVfsDataChecked(record_field_cursor, 4, 1, stream)) {
+			if (!ls_memread(record_field_cursor, 4, 1, stream)) {
 				return 0;
 			}
 			i++;
 			record_field_cursor += 4;
 		} while (i < 4);
 
-		if (!ls_ReadVfsDataChecked(town_record + 0x128, 4, 1, stream)) {
+		if (!ls_memread(town_record + 0x128, 4, 1, stream)) {
 			return 0;
 		}
 
 		for (i = 0; i < 0xb; i++) {
-			if (!ls_ReadVfsDataChecked(town_record + 0x12c + i, 1, 1, stream)) {
+			if (!ls_memread(town_record + 0x12c + i, 1, 1, stream)) {
 				return 0;
 			}
 		}
 
-		if (!ls_ReadVfsDataChecked(town_record + 0x137, 1, 1, stream)) {
+		if (!ls_memread(town_record + 0x137, 1, 1, stream)) {
 			return 0;
 		}
 
 		for (i = 0; i < 7; i++) {
-			if (!ls_ReadVfsDataChecked(town_record + 0x138 + i, 1, 1, stream)) {
+			if (!ls_memread(town_record + 0x138 + i, 1, 1, stream)) {
 				return 0;
 			}
 		}
 
-		if (!ls_ReadVfsDataChecked(town_record + 0x13f, 1, 1, stream)) {
+		if (!ls_memread(town_record + 0x13f, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record + 0x140, 1, 1, stream)) {
+		if (!ls_memread(town_record + 0x140, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record + 0x141, 1, 1, stream)) {
+		if (!ls_memread(town_record + 0x141, 1, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record + 0x142, 1, 1, stream)) {
+		if (!ls_memread(town_record + 0x142, 1, 1, stream)) {
 			return 0;
 		}
 
 		i = 0;
 		record_field_cursor = town_record + 0x144;
 		do {
-			if (!ls_ReadVfsDataChecked(record_field_cursor, 0x12, 1, stream)) {
+			if (!ls_memread(record_field_cursor, 0x12, 1, stream)) {
 				return 0;
 			}
 			i++;
 			record_field_cursor += 0x12;
 		} while (i < 8);
 
-		if (!ls_ReadVfsDataChecked(town_record + 0x1d4, 4, 1, stream)) {
+		if (!ls_memread(town_record + 0x1d4, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record + 0x1d8, 4, 1, stream)) {
+		if (!ls_memread(town_record + 0x1d8, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(town_record + 0x1dc, 0xd0, 1, stream)) {
+		if (!ls_memread(town_record + 0x1dc, 0xd0, 1, stream)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x10037) {
-			if (!ls_ReadVfsDataChecked(town_record + 0x2ec, 8, 1, stream)) {
+			if (!ls_memread(town_record + 0x2ec, 8, 1, stream)) {
 				return 0;
 			}
 		}
@@ -5177,7 +5135,7 @@ int ls_LoadGameMatrices(void* stream_ctx)
 	}
 	for (j = 0; j < n; j++) {
 		for (i = 0; i < n; i++) {
-			if (ls_ReadVfsDataChecked(
+			if (ls_memread(
 					&((char*) spiel_DiplomacyRecords.gm_EntityRelationMatrix)[j * 0x300 + i],
 					1,
 					1,
@@ -5190,7 +5148,7 @@ int ls_LoadGameMatrices(void* stream_ctx)
 	if (ls_FileVersion >= 0x10036) {
 		for (j = 0; j < n; j++) {
 			for (i = 0; i < n; i++) {
-				if (ls_ReadVfsDataChecked(
+				if (ls_memread(
 						&((char*) spiel_DiplomacyDeltaStore.gm_RelationDeltaMatrix)[j * 0x300 + i],
 						1,
 						1,
@@ -5216,19 +5174,19 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 	int value;
 
 	value = 0;
-	if (!ls_ReadVfsDataChecked((void*) &sim_Globals.gm_CityStatsBuffer, 4, 1, (void*) stream)) {
+	if (!ls_memread((void*) &sim_Globals.gm_CityStatsBuffer, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0x4)), 4, 1, (void*) stream)) {
+	if (!ls_memread(&(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0x4)), 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0x8)), 4, 1, (void*) stream)) {
+	if (!ls_memread(&(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0x8)), 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0xc)), 4, 1, (void*) stream)) {
+	if (!ls_memread(&(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0xc)), 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(
+	if (!ls_memread(
 			(void*) ((int) &(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0xc)) + 0x4),
 			4,
 			1,
@@ -5236,7 +5194,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(
+	if (!ls_memread(
 			(void*) ((int) &(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0xc)) + 0x8),
 			4,
 			1,
@@ -5244,7 +5202,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(
+	if (!ls_memread(
 			(void*) ((int) &(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0xc)) + 0xc),
 			4,
 			1,
@@ -5252,7 +5210,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(
+	if (!ls_memread(
 			(void*) ((int) &(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0xc)) + 0x10),
 			4,
 			1,
@@ -5260,7 +5218,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(
+	if (!ls_memread(
 			(void*) ((int) &(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0xc)) + 0x14),
 			4,
 			1,
@@ -5268,92 +5226,92 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0x24)), 4, 1, (void*) stream)) {
+	if (!ls_memread(&(*(int*) ((char*) sim_Globals.gm_CityStatsBuffer + 0x24)), 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_CityPopulationSlope, 4, 1, (void*) stream)) {
+	if (!ls_memread(&gm_CityPopulationSlope, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) &sim_Globals.gm_LastCityPopTime, 4, 1, (void*) stream)) {
+	if (!ls_memread((void*) &sim_Globals.gm_LastCityPopTime, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &sim_Globals.gm_LastCityPopTime + 0x4), 2, 1, (void*) stream)) {
+	if (!ls_memread((void*) ((int) &sim_Globals.gm_LastCityPopTime + 0x4), 2, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &sim_Globals.gm_LastCityPopTime + 0x6), 4, 1, (void*) stream)) {
+	if (!ls_memread((void*) ((int) &sim_Globals.gm_LastCityPopTime + 0x6), 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &sim_Globals.gm_LastCityPopTime + 0xa), 4, 1, (void*) stream)) {
+	if (!ls_memread((void*) ((int) &sim_Globals.gm_LastCityPopTime + 0xa), 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_CityPopulation, 4, 1, (void*) stream)) {
+	if (!ls_memread(&gm_CityPopulation, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_TargetCityPopulation, 4, 1, (void*) stream)) {
+	if (!ls_memread(&gm_TargetCityPopulation, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState + 0x4, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState + 0x4, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState + 0x8, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState + 0x8, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState + 0xc, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState + 0xc, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState + 0x10, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState + 0x10, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState + 0x14, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState + 0x14, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState + 0x18, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState + 0x18, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState + 0x1c, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState + 0x1c, 4, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(sim_Globals.gm_DisasterState + 0x20, 4, 1, (void*) stream)) {
+	if (!ls_memread(sim_Globals.gm_DisasterState + 0x20, 4, 1, (void*) stream)) {
 		return 0;
 	}
 	for (entryIndex = 0; entryIndex < 16; entryIndex++) {
-		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].a, 4, 1, (void*) stream)) {
+		if (!ls_memread(&gm_CityHistorySamples[entryIndex].a, 4, 1, (void*) stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].b, 4, 1, (void*) stream)) {
+		if (!ls_memread(&gm_CityHistorySamples[entryIndex].b, 4, 1, (void*) stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].missing_residence_rate, 4, 1, (void*) stream)) {
+		if (!ls_memread(&gm_CityHistorySamples[entryIndex].missing_residence_rate, 4, 1, (void*) stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].d, 4, 1, (void*) stream)) {
+		if (!ls_memread(&gm_CityHistorySamples[entryIndex].d, 4, 1, (void*) stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].city_population, 4, 1, (void*) stream)) {
+		if (!ls_memread(&gm_CityHistorySamples[entryIndex].city_population, 4, 1, (void*) stream)) {
 			return 0;
 		}
 	}
-	if (!ls_ReadVfsDataChecked((void*) &sim_Globals.gm_RoundTaxStatHistory, 0x44, 1, (void*) stream)) {
+	if (!ls_memread((void*) &sim_Globals.gm_RoundTaxStatHistory, 0x44, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &sim_Globals.gm_RoundTaxStatHistory + 0x44), 0x44, 1, (void*) stream)) {
+	if (!ls_memread((void*) ((int) &sim_Globals.gm_RoundTaxStatHistory + 0x44), 0x44, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &sim_Globals.gm_RoundTaxStatHistory + 0x88), 0x44, 1, (void*) stream)) {
+	if (!ls_memread((void*) ((int) &sim_Globals.gm_RoundTaxStatHistory + 0x88), 0x44, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &sim_Globals.gm_RoundTaxStatHistory + 0xcc), 0x44, 1, (void*) stream)) {
+	if (!ls_memread((void*) ((int) &sim_Globals.gm_RoundTaxStatHistory + 0xcc), 0x44, 1, (void*) stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &sim_Globals.gm_RoundTaxStatHistory + 0x110), 0x44, 1, (void*) stream)) {
+	if (!ls_memread((void*) ((int) &sim_Globals.gm_RoundTaxStatHistory + 0x110), 0x44, 1, (void*) stream)) {
 		return 0;
 	}
 	for (entryIndex = 0; entryIndex < 8; entryIndex++) {
 		for (gridColumn = 0; gridColumn < 8; gridColumn++) {
-			if (!ls_ReadVfsDataChecked(
+			if (!ls_memread(
 					&((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid))[entryIndex][gridColumn].demand,
 					2,
 					1,
@@ -5361,7 +5319,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 				)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(
+			if (!ls_memread(
 					&((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid))[entryIndex][gridColumn].supply,
 					2,
 					1,
@@ -5369,7 +5327,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 				)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(
+			if (!ls_memread(
 					(char*) &((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid))[entryIndex][gridColumn] +
 						CRIME_GRID_PATROL_CANDIDATE_OFFSET,
 					1,
@@ -5378,7 +5336,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 				)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(
+			if (!ls_memread(
 					(char*) &((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid))[entryIndex][gridColumn] +
 						CRIME_GRID_SAVED_STATE_OFFSET,
 					4,
@@ -5416,75 +5374,75 @@ int ls_LoadActionsAndEvents(void* S)
 	int j;
 
 	he_FreeAllActions();
-	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, S)) {
+	if (!ls_memread(&cnt, 4, 1, S)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&c2, 4, 1, S)) {
+	if (!ls_memread(&c2, 4, 1, S)) {
 		return 0;
 	}
 	he_LastEventSlot = 0;
 	he_MaxActiveEventIndex = 0;
 	for (he_State.he_ActiveActionCount = 0; he_State.he_ActiveActionCount < cnt; he_State.he_ActiveActionCount++) {
 		action = &he_State.he_ActionSlots[he_State.he_ActiveActionCount];
-		if (!ls_ReadVfsDataChecked(&action->kind, 1, 1, S)) {
+		if (!ls_memread(&action->kind, 1, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&action->serial, 4, 1, S)) {
+		if (!ls_memread(&action->serial, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&action->house, 2, 1, S)) {
+		if (!ls_memread(&action->house, 2, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&action->owner, 4, 1, S)) {
+		if (!ls_memread(&action->owner, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&action->target_entity_id, 4, 1, S)) {
+		if (!ls_memread(&action->target_entity_id, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(action->request_params, 0x30, 1, S)) {
+		if (!ls_memread(action->request_params, 0x30, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(action->position, 0x0e, 1, S)) {
+		if (!ls_memread(action->position, 0x0e, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(action->due_time, 0x0e, 1, S)) {
+		if (!ls_memread(action->due_time, 0x0e, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(action->last_update_time, 0x0e, 1, S)) {
+		if (!ls_memread(action->last_update_time, 0x0e, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&action->action_state, 4, 1, S)) {
+		if (!ls_memread(&action->action_state, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&action->flags, 1, 1, S)) {
+		if (!ls_memread(&action->flags, 1, 1, S)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x1002f) {
 			for (j = 0; j < 8; j++) {
-				if (!ls_ReadVfsDataChecked(&action->actor_entity_ids[j], 4, 1, S)) {
+				if (!ls_memread(&action->actor_entity_ids[j], 4, 1, S)) {
 					return 0;
 				}
 			}
 		}
 		action->data = 0;
 		action->data_size = 0;
-		if (!ls_ReadVfsDataChecked(&action->data_size, 4, 1, S)) {
+		if (!ls_memread(&action->data_size, 4, 1, S)) {
 			return 0;
 		}
 		if (action->data_size != 0) {
 			action->data = m_alloc(0x400, "messagebox");
-			if (!ls_ReadVfsDataChecked(action->data, action->data_size, 1, S)) {
+			if (!ls_memread(action->data, action->data_size, 1, S)) {
 				return 0;
 			}
 		}
 		if (action->kind == 12) {
-			if (!ls_ReadVfsDataChecked(action->request_payload, c2, 1, S)) {
+			if (!ls_memread(action->request_payload, c2, 1, S)) {
 				return 0;
 			}
 			*(void**) (action->request_payload + 0x10) = m_alloc(0x58, "f3_alwin_t:d");
 		}
 		else if (action->kind == 13) {
-			if (!ls_ReadVfsDataChecked(action->request_payload, c2, 1, S)) {
+			if (!ls_memread(action->request_payload, c2, 1, S)) {
 				return 0;
 			}
 			*(int*) (action->request_payload + 0x10) = -1;
@@ -5493,7 +5451,7 @@ int ls_LoadActionsAndEvents(void* S)
 			}
 		}
 		else {
-			if (!ls_ReadVfsDataChecked(action->request_payload, c2, 1, S)) {
+			if (!ls_memread(action->request_payload, c2, 1, S)) {
 				return 0;
 			}
 		}
@@ -5502,50 +5460,50 @@ int ls_LoadActionsAndEvents(void* S)
 		}
 	}
 	he_LastEventSlot = he_State.he_ActiveActionCount;
-	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, S)) {
+	if (!ls_memread(&cnt, 4, 1, S)) {
 		return 0;
 	}
 	for (i = 0; i < cnt; i++) {
 		he_State.he_EventDeals[i].id = 0;
-		if (!ls_ReadVfsDataChecked(&he_State.he_EventDeals[i].id, 4, 1, S)) {
+		if (!ls_memread(&he_State.he_EventDeals[i].id, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&he_State.he_EventDeals[i].state, 1, 1, S)) {
+		if (!ls_memread(&he_State.he_EventDeals[i].state, 1, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&he_State.he_EventDeals[i].has_amount, 4, 1, S)) {
+		if (!ls_memread(&he_State.he_EventDeals[i].has_amount, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&he_State.he_EventDeals[i].owner, 4, 1, S)) {
+		if (!ls_memread(&he_State.he_EventDeals[i].owner, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&he_State.he_EventDeals[i].amount, 4, 1, S)) {
+		if (!ls_memread(&he_State.he_EventDeals[i].amount, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&he_State.he_EventDeals[i].pos, 0x0e, 1, S)) {
+		if (!ls_memread(&he_State.he_EventDeals[i].pos, 0x0e, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(he_State.he_EventDeals[i].name, 0x80, 1, S)) {
+		if (!ls_memread(he_State.he_EventDeals[i].name, 0x80, 1, S)) {
 			return 0;
 		}
 	}
-	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, S)) {
+	if (!ls_memread(&cnt, 4, 1, S)) {
 		return 0;
 	}
 	for (j = 0; j < cnt; j++) {
-		if (!ls_ReadVfsDataChecked(&he_ApEvents[j].lifetime, 1, 1, S)) {
+		if (!ls_memread(&he_ApEvents[j].lifetime, 1, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&he_ApEvents[j].subject_slot_index, 4, 1, S)) {
+		if (!ls_memread(&he_ApEvents[j].subject_slot_index, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&he_ApEvents[j].health_delta, 4, 1, S)) {
+		if (!ls_memread(&he_ApEvents[j].health_delta, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&he_ApEvents[j].currency_delta, 4, 1, S)) {
+		if (!ls_memread(&he_ApEvents[j].currency_delta, 4, 1, S)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(he_ApEvents[j].name, 0x40, 1, S)) {
+		if (!ls_memread(he_ApEvents[j].name, 0x40, 1, S)) {
 			return 0;
 		}
 	}
@@ -5561,7 +5519,7 @@ void gm_AddTime(void*, int, int, int);
 /* ADDRESS: GOLD 0x00520030 */
 /* ADDRESS: GOLDDETL 0x0050e290 */
 /* ADDRESS: GOLDDE 0x00520000 */
-int ls_LoadCutscenes(void* saveStream)
+int ls_LoadCuts(void* saveStream)
 {
 	char legacyStateBuffer[0x1000];
 	CUTSCENE_SLOT_RECORD* cutsceneRecord;
@@ -5569,7 +5527,7 @@ int ls_LoadCutscenes(void* saveStream)
 	int cutsceneIndex;
 	int participantIndex;
 
-	if (!ls_ReadVfsDataChecked(&savedCutsceneCount, 4, 1, saveStream)) {
+	if (!ls_memread(&savedCutsceneCount, 4, 1, saveStream)) {
 		return 0;
 	}
 	cutsceneIndex = 0;
@@ -5578,42 +5536,42 @@ int ls_LoadCutscenes(void* saveStream)
 	}
 	cutsceneRecord = (CUTSCENE_SLOT_RECORD*) cut_Cutscenes;
 	for (; cutsceneIndex < savedCutsceneCount; cutsceneIndex++, cutsceneRecord++) {
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->cutscene_id, 4, 1, saveStream)) {
+		if (!ls_memread(&cutsceneRecord->cutscene_id, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->type, 1, 1, saveStream)) {
+		if (!ls_memread(&cutsceneRecord->type, 1, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->field14, 4, 1, saveStream)) {
+		if (!ls_memread(&cutsceneRecord->field14, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->field26, 1, 1, saveStream)) {
+		if (!ls_memread(&cutsceneRecord->field26, 1, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->participant_count, 1, 1, saveStream)) {
+		if (!ls_memread(&cutsceneRecord->participant_count, 1, 1, saveStream)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x10059) {
-			if (!ls_ReadVfsDataChecked(&cutsceneRecord->participant_entity_ids[0], 4, 0x10, saveStream)) {
+			if (!ls_memread(&cutsceneRecord->participant_entity_ids[0], 4, 0x10, saveStream)) {
 				return 0;
 			}
 		}
 		else {
-			if (!ls_ReadVfsDataChecked(legacyStateBuffer, 0x40, 0x10, saveStream)) {
+			if (!ls_memread(legacyStateBuffer, 0x40, 0x10, saveStream)) {
 				return 0;
 			}
 			for (participantIndex = 0; participantIndex < 16; participantIndex++) {
 				cutsceneRecord->participant_entity_ids[participantIndex] = ((int*) legacyStateBuffer)[participantIndex];
 			}
 		}
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->field74, 1, 1, saveStream)) {
+		if (!ls_memread(&cutsceneRecord->field74, 1, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->field7c[0], 0x98, 1, saveStream)) {
+		if (!ls_memread(&cutsceneRecord->field7c[0], 0x98, 1, saveStream)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x1003f) {
-			if (!ls_ReadVfsDataChecked(&cutsceneRecord->saved_game_time[0], 0xe, 1, saveStream)) {
+			if (!ls_memread(&cutsceneRecord->saved_game_time[0], 0xe, 1, saveStream)) {
 				return 0;
 			}
 		}
@@ -5622,7 +5580,7 @@ int ls_LoadCutscenes(void* saveStream)
 			gm_AddTime(&cutsceneRecord->saved_game_time[0], cutsceneIndex + 1, 0, 0);
 		}
 		if (ls_FileVersion >= 0x10040) {
-			if (!ls_ReadVfsDataChecked(&cutsceneRecord->field0c, 4, 1, saveStream)) {
+			if (!ls_memread(&cutsceneRecord->field0c, 4, 1, saveStream)) {
 				return 0;
 			}
 		}
@@ -5637,40 +5595,35 @@ int ls_LoadCutscenes(void* saveStream)
 /* ADDRESS: GOLD 0x00520230 */
 /* ADDRESS: GOLDDETL 0x0050e490 */
 /* ADDRESS: GOLDDE 0x00520200 */
-int ls_LoadHistoryState(void* file)
+int ls_LoadHistory(void* file)
 {
 	int savedRelativeOffset;
 	int entryIndex;
 	int pairIndex;
 
-	if (!ls_ReadVfsDataChecked(&(*(unsigned char*) &hst_HistoryTextActive), 1, 1, file)) {
+	if (!ls_memread(&(*(unsigned char*) &hst_HistoryTextActive), 1, 1, file)) {
 		return 0;
 	}
 	hst_LoadHistoryText();
-	if (!ls_ReadVfsDataChecked(&savedRelativeOffset, 4, 1, file)) {
+	if (!ls_memread(&savedRelativeOffset, 4, 1, file)) {
 		return 0;
 	}
 	hst_HistoryTextCursor = hst_HistoryTextBase + savedRelativeOffset;
-	if (!ls_ReadVfsDataChecked(&savedRelativeOffset, 4, 1, file)) {
+	if (!ls_memread(&savedRelativeOffset, 4, 1, file)) {
 		return 0;
 	}
 	hst_DueEventReadOffset = hst_DueEventStartOffset + savedRelativeOffset;
 	for (entryIndex = 0; entryIndex < 16; entryIndex++) {
-		if (!ls_ReadVfsDataChecked(
-				&((unsigned char*) hst_text_Storage.hst_EventHistoryFlags)[entryIndex],
-				1,
-				1,
-				file
-			)) {
+		if (!ls_memread(&((unsigned char*) hst_text_Storage.hst_EventHistoryFlags)[entryIndex], 1, 1, file)) {
 			return 0;
 		}
 	}
 	for (entryIndex = 0; entryIndex < 4; entryIndex++) {
-		if (!ls_ReadVfsDataChecked(&((Group*) hst_text_Storage.hst_HistoryGroups)[entryIndex].enabled, 4, 1, file)) {
+		if (!ls_memread(&((Group*) hst_text_Storage.hst_HistoryGroups)[entryIndex].enabled, 4, 1, file)) {
 			return 0;
 		}
 		for (pairIndex = 0; pairIndex < 8; pairIndex++) {
-			if (!ls_ReadVfsDataChecked(
+			if (!ls_memread(
 					&((Group*) hst_text_Storage.hst_HistoryGroups)[entryIndex].pairs[pairIndex].entity_id,
 					4,
 					1,
@@ -5678,7 +5631,7 @@ int ls_LoadHistoryState(void* file)
 				)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(
+			if (!ls_memread(
 					&((Group*) hst_text_Storage.hst_HistoryGroups)[entryIndex].pairs[pairIndex].context_index,
 					4,
 					1,
@@ -5716,7 +5669,7 @@ int ls_LoadCommandQueue(void* queueStream)
 	for (record_cursor = (char*) command_FrontStore.cm_CommandQueuePool + 0x91;
 		 (int) record_cursor < (int) command_FrontStore.cm_CommandQueuePool + 0x132091;
 		 record_cursor += 0x99) {
-		if (!ls_ReadVfsDataChecked(record_cursor - 0x91, 0x99, 1, queueStream)) {
+		if (!ls_memread(record_cursor - 0x91, 0x99, 1, queueStream)) {
 			goto read_failed;
 		}
 		if (*(int*) record_cursor == -1) {
@@ -5734,7 +5687,7 @@ int ls_LoadCommandQueue(void* queueStream)
 				(int) &((CMD_QUEUE_NODE_99*) command_FrontStore.cm_CommandQueuePool)[*(int*) (record_cursor + 4)];
 		}
 	}
-	if (!ls_ReadVfsDataChecked(&stored_index_or_count, 4, 1, queueStream)) {
+	if (!ls_memread(&stored_index_or_count, 4, 1, queueStream)) {
 	read_failed:
 		return 0;
 	}
@@ -5746,7 +5699,7 @@ int ls_LoadCommandQueue(void* queueStream)
 			(char*) &((CMD_QUEUE_NODE_99*) command_FrontStore.cm_CommandQueuePool)[stored_index_or_count];
 	}
 	entry_index = 0;
-	if (!ls_ReadVfsDataChecked(&stored_index_or_count, 4, 1, queueStream)) {
+	if (!ls_memread(&stored_index_or_count, 4, 1, queueStream)) {
 		return 0;
 	}
 	if (stored_index_or_count == -1) {
@@ -5766,7 +5719,7 @@ int ls_LoadCommandQueue(void* queueStream)
 	}
 	if (stored_index_or_count > 0) {
 		for (; entry_index < stored_index_or_count; entry_index++) {
-			if (!ls_ReadVfsDataChecked(&command_StatusBlock.cm_ClientPacketPool[entry_index], 0x99, 1, queueStream)) {
+			if (!ls_memread(&command_StatusBlock.cm_ClientPacketPool[entry_index], 0x99, 1, queueStream)) {
 				return 0;
 			}
 			if ((int) command_StatusBlock.cm_ClientPacketPool[entry_index].prev == -1) {
@@ -5788,7 +5741,7 @@ int ls_LoadCommandQueue(void* queueStream)
 		}
 	}
 	entry_index = 0;
-	if (!ls_ReadVfsDataChecked(&stored_index_or_count, 4, 1, queueStream)) {
+	if (!ls_memread(&stored_index_or_count, 4, 1, queueStream)) {
 		return 0;
 	}
 	if (stored_index_or_count == -1) {
@@ -5797,33 +5750,33 @@ int ls_LoadCommandQueue(void* queueStream)
 	else {
 		command_StatusBlock.cm_ClientPacketQueueHead = &command_StatusBlock.cm_ClientPacketPool[stored_index_or_count];
 	}
-	if (!ls_ReadVfsDataChecked(&command_StatusBlock.cm_CommandTick, 4, 1, queueStream)) {
+	if (!ls_memread(&command_StatusBlock.cm_CommandTick, 4, 1, queueStream)) {
 		return 0;
 	}
 	stored_index_or_count = (ls_FileVersion >= 0x1003c) ? 0x8000 : 0x2000;
 	if (entry_index < stored_index_or_count) {
 		for (record_cursor = (char*) command_StatusBlock.cm_CommandStatusQueue; entry_index < stored_index_or_count;
 			 entry_index++, record_cursor += 0xa) {
-			if (!ls_ReadVfsDataChecked(record_cursor, 0xa, 1, queueStream)) {
+			if (!ls_memread(record_cursor, 0xa, 1, queueStream)) {
 				return 0;
 			}
 		}
 		entry_index = 0;
 	}
-	if (!ls_ReadVfsDataChecked(&command_StatusBlock.cm_CommandSyncStart, 4, 1, queueStream)) {
+	if (!ls_memread(&command_StatusBlock.cm_CommandSyncStart, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&command_FrontStore.cm_CommandSyncEnd, 4, 1, queueStream)) {
+	if (!ls_memread(&command_FrontStore.cm_CommandSyncEnd, 4, 1, queueStream)) {
 		return 0;
 	}
 	cm_LastEntityId = entry_index;
-	if (!ls_ReadVfsDataChecked(&cm_LastEntityId, 4, 1, queueStream)) {
+	if (!ls_memread(&cm_LastEntityId, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&cm_LastBuildingId, 4, 1, queueStream)) {
+	if (!ls_memread(&cm_LastBuildingId, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&cm_LastObjectId, 4, 1, queueStream)) {
+	if (ls_memread(&cm_LastObjectId, 4, 1, queueStream)) {
 		return 1;
 	}
 	return 0;
@@ -5837,7 +5790,7 @@ int ls_LoadTabAndWeatherState(void* stream)
 {
 	int hourIndex;
 
-	if (ls_ReadVfsDataChecked(
+	if (ls_memread(
 			&(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_mode,
 			4,
 			1,
@@ -5846,7 +5799,7 @@ int ls_LoadTabAndWeatherState(void* stream)
 		return 0;
 	}
 	for (hourIndex = 0; hourIndex < 24; hourIndex++) {
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4))
 					 .samples.weather_effect_strength_by_hour[hourIndex],
 				4,
@@ -5855,7 +5808,7 @@ int ls_LoadTabAndWeatherState(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4))
 					 .samples.weather_variant_by_hour[hourIndex],
 				4,
@@ -5864,7 +5817,7 @@ int ls_LoadTabAndWeatherState(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4))
 					 .samples.wave_sine_samples[hourIndex],
 				4,
@@ -5873,7 +5826,7 @@ int ls_LoadTabAndWeatherState(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4))
 					 .samples.wave_cosine_samples[hourIndex],
 				4,
@@ -5923,7 +5876,7 @@ unsigned int ls_ID2Ptr(void)
 	gm_CityEntity = (void*) gm_LookupEntityRecordById((unsigned int) gm_CityEntity);
 	if (gm_CityEntity == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x1016,
 			"ls_ID2Ptr(): Stadtspieler Id not found",
@@ -5974,7 +5927,7 @@ unsigned int ls_ID2Ptr(void)
 					*(int*) (record_cursor + 6)
 				)) {
 #if !defined(REBREW_SERVERDE)
-				LogMessageInternal(
+				err_DoLog(
 					"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 					0x1050,
 					"ls_ID2Ptr(): Houston, wir haben ein Problem...",
@@ -6159,7 +6112,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 		}
 	}
 	savedContext = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	for (i = 0; i < 0x400; i++) {
 		action = &he_State.he_ActionSlots[i];
 		if (action->kind) {
@@ -6173,9 +6126,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 					if (action->kind == 0x11) {
 						*((unsigned char*) action + 0xf0) &= 0xef;
 					}
-					(*(volatile void (**)(char*))(action->kind * 4 + he_State.he_EventDispatchHandlers))(
-						(char*) action
-					);
+					(*(volatile void (**)(char*))(action->kind * 4 + he_State.he_RunFunc))((char*) action);
 					gm_InWorldHud = 0;
 					action->action_state = saved_state;
 				}
@@ -6209,7 +6160,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 			}
 		}
 	}
-	d3_SelectSceneContext(savedContext, 0);
+	d3_SelectUniverse(savedContext, 0);
 	for (i = 0; i < 0x100; i++) {
 		if (he_State.he_EventDeals[i].id != 0) {
 			he_State.he_EventDeals[i].id = he_StartHandlungSearch(1, 1, he_State.he_EventDeals[i].id);
@@ -6242,139 +6193,109 @@ unsigned int gm_RebuildLoadedReferences(void)
 
 #if defined(REBREW_SERVER)
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
-/* Canonical definition lives in game/spiel_c/gm_NextEntityQueryMatch.c. */
+/* gm_fn_Objekt is defined in game/spiel.c. */
 
 /* ADDRESS: SERVER 0x10014260 */
 /* ADDRESS: SERVERDE 0x10012f20 */
-int srv_RecvGame(void)
+int ls_RecvGame(void)
 {
 	void* file_handle;
 	int load_status;
 	char* entity_state_ptr;
 
-	file_handle = vfs_OpenStream(
+	file_handle = vfs_mopen(
 		(unsigned char*) srv_DownloadState.buffer,
 		srv_DownloadState.total_size,
 		s_gzip_mode_rb
 	); /* shortcut: integer buffer view; type after download-state ownership review. */
 	if (file_handle == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
-			0x11fe,
-			"ls_RecvGame(): Can\'t open File",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x11fe, "ls_RecvGame(): Can\'t open File", 1);
 #endif
-		m_FreeTracked((void*) g_recv_game_buffer);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
-	ls_LoadSavegameHeader(file_handle, (char*) g_save_info);
+	ls_LoadHeader(file_handle, (char*) g_save_info);
 	if (((g_save_info[1] & 2) == 0) || (0x1005a < g_save_info[0]) || (g_save_info[0] < 0x10013)) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
-			0x120a,
-			"srv_RecvGame(): Can\'t load Counter",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x120a, "srv_RecvGame(): Can\'t load Counter", 1);
 #endif
-		CloseVfsStream(file_handle);
-		m_FreeTracked((void*) g_recv_game_buffer);
+		vfs_fclose(file_handle);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
 	*(int*) &gm_CityEntity = 0;
-	if (ls_ReadVfsDataChecked((void*) &gm_NextEntityId, 4, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &cm_NextActionChainId, 4, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &(*(int*) (&gm_ClockTimestampNow)), 0xe, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &gm_ActiveTownIndex, 1, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &gm_CityEntity, 4, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &gm_NextNonHumanFamilyId, 4, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &gm_ActiveCharacterCount, 4, 1, file_handle) == 0) {
+	if (ls_memread((void*) &gm_NextEntityId, 4, 1, file_handle) == 0 ||
+		ls_memread((void*) &cm_NextActionChainId, 4, 1, file_handle) == 0 ||
+		ls_memread((void*) &(*(int*) (&gm_ClockTimestampNow)), 0xe, 1, file_handle) == 0 ||
+		ls_memread((void*) &gm_ActiveTownIndex, 1, 1, file_handle) == 0 ||
+		ls_memread((void*) &gm_CityEntity, 4, 1, file_handle) == 0 ||
+		ls_memread((void*) &gm_NextNonHumanFamilyId, 4, 1, file_handle) == 0 ||
+		ls_memread((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0 ||
+		ls_memread((void*) &gm_ActiveCharacterCount, 4, 1, file_handle) == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
-			0x121e,
-			"srv_RecvGame(): Can\'t load Counter",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x121e, "srv_RecvGame(): Can\'t load Counter", 1);
 #endif
-		CloseVfsStream(file_handle);
-		m_FreeTracked((void*) g_recv_game_buffer);
+		vfs_fclose(file_handle);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
-	ls_ReadVfsDataChecked((void*) &g_saved_dynasty_field, 4, 1, file_handle);
-	ls_ReadVfsDataChecked((void*) &ls_SaveSessionState, 0x18, 1, file_handle);
+	ls_memread((void*) &g_saved_dynasty_field, 4, 1, file_handle);
+	ls_memread((void*) &ls_SaveSessionState, 0x18, 1, file_handle);
 	if (ls_FileVersion >= 0x10030) {
-		ls_ReadVfsDataChecked((void*) &cut_ServerNextCutsceneId, 4, 1, file_handle);
+		ls_memread((void*) &cut_ServerNextCutsceneId, 4, 1, file_handle);
 	}
 	if (ls_FileVersion >= 0x1003d) {
-		ls_ReadVfsDataChecked((void*) &cm_NextCrimeId, 4, 1, file_handle);
+		ls_memread((void*) &cm_NextCrimeId, 4, 1, file_handle);
 	}
 	else {
 		cm_NextCrimeId = 1000000;
 	}
-	load_status = ls_LoadExistingEntities(file_handle);
+	load_status = ls_LoadObjects(file_handle);
 	if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
-			0x1234,
-			"srv_RecvGame(): Can\'t load Objects",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x1234, "srv_RecvGame(): Can\'t load Objects", 1);
 #endif
-		CloseVfsStream(file_handle);
-		m_FreeTracked((void*) g_recv_game_buffer);
+		vfs_fclose(file_handle);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
 	load_status = ls_LoadBuildingEntityState(file_handle);
 	if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
-			0x123d,
-			"LoadGame(): Can\'t load Buildings",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x123d, "LoadGame(): Can\'t load Buildings", 1);
 #endif
-		CloseVfsStream(file_handle);
-		m_FreeTracked((void*) g_recv_game_buffer);
+		vfs_fclose(file_handle);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
 	load_status = ls_LoadDynamicEntities(file_handle);
 	if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x1246,
 			"srv_RecvGame(): Can\'t load Dynasties",
 			1
 		);
 #endif
-		CloseVfsStream(file_handle);
-		m_FreeTracked((void*) g_recv_game_buffer);
+		vfs_fclose(file_handle);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
 	load_status = ls_LoadEntities(file_handle);
 	if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
-			0x124f,
-			"srv_RecvGame(): Can\'t load Players",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x124f, "srv_RecvGame(): Can\'t load Players", 1);
 #endif
-		CloseVfsStream(file_handle);
-		m_FreeTracked((void*) g_recv_game_buffer);
+		vfs_fclose(file_handle);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
@@ -6388,15 +6309,10 @@ int srv_RecvGame(void)
 	load_status = ls_LoadTownData(file_handle);
 	if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
-			0x125b,
-			"srv_RecvGame(): Can\'t load Towns",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x125b, "srv_RecvGame(): Can\'t load Towns", 1);
 #endif
-		CloseVfsStream(file_handle);
-		m_FreeTracked((void*) g_recv_game_buffer);
+		vfs_fclose(file_handle);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
@@ -6404,33 +6320,33 @@ int srv_RecvGame(void)
 		load_status = amt_fio_LoadAemter(file_handle, ls_FileVersion);
 		if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 				0x1266,
 				"srv_RecvGame(): Can\'t load Aemter",
 				1
 			);
 #endif
-			CloseVfsStream(file_handle);
+			vfs_fclose(file_handle);
 			return 0;
 		}
 	}
 	load_status = ls_ID2Ptr();
 	if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x126f,
 			"srv_RecvGame(): Can\'t convert IDs to Pointers",
 			1
 		);
 #endif
-		CloseVfsStream(file_handle);
-		m_FreeTracked((void*) g_recv_game_buffer);
+		vfs_fclose(file_handle);
+		m_free_debug((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
-	CloseVfsStream(file_handle);
+	vfs_fclose(file_handle);
 	return 1;
 }
 #else
@@ -6463,17 +6379,17 @@ int ls_SendGame(char* save_path)
 		return 0;
 	}
 	vfs_fseek(save_stream, 0, 2);
-	save_size = vfs_TellStream(save_stream);
+	save_size = vfs_ftell(save_stream);
 	transfer_size = (save_size / SAVE_TRANSFER_CHUNK_BYTES + 1) * SAVE_TRANSFER_CHUNK_BYTES;
 	vfs_fseek(save_stream, 0, 0);
 	save_buffer = m_alloc(transfer_size, "ls_SendGame");
 	if (save_buffer == 0) {
-		CloseVfsStream(save_stream);
+		vfs_fclose(save_stream);
 		return 0;
 	}
-	if (vfs_ReadData(save_buffer, save_size, 1, save_stream) == -1) {
-		m_FreeTracked(save_buffer);
-		CloseVfsStream(save_stream);
+	if (vfs_fread(save_buffer, save_size, 1, save_stream) == -1) {
+		m_free_debug(save_buffer);
+		vfs_fclose(save_stream);
 		return 0;
 	}
 	cm_RequestSendGameHeader(transfer_size);
@@ -6494,14 +6410,14 @@ int ls_SendGame(char* save_path)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	m_FreeTracked(save_buffer);
-	CloseVfsStream(save_stream);
+	m_free_debug(save_buffer);
+	vfs_fclose(save_stream);
 	return 1;
 }
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-/* Client counterpart of srv_RecvGame: waits until the downloaded savegame
+/* Client counterpart of ls_RecvGame: waits until the downloaded savegame
  * (cm_LoadBuf, cm_LoadBufSize bytes) is complete, then loads it from memory. */
 /* ADDRESS: GOLDTL 0x00525b40 */
 /* ADDRESS: GOLD 0x00520bb0 */
@@ -6519,66 +6435,62 @@ int ls_WaitAndLoadNetSave(void)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	f = vfs_OpenStream((unsigned char*) command_StatusBlock.cm_LoadBuf, command_FrontStore.cm_LoadBufSize, "rb");
+	f = vfs_mopen((unsigned char*) command_StatusBlock.cm_LoadBuf, command_FrontStore.cm_LoadBufSize, "rb");
 	if (f == 0) {
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	gm_CityEntity = 0;
-	ls_LoadSavegameHeader(f, (char*) hdr);
+	ls_LoadHeader(f, (char*) hdr);
 	if (!(hdr[1] & 2) || hdr[0] > 0x1005a) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&gm_ClockTimestampNow, 0xe, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&gm_NextNonHumanFamilyId, 4, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, f) == 0 ||
-		ls_ReadVfsDataChecked(&gm_ActiveCharacterCount, 4, 1, f) == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+	if (ls_memread(&gm_NextEntityId, 4, 1, f) == 0 || ls_memread(&he_NextEventSerial, 4, 1, f) == 0 ||
+		ls_memread(&gm_ClockTimestampNow, 0xe, 1, f) == 0 || ls_memread(&gm_ActiveTownIndex, 1, 1, f) == 0 ||
+		ls_memread(&gm_CityEntity, 4, 1, f) == 0 || ls_memread(&gm_NextNonHumanFamilyId, 4, 1, f) == 0 ||
+		ls_memread(&gm_CurrentHumanFamilyCount, 4, 1, f) == 0 || ls_memread(&gm_ActiveCharacterCount, 4, 1, f) == 0) {
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	app_RuntimeRecords.gm_SyncGameTime = gm_ClockTimestampNow;
-	ls_ReadVfsDataChecked(&g_6f1bcc, 4, 1, f);
-	ls_ReadVfsDataChecked(&ai_NextTurnEntityIndex, 0x18, 1, f);
+	ls_memread(&g_6f1bcc, 4, 1, f);
+	ls_memread(&ai_NextTurnEntityIndex, 0x18, 1, f);
 	if (ls_FileVersion >= 0x10030) {
-		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, f);
+		ls_memread(&cut_NextCutsceneId, 4, 1, f);
 	}
 	if (ls_FileVersion >= 0x1003d) {
-		ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, f);
+		ls_memread(&cm_LastCrimeId, 4, 1, f);
 	}
 	else {
 		cm_LastCrimeId = 1000000;
 	}
-	if (ls_LoadExistingEntities(f) == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+	if (ls_LoadObjects(f) == 0) {
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_LoadClientBuildingEntityState(f) == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_LoadDynamicEntities(f) == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_LoadEntities(f) == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
@@ -6589,31 +6501,31 @@ int ls_WaitAndLoadNetSave(void)
 		}
 	}
 	if (ls_LoadTownData(f) == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10045 && amt_fio_LoadAemter(f, ls_FileVersion) == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (!(hdr[1] & 4) && d3_LoadSceneAndTerrain(f) == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
 	if (gm_RebuildLoadedReferences() == 0) {
-		CloseVfsStream(f);
-		m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+		vfs_fclose(f);
+		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
-	CloseVfsStream(f);
-	m_FreeTracked(command_StatusBlock.cm_LoadBuf);
+	vfs_fclose(f);
+	m_free_debug(command_StatusBlock.cm_LoadBuf);
 	command_StatusBlock.cm_LoadBuf = 0;
 	return 1;
 }

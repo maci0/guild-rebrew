@@ -107,8 +107,8 @@
         "sb_LoadLocalizedSampleBank",
         "msx_StartMusicIfAllowed",
         "cut_StartSceneCutscene",
-        "d3_BlendSceneLightingPreset",
-        "d3_InterpolateSceneFog",
+        "d3_SetLightSet",
+        "d3_SetFogSet",
         "d3_InitSkyLayer",
         "evt_StartGfxScript",
         "cut_WaitForTimeoutOrInput"
@@ -212,7 +212,7 @@
         "d3_DestroySceneRain",
         "cut_CleanupCutscene",
         "d3snd_StopTrackedVoices",
-        "sb_ReleaseSampleBank",
+        "sb_UnloadSampleBank",
         "msx_RestoreMusicIfAllowed",
         "main_ExitToFrameHandler"
       ],
@@ -234,7 +234,7 @@
         "d3_DestroySceneRain",
         "cut_CleanupCutscene",
         "d3snd_StopTrackedVoices",
-        "sb_ReleaseSampleBank",
+        "sb_UnloadSampleBank",
         "msx_RestoreMusicIfAllowed",
         "gm_LiquidateEntityAssets"
       ],

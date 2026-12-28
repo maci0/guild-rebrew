@@ -8,19 +8,19 @@
   "summary": "Connections between client and server, the search for servers on the local network and the buffer that moves the savegame.",
   "sources": [
     {
-      "function": "nt_ConnectTcp",
+      "function": "nt_InitTCP",
       "module": "GOLDTL",
       "va": "0x00420db0",
       "basis": "source"
     },
     {
-      "function": "nt_InitBroadcastSocket",
+      "function": "bc_Init",
       "module": "GOLDTL",
       "va": "0x00402220",
       "basis": "source"
     },
     {
-      "function": "nt_ListenForServerAnnouncements",
+      "function": "bc_LookupServer",
       "module": "GOLDTL",
       "va": "0x00402370",
       "basis": "source"
@@ -70,7 +70,7 @@
     {
       "id": "net-client-connection",
       "label": "Client TCP connection to the server",
-      "doc": "The game client's single TCP connection to the game server. nt_ConnectTcp opens it at game start, nt_Recv and nt_FlushSend close it on a socket error or when the server closes, and nt_CloseClientConnection closes it at shutdown.",
+      "doc": "The game client's single TCP connection to the game server. nt_InitTCP opens it at game start, nt_Recv and nt_Send close it on a socket error or when the server closes, and nt_Exit closes it at shutdown.",
       "machine": "net-client-connection"
     },
     {
@@ -88,7 +88,7 @@
     {
       "id": "net-download-state",
       "label": "Server download state",
-      "doc": "The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
+      "doc": "The server's buffer for the savegame travelling from the host to the other clients. srv_LoadBuf fills it from the host's upload, ls_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
       "machine": "net-download-state"
     }
   ],

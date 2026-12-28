@@ -186,7 +186,7 @@ stateDiagram-v2
 | `d2_BindQuadVertexBuffer` | C source | EXACT | GOLDTL `0x0047c4e0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 | `d2_Show` | C source | EXACT | GOLDTL `0x004659c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_QueueClippedTexturedQuad` | C source | EXACT | GOLDTL `0x0047c1f0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
-| `d2_GetBMPData` | C source | EXACT | GOLDTL `0x004754b0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `gfx_GetBMPData` | C source | EXACT | GOLDTL `0x004754b0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `d2_StartScreenFade` | C source | EXACT | GOLDTL `0x004730c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_StepFadeOverlay` | C source | RELOC | GOLD `0x00476100` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_AddDirtyRect` | C source | EXACT | GOLD `0x00468ea0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
@@ -197,10 +197,10 @@ stateDiagram-v2
 | `shp_ShowShapeFromBankMode2` | C source | EXACT | GOLDTL `0x00479d70` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `shp_InitRenderState` | C source | EXACT | GOLDTL `0x00477520` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `shp_CreateSpriteFromSurface` | C source | EXACT | GOLDTL `0x004788b0` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
-| `d2_CreateSurface` | native disassembly | EXACT | GOLD `0x00478cb0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
-| `d2_WriteSurfacePixel` | C source | EXACT | GOLDTL `0x00476b10` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `gfx_CreateSurface` | native disassembly | EXACT | GOLD `0x00478cb0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `gfx_Plot` | C source | EXACT | GOLDTL `0x00476b10` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `d2_RenderAllElements` | native disassembly | EXACT | GOLDTL `0x0046a110` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_LockSurface` | C source | EXACT | GOLDTL `0x00475fd0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
+| `gfx_LockSurface` | C source | EXACT | GOLDTL `0x00475fd0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `VideoWindowProc` | C source | EXACT | GOLDTL `0x0041e530` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
 
 ## Sub-machines

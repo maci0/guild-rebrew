@@ -8,7 +8,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_RunUnkendunk",
+      "function": "he_RunPotionUnkendunk",
       "module": "GOLDTL",
       "va": "0x00558220",
       "basis": "native"

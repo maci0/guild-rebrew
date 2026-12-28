@@ -228,7 +228,7 @@
       "calls": [
         "gv_RequestUpdateProductionProgress",
         "gm_FindBuildingOwner",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
         "he_FreeAction"

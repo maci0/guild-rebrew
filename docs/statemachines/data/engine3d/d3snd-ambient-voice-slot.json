@@ -5,11 +5,11 @@
   "parent": "d3snd-ambient-water-sources",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller's hint says which slot the previous source of the same update used, so two sources never share one. A slot is taken when it is idle (a new voice is prepared for the sample) or already plays the wanted sample.",
+  "summary": "d3sndw_GetHandleForWaterSound hands one of the two ambient voice slots (A and B) to a water sample. The caller's hint says which slot the previous source of the same update used, so two sources never share one. A slot is taken when it is idle (a new voice is prepared for the sample) or already plays the wanted sample.",
   "stateVar": "*cacheSlot",
   "sources": [
     {
-      "function": "d3snd_AcquireAmbientVoice",
+      "function": "d3sndw_GetHandleForWaterSound",
       "module": "GOLDTL",
       "va": "0x00419640",
       "basis": "source"
@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_PrepareVoice returned a voice with sample data."
+      "doc": "sb_GetHandle returned a voice with sample data."
     },
     {
       "name": "sel",
@@ -81,7 +81,7 @@
   "events": [
     {
       "id": "acquire",
-      "label": "d3snd_AcquireAmbientVoice(sample, &hint)",
+      "label": "d3sndw_GetHandleForWaterSound(sample, &hint)",
       "doc": "One request for a voice slot."
     },
     {
@@ -147,35 +147,35 @@
         "sel = 0"
       ],
       "doc": "The caller starts over with both slots available.",
-      "src": "d3snd_UpdateAmbientSources:208"
+      "src": "d3sndw_WaterUpdate:206"
     },
     {
       "from": "*",
       "to": "route",
       "event": "acquire",
       "doc": "A water source asks for a voice.",
-      "src": "d3snd_AcquireAmbientVoice:8"
+      "src": "d3sndw_GetHandleForWaterSound:8"
     },
     {
       "from": "route",
       "to": "try-a-only",
       "guard": "hint == 1",
       "doc": "B is in use by the other source.",
-      "src": "d3snd_AcquireAmbientVoice:9"
+      "src": "d3sndw_GetHandleForWaterSound:9"
     },
     {
       "from": "route",
       "to": "try-a",
       "guard": "hint == -1",
       "doc": "First source of the update: A is preferred.",
-      "src": "d3snd_AcquireAmbientVoice:31"
+      "src": "d3sndw_GetHandleForWaterSound:31"
     },
     {
       "from": "route",
       "to": "try-b",
       "guard": "hint == 0",
       "doc": "A is in use by the other source.",
-      "src": "d3snd_AcquireAmbientVoice:75"
+      "src": "d3sndw_GetHandleForWaterSound:75"
     },
     {
       "from": "route",
@@ -184,7 +184,7 @@
         "sel = 0"
       ],
       "doc": "Any other hint value returns nothing.",
-      "src": "d3snd_AcquireAmbientVoice:98"
+      "src": "d3sndw_GetHandleForWaterSound:98"
     },
     {
       "from": "try-a-only",
@@ -195,12 +195,12 @@
         "hint = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10",
+        "sb_GetHandle",
+        "sb_LockSample",
         "strncpy"
       ],
       "doc": "A is idle: its old voice is unflagged and a fresh voice for the sample is prepared and reserved.",
-      "src": "d3snd_AcquireAmbientVoice:10"
+      "src": "d3sndw_GetHandleForWaterSound:10"
     },
     {
       "from": "try-a-only",
@@ -211,11 +211,11 @@
         "hint = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_GetHandle",
+        "sb_LockSample"
       ],
       "doc": "A was idle but the sample could not be prepared. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
-      "src": "d3snd_AcquireAmbientVoice:23"
+      "src": "d3sndw_GetHandleForWaterSound:23"
     },
     {
       "from": "try-a-only",
@@ -225,7 +225,7 @@
         "sel = 1"
       ],
       "doc": "A already plays this water sample, so it is reused.",
-      "src": "d3snd_AcquireAmbientVoice:27"
+      "src": "d3sndw_GetHandleForWaterSound:27"
     },
     {
       "from": "try-a-only",
@@ -234,7 +234,7 @@
         "sel = 0"
       ],
       "doc": "A is busy with a different sample.",
-      "src": "d3snd_AcquireAmbientVoice:30"
+      "src": "d3sndw_GetHandleForWaterSound:30"
     },
     {
       "from": "try-a",
@@ -245,12 +245,12 @@
         "hint = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10",
+        "sb_GetHandle",
+        "sb_LockSample",
         "strncpy"
       ],
       "doc": "A is idle: a fresh voice for the sample is prepared in A.",
-      "src": "d3snd_AcquireAmbientVoice:32"
+      "src": "d3sndw_GetHandleForWaterSound:32"
     },
     {
       "from": "try-a",
@@ -260,11 +260,11 @@
         "sel = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_GetHandle",
+        "sb_LockSample"
       ],
       "doc": "A was idle but the sample could not be prepared. B is not tried. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
-      "src": "d3snd_AcquireAmbientVoice:45"
+      "src": "d3sndw_GetHandleForWaterSound:45"
     },
     {
       "from": "try-a",
@@ -275,13 +275,13 @@
         "hint = 0"
       ],
       "doc": "A already plays this water sample and is reused.",
-      "src": "d3snd_AcquireAmbientVoice:49"
+      "src": "d3sndw_GetHandleForWaterSound:49"
     },
     {
       "from": "try-a",
       "to": "try-b",
       "doc": "A is busy with another sample, so B is examined.",
-      "src": "d3snd_AcquireAmbientVoice:54"
+      "src": "d3sndw_GetHandleForWaterSound:54"
     },
     {
       "from": "try-b",
@@ -292,12 +292,12 @@
         "hint = 1"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10",
+        "sb_GetHandle",
+        "sb_LockSample",
         "strncpy"
       ],
       "doc": "B is idle: a fresh voice for the sample is prepared in B.",
-      "src": "d3snd_AcquireAmbientVoice:76"
+      "src": "d3sndw_GetHandleForWaterSound:76"
     },
     {
       "from": "try-b",
@@ -307,11 +307,11 @@
         "sel = 0"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_GetHandle",
+        "sb_LockSample"
       ],
       "doc": "B was idle but the sample could not be prepared. The old voice was already unflagged; the slot's voice pointer holds the failed result.",
-      "src": "d3snd_AcquireAmbientVoice:89"
+      "src": "d3sndw_GetHandleForWaterSound:89"
     },
     {
       "from": "try-b",
@@ -322,7 +322,7 @@
         "hint = 1"
       ],
       "doc": "B already plays this water sample and is reused.",
-      "src": "d3snd_AcquireAmbientVoice:92"
+      "src": "d3sndw_GetHandleForWaterSound:92"
     },
     {
       "from": "try-b",
@@ -331,11 +331,11 @@
         "sel = 0"
       ],
       "doc": "B is busy with a different sample.",
-      "src": "d3snd_AcquireAmbientVoice:96"
+      "src": "d3sndw_GetHandleForWaterSound:96"
     }
   ],
   "notes": [
     "Slot records: GoldTL 0x6b5d20 (A) and 0x6b5d74 (B), Gold 0x631148 and 0x63119c, GOLDDETL 0x65f040 and 0x65f094. The first 0x32 bytes hold the sample name, the voice pointer sits at +0x34.",
-    "The B branch reached from hint -1 is a separate copy in the C text (d3snd_AcquireAmbientVoice:54-73) with the same behaviour as the hint 0 branch."
+    "The B branch reached from hint -1 is a separate copy in the C text (d3sndw_GetHandleForWaterSound:54-73) with the same behaviour as the hint 0 branch."
   ]
 }

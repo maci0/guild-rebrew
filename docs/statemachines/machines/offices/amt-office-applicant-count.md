@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_ValidateOfficeApplication` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecBewerbung` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ClearEntityOffices` | C source | EXACT | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_FindOfficeWantingApplicants` | C source | EXACT | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
@@ -81,4 +81,4 @@ stateDiagram-v2
 
 - The election code collects at most min(pcount, 4) applicants by scanning all characters for a matching +0x168 byte.
 - The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (amt_ApplyOfficeAssignment:99).
-- The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, SERVER.amt_fio_LoadAemter:58); that writer is not modelled.
+- The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, SERVER.amt_fio_LoadAemter:43); that writer is not modelled.

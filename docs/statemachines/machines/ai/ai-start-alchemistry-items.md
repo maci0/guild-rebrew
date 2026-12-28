@@ -73,7 +73,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x48) | start |  | Top-level call for 0x48? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartAlchemistryItems:1` |
 | 3 | Top-level call for 0x48? | automatic | `busy != 0 \|\| (kind != 0x48 && kind != 0)` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:8` |
 | 4 | Top-level call for 0x48? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAlchemistryItems:8` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartAlchemistryItems:31` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartAlchemistryItems:31` |
 | 6 | Inventory usable? | automatic |  | Owns an alchemy object? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAlchemistryItems:32` |
 | 7 | Owns an alchemy object? | automatic | `cnt_total < 6 && cnt_free == 0` | Allowed to acquire now? | The actor owns none and has a free slot, so it considers acquiring one. |  |  | `ai_StartAlchemistryItems:33` |
 | 8 | Owns an alchemy object? | automatic | `cnt_total >= 6 && cnt_free == 0` | Rejected (returns 0) | The inventory holds 6 or more items (kind 9 not counted) and none is a usable alchemy object. The earlier check only rejects exactly 6. Whether an inventory can hold more than 6 such items was not checked. | returns `0` |  | `ai_StartAlchemistryItems:60` |
@@ -102,7 +102,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `kind` | input | int | 0 |  | First argument (parent method id). Must be 0 or 0x48. |
-| `cnt_total` | input | int | 0 | 0..6 | Counts.total from gm_CheckEntityObjectSlots. |
+| `cnt_total` | input | int | 0 | 0..6 | Counts.total from amt_GetPlayerInventoryInfo. |
 | `cnt_blocked` | input | int | 0 | 0..15 | Counts.blocked over the 15 slots. |
 | `cnt_free` | input | int | 0 |  | Counts.free: number of owned usable alchemy objects. |
 | `game_time` | input | int | 24 |  | First dword of gm_GameTime. |

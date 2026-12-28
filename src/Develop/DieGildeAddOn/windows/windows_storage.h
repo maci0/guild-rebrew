@@ -160,23 +160,22 @@ extern HE_ACTIONS_STORAGE he_actions_Storage;
 typedef struct HE_STATE {
 	HE_ACTION he_ActionSlots[1024];
 	unsigned char* he_ActiveActions[256];
-	char he_EventCreateHandlers[672];
+	char he_AllocFunc[672];
 	EVENT_DEAL he_EventDeals[256];
 	HE_ACTION* he_HandlungSearchCursor;
 	int he_ActiveActionCount;
 	unsigned char reserved_5daa8[24];
-	char he_EventDispatchHandlers[672];
+	char he_RunFunc[672];
 	unsigned char he_EntityMarkerSlots[1024];
 } HE_STATE;
 typedef char check_he_State_size[sizeof(HE_STATE) == 385376 ? 1 : -1];
 typedef char check_he_State_he_ActionSlots_off[offsetof(HE_STATE, he_ActionSlots) == 0 ? 1 : -1];
 typedef char check_he_State_he_ActiveActions_off[offsetof(HE_STATE, he_ActiveActions) == 339968 ? 1 : -1];
-typedef char check_he_State_he_EventCreateHandlers_off[offsetof(HE_STATE, he_EventCreateHandlers) == 340992 ? 1 : -1];
+typedef char check_he_State_he_EventCreateHandlers_off[offsetof(HE_STATE, he_AllocFunc) == 340992 ? 1 : -1];
 typedef char check_he_State_he_EventDeals_off[offsetof(HE_STATE, he_EventDeals) == 341664 ? 1 : -1];
 typedef char check_he_State_he_HandlungSearchCursor_off[offsetof(HE_STATE, he_HandlungSearchCursor) == 383648 ? 1 : -1];
 typedef char check_he_State_he_ActiveActionCount_off[offsetof(HE_STATE, he_ActiveActionCount) == 383652 ? 1 : -1];
-typedef char
-	check_he_State_he_EventDispatchHandlers_off[offsetof(HE_STATE, he_EventDispatchHandlers) == 383680 ? 1 : -1];
+typedef char check_he_State_he_EventDispatchHandlers_off[offsetof(HE_STATE, he_RunFunc) == 383680 ? 1 : -1];
 typedef char check_he_State_he_EntityMarkerSlots_off[offsetof(HE_STATE, he_EntityMarkerSlots) == 384352 ? 1 : -1];
 extern HE_STATE he_State;
 

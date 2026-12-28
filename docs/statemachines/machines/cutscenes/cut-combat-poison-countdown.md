@@ -73,4 +73,4 @@ stateDiagram-v2
 ## Notes
 
 - Damage can kill the fighter at any time; that end is handled in duel-hit-resolution and the battle winner check.
-- Each damaging interval passes (min + cut_RandMod(max - min)) * unit field +0x1c * 0.01 to cm_RequestFightPoisonDamage, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.
+- Each damaging interval passes (min + cut_rnd(max - min)) * unit field +0x1c * 0.01 to cm_RequestFightPoisonDamage, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.

@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunKreditNehmen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunKreditNehmen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | `booked_building` | input | bool | 1 |  | A second building is named whose purchase budget (+0x39, ai_budget_allowance) is raised by the principal. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
 | `paid_out` | output | bool | 0 |  | The principal was transferred to the character. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
@@ -73,4 +73,4 @@ stateDiagram-v2
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
 - Returning 0 on success is in the matched code (RELOC in all three editions; GOLD 0x0049f370, GOLDDETL 0x0048d7e0).
-- Field +0x39 of the second building is BUILDING_RECORD.ai_budget_allowance (BUILDING_RECORD:29); the principal is added to it (ai_RunKreditNehmen:42, the attribute packet adds its value, cm_ExChangeAttribute:67). gm_BeginPlayerTurn:410-449 sets this budget each turn from the owner's money by building class, and the Meister routines pass it to ai_PlanMeisterSupplies as the spending limit for supplies (ai_CalcMeisterDiebe:38, ai_CalcMeisterWache:21, ai_CalcMeisterRaeuber:40). The loan therefore raises the building's purchase budget until gm_BeginPlayerTurn sets it again.
+- Field +0x39 of the second building is BUILDING_RECORD.ai_budget_allowance (BUILDING_RECORD:29); the principal is added to it (ai_RunKreditNehmen:42, the attribute packet adds its value, cm_ExChangeAttribute:62). gm_BeginPlayerTurn:405-444 sets this budget each turn from the owner's money by building class, and the Meister routines pass it to ai_PlanMeisterSupplies as the spending limit for supplies (ai_CalcMeisterDiebe:37, ai_CalcMeisterWache:21, ai_CalcMeisterRaeuber:40). The loan therefore raises the building's purchase budget until gm_BeginPlayerTurn sets it again.

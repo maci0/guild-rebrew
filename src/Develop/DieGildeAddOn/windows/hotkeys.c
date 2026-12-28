@@ -79,7 +79,7 @@ void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 void d2_CreateButtonRow(int, int, int*, int, int, int);
 void d2_ResetSelectionAndInput(void);
 void d2_ClearRadioGroup(int);
@@ -93,7 +93,7 @@ int d2_AddElementToWindow(int, int, int, int);
 void d2_AddToRadioGroup(int, int);
 void* gm_SearchTable67(int);
 void* gm_FindRecordById(int);
-int io_FormatTextBuffer(char*, int, ...);
+int io_sprintf(char*, int, ...);
 #if !defined(REBREW_GOLD)
 int d2_ShowTxt(int, int, char*, int);
 #endif
@@ -158,10 +158,10 @@ void d2_FocusBookmarkSlot(void)
 	int x;
 	OBJECT_INSTANCE* r;
 
-	if (io_LastKeyCode != 0 && (*((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+	if (io_LastKeyCode != 0 && (*((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
 		for (i = 0; i < 11; i++) {
 			if ((char) main_CameraBookmarks[i].a == (char) io_LastKeyCode &&
-				(*((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+				(*((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
 				d2_PruneBookmarkSlots();
 				if (main_CameraBookmarks[i].b != -1) {
 					x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
@@ -186,7 +186,7 @@ typedef struct {
 } Tip;
 /* SIZE 0xc */
 
-char* gm_QueryEntities(int, int, int, int, int);
+char* gm_ff_Objekt(int, int, int, int, int);
 void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDDETL 0x00577a50 */
@@ -209,7 +209,7 @@ void d2_SaveBookmarkSlot(int index)
 		if (e != 0) {
 			t = sv_SelectedBuilding;
 			if (t == 0) {
-				t = gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0xfd);
+				t = gm_ff_Objekt(*(int*) (e + 0x5d), 2, 6, 0, 0xfd);
 			}
 		}
 		else {
@@ -228,10 +228,10 @@ void d2_SaveBookmarkSlot(int index)
 		((Tip*) main_CameraBookmarks)[index].x8 = -1;
 	}
 	if (t != 0 && *(unsigned short*) t != 0xfd) {
-		io_FormatTextBuffer(buf, (int) "%s = %G, %s", index + 0x205e, e, *(unsigned short*) t * 2 + 0x9a8);
+		io_sprintf(buf, (int) "%s = %G, %s", index + 0x205e, e, *(unsigned short*) t * 2 + 0x9a8);
 	}
 	else {
-		io_FormatTextBuffer(buf, (int) "%s = %G", index + 0x205e, e);
+		io_sprintf(buf, (int) "%s = %G", index + 0x205e, e);
 	}
 	d2_ShowStatusBanner(buf);
 }
@@ -279,7 +279,7 @@ void d2_RunGebHotkeysDialog(void)
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(form_id, 2);
-	io_AppendText((char*) (0x205b));
+	io_Text((char*) (0x205b));
 	d2_SetForm(form_id, 0);
 	D2_WINDOW_SCROLLBAR(
 		0x214,
@@ -330,7 +330,7 @@ void d2_RunGebHotkeysDialog(void)
 				if (building != 0) {
 					d2_AddElementToWindow(0x60, (i * 0x38 + 9) - 9, building->type.u8 + 0x427, *&d2_CurrentWindowId);
 					building_slot = building->slot_index.u16;
-					io_FormatTextBuffer(label_text, ((int) "%2N8~ %1G"), building_slot, building);
+					io_sprintf(label_text, ((int) "%2N8~ %1G"), building_slot, building);
 					text_control_id = d2_ShowTxt(0x9c, i * 0x38 + 9, label_text, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[text_control_id].width = 0x80;
 					D2_CTRL_ARR[text_control_id].font = 0x54;
@@ -346,7 +346,7 @@ void d2_RunGebHotkeysDialog(void)
 				}
 				if (entity_type != 0 && *entity_type != 0xfd) {
 					d2_AddElementToWindow(0x128, (i * 0x38 + 9) - 9, *entity_type + 0xdf, *&d2_CurrentWindowId);
-					io_FormatTextBuffer(label_text, ((int) "%1s"), (int) *entity_type * 2 + 0x9a8);
+					io_sprintf(label_text, ((int) "%1s"), (int) *entity_type * 2 + 0x9a8);
 					text_control_id = d2_ShowTxt(0x164, (i * 0x38 + 9) + 9, label_text, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[text_control_id].width = 0x80;
 					D2_CTRL_ARR[text_control_id].font = 0x54;
@@ -465,11 +465,11 @@ int ls_LoadCameraBookmarks(void* saveStream)
 	int bookmarkIndex;
 
 	slotCount = 0;
-	if (ls_ReadVfsDataChecked(&slotCount, 4, 1, saveStream) == 0) {
+	if (ls_memread(&slotCount, 4, 1, saveStream) == 0) {
 		return 0;
 	}
 	for (bookmarkIndex = 0; bookmarkIndex < slotCount; bookmarkIndex++) {
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((BOOKMARK_SLOT_SAVE_VIEW*) main_CameraBookmarks)[bookmarkIndex].hotkey_scancode,
 				1,
 				1,
@@ -477,7 +477,7 @@ int ls_LoadCameraBookmarks(void* saveStream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((BOOKMARK_SLOT_SAVE_VIEW*) main_CameraBookmarks)[bookmarkIndex].scene_table_id,
 				4,
 				1,
@@ -485,7 +485,7 @@ int ls_LoadCameraBookmarks(void* saveStream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((BOOKMARK_SLOT_SAVE_VIEW*) main_CameraBookmarks)[bookmarkIndex].entity_record_id,
 				4,
 				1,
@@ -506,11 +506,11 @@ long __stdcall D3DXSaveSurfaceToFileA(char*, int, int, int, int);
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 void* m_alloc(int, char*);
-void m_FreeTracked(void*);
-void dd_LockDrawingBuffer(void);
-void d2_CopySurface16ToRgb24(int, int, int, int, int, int, int, void*);
-void dd_UnlockDrawingBuffer(void);
-char SaveBMP24(char*, int, int, unsigned char*); /* GOLD 0x00401b90 SaveBMP24 */
+void m_free_debug(void*);
+void dd_StartDrawing(void);
+void gfx_Copy16To24(int, int, int, int, int, int, int, void*);
+void dd_StopDrawing(void);
+char bmp_Save24Bit(char*, int, int, unsigned char*); /* GOLD 0x00401b90 SaveBMP24 */
 #endif
 
 /* ADDRESS: GOLDDETL 0x005780b0 */
@@ -526,8 +526,8 @@ void d2_SaveScreenshot(void)
 	main_RunFrameLoop(0, hud_State.main_LoopFlags);
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", d2_ScreenshotIndex++);
 	p = m_alloc((d2_ViewportWidth) * ((*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight))) * 3, "f3_sv_t:d");
-	dd_LockDrawingBuffer();
-	d2_CopySurface16ToRgb24(
+	dd_StartDrawing();
+	gfx_Copy16To24(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -537,9 +537,14 @@ void d2_SaveScreenshot(void)
 		0,
 		p
 	);
-	dd_UnlockDrawingBuffer();
-	SaveBMP24(buf, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)), (unsigned char*) p);
-	m_FreeTracked(p);
+	dd_StopDrawing();
+	bmp_Save24Bit(
+		buf,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		(unsigned char*) p
+	);
+	m_free_debug(p);
 	d2_ShowStatusBanner(*(char**) ((char*) txt_TextTable.txt_TextEntries + 0x10bf4));
 #else
 	d2_ShowStatusBanner("");
@@ -568,7 +573,7 @@ void main_ProcessGameHotkeys(void)
 		d2_FocusBookmarkSlot();
 		i = 0;
 		for (e = ((char*) main_CameraBookmarks); (int) e < (int) main_CameraBookmarks + 0x84; e += 12) {
-			if (*e == (char) *(&io_LastKeyCode) && *((char*) control_QueueBuffers.io_KeyDownTable + 0x2a) != 0) {
+			if (*e == (char) *(&io_LastKeyCode) && *((char*) control_QueueBuffers.ctr_KeyDown + 0x2a) != 0) {
 				d2_SaveBookmarkSlot(i);
 			}
 			i++;

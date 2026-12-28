@@ -9,7 +9,7 @@
   "stateVar": "kind (local)",
   "sources": [
     {
-      "function": "d3_WriteSceneNodeTree",
+      "function": "wr_object",
       "module": "GOLDTL",
       "va": "0x00446540",
       "basis": "source"
@@ -67,7 +67,7 @@
   "events": [
     {
       "id": "write",
-      "label": "d3_WriteSceneNodeTree(stream, node)",
+      "label": "wr_object(stream, node)",
       "doc": "One call for one node, including the recursive calls."
     }
   ],
@@ -128,139 +128,139 @@
       "event": "write",
       "guard": "saved",
       "calls": [
-        "vfs_WriteByte",
-        "vfs_WriteCString",
-        "vfs_WriteInt"
+        "bio_wr_byte",
+        "bio_wr_string",
+        "bio_wr_int"
       ],
       "doc": "The node is saved. A leading ! in the name of a hidden node is dropped.",
-      "src": "d3_WriteSceneNodeTree:14"
+      "src": "wr_object:14"
     },
     {
       "from": "header",
       "to": "links",
       "event": "write",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "The node is not saved. Only a zero byte is written, but its children and siblings are still searched.",
-      "src": "d3_WriteSceneNodeTree:16"
+      "src": "wr_object:16"
     },
     {
       "from": "kind",
       "to": "model",
       "guard": "kind == 1 || kind == 4",
       "calls": [
-        "vfs_WriteByte",
-        "vfs_WriteInt",
-        "vfs_WriteCString"
+        "bio_wr_byte",
+        "bio_wr_int",
+        "bio_wr_string"
       ],
       "doc": "The node shows a 3D model, visible or hidden, so its model data is written.",
-      "src": "d3_WriteSceneNodeTree:36"
+      "src": "wr_object:36"
     },
     {
       "from": "kind",
       "to": "transform",
       "guard": "kind == 2 || kind == 3",
       "calls": [
-        "vfs_WriteVec3",
-        "vfs_WriteByte"
+        "bio_wr_vec",
+        "bio_wr_byte"
       ],
       "doc": "Kind 2 nodes and cameras have only a transform.",
-      "src": "d3_WriteSceneNodeTree:61"
+      "src": "wr_object:61"
     },
     {
       "from": "kind",
       "to": "root",
       "guard": "kind == 0",
       "calls": [
-        "vfs_WriteByte",
+        "bio_wr_byte",
         "vfs_WriteInt32",
-        "vfs_WriteVec3"
+        "bio_wr_vec"
       ],
       "doc": "Kind 0 has its own short record.",
-      "src": "d3_WriteSceneNodeTree:75"
+      "src": "wr_object:75"
     },
     {
       "from": "kind",
       "to": "light",
       "guard": "kind >= 5 && kind <= 8",
       "calls": [
-        "vfs_WriteByte",
+        "bio_wr_byte",
         "vfs_WriteInt32",
-        "vfs_WriteVec3",
-        "vfs_WriteInt"
+        "bio_wr_vec",
+        "bio_wr_int"
       ],
       "doc": "Kinds 5 to 8 share the long record with seven sub records.",
-      "src": "d3_WriteSceneNodeTree:82"
+      "src": "wr_object:82"
     },
     {
       "from": "kind",
       "to": "unknown",
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Any other kind reports unknown object type.",
-      "src": "d3_WriteSceneNodeTree:107"
+      "src": "wr_object:107"
     },
     {
       "from": "model",
       "to": "transform",
       "calls": [
-        "vfs_WriteVec3",
-        "vfs_WriteByte"
+        "bio_wr_vec",
+        "bio_wr_byte"
       ],
       "doc": "The model case has no break, so the transform fields follow the model fields.",
-      "src": "d3_WriteSceneNodeTree:63"
+      "src": "wr_object:63"
     },
     {
       "from": "transform",
       "to": "links",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "Position and rotation of the node are written. Next come its children and siblings.",
-      "src": "d3_WriteSceneNodeTree:112"
+      "src": "wr_object:112"
     },
     {
       "from": "root",
       "to": "links",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "The short record of the kind 0 node is written. Next come its children and siblings.",
-      "src": "d3_WriteSceneNodeTree:112"
+      "src": "wr_object:112"
     },
     {
       "from": "light",
       "to": "links",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "The light record is written. Next come its children and siblings.",
-      "src": "d3_WriteSceneNodeTree:112"
+      "src": "wr_object:112"
     },
     {
       "from": "unknown",
       "to": "links",
       "calls": [
-        "vfs_WriteByte"
+        "bio_wr_byte"
       ],
       "doc": "The record continues without a body.",
-      "src": "d3_WriteSceneNodeTree:112"
+      "src": "wr_object:112"
     },
     {
       "from": "links",
       "to": "done",
       "calls": [
-        "d3_WriteSceneNodeTree",
+        "wr_object",
         "d3_WriteEventTable"
       ],
-      "doc": "The child subtree and then the remaining siblings are written by recursion (d3_WriteSceneNodeTree:116,128), then the event table.",
-      "src": "d3_WriteSceneNodeTree:130"
+      "doc": "The child subtree and then the remaining siblings are written by recursion (wr_object:116,128), then the event table.",
+      "src": "wr_object:130"
     }
   ],
   "notes": [
-    "Kinds 5 to 8 are treated as lights elsewhere in the engine (d3_CheckObjectHasActiveSlot reads the same seven slot table). The exact names of kinds 0, 2, 5, 6, 7 and 8 are not defined in d3_object.h.",
+    "Kinds 5 to 8 are treated as lights elsewhere in the engine (ValidLightSetHelper reads the same seven slot table). The exact names of kinds 0, 2, 5, 6, 7 and 8 are not defined in d3_object.h.",
     "wr_object (GOLD 0x0044a2c0, RELOC) was compared field by field with the TL writer (both RELOC). Same kinds, same record lengths, same order of vectors, the seven sub records and the child, sibling and event table tail. The differences are bit positions and two constants: GOLD keys the save flag on bit 1 of +0x211 instead of bit 7 of the flags, and the extra vector pair on bit 0 of +0x211 instead of bit 6. In the model record TL writes the bytes (flags bit 5, 1, ...) and an int 0 where GOLD writes (flags bit 7, flags bit 5, ...) and the int at +0x214. In the light record TL writes a constant 1 where GOLD writes flags bit 5, and reads the two ints from data+0x198 and +0x19c where GOLD reads +0x19c and +0x1a0.",
     "has_child and has_next are shown as variables for the reader. They only decide the two link bytes and the recursion, not the state path.",
     "GOLDDETL 0x0043dfa0 shares the C text."

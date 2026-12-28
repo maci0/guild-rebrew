@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(local player, cost) == 1."
+      "doc": "sv_CompareSpielerAps(local player, cost) == 1."
     },
     {
       "name": "cleared",
@@ -96,7 +96,7 @@
         "cleared = 1"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "gm_ModifyHealth",
         "cm_RequestChangeAttribute"
       ],

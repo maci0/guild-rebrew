@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["he_RunSchutzgeldDialog"],
+    "functions": ["he_RunSchutzgeldMsg"],
     "verdict": "machine",
     "machine": "he-run-schutzgeld-dialog",
     "reason": "Primary source of he-run-schutzgeld-dialog. Also a source of action-schutzgeld."
@@ -11,7 +11,7 @@
     "machine": "he-run-sell-gebaeude-objekt"
   },
   {
-    "functions": ["he_RunSetGebUpgrade"],
+    "functions": ["he_RunGebUpgraden"],
     "verdict": "machine",
     "machine": "he-run-set-geb-upgrade"
   },
@@ -41,12 +41,12 @@
     "machine": "he-run-spy-killer-check"
   },
   {
-    "functions": ["he_RunSuchen"],
+    "functions": ["he_RunVorkommenSuchen"],
     "verdict": "machine",
     "machine": "he-run-suchen"
   },
   {
-    "functions": ["he_RunTalentBoost"],
+    "functions": ["he_RunTalentSpieler"],
     "verdict": "machine",
     "machine": "he-run-talent-boost"
   },
@@ -61,12 +61,12 @@
     "machine": "he-run-timed-effect-action"
   },
   {
-    "functions": ["he_RunTitleGrantEvent"],
+    "functions": ["he_RunTitelVergabe"],
     "verdict": "machine",
     "machine": "he-run-title-grant-event"
   },
   {
-    "functions": ["he_RunTrainierenSkill"],
+    "functions": ["he_RunSpielerTrainieren"],
     "verdict": "machine",
     "machine": "he-run-trainieren-skill"
   },
@@ -86,7 +86,7 @@
     "machine": "he-run-umland-patrol"
   },
   {
-    "functions": ["he_RunUnkendunk"],
+    "functions": ["he_RunPotionUnkendunk"],
     "verdict": "machine",
     "machine": "he-run-unkendunk"
   },
@@ -111,12 +111,12 @@
     "machine": "he-run-worker-bonus"
   },
   {
-    "functions": ["he_RunWorkerQuitAction", "he_StartWorkerQuitAction"],
+    "functions": ["he_RunPersonalKuendigen", "he_StartWorkerQuitAction"],
     "verdict": "machine",
     "machine": "he-run-worker-quit-action"
   },
   {
-    "functions": ["he_RunWorkerStealAction"],
+    "functions": ["he_RunPersonalStehlen"],
     "verdict": "machine",
     "machine": "he-run-worker-steal-action"
   },
@@ -133,10 +133,10 @@
     "reason": "Create handler of kind 0xc, called once by he_CreateEventFromRequest. Copies the created stamp to +0x52 and +0x60, due + gm_AddTime(0,1,0), clears +0xbc, +0xc0, +0xc4. action_state stays 0."
   },
   {
-    "functions": ["he_StartGebVerkaufen"],
+    "functions": ["he_AllocGebVerkaufen"],
     "verdict": "part-of",
     "machine": "action-building-offer",
-    "reason": "Create handler of kind 0x1b, called once by he_CreateEventFromRequest. he_StartGebVerkaufen: due = now + gm_AddTime(random(3)+4,0,0); for a sellable building sets building flag bit 2 (field 0x5a), f_b8 = 0, notifies other players (text 0x17f4), moves the container credits to an AI owner, pending_command_id = -1; frees the record for a missing building or categories 0xb, 0xc, 0xd. action_state stays 0."
+    "reason": "Create handler of kind 0x1b, called once by he_CreateEventFromRequest. he_AllocGebVerkaufen: due = now + gm_AddTime(random(3)+4,0,0); for a sellable building sets building flag bit 2 (field 0x5a), f_b8 = 0, notifies other players (text 0x17f4), moves the container credits to an AI owner, pending_command_id = -1; frees the record for a missing building or categories 0xb, 0xc, 0xd. action_state stays 0."
   },
   {
     "functions": ["he_StartAction0x1e"],
@@ -247,7 +247,7 @@
     "reason": "Create handler of kind 0x95, called once by he_CreateEventFromRequest. Frees the record when the alchemist is missing or no unknown recipe is left; otherwise stores the recipe (f_b0) and duration (f_b4, f_b8), due + gm_AddTime(0,5,0), action_state = 0 and assigns the action slot."
   },
   {
-    "functions": ["he_StartAllocGeliebte"],
+    "functions": ["he_AllocGeliebte"],
     "verdict": "machine",
     "machine": "he-start-alloc-geliebte",
     "reason": "Create handler of kind 0x6f; its outcome is the first state of he_RunAction0x6f (RUN:he_RunAction0x6f). Also a source of action-0x6f-geliebte."
@@ -291,13 +291,13 @@
     "functions": ["he_StartCourtTrial"],
     "verdict": "machine",
     "machine": "he-start-court-trial",
-    "reason": "Create handler of kind 0x2c; its outcome is the first state of he_RunAction0x2c (RUN:he_RunAction0x2c). Also a source of action-0x2c-prozess."
+    "reason": "Create handler of kind 0x2c; its outcome is the first state of he_RunProzess (RUN:he_RunProzess). Also a source of action-0x2c-prozess."
   },
   {
     "functions": ["he_StartCourtship"],
     "verdict": "machine",
     "machine": "he-start-courtship",
-    "reason": "Create handler of kind 0x41; its outcome is the first state of he_RunCourtship (RUN:he_RunCourtship). Also a source of action-courtship."
+    "reason": "Create handler of kind 0x41; its outcome is the first state of he_RunWerbung (RUN:he_RunWerbung). Also a source of action-courtship."
   },
   {
     "functions": ["he_StartDeathPact"],
@@ -362,7 +362,7 @@
     "functions": ["he_StartFriedhofStealAction"],
     "verdict": "part-of",
     "machine": "action-friedhof-steal",
-    "reason": "Create handler of kind 0x94, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0. Registered for kind 0x94 in he_RegisterFriedhofHandlers:43."
+    "reason": "Create handler of kind 0x94, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0. Registered for kind 0x94 in he_RegisterFriedhofHandlers:36."
   },
   {
     "functions": ["he_StartGebAbreissen"],
@@ -456,7 +456,7 @@
     "functions": ["he_StartLoesegeld"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Create handler of kind 0x3e, called once by he_CreateEventFromRequest. due = now + gm_AddTime(1, random(0x1e)-0x14, 0). action_state stays 0. This create step of the record lifecycle is paired with gm_HandleLoesegeld, which has no machine of its own in this slice."
+    "reason": "Create handler of kind 0x3e, called once by he_CreateEventFromRequest. due = now + gm_AddTime(1, random(0x1e)-0x14, 0). action_state stays 0. This create step of the record lifecycle is paired with he_RunLoesegeld, which has no machine of its own in this slice."
   },
   {
     "functions": ["he_StartMarktSupervisor"],
@@ -576,7 +576,7 @@
     "functions": ["he_StartTalentLevelAction"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Create handler of kind 0x6a, called once by he_CreateEventFromRequest. due = created stamp, f_b4 = random(6). action_state stays 0. This create step of the record lifecycle is paired with d2_HandleTalentLevelDialog, which has no machine of its own in this slice."
+    "reason": "Create handler of kind 0x6a, called once by he_CreateEventFromRequest. due = created stamp, f_b4 = random(6). action_state stays 0. This create step of the record lifecycle is paired with he_RunTalentStufe, which has no machine of its own in this slice."
   },
   {
     "functions": ["he_StartTaschendieb"],
@@ -668,7 +668,7 @@
     "machine": "he-trigger-ahm-lab-event"
   },
   {
-    "functions": ["he_UpdateErnten"],
+    "functions": ["he_RunErnten"],
     "verdict": "machine",
     "machine": "he-update-ernten"
   },
@@ -703,7 +703,7 @@
     "machine": "he-update-fest"
   },
   {
-    "functions": ["he_UpdateGebAbreissen"],
+    "functions": ["he_RunGebAbreissen"],
     "verdict": "machine",
     "machine": "he-update-geb-abreissen"
   },
@@ -713,7 +713,7 @@
     "machine": "he-update-necromancer-fog"
   },
   {
-    "functions": ["he_UpdateRobberyAction"],
+    "functions": ["he_RunStreife"],
     "verdict": "machine",
     "machine": "he-update-robbery-action"
   },
@@ -723,7 +723,7 @@
     "machine": "he-update-tutorial-event"
   },
   {
-    "functions": ["he_RunEventMessagebox", "he_StartEventMessagebox"],
+    "functions": ["he_RunMessageBox", "he_StartEventMessagebox"],
     "verdict": "machine",
     "machine": "he-run-event-messagebox"
   },

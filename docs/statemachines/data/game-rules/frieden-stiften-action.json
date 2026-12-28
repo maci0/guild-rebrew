@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action."
+      "doc": "sv_CompareSpielerAps(entity, cost) is nonzero: the player has enough action points and nothing blocks the action."
     },
     {
       "name": "result",
@@ -258,7 +258,7 @@
       "calls": [
         "cm_RequestCopyEntityData",
         "cm_RequestModifyHealth",
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "he_PostEntityMessage"
       ],
       "doc": "The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8.",

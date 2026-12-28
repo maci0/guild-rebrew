@@ -5,14 +5,14 @@
 
 /* Memory Allocation Functions */
 extern void* m_alloc(unsigned int size, const char* tag);
-extern void m_FreeTracked(void* ptr);
+extern void m_free_debug(void* ptr);
 
-/* Pool Functions. Native m_PoolAlloc (GOLDTL 0x41e1d0) reads/writes *head
+/* Pool Functions. Native m_pool_alloc (GOLDTL 0x41e1d0) reads/writes *head
  * and m_pool_free (0x41e2e0) reads/writes *pool, so both take the pool-head
  * storage address (the char[N] pool array decays to it). Prototypes stay
  * void*: callers pass char[N] pools and void* heads interchangeably.
  * No m_PoolFree symbol exists in any target; canonical free is m_pool_free. */
-extern void* m_PoolAlloc(void* head, int size, int max_items);
+extern void* m_pool_alloc(void* head, int size, int max_items);
 extern void m_pool_free(void* pool, void* item);
 
 #ifndef REBREW_SERVER
@@ -26,22 +26,22 @@ int SetEmitterMaxTrigger(char** a, int* c);
 void ch_FreeMap(int allocation);
 int SetEmitterVelocity(char** obj, int* x, int* y, int* z);
 int SetParticlePos(char** a, int* x, int* y, int* z);
-unsigned int ch_BuildWalkPathBuffer(int self);
+unsigned int ch_TrackEnemy(int self);
 
 char* d2_LoadObj(int idx, const char* path);
 
-char* d3_LoadCachedModel(char* path, char* name);
+char* d3_LoadObjHelper(char* path, char* name);
 
 void d3_ReleaseAGFMesh(char* e);
 
 #if !defined(REBREW_GOLD)
-void d3_SetSkyLayerTexture(void* owner, const char* name);
+void d3sky_LayerReplaceTexture(void* owner, const char* name);
 #endif
 
 int evt_FreeScript(char* script);
 
 struct VAL_OBJ;
-void ch_ValidateActorPtrs(struct VAL_OBJ* o);
+void tr_Character(struct VAL_OBJ* o);
 
 struct Group;
 void d2_ReleaseSurfaceGroup(struct Group* g);
@@ -84,9 +84,9 @@ void d2_DestroyElement(int id);
 void d2_DispatchDebugHotkey(void);
 extern int d2_HudTopBarWindowId;
 #if defined(REBREW_GOLD)
-void d2_InitHudPanels(int resource_id);
+void sv_OpenPanel(int resource_id);
 #else
-void d2_InitHudPanels(char* name);
+void sv_OpenPanel(char* name);
 #endif
 void d2_LoadCityMapImage(void);
 void d2_RefreshTownView(unsigned char a0, int a1);
@@ -94,13 +94,13 @@ void d2_ReleaseOverlaySprite(void* node);
 int d2_Show(int idx, char* path);
 void d2_UpdateFloatingStatTexts(void);
 extern void* d3_ActiveLights;
-char d3_CollectActiveMeshObjects(char* e, char* ctx);
-char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi);
-int* d3_CreateRain(int count);
+char d3q_AddObject2Node(char* e, char* ctx);
+char* d3q_AddAllInside(char* src, float* lo, float* hi);
+int* d3t_CreateRain(int count);
 int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, unsigned char windowed);
-void d3snd_FreeSoundSources(void);
-void d3_FreeMeshObject(char* o);
-void d3_FreeQuadtreeNode(char** n);
+void d3snd_Exit(void);
+void d3ps_Delete(char* o);
+void d3q_Delete(char** n);
 void d3_InitLightBuffers(int nlist, int nactive);
 extern int d3_LightSortCount;
 extern void* d3_LightSortList;
@@ -109,20 +109,20 @@ void d3_ReadObjectEvents(void* r, char* o);
 void d3_RebuildSceneQuadtree(void);
 void d3_RemoveDisplayAdapter(int idx);
 void d3_ResetLightBuffers(void);
-void d3_SetEffectPosition(char* p, float* position);
+void d3ps_SetPosition(char* p, float* position);
 char d3_SetObjectEvent(char* o, int idx, int id, char* name);
 char d3e_RegisterSceneEvent(char* scene, int idx, int id, char* name);
 void d3s_AllocCache(int count, int maxAge);
 void d3s_CreateCache(int a, int b);
 void d3s_FreeCache(void);
 #if !defined(REBREW_GOLD)
-char* d3sm_CreateMap(int* floor, int n, int mode);
+char* d3sm_Create(int* floor, int n, int mode);
 #endif
-void d3snd_Shutdown(void);
+void sb_Exit(void);
 void d3snd_StopTrackedVoices(void);
-void d3sndw_Shutdown(void);
+void d3sndw_Exit(void);
 int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
-int evt_SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue);
+int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue);
 extern int d3_LightBufferResetSlot;
 void gm_AllocAmbientAnimals(void);
 void gm_FreeAmbientAnimalSlots(void);
@@ -133,25 +133,25 @@ void ls_FreeProdNodes(struct HP_PROD_ENTRY* p);
 int m_UnlinkAndFreeNode(char* a);
 int main_CreateGameWindowAndDevice(int topmost);
 int main_InitRuntime(void);
-int msx_OpenDigOutput(int* out, int channels, int bits, int rate);
-int msx_ReleaseWaveDriver(int* waveDriver);
+int sfx_OpenDigOutput(int* out, int channels, int bits, int rate);
+int sfx_CloseDigOutput(int* waveDriver);
 int sb_Init(int id, int count, int a, int b, int c);
-int sb_ReleaseSampleBank(char* a0);
-int sbs_RemoveSetSamples(char* set, char* name);
+int sb_UnloadSampleBank(char* a0);
+int sbs_DeleteSampleFromVariation(char* set, char* name);
 int shp_Convert24To16(char* raw);
 int shp_Convert8To16(char* raw);
 char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
-void snd_ReleaseAllSampleBanks(void);
+void sb_UnloadAll(void);
 extern char str_ch_Create_Character[20];
-int tr_AllocTraceBuffer(unsigned short count);
-void tr_FreeStartupBuffer(void);
+int tr_startup(unsigned short count);
+void tr_shutdown(void);
 int vfs_EvictOldestCacheEntry(void);
 void vfs_ShutdownResources(void);
 #endif
 
 void m_pool_free_all(struct M_POOL_BLOCK** head);
-void* m_pool_first(struct M_POOL_BLOCK* head, int* it);
-void* m_pool_next(int* it);
+void* m_pool_ff(struct M_POOL_BLOCK* head, int* it);
+void* m_pool_fn(int* it);
 extern char str_main[5];
 
 #ifndef REBREW_SERVER

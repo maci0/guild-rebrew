@@ -9,7 +9,7 @@
   "stateVar": "*(int*) (action + 0xc0)",
   "sources": [
     {
-      "function": "he_RunElectionCampaign",
+      "function": "he_RunStammtisch",
       "module": "GOLDTL",
       "va": "0x0054a210",
       "basis": "source"
@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(building+0x5d, 2, 6, 0, 0x12d) found the room object."
+      "doc": "gm_ff_Objekt(building+0x5d, 2, 6, 0, 0x12d) found the room object."
     },
     {
       "name": "owner_valid",
@@ -81,7 +81,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunElectionCampaign(action)",
+      "label": "he_RunStammtisch(action)",
       "doc": "One call from he_RunQueuedActions through the handler table."
     },
     {
@@ -164,7 +164,7 @@
       "doc": "Building (0x54a27c) or room 0x12d (0x54a2b7) missing: gm_AddTime(+0x52, 0, 5, 0) (5 minutes), cm_SendSetHE(-1, action), return.",
       "calls": [
         "gm_ResolveEntityById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -178,7 +178,7 @@
       "doc": "Same retry path as in phase 1.",
       "calls": [
         "gm_ResolveEntityById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -289,7 +289,7 @@
     }
   ],
   "notes": [
-    "Status of he_RunElectionCampaign was SIZE_MISMATCH at the time in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.",
+    "Status of he_RunStammtisch was SIZE_MISMATCH at the time in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.",
     "This function never writes action_state. The -1 and -2 values come from outside; the cancel event stands for that.",
     "With owner_valid the native code tests +0xc0 == 1 and treats every other value as the running phase. This function and he_StartElectionCampaign write only 0 and 1.",
     "he_StartElectionCampaign returns without initialising anything when flags & 4 is set (he_StartElectionCampaign:3). Otherwise it sets +0xc0 = 1 (he_StartElectionCampaign:12), +0x52 = now + 1 hour, +0xb0 = now + 24 hours and stores the cm_SendSetHE(0, action) command id in pending_command_id."

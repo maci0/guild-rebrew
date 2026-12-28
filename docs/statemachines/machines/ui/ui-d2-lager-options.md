@@ -53,12 +53,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Entry checks | call | `ownerBlocked \|\| !haveStorage` | Returned without a form | The owner check fails or no storage object exists. |  | `d2_CheckOwnerBlocked` `gm_QueryEntities` | `0x005be151` |
+| 0 | Entry checks | call | `ownerBlocked \|\| !haveStorage` | Returned without a form | The owner check fails or no storage object exists. |  | `sv_MeisterAktiv` `gm_ff_Objekt` | `0x005be151` |
 | 1 | Entry checks | call |  | Storage options open | The storage dialog opens and the tutorial is told so (input 0x1d). |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CreateButtonRow` `d2_ResetBuildingUiSlots` | `0x005be20b` |
 | 2 | Storage options open | btn-slots | `!slotsMax` | In d2_RunRoomSlotDialog | The player wants more storage slots and is shown the room plan with built and pending slots. |  | `d2_RunRoomSlotDialog` | `0x005be4a5` |
-| 3 | In d2_RunRoomSlotDialog | returned | `axis != 0 && money8000 && paid` | Storage options open | The player chose a direction and paid 8000. If an expansion order for that direction is already running its count is raised, otherwise a new building action 0x12 with one extra slot in that direction is sent. | `slotOrders++` | `gm_SumQueryEntryValues` `gm_CheckEntityStock` `cm_RequestMoveCredits` `cm_StepCommandQueue` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be539` |
+| 3 | In d2_RunRoomSlotDialog | returned | `axis != 0 && money8000 && paid` | Storage options open | The player chose a direction and paid 8000. If an expansion order for that direction is already running its count is raised, otherwise a new building action 0x12 with one extra slot in that direction is sent. | `slotOrders++` | `gm_SumQueryEntryValues` `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` `cm_StepCommandQueue` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be539` |
 | 4 | In d2_RunRoomSlotDialog | returned |  | Storage options open | The player cancelled, lacks 8000 or the payment failed, so nothing is ordered. |  | `gm_SumQueryEntryValues` | `0x005be4cc` |
-| 5 | Storage options open | btn-capacity | `!multi && capLevel < 3 && !capPending && money12800` | Yes/no box 0x113 | The player wants a larger storage and can afford it, so the price is put to a yes/no question. |  | `gm_CheckEntityStock` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005be82b` |
+| 5 | Storage options open | btn-capacity | `!multi && capLevel < 3 && !capPending && money12800` | Yes/no box 0x113 | The player wants a larger storage and can afford it, so the price is put to a yes/no question. |  | `sv_CompareSpielerWaehrung` `io_sprintf` `sv_MessageBox` | `0x005be82b` |
 | 6 | Yes/no box 0x113 | answer | `yes && paid` | Storage options open | The player pays 0x3200 and the capacity upgrade (building action 0x13) is ordered. The button then shows the in progress text. | `capOrders++`<br>`capPending = 1` | `cm_RequestMoveCredits` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be862` |
 | 7 | Yes/no box 0x113 | answer |  | Storage options open | The player declined or the payment failed. |  |  | `0x005be82b` |
 | 8 | Storage options open | rmb | `tutClose` | Dialog closed | The player right clicks to leave the storage, unless the tutorial currently forbids closing windows. |  | `d2_CanCloseWindowDuringTutorial` `d3_EndCameraAndUiMode` `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x005beb6c` |
@@ -78,11 +78,11 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `ownerBlocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) != 0: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `ownerBlocked` | input | bool | 0 |  | sv_MeisterAktiv(building) != 0: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `haveStorage` | input | bool | 1 |  | A storage object (type 0x2a or 0x116) was found for the building. |
 | `axis` | input | int | 1 | 0 = cancelled, 1 = first axis, 2 = second axis | Result of d2_RunRoomSlotDialog. |
-| `money8000` | input | bool | 1 |  | gm_CheckEntityStock(player, 8000, town) != 0. |
-| `money12800` | input | bool | 1 |  | gm_CheckEntityStock(player, 0x3200, town) != 0. |
+| `money8000` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, 8000, town) != 0. |
+| `money12800` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, 0x3200, town) != 0. |
 | `paid` | input | bool | 1 |  | The payment command finished with status 1. |
 | `yes` | input | bool | 1 |  | The yes/no box (text 0x113) returned nonzero. |
 | `slotsMax` | input | bool | 0 |  | Built plus pending slots have reached the prototype limits on both axes. |

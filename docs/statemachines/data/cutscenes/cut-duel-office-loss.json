@@ -151,7 +151,7 @@
       "to": "dismissed",
       "guard": "loser_office && is_host",
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "he_PostEntityMessage"
       ],
       "src": "cut_HandleDuellOfficeLoss:29",

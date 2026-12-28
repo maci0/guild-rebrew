@@ -131,7 +131,7 @@
         "how = 1"
       ],
       "calls": [
-        "amt_SendOfficeCommand"
+        "amt_RequestSetAmtInst"
       ],
       "doc": "A single applicant gets the office without a vote.",
       "src": "0x004e9cef"
@@ -154,7 +154,7 @@
         "how = 2"
       ],
       "calls": [
-        "amt_SendOfficeCommand"
+        "amt_RequestSetAmtInst"
       ],
       "doc": "One applicant has more votes than any other and gets the office.",
       "src": "0x004e9e1b"
@@ -167,7 +167,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "amt_SendOfficeCommand"
+        "amt_RequestSetAmtInst"
       ],
       "doc": "Start index gm_RandomMod(found), then the first applicant in cyclic order whose votes equal the maximum.",
       "src": "0x004e9e56"

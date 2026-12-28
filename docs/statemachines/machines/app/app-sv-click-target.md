@@ -66,7 +66,7 @@ stateDiagram-v2
 | 0 | No click this frame | frame | `!clicked && !enter_pending` | No click this frame | No usable click: nothing happens this frame. |  |  | `0x00530797` |
 | 1 | No click this frame | frame | `target == 0 && !guard_flag` | Selection reset | A click on nothing deselects everything. | `selected_persons = 0` | `sv_ResetSelectionState` | `0x005309ed` |
 | 2 | No click this frame | frame | `target == 0` | No click this frame | A click on nothing while the selection guard is set is ignored. |  |  | `0x005309e1` |
-| 3 | No click this frame | frame | `target == 1` | Camera flies to the spot | The player clicked a place the camera can travel to. |  | `d3_AnimateCameraToNode` | `0x00530840` |
+| 3 | No click this frame | frame | `target == 1` | Camera flies to the spot | The player clicked a place the camera can travel to. |  | `d3t_ZoomOnObject` | `0x00530840` |
 | 4 | No click this frame | frame | `target == 2 && controllable` | Character selected | The old selection is cleared and this person alone is selected. | `selected_persons = 1` | `gm_GetEntityUiFlags` `sv_ClearObjectSelection` `d3snd_PlayObjectClickSound` | `0x005308ee` |
 | 5 | No click this frame | frame | `target == 2` | Character clicked, not selected | A person the player cannot command was clicked; the old selection is cleared. Both character branches run only when byte +8 of the character slot is nonzero; a character with byte +8 equal to 0 leaves the selection unchanged (0x005308a6). | `selected_persons = 0` | `gm_GetEntityUiFlags` `sv_ClearObjectSelection` | `0x005308ca` |
 | 6 | No click this frame | frame | `target == 3` | Gebaeude focused | The player clicked a building, which becomes the selected building. |  |  | `0x00530992` |
@@ -113,4 +113,4 @@ stateDiagram-v2
 - The purpose of sv_SelectionGuardFlag is not visible in this function.
 - Every handled click on a scene object stores the hovered Gebaeude and Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.
 - With addresses masked, GoldDETL 0x518f50 is instruction for instruction equal to GoldTL. Gold 0x52aea0 is equal except for the flag test of the camera flight: Gold tests bit 1 of +0x211 (0x0052b0fb) where GoldTL tests bit 0x40 of +0x214 (0x0053082b).
-- The building-entry path (d2_InsideBuildingActive with d2_EnteredBuilding.entity, d2_EnteredBuilding.objekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag.
+- The building-entry path (d2_InsideBuildingActive with d2_EnteredBuilding.entity, d2_EnteredBuilding.objekt and its name) looks up the entrance object by name with d3_FindObject(0, 0x60, 0, name) and clears the flag.

@@ -80,33 +80,33 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Filter installed | exception |  | Filter removed | The game crashed. Windows hands the exception to the filter, which first removes itself so a second fault inside the dump code is not caught again. | `dumped = 0`<br>`callback_arg = 0`<br>`ret = 0` | `SetUnhandledExceptionFilter` | `CrashDumpClientUnhandledExceptionFilter:29` |
-| 1 | Filter removed | automatic | `module_path_ok` | Open .dbg file | The path of the running executable is known, so the matching symbol file can be located next to it. |  | `GetModuleFileNameA` | `CrashDumpClientUnhandledExceptionFilter:32` |
-| 2 | Filter removed | automatic |  | Late crash callback | The executable path is unknown. No dump is possible and the filter goes straight to the final notification. |  |  | `CrashDumpClientUnhandledExceptionFilter:32` |
-| 3 | Open .dbg file | automatic | `dbg_file_ok` | Read blob size | The symbol file next to the executable exists and opens for reading. |  | `CreateFileA` | `CrashDumpClientUnhandledExceptionFilter:62` |
-| 4 | Open .dbg file | automatic |  | Late crash callback | No readable symbol file lies next to the executable, so no crash log entry is written. The code does not show whether retail installs ship the .dbg file. |  |  | `CrashDumpClientUnhandledExceptionFilter:62` |
-| 5 | Read blob size | automatic | `dbg_size_ok` | Allocate symbol buffer | The size field was read, so the filter knows how much symbol data to load. |  | `ReadFile` | `CrashDumpClientUnhandledExceptionFilter:65` |
-| 6 | Read blob size | automatic |  | Close .dbg file | The symbol file is too short to hold a size. The dump is abandoned. |  |  | `CrashDumpClientUnhandledExceptionFilter:65` |
-| 7 | Allocate symbol buffer | automatic | `dbg_alloc_ok` | Read symbol blob | Windows granted the memory for the symbol data. |  | `VirtualAlloc` | `CrashDumpClientUnhandledExceptionFilter:68` |
-| 8 | Allocate symbol buffer | automatic |  | Close .dbg file | No memory for the symbol data. The dump is abandoned. |  |  | `CrashDumpClientUnhandledExceptionFilter:68` |
-| 9 | Read symbol blob | automatic | `dbg_complete` | Decrypt blob, open crash log | The symbol data is complete and can be decrypted. |  | `ReadFile` | `CrashDumpClientUnhandledExceptionFilter:71` |
-| 10 | Read symbol blob | automatic |  | Free symbol buffer | The symbol file is shorter than its size field says. The dump is abandoned. |  |  | `CrashDumpClientUnhandledExceptionFilter:71` |
-| 11 | Decrypt blob, open crash log | automatic | `crash_log_ok` | Write separator, date, time and exception name | The crash log is open and positioned at its end, so earlier crash entries are kept. |  | `CreateFileA` `SetFilePointer` | `CrashDumpClientUnhandledExceptionFilter:85` |
-| 12 | Decrypt blob, open crash log | automatic |  | Free symbol buffer | The crash log cannot be opened, for example in a write protected folder. The dump is abandoned. |  |  | `CrashDumpClientUnhandledExceptionFilter:85` |
-| 13 | Write separator, date, time and exception name | automatic |  | Walk the stack | A new crash entry starts with a separator, the date and time and the kind of crash (for example ACCESS_VIOLATION with the faulting address). | `dumped = 1` | `GetDateFormatA` `GetTimeFormatA` `WriteFile` | `CrashDumpClientUnhandledExceptionFilter:117` |
-| 14 | Walk the stack | automatic |  | Notify crash callback | Lists the chain of functions that led to the crash, by name, so developers can find the faulty code. |  | `VirtualQuery` `check_memory_protection` `ReadProcessMemory` `AnalyzeInstruction` `EmitCrashModuleLine` | `CrashDumpClientUnhandledExceptionFilter:230` |
-| 15 | Notify crash callback | automatic | `has_crash_callback` | Free symbol buffer | The callback gets the open crash log handle and may append its own text. | `callback_arg = 1` | `g_crash_callback` `CloseHandle` | `CrashDumpClientUnhandledExceptionFilter:288` |
-| 16 | Notify crash callback | automatic |  | Free symbol buffer | No crash callback is registered. The crash log is closed as it is. |  | `CloseHandle` | `CrashDumpClientUnhandledExceptionFilter:293` |
-| 17 | Free symbol buffer | automatic |  | Close .dbg file | Releases the symbol data memory. |  | `VirtualFree` | `CrashDumpClientUnhandledExceptionFilter:297` |
-| 18 | Close .dbg file | automatic |  | Late crash callback | The stack walk is over, so the symbol file is closed. |  | `CloseHandle` | `CrashDumpClientUnhandledExceptionFilter:300` |
-| 19 | Late crash callback | automatic | `has_crash_callback && callback_arg == 0` | Default filter called | No dump was produced, so the callback is told with -1. | `callback_arg = 2`<br>`ret = 1` | `g_crash_callback` `UnhandledExceptionFilter` | `CrashDumpClientUnhandledExceptionFilter:304` |
-| 20 | Late crash callback | automatic |  | Default filter called | The callback was already served or does not exist. Windows' default crash handling runs and the process ends. | `ret = 1` | `UnhandledExceptionFilter` | `CrashDumpClientUnhandledExceptionFilter:307` |
+| 0 | Filter installed | exception |  | Filter removed | The game crashed. Windows hands the exception to the filter, which first removes itself so a second fault inside the dump code is not caught again. | `dumped = 0`<br>`callback_arg = 0`<br>`ret = 0` | `SetUnhandledExceptionFilter` | `err_CrashHandler:29` |
+| 1 | Filter removed | automatic | `module_path_ok` | Open .dbg file | The path of the running executable is known, so the matching symbol file can be located next to it. |  | `GetModuleFileNameA` | `err_CrashHandler:32` |
+| 2 | Filter removed | automatic |  | Late crash callback | The executable path is unknown. No dump is possible and the filter goes straight to the final notification. |  |  | `err_CrashHandler:32` |
+| 3 | Open .dbg file | automatic | `dbg_file_ok` | Read blob size | The symbol file next to the executable exists and opens for reading. |  | `CreateFileA` | `err_CrashHandler:62` |
+| 4 | Open .dbg file | automatic |  | Late crash callback | No readable symbol file lies next to the executable, so no crash log entry is written. The code does not show whether retail installs ship the .dbg file. |  |  | `err_CrashHandler:62` |
+| 5 | Read blob size | automatic | `dbg_size_ok` | Allocate symbol buffer | The size field was read, so the filter knows how much symbol data to load. |  | `ReadFile` | `err_CrashHandler:65` |
+| 6 | Read blob size | automatic |  | Close .dbg file | The symbol file is too short to hold a size. The dump is abandoned. |  |  | `err_CrashHandler:65` |
+| 7 | Allocate symbol buffer | automatic | `dbg_alloc_ok` | Read symbol blob | Windows granted the memory for the symbol data. |  | `VirtualAlloc` | `err_CrashHandler:68` |
+| 8 | Allocate symbol buffer | automatic |  | Close .dbg file | No memory for the symbol data. The dump is abandoned. |  |  | `err_CrashHandler:68` |
+| 9 | Read symbol blob | automatic | `dbg_complete` | Decrypt blob, open crash log | The symbol data is complete and can be decrypted. |  | `ReadFile` | `err_CrashHandler:71` |
+| 10 | Read symbol blob | automatic |  | Free symbol buffer | The symbol file is shorter than its size field says. The dump is abandoned. |  |  | `err_CrashHandler:71` |
+| 11 | Decrypt blob, open crash log | automatic | `crash_log_ok` | Write separator, date, time and exception name | The crash log is open and positioned at its end, so earlier crash entries are kept. |  | `CreateFileA` `SetFilePointer` | `err_CrashHandler:85` |
+| 12 | Decrypt blob, open crash log | automatic |  | Free symbol buffer | The crash log cannot be opened, for example in a write protected folder. The dump is abandoned. |  |  | `err_CrashHandler:85` |
+| 13 | Write separator, date, time and exception name | automatic |  | Walk the stack | A new crash entry starts with a separator, the date and time and the kind of crash (for example ACCESS_VIOLATION with the faulting address). | `dumped = 1` | `GetDateFormatA` `GetTimeFormatA` `WriteFile` | `err_CrashHandler:117` |
+| 14 | Walk the stack | automatic |  | Notify crash callback | Lists the chain of functions that led to the crash, by name, so developers can find the faulty code. |  | `VirtualQuery` `check_memory_protection` `ReadProcessMemory` `AnalyzeInstruction` `EmitCrashModuleLine` | `err_CrashHandler:230` |
+| 15 | Notify crash callback | automatic | `has_crash_callback` | Free symbol buffer | The callback gets the open crash log handle and may append its own text. | `callback_arg = 1` | `g_crash_callback` `CloseHandle` | `err_CrashHandler:288` |
+| 16 | Notify crash callback | automatic |  | Free symbol buffer | No crash callback is registered. The crash log is closed as it is. |  | `CloseHandle` | `err_CrashHandler:293` |
+| 17 | Free symbol buffer | automatic |  | Close .dbg file | Releases the symbol data memory. |  | `VirtualFree` | `err_CrashHandler:297` |
+| 18 | Close .dbg file | automatic |  | Late crash callback | The stack walk is over, so the symbol file is closed. |  | `CloseHandle` | `err_CrashHandler:300` |
+| 19 | Late crash callback | automatic | `has_crash_callback && callback_arg == 0` | Default filter called | No dump was produced, so the callback is told with -1. | `callback_arg = 2`<br>`ret = 1` | `g_crash_callback` `UnhandledExceptionFilter` | `err_CrashHandler:304` |
+| 20 | Late crash callback | automatic |  | Default filter called | The callback was already served or does not exist. Windows' default crash handling runs and the process ends. | `ret = 1` | `UnhandledExceptionFilter` | `err_CrashHandler:307` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exception` | Unhandled exception | Windows calls the filter installed by InitializeLogAndErrorHandler. |
+| `exception` | Unhandled exception | Windows calls the filter installed by err_Init. |
 
 ## Variables
 
@@ -127,7 +127,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `CrashDumpClientUnhandledExceptionFilter` | C source | EXACT | GOLDTL `0x0041cbc0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `err_CrashHandler` | C source | EXACT | GOLDTL `0x0041cbc0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 | `check_memory_protection` | C source | EXACT | GOLDTL `0x0041d500` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 | `AnalyzeInstruction` | C source | EXACT | GOLDTL `0x0041d5f0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 
@@ -137,6 +137,6 @@ stateDiagram-v2
 
 ## Notes
 
-- SERVER and SERVERDE use CrashDumpUnhandledExceptionFilter with the same steps. Their failure branches also log "no dbg file", "bad dbg file", "no memory", "bad (small) dbg file" and "not open crashdump" through LogMessageInternal (CrashDumpUnhandledExceptionFilter:297 to CrashDumpUnhandledExceptionFilter:315). The client version has no such log calls.
+- SERVER and SERVERDE use err_CrashHandler with the same steps. Their failure branches also log "no dbg file", "bad dbg file", "no memory", "bad (small) dbg file" and "not open crashdump" through err_DoLog (SERVER.err_CrashHandler:297 to SERVER.err_CrashHandler:315). The client version has no such log calls.
 - AnalyzeInstruction accepts these byte patterns before a return address: E8 rel32 (returns 1 and the call target), FF 14 xx, FF 15 abs32, FF with a ModRM byte below 0x40 (any reg field, so not only call /2), FF D0 to D7, FF 50 to 57 disp8 and FF 90 to 97 disp32 (returns 2). check_memory_protection accepts PAGE_EXECUTE variants, and read-only or read-write pages only when the function's own page has that protection.
 - The exception name switch is a pure code to text mapping and is not modeled as states.

@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunFireEvent",
+      "function": "he_RunEvtGrossBrand",
       "module": "GOLDTL",
       "va": "0x0056caf0",
       "basis": "native"
@@ -73,7 +73,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunFireEvent(action)",
+      "label": "he_RunEvtGrossBrand(action)",
       "doc": "One call from he_RunQueuedActions through the handler table."
     },
     {
@@ -145,7 +145,7 @@
       "doc": "Scans the 16 ids, skipping -1 and the current building, and keeps the candidate with the smallest distance between the scene object positions (start value 1.0e8). Writes its id or -1 to +0xec (0x56cc28 / 0x56cc30), copies gm_GameTime to +0x52, action_state++ (0x56cc65).",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "d3_TransformPoint"
+        "d3r_World"
       ],
       "src": "0x0056cb4b"
     },
@@ -226,6 +226,6 @@
     "The dispatch is a 6-entry jump table at 0x56ce54 indexed by action_state + 2.",
     "In state 2, when the building named by +0xec no longer exists, no fire is queued and the id stays in the list, but state 1 then finds no current building and writes +0xec = -1, which ends the spread.",
     "he_StartFireEvent fills the list: slot 0 (+0xac) is the origin (random non-warehouse building with a scene object when +0xac was -1), further slots are buildings within the radius at +0xf0, and +0xec starts as the origin (he_StartFireEvent:23 and following). Because state 1 skips the current building, the origin itself is ignited only after the fire has moved on.",
-    "Kind 0x4f is he_RunHausbrand (house fire), documented by another machine of this slice."
+    "Kind 0x4f is he_RunEvtBrand (house fire), documented by another machine of this slice."
   ]
 }

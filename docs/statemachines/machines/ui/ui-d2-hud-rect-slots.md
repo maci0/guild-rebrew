@@ -45,40 +45,40 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | alloc |  | In use | The rectangle goes into slot 1 with its used flag set, and the slot number is returned. The count is also copied into sv_ActiveSceneDialogId. | `count++`<br>`ret = count` |  | `d2_AllocHudRectSlot:10` |
-| 1 | In use | alloc | `count + 1 > 0x40` | Over capacity | The table is full. The count still grows and is copied into sv_ActiveSceneDialogId, but no rectangle is stored. | `count++`<br>`ret = 0` |  | `d2_AllocHudRectSlot:13` |
-| 2 | In use | alloc |  | In use | The rectangle goes into the next numbered slot, which may still hold a live rectangle if an earlier slot was freed out of order. | `count++`<br>`ret = count` |  | `d2_AllocHudRectSlot:19` |
-| 3 | Over capacity | alloc |  | Over capacity | Still full; only the count grows. | `count++`<br>`ret = 0` |  | `d2_AllocHudRectSlot:13` |
-| 4 | In use | free | `index >= 0 && count == 1` | Empty | The last rectangle is cleared, which happens when the HUD panels are destroyed. | `count--` |  | `d2_FreeHudRectSlot:7` |
-| 5 | In use | free | `index >= 0` | In use | The given slot is zeroed and the count drops by one. | `count--` |  | `d2_FreeHudRectSlot:7` |
-| 6 | Over capacity | free | `index >= 0 && count - 1 <= 0x40` | In use | Freeing brings the count back within the table. | `count--` |  | `d2_FreeHudRectSlot:7` |
-| 7 | Over capacity | free | `index >= 0` | Over capacity | The given slot is zeroed; the count stays above the table size. | `count--` |  | `d2_FreeHudRectSlot:7` |
-| 8 | Empty | free |  | Empty | Nothing is registered, so the call does nothing. |  |  | `d2_FreeHudRectSlot:3` |
+| 0 | Empty | alloc |  | In use | The rectangle goes into slot 1 with its used flag set, and the slot number is returned. The count is also copied into sv_ActiveSceneDialogId. | `count++`<br>`ret = count` |  | `io_OpenMouseWatch:10` |
+| 1 | In use | alloc | `count + 1 > 0x40` | Over capacity | The table is full. The count still grows and is copied into sv_ActiveSceneDialogId, but no rectangle is stored. | `count++`<br>`ret = 0` |  | `io_OpenMouseWatch:13` |
+| 2 | In use | alloc |  | In use | The rectangle goes into the next numbered slot, which may still hold a live rectangle if an earlier slot was freed out of order. | `count++`<br>`ret = count` |  | `io_OpenMouseWatch:19` |
+| 3 | Over capacity | alloc |  | Over capacity | Still full; only the count grows. | `count++`<br>`ret = 0` |  | `io_OpenMouseWatch:13` |
+| 4 | In use | free | `index >= 0 && count == 1` | Empty | The last rectangle is cleared, which happens when the HUD panels are destroyed. | `count--` |  | `io_CloseMouseWatch:7` |
+| 5 | In use | free | `index >= 0` | In use | The given slot is zeroed and the count drops by one. | `count--` |  | `io_CloseMouseWatch:7` |
+| 6 | Over capacity | free | `index >= 0 && count - 1 <= 0x40` | In use | Freeing brings the count back within the table. | `count--` |  | `io_CloseMouseWatch:7` |
+| 7 | Over capacity | free | `index >= 0` | Over capacity | The given slot is zeroed; the count stays above the table size. | `count--` |  | `io_CloseMouseWatch:7` |
+| 8 | Empty | free |  | Empty | Nothing is registered, so the call does nothing. |  |  | `io_CloseMouseWatch:3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `alloc` | d2_AllocHudRectSlot(x, y, w, h, flag) | Registers a clickable HUD rectangle, called from d2_InitHudPanels for the clock. |
-| `free` | d2_FreeHudRectSlot(index) | Removes a rectangle, called from d2_DestroyAllHudPanels when the clock slot is not -1. |
+| `alloc` | io_OpenMouseWatch(x, y, w, h, flag) | Registers a clickable HUD rectangle, called from sv_OpenPanel for the clock. |
+| `free` | io_CloseMouseWatch(index) | Removes a rectangle, called from d2_DestroyAllHudPanels when the clock slot is not -1. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `count` | internal | int | 0 | 0.. | d2_HudRectSlotCount, the number of allocations not yet freed. It is also the index of the most recently allocated slot. |
-| `index` | input | int | 1 |  | Slot index passed to d2_FreeHudRectSlot. |
-| `ret` | output | int | 0 |  | Slot index returned by d2_AllocHudRectSlot, 0 when the table is full. |
+| `index` | input | int | 1 |  | Slot index passed to io_CloseMouseWatch. |
+| `ret` | output | int | 0 |  | Slot index returned by io_OpenMouseWatch, 0 when the table is full. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AllocHudRectSlot` | C source | EXACT | GOLDTL `0x00475290` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_FreeHudRectSlot` | C source | EXACT | GOLDTL `0x004752e0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `io_OpenMouseWatch` | C source | EXACT | GOLDTL `0x00475290` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `io_CloseMouseWatch` | C source | EXACT | GOLDTL `0x004752e0` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 
 - Slot 0 is never handed out: the first allocation returns 1.
 - d2_ProcessMouseInput:134 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
-- The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:12). What that global means here is not established.
+- The allocator writes the new count into sv_ActiveSceneDialogId (io_OpenMouseWatch:12). What that global means here is not established.

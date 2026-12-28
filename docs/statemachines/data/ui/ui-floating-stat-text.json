@@ -39,7 +39,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_GetObjectScreenRect succeeded for the owner's 3D object."
+      "doc": "d3_GetRect succeeded for the owner's 3D object."
     },
     {
       "name": "style",
@@ -151,7 +151,7 @@
         "riseHalf--"
       ],
       "calls": [
-        "d3_GetObjectScreenRect",
+        "d3_GetRect",
         "sprintf",
         "d2_CreateShowTxtElement",
         "d2_SetSlotVisibility"
@@ -170,7 +170,7 @@
         "riseHalf--"
       ],
       "calls": [
-        "d3_GetObjectScreenRect",
+        "d3_GetRect",
         "sprintf",
         "d2_CreateShowTxtElement",
         "d2_SetSlotVisibility"
@@ -188,7 +188,7 @@
         "riseHalf--"
       ],
       "calls": [
-        "d3_GetObjectScreenRect",
+        "d3_GetRect",
         "sprintf",
         "d2_CreateShowTxtElement",
         "d2_SetSlotVisibility"
@@ -235,7 +235,7 @@
         "riseHalf--"
       ],
       "calls": [
-        "d3_GetObjectScreenRect",
+        "d3_GetRect",
         "d2_PositionControl",
         "d2_SetSlotVisibility"
       ],

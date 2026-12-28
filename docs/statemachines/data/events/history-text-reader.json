@@ -180,7 +180,7 @@
         "entries_passed = 0"
       ],
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "txt_ReloadTextFile"
       ],
       "doc": "The town has no history file, so there is no chronicle in this game.",
@@ -194,7 +194,7 @@
         "entries_passed = 0"
       ],
       "calls": [
-        "txt_FindTextBank"
+        "io_GetTextFile"
       ],
       "doc": "The cursor is set to the first entry of the town's file and the four person groups are emptied.",
       "src": "hst_LoadHistoryText:26"

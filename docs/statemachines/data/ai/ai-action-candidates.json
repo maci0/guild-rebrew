@@ -30,7 +30,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Office group of that office from amt_GetRoleTemplate (1..3 one branch of government, 4..5 another, else other).",
+      "doc": "Office group of that office from amt_GetAmtProtByAmtType (1..3 one branch of government, 4..5 another, else other).",
       "min": 0,
       "max": 8
     },
@@ -199,7 +199,7 @@
       ],
       "calls": [
         "amt_GetRoleLevel",
-        "amt_GetRoleTemplate",
+        "amt_GetAmtProtByAmtType",
         "amt_CollectOfficeSlotsByGroup"
       ],
       "doc": "The character holds an office; its group and level decide whom it deals with.",

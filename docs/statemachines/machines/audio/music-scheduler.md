@@ -54,7 +54,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | season-change | `enabled && !season_known` | No current track | msx_LastMusicSeason is 0, either on the first call or because spring is ending: the new season is only recorded and no music is stopped. The state does not change in the game; the simulator starts in silence. | `season_known = !to_spring` |  | `msx_StopOutdoorTrackOnSeason:55` |
-| 1 | Outdoor track | season-change | `enabled && outdoor_active` | No current track | The season has changed, so the old season's outdoor piece fades out and a new one can follow. Outdoor group: score -= 0x1e, active = 0, remembered name cleared. The track's name goes to msx_LastOutdoorTrackName and msx_PauseStartTime is set to 1. | `paused = 1`<br>`season_known = !to_spring` | `msx_StopTrack` | `msx_StopOutdoorTrackOnSeason:42` |
+| 1 | Outdoor track | season-change | `enabled && outdoor_active` | No current track | The season has changed, so the old season's outdoor piece fades out and a new one can follow. Outdoor group: score -= 0x1e, active = 0, remembered name cleared. The track's name goes to msx_LastOutdoorTrackName and msx_PauseStartTime is set to 1. | `paused = 1`<br>`season_known = !to_spring` | `msx_StopTrackByHandle` | `msx_StopOutdoorTrackOnSeason:42` |
 | 2 | Location track | season-change | `enabled` | Location track | The outdoor group is not active. Only its remembered track name is cleared and the location track keeps playing. | `season_known = !to_spring` |  | `msx_StopOutdoorTrackOnSeason:49` |
 | 3 | Outdoor track | season-change | `enabled` | Outdoor track | The season changed while outdoor music plays but the outdoor group is not marked active. Only the remembered outdoor piece is forgotten so the next outdoor start draws a piece for the new season. | `season_known = !to_spring` |  | `msx_StopOutdoorTrackOnSeason:49` |
 | 4 | No current track | season-change | `enabled` | No current track | The season changed during silence. The remembered outdoor piece is forgotten so the next outdoor start fits the new season. | `season_known = !to_spring` |  | `msx_StopOutdoorTrackOnSeason:49` |
@@ -110,7 +110,7 @@ stateDiagram-v2
 ## Notes
 
 - The two start functions can return without starting a track (no group for the key, no table row, empty name). tp_msx_CurrentTrack then keeps its old value. The simulator does not model that.
-- After an interrupt the old track is not stopped here. msx_StartTrack queues the new track behind it and fades the old one out (see music-track-channel).
+- After an interrupt the old track is not stopped here. msx_PlayTrackByName queues the new track behind it and fades the old one out (see music-track-channel).
 - On a season change with a running track that is not the outdoor track the code only logs "Track still running after seasonchange is %s".
 - msx_PauseStartTime = 1 after a season stop makes the pause test compare 1 + msx_PauseLengthMs with the current time, so the old pause length still applies from time 1.
 - A season change is ignored entirely when no group with key 0x2694 exists (msx_StopOutdoorTrackOnSeason:26); the season is still recorded.

@@ -17,31 +17,31 @@ typedef char MSX_OFFSET_CURRENT_VOLUME[(offsetof(Chan_14cc460, current_volume) =
 typedef char MSX_OFFSET_FADE_START_VOLUME[(offsetof(Chan_14cc460, fade_start_volume) == 0x120) ? 1 : -1];
 typedef char MSX_OFFSET_NEXT[(offsetof(Chan_14cc460, next) == 0x124) ? 1 : -1];
 
-extern Chan_14cc460 msx_Tracks[10];
-extern Chan_14cc460 msx_NullTrack;
-extern char msx_TrackPath[];
+extern Chan_14cc460 msx_trackCache[10];
+extern Chan_14cc460 msx_DummyTrack;
+extern char msx_rootPath[];
 extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
-extern CRITICAL_SECTION msx_CritSec;
+extern CRITICAL_SECTION msx_cs;
 
-int msx_GetStreamMsPosition(int streamHandle, int* outMsPos);
-int msx_PauseStream(int handle, int mode);
-int msx_CloseStream(int handle);
+int sfx_GetStreamMsPosition(int streamHandle, int* outMsPos);
+int sfx_PauseStream(int handle, int mode);
+int sfx_CloseStream(int handle);
 
-void msx_SetTrackVolume(Chan_14cc460* track, int mode);
+void msx_SetTrackVolumeByHandle(Chan_14cc460* track, int mode);
 
-void msx_StartTrackFade(Chan_14cc460* hTrack, int mode);
-void msx_StopTrack(Chan_14cc460* hTrack, int fade);
-void msx_StopAmbientTrack(Chan_14cc460* hTrack);
-Chan_14cc460* msx_StartAmbientTrack(const char* name, int mode);
+void msx_FadeTrack(Chan_14cc460* hTrack, int mode);
+void msx_StopTrackByHandle(Chan_14cc460* hTrack, int fade);
+void msx_StopAmbient(Chan_14cc460* hTrack);
+Chan_14cc460* msx_PlayAmbient(const char* name, int mode);
 
-int msx_StartTrackInternal(Chan_14cc460* track, int restart);
-Chan_14cc460* msx_StartTrack(const char* name, int mode);
+int msx_PlayTrackByHandle(Chan_14cc460* track, int restart);
+Chan_14cc460* msx_PlayTrackByName(const char* name, int mode);
 Chan_14cc460* msx_FindActiveTrack(void);
 
-void SetTrackPath(const char* path);
+void msx_SetRootPath(const char* path);
 
-Chan_14cc460* FindTrackByName(const char* name);
+Chan_14cc460* msx_FindTrack(const char* name);
 Chan_14cc460* FindFreeTrack(void);
 
 #ifndef REBREW_SERVER
@@ -49,60 +49,60 @@ void sb_SetMasterVolume(int volume);
 #endif
 
 #ifndef REBREW_SERVER
-int* sb_FindBankByName(int key);
+int* sb_GetSampleBankHandle(int key);
 #endif
 
 #ifndef REBREW_SERVER
-int* sb_FindBankByPath(int needle);
+int* sb_GetSampleBankByFilename(int needle);
 #endif
 
 #ifndef REBREW_SERVER
-void sb_ResumeOrStartVoice(int* voice);
+void sb_Resume(int* voice);
 #endif
 
 #ifndef REBREW_SERVER
-int msx_OpenStream(int* device, int filename, int* outHandle);
+int sfx_OpenStream(int* device, int filename, int* outHandle);
 #endif
 
 #ifndef REBREW_SERVER
-int msx_ReleaseDigitalHandle(int* audio);
+int sfx_TempReleaseDigOutput(int* audio);
 #endif
 
 #ifndef REBREW_SERVER
 void msx_OverrideMusicTrack(char* snd);
-int msx_GetStreamLengthMs(int streamHandle, int outLengthMs);
-int msx_ReleaseAllDrivers(void);
+int sfx_GetStreamMsLength(int streamHandle, int outLengthMs);
+int sfx_TempReleaseAllDigOutputs(void);
 int* sbs_GetFirstRootSample(int dst, int size);
-int msx_SetMasterVolume(int* audio, int value);
+int sfx_SetMasterVolume(int* audio, int value);
 char* sbs_GetFirstSetSample(char* name, char* dst, int n);
 #endif
-int msx_CloseAllWaveDrivers(void);
-int msx_ShutdownAIL(void);
-int sb_IsSampleType2(int bank, int name);
-void msx_ReacquireWaveDriver(int* audio, int window, unsigned int message);
-int msx_StopSample(int key);
-char* sbs_FindSetSample(int id, const char* name);
-char* sb_FindSampleBank(char* key);
+int sfx_CloseAllDigOutputs(void);
+int sfx_Exit(void);
+int sb_IsEntryVariation(int bank, int name);
+void sfx_ReacquireDigOutput(int* audio, int window, unsigned int message);
+int sfx_StopSample(int key);
+char* sbs_FindSampleInVariation(int id, const char* name);
+char* sb_GetSamplebankHandleWithEntry(char* key);
 
 void cut_RunCombatFlightOutro(void);
-void sb_SetVoiceLoopCount(int* p, int value);
+void sb_SetLoopCount(int* p, int value);
 
 #ifndef REBREW_SERVER
-void FadeMasterVolume(float fade, int time);
+void msx_Fade(float fade, int time);
 void msx_ApplyAudioSettings(void);
 int msx_CountActiveWaveDrivers(void);
-int msx_EndSample(int sampleHandle);
+int sfx_EndSample(int sampleHandle);
 void msx_FadeMasterVolumeIfTrackActive(float volume, int duration);
 int msx_FindActiveGroup(void);
 int msx_FindFreeWaveDriver(void);
 int msx_FindGroupByKey(int key);
-int msx_FindSampleDriverIndex(int id);
-int msx_FindSampleHandleIndex(int key);
-int msx_FindStreamDriverIndex(int id);
-int msx_FindStreamIndex(int key);
+int getDigDriverSlotBySampleHandle(int id);
+int getSampleSlotByHandle(int key);
+int getDigDriverSlotByStreamHandle(int id);
+int getStreamSlotByHandle(int key);
 int msx_FindWaveDriverIndex(int a1);
-int msx_GetSampleStatus(int sampleHandle);
-int msx_GetStreamStatus(int streamIdArg);
+int sfx_GetSampleStatus(int sampleHandle);
+int sfx_GetStreamStatus(int streamIdArg);
 extern unsigned int msx_MasterFadeDuration;
 extern float msx_MasterFadeScale;
 extern float msx_MasterFadeStart;
@@ -111,52 +111,52 @@ extern float msx_MasterFadeTarget;
 extern int msx_MasterVolume;
 extern int msx_MusicEnabled;
 extern int msx_MusicOverrideActive;
-void msx_ReacquireAllWaveDrivers(int window, int message);
-int msx_ReleaseSampleHandle(int handle);
+void sfx_ReacquireAllDigOutputs(int window, int message);
+int sfx_DestroySample(int handle);
 void msx_RestoreMusicIfAllowed(void);
 void msx_RestoreMusicVolume(void);
-int msx_ResumeSample(int a);
+int sfx_ResumeSample(int a);
 extern int msx_SampleHandleLimit;
 extern int msx_SavedTrackState;
 void msx_SelectOutdoorTrack(void);
-void msx_SetFadeDuration(int value);
-void msx_SetFadeDuration(int v);
-int msx_SetSampleData(int sampleHandle, int fileExt, int data, int size);
+void msx_SetFadeMsTime(int value);
+void msx_SetFadeMsTime(int v);
+int sfx_SetNamedSample(int sampleHandle, int fileExt, int data, int size);
 int msx_SetSampleHandleLimit(int value);
-int msx_SetStreamLoopCount(int streamHandle, int loopCount);
-int msx_SetStreamMsPosition(int streamHandle, int msPos);
-int msx_SetStreamVolume(int streamHandle, int volume);
-void msx_ShutdownDrivers(void);
+int sfx_SetStreamLoopCount(int streamHandle, int loopCount);
+int sfx_SetStreamMsPosition(int streamHandle, int msPos);
+int sfx_SetStreamVolume(int streamHandle, int volume);
+void msx_Exit(void);
 void msx_StartLocationTrack(void);
-int msx_StartStream(int a1);
-void msx_UpdateTracks(void);
-extern SOUND_VOICE sb_DummyVoice;
+int sfx_StartStream(int a1);
+void msx_PositionTracker(void);
+extern SOUND_VOICE sb_DummyHPLAYBACK;
 extern char* sb_BankListHead;
-int sb_EnsureSampleMemory(int need);
-char* sb_FindOldestUnusedSample(void);
-char* sb_GetLastBank(void);
+int sb_FreeMem(int need);
+char* sb_GetLruEntry(void);
+char* sb_GetLastSampleBank(void);
 void sb_LoadBuildingVoiceBanks(unsigned char* b);
 int sb_LoadLocalizedSampleBank(char* name, int flags);
-void sb_SetSampleBasePath(char* path);
+void sb_SetSampleBankRootPath(char* path);
 extern int sb_WaveDriver;
-int sbs_CalcCompiledSize(void);
+int sbs_GetPhysicalSize(void);
 int sbs_CountRootSamples(void);
-int sbs_CountSetEntries(char* name);
+int sbs_SamplesInVariationCount(char* name);
 int sbs_CountSets(void);
-int sbs_ExtractBaseName(char* path, char* out, int n);
+int sbs_GetCompiledSampleName(char* path, char* out, int n);
 void* sbs_GetLastSet(void);
-char* sbs_GetLastSetSample(int set_id);
+char* sbs_GetLastSampleInVariation(int set_id);
 char* sbs_GetNextSample(char* p, char* dst, int n);
 char* sbs_GetNextSet(char* p, char* dst, int n);
-int sbs_IsReady(void);
+int sbs_IsInitialized(void);
 int sbs_UpdateSampleSizes(char* lang);
-int msx_FindSampleHandleIndex(int key);
+int getSampleSlotByHandle(int key);
 #endif
 
 #ifndef REBREW_SERVER
-void SetMasterVolume(int vol);
+void msx_SetMasterVolume(int vol);
 extern int msx_ActiveAmbientTrackIdx;
-extern int msx_AmbientVolume;
+extern int msx_CurAmbientMasterVolume;
 extern int msx_Initialized;
 extern int msx_LastLocationCheckTick;
 extern int msx_LastMusicSeason;
@@ -171,16 +171,16 @@ extern char msx_OutdoorTrackLogBuf[];
 extern int msx_PauseLengthMs;
 extern int msx_PauseStartTime;
 extern __int64 msx_PerfCounterFreq;
-extern int* msx_SampleHandles[16];
+extern int* sfx_ppSamples[16];
 extern char msx_SeasonTrackLogBuf[];
-extern int* msx_StreamHandles[16];
+extern int* sfx_ppStreams[16];
 extern int msx_ThreadStopFlag;
 extern int msx_TrackFadeDuration;
 extern char msx_TrackLogBuffer[];
 extern char msx_VolumeLogBuffer[];
-extern int* msx_WaveDrivers[16];
+extern int* sfx_pOutputDevs[16];
 extern int sb_MaxSampleMemory;
-extern char sb_SampleBasePath[];
+extern char sb_rootPath[];
 extern int sb_SampleFadeDuration;
 extern int sb_StopAllFadeDuration;
 extern int sb_VoicesFadingOut;

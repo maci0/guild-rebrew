@@ -56,7 +56,7 @@ stateDiagram-v2
 | 0 | any state | tick | `!building_found` | Freed | Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:17` |
 | 1 | 0 Created | tick |  | 1 Mining | First dispatch after creation: mining starts. |  |  | `he_RunAbbau:41` |
 | 2 | 1 Mining | tick | `workers == 0` | 2 No workers | The last worker was taken off the job. Mining pauses. |  |  | `he_RunAbbau:44` |
-| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:86` |
+| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:86` |
 | 4 | 1 Mining | tick | `due && work_left <= 1` | 1 Mining | Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter. | `batches++`<br>`work_left = 3` | `cm_SendSellObjekt` `gm_AddTime` | `he_RunAbbau:120` |
 | 5 | 1 Mining | tick | `due` | 1 Mining | The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass. | `work_left--` | `gm_CalcElapsedWorkMinutes` `gm_AddTime` | `he_RunAbbau:81` |
 | 6 | 1 Mining | tick |  | 1 Mining | The miners keep working. The next 5 second step is not due yet, so nothing is booked. |  |  | `he_RunAbbau:73` |
@@ -79,7 +79,7 @@ stateDiagram-v2
 | `building_found` | input | bool | 1 |  | gm_ResolveEntityById found the building named by +0xb8. |
 | `workers` | input | int | 1 | 0..8 | f_14 + f_18 (+0x14, +0x18): assigned worker counts. The work rate is f_18 + 2 * f_14. |
 | `due` | input | bool | 1 |  | gm_CompareGameTime(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending. |
-| `deposit_found` | input | bool | 1 |  | gm_QueryEntities found ware +0xac in the source object +0xbc. |
+| `deposit_found` | input | bool | 1 |  | gm_ff_Objekt found ware +0xac in the source object +0xbc. |
 | `work_left` | internal | int | 3 | 0.. | f_b0 (+0xb0): work units left for the current batch. Reloaded from the ware prototype value_022. The simulator burns one unit per step. |
 | `batches` | output | int | 0 |  | Batches booked with cm_SendSellObjekt. |
 | `exhausted_msg` | output | bool | 0 |  | 1 after message 0x1bb7 (deposit exhausted) went to the owner. |

@@ -54,10 +54,10 @@ stateDiagram-v2
 | 1 | Prechecks | automatic | `!slot_found` | Returned -1 | The office slot for the given key does not exist, so there is nothing to vote on. | `chosen = -1` |  | `cut_ShowSessionDialog:16` |
 | 2 | Prechecks | automatic | `!template_found` | Returned -1 | The role of the office has no template entry, so the vote cannot be described. | `chosen = -1` |  | `cut_ShowSessionDialog:19` |
 | 3 | Prechecks | automatic | `candidates == 0` | Returned -1 | None of the four candidate ids belongs to a living entity. | `chosen = -1` |  | `cut_ShowSessionDialog:34` |
-| 4 | Prechecks | automatic |  | Countdown prompt | Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1. | `chosen = 4` | `amt_CollectOfficeCandidates` `ai_SelectOfficeCandidate` `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_AddWindowValueGauge` `d2_UpdateProgressBar` | `cut_ShowSessionDialog:37` |
-| 5 | Countdown prompt | timeout |  | Countdown prompt | The countdown ran out before the player clicked. The vote the AI computed for the player is used. | `close_requested = 1` |  | `cut_ShowSessionDialog:58` |
-| 6 | Countdown prompt | pick | `picked < candidates` | Countdown prompt | The result becomes the entity id of the clicked candidate (record +4). | `chosen = picked`<br>`close_requested = 1` |  | `cut_ShowSessionDialog:63` |
-| 7 | Countdown prompt | frame | `close_requested` | Closed | The prompt window is removed and the session continues. |  | `d2_DestroyForm` | `cut_ShowSessionDialog:71` |
+| 4 | Prechecks | automatic |  | Countdown prompt | Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1. | `chosen = 4` | `amt_CollectOfficeCandidates` `ai_SelectOfficeCandidate` `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_Text` `d2_GetWindowListItem` `d2_AddWindowValueGauge` `d2_UpdateProgressBar` | `cut_ShowSessionDialog:37` |
+| 5 | Countdown prompt | timeout |  | Countdown prompt | The countdown ran out before the player clicked. The vote the AI computed for the player is used. | `close_requested = 1` |  | `cut_ShowSessionDialog:57` |
+| 6 | Countdown prompt | pick | `picked < candidates` | Countdown prompt | The result becomes the entity id of the clicked candidate (record +4). | `chosen = picked`<br>`close_requested = 1` |  | `cut_ShowSessionDialog:62` |
+| 7 | Countdown prompt | frame | `close_requested` | Closed | The prompt window is removed and the session continues. |  | `d2_DestroyForm` | `cut_ShowSessionDialog:70` |
 
 ## Events
 
@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `slot_found` | input | bool | 1 |  | amt_FindOfficeSlotByKey found the office slot. |
-| `template_found` | input | bool | 1 |  | amt_GetRoleTemplate found the role. |
+| `slot_found` | input | bool | 1 |  | amt_GetAmtInstById found the office slot. |
+| `template_found` | input | bool | 1 |  | amt_GetAmtProtByAmtType found the role. |
 | `candidates` | input | int | 2 | 0..4 | Entity records found for the four ids, 0 to 4. |
 | `picked` | input | int | 0 | 0..3 | Index of the clicked candidate button. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested as seen by this loop. |

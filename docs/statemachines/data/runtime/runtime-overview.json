@@ -34,14 +34,14 @@
       "basis": "native"
     },
     {
-      "function": "dd_EnumDevicesCallback",
+      "function": "d3d_EnumDeviceCallback",
       "module": "GOLD",
       "va": "0x0041c460",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "dd_LockPrimarySurface",
+      "function": "dd_LockSurface",
       "module": "GOLD",
       "va": "0x0041ddb0",
       "basis": "source"
@@ -209,13 +209,13 @@
     {
       "id": "runtime-dd-device-enum",
       "label": "GOLD Direct3D device list callback",
-      "doc": "GOLD edition only. dd_EnumDevicesCallback is called once per Direct3D device.",
+      "doc": "GOLD edition only. d3d_EnumDeviceCallback is called once per Direct3D device.",
       "machine": "runtime-dd-device-enum"
     },
     {
       "id": "runtime-dd-surface-lock-retry",
       "label": "GOLD primary surface lock with restore",
-      "doc": "GOLD edition only. dd_LockPrimarySurface locks a DirectDraw surface for direct pixel access.",
+      "doc": "GOLD edition only. dd_LockSurface locks a DirectDraw surface for direct pixel access.",
       "machine": "runtime-dd-surface-lock-retry"
     },
     {
@@ -257,7 +257,7 @@
     {
       "id": "runtime-d3sndw-tables",
       "label": "Water sound slot tables",
-      "doc": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound.",
+      "doc": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Exit frees them. d3sndw_WaterUpdate uses them to look for water in a circle around the camera and play its ambient sound.",
       "machine": "runtime-d3sndw-tables"
     },
     {

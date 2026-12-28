@@ -117,7 +117,7 @@
         "gm_LookupEntityRecordById",
         "he_StartHandlungSearch",
         "he_fn_Handlung",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE",
         "he_FreeAction"

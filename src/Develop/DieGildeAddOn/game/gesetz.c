@@ -174,33 +174,33 @@ typedef struct {
 
 #pragma pack(pop)
 
-int ai_EvaluateLaw0x00(char*, int, int*);
-int ai_EvaluateLaw0x01(char*, int, int*);
-int ai_EvaluateConfessionLaw(char*, int, int*);
-int ai_EvaluateLaw0x03(char*, int, int*);
-int ai_EvaluateLaw0x04(char*, int, int*);
-int ai_EvaluateLaw0x05(void*, int, int*);
-int ai_EvaluateBuildingCostLaw(char*, int, int*);
-int ai_CheckLaw0x07(void*, int, int*);
+int aig_eval_RechtsprechungHaerte(char*, int, int*);
+int aig_eval_Folter(char*, int, int*);
+int aig_eval_Stadtglauben(char*, int, int*);
+int aig_eval_Pamphlete(char*, int, int*);
+int aig_eval_Beleidigung(char*, int, int*);
+int aig_eval_Mietpreise(void*, int, int*);
+int aig_eval_Baupreise(char*, int, int*);
+int aig_eval_Pachtpreise(void*, int, int*);
 int ai_EvaluateLaw0x08(char*, int, int*);
-int ai_EvaluateLaw0x09(char*, int, int*);
-int ai_EvaluateLaw0x0a(char*, int, int*);
-int ai_EvaluateLaw0x0b(void*, int, int*);
-int ai_EvaluateLaw0x0c(void*, int, int*);
-int ai_EvaluateLaw0x0d(void*, int, int*);
-int ai_EvaluateLaw0x0e(void*, int, int*);
-int ai_EvalSteuernLaw0f(char*, char*, int*);
-int ai_EvaluateLaw0x10(char*, int, int*);
-int ai_EvaluateLaw0x11(char*, int, int*);
-int ai_EvaluateLaw0x12(char*, int, int*);
-int ai_EvalStrafrechtLaw13(char*, int, int*);
-int ai_EvaluateLaw0x14(char*, int, int*);
-int ai_CheckLaw0x15(char*, int, int*);
-int ai_EvaluateLaw0x16(char*, int, int*);
-int ai_EvalStrafrechtLaw17(char*, int, int*);
-int ai_EvaluateLaw0x18(char*, int, int*);
-int ai_EvalStrafrechtLaw19(char*, int, int*);
-int ai_CheckLaw0x1a(char*, int, int*);
+int aig_eval_Umsatzsteuer(char*, int, int*);
+int aig_eval_Gildensteuer(char*, int, int*);
+int aig_eval_Kirchenzehnt(void*, int, int*);
+int aig_eval_Zoll(void*, int, int*);
+int aig_eval_Erbschaftsteuer(void*, int, int*);
+int aig_eval_Wucherzinssatz(void*, int, int*);
+int aig_eval_Amtseinkommen(char*, char*, int*);
+int aig_eval_Bestechung(char*, int, int*);
+int aig_eval_Parfuems(char*, int, int*);
+int aig_eval_Traenke(char*, int, int*);
+int aig_eval_Drohung(char*, int, int*);
+int aig_eval_Duell(char*, int, int*);
+int aig_eval_Verpruegeln(char*, int, int*);
+int aig_eval_Erpressung(char*, int, int*);
+int aig_eval_Diebstahl(char*, int, int*);
+int aig_eval_Sabotage(char*, int, int*);
+int aig_eval_Raeubertum(char*, int, int*);
+int aig_eval_Entfuehrung(char*, int, int*);
 int ai_EvalStrafrechtLaw1b(char*, int, int*);
 int ai_EvaluateLaw0x1c(char*, int, int*);
 void he_NotifyLawChange(char* o, char* buf);
@@ -210,7 +210,7 @@ int vfs_fwrite(void*, int, int, int);
 int gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
 float gm_RandomFloat01(void);
 int gm_HasActiveSpecialObject(char* entity, int objId);
-void io_FormatTextBuffer(void*, int, ...);
+void io_sprintf(void*, int, ...);
 /* he_StartHandlungSearch and cm_StepCommandQueue have no header declaration. */
 char* he_StartHandlungSearch(int a1, int a2, int a3);
 void cm_StepCommandQueue(void);
@@ -224,8 +224,8 @@ void cm_SendCopyEntityData(char*);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
-int amt_SendOfficeCommand(unsigned char, int, int, int, int);
-extern unsigned short* gm_QueryEntities(int, int, ...);
+int amt_RequestSetAmtInst(unsigned char, int, int, int, int);
+extern unsigned short* gm_ff_Objekt(int, int, ...);
 extern void cm_RequestChangeBits(int, int, int, int, int);
 extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 /* gm_UpdateAllTitles -- for(i=0;i<0x300;i++) gm_AdvanceTitle(i). */
@@ -247,33 +247,33 @@ const int gm_TitleWealthThresholds[10] =
 /* ADDRESS: GOLDDE 0x00611258 */
 GM_LAW_ENTRY gm_LawEntries[29] = {
 	/* id, cat, {0}, min, max, sev, init, cmp, {0}, val, kind, sub, {crime}, check. */
-	{0, LAW_CAT_1, {0}, 0, 4, 0, 0, 1, {0}, 2, 0x18, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateLaw0x00},
-	{1, LAW_CAT_2, {0}, 0, 1, 0, 0, 0, {0}, 0, 0x18, 2, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateLaw0x01},
-	{2, LAW_CAT_3, {0}, 0, 2, 2, 6, 7, {0}, 0, 0x1a, 1, {0}, (GM_LAW_CHECK) ai_EvaluateConfessionLaw},
-	{3, LAW_CAT_2, {0}, 0, 1, 2, 6, 1, {0}, 0, 0x12, 1, {1}, (GM_LAW_CHECK) ai_EvaluateLaw0x03},
-	{4, LAW_CAT_2, {0}, 0, 1, 4, 10, 1, {0}, 0, 0x16, 1, {2}, (GM_LAW_CHECK) ai_EvaluateLaw0x04},
-	{5, LAW_CAT_1, {0}, 0, 4, 0, 0, 0, {0}, 2, 0x0e, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateLaw0x05},
-	{6, LAW_CAT_1, {0}, 0, 4, 0, 0, 0, {0}, 2, 0x0a, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateBuildingCostLaw},
-	{7, LAW_CAT_1, {0}, 0, 4, 0, 0, 0, {0}, 2, 0x0b, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_CheckLaw0x07},
+	{0, LAW_CAT_1, {0}, 0, 4, 0, 0, 1, {0}, 2, 0x18, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_RechtsprechungHaerte},
+	{1, LAW_CAT_2, {0}, 0, 1, 0, 0, 0, {0}, 0, 0x18, 2, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Folter},
+	{2, LAW_CAT_3, {0}, 0, 2, 2, 6, 7, {0}, 0, 0x1a, 1, {0}, (GM_LAW_CHECK) aig_eval_Stadtglauben},
+	{3, LAW_CAT_2, {0}, 0, 1, 2, 6, 1, {0}, 0, 0x12, 1, {1}, (GM_LAW_CHECK) aig_eval_Pamphlete},
+	{4, LAW_CAT_2, {0}, 0, 1, 4, 10, 1, {0}, 0, 0x16, 1, {2}, (GM_LAW_CHECK) aig_eval_Beleidigung},
+	{5, LAW_CAT_1, {0}, 0, 4, 0, 0, 0, {0}, 2, 0x0e, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Mietpreise},
+	{6, LAW_CAT_1, {0}, 0, 4, 0, 0, 0, {0}, 2, 0x0a, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Baupreise},
+	{7, LAW_CAT_1, {0}, 0, 4, 0, 0, 0, {0}, 2, 0x0b, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Pachtpreise},
 	{8, LAW_CAT_2, {0}, 0, 1, 4, 0, 1, {0}, 0, 0x1b, 1, {3}, (GM_LAW_CHECK) ai_EvaluateLaw0x08},
-	{9, LAW_CAT_0, {0}, 8, 18, 0, 0, 0, {0}, 10, 0x0f, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateLaw0x09},
-	{10, LAW_CAT_0, {0}, 6, 18, 0, 0, 0, {0}, 10, 0x0f, 2, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateLaw0x0a},
-	{11, LAW_CAT_0, {0}, 6, 10, 0, 0, 0, {0}, 8, 0x15, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateLaw0x0b},
-	{12, LAW_CAT_0, {0}, 5, 11, 0, 0, 0, {0}, 8, 0x0c, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateLaw0x0c},
-	{13, LAW_CAT_0, {0}, 10, 25, 0, 0, 0, {0}, 16, 0x0e, 2, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvaluateLaw0x0d},
-	{14, LAW_CAT_0, {0}, 10, 25, 3, 10, 5, {0}, 16, 0x10, 1, {4}, (GM_LAW_CHECK) ai_EvaluateLaw0x0e},
-	{15, LAW_CAT_1, {0}, 0, 4, 0, 0, 0, {0}, 2, 0x19, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) ai_EvalSteuernLaw0f},
-	{16, LAW_CAT_2, {0}, 0, 1, 3, 12, 1, {0}, 0, 0x0d, 1, {5}, (GM_LAW_CHECK) ai_EvaluateLaw0x10},
-	{17, LAW_CAT_2, {0}, 0, 1, 3, 12, 1, {0}, 0, 0x19, 2, {6}, (GM_LAW_CHECK) ai_EvaluateLaw0x11},
-	{18, LAW_CAT_2, {0}, 0, 1, 3, 12, 1, {0}, 0, 0x12, 1, {7}, (GM_LAW_CHECK) ai_EvaluateLaw0x12},
-	{19, LAW_CAT_2, {0}, 0, 1, 3, 12, 1, {0}, 0, 0x13, 1, {8}, (GM_LAW_CHECK) ai_EvalStrafrechtLaw13},
-	{20, LAW_CAT_2, {0}, 0, 1, 2, 12, 1, {0}, 0, 0x13, 2, {9}, (GM_LAW_CHECK) ai_EvaluateLaw0x14},
-	{21, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x11, 1, {10}, (GM_LAW_CHECK) ai_CheckLaw0x15},
-	{22, LAW_CAT_2, {0}, 0, 1, 4, 12, 1, {0}, 1, 0x14, 1, {11}, (GM_LAW_CHECK) ai_EvaluateLaw0x16},
-	{23, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x17, 1, {12}, (GM_LAW_CHECK) ai_EvalStrafrechtLaw17},
-	{24, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x16, 2, {13}, (GM_LAW_CHECK) ai_EvaluateLaw0x18},
-	{25, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x17, 2, {14}, (GM_LAW_CHECK) ai_EvalStrafrechtLaw19},
-	{26, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x14, 2, {15}, (GM_LAW_CHECK) ai_CheckLaw0x1a},
+	{9, LAW_CAT_0, {0}, 8, 18, 0, 0, 0, {0}, 10, 0x0f, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Umsatzsteuer},
+	{10, LAW_CAT_0, {0}, 6, 18, 0, 0, 0, {0}, 10, 0x0f, 2, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Gildensteuer},
+	{11, LAW_CAT_0, {0}, 6, 10, 0, 0, 0, {0}, 8, 0x15, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Kirchenzehnt},
+	{12, LAW_CAT_0, {0}, 5, 11, 0, 0, 0, {0}, 8, 0x0c, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Zoll},
+	{13, LAW_CAT_0, {0}, 10, 25, 0, 0, 0, {0}, 16, 0x0e, 2, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Erbschaftsteuer},
+	{14, LAW_CAT_0, {0}, 10, 25, 3, 10, 5, {0}, 16, 0x10, 1, {4}, (GM_LAW_CHECK) aig_eval_Wucherzinssatz},
+	{15, LAW_CAT_1, {0}, 0, 4, 0, 0, 0, {0}, 2, 0x19, 1, {LAW_NO_CRIME}, (GM_LAW_CHECK) aig_eval_Amtseinkommen},
+	{16, LAW_CAT_2, {0}, 0, 1, 3, 12, 1, {0}, 0, 0x0d, 1, {5}, (GM_LAW_CHECK) aig_eval_Bestechung},
+	{17, LAW_CAT_2, {0}, 0, 1, 3, 12, 1, {0}, 0, 0x19, 2, {6}, (GM_LAW_CHECK) aig_eval_Parfuems},
+	{18, LAW_CAT_2, {0}, 0, 1, 3, 12, 1, {0}, 0, 0x12, 1, {7}, (GM_LAW_CHECK) aig_eval_Traenke},
+	{19, LAW_CAT_2, {0}, 0, 1, 3, 12, 1, {0}, 0, 0x13, 1, {8}, (GM_LAW_CHECK) aig_eval_Drohung},
+	{20, LAW_CAT_2, {0}, 0, 1, 2, 12, 1, {0}, 0, 0x13, 2, {9}, (GM_LAW_CHECK) aig_eval_Duell},
+	{21, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x11, 1, {10}, (GM_LAW_CHECK) aig_eval_Verpruegeln},
+	{22, LAW_CAT_2, {0}, 0, 1, 4, 12, 1, {0}, 1, 0x14, 1, {11}, (GM_LAW_CHECK) aig_eval_Erpressung},
+	{23, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x17, 1, {12}, (GM_LAW_CHECK) aig_eval_Diebstahl},
+	{24, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x16, 2, {13}, (GM_LAW_CHECK) aig_eval_Sabotage},
+	{25, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x17, 2, {14}, (GM_LAW_CHECK) aig_eval_Raeubertum},
+	{26, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 1, 0x14, 2, {15}, (GM_LAW_CHECK) aig_eval_Entfuehrung},
 	{27, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 0, 0x1a, 2, {16}, (GM_LAW_CHECK) ai_EvalStrafrechtLaw1b},
 	{28, LAW_CAT_2, {0}, 0, 1, 5, 12, 1, {0}, 0, 0x1b, 2, {17}, (GM_LAW_CHECK) ai_EvaluateLaw0x1c},
 };
@@ -533,30 +533,30 @@ int ls_LoadCrimeRecords(void* stream)
 	if (stream == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&saveFormatVersion, 4, 1, stream) == 0) {
+	if (ls_memread(&saveFormatVersion, 4, 1, stream) == 0) {
 		return 0;
 	}
 	if (saveFormatVersion != 0x1d) {
 		return 0;
 	}
 	for (entryIndex = 0; entryIndex < 0x1d; entryIndex++) {
-		if (ls_ReadVfsDataChecked(&((GM_LAW_ENTRY*) ((char*) gm_LawEntries))[entryIndex].value, 4, 1, stream) == 0) {
+		if (ls_memread(&((GM_LAW_ENTRY*) ((char*) gm_LawEntries))[entryIndex].value, 4, 1, stream) == 0) {
 			return 0;
 		}
 	}
-	if (ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, stream) == 0) {
+	if (ls_memread(&cm_LastCrimeId, 4, 1, stream) == 0) {
 		return 0;
 	}
 	if (ls_FileVersion >= 0x10041) {
-		if (ls_ReadVfsDataChecked(&activeCrimeCount, 4, 1, stream) == 0) {
+		if (ls_memread(&activeCrimeCount, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&evidenceLinkCount, 4, 1, stream) == 0) {
+		if (ls_memread(&evidenceLinkCount, 4, 1, stream) == 0) {
 			return 0;
 		}
 	}
 	for (entryIndex = 0; (unsigned int) entryIndex < activeCrimeCount; entryIndex++) {
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].id,
 				4,
 				1,
@@ -564,7 +564,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].timestamp,
 				0xe,
 				1,
@@ -572,7 +572,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].owner_id,
 				4,
 				1,
@@ -580,7 +580,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].target_id,
 				4,
 				1,
@@ -588,7 +588,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].count,
 				2,
 				1,
@@ -596,7 +596,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].kind,
 				1,
 				1,
@@ -604,7 +604,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].reported_value,
 				4,
 				1,
@@ -612,7 +612,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].location_entity_id,
 				4,
 				1,
@@ -620,7 +620,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].state,
 				4,
 				1,
@@ -638,7 +638,7 @@ int ls_LoadCrimeRecords(void* stream)
 	}
 	memset(((CRIME_PAIR*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)), 0xff, 0x800 * sizeof(CRIME_PAIR));
 	for (entryIndex = 0; (unsigned int) entryIndex < evidenceLinkCount; entryIndex++) {
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_PAIR*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[entryIndex].owner_entity_id,
 				4,
 				1,
@@ -646,7 +646,7 @@ int ls_LoadCrimeRecords(void* stream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((CRIME_PAIR*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[entryIndex].crime_record_id,
 				4,
 				1,
@@ -798,16 +798,16 @@ int gm_FormatLawName(void* buf, int law_id)
 	formatId = a * 5 + 0x13fd;
 	switch (b) {
 	case 0:
-		io_FormatTextBuffer(buf, formatId + 1, formatId, local.value);
+		io_sprintf(buf, formatId + 1, formatId, local.value);
 		break;
 	case 1:
-		io_FormatTextBuffer(buf, formatId + 1, formatId, local.value + 0x13dd);
+		io_sprintf(buf, formatId + 1, formatId, local.value + 0x13dd);
 		break;
 	case 2:
-		io_FormatTextBuffer(buf, formatId + 1, formatId, local.value + 0x13e6);
+		io_sprintf(buf, formatId + 1, formatId, local.value + 0x13e6);
 		break;
 	case 3:
-		io_FormatTextBuffer(buf, formatId + 1, formatId, local.value + 0x13ec);
+		io_sprintf(buf, formatId + 1, formatId, local.value + 0x13ec);
 		break;
 	default:
 		r = 0;
@@ -835,20 +835,20 @@ int gs_FormatStraftatTextLow(void* dst, GS_STRAFTAT_REC rec, int count)
 	switch (*(int*) ((char*) &rec + 0x1c) & 0xff) {
 	case 2:
 		if (*(int*) ((char*) &rec + 4) < 0x75) {
-			io_FormatTextBuffer(dst, fmtOffset + 0x140a, (char*) &rec + 4, *(int*) ((char*) &rec + 0x1d) + 0x13f9);
+			io_sprintf(dst, fmtOffset + 0x140a, (char*) &rec + 4, *(int*) ((char*) &rec + 0x1d) + 0x13f9);
 		}
 		else {
-			io_FormatTextBuffer(dst, fmtOffset + 0x140a, (char*) &rec + 4, *(int*) ((char*) &rec + 0x1d) + 0x13fb);
+			io_sprintf(dst, fmtOffset + 0x140a, (char*) &rec + 4, *(int*) ((char*) &rec + 0x1d) + 0x13fb);
 		}
 		break;
 	case 3:
-		io_FormatTextBuffer(dst, fmtOffset + 0x140f, (char*) &rec + 4);
+		io_sprintf(dst, fmtOffset + 0x140f, (char*) &rec + 4);
 		break;
 	case 4:
-		io_FormatTextBuffer(dst, fmtOffset + 0x1414, (char*) &rec + 4, targetId);
+		io_sprintf(dst, fmtOffset + 0x1414, (char*) &rec + 4, targetId);
 		break;
 	case 8:
-		io_FormatTextBuffer(dst, fmtOffset + 0x1428, (char*) &rec + 4);
+		io_sprintf(dst, fmtOffset + 0x1428, (char*) &rec + 4);
 		break;
 	default:
 		memcpy(dst, "Hm, das ist doch nicht verboten", 0x20);
@@ -876,10 +876,10 @@ int gs_FormatStraftatTextMid(void* output, STRAFTAT_TEXT_REQ s, int b)
 	}
 	switch (*(int*) ((char*) &s + 0x1c) & 0xff) {
 	case 0xe:
-		io_FormatTextBuffer(output, v + 0x1446, (char*) &s + 4, w);
+		io_sprintf(output, v + 0x1446, (char*) &s + 4, w);
 		break;
 	case 0x10:
-		io_FormatTextBuffer(output, v + 0x1450, w, (char*) &s + 4);
+		io_sprintf(output, v + 0x1450, w, (char*) &s + 4);
 		break;
 	default:
 		memcpy(output, "Hm, das ist doch nicht verboten", 0x20);
@@ -901,7 +901,7 @@ int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 
 	gm_ResolveEntityById((void**) (&buildingName), 0, 0, *(int*) ((char*) &request + 0x21));
 	if (buildingName != 0) {
-		io_FormatTextBuffer(name, (int) "%1G", buildingName);
+		io_sprintf(name, (int) "%1G", buildingName);
 	}
 	victim = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) ((char*) &request + 0x12));
 	if (victim != 0) {
@@ -912,48 +912,48 @@ int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 	}
 	switch (*(int*) ((char*) &request + 0x1c) & 0xff) {
 	case 0x11:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1455, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x1455, (char*) &request + 4);
 		break;
 	case 0x12:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x145a, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x145a, (char*) &request + 4);
 		break;
 	case 0x13:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x145f, entityId, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x145f, entityId, (char*) &request + 4);
 		break;
 	case 0x14:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1464, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x1464, (char*) &request + 4, entityId);
 		break;
 	case 0x15:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1469, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x1469, (char*) &request + 4, entityId);
 		break;
 	case 0x16:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x146e, entityId, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x146e, entityId, (char*) &request + 4);
 		break;
 	case 0x17:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1473, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x1473, (char*) &request + 4, entityId);
 		break;
 	case 0x18:
 		switch (main_GetLanguage()) {
 		case 0:
 		case 1:
-			io_FormatTextBuffer((void*) output, formatOffset + 0x1478, (char*) &request + 4, entityId, name);
+			io_sprintf((void*) output, formatOffset + 0x1478, (char*) &request + 4, entityId, name);
 			break;
 		case 2:
-			io_FormatTextBuffer((void*) output, formatOffset + 0x1478, (char*) &request + 4, name, entityId);
+			io_sprintf((void*) output, formatOffset + 0x1478, (char*) &request + 4, name, entityId);
 			break;
 		}
 		break;
 	case 0x19:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x147d, entityId, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x147d, entityId, (char*) &request + 4);
 		break;
 	case 0x1a:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1482, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x1482, (char*) &request + 4, entityId);
 		break;
 	case 0x1b:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x1487, (char*) &request + 4);
+		io_sprintf((void*) output, formatOffset + 0x1487, (char*) &request + 4);
 		break;
 	case 0x1c:
-		io_FormatTextBuffer((void*) output, formatOffset + 0x148c, (char*) &request + 4, entityId);
+		io_sprintf((void*) output, formatOffset + 0x148c, (char*) &request + 4, entityId);
 		break;
 	}
 	return 0;
@@ -1229,7 +1229,7 @@ void gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 		if (*(int*) (i - 0x16) == straftatId) {
 			p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) i);
 			if (p != 0) {
-				io_FormatTextBuffer(buf, 0x1747, p->entity_index.u16);
+				io_sprintf(buf, 0x1747, p->entity_index.u16);
 			}
 		}
 	}
@@ -2057,7 +2057,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		cm_SendBlockCharacter(entity->entity_id.s32, 1, 0);
 		return;
 	case 5:
-		amt_SendOfficeCommand(((char*) entity)[0x166], 0, 0, 4, 0xff);
+		amt_RequestSetAmtInst(((char*) entity)[0x166], 0, 0, 4, 0xff);
 		return;
 	case 6:
 		cm_SendBlockCharacter(entity->entity_id.s32, 2, 0);
@@ -2111,7 +2111,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		if (srv_GetEntityOfficeSlot((unsigned char*) entity, b9 + 0x12c, b9) == 0) {
 			return;
 		}
-		amt_SendOfficeCommand(*(int*) b9, 0, 0, 3, 0xff);
+		amt_RequestSetAmtInst(*(int*) b9, 0, 0, 3, 0xff);
 		return;
 	default:
 		return;
@@ -2129,13 +2129,13 @@ void cut_FormatProzessPunishment(ENTITY_SLOT* entity, int mode, void* output)
 	n = ((float) v * 0.03f);
 	switch (mode) {
 	case 1:
-		io_FormatTextBuffer(output, 0x1538, n);
+		io_sprintf(output, 0x1538, n);
 		break;
 	case 3:
-		io_FormatTextBuffer(output, 0x153e, 4, n);
+		io_sprintf(output, 0x153e, 4, n);
 		break;
 	default:
-		io_FormatTextBuffer(output, mode * 3 + 0x1535);
+		io_sprintf(output, mode * 3 + 0x1535);
 		break;
 	}
 }
@@ -2182,13 +2182,13 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 		if (found == 0) {
 			return;
 		}
-		alloc = (OBJECT_INSTANCE*) gm_QueryEntities(found->object_list_head.u32, 2, 6, 0, 0x110);
+		alloc = (OBJECT_INSTANCE*) gm_ff_Objekt(found->object_list_head.u32, 2, 6, 0, 0x110);
 		if (alloc == 0) {
 			return;
 		}
 		cm_RequestChangeBits(slot->entity_id.s32, 0x1c8, 4, 0x4000, 0);
 		if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
-			io_FormatTextBuffer(text, 0x161d, slot->entity_index.u16);
+			io_sprintf(text, 0x161d, slot->entity_index.u16);
 			he_MessageBoxQuickjump(
 				slot->entity_id.s32,
 				-1,

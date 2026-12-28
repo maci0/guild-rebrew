@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The confirmation dialog opens and addresses the local player by title. | `close_requested = 0`<br>`sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` | `d2_RunOfficeDiscordDialog:7` |
+| 0 | Not running | enter |  | Dialog loop | The confirmation dialog opens and addresses the local player by title. | `close_requested = 0`<br>`sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `d2_InitWindowBounds` `io_Text` | `d2_RunOfficeDiscordDialog:7` |
 | 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the question with the right mouse button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeDiscordDialog:23` |
 | 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to set the holders of the chosen office group against each other. Office action 4 goes to amt_HandleOfficeAction (request x0 = 4 on the local player's entity slot), which rolls for success (random value above 0.3); if it works, the holders like each other less. The player loses 8 health either way. Close code 2 also closes the chamber menu. | `sent = 1`<br>`close_requested = 2` | `amt_HandleOfficeAction` | `d2_RunOfficeDiscordDialog:26` |
 | 3 | Dialog loop | press-cancel | `accept_code != 1` | Dialog loop | The player presses the decline button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeDiscordDialog:32` |

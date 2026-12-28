@@ -50,7 +50,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Text engine |  | initial | d2_SuppressOverlay is set to 1 first. |  |
 | Loading form |  | normal | Loads Misc\Loading_main, positions it and prints text 0x73 (GoldDETL prints a fixed version string). |  |
-| Network stub and game tables |  | normal | The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_ConnectTcp(0, 0), cm_ResetCommandQueue, gm_InitGameData, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da. |  |
+| Network stub and game tables |  | normal | The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_InitTCP(0, 0), cm_ResetCommandQueue, gm_InitGameData, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da. |  |
 | Sound |  | choice | Decides whether effect sound is started. It depends on the sfx switch in game.INI. |  |
 | Music |  | choice | Decides whether the music drivers are started. A failed sound start also switches music off. |  |
 | Timers, scenes, AI, alchemy, history |  | normal | Starts the frame rate timer and resets scene contexts, the character action queue, AI goods lists, alchemy prototypes and the historical table. | [Frame rate sampling timer](app-frame-rate-timer.md) |
@@ -64,17 +64,17 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Text engine | next | `compile_text` | Loading form | Developer path: the text definition is compiled from its source instead of being loaded. |  | `txt_OpenText` `txt_ResetHistoryTextBanks` | `main_OpenEngine:12` |
 | 1 | Text engine | next |  | Loading form | A failed load only reports "main_OpenEngine(): could not open txt-engine!". |  | `txt_LoadTextFileDefinition` `txt_ResetHistoryTextBanks` | `main_OpenEngine:16` |
-| 2 | Loading form | next |  | Network stub and game tables | The first loading picture appears with the version text at the bottom of the screen. |  | `d2_ClearScreen` `d2_LoadForm` `d2_PositionWindow` `d2_PositionControl` `io_AppendText` | `main_OpenEngine:22` |
-| 3 | Network stub and game tables | next |  | Sound | Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown. |  | `nt_ConnectTcp` `cm_ResetCommandQueue` `main_ClearStartupBuffer` `gm_InitGameData` `gm_ResetSlot170Table` `init_LoadCharacterNames` `ls_FreeProdSettings` `eval_ObjektPreis2Credits` | `main_OpenEngine:42` |
-| 4 | Sound | automatic | `sound_enabled && sb_init_failed` | Music | A failed sb_Init switches sound and music off but the remaining sound setup still runs. | `sound_on = 0`<br>`music_on = 0` | `msx_InitAIL` `sb_Init` `d3snd_InitSources` `d3sndw_Init` `sb_SetSampleBasePath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:59` |
-| 5 | Sound | automatic | `sound_enabled` | Music | Sound is enabled and the sound bank started, so effects and the system sample bank are loaded. | `sound_on = 1`<br>`music_on = music_enabled` | `msx_InitAIL` `sb_Init` `d3snd_InitSources` `d3sndw_Init` `sb_SetSampleBasePath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:57` |
+| 2 | Loading form | next |  | Network stub and game tables | The first loading picture appears with the version text at the bottom of the screen. |  | `d2_ClearScreen` `d2_LoadForm` `d2_PositionWindow` `d2_PositionControl` `io_Text` | `main_OpenEngine:22` |
+| 3 | Network stub and game tables | next |  | Sound | Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown. |  | `nt_InitTCP` `cm_ResetCommandQueue` `main_ClearStartupBuffer` `gm_InitGameData` `gm_ResetSlot170Table` `init_LoadCharacterNames` `ls_FreeProdSettings` `eval_ObjektPreis2Credits` | `main_OpenEngine:42` |
+| 4 | Sound | automatic | `sound_enabled && sb_init_failed` | Music | A failed sb_Init switches sound and music off but the remaining sound setup still runs. | `sound_on = 0`<br>`music_on = 0` | `sfx_Init` `sb_Init` `d3snd_Init` `d3sndw_Init` `sb_SetSampleBankRootPath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:59` |
+| 5 | Sound | automatic | `sound_enabled` | Music | Sound is enabled and the sound bank started, so effects and the system sample bank are loaded. | `sound_on = 1`<br>`music_on = music_enabled` | `sfx_Init` `sb_Init` `d3snd_Init` `d3sndw_Init` `sb_SetSampleBankRootPath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:57` |
 | 6 | Sound | automatic |  | Music | Sound is switched off in game.INI; no sound system is started. | `sound_on = 0`<br>`music_on = music_enabled` |  | `main_OpenEngine:57` |
-| 7 | Music | automatic | `music_on` | Timers, scenes, AI, alchemy, history | Music is enabled; the music drivers start and the track path is set. |  | `msx_InitDrivers` `SetTrackPath` `msx_ApplyAudioSettings` | `main_OpenEngine:71` |
+| 7 | Music | automatic | `music_on` | Timers, scenes, AI, alchemy, history | Music is enabled; the music drivers start and the track path is set. |  | `msx_Init` `msx_SetRootPath` `msx_ApplyAudioSettings` | `main_OpenEngine:71` |
 | 8 | Music | automatic |  | Timers, scenes, AI, alchemy, history | No music; only the stored volume settings are applied. |  | `msx_ApplyAudioSettings` | `main_OpenEngine:76` |
-| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `d3_ResetSceneContextIndices` `ch_InitActionQueue` `d3_InitRenderVertexBuffers` `ai_InitContextAndGoodsLists` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenEngine:77` |
+| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `d3_ResetSceneContextIndices` `ch_Open` `d3_InitRenderVertexBuffers` `ai_InitContextAndGoodsLists` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenEngine:77` |
 | 10 | Fade to black | frame | `!fade_done` | Fade to black | The loading picture is still fading to black; another frame is drawn. |  | `main_RunFrameLoop` | `main_OpenEngine:100` |
 | 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_ReleaseOverlaySprite` | `main_OpenEngine:102` |
-| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_InitScriptEngine` `evt_RegisterCoreCommands` `evt_RegisterSceneCommands` `ch_RegisterScriptCommands` `evt_RegisterSoundCommands` `gm_ApplyGameSettings` `main_PumpWindowMessages` | `main_OpenEngine:144` |
+| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_Open` `ecmd_sc_Open` `ecmd_d3_Open` `ecmd_ch_Open` `ecmd_sfx_Open` `gm_ApplyGameSettings` `main_PumpWindowMessages` | `main_OpenEngine:144` |
 
 ## Events
 
@@ -108,6 +108,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_ConnectTcp, main_InitFrameRateTimer, d3_InitSnowMipMaps, evt_InitScriptEngine, main_PumpWindowMessages).
+- Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_InitTCP, main_InitFrameRateTimer, d3t_Open, evt_Open, main_PumpWindowMessages).
 - GoldDETL (0x520500) prints the literal "$ADie Gilde - Gold Edition - Version 2.05$X" on the loading form instead of text 0x73.
 - The function always returns 1, so the engine_ok failure branch in WinMain is not reachable from this body.

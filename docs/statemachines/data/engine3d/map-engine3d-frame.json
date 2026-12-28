@@ -22,14 +22,14 @@
       "basis": "source"
     },
     {
-      "function": "dd_LockDrawingBuffer",
+      "function": "dd_StartDrawing",
       "module": "GOLD",
       "va": "0x0041dec0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_ClearSoftwareViewport",
+      "function": "dd_EraseBack",
       "module": "GOLD",
       "va": "0x0041e100",
       "status": "RELOC",
@@ -42,26 +42,26 @@
       "basis": "source"
     },
     {
-      "function": "d3_PrepareObjectMaterialClipPlane",
+      "function": "d3_PrepareMirrorData",
       "module": "GOLD",
       "va": "0x004554a0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_SetFog",
+      "function": "d3_SetFogMode",
       "module": "GOLDTL",
       "va": "0x00438920",
       "basis": "source"
     },
     {
-      "function": "d3_RenderScene",
+      "function": "d3_Draw",
       "module": "GOLDTL",
       "va": "0x0043ad20",
       "basis": "native"
     },
     {
-      "function": "UpdateSceneLighting",
+      "function": "d3l_Calc",
       "module": "GOLD",
       "va": "0x00453890",
       "status": "RELOC",
@@ -74,7 +74,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateScene",
+      "function": "d3_Advance",
       "module": "GOLDTL",
       "va": "0x0043b170",
       "status": "RELOC",
@@ -87,21 +87,21 @@
       "basis": "source"
     },
     {
-      "function": "d3_InitShadowSystem",
+      "function": "d3s_Init",
       "module": "GOLD",
       "va": "0x0045ad70",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3sm_DrawMeshTriangles",
+      "function": "SuperMapDrawPolysHelper",
       "module": "GOLDTL",
       "va": "0x0045a9d0",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_RenderSortedTrianglesHW",
+      "function": "DrawPolys_D3D",
       "module": "GOLD",
       "va": "0x0043a7d0",
       "basis": "native"
@@ -162,7 +162,7 @@
     {
       "id": "to-d3-scene-update-cycle",
       "label": "Scene update cycle",
-      "doc": "The frame loop draws the scene: Scene update cycle (d3_UpdateScene)."
+      "doc": "The frame loop draws the scene: Scene update cycle (d3_Advance)."
     },
     {
       "id": "to-d3-selection-box-character-flag",
@@ -212,25 +212,25 @@
     {
       "id": "dd-gold-drawing-buffer",
       "label": "Drawing buffer lock",
-      "doc": "The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_LockDrawingBuffer and dd_LockDrawingBufferWithWait publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_UnlockDrawingBuffer releases a locked surface.",
+      "doc": "The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_StartDrawing and dd_StartDrawingNoSysLock publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_StopDrawing releases a locked surface.",
       "machine": "dd-gold-drawing-buffer"
     },
     {
       "id": "dd-gold-frame-present",
       "label": "Frame clear and present cycle",
-      "doc": "A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewport at most once per frame. dd_PresentDrawingBuffer shows the finished frame and resets the flag.",
+      "doc": "A per-frame flag at 0x00631222 makes dd_EraseBack clear the 3D viewport at most once per frame. dd_Flip shows the finished frame and resets the flag.",
       "machine": "dd-gold-frame-present"
     },
     {
       "id": "d3d-begin-scene-flags",
       "label": "Frame start render switches",
-      "doc": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetBlendAndAlphaState.",
+      "doc": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetRenderStates.",
       "machine": "d3d-begin-scene-flags"
     },
     {
       "id": "d3-gold-material-clip-plane",
       "label": "Per-frame clip plane object",
-      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
+      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareMirrorData is offered each drawn object; the first one that qualifies claims the slot until d3_Draw resets it.",
       "machine": "d3-gold-material-clip-plane"
     },
     {
@@ -242,13 +242,13 @@
     {
       "id": "d3-render-scene-frame",
       "label": "Scene frame render pass order",
-      "doc": "Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list.",
+      "doc": "Orders the stages of one d3_Draw call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list.",
       "machine": "d3-render-scene-frame"
     },
     {
       "id": "d3-gold-scene-lighting-update",
       "label": "Scene relight request",
-      "doc": "GOLD UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn.",
+      "doc": "GOLD d3l_Calc is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn.",
       "machine": "d3-gold-scene-lighting-update"
     },
     {
@@ -260,7 +260,7 @@
     {
       "id": "d3-scene-update-cycle",
       "label": "Scene update cycle",
-      "doc": "One call of d3_UpdateScene.",
+      "doc": "One call of d3_Advance.",
       "machine": "d3-scene-update-cycle"
     },
     {
@@ -272,13 +272,13 @@
     {
       "id": "d3-shadow-system-lifecycle",
       "label": "Shadow system start and stop",
-      "doc": "Gold only: d3_InitShadowSystem allocates the shadow working buffers and the texture cache, d3_ShutdownShadowSystem frees them. The texture size range is clamped to what the device supports.",
+      "doc": "Gold only: d3s_Init allocates the shadow working buffers and the texture cache, d3s_Done frees them. The texture size range is clamped to what the device supports.",
       "machine": "d3-shadow-system-lifecycle"
     },
     {
       "id": "d3sm-mesh-draw-gate",
       "label": "Software height viewport: mesh and",
-      "doc": "d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits.",
+      "doc": "SuperMapDrawPolysHelper draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits.",
       "machine": "d3sm-mesh-draw-gate"
     },
     {

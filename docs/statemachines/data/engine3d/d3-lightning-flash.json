@@ -119,10 +119,10 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it.",
-      "src": "d3_UpdateLightningAndThunder:17"
+      "src": "d3_UpdateLightningAndThunder:15"
     },
     {
       "from": "flash",
@@ -157,14 +157,14 @@
       "to": "dark",
       "event": "frame",
       "doc": "Calm hour or no luck on the roll: no strike this frame.",
-      "src": "d3_UpdateLightningAndThunder:12"
+      "src": "d3_UpdateLightningAndThunder:10"
     },
     {
       "from": "flash",
       "to": "flash",
       "event": "frame",
       "doc": "No new strike; the running flash continues.",
-      "src": "d3_UpdateLightningAndThunder:12"
+      "src": "d3_UpdateLightningAndThunder:10"
     },
     {
       "from": "*",
@@ -179,7 +179,7 @@
   ],
   "notes": [
     "The real length is gm_RandomMod(8) + 8; the simulator uses 8.",
-    "The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:22).",
+    "The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:20).",
     "GOLD 0x005306a0 and GOLDDETL 0x0051ea40 are RELOC twins."
   ]
 }

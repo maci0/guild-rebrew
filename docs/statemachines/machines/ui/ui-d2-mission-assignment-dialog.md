@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e. | `result = 0`<br>`close_requested = 0`<br>`voice_stopped = 0` | `gm_LookupMissionSpec` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_ShowMissionBriefingDialog:10` |
+| 0 | Not running | enter |  | Dialog loop | Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e. | `result = 0`<br>`close_requested = 0`<br>`voice_stopped = 0` | `gm_LookupMissionSpec` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_PlaySoundEffect` | `d2_ShowMissionBriefingDialog:10` |
 | 1 | Dialog loop | accept |  | Dialog loop | The player accepts the mission order. | `result = 1`<br>`close_requested = 1` |  | `d2_ShowMissionBriefingDialog:26` |
 | 2 | Dialog loop | decline |  | Dialog loop | The player refuses the mission order. | `close_requested = 1` |  | `d2_ShowMissionBriefingDialog:22` |
-| 3 | Dialog loop | frame | `close_requested` | Closed | The sheet is removed. If the spoken briefing is still playing it is faded out. | `voice_stopped = voice_playing` | `d2_DestroyForm` `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_ShowMissionBriefingDialog:31` |
+| 3 | Dialog loop | frame | `close_requested` | Closed | The sheet is removed. If the spoken briefing is still playing it is faded out. | `voice_stopped = voice_playing` | `d2_DestroyForm` `sb_IsSamplePlaying` `sb_Stop` | `d2_ShowMissionBriefingDialog:31` |
 
 ## Events
 
@@ -59,10 +59,10 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `voice_playing` | input | bool | 1 |  | sb_CheckVoicePlaying(sound) after the loop. |
+| `voice_playing` | input | bool | 1 |  | sb_IsSamplePlaying(sound) after the loop. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested as seen by this loop. |
 | `result` | output | int | 0 |  | Return value: 1 accepted, 0 declined. |
-| `voice_stopped` | output | bool | 0 |  | sb_StopVoice(sound, 0x19) was called. |
+| `voice_stopped` | output | bool | 0 |  | sb_Stop(sound, 0x19) was called. |
 
 ## Sources
 

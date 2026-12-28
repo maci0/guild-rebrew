@@ -99,7 +99,7 @@
     {
       "id": "load-failed",
       "label": "Load failed",
-      "doc": "Reports \"init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...\" through ReportMessage. Slot +0x14 is not written."
+      "doc": "Reports \"init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...\" through err_Inform. Slot +0x14 is not written."
     },
     {
       "id": "unplaced",
@@ -147,8 +147,8 @@
       "to": "load-failed",
       "guard": "!load_ok",
       "calls": [
-        "d3_LoadObjectFile",
-        "ReportMessage"
+        "d3_LoadObjectGroup",
+        "err_Inform"
       ],
       "src": "0x004bcfbf",
       "doc": "The model file is missing or broken. The player gets an error message and the plant stays invisible."
@@ -158,7 +158,7 @@
       "to": "unplaced",
       "guard": "!floor",
       "calls": [
-        "d3_LoadObjectFile"
+        "d3_LoadObjectGroup"
       ],
       "src": "0x004bd037",
       "doc": "The model loaded but no building floor is active, so the plant object is not moved to its cell."
@@ -167,8 +167,8 @@
       "from": "load",
       "to": "placed",
       "calls": [
-        "d3_LoadObjectFile",
-        "d3_SetNodePosition"
+        "d3_LoadObjectGroup",
+        "d3_SetObjectPosition"
       ],
       "src": "0x004bd12f",
       "doc": "The model loaded, is placed on its garden cell at floor height and becomes clickable (pick mask 1)."

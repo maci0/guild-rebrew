@@ -96,7 +96,7 @@
     {
       "id": "closed",
       "label": "Closed",
-      "doc": "All four table pointers are null. gm_QueryEntities, gm_AllocObjekt, gm_AllocGebaeude, gm_StartFilteredEntitySearch and gm_ResolveEntityById return 0 in this state."
+      "doc": "All four table pointers are null. gm_ff_Objekt, gm_AllocObjekt, gm_AllocGebaeude, gm_StartFilteredEntitySearch and gm_ResolveEntityById return 0 in this state."
     },
     {
       "id": "opening",
@@ -187,7 +187,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_FreeGebaeude",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Cleans every building found by the any-match filter search, then frees each non-null table and zeroes its pointer.",
       "src": "gm_CleanupAllEntities:4"
@@ -200,7 +200,7 @@
         "tables = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Each table is freed only when its pointer is non-null. The building walk is skipped when lpGebaeudePROT is null.",
       "src": "gm_CleanupAllEntities:11"

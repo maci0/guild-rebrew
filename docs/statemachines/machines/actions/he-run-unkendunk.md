@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunUnkendunk` | native disassembly | EXACT | GOLDTL `0x00558220` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunPotionUnkendunk` | native disassembly | EXACT | GOLDTL `0x00558220` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

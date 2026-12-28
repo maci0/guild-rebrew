@@ -9,7 +9,7 @@
   "stateVar": "d3snd_AmbientVoiceSlotA, d3snd_AmbientVoiceSlotB",
   "sources": [
     {
-      "function": "d3snd_UpdateAmbientSources",
+      "function": "d3sndw_WaterUpdate",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",
@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The camera position maps to a terrain cell (d3_GetFloorHeight)."
+      "doc": "The camera position maps to a terrain cell (d3fl_Project)."
     },
     {
       "name": "found",
@@ -58,7 +58,7 @@
   "events": [
     {
       "id": "update",
-      "label": "d3snd_UpdateAmbientSources()",
+      "label": "d3sndw_WaterUpdate()",
       "doc": "Called regularly by the game loop."
     }
   ],
@@ -104,8 +104,8 @@
         "voices = 0"
       ],
       "calls": [
-        "sb_StopVoice",
-        "d3snd_SetVoiceFlag0x10"
+        "sb_Stop",
+        "sb_LockSample"
       ],
       "doc": "Ambience is off, there is no outdoor map, or the player changed scene: water sounds are cut and their voices given back. The new scene is remembered.",
       "src": "0x00419bf9"
@@ -116,9 +116,9 @@
       "event": "update",
       "guard": "on_floor",
       "calls": [
-        "d3_SampleAverageTerrainHeight",
-        "d3_GetFloorHeight",
-        "d3_GetFloorWaterType"
+        "d3t_GetFloorHeight",
+        "d3fl_Project",
+        "d3fl_GetWaterRegionIndex"
       ],
       "doc": "The camera is over the map, so water is searched around it. Camera height above ground (capped at 2000) scales all volumes down to zero.",
       "src": "0x00419a55"
@@ -131,7 +131,7 @@
         "voices = 0"
       ],
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "Nothing to hear: both voices are stopped.",
       "src": "0x0041a25c"
@@ -144,11 +144,11 @@
         "voices = 1"
       ],
       "calls": [
-        "d3snd_AcquireAmbientVoice",
-        "sb_SetVoiceVolume",
-        "sb_SetVoicePan",
-        "d3snd_PlaySource",
-        "sb_StopVoice"
+        "d3sndw_GetHandleForWaterSound",
+        "sb_SetVolume",
+        "sb_SetPan",
+        "d3snd_Play",
+        "sb_Stop"
       ],
       "doc": "The single source gets a voice with its volume and pan, and the voice in the other slot is stopped.",
       "src": "0x0041a170"
@@ -160,10 +160,10 @@
         "voices = 2"
       ],
       "calls": [
-        "d3snd_AcquireAmbientVoice",
-        "sb_SetVoiceVolume",
-        "sb_SetVoicePan",
-        "d3snd_PlaySource"
+        "d3sndw_GetHandleForWaterSound",
+        "sb_SetVolume",
+        "sb_SetPan",
+        "d3snd_Play"
       ],
       "doc": "Each of the two sources gets one of the two voice slots.",
       "src": "0x0041a204"

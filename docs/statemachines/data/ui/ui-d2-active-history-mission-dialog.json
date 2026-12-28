@@ -192,7 +192,7 @@
       ],
       "calls": [
         "d2_ShowMissionSpecDialog",
-        "sb_ReleaseSampleBank"
+        "sb_UnloadSampleBank"
       ],
       "doc": "A follow up mission was taken. Its mission description dialog is shown next, then the mission voice samples are freed.",
       "src": "d2_RunActiveHistoryMissionDialog:78"
@@ -206,7 +206,7 @@
       ],
       "calls": [
         "main_ExitToGameLoop",
-        "sb_ReleaseSampleBank"
+        "sb_UnloadSampleBank"
       ],
       "doc": "The player chose to leave. main_ExitToGameLoop sets main_ExitGameLoopFlag so the game loop ends, and the mission voice samples are freed.",
       "src": "d2_RunActiveHistoryMissionDialog:81"
@@ -215,7 +215,7 @@
       "from": "after",
       "to": "closed",
       "calls": [
-        "sb_ReleaseSampleBank"
+        "sb_UnloadSampleBank"
       ],
       "doc": "The player plays on without a mission. Only the mission voice samples are freed.",
       "src": "d2_RunActiveHistoryMissionDialog:84"

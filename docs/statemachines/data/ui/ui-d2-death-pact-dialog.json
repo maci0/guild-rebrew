@@ -107,7 +107,7 @@
    "to": "offer",
    "event": "click-accept",
    "calls": [
-    "d2_ShowModalMessageBox"
+    "sv_MessageBox"
    ],
    "doc": "No person is selected, so the message box txt_TextEntries[0x4093] (pointer 0x14b556c, named txt_NoWorkerSelectedMsg) is shown and the offer stays open.",
    "src": "d2_RunDeathPactDialog:47"

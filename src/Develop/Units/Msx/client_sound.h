@@ -34,16 +34,16 @@ extern Chan_14cc460* tp_msx_MusicTrack;
 /* Read-only eight-byte scale view; native storage owner is unresolved. */
 extern const double dbl_0_0254;
 
-void d3snd_SetVoiceFlag0x10(int* voice, int enabled);
-SOUND_SOURCE* d3snd_FindFreeSource(void);
-SOUND_SOURCE* d3snd_AttachSoundSource(char* voice, char* objekt, int volume, float range);
-void d3snd_StopSourceVoice(SOUND_SOURCE* source);
-void d3_UpdateSoundSourcePan(SOUND_SOURCE* source);
-void d3_UpdateSoundSourceVolume(SOUND_SOURCE* source);
+void sb_LockSample(int* voice, int enabled);
+SOUND_SOURCE* d3snd_GetFreeSampleHandle(void);
+SOUND_SOURCE* d3snd_AttachSoundH(char* voice, char* objekt, int volume, float range);
+void d3snd_DestroySample(SOUND_SOURCE* source);
+void d3snd_CalcPanning(SOUND_SOURCE* source);
+void d3snd_CalcVolume(SOUND_SOURCE* source);
 
-int d3snd_PlayObjectSound(char* obj, void* label, int mode, float amount);
+int d3snd_PlayOnce(char* obj, void* label, int mode, float amount);
 
-void PlayEntitySound(char* cmd);
+void ecmd_playsound(char* cmd);
 
 int PlaySample3D(int* a, int* b, int* c, int* d);
 #endif

@@ -4,7 +4,7 @@ Generated from [`data/game-rules/dice-game-player-stage.json`](../../data/game-r
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Tavern games](map-game-rules-games.md) / [Tavern dice game state](dice-game-state.md)
 
-Stage of one of the two players in the Wirtshaus (tavern) dice game. gm_ExecuteDiceStage accepts a requested stage only if the pair (current, requested) is one of nine edges in a constant table, then pays the stake, rolls and stores the new stage.
+Stage of one of the two players in the Wirtshaus (tavern) dice game. ain_WSExecCommand accepts a requested stage only if the pair (current, requested) is one of nine edges in a constant table, then pays the stake, rolls and stores the new stage.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/dice-game-player-stage)
 
@@ -54,26 +54,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Not started | execute | `want == 1` | 1 First stake and roll | The player joins the game: the opening stake goes into the pot and the dice are rolled for the first time. Allowed by table edge 0 at 0x006641a0. | `stake_pot += stake0`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ai_RollWirtshausDice` `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:7` |
-| 1 | 1 First stake and roll | execute | `want == 2` | 2 Stake and roll again | The player pays the second stake into the pot and rolls again. Allowed by table edge 1 at 0x006641a8. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ai_RollWirtshausDice` `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:15` |
-| 2 | 1 First stake and roll | execute | `want == 3` | 3 Stake, no roll | The player pays the second stake and keeps the dice. Allowed by table edge 2 at 0x006641b0. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:23` |
-| 3 | 1 First stake and roll | execute | `want == 4` | 4 No stake, no roll | The player gives up the game without paying or rolling. Allowed by table edge 3 at 0x006641b8. | `ret = 1` | `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:30` |
-| 4 | 2 Stake and roll again | execute | `want == 2` | 2 Stake and roll again | The player pays the second stake into the pot and rolls again. Allowed by table edge 4 at 0x006641c0. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ai_RollWirtshausDice` `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:15` |
-| 5 | 2 Stake and roll again | execute | `want == 3` | 3 Stake, no roll | The player pays the second stake and keeps the dice. Allowed by table edge 5 at 0x006641c8. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:23` |
-| 6 | 2 Stake and roll again | execute | `want == 4` | 4 No stake, no roll | The player gives up the game without paying or rolling. Allowed by table edge 6 at 0x006641d0. | `ret = 1` | `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:30` |
-| 7 | 3 Stake, no roll | execute | `want == 3` | 3 Stake, no roll | The player pays the second stake and keeps the dice. Allowed by table edge 7 at 0x006641d8. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:23` |
-| 8 | 3 Stake, no roll | execute | `want == 4` | 4 No stake, no roll | The player gives up the game without paying or rolling. Allowed by table edge 8 at 0x006641e0. | `ret = 1` | `gm_AdvanceDiceStage` | `gm_ExecuteDiceStage:30` |
-| 9 | 0 Not started | execute |  | 0 Not started | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `gm_ExecuteDiceStage:3` |
-| 10 | 1 First stake and roll | execute |  | 1 First stake and roll | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `gm_ExecuteDiceStage:3` |
-| 11 | 2 Stake and roll again | execute |  | 2 Stake and roll again | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `gm_ExecuteDiceStage:3` |
-| 12 | 3 Stake, no roll | execute |  | 3 Stake, no roll | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `gm_ExecuteDiceStage:3` |
-| 13 | 4 No stake, no roll | execute |  | 4 No stake, no roll | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `gm_ExecuteDiceStage:3` |
+| 0 | 0 Not started | execute | `want == 1` | 1 First stake and roll | The player joins the game: the opening stake goes into the pot and the dice are rolled for the first time. Allowed by table edge 0 at 0x006641a0. | `stake_pot += stake0`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ain_WSEvalWurf` `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:7` |
+| 1 | 1 First stake and roll | execute | `want == 2` | 2 Stake and roll again | The player pays the second stake into the pot and rolls again. Allowed by table edge 1 at 0x006641a8. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ain_WSEvalWurf` `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:15` |
+| 2 | 1 First stake and roll | execute | `want == 3` | 3 Stake, no roll | The player pays the second stake and keeps the dice. Allowed by table edge 2 at 0x006641b0. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:23` |
+| 3 | 1 First stake and roll | execute | `want == 4` | 4 No stake, no roll | The player gives up the game without paying or rolling. Allowed by table edge 3 at 0x006641b8. | `ret = 1` | `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:30` |
+| 4 | 2 Stake and roll again | execute | `want == 2` | 2 Stake and roll again | The player pays the second stake into the pot and rolls again. Allowed by table edge 4 at 0x006641c0. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ain_WSEvalWurf` `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:15` |
+| 5 | 2 Stake and roll again | execute | `want == 3` | 3 Stake, no roll | The player pays the second stake and keeps the dice. Allowed by table edge 5 at 0x006641c8. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:23` |
+| 6 | 2 Stake and roll again | execute | `want == 4` | 4 No stake, no roll | The player gives up the game without paying or rolling. Allowed by table edge 6 at 0x006641d0. | `ret = 1` | `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:30` |
+| 7 | 3 Stake, no roll | execute | `want == 3` | 3 Stake, no roll | The player pays the second stake and keeps the dice. Allowed by table edge 7 at 0x006641d8. | `stake_pot += stake1`<br>`ret = 1` | `cm_RequestTransferCurrencyNoKill` `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:23` |
+| 8 | 3 Stake, no roll | execute | `want == 4` | 4 No stake, no roll | The player gives up the game without paying or rolling. Allowed by table edge 8 at 0x006641e0. | `ret = 1` | `ain_WSUpdateCommandStatus` | `ain_WSExecCommand:30` |
+| 9 | 0 Not started | execute |  | 0 Not started | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `ain_WSExecCommand:3` |
+| 10 | 1 First stake and roll | execute |  | 1 First stake and roll | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `ain_WSExecCommand:3` |
+| 11 | 2 Stake and roll again | execute |  | 2 Stake and roll again | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `ain_WSExecCommand:3` |
+| 12 | 3 Stake, no roll | execute |  | 3 Stake, no roll | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `ain_WSExecCommand:3` |
+| 13 | 4 No stake, no roll | execute |  | 4 No stake, no roll | The requested move is not allowed from this stage, so nothing happens and the caller is told no. | `ret = 0` |  | `ain_WSExecCommand:3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `execute` | gm_ExecuteDiceStage(game, player, stage) | A player of the dice game makes a move. |
+| `execute` | ain_WSExecCommand(game, player, stage) | A player of the dice game makes a move. |
 
 ## Variables
 
@@ -89,14 +89,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ExecuteDiceStage` | C source | EXACT | GOLDTL `0x00492d60` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
-| `gm_AdvanceDiceStage` | C source | EXACT | GOLDTL `0x00492990` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
-| `gm_IsDiceStageValid` | C source | EXACT | GOLDTL `0x00492950` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ain_WSExecCommand` | C source | EXACT | GOLDTL `0x00492d60` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ain_WSUpdateCommandStatus` | C source | EXACT | GOLDTL `0x00492990` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
+| `ain_WSCommandPossible` | C source | EXACT | GOLDTL `0x00492950` | [`ai_entscheidungen.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_entscheidungen.c) |
 | `gm_ValidDiceStages` | native disassembly | UNKNOWN | GOLDTL `0x006641a0` |  |
 
 ## Notes
 
 - The edge table was read from GoldTL 0x006641a0 as nine pairs of dwords: (0,1) (1,2) (1,3) (1,4) (2,2) (2,3) (2,4) (3,3) (3,4). gm_ValidDiceStages is declared 4 bytes into it.
 - When the player's kind byte +2 is 6 the stake is transferred with cm_RequestTransferCurrencyNoKill(-1, player id, 0, stake).
-- Stage 3 means standing and stage 4 giving up, as gm_UpdateDiceGameState (GoldTL 0x00493000, EXACT) uses them: a side at stage 4 loses to the other side, a side whose dice sum exceeds 17 loses, and when both sides are at stage 3 the higher sum wins, a tie going to the second player (gm_UpdateDiceGameState:46-67). The dialog texts confirm this (game's text data, keys _WS_*): the game is called '17' (0x1876), and d2_ShowWirtshausDialog offers stage 2, 3 and 4 with buttons 0x1880 'Raise by %T and throw again', 0x1881 'My dice are good - raise by %T' and 0x1882 'I quit...' (GOLD.d2_ShowWirtshausDialog:129-148). The stake choice offers 0x187a 'Play for little money', 0x187b 'Risk something' and 0x187c 'Bet the house'; d2_ShowWirtshausRoundResult shows 0x1887 (the player wins the pot) or 0x1888 (the player loses).
-- gm_AdvanceDiceStage and gm_ExecuteDiceStage return 0 when the entity is neither of the two players.
+- Stage 3 means standing and stage 4 giving up, as ain_WS_UpdateStatus (GoldTL 0x00493000, EXACT) uses them: a side at stage 4 loses to the other side, a side whose dice sum exceeds 17 loses, and when both sides are at stage 3 the higher sum wins, a tie going to the second player (ain_WS_UpdateStatus:46-67). The dialog texts confirm this (game's text data, keys _WS_*): the game is called '17' (0x1876), and d2_ShowWirtshausDialog offers stage 2, 3 and 4 with buttons 0x1880 'Raise by %T and throw again', 0x1881 'My dice are good - raise by %T' and 0x1882 'I quit...' (GOLD.d2_ShowWirtshausDialog:129-148). The stake choice offers 0x187a 'Play for little money', 0x187b 'Risk something' and 0x187c 'Bet the house'; d2_ShowWirtshausRoundResult shows 0x1887 (the player wins the pot) or 0x1888 (the player loses).
+- ain_WSUpdateCommandStatus and ain_WSExecCommand return 0 when the entity is neither of the two players.

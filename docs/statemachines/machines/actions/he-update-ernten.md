@@ -4,7 +4,7 @@ Generated from [`data/actions/he-update-ernten.json`](../../data/actions/he-upda
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_UpdateErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.
+Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_RunErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-update-ernten)
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `start_ok` | 0 Wait for claim, start script | Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second. |  | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `gm_QueryEntities` `he_AssignActionSlot` `cm_SendChainRecordLookup` | `he_StartErnten:23` |
+| 0 | Created | start | `start_ok` | 0 Wait for claim, start script | Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second. |  | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `gm_ff_Objekt` `he_AssignActionSlot` `cm_SendChainRecordLookup` | `he_StartErnten:23` |
 | 1 | Created | start |  | Freed | The worker cannot harvest this plant, so the job is dropped. The building, plant or worker is missing, the plant is already claimed (+0x10 != -1) or the worker's task_state is already 0x28. When the building exists but the plant is missing or claimed, a found worker is first released with he_AssignActionSlot(building, 0, worker, 0); a worker already busy with task 0x28 is left bound. | `result = 3` | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeAction` | `he_StartErnten:41` |
 | 2 | 0 Wait for claim, start script | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeAction` | `0x00566085` |
 | 3 | 1 Set harvest duration | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeAction` | `0x00566085` |
@@ -68,9 +68,9 @@ stateDiagram-v2
 | 5 | 3 Collect crop | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeAction` | `0x00566085` |
 | 6 | -1 / -2 End requested | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeAction` | `0x00566085` |
 | 7 | 0 Wait for claim, start script | step | `!cmd_done` | 0 Wait for claim, start script | Claim command not acknowledged yet. |  |  | `0x00565b72` |
-| 8 | 0 Wait for claim, start script | step |  | 1 Set harvest duration | If the building scene is the current 3D context, loads Ernten_start_<plant>_<building>.esc and stores its id in +0xb4. Otherwise sets +0xc0 to -1. Next call after 1 second. | `script_running = in_scene` | `evt_LoadScript` `evt_CallScriptFunction` `gm_AddTime` | `0x00565e70` |
+| 8 | 0 Wait for claim, start script | step |  | 1 Set harvest duration | If the building scene is the current 3D context, loads Ernten_start_<plant>_<building>.esc and stores its id in +0xb4. Otherwise sets +0xc0 to -1. Next call after 1 second. | `script_running = in_scene` | `evt_LoadScript` `evt_RunScriptWithCommandline` `gm_AddTime` | `0x00565e70` |
 | 9 | 1 Set harvest duration | step |  | 2 Harvest done, end script | The worker harvests the plant, and a further grown plant takes longer. +0xc0 is set to -1 and the due time to now plus gm_AddTime(0, growth stage * object prototype value_022 * 0.25, 0). |  | `gm_AddTime` | `0x00565d11` |
-| 10 | 2 Harvest done, end script | step |  | 3 Collect crop | Stops the start script if +0xb4 is not -1, loads Ernten_end_<plant>_<building>.esc when in scene. Next call after 10 minutes. | `script_running = in_scene` | `evt_RequestScriptExit` `evt_LoadScript` `evt_CallScriptFunction` `gm_AddTime` | `0x00565e70` |
+| 10 | 2 Harvest done, end script | step |  | 3 Collect crop | Stops the start script if +0xb4 is not -1, loads Ernten_end_<plant>_<building>.esc when in scene. Next call after 10 minutes. | `script_running = in_scene` | `evt_ExitScript` `evt_LoadScript` `evt_RunScriptWithCommandline` `gm_AddTime` | `0x00565e70` |
 | 11 | 3 Collect crop | step |  | Freed | Releases the plant (lookup with type 0 and serial -1), adds 1 << (stage - 1) units of the crop to the storage object 0x2a, queues a new kind 0x28 action for one neighbouring plant of the same type with at least the same stage, releases the worker slot. | `result = 1` | `cm_SendChainRecordLookup` `cm_SendSellObjekt` `cm_SendCopyEntityData` `he_AssignActionSlot` `he_FreeAction` | `0x0056603d` |
 | 12 | -1 / -2 End requested | step |  | Freed | Resends the plant lookup with mode 0 and this action's serial, then frees. Unlike the other exits it does not release the worker slot. | `result = 2` | `cm_SendChainRecordLookup` `he_FreeAction` | `0x00566072` |
 | 13 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `0x00565b5a` |
@@ -101,12 +101,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_UpdateErnten` | native disassembly | EXACT | GOLDTL `0x00565ab0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunErnten` | native disassembly | EXACT | GOLDTL `0x00565ab0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_StartErnten` | C source | EXACT | GOLDTL `0x00565980` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- he_UpdateErnten was NEAR_MATCHING at the time in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_UpdateErnten shows the same control flow.
+- he_RunErnten was NEAR_MATCHING at the time in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_RunErnten shows the same control flow.
 - States 0 and 2 share the tail at 0x00565e37 that copies gm_GameTime to +0x52, calls gm_AddTime and increments action_state.
 - script_running is a simplification: the script id is only stored when the script file exists and loads.
 - Registered in he_RegisterActionHandlers:84 as kind 0x28.

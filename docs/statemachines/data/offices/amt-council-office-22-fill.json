@@ -128,7 +128,7 @@
         "appointed = 1"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "amt_NotifyOfficeLost",
         "amt_NotifyOfficeAppointed"
       ],
@@ -143,7 +143,7 @@
         "appointed = 1"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "The seat was empty and the richest candidate takes it. Players are told.",

@@ -53,7 +53,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 No entry pending | request | `!no_cutscene_flag` | 0 No entry pending | During a cutscene or another no interruption frame mask nobody may enter a building. |  |  | `0x0052693f` |
 | 1 | 0 No entry pending | request | `barred` | 0 No entry pending | A jailed or captive player may only enter the kind of building that holds them. |  |  | `0x00526994` |
-| 2 | 0 No entry pending | request |  | Resolve target and route | The request is accepted. For a Kontor (type 0x47) the room is always the main room 0xfd. | `close_requested = 0`<br>`thrown_to_hud = 0` | `gm_QueryEntities` | `0x00526a1a` |
+| 2 | 0 No entry pending | request |  | Resolve target and route | The request is accepted. For a Kontor (type 0x47) the room is always the main room 0xfd. | `close_requested = 0`<br>`thrown_to_hud = 0` | `gm_ff_Objekt` | `0x00526a1a` |
 | 3 | 1 Entry pending | request |  | 1 Entry pending | An entry is already pending, so further requests are dropped. |  |  | `0x0052692f` |
 | 4 | Resolve target and route | automatic | `!room_found && same_building && !interior_shown` | 0 No entry pending | The room does not exist and the player is already visiting this building: nothing to do. |  |  | `0x00526b5f` |
 | 5 | Resolve target and route | automatic | `!room_found` | 1 Entry pending | No room record: the building itself is entered. All dialogs are abandoned and the HUD loop takes over. | `thrown_to_hud = 1` | `main_ExitToFrameHandler` | `0x00526b2a` |
@@ -80,7 +80,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `no_cutscene_flag` | input | bool | 1 |  | main_LoopFlags & 0x10000 is clear. |
 | `barred` | input | bool | 0 |  | The local player is blocked (jailed or captive) and the building is not prototype class 6, nor class 4 with the player as subject. |
-| `room_found` | input | bool | 1 |  | gm_QueryEntities found the room record and its id is nonzero. |
+| `room_found` | input | bool | 1 |  | gm_ff_Objekt found the room record and its id is nonzero. |
 | `room_is_current` | input | bool | 0 |  | The room record is sv_SelectedBuilding, the room shown now. |
 | `same_building` | input | bool | 0 |  | The building is the one already visited or shown. |
 | `is_plain_type` | input | bool | 0 |  | gm_CheckEntityType(building) is nonzero. |

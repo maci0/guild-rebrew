@@ -103,7 +103,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "cm_SendSetHE",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "The house is already haunting this target, so the second cast is refused and the acting house gets text 0x4096.",

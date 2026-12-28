@@ -62,7 +62,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(objects, 1, 0, 0x1b5) finds the sermon object."
+      "doc": "gm_ff_Objekt(objects, 1, 0, 0x1b5) finds the sermon object."
     },
     {
       "name": "sermon_set",
@@ -182,12 +182,12 @@
       "event": "start",
       "calls": [
         "gm_AddTime",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_RequestAllocThemaPredigt",
         "cm_SendSetHE"
       ],
       "doc": "Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0).",
-      "src": "he_AllocPredigt:27"
+      "src": "he_AllocPredigt:26"
     },
     {
       "from": "s0",
@@ -291,7 +291,7 @@
       "event": "tick",
       "guard": "player_owned && sermon_object && sermon_set",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -361,7 +361,7 @@
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "gm_ApplyPredigtCollection",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestMoveCredits",
         "gm_AddTime",

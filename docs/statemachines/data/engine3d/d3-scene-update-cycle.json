@@ -1,15 +1,15 @@
 {
   "id": "d3-scene-update-cycle",
-  "title": "Scene update cycle (d3_UpdateScene)",
+  "title": "Scene update cycle (d3_Advance)",
   "level": 2,
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "One call of d3_UpdateScene. It takes the scene render lock, and when the force argument is set it advances the texture scroll offsets, walks the active scene with the animation callback, optionally walks the object lists of every other scene context, and refreshes both frame rate counters. It always ends with d3_IncrementScenePass and releases the lock.",
+  "summary": "One call of d3_Advance. It takes the scene render lock, and when the force argument is set it advances the texture scroll offsets, walks the active scene with the animation callback, optionally walks the object lists of every other scene context, and refreshes both frame rate counters. It always ends with d3_IncrementScenePass and releases the lock.",
   "stateVar": "d3_SceneRenderLock",
   "sources": [
     {
-      "function": "d3_UpdateScene",
+      "function": "d3_Advance",
       "module": "GOLDTL",
       "va": "0x0043b170",
       "status": "RELOC",
@@ -63,7 +63,7 @@
   "events": [
     {
       "id": "call",
-      "label": "d3_UpdateScene(flags, force, mode, deep)",
+      "label": "d3_Advance(flags, force, mode, deep)",
       "doc": "One request from the game loop to animate the 3D world."
     },
     {
@@ -101,7 +101,7 @@
     {
       "id": "walk-active",
       "label": "Walk active scene",
-      "doc": "Models, cameras and effects of the scene the player sees are animated. d3_VisitSceneObjects(d3_ActiveScene, 0, flags | 0x181, d3_UpdateSceneObjectAnimCallback, now).",
+      "doc": "Models, cameras and effects of the scene the player sees are animated. d3_EnumObjectsUniverse(d3_ActiveScene, 0, flags | 0x181, d3a_AdvanceObject, now).",
       "machine": "d3-anim-slot-playback"
     },
     {
@@ -173,8 +173,8 @@
       "to": "walk-active",
       "event": "step",
       "calls": [
-        "d3_VisitSceneObjects",
-        "d3_UpdateSceneObjectAnimCallback"
+        "d3_EnumObjectsUniverse",
+        "d3a_AdvanceObject"
       ],
       "src": "0x0043b1e2",
       "doc": "Every object of the visible scene gets its animations and path movement advanced."
@@ -188,8 +188,8 @@
         "walked_contexts = 1"
       ],
       "calls": [
-        "d3_VisitSceneObjects",
-        "d3_UpdateSceneObjectAnimCallback"
+        "d3_EnumObjectsUniverse",
+        "d3a_AdvanceObject"
       ],
       "src": "0x0043b236",
       "doc": "The caller asked for a deep update, so scenes not shown (other rooms and maps) keep animating too."
@@ -230,7 +230,7 @@
     }
   ],
   "notes": [
-    "GOLD d3_UpdateScene (0x0043e4d0) was read natively and has the GOLDTL instruction sequence with relocated addresses. The differences are the names of two callees (d3_VisitSceneObjects at 0x0043e542 and 0x0043e596, d3_ResetSceneState at 0x0043e662 where GOLDTL calls d3_IncrementScenePass), the next object link at +0x1f0 instead of +0x1f4 and the 0x3e0 context stride. The lock is 0x00633b04.",
+    "GOLD d3_Advance (0x0043e4d0) was read natively and has the GOLDTL instruction sequence with relocated addresses. The differences are the names of two callees (d3_EnumObjectsUniverse at 0x0043e542 and 0x0043e596, d3_ResetSceneState at 0x0043e662 where GOLDTL calls d3_IncrementScenePass), the next object link at +0x1f0 instead of +0x1f4 and the 0x3e0 context stride. The lock is 0x00633b04.",
     "GOLDDETL uses the context table at 0xfe8240 and its own counter addresses. Same flow."
   ]
 }

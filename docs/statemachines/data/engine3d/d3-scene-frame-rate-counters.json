@@ -5,10 +5,10 @@
   "parent": "d3-scene-update-cycle",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Two frame counters kept by d3_UpdateScene. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_TimerDelay) and restarts.",
+  "summary": "Two frame counters kept by d3_Advance. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_TimerDelay) and restarts.",
   "sources": [
     {
-      "function": "d3_UpdateScene",
+      "function": "d3_Advance",
       "module": "GOLDTL",
       "va": "0x0043b170",
       "status": "RELOC",
@@ -72,7 +72,7 @@
   "events": [
     {
       "id": "frame",
-      "label": "forced d3_UpdateScene pass",
+      "label": "forced d3_Advance pass",
       "doc": "One scene update that had the force argument set."
     }
   ],

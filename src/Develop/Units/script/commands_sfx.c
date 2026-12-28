@@ -7,17 +7,17 @@
 /* clang-format on */
 
 void sb_LoadSampleBank(int, int);
-int sb_ReleaseSampleBank(int);
-int sb_PrepareVoice(int a, int b);
-int sb_StartVoice(int o, int a, int b);
-int sb_StopVoice(int, int);
+int sb_UnloadSampleBank(int);
+int sb_GetHandle(int a, int b);
+int sb_Play(int o, int a, int b);
+int sb_Stop(int, int);
 int* d3snd_QueueSound(int, int, int, int, int);
-int sb_CheckVoicePlaying(int);
+int sb_IsSamplePlaying(int);
 int KillSampleBank();
 int PlaySampleHandle();
 int StopSample();
 int GetSampleBankHandle();
-void evt_RegisterVariable(const char*, void*, ...);
+void evt_AllocSymbol(const char*, void*, ...);
 
 int evt_SoundVarW2 = -1;
 int evt_SoundVarW1 = -2;
@@ -41,7 +41,7 @@ void LoadSampleBank(int* p)
 /* ADDRESS: GOLDDE 0x0040ffe0 */
 int KillSampleBank(int* bank_handle)
 {
-	sb_ReleaseSampleBank(*bank_handle);
+	sb_UnloadSampleBank(*bank_handle);
 	return 0;
 }
 
@@ -56,11 +56,11 @@ int PlaySampleHandle(int* bank_address, int* sample_name_address)
 	if (*(int*) (evt_CurrentScript + 0x104) != evt_ActiveContextId) {
 		return 0;
 	}
-	voice_handle = sb_PrepareVoice(*bank_address, *sample_name_address);
+	voice_handle = sb_GetHandle(*bank_address, *sample_name_address);
 	if (voice_handle == 0) {
 		return voice_handle;
 	}
-	return sb_StartVoice(voice_handle, 0, 0);
+	return sb_Play(voice_handle, 0, 0);
 }
 
 /* ADDRESS: GOLDTL 0x00410f50 */
@@ -74,13 +74,13 @@ void* PlaySample(int* sampleId, int* playbackControl)
 	if (*(int*) (evt_CurrentScript + 0x104) != evt_ActiveContextId) {
 		return 0;
 	}
-	h = sb_PrepareVoice(0, *sampleId);
+	h = sb_GetHandle(0, *sampleId);
 	if (h != 0) {
-		sb_SetVoiceLoopCount(h, *playbackControl);
-		sb_StartVoice(h, 0, 0);
+		sb_SetLoopCount(h, *playbackControl);
+		sb_Play(h, 0, 0);
 	}
 	else {
-		sb_PrepareVoice(0, *sampleId);
+		sb_GetHandle(0, *sampleId);
 	}
 	return h;
 }
@@ -94,14 +94,14 @@ int PlaySample3D(int* a, int* b, int* c, int* d)
 	if (*(int*) (evt_CurrentScript + 0x104) != evt_ActiveContextId) {
 		return 0;
 	}
-	o = sb_PrepareVoice(0, *c);
+	o = sb_GetHandle(0, *c);
 	if (o != 0) {
 		if (*d == 1) {
-			d3snd_PlayObjectSound((char*) o, (void*) *a, 0x3c, *b);
+			d3snd_PlayOnce((char*) o, (void*) *a, 0x3c, *b);
 		}
 		else {
-			sb_SetVoiceLoopCount(o, *d);
-			sb_StartVoice(o, 0, 0);
+			sb_SetLoopCount(o, *d);
+			sb_Play(o, 0, 0);
 		}
 	}
 	return o;
@@ -113,7 +113,7 @@ int PlaySample3D(int* a, int* b, int* c, int* d)
 /* ADDRESS: GOLDDE 0x00410130 */
 int StopSample(int* voice_handle)
 {
-	sb_StopVoice(*voice_handle, 0);
+	sb_Stop(*voice_handle, 0);
 	return 0;
 }
 
@@ -123,7 +123,7 @@ int StopSample(int* voice_handle)
 /* ADDRESS: GOLDDE 0x00410150 */
 int GetSampleBankHandle(int* bank_name_address)
 {
-	return (int) sb_FindBankByName(*bank_name_address);
+	return (int) sb_GetSampleBankHandle(*bank_name_address);
 }
 
 /* ADDRESS: GOLDTL 0x00411070 */
@@ -132,7 +132,7 @@ int GetSampleBankHandle(int* bank_name_address)
 /* ADDRESS: GOLD 0x00410160 */
 int GetSampleHandle(int* bank_address, int* sample_name_address)
 {
-	return sb_PrepareVoice(*bank_address, *sample_name_address);
+	return sb_GetHandle(*bank_address, *sample_name_address);
 }
 
 /* ADDRESS: GOLDTL 0x00411090 */
@@ -158,7 +158,7 @@ void WaitForSample(int* sample)
 	handle = *sample;
 	if (((int*) evt_WaitingScriptTask) != 0 &&
 		*(int*) ((char*) ((int*) evt_WaitingScriptTask) + 0x44) == (int) WaitForSample) {
-		if (sb_CheckVoicePlaying(handle) != 0) {
+		if (sb_IsSamplePlaying(handle) != 0) {
 			*(int*) ((char*) ((int*) evt_CurrentScript) + 0xc60) = (int) WaitForSample;
 		}
 	}
@@ -171,7 +171,7 @@ void WaitForSample(int* sample)
 /* ADDRESS: GOLDTL 0x00411130 */
 /* ADDRESS: GOLDDETL 0x0040ff30 */
 /* ADDRESS: GOLDDE 0x00410220 */
-void evt_RegisterSoundCommands(void)
+void ecmd_sfx_Open(void)
 {
 	evt_ImportCommand("LoadSampleBank", LoadSampleBank, 1, 1, 6);
 	evt_ImportCommand("KillSampleBank", KillSampleBank, 1, 1, 1);
@@ -183,12 +183,12 @@ void evt_RegisterSoundCommands(void)
 	evt_ImportCommand("GetSampleHandle", GetSampleHandle, 1, 2, 1, 6);
 	evt_ImportCommand("SpeechQueued", SpeechQueued, 1, 5, 1, 1, 6, 1, 1);
 	evt_ImportCommand("WaitForSample", WaitForSample, 5, 1, 1);
-	evt_RegisterVariable("SND_W2", &evt_SoundVarW2, 1);
-	evt_RegisterVariable("SND_W1", &evt_SoundVarW1, 1);
-	evt_RegisterVariable("SND_M1", &evt_SoundVarM1, 1);
-	evt_RegisterVariable("SND_M2", &evt_SoundVarM2, 1);
-	evt_RegisterVariable("SND_M3", &evt_SoundVarM3, 1);
-	evt_RegisterVariable("SND_HS", &evt_SoundVarHS, 1);
-	evt_RegisterVariable("SND_NONE", &evt_SoundVarNone, 1);
-	evt_RegisterVariable("SND_VAR", &evt_SoundVarVar, 1);
+	evt_AllocSymbol("SND_W2", &evt_SoundVarW2, 1);
+	evt_AllocSymbol("SND_W1", &evt_SoundVarW1, 1);
+	evt_AllocSymbol("SND_M1", &evt_SoundVarM1, 1);
+	evt_AllocSymbol("SND_M2", &evt_SoundVarM2, 1);
+	evt_AllocSymbol("SND_M3", &evt_SoundVarM3, 1);
+	evt_AllocSymbol("SND_HS", &evt_SoundVarHS, 1);
+	evt_AllocSymbol("SND_NONE", &evt_SoundVarNone, 1);
+	evt_AllocSymbol("SND_VAR", &evt_SoundVarVar, 1);
 }

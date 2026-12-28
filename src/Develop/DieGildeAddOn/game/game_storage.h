@@ -243,11 +243,11 @@ typedef char
 extern COMMAND_STATUSBLOCK command_StatusBlock;
 
 typedef struct ERROR_STORAGE {
-	char err_MessageBuffer[8192];
+	char err_Buffer[8192];
 	void* err_MainWindow;
 } ERROR_STORAGE;
 typedef char check_Error_Storage_size[sizeof(ERROR_STORAGE) == 8196 ? 1 : -1];
-typedef char check_Error_Storage_err_MessageBuffer_off[offsetof(ERROR_STORAGE, err_MessageBuffer) == 0 ? 1 : -1];
+typedef char check_Error_Storage_err_Buffer_off[offsetof(ERROR_STORAGE, err_Buffer) == 0 ? 1 : -1];
 typedef char check_Error_Storage_err_MainWindow_off[offsetof(ERROR_STORAGE, err_MainWindow) == 8192 ? 1 : -1];
 extern ERROR_STORAGE Error_Storage;
 

@@ -224,7 +224,7 @@ stateDiagram-v2
 | `d2_LoadForm` | native disassembly | EXACT | GOLDTL `0x00470820` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_DestroyElement` | C source | EXACT | GOLDTL `0x0046b2b0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_CreateWindow` | native disassembly | EXACT | GOLDTL `0x0046e940` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_UpdateMouseHoverAndScroll` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `io_WindowHandler` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_MarkDialogFormControls` | C source | EXACT | GOLDTL `0x00533cf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_OpenInputIcon` | C source | EXACT | GOLDTL `0x00467240` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_ToggleMessageFilterFlag` | C source | EXACT | GOLDTL `0x0057df50` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
@@ -237,8 +237,8 @@ stateDiagram-v2
 | `d2_SetElementValue` | C source | EXACT | GOLDTL `0x00472380` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_AppendShapeNode` | C source | EXACT | GOLDTL `0x0047ac20` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 | `d2_HandleSliderInput` | C source | EXACT | GOLDTL `0x00474040` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_RenderMarkupText` | native disassembly | EXACT | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_AppendPlaceholderMarkup` | native disassembly | EXACT | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `d2_TextOut` | native disassembly | EXACT | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `io_TextFake` | native disassembly | EXACT | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 | `d2_UpdateWindowDrag` | C source | EXACT | GOLDTL `0x005b0f00` | [`citymap.c`](../../../../src/Develop/DieGildeAddOn/windows/citymap.c) |
 | `d2_UpdateWindowScroll` | native disassembly | EXACT | GOLDTL `0x0046c310` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 

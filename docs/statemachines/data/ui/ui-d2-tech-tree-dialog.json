@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the root object (type a1, or fallback class 4 type 2)."
+      "doc": "gm_ff_Objekt found the root object (type a1, or fallback class 4 type 2)."
     },
     {
       "name": "diagramOk",
@@ -87,7 +87,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock for the player or d2_CheckFundsAndNotify for the treasury."
+      "doc": "sv_CompareSpielerWaehrung for the player or sv_CompareInventarBarvermoegen for the treasury."
     },
     {
       "name": "yes",
@@ -247,7 +247,7 @@
       "guard": "!haveRoot",
       "calls": [
         "d2_DispatchTutorialInput",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0059aa98",
       "doc": "The building has no upgrade root object."
@@ -259,7 +259,7 @@
       "guard": "!diagramOk",
       "calls": [
         "d2_OpenDependencyDiagram",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "0x0059aace",
       "doc": "The diagram form could not be created."
@@ -317,7 +317,7 @@
       "guard": "tutEvent",
       "calls": [
         "d2_DispatchTutorialEvent",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0059abc9",
       "doc": "The player clicks an upgrade and the tutorial allows the click."
@@ -347,8 +347,8 @@
         "textId = 0x1b"
       ],
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "src": "0x0059aec3",
       "doc": "The upgrade is paid in action points."
@@ -362,9 +362,9 @@
       ],
       "calls": [
         "eval_ObjektPreis2Credits",
-        "gm_CheckEntityStock",
-        "d2_CheckFundsAndNotify",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerWaehrung",
+        "sv_CompareInventarBarvermoegen",
+        "sv_MessageBox"
       ],
       "src": "0x0059ade8",
       "doc": "The upgrade is paid in money and the payer has enough."
@@ -373,7 +373,7 @@
       "from": "node",
       "to": "open",
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "Funds check failed: the text is formatted but no box is shown.",
       "src": "0x0059adce"
@@ -429,7 +429,7 @@
         "textId = 0x74"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "0x0059af08",
       "doc": "The player agreed but lacks the action points."

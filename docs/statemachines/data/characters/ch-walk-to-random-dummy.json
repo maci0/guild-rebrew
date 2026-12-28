@@ -8,7 +8,7 @@
   "summary": "Handler of action kind 57. Its single working call picks a random dummy object of the room, inserts a walk action (kind 0x2d) to it in front of itself and removes its own entry.",
   "sources": [
     {
-      "function": "ch_RunWalkToRandomDummy",
+      "function": "ch_WalkToRandomDummy",
       "module": "GOLDTL",
       "va": "0x0040b7f0",
       "basis": "source"
@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ch_SelectRandomDummy returned an object and the character has a supermap."
+      "doc": "ch_GetPossibleEntryDummy returned an object and the character has a supermap."
     },
     {
       "name": "cell_found",
@@ -47,7 +47,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "ch_RunWalkToRandomDummy()",
+      "label": "ch_WalkToRandomDummy()",
       "doc": "The per frame run of this action while it is the head of the character's queue."
     }
   ],
@@ -73,9 +73,9 @@
       "event": "tick",
       "guard": "!ctx_match",
       "calls": [
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
-      "src": "ch_RunWalkToRandomDummy:20",
+      "src": "ch_WalkToRandomDummy:20",
       "doc": "The character is no longer in the room (scene context) the action was queued for, so the action is dropped."
     },
     {
@@ -87,31 +87,31 @@
         "walk_inserted = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
-        "ch_SelectRandomDummy",
-        "d3_TransformPoint",
+        "d3_SelectUniverse",
+        "ch_GetPossibleEntryDummy",
+        "d3r_World",
         "d3sm_3D2SuperMap",
         "ch_InsertAction",
-        "ch_RemoveQueueEntry"
+        "ch_DeleteAction"
       ],
       "doc": "A walk to a random dummy marker of the room is queued in front of this entry, labeled Walk2RndDummy at +0x70, and this entry leaves the queue.",
-      "src": "ch_RunWalkToRandomDummy:28"
+      "src": "ch_WalkToRandomDummy:28"
     },
     {
       "from": "new",
       "to": "removed",
       "event": "tick",
       "calls": [
-        "d3_SelectSceneContext",
-        "ch_SelectRandomDummy",
-        "ch_RemoveQueueEntry"
+        "d3_SelectUniverse",
+        "ch_GetPossibleEntryDummy",
+        "ch_DeleteAction"
       ],
-      "src": "ch_RunWalkToRandomDummy:36",
+      "src": "ch_WalkToRandomDummy:36",
       "doc": "The room has no dummy marker, the character has no supermap, or the marker lies off the supermap, so no walk is queued and the action is dropped."
     }
   ],
   "notes": [
-    "A call with a call counter other than 0 returns at once (ch_RunWalkToRandomDummy:13). Every path of the first call removes the entry, so that case was not reached in the traced code.",
-    "ch_InsertAction can return 0 (no free queue entry, or a target cell it rejects); ch_RunWalkToRandomDummy:29 then writes through the null pointer. That path is not modelled."
+    "A call with a call counter other than 0 returns at once (ch_WalkToRandomDummy:13). Every path of the first call removes the entry, so that case was not reached in the traced code.",
+    "ch_InsertAction can return 0 (no free queue entry, or a target cell it rejects); ch_WalkToRandomDummy:29 then writes through the null pointer. That path is not modelled."
   ]
 }

@@ -1,16 +1,16 @@
 [
   {
-    "functions": ["d3_RestoreItemStates"],
+    "functions": ["ResetRandomLight"],
     "verdict": "stateless",
     "reason": "GOLD helper that walks a list and writes saved item words back into their items; it keeps no state between calls and branches only on list bounds."
   },
   {
-    "functions": ["EvtSensenmann"],
+    "functions": ["he_RunSensenmann"],
     "verdict": "machine",
     "machine": "evt-sensenmann"
   },
   {
-    "functions": ["PreloadAnim"],
+    "functions": ["ecmd_PreloadAnim"],
     "verdict": "machine",
     "machine": "d3-anim-stream-preload"
   },
@@ -20,7 +20,7 @@
     "machine": "anm-queued-animal-models"
   },
   {
-    "functions": ["ch_SetLowPolyMode"],
+    "functions": ["ch_SetCharacterDetail"],
     "verdict": "machine",
     "machine": "ch-low-poly-mode"
   },
@@ -60,7 +60,7 @@
     "machine": "d3-graphics-options-apply"
   },
   {
-    "functions": ["d3_AttachMatchingAnimation"],
+    "functions": ["ecmd_AttachAnimLoopedToAllHelper"],
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload"
   },
@@ -80,45 +80,45 @@
     "machine": "d3-bind-entity-scene-object"
   },
   {
-    "functions": ["d3_BlendMeshVertices", "d3_CalcMorphFrameWeights"],
+    "functions": ["d3_BlendMeshVertices", "GetAnimOffsets"],
     "verdict": "stateless",
-    "reason": "Per-vertex blending of animation frames into the render vertices. The branches pick one of three unrolled emission blocks by the number of visible morph layers (1 to 3). Native GOLDTL 0x00435910 checked: no global writes, only float constant reads and calls to d3_SelectBaseMorphSlot and d3_CalcMorphFrameWeights."
+    "reason": "Per-vertex blending of animation frames into the render vertices. The branches pick one of three unrolled emission blocks by the number of visible morph layers (1 to 3). Native GOLDTL 0x00435910 checked: no global writes, only float constant reads and calls to d3a_GetStrongest and GetAnimOffsets."
   },
   {
-    "functions": ["d3_BuildFloorBlendWeights"],
+    "functions": ["fltx_CalcAlphaTable"],
     "verdict": "stateless",
     "reason": "GOLD helper that computes a fixed-point blend ramp for floor texture layers; arithmetic only. Native GOLD 0x0043f080 checked: no global access and no calls."
   },
   {
-    "functions": ["d3_BuildFloorTileTextures"],
+    "functions": ["d3fl_Precache"],
     "verdict": "machine",
     "machine": "d3-gold-floor-tile-texture-build"
   },
   {
-    "functions": ["d3_ClearSceneState"],
+    "functions": ["d3_KickScene"],
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
   {
-    "functions": ["d3_CloseBookPagerDialog"],
+    "functions": ["sv_CloseBook"],
     "verdict": "part-of",
     "machine": "ui-d2-book-lifecycle",
-    "reason": "Direct3D 8 edition counterpart (GoldTL 0x00534f30, GOLDDETL 0x0051d820) of the GOLD d3_CloseBookPagerDialog modelled in ui-d2-book-lifecycle: finishes a pending page swap, destroys the page forms and buttons, frees the book record and plays the closing sound. The book dialog machines of the ui slice call it on their close transition."
+    "reason": "Direct3D 8 edition counterpart (GoldTL 0x00534f30, GOLDDETL 0x0051d820) of the GOLD sv_CloseBook modelled in ui-d2-book-lifecycle: finishes a pending page swap, destroys the page forms and buttons, frees the book record and plays the closing sound. The book dialog machines of the ui slice call it on their close transition."
   },
   {
-    "functions": ["D3DXMatrixIdentity", "d3_CollectObjectScreenCorners"],
+    "functions": ["D3DXMatrixIdentity", "FindTextureBBox"],
     "verdict": "stateless",
-    "reason": "Finds the texture slot named in selectionBounds[0], projects the mesh vertices and records the four extreme screen corners of the faces that use that texture, setting the hit byte at +0x84. Geometry only. Native GOLDTL 0x00444ff0 checked: no global writes."
+    "reason": "Finds the texture slot named in selectionBounds[0], projects the mesh vertices and records the four extreme screen corners of the faces that use that texture, setting the hit byte at +0x84. Geometry only. Native GOLDTL 0x00444ff0 checked: no global writes. GOLD uses the screen corners to find the texture coordinates under a screen point."
   },
   {
-    "functions": ["d3_CreateFlightAnimation"],
+    "functions": ["d3t_ObjectFlight"],
     "verdict": "part-of",
     "machine": "d3-path-anim-playback",
     "reason": "Creates the keyframe path that d3-path-anim-playback plays. Read natively at GoldTL 0x00414fb0: option byte 1 gets 0x1c (spline, keep at end, last pass) and byte 8 bit 2 (running), so a flight is one spline pass that is kept when it ends. Duration is split evenly over the waypoints."
   },
   {
     "functions": [
-      "d2_PackColorForPixelFormat",
+      "dd_Colword",
       "d3_ApplyGammaRamp",
       "d3_ClearDisplayAdapterList",
       "d3_CompareDisplayModes",
@@ -127,13 +127,13 @@
       "d3_DrawOverlayText",
       "d3_EnumerateDisplayAdapters",
       "d3_FormatDisplayMode",
-      "d3_FormatGuid",
+      "dd_Guid2String",
       "d3_GetFormatBpp",
       "d3_GetFormatName",
       "d3_InvalidateDeviceResources",
       "d3_LoadSavedDisplayConfig",
       "d3_ParseDisplayMode",
-      "d3_ParseGuid",
+      "dd_String2Guid",
       "d3_PresentFrame",
       "d3_ReleaseGraphicsInterfaces",
       "d3_RemoveDisplayAdapter",
@@ -145,18 +145,18 @@
       "dd_BeginLines",
       "dd_EndLines",
       "dd_Line",
-      "gfx_UnpackPixelRgb"
+      "dd_UnColword"
     ],
     "verdict": "machine",
     "machine": "d3-graphics-device-create"
   },
   {
-    "functions": ["d3_DeinitUniverse"],
+    "functions": ["d3_DeflateUniverse"],
     "verdict": "machine",
     "machine": "d3-universe-state-flags"
   },
   {
-    "functions": ["d3_DispatchBinaryChunks"],
+    "functions": ["LoadBFHelper"],
     "verdict": "machine",
     "machine": "d3-binary-chunk-dispatch"
   },
@@ -167,14 +167,14 @@
   },
   {
     "functions": [
-      "d3_CreateSceneResource",
-      "d3_DisposeSceneContext",
-      "d3_DrawRotatedTextureQuad",
-      "d3_MoveObjectToScene",
+      "d3_InitTransparency",
+      "d3_DeleteUniverse",
+      "d3_Transparency",
+      "d3_MoveObject2Universe",
+      "DeletePSystemHelper",
       "d3_RefreshObjectEffects",
-      "d3_ReleaseSceneResource",
-      "d3_SelectSceneContext",
-      "d3_TransferObjectSceneCallback"
+      "d3_DoneTransparency",
+      "d3_SelectUniverse"
     ],
     "verdict": "part-of",
     "machine": "d3-scene-context"
@@ -190,7 +190,7 @@
     "machine": "d3-scene-pass"
   },
   {
-    "functions": ["d3_FinalizeBinMeshSection"],
+    "functions": ["BFDoneMesh"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch"
   },
@@ -200,19 +200,19 @@
     "machine": "d3-text-block-parser"
   },
   {
-    "functions": ["d3_GenerateEnvironmentTexCoords"],
+    "functions": ["PreparePNormals"],
     "verdict": "stateless",
     "reason": "GOLD: computes environment map texture coordinates from morph or static normals; arithmetic only. Native GOLD 0x00458e60 checked: no global writes, only constant reads."
   },
   {
-    "functions": ["d3_GetNextSceneNode"],
+    "functions": ["d3_GetNextObject"],
     "verdict": "stateless",
     "reason": "Iterator step: returns the next node; only when the node's +0x1f8 mode is 0 does it skip nodes whose bit 0 of +0x210 is clear. No state besides the list position passed in."
   },
   {
-    "functions": ["d3_GetShadowPlaneHeight", "d3_RenderObjectShadowMap"],
+    "functions": ["GetShadowLevel", "RecalcShadowTexture"],
     "verdict": "stateless",
-    "reason": "d3_GetShadowPlaneHeight returns the ground height under an object. The GOLD d3_RenderObjectShadowMap in the same file (native 0x0045be00 checked) rasterizes the shadow: it increments 0x633dc0, which d3_RenderSceneObject zeroes right before the call and tests right after (a result passed through a global), sets bit 0x10 of +0x210 and holds the locked surface in 0x1463590 only while rasterizing. Neither keeps a mode or status."
+    "reason": "GetShadowLevel returns the ground height under an object. The GOLD RecalcShadowTexture in the same file (native 0x0045be00 checked) rasterizes the shadow: it increments 0x633dc0, which d3_AddObject2DrawingQueue zeroes right before the call and tests right after (a result passed through a global), sets bit 0x10 of +0x210 and holds the locked surface in 0x1463590 only while rasterizing. Neither keeps a mode or status."
   },
   {
     "functions": ["d3_HandleCameraLevelKey"],
@@ -220,7 +220,7 @@
     "machine": "d3-camera-control"
   },
   {
-    "functions": ["d3_HandleDebugCameraHotkeys"],
+    "functions": ["HandleKeys"],
     "verdict": "machine",
     "machine": "d3-debug-camera-hotkeys"
   },
@@ -241,13 +241,13 @@
     "machine": "d3-engine-init"
   },
   {
-    "functions": ["d3_InitFloorChunkGeometry"],
+    "functions": ["d3fl_AllocTile"],
     "verdict": "part-of",
     "machine": "d3-floor-chunk-lod",
     "reason": "GOLD: allocates a floor chunk's missing point, polygon, split and bp buffers and resets its LOD fields (current step 255 meaning none, pending step 0, change counter 0), the start condition of d3-floor-chunk-lod."
   },
   {
-    "functions": ["d3_InitUniverse"],
+    "functions": ["d3_InflateUniverse"],
     "verdict": "part-of",
     "machine": "d3-universe-state-flags"
   },
@@ -257,12 +257,12 @@
     "reason": "Empty function."
   },
   {
-    "functions": ["d3_LoadCachedModel"],
+    "functions": ["d3_LoadObjHelper"],
     "verdict": "stateless",
     "reason": "One-shot loader: resolves the model path, loads its texture set and AGF mesh, sets three callbacks and links the model into the model list. The branches only decide who frees the texture set; nothing is read back as a state."
   },
   {
-    "functions": ["d3_MatchObjectTypeMask"],
+    "functions": ["enumcheck"],
     "verdict": "lookup",
     "reason": "Maps an object kind (0 to 8) to one bit of a visit mask and tests it; a fixed switch table."
   },
@@ -282,12 +282,12 @@
     "machine": "d3-text-block-parser"
   },
   {
-    "functions": ["d3_PreloadLowPolyAnims"],
+    "functions": ["ch_AniPreloadLowPoly"],
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload"
   },
   {
-    "functions": ["d3_PrepareObjectMaterialClipPlane"],
+    "functions": ["d3_PrepareMirrorData"],
     "verdict": "machine",
     "machine": "d3-gold-material-clip-plane"
   },
@@ -324,26 +324,27 @@
   {
     "functions": [
       "CopyBytes",
-      "d3_BuildFloorChunkBounds",
-      "d3_LoadFloorPatchFromSpec",
-      "d3_PrepareFloorWaterBatch",
-      "d3_ReloadFloorTextureMipmaps"
+      "d3fl_GetTileBBox",
+      "d3fl_Create",
+      "DrawFloorWater",
+      "d3fl_ReloadTextures"
     ],
     "verdict": "stateless",
-    "reason": "GOLD floor helpers (texture layer rebuild, mipmap reload, patch load from a spec, chunk bounds, water batch). They build data in one pass; the floor texture mode they read is modelled in d3-floor-texture-mode. d3_PrepareFloorWaterBatch also adds to per-frame face and vertex counters and appends faces to the render queue (cursor 0xfc2dc8, count 0xfc2dcc), a queue and not a mode. Native GOLD 0x00442390, 0x00442ac0 and 0x004430c0 checked."
+    "reason": "GOLD floor helpers (texture layer rebuild, mipmap reload, patch load from a spec, chunk bounds, water batch). They build data in one pass; the floor texture mode they read is modelled in d3-floor-texture-mode. DrawFloorWater also adds to per-frame face and vertex counters and appends faces to the render queue (cursor 0xfc2dc8, count 0xfc2dcc), a queue and not a mode. Native GOLD 0x00442390, 0x00442ac0 and 0x004430c0 checked."
   },
   {
-    "functions": ["d3_InitSceneLevel"],
+    "functions": ["d3_InitUniverse"],
+    "verdict": "part-of",
+    "machine": "d3-scene-context",
+    "reason": "GOLD refuses an initialized level. It spawns MegaCam, links it as the camera and root, and fills default light and fog slots."
+  },
+  {
+    "functions": ["d3t_GetFreeUniverse"],
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
   {
-    "functions": ["d3_FindFreeSceneContext"],
-    "verdict": "part-of",
-    "machine": "d3-scene-context"
-  },
-  {
-    "functions": ["d3_Shutdown"],
+    "functions": ["d3_Close"],
     "verdict": "part-of",
     "machine": "d3-engine-init"
   },
@@ -358,7 +359,7 @@
     "machine": "d3-camera-control"
   },
   {
-    "functions": ["d3_AnimateObjectTransform"],
+    "functions": ["d3t_SetObject"],
     "verdict": "part-of",
     "machine": "d3-camera-control"
   },

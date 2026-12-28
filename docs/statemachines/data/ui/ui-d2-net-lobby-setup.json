@@ -251,7 +251,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "There is no network scene state, so a message box appears instead of the lobby."
     },
@@ -291,8 +291,8 @@
       "calls": [
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The host refused the join request, and the player is told so. Shows text 0x88, 'Server does not accept connection' (key _NET_SERVER_NO_ACCEPT), in a modal message box with flags 0x100."
     },
@@ -324,7 +324,7 @@
         "d2_SetBackdropResource",
         "lb_GetLocalPlayerRecord",
         "d2_LoadForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The local player has no entry in the lobby, so a message box appears instead of the lobby."
     },

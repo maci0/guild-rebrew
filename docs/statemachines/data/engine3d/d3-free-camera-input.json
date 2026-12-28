@@ -14,7 +14,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_StepObjectBasisTransform",
+      "function": "ConvertInput",
       "module": "GOLDTL",
       "va": "0x00448cc0",
       "basis": "source"
@@ -100,10 +100,10 @@
         "cursor_bypass = 0"
       ],
       "calls": [
-        "d2_ToggleMouseClipBounds",
-        "d3_StepObjectBasisTransform",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "ctr_LimitMouse",
+        "ConvertInput",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The left button is held on a node that may be turned. The captured cursor rotates the node; the frame of the press only records the anchor. With both buttons held the right drag also applies in the same frame.",
       "src": "0x0044923f"
@@ -117,10 +117,10 @@
         "cursor_bypass = 0"
       ],
       "calls": [
-        "d2_ToggleMouseClipBounds",
-        "d3_StepObjectBasisTransform",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "ctr_LimitMouse",
+        "ConvertInput",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The right button is held. The cursor is captured and the node is dragged.",
       "src": "0x00449311"
@@ -132,12 +132,12 @@
       "actions": [
         "cursor_bypass = 1"
       ],
-      "doc": "Both buttons are up: the cursor is released again and put back at its position. A wheel turn or the Tab key still moves the node through d3_StepObjectBasisTransform.",
+      "doc": "Both buttons are up: the cursor is released again and put back at its position. A wheel turn or the Tab key still moves the node through ConvertInput.",
       "src": "0x00449455",
       "guard": "!left && !right",
       "calls": [
-        "d2_ToggleMouseClipBounds",
-        "io_SetMouseCursorPos"
+        "ctr_LimitMouse",
+        "ctr_SetMouse"
       ]
     },
     {
@@ -150,9 +150,9 @@
   ],
   "notes": [
     "Only a GOLDTL address is listed. Read from bytes: the selected node test, CursorOsBypass cleared at 0x0044923f (left drag) and 0x00449311 (right drag) and set at 0x00449455.",
-    "The whole GOLDTL body 0x00449130 to 0x004495f2 was read against d3_UpdateFreeCameraInput: the wheel branch (rotate z +100 or -100 from 0x00662cf8, 0x0044948c), the Tab key (adds 0x28 to rotate y), the modifier axis selection and the delta scaling agree. d3_StepObjectBasisTransform (0x00448cc0, 1111 bytes) was scanned: it writes no global (its only absolute operands are reads of 0x006b8484, 0x006b85a0 and float constants) and calls only CompareVector3WithinTolerance, d3_ComposeObserverMatrix, D3DXMatrixTranspose, d3_WrapYawDelta, d3_BuildEulerRotationMatrix, two math helpers at 0x005eb970 and d3_MatrixToEulerAngles, so it keeps no state; its arithmetic was not compared with the C. GOLDTL never calls d3_UpdateFreeCameraInput (no reference or stored pointer to 0x00449130).",
+    "The whole GOLDTL body 0x00449130 to 0x004495f2 was read against d3_UpdateFreeCameraInput: the wheel branch (rotate z +100 or -100 from 0x00662cf8, 0x0044948c), the Tab key (adds 0x28 to rotate y), the modifier axis selection and the delta scaling agree. ConvertInput (0x00448cc0, 1111 bytes) was scanned: it writes no global (its only absolute operands are reads of 0x006b8484, 0x006b85a0 and float constants) and calls only vCmp, d3_ComposeObserverMatrix, D3DXMatrixTranspose, vGetYAngleBetween, vMatCalculateRotation, two math helpers at 0x005eb970 and vMatGetAngle, so it keeps no state; its arithmetic was not compared with the C. GOLDTL never calls d3_UpdateFreeCameraInput (no reference or stored pointer to 0x00449130).",
     "The three fixed cameras are the top, front and side views of the four pane layout in d3-render-scene-cameras.",
-    "After the input, a left click or a right button release calls UpdateSceneLighting(0), and d3_HandleDebugCameraHotkeys runs every frame with a node selected (0x004495ac, 0x004495c2, 0x004495cf).",
+    "After the input, a left click or a right button release calls d3l_Calc(0), and HandleKeys runs every frame with a node selected (0x004495ac, 0x004495c2, 0x004495cf).",
     "d3_UpdateFreeCameraInput (0x00449130) has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game."
   ]
 }

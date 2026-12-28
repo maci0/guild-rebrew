@@ -78,7 +78,7 @@
     "reason": "On a left click over an own combat worker that may join the current group, sets the worker's selected byte at 0x188, plays a click voice and records the hovered object in sv_ClickedObjekt."
   },
   {
-    "functions": ["d2_SelectControl"],
+    "functions": ["io_SetCurrentInput"],
     "verdict": "part-of",
     "machine": "ui-selected-control",
     "reason": "Makes the given control tp_d2_SelectedControl, moves the active mark to it, records its index in the parent combo list and creates, moves or destroys the text caret element."
@@ -182,7 +182,7 @@
     "reason": "Sets the hidden flag (value_048) of child a of page window b of the current form to 1 when c is 0, after a bounds check; a plain setter without callers in the source."
   },
   {
-    "functions": ["d2_SetClipRect"],
+    "functions": ["shp_SetClipping"],
     "verdict": "stateless",
     "reason": "Stores left, top, right and bottom in the 2D clip rectangle globals."
   },
@@ -828,7 +828,7 @@
     "functions": ["d2_ShowWirtshausDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-wirtshaus-contact-menu",
-    "reason": "Tavern dice game: offers a deal when a random draw is below the player's float at entity table +0x5c after hour 11 and with at least 10000 wealth (the float then decays to x * 0.66 - 0.1, or x * 0.66 - 0.02 without offer), resolves the deal side, then runs the turns through gm_ExecuteDiceStage, gm_UpdateDiceGameState and ai_EvalBlackjackAction and pays the winner; The native offer test and decay match the C."
+    "reason": "Tavern dice game: offers a deal when a random draw is below the player's float at entity table +0x5c after hour 11 and with at least 10000 wealth (the float then decays to x * 0.66 - 0.1, or x * 0.66 - 0.02 without offer), resolves the deal side, then runs the turns through ain_WSExecCommand, ain_WS_UpdateStatus and ain_WS_AIEvalCommand and pays the winner; The native offer test and decay match the C."
   },
   {
     "functions": ["d2_ShowWirtshausRoundResult"],

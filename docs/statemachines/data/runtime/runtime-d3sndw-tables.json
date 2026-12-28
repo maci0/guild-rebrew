@@ -5,7 +5,7 @@
   "parent": "runtime-overview",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.",
+  "summary": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), water ids (d3sndw_SlotWaterIds) and slot states (d3sndw_SlotStates). d3sndw_Exit frees them. d3sndw_WaterUpdate uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.",
   "stateVar": "d3snd_ProbeSinTable",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d3sndw_Shutdown",
+      "function": "d3sndw_Exit",
       "module": "GOLDTL",
       "va": "0x004195f0",
       "basis": "source"
@@ -67,7 +67,7 @@
     },
     {
       "id": "shutdown",
-      "label": "d3sndw_Shutdown()",
+      "label": "d3sndw_Exit()",
       "doc": "The 3D sound teardown."
     }
   ],
@@ -124,7 +124,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "No memory for the water id table. The sine table is freed again.",
       "src": "d3sndw_Init:108"
@@ -140,7 +140,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "No memory for the state table. The two earlier tables are freed again.",
       "src": "d3sndw_Init:101"
@@ -196,7 +196,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A failed second init: the failed m_alloc result (0) overwrites the old table pointer and the cleanup clears the others, so no tables are left and the old ones are leaked.",
       "src": "d3sndw_Init:14"
@@ -206,21 +206,21 @@
       "to": "down",
       "event": "shutdown",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The three tables are freed and their pointers cleared.",
-      "src": "d3sndw_Shutdown:4"
+      "src": "d3sndw_Exit:4"
     },
     {
       "from": "down",
       "to": "down",
       "event": "shutdown",
       "doc": "The water sounds were never set up, so there is nothing to free.",
-      "src": "d3sndw_Shutdown:3"
+      "src": "d3sndw_Exit:3"
     }
   ],
   "notes": [
-    "d3sndw_Shutdown does not reset d3sndw_SlotCount.",
+    "d3sndw_Exit does not reset d3sndw_SlotCount.",
     "The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init:102 to d3sndw_Init:105), as in the binary."
   ]
 }

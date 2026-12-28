@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(p, 8) passes and gm_CheckEntityStock covers the settlement."
+      "doc": "sv_CompareSpielerAps(p, 8) passes and sv_CompareSpielerWaehrung covers the settlement."
     },
     {
       "name": "ret",
@@ -182,8 +182,8 @@
         "ret = 0x81"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerAps",
+        "sv_CompareSpielerWaehrung",
         "cm_RequestModifyHealth",
         "cm_BeginPacketFieldDelta",
         "cm_AppendCommandSyncField",
@@ -226,7 +226,7 @@
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "The scan listed this file for a state write; the write is the local return mode (s.mode), not persistent state.",
-    "Field +0x194 holds the action points; d2_CheckActionBlocker compares the same field with the cost.",
+    "Field +0x194 holds the action points; sv_CompareSpielerAps compares the same field with the cost.",
     "GOLD uses accept action 0 through DIVORCE_ACCEPT. Loop flags 0x657c7."
   ]
 }

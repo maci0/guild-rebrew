@@ -9,31 +9,31 @@
   "stateVar": "Chan_14cc460.fade_mode",
   "sources": [
     {
-      "function": "msx_UpdateTracks",
+      "function": "msx_PositionTracker",
       "module": "GOLDTL",
       "va": "0x00420210",
       "basis": "native"
     },
     {
-      "function": "msx_StartTrackFade",
+      "function": "msx_FadeTrack",
       "module": "GOLDTL",
       "va": "0x00420700",
       "basis": "source"
     },
     {
-      "function": "msx_StartTrackInternal",
+      "function": "msx_PlayTrackByHandle",
       "module": "GOLDTL",
       "va": "0x0041fe10",
       "basis": "source"
     },
     {
-      "function": "msx_SetTrackVolume",
+      "function": "msx_SetTrackVolumeByHandle",
       "module": "GOLDTL",
       "va": "0x0041fc10",
       "basis": "source"
     },
     {
-      "function": "msx_SetFadeDuration",
+      "function": "msx_SetFadeMsTime",
       "module": "GOLDTL",
       "va": "0x00420200",
       "basis": "source"
@@ -46,7 +46,7 @@
       "type": "int",
       "init": 2000,
       "min": 0,
-      "doc": "msx_TrackFadeDuration in ms, set by msx_SetFadeDuration."
+      "doc": "msx_TrackFadeDuration in ms, set by msx_SetFadeMsTime."
     },
     {
       "name": "target",
@@ -84,43 +84,43 @@
       "role": "output",
       "type": "int",
       "init": 127,
-      "doc": "track->current_volume, sent to msx_SetStreamVolume."
+      "doc": "track->current_volume, sent to sfx_SetStreamVolume."
     }
   ],
   "events": [
     {
       "id": "begin-in",
-      "label": "msx_StartTrackFade(track, 1)",
+      "label": "msx_FadeTrack(track, 1)",
       "doc": "The game turns a fading piece around so it becomes louder again."
     },
     {
       "id": "begin-out",
-      "label": "msx_StartTrackFade(track, 2)",
+      "label": "msx_FadeTrack(track, 2)",
       "doc": "The game asks for a soft stop of the piece."
     },
     {
       "id": "resume-start",
-      "label": "msx_StartTrackInternal resume branch",
+      "label": "msx_PlayTrackByHandle resume branch",
       "doc": "A track restarted in the middle begins silent and fades in."
     },
     {
       "id": "fresh-start",
-      "label": "msx_StartTrackInternal fresh branch",
+      "label": "msx_PlayTrackByHandle fresh branch",
       "doc": "A track started at position 0 plays at target volume at once."
     },
     {
       "id": "set-volume",
-      "label": "msx_SetTrackVolume",
+      "label": "msx_SetTrackVolumeByHandle",
       "doc": "The game asks for a new loudness; the track moves toward it."
     },
     {
       "id": "stream-ended",
-      "label": "msx_UpdateTracks: stream status not 4 or 0x10",
+      "label": "msx_PositionTracker: stream status not 4 or 0x10",
       "doc": "The update finds that the piece's stream stopped playing (AIL status other than 4 or 0x10), for example because it reached its end."
     },
     {
       "id": "tick",
-      "label": "msx_UpdateTracks",
+      "label": "msx_PositionTracker",
       "doc": "One update of an active non-ambient track."
     }
   ],
@@ -180,9 +180,9 @@
       "to": "closed",
       "event": "stream-ended",
       "calls": [
-        "msx_GetStreamStatus",
-        "msx_CloseStream",
-        "msx_PauseStream"
+        "sfx_GetStreamStatus",
+        "sfx_CloseStream",
+        "sfx_PauseStream"
       ],
       "src": "0x004202b6",
       "doc": "The piece stopped playing on its own. Any fade is dropped (fade_mode 0, volume left as it was), the stream is closed, and a queued next piece with an open handle is unpaused."
@@ -194,8 +194,8 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx_StartTrackFade:15",
-      "doc": "What msx_StartTrackFade(track, 1) does on a piece without a fade. The game never takes this edge: its only caller with mode 1 is msx_StartTrackInternal for a track in fade_mode 2 (msx_StartTrackInternal:78)."
+      "src": "msx_FadeTrack:15",
+      "doc": "What msx_FadeTrack(track, 1) does on a piece without a fade. The game never takes this edge: its only caller with mode 1 is msx_PlayTrackByHandle for a track in fade_mode 2 (msx_PlayTrackByHandle:78)."
     },
     {
       "from": "none",
@@ -204,7 +204,7 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx_StartTrackFade:15",
+      "src": "msx_FadeTrack:15",
       "doc": "A soft stop begins. The loudness at this moment is remembered so the fade length matches it."
     },
     {
@@ -214,7 +214,7 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx_StartTrackFade:15",
+      "src": "msx_FadeTrack:15",
       "doc": "A soft stop arrives in the middle of a fade in. The fade turns around from the loudness reached so far."
     },
     {
@@ -224,7 +224,7 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx_StartTrackFade:15",
+      "src": "msx_FadeTrack:15",
       "doc": "The piece is wanted again while it fades out. The fade turns around and the piece becomes louder again."
     },
     {
@@ -234,7 +234,7 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx_StartTrackFade:15",
+      "src": "msx_FadeTrack:15",
       "doc": "A second soft stop restarts the fade out from the current loudness."
     },
     {
@@ -245,7 +245,7 @@
         "cur = 0",
         "start_vol = 0"
       ],
-      "src": "msx_StartTrackInternal:54",
+      "src": "msx_PlayTrackByHandle:54",
       "doc": "A piece that was interrupted earlier is started again in the middle. It begins silent and fades in so the jump is not heard."
     },
     {
@@ -255,7 +255,7 @@
       "actions": [
         "cur = target"
       ],
-      "src": "msx_StartTrackInternal:39",
+      "src": "msx_PlayTrackByHandle:39",
       "doc": "A piece is started from its beginning. No fade is needed, it plays at target loudness at once."
     },
     {
@@ -266,10 +266,10 @@
         "cur = target"
       ],
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "doc": "Applied at once only while fade_mode is 0 and the track is active.",
-      "src": "msx_SetTrackVolume:7"
+      "src": "msx_SetTrackVolumeByHandle:7"
     },
     {
       "from": "in",
@@ -298,7 +298,7 @@
         "cur = target"
       ],
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "src": "0x00420357",
       "doc": "The fade time is over (or is zero). The piece jumps to its target loudness and the fade ends."
@@ -311,7 +311,7 @@
         "cur = target"
       ],
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "src": "0x00420350",
       "doc": "The loudness is within 2 steps of the target, so the fade in is finished."
@@ -320,7 +320,7 @@
       "from": "in-step",
       "to": "in",
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "src": "0x00420367",
       "doc": "The new loudness is sent to the stream and the fade in continues on the next update."
@@ -352,9 +352,9 @@
         "cur = 0"
       ],
       "calls": [
-        "msx_SetStreamVolume",
-        "msx_CloseStream",
-        "msx_PauseStream"
+        "sfx_SetStreamVolume",
+        "sfx_CloseStream",
+        "sfx_PauseStream"
       ],
       "src": "0x00420428",
       "doc": "The fade time is over, or the piece was already silent. The stream is closed and the next queued piece starts."
@@ -364,7 +364,7 @@
       "to": "out",
       "guard": "cur > 2",
       "calls": [
-        "msx_SetStreamVolume"
+        "sfx_SetStreamVolume"
       ],
       "src": "0x004203c4",
       "doc": "The piece is still audible. The new loudness is sent to the stream and the fade out continues."
@@ -376,19 +376,19 @@
         "cur = 0"
       ],
       "calls": [
-        "msx_SetStreamVolume",
-        "msx_CloseStream",
-        "msx_PauseStream"
+        "sfx_SetStreamVolume",
+        "sfx_CloseStream",
+        "sfx_PauseStream"
       ],
       "src": "0x004203db",
       "doc": "The piece is almost silent (2 steps or less). It is muted, closed, and the next queued piece starts."
     }
   ],
   "notes": [
-    "Read from GOLDTL 0x00420210 (msx_UpdateTracks). The native code uses unsigned division.",
+    "Read from GOLDTL 0x00420210 (msx_PositionTracker). The native code uses unsigned division.",
     "A fade in that starts from a nonzero volume shortens the duration to start_vol * D / target, but the ramp still computes elapsed * target / dur, so the volume restarts from 0.",
     "A fade out from volume 0 has dur 0 and closes the stream on the first update.",
     "When a fade out ends (0x004203fa, 0x0042044b) the queued next track is unpaused without checking its handle; the stream-end path (0x004202d3) and the no-handle path (0x0042024c) check it.",
-    "msx_StartTrackFade ignores a null track, an inactive track and mode 0."
+    "msx_FadeTrack ignores a null track, an inactive track and mode 0."
   ]
 }

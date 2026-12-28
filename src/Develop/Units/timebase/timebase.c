@@ -61,8 +61,7 @@ TIMER_CALLBACK_SLOT tb_TimerCallbacks[32];
 /* ADDRESS: GOLDTL 0x0042dcd0 */
 /* ADDRESS: GOLDDETL 0x00427aa0 */
 /* ADDRESS: GOLDDE 0x0042e7b0 */
-void CALLBACK
-tb_TimerCallback(unsigned int id, unsigned int msg, unsigned long user, unsigned long dw1, unsigned long dw2)
+void CALLBACK tb_TimerEvent(unsigned int id, unsigned int msg, unsigned long user, unsigned long dw1, unsigned long dw2)
 {
 	int i;
 	int tick;
@@ -98,14 +97,14 @@ tb_TimerCallback(unsigned int id, unsigned int msg, unsigned long user, unsigned
 		}
 	}
 	if (tb_TimerOneshot != 0) {
-		(*(unsigned int*) &tb_TimerId) = timeSetEvent(tb_TimerDelay, (*tb_TimeCaps) + 5, tb_TimerCallback, 0, 0);
+		(*(unsigned int*) &tb_TimerId) = timeSetEvent(tb_TimerDelay, (*tb_TimeCaps) + 5, tb_TimerEvent, 0, 0);
 	}
 	tb_TimerInCallback = 0;
 }
 
 /* ADDRESS: GOLDDETL 0x00427bb0 */
 /* ADDRESS: GOLDDE 0x0042e8c0 */
-int tb_StartTimer(unsigned int delay, int oneshot)
+int tb_Open(unsigned int delay, int oneshot)
 {
 	timeGetDevCaps(tb_TimeCaps, 8);
 	timeBeginPeriod(tb_TimeCaps[0] + 5);
@@ -115,10 +114,10 @@ int tb_StartTimer(unsigned int delay, int oneshot)
 	tb_TimerDelay = delay;
 	tb_TimerOneshot = oneshot;
 	if (oneshot) {
-		tb_TimerId = timeSetEvent(delay, tb_TimeCaps[0] + 5, tb_TimerCallback, 0, 0);
+		tb_TimerId = timeSetEvent(delay, tb_TimeCaps[0] + 5, tb_TimerEvent, 0, 0);
 	}
 	else {
-		tb_TimerId = timeSetEvent(delay, tb_TimeCaps[0] + 5, tb_TimerCallback, 0, 1);
+		tb_TimerId = timeSetEvent(delay, tb_TimeCaps[0] + 5, tb_TimerEvent, 0, 1);
 	}
 	if (tb_TimerId == 0) {
 		return 0;
@@ -130,7 +129,7 @@ int tb_StartTimer(unsigned int delay, int oneshot)
 /* ADDRESS: GOLDTL 0x0042de60 */
 /* ADDRESS: GOLDDETL 0x00427c30 */
 /* ADDRESS: GOLDDE 0x0042e940 */
-void tb_ShutdownTimer(void)
+void tb_Close(void)
 {
 	int r;
 
@@ -153,7 +152,7 @@ int tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
 	while (tb_TimerCallbacks[i++].funktion != 0 && i < 32) {
 	}
 	if (i > 32) {
-		ReportMessage("tb_OpenFunction: Too many TimeBaseProcs!");
+		err_Inform("tb_OpenFunction: Too many TimeBaseProcs!");
 		return 0;
 	}
 	i--;
@@ -184,7 +183,7 @@ int tb_CloseFunction(TIMER_CALLBACK callback)
 
 /* ADDRESS: GOLDDETL 0x00427d00 */
 /* ADDRESS: GOLDDE 0x0042ea10 */
-int tb_SetCallbackPaused(TIMER_CALLBACK callback, int paused)
+int tb_PauseFunction(TIMER_CALLBACK callback, int paused)
 {
 	int i;
 	TIMER_CALLBACK_SLOT* a;
@@ -203,7 +202,7 @@ int tb_SetCallbackPaused(TIMER_CALLBACK callback, int paused)
 /* ADDRESS: GOLDTL 0x0042df70 */
 /* ADDRESS: GOLDDETL 0x00427d40 */
 /* ADDRESS: GOLDDE 0x0042ea50 */
-int tb_IsCallbackPaused(TIMER_CALLBACK cb)
+int tb_FunctionPaused(TIMER_CALLBACK cb)
 {
 	int i;
 	TIMER_CALLBACK_SLOT* a;

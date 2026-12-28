@@ -122,7 +122,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "amt_SendOfficeCommand calls made by this machine."
+      "doc": "amt_RequestSetAmtInst calls made by this machine."
     }
   ],
   "events": [
@@ -232,7 +232,7 @@
     {
       "id": "lot",
       "label": "Decided by lot",
-      "doc": "Nobody may vote, so cut_RandMod picks one of the candidates. Voice line _ERGEBNIS 1 and text 0x12e1 announce the draw, text 0x12e2 names the winner, and the host sends office command 1 with that candidate."
+      "doc": "Nobody may vote, so cut_rnd picks one of the candidates. Voice line _ERGEBNIS 1 and text 0x12e1 announce the draw, text 0x12e2 names the winner, and the host sends office command 1 with that candidate."
     },
     {
       "id": "vacancy-vote",
@@ -253,7 +253,7 @@
     {
       "id": "tie-break",
       "label": "Tie broken by lot",
-      "doc": "Several candidates share the most votes, so chance decides. cut_RandMod picks a start index and the walk forward modulo the candidate count stops at the first tied candidate. Voice line _ERGEBNIS 2, texts 0x12e3 and 0x12e4, then office command 1 with that candidate."
+      "doc": "Several candidates share the most votes, so chance decides. cut_rnd picks a start index and the walk forward modulo the candidate count stops at the first tied candidate. Voice line _ERGEBNIS 2, texts 0x12e3 and 0x12e4, then office command 1 with that candidate."
     },
     {
       "id": "vacancy-end",
@@ -358,7 +358,7 @@
       ],
       "calls": [
         "cut_StartSceneCutscene",
-        "msx_StartAmbientTrack",
+        "msx_PlayAmbient",
         "evt_StartGfxScript"
       ],
       "doc": "There is a dismissal motion to hear, so the session room is entered now.",
@@ -419,7 +419,7 @@
       "event": "step",
       "calls": [
         "cut_WaitMilliseconds",
-        "cut_RandMod",
+        "cut_rnd",
         "d2_UpdateVoteTallyIcons"
       ],
       "doc": "Each holder's vote is shown in turn: text 0x12c7 with the voter's name for 1 s, then for yes the voice _ABSETZEN_JA and text 0x12c8, plus text 0x12cb or 0x12cc (voter record field +4 equal to 1) or 0x12cf or 0x12d0 (field +4 equal to 2) with the accuser's name; for no _ABSETZEN_NEIN and text 0x12ca, plus 0x12cd or 0x12ce (field +4 equal to 1, both names) or 0x12d1 or 0x12d2 (field +4 equal to 2, the holder's name); for 2 _ABSETZEN_ENTHALTUNG and text 0x12c9. Each shown vote then waits 4 s and 1 s. A voter whose choice is 3 or more (unsigned, so -1 included) is skipped entirely.",
@@ -433,10 +433,10 @@
         "commands += is_host"
       ],
       "calls": [
-        "cut_RandMod",
+        "cut_rnd",
         "cut_WaitMilliseconds",
         "cm_RequestCopyEntityData",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus"
       ],
       "doc": "The yes votes are more than the no votes. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and -20 for an abstention.",
@@ -449,10 +449,10 @@
         "commands += is_host"
       ],
       "calls": [
-        "cut_RandMod",
+        "cut_rnd",
         "cut_WaitMilliseconds",
         "cm_RequestCopyEntityData",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus"
       ],
       "doc": "The dismissal fails. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and +5 for an abstention.",
@@ -494,7 +494,7 @@
       "guard": "vacancies_left > 0 && !scene_on",
       "calls": [
         "cut_StartSceneCutscene",
-        "msx_StartAmbientTrack",
+        "msx_PlayAmbient",
         "evt_StartGfxScript"
       ],
       "doc": "There are offices to fill and the room has not been entered yet.",
@@ -565,7 +565,7 @@
       "to": "lot",
       "guard": "voters == 0",
       "calls": [
-        "cut_RandMod"
+        "cut_rnd"
       ],
       "doc": "Several candidates but nobody entitled to vote.",
       "src": "0x004dbbe5"
@@ -589,7 +589,7 @@
       ],
       "calls": [
         "cut_WaitMilliseconds",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus"
       ],
       "doc": "After 4 s the host appoints the candidate and waits for the command to complete.",
@@ -604,7 +604,7 @@
       ],
       "calls": [
         "cut_WaitMilliseconds",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus"
       ],
       "doc": "After the announcement the host appoints the drawn candidate.",
@@ -632,7 +632,7 @@
       "from": "tally",
       "to": "tie-break",
       "calls": [
-        "cut_RandMod"
+        "cut_rnd"
       ],
       "doc": "The maximum is shared, so chance decides among the tied candidates.",
       "src": "0x004dbfd5"
@@ -646,7 +646,7 @@
       ],
       "calls": [
         "cut_WaitMilliseconds",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus"
       ],
       "doc": "After 4 s the host appoints the winner.",
@@ -661,7 +661,7 @@
       ],
       "calls": [
         "cut_WaitMilliseconds",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus"
       ],
       "doc": "The drawn candidate is announced and appointed by the host.",
@@ -719,7 +719,7 @@
       "calls": [
         "amt_SyncAllOfficeSlots",
         "cut_UnloadSampleBank",
-        "msx_StopAmbientTrack",
+        "msx_StopAmbient",
         "msx_RestoreMusicIfAllowed",
         "d2_DispatchTutorialInput"
       ],
@@ -729,8 +729,8 @@
   ],
   "notes": [
     "GOLD 0x004d8e20 has 7089 bytes, GOLDTL 0x004da690 has 7057; GOLDDETL is at 0x004c7160. In the GOLDTL listing the order of all 224 calls matches the C body.",
-    "Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_SendOfficeCommand call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.",
-    "Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_AssignOfficeHolder sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.",
-    "cut_WaitMilliseconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitMilliseconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_StartTimer(0xe, 0) in main_InitRuntime:16, tb_TimerCallback:34). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times."
+    "Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_RequestSetAmtInst call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.",
+    "Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_RequestSetNewAmtstraeger sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.",
+    "cut_WaitMilliseconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitMilliseconds:13), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_Open(0xe, 0) in main_InitRuntime:11, tb_TimerEvent:33). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times."
   ]
 }

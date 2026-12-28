@@ -20,7 +20,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateDiceGameState",
+      "function": "ain_WS_UpdateStatus",
       "module": "GOLDTL",
       "va": "0x00493000",
       "basis": "source"
@@ -71,7 +71,7 @@
     {
       "id": "dice-game-state",
       "label": "Tavern dice game state",
-      "doc": "Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of gm_UpdateDiceGameState looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result.",
+      "doc": "Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of ain_WS_UpdateStatus looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result.",
       "machine": "dice-game-state"
     }
   ],

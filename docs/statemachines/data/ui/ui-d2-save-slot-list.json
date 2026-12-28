@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ls_LoadSavegameHeader succeeded and header byte 4 has mask 2 clear."
+      "doc": "ls_LoadHeader succeeded and header byte 4 has mask 2 clear."
     },
     {
       "name": "slot_assigned",
@@ -144,8 +144,8 @@
       "guard": "!header_ok",
       "calls": [
         "vfs_Tfopen",
-        "ls_LoadSavegameHeader",
-        "CloseVfsStream"
+        "ls_LoadHeader",
+        "vfs_fclose"
       ],
       "doc": "The file is not a readable savegame or has mask 2 set in header byte 4 (hidden from the list, exact meaning unknown). It is skipped.",
       "src": "d2_PopulateSaveSlotList:25"
@@ -157,8 +157,8 @@
       "guard": "!slot_assigned",
       "calls": [
         "vfs_Tfopen",
-        "ls_LoadSavegameHeader",
-        "CloseVfsStream",
+        "ls_LoadHeader",
+        "vfs_fclose",
         "ls_AssignSavegameSlot"
       ],
       "doc": "The slot number stored in the savegame is already taken or invalid. The file is skipped.",
@@ -174,8 +174,8 @@
       ],
       "calls": [
         "vfs_Tfopen",
-        "ls_LoadSavegameHeader",
-        "CloseVfsStream",
+        "ls_LoadHeader",
+        "vfs_fclose",
         "ls_AssignSavegameSlot",
         "d2_SetForm",
         "d2_CreateChildWindow",
@@ -183,7 +183,7 @@
         "d2_SetElementFont",
         "d2_AddWindowBitmapElement",
         "sprintf",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "A row is created for the savegame: clickable title, the 160x120 preview picture for newer saves, the date line and the dynasty line with money and difficulty.",
       "src": "d2_PopulateSaveSlotList:41"
@@ -234,7 +234,7 @@
         "d2_SetElementFont",
         "d2_AddWindowBitmapElement",
         "d2_AddElementToWindow",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The free slot gets a row with a numbered 'empty slot' label (text 0x1cc8), a black preview with icon 0x4fb and the text 0x1cc7.",
       "src": "d2_PopulateSaveSlotList:112"

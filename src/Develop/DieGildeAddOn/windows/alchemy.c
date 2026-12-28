@@ -193,7 +193,7 @@ HEAD_SET* gm_FindOrAllocHeadSet(int, int);
 void* d2_LoadForm(int, int, void*);
 void d2_SetOverlayAnimation(int, int);
 void d2_SetForm(void*, int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 int d2_CreateRadioGroup(int n, ...);
 
 #if defined(REBREW_GOLD)
@@ -201,15 +201,15 @@ int d2_AddElementToWindow(short, short, int, int);
 #else
 int d2_AddElementToWindow(int, int, int, int);
 #endif
-int io_FormatTextBuffer(char*, int, ...);
+int io_sprintf(char*, int, ...);
 void d2_SetElementFont(int, int);
 void d2_CreateButtonRow(int, int, void*, int, int, int);
 int main_RunFrameLoop(int, int);
 int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
-void d2_ShowGreenMessageBox(void*, char*, int);
+void sv_MessageBoxGreen(void*, char*, int);
 void* ahm_GetWorkshopOwner(struct BUILDING_RECORD* building);
-int gm_CheckEntityStock(void* tbl, int amount, char item_id);
-int d2_ShowModalMessageBox(void* buf, int a2);
+int sv_CompareSpielerWaehrung(void* tbl, int amount, char item_id);
+int sv_MessageBox(void* buf, int a2);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 extern char* d2_CurrentWindow;
 void d2_UpdateRadioGroup(int);
@@ -219,7 +219,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 #endif
 unsigned short gm_RandomMod(int);
 void cm_SendCopyEntityData(Msg*);
-int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, char* text, int windowId);
+int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, char* text, int windowId);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetFormVisibility(int, int);
 int gm_AmountToUnits(int, unsigned char);
@@ -280,8 +280,8 @@ void d2_RunAlchemyDialog(char* building)
 		}
 	}
 	if (count == 0) {
-		io_FormatTextBuffer(msg, 0x404a, gm_ActiveTownIndex * 0x2f4 + ((int) gm_TownBaseBlock.gm_TownTable));
-		d2_ShowGreenMessageBox(*(void**) ((int) txt_TextTable.txt_TextEntries + 0x100e4), msg, 0);
+		io_sprintf(msg, 0x404a, gm_ActiveTownIndex * 0x2f4 + ((int) gm_TownBaseBlock.gm_TownTable));
+		sv_MessageBoxGreen(*(void**) ((int) txt_TextTable.txt_TextEntries + 0x100e4), msg, 0);
 		d3_EndCameraAndUiMode();
 		return;
 	}
@@ -296,7 +296,7 @@ void d2_RunAlchemyDialog(char* building)
 	d2_SetForm(dlg.form, 3);
 	dlg.button_window = d2_CurrentWindowId;
 	d2_SetForm(dlg.form, 1);
-	io_AppendText((char*) (0x4039));
+	io_Text((char*) (0x4039));
 	d2_SetForm(dlg.form, 2);
 	dlg.group = d2_CreateRadioGroup(0);
 	for (i = 0, off = 0; i < count; i++, off += 4) {
@@ -309,7 +309,7 @@ void d2_RunAlchemyDialog(char* building)
 		ALCHEMY_CTL_5C(*(int*) ((char*) dlg.item + off)) = 1;
 		d2_AddToRadioGroup(dlg.group, *(int*) ((char*) dlg.item + off));
 		rp = *(ALCHEMY_DRAW_SLOT**) ((char*) rec + off);
-		io_FormatTextBuffer(
+		io_sprintf(
 			buf,
 			((int) "%s %s"),
 			*(unsigned int*) (((int) txt_TextTable.txt_TextEntries + 0x105e8) + rp->screen_y * 4),
@@ -322,39 +322,39 @@ void d2_RunAlchemyDialog(char* building)
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH;
 		ALCHEMY_CTL_6C(id) = 1;
 		d2_SetElementFont(id, 0x54);
-		io_FormatTextBuffer(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x105c8));
+		io_sprintf(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x105c8));
 		y = i * 0x64 + 0x17;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_0, 0x4df);
-		io_FormatTextBuffer(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x105cc));
+		io_sprintf(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x105cc));
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_1, 0x4df);
-		io_FormatTextBuffer(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x105d0));
+		io_sprintf(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x105d0));
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_2, 0x4df);
-		io_FormatTextBuffer(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x105d4));
+		io_sprintf(buf, ((int) str_fmt_s), *(unsigned int*) ((int) txt_TextTable.txt_TextEntries + 0x105d4));
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_3, 0x4df);
-		io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->player_prototype.alchemist_kind);
+		io_sprintf(buf, 0x403f, (unsigned char) rp->player_prototype.alchemist_kind);
 		y = i * 0x64 + 0x16;
 		id = ALCHEMY_SHOW_TXT(0xfa, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0xfa;
-		io_FormatTextBuffer(buf, 0x4040, ahm_CalcRecipeScore(rp));
+		io_sprintf(buf, 0x4040, ahm_CalcRecipeScore(rp));
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0xfa, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0xfa;
-		io_FormatTextBuffer(buf, 0x4041, rp->player_prototype.recipe_object_id * 2 + 0x9a8);
+		io_sprintf(buf, 0x4041, rp->player_prototype.recipe_object_id * 2 + 0x9a8);
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0xfa, y, buf, dlg.list_window);
 		ALCHEMY_CTL_WIDTH(id) = ALCHEMY_LIST_WIDTH - 0xfa;
@@ -416,22 +416,22 @@ int d2_DispatchAlchemyOrder(char* building, ALCHEMY_DRAW_SLOT* order, int cost)
 	void* h;
 
 	h = ahm_GetWorkshopOwner((struct BUILDING_RECORD*) building);
-	if (gm_CheckEntityStock(
+	if (sv_CompareSpielerWaehrung(
 			(void*) (540 * gm_LocalPlayerSlot + (int) ((char*) spiel_ActorSlots.gm_EntitySlotTable)),
 			cost,
 			gm_ActiveTownIndex
 		) != 0) {
 		if (h != 0) {
-			d2_ShowModalMessageBox((void*) *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10120), 0x100);
+			sv_MessageBox((void*) *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10120), 0x100);
 		}
 		else {
-			io_FormatTextBuffer(
+			io_sprintf(
 				buf,
 				0x4044,
 				*(int*) (((int) txt_TextTable.txt_TextEntries + 0x105e8) + order->screen_y * 4),
 				*(int*) (((int) txt_TextTable.txt_TextEntries + 0x1064c) + order->screen_x * 4)
 			);
-			if (d2_ShowModalMessageBox(buf, 1) != 0) {
+			if (sv_MessageBox(buf, 1) != 0) {
 				r = ahm_DispatchAlchemistCommand(building, order);
 				while (r != -1 && cm_GetCommandStatus(r) == 0) {
 					main_RunFrameLoop(0, 0x20007);
@@ -495,10 +495,10 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	d2_SetForm((void*) ids[0], 2);
 	ids[1] = d2_CurrentWindowId;
 	d2_SetForm((void*) ids[0], 1);
-	io_AppendText((char*) (0x404f));
+	io_Text((char*) (0x404f));
 	if (data == 0) {
 		d2_SetForm((void*) ids[0], 2);
-		io_AppendText((char*) (0x4051), 0x182);
+		io_Text((char*) (0x4051), 0x182);
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
@@ -519,7 +519,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	ids[2] = two[0];
 	ids[3] = two[1];
 	d2_SetForm((void*) ids[0], 2);
-	io_AppendText(str_dollar_C);
+	io_Text(str_dollar_C);
 	ids[4] = d2_CreateRadioGroup(0);
 	count = 0;
 	src = records->entries;
@@ -537,7 +537,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			((D2_CONTROL_TL*) d2_GuiElementTable)[id].associated_object =
 				&((OBJECT_PROTOTYPE*) lpObjektePROT)[src->object_id];
 			d2_AddToRadioGroup(ids[4], id);
-			io_FormatTextBuffer(buf[0], (int) str_fmt_s, src->object_id * 2 + 0x9a8);
+			io_sprintf(buf[0], (int) str_fmt_s, src->object_id * 2 + 0x9a8);
 			id = d2_ShowTxt(x + 0x3c, y + 5, buf[0], ids[1]);
 			((D2_CONTROL_TL*) d2_GuiElementTable)[id].width =
 				WINDOW_WIDTH(((D2_WIN*) d2_FramePool.d2_Windows), ids[1]) / 2 - 10;
@@ -550,7 +550,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	do {
 		sel = he_GetActionProgress(e, &owner, &frac, 0);
 		d2_SetForm((void*) ids[0], 4);
-		io_AppendText(str_dollar_C);
+		io_Text(str_dollar_C);
 		if (sel != 0) {
 			dlg = d2_AddWindowValueGauge(
 				(WINDOW_WIDTH(d2_CurrentWindow, 0) - 0x12c) / 2,
@@ -563,13 +563,13 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				d2_CurrentWindowId
 			);
 			if (sel == 1) {
-				io_FormatTextBuffer(buf[0], 0x404b);
+				io_sprintf(buf[0], 0x404b);
 			}
 			else if (sel == 2) {
-				io_FormatTextBuffer(buf[0], 0x404c, owner * 2 + 0x9a8);
+				io_sprintf(buf[0], 0x404c, owner * 2 + 0x9a8);
 			}
 			else if (sel == 3) {
-				io_FormatTextBuffer(buf[0], 0x404d, owner + 0x4172);
+				io_sprintf(buf[0], 0x404d, owner + 0x4172);
 			}
 			txt = d2_ShowTxt(0, 0, buf[0], d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_GuiElementTable)[txt].width = WINDOW_WIDTH(d2_CurrentWindow, 0);
@@ -590,7 +590,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			prev = sel;
 			d2_ClearRadioGroup(ids[4]);
 			d2_SetForm((void*) ids[0], 2);
-			io_AppendText(str_dollar_C);
+			io_Text(str_dollar_C);
 			ids[4] = d2_CreateRadioGroup(0);
 			count = 0;
 			src = records->entries;
@@ -609,7 +609,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 					((D2_CONTROL_TL*) d2_GuiElementTable)[id].associated_object =
 						&((OBJECT_PROTOTYPE*) lpObjektePROT)[src->object_id];
 					d2_AddToRadioGroup(ids[4], id);
-					io_FormatTextBuffer(buf[1], (int) str_fmt_s, src->object_id * 2 + 0x9a8);
+					io_sprintf(buf[1], (int) str_fmt_s, src->object_id * 2 + 0x9a8);
 					id = d2_ShowTxt(x + 0x3c, y + 5, buf[1], ids[1]);
 					((D2_CONTROL_TL*) d2_GuiElementTable)[id].width =
 						WINDOW_WIDTH(((D2_WIN*) d2_FramePool.d2_Windows), ids[1]) / 2 - 10;
@@ -636,7 +636,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 						he_SendEvent096(e, (int*) records, i);
 					}
 					else {
-						d2_ShowModalMessageBox((void*) txt_TextTable.txt_TextEntries[16816], 0);
+						sv_MessageBox((void*) txt_TextTable.txt_TextEntries[16816], 0);
 					}
 				}
 			}
@@ -761,10 +761,10 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 	d2_SetForm((void*) ids[0], 2);
 	ids[1] = d2_CurrentWindowId;
 	d2_SetForm((void*) ids[0], 1);
-	io_AppendText((char*) (0x4039));
+	io_Text((char*) (0x4039));
 	if (workshop_owner == 0) {
 		d2_SetForm((void*) ids[0], 2);
-		io_AppendText((char*) (0x4051), 0x182);
+		io_Text((char*) (0x4051), 0x182);
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
@@ -792,7 +792,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 		d2_CurrentWindowId
 	);
 	d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (workshop + 1) * 100.0f));
-	io_FormatTextBuffer(label, (int) "%s %s", workshop_owner + 0x30, workshop_owner + 0x40);
+	io_sprintf(label, (int) "%s %s", workshop_owner + 0x30, workshop_owner + 0x40);
 	text_id = d2_ShowTxt(0, 0, label, ids[1]);
 #ifdef REBREW_GOLD
 	window_width = &((D2_WIN*) d2_FramePool.d2_Windows)[ids[1]].width;
@@ -805,12 +805,12 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
 #endif
 	d2_SetElementFont(text_id, 0x53);
-	io_FormatTextBuffer(label, 0x403f, *(unsigned short*) (workshop_owner + 0xa));
+	io_sprintf(label, 0x403f, *(unsigned short*) (workshop_owner + 0xa));
 	text_id = d2_ShowTxt(0x12c, 0x64, label, ids[1]);
 	d2_SetElementFont(text_id, 0x53);
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = 0xc8;
-	io_FormatTextBuffer(label, 0x4040, ahm_CalcWorkshopOutputScore(e));
+	io_sprintf(label, 0x4040, ahm_CalcWorkshopOutputScore(e));
 	text_id = d2_ShowTxt(0x12c, 0x82, label, ids[1]);
 	d2_SetElementFont(text_id, 0x53);
 #ifdef REBREW_GOLD
@@ -821,36 +821,36 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = 0xc8;
 #endif
-	io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
-	ids[4] = d2_AddWindowTextButton(0x14a, 0xbe, 0xc5, txt_TextTable.txt_TextEntries[0x42f9], ids[1]);
+	io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
+	ids[4] = d2_CreateButtonOnWin(0x14a, 0xbe, 0xc5, txt_TextTable.txt_TextEntries[0x42f9], ids[1]);
 	d2_SetElementWidth(ids[4], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[4], 0x54);
-	io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
-	ids[5] = d2_AddWindowTextButton(10, 0x64, 0xc5, label, ids[1]);
+	io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
+	ids[5] = d2_CreateButtonOnWin(10, 0x64, 0xc5, label, ids[1]);
 	d2_SetElementWidth(ids[5], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[5], 0x54);
 	d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0x68, *((unsigned char*) workshop + 8), 0x4df);
-	io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4173]);
-	ids[6] = d2_AddWindowTextButton(10, 0x82, 0xc5, label, ids[1]);
+	io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4173]);
+	ids[6] = d2_CreateButtonOnWin(10, 0x82, 0xc5, label, ids[1]);
 	d2_SetElementWidth(ids[6], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[6], 0x54);
 	d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0x86, *((unsigned char*) workshop + 9), 0x4df);
-	io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4174]);
-	ids[7] = d2_AddWindowTextButton(10, 0xa0, 0xc5, label, ids[1]);
+	io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4174]);
+	ids[7] = d2_CreateButtonOnWin(10, 0xa0, 0xc5, label, ids[1]);
 	d2_SetElementWidth(ids[7], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[7], 0x54);
 	d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0xa4, *((unsigned char*) workshop + 10), 0x4df);
-	io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4175]);
-	ids[8] = d2_AddWindowTextButton(10, 0xbe, 0xc5, label, ids[1]);
+	io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4175]);
+	ids[8] = d2_CreateButtonOnWin(10, 0xbe, 0xc5, label, ids[1]);
 	d2_SetElementWidth(ids[8], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[8], 0x54);
 	d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0xc2, *((unsigned char*) workshop + 11), 0x4df);
 	d2_SetForm((void*) ids[0], 3);
-	ids[3] = d2_GetWindowListItem(ids[0], 3, io_AppendText((char*) (0x4049)));
+	ids[3] = d2_GetWindowListItem(ids[0], 3, io_Text((char*) (0x4049)));
 	do {
 		action_kind = he_GetActionProgress(e, &progress.owner, &progress.fraction, 0);
 		d2_SetForm((void*) ids[0], 4);
-		io_AppendText(str_dollar_C);
+		io_Text(str_dollar_C);
 		if (action_kind != 0) {
 
 			*gauge_id = d2_AddWindowValueGauge(
@@ -864,13 +864,13 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 				d2_CurrentWindowId
 			);
 			if (action_kind == 1) {
-				io_FormatTextBuffer(progress_text, 0x404b);
+				io_sprintf(progress_text, 0x404b);
 			}
 			else if (action_kind == 2) {
-				io_FormatTextBuffer(progress_text, 0x404c, progress.owner * 2 + 0x9a8);
+				io_sprintf(progress_text, 0x404c, progress.owner * 2 + 0x9a8);
 			}
 			else if (action_kind == 3) {
-				io_FormatTextBuffer(progress_text, 0x404d, progress.owner + 0x4172);
+				io_sprintf(progress_text, 0x404d, progress.owner + 0x4172);
 			}
 			text_id = d2_ShowTxt(0, 0, progress_text, d2_CurrentWindowId);
 #ifdef REBREW_GOLD
@@ -896,7 +896,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 				return;
 			}
 			d2_SetForm((void*) ids[0], 2);
-			io_AppendText(str_dollar_C);
+			io_Text(str_dollar_C);
 			d2_AddElementToWindow(((D2_WIN*) d2_CurrentWindow)->width / 2 - 0x18, 0x1e, 0x6c7, ids[1]);
 			d2_AddElementToWindow(
 				((D2_WIN*) d2_CurrentWindow)->width / 2 - 0x16,
@@ -915,7 +915,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 				d2_CurrentWindowId
 			);
 			d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (workshop + 1) * 100.0f));
-			io_FormatTextBuffer(label, (int) "%s %s", workshop_owner + 0x30, workshop_owner + 0x40);
+			io_sprintf(label, (int) "%s %s", workshop_owner + 0x30, workshop_owner + 0x40);
 #if defined(REBREW_GOLD)
 			text_id = d2_ShowTxt(0, 0, label, ids[1]);
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = MAIN_WINDOW_WIDTH;
@@ -927,37 +927,37 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[ids[9]].value_06c = 1;
 			d2_SetElementFont(ids[9], 0x53);
 #endif
-			io_FormatTextBuffer(label, 0x403f, *(unsigned short*) (workshop_owner + 0xa));
+			io_sprintf(label, 0x403f, *(unsigned short*) (workshop_owner + 0xa));
 			text_id = d2_ShowTxt(0x12c, 0x64, label, ids[1]);
 			d2_SetElementFont(text_id, 0x53);
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = 0xc8;
-			io_FormatTextBuffer(label, 0x4040, ahm_CalcWorkshopOutputScore(e));
+			io_sprintf(label, 0x4040, ahm_CalcWorkshopOutputScore(e));
 			text_id = d2_ShowTxt(0x12c, 0x82, label, ids[1]);
 			d2_SetElementFont(text_id, 0x53);
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = 0xc8;
-			io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
-			ids[4] = d2_AddWindowTextButton(0x14a, 0xbe, 0xc5, txt_TextTable.txt_TextEntries[0x42f9], ids[1]);
+			io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
+			ids[4] = d2_CreateButtonOnWin(0x14a, 0xbe, 0xc5, txt_TextTable.txt_TextEntries[0x42f9], ids[1]);
 			d2_SetElementWidth(ids[4], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[4], 0x54);
-			io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
-			ids[5] = d2_AddWindowTextButton(10, 0x64, 0xc5, label, ids[1]);
+			io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
+			ids[5] = d2_CreateButtonOnWin(10, 0x64, 0xc5, label, ids[1]);
 			d2_SetElementWidth(ids[5], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[5], 0x54);
 			d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0x68, *((unsigned char*) workshop + 8), 0x4df);
-			io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4173]);
-			ids[6] = d2_AddWindowTextButton(10, 0x82, 0xc5, label, ids[1]);
+			io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4173]);
+			ids[6] = d2_CreateButtonOnWin(10, 0x82, 0xc5, label, ids[1]);
 			d2_SetElementWidth(ids[6], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[6], 0x54);
 			d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0x86, *((unsigned char*) workshop + 9), 0x4df);
-			io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4174]);
-			ids[7] = d2_AddWindowTextButton(10, 0xa0, 0xc5, label, ids[1]);
+			io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4174]);
+			ids[7] = d2_CreateButtonOnWin(10, 0xa0, 0xc5, label, ids[1]);
 			d2_SetElementWidth(ids[7], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[7], 0x54);
 			d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0xa4, *((unsigned char*) workshop + 10), 0x4df);
-			io_FormatTextBuffer(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4175]);
-			ids[8] = d2_AddWindowTextButton(10, 0xbe, 0xc5, label, ids[1]);
+			io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4175]);
+			ids[8] = d2_CreateButtonOnWin(10, 0xbe, 0xc5, label, ids[1]);
 			d2_SetElementWidth(ids[8], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[8], 0x54);
 			d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0xc2, *((unsigned char*) workshop + 11), 0x4df);
@@ -1020,13 +1020,13 @@ int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 	d2_SetForm((void*) dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm((void*) dlg, 1);
-	io_AppendText((char*) (0x4045), kind + 0x4172);
-	io_AppendText((char*) (kind + 0x4176));
+	io_Text((char*) (0x4045), kind + 0x4172);
+	io_Text((char*) (kind + 0x4176));
 	if (ok) {
-		io_AppendText((char*) (0x4046), 0x182);
+		io_Text((char*) (0x4046), 0x182);
 	}
 	d2_SetForm((void*) dlg, 2);
-	item_idx = io_AppendText((char*) (0x4047));
+	item_idx = io_Text((char*) (0x4047));
 	yes = d2_GetWindowListItem(dlg, 2, item_idx);
 	no = d2_GetWindowListItem(dlg, 2, item_idx + 1);
 	d2_SetElementEnabled(yes, ok);
@@ -1091,7 +1091,7 @@ int d2_RunDomizilSkillDialog(char* e, int* unused)
 	d2_SetForm((void*) h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm((void*) h, 1);
-	line = d2_GetWindowListItem(h, 1, io_AppendText((char*) (0x403a), 0x182, gm_ActiveTownIndex));
+	line = d2_GetWindowListItem(h, 1, io_Text((char*) (0x403a), 0x182, gm_ActiveTownIndex));
 	d2_SetElementValue(
 		line,
 		gm_AmountToUnits(tenth, gm_ActiveTownIndex),
@@ -1099,7 +1099,7 @@ int d2_RunDomizilSkillDialog(char* e, int* unused)
 		gm_AmountToUnits(tenth, gm_ActiveTownIndex)
 	);
 	d2_SetForm((void*) h, 2);
-	s = io_AppendText((char*) (0x403b));
+	s = io_Text((char*) (0x403b));
 	ok = d2_GetWindowListItem(h, 2, s);
 	cancel = d2_GetWindowListItem(h, 2, s + 1);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
@@ -1117,7 +1117,7 @@ int d2_RunDomizilSkillDialog(char* e, int* unused)
 		else if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				c = gm_ConvertUnitsToAmount(d2_GetControlValue(line), gm_ActiveTownIndex);
-				if (gm_CheckEntityStock(
+				if (sv_CompareSpielerWaehrung(
 						((ENTITY_RECORD*) &(
 							(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 						)[gm_LocalPlayerSlot]),
@@ -1166,9 +1166,9 @@ int d2_ConfirmFireAlchemist(char* a, int* unused)
 	d2_SetForm((void*) h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm((void*) h, 1);
-	io_AppendText((char*) (0x403d), 0x182);
+	io_Text((char*) (0x403d), 0x182);
 	d2_SetForm((void*) h, 2);
-	s = io_AppendText((char*) (0x403e));
+	s = io_Text((char*) (0x403e));
 	b1 = d2_GetWindowListItem(h, 2, s);
 	b2 = d2_GetWindowListItem(h, 2, s + 1);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;

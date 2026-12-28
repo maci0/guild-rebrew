@@ -73,10 +73,10 @@
       "to": "armed",
       "event": "spawn",
       "calls": [
-        "d3_CreateSceneModelObject"
+        "d3_CreateObject"
       ],
       "doc": "The first free slot gets a bomb model at the given place, with the current tick stored as fuse start.",
-      "src": "d3_SpawnBombObject:12"
+      "src": "d3_SpawnBombObject:11"
     },
     {
       "from": "armed",
@@ -97,14 +97,14 @@
         "alive += 1"
       ],
       "calls": [
-        "sb_PlayVoice",
-        "d3_CreateSmokeEmitter",
-        "d3_SpawnRockDebrisEffect",
-        "d3_CreateExplosionEmitter",
+        "sb_PlayByName",
+        "d3t_PartCreateExpSmoke",
+        "d3t_PartCreateExpSpray",
+        "d3t_PartCreateExp",
         "d3_ScheduleActionTimer",
         "cut_HandleUnitDefeat",
-        "ch_QueuePlayAnimation",
-        "d3_DestroyObject"
+        "ch_PlayAnimation",
+        "d3_KillObject"
       ],
       "doc": "The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed.",
       "src": "cut_UpdateActiveBombs:89"

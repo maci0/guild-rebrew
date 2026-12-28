@@ -168,7 +168,7 @@
       "calls": [
         "he_StartHandlungSearch",
         "cm_SendSetHE",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Duplicate haunting: cm_SendSetHE(-1) and message 0x5fa with text 0x4096 to the house.",

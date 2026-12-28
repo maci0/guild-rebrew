@@ -46,8 +46,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Efforts offered | The player clicks a burning building. | `spent = 0`<br>`out = 0` | `d2_LoadForm` `d2_SetOverlayAnimation` `main_RunFrameLoop` | `d2_RunFireExtinguishDialog:14` |
 | 1 | Efforts offered | click-effort | `!can_act` | Efforts offered | Not enough action points for this effort. |  |  | `d2_RunFireExtinguishDialog:55` |
-| 2 | Efforts offered | click-effort | `roll_ok` | Closed | The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes. | `spent += effort`<br>`out = 1` | `gm_ModifyHealth` `gm_RandomFloat01` `he_StartHandlungSearch` `cm_SendSetHE` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog:68` |
-| 3 | Efforts offered | click-effort |  | Efforts offered | The attempt fails; text 0x17f8 says so and the player may try again. | `spent += effort` | `gm_ModifyHealth` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog:84` |
+| 2 | Efforts offered | click-effort | `roll_ok` | Closed | The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes. | `spent += effort`<br>`out = 1` | `gm_ModifyHealth` `gm_RandomFloat01` `he_StartHandlungSearch` `cm_SendSetHE` `sv_MessageBox` | `d2_RunFireExtinguishDialog:68` |
+| 3 | Efforts offered | click-effort |  | Efforts offered | The attempt fails; text 0x17f8 says so and the player may try again. | `spent += effort` | `gm_ModifyHealth` `sv_MessageBox` | `d2_RunFireExtinguishDialog:84` |
 | 4 | Efforts offered | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunFireExtinguishDialog:89` |
 | 5 | Efforts offered | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFireExtinguishDialog:31` |
 | 6 | Efforts offered | fire-gone |  | Closed | The fire has ended or the building is gone, so there is nothing left to put out. The dialog closes itself. |  | `gm_SearchTable67` | `d2_RunFireExtinguishDialog:27` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `effort` | input | int | 1 | 1 = 1 point, 20 percent, 2 = 2 points, 50 percent, 4 = 4 points, 80 percent | Chosen list item: points to spend. |
-| `can_act` | input | bool | 1 |  | d2_CheckActionBlocker(local player, effort) is nonzero. |
+| `can_act` | input | bool | 1 |  | sv_CompareSpielerAps(local player, effort) is nonzero. |
 | `roll_ok` | input | bool | 1 |  | gm_RandomFloat01() is below the chance of the effort. |
 | `spent` | output | int | 0 |  | Action points spent in this dialog. |
 | `out` | output | bool | 0 |  | The fire Handlung was ended. |

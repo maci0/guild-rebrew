@@ -62,11 +62,11 @@ stateDiagram-v2
 | 2 | Check owner and visitor | automatic | `!owner_ready` | No greeting | The owner's character state byte is 0 or 1. What these two values stand for is not visible here. |  |  | `evt_StartShopIntroScript:33` |
 | 3 | Check owner and visitor | automatic | `!visitor_match` | No greeting | The owner is busy with a different visitor. |  |  | `evt_StartShopIntroScript:36` |
 | 4 | Check owner and visitor | automatic |  | Find the script file | The script name comes from the building prototype when the first argument is a building, otherwise from the visitor's object prototype. |  | `gm_CheckEntityType` | `evt_StartShopIntroScript:52` |
-| 5 | Find the script file | automatic | `!file_exists` | No greeting | This shop type has no greeting script. |  | `vfs_LookupPath` | `evt_StartShopIntroScript:70` |
+| 5 | Find the script file | automatic | `!file_exists` | No greeting | This shop type has no greeting script. |  | `vfs_TFindFileAndDir` | `evt_StartShopIntroScript:70` |
 | 6 | Find the script file | automatic |  | Load the script | The script file is there and gets loaded. |  | `evt_LoadScript` | `evt_StartShopIntroScript:74` |
 | 7 | Load the script | automatic | `!load_ok` | Script did not load | Loading failed, so the greeting id is marked empty. | `shop_script = 0` |  | `evt_StartShopIntroScript:94` |
-| 8 | Load the script | automatic | `old_script` | Greeting script running | The owner was still playing another script. That one is ended first, then the greeting starts. | `shop_script = 1` | `evt_FindScriptById` `evt_RequestScriptExit` `evt_CallScriptFunction` | `evt_StartShopIntroScript:80` |
-| 9 | Load the script | automatic |  | Greeting script running | The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting. | `shop_script = 1` | `evt_CallScriptFunction` | `evt_StartShopIntroScript:83` |
+| 8 | Load the script | automatic | `old_script` | Greeting script running | The owner was still playing another script. That one is ended first, then the greeting starts. | `shop_script = 1` | `evt_FindById` `evt_ExitScript` `evt_RunScriptWithCommandline` | `evt_StartShopIntroScript:80` |
+| 9 | Load the script | automatic |  | Greeting script running | The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting. | `shop_script = 1` | `evt_RunScriptWithCommandline` | `evt_StartShopIntroScript:83` |
 
 ## Events
 
@@ -95,6 +95,6 @@ stateDiagram-v2
 ## Notes
 
 - The path format string is %slocations\%s\Einkauf_%s.esc, read from the binary. The name passed twice is the prototype address plus 1, the name field of the prototype record.
-- The script's field +0xc94 is set to the owner's scene record; evt_RequestScriptExit later resets that record's script id (+0x28) to -1.
-- The result of evt_CallScriptFunction is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (evt_StartShopIntroScript:89-91); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.
+- The script's field +0xc94 is set to the owner's scene record; evt_ExitScript later resets that record's script id (+0x28) to -1.
+- The result of evt_RunScriptWithCommandline is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (evt_StartShopIntroScript:89-91); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.
 - In the non building branch a null object prototype pointer falls back to a zero local; that path formats from address 1 and looks like dead code.

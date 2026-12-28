@@ -55,7 +55,7 @@ void d3_DetachEntitySceneSubtree(int sceneSlotId);
 #endif
 
 #ifndef REBREW_SERVER
-char* d3_FindCachedModel(const char* name);
+char* d3_GetStock(const char* name);
 #endif
 
 #ifndef REBREW_SERVER
@@ -72,7 +72,7 @@ void d3_PackTextureFlags(unsigned char* a, unsigned char* o1, unsigned char* o2)
 #endif
 
 #ifndef REBREW_SERVER
-char d3_SelectMatchingTextureSet(void* self, void* other);
+char SelectAllTextureSetsHelper(void* self, void* other);
 #endif
 
 #ifndef REBREW_SERVER
@@ -88,11 +88,11 @@ int d3_SpawnBlutlacheEffect(char* e);
 #endif
 
 #ifndef REBREW_SERVER
-char d3_UpdateParticleSystem(unsigned char* P, int pos);
+char d3t_PartUpdSphereFlow(unsigned char* P, int pos);
 #endif
 
 #ifndef REBREW_SERVER
-int d2_TurnBookPages(void* book, signed char dir);
+int sv_ChangeBookPage(void* book, signed char dir);
 #endif
 
 #ifndef REBREW_SERVER
@@ -106,18 +106,18 @@ void d3_ReloadFloorTextureSlots(void* o);
 #ifndef REBREW_SERVER
 struct D3_SCENE_CTX;
 struct D3_SCENE_OBJ;
-char d3_MoveObjectToScene(struct D3_SCENE_OBJ* o, struct D3_SCENE_CTX* from, struct D3_SCENE_CTX* to);
+char d3_MoveObject2Universe(struct D3_SCENE_OBJ* o, struct D3_SCENE_CTX* from, struct D3_SCENE_CTX* to);
 #endif
 
 #ifndef REBREW_SERVER
 struct Box;
 struct Corner;
-struct Corner* d3_TransformBoundsCorners(struct Box* b, float* o, float* m);
+struct Corner* d3q_GetBBox(struct Box* b, float* o, float* m);
 #endif
 
 int d3_FreeRenderVertexBuffers(void);
-char d3_MatchObjectNameCallback(int scene_object, int search_name);
-int d3_ReloadFloorTextureSlot(char* floor, int name, int idx);
+char d3t_CheckName(int scene_object, int search_name);
+int d3fl_ReplaceTexture(char* floor, int name, int idx);
 void d3_SetHighlightMode(unsigned char a);
 void d3_SetTextureRootPath(int path);
 char d3_SpawnCombatFlagObjects(char* dummy);

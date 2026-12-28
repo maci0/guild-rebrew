@@ -162,7 +162,7 @@
       "event": "loop",
       "guard": "all_ready",
       "doc": "Every seat is taken and every player is ready, so the server starts the game.",
-      "src": "ServerMainThread:157"
+      "src": "ServerMainThread:142"
     },
     {
       "from": "shown",

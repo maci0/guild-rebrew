@@ -170,7 +170,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],

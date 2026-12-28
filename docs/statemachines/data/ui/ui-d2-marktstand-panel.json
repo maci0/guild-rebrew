@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found a stall of the requested type in the market."
+      "doc": "gm_ff_Objekt found a stall of the requested type in the market."
     },
     {
       "name": "still_selected",
@@ -77,7 +77,7 @@
         "d2_DestroySelectionPanel",
         "sv_ClearObjectSelection",
         "d2_SetFormVisibility",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The player clicked a stall. Any selected building or person is deselected first.",
       "src": "d2_OpenMarktstandPanel:3"

@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No form | show | `on_screen` | Form shown | The unit is visible, so the popup is loaded next to it. | `form_id = 1` | `d3_GetObjectScreenRect` `d2_LoadForm` | `d2_ShowCombatCommandForm:12` |
+| 0 | No form | show | `on_screen` | Form shown | The unit is visible, so the popup is loaded next to it. | `form_id = 1` | `d3_GetRect` `d2_LoadForm` | `d2_ShowCombatCommandForm:12` |
 | 1 | No form | show | `!on_screen` | No form | The unit has no screen rectangle, so no popup appears. |  |  | `d2_ShowCombatCommandForm:12` |
-| 2 | Form shown | show | `on_screen` | Form shown | The old popup is destroyed and a new one is loaded next to the unit, so it follows the newly chosen unit. | `form_id = 1` | `d2_DestroyForm` `d3_GetObjectScreenRect` `d2_LoadForm` | `d2_ShowCombatCommandForm:7` |
+| 2 | Form shown | show | `on_screen` | Form shown | The old popup is destroyed and a new one is loaded next to the unit, so it follows the newly chosen unit. | `form_id = 1` | `d2_DestroyForm` `d3_GetRect` `d2_LoadForm` | `d2_ShowCombatCommandForm:7` |
 | 3 | Form shown | show | `!on_screen` | No form | The old popup is destroyed and, because the unit is not on screen, none replaces it. | `form_id = -1` | `d2_DestroyForm` | `d2_ShowCombatCommandForm:7` |
 | 4 | Form shown | destroy |  | No form | The popup is destroyed and the id reset. | `form_id = -1` | `d2_DestroyForm` | `d2_DestroyHudForm:3` |
 | 5 | No form | destroy |  | No form | Nothing to destroy. |  |  | `d2_DestroyHudForm:3` |
@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `on_screen` | input | bool | 1 |  | 1 when d3_GetObjectScreenRect finds a screen rectangle for the unit's 3D object, 0 when the unit is not visible. |
+| `on_screen` | input | bool | 1 |  | 1 when d3_GetRect finds a screen rectangle for the unit's 3D object, 0 when the unit is not visible. |
 | `form_id` | output | int | -1 |  | d2_CombatCommandFormId: id of the loaded form, -1 when none exists. The model uses 1 for any loaded form. |
 
 ## Sources

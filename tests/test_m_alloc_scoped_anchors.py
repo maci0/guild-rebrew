@@ -17,23 +17,24 @@ DEVELOP = ROOT / "src/Develop"
 
 EXPECTED = {
     "Units/d3/d3_particle.c": {
-        "d3_SetEffectPosition": [
+        "d3ps_SetPosition": [
             ("GOLD", "0x00455a10"),
             ("GOLDTL", "0x004526d0"),
             ("GOLDDETL", "0x00447f80"),
             ("GOLDDE", "0x00455a20"),
         ]
     },
-    "Units/cmd/cmd_d3.c": {
-        "d3_TriggerEmitter": [("GOLD", "0x0040f8a0"), ("GOLDDE", "0x0040f8a0")],
-        "evt_SetEmitterFlags": [("GOLD", "0x0040f5d0"), ("GOLDDE", "0x0040f5d0")],
-        "evt_SetEmitterSize": [("GOLDTL", "0x004101d0"), ("GOLDDETL", "0x0040efd0")],
-        "d3_UpdateParticleTimeAndAlpha": [("GOLD", "0x0040f4f0"), ("GOLDDE", "0x0040f4f0")],
+    "Units/script/commands_d3.c": {
+        "TriggerEmitter": [("GOLD", "0x0040f8a0"), ("GOLDDE", "0x0040f8a0")],
+        "SetEmitterColor": [("GOLD", "0x0040f560"), ("GOLDDE", "0x0040f560")],
+        "SetEmitterFlags": [("GOLD", "0x0040f5d0"), ("GOLDDE", "0x0040f5d0")],
+        "SetEmitterSize": [("GOLDTL", "0x004101d0"), ("GOLDDETL", "0x0040efd0")],
+        "SetEmitterTimeAndAlpha": [("GOLD", "0x0040f4f0"), ("GOLDDE", "0x0040f4f0")],
     },
     "Units/d3/d3_shadow.c": {
         "d3s_AllocCache": [("GOLDTL", "0x00456530"), ("GOLDDETL", "0x0044bcf0")]
     },
-    "Units/d3_tools/d3snd.c": {
+    "Units/d3_sound/d3sound.c": {
         "d3sndw_Init": [
             ("GOLD", "0x00417ec0"),
             ("GOLDTL", "0x00419480"),
@@ -45,7 +46,7 @@ EXPECTED = {
         "d3_RemoveDisplayAdapter": [("GOLDTL", "0x0041a2c0"), ("GOLDDETL", "0x00418000")]
     },
     "Units/d3_tools/d3_tools.c": {
-        "d3_SetSnowEffectOptions": [
+        "d3t_SetSnow": [
             ("GOLD", "0x00414c60"),
             ("GOLDTL", "0x00416300"),
             ("GOLDDETL", "0x00414700"),
@@ -61,7 +62,7 @@ EXPECTED = {
         ]
     },
     "Units/d3/d3_supermap.c": {
-        "d3sm_CreateMap": [
+        "d3sm_Create": [
             ("GOLD", "0x0045eea0"),
             ("GOLDTL", "0x0045b700"),
             ("GOLDDETL", "0x004507c0"),
@@ -77,7 +78,7 @@ EXPECTED = {
         ]
     },
     "Units/script/script.c": {
-        "evt_AllocVariable": [
+        "evt_AllocVar": [
             ("GOLD", "0x00428eb0"),
             ("GOLDTL", "0x00427740"),
             ("GOLDDETL", "0x004221a0"),
@@ -152,19 +153,19 @@ EXPECTED = {
         ]
     },
     "Units/sfx/sfx.c": {
-        "msx_OpenDigOutput": [
+        "sfx_OpenDigOutput": [
             ("GOLDTL", "0x0042a120"),
             ("GOLDDETL", "0x00424ab0"),
             ("GOLDDE", "0x0042b7c0"),
         ],
-        "msx_ReleaseWaveDriver": [
+        "sfx_CloseDigOutput": [
             ("GOLD", "0x0042b970"),
             ("GOLDTL", "0x0042a2d0"),
             ("GOLDDETL", "0x00424c60"),
             ("GOLDDE", "0x0042b970"),
         ],
     },
-    "Units/sb/sb.c": {
+    "Units/sfx/sb.c": {
         "sb_Init": [
             ("GOLD", "0x00425bc0"),
             ("GOLDTL", "0x00421fe0"),
@@ -204,13 +205,13 @@ EXPECTED = {
             ("SERVERDE", "0x10006190"),
             ("GOLDDE", "0x004223c0"),
         ],
-        "m_is_tracked": [
+        "m_is_valid_ptr": [
             ("GOLD", "0x004225e0"),
             ("GOLDTL", "0x0041dd90"),
             ("GOLDDETL", "0x0041b880"),
             ("GOLDDE", "0x004225e0"),
         ],
-        "m_FreeTracked": [
+        "m_free_debug": [
             ("GOLD", "0x00422620"),
             ("GOLDTL", "0x0041ddd0"),
             ("GOLDDETL", "0x0041b8c0"),
@@ -226,7 +227,7 @@ EXPECTED = {
             ("SERVERDE", "0x10006430"),
             ("GOLDDE", "0x004226a0"),
         ],
-        "m_ReportGroupInfo": [
+        "m_print_statistics": [
             ("GOLD", "0x00422750"),
             ("GOLDTL", "0x0041df00"),
             ("GOLDDETL", "0x0041b9f0"),
@@ -234,7 +235,7 @@ EXPECTED = {
             ("SERVERDE", "0x100064e0"),
             ("GOLDDE", "0x00422750"),
         ],
-        "m_ShutdownAllocator": [
+        "m_done_debug": [
             ("GOLD", "0x00422910"),
             ("GOLDTL", "0x0041e0c0"),
             ("GOLDDETL", "0x0041bbb0"),
@@ -242,7 +243,7 @@ EXPECTED = {
             ("SERVERDE", "0x100066a0"),
             ("GOLDDE", "0x00422910"),
         ],
-        "m_PoolAlloc": [
+        "m_pool_alloc": [
             ("GOLD", "0x00422a20"),
             ("GOLDTL", "0x0041e1d0"),
             ("GOLDDETL", "0x0041bcc0"),
@@ -258,13 +259,13 @@ EXPECTED = {
             ("SERVERDE", "0x100068c0"),
             ("GOLDDE", "0x00422b30"),
         ],
-        "m_pool_next": [
+        "m_pool_fn": [
             ("GOLD", "0x00422ba0"),
             ("GOLDTL", "0x0041e350"),
             ("GOLDDETL", "0x0041be40"),
             ("GOLDDE", "0x00422ba0"),
         ],
-        "m_pool_first": [
+        "m_pool_ff": [
             ("GOLD", "0x00422c30"),
             ("GOLDTL", "0x0041e3e0"),
             ("GOLDDETL", "0x0041bed0"),
@@ -353,17 +354,17 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutClose(int);" in wave
     assert "AIL_waveOutClose(((MSX_DIG_DRIVER*) wave_driver)->driver_handle);" in wave
     assert "0x6623a8" not in wave
-    init_sb = (DEVELOP / "Units/sb/sb.c").read_text(encoding="latin-1")
+    init_sb = (DEVELOP / "Units/sfx/sb.c").read_text(encoding="latin-1")
     assert "#include <stdlib.h>" in init_sb
     assert "#include <time.h>" in init_sb
     assert "srand(time(0));" in init_sb
-    assert "sprintf(sb_Storage.sb_LogBuffer" in init_sb
-    bank = (DEVELOP / "Units/sb/sb.c").read_text(encoding="latin-1")
+    assert "sprintf(sb_Storage.errBuf" in init_sb
+    bank = (DEVELOP / "Units/sfx/sb.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in bank
     assert "strcpy(bank_path" in bank
     assert "strncpy(bank->bank_name" in bank
     assert "fread(&file_header" in bank
-    add = (DEVELOP / "Units/sb/sb.c").read_text(encoding="latin-1")
+    add = (DEVELOP / "Units/sfx/sb.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in add
     assert "strncpy(" in add
     for name in EXPECTED:

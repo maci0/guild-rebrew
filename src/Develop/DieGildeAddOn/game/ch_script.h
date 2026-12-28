@@ -9,7 +9,7 @@ int WalkToDummy(char** character, char** dummy);
 int WalkToDummyRotate(char** character, char** dummy);
 int WalkToDummyVerified(char** character, char** dummy, int* range);
 int WalkToDummyRotateVerified(char** character, char** dummy, int* range);
-int PlayAnimation(char** character, char** name, int* param);
+int PlayCharacterAni(char** character, char** name, int* param);
 int PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level, char** sound);
 int PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* level, char** func);
 int PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char* level, char** func, int* param);
@@ -44,10 +44,10 @@ int SetCharacterTransperancy(char** character, unsigned char* transparency);
 int CharacterSitsDown(char** object);
 int FindInCharacterName(char** character, int* needle);
 
-void ch_RegisterScriptCommands(void);
+void ecmd_ch_Open(void);
 
 #ifndef REBREW_SERVER
-void ch_RunAnimationScript(char* task);
+void ecmd_runscript(char* task);
 #endif
 
 #endif

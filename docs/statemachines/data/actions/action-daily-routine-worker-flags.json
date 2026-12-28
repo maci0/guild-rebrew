@@ -9,7 +9,7 @@
   "stateVar": "*(unsigned int*) (entity + 0x1c8) & 0x1800",
   "sources": [
     {
-      "function": "he_RunDailyRoutine",
+      "function": "he_RunSimPersonal",
       "module": "GOLDTL",
       "va": "0x00567590",
       "basis": "native"

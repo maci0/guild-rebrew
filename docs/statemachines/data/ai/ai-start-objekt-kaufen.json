@@ -183,7 +183,7 @@
       "to": "rejected",
       "guard": "!in_stock",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetMsgField"
       ],
       "returns": "0",

@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->f_d8",
   "sources": [
     {
-      "function": "he_UpdateRobberyAction",
+      "function": "he_RunStreife",
       "module": "GOLDTL",
       "va": "0x0054da10",
       "basis": "source"
@@ -46,7 +46,7 @@
     {
       "id": "visit",
       "label": "state 3 call",
-      "doc": "One call of he_UpdateRobberyAction in state 3 before the time limit."
+      "doc": "One call of he_RunStreife in state 3 before the time limit."
     }
   ],
   "initial": "walking",
@@ -71,7 +71,7 @@
       "actions": [
         "wp++"
       ],
-      "src": "he_UpdateRobberyAction:196",
+      "src": "he_RunStreife:196",
       "doc": "The patrol heads for the next building on its round."
     },
     {
@@ -82,7 +82,7 @@
         "wp = 0",
         "laps++"
       ],
-      "src": "he_UpdateRobberyAction:237",
+      "src": "he_RunStreife:237",
       "doc": "All buildings of the round were visited. The patrol starts a new lap from its main target."
     },
     {
@@ -93,7 +93,7 @@
       "actions": [
         "wp++"
       ],
-      "src": "he_UpdateRobberyAction:196",
+      "src": "he_RunStreife:196",
       "doc": "A new lap is under way and the patrol heads for the first building of the round again."
     },
     {
@@ -104,11 +104,11 @@
         "wp = 0",
         "laps++"
       ],
-      "src": "he_UpdateRobberyAction:237",
+      "src": "he_RunStreife:237",
       "doc": "The round has no usable buildings, so each visit only counts another lap."
     }
   ],
   "notes": [
-    "The cursor also advances when the waypoint building no longer exists (he_UpdateRobberyAction:196 runs before the null test at he_UpdateRobberyAction:197)."
+    "The cursor also advances when the waypoint building no longer exists (he_RunStreife:196 runs before the null test at he_RunStreife:197)."
   ]
 }

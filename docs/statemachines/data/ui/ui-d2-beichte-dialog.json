@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, penance value) returned nonzero."
+      "doc": "sv_CompareSpielerAps(player, penance value) returned nonzero."
     },
     {
       "name": "close_requested",
@@ -148,11 +148,11 @@
       ],
       "calls": [
         "d2_GetControlValue",
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "gm_ModifyHealth",
         "he_NotifyConfession",
         "gs_ClearTargetStraftaten",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified.",
       "src": "d2_OpenBeichteDialog:45"
@@ -163,9 +163,9 @@
       "event": "confess",
       "calls": [
         "d2_GetControlValue",
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
-      "doc": "The player has fewer action points (+0x194) than the chosen penance. d2_CheckActionBlocker shows message 0x74 and the dialog stays open; nothing is spent or cleared.",
+      "doc": "The player has fewer action points (+0x194) than the chosen penance. sv_CompareSpielerAps shows message 0x74 and the dialog stays open; nothing is spent or cleared.",
       "src": "d2_OpenBeichteDialog:50"
     },
     {

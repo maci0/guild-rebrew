@@ -115,7 +115,7 @@ stateDiagram-v2
 | 9 store mode byte 0x6a3440 | `9` | normal | Stores bits 8..15 at 0x6a3440 and the dword +0x15 at 0x7e1f60. |  |
 | 10 end mission entity | `10` | normal | Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls gm_SetFirstMissionJob. |  |
 | 11 no client action | `11` | normal | Sub type 11 does nothing on the client. Its purpose is unknown. |  |
-| 12 rebuild scene | `12` | normal | Selects scene context 0, calls d3sm_Rebuild, restores the context and clears the pointer at 0x6b5c54. |  |
+| 12 rebuild scene | `12` | normal | Selects scene context 0, calls d3sm_Update, restores the context and clears the pointer at 0x6b5c54. |  |
 | 13 refresh Wimpel textures | `13` | normal | d3_UpdateBuildingWimpelTextures with +0x11. Wimpel is the building pennant. |  |
 | 14 sync marker, no client action | `14` | normal | The server sets flag 0x40 of the sender's slot and keeps the packet instead of relaying it. |  |
 | 15 store id and text | `15` | normal | Dword +0x11 to 0x774980, zero terminated string +0x15 to 0x774988. |  |
@@ -138,15 +138,15 @@ stateDiagram-v2
 | 3 | 1 no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 4 | Idle | exec-client | `sub == 2` | 2 net sync flags | The server ends the day: it sends this at hour 23 or later, payload 1 to the first connected player and 0 to the rest. The round end flag makes the client close the day. | `status = 1` |  | `0x004c95ce` |
 | 5 | 2 net sync flags | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 6 | Idle | exec-client | `sub == 3` | 3 set game time | All clients set their game clock to the host's time. | `status = 1` | `tb_IsCallbackPaused` `tb_SetCallbackPaused` | `0x004c960a` |
+| 6 | Idle | exec-client | `sub == 3` | 3 set game time | All clients set their game clock to the host's time. | `status = 1` | `tb_FunctionPaused` `tb_PauseFunction` | `0x004c960a` |
 | 7 | 3 set game time | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 8 | Idle | exec-client | `sub == 4` | 4 refresh building view | A building's appearance has changed and its view is refreshed. | `status = 1` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `d3_UpdateBuildingView` | `0x004c9698` |
+| 8 | Idle | exec-client | `sub == 4` | 4 refresh building view | A building's appearance has changed and its view is refreshed. | `status = 1` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `d3_UpdateBuildingView` | `0x004c9698` |
 | 9 | 4 refresh building view | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 10 | Idle | exec-client | `sub == 5` | 5 reseed RNG | All clients restart their random numbers from the same seed, and hst_ShowDueHistoryScroll stops waiting and may show the due history scroll. | `status = 1` | `srv_SeedRandom` | `0x004c96ef` |
 | 11 | 5 reseed RNG | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 12 | Idle | exec-client | `sub == 6` | 6 store byte 0x6a375c | A one byte setting is distributed. Its game meaning is unknown. | `status = 1` |  | `0x004c9713` |
 | 13 | 6 store byte 0x6a375c | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 14 | Idle | exec-client | `sub == 7` | 7 store dword 0x14cbcb4 | The server sends each connected player its index in the connection loop at game start (ServerMainThread:190). What the client uses the value for was not traced. | `status = 1` |  | `0x004c9704` |
+| 14 | Idle | exec-client | `sub == 7` | 7 store dword 0x14cbcb4 | The server sends each connected player its index in the connection loop at game start (ServerMainThread:175). What the client uses the value for was not traced. | `status = 1` |  | `0x004c9704` |
 | 15 | 7 store dword 0x14cbcb4 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 16 | Idle | exec-client | `sub == 8 && !mission_active && entity_ok` | 8 begin mission entity | A mission begins for one character. Only one mission can be active. | `status = 1` | `gm_LookupEntityRecordById` | `0x004c971e` |
 | 17 | 8 begin mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
@@ -156,7 +156,7 @@ stateDiagram-v2
 | 21 | 10 end mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 22 | Idle | exec-client | `sub == 11` | 11 no client action | Sub type 11 has no client code. Jump table slot points at the common exit 0x004c98e9. | `status = 1` |  | `0x004c994c` |
 | 23 | 11 no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 24 | Idle | exec-client | `sub == 12` | 12 rebuild scene | The 3D scene is rebuilt, for example after a load. | `status = 1` | `d3_SelectSceneContext` `d3sm_Rebuild` | `0x004c97c6` |
+| 24 | Idle | exec-client | `sub == 12` | 12 rebuild scene | The 3D scene is rebuilt, for example after a load. | `status = 1` | `d3_SelectUniverse` `d3sm_Update` | `0x004c97c6` |
 | 25 | 12 rebuild scene | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 26 | Idle | exec-client | `sub == 13` | 13 refresh Wimpel textures | The pennants on a player's buildings get new textures, for example after a change of coat of arms. | `status = 1` | `d3_UpdateBuildingWimpelTextures` | `0x004c9801` |
 | 27 | 13 refresh Wimpel textures | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

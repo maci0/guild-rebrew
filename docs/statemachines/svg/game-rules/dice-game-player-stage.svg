@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 795 954" width="795" height="954" role="img" aria-labelledby="t d" data-machine="dice-game-player-stage" data-key="7f02aa5a38d5" data-body="0 74 795 880">
-<title id="t">Dice game player stage</title><desc id="d">Stage of one of the two players in the Wirtshaus (tavern) dice game. gm_ExecuteDiceStage accepts a requested stage only if the pair (current, requested) is one of nine edges in a constant table, then pays the stake, rolls and stores the new stage.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 795 954" width="795" height="954" role="img" aria-labelledby="t d" data-machine="dice-game-player-stage" data-key="cc6677f667a8" data-body="0 74 795 880">
+<title id="t">Dice game player stage</title><desc id="d">Stage of one of the two players in the Wirtshaus (tavern) dice game. ain_WSExecCommand accepts a requested stage only if the pair (current, requested) is one of nine edges in a constant table, then pays the stake, rolls and stores the new stage.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

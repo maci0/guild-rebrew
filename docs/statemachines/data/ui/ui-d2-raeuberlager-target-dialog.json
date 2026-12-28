@@ -161,8 +161,8 @@
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "Somebody already demands protection money from this building. The player is told so (text 0x1a91) and nothing opens."
     },
@@ -175,7 +175,7 @@
       ],
       "src": "d2_RunRaeuberlagerTargetDialog:31",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No entity record carries the selection byte +0x188, so no man of the camp is picked for the order. A fixed message (txt_TextEntries[0x1a79]) is shown."
     },
@@ -189,8 +189,8 @@
       "src": "d2_RunRaeuberlagerTargetDialog:36",
       "calls": [
         "he_HasNoActiveAction0x62",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "Meant for a target that already pays protection money (a running action 0x62 with answer field +0xb8 at 1, text 0x1a89). The branch cannot fire: he_HasNoActiveAction0x62 runs the same search as the first check, and any action 0x62 whose +0xb0 is this target already ended the function there with text 0x1a91."
     },
@@ -203,7 +203,7 @@
         "d2_CenterDialogWindows",
         "d2_SetOverlayAnimation",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "All checks passed. The player sees a two entry dialog: demand the money, or cancel."

@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(e, 4) returned nonzero."
+      "doc": "sv_CompareSpielerAps(e, 4) returned nonzero."
     },
     {
       "name": "close_requested",
@@ -221,7 +221,7 @@
         "ret = 0x81"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player already has an interrogation or blackmail running. A message box says so and the handler reports that it is blocked.",
       "src": "d2_OpenVerhoerDialog:32"
@@ -280,9 +280,9 @@
       "to": "open",
       "event": "ok",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
-      "doc": "The player presses OK with fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is sent and the dialog stays open.",
+      "doc": "The player presses OK with fewer than 4 action points. sv_CompareSpielerAps shows message 0x74, nothing is sent and the dialog stays open.",
       "src": "d2_OpenVerhoerDialog:53"
     },
     {

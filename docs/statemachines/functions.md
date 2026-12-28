@@ -6,6 +6,8 @@ Game functions cited as the source of a machine.
 
 | Function | Machine | Evidence | Byte verdict |
 | --- | --- | --- | --- |
+| `AdvanceRandomLight` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | native | RELOC |
+| `AdvanceRandomLight` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
 | `ahm_AccumulateClampedValue` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
 | `ahm_AllocAhmInfo` | [Alchemist laboratory lifecycle](machines/crafts/alchemy-lab-lifecycle.md) | source | EXACT |
 | `ahm_AllocateEntitySlot` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
@@ -45,6 +47,8 @@ Game functions cited as the source of a machine.
 | `ai_BuildActionCandidates` | [Candidate persons for AI actions](machines/ai/ai-action-candidates.md) | native | EXACT |
 | `ai_BuildActionCandidates` | [Candidate ring start and step](machines/ai/ai-candidate-ring.md) | native | EXACT |
 | `ai_CalcAngriff` | [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md) | native | EXACT |
+| `ai_CalcMeister` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `ai_CalcMeister` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
 | `ai_CalcMeisterDiebe` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | EXACT |
 | `ai_CalcMeisterLager` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
 | `ai_CalcMeisterRaeuber` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | source | EXACT |
@@ -70,18 +74,9 @@ Game functions cited as the source of a machine.
 | `ai_CollectGoodsResources` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
 | `ai_CollectGoodsResources` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | source | EXACT |
 | `ai_CollectMatchingBuildings` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | source | EXACT |
-| `ai_ComputeBaseActionScore` | [Method selection for one entity](machines/ai/ai-method-selection.md) | source | EXACT |
 | `ai_DispatchDunkleEcke` | [Run: Dunkle Ecke (shady corner dealings)](machines/ai/ai-run-dunkle-ecke.md) | source | EXACT |
 | `ai_DispatchMeisterAction` | [Meister action dispatch (ai_DispatchMeisterAction)](machines/ai/ai-meister-action-dispatch.md) | native | EXACT |
-| `ai_DispatchPrivilege` | [AI privilege dispatch (ai_DispatchPrivilege)](machines/ai/ai-privilege-dispatch.md) | source | EXACT |
-| `ai_EvalBlackjackAction` | [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/ai/ai-blackjack-action.md) | source | EXACT |
-| `ai_EvalBlackjackAction` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_EvaluateCardGameFold` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | source | EXACT |
-| `ai_EvaluateLaw0x09` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
-| `ai_EvaluateLaw0x09` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
-| `ai_EvaluateLaw0x0a` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
-| `ai_EvaluateMeister` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
-| `ai_EvaluateMeister` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
 | `ai_ExecuteAmtAction` | [AI office action dispatch (ai_ExecuteAmtAction)](machines/ai/ai-amt-action-dispatch.md) | source | EXACT |
 | `ai_FindEntityInFavorRange` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | source | EXACT |
 | `ai_FireCannonVolley` | [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) | native | EXACT |
@@ -94,6 +89,10 @@ Game functions cited as the source of a machine.
 | `ai_ManageMeisterWorkers` | [Meister promotes and hires workers](machines/ai/ai-meister-worker-hiring.md) | source | EXACT |
 | `ai_MatchesBuildingFilter` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | native | EXACT |
 | `ai_MeisterCollectTrans` | [Meister cart check latch (f_1b4 bit 0x80)](machines/ai/ai-meister-collect-trans-latch.md) | source | EXACT |
+| `ai_MeisterLagerBauen` | [AI building slot upgrade](machines/game-rules/ai-slot-upgrade.md) | source | EXACT |
+| `ai_MeisterLagerBauen` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
+| `ai_MeisterLagerBauen` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
+| `ai_MeisterLagerBauen` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
 | `ai_MeisterTrade` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | native | EXACT |
 | `ai_MeisterTrade` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
 | `ai_MeisterTrade` | [Computer players overview](machines/ai/ai-overview.md) | native | EXACT |
@@ -111,6 +110,10 @@ Game functions cited as the source of a machine.
 | `ai_MeisterTradeFernEinkauf` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | EXACT |
 | `ai_MeisterTradeFernEinkaufByRecipe` | [Lager Meister city stock rebalance](machines/ai/ai-rebalance-city-stock.md) | native | EXACT |
 | `ai_MeisterTradeFernEinkaufByRecipe` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | EXACT |
+| `ai_MeisterUpgrades` | [AI Meister building upkeep purchases](machines/ai/ai-buy-stall-goods.md) | source | EXACT |
+| `ai_MeisterUpgrades` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
+| `ai_MeisterUpgrades` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
+| `ai_MeisterUpgrades` | [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md) | source | EXACT |
 | `ai_PickWorkersForTraining` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | EXACT |
 | `ai_PlanGoodIngredients` | [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md) | native | EXACT |
 | `ai_PlanGoodIngredients` | [Goods plan flag 8: produce now](machines/ai/ai-master-production-flag-produce.md) | native | EXACT |
@@ -132,8 +135,6 @@ Game functions cited as the source of a machine.
 | `ai_PushActiveMethod` | [Active method stack](machines/ai/ai-active-method-stack.md) | source | EXACT |
 | `ai_PushActiveMethod` | [Prerequisite method selection (ai_SelectBestMethod)](machines/ai/ai-sub-method-selection.md) | source | EXACT |
 | `ai_RequestAusbauUpgrade` | [Meister requests a capacity upgrade (Ausbau)](machines/ai/ai-ausbau-upgrade-request.md) | source | EXACT |
-| `ai_RollWirtshausDice` | [AI dice roll in the Wirtshaus dice game](machines/ai/ai-wirtshaus-dice.md) | source | EXACT |
-| `ai_RollWirtshausDice` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_RunAblassKaufen` | [Run: Ablass kaufen (buy indulgence, confess)](machines/ai/ai-run-ablass-kaufen.md) | source | EXACT |
 | `ai_RunAlchemistryItems` | [Run: alchemy items (buy or use)](machines/ai/ai-run-alchemistry-items.md) | source | EXACT |
 | `ai_RunAmtsbewerbung` | [Run: Amtsbewerbung (apply for office)](machines/ai/ai-run-amtsbewerbung.md) | source | EXACT |
@@ -189,9 +190,6 @@ Game functions cited as the source of a machine.
 | `ai_RunSecretRoomMode2` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecretRoomSpyKiller` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecurityObject` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | EXACT |
-| `ai_RunSelectedMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
-| `ai_RunSelectedMethod` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | source | EXACT |
-| `ai_RunSelectedMethod` | [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) | source | EXACT |
 | `ai_RunSpionage` | [Run: Spionage (spy on a person)](machines/ai/ai-run-spionage.md) | source | EXACT |
 | `ai_RunStammtisch` | [Run: Stammtisch (regulars' table)](machines/ai/ai-run-stammtisch.md) | source | EXACT |
 | `ai_RunStudium` | [Run: Studium (university study)](machines/ai/ai-run-studium.md) | source | EXACT |
@@ -310,14 +308,25 @@ Game functions cited as the source of a machine.
 | `ai_UpdateEntityTurn` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_UpdateMeisterBuilding` | [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md) | native | EXACT |
 | `ai_UpdateMeisterBuilding` | [Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](machines/ai/ai-meister-building-update.md) | native | EXACT |
-| `ai_UpgradeMasterBuilding` | [AI Meister building upkeep purchases](machines/ai/ai-buy-stall-goods.md) | source | EXACT |
-| `ai_UpgradeMasterBuilding` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
-| `ai_UpgradeMasterBuilding` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
-| `ai_UpgradeMasterBuilding` | [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md) | source | EXACT |
+| `aig_eval_Gildensteuer` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
+| `aig_eval_Umsatzsteuer` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
+| `aig_eval_Umsatzsteuer` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `aimp_ExecActivePrivs` | [AI privilege dispatch (aimp_ExecActivePrivs)](machines/ai/ai-privilege-dispatch.md) | source | EXACT |
+| `ain_InitWuerfelspiel` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
+| `ain_InitWuerfelspiel` | [Tavern deal direction bias](machines/game-rules/wirtshaus-offer-direction.md) | source | EXACT |
+| `ain_WS_AIEvalCommand` | [AI move in the Wirtshaus dice game (ain_WS_AIEvalCommand)](machines/ai/ai-blackjack-action.md) | source | EXACT |
+| `ain_WS_AIEvalCommand` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `ain_WS_UpdateStatus` | [Tavern dice game state](machines/game-rules/dice-game-state.md) | source | EXACT |
+| `ain_WS_UpdateStatus` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | EXACT |
+| `ain_WSCommandPossible` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
+| `ain_WSEvalWurf` | [AI dice roll in the Wirtshaus dice game](machines/ai/ai-wirtshaus-dice.md) | source | EXACT |
+| `ain_WSEvalWurf` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `ain_WSExecCommand` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
+| `ain_WSUpdateCommandStatus` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `AllocVideoListNode` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
-| `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
-| `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
-| `amt_ApplyForOffice` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
+| `am_ExecMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
+| `am_ExecMethod` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | source | EXACT |
+| `am_ExecMethod` | [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) | source | EXACT |
 | `amt_ApplyOfficeAssignment` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
 | `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
 | `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
@@ -328,19 +337,27 @@ Game functions cited as the source of a machine.
 | `amt_ApplyOfficeAssignment` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ApplyOfficeSupportEffect` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_ApplyOfficeSupportEffect` | [Office support privilege](machines/offices/amt-office-support-privilege.md) | source | EXACT |
-| `amt_AssignEntityOfficeDefault` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
-| `amt_AssignOfficeHolder` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
 | `amt_AssignSpecialOffices` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_calc_zuenfte` | [Guild master selection (amt_calc_zuenfte)](machines/offices/amt-zunft-master-selection.md) | source | EXACT |
 | `amt_CalcOfficeFavor` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_CanUpgradeBuildingTier2` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_CheckHighOfficeEligibility` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_CheckZunftTaxLaw` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
+| `amt_ChkAmtsbewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
+| `amt_ChkSetAmtInst` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_ChkSetAmtInst` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_CollectOfficeGroup7` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
+| `amt_EvalDesireStd` | [Method selection for one entity](machines/ai/ai-method-selection.md) | source | EXACT |
+| `amt_ExecBewerbung` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | native | EXACT |
+| `amt_ExecBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | native | EXACT |
+| `amt_ExecBewerbung` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | native | EXACT |
+| `amt_ExecBewerbung` | [Office slot status](machines/offices/amt-office-slot-status.md) | native | EXACT |
+| `amt_ExSwapAemter` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
+| `amt_ExSwapAemter` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_FillOffice0x1c0x1dFromRichest` | [Council offices 0x1c and 0x1d by wealth](machines/offices/amt-council-richest-fill.md) | source | EXACT |
 | `amt_FillOffice0x22FromRichest` | [Council office 0x22 by wealth](machines/offices/amt-council-office-22-fill.md) | source | EXACT |
 | `amt_FindOfficeWantingApplicants` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
@@ -377,16 +394,21 @@ Game functions cited as the source of a machine.
 | `amt_ReleaseEntityOffices` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_ReleaseEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_ReleaseEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
+| `amt_RequestBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
+| `amt_RequestBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
+| `amt_RequestBewerbung` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
+| `amt_RequestKickAmtstraeger` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_RequestSetAmtInst` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_RequestSetAmtInst` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
+| `amt_RequestSetNewAmtstraeger` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_RequestSwapAemter` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
+| `amt_RequestSwapAemter` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ResolveOfficeApplications` | [AI resolution of one office group](machines/offices/amt-office-application-resolve.md) | native | EXACT |
 | `amt_ResolveOfficeApplications` | [AI vote among applicants for a vacant seat](machines/offices/amt-office-applicant-vote.md) | native | EXACT |
 | `amt_ResolveOfficeApplications` | [AI vote on a dismissal motion](machines/offices/amt-office-dismissal-vote.md) | native | EXACT |
 | `amt_RetireExpiredRulers` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
 | `amt_ScoreOfficeCandidate` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_SendAndWaitOfficeCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
-| `amt_SendOfficeCommand` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
-| `amt_SendOfficeCommand` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
-| `amt_SendSameOfficeCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
-| `amt_SendSameOfficeCommand` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_SendSpecialOfficeSlot` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_SetOfficeType0x27Handle` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
 | `amt_SetSpecialOfficeIndex` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
@@ -396,8 +418,6 @@ Game functions cited as the source of a machine.
 | `amt_SpawnOfficeCandidate` | [Alternating spawn argument of office candidates](machines/offices/amt-office-candidate-spawn-toggle.md) | source | EXACT |
 | `amt_SpawnOfficeCandidate` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | EXACT |
 | `amt_SwapOfficeHolders` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
-| `amt_SwapOfficeOccupants` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
-| `amt_SwapOfficeOccupants` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_SyncAllOfficeSlots` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | native | EXACT |
 | `amt_SyncAllOfficeSlots` | [Office slot status](machines/offices/amt-office-slot-status.md) | native | EXACT |
 | `amt_UpdateAllOffices` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
@@ -407,87 +427,89 @@ Game functions cited as the source of a machine.
 | `amt_VacateSpecialOffice` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_ValidateAndAssignOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ValidateCommand` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
-| `amt_ValidateOfficeApplication` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | native | EXACT |
-| `amt_ValidateOfficeApplication` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | native | EXACT |
-| `amt_ValidateOfficeApplication` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | native | EXACT |
-| `amt_ValidateOfficeApplication` | [Office slot status](machines/offices/amt-office-slot-status.md) | native | EXACT |
-| `amt_ValidateOfficeCandidate` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
-| `amt_ValidateOfficeRequest` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
-| `amt_ValidateOfficeRequest` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `AnalyzeInstruction` | [Unhandled exception crash dump](machines/runtime/runtime-err-crash-dump.md) | source | EXACT |
 | `anm_QueueAnimalModel` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
 | `anm_QueueAnimalModel` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `anm_QueueDefaultAnimalModels` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
 | `anm_SpawnQueuedAnimals` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
-| `AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
-| `AttachAnim` | [Script command AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
-| `AttachAnimLooped` | [Script command AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
-| `ch_AdjustHeightToGround` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
-| `ch_AllocateCharacterSlot` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `bc_Exit` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
+| `bc_Init` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
+| `bc_Init` | [Network overview](machines/network/network-overview.md) | source | EXACT |
+| `bc_LookupServer` | [LAN server discovery](machines/network/net-server-discovery.md) | source | EXACT |
+| `bc_LookupServer` | [Network overview](machines/network/network-overview.md) | source | EXACT |
+| `bc_Send` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
+| `BFDoneMesh` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
+| `bmp_GetData` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | native | EXACT |
+| `CalculateShadow` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | EXACT |
+| `cfg_CloseConfig` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
+| `cfg_OpenConfig` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
+| `cfg_OpenConfig` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
+| `ch_Abort` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_AniPreloadLowPoly` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
 | `ch_ApplyCharacterSeparation` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | native | EXACT |
 | `ch_ApplyCharacterSeparation` | [Pending separation offset](machines/characters/ch-pending-position.md) | native | EXACT |
 | `ch_AssignHeadIcon` | [Head set portrait icon cache](machines/game-core/gm-head-set-icon-cache.md) | source | EXACT |
 | `ch_AttachAni` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
 | `ch_AttachAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_AttachMotion` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | EXACT |
-| `ch_BuildWalkPath` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_BuildWalkPath` | [Step to target position counter](machines/characters/ch-step-to-target.md) | source | EXACT |
-| `ch_BuildWalkPath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
-| `ch_CancelActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_AttachNextAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_CheckAniMorph` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
 | `ch_CheckAniMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_CheckAniMorph` | [Idle noise animation](machines/characters/ch-idle-noise-animation.md) | source | EXACT |
-| `ch_ClearActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_ClearCharacters` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
-| `ch_ClearSitting` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_ClearSitting` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
-| `ch_Create` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Close` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Create` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_Create` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
-| `ch_CreateAtPosition` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_CreateByHandle` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_CreateCharacterAtSceneObject` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_CreateCharacterAtSceneObject` | [Create character at scene object](machines/characters/ch-create-at-scene-object.md) | source | EXACT |
 | `ch_CreateMesh` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_DeclareAction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
-| `ch_DestroyCharacter` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
-| `ch_DownsamplePath` | [Waypoint advance (ch_UpdateWalkOnPath)](machines/characters/ch-walk-waypoint-advance.md) | source | EXACT |
+| `ch_CreateMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
+| `ch_DeclareFunction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
+| `ch_DeleteAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_DeleteActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_Drehen` | [Turn 90 action (kind 7)](machines/characters/ch-turn90-action.md) | native | EXACT |
 | `ch_DroppingObject` | [Take and drop object actions (kinds 49 and 50)](machines/characters/ch-take-object-action.md) | source | EXACT |
-| `ch_ExecuteAction` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
-| `ch_ExecuteAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_ExecuteAction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
-| `ch_ExecuteAction` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
-| `ch_ExecuteTurn90` | [Turn 90 action (kind 7)](machines/characters/ch-turn90-action.md) | native | EXACT |
-| `ch_FinishAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
-| `ch_FinishAnimation` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | EXACT |
+| `ch_Fade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_Fade` | [Fade action (kind 56)](machines/characters/ch-fade-action.md) | source | EXACT |
 | `ch_GetFreeQueueEntry` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_InitActionQueue` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
+| `ch_GetNewPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
+| `ch_GetNewPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
+| `ch_GetNewPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
+| `ch_GetSupermap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
+| `ch_GetSupermapForUniverse` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
+| `ch_GetSupermapForUniverse` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
+| `ch_GettingUp` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
+| `ch_GetUp` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
+| `ch_GetWaypoints` | [Waypoint advance (ch_WalkOnPathHandlePath)](machines/characters/ch-walk-waypoint-advance.md) | source | EXACT |
+| `ch_HandleFades` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_HandleFades` | [Global fade slots](machines/characters/ch-fade-slots.md) | source | EXACT |
 | `ch_InsertAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_Kill` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_KillAllCharacter` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_LeaveLowPolyUnchanged` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
-| `ch_LoadCharacterMotion` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
-| `ch_PlayFootstepSound` | [Footstep sound latch](machines/characters/ch-footstep-sound.md) | source | EXACT |
-| `ch_QueueStandUpAnimation` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
-| `ch_RemoveQueueEntry` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
-| `ch_ReplanBlockedPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
-| `ch_ReplanBlockedPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
-| `ch_ReplanBlockedPath` | [Replan around blocking walkers](machines/characters/ch-replan-blocked-path.md) | native | EXACT |
-| `ch_RunAnimationEvent` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_RunAnimationEvent` | [Sit down animation event (kind 47)](machines/characters/ch-animation-event.md) | source | EXACT |
-| `ch_RunStandUpAnimation` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
-| `ch_RunWalkToRandomDummy` | [Walk to random dummy (kind 57)](machines/characters/ch-walk-to-random-dummy.md) | source | EXACT |
-| `ch_SetAnimationPaused` | [Animation pause toggle](machines/characters/ch-animation-pause.md) | source | EXACT |
-| `ch_SetAnimationPaused` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_SetLowPolyMode` | [Low poly character mode](machines/engine3d/ch-low-poly-mode.md) | source | EXACT |
+| `ch_Load` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_Open` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
+| `ch_Pause` | [Wait action (kind 59)](machines/characters/ch-wait-action.md) | source | EXACT |
+| `ch_PauseCharacter` | [Animation pause toggle](machines/characters/ch-animation-pause.md) | source | EXACT |
+| `ch_PauseCharacter` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_RestorePosition` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_RestorePosition` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | EXACT |
+| `ch_SetCharacterDetail` | [Low poly character mode](machines/engine3d/ch-low-poly-mode.md) | source | EXACT |
+| `ch_SetCharacterHeight` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
+| `ch_SetNewPosition` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | EXACT |
 | `ch_SetVisible` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_SetVisible` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
-| `ch_ShutdownCharacters` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
-| `ch_SpawnEntityCharacter` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_SittingDown` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_SittingDown` | [Sit down animation event (kind 47)](machines/characters/ch-animation-event.md) | source | EXACT |
+| `ch_SpawnEntityCharacter` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
+| `ch_StandUp` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_StandUp` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | EXACT |
 | `ch_StartFade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_StartFade` | [Global fade slots](machines/characters/ch-fade-slots.md) | source | EXACT |
 | `ch_StartLoopingAnimation` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_StartMovement` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_StartMovement` | [Start movement request (packet 0x35)](machines/characters/ch-start-movement-request.md) | source | EXACT |
 | `ch_StartTurn90Animation` | [Turn 90 start (direction choice)](machines/characters/ch-turn90-start.md) | native | EXACT |
-| `ch_StartWalkAnimation` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
-| `ch_StartWalkAnimation` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
 | `ch_StepToTargetPosition` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_StepToTargetPosition` | [Step to target position counter](machines/characters/ch-step-to-target.md) | source | EXACT |
 | `ch_TakingObject` | [Take and drop object actions (kinds 49 and 50)](machines/characters/ch-take-object-action.md) | source | EXACT |
@@ -496,30 +518,34 @@ Game functions cited as the source of a machine.
 | `ch_Update` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_Update` | [Footstep sound latch](machines/characters/ch-footstep-sound.md) | source | EXACT |
 | `ch_Update` | [Idle noise animation](machines/characters/ch-idle-noise-animation.md) | source | EXACT |
-| `ch_UpdateAttachedModelPosition` | [Attached model follow (cart)](machines/characters/ch-attached-model-follow.md) | source | EXACT |
-| `ch_UpdateCharacterObjectPositions` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | EXACT |
-| `ch_UpdateFade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_UpdateFade` | [Fade action (kind 56)](machines/characters/ch-fade-action.md) | source | EXACT |
-| `ch_UpdateFades` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_UpdateFades` | [Global fade slots](machines/characters/ch-fade-slots.md) | source | EXACT |
+| `ch_UpdateAction` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | EXACT |
+| `ch_UpdateAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
+| `ch_UpdateAction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
+| `ch_UpdateAction` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
+| `ch_UpdateAni` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | EXACT |
 | `ch_UpdateHeldObjectAttachment` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_UpdateHeldObjectAttachment` | [Held object attachment](machines/characters/ch-held-object-attachment.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
 | `ch_Updatelowpoly` | [Low poly walk clip](machines/characters/ch-lowpoly-walk-anim.md) | source | EXACT |
-| `ch_UpdatePendingPositions` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
-| `ch_UpdatePendingPositions` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | EXACT |
-| `ch_UpdateWait` | [Wait action (kind 59)](machines/characters/ch-wait-action.md) | source | EXACT |
-| `ch_UpdateWalkOnPath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
-| `ch_UpdateWalkOnPath` | [Walk rotation (ch_WalkOnPathRotation)](machines/characters/ch-walk-rotation.md) | source | EXACT |
-| `ch_UpdateWalkOnPath` | [Waypoint advance (ch_UpdateWalkOnPath)](machines/characters/ch-walk-waypoint-advance.md) | source | EXACT |
+| `ch_UpdateTransport` | [Attached model follow (cart)](machines/characters/ch-attached-model-follow.md) | source | EXACT |
 | `ch_WalkOnPath` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_WalkOnPath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
-| `ch_WalkOnPath58` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | EXACT |
-| `ch_WalkOnPath58` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
-| `ch_WalkOnPath58` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
-| `ch_WalkOnPath58` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
+| `ch_WalkOnPathAttachAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
+| `ch_WalkOnPathAttachAni` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
+| `ch_WalkOnPathHandlePath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
+| `ch_WalkOnPathHandlePath` | [Walk rotation (ch_WalkOnPathRotation)](machines/characters/ch-walk-rotation.md) | source | EXACT |
+| `ch_WalkOnPathHandlePath` | [Waypoint advance (ch_WalkOnPathHandlePath)](machines/characters/ch-walk-waypoint-advance.md) | source | EXACT |
+| `ch_WalkOnPathInit` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
+| `ch_WalkOnPathInit` | [Step to target position counter](machines/characters/ch-step-to-target.md) | source | EXACT |
+| `ch_WalkOnPathInit` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | EXACT |
+| `ch_WalkOnPathRC` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | EXACT |
+| `ch_WalkOnPathRC` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
+| `ch_WalkOnPathRC` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
+| `ch_WalkOnPathRC` | [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md) | native | EXACT |
 | `ch_WalkOnPathRotation` | [Walk rotation (ch_WalkOnPathRotation)](machines/characters/ch-walk-rotation.md) | source | EXACT |
+| `ch_WalkOnPathSound` | [Footstep sound latch](machines/characters/ch-footstep-sound.md) | source | EXACT |
+| `ch_WalkToRandomDummy` | [Walk to random dummy (kind 57)](machines/characters/ch-walk-to-random-dummy.md) | source | EXACT |
 | `check_memory_protection` | [Unhandled exception crash dump](machines/runtime/runtime-err-crash-dump.md) | source | EXACT |
 | `client command table (data, 106 handler pointers)` | [Command id dispatch (client and server tables)](machines/commands/cm-command-dispatch.md) | native | UNKNOWN |
 | `client command table (data, 106 handler pointers)` | [Command ids 0x00 to 0x1f](machines/commands/cm-command-dispatch-00-1f.md) | native | UNKNOWN |
@@ -527,7 +553,6 @@ Game functions cited as the source of a machine.
 | `client command table (data, 106 handler pointers)` | [Command ids 0x40 to 0x5f](machines/commands/cm-command-dispatch-40-5f.md) | native | UNKNOWN |
 | `client command table (data, 106 handler pointers)` | [Command ids 0x60 to 0x69](machines/commands/cm-command-dispatch-60-69.md) | native | UNKNOWN |
 | `client group check table (data, 106 handler pointers)` | [Group check handler dispatch](machines/commands/cm-chain-check-dispatch.md) | native | UNKNOWN |
-| `CloseVfsStream` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |
 | `CloseVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `cm_AppendCommandSyncField` | [Attribute packet builder](machines/commands/cm-attribute-delta-packet.md) | source | EXACT |
 | `cm_AppendDesireDelta` | [Desire packet builder](machines/commands/cm-desire-delta-packet.md) | source | EXACT |
@@ -576,14 +601,13 @@ Game functions cited as the source of a machine.
 | `cm_EnqueueCommand` | [Flush outgoing packets](machines/commands/cm-flush-command-queue.md) | source | EXACT |
 | `cm_EnqueueCommand` | [Fragment chain completion and reassembly](machines/commands/cm-fragment-reassembly.md) | source | EXACT |
 | `cm_EnqueueCommand` | [Poll incoming packets](machines/commands/cm-poll-command-queue.md) | source | EXACT |
+| `cm_ExAddBeweis` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAddStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ExAdvanceGameTick` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_ExAdvanceGameTick` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | EXACT |
-| `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
-| `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExAllocGraveyardWorker` | [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md) | source | EXACT |
 | `cm_ExAllocObjekt` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
 | `cm_ExAllocRaum` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
@@ -594,7 +618,7 @@ Game functions cited as the source of a machine.
 | `cm_ExChangeAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
 | `cm_ExChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
 | `cm_ExChangePlayerHe` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | source | EXACT |
-| `cm_ExClearEvidenceLink` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
+| `cm_ExChrSetPos` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | EXACT |
 | `cm_ExCreateEvent` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_ExCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | EXACT |
@@ -614,14 +638,14 @@ Game functions cited as the source of a machine.
 | `cm_ExEmployWorker` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
 | `cm_ExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | EXACT |
 | `cm_ExJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
-| `cm_ExLinkEvidence` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
+| `cm_ExKillBeweis` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | EXACT |
+| `cm_ExKillStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | EXACT |
+| `cm_ExKillStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ExModifyEntityFieldBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
 | `cm_ExModifyHealth` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExModifyStamina` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExModifyStat` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExProdObjekt` | [Production step (command 0x12)](machines/commands/cm-prod-objekt.md) | source | EXACT |
-| `cm_ExRemoveStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | EXACT |
-| `cm_ExRemoveStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ExSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | EXACT |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
@@ -649,6 +673,8 @@ Game functions cited as the source of a machine.
 | `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | EXACT |
 | `cm_ExSimCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | EXACT |
+| `cm_ExStartCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
+| `cm_ExStartCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | EXACT |
 | `cm_ExSysMessage` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | native | EXACT |
 | `cm_ExSysMessage` | [Deferred save requests in the frame loop](machines/app/app-pending-save.md) | source | EXACT |
 | `cm_ExSysMessage` | [Game speed index](machines/commands/cm-game-speed.md) | source | EXACT |
@@ -660,7 +686,7 @@ Game functions cited as the source of a machine.
 | `cm_ExUpdateStraftatState` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ExUpdateWarEvent` | [War event record create or update (command 0x5e)](machines/commands/cm-war-event-upsert.md) | source | EXACT |
 | `cm_FindFreeCrimeSlot` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
-| `cm_FlushCommandQueue` | [Client command send (nt_FlushSend)](machines/network/net-client-send.md) | source | EXACT |
+| `cm_FlushCommandQueue` | [Client command send (nt_Send)](machines/network/net-client-send.md) | source | EXACT |
 | `cm_FlushCommandQueue` | [Flush outgoing packets](machines/commands/cm-flush-command-queue.md) | source | EXACT |
 | `cm_FlushPendingDataPackets` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_FlushPendingDataPackets` | [Queue an outgoing command packet](machines/commands/cm-enqueue-client-packet.md) | source | EXACT |
@@ -710,7 +736,6 @@ Game functions cited as the source of a machine.
 | `cm_SendSetAttribute` | [Attribute packet builder](machines/commands/cm-attribute-delta-packet.md) | source | EXACT |
 | `cm_SendSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `cm_SendSetHE` | [Razzia (raid on a building) action](machines/actions/action-razzia.md) | source | EXACT |
-| `cm_SetCharacterPosition` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_SetGameSpeedSetting` | [Game speed index](machines/commands/cm-game-speed.md) | source | EXACT |
 | `cm_StageRawPacketPayload` | [Raw payload staging buffer](machines/commands/cm-raw-payload-staging.md) | source | EXACT |
 | `cm_StepCommandQueue` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
@@ -720,9 +745,24 @@ Game functions cited as the source of a machine.
 | `cm_UpdateStraftatState` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | EXACT |
 | `cm_ValidateAttributeDelta` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | EXACT |
 | `cm_WaitForQueuedCommand` | [Command queue setup and handshake](machines/commands/cm-command-queue-lifecycle.md) | source | EXACT |
+| `ConvertInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | source | EXACT |
 | `CountDisplayCounters` | [Cursor display counter slots](machines/ui/ui-d2-display-counter-slots.md) | source | EXACT |
-| `CrashDumpClientUnhandledExceptionFilter` | [Unhandled exception crash dump](machines/runtime/runtime-err-crash-dump.md) | source | EXACT |
-| `CreateSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
+| `ctr_AcquireMouse` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
+| `ctr_GetKeys` | [Keyboard poll and key repeat](machines/app/app-io-keyboard-repeat.md) | source | EXACT |
+| `ctr_GetKeys` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
+| `ctr_GetMouse` | [DirectInput mouse event dispatch](machines/app/app-io-mouse-event-dispatch.md) | source | EXACT |
+| `ctr_GetMouse` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
+| `ctr_Init` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
+| `ctr_MouseButtonEvent` | [Left button click, double click and drag detector](machines/app/app-io-mouse-left-click.md) | source | EXACT |
+| `ctr_MouseButtonEvent` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
+| `ctr_MouseButtonEvent` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | EXACT |
+| `ctr_MouseButtonEvent` | [Right and middle button click or drag detector](machines/app/app-io-mouse-secondary-button.md) | source | EXACT |
+| `ctr_SetMouse` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
+| `ctr_SwapButtons` | [DirectInput mouse event dispatch](machines/app/app-io-mouse-event-dispatch.md) | source | EXACT |
+| `ctr_Update` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
+| `ctr_Update` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
+| `ctr_Update` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | EXACT |
+| `ctr_Update` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | EXACT |
 | `cut_AreAllPlayersDone` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | source | EXACT |
 | `cut_AssignCombatTeamOrders` | [Task mix of a computer-led party](machines/cutscenes/cut-combat-team-mode-assignment.md) | source | EXACT |
 | `cut_AssignCombatUnitOrder` | [Order of one fighter](machines/cutscenes/cut-combat-unit-order.md) | source | EXACT |
@@ -742,7 +782,7 @@ Game functions cited as the source of a machine.
 | `cut_FinishPotThrow` | [Thrown weapon leaves the hand](machines/cutscenes/cut-combat-thrown-weapon.md) | source | EXACT |
 | `cut_FormatProzessPunishment` | [Carrying out a sentence](machines/cutscenes/cut-prozess-punishment.md) | source | EXACT |
 | `cut_FreeCutscene` | [Cutscene queue scheduler](machines/cutscenes/cut-cutscene-scheduler.md) | source | EXACT |
-| `cut_GetRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
+| `cut_getrandseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_HandleAuctionEvent` | [Bid of a computer character](machines/cutscenes/cut-auction-ai-bid.md) | source | EXACT |
 | `cut_HandleDuellOfficeLoss` | [Duel nobody watches](machines/cutscenes/cut-duel-office-loss.md) | source | EXACT |
 | `cut_HandleOfficeSessionEvent` | [Vote of one council member](machines/cutscenes/cut-office-session-turn.md) | source | EXACT |
@@ -761,12 +801,14 @@ Game functions cited as the source of a machine.
 | `cut_PlayHinrichtung` | [Execution (Hinrichtung)](machines/cutscenes/cut-hinrichtung.md) | source | EXACT |
 | `cut_PlayHochzeitCutscene` | [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) | source | EXACT |
 | `cut_PromptProzessChoice` | [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.md) | source | EXACT |
-| `cut_RandFloat` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
-| `cut_RandMod` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
+| `cut_randseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
+| `cut_randseed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_ReleaseSceneContexts` | [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) | source | EXACT |
 | `cut_ResetEventSlots` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | source | EXACT |
 | `cut_ResolveCombatWinner` | [Deciding a battle](machines/cutscenes/cut-combat-winner.md) | source | EXACT |
 | `cut_ResolveDuelShot` | [Action of one duellist](machines/cutscenes/cut-duel-move.md) | source | EXACT |
+| `cut_rnd` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
+| `cut_rndfloat` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_RunAuction` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
 | `cut_RunAuction` | [Auction of a lease (Auktion)](machines/cutscenes/cut-auction.md) | native | EXACT |
 | `cut_RunAuction` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | EXACT |
@@ -795,8 +837,6 @@ Game functions cited as the source of a machine.
 | `cut_RunTurnRound` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | native | EXACT |
 | `cut_ScoreCombatUnitMode` | [Task mix of a computer-led party](machines/cutscenes/cut-combat-team-mode-assignment.md) | source | EXACT |
 | `cut_SelectDuellResponse` | [Duel (Duell)](machines/cutscenes/cut-duel.md) | source | EXACT |
-| `cut_SetRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
-| `cut_SetRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | EXACT |
 | `cut_SetupBattleArena` | [Battle arena setup](machines/cutscenes/cut-battle-arena-setup.md) | native | EXACT |
 | `cut_ShowSessionDialog` | [Office candidate vote prompt](machines/ui/ui-d2-office-candidate-election.md) | source | EXACT |
 | `cut_SkipCombatCutscene` | [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md) | source | EXACT |
@@ -828,10 +868,6 @@ Game functions cited as the source of a machine.
 | `d2_AddDisplayCounter` | [Trade and inventory dialogs](machines/ui/map-ui-goods.md) | source | EXACT |
 | `d2_AddDisplayCounter` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `d2_AddRefcount` | [2D resource reference count](machines/ui/ui-d2-resource-refcount.md) | source | EXACT |
-| `d2_AllocHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
-| `d2_AllocHudRectSlot` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
-| `d2_AppendPlaceholderMarkup` | [Text placeholder expansion](machines/ui/ui-d2-placeholder-markup-dispatch.md) | native | EXACT |
-| `d2_AppendPlaceholderMarkup` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_AppendShapeNode` | [Shared texture surface reference count](machines/ui/ui-d2-texture-surface-refcount.md) | source | EXACT |
 | `d2_AppendShapeNode` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_AttemptThiefRescue` | [Breakout attempt of the captive player](machines/ui/ui-d2-thief-rescue-attempt.md) | source | EXACT |
@@ -859,8 +895,6 @@ Game functions cited as the source of a machine.
 | `d2_CreateElementCore` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | native | EXACT |
 | `d2_CreateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | EXACT |
 | `d2_CreateGauge` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_CreateSurface` | [Surface creation by storage flags and pixel format](machines/ui/ui-gfx-create-surface.md) | native | EXACT |
-| `d2_CreateSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
 | `d2_CreateWindow` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | native | EXACT |
 | `d2_CreateWindow` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_DestroyElement` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | source | EXACT |
@@ -909,9 +943,6 @@ Game functions cited as the source of a machine.
 | `d2_FrameTimerCallback` | [Rendered frame counter](machines/ui/ui-d2-frame-rate-counter.md) | source | EXACT |
 | `d2_FrameTimerCallback` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d2_FreeAnimTrackList` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
-| `d2_FreeHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
-| `d2_GetBMPData` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | source | EXACT |
-| `d2_GetBMPData` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d2_GetResourceData` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
 | `d2_GetTutSubStepIndex` | [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md) | source | EXACT |
 | `d2_HandleEntityChooser` | [City map building chooser](machines/ui/ui-d2-entity-chooser.md) | source | EXACT |
@@ -924,9 +955,7 @@ Game functions cited as the source of a machine.
 | `d2_HandleMarketSquareObjects` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_HandleSliderInput` | [Slider control input](machines/ui/ui-d2-slider-input.md) | source | EXACT |
 | `d2_HandleSliderInput` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_HandleTalentLevelDialog` | [Talent level popup](machines/ui/ui-d2-talent-level-dialog.md) | source | EXACT |
 | `d2_HandleTextInput` | [Input field key handling](machines/ui/ui-d2-text-input-keys.md) | source | EXACT |
-| `d2_InitOverlayState` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | EXACT |
 | `d2_InitPlayerBar` | [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md) | source | EXACT |
 | `d2_InitPlayerBar` | [Player bar open](machines/ui/ui-d2-player-bar-open.md) | source | EXACT |
 | `d2_InitPlayerBar` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
@@ -936,11 +965,10 @@ Game functions cited as the source of a machine.
 | `d2_IsPrivilegeMessageEnabled` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
 | `d2_LayoutEntityList` | [Goods list row](machines/ui/ui-d2-goods-list-row.md) | source | EXACT |
 | `d2_LayoutProduktionSlotGrid` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | EXACT |
+| `d2_LoadBuildingGroundplan` | [Building floor plan widget](machines/ui/ui-d2-building-groundplan.md) | native | EXACT |
 | `d2_LoadForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | native | EXACT |
 | `d2_LoadForm` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_LoadFormDirect` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | EXACT |
-| `d2_LockSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
-| `d2_LockSurface` | [UI surface lock state](machines/ui/ui-d2-surface-lock.md) | source | EXACT |
 | `d2_MarkDialogFormControls` | [Hide and restore the controls of open forms](machines/ui/ui-d2-dialog-controls-mark.md) | source | EXACT |
 | `d2_MarkDialogFormControls` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_Open` | [2D UI layer start-up (d2_Open)](machines/ui/ui-d2-open-init.md) | source | EXACT |
@@ -963,11 +991,6 @@ Game functions cited as the source of a machine.
 | `d2_OpenFriedhofGehilfenDialog` | [City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)](machines/ui/ui-d2-city-map-order-launcher.md) | source | EXACT |
 | `d2_OpenInputIcon` | [Input field creation](machines/ui/ui-d2-input-field-open.md) | source | EXACT |
 | `d2_OpenInputIcon` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_OpenJournalBook` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
-| `d2_OpenJournalBook` | [3D book open sequence](machines/ui/ui-journal-book-open.md) | source | EXACT |
-| `d2_OpenJournalBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
-| `d2_OpenJournalBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
-| `d2_OpenJournalBook` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `d2_OpenMarktstandPanel` | [Marktstand (market stall) trade panel loop](machines/ui/ui-d2-marktstand-panel.md) | source | EXACT |
 | `d2_OpenMeisterbriefDialog` | [Meisterbrief dialog dispatch](machines/ui/ui-d2-open-meisterbrief-dialog.md) | source | EXACT |
 | `d2_OpenPersonInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
@@ -1025,9 +1048,6 @@ Game functions cited as the source of a machine.
 | `d2_RenderFormToTextures` | [UI control drawing by kind](machines/ui/ui-d2-render-element-kinds.md) | native | EXACT |
 | `d2_RenderHoverTooltips` | [Speech label above a person](machines/ui/ui-d2-person-speech-label.md) | native | EXACT |
 | `d2_RenderMarkupLine` | [Text line drawing tokens](machines/ui/ui-d2-markup-line-tokens.md) | native | EXACT |
-| `d2_RenderMarkupText` | [Text markup alignment mode](machines/ui/ui-d2-markup-align-mode.md) | native | EXACT |
-| `d2_RenderMarkupText` | [Text markup commands ($ escapes)](machines/ui/ui-d2-markup-text-escapes.md) | native | EXACT |
-| `d2_RenderMarkupText` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_RenderProduktionStockRows` | [Produktion stock row status icon](machines/ui/ui-d2-produktion-stock-row-icon.md) | native | EXACT |
 | `d2_ResetBuildingUiSlots` | [Produktion stock grid slot](machines/ui/ui-d2-produktion-stock-slot.md) | source | EXACT |
 | `d2_ResetBuildingUiSlots` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | EXACT |
@@ -1192,8 +1212,6 @@ Game functions cited as the source of a machine.
 | `d2_RunMeisterListeDialog` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
 | `d2_RunMeisterListeDialog` | [Meisterliste form builder](machines/ui/ui-d2-meister-liste-dialog.md) | source | EXACT |
 | `d2_RunMeisterpruefungDialog` | [Meisterpruefung dialog](machines/ui/ui-d2-meisterpruefung-dialog.md) | source | EXACT |
-| `d2_RunMessageBox` | [Message box reentry lock](machines/ui/ui-d2-message-box-active-lock.md) | source | EXACT |
-| `d2_RunMessageBox` | [Modal message box](machines/ui/ui-d2-message-box.md) | source | EXACT |
 | `d2_RunMessageFilterDialog` | [Message filter dialog](machines/ui/ui-d2-message-filter-dialog.md) | source | EXACT |
 | `d2_RunMineInteriorHud` | [Mine interior HUD loop](machines/ui/ui-d2-mine-interior-hud.md) | source | EXACT |
 | `d2_RunMissionDialog` | [Mission end dialog](machines/ui/ui-d2-mission-dialog.md) | source | EXACT |
@@ -1368,7 +1386,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowGameOptions` | [Game options screen](machines/ui/ui-d2-game-options.md) | source | EXACT |
 | `d2_ShowGesetzDialog` | [Gesetz (law change) dialog](machines/ui/ui-d2-gesetz-dialog.md) | source | EXACT |
 | `d2_ShowGraphicsOptions` | [Graphics options screen](machines/ui/ui-d2-graphics-options.md) | native | EXACT |
-| `d2_ShowGreenMessageBox` | [Green message box](machines/ui/ui-d2-green-message-box.md) | source | EXACT |
 | `d2_ShowLagerOptions` | [Lageroptionen (storage options) dialog](machines/ui/ui-d2-lager-options.md) | native | EXACT |
 | `d2_ShowLoadingScreen` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_ShowLoadingScreen` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
@@ -1379,7 +1396,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowMissionDoneDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
 | `d2_ShowMissionDoneDialog` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_ShowMissionSuccessCongrats` | [Mission briefing dialog](machines/ui/ui-d2-mission-briefing-dialog.md) | source | EXACT |
-| `d2_ShowModalMessageBox` | [Modal message box](machines/ui/ui-d2-modal-message-box.md) | source | EXACT |
 | `d2_ShowNetworkLoadStatus` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_ShowNewCartDialog` | [New cart purchase dialog](machines/ui/ui-d2-new-cart-dialog.md) | source | EXACT |
 | `d2_ShowPersonalbuch` | [Worker roster book](machines/ui/ui-d2-worker-roster-book.md) | native | EXACT |
@@ -1430,11 +1446,12 @@ Game functions cited as the source of a machine.
 | `d2_SweepFadeOverlays` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_SyncWareProduktionSlotGrid` | [Produktion stock grid slot](machines/ui/ui-d2-produktion-stock-slot.md) | source | EXACT |
 | `d2_SyncWareProduktionSlotGrid` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | EXACT |
+| `d2_TextOut` | [Text markup alignment mode](machines/ui/ui-d2-markup-align-mode.md) | native | EXACT |
+| `d2_TextOut` | [Text markup commands ($ escapes)](machines/ui/ui-d2-markup-text-escapes.md) | native | EXACT |
+| `d2_TextOut` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_TickFadeOverlays` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
 | `d2_ToggleMessageFilterFlag` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
 | `d2_ToggleMessageFilterFlag` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_TurnBookPages` | [Book style paged panel](machines/ui/ui-d2-paged-panel.md) | source | EXACT |
-| `d2_UnlockSurface` | [UI surface lock state](machines/ui/ui-d2-surface-lock.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [Action popup focus](machines/ui/ui-d2-action-popup-focus.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
@@ -1476,9 +1493,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateKanoneCamera` | [Kanone view pull-back key ramp](machines/ui/ui-d2-kanone-shift-ramp.md) | source | EXACT |
 | `d2_UpdateKanoneDialog` | [Kanone dialog control gates](machines/ui/ui-d2-kanone-dialog-controls.md) | source | EXACT |
 | `d2_UpdateKanoneDialog` | [Kanone view pull-back key ramp](machines/ui/ui-d2-kanone-shift-ramp.md) | source | EXACT |
-| `d2_UpdateMouseHoverAndScroll` | [Held right button hover latch](machines/ui/ui-d2-hover-latch.md) | source | EXACT |
-| `d2_UpdateMouseHoverAndScroll` | [Scroll arrows and mouse wheel](machines/ui/ui-d2-window-scroll-input.md) | source | EXACT |
-| `d2_UpdateMouseHoverAndScroll` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_UpdatePagedPanel` | [Book style paged panel](machines/ui/ui-d2-paged-panel.md) | source | EXACT |
 | `d2_UpdatePagedPanel` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
 | `d2_UpdateProduktionPanels` | [Produktion panel elements](machines/ui/ui-d2-produktion-panel.md) | native | EXACT |
@@ -1489,8 +1503,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateProduktionSlotTile` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
 | `d2_UpdateProgressBar` | [Countdown progress bar](machines/ui/ui-progress-bar-countdown.md) | source | EXACT |
 | `d2_UpdateProgressBar` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_UpdateProgressOverlay` | [Loading progress overlay](machines/ui/ui-d2-progress-overlay.md) | source | EXACT |
-| `d2_UpdateProgressOverlay` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateQuickChatOverlay` | [Quick chat line overlay](machines/ui/ui-d2-quick-chat-overlay.md) | source | EXACT |
 | `d2_UpdateQuickChatOverlay` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateRadioGroup` | [Radio group selection update](machines/ui/ui-radio-group-update.md) | source | EXACT |
@@ -1534,38 +1546,23 @@ Game functions cited as the source of a machine.
 | `d2_UpdateWorkerOverlaySlots` | [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md) | source | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
 | `d2_WaitHistoryMissionDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
-| `d2_WriteSurfacePixel` | [Surface pixel write by bit depth](machines/ui/ui-surface-pixel-write.md) | source | EXACT |
-| `d2_WriteSurfacePixel` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
-| `d3_AcquireCachedShadowTexture` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
 | `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
-| `d3_AcquireFloorTextureCacheSlot` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
-| `d3_AcquireFloorTileTexture` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
-| `d3_AcquireModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
-| `d3_AcquireModel` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_AcquireSlot170` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
 | `d3_AddPaletteColor` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `d3_AdjustCameraHeight` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
 | `d3_AdjustCameraHeight` | [Camera height following the terrain](machines/engine3d/d3-camera-height-follow.md) | source | EXACT |
+| `d3_Advance` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
+| `d3_Advance` | [Scene frame rate counters](machines/engine3d/d3-scene-frame-rate-counters.md) | source | EXACT |
+| `d3_Advance` | [Scene update cycle (d3_Advance)](machines/engine3d/d3-scene-update-cycle.md) | source | EXACT |
 | `d3_AdvanceMatSlot` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
 | `d3_AllocateTexturePalette` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `d3_AllocRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
 | `d3_AnimateBuildStage` | [Hausbau construction action](machines/game-rules/hausbau-action.md) | source | EXACT |
 | `d3_AnimateCameraToStoredTransform` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
-| `d3_AnimateObjectToTransform` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
-| `d3_AnimateObjectTransform` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Apply graphics options to the engine](machines/engine3d/d3-graphics-options-apply.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_ApplyGraphicsOptions` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
-| `d3_ApplyLightFlicker` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | native | RELOC |
-| `d3_ApplyLightFlicker` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
-| `d3_AttachAnimationToContext` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
-| `d3_AttachAnimationToContext` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
-| `d3_AttachChildToParentPoint` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | source | EXACT |
-| `d3_AttachMatchingAnimation` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
-| `d3_AttachModelPart` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
+| `d3_AttachStockHelper` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_BeginScenePass` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
 | `d3_BeginScenePass` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `d3_BeginScenePass` | [Direct3D scene pass bracket](machines/engine3d/d3-scene-pass.md) | source | EXACT |
@@ -1574,159 +1571,110 @@ Game functions cited as the source of a machine.
 | `d3_BeginSelectionBox` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_BindEntitySceneObject` | [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md) | source | EXACT |
 | `d3_BindEntitySceneObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_BindShadowMapTexture` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
-| `d3_BuildFloorGeometry` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_BuildFloorTileTextures` | [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md) | native | RELOC |
-| `d3_BuildFloorTileTextures` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
-| `d3_BuildTextureMipMaps` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | native | RELOC |
-| `d3_BuildTextureMipMaps` | [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md) | native | RELOC |
+| `d3_CalculateFogValues` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
 | `d3_ChangeObjectTransparency` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
 | `d3_ChangeObjectTransparency` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
 | `d3_ChangeObjectTransparency` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_CheckObjectHasActiveSlot` | [Scene scan for an active light slot](machines/engine3d/d3-scene-slot-scan.md) | source | EXACT |
 | `d3_ClassifyBuildingSceneObject` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
-| `d3_CleanupObjectAuxSlots` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
-| `d3_CleanupObjectDrawData` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | EXACT |
-| `d3_CleanupObjectDrawData` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_ClearActionTimers` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
 | `d3_ClearSceneObjectCache` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | EXACT |
-| `d3_ClearSceneState` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
-| `d3_ClearSceneState` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
-| `d3_ClearSceneState` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
 | `d3_ClearSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | EXACT |
 | `d3_ClearSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | EXACT |
-| `d3_ClearSoftwareViewport` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
-| `d3_ClearSoftwareViewport` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
-| `d3_CloseBookPagerDialog` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
+| `d3_Close` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | source | EXACT |
 | `d3_CreateGraphicsDevice` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | native | EXACT |
 | `d3_CreateGraphicsDevice` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | EXACT |
-| `d3_CreateParticleEmitter` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `d3_CreateParticleEmitter` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
-| `d3_CreateSceneModelObject` | [GOLD model object creation](machines/engine3d/d3-spawn-model-object.md) | source | EXACT |
-| `d3_CreateSceneModelObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | EXACT |
-| `d3_CreateSnowEffect` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `d3_CreateSnowEffect` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | EXACT |
-| `d3_DeinitUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
-| `d3_DeinitUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
-| `d3_DestroyObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
+| `d3_CreateObject` | [GOLD model object creation](machines/engine3d/d3-spawn-model-object.md) | source | EXACT |
+| `d3_CreateObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | EXACT |
+| `d3_DeflateUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
+| `d3_DeflateUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
+| `d3_DeleteUniverse` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
+| `d3_DeleteUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
 | `d3_DetachAndReleaseTexture` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
-| `d3_DispatchBinaryChunks` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
-| `d3_DispatchBinaryChunks` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
-| `d3_DispatchBinaryChunks` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_DisplaySetupDlgProc` | [Display setup dialog procedure](machines/engine3d/d3-display-setup-dialog.md) | native | EXACT |
 | `d3_DisposeObject` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | EXACT |
 | `d3_DisposeObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_DisposeSceneContext` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
-| `d3_DisposeSceneContext` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
+| `d3_Draw` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | EXACT |
+| `d3_Draw` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | EXACT |
+| `d3_Draw` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
+| `d3_Draw` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
+| `d3_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | EXACT |
 | `d3_DrawDragSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | RELOC |
+| `d3_DrawPolys` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | RELOC |
 | `d3_EndCameraAndUiMode` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `d3_EndScenePass` | [Direct3D scene pass bracket](machines/engine3d/d3-scene-pass.md) | source | EXACT |
 | `d3_EnsureTextureSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
+| `d3_EntangleObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
+| `d3_EntangleObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_EnumerateDisplayAdapters` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | EXACT |
 | `d3_EnumerateDisplayAdapters` | [Display mode filter per adapter](machines/engine3d/d3-display-adapter-enumeration.md) | native | EXACT |
 | `d3_EnumerateDisplayAdapters` | [Display mode filter per adapter](machines/engine3d/d3-display-adapter-enumeration.md) | native | EXACT |
 | `d3_EvictOrCacheSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
-| `d3_ExpandObjectBounds` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
-| `d3_FinalizeBinMeshSection` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
+| `d3_FillCameCoord` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
+| `d3_FillCameCoordObject` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_FinalizeMeshSection` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
-| `d3_FindFloorTileCacheEntry` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
-| `d3_FindFreeSceneContext` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
-| `d3_FlushRenderQueues` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | RELOC |
 | `d3_FreeEventGfxSlot` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
+| `d3_GetActiveLOD` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | EXACT |
 | `d3_GetAnimMemorySize` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_GetMeshMemorySize` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_GetObjectMesh` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | native | EXACT |
 | `d3_GetObjectMesh` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
-| `d3_GetTerrainSurfaceType` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | RELOC |
 | `d3_GetTextureMemorySize` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
+| `d3_GoToFastChunk` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
 | `d3_HandleCameraLevelKey` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
-| `d3_HandleDebugCameraHotkeys` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | native | EXACT |
-| `d3_HandleDebugCameraHotkeys` | [Debug render hotkeys](machines/engine3d/d3-debug-camera-hotkeys.md) | native | EXACT |
-| `d3_HandleDebugCameraHotkeys` | [Debug shadow switch cycle](machines/engine3d/d3-debug-shadow-toggle.md) | native | EXACT |
 | `d3_HandleDebugObjectInput` | [Debug object mouse drag](machines/engine3d/d3-debug-object-drag.md) | native | EXACT |
 | `d3_HandleDebugObjectInput` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
 | `d3_HasAnySceneObjectSlot` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_HasAnySceneObjectSlot` | [Scene scan for an active light slot](machines/engine3d/d3-scene-slot-scan.md) | source | EXACT |
+| `d3_InflateUniverse` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
+| `d3_InflateUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
+| `d3_InflateUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
 | `d3_Init` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | source | EXACT |
 | `d3_Init` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | native | EXACT |
 | `d3_Init` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
 | `d3_Init` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
-| `d3_InitFloorGeometryBuffers` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
-| `d3_InitFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
-| `d3_InitializeFloorGrid` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
 | `d3_InitRenderVertexBuffer` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
 | `d3_InitRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
-| `d3_InitSceneLevel` | [d3_SelectSceneContext call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | EXACT |
-| `d3_InitSceneLevel` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
-| `d3_InitSceneObject` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
-| `d3_InitShadowSystem` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
-| `d3_InitShadowSystem` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | native | RELOC |
 | `d3_InitSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_InitTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
-| `d3_InitUniverse` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
-| `d3_InitUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
-| `d3_InitUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
-| `d3_InvalidateFloorChunks` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_InvalidateNodeRenderCacheCallback` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
-| `d3_InvalidateSceneRenderCache` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_InvalidateSkyGrid` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
+| `d3_InitUniverse` | [d3_SelectUniverse call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | EXACT |
+| `d3_InitUniverse` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
+| `d3_InvalidateAll` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
+| `d3_KickScene` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
+| `d3_KickScene` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
+| `d3_KickScene` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
+| `d3_KillObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
+| `d3_LinkSubObject2Dummy` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | source | EXACT |
 | `d3_LoadAndRegisterBinaryAnim` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
-| `d3_LoadCachedModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
+| `d3_LoadObjHelper` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_LoadSavedDisplayConfig` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | EXACT |
 | `d3_LoadScene` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
 | `d3_LoadSceneAndTerrain` | [World scene and terrain load sequence](machines/engine3d/d3-load-scene-and-terrain.md) | source | EXACT |
-| `d3_LockSurface` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
-| `d3_LockSurface` | [Surface lock with lost surface recovery (GOLD)](machines/engine3d/dd-gold-surface-lock-retry.md) | source | RELOC |
 | `d3_MarkFloorUniformBlocks` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `d3_PanCameraFromInput` | [Camera edge scrolling and scroll cursor](machines/engine3d/d3-camera-edge-pan.md) | native | EXACT |
 | `d3_ParseMatBlendMode` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
 | `d3_ParseTextBlock` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_ParseTextBlock` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
-| `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
-| `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
-| `d3_PrecacheObjectTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
-| `d3_PreloadLowPolyAnims` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
-| `d3_PrepareObjectMaterialClipPlane` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
-| `d3_PrepareObjectMaterialClipPlane` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
-| `d3_ProjectObjectToSupermap` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | native | RELOC |
+| `d3_PrecacheTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
+| `d3_PrecacheTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
+| `d3_PreloadStockObject` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
+| `d3_PreloadStockObject` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
+| `d3_PrepareMirrorData` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
+| `d3_PrepareMirrorData` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
 | `d3_PruneEventGfxSlots` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
-| `d3_QuantizeImageOctree` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
-| `d3_QuantizeImageOctree` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | EXACT |
 | `d3_ReadObjectEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3_ReadRegistryConfig` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
 | `d3_ReduceOctreeColors` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | EXACT |
 | `d3_ReleaseAGFMesh` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
 | `d3_ReleaseAGFMesh` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_ReleaseAllRenderTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
-| `d3_ReleaseAnim` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
-| `d3_ReleaseAnim` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
-| `d3_ReleaseAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_ReleaseLightSlot` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
-| `d3_ReleaseObjectResources` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
-| `d3_ReleaseObjectResources` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | EXACT |
-| `d3_ReleaseObjectResources` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_ReleaseTextureData` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
-| `d3_ReleaseUnusedAnimations` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
-| `d3_ReloadFloorTextureSlot` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_RemoveCameraAnim` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
-| `d3_RemoveObjectFromList` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
-| `d3_RenderFloor` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | native | RELOC |
-| `d3_RenderFloor` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | RELOC |
-| `d3_RenderScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | EXACT |
-| `d3_RenderScene` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | EXACT |
-| `d3_RenderScene` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
-| `d3_RenderScene` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
-| `d3_RenderScene` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | EXACT |
 | `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
 | `d3_RenderSceneCameras` | [Viewport and debug camera dispatch](machines/engine3d/d3-render-scene-cameras.md) | source | EXACT |
-| `d3_RenderSkyLayer` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
-| `d3_RenderSortedTrianglesHW` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NO_SOURCE |
-| `d3_RenderSortedTrianglesHW` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | NO_SOURCE |
 | `d3_ResetDeviceObjects` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
-| `d3_ResetFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
 | `d3_ResetMemoryCountFlags` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_ResetMemoryCountFlags` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_ResetRenderStates` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | EXACT |
@@ -1735,90 +1683,50 @@ Game functions cited as the source of a machine.
 | `d3_ResetWorldSceneState` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
 | `d3_ScheduleActionTimer` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
 | `d3_SelectDebugLightAxis` | [Debug object mouse drag](machines/engine3d/d3-debug-object-drag.md) | source | EXACT |
-| `d3_SelectFloorChunkLod` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
-| `d3_SelectFloorChunkLod` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
-| `d3_SelectFloorChunkLod` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
-| `d3_SelectObjectLod` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | EXACT |
-| `d3_SelectSceneContext` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
-| `d3_SelectSceneContext` | [d3_SelectSceneContext call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | EXACT |
-| `d3_SelectSceneContext` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
-| `d3_SelectSceneContext` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
+| `d3_SelectUniverse` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
+| `d3_SelectUniverse` | [d3_SelectUniverse call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | EXACT |
+| `d3_SelectUniverse` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
+| `d3_SelectUniverse` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
 | `d3_SetAnimFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
-| `d3_SetFloorRenderMode` | [GOLD floor render mode switch](machines/engine3d/d3-floor-render-mode.md) | source | RELOC |
-| `d3_SetFloorTextureMode` | [GOLD floor texture mode switch](machines/engine3d/d3-floor-texture-mode.md) | source | RELOC |
-| `d3_SetFog` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
-| `d3_SetFog` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
-| `d3_SetFog` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
-| `d3_SetFogRange` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
-| `d3_SetHardwareRendering` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
-| `d3_SetHardwareRendering` | [Gold hardware rendering switch](machines/engine3d/d3-gold-hardware-rendering.md) | source | RELOC |
+| `d3_SetFogMode` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
+| `d3_SetFogMode` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
+| `d3_SetFogMode` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
+| `d3_SetHardwareStatus` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
+| `d3_SetHardwareStatus` | [Gold hardware rendering switch](machines/engine3d/d3-gold-hardware-rendering.md) | source | RELOC |
 | `d3_SetHighlightMode` | [Node kind 5 and 6 switch](machines/engine3d/d3-object-highlight-mode.md) | source | EXACT |
 | `d3_SetObjectEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
+| `d3_SetObjectTreeVisible` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetObjectVisible` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetObjectVisible` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_SetRainEffectOptions` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | EXACT |
-| `d3_SetRainEffectOptions` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | EXACT |
 | `d3_SetRenderMaterialState` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | EXACT |
-| `d3_SetSkyLayerTransition` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
-| `d3_SetSnowEffectOptions` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | EXACT |
-| `d3_SetSnowEffectOptions` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | EXACT |
-| `d3_SetSnowEffectOptions` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | EXACT |
-| `d3_SetSubObjectVisibleCallback` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
-| `d3_SetSubtreeVisible` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
-| `d3_SetZEnable` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
 | `d3_SetZEnableMode` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_SetZEnableMode` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | EXACT |
 | `d3_ShowDisplaySetupDialog` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | EXACT |
 | `d3_ShowPflanzenMapEntries` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
-| `d3_Shutdown` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | source | EXACT |
-| `d3_ShutdownShadowSystem` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | source | RELOC |
 | `d3_ShutdownSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ShutdownTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_SpawnBombObject` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | EXACT |
 | `d3_SpawnObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | EXACT |
 | `d3_SpawnObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_SpawnRockDebrisEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | EXACT |
 | `d3_StartAnimWeightBlend` | [Animation weight blend start](machines/engine3d/d3-anim-weight-blend-start.md) | source | EXACT |
 | `d3_StartCameraAnimation` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
-| `d3_StartCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
-| `d3_StepAnimFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
-| `d3_StepAnimFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
 | `d3_StepBallisticProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
-| `d3_StepObjectBasisTransform` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | source | EXACT |
-| `d3_StepParticleEmitter` | [Emitter particle slot life](machines/engine3d/d3-emitter-particle-slot.md) | source | EXACT |
 | `d3_StepProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
 | `d3_StepProjectileHeun` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
 | `d3_StepProjectilePhysics` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
-| `d3_StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | RELOC |
 | `d3_StoreSurfaceCacheSlot` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ToggleObjectHighlightCallback` | [Node kind 5 and 6 switch](machines/engine3d/d3-object-highlight-mode.md) | source | EXACT |
 | `d3_ToggleObjectHighlightCallback` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_ToggleSceneObjFlag` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | EXACT |
 | `d3_TraceTerrainSegment` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | source | EXACT |
 | `d3_TriggerFriedhofChatScript` | [Friedhof bystander chat cooldown](machines/ui/ui-friedhof-chat-cooldown.md) | source | EXACT |
-| `d3_UnlinkObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
-| `d3_UnlinkObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_UpdateAllObjectLods` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
-| `d3_UpdateAndRenderEffect` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
-| `d3_UpdateAndRenderEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | native | EXACT |
-| `d3_UpdateAndRenderEffect` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | native | EXACT |
-| `d3_UpdateAndRenderSky` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
-| `d3_UpdateAndRenderSky` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
-| `d3_UpdateAnimatedFloorMaterials` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
-| `d3_UpdateBloodSprayParticles` | [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) | source | EXACT |
+| `d3_UnregisterObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_UpdateBuildingInteriorState` | [Building interior room switch](machines/engine3d/d3-building-interior-room-switch.md) | source | EXACT |
 | `d3_UpdateBuildingSceneScripts` | [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) | source | EXACT |
 | `d3_UpdateBuildingSlotVisibility` | [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) | source | EXACT |
 | `d3_UpdateBuildingView` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
 | `d3_UpdateBuildStageMeshes` | [Construction site stage meshes](machines/engine3d/d3-build-stage-meshes.md) | source | EXACT |
 | `d3_UpdateBuildStageMeshes` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_UpdateCameraAnimAndSunRays` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
-| `d3_UpdateCameraAnimAndSunRays` | [Sun rays after rain](machines/engine3d/d3-sun-rays-window.md) | source | EXACT |
 | `d3_UpdateCameraAtScreenEdges` | [Screen edge preset camera views](machines/engine3d/d3-camera-edge-preset-view.md) | native | EXACT |
 | `d3_UpdateCameraAtScreenEdges` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | native | EXACT |
 | `d3_UpdateCameraController` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
@@ -1833,7 +1741,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateCannonProjectiles` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | source | EXACT |
 | `d3_UpdateCannonProjectiles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
 | `d3_UpdateCharacterBoxSelection` | [Rubber band character selection mark](machines/engine3d/d3-character-box-selection.md) | source | EXACT |
-| `d3_UpdateChildObjectLightCallback` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
 | `d3_UpdateConquerFlag` | [Battle flag point marker](machines/engine3d/d3-conquer-flag.md) | native | EXACT |
 | `d3_UpdateConquerFlag` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
 | `d3_UpdateDaylightPhase` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
@@ -1841,18 +1748,8 @@ Game functions cited as the source of a machine.
 | `d3_UpdateDaylightPhase` | [Daylight phase and scene lighting](machines/engine3d/d3-daylight-phase.md) | source | EXACT |
 | `d3_UpdateDaylightPhase` | [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md) | source | EXACT |
 | `d3_UpdateDaylightPhase` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
-| `d3_UpdateDirectedEmitter` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
-| `d3_UpdateDirectedEmitter` | [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md) | source | EXACT |
-| `d3_UpdateDirectedEmitter` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
-| `d3_UpdateDriftEmitter` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
-| `d3_UpdateDriftEmitter` | [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md) | source | EXACT |
-| `d3_UpdateDriftEmitter` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
-| `d3_UpdateExplosionParticles` | [Explosion fragment track](machines/engine3d/d3-explosion-particles.md) | source | EXACT |
-| `d3_UpdateFloorChunkLods` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | RELOC |
-| `d3_UpdateFloorLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
 | `d3_UpdateFloorVisibility` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
 | `d3_UpdateFreeCameraInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | native | EXACT |
-| `d3_UpdateFrustumCellVisibility` | [Scene cell tree frustum walk](machines/engine3d/d3-frustum-cell-visibility.md) | source | EXACT |
 | `d3_UpdateLensFlareParticles` | [Spark burst particles](machines/engine3d/d3-lens-flare-particles.md) | native | EXACT |
 | `d3_UpdateLightFlicker` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | EXACT |
 | `d3_UpdateLightningAndThunder` | [Lightning flash and thunder](machines/engine3d/d3-lightning-flash.md) | source | EXACT |
@@ -1861,47 +1758,18 @@ Game functions cited as the source of a machine.
 | `d3_UpdateMineExplosions` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
 | `d3_UpdateMineExplosions` | [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md) | native | EXACT |
 | `d3_UpdateMouseDragCamera` | [Right button drag latch of d3_UpdateMouseDragCamera](machines/engine3d/d3-camera-debug-drag.md) | native | EXACT |
-| `d3_UpdateNodeShadowMap` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | EXACT |
-| `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
-| `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
-| `d3_UpdateObjectCameraTransform` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
-| `d3_UpdateObjectHierarchyLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
-| `d3_UpdateObjectLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | native | RELOC |
-| `d3_UpdateObjectLighting` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | RELOC |
-| `d3_UpdateObjectLodAndLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
-| `d3_UpdateObjectLodAndLighting` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
-| `d3_UpdateObjectLodMesh` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
-| `d3_UpdateObjectShadowMaps` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
+| `d3_UpdateObjectMatrices` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | EXACT |
-| `d3_UpdateParticleSystem` | [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md) | native | EXACT |
-| `d3_UpdateParticleTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | RELOC |
-| `d3_UpdateRockDebrisParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `d3_UpdateRockDebrisParticles` | [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md) | source | EXACT |
-| `d3_UpdateScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
-| `d3_UpdateScene` | [Scene frame rate counters](machines/engine3d/d3-scene-frame-rate-counters.md) | source | EXACT |
-| `d3_UpdateScene` | [Scene update cycle (d3_UpdateScene)](machines/engine3d/d3-scene-update-cycle.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain mesh detail step](machines/engine3d/d3-floor-detail-level.md) | source | EXACT |
 | `d3_UpdateSceneDetailLevel` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateSceneLightFlickers` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | EXACT |
-| `d3_UpdateSceneObjectAnimCallback` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | native | EXACT |
-| `d3_UpdateSceneObjectAnimCallback` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | native | EXACT |
-| `d3_UpdateSceneObjectAnimCallback` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | EXACT |
-| `d3_UpdateSceneObjectAnimCallback` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | native | EXACT |
 | `d3_UpdateSceneObjectLodAndBounds` | [Object LOD and bounds refresh](machines/engine3d/d3-object-lod-bounds-refresh.md) | native | EXACT |
 | `d3_UpdateSceneObjectLodAndBounds` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | native | EXACT |
 | `d3_UpdateSceneObjectLodAndBounds` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | EXACT |
-| `d3_UpdateSceneOverlayObjects` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
 | `d3_UpdateSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | EXACT |
 | `d3_UpdateSelectionBoxCharacters` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_UpdateSelectionBoxCharacters` | [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md) | source | EXACT |
 | `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | native | RELOC |
-| `d3_UpdateSmokeParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `d3_UpdateSmokeParticles` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | EXACT |
-| `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | EXACT |
-| `d3_UpdateSoundSourcePan` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
-| `d3_UpdateSoundSourceVolume` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
-| `d3_UpdateSunRays` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | native | EXACT |
-| `d3_UpdateSunRays` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | EXACT |
 | `d3_UpdateTerrainSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | EXACT |
 | `d3_UpdateTerrainSeasonTextures` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateTextureScrollOffsets` | [Texture scroll offsets](machines/engine3d/d3-texture-scroll-offsets.md) | source | EXACT |
@@ -1909,137 +1777,261 @@ Game functions cited as the source of a machine.
 | `d3_UpdateWeatherAndSkyBlend` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateWeatherAndSkyBlend` | [Weather sky layer crossfade](machines/engine3d/d3-weather-sky-layer-crossfade.md) | source | EXACT |
 | `d3_WriteEventTable` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
-| `d3_WriteSceneNodeTree` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
-| `d3_WriteSceneNodeTree` | [Scene tree writer record types](machines/engine3d/d3-scene-node-tree-writer.md) | source | EXACT |
-| `d3d_ApplyRenderOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
-| `d3d_ApplyRenderOptions` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
+| `d3a_AdvanceObject` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | native | EXACT |
+| `d3a_AdvanceObject` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | native | EXACT |
+| `d3a_AdvanceObject` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | EXACT |
+| `d3a_AdvanceObject` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | native | EXACT |
+| `d3a_Attach` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
+| `d3a_Attach` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | source | EXACT |
+| `d3a_Attach` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | source | EXACT |
+| `d3a_Attach` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
+| `d3a_Attach` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
+| `d3a_Delete` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
+| `d3a_Delete` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
+| `d3a_Delete` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `d3a_GetNextBaseFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
+| `d3a_GetNextBaseFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
+| `d3a_UpdateDummies` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
+| `d3a_UpdateDummies` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
 | `d3d_BeginScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3d_BeginScene` | [Frame start render switches (Gold)](machines/engine3d/d3d-begin-scene-flags.md) | source | RELOC |
-| `d3d_CreateRenderDevice` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
-| `d3d_CreateRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | RELOC |
-| `d3d_ReleaseRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
+| `d3d_Close` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
+| `d3d_EnumDeviceCallback` | [GOLD Direct3D device list callback](machines/runtime/runtime-dd-device-enum.md) | native | RELOC |
+| `d3d_EnumDeviceCallback` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | RELOC |
+| `d3d_InitD3DRenderState` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
+| `d3d_InitD3DRenderState` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
+| `d3d_InitDirect3D` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
+| `d3d_InitDirect3D` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | RELOC |
+| `d3d_SetMipMaps` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | native | RELOC |
+| `d3d_SetMipMaps` | [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md) | native | RELOC |
+| `d3d_SetWBufferMode` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `d3fl_CalcDivision` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
+| `d3fl_CalcLight` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
+| `d3fl_ChangeLOD` | [GOLD floor render mode switch](machines/engine3d/d3-floor-render-mode.md) | source | RELOC |
+| `d3fl_DetermineLOD` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | RELOC |
+| `d3fl_Draw` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | native | RELOC |
+| `d3fl_Draw` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | RELOC |
+| `d3fl_ForceRedraw` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
+| `d3fl_Inflate` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
+| `d3fl_Precache` | [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md) | native | RELOC |
+| `d3fl_Precache` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
+| `d3fl_ReplaceTexture` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
+| `d3fl_SetMipMap` | [GOLD floor texture mode switch](machines/engine3d/d3-floor-texture-mode.md) | source | RELOC |
+| `d3l_AdvanceRandom` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
+| `d3l_Calc` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
+| `d3l_Calc` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
+| `d3l_CalcObject` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | native | RELOC |
+| `d3l_CalcObject` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | RELOC |
+| `d3l_CalcObjectTree` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
+| `d3l_PrepObject` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
+| `d3l_PrepObject` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
+| `d3ps_Add2DrawingQueue` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
+| `d3ps_Add2DrawingQueue` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | native | EXACT |
+| `d3ps_Add2DrawingQueue` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | native | EXACT |
+| `d3ps_CreateEmitter` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `d3ps_CreateEmitter` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
+| `d3ps_UpdEmitterBox` | [Emitter particle slot life](machines/engine3d/d3-emitter-particle-slot.md) | source | EXACT |
+| `d3ps_UpdEmitterCylinder` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
+| `d3ps_UpdEmitterCylinder` | [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md) | source | EXACT |
+| `d3ps_UpdEmitterCylinder` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
+| `d3ps_UpdEmitterSphere` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
+| `d3ps_UpdEmitterSphere` | [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md) | source | EXACT |
+| `d3ps_UpdEmitterSphere` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
+| `d3q_MarkHidden` | [Scene cell tree frustum walk](machines/engine3d/d3-frustum-cell-visibility.md) | source | EXACT |
+| `d3s_CacheGet` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
+| `d3s_CacheReturn` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
+| `d3s_CalculateHelper` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
+| `d3s_DeleteAllTextures` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
+| `d3s_Done` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | source | RELOC |
+| `d3s_Init` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
+| `d3s_Init` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | native | RELOC |
 | `d3s_ReleaseCache` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
-| `d3sm_DrawMeshTriangles` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | EXACT |
-| `d3sm_DrawMeshTriangles` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | EXACT |
-| `d3sm_GetCellMaterial` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | EXACT |
-| `d3sm_GetCellMaterial` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
-| `d3sm_GetObjectSuperMap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
-| `d3sm_GetSceneSuperMap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | EXACT |
-| `d3sm_GetSceneSuperMap` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
-| `d3snd_AcquireAmbientVoice` | [Ambient voice slot choice](machines/engine3d/d3snd-ambient-voice-slot.md) | source | EXACT |
+| `d3sky_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
+| `d3sky_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
+| `d3sky_Draw` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | EXACT |
+| `d3sky_Draw` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | EXACT |
+| `d3sky_Draw` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
+| `d3sky_Draw` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
+| `d3sky_Draw` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
+| `d3sky_DrawLayer` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
+| `d3sky_Invalidate` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | EXACT |
+| `d3sky_LayerSetFade` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | EXACT |
+| `d3snd_CalcPanning` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
+| `d3snd_CalcVolume` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
+| `d3snd_MotionUpdate` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
+| `d3snd_MotionUpdate` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_PlayAmbientVoice` | [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md) | source | EXACT |
 | `d3snd_PlayAmbientVoice` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_StopAllAmbientVoices` | [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md) | source | EXACT |
-| `d3snd_UpdateAmbientSources` | [3D engine overview](machines/engine3d/engine3d-overview.md) | native | EXACT |
-| `d3snd_UpdateAmbientSources` | [Ambient water sound sources](machines/engine3d/d3snd-ambient-water-sources.md) | native | EXACT |
-| `d3snd_UpdateAmbientSources` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | native | EXACT |
-| `d3snd_UpdateAmbientSources` | [Water probe direction state](machines/engine3d/d3snd-water-probe-slot.md) | native | EXACT |
-| `d3snd_UpdateAmbientSources` | [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md) | native | EXACT |
 | `d3snd_UpdateRainSoundTier` | [Rain sound intensity tiers](machines/engine3d/d3snd-rain-sound-tier.md) | source | EXACT |
 | `d3snd_UpdateRainSoundTier` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_UpdateRainSoundTier` | [Wind gust timer](machines/engine3d/d3snd-wind-gust-timer.md) | source | EXACT |
-| `d3snd_UpdateSoundSources` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | EXACT |
-| `d3snd_UpdateSoundSources` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_UpdateVoiceQueue` | [Queued voice playback](machines/engine3d/d3snd-voice-queue.md) | source | EXACT |
 | `d3snd_UpdateVoiceQueue` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
+| `d3sndw_Exit` | [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md) | source | EXACT |
+| `d3sndw_GetHandleForWaterSound` | [Ambient voice slot choice](machines/engine3d/d3snd-ambient-voice-slot.md) | source | EXACT |
 | `d3sndw_Init` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `d3sndw_Init` | [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md) | source | EXACT |
-| `d3sndw_Shutdown` | [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md) | source | EXACT |
+| `d3sndw_WaterUpdate` | [3D engine overview](machines/engine3d/engine3d-overview.md) | native | EXACT |
+| `d3sndw_WaterUpdate` | [Ambient water sound sources](machines/engine3d/d3snd-ambient-water-sources.md) | native | EXACT |
+| `d3sndw_WaterUpdate` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | native | EXACT |
+| `d3sndw_WaterUpdate` | [Water probe direction state](machines/engine3d/d3snd-water-probe-slot.md) | native | EXACT |
+| `d3sndw_WaterUpdate` | [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md) | native | EXACT |
+| `d3t_CameraFly` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
+| `d3t_CreateSnow` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `d3t_CreateSnow` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | EXACT |
+| `d3t_CreateSun` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
+| `d3t_FadeOutSun` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
+| `d3t_GetFreeUniverse` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
+| `d3t_PartCreateExpSpray` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | EXACT |
+| `d3t_PartUpdBlut` | [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) | source | EXACT |
+| `d3t_PartUpdExp` | [Explosion fragment track](machines/engine3d/d3-explosion-particles.md) | source | EXACT |
+| `d3t_PartUpdExpSmoke` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `d3t_PartUpdExpSmoke` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | EXACT |
+| `d3t_PartUpdExpSpray` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `d3t_PartUpdExpSpray` | [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md) | source | EXACT |
+| `d3t_PartUpdSphereFlow` | [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md) | native | EXACT |
+| `d3t_SetObject` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
+| `d3t_SetObjectDirect` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
+| `d3t_SetRain` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | EXACT |
+| `d3t_SetRain` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | EXACT |
+| `d3t_SetSnow` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | EXACT |
+| `d3t_SetSnow` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | EXACT |
+| `d3t_SetSnow` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | EXACT |
+| `d3t_Update` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
+| `d3t_Update` | [Sun rays after rain](machines/engine3d/d3-sun-rays-window.md) | source | EXACT |
+| `d3t_UpdateSnow` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | EXACT |
+| `d3t_UpdateSun` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | native | EXACT |
+| `d3t_UpdateSun` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | EXACT |
 | `dd_BeginLines` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
 | `dd_BeginLines` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `dd_BeginLines` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
+| `dd_CheckModes` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
+| `dd_Close` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
+| `dd_Close` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
+| `dd_CreateDD` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | source | RELOC |
 | `dd_EndLines` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
-| `dd_EnumDevicesCallback` | [GOLD Direct3D device list callback](machines/runtime/runtime-dd-device-enum.md) | native | RELOC |
-| `dd_EnumDevicesCallback` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | RELOC |
-| `dd_EnumDriversCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
-| `dd_EnumerateDisplayModes` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
 | `dd_EnumVideoModesCallback` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
-| `dd_InitDisplayMode` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
-| `dd_InitDisplayMode` | [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md) | source | RELOC |
+| `dd_EraseBack` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
+| `dd_EraseBack` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
+| `dd_Flip` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
+| `dd_Flip` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | native | RELOC |
+| `dd_Flip` | [Present by display mode (GOLD)](machines/engine3d/dd-gold-present-dispatch.md) | native | RELOC |
+| `dd_Init` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
+| `dd_Init` | [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md) | source | RELOC |
 | `dd_Line` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
-| `dd_LockDrawingBuffer` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
-| `dd_LockDrawingBuffer` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
-| `dd_LockDrawingBufferWithWait` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
-| `dd_LockPrimarySurface` | [GOLD primary surface lock with restore](machines/runtime/runtime-dd-surface-lock-retry.md) | source | RELOC |
-| `dd_LockPrimarySurface` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | RELOC |
-| `dd_PresentDrawingBuffer` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
-| `dd_PresentDrawingBuffer` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | native | RELOC |
-| `dd_PresentDrawingBuffer` | [Present by display mode (GOLD)](machines/engine3d/dd-gold-present-dispatch.md) | native | RELOC |
-| `dd_ReleaseDisplayResources` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
-| `dd_ReleaseDisplayResources` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
-| `dd_RestoreAllSurfacesIfActive` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
-| `dd_SelectDeviceDialogProc` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
-| `dd_SelectDeviceDialogProc` | [Display device selection dialog (Gold)](machines/engine3d/dd-select-device-dialog.md) | source | RELOC |
-| `dd_SelectDirectDrawDriver` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | source | RELOC |
-| `dd_UnlockDrawingBuffer` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
-| `DispatchLogOutput` | [Log output sink selection](machines/runtime/runtime-err-log-output-sinks.md) | source | EXACT |
-| `DumpErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
-| `ecmd_RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
-| `ecmd_RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
-| `ecmd_SetBlocked` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
-| `ecmd_SetTransient` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
-| `ecmd_SetTransient` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
+| `dd_Line` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | EXACT |
+| `dd_LockSurface` | [GOLD primary surface lock with restore](machines/runtime/runtime-dd-surface-lock-retry.md) | source | RELOC |
+| `dd_LockSurface` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | RELOC |
+| `dd_LockSurfaceFlags` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dd_LockSurfaceFlags` | [Surface lock with lost surface recovery (GOLD)](machines/engine3d/dd-gold-surface-lock-retry.md) | source | RELOC |
+| `dd_Restore` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
+| `dd_SelDevDlgProc` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
+| `dd_SelDevDlgProc` | [Display device selection dialog (Gold)](machines/engine3d/dd-select-device-dialog.md) | source | RELOC |
+| `dd_StartDrawing` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dd_StartDrawing` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
+| `dd_StartDrawingNoSysLock` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dd_StopDrawing` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dl1quant` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
+| `dl1quant` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | EXACT |
+| `DrawPolys_D3D` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NO_SOURCE |
+| `DrawPolys_D3D` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | NO_SOURCE |
+| `ecmd_AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
+| `ecmd_AttachAnim` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
+| `ecmd_AttachAnimLooped` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
+| `ecmd_AttachAnimLoopedToAllHelper` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
+| `ecmd_PreloadAnim` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
+| `ecmd_PreloadAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `ecmd_SetBlocked` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
+| `ecmd_SetTransient` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
+| `ecmd_SetTransient` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `ecmd_Sleep` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `ecmd_Sleep` | [Script engine command call](machines/events/script-command-call.md) | source | EXACT |
 | `EmitCrashModuleLine` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | EXACT |
+| `err_Close` | [Log and error handler lifecycle](machines/runtime/runtime-err-handler-lifecycle.md) | source | EXACT |
+| `err_CrashHandler` | [Unhandled exception crash dump](machines/runtime/runtime-err-crash-dump.md) | source | EXACT |
+| `err_DoLog` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
+| `err_DoMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
+| `err_DoOut` | [Log output sink selection](machines/runtime/runtime-err-log-output-sinks.md) | source | EXACT |
+| `err_Inform` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
+| `err_Init` | [Log and error handler lifecycle](machines/runtime/runtime-err-handler-lifecycle.md) | source | EXACT |
 | `eval_ObjektPreis2Credits` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `eval_ObjektPreis2Credits` | [Object base price cache](machines/game-rules/objekt-price-cache.md) | source | EXACT |
-| `evt_CallScriptFunction` | [Script start line](machines/events/script-run-line.md) | native | EXACT |
 | `evt_ClearScriptFlowState` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
-| `evt_CloseAllScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `evt_EnterFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
 | `evt_EnterFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
-| `evt_EvaluateExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | EXACT |
-| `evt_EvaluateExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | EXACT |
 | `evt_ExecuteCommand` | [Script engine command call](machines/events/script-command-call.md) | source | EXACT |
-| `evt_ExecuteStatements` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `evt_ExecuteStatements` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
-| `evt_ExecuteStatements` | [Script statement interpreter](machines/events/script-statement-dispatch.md) | source | EXACT |
-| `evt_InitScriptEngine` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
-| `evt_InitScriptEngine` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | native | EXACT |
-| `evt_InitScriptEngine` | [Event scripts overview](machines/events/events-overview.md) | native | EXACT |
-| `evt_InitScriptEngine` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | EXACT |
-| `evt_InitScriptEngine` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | EXACT |
-| `evt_InvokeExternalCommand` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `evt_InvokeExternalCommand` | [Script engine command call](machines/events/script-command-call.md) | source | EXACT |
-| `evt_ParseVariableAssignment` | [Script variable statement](machines/events/script-variable-assignment.md) | source | EXACT |
-| `evt_ParseWhile` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
-| `evt_PopCallFrame` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
-| `evt_RequestScriptExit` | [Ending waiting gfx scripts](machines/cutscenes/cut-evt-script-exit.md) | source | EXACT |
-| `evt_RequestScriptExit` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `evt_RequestScriptExit` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
+| `evt_ExecuteScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ExecuteScript` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
+| `evt_ExecuteScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ExitFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
+| `evt_ExitScript` | [Ending waiting gfx scripts](machines/cutscenes/cut-evt-script-exit.md) | source | EXACT |
+| `evt_ExitScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ExitScript` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
+| `evt_FreeAllScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_Open` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
+| `evt_Open` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | native | EXACT |
+| `evt_Open` | [Event scripts overview](machines/events/events-overview.md) | native | EXACT |
+| `evt_Open` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | EXACT |
+| `evt_Open` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | EXACT |
+| `evt_ParseCommandline` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
+| `evt_ParseCommandline` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
+| `evt_ParseExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | EXACT |
+| `evt_ParseExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | EXACT |
+| `evt_ParseLine` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ParseLine` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
+| `evt_ParseLine` | [Script statement interpreter](machines/events/script-statement-dispatch.md) | source | EXACT |
+| `evt_ProcessElse` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
+| `evt_ProcessSymbol` | [Script variable statement](machines/events/script-variable-assignment.md) | source | EXACT |
+| `evt_ProcessWhile` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
+| `evt_ReenterCommand` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `evt_ReenterCommand` | [Script engine command call](machines/events/script-command-call.md) | source | EXACT |
 | `evt_ReturnFromFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | EXACT |
 | `evt_ReturnFromFunction` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
-| `evt_RunGfxScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `evt_RunGfxScript` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `evt_RunScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `evt_RunScript` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `evt_RunScript` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
-| `evt_RunScriptLine` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
-| `evt_RunScriptLine` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
+| `evt_RunScriptWithCommandline` | [Script start line](machines/events/script-run-line.md) | native | EXACT |
 | `evt_SetScriptFlowState1` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `evt_SetScriptFlowState2` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `evt_StartGfxScript` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `evt_StartShopIntroScript` | [Event scripts overview](machines/events/events-overview.md) | source | EXACT |
 | `evt_StartShopIntroScript` | [Shop greeting script start](machines/events/shop-intro-script-start.md) | source | EXACT |
-| `evt_TrySkipIfFalseBlock` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | EXACT |
-| `EvtSensenmann` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
-| `EvtSensenmann` | [Sensenmann (grim reaper) event](machines/engine3d/evt-sensenmann.md) | source | EXACT |
 | `Exit` | [Server thread lifecycle (Init, Exit)](machines/server/server-thread-lifecycle.md) | source | EXACT |
-| `FadeMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
-| `FadeMasterVolume` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `FloorEntry2Type` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | EXACT |
+| `FloorEntry2Type` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | EXACT |
+| `FloorEntry2Type` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
+| `fltx_CacheFind` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
+| `fltx_CacheGet` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
+| `fltx_CacheGetFree` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
+| `fltx_CacheInvalidate` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
+| `fltx_Init` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
+| `FreeObjectMemory` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | EXACT |
+| `FreeObjectMemory` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
+| `FreeOneLOD` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
+| `FreeOneLOD` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | EXACT |
+| `FreeOneLOD` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `FreeVideoListNode` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `GetDebugRecordByIndex` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | EXACT |
+| `GetTag` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
+| `gfx_CreateSurface` | [Surface creation by storage flags and pixel format](machines/ui/ui-gfx-create-surface.md) | native | EXACT |
+| `gfx_CreateSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
+| `gfx_GetBMPData` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | source | EXACT |
+| `gfx_GetBMPData` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `gfx_LockSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `gfx_LockSurface` | [UI surface lock state](machines/ui/ui-d2-surface-lock.md) | source | EXACT |
+| `gfx_Plot` | [Surface pixel write by bit depth](machines/ui/ui-surface-pixel-write.md) | source | EXACT |
+| `gfx_Plot` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `gfx_UnlockSurface` | [UI surface lock state](machines/ui/ui-d2-surface-lock.md) | source | EXACT |
 | `gm_AddObjekt` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_AddTime` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `gm_AddTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `gm_AddTime` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
 | `gm_AdjustProductionShare` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `gm_AdjustProductionShare` | [Production share adjust](machines/game-rules/production-share-adjust.md) | source | EXACT |
-| `gm_AdvanceDiceStage` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `gm_AdvanceGameClock` | [Game clock advance](machines/game-rules/game-clock-advance.md) | source | EXACT |
 | `gm_AdvanceGameClock` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_AdvanceHistoricalEntry` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
@@ -2082,13 +2074,9 @@ Game functions cited as the source of a machine.
 | `gm_AllocSpieler` | [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) | source | EXACT |
 | `gm_AllocSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
 | `gm_AllocSpieler` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
-| `gm_ApplyEntityPercentCredit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_ApplyEntityPercentDebit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_ApplyFaithLaw` | [Faith law tick](machines/game-rules/faith-law-tick.md) | source | EXACT |
-| `gm_ApplyOfficePercentCredit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_ApplyRandomEntityDefect` | [Entity defect levels](machines/game-rules/entity-defect-flags.md) | source | EXACT |
 | `gm_ApplyRandomEntityDefect` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
-| `gm_ApplyType16PercentDebit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_ApplyWealthPercentCredit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_ApplyWealthPercentDebit` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_AssignBuildingOwner` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
@@ -2101,7 +2089,6 @@ Game functions cited as the source of a machine.
 | `gm_BeginPlayerTurn` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | EXACT |
 | `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | EXACT |
 | `gm_BindBuildingSceneObjects` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
-| `gm_BoostRandomBuildingLevel` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_CalcProzessBasePenalty` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | source | EXACT |
 | `gm_CalcTrialTortureRounds` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | EXACT |
 | `gm_CanCourtEntity` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | EXACT |
@@ -2126,7 +2113,6 @@ Game functions cited as the source of a machine.
 | `gm_ComputeCannonShot` | [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) | source | EXACT |
 | `gm_ComputeCannonShot` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
 | `gm_ConsumeRandomEntitySlotBit` | [Entity defect levels](machines/game-rules/entity-defect-flags.md) | source | EXACT |
-| `gm_DamageRandomBuilding` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_DaytimeMinutesBetween` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | UNKNOWN |
 | `gm_DealInitialCards` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_DestroyAmbientAnimal` | [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) | source | EXACT |
@@ -2139,28 +2125,26 @@ Game functions cited as the source of a machine.
 | `gm_DispatchDebugMode` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `gm_DispatchDebugSubsystemKeys` | [Debug subsystem toggles](machines/game-rules/debug-subsystem-toggles.md) | source | EXACT |
 | `gm_DispatchDisasterCommand` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_DispatchEntityMessage` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_DispatchVerhoerAction` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_DrawCard` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_EnableDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
-| `gm_EntityTurnEventHandlers` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | native | UNKNOWN |
-| `gm_EntityTurnEventHandlers` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | native | UNKNOWN |
 | `gm_EvaluateCardGameBoard` | [Card game AI hand rating](machines/game-rules/card-game-ai-hand-rating.md) | native | EXACT |
-| `gm_ExecuteDiceStage` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `gm_ExecZunftAufruhr` | [Guild unrest (Aufruhr)](machines/offices/amt-zunft-aufruhr.md) | source | EXACT |
 | `gm_ExecZunftAufruhr` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `gm_ExecZunftPreismanipulation` | [Guild price manipulation](machines/offices/amt-zunft-preismanipulation.md) | source | EXACT |
 | `gm_ExecZunftPreismanipulation` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
+| `gm_ff_Objekt` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
+| `gm_ff_Objekt` | [gm_ff_Objekt filter tag dispatcher](machines/game-core/gm-objekt-query-filter-args.md) | source | EXACT |
+| `gm_ff_Objekt` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | EXACT |
+| `gm_ff_Objekt` | [Object query filter setup](machines/game-rules/object-query-setup.md) | source | EXACT |
 | `gm_FindAndReserveEntity` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
 | `gm_FindCardRankGroup` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | source | EXACT |
 | `gm_FindFallbackPublicBuilding` | [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) | source | EXACT |
 | `gm_FindNextFilteredEntity` | [Building filter search iterator](machines/game-core/gm-gebaeude-filter-search.md) | source | EXACT |
 | `gm_FindRichestEntity` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | EXACT |
 | `gm_FindRichestEntity` | [Richest person cache](machines/game-rules/richest-person-cache.md) | native | EXACT |
+| `gm_fn_Objekt` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | EXACT |
+| `gm_fn_Objekt` | [Object query traversal stack](machines/game-core/gm-objekt-query-traversal.md) | source | EXACT |
 | `gm_FreeGebaeude` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
 | `gm_FreeGebaeude` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_FreeGebaeude` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
@@ -2193,15 +2177,9 @@ Game functions cited as the source of a machine.
 | `gm_HandleDebitPercentMsg` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_HandleDrainTargetAP` | [Interrogate someone privilege (drain target points)](machines/game-rules/drain-target-ap-action.md) | source | EXACT |
 | `gm_HandleDrainTargetApPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleDrainWorkerHealthMsg` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleDuelChallengeCommand` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleEntityMsg06` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
 | `gm_HandleEntityMsg08` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleEntityMsg0c` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleEntityMsg17` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleEntityMsg18` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleEntityMsg26` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleEntityMsg38` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleErpressung` | [Erpressung (blackmail) confirmation dialog](machines/ui/ui-d2-erpressung-victim-dialog.md) | source | EXACT |
 | `gm_HandleFriedenStiften` | [Frieden stiften action](machines/game-rules/frieden-stiften-action.md) | source | EXACT |
 | `gm_HandleFriedenStiftenPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
@@ -2218,56 +2196,13 @@ Game functions cited as the source of a machine.
 | `gm_HandleKerkermeisterSecondaryPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
 | `gm_HandleLeisureBuildingStockEvent` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_HandleLoanCapRank6Privilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | EXACT |
-| `gm_HandleLocalTransportTheft` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleLoesegeld` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
-| `gm_HandleLoesegeld` | [Loesegeld ransom action](machines/game-rules/loesegeld-action.md) | source | EXACT |
-| `gm_HandleLostLongDistanceTransport` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg00DebitWealth` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg01DebitWealth` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg02PayOfficeHolder` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg03DebitWealth` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg04DebitWealth` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg0aGrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg0bGrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg0dGrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg0eGrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg11GrantBonus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg14FineEntity` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg15BoostFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg16BoostFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg19GrantBonusAndFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg1aDropFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg1bDropFavor` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
-| `gm_HandleMsg1eDamageWorker` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg1fDrainHealth` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg20SpendActionPts` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg21ModifyHealth` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg24FineWorkshop` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg24PostHandlungNews` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg27PostTradeNews` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg2aSendAction31` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg2cPostWorkerNews` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_HandleMsg2eSendAction4a` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg30DamageWorker` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg32DeductGood` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg33DeductBuildingGood` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg39DebitWealth` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg3aBoostSkill` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg3bReduceSkill` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg3eGrantBonus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg3fCheckState` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg40ConsumeSlotBit` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg41ClearSickness` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsg42PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsg43PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsg44PostNews` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleMsgGrantPercentWealth` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleMsgReturnUnsupported` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleOffice0x0bPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleOfficeAppealPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleOfficeIncomePrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleOfficeSupportPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
-| `gm_HandlePostSpouseSeasonMsg` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandlePrimaryLawPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandlePrivilege24` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandlePrivilege25` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
@@ -2287,7 +2222,6 @@ Game functions cited as the source of a machine.
 | `gm_HandleSkill3Rank5Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleSpionageDurationPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleStaffRiot` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
-| `gm_HandleStenchFavorLoss` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_HandleTrialImmunityPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | EXACT |
 | `gm_HandleUnterschlagungPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | EXACT |
 | `gm_HandleVerhoer` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
@@ -2304,7 +2238,6 @@ Game functions cited as the source of a machine.
 | `gm_InitDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
 | `gm_InitObjektHersteller` | [gm_Open load sequence](machines/game-core/gm-open-load-sequence.md) | source | EXACT |
 | `gm_InitWeatherWave` | [Daily weather roll](machines/game-rules/weather-day.md) | source | EXACT |
-| `gm_IsDiceStageValid` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | EXACT |
 | `gm_IsNpcEntityState` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
@@ -2318,11 +2251,8 @@ Game functions cited as the source of a machine.
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
 | `gm_LoadHistoricalTable` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
 | `gm_NextCyclicShuffledIndex` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | EXACT |
-| `gm_NextEntityQueryMatch` | [gm_QueryEntities object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | EXACT |
-| `gm_NextEntityQueryMatch` | [Object query traversal stack](machines/game-core/gm-objekt-query-traversal.md) | source | EXACT |
-| `gm_NextQueryItemMatch` | [gm_QueryEntities object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | UNKNOWN |
+| `gm_NextQueryItemMatch` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | UNKNOWN |
 | `gm_NextRandMod` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
-| `gm_NotifyEntityEventTarget` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
 | `gm_NotifyGeburt` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [Market availability refresh (gm_ObjectsAvailble)](machines/game-core/gm-market-availability-refresh.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [Market availability refresh (gm_ObjectsAvailble)](machines/game-core/gm-market-availability-refresh.md) | source | EXACT |
@@ -2331,13 +2261,7 @@ Game functions cited as the source of a machine.
 | `gm_Open` | [gm_Open load sequence](machines/game-core/gm-open-load-sequence.md) | source | EXACT |
 | `gm_Open` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
 | `gm_PackGameTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
-| `gm_ParsePlagueCommand` | [Chronicle command line](machines/events/history-command-dispatch.md) | native | EXACT |
-| `gm_PostRepairBuildingMessage` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_PrivilegeHandlers` | [Privileg handler dispatch](machines/game-rules/privilege-dispatch.md) | native | UNKNOWN |
-| `gm_QueryEntities` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
-| `gm_QueryEntities` | [gm_QueryEntities filter tag dispatcher](machines/game-core/gm-objekt-query-filter-args.md) | source | EXACT |
-| `gm_QueryEntities` | [gm_QueryEntities object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | EXACT |
-| `gm_QueryEntities` | [Object query filter setup](machines/game-rules/object-query-setup.md) | source | EXACT |
 | `gm_RemoveLinkedNodeById` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_RemoveObjectByType` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_ReplaceCardSlot` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
@@ -2370,22 +2294,16 @@ Game functions cited as the source of a machine.
 | `gm_RunRoundUpdate` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
 | `gm_RunRoundUpdate` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `gm_RunRoundUpdate` | [Verhoer (interrogation) action](machines/game-rules/verhoer-action.md) | source | EXACT |
-| `gm_SabotageHandlungItem` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
-| `gm_SabotageHandlungShipment` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
 | `gm_SearchStruct` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_SelectEntityHeadSet` | [Characters overview](machines/characters/characters-overview.md) | native | EXACT |
 | `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | EXACT |
 | `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | EXACT |
 | `gm_SendPlayerMorningEvents` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `gm_SendRandomTurnEvents` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
 | `gm_SetBuildingWorkerLimits` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
-| `gm_SetupDiceGame` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
-| `gm_SetupDiceGame` | [Tavern deal direction bias](machines/game-rules/wirtshaus-offer-direction.md) | source | EXACT |
 | `gm_SetupEntityQuery` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
 | `gm_SimulatePoliticians` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
-| `gm_SimulateWirtshaus` | [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md) | native | EXACT |
 | `gm_StartFilteredEntitySearch` | [Building filter search iterator](machines/game-core/gm-gebaeude-filter-search.md) | source | EXACT |
 | `gm_StartFilteredEntitySearch` | [Building filter tag dispatcher](machines/game-core/gm-gebaeude-filter-args.md) | source | EXACT |
 | `gm_StartGroundCollectAction` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | source | EXACT |
@@ -2404,10 +2322,6 @@ Game functions cited as the source of a machine.
 | `gm_TickStampedItems` | [Timed special object expiry](machines/game-rules/timed-object-expiry.md) | source | EXACT |
 | `gm_TransferDynastyEstate` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
 | `gm_TransferEntityBuildings` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
-| `gm_TryAutoUpgradeBuildingSlots` | [AI building slot upgrade](machines/game-rules/ai-slot-upgrade.md) | source | EXACT |
-| `gm_TryAutoUpgradeBuildingSlots` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
-| `gm_TryAutoUpgradeBuildingSlots` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
-| `gm_TryAutoUpgradeBuildingSlots` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
 | `gm_TryRecordCrime` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | EXACT |
 | `gm_TryRecordCrime` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | EXACT |
 | `gm_TryRecordCrime` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
@@ -2431,8 +2345,6 @@ Game functions cited as the source of a machine.
 | `gm_UpdateBuildingSubsidies` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
 | `gm_UpdateCityEconomyStats` | [City population drift](machines/game-rules/city-population.md) | native | EXACT |
 | `gm_UpdateCityStats` | [City population drift](machines/game-rules/city-population.md) | source | EXACT |
-| `gm_UpdateDiceGameState` | [Tavern dice game state](machines/game-rules/dice-game-state.md) | source | EXACT |
-| `gm_UpdateDiceGameState` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | EXACT |
 | `gm_UpdateDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | native | EXACT |
 | `gm_UpdateEconomyStats` | [City population drift](machines/game-rules/city-population.md) | source | EXACT |
 | `gm_UpdateEconomyStats` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
@@ -2494,6 +2406,31 @@ Game functions cited as the source of a machine.
 | `gv_UpdateGraveyardPlots` | [Grave plot upkeep decision](machines/crafts/graveyard-plot-round-update.md) | native | EXACT |
 | `gv_UpdateGraveyardPlots` | [Graveyard (Friedhof) plot upkeep pass](machines/crafts/graveyard-round-update.md) | native | EXACT |
 | `gv_UpdateGraveyardPlots` | [Graveyard upkeep command throttle](machines/crafts/graveyard-command-batch.md) | native | EXACT |
+| `HandleKeys` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | native | EXACT |
+| `HandleKeys` | [Debug render hotkeys](machines/engine3d/d3-debug-camera-hotkeys.md) | native | EXACT |
+| `HandleKeys` | [Debug shadow switch cycle](machines/engine3d/d3-debug-shadow-toggle.md) | native | EXACT |
+| `hchk_BestesWirtshaus` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_Bischof` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_Buergermeister` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_Geld` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_ReichsterEinwohner` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndAmtsperson` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndAmtsperson` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndAmtstraeger` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndAmtstraeger` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndAmtstraegerin` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndAmtstraegerin` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndGildenmeister` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndGildenmeister` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndHandelsherr` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndHandelsherr` | [One of the five richest](machines/events/history-top-five-pick.md) | source | EXACT |
+| `hchk_RndKirchenberuf` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndKirchenberuf` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
+| `hchk_RndNPCEinwohner` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndReich` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_RndReich` | [One of the five richest](machines/events/history-top-five-pick.md) | source | EXACT |
+| `hchk_RndSpieler` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
+| `hchk_Stadtkasse` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
 | `he_AbortActionIfFlag2` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | EXACT |
 | `he_AcceptDeathPactPayment` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | source | EXACT |
 | `he_AcceptDeathPactPayment` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
@@ -2505,19 +2442,28 @@ Game functions cited as the source of a machine.
 | `he_AllocBuildingDamageEvent` | [Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)](machines/actions/action-building-damage-event.md) | source | EXACT |
 | `he_AllocDailyCouncilEvent` | [Daily office candidate event (action 0x86)](machines/actions/action-daily-council-event.md) | source | EXACT |
 | `he_AllocDiePlayer` | [Player character death animation, action 0x71](machines/actions/action-death-animation.md) | source | EXACT |
+| `he_AllocDunkleEcke` | [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md) | source | EXACT |
+| `he_AllocDunkleEcke` | [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md) | source | EXACT |
+| `he_AllocGebVerkaufen` | [Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](machines/actions/action-building-offer.md) | source | EXACT |
+| `he_AllocGeliebte` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | EXACT |
+| `he_AllocGeliebte` | [Geliebte: create decision (kind 0x6f)](machines/actions/he-start-alloc-geliebte.md) | source | EXACT |
+| `he_AllocHelpSupervisor` | [Event 0x83: profession help text queue](machines/actions/action-event-0x83-text-queue.md) | source | EXACT |
 | `he_AllocKillPlayer` | [Character death (kind 0x72)](machines/actions/action-character-death.md) | source | EXACT |
 | `he_AllocKredit` | [Kredit (loan) action](machines/actions/action-kredit.md) | source | EXACT |
 | `he_AllocLevelTraining` | [Berufsausbildung (vocational training), kind 0x5e (HE_BERUFSAUSBILDUNG)](machines/actions/action-level-training.md) | source | EXACT |
+| `he_AllocMeisterBestanden` | [Meisterpruefung passed diploma (action 0x26)](machines/actions/action-meisterpruefung-passed.md) | source | EXACT |
+| `he_AllocMeisterBestanden` | [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) | source | EXACT |
 | `he_AllocPlagueEvent` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | EXACT |
 | `he_AllocPredigt` | [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) | source | EXACT |
 | `he_AllocProduktion` | [Produktion (workshop production) action](machines/actions/action-produktion.md) | source | EXACT |
-| `he_AllocPruegelAction` | [Pruegel (hired beating) action](machines/actions/action-pruegel.md) | source | EXACT |
+| `he_AllocPruegel` | [Pruegel (hired beating) action](machines/actions/action-pruegel.md) | source | EXACT |
 | `he_AllocRndGeselle` | [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) | source | EXACT |
+| `he_AllocSabotage` | [Sabotage action](machines/actions/action-sabotage.md) | source | EXACT |
 | `he_AllocSellObjekt` | [Mercenary plunder action, kind 0x57](machines/actions/action-0x57-soeldner-pluendern.md) | source | EXACT |
+| `he_AllocStreife` | [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) | source | EXACT |
 | `he_AllocTransport` | [Transport action (kind 0x0f)](machines/actions/he-run-transport.md) | source | EXACT |
 | `he_AssignActionSlot` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | native | EXACT |
 | `he_AssignActionSlot` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | native | EXACT |
-| `he_BroadcastLeaderboard` | [Action 0x79: periodic player ranking broadcast](machines/actions/action-0x79-leaderboard.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Abbau (mining) action](machines/actions/action-abbau.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) | source | EXACT |
 | `he_CancelInvalidBuildingAction` | [Action 0x27 (HE_GELDBOTE) money messenger](machines/actions/action-0x27-geldbote.md) | source | EXACT |
@@ -2595,7 +2541,6 @@ Game functions cited as the source of a machine.
 | `he_HandleBeweiseSichtenRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
 | `he_HandleDeathPactPrompt` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
 | `he_HandleDivorceRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
-| `he_HandleEntlassen` | [Entlassen (dismiss worker) action](machines/actions/action-entlassen.md) | source | EXACT |
 | `he_HandleErpressungRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
 | `he_HandleExpelWorkersRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
 | `he_HandleMedicusRequest` | [Action request handlers: query and execute modes](machines/actions/action-request-mode-dispatch.md) | source | EXACT |
@@ -2613,8 +2558,6 @@ Game functions cited as the source of a machine.
 | `he_InitAction0x7c` | [Watch for Meisterpruefung (master's exam) readiness, kind 0x7c](machines/actions/action-entity-fatigue.md) | source | EXACT |
 | `he_InitAngriff` | [Angriff (attack on a building) action (kind 0x49)](machines/actions/action-angriff.md) | source | EXACT |
 | `he_InitDuellIntro` | [Duell prompt popup, kind 0x46 (HE_BELEIDIGUNG_MSG)](machines/actions/action-duell-intro.md) | source | EXACT |
-| `he_InitDunkleEcke` | [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md) | source | EXACT |
-| `he_InitDunkleEcke` | [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md) | source | EXACT |
 | `he_InitEntlassen` | [Entlassen (dismiss worker) action](machines/actions/action-entlassen.md) | source | EXACT |
 | `he_InitEvent053` | [Event 0x53 (HE_EVT_STADTFEST, town festival): money for the dynasties](machines/actions/action-event-053.md) | source | EXACT |
 | `he_InitEvent0x84Rumors` | [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) | source | EXACT |
@@ -2622,8 +2565,6 @@ Game functions cited as the source of a machine.
 | `he_InitInvitation` | [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) | source | EXACT |
 | `he_InitMeisterpruefDialog` | [Beteiligung (share in a venture): offer, kind 0x55 (HE_EVT_BETEILIGUNG_MSG)](machines/actions/action-meisterpruefung-exam.md) | source | EXACT |
 | `he_InitMeisterpruefungNotice` | [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) | source | EXACT |
-| `he_InitMeisterpruefungPassed` | [Meisterpruefung passed diploma (action 0x26)](machines/actions/action-meisterpruefung-passed.md) | source | EXACT |
-| `he_InitMeisterpruefungPassed` | [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) | source | EXACT |
 | `he_InitOfficeAudit` | [Office audit event (action 125)](machines/actions/action-office-audit.md) | source | EXACT |
 | `he_InitPoliticians` | [Politicians simulation (action 122)](machines/actions/action-politicians.md) | source | EXACT |
 | `he_InitRaubzug` | [Raubzug (robbery raid) action](machines/actions/action-raubzug.md) | source | EXACT |
@@ -2631,20 +2572,17 @@ Game functions cited as the source of a machine.
 | `he_InitSchutzgeld` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | source | EXACT |
 | `he_InitSimKrankheiten` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
 | `he_InitSimulateWirtshaus` | [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md) | source | EXACT |
-| `he_InitStreife` | [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) | source | EXACT |
 | `he_NotifyContractDefault` | [Graveyard (Friedhof) plot upkeep pass](machines/crafts/graveyard-round-update.md) | source | EXACT |
 | `he_NotifyHauchDesVerfalls` | [Hauch des Verfalls (breath of decay) action](machines/actions/action-hauch-des-verfalls.md) | source | EXACT |
 | `he_NotifyHeimsuchung` | [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) | source | EXACT |
-| `he_OpenProfessionHelpEvents` | [Event 0x83: profession help text queue](machines/actions/action-event-0x83-text-queue.md) | source | EXACT |
 | `he_ProcessTradeCartRoute` | [Trade cart route step](machines/actions/action-trade-cart-route-step.md) | native | EXACT |
 | `he_RedirectStreifeSelection` | [Streife (patrol) selection redirect scan](machines/actions/action-streife-redirect-scan.md) | native | EXACT |
-| `he_RegisterHandler` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
+| `he_Register` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_ResetActionEndTime` | [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md) | source | EXACT |
 | `he_RunAbbau` | [Abbau (mining) action](machines/actions/action-abbau.md) | source | EXACT |
 | `he_RunAction0x0c` | [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) | source | EXACT |
 | `he_RunAction0x17` | [Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](machines/actions/action-0x17-geheim-treffen.md) | source | EXACT |
 | `he_RunAction0x27` | [Action 0x27 (HE_GELDBOTE) money messenger](machines/actions/action-0x27-geldbote.md) | source | EXACT |
-| `he_RunAction0x2c` | [Action 0x2c (HE_PROZESS) court trial filing](machines/actions/action-0x2c-prozess.md) | source | EXACT |
 | `he_RunAction0x42EntityMsg` | [Action 0x42 (HE_RANDOM_EVENT) delayed entity message](machines/actions/action-0x42-random-event.md) | source | EXACT |
 | `he_RunAction0x52` | [Action 0x52 (HE_EVT_KOMMENTARE) 24 hour marker](machines/actions/action-0x52-evt-kommentare.md) | source | EXACT |
 | `he_RunAction0x5a` | [Action 0x5a (HE_ESKORTE_VERHINDERN) 96 hour marker](machines/actions/action-0x5a-eskorte-verhindern.md) | source | EXACT |
@@ -2665,12 +2603,15 @@ Game functions cited as the source of a machine.
 | `he_RunAngriff` | [Angriff (attack on a building) action (kind 0x49)](machines/actions/action-angriff.md) | native | EXACT |
 | `he_RunApTraitAction` | [Studium (university study), kind 0x5f (HE_UNI)](machines/actions/action-ap-trait.md) | source | EXACT |
 | `he_RunApTraitAction` | [Studium (university study): day counter (+0xba)](machines/actions/action-ap-trait-rounds.md) | source | EXACT |
+| `he_RunArbeiterEinstellen` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
+| `he_RunArbeiterEinstellen` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
 | `he_RunAssassinAction` | [Assassin action (kind 0x99)](machines/actions/action-assassin.md) | source | EXACT |
-| `he_RunBardeEvent` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
-| `he_RunBardeEvent` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
-| `he_RunBardeEvent` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
+| `he_RunBarde` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
+| `he_RunBarde` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
+| `he_RunBarde` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | EXACT |
 | `he_RunBefoerdern` | [Befoerdern (promote worker) action (kind 0x32)](machines/actions/action-befoerdern.md) | source | EXACT |
 | `he_RunBetriebsPruefung` | [Betriebspruefung (business inspection) action (kind 0x64)](machines/actions/action-betriebs-pruefung.md) | source | EXACT |
+| `he_RunBroadcast` | [Action 0x79: periodic player ranking broadcast](machines/actions/action-0x79-leaderboard.md) | source | EXACT |
 | `he_RunBuildingDamageEvent` | [Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)](machines/actions/action-building-damage-event.md) | source | EXACT |
 | `he_RunBuildingExpansion` | [Build storage slots in a building (kind 0x12)](machines/actions/action-building-expansion.md) | source | EXACT |
 | `he_RunBuildingOfferAction` | [Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](machines/actions/action-building-offer.md) | source | EXACT |
@@ -2681,12 +2622,8 @@ Game functions cited as the source of a machine.
 | `he_RunChildBirth` | [Pregnancy counter (+0xac in state 1)](machines/actions/action-child-birth-gestation.md) | native | EXACT |
 | `he_RunCityPopulationEvent` | [Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population](machines/actions/action-city-population-event.md) | native | EXACT |
 | `he_RunCountdownAction` | [Countdown action, kind 0x80](machines/actions/action-countdown.md) | source | EXACT |
-| `he_RunCourtship` | [Courtship step counter](machines/actions/action-courtship-steps.md) | native | EXACT |
-| `he_RunCourtship` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | native | EXACT |
 | `he_RunDailyCouncilEvent` | [Daily office candidate event (action 0x86)](machines/actions/action-daily-council-event.md) | source | EXACT |
 | `he_RunDailyCouncilEvent` | [Office candidate spawn slot](machines/actions/action-daily-council-candidate-slot.md) | source | EXACT |
-| `he_RunDailyRoutine` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
-| `he_RunDailyRoutine` | [Daily staff routine (HE_SIM_PERSONAL), action 0x3a](machines/actions/action-daily-routine.md) | native | EXACT |
 | `he_RunDeathAnimation` | [Player character death animation, action 0x71](machines/actions/action-death-animation.md) | source | EXACT |
 | `he_RunDeathPact` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | native | EXACT |
 | `he_RunDeathPactCollection` | [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) | source | EXACT |
@@ -2698,70 +2635,77 @@ Game functions cited as the source of a machine.
 | `he_RunDunkleEcke` | [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md) | native | EXACT |
 | `he_RunDunkleEcke` | [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md) | native | EXACT |
 | `he_RunEinbruch` | [Einbruch (burglary) action, kind 0x3f (HE_EINBRUCH)](machines/actions/action-einbruch.md) | native | EXACT |
-| `he_RunElectionCampaign` | [Stammtisch (regulars' table) campaign meeting, kind 42](machines/actions/action-election-campaign.md) | source | EXACT |
 | `he_RunEntfuehren` | [Entfuehren (kidnapping) action, kind 0x3c](machines/actions/action-entfuehren.md) | source | EXACT |
 | `he_RunEntfuehrungHostage` | [Entfuehrung hostage (held kidnap victim) action, kind 0x3d](machines/actions/action-entfuehrung-hostage.md) | native | EXACT |
 | `he_RunEntityFatigue` | [Watch for Meisterpruefung (master's exam) readiness, kind 0x7c](machines/actions/action-entity-fatigue.md) | source | EXACT |
+| `he_RunEntlassen` | [Entlassen (dismiss worker) action](machines/actions/action-entlassen.md) | source | EXACT |
+| `he_RunErnten` | [Ernten (harvest) action](machines/actions/he-update-ernten.md) | native | EXACT |
 | `he_RunEvent053` | [Event 0x53 (HE_EVT_STADTFEST, town festival): money for the dynasties](machines/actions/action-event-053.md) | source | EXACT |
 | `he_RunEvent0x83TextQueue` | [Event 0x83: profession help text queue](machines/actions/action-event-0x83-text-queue.md) | source | EXACT |
 | `he_RunEvent0x84Rumors` | [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) | source | EXACT |
 | `he_RunEvent0x85` | [Event 0x85: automatic building tour](machines/actions/action-event-0x85.md) | source | EXACT |
-| `he_RunEventMessagebox` | [Event message box action](machines/actions/he-run-event-messagebox.md) | native | EXACT |
-| `he_RunFireEvent` | [Fire event (Brand) spread controller, kind 0x4e](machines/actions/action-fire-event.md) | native | EXACT |
+| `he_RunEvtBrand` | [Hausbrand (house fire) action](machines/actions/action-hausbrand.md) | source | EXACT |
+| `he_RunEvtBrand` | [Hausbrand fire stage counter](machines/actions/action-hausbrand-stage.md) | source | EXACT |
+| `he_RunEvtGrossBrand` | [Fire event (Brand) spread controller, kind 0x4e](machines/actions/action-fire-event.md) | native | EXACT |
+| `he_RunEvtPest` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | EXACT |
+| `he_RunFestMsg` | [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) | native | EXACT |
 | `he_RunFriedhofStealAction` | [Friedhof (graveyard) theft action](machines/actions/action-friedhof-steal.md) | source | EXACT |
 | `he_RunGambleBet` | [Beteiligung (share in a venture): payout, kind 0x56 (HE_EVT_BETEILIGUNG)](machines/actions/action-gamble-bet.md) | source | EXACT |
+| `he_RunGebAbreissen` | [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) | source | EXACT |
 | `he_RunGebaeudeKaufangebot` | [Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](machines/actions/action-gebaeude-kaufangebot.md) | source | EXACT |
-| `he_RunGebaeudeReparieren` | [Gebaeude renovieren (renovate a building) action](machines/actions/action-gebaeude-reparieren.md) | source | EXACT |
+| `he_RunGebRenovieren` | [Gebaeude renovieren (renovate a building) action](machines/actions/action-gebaeude-reparieren.md) | source | EXACT |
 | `he_RunGebSpionage` | [GebSpionage (building espionage) action, kind 0x40](machines/actions/action-geb-spionage.md) | native | EXACT |
-| `he_RunGetier` | [Getier fangen (catch small animals) action](machines/actions/action-getier.md) | source | EXACT |
+| `he_RunGebUpgraden` | [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) | source | EXACT |
+| `he_RunGetierFangen` | [Getier fangen (catch small animals) action](machines/actions/action-getier.md) | source | EXACT |
 | `he_RunGrabpflege` | [Grabpflege (grave care) action](machines/actions/action-grabpflege.md) | source | EXACT |
 | `he_RunHandelsrouteTrade` | [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) | native | EXACT |
 | `he_RunHauchDesVerfalls` | [Hauch des Verfalls (breath of decay) action](machines/actions/action-hauch-des-verfalls.md) | source | EXACT |
-| `he_RunHausbrand` | [Hausbrand (house fire) action](machines/actions/action-hausbrand.md) | source | EXACT |
-| `he_RunHausbrand` | [Hausbrand fire stage counter](machines/actions/action-hausbrand-stage.md) | source | EXACT |
 | `he_RunHeilen` | [Heilen (healing) action](machines/actions/action-heilen.md) | source | EXACT |
 | `he_RunHeimsuchung` | [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) | source | EXACT |
-| `he_RunHireJourneymanAction` | [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) | source | EXACT |
-| `he_RunHireMasterJob` | [Hire master (kind 7) action](machines/actions/action-hire-master-job.md) | source | EXACT |
-| `he_RunHireWorkerJob` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
-| `he_RunHireWorkerJob` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
 | `he_RunInitBetrieb` | [InitBetrieb (staff a business) action](machines/actions/action-init-betrieb.md) | source | EXACT |
-| `he_RunInvitation` | [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) | native | EXACT |
 | `he_RunKraeuter` | [Kraeuter (herb gathering) action](machines/actions/action-kraeuter.md) | native | EXACT |
 | `he_RunKredit` | [Kredit (loan) action](machines/actions/action-kredit.md) | source | EXACT |
 | `he_RunLagerErweitern` | [Lager erweitern (warehouse extension) action](machines/actions/action-lager-erweitern.md) | source | EXACT |
 | `he_RunLevelTraining` | [Berufsausbildung (vocational training), kind 0x5e (HE_BERUFSAUSBILDUNG)](machines/actions/action-level-training.md) | source | EXACT |
+| `he_RunLoesegeld` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
+| `he_RunLoesegeld` | [Loesegeld ransom action](machines/game-rules/loesegeld-action.md) | source | EXACT |
 | `he_RunMarktSupervisor` | [Markt supervisor (market stock and price tick)](machines/actions/action-markt-supervisor.md) | native | EXACT |
 | `he_RunMarktSupervisor` | [Markt supervisor: phases of one market pass](machines/actions/action-markt-supervisor-pass.md) | native | EXACT |
+| `he_RunMeisterBestanden` | [Meisterpruefung passed diploma (action 0x26)](machines/actions/action-meisterpruefung-passed.md) | source | EXACT |
+| `he_RunMeisterEinstellen` | [Hire master (kind 7) action](machines/actions/action-hire-master-job.md) | source | EXACT |
 | `he_RunMeisterpruefung` | [Grave plot lease renewal, kind 0x92 (he_RunMeisterpruefung)](machines/actions/action-meisterpruefung.md) | source | EXACT |
+| `he_RunMeisterPruefung` | [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md) | source | EXACT |
 | `he_RunMeisterpruefungExam` | [Beteiligung (share in a venture): offer, kind 0x55 (HE_EVT_BETEILIGUNG_MSG)](machines/actions/action-meisterpruefung-exam.md) | source | EXACT |
-| `he_RunMeisterpruefungFinish` | [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md) | source | EXACT |
-| `he_RunMeisterpruefungNotice` | [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) | source | EXACT |
+| `he_RunMeisterPruefungMsg` | [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) | source | EXACT |
 | `he_RunMeisterpruefungNoticePrompt` | [Action 0x7f: offer of money at the cost of health](machines/actions/action-0x7f-offer.md) | source | EXACT |
 | `he_RunMeisterpruefungNoticePrompt` | [Question for the kind 0x7f offer (action 126)](machines/actions/action-meisterpruefung-notice-prompt.md) | source | EXACT |
-| `he_RunMeisterpruefungPassed` | [Meisterpruefung passed diploma (action 0x26)](machines/actions/action-meisterpruefung-passed.md) | source | EXACT |
 | `he_RunMeisterpruefungPrompt` | [Spende (donation) request, kind 0x54 (HE_EVT_SPENDE)](machines/actions/action-meisterpruefung-prompt.md) | source | EXACT |
+| `he_RunMessageBox` | [Event message box action](machines/actions/he-run-event-messagebox.md) | native | EXACT |
 | `he_RunMissionCheck` | [Mission check action (0x4c)](machines/actions/action-mission-check.md) | source | EXACT |
+| `he_RunNachtwaechter` | [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) | source | EXACT |
 | `he_RunNeueVorkommenSuchen` | [Neue Vorkommen suchen (new deposit found) message](machines/actions/action-neue-vorkommen-suchen.md) | source | EXACT |
-| `he_RunNightWatchmanAnnouncements` | [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) | source | EXACT |
-| `he_RunObjektReparatur` | [Objekt Reparatur (object repair) action](machines/actions/action-objekt-reparatur.md) | source | EXACT |
 | `he_RunOfficeAudit` | [Office audit event (action 125)](machines/actions/action-office-audit.md) | source | EXACT |
 | `he_RunPacht` | [Pacht (lease auction) announcement action](machines/actions/action-pacht.md) | native | EXACT |
 | `he_RunPeriodicApDrain` | [Pranger (pillory), kind 0x5c (HE_PRANGER): daily loss of action points](machines/actions/action-periodic-ap-drain.md) | source | EXACT |
 | `he_RunPeriodicStipend` | [Geldstrafe (fine), kind 0x5b (HE_GELDSTRAFE): daily payments](machines/actions/action-periodic-stipend.md) | source | EXACT |
-| `he_RunPlagueEvent` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | EXACT |
+| `he_RunPersonalKuendigen` | [Worker quits action (kind 0x33, HE_PERSONAL_KUENDIGEN)](machines/actions/he-run-worker-quit-action.md) | source | EXACT |
+| `he_RunPersonalStehlen` | [Worker steals from the workplace action (kind 0x34)](machines/actions/he-run-worker-steal-action.md) | source | EXACT |
 | `he_RunPlagueSpread` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | EXACT |
 | `he_RunPoliticians` | [Politicians simulation (action 122)](machines/actions/action-politicians.md) | source | EXACT |
+| `he_RunPotionUnkendunk` | [Unkendunk event action (kind 119)](machines/actions/he-run-unkendunk.md) | native | EXACT |
 | `he_RunPredigt` | [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) | source | EXACT |
 | `he_RunProduktion` | [Produktion (workshop production) action](machines/actions/action-produktion.md) | native | EXACT |
 | `he_RunProduktion` | [Produktion hourly efficiency refresh counter](machines/actions/action-produktion-efficiency-refresh.md) | native | EXACT |
 | `he_RunProduktion` | [Produktion work cycle and stall flag](machines/actions/action-produktion-work-cycle.md) | native | EXACT |
+| `he_RunProzess` | [Action 0x2c (HE_PROZESS) court trial filing](machines/actions/action-0x2c-prozess.md) | source | EXACT |
 | `he_RunPruegel` | [Pruegel (hired beating) action](machines/actions/action-pruegel.md) | source | EXACT |
 | `he_RunQueuedActions` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_RunQueuedActions` | [Active action list dispatch (he_RunQueuedActions)](machines/actions/action-queued-dispatch.md) | source | EXACT |
 | `he_RunQueuedActions` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
+| `he_RunRandomGeselle` | [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) | source | EXACT |
 | `he_RunRaubzug` | [Raubzug (robbery raid) action](machines/actions/action-raubzug.md) | native | EXACT |
 | `he_RunRazzia` | [Razzia (raid on a building) action](machines/actions/action-razzia.md) | source | EXACT |
+| `he_RunReparatur` | [Objekt Reparatur (object repair) action](machines/actions/action-objekt-reparatur.md) | source | EXACT |
 | `he_RunResourceSuchen` | [Neue Vorkommen suchen (search for new deposits) action](machines/actions/action-resource-suchen.md) | source | EXACT |
 | `he_RunRohstoffsuchen` | [Rohstoffsuchen (raw material search) action](machines/actions/action-rohstoffsuchen.md) | native | EXACT |
 | `he_RunRouteSupervisor` | [Trade cart route supervisor (action 0xa6)](machines/actions/action-route-supervisor.md) | source | EXACT |
@@ -2769,38 +2713,44 @@ Game functions cited as the source of a machine.
 | `he_RunSabotage` | [Sabotage explosion pass counter (+0xc2)](machines/actions/action-sabotage-effect-counter.md) | native | EXACT |
 | `he_RunSchutzgeld` | [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) | native | EXACT |
 | `he_RunSchutzgeld` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | native | EXACT |
-| `he_RunSchutzgeldDialog` | [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) | source | EXACT |
-| `he_RunSchutzgeldDialog` | [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) | source | EXACT |
-| `he_RunSchutzgeldDialog` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | source | EXACT |
+| `he_RunSchutzgeldMsg` | [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) | source | EXACT |
+| `he_RunSchutzgeldMsg` | [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) | source | EXACT |
+| `he_RunSchutzgeldMsg` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | source | EXACT |
 | `he_RunSellGebaeudeObjekt` | [Building room upgrade (Gebaeude = building), kind 0x1f](machines/actions/he-run-sell-gebaeude-objekt.md) | source | EXACT |
-| `he_RunSetGebUpgrade` | [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) | source | EXACT |
+| `he_RunSensenmann` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
+| `he_RunSensenmann` | [Sensenmann (grim reaper) event](machines/engine3d/evt-sensenmann.md) | source | EXACT |
 | `he_RunSideChange` | [Side change of city entities](machines/actions/he-run-side-change.md) | source | EXACT |
+| `he_RunSimPersonal` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
+| `he_RunSimPersonal` | [Daily staff routine (HE_SIM_PERSONAL), action 0x3a](machines/actions/action-daily-routine.md) | native | EXACT |
+| `he_RunSimWirtshaus` | [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md) | native | EXACT |
 | `he_RunSkillDuelEvent` | [Anschwaerzen (denigration) verdict, kind 47](machines/actions/he-run-skill-duel-event.md) | source | EXACT |
 | `he_RunSpecialOffices` | [Special offices daily cycle (Amt = office)](machines/actions/he-run-special-offices.md) | source | EXACT |
+| `he_RunSpielerTrainieren` | [Trainieren (skill training) job](machines/actions/he-run-trainieren-skill.md) | source | EXACT |
 | `he_RunSpionage` | [Spionage (spy) job](machines/actions/he-run-spionage.md) | source | EXACT |
 | `he_RunSpyKillerCheck` | [Assassin spy hunt check](machines/actions/he-run-spy-killer-check.md) | source | EXACT |
-| `he_RunSuchen` | [Vorkommen suchen (search for deposits) job](machines/actions/he-run-suchen.md) | source | EXACT |
-| `he_RunTalentBoost` | [Talent gain of a player character](machines/actions/he-run-talent-boost.md) | source | EXACT |
+| `he_RunStammtisch` | [Stammtisch (regulars' table) campaign meeting, kind 42](machines/actions/action-election-campaign.md) | source | EXACT |
+| `he_RunStreife` | [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) | source | EXACT |
+| `he_RunStreife` | [Streife waypoint cursor](machines/actions/he-update-robbery-action-waypoints.md) | source | EXACT |
+| `he_RunTalentSpieler` | [Talent gain of a player character](machines/actions/he-run-talent-boost.md) | source | EXACT |
+| `he_RunTalentStufe` | [Talent level popup](machines/ui/ui-d2-talent-level-dialog.md) | source | EXACT |
 | `he_RunTaschendieb` | [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) | source | EXACT |
 | `he_RunTaschendieb` | [Taschendieb thief cursor](machines/actions/he-run-taschendieb-thief-cursor.md) | source | EXACT |
 | `he_RunTimedEffectAction` | [Timed smoke or sparkle effect on a building](machines/actions/he-run-timed-effect-action.md) | source | EXACT |
-| `he_RunTitleGrantEvent` | [Title applied flag](machines/actions/he-run-title-grant-event-applied.md) | native | EXACT |
-| `he_RunTitleGrantEvent` | [Title grant announcement (Titel = title)](machines/actions/he-run-title-grant-event.md) | native | EXACT |
-| `he_RunTrainierenSkill` | [Trainieren (skill training) job](machines/actions/he-run-trainieren-skill.md) | source | EXACT |
+| `he_RunTitelVergabe` | [Title applied flag](machines/actions/he-run-title-grant-event-applied.md) | native | EXACT |
+| `he_RunTitelVergabe` | [Title grant announcement (Titel = title)](machines/actions/he-run-title-grant-event.md) | native | EXACT |
 | `he_RunTransport` | [Transport action (kind 0x0f)](machines/actions/he-run-transport.md) | native | EXACT |
 | `he_RunTransport` | [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) | native | EXACT |
 | `he_RunTransport` | [Transport travel tick dispatch by type](machines/actions/he-run-transport-travel-step.md) | native | EXACT |
 | `he_RunUeberfall` | [Ueberfall (highway ambush) action (kind 0x48)](machines/actions/he-run-ueberfall.md) | native | EXACT |
 | `he_RunUmlandPatrol` | [Umland (countryside) patrol action (kind 101)](machines/actions/he-run-umland-patrol.md) | native | EXACT |
-| `he_RunUnkendunk` | [Unkendunk event action (kind 119)](machines/actions/he-run-unkendunk.md) | native | EXACT |
 | `he_RunUpgradeDummy` | [Upgrade dummy action (kind 2): finish a building item upgrade](machines/actions/he-run-upgrade-dummy.md) | source | EXACT |
 | `he_RunUpgraden` | [Upgraden action: timed skill training of a character in a Gebaeude](machines/actions/he-run-upgraden.md) | source | EXACT |
+| `he_RunVorkommenSuchen` | [Vorkommen suchen (search for deposits) job](machines/actions/he-run-suchen.md) | source | EXACT |
 | `he_RunWeatherStorm` | [Wirbelsturm (whirlwind) event, kind 0x50](machines/actions/he-run-weather-storm.md) | source | EXACT |
+| `he_RunWerbung` | [Courtship step counter](machines/actions/action-courtship-steps.md) | native | EXACT |
+| `he_RunWerbung` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | native | EXACT |
 | `he_RunWorkerBonus` | [Gelage (feast for the workers), kind 0x38](machines/actions/he-run-worker-bonus.md) | source | EXACT |
-| `he_RunWorkerQuitAction` | [Worker quits action (kind 0x33, HE_PERSONAL_KUENDIGEN)](machines/actions/he-run-worker-quit-action.md) | source | EXACT |
-| `he_RunWorkerStealAction` | [Worker steals from the workplace action (kind 0x34)](machines/actions/he-run-worker-steal-action.md) | source | EXACT |
 | `he_ScheduleDelayedAction` | [Action 0x5a (HE_ESKORTE_VERHINDERN) 96 hour marker](machines/actions/action-0x5a-eskorte-verhindern.md) | source | EXACT |
-| `he_ScheduleSabotage` | [Sabotage action](machines/actions/action-sabotage.md) | source | EXACT |
 | `he_ScheduleZigeunerActionExpiry` | [Action 0x9f Zigeuner 24 hour marker](machines/actions/action-0x9f-zigeuner-cooldown.md) | source | EXACT |
 | `he_SetEntityScriptFlag` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
 | `he_SetEntityScriptFlag` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
@@ -2823,8 +2773,6 @@ Game functions cited as the source of a machine.
 | `he_StartAhmBoostEssence` | [Action 0x97 alchemist essence boost](machines/actions/action-0x97-ahm-boost-essence.md) | source | EXACT |
 | `he_StartAhmRefineRecipe` | [Action 0x96 alchemist recipe refinement](machines/actions/action-0x96-ahm-refine-recipe.md) | source | EXACT |
 | `he_StartAhmUnlockRecipe` | [Action 0x95 alchemist recipe research](machines/actions/action-0x95-ahm-unlock-recipe.md) | source | EXACT |
-| `he_StartAllocGeliebte` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | EXACT |
-| `he_StartAllocGeliebte` | [Geliebte: create decision (kind 0x6f)](machines/actions/he-start-alloc-geliebte.md) | source | EXACT |
 | `he_StartAssassinAction` | [Assassin action (kind 0x99)](machines/actions/action-assassin.md) | source | EXACT |
 | `he_StartAssassinAction` | [Assassin: create decision (kind 0x99)](machines/actions/he-start-assassin-action.md) | source | EXACT |
 | `he_StartBefoerdern` | [Befoerdern (promote worker) action (kind 0x32)](machines/actions/action-befoerdern.md) | source | EXACT |
@@ -2854,7 +2802,6 @@ Game functions cited as the source of a machine.
 | `he_StartGebAbreissen` | [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) | source | EXACT |
 | `he_StartGebaeudeKaufangebot` | [Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](machines/actions/action-gebaeude-kaufangebot.md) | source | EXACT |
 | `he_StartGebaeudeReparieren` | [Gebaeude renovieren (renovate a building) action](machines/actions/action-gebaeude-reparieren.md) | source | EXACT |
-| `he_StartGebVerkaufen` | [Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](machines/actions/action-building-offer.md) | source | EXACT |
 | `he_StartGetier` | [Getier fangen (catch small animals) action](machines/actions/action-getier.md) | source | EXACT |
 | `he_StartGrabpflege` | [Grabpflege (grave care) action](machines/actions/action-grabpflege.md) | source | EXACT |
 | `he_StartHandelsrouteTrade` | [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) | source | EXACT |
@@ -2912,72 +2859,48 @@ Game functions cited as the source of a machine.
 | `he_TickEventDeals` | [Event deal countdown](machines/actions/he-tick-event-deals.md) | source | EXACT |
 | `he_TransportStadtStadt` | [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transport-stadt-stadt.md) | native | EXACT |
 | `he_TriggerAhmLabEvent` | [Alchemist laboratory event picker](machines/actions/he-trigger-ahm-lab-event.md) | source | EXACT |
-| `he_UpdateErnten` | [Ernten (harvest) action](machines/actions/he-update-ernten.md) | native | EXACT |
 | `he_UpdateEvent09e` | [Zigeuner event 0x9e: two-step transfer of action points](machines/actions/he-update-event09e.md) | source | EXACT |
 | `he_UpdateEvent0a0` | [Zigeuner event 0xa0: circus theatre performance](machines/actions/he-update-event0a0.md) | source | EXACT |
 | `he_UpdateEvent0a1` | [Zigeuner Betteln (begging tour), action 0xa1: travelling circus troupe](machines/actions/he-update-event0a1.md) | source | EXACT |
 | `he_UpdateEvent0a3` | [Zigeuner event 0xa3: recurring loss of action points](machines/actions/he-update-event0a3.md) | source | EXACT |
 | `he_UpdateEvent0a4` | [Zigeuner event 0xa4: random reward](machines/actions/he-update-event0a4.md) | source | EXACT |
 | `he_UpdateFest` | [Fest (dinner party) action](machines/actions/he-update-fest.md) | source | EXACT |
-| `he_UpdateGebAbreissen` | [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) | source | EXACT |
 | `he_UpdateNecromancerFog` | [Necromancer fog effect keeper](machines/actions/he-update-necromancer-fog.md) | source | EXACT |
-| `he_UpdateRobberyAction` | [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) | source | EXACT |
-| `he_UpdateRobberyAction` | [Streife waypoint cursor](machines/actions/he-update-robbery-action-waypoints.md) | source | EXACT |
 | `he_UpdateTutorialEvent` | [Tutorial event action](machines/actions/he-update-tutorial-event.md) | source | EXACT |
+| `hexc_AmtstraegerInventarPlus` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_AnsehenBeiAmtstraegern` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_AnsehenBeiAmtstraegern` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
+| `hexc_Aufruhr` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Aufstand` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_BelagerungStart` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Brand` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_FernhandelRaubritter` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Fest` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Gesetz` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Gesetz` | [Chronicle law change](machines/events/history-law-command.md) | source | EXACT |
+| `hexc_GesetzRel` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_GesetzRel` | [Chronicle law change](machines/events/history-law-command.md) | source | EXACT |
+| `hexc_GildensitzeBrach` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Glaubenwechsel` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_InventarPlus` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_KillPlayer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Nachfrage` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Nachfrage` | [Chronicle demand change](machines/events/history-demand-command.md) | source | EXACT |
+| `hexc_Pest` | [Chronicle command line](machines/events/history-command-dispatch.md) | native | EXACT |
+| `hexc_SoeldnerMarodieren` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_SoeldnerPluendern` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_SoeldnerPluendern` | [Mercenary plunder action, kind 0x57](machines/actions/action-0x57-soeldner-pluendern.md) | source | EXACT |
+| `hexc_Stadtkasse` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_StrafeHinrichtung` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_StrafeHinrichtung` | [Chronicle execution](machines/events/history-execution-command.md) | source | EXACT |
+| `hexc_StrafeKerker` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Vermoegen` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Vermoegen` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
+| `hexc_VermoegenSteuer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hexc_Wirbelsturm` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `hp_LookupProdEntry` | [Workshop production share update](machines/runtime/runtime-hp-prod-share-normalize.md) | source | EXACT |
 | `hp_UpdateProdSetting` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `hp_UpdateProdSetting` | [Workshop production share update](machines/runtime/runtime-hp-prod-share-normalize.md) | source | EXACT |
-| `hst_AdjustMarketCategoryPrices` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_AdjustMarketCategoryPrices` | [Chronicle demand change](machines/events/history-demand-command.md) | source | EXACT |
-| `hst_CmdAmtstraegerInventarPlus` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdBrand` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdFernhandelRaubritter` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdInventarPlus` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdSoeldnerMarodieren` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_CmdStadtkasse` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleAnsehenBeiAmtstraegern` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleAnsehenBeiAmtstraegern` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
-| `hst_HandleAufruhr` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleAufstand` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleBelagerungStart` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleBestesWirtshaus` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleBischof` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleBuergermeister` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleFaithChange` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleFest` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleGeld` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleGesetz` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleGesetz` | [Chronicle law change](machines/events/history-law-command.md) | source | EXACT |
-| `hst_HandleGesetzRel` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleGesetzRel` | [Chronicle law change](machines/events/history-law-command.md) | source | EXACT |
-| `hst_HandleGildensitzeBrach` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleKillPlayer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleMercenaryPlunder` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleMercenaryPlunder` | [Mercenary plunder action, kind 0x57](machines/actions/action-0x57-soeldner-pluendern.md) | source | EXACT |
-| `hst_HandleRndAmtsperson` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndAmtsperson` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndAmtstraeger` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndAmtstraeger` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndAmtstraegerin` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndAmtstraegerin` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndGildenmeister` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndGildenmeister` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndHandelsherr` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndHandelsherr` | [One of the five richest](machines/events/history-top-five-pick.md) | source | EXACT |
-| `hst_HandleRndKirchenberuf` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndKirchenberuf` | [Random office holder or cleric](machines/events/history-random-person.md) | source | EXACT |
-| `hst_HandleRndNpcEinwohner` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndReich` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleRndReich` | [One of the five richest](machines/events/history-top-five-pick.md) | source | EXACT |
-| `hst_HandleRndSpieler` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleStadtkasse` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
-| `hst_HandleStrafeHinrichtung` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleStrafeHinrichtung` | [Chronicle execution](machines/events/history-execution-command.md) | source | EXACT |
-| `hst_HandleStrafeKerker` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleVermoegen` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleVermoegen` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
-| `hst_HandleVermoegenSteuer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
-| `hst_HandleWirbelsturm` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `hst_LoadHistoryText` | [Event scripts overview](machines/events/events-overview.md) | source | EXACT |
 | `hst_LoadHistoryText` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_ParseCommandline_1st_Pass` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
@@ -2987,7 +2910,6 @@ Game functions cited as the source of a machine.
 | `hst_ParseTextPasses` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_ReadDueText` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_ReadNextChronicleEntry` | [Town chronicle reader](machines/events/history-text-reader.md) | native | EXACT |
-| `hst_SelectRichestPerson` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | EXACT |
 | `hst_SendPlayerRoundNotice` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `hst_SetHistoryScrollModeFlag` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_TriggerDueEvent` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
@@ -2998,38 +2920,30 @@ Game functions cited as the source of a machine.
 | `init_LoadGebaeudeScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | source | EXACT |
 | `init_LoadObjektScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | source | EXACT |
 | `init_SetPflanzenMap` | [Plant model load (init_SetPflanzenMap)](machines/plants/plant-model-select.md) | native | EXACT |
-| `InitializeLogAndErrorHandler` | [Log and error handler lifecycle](machines/runtime/runtime-err-handler-lifecycle.md) | source | EXACT |
+| `InvalidateObject` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | EXACT |
 | `io_AcquireKeyboard` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
-| `io_AcquireMouse` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
-| `io_AppendText` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
-| `io_AppendText` | [Dialog text directives (io_AppendText)](machines/app/app-io-append-text-directives.md) | native | EXACT |
-| `io_CloseRegistryKey` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
-| `io_FormatEntityNameMarkup` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
-| `io_FormatEntityNameMarkup` | [Person name layouts (io_FormatEntityNameMarkup)](machines/app/app-io-entity-name-format.md) | source | EXACT |
-| `io_FormatTextBuffer` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
-| `io_FormatTextBuffer` | [Pending article for the next noun](machines/app/app-io-format-text-article.md) | native | EXACT |
-| `io_FormatTextBuffer` | [Text formatting directives (io_FormatTextBuffer)](machines/app/app-io-format-text-directives.md) | native | EXACT |
-| `io_InitDirectInput` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
-| `io_OpenRegistryKey` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
-| `io_OpenRegistryKey` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
+| `io_CloseMouseWatch` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
+| `io_CloseText` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
+| `io_FreeTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
+| `io_Open` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | EXACT |
+| `io_OpenMouseWatch` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | EXACT |
+| `io_OpenMouseWatch` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `io_PollDirectInputMouse` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
-| `io_PollKeyboardInput` | [Keyboard poll and key repeat](machines/app/app-io-keyboard-repeat.md) | source | EXACT |
-| `io_PollKeyboardInput` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
-| `io_PollMouseInput` | [DirectInput mouse event dispatch](machines/app/app-io-mouse-event-dispatch.md) | source | EXACT |
-| `io_PollMouseInput` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
-| `io_PopQueuedInputState` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
-| `io_PopQueuedInputState` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
-| `io_PopQueuedInputState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | EXACT |
-| `io_PopQueuedInputState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | EXACT |
 | `io_ResetInputToCursor` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
 | `io_SetMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
-| `io_SetMouseCursorPos` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
-| `io_SwapMouseButtons` | [DirectInput mouse event dispatch](machines/app/app-io-mouse-event-dispatch.md) | source | EXACT |
+| `io_SpielerNameMitUmbruch` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
+| `io_SpielerNameMitUmbruch` | [Person name layouts (io_SpielerNameMitUmbruch)](machines/app/app-io-entity-name-format.md) | source | EXACT |
+| `io_sprintf` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
+| `io_sprintf` | [Pending article for the next noun](machines/app/app-io-format-text-article.md) | native | EXACT |
+| `io_sprintf` | [Text formatting directives (io_sprintf)](machines/app/app-io-format-text-directives.md) | native | EXACT |
 | `io_TestMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
-| `io_UpdateMouseClickState` | [Left button click, double click and drag detector](machines/app/app-io-mouse-left-click.md) | source | EXACT |
-| `io_UpdateMouseClickState` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
-| `io_UpdateMouseClickState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | EXACT |
-| `io_UpdateMouseClickState` | [Right and middle button click or drag detector](machines/app/app-io-mouse-secondary-button.md) | source | EXACT |
+| `io_Text` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
+| `io_Text` | [Dialog text directives (io_Text)](machines/app/app-io-append-text-directives.md) | native | EXACT |
+| `io_TextFake` | [Text placeholder expansion](machines/ui/ui-d2-placeholder-markup-dispatch.md) | native | EXACT |
+| `io_TextFake` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
+| `io_WindowHandler` | [Held right button hover latch](machines/ui/ui-d2-hover-latch.md) | source | EXACT |
+| `io_WindowHandler` | [Scroll arrows and mouse wheel](machines/ui/ui-d2-window-scroll-input.md) | source | EXACT |
+| `io_WindowHandler` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `IsRandomSecondChoice` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `lb_AppendChatLog` | [Lobby chat routing](machines/lobby/lb-route-command.md) | source | EXACT |
 | `lb_AppendChatLog` | [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) | source | EXACT |
@@ -3065,15 +2979,24 @@ Game functions cited as the source of a machine.
 | `lc_SetVegetationVisible` | [Building site vegetation visibility](machines/crafts/bauplatz-vegetation-visibility.md) | source | EXACT |
 | `lc_UpdateBuildingVegetation` | [Building site vegetation visibility](machines/crafts/bauplatz-vegetation-visibility.md) | source | EXACT |
 | `lc_UpdateBuildingVegetation` | [Crafts overview](machines/crafts/crafts-overview.md) | source | EXACT |
+| `LightCalcRandomHelper` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
 | `list_unlink_relink` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
+| `LoadBFHelper` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
+| `LoadBFHelper` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
+| `LoadBFHelper` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `LogClientMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
-| `LogMessageInternal` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
-| `ls_ID2Ptr` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
+| `ls_ID2Ptr` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_LoadAvatarStates` | [Preset character slot state on load](machines/loadsave/ls-avatar-slot-restore.md) | source | EXACT |
-| `ls_LoadClientBuildingEntityState` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
-| `ls_LoadCrimeRecords` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
+| `ls_LoadClientBuildingEntityState` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
+| `ls_LoadCrimeRecords` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
 | `ls_LoadDynamicEntities` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | source | EXACT |
 | `ls_LoadEntities` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
+| `ls_LoadGame` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
+| `ls_LoadGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
+| `ls_LoadHeader` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
+| `ls_LoadHeader` | [ls_LoadHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
+| `ls_LoadHeader` | [ls_LoadHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
+| `ls_LoadHeader` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_LoadHighOfficeTargets` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
 | `ls_LoadNetworkGame` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `ls_LoadNetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | EXACT |
@@ -3081,12 +3004,10 @@ Game functions cited as the source of a machine.
 | `ls_LoadNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `ls_LoadNetworkSaveHeader` | [ls_LoadNetworkSaveHeader: host picks a saved network game](machines/loadsave/ls-load-network-save-header.md) | source | EXACT |
 | `ls_LoadNetworkSaveHeader` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
-| `ls_LoadSavegame` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
-| `ls_LoadSavegame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
+| `ls_RecvGame` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
+| `ls_RecvGame` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
+| `ls_RecvGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
+| `ls_RecvGame` | [Server download state (DOWNLOAD_STATE)](machines/network/net-download-state.md) | source | EXACT |
 | `ls_SaveEntities` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | EXACT |
 | `ls_SaveGame` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | EXACT |
 | `ls_SaveGame` | [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md) | source | EXACT |
@@ -3102,17 +3023,17 @@ Game functions cited as the source of a machine.
 | `ls_WaitAndLoadNetSave` | [Network save game load](machines/runtime/runtime-ls-net-save-load.md) | source | EXACT |
 | `ls_WaitAndLoadNetSave` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `m_alloc` | [Tracked heap block lifecycle](machines/runtime/runtime-m-alloc-block-lifecycle.md) | source | EXACT |
-| `m_FreeTracked` | [Tracked heap block lifecycle](machines/runtime/runtime-m-alloc-block-lifecycle.md) | source | EXACT |
+| `m_done_debug` | [Tracked allocator lifecycle](machines/runtime/runtime-m-alloc-heap-lifecycle.md) | source | EXACT |
+| `m_free_debug` | [Tracked heap block lifecycle](machines/runtime/runtime-m-alloc-block-lifecycle.md) | source | EXACT |
 | `m_init` | [Tracked allocator lifecycle](machines/runtime/runtime-m-alloc-heap-lifecycle.md) | source | EXACT |
-| `m_is_tracked` | [Tracked heap block lifecycle](machines/runtime/runtime-m-alloc-block-lifecycle.md) | source | EXACT |
+| `m_is_valid_ptr` | [Tracked heap block lifecycle](machines/runtime/runtime-m-alloc-block-lifecycle.md) | source | EXACT |
+| `m_pool_alloc` | [Fixed size pool lifecycle](machines/runtime/runtime-m-pool-block-lifecycle.md) | source | EXACT |
 | `m_pool_clear` | [Fixed size pool lifecycle](machines/runtime/runtime-m-pool-block-lifecycle.md) | source | EXACT |
-| `m_pool_first` | [Pool item iterator](machines/runtime/runtime-m-pool-iterator.md) | source | EXACT |
+| `m_pool_ff` | [Pool item iterator](machines/runtime/runtime-m-pool-iterator.md) | source | EXACT |
+| `m_pool_fn` | [Pool item iterator](machines/runtime/runtime-m-pool-iterator.md) | source | EXACT |
 | `m_pool_free` | [Fixed size pool lifecycle](machines/runtime/runtime-m-pool-block-lifecycle.md) | source | EXACT |
 | `m_pool_free_all` | [Fixed size pool lifecycle](machines/runtime/runtime-m-pool-block-lifecycle.md) | source | EXACT |
-| `m_pool_next` | [Pool item iterator](machines/runtime/runtime-m-pool-iterator.md) | source | EXACT |
-| `m_PoolAlloc` | [Fixed size pool lifecycle](machines/runtime/runtime-m-pool-block-lifecycle.md) | source | EXACT |
-| `m_ReportGroupInfo` | [Tracked allocator lifecycle](machines/runtime/runtime-m-alloc-heap-lifecycle.md) | source | EXACT |
-| `m_ShutdownAllocator` | [Tracked allocator lifecycle](machines/runtime/runtime-m-alloc-heap-lifecycle.md) | source | EXACT |
+| `m_print_statistics` | [Tracked allocator lifecycle](machines/runtime/runtime-m-alloc-heap-lifecycle.md) | source | EXACT |
 | `main_CloseFrameRateTimer` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | EXACT |
 | `main_CreateGameWindowAndDevice` | [Game window and display device setup](machines/runtime/runtime-display-setup.md) | source | EXACT |
 | `main_CreateGameWindowAndDevice` | [GOLD resolution fallback](machines/runtime/runtime-gold-resolution-fallback.md) | native | EXACT |
@@ -3161,82 +3082,59 @@ Game functions cited as the source of a machine.
 | `main_WindowProc` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
 | `main_WindowProc` | [Main window message dispatch (main_WindowProc)](machines/app/app-window-messages.md) | source | EXACT |
 | `main_WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
-| `msx_AllocateSampleHandle` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
-| `msx_CloseAllStreams` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_CloseAllStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
-| `msx_CloseAllWaveDrivers` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_CloseAllWaveDrivers` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
-| `msx_CloseStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `MakeAnimCacheSpace` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
+| `mDDEnumCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
 | `msx_CloseWaveStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
-| `msx_EndSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `msx_Exit` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
+| `msx_Fade` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `msx_Fade` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_FadeMasterVolumeIfTrackActive` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `msx_FadeTrack` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_FadeTrack` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_FindActiveGroup` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_InitAIL` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_InitAIL` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `msx_InitDrivers` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
-| `msx_InitDrivers` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `msx_OpenDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | native | EXACT |
-| `msx_OpenStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `msx_Init` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
+| `msx_Init` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_OverrideMusicTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
+| `msx_PlayAmbient` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_PlayOrFadeTrack` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
-| `msx_ReacquireWaveDriver` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
-| `msx_ReleaseDigitalHandle` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
-| `msx_ReleaseSampleHandle` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
-| `msx_ReleaseWaveDriver` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
+| `msx_PlayTrackByHandle` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_PlayTrackByHandle` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
+| `msx_PlayTrackByName` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_PlayTrackByName` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `msx_PositionTracker` | [Music master volume fade](machines/audio/music-master-fade.md) | native | EXACT |
+| `msx_PositionTracker` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | native | EXACT |
+| `msx_PositionTracker` | [Music track fade ramp](machines/audio/music-track-fade.md) | native | EXACT |
 | `msx_RestoreMusicVolume` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
-| `msx_ResumeSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
-| `msx_RunTrackThread` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Outdoor track selection by season](machines/audio/music-outdoor-track-select.md) | source | EXACT |
 | `msx_SelectOutdoorTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_SetFadeDuration` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_SetTrackVolume` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_ShutdownAIL` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_ShutdownDrivers` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
-| `msx_StartAmbientTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_SetFadeMsTime` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
+| `msx_SetMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `msx_SetTrackVolumeByHandle` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Location track start](machines/audio/music-location-track-start.md) | source | EXACT |
 | `msx_StartLocationTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_StartSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
-| `msx_StartSamplePlayback` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | RELOC |
-| `msx_StartStream` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
-| `msx_StartStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
-| `msx_StartTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_StartTrack` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `msx_StartTrackFade` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_StartTrackFade` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_StartTrackInternal` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_StartTrackInternal` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_StopActiveSample` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | EXACT |
-| `msx_StopAmbientTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_StopAmbient` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `msx_StopOutdoorTrackOnSeason` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
-| `msx_StopSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
-| `msx_StopTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_UpdateTracks` | [Music master volume fade](machines/audio/music-master-fade.md) | native | EXACT |
-| `msx_UpdateTracks` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | native | EXACT |
-| `msx_UpdateTracks` | [Music track fade ramp](machines/audio/music-track-fade.md) | native | EXACT |
-| `nt_CloseBroadcastSocket` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
-| `nt_CloseClientConnection` | [Client TCP connection to the server](machines/network/net-client-connection.md) | source | EXACT |
-| `nt_ConnectTcp` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
-| `nt_ConnectTcp` | [Client TCP connection to the server](machines/network/net-client-connection.md) | source | EXACT |
-| `nt_ConnectTcp` | [Network overview](machines/network/network-overview.md) | source | EXACT |
-| `nt_ConnectTcp` | [nt_ConnectTcp connect sequence](machines/network/net-connect-tcp.md) | source | EXACT |
-| `nt_ConnectTcp` | [nt_ConnectTcp connect sequence](machines/network/net-connect-tcp.md) | source | EXACT |
-| `nt_FlushSend` | [Client command send (nt_FlushSend)](machines/network/net-client-send.md) | source | EXACT |
-| `nt_FlushSend` | [Client TCP connection to the server](machines/network/net-client-connection.md) | source | EXACT |
-| `nt_FormatPacketStats` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
-| `nt_InitBroadcastSocket` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
-| `nt_InitBroadcastSocket` | [Network overview](machines/network/network-overview.md) | source | EXACT |
-| `nt_ListenForServerAnnouncements` | [LAN server discovery](machines/network/net-server-discovery.md) | source | EXACT |
-| `nt_ListenForServerAnnouncements` | [Network overview](machines/network/network-overview.md) | source | EXACT |
-| `nt_RecordPacketStats` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
+| `msx_StopTrackByHandle` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
+| `msx_ThreadFunc` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
+| `nt_ClearTraffic` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
+| `nt_CountTraffic` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
+| `nt_Exit` | [Client TCP connection to the server](machines/network/net-client-connection.md) | source | EXACT |
+| `nt_InitTCP` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
+| `nt_InitTCP` | [Client TCP connection to the server](machines/network/net-client-connection.md) | source | EXACT |
+| `nt_InitTCP` | [Network overview](machines/network/network-overview.md) | source | EXACT |
+| `nt_InitTCP` | [nt_InitTCP connect sequence](machines/network/net-connect-tcp.md) | source | EXACT |
+| `nt_InitTCP` | [nt_InitTCP connect sequence](machines/network/net-connect-tcp.md) | source | EXACT |
+| `nt_LogTraffic` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
 | `nt_Recv` | [Client command receive (nt_Recv)](machines/network/net-client-recv.md) | native | EXACT |
 | `nt_Recv` | [Client TCP connection to the server](machines/network/net-client-connection.md) | native | EXACT |
-| `nt_ResetPacketStats` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
-| `nt_SendBroadcast` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
+| `nt_Send` | [Client command send (nt_Send)](machines/network/net-client-send.md) | source | EXACT |
+| `nt_Send` | [Client TCP connection to the server](machines/network/net-client-connection.md) | source | EXACT |
 | `ob_HandleBepflanzung` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `ob_HandleBepflanzung` | [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md) | source | EXACT |
 | `ob_HandleBepflanzung` | [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md) | source | EXACT |
@@ -3245,7 +3143,9 @@ Game functions cited as the source of a machine.
 | `OpenMovieWindow` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | EXACT |
 | `OpenVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | EXACT |
 | `PauseVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
-| `PlayAnimation` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
+| `pf_DoFindPath` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
+| `pf_DoFindPath` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
+| `PlayCharacterAni` | [Script step mode](machines/events/script-step-mode.md) | source | EXACT |
 | `PlayVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `plt_ExecutePlantSlotCommand` | [Plant slot command executor](machines/plants/plant-slot-command.md) | source | EXACT |
 | `plt_ExecutePlantSlotCommand` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
@@ -3256,12 +3156,11 @@ Game functions cited as the source of a machine.
 | `plt_SetPlantMapSlot` | [plt_SetPlantMapSlot slot search and write](machines/plants/plant-slot-set.md) | source | EXACT |
 | `plt_UpdatePlantStages` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `PopErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
-| `PreloadAnim` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
-| `PreloadAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `PrecacheTextureEnumHelper` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `PrepareFloorWater` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `PrepareFloorWater` | [Floor tile water build](machines/runtime/runtime-d3-floor-water-prepare.md) | native | EXACT |
 | `PrepareFloorWater` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
-| `ProcessActiveContexts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
+| `PrepFloorAlloc` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
 | `ProcessSendData` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
 | `ProcessSendData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |
 | `PushErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
@@ -3271,50 +3170,119 @@ Game functions cited as the source of a machine.
 | `rd_ConnectBuildingToSupermap` | [Connect building to the city path map](machines/characters/rd-connect-building-to-supermap.md) | native | EXACT |
 | `rd_object` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `rd_object` | [Scene object record reader (rd_object)](machines/characters/rd-object-reader.md) | source | EXACT |
+| `rd2s` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
+| `rd2s` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
+| `rd2s` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `RegisterStatusText` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | EXACT |
 | `ReleaseVideoInterfaces` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `ReportError` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
-| `ReportFatalError` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
-| `ReportMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `ResetDisplayCounters` | [Cursor display counter slots](machines/ui/ui-d2-display-counter-slots.md) | source | EXACT |
-| `RunBidirectionalPathSearch` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
-| `RunBidirectionalPathSearch` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
+| `ResetObject` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
+| `rndm_ExAnschlag` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExBeinkleid` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExBestechung` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExErbschaft` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExFernAchsenbruch` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernBauern` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernBrichtZusammen` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernUnwetter` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernVerfahren` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExFernWinde` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExGammel` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExGeselleKommt` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExGestank` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExGildenausstellung` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExGluecksspiel` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExKarrenPlus` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExKirchenzehntMin` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExKirchenzehntPlus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExKleidung` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExLaendereien` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExLieder` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExMallorca` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExMeisterTalentMinus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExMeisterTalentPlus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExMilitaerzwecke` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExPersonalGeschenk` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExPersonalTod` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExPersonalUnfall` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExPersonalVerlaesst` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExScherben` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSchmuggel` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSpekulationmin` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSpekulationplus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSpielerApMinus` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExSpielerApPlus` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExSpielerUnfall` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExSteuermin` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExSteuerplus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExTaschendieb` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExTomate` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExUeberfall` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExUmlandDiebstahl` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExUmlandGuteWege` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExUmlandRadbruch` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_ExWaisenhaus` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_ExWarendiebstahl` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_ExWohltat` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndm_GesundheitPlus1` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_GesundheitPlus2` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Gesundung1` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Gesundung2` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Kaesetoast` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Krankheit1` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_Krankheit2` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_TalentMinus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_TalentPlus` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndm_TaschendiebGelungen` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndm_TaschendiebMisslungen` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndv_AllocRandomEvents` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
+| `rndv_ExecEvent` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
+| `rndv_ExecEvent` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | EXACT |
+| `rndv_ExecEvent` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | EXACT |
+| `rndv_ExecEvent` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | EXACT |
+| `rndv_ExecEvent` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
+| `rndv_ExFunc` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | native | UNKNOWN |
+| `rndv_ExFunc` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | native | UNKNOWN |
 | `RunForwardPathSearch` | [Grid path search](machines/game-rules/grid-path-search.md) | source | EXACT |
+| `RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
+| `RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | EXACT |
 | `RunSimKrankheiten` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
 | `RunSimUnfall` | [Accident and illness sweep, kinds 0x66 and 0x70](machines/actions/action-sim-unfall-krankheiten.md) | source | EXACT |
-| `sb_AllocVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_AllocVoice` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `sb_CheckVoicePlaying` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_EnsureSampleMemory` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
-| `sb_FindOldestUnusedSample` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_FreeMem` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_GetFreePlaybackHandle` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_GetFreePlaybackHandle` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `sb_GetLruEntry` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_IsSamplePlaying` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_LoadEntry` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
 | `sb_LoadSampleBank` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
 | `sb_LoadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
 | `sb_LoadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
-| `sb_ReleaseSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_Play` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_Play` | [sb_Play start sequence](machines/audio/voice-start.md) | source | EXACT |
+| `sb_Play` | [sb_Play start sequence](machines/audio/voice-start.md) | source | EXACT |
+| `sb_Play` | [Voice timed repeat](machines/audio/voice-repeat-timer.md) | source | EXACT |
 | `sb_ResetVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_ResumeOrStartVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_Resume` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_SampleWatcher` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_SampleWatcher` | [Stop all voices with fade](machines/audio/voice-stop-all-fade.md) | source | EXACT |
+| `sb_SampleWatcher` | [Voice timed repeat](machines/audio/voice-repeat-timer.md) | source | EXACT |
+| `sb_SetLoopCount` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_SetPan` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_SetVoiceCallback` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_SetVoiceLoopCount` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_SetVoicePan` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_SetVoiceVolume` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
+| `sb_SetVolume` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_ShutdownAudio` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | EXACT |
-| `sb_StartVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_StartVoice` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | source | EXACT |
-| `sb_StartVoice` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | source | EXACT |
-| `sb_StartVoice` | [Voice timed repeat](machines/audio/voice-repeat-timer.md) | source | EXACT |
+| `sb_Stop` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_StopAllVoices` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
 | `sb_StopAllVoices` | [Stop all voices with fade](machines/audio/voice-stop-all-fade.md) | source | EXACT |
-| `sb_StopVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_UpdateVoices` | [Sample voice playback](machines/audio/voice-playback.md) | source | EXACT |
-| `sb_UpdateVoices` | [Stop all voices with fade](machines/audio/voice-stop-all-fade.md) | source | EXACT |
-| `sb_UpdateVoices` | [Voice timed repeat](machines/audio/voice-repeat-timer.md) | source | EXACT |
+| `sb_UnloadAll` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
+| `sb_UnloadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
 | `sbs_AddSample` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
 | `sbs_Compile` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
 | `sbs_Compile` | [Sound sample bank compile](machines/runtime/runtime-sbs-compile.md) | native | EXACT |
 | `sbs_CreateSB` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
 | `sbs_CreateSet` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
-| `sbs_DestroySB` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
+| `sbs_DestroySampleBank` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
 | `sbs_GetSBCount` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | EXACT |
 | `sbs_IsSamplePlaying` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | EXACT |
 | `sbs_LoadSampleBanks` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | native | EXACT |
@@ -3347,8 +3315,31 @@ Game functions cited as the source of a machine.
 | `SetEmitterFlags` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `SetEmitterIsTrigger` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
 | `SetEmitterTextureMode` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
+| `SetEmitterTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
 | `SetEmitterTriggerOnce` | [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md) | source | EXACT |
-| `SetMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
+| `SetTreeVisibleHelper` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
+| `sfx_CloseAllDigOutputs` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_CloseAllDigOutputs` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
+| `sfx_CloseAllStreams` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_CloseAllStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `sfx_CloseDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
+| `sfx_CloseStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `sfx_CreateSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_DestroySample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_EndSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_Exit` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_Init` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_Init` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `sfx_OpenDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | native | EXACT |
+| `sfx_OpenStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `sfx_ReacquireDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
+| `sfx_ResumeSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_StartSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_StartSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_StartStream` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | EXACT |
+| `sfx_StartStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
+| `sfx_StopSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
+| `sfx_TempReleaseDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
 | `shp_CreateShapeFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | RELOC |
 | `shp_CreateSpriteFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | EXACT |
 | `shp_CreateSpriteFromSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
@@ -3359,7 +3350,6 @@ Game functions cited as the source of a machine.
 | `shp_ShowScaledShapeFromBank` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `shp_ShowShapeFromBankMode2` | [Shape draw with forced mode 2](machines/ui/ui-shp-mode2-override.md) | source | EXACT |
 | `shp_ShowShapeFromBankMode2` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
-| `ShutdownClientLogAndErrorHandler` | [Log and error handler lifecycle](machines/runtime/runtime-err-handler-lifecycle.md) | source | EXACT |
 | `ShutdownVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `sim_AdvanceGameClock` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `sim_AdvanceGameClock` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |
@@ -3373,7 +3363,6 @@ Game functions cited as the source of a machine.
 | `sim_NextServiceBuilding` | [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) | source | UNKNOWN |
 | `sim_PriorityUpdate` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
 | `sim_SetSyncParams` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |
-| `snd_ReleaseAllSampleBanks` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | EXACT |
 | `srv_AcceptConnections` | [Connection slot: from connect to game start](machines/lobby/lb-connection-lobby-state.md) | source | EXACT |
 | `srv_AcceptConnections` | [Game server overview](machines/server/server-overview.md) | source | EXACT |
 | `srv_AcceptConnections` | [Host selection](machines/server/server-host-selection.md) | source | EXACT |
@@ -3399,36 +3388,51 @@ Game functions cited as the source of a machine.
 | `srv_QueueCommandForProcessing` | [Server incoming command queue of a slot](machines/server/server-incoming-queue.md) | source | EXACT |
 | `srv_ReceivePacketHeader` | [Server connection idle deadline](machines/server/server-connection-timeout.md) | source | EXACT |
 | `srv_ReceivePacketHeader` | [Server packet receive framing](machines/server/server-recv-framing.md) | source | EXACT |
-| `srv_RecvGame` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
-| `srv_RecvGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
-| `srv_RecvGame` | [Server download state (DOWNLOAD_STATE)](machines/network/net-download-state.md) | source | EXACT |
-| `srv_RecvGame` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `srv_SendPlayerData` | [Server connection idle deadline](machines/server/server-connection-timeout.md) | source | EXACT |
 | `srv_SendPlayerData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |
 | `StartObjectTransformAnimation` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
 | `StartObjectTransformAnimation` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
 | `StartObjectTransformAnimation` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | EXACT |
 | `StartSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
+| `StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
+| `StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | EXACT |
 | `StopScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
-| `StopSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | EXACT |
 | `StopVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
+| `SuperMapDrawPolysHelper` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | EXACT |
+| `SuperMapDrawPolysHelper` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | native | EXACT |
+| `SuperMapDrawPolysHelper` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | EXACT |
+| `SuperMapFindExtentsHelper` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
+| `sv_ChangeBookPage` | [Book style paged panel](machines/ui/ui-d2-paged-panel.md) | source | EXACT |
 | `sv_ClearObjectSelection` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | source | EXACT |
 | `sv_ClearObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | source | EXACT |
+| `sv_CloseBook` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
+| `sv_HandleLoadingProgress` | [Loading progress overlay](machines/ui/ui-d2-progress-overlay.md) | source | EXACT |
+| `sv_HandleLoadingProgress` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `sv_HandleObjects` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | native | EXACT |
 | `sv_HandleObjects` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | EXACT |
+| `sv_MessageBox` | [Modal message box](machines/ui/ui-d2-modal-message-box.md) | source | EXACT |
+| `sv_MessageBoxGreen` | [Green message box](machines/ui/ui-d2-green-message-box.md) | source | EXACT |
+| `sv_MessageBoxMaster` | [Message box reentry lock](machines/ui/ui-d2-message-box-active-lock.md) | source | EXACT |
+| `sv_MessageBoxMaster` | [Modal message box](machines/ui/ui-d2-message-box.md) | source | EXACT |
+| `sv_OpenBook` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
+| `sv_OpenBook` | [3D book open sequence](machines/ui/ui-journal-book-open.md) | source | EXACT |
+| `sv_OpenBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
+| `sv_OpenBook` | [Books and lists](machines/ui/map-ui-books.md) | source | EXACT |
+| `sv_OpenBook` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `sv_UpdateObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | EXACT |
 | `sv_UpdateSceneHover` | [Scene hover target and cursor (sv_UpdateSceneHover)](machines/app/app-sv-scene-hover.md) | source | EXACT |
 | `sv_WaitForNetworkSync` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | EXACT |
+| `tb_Close` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
 | `tb_CloseFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
-| `tb_IsCallbackPaused` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
+| `tb_FunctionPaused` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
+| `tb_Open` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
 | `tb_OpenFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
-| `tb_SetCallbackPaused` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
-| `tb_ShutdownTimer` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
-| `tb_StartTimer` | [Time base timer lifecycle](machines/runtime/runtime-tb-timer-lifecycle.md) | source | EXACT |
-| `tb_TimerCallback` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
-| `tb_TimerCallback` | [Time base tick](machines/runtime/runtime-tb-timer-tick.md) | source | EXACT |
-| `tr_AllocTraceBuffer` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
-| `tr_FreeStartupBuffer` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
+| `tb_PauseFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
+| `tb_TimerEvent` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | EXACT |
+| `tb_TimerEvent` | [Time base tick](machines/runtime/runtime-tb-timer-tick.md) | source | EXACT |
+| `tr_log` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
+| `tr_shutdown` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
+| `tr_startup` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `txt_CompileTextResources` | [Game text compile at start](machines/runtime/runtime-txt-compile.md) | native | RELOC |
 | `txt_loadTextFile` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `txt_loadTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
@@ -3437,32 +3441,28 @@ Game functions cited as the source of a machine.
 | `txt_OpenText` | [Game text compile at start](machines/runtime/runtime-txt-compile.md) | native | EXACT |
 | `txt_OpenText` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
 | `txt_OpenText` | [Text source line scanner](machines/runtime/runtime-txt-source-tokenizer.md) | native | EXACT |
-| `txt_ReleaseTextBank` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
-| `txt_ReleaseTextBanks` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_ReloadTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_ResetHistoryTextBanks` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
-| `UpdateSceneLighting` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
-| `UpdateSceneLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
-| `vfs_AddFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | native | EXACT |
-| `vfs_AddFile` | [File entry source override](machines/runtime/runtime-vfs-file-entry-override.md) | native | EXACT |
+| `UpdateWaterRegions` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
+| `ValidLightSetHelper` | [Scene scan for an active light slot](machines/engine3d/d3-scene-slot-scan.md) | source | EXACT |
+| `vfs_Done` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
 | `vfs_EvictOldestCacheEntry` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
-| `vfs_exit` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
-| `vfs_FindFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
-| `vfs_FinishFiles` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
-| `vfs_FreeDirs` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
-| `vfs_FreeDirs` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
+| `vfs_fclose` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |
+| `vfs_fread` | [Stream read dispatch](machines/runtime/runtime-vfs-read-dispatch.md) | source | EXACT |
+| `vfs_FreeDir` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
+| `vfs_FreeDir` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
 | `vfs_fseek` | [Stream seek dispatch](machines/runtime/runtime-vfs-seek-dispatch.md) | source | EXACT |
 | `vfs_fwrite` | [Stream write dispatch](machines/runtime/runtime-vfs-write-dispatch.md) | source | EXACT |
-| `vfs_GetSubDir` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
-| `vfs_init` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
-| `vfs_LoadBmpBuffer` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | native | EXACT |
-| `vfs_MountPath` | [Mount of one path](machines/runtime/runtime-vfs-mount-path.md) | source | EXACT |
-| `vfs_OpenFastChunk` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
-| `vfs_OpenStream` | [Open mode letters](machines/runtime/runtime-vfs-open-mode-flags.md) | source | EXACT |
-| `vfs_OpenStream` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |
-| `vfs_OpenStream` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | native | EXACT |
-| `vfs_ReadData` | [Stream read dispatch](machines/runtime/runtime-vfs-read-dispatch.md) | source | EXACT |
-| `vfs_ReadStreamToken` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | EXACT |
+| `vfs_IAddDir` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
+| `vfs_IAddFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | native | EXACT |
+| `vfs_IAddFile` | [File entry source override](machines/runtime/runtime-vfs-file-entry-override.md) | native | EXACT |
+| `vfs_IGetFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
+| `vfs_Init` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
+| `vfs_ISortFiles` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
+| `vfs_mopen` | [Open mode letters](machines/runtime/runtime-vfs-open-mode-flags.md) | source | EXACT |
+| `vfs_mopen` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |
+| `vfs_mopen` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | native | EXACT |
+| `vfs_ReadDir` | [Mount of one path](machines/runtime/runtime-vfs-mount-path.md) | source | EXACT |
 | `vfs_RemoveFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
 | `vfs_RemoveFile` | [File entry source override](machines/runtime/runtime-vfs-file-entry-override.md) | source | EXACT |
 | `vfs_ScanArchive` | [Mount of one path](machines/runtime/runtime-vfs-mount-path.md) | source | EXACT |
@@ -3478,4 +3478,6 @@ Game functions cited as the source of a machine.
 | `WinMain` | [Client program overview](machines/app/app-overview.md) | native | EXACT |
 | `WinMain` | [The game from start to exit](machines/app/game-client.md) | native | EXACT |
 | `WinMain` | [Town chronicle reader](machines/events/history-text-reader.md) | native | EXACT |
-| `wr_object` | [Scene tree writer record types](machines/engine3d/d3-scene-node-tree-writer.md) | source | RELOC |
+| `wr_object` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
+| `wr_object` | [Scene tree writer record types](machines/engine3d/d3-scene-node-tree-writer.md) | source | EXACT |
+| `wr_object` | [Scene tree writer record types](machines/engine3d/d3-scene-node-tree-writer.md) | source | EXACT |

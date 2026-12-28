@@ -282,16 +282,16 @@ int d2_AddWindowRawElement(int, int, int, int, void*, int);
 int d2_AddElementToWindow(short, short, int, int);
 extern char d3_CameraPosPresets[];
 extern char d3_CameraDirPresets[];
-char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(void));
-void d3_InvalidateSceneRenderCache(Byte);
+char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(void));
+void d3_InvalidateAll(Byte);
 void d3_UpdateSceneDetailLevel(int, int);
-void d3_SelectSceneContext(int, int);
-void d3_SetTextureQuality(Byte, int, Byte, Byte, int);
+void d3_SelectUniverse(int, int);
+void d3_ChangeDetailSettings(Byte, int, Byte, Byte, int);
 /* Channel masks of the current display mode. */
 extern unsigned int dd_RedMask;
 extern unsigned int dd_GreenMask;
 extern unsigned int dd_BlueMask;
-int d2_LockSurface(LockedSurface*);
+int gfx_LockSurface(LockedSurface*);
 #else
 /* SIZE 0x210 */
 typedef struct {
@@ -385,18 +385,18 @@ int d2_CreateChildWindow(int, int, int, int, int, int);
 int d2_AddWindowBitmapElement(int, int, int, int, void*, int);
 int d2_AddElementToWindow(int, int, int, int);
 void d3_UpdateSceneDetailLevel(int, int);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 void d2_SetValueGaugeLabel(int, char*);
-Tex* d2_CreateSurface(TexDesc*, int);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+Tex* gfx_CreateSurface(TexDesc*, int);
+void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, Rect*, void*, void*, Rect*, int, unsigned int);
-void d2_LockSurface(Tex*);
-void d2_ReleaseSurface(Tex*);
+void gfx_LockSurface(Tex*);
+void gfx_KillSurface(Tex*);
 void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode);
 void d2_RunPauseOptionsMenu(void);
 #endif
 
-struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
+struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
 #ifndef REBREW_GOLD
 extern char* d2_CurrentWindow;
 #endif
@@ -406,14 +406,14 @@ void d2_UpdateRadioGroup(int);
 #endif
 void d2_CenterForm(int, int);
 extern char ls_SaveSlotIndex;
-VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
-int d2_OpenMessageBox(char*, int);
+VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
+int sv_AlertBox(char*, int);
 void d2_ShowStatusBanner(char*);
 int cm_RequestSysMessage(int, void*);
-void msx_SetAmbientVolume(int);
+void msx_SetAmbientMasterVolume(int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_SetFormVisibility(int, int);
-int sb_PlayVoice(char*, char*, int, int, int, int, int);
+int sb_PlayByName(char*, char*, int, int, int, int, int);
 extern int d2_GroundplanDirtyFlag;
 void* d2_StartScreenFade();
 void cm_StepCommandQueue(void);
@@ -499,7 +499,7 @@ int vfs_ListFilesByExtension(char* dir, char* ext, void* output_slot_ptr)
 	DirEntry* entry;
 	char* extension_dot;
 
-	list = (DirList*) vfs_FindPathNode(dir, vfs_RootDir);
+	list = (DirList*) vfs_TFindDir(dir, vfs_RootDir);
 	if (list == 0) {
 		return 0;
 	}
@@ -550,7 +550,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	io_AppendText((char*) title);
+	io_Text((char*) title);
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
@@ -558,7 +558,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, cha
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
-		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) 0x1ccc));
+		ok = d2_GetWindowListItem(dlg, 3, io_Text((char*) 0x1ccc));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
 		d2_SetElementValue(list, txt_TextTable.txt_TextEntries[7373]);
@@ -630,7 +630,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	io_AppendText((char*) (title));
+	io_Text((char*) (title));
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
@@ -638,7 +638,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* o
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
-		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1ccc)));
+		ok = d2_GetWindowListItem(dlg, 3, io_Text((char*) (0x1ccc)));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
 		d2_SetElementValue(list, txt_TextTable.txt_TextEntries[7373]);
@@ -723,7 +723,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	if (flags & 8) {
 		wflags = 0x717c6;
 	}
-	io_AppendText((char*) (arg));
+	io_Text((char*) (arg));
 	d2_CenterDialogWindows(h);
 	d2_ConfirmTextMsgBoxLock = 1;
 	ctx = d2_CreateRadioGroup(0);
@@ -877,11 +877,11 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		if (!file) {
 			continue;
 		}
-		if (!ls_LoadSavegameHeader(file, header) || (header[4] & 2)) {
-			CloseVfsStream(file);
+		if (!ls_LoadHeader(file, header) || (header[4] & 2)) {
+			vfs_fclose(file);
 			continue;
 		}
-		CloseVfsStream(file);
+		vfs_fclose(file);
 		index = ls_AssignSavegameSlot(16, items, (unsigned char) header[0x6d], &records[i]);
 		if (index == -1) {
 			continue;
@@ -928,14 +928,14 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].font = 0x54;
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].state = 0;
 		sprintf(text, "%i%c", *(int*) (header + 0x68), 0x11);
-		io_AppendText(
+		io_Text(
 			(char*) (0x1cc5),
 			header + 5,
 			*(int*) (header + 0x32) + 0x578,
 			*(unsigned short*) (header + 0x36),
 			*(int*) (header + 0x38) % 60
 		);
-		io_AppendText(
+		io_Text(
 			(char*) (0x1cc6),
 			(header[0x6c] ? 0x11e : 0x114) + (unsigned char) header[0x62],
 			header + 0x40,
@@ -986,7 +986,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			d2_CurrentWindowId
 		);
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0x14))[d2_CurrentWindowId].font = 0x54;
-		io_AppendText((char*) (0x1cc7));
+		io_Text((char*) (0x1cc7));
 	}
 }
 #else
@@ -1014,11 +1014,11 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		if (!file) {
 			continue;
 		}
-		if (!ls_LoadSavegameHeader(file, header) || (header[4] & 2)) {
-			CloseVfsStream(file);
+		if (!ls_LoadHeader(file, header) || (header[4] & 2)) {
+			vfs_fclose(file);
 			continue;
 		}
-		CloseVfsStream(file);
+		vfs_fclose(file);
 		index = ls_AssignSavegameSlot(16, items, (unsigned char) header[0x6d], &records[i]);
 		if (index == -1) {
 			continue;
@@ -1065,14 +1065,14 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].font = 0x54;
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].state = 0;
 		sprintf(text, "%i%c", *(int*) (header + 0x68), 0x11);
-		io_AppendText(
+		io_Text(
 			(char*) (0x1cc5),
 			header + 5,
 			*(int*) (header + 0x32) + 0x578,
 			*(unsigned short*) (header + 0x36),
 			*(int*) (header + 0x38) % 60
 		);
-		io_AppendText(
+		io_Text(
 			(char*) (0x1cc6),
 			(header[0x6c] ? 0x11e : 0x114) + (unsigned char) header[0x62],
 			header + 0x40,
@@ -1123,7 +1123,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			d2_CurrentWindowId
 		);
 		((SaveListWindowSlot*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].font = 0x54;
-		io_AppendText((char*) (0x1cc7));
+		io_Text((char*) (0x1cc7));
 	}
 }
 #endif
@@ -1152,7 +1152,7 @@ int d2_ShowLoadGameMenu(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText((char*) (0x1c57));
+	io_Text((char*) (0x1c57));
 	d2_SetForm(0, 0);
 	d2_CreateWindowScrollbar(0x214, 0x168, d2_CurrentWindowId, d2_GetFormWindow(h, 1), 0x82, &b, &c, &a);
 	d2_PopulateSaveSlotList(h, 1, items, buf, "gamedata/saves", 0);
@@ -1249,7 +1249,7 @@ int d2_RunLoadNetworkGameDialog(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText((char*) (0x1c57));
+	io_Text((char*) (0x1c57));
 	d2_SetForm(0, 0);
 	D2_WINDOW_SCROLLBAR(
 		0x214,
@@ -1313,7 +1313,7 @@ int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 	input_control = d2_OpenInputIcon(input_x, input_y, 0, d2_LineMetricSpan, 1);
 	d2_SetElementFont(input_control, 0x53);
 	d2_SetElementValue(input_control, text);
-	d2_SelectControl(input_control);
+	io_SetCurrentInput(input_control);
 #if defined(REBREW_GOLD)
 	{
 		int* index;
@@ -1373,7 +1373,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText((char*) (0x1c58));
+	io_Text((char*) (0x1c58));
 	d2_SetForm(0, 0);
 	D2_WINDOW_SCROLLBAR(
 		0x214,
@@ -1411,7 +1411,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 				}
 				flag = 0;
 				sprintf(tmp, "Gamedata\\Saves\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+				if (vfs_TFindFileAndDir(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
@@ -1427,7 +1427,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					(*(Blob*) ls_SavePreviewPixels) = *(src);
 					ls_SaveSlotIndex = i;
-					h = d2_OpenMessageBox(txt_TextTable.txt_TextEntries[7370], 0);
+					h = sv_AlertBox(txt_TextTable.txt_TextEntries[7370], 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
 					d2_DestroyForm(h);
 					d2_DialogCloseRequested = 1;
@@ -1453,7 +1453,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 				}
 				flag = 0;
 				sprintf(tmp, "Gamedata\\Saves\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+				if (vfs_TFindFileAndDir(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
@@ -1469,7 +1469,7 @@ int d2_RunSaveGameDialog(void* src_ptr)
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					(*(Blob*) ls_SavePreviewPixels) = *(src);
 					ls_SaveSlotIndex = i;
-					h = d2_OpenMessageBox(txt_TextTable.txt_TextEntries[7370], 0);
+					h = sv_AlertBox(txt_TextTable.txt_TextEntries[7370], 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
 					d2_DestroyForm(h);
 					d2_DialogCloseRequested = 1;
@@ -1511,7 +1511,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText((char*) (0x1c58));
+	io_Text((char*) (0x1c58));
 	d2_SetForm(0, 0);
 	D2_WINDOW_SCROLLBAR(
 		0x214,
@@ -1549,7 +1549,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 				}
 				flag = 0;
 				sprintf(tmp, "Gamedata\\network\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+				if (vfs_TFindFileAndDir(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
@@ -1580,7 +1580,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 				}
 				flag = 0;
 				sprintf(tmp, "Gamedata\\network\\%s.SAV", slots[i].rec.name);
-				if (vfs_LookupPath(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
+				if (vfs_TFindFileAndDir(tmp, (VFS_DIR*) ((int) vfs_RootDir), (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
@@ -1883,13 +1883,13 @@ void d3_ApplyGraphicsOptions(void)
 	}
 
 	if (shadowSize != d3_ShadowTextureSize) {
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_ClearAuxSlotState);
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3_CleanupObjectAuxSlots);
+		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3s_Invalidate);
+		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 64, (void (*)(void)) d3s_DeleteAllTextures);
 		d3_ShadowTextureSize = shadowSize;
 		if (shadowSize >= d3_shadow_Globals.d3_ShadowMaxTextureSize) {
 			d3_ShadowTextureSize = d3_shadow_Globals.d3_ShadowMaxTextureSize;
 		}
-		d3_InvalidateSceneRenderCache(0);
+		d3_InvalidateAll(0);
 	}
 
 	d3_UpdateSceneDetailLevel(*(int*) ((unsigned char*) &d3_SceneCtxData + 0xac), 0);
@@ -1904,12 +1904,12 @@ void d3_ApplyGraphicsOptions(void)
 	if (modelDetail != d3_ModelDetailMode) {
 		context = d3_CurrentContextIndex;
 		d3_ModelDetailMode = modelDetail;
-		d3_SelectSceneContext(0, 0);
+		d3_SelectUniverse(0, 0);
 		d3_ReloadSceneResources(64, 3, 0);
-		d3_SelectSceneContext(context, 0);
+		d3_SelectUniverse(context, 0);
 	}
 
-	d3_SetTextureQuality(
+	d3_ChangeDetailSettings(
 		(*(Byte*) &io_GameOptions.d3_OptFloorMipmapping),
 		0,
 		(Byte) (2 - io_GameOptions.d3_OptTextureScale),
@@ -1921,7 +1921,7 @@ void d3_ApplyGraphicsOptions(void)
 		d3_FogDistanceScale = 1.0 - (float) ((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 255) * 0.01;
 	}
 
-	slot = (*(Object * (*) [768]) ch_Storage.ch_CharacterSlots);
+	slot = (*(Object * (*) [768]) ch_Storage.ch_CharacterStock);
 	do {
 		object = *slot;
 		if (object != 0 && object->universe == d3_SceneCtxData.d3_Universes) {
@@ -1929,9 +1929,9 @@ void d3_ApplyGraphicsOptions(void)
 			visual->flags ^= (((*(Byte*) &ch_DefaultMirrorFlag) << 3) ^ visual->flags) & 8;
 		}
 		++slot;
-	} while ((long) slot < (long) ((*(Object * (*) [768]) ch_Storage.ch_CharacterSlots) + 768));
+	} while ((long) slot < (long) ((*(Object * (*) [768]) ch_Storage.ch_CharacterStock) + 768));
 
-	ch_SetLowPolyMode((*(Byte*) &io_GameOptions.d3_OptCharacterDetail));
+	ch_SetCharacterDetail((*(Byte*) &io_GameOptions.d3_OptCharacterDetail));
 	cameraIndex = (unsigned int) (*(Byte*) &io_GameOptions.d3_OptCameraLimits) << 3;
 	*(CameraPair*) &d3_CameraMinHeight = *(CameraPair*) ((char*) d3_CameraPosPresets + cameraIndex);
 	*(CameraPair*) &d3_CameraMaxHeight = *(CameraPair*) ((char*) d3_CameraDirPresets + cameraIndex);
@@ -1941,11 +1941,11 @@ void d3_ApplyGraphicsOptions(void)
 	}
 
 	if (d3_FloorMipmapEnabled != (*(Byte*) &io_GameOptions.d3_OptFloorMipmapping)) {
-		d3_SetFloorTextureMode((*(Byte*) &io_GameOptions.d3_OptFloorMipmapping));
+		d3fl_SetMipMap((*(Byte*) &io_GameOptions.d3_OptFloorMipmapping));
 	}
 
 	context = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3_ReleaseUnusedSceneObjects();
 	if ((*(unsigned char*) &(*(int*) &io_GameOptions.d3_GfxDetails)) == 0) {
 		d3_SetHighlightMode(0);
@@ -1953,7 +1953,7 @@ void d3_ApplyGraphicsOptions(void)
 	else {
 		d3_SetHighlightMode(1);
 	}
-	d3_SelectSceneContext(context, 1);
+	d3_SelectUniverse(context, 1);
 }
 #else
 /* ADDRESS: GOLDDETL 0x005c3800 */
@@ -1997,9 +1997,9 @@ void d3_ApplyGraphicsOptions(void)
 	if (depth != d3_ModelDetailMode) {
 		saved = d3_CurrentContextIndex;
 		d3_ModelDetailMode = depth;
-		d3_SelectSceneContext(0, 0);
+		d3_SelectUniverse(0, 0);
 		d3_ReloadSceneResources(0x40, 3, 0);
-		d3_SelectSceneContext(saved, 0);
+		d3_SelectUniverse(saved, 0);
 	}
 	d3_ConfigureSceneRenderQuality(
 		io_GameOptions.d3_OptFloorMipmapping,
@@ -2012,12 +2012,12 @@ void d3_ApplyGraphicsOptions(void)
 		d3_FogDistanceScale = (1.0 - ((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 0xff) * 0.01);
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Node**) ch_Storage.ch_CharacterSlots)[i] != 0 &&
-			((Node**) ch_Storage.ch_CharacterSlots)[i]->owner == &(*d3_SceneCtxData.d3_Universes)) {
-			((Node**) ch_Storage.ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
+		if (((Node**) ch_Storage.ch_CharacterStock)[i] != 0 &&
+			((Node**) ch_Storage.ch_CharacterStock)[i]->owner == &(*d3_SceneCtxData.d3_Universes)) {
+			((Node**) ch_Storage.ch_CharacterStock)[i]->flags->mirror = ch_DefaultMirrorFlag;
 		}
 	}
-	ch_SetLowPolyMode(io_GameOptions.d3_OptCharacterDetail);
+	ch_SetCharacterDetail(io_GameOptions.d3_OptCharacterDetail);
 	(*(CameraPreset*) &d3_CameraMinHeight) = d3_CameraPosPresets[io_GameOptions.d3_OptCameraLimits];
 	(*(CameraPreset*) &d3_CameraMaxHeight) = d3_CameraDirPresets[io_GameOptions.d3_OptCameraLimits];
 	if ((*(unsigned char*) &gm_InWorldHud)) {
@@ -2027,7 +2027,7 @@ void d3_ApplyGraphicsOptions(void)
 		d3_SetFloorMipmapping(io_GameOptions.d3_OptFloorMipmapping);
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3_ReleaseUnusedSceneObjects();
 	if ((*(unsigned char*) &(*(int*) &io_GameOptions.d3_GfxDetails)) == 0) {
 		d3_SetHighlightMode(0);
@@ -2035,7 +2035,7 @@ void d3_ApplyGraphicsOptions(void)
 	else {
 		d3_SetHighlightMode(1);
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	s = (io_GameOptions.io_OptGfxOffsetMaster + 0.5f) * 0.5f;
 	for (i = 0; i < 3; i++) {
 		a[i] = s + io_GameOptions.io_OptGfxOffsetChannels[i] - 0.5f;
@@ -2049,14 +2049,14 @@ void d3_ApplyGraphicsOptions(void)
 /* ADDRESS: GOLDDE 0x005d5e90 */
 void gm_ApplyGameSettings(void)
 {
-	io_SwapMouseButtonsFlag = 0;
+	ctr_SwapMouseButtons = 0;
 	if (gm_ClientModeFlags & 4) {
 		ch_GameWalkSpeedScale = ((((unsigned int) cm_GameSpeedIndex) * 0.25 + 0.5) * 0.8);
 	}
 	else {
 		ch_GameWalkSpeedScale = (gameOptions.gameSpeed * 0.00625f + 0.25);
 	}
-	io_SetMouseSensitivity(io_GameOptions.io_OptMouseSpeed - 0x40);
+	ctr_SetMouseSpeed(io_GameOptions.io_OptMouseSpeed - 0x40);
 	d3_CameraAnimDuration = 100 - ((*(int*) &io_GameOptions.io_OptCameraSpeed) & 0xff);
 }
 
@@ -2074,10 +2074,10 @@ void msx_ApplyAudioSettings(void)
 		(int) (((unsigned char) (((unsigned short) (*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings)) >> 8)) *
 			   master_volume_scale)
 	);
-	SetMasterVolume(
+	msx_SetMasterVolume(
 		(((unsigned char) ((*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings) >> 16)) * master_volume_scale)
 	);
-	msx_SetAmbientVolume(
+	msx_SetAmbientMasterVolume(
 		(((unsigned char) (((unsigned short) (*(unsigned long*) io_GameOptions.msx_AudioVolumeSettings)) >> 8)) *
 		 master_volume_scale)
 	);
@@ -2113,9 +2113,9 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 	d2_SetForm(dialog, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dialog, 2);
-	io_AppendText("$Z$[");
-	io_AppendText((char*) 0x3fe0);
-	io_AppendText("$]");
+	io_Text("$Z$[");
+	io_Text((char*) 0x3fe0);
+	io_Text("$]");
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialog, 3);
 	d2_CreateButtonRow(
@@ -2216,7 +2216,7 @@ void d2_ShowGraphicsOptions(void)
 	d2_InitWindowBounds(*(unsigned int*) &d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialog_id, 2);
-	io_AppendText((char*) 0x1c5a);
+	io_Text((char*) 0x1c5a);
 	d2_SetForm(dialog_id, 1);
 	resolution_control = d2_GetWindowListItem(dialog_id, 1, 0);
 	detail_control = d2_GetWindowListItem(dialog_id, 1, 1);
@@ -2486,7 +2486,7 @@ void d2_ShowSoundOptions(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	io_AppendText((char*) (0x1c5b));
+	io_Text((char*) (0x1c5b));
 	d2_SetForm(dlg, 1);
 	s0 = d2_GetWindowListItem(dlg, 1, 0);
 	s1 = d2_GetWindowListItem(dlg, 1, 1);
@@ -2548,9 +2548,9 @@ void d2_ShowSoundOptions(void)
 			music = (d2_GetControlValue(s1));
 			sfx = (d2_GetControlValue(s2));
 			sb_SetMasterVolume((int) (music * master));
-			SetMasterVolume((sfx * master));
+			msx_SetMasterVolume((sfx * master));
 			if (d2_CurrentElementId == s1 && playing == 0) {
-				playing = sb_PlayVoice(d3snd_SystemSampleBank, "NeuesUpgrade_s", 1, 0x3f, 0x7f, 0, 0);
+				playing = sb_PlayByName(d3snd_SystemSampleBank, "NeuesUpgrade_s", 1, 0x3f, 0x7f, 0, 0);
 			}
 		}
 	}
@@ -2586,7 +2586,7 @@ void d2_ShowGameOptions(void)
 	d2_InitWindowBounds(*(unsigned int*) &d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialog_id, 2);
-	io_AppendText((char*) 0x1c59);
+	io_Text((char*) 0x1c59);
 	d2_SetForm(dialog_id, 1);
 	game_speed_control = d2_GetWindowListItem(dialog_id, 1, 0);
 	mouse_speed_control = d2_GetWindowListItem(dialog_id, 1, 1);
@@ -2757,7 +2757,7 @@ void d2_ShowGameOptions(void)
 				d2_SetFormVisibility(dialog_id, 0);
 				if (*(unsigned char*) &gm_InWorldHud) {
 					d2_DestroyAllHudPanels();
-					((void (*)(int)) d2_InitHudPanels)(d2_GetHudThemeResourceId());
+					((void (*)(int)) sv_OpenPanel)(d2_GetHudThemeResourceId());
 					d2_EnterMenuScreen();
 					*(unsigned int*) &d2_GroundplanDirtyFlag = 1;
 				}
@@ -2776,7 +2776,7 @@ int d2_AddMenuOptionButton(int option, int text, int window)
 {
 	int control;
 
-	control = d2_AddWindowTextButton(0x20, option * 46 + 10, 0xbf, text, window);
+	control = d2_CreateButtonOnWin(0x20, option * 46 + 10, 0xbf, text, window);
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[control].value_06c = 1;
 	d2_SetElementWidth(control, 300);
 	return control;
@@ -2896,7 +2896,7 @@ void ls_CaptureSavePreview(void)
 	i = 0;
 	y = 0.0f;
 	step = d2_ViewportWidth * (1.0f / 320.0f);
-	if (d2_LockSurface((LockedSurface*) d2_ScreenSurface) != 0) {
+	if (gfx_LockSurface((LockedSurface*) d2_ScreenSurface) != 0) {
 		pixels = m_alloc(320 * 240 * sizeof(unsigned short), "!f3:ScreenShot");
 		for (row = 0; row < 240; row++) {
 			x = 0.0f;
@@ -2907,7 +2907,7 @@ void ls_CaptureSavePreview(void)
 			}
 			y += step;
 		}
-		d2_UnlockSurface((LockedSurface*) d2_ScreenSurface);
+		gfx_UnlockSurface((LockedSurface*) d2_ScreenSurface);
 		{
 			int fill_size = sizeof(src);
 			SurfaceDesc* fill_to = &src;
@@ -3003,8 +3003,8 @@ void ls_CaptureSavePreview(void)
 		dst.pitch = 160 * sizeof(unsigned short);
 		dst.surface = ls_SavePreviewPixels;
 		dst.bit_count = 16;
-		d3_ScaleSurface(&dst, &src);
-		m_FreeTracked(pixels);
+		dd_StretchCopySurf(&dst, &src);
+		m_free_debug(pixels);
 	}
 #else
 	Rect src;
@@ -3023,12 +3023,12 @@ void ls_CaptureSavePreview(void)
 	d.w = 0xa0;
 	d.h = 0x78;
 	d.fmt = 0x17;
-	small = d2_CreateSurface(&d, 0);
+	small = gfx_CreateSurface(&d, 0);
 	memset(&d, 0, sizeof(d));
 	d.w = d2_ViewportWidth;
 	d.h = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 	d.fmt = d8_vesa_Globals.d3_RenderPixelFormat;
-	big = d2_CreateSurface(&d, 0);
+	big = gfx_CreateSurface(&d, 0);
 	src.left = 0;
 	src.top = 0x40;
 	src.right = d2_ViewportWidth - 0xa0;
@@ -3037,7 +3037,7 @@ void ls_CaptureSavePreview(void)
 	dst.right = 0xa0;
 	dst.top = 0;
 	dst.bottom = 0x78;
-	d2_BlitSurfaceToSurface(
+	gfx_CopySurface(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -3048,16 +3048,16 @@ void ls_CaptureSavePreview(void)
 		(int) big
 	);
 	D3DXLoadSurfaceFromSurface(small->surf, 0, &dst, big->surf, 0, &src, 4, 0xff000000);
-	d2_LockSurface(small);
+	gfx_LockSurface(small);
 	k = 0;
 	for (y = 0; y < 0x78; y++) {
 		for (x = 0; x < 0xa0; x++) {
 			ls_SavePreviewPixels[k++] = small->bits[small->pitch * y + x];
 		}
 	}
-	d2_UnlockSurface(small);
-	d2_ReleaseSurface(small);
-	d2_ReleaseSurface(big);
+	gfx_UnlockSurface(small);
+	gfx_KillSurface(small);
+	gfx_KillSurface(big);
 #endif
 }
 
@@ -3070,7 +3070,7 @@ void ls_DrawSavePreview(int x0, int y0, char* surf)
 	int y;
 
 	n = 0;
-	if (((int (*)(char*)) d2_LockSurface)(surf) != 0) {
+	if (((int (*)(char*)) gfx_LockSurface)(surf) != 0) {
 		for (y = 0; y < 120; y++) {
 			for (x = 0; x < 160; x++) {
 				(*(unsigned short**) (surf + 0x1c))[*(int*) (surf + 0x10) * (y + y0) + x + x0] =
@@ -3078,7 +3078,7 @@ void ls_DrawSavePreview(int x0, int y0, char* surf)
 				n++;
 			}
 		}
-		d2_UnlockSurface(surf);
+		gfx_UnlockSurface(surf);
 	}
 }
 
@@ -3099,7 +3099,7 @@ void ls_WriteSavePreviewPixels(int previewMode, char* name)
 		rgbBuffer = m_alloc(0xe100, "ls:tmp");
 		for (pixelY = 0; pixelY < 120; pixelY++) {
 			for (pixelX = 0; pixelX < 160; pixelX++) {
-				gfx_UnpackPixelRgb(
+				dd_UnColword(
 					ls_SavePreviewPixels[pixelIndex],
 					&rgbBuffer[pixelIndex * 3],
 					&rgbBuffer[pixelIndex * 3 + 1],
@@ -3110,9 +3110,9 @@ void ls_WriteSavePreviewPixels(int previewMode, char* name)
 		}
 		vfs_fwrite(rgbBuffer, 0xe100, 1, previewStream);
 		if (rgbBuffer != 0) {
-			m_FreeTracked(rgbBuffer);
+			m_free_debug(rgbBuffer);
 		}
-		CloseVfsStream(previewStream);
+		vfs_fclose(previewStream);
 	}
 }
 
@@ -3133,22 +3133,19 @@ void ls_LoadSavePreview(char* name)
 	previewStream = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (previewStream != 0) {
 		rgbBuffer = m_alloc(0xe100, "ls:tmp");
-		ls_ReadVfsDataChecked(rgbBuffer, 0xe100, 1, previewStream);
+		ls_memread(rgbBuffer, 0xe100, 1, previewStream);
 		for (pixelY = 0; pixelY < 120; pixelY++) {
 			for (pixelX = 0; pixelX < 160; pixelX++) {
-				ls_SavePreviewPixels[pixelIndex] =
-					((unsigned short (*)(unsigned char, unsigned char, unsigned char)) d2_PackColorForPixelFormat)(
-						rgbBuffer[pixelIndex * 3],
-						rgbBuffer[pixelIndex * 3 + 1],
-						rgbBuffer[pixelIndex * 3 + 2]
-					);
+				ls_SavePreviewPixels[pixelIndex] = ((
+					unsigned short (*)(unsigned char, unsigned char, unsigned char)
+				) dd_Colword)(rgbBuffer[pixelIndex * 3], rgbBuffer[pixelIndex * 3 + 1], rgbBuffer[pixelIndex * 3 + 2]);
 				pixelIndex++;
 			}
 		}
 		if (rgbBuffer != 0) {
-			m_FreeTracked(rgbBuffer);
+			m_free_debug(rgbBuffer);
 		}
-		CloseVfsStream(previewStream);
+		vfs_fclose(previewStream);
 	}
 }
 
@@ -3247,14 +3244,14 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 		sprintf(networkSavePath, "Gamedata\\network\\%s.SAV", saveName);
 		saveStream = vfs_Tfopen(networkSavePath, "wb", vfs_RootDir);
 		if (saveStream != 0) {
-			ls_WriteSaveHeader(saveStream, 5);
-			CloseVfsStream(saveStream);
+			ls_SaveHeader(saveStream, 5);
+			vfs_fclose(saveStream);
 		}
 		saveStream = vfs_Tfopen(networkSavePath, "rb", vfs_RootDir);
 		if (saveStream != 0) {
-			ls_LoadSavegameHeader(saveStream, saveHeader);
-			saveHeaderCrc = vfs_CalcCrc32((unsigned char*) saveHeader, 0x78);
-			CloseVfsStream(saveStream);
+			ls_LoadHeader(saveStream, saveHeader);
+			saveHeaderCrc = bio_crc32((unsigned char*) saveHeader, 0x78);
+			vfs_fclose(saveStream);
 		}
 		memset(&saveHello, 0, sizeof(saveHello));
 		saveHello.sender_entity_id =
@@ -3338,7 +3335,7 @@ void d2_RunPauseOptionsMenu(void)
 		quit_button,
 		resume_button
 	);
-	msx_SetAmbientVolume(0);
+	msx_SetAmbientMasterVolume(0);
 	ambient_was_enabled = d3snd_AmbientEnabled;
 	d3snd_AmbientEnabled = 0;
 	snd_StopMarketAmbient();
@@ -3373,7 +3370,7 @@ void d2_RunPauseOptionsMenu(void)
 				}
 				else if (clicked_element_id == quit_button) {
 					d2_SetFormVisibility(dialog, 0);
-					io_FormatTextBuffer(message, 0x1ca4);
+					io_sprintf(message, 0x1ca4);
 					if (d2_ConfirmTextIdMessageBox((int) message, 1)) {
 						quit_command = cm_SendQuitGameCommand();
 						while (quit_command != -1) {
@@ -3418,9 +3415,9 @@ void d2_RunPauseOptionsMenu(void)
 	d2_ClearRadioGroup(radio_group_id);
 	d2_DestroyForm(dialog);
 #if defined(REBREW_GOLD)
-	msx_SetAmbientVolume((unsigned int) io_GameOptions.msx_AudioVolumeSettings[1]);
+	msx_SetAmbientMasterVolume((unsigned int) io_GameOptions.msx_AudioVolumeSettings[1]);
 #else
-	((void (*)(void*)) msx_SetAmbientVolume)(
+	((void (*)(void*)) msx_SetAmbientMasterVolume)(
 		(void*) (unsigned int) *(unsigned char*) (io_GameOptions.msx_AudioVolumeSettings + 0x1)
 	);
 #endif

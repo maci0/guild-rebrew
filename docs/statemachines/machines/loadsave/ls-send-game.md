@@ -55,15 +55,15 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not sending | call | `!open_ok` | Upload failed | The savegame file does not exist. | `ret = 0` | `vfs_Tfopen` | `ls_SendGame:13` |
-| 1 | Not sending | call |  | Read file | The file size is measured and rounded up so that it divides into whole chunks. An exact multiple of 128 still gets one extra chunk. | `transfer = (size / 128 + 1) * 128`<br>`queued = 0`<br>`chunks = 0` | `vfs_fseek` `vfs_TellStream` | `ls_SendGame:18` |
-| 2 | Read file | automatic | `!alloc_ok \|\| !read_ok` | Upload failed | Memory is insufficient or the file cannot be read. After a failed read the buffer is freed too. | `ret = 0` | `m_alloc` `vfs_ReadData` `m_FreeTracked` `CloseVfsStream` | `ls_SendGame:21` |
+| 1 | Not sending | call |  | Read file | The file size is measured and rounded up so that it divides into whole chunks. An exact multiple of 128 still gets one extra chunk. | `transfer = (size / 128 + 1) * 128`<br>`queued = 0`<br>`chunks = 0` | `vfs_fseek` `vfs_ftell` | `ls_SendGame:18` |
+| 2 | Read file | automatic | `!alloc_ok \|\| !read_ok` | Upload failed | Memory is insufficient or the file cannot be read. After a failed read the buffer is freed too. | `ret = 0` | `m_alloc` `vfs_fread` `m_free_debug` `vfs_fclose` | `ls_SendGame:21` |
 | 3 | Read file | automatic |  | Queue chunks | The server is told how many bytes will come (command 8 on the server side). |  | `cm_RequestSendGameHeader` | `ls_SendGame:30` |
 | 4 | Queue chunks | pass | `chunk_ok && queued + 128 < transfer && chunks % 16 == 0` | Queue chunks | A chunk is queued. On the first chunk and every sixteenth after it (1st, 17th, 33rd) the host pauses 15 ms. | `queued += 128`<br>`chunks++`<br>`sleeps++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame:37` |
 | 5 | Queue chunks | pass | `chunk_ok && queued + 128 < transfer` | Queue chunks | A chunk is queued for the server. | `queued += 128`<br>`chunks++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame:34` |
 | 6 | Queue chunks | pass | `chunk_ok` | Wait for queue | The whole savegame is queued and only has to leave the host's computer. | `queued += 128`<br>`chunks++` | `cm_SendLoadChunk` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame:34` |
 | 7 | Queue chunks | pass |  | Queue chunks | The client's packet queue is full. The same chunk is tried again after the queue was pumped. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame:41` |
 | 8 | Wait for queue | pass | `!queue_empty` | Wait for queue | Packets are still waiting to be sent. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_SendGame:44` |
-| 9 | Wait for queue | pass |  | Upload queued | The whole savegame has left the host's computer. | `ret = 1` | `m_FreeTracked` `CloseVfsStream` | `ls_SendGame:48` |
+| 9 | Wait for queue | pass |  | Upload queued | The whole savegame has left the host's computer. | `ret = 1` | `m_free_debug` `vfs_fclose` | `ls_SendGame:48` |
 
 ## Events
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `open_ok` | input | bool | 1 |  | vfs_Tfopen returned a stream. |
 | `alloc_ok` | input | bool | 1 |  | m_alloc returned a buffer. |
-| `read_ok` | input | bool | 1 |  | vfs_ReadData did not return -1. |
+| `read_ok` | input | bool | 1 |  | vfs_fread did not return -1. |
 | `size` | input | int | 300 | 0..4096 | File size in bytes. |
 | `chunk_ok` | input | bool | 1 |  | cm_SendLoadChunk did not return -1. |
 | `queue_empty` | input | bool | 1 |  | cm_ClientPacketQueueHead is 0. |

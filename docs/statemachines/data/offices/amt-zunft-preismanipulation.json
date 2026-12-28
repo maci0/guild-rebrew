@@ -247,7 +247,7 @@
         "cm_RequestChangeBits",
         "gm_ModifyHealth",
         "he_PostEntityMessage",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "Both goods get the new price factor. The privilege is marked used, the actor loses 3 action points, players get text 0x1655 (rise) or 0x1659 (cut) and the acting local player sees it as a message box.",
       "src": "gm_ExecZunftPreismanipulation:104"
@@ -264,7 +264,7 @@
         "cm_RequestChangeBits",
         "gm_ModifyHealth",
         "he_PostEntityMessage",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "Only the first product gets the new price factor. The same mark, action point cost and news follow.",
       "src": "gm_ExecZunftPreismanipulation:101"

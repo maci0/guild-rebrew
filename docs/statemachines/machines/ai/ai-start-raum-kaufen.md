@@ -92,7 +92,7 @@ stateDiagram-v2
 | 14 | Building with owner? | automatic |  | Budget covers price? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:26` |
 | 15 | Budget covers price? | automatic | `budget < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `ai_StartRaumKaufen:37` |
 | 16 | Budget covers price? | automatic |  | Rooms below limit? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:37` |
-| 17 | Rooms below limit? | automatic | `rooms >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `gm_NextEntityQueryMatch` | `ai_StartRaumKaufen:49` |
+| 17 | Rooms below limit? | automatic | `rooms >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_fn_Objekt` | `ai_StartRaumKaufen:49` |
 | 18 | Rooms below limit? | automatic |  | Rooms plus pending below limit? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartRaumKaufen:49` |
 | 19 | Rooms plus pending below limit? | automatic | `rooms + pending >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartRaumKaufen:57` |
 | 20 | Rooms plus pending below limit? | automatic |  | Selected (returns 0xe) | There is still space for one more room, so the purchase is offered. | `ret = 0xe` |  | `ai_StartRaumKaufen:57` |

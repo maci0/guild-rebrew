@@ -48,7 +48,7 @@ stateDiagram-v2
 | 0 | any state | other |  | Not available (returns 1) | The request is neither a query nor an execute order, so the handler reports the action as not offered. | `ret = 1`<br>`tooltip_set = 0`<br>`dialog_opened = 0` |  | `he_HandleMedicusRequest:6` |
 | 1 | any state | query | `!precondition` | Not available (returns 1) | The character does not meet the action's condition, so the action is reported as not offered and nothing opens. | `ret = 1`<br>`tooltip_set = 0`<br>`dialog_opened = 0` |  | `he_HandleMedicusRequest:20` |
 | 2 | any state | execute | `!precondition` | Not available (returns 1) | The character does not meet the action's condition, so the action is reported as not offered and nothing opens. | `ret = 1`<br>`tooltip_set = 0`<br>`dialog_opened = 0` |  | `he_HandleMedicusRequest:20` |
-| 3 | any state | query |  | Offered (returns 2) | Text ids: Medicus 0x1d3a, Beweise sichten 0x1d44, Erpressung 0x1d54, divorce 0x1d8e, expel workers 0x1e23. | `ret = 2`<br>`tooltip_set = is_player`<br>`dialog_opened = 0` | `io_FormatTextBuffer` | `he_HandleMedicusRequest:14` |
+| 3 | any state | query |  | Offered (returns 2) | Text ids: Medicus 0x1d3a, Beweise sichten 0x1d44, Erpressung 0x1d54, divorce 0x1d8e, expel workers 0x1e23. | `ret = 2`<br>`tooltip_set = is_player`<br>`dialog_opened = 0` | `io_sprintf` | `he_HandleMedicusRequest:14` |
 | 4 | any state | execute |  | Dialog opened | Medicus, divorce and expel workers return the dialog function's result; Beweise sichten and Erpressung return 2. | `ret = 2`<br>`tooltip_set = 0`<br>`dialog_opened = 1` | `d2_ShowMedicusDialog` `d2_RunBeweiseSichtenDialog` `d2_RunErpressungDialog` `d2_RunDivorceAction` `d2_ShowExpelWorkersDialog` | `he_HandleMedicusRequest:11` |
 
 ## Events

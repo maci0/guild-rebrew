@@ -10,9 +10,9 @@ extern unsigned int nt_ReceivedPacketCount;
 extern unsigned int nt_ReceivedBytes;
 extern unsigned int nt_SentPacketCount;
 extern unsigned int nt_SentBytes;
-void nt_SendBroadcast(int packetBuffer, int packetLength);
+void bc_Send(int packetBuffer, int packetLength);
 #ifndef REBREW_SERVER
-int nt_FlushSend(void);
+int nt_Send(void);
 #endif
 
 #ifdef REBREW_SERVER
@@ -43,18 +43,18 @@ extern char s_WSANOTINITIALISED[];
 
 #ifndef REBREW_SERVER
 struct NT_SOCKADDR_IN;
-extern struct NT_SOCKADDR_IN nt_BroadcastAddr;
+extern struct NT_SOCKADDR_IN bc_saUdpServ;
 extern int nt_BroadcastSocket;
-void nt_CloseBroadcastSocket(void);
-void nt_CloseClientConnection(void);
-void nt_FormatPacketStats(void);
-void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived);
+void bc_Exit(void);
+void nt_Exit(void);
+void nt_LogTraffic(void);
+void nt_CountTraffic(unsigned char* packetData, unsigned int packetLength, char wasReceived);
 void nt_LogWinsockError(int err_code);
-void nt_ResetPacketStats(void);
+void nt_ClearTraffic(void);
 extern int nt_WsaInitialized;
 #endif
 
-void nt_Disconnect(void);
+void nt_Exit(void);
 int nt_Send(void);
 
 #ifdef REBREW_SERVERDE
@@ -65,7 +65,7 @@ extern unsigned char* nt_SendCmd;
 #ifndef REBREW_SERVER
 struct NT_SOCKADDR_IN;
 struct LB_SELECTED_SESSION;
-extern struct NT_SOCKADDR_IN nt_BroadcastBindAddress;
+extern struct NT_SOCKADDR_IN bc_saUdpCli;
 extern int nt_LastRecvSequence;
 extern char nt_LocalIpString[];
 #endif

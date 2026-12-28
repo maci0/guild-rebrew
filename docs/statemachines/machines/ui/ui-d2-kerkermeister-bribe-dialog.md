@@ -53,9 +53,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Prechecks | The player chose to bribe the jailer. | `sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` |  | `d2_RunKerkermeisterBribeDialog:13` |
 | 1 | Prechecks | automatic | `!office_found` | Rejected | The town has no jailer office (type 0x11), so there is nobody to bribe and nothing is shown. |  |  | `d2_RunKerkermeisterBribeDialog:14` |
-| 2 | Prechecks | automatic | `!holder_found` | Rejected | The jailer office is vacant. A message box tells the player and the attempt ends. | `msgbox = 1` | `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog:18` |
-| 3 | Prechecks | automatic | `already_running` | Rejected | The player already has a bribe action (type 0x39) under way. A message box with text 0x19b6 names the jailer and the attempt ends. | `msgbox = 2` | `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog:24` |
-| 4 | Prechecks | automatic |  | Dialog loop | All checks passed. The bribe form opens with an amount slider that runs from 0x96 units up to the player's money in units and starts at 0xfa (d2_SetElementValue stores minimum, maximum, then current value). |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `d2_RunKerkermeisterBribeDialog:28` |
+| 2 | Prechecks | automatic | `!holder_found` | Rejected | The jailer office is vacant. A message box tells the player and the attempt ends. | `msgbox = 1` | `sv_MessageBox` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog:18` |
+| 3 | Prechecks | automatic | `already_running` | Rejected | The player already has a bribe action (type 0x39) under way. A message box with text 0x19b6 names the jailer and the attempt ends. | `msgbox = 2` | `sv_MessageBox` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog:24` |
+| 4 | Prechecks | automatic |  | Dialog loop | All checks passed. The bribe form opens with an amount slider that runs from 0x96 units up to the player's money in units and starts at 0xfa (d2_SetElementValue stores minimum, maximum, then current value). |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_SetElementValue` | `d2_RunKerkermeisterBribeDialog:28` |
 | 5 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKerkermeisterBribeDialog:39` |
 | 6 | Dialog loop | confirm |  | Dialog loop | The player confirms the bribe. The chosen amount is moved to the jailer and a bribe action (type 0x39) is sent to the server. | `sent = 1`<br>`close_requested = 1` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `d2_RunKerkermeisterBribeDialog:42` |
 | 7 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKerkermeisterBribeDialog:61` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `office_found` | input | bool | 1 |  | amt_FindOfficeSlotByType(0x11) found the office record. |
+| `office_found` | input | bool | 1 |  | amt_GetAmtInstByType(0x11) found the office record. |
 | `holder_found` | input | bool | 1 |  | gm_LookupEntityRecordById found the office holder. |
 | `already_running` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 0x39, 2, local slot) found an action of type 0x39 by this player. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |

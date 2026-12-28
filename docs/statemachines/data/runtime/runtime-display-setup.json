@@ -71,7 +71,7 @@
         "1": "full screen mode value 1, sensitivity 0x50",
         "6": "windowed mode value 6"
       },
-      "doc": "Cooperative mode value given to io_InitDirectInput."
+      "doc": "Cooperative mode value given to ctr_Init."
     },
     {
       "name": "screensaver_disabled",
@@ -178,10 +178,10 @@
       "calls": [
         "d3_EnumerateDisplayAdapters",
         "d3_CreateGraphicsDevice",
-        "ReportMessage",
+        "err_Inform",
         "d3_ClearDisplayAdapterList",
-        "m_ShutdownAllocator",
-        "ShutdownClientLogAndErrorHandler"
+        "m_done_debug",
+        "err_Close"
       ],
       "doc": "No Direct3D 8.1 device can be created, for example without a suitable graphics card. The failure text is reported and the base services are shut down at once.",
       "src": "main_CreateGameWindowAndDevice:88"
@@ -212,7 +212,7 @@
       "to": "engine",
       "calls": [
         "d3_Init",
-        "d3_CreateSceneCameras",
+        "d3_temp_init",
         "ShowCursor"
       ],
       "doc": "The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own.",
@@ -229,8 +229,8 @@
       "calls": [
         "main_IsScreensaverActive",
         "main_SetScreensaverActive",
-        "io_InitDirectInput",
-        "io_SetMouseSensitivity"
+        "ctr_Init",
+        "ctr_SetMouseSpeed"
       ],
       "doc": "Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken.",
       "src": "main_CreateGameWindowAndDevice:105"
@@ -243,8 +243,8 @@
         "mouse_mode = 1"
       ],
       "calls": [
-        "io_InitDirectInput",
-        "io_SetMouseSensitivity"
+        "ctr_Init",
+        "ctr_SetMouseSpeed"
       ],
       "doc": "Full screen: the mouse is opened with mode value 1 and sensitivity 0x50.",
       "src": "main_CreateGameWindowAndDevice:108"
@@ -256,7 +256,7 @@
         "mouse_mode = 6"
       ],
       "calls": [
-        "io_InitDirectInput"
+        "ctr_Init"
       ],
       "doc": "Windowed: the mouse is opened with mode value 6, so other windows keep working.",
       "src": "main_CreateGameWindowAndDevice:112"
@@ -283,7 +283,7 @@
         "gm_ApplyGameSettings",
         "d3_ApplyGraphicsOptions",
         "d2_Open",
-        "d2_InitOverlayState",
+        "io_Open",
         "main_PumpWindowMessages"
       ],
       "doc": "The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height.",

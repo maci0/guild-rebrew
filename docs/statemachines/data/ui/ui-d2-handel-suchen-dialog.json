@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+      "doc": "sv_MeisterAktiv returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "marked",
@@ -104,8 +104,8 @@
       "to": "c-owner",
       "event": "open",
       "calls": [
-        "gm_QueryEntities",
-        "d2_CheckOwnerBlocked"
+        "gm_ff_Objekt",
+        "sv_MeisterAktiv"
       ],
       "doc": "The player opens the trade search in the building.",
       "src": "0x0059ecfc"
@@ -115,10 +115,10 @@
       "to": "closed",
       "guard": "owner_blocked",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
-      "doc": "The building owner has mask 1 set in field +0x1b4, so d2_CheckOwnerBlocked shows text 0x78 in a message box and the function returns before any form is loaded.",
+      "doc": "The building owner has mask 1 set in field +0x1b4, so sv_MeisterAktiv shows text 0x78 in a message box and the function returns before any form is loaded.",
       "src": "0x0059ed06"
     },
     {
@@ -163,7 +163,7 @@
       "from": "c-marked",
       "to": "shown",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "Nobody is marked; a message box (text pointer 0x14ab324) says so.",
       "src": "0x0059f127"

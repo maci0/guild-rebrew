@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 318" width="420" height="318" role="img" aria-labelledby="t d" data-machine="ui-d2-message-box-active-lock" data-key="8273d8f84c0e" data-body="0 74 420 244">
-<title id="t">Message box reentry lock</title><desc id="d">The global d2_RunMsgBoxActiveLock. d2_RunMessageBox sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 318" width="420" height="318" role="img" aria-labelledby="t d" data-machine="ui-d2-message-box-active-lock" data-key="cd41f83cc29c" data-body="0 74 420 244">
+<title id="t">Message box reentry lock</title><desc id="d">The global d2_RunMsgBoxActiveLock. sv_MessageBoxMaster sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

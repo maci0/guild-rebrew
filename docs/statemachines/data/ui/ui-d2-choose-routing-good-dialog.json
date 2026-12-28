@@ -86,7 +86,7 @@
    "id": "closed",
    "label": "Returned",
    "kind": "final",
-   "doc": "d2_DestroyForm and io_ClearInputState."
+   "doc": "d2_DestroyForm and ctr_ClearMouseButtons."
   }
  ],
  "transitions": [

@@ -65,7 +65,7 @@
       "init": 0,
       "min": 0,
       "max": 6,
-      "doc": "Counts.total from gm_CheckEntityObjectSlots."
+      "doc": "Counts.total from amt_GetPlayerInventoryInfo."
     },
     {
       "name": "cnt_blocked",
@@ -292,7 +292,7 @@
       "to": "rejected",
       "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == n",
       "calls": [
-        "gm_CheckEntityObjectSlots"
+        "amt_GetPlayerInventoryInfo"
       ],
       "returns": "0",
       "doc": "No room for the object, or all candidates are blocked.",
@@ -303,7 +303,7 @@
       "to": "c-buy",
       "guard": "cnt_total < 6 && cnt_free == 0",
       "calls": [
-        "gm_CheckEntityObjectSlots",
+        "amt_GetPlayerInventoryInfo",
         "gm_RandomMod"
       ],
       "doc": "The actor owns none of the candidates and has a free slot.",
@@ -313,7 +313,7 @@
       "from": "c-slots",
       "to": "c-use",
       "calls": [
-        "gm_CheckEntityObjectSlots",
+        "amt_GetPlayerInventoryInfo",
         "gm_RandomMod"
       ],
       "doc": "The actor owns a candidate and picks one at random.",

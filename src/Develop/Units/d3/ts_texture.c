@@ -143,8 +143,8 @@ D3_TEX_STATUSDATA d3_tex_StatusData;
 extern volatile int gm_GameTicks;
 extern unsigned char d3_TextureMipSkip;
 
-int vfs_ResolvePath(int path, int root, int a3, int a4);
-struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
+int vfs_TFindFileName(int path, int root, int a3, int a4);
+struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
 
 void d3_ReleaseTexture(D3_TEXTURE* texture);
 D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned int flags, unsigned int control);
@@ -185,8 +185,8 @@ unsigned int d3_SurfaceCacheCapacity;
 extern unsigned char d3_HardwareRendering; /* hardware rendering */
 extern unsigned int d3_CurrentTick;
 
-unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
-void d3d_CreateSquareTexture(
+unsigned int dd_Colword(unsigned char r, unsigned char g, unsigned char b);
+void d3d_CreateTexture(
 	unsigned int size,
 	D3D_PIXEL_FORMAT* format,
 	TEXTURE_COM** surface,
@@ -195,8 +195,8 @@ void d3d_CreateSquareTexture(
 	unsigned char* rgb,
 	unsigned int requestedLevels
 );
-void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, TEXTURE_COM* surface, unsigned int count, unsigned char* rgb);
-void d3d_LoadTextureResources(
+void d3d_PrepSurface(unsigned int* desc, TEXTURE_COM* surface, unsigned int count, unsigned char* rgb);
+void d3d_LoadTexture(
 	char* path,
 	D3D_PIXEL_FORMAT* format,
 	TEXTURE_COM** surface,
@@ -253,7 +253,7 @@ void d3_ShutdownSurfaceCache(void)
 			slot->width = 0;
 		}
 	}
-	m_FreeTracked(d3_SurfaceCacheSlots);
+	m_free_debug(d3_SurfaceCacheSlots);
 	d3_SurfaceCacheSlots = 0;
 	d3_SurfaceCacheCapacity = 0;
 	d3_SurfaceCacheUsed = 0;
@@ -284,7 +284,7 @@ void d3_StoreSurfaceCacheSlot(SURFACE_CACHE_SLOT* slot, D3_TEXTURE* texture)
 		if (texture->bits == 8) {
 			d3d_LastResult = surface->vtbl->SetPalette(surface, 0);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(
+				dd_HandleDDCError(
 					"D:\\develop\\Units\\d3\\ts_texture.c",
 					0x85,
 					"sce->surf->lpVtbl->SetPalette(sce->surf, NULL)"
@@ -355,7 +355,7 @@ void d3_AllocTextureSurface(D3_TEXTURE* texture, unsigned int paletteCount, unsi
 		mip_levels = d3_DefaultMipLevels;
 	}
 	if (texture->alpha_format) {
-		d3d_CreateSquareTexture(
+		d3d_CreateTexture(
 			texture->width,
 			&d3d_UsedTexFormat.alpha_format,
 			&texture->surface,
@@ -366,7 +366,7 @@ void d3_AllocTextureSurface(D3_TEXTURE* texture, unsigned int paletteCount, unsi
 		);
 	}
 	else {
-		d3d_CreateSquareTexture(
+		d3d_CreateTexture(
 			texture->width,
 			&d3d_UsedTexFormat.format,
 			&texture->surface,
@@ -395,7 +395,7 @@ void d3_AcquireCachedSurface(D3_TEXTURE* texture, unsigned int paletteCount, uns
 				d3_SurfaceCacheUsed--;
 				texture->surface = slot->surface;
 				texture->handle = slot->handle;
-				d3d_SetTexturePaletteAndColorKey(0, texture->surface, paletteCount, rgb);
+				d3d_PrepSurface(0, texture->surface, paletteCount, rgb);
 				return;
 			}
 		}
@@ -456,7 +456,7 @@ char* d3_ResolveTexturePath(char* name)
 	strcpy(buf, "*");
 	strcat(buf, name);
 	strcat(buf, ".BMP");
-	return (char*) vfs_ResolvePath(
+	return (char*) vfs_TFindFileName(
 		(int) buf,
 		d3_tex_StatusData.d3_TextureRootDir,
 		(int) vfs_RootDir,
@@ -515,7 +515,7 @@ void d3_InitTextures(unsigned int texture_slot_count, int default_mip_levels)
 /* ADDRESS: GOLDDETL 0x00451010 */
 void d3_SetTextureRootPath(char* path)
 {
-	d3_tex_StatusData.d3_TextureRootDir = (int) vfs_FindPathNode(path, vfs_RootDir);
+	d3_tex_StatusData.d3_TextureRootDir = (int) vfs_TFindDir(path, vfs_RootDir);
 }
 
 #ifdef REBREW_GOLD
@@ -540,7 +540,7 @@ void d3_ReleaseTextureData(D3_TEXTURE* texture)
 		}
 	}
 	if (texture->pixels) {
-		m_FreeTracked(texture->pixels);
+		m_free_debug(texture->pixels);
 		texture->pixels = 0;
 	}
 }
@@ -709,18 +709,18 @@ void d3_ReleaseAllRenderTextures(void)
 			d3_ReleaseTexture(texture);
 		}
 	}
-	m_FreeTracked(d3_TextureBank);
+	m_free_debug(d3_TextureBank);
 	d3_TextureBank = 0;
 #ifdef REBREW_GOLD
 	for (texture_index = 0; texture_index < d3_HiColorTextureCount; texture_index++) {
-		m_FreeTracked(d3_HiColorTextureBank[texture_index].shades);
+		m_free_debug(d3_HiColorTextureBank[texture_index].shades);
 		d3_HiColorTextureBank[texture_index].shades = 0;
 	}
 #endif
 	d3_tex_StatusData.d3_TextureRootDir = 0;
 #ifdef REBREW_GOLD
 	if (d3_HiColorTextureCapacity > 0) {
-		m_FreeTracked(d3_HiColorTextureBank);
+		m_free_debug(d3_HiColorTextureBank);
 		d3_HiColorTextureBank = 0;
 	}
 	d3_HiColorTextureCount = 0;
@@ -763,12 +763,12 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 		}
 	}
 	if (index == used) {
-		palette->shades[0x3f * 256 + index] = d2_PackColorForPixelFormat(r, g, b);
+		palette->shades[0x3f * 256 + index] = dd_Colword(r, g, b);
 		palette->rgb[index][0] = r;
 		palette->rgb[index][1] = g;
 		palette->rgb[index][2] = b;
 		for (level = 0; level < 0x3f; level++) {
-			palette->shades[level * 256 + index] = d2_PackColorForPixelFormat(
+			palette->shades[level * 256 + index] = dd_Colword(
 				d3_LerpRangeInt(0.0f, r, 62.0f, level),
 				d3_LerpRangeInt(0.0f, g, 62.0f, level),
 				d3_LerpRangeInt(0.0f, b, 62.0f, level)
@@ -885,7 +885,7 @@ void d3_AddRefTexture(D3_TEXTURE* texture, char include_animation_frames)
 #ifdef REBREW_GOLD
 
 /* ADDRESS: GOLDDE 0x00460220 */
-void d3_LoadTexturePaletteBmp(const char* name, void* tex)
+void LoadTextureSoft(const char* name, void* tex)
 {
 	D3_TEXTURE* texture;
 	unsigned char remap[256];
@@ -901,7 +901,7 @@ void d3_LoadTexturePaletteBmp(const char* name, void* tex)
 	}
 	texture = tex;
 	tempPixels = m_alloc(texture->width * texture->width, "d3_ts:tLoadTextureSoft");
-	vfs_LoadBmpBuffer(name, (char*) tempPixels, (char*) pal, 7);
+	bmp_GetData(name, (char*) tempPixels, (char*) pal, 7);
 	totalPixels = texture->width * texture->width;
 	for (i = 0; i < totalPixels; i++) {
 		used[tempPixels[i]] = 1;
@@ -926,7 +926,7 @@ void d3_LoadTexturePaletteBmp(const char* name, void* tex)
 			texture->pixels[texture->width * i + compactCount] = remap[tempPixels[texture->width * i + compactCount]];
 		}
 	}
-	m_FreeTracked(tempPixels);
+	m_free_debug(tempPixels);
 }
 
 #endif
@@ -978,7 +978,7 @@ void d3_LoadAnimatedTextureFrames(D3_TEXTURE* texture, D3_TEXTURE_STYLE style, u
 				}
 				sprintf(next_frame_path, "%s/%s%i.bmp", resolved_path, frame_name_prefix, frame_index + 1);
 				/* The native caller tests the low byte of the boolean result. */
-				if ((char) vfs_FileExists(next_frame_path) != 0) {
+				if ((char) bio_fileexists(next_frame_path) != 0) {
 					sprintf(next_frame_path, "%s%i", frame_name_prefix, frame_index + 1);
 					d3_LoadOrReuseTexture(next_frame_path, frame_style, flags, control);
 				}
@@ -1145,7 +1145,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 	}
 	src = d3_ResolveTexturePath(name);
 	if (src != 0) {
-		avail = (unsigned char) vfs_ReadBmpInfo(src, &width, &height, &source_bits);
+		avail = (unsigned char) bmp_GetSize(src, &width, &height, &source_bits);
 	}
 	else {
 		avail = 1;
@@ -1366,7 +1366,7 @@ char d3_UpdateAnimatedTextures(TEXTURED_OBJECT* object, unsigned int animation_t
 	context = object->context;
 	if (context != 0 && context->model != 0 && TEXTURED_CONTEXT_COUNT(context) > 0) {
 		textures = context->textures;
-		object_phase = vfs_CalcCrc32((unsigned char*) &object, 4);
+		object_phase = bio_crc32((unsigned char*) &object, 4);
 #ifdef REBREW_GOLD
 		context = object->context;
 		material_count = context->material_count;
@@ -1495,7 +1495,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 					texture->handle = 0;
 				}
 				if (reload && texture->pixels != 0) {
-					m_FreeTracked(texture->pixels);
+					m_free_debug(texture->pixels);
 					texture->pixels = 0;
 				}
 				if (texture->source != 0 && texture->name[0] != '*') {
@@ -1505,7 +1505,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 
 						d3_TextureMipSkip = texture->disable_mip_skip ? 0 : saved_mip_skip;
 						if (texture->alpha_format) {
-							d3d_LoadTextureResources(
+							d3d_LoadTexture(
 								path,
 								&d3d_UsedTexFormat.alpha_format,
 								&texture->surface,
@@ -1518,7 +1518,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 							texture->bits = d3d_UsedTexFormat.alpha_bits;
 						}
 						else {
-							d3d_LoadTextureResources(
+							d3d_LoadTexture(
 								path,
 								&d3d_UsedTexFormat.format,
 								&texture->surface,
@@ -1545,14 +1545,14 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 				texture->handle = 0;
 			}
 			if (!reload && texture->pixels != 0) {
-				m_FreeTracked(texture->pixels);
+				m_free_debug(texture->pixels);
 			}
 			texture->pixels = 0;
 			if (texture->name[0] == '*') {
 				d3_ReleaseTexture(texture);
 			}
 			else if (texture->source != 0) {
-				d3_LoadTexturePaletteBmp(d3_ResolveTexturePath(texture->name), texture);
+				LoadTextureSoft(d3_ResolveTexturePath(texture->name), texture);
 				texture->bits = 8;
 			}
 		}

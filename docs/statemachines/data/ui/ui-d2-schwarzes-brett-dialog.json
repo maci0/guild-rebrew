@@ -46,7 +46,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(local slot, 2) is nonzero."
+      "doc": "sv_CompareSpielerAps(local slot, 2) is nonzero."
     },
     {
       "name": "cmd_ok",
@@ -149,7 +149,7 @@
         "d2_CenterDialogWindows",
         "d2_SetOverlayAnimation",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The board opens. The refresh time starts at the current tick, so the first loop pass fills the list."
     },
@@ -165,7 +165,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "gm_LookupEntityRecordById",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_SetSlotVisibility"
       ],
@@ -189,7 +189,7 @@
       "src": "0x005c13c7",
       "calls": [
         "he_StartHandlungSearch",
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "cm_SendSetHE"
       ],
       "doc": "The player takes down a pamphlet and has the action points for it. Its due time is set to the current game time and state -1 is sent to the server, which ends the campaign. Row match at 0x5c136d, action lookup at 0x5c1390, blocker check at 0x5c13bd, game time copy to action+0x52, send at 0x5c13f5."
@@ -201,10 +201,10 @@
       "src": "0x005c139c",
       "calls": [
         "he_StartHandlungSearch",
-        "d2_CheckActionBlocker",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerAps",
+        "sv_MessageBox"
       ],
-      "doc": "The pamphlet is gone in the meantime, so nothing happens, or the player lacks the 2 action points, in which case d2_CheckActionBlocker shows its message box (text 0x74). Nothing is sent and the board stays open."
+      "doc": "The pamphlet is gone in the meantime, so nothing happens, or the player lacks the 2 action points, in which case sv_CompareSpielerAps shows its message box (text 0x74). Nothing is sent and the board stays open."
     },
     {
       "from": "sending",

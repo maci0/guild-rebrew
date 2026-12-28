@@ -56,14 +56,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateSurface for the screen sized surface returned a handle."
+      "doc": "gfx_CreateSurface for the screen sized surface returned a handle."
     },
     {
       "name": "white_surface_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateSurface for the 32x32 white surface returned a handle."
+      "doc": "gfx_CreateSurface for the 32x32 white surface returned a handle."
     },
     {
       "name": "tier",
@@ -187,7 +187,7 @@
       "guard": "resource_count > 0x800",
       "calls": [
         "fclose",
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops.",
       "src": "d2_Open:228"
@@ -272,8 +272,8 @@
         "result = 1"
       ],
       "calls": [
-        "d2_ClearSurface",
-        "d2_WriteSurfacePixel",
+        "gfx_Clear",
+        "gfx_Plot",
         "d2_SelectFont",
         "d3_LoadTextureWithDefaultTint",
         "d2_FindResourceByName"

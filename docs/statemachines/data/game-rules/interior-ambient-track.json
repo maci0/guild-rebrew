@@ -52,7 +52,7 @@
       "init": 2,
       "min": 0,
       "max": 30,
-      "doc": "ch_CountCharacters in the current scene."
+      "doc": "ch_GetCharacterCount in the current scene."
     },
     {
       "name": "volume",
@@ -96,10 +96,10 @@
         "volume = 5"
       ],
       "calls": [
-        "msx_StartAmbientTrack"
+        "msx_PlayAmbient"
       ],
       "doc": "The player enters the tavern guest room and the tavern track starts quietly.",
-      "src": "gm_UpdateAmbientAudio:287"
+      "src": "gm_UpdateAmbientAudio:286"
     },
     {
       "from": "off",
@@ -110,10 +110,10 @@
         "volume = min(64, people * 6)"
       ],
       "calls": [
-        "msx_StartAmbientTrack"
+        "msx_PlayAmbient"
       ],
       "doc": "The player enters the scriptorium room and its track starts.",
-      "src": "gm_UpdateAmbientAudio:302"
+      "src": "gm_UpdateAmbientAudio:301"
     },
     {
       "from": "off",
@@ -124,17 +124,17 @@
         "volume = min(64, people * 6)"
       ],
       "calls": [
-        "msx_StartAmbientTrack"
+        "msx_PlayAmbient"
       ],
       "doc": "The player enters a working workshop and the craft noise starts.",
-      "src": "gm_UpdateAmbientAudio:314"
+      "src": "gm_UpdateAmbientAudio:313"
     },
     {
       "from": "off",
       "to": "off",
       "event": "frame",
       "doc": "Outdoors, in a room without ambience, or in an idle workshop.",
-      "src": "gm_UpdateAmbientAudio:326"
+      "src": "gm_UpdateAmbientAudio:325"
     },
     {
       "from": "playing",
@@ -145,10 +145,10 @@
         "volume = 0"
       ],
       "calls": [
-        "msx_StopAmbientTrack"
+        "msx_StopAmbient"
       ],
       "doc": "The player left the room: the track stops.",
-      "src": "gm_UpdateAmbientAudio:329"
+      "src": "gm_UpdateAmbientAudio:328"
     },
     {
       "from": "playing",
@@ -159,10 +159,10 @@
         "volume = 0"
       ],
       "calls": [
-        "msx_StopAmbientTrack"
+        "msx_StopAmbient"
       ],
       "doc": "Work in the workshop stopped, so the craft noise stops too.",
-      "src": "gm_UpdateAmbientAudio:318"
+      "src": "gm_UpdateAmbientAudio:317"
     },
     {
       "from": "playing",
@@ -173,10 +173,10 @@
         "volume = min(64, people * 9)"
       ],
       "calls": [
-        "msx_SetTrackVolume"
+        "msx_SetTrackVolumeByHandle"
       ],
       "doc": "A fuller tavern is louder: 9 volume steps per guest.",
-      "src": "gm_UpdateAmbientAudio:290"
+      "src": "gm_UpdateAmbientAudio:289"
     },
     {
       "from": "playing",
@@ -186,10 +186,10 @@
         "volume = min(64, people * 6)"
       ],
       "calls": [
-        "msx_SetTrackVolume"
+        "msx_SetTrackVolumeByHandle"
       ],
       "doc": "Scriptorium and workshops: 6 volume steps per person.",
-      "src": "gm_UpdateAmbientAudio:322"
+      "src": "gm_UpdateAmbientAudio:321"
     }
   ],
   "notes": [

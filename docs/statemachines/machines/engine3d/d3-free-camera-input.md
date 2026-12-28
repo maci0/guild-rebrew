@@ -43,9 +43,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `!has_node` | No drag | Nothing is selected in the editor, always the case in normal play, so the routine returns 0 at once. CursorOsBypass is untouched, so a drag interrupted by losing the selection leaves the cursor captured. |  |  | `0x00449147` |
-| 1 | any state | frame | `left && rotatable` | Rotating node | The left button is held on a node that may be turned. The captured cursor rotates the node; the frame of the press only records the anchor. With both buttons held the right drag also applies in the same frame. | `cursor_bypass = 0` | `d2_ToggleMouseClipBounds` `d3_StepObjectBasisTransform` `d3_SetNodePosition` `d3_SetObjectRotation` | `0x0044923f` |
-| 2 | any state | frame | `right` | Moving node | The right button is held. The cursor is captured and the node is dragged. | `cursor_bypass = 0` | `d2_ToggleMouseClipBounds` `d3_StepObjectBasisTransform` `d3_SetNodePosition` `d3_SetObjectRotation` | `0x00449311` |
-| 3 | any state | frame | `!left && !right` | No drag | Both buttons are up: the cursor is released again and put back at its position. A wheel turn or the Tab key still moves the node through d3_StepObjectBasisTransform. | `cursor_bypass = 1` | `d2_ToggleMouseClipBounds` `io_SetMouseCursorPos` | `0x00449455` |
+| 1 | any state | frame | `left && rotatable` | Rotating node | The left button is held on a node that may be turned. The captured cursor rotates the node; the frame of the press only records the anchor. With both buttons held the right drag also applies in the same frame. | `cursor_bypass = 0` | `ctr_LimitMouse` `ConvertInput` `d3_SetObjectPosition` `d3_SetObjectAngle` | `0x0044923f` |
+| 2 | any state | frame | `right` | Moving node | The right button is held. The cursor is captured and the node is dragged. | `cursor_bypass = 0` | `ctr_LimitMouse` `ConvertInput` `d3_SetObjectPosition` `d3_SetObjectAngle` | `0x00449311` |
+| 3 | any state | frame | `!left && !right` | No drag | Both buttons are up: the cursor is released again and put back at its position. A wheel turn or the Tab key still moves the node through ConvertInput. | `cursor_bypass = 1` | `ctr_LimitMouse` `ctr_SetMouse` | `0x00449455` |
 | 4 | any state | frame |  | No drag | Only the left button is held, on a fixed editor camera or a node of another kind: nothing is rotated and the cursor keeps its current capture state. |  |  | `0x0044943b` |
 
 ## Events
@@ -69,12 +69,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateFreeCameraInput` | native disassembly | EXACT | GOLDTL `0x00449130` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
-| `d3_StepObjectBasisTransform` | C source | EXACT | GOLDTL `0x00448cc0` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
+| `ConvertInput` | C source | EXACT | GOLDTL `0x00448cc0` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
 
 ## Notes
 
 - Only a GOLDTL address is listed. Read from bytes: the selected node test, CursorOsBypass cleared at 0x0044923f (left drag) and 0x00449311 (right drag) and set at 0x00449455.
-- The whole GOLDTL body 0x00449130 to 0x004495f2 was read against d3_UpdateFreeCameraInput: the wheel branch (rotate z +100 or -100 from 0x00662cf8, 0x0044948c), the Tab key (adds 0x28 to rotate y), the modifier axis selection and the delta scaling agree. d3_StepObjectBasisTransform (0x00448cc0, 1111 bytes) was scanned: it writes no global (its only absolute operands are reads of 0x006b8484, 0x006b85a0 and float constants) and calls only CompareVector3WithinTolerance, d3_ComposeObserverMatrix, D3DXMatrixTranspose, d3_WrapYawDelta, d3_BuildEulerRotationMatrix, two math helpers at 0x005eb970 and d3_MatrixToEulerAngles, so it keeps no state; its arithmetic was not compared with the C. GOLDTL never calls d3_UpdateFreeCameraInput (no reference or stored pointer to 0x00449130).
+- The whole GOLDTL body 0x00449130 to 0x004495f2 was read against d3_UpdateFreeCameraInput: the wheel branch (rotate z +100 or -100 from 0x00662cf8, 0x0044948c), the Tab key (adds 0x28 to rotate y), the modifier axis selection and the delta scaling agree. ConvertInput (0x00448cc0, 1111 bytes) was scanned: it writes no global (its only absolute operands are reads of 0x006b8484, 0x006b85a0 and float constants) and calls only vCmp, d3_ComposeObserverMatrix, D3DXMatrixTranspose, vGetYAngleBetween, vMatCalculateRotation, two math helpers at 0x005eb970 and vMatGetAngle, so it keeps no state; its arithmetic was not compared with the C. GOLDTL never calls d3_UpdateFreeCameraInput (no reference or stored pointer to 0x00449130).
 - The three fixed cameras are the top, front and side views of the four pane layout in d3-render-scene-cameras.
-- After the input, a left click or a right button release calls UpdateSceneLighting(0), and d3_HandleDebugCameraHotkeys runs every frame with a node selected (0x004495ac, 0x004495c2, 0x004495cf).
+- After the input, a left click or a right button release calls d3l_Calc(0), and HandleKeys runs every frame with a node selected (0x004495ac, 0x004495c2, 0x004495cf).
 - d3_UpdateFreeCameraInput (0x00449130) has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.

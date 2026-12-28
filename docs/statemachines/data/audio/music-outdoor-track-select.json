@@ -99,7 +99,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "msx_StartTrack was called and tp_msx_CurrentTrack and tp_msx_BackgroundTrack were set."
+      "doc": "msx_PlayTrackByName was called and tp_msx_CurrentTrack and tp_msx_BackgroundTrack were set."
     }
   ],
   "events": [
@@ -211,7 +211,7 @@
         "started = 1"
       ],
       "calls": [
-        "msx_StartTrack"
+        "msx_PlayTrackByName"
       ],
       "doc": "The outdoor piece starts. The outdoor group becomes active and its score rises by 30, so the next change of place is more likely to interrupt it.",
       "src": "msx_SelectOutdoorTrack:20"
@@ -420,7 +420,7 @@
         "started = 1"
       ],
       "calls": [
-        "msx_StartTrack"
+        "msx_PlayTrackByName"
       ],
       "doc": "The drawn seasonal piece starts as the new outdoor music. The name was written into the outdoor group's name field, so a later call resumes it until the season changes or the piece ends within 20 s of its length. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1.",
       "src": "msx_SelectOutdoorTrack:107"

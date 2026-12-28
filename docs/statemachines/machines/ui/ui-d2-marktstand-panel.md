@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not trading | enter |  | Find the stall | The player clicked a stall. Any selected building or person is deselected first. |  | `d2_DestroySelectionPanel` `sv_ClearObjectSelection` `d2_SetFormVisibility` `gm_QueryEntities` | `d2_OpenMarktstandPanel:3` |
+| 0 | Not trading | enter |  | Find the stall | The player clicked a stall. Any selected building or person is deselected first. |  | `d2_DestroySelectionPanel` `sv_ClearObjectSelection` `d2_SetFormVisibility` `gm_ff_Objekt` | `d2_OpenMarktstandPanel:3` |
 | 1 | Find the stall | automatic | `!stall_found` | Left the stall | The market has no stall of this type. Nothing opens and the info panel comes back. |  | `d2_DispatchTutorialInput` `d2_SetFormVisibility` | `d2_OpenMarktstandPanel:19` |
 | 2 | Find the stall | automatic |  | Trade panel running | The stall exists. The tutorial is told that a stall was opened (input 0x17) and the trade panel starts. |  | `d2_DispatchTutorialInput` `d2_RunTradeInventoryPanel` | `d2_OpenMarktstandPanel:13` |
 | 3 | Trade panel running | panel-returned | `still_selected` | Trade panel running | The trade panel returned but the stall is still selected, for example after a refresh. The panel is opened again. |  | `d2_RunTradeInventoryPanel` | `d2_OpenMarktstandPanel:16` |
@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `stall_found` | input | bool | 1 |  | gm_QueryEntities found a stall of the requested type in the market. |
+| `stall_found` | input | bool | 1 |  | gm_ff_Objekt found a stall of the requested type in the market. |
 | `still_selected` | input | bool | 0 |  | sv_SelectedBuilding is still nonzero after the trade panel returned. |
 
 ## Sources

@@ -30,14 +30,14 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_ValidateOfficeRequest",
+      "function": "amt_ChkSetAmtInst",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e82d0",
       "status": "RELOC"
     },
     {
-      "function": "amt_ValidateOfficeApplication",
+      "function": "amt_ExecBewerbung",
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004e7ff0",
@@ -143,7 +143,7 @@
     },
     {
       "id": "application-accepted",
-      "label": "amt_ValidateOfficeApplication() accepts",
+      "label": "amt_ExecBewerbung() accepts",
       "doc": "An applicant is counted on this slot."
     },
     {
@@ -230,8 +230,8 @@
       "actions": [
         "setter = 1"
       ],
-      "doc": "User commands (mode byte not 0xff) pass amt_ValidateOfficeRequest only when the slot has status 1 and no setter. amt_AssignEntityOfficeDefault is the only sender of status 2.",
-      "src": "amt_ValidateOfficeRequest:16"
+      "doc": "User commands (mode byte not 0xff) pass amt_ChkSetAmtInst only when the slot has status 1 and no setter. amt_RequestKickAmtstraeger is the only sender of status 2.",
+      "src": "amt_ChkSetAmtInst:16"
     },
     {
       "from": "*",
@@ -467,6 +467,6 @@
     "amt_ClearEntityOffices has one body for the servers, GOLD and GOLDDE (GOLD.amt_ClearEntityOffices:1) and one for GOLDTL and GOLDDETL (amt_ClearEntityOffices:1). Both walk amt_OfficeSlots and write the same values.",
     "The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.",
     "The daily synchronisation never touches slots 30 to 41 (council, title and ruler slots). Only commands change their status.",
-    "The transitions of amt_SyncAllOfficeSlots and amt_ValidateOfficeApplication were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."
+    "The transitions of amt_SyncAllOfficeSlots and amt_ExecBewerbung were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."
   ]
 }

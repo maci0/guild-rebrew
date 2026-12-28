@@ -66,8 +66,8 @@ stateDiagram-v2
 | 4 | Computer attempt | automatic | `ai_roll_ok` | Returned 0x10 | Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), is requested with the current game time. The dialog also computes now + 96 hours with gm_AddTime but never uses it; the 96-hour wait comes from the action's start handler he_StartDuellChallenge (he_StartDuellChallenge:36). | `ret = 0x10` | `gs_CollectEvidenceForTarget` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `d2_RunErpressungDialog:47` |
 | 5 | Computer attempt | automatic |  | Returned 0x10 | Too little evidence: the attempt only costs 0x1a favour with the victim. | `ret = 0x10` | `cm_RequestCopyEntityData` | `d2_RunErpressungDialog:51` |
 | 6 | Victim list shown | click-person | `!can_act` | Victim list shown | The player lacks the 2 action points; nothing happens. |  |  | `d2_RunErpressungDialog:111` |
-| 7 | Victim list shown | click-person | `victim_immune` | Victim list shown | This person cannot be blackmailed right now; text 0x1d52. |  | `d2_ShowModalMessageBox` | `d2_RunErpressungDialog:113` |
-| 8 | Victim list shown | click-person | `evidence < 3` | Victim list shown | Fewer than three pieces of evidence are not enough; a message says so. |  | `d2_ShowModalMessageBox` | `d2_RunErpressungDialog:117` |
+| 7 | Victim list shown | click-person | `victim_immune` | Victim list shown | This person cannot be blackmailed right now; text 0x1d52. |  | `sv_MessageBox` | `d2_RunErpressungDialog:113` |
+| 8 | Victim list shown | click-person | `evidence < 3` | Victim list shown | Fewer than three pieces of evidence are not enough; a message says so. |  | `sv_MessageBox` | `d2_RunErpressungDialog:117` |
 | 9 | Victim list shown | click-person | `deal_closed` | Returned 0x20 or 0x92 | The blackmail is carried out and the list closes. | `ret = 0x92` | `gm_HandleErpressung` | `d2_RunErpressungDialog:121` |
 | 10 | Victim list shown | click-person |  | Victim list shown | The attempt was made but the handler asks to keep the list open. | `ret = 0x92` | `gm_HandleErpressung` | `d2_RunErpressungDialog:124` |
 | 11 | Victim list shown | right-click |  | Returned 0x20 or 0x92 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunErpressungDialog:131` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `is_player` | input | bool | 1 |  | Entity type byte +2 is 6 or 7. |
 | `target_ok` | input | bool | 1 |  | Non player path: the requested target resolves. |
 | `ai_roll_ok` | input | bool | 1 |  | Non player path: gs_CollectEvidenceForTarget count >= gm_RandomMod(8). |
-| `can_act` | input | bool | 1 |  | d2_CheckActionBlocker(p, 2) is nonzero. |
+| `can_act` | input | bool | 1 |  | sv_CompareSpielerAps(p, 2) is nonzero. |
 | `victim_immune` | input | bool | 0 |  | Mask 0x200 of the victim's flags at +0x1c8: the person is already being blackmailed. |
 | `evidence` | input | int | 3 | 0..20 | Evidence count of the clicked person. |
 | `deal_closed` | input | bool | 1 |  | gm_HandleErpressung returned nonzero. |

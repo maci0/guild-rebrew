@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+      "doc": "sv_MeisterAktiv(building) returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "level",
@@ -103,7 +103,7 @@
       "id": "check",
       "label": "Owner check",
       "kind": "choice",
-      "doc": "The building's owner may be blocked from acting (d2_CheckOwnerBlocked). In that case the search dialog is not offered."
+      "doc": "The building's owner may be blocked from acting (sv_MeisterAktiv). In that case the search dialog is not offered."
     },
     {
       "id": "open",
@@ -174,7 +174,7 @@
         "msgbox = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "sv_ClearObjectSelection"
       ],
       "doc": "The player picks a good without any worker selected. A message box says so and the dialog stays open.",

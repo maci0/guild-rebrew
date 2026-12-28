@@ -189,7 +189,7 @@
     {
       "id": "cart-loop",
       "label": "Cart loop",
-      "doc": "Waits for the next object from gm_QueryEntities(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot)."
+      "doc": "Waits for the next object from gm_ff_Objekt(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot)."
     },
     {
       "id": "cart-check",
@@ -308,7 +308,7 @@
       "to": "cart-loop",
       "calls": [
         "gm_CollectBuildingStock",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0048b620",
       "doc": "The master knows what lies in the store; the carts can be handled."

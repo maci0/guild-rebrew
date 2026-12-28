@@ -67,7 +67,7 @@ stateDiagram-v2
 | Roll the direction |  | choice | With no fixed direction a four sided roll gives -1, 0, 1 or 2. Only -1 and 1 lead to an order. |  |
 | Selected (returns 0x36) | `0x36` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Record type 0x15? |  | choice | The stored request must be the price order written by the pick callback. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -102,7 +102,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartZunftPreismanipulation() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunZunftPreismanipulation() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunZunftPreismanipulation() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -121,7 +121,7 @@ stateDiagram-v2
 | `tie` | internal | int | 0 |  | Working direction value. |
 | `direction` | output | int | 0 |  | Value written to order+0x10: -1 or 1. Which sign raises prices is not established. |
 | `ret` | output | int | 0 |  | Return value of ai_StartZunftPreismanipulation. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftPreismanipulation. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftPreismanipulation. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

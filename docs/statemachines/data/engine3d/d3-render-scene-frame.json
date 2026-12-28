@@ -5,22 +5,22 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free.",
+  "summary": "Orders the stages of one d3_Draw call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free.",
   "sources": [
     {
-      "function": "d3_RenderScene",
+      "function": "d3_Draw",
       "module": "GOLDTL",
       "va": "0x0043ad20",
       "basis": "native"
     },
     {
-      "function": "d3_RenderScene",
+      "function": "d3_Draw",
       "module": "GOLD",
       "va": "0x0043e200",
       "basis": "source"
     },
     {
-      "function": "d3_RenderFloor",
+      "function": "d3fl_Draw",
       "module": "GOLD",
       "va": "0x004439e0",
       "basis": "native"
@@ -32,7 +32,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_UpdateAnimatedFloorMaterials",
+      "function": "UpdateWaterRegions",
       "module": "GOLDTL",
       "va": "0x00440670",
       "basis": "source"
@@ -113,7 +113,7 @@
   "events": [
     {
       "id": "render",
-      "label": "d3_RenderScene()",
+      "label": "d3_Draw()",
       "doc": "One call from d3_RenderSceneCameras or another frame driver."
     },
     {
@@ -170,7 +170,7 @@
     {
       "id": "fog",
       "label": "Floor fog range",
-      "doc": "With fog and the floor clamp on, the fog range follows d3_CalcFloorFogDistance. The fog start and end render states 0x24 and 0x25 are written for any floor."
+      "doc": "With fog and the floor clamp on, the fog range follows d3fl_GetCameraDistance. The fog start and end render states 0x24 and 0x25 are written for any floor."
     },
     {
       "id": "begin",
@@ -242,7 +242,7 @@
     {
       "id": "water",
       "label": "Water cells",
-      "doc": "d3_RenderWaterFloorCells. The second argument selects whether d3_UpdateAnimatedFloorMaterials advances texture frames, scroll and wave phases."
+      "doc": "d3_RenderWaterFloorCells. The second argument selects whether UpdateWaterRegions advances texture frames, scroll and wave phases."
     },
     {
       "id": "finish",
@@ -351,8 +351,8 @@
       "to": "fog",
       "guard": "has_floor && fog_clamp",
       "calls": [
-        "d3_CalcFloorFogDistance",
-        "d3_SetFogRange"
+        "d3fl_GetCameraDistance",
+        "d3_CalculateFogValues"
       ],
       "src": "0x0043ae1d",
       "doc": "Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the farthest visible floor so the map edge fades out."
@@ -395,7 +395,7 @@
       "to": "sky",
       "guard": "has_sky",
       "calls": [
-        "d3_UpdateAndRenderSky"
+        "d3sky_Draw"
       ],
       "src": "0x0043aed7",
       "doc": "A sky dome exists: update and draw it behind everything else."
@@ -516,7 +516,7 @@
       "guard": "has_floor",
       "calls": [
         "d3_RenderWaterFloorCells",
-        "d3_UpdateAnimatedFloorMaterials"
+        "UpdateWaterRegions"
       ],
       "src": "0x0043b0c7",
       "doc": "Draw rivers and the sea. The second call argument decides whether waves and scrolling textures advance this frame."
@@ -558,8 +558,8 @@
   ],
   "notes": [
     "GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.",
-    "GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_VisitSceneObjects, the effect list through d3_UpdateAndRenderEffect, d3_UpdateAndRenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_FlushRenderQueues. Its lock is the same counter (0x633b04).",
-    "GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, d3_ClassifyMeshClipFlags, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, d3_LockSurface, d3_BlitFloorTileCells, d3_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.",
+    "GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3fl_Draw, d3s_FillSLights, scene objects through d3_EnumObjectsUniverse, the effect list through d3ps_Add2DrawingQueue, d3sky_Draw, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).",
+    "GOLD d3fl_Draw is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3fl_DetermineLOD, fltx_CacheGet, ClipObject, UpdateWaterRegions, then d3_EnsureTextureSurface, dd_LockSurfaceFlags, fltx_CreateTexture, dd_UnlockSurface and d3d_SetMipMaps for the tile texture, and DrawFloorWater. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.",
     "d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells."
   ]
 }

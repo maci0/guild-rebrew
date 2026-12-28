@@ -5,11 +5,11 @@
   "parent": "action-hausbrand",
   "subsystem": "actions",
   "kind": "sequence",
-  "summary": "Byte +0xb4 of a Hausbrand action counts the fire stages lit so far. Each call of he_RunHausbrand in action_state 0 lights the next stage on the building and increments the byte; at 3 the action moves on to burning. Kind 0x4f is HE_EVT_BRAND (event: fire) in he_ActionNames.",
+  "summary": "Byte +0xb4 of a Hausbrand action counts the fire stages lit so far. Each call of he_RunEvtBrand in action_state 0 lights the next stage on the building and increments the byte; at 3 the action moves on to burning. Kind 0x4f is HE_EVT_BRAND (event: fire) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) action)->f_b4.u8",
   "sources": [
     {
-      "function": "he_RunHausbrand",
+      "function": "he_RunEvtBrand",
       "module": "GOLDTL",
       "va": "0x0056cfc0",
       "basis": "source"
@@ -61,7 +61,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunHausbrand(action) in state 0",
+      "label": "he_RunEvtBrand(action) in state 0",
       "doc": "One call while action_state is 0 and the building exists."
     }
   ],
@@ -102,14 +102,14 @@
         "message_shown = has_scene && local_owner && announce"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_PlayObjectSound",
+        "sb_GetHandle",
+        "d3snd_PlayOnce",
         "d3snd_QueueSound",
         "he_MessageBoxQuickjump",
-        "evt_LoadGfxScript"
+        "evt_OpenScript"
       ],
       "doc": "Sound str_Stichflamme_s on the building. For the local owner also the queued sound str_Brand_Betroffen and, when +0x104 is set, message 0x5ed. Effect script at dummy_FAHNE.",
-      "src": "he_RunHausbrand:146"
+      "src": "he_RunEvtBrand:146"
     },
     {
       "from": "st1",
@@ -119,29 +119,29 @@
         "loop_sound = has_scene"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_AttachSoundSource",
-        "d3snd_PlaySource",
-        "evt_LoadGfxScript",
+        "sb_GetHandle",
+        "d3snd_AttachSoundH",
+        "d3snd_Play",
+        "evt_OpenScript",
         "gm_FindNearestBuildingByKind",
         "ch_StartMovement"
       ],
-      "doc": "Looped sound str_Brand_l. Effect script at dummy_RAUCH_0. On the master instance the residents are collected as helpers (the helper block tests the stage before the increment, he_RunHausbrand:120).",
-      "src": "he_RunHausbrand:146"
+      "doc": "Looped sound str_Brand_l. Effect script at dummy_RAUCH_0. On the master instance the residents are collected as helpers (the helper block tests the stage before the increment, he_RunEvtBrand:120).",
+      "src": "he_RunEvtBrand:146"
     },
     {
       "from": "st2",
       "to": "st3",
       "event": "tick",
       "calls": [
-        "evt_LoadGfxScript"
+        "evt_OpenScript"
       ],
       "doc": "Effect script at dummy_BRAND.",
-      "src": "he_RunHausbrand:146"
+      "src": "he_RunEvtBrand:146"
     }
   ],
   "notes": [
-    "Each effect is placed at the named dummy object, or at dummy_FAHNE if missing, with a random offset of up to 32 units in x and z and 20 units lower (he_RunHausbrand:71-87).",
+    "Each effect is placed at the named dummy object, or at dummy_FAHNE if missing, with a random offset of up to 32 units in x and z and 20 units lower (he_RunEvtBrand:71-87).",
     "Without a scene object no effect or sound starts but the byte still counts up on instances without flags bit 2."
   ]
 }

@@ -106,7 +106,7 @@
         "ch_IsEntityNearBuildingDoor",
         "cm_RequestMoveObjekt",
         "gm_IsWarehouse",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
       ],

@@ -193,7 +193,7 @@
       "calls": [
         "d3_UpdateWeatherAndSkyBlend",
         "d3_UpdateDaylightPhase",
-        "evt_LoadGfxScript",
+        "evt_OpenScript",
         "evt_RunScript"
       ],
       "src": "cut_RunGfxCutscene:28",
@@ -211,7 +211,7 @@
       "calls": [
         "d3_UpdateWeatherAndSkyBlend",
         "d3_UpdateDaylightPhase",
-        "evt_LoadGfxScript"
+        "evt_OpenScript"
       ]
     },
     {

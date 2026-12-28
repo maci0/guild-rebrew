@@ -5,7 +5,7 @@
     "reason": "Creates a text element through d2_ShowTxt, clears its value, sets the wrap width and font; no state is kept."
   },
   {
-    "functions": ["d2_ShutdownOverlayState"],
+    "functions": ["io_Close"],
     "verdict": "stateless",
     "reason": "Shutdown cleanup: releases the cursor surface and the three overlay texture slots plus the large one and resets their keys to -1; no machine tracks these slots."
   },
@@ -21,7 +21,7 @@
     "reason": "Selection sort of the crime record array by the kind byte at +0x1c."
   },
   {
-    "functions": ["d2_SwapWordBytesExceptLast"],
+    "functions": ["SYSTEM_MotorolaToIntel"],
     "verdict": "stateless",
     "reason": "Byte-swaps each 16-bit word of a buffer except the last one and returns 1."
   },
@@ -50,21 +50,21 @@
     "reason": "Hides the open action popup bar and its slot forms, then either opens the bar again (counting used slots) or sets d2_ActionPopupCount and d2_ActionPopupSelectedIndex to -1."
   },
   {
-    "functions": ["d2_ToggleMouseClipBounds"],
+    "functions": ["ctr_LimitMouse"],
     "verdict": "stateless",
     "reason": "Saves the four mouse clip bounds and widens them to +-32000, or restores the saved values; a save and restore pair with no state tested elsewhere."
   },
   {
-    "functions": ["d2_TurnBookPagesBack"],
+    "functions": ["sv_PrevBookPage"],
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
-    "reason": "Wrapper that turns the open book two pages back through d2_TurnBookPages."
+    "reason": "Wrapper that turns the open book two pages back through sv_ChangeBookPage."
   },
   {
-    "functions": ["d2_TurnBookPagesForward"],
+    "functions": ["sv_NextBookPage"],
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
-    "reason": "Wrapper that turns the open book two pages forward through d2_TurnBookPages."
+    "reason": "Wrapper that turns the open book two pages forward through sv_ChangeBookPage."
   },
   {
     "functions": ["d2_TutorialAllowsFlag"],
@@ -122,7 +122,7 @@
     "reason": "Replaces a control's image, dropping the old resource refcount and taking one on the new resource for kinds below 0x40, and resets its size and clip fields."
   },
   {
-    "functions": ["d2_AllocHudRectSlot", "d2_FreeHudRectSlot"],
+    "functions": ["io_OpenMouseWatch", "io_CloseMouseWatch"],
     "verdict": "machine",
     "machine": "ui-d2-hud-rect-slots"
   },
@@ -150,13 +150,13 @@
     "reason": "Opens the inventory panel once (only while d2_InventoryPanelWindowId is -1) and resets its six item buttons; also holds the Gelage (feast) dialog launched from the workshop HUDs, which sends the chosen amount as packet type 0x38."
   },
   {
-    "functions": ["d2_CreateScrollPerga", "d2_UpdateScrollPerga"],
+    "functions": ["sv_OpenScrollPerga", "sv_UpdateScrollPerga"],
     "verdict": "part-of",
     "machine": "ui-d2-scroll-perga",
     "reason": "Creates the parchment scroll form only while d2_ScrollPergaForm is -1 and animates its top and bottom roll frames from the window scroll offset."
   },
   {
-    "functions": ["d2_AppendShapeToBank", "d2_SetShapeBankPalette"],
+    "functions": ["shp_AddShapeToBank", "shp_SetPalette"],
     "verdict": "stateless",
     "reason": "Copies a palette into a shape bank and appends a shape to a bank buffer, initialising the header on first use and tracking count and maximum size."
   },
@@ -195,12 +195,12 @@
     "reason": "Returns 1 unconditionally."
   },
   {
-    "functions": ["shp_BuildLightTable"],
+    "functions": ["shp_InitLightTable"],
     "verdict": "stateless",
     "reason": "Allocates the 64K entry 16 bit light table and fills it with every color brightened by a bias, clamped at 255 per channel; also holds a clip rect setter."
   },
   {
-    "functions": ["shp_ConvertTo16"],
+    "functions": ["shp_ConvertShape"],
     "verdict": "stateless",
     "reason": "Routes a 24 bit or 8 bit shape to the matching 16 bit converter when mode is 1."
   },
@@ -230,28 +230,28 @@
     "reason": "Empty resource shutdown hook."
   },
   {
-    "functions": ["AttachAnimLoopedToAll"],
+    "functions": ["ecmd_AttachAnimLoopedToAll"],
     "verdict": "stateless",
-    "reason": "Scene script command that copies two names and two ints into a query and runs d3_AttachMatchingAnimation over every object of the active scene."
+    "reason": "Scene script command that copies two names and two ints into a query and runs ecmd_AttachAnimLoopedToAllHelper over every object of the active scene."
   },
   {
-    "functions": ["CameraFlightEnhanced"],
+    "functions": ["ecmd_CameraFlight2"],
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Blocking scene script command: starts a six waypoint camera flight, parks the script on itself through +0xc60 in wait mode, and on later polls keeps waiting while d3_CameraAnimating or d3_ActiveCameraAnimation is set."
   },
   {
-    "functions": ["CompareVector3WithinTolerance"],
+    "functions": ["vCmp"],
     "verdict": "stateless",
     "reason": "Returns 1 when all three components of two vectors differ by at most eps."
   },
   {
-    "functions": ["CreateObject"],
+    "functions": ["ecmd_CreateObject"],
     "verdict": "stateless",
     "reason": "Scene script command that spawns a model at x, y, z with zero rotation (GOLD also updates its lighting)."
   },
   {
-    "functions": ["CreateObjectAtDummy"],
+    "functions": ["ecmd_CreateObjectAtDummy"],
     "verdict": "stateless",
     "reason": "Scene script command that spawns a model at a dummy node's world position and rotation."
   },
@@ -261,32 +261,32 @@
     "reason": "Scene script command that loads an object file and places it at a dummy node's world position and rotation."
   },
   {
-    "functions": ["CreateParticle"],
+    "functions": ["ecmd_CreateParticle"],
     "verdict": "stateless",
     "reason": "Scene script command that creates a 100 particle blood system and seeds each particle's position, height and alpha."
   },
   {
-    "functions": ["CreateRain"],
+    "functions": ["ecmd_CreateRain"],
     "verdict": "stateless",
-    "reason": "Scene script command wrapper around d3_CreateRain."
+    "reason": "Scene script command wrapper around d3t_CreateRain."
   },
   {
-    "functions": ["DeleteRain"],
+    "functions": ["ecmd_DeleteRain"],
     "verdict": "stateless",
-    "reason": "Scene script command wrapper around d3_DestroyRain."
+    "reason": "Scene script command wrapper around d3t_DeleteRain."
   },
   {
-    "functions": ["DetachAnimFromAll"],
+    "functions": ["ecmd_DetachAnimFromAll"],
     "verdict": "stateless",
     "reason": "Scene script command that removes animations whose name contains the argument from every object of the active scene."
   },
   {
-    "functions": ["FindTableEntryIndex"],
+    "functions": ["GetBFTagID"],
     "verdict": "lookup",
     "reason": "Maps a binary chunk tag to its index in the 0x40 entry handler table, returning 0x27 when the tag is not found before the 0x28 terminator."
   },
   {
-    "functions": ["GetObjectHandle"],
+    "functions": ["ecmd_GetObjectHandle"],
     "verdict": "stateless",
     "reason": "Scene script command that finds a scene object by id and logs a script error when it is missing."
   },
@@ -301,18 +301,18 @@
     "reason": "Returns the window handle of a video list node found by id, or 0."
   },
   {
-    "functions": ["LightCalc"],
+    "functions": ["ecmd_CalcLight"],
     "verdict": "stateless",
-    "reason": "Scene script command wrapper that calls UpdateSceneLighting with its byte argument."
+    "reason": "Scene script command wrapper that calls d3l_Calc with its byte argument."
   },
   {
-    "functions": ["NewCameraFlight"],
+    "functions": ["ecmd_NewCameraFlight"],
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Blocking scene script command: starts a six waypoint camera flight (duration / 14), parks the script on itself through +0xc60 in wait mode and keeps it waiting while the camera still animates."
   },
   {
-    "functions": ["RenameObject"],
+    "functions": ["ecmd_RenameObject"],
     "verdict": "stateless",
     "reason": "Scene script command that copies the source name over the destination name buffer."
   },
@@ -327,17 +327,17 @@
     "reason": "Scene script command that selects the matching texture set on every object of the active scene whose name matches."
   },
   {
-    "functions": ["SetCameraToDummy"],
+    "functions": ["emcd_SetCameraToDummy"],
     "verdict": "stateless",
     "reason": "Scene script command that moves the active camera to a named dummy's position and rotation, logging a script error when it is missing."
   },
   {
-    "functions": ["ch_DestroyCharacter"],
+    "functions": ["ch_Kill"],
     "verdict": "machine",
     "machine": "ch-character-slot-lifecycle"
   },
   {
-    "functions": ["d3_AccumulateAnimDelta"],
+    "functions": ["d3a_UpdateObjectManual"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Moves a node by the summed keyframe position deltas between the slot's stored key and time and the new ones, then stores the new key and time in the slot (+0xc, +0x10)."
@@ -348,7 +348,7 @@
     "reason": "Adds two pending mesh counters into their totals and zeroes them."
   },
   {
-    "functions": ["d3_AccumulateMeshHeightRange"],
+    "functions": ["d3t_IntersectObjects"],
     "verdict": "stateless",
     "reason": "Walks a node tree and widens the min and max height of mesh triangles that overlap a box, returning 1 when no mesh was found."
   },
@@ -358,7 +358,7 @@
     "reason": "Scene visitor that widens a bounding box by the eight bound corners of a mesh object."
   },
   {
-    "functions": ["d3_AccumulateObjectLights"],
+    "functions": ["calclight"],
     "verdict": "stateless",
     "reason": "GOLD helper that adds the light of each point light and the sun lights in a query list to the vertex or face colors of one mesh object; nothing persists beyond the colors it adds."
   },
@@ -368,19 +368,19 @@
     "reason": "Calls the Direct3D device method at vtable +0x40 to fetch back buffer 0 into the screen surface record."
   },
   {
-    "functions": ["d3_AcquireFloorTextureCacheSlot"],
+    "functions": ["fltx_CacheGetFree"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "GOLD floor texture cache: returns the first empty slot or else the least recently stamped one, restamping it and clearing +0x58 of the texture it held, so the tile is rebuilt by the texture build pass."
   },
   {
-    "functions": ["d3_AcquireFloorTileTexture"],
+    "functions": ["fltx_CacheGet"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "GOLD: returns the cached texture for a terrain patch or fills a reclaimed cache slot with the patch cells, creating the texture on first use and clearing the built flag at slot +0x40 so the build pass draws it again."
   },
   {
-    "functions": ["d3_AcquireModel"],
+    "functions": ["d3_PreloadStockObject"],
     "verdict": "part-of",
     "machine": "d3-lod-mode",
     "reason": "Returns a cached model by variant name or loads it and its shadow variant, bumping their use count at +0x1e0, and in d3_LODMode 1 also loads LOD levels 1 and 2."
@@ -392,28 +392,28 @@
     "reason": "Reserves a gm_CannonTowers slot for an id, returning 1 if the id already holds one; because the test is free >= -1, a full table writes the id to index -1."
   },
   {
-    "functions": ["d3_AddFLChunk"],
+    "functions": ["d3_AddFastLoadChunk2BGF"],
     "verdict": "stateless",
     "reason": "Converts a fast mesh file: merges duplicate points, removes duplicate and unused materials, rotates points and texture corners and appends the rebuilt mesh chunk to the file."
   },
   {
-    "functions": ["d3_AddObjectDrawData"],
+    "functions": ["AddObjectDrawData"],
     "verdict": "part-of",
     "machine": "rd-object-reader",
     "reason": "Allocates and initialises an object's draw data block (four animation contexts, light scale 1.0, flag 0x40) when the object has none yet."
   },
   {
-    "functions": ["d3_AlignObjectToTerrain"],
+    "functions": ["d3t_DropObject"],
     "verdict": "stateless",
     "reason": "Measures a building's footprint against the floor and the meshes of its siblings, moves it vertically onto the low or high bound and sets alignment flag 0x04; each call recomputes from geometry and returns 1 on any rejection."
   },
   {
-    "functions": ["d3_AllocBgiPolyBuffer"],
+    "functions": ["BFGetNumFaces"],
     "verdict": "stateless",
     "reason": "Reads a polygon count from a BGI stream and allocates the 0xe0000 byte polygon buffer once when the count is positive."
   },
   {
-    "functions": ["d3_AllocObjectGeometry"],
+    "functions": ["AllocateObjectMemory"],
     "verdict": "stateless",
     "reason": "GOLD: frees and reallocates an object's face and vertex arrays sized from its counts."
   },
@@ -433,7 +433,7 @@
     "reason": "Creates up to three render-to-surface objects for shadow sizes doubling from d3_ShadowTextureSize to the maximum and clears the unused entries."
   },
   {
-    "functions": ["d3_AnimateCameraToNode"],
+    "functions": ["d3t_ZoomOnObject"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "Starts a camera transform animation (mode 8) towards a node's position and rotation."
@@ -451,23 +451,23 @@
     "reason": "Starts a 0x46 tick transform animation that turns an object by a fixed yaw offset in place."
   },
   {
-    "functions": ["d3_AnimateObjectToTransform"],
+    "functions": ["d3t_SetObjectDirect"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "Builds a two key transform animation to a target pose; refuses while the camera is animating, and for the camera records the target and sets d3_CameraAnimating and d3_ActiveCameraAnimation."
   },
   {
-    "functions": ["d3_AppendObjectSibling"],
+    "functions": ["d3_AddNextObject"],
     "verdict": "stateless",
     "reason": "Links a scene node after the last sibling of another node and copies its parent and root bit."
   },
   {
-    "functions": ["d3_AppendVfsAssetPath"],
+    "functions": ["d3_FindObjectOnDisk"],
     "verdict": "stateless",
     "reason": "Resolves \"*\" plus two path parts against the object base directory into d3_ResolvedAssetPath."
   },
   {
-    "functions": ["d3_ApplyAnimDelta"],
+    "functions": ["d3a_UpdateObject"],
     "verdict": "stateless",
     "reason": "Moves and turns a node by the position and rotation difference between two keyframes of an animation, per flag bits 1 and 2."
   },
@@ -483,12 +483,12 @@
     "reason": "Copies one of four lighting vector presets into an object's mesh lights, chosen by gm_HourlyWeatherSlots.snow_mode (summer or winter) and the object's flag bit 0x04 at +0x215."
   },
   {
-    "functions": ["d3_ApplyMaterialVertexColors"],
+    "functions": ["d3l_UpdateAlphaValues"],
     "verdict": "stateless",
     "reason": "GOLD: writes material dependent vertex colors and alpha (grey from lighting or a fixed alpha byte) into each face of a mesh."
   },
   {
-    "functions": ["d3_ApplyObjectAnimation"],
+    "functions": ["d3t_StartAnimation"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Loads an animation stream by name if absent and attaches it to the object's animation context with layer bits from flags, or else loads a .oam object animation and sets the same bits."
@@ -522,7 +522,7 @@
     "reason": "Scene visitor that gives an sp_WIMPEL pennant the texture set of the owning entity's color (value +0x54 plus 0x66)."
   },
   {
-    "functions": ["d3_ApplyWorldTransformToObject"],
+    "functions": ["d3_MoveObject2World"],
     "verdict": "stateless",
     "reason": "Converts a world position and rotation matrix into the object's parent space and sets them."
   },
@@ -532,54 +532,54 @@
     "reason": "Recursively walks the color octree and gives every leaf with pixels the next palette index and its average color."
   },
   {
-    "functions": ["d3_AttachModelPart"],
+    "functions": ["d3_AttachStockHelper"],
     "verdict": "stateless",
     "reason": "Binds a cached stock model to an object part: copies its texture set with texture references, counts the part in the set, picks an LOD if none is current and raises the model's use count."
   },
   {
-    "functions": ["d3_AttachSceneNode"],
+    "functions": ["d3_AddSubObject"],
     "verdict": "stateless",
     "reason": "Links a node as the first or appended child of a parent, or registers it as a scene root when there is no parent."
   },
   {
-    "functions": ["d3_BindAnimTrackNodes"],
+    "functions": ["d3a_UpdateDummyIndices"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "For each of the three animation slots, records up to four indices of animation tracks whose names match child nodes of the object (-1 first)."
   },
   {
-    "functions": ["d3_BlendObjectMorphVertices"],
+    "functions": ["d3r_Object"],
     "verdict": "stateless",
     "reason": "GOLD: sums the weighted morph frame deltas of the three animation layers into a mesh's vertices, transforms them by the matrix (tracking frame depth extremes for flag 0x20 objects) and regenerates environment UVs."
   },
   {
-    "functions": ["d3_BlendSceneLightingPreset"],
+    "functions": ["d3_SetLightSet"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
-    "reason": "Blends lighting preset slot and slot+1 by t into object lights, ambient color, light vector, fog palette and sky color, calls UpdateSceneLighting and stores the slot at 0x67a95c; rejects slot >= 7 or t outside 0..1."
+    "reason": "Blends lighting preset slot and slot+1 by t into object lights, ambient color, light vector, fog palette and sky color, calls d3l_Calc and stores the slot at 0x67a95c; rejects slot >= 7 or t outside 0..1."
   },
   {
-    "functions": ["d3_BlitFloorTileCells"],
+    "functions": ["fltx_CreateTexture"],
     "verdict": "stateless",
     "reason": "GOLD: draws each cell of a floor tile by blending the four corner terrain textures through the active blitter and setting the blit stride globals."
   },
   {
-    "functions": ["d3_BlitWeightedFloorRows16"],
+    "functions": ["fltx_MMXCreateTile"],
     "verdict": "stateless",
     "reason": "GOLD: writes 16 bit floor pixels as a weighted mix of four source textures, or a straight color lookup when all four sources are the same."
   },
   {
-    "functions": ["d3_BuildBasisMatrixFromDir"],
+    "functions": ["vDir2Matrix"],
     "verdict": "stateless",
     "reason": "Builds an orthonormal basis matrix from a direction and a roll angle, falling back to other up vectors and then to identity when degenerate."
   },
   {
-    "functions": ["d3_BuildEulerRotationMatrix"],
+    "functions": ["vMatCalculateRotation"],
     "verdict": "stateless",
     "reason": "Builds a 4x4 rotation matrix from three Euler angles."
   },
   {
-    "functions": ["d3_BuildFloorTileAtlasCoordinates", "d3_RotateAtlasPoint"],
+    "functions": ["UpdateFakeBuildingPolyTable", "d3_RotateAtlasPoint"],
     "verdict": "stateless",
     "reason": "GOLD: writes one inset base record and 63 randomly placed, rotated and scaled texture coordinate records for the floor tile atlas."
   },
@@ -610,7 +610,7 @@
     "reason": "Builds a D3DX mesh for a stock object from its vertices and faces, welds and optimizes it and clones it to FVF 0x112."
   },
   {
-    "functions": ["d3_BuildViewMatrix"],
+    "functions": ["d3r_MakeMatrix"],
     "verdict": "stateless",
     "reason": "Multiplies a node's matrix up its parent chain into a world or view matrix (TL also refreshes the node's translation fields; GOLD subtracts the view node position)."
   },
@@ -620,7 +620,7 @@
     "reason": "Returns the camera position plus the camera view matrix applied to an offset scaled by amount."
   },
   {
-    "functions": ["d3_CalcFloorFogDistance"],
+    "functions": ["d3fl_GetCameraDistance"],
     "verdict": "stateless",
     "reason": "Intersects the camera frustum corner rays with the floor quad's planes and returns the nearest positive crossing as the fog distance."
   },
@@ -630,12 +630,12 @@
     "reason": "Returns the world distance between two terrain grid points of the active scene."
   },
   {
-    "functions": ["d3_CalcMeshBinarySize"],
+    "functions": ["d3_GetFastChunkSize"],
     "verdict": "stateless",
     "reason": "Computes the byte size of a mesh chunk from its point, face, material and bone counts and name lengths."
   },
   {
-    "functions": ["d3_CalcObjectWorldBounds"],
+    "functions": ["d3t_CalcBBoxAlongAxis"],
     "verdict": "stateless",
     "reason": "Computes an object's axis aligned world bounds from its eight bound corners (GOLD temporarily resets the camera transform)."
   },
@@ -645,7 +645,7 @@
     "reason": "Divides two speeds by the mass at +0x10 and scales them by a constant."
   },
   {
-    "functions": ["d3_CalculateMeshNormals"],
+    "functions": ["FSCalculatePointNormals"],
     "verdict": "stateless",
     "reason": "Computes each face normal and sets every vertex normal to the normalized sum of the normals of its faces."
   },
@@ -655,7 +655,7 @@
     "reason": "Sums the memory used by the object parts selected by flags (draw data, meshes, animations, textures, path, extra block)."
   },
   {
-    "functions": ["d3_CalculateTriangleNormal"],
+    "functions": ["vNormal"],
     "verdict": "stateless",
     "reason": "Returns the normalized cross product normal of a triangle."
   },
@@ -681,7 +681,7 @@
     "reason": "GOLD twin of d3_ClassifyBuildingSceneObject: for gb_ scene objects sets bit 2 of +0x212, or bits 2 and 3 for gates (_TOR_ name or category 0x1f), the pass exclusion bits the supermap projection tests."
   },
   {
-    "functions": ["d3_ClassifyMeshClipFlags"],
+    "functions": ["ClipObject"],
     "verdict": "stateless",
     "reason": "GOLD: sets each vertex's frustum outside bits for the planes in the mask and marks faces that are not fully outside, with their vertices, as accepted."
   },
@@ -697,7 +697,7 @@
     "reason": "On leaving a building interior: stops scene and ambient sounds, restores the update vertex limits, ends the shop intro script and resets evt_ShopIntroScriptId and ch_RenderSceneId to -1."
   },
   {
-    "functions": ["d3_CleanupObjectResources"],
+    "functions": ["d3_ClearObject"],
     "verdict": "part-of",
     "machine": "d3-object-dispose",
     "reason": "Releases an object's resources before reload or disposal: restores its kind from the backup field, clears matching aux slots for kind 8, cleans its aux slots and draw data (GOLD also frees light nodes)."
@@ -709,13 +709,13 @@
     "reason": "Clears the main scene, every building and category scene context (index set to -1) and frees the 64 path grid slots."
   },
   {
-    "functions": ["d3_ClearAuxSlotState"],
+    "functions": ["d3s_Invalidate"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Zeroes the overlay coordinates of each used aux slot of an object with the aux flag; also run on every object when the interior supermap is rebuilt."
   },
   {
-    "functions": ["d3_ClearMatchingAuxSlot"],
+    "functions": ["d3s_RemoveLightHelper"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Scene visitor that releases every aux slot of an object bound to a given id and clears the slot's id and coordinates."
@@ -727,7 +727,7 @@
     "reason": "Zeroes the first word of every 0xc8 byte entry of the scene object cache, freeing all entries."
   },
   {
-    "functions": ["d3_ClearSlotAnimation"],
+    "functions": ["d3t_KillAnimation"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Removes a named animation from whichever of the object's three animation slots plays it and invalidates the subtree."
@@ -738,7 +738,7 @@
     "reason": "Allocates a copy of a scene object named with a trailing underscore, copying transform, light info, body and flags, adding draw data and model parts, and placing it at the source pose."
   },
   {
-    "functions": ["d3_CollectAffectingLights"],
+    "functions": ["CreateLightCacheHelper"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "GOLD two pass light query: the first pass flags lights (+0x1a8) whose range reaches the object or that are active sun lights and counts them, the second fills the list with the flagged lights."
@@ -775,12 +775,12 @@
     "reason": "Scene visitor that lists up to 32 ub_FACKEL_ (torch) objects."
   },
   {
-    "functions": ["d3_CollectFlaggedObjects"],
+    "functions": ["d3s_FillSLights"],
     "verdict": "stateless",
     "reason": "GOLD: zeroes the collected count at 0xfb9264 and runs the collector at 0x45c9b0 over scene objects of mask 0x10 for this frame."
   },
   {
-    "functions": ["d3_CollectFloorLightCallback"],
+    "functions": ["d3fl_LightCalcHelper"],
     "verdict": "part-of",
     "machine": "d3-gold-scene-lighting-update",
     "reason": "Floor light mask builder: remembers the first flagged sun light and marks with bit 0x80 every floor cell inside the circle a point light casts on the ground."
@@ -796,7 +796,7 @@
     "reason": "Scene visitor that lists up to 512 objects whose name contains a search string."
   },
   {
-    "functions": ["d3_CollectMatchingSubObjects"],
+    "functions": ["ch_GetRndDummyHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 objects whose name contains a search string."
   },
@@ -806,15 +806,10 @@
     "reason": "Scene visitor that appends every object to a list of up to 64."
   },
   {
-    "functions": ["d3_CollectObjectPointLighting"],
+    "functions": ["calcrlight"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "GOLD: computes one point light's contribution to an object's vertices and appends the lit vertices with their clamped colors to the light's contribution list."
-  },
-  {
-    "functions": ["d3_CollectPolyScreenCorners"],
-    "verdict": "stateless",
-    "reason": "GOLD: finds the screen corners of the visible polygons using a texture and, from them, the texture coordinates under a screen point."
   },
   {
     "functions": ["d3_CollectPrefixSceneObjects"],
@@ -857,7 +852,7 @@
     "reason": "qsort comparator ordering lights by weight, largest first."
   },
   {
-    "functions": ["d3_ComposeNodeMatrix"],
+    "functions": ["MakeRotationMatrixHelper"],
     "verdict": "stateless",
     "reason": "GOLD: multiplies a node's matrix up its parent chain, refreshing each node's translation fields from position and offsets unless flags is set."
   },
@@ -867,27 +862,27 @@
     "reason": "Builds a node's world matrix and, with an observer, converts it into the observer's view space."
   },
   {
-    "functions": ["d3_ComputeBoundsAndBox"],
+    "functions": ["FSCalculateObjectSize"],
     "verdict": "stateless",
     "reason": "Stores a mesh's bounding radius at +0x1d4 and writes its eight bounding box corners after the last vertex."
   },
   {
-    "functions": ["d3_ComputeNodeBoundsBox"],
+    "functions": ["d3r_BoundingBox"],
     "verdict": "stateless",
     "reason": "Transforms the eight bound corners of a mesh node by a matrix, using the morph frame bounds of the playing animations when the node is animated."
   },
   {
-    "functions": ["d3_ComputeObjectBoundingSphere"],
+    "functions": ["d3t_GetObjectRadius"],
     "verdict": "stateless",
     "reason": "Computes an object's bounding sphere center and radius from its eight transformed bound corners."
   },
   {
-    "functions": ["d3_ComputeObjectBounds"],
+    "functions": ["d3q_GetObjectExtents"],
     "verdict": "stateless",
     "reason": "Computes an object's world min and max from its bound corners and stores them in its draw data at +0x90 and +0xa0."
   },
   {
-    "functions": ["d3_ComputeObjectFootprintCorners"],
+    "functions": ["d3t_GetObjectBaseBBox"],
     "verdict": "stateless",
     "reason": "Returns the four ground corners of a mesh object's vertices below a height limit, in object space."
   },
@@ -902,7 +897,7 @@
     "reason": "Returns the yaw of an object's forward axis in the main scene context, restoring the previous context."
   },
   {
-    "functions": ["d3_ComputeQuadHeightRange"],
+    "functions": ["d3t_GetFloorHeightInQuad"],
     "verdict": "stateless",
     "reason": "Combines the floor height ranges of the two triangles of a quad, returning 1 when both miss the floor."
   },
@@ -912,12 +907,12 @@
     "reason": "Returns the bounding box of all mesh objects of the active scene."
   },
   {
-    "functions": ["d3_ComputeSplineTangents"],
+    "functions": ["GetHermiteS"],
     "verdict": "stateless",
     "reason": "Computes the Hermite position and rotation tangents of a spline key from its neighbours, weighted by key durations."
   },
   {
-    "functions": ["d3_ComputeYawToTarget"],
+    "functions": ["d3_GetYRotationAngle"],
     "verdict": "stateless",
     "reason": "Returns the signed horizontal angle between an object's forward axis and the direction to a target point."
   },
@@ -928,7 +923,7 @@
     "reason": "Resets the aux slots of every active scene context, reallocates shadow textures (setting the shadow quality bit when a size is requested), sets floor mipmapping and reloads textures when the mip skip changes."
   },
   {
-    "functions": ["d3_ConvertSurfaceFormat"],
+    "functions": ["dd_ConvertSurf"],
     "verdict": "stateless",
     "reason": "GOLD (native 0x004205c0 has the same two converter calls and copy loop): copies rows between equal size surfaces or converts indexed or 24 bit pixels to 16 bit."
   },
@@ -965,7 +960,7 @@
     "reason": "Places an sp_STADTTURM tower marker on the map table between its two corner dummies at a scaled town position and starts its pennant animation."
   },
   {
-    "functions": ["d3_CreateMorphAnimation"],
+    "functions": ["d3a_CreateMorph"],
     "verdict": "part-of",
     "machine": "ch-ani-morph",
     "reason": "Builds a two frame morph animation from a source frame to a target model or animation frame (point and bone deltas, quantized) and links it into the animation list."
@@ -987,12 +982,12 @@
     "reason": "Creates the rain and snow vertex buffers on the Direct3D device."
   },
   {
-    "functions": ["d3_CreateSceneCameras"],
+    "functions": ["d3_temp_init"],
     "verdict": "stateless",
     "reason": "Spawns the main camera and, in editor mode, the top, front and side view cameras at fixed poses."
   },
   {
-    "functions": ["d3_CreateSceneModelObject"],
+    "functions": ["d3_CreateObject"],
     "verdict": "machine",
     "machine": "d3-spawn-model-object"
   },
@@ -1003,13 +998,13 @@
     "reason": "Unless cut_SkipMode is set, creates the cutscene rain effect and stores it in d3_ActiveRain."
   },
   {
-    "functions": ["d3_DeactivateObjectAnimation"],
+    "functions": ["d3a_Pause"],
     "verdict": "part-of",
     "machine": "ch-animation-pause",
     "reason": "Clears the active bit of every one of the object's three animation slots whose name matches the given animation."
   },
   {
-    "functions": ["d3_DestroyAllEffects"],
+    "functions": ["d3ps_Done"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "GOLD shutdown helper that destroys effects from the head of the scene render list until the list is empty."
@@ -1021,7 +1016,7 @@
     "reason": "Collects all pennant nodes under an entity's scene object, removes each from the scene cell tree and destroys it."
   },
   {
-    "functions": ["d3_DestroyFloor"],
+    "functions": ["d3fl_Dispose"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "GOLD floor destructor that frees the tile layer buffers, the 8x8 patch records, water region textures and side tables, resets the floor tile cache and frees the floor."
@@ -1045,7 +1040,7 @@
     "reason": "Unless cut_SkipMode is set, removes the cutscene sky layer, frees the cutscene sky dome and clears d3_ActiveSky."
   },
   {
-    "functions": ["d3_DestroySunRayObject"],
+    "functions": ["d3t_DestroySun"],
     "verdict": "part-of",
     "machine": "d3-sun-rays-fade",
     "reason": "Destroys the sun ray object in its own scene context, clears SonnenstrahlenAktiv and restores the previous context."
@@ -1068,7 +1063,7 @@
     "reason": "Selects each of the 64 scene contexts in turn and clears its scene state; no caller in the reconstruction."
   },
   {
-    "functions": ["d3_DownsampleSurface16", "d3_DownsampleSurface24", "d3_DownsampleSurface32", "d3_ScatterSurface8"],
+    "functions": ["dd_StretchCopySurfDwn16", "dd_StretchCopySurfDwn24", "dd_StretchCopySurfDwn32", "dd_StretchCopySurfUp8"],
     "verdict": "stateless",
     "reason": "Box-filter downsampling of 16, 24 and 32 bit surfaces by channel mask, plus a nearest scatter for 8 bit surfaces."
   },

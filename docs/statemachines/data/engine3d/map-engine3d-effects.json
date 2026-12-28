@@ -14,13 +14,13 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateAndRenderEffect",
+      "function": "d3ps_Add2DrawingQueue",
       "module": "GOLDTL",
       "va": "0x00452740",
       "basis": "native"
     },
     {
-      "function": "d3_CreateParticleEmitter",
+      "function": "d3ps_CreateEmitter",
       "module": "GOLDTL",
       "va": "0x00454460",
       "basis": "source"
@@ -38,26 +38,26 @@
       "basis": "native"
     },
     {
-      "function": "d3_UpdateRockDebrisParticles",
+      "function": "d3t_PartUpdExpSpray",
       "module": "GOLDTL",
       "va": "0x00418210",
       "basis": "source"
     },
     {
-      "function": "EvtSensenmann",
+      "function": "he_RunSensenmann",
       "module": "GOLDTL",
       "va": "0x00558e80",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateSmokeParticles",
+      "function": "d3t_PartUpdExpSmoke",
       "module": "GOLDTL",
       "va": "0x00417f00",
       "basis": "source"
     },
     {
-      "function": "d3_CreateSnowEffect",
+      "function": "d3t_CreateSnow",
       "module": "GOLDTL",
       "va": "0x00416060",
       "basis": "source"
@@ -144,19 +144,19 @@
     {
       "id": "d3-particle-effect-lifecycle",
       "label": "Particle effect object lifecycle",
-      "doc": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls it every frame, draws the live particles batched by texture, and frees the whole effect once the callback reports it finished.",
+      "doc": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3ps_Add2DrawingQueue calls it every frame, draws the live particles batched by texture, and frees the whole effect once the callback reports it finished.",
       "machine": "d3-particle-effect-lifecycle"
     },
     {
       "id": "d3-particle-emitter-lifecycle",
       "label": "Particle emitter lifecycle",
-      "doc": "Life of an emitter made by d3_CreateParticleEmitter. The first settings word picks the update callback (0 directed, 1 drift, 2 stepped).",
+      "doc": "Life of an emitter made by d3ps_CreateEmitter. The first settings word picks the update callback (0 directed, 1 drift, 2 stepped).",
       "machine": "d3-particle-emitter-lifecycle"
     },
     {
       "id": "d3-render-vertex-buffer-cursor",
       "label": "Particle vertex buffer write cursor",
-      "doc": "Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3_UpdateAndRenderEffect fills with particle point sprites.",
+      "doc": "Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3ps_Add2DrawingQueue fills with particle point sprites.",
       "machine": "d3-render-vertex-buffer-cursor"
     },
     {
@@ -168,7 +168,7 @@
     {
       "id": "d3-rock-debris-particles",
       "label": "Rock debris particles",
-      "doc": "One debris particle of the rock effect updated by d3_UpdateRockDebrisParticles. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle.",
+      "doc": "One debris particle of the rock effect updated by d3t_PartUpdExpSpray. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle.",
       "machine": "d3-rock-debris-particles"
     },
     {
@@ -180,13 +180,13 @@
     {
       "id": "d3-smoke-particle-window",
       "label": "Smoke puff activity window",
-      "doc": "One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration).",
+      "doc": "One keyframe record of a smoke track updated by d3t_PartUpdExpSmoke. A puff is active only while the tick lies inside its window (startTick to startTick + duration).",
       "machine": "d3-smoke-particle-window"
     },
     {
       "id": "d3-snow-effect",
       "label": "Snow effect lifecycle",
-      "doc": "The screen space snow effect. d3_CreateSnowEffect allocates the 0x94 byte record and the flake list, seeds every flake with random coordinates in -1..1 and loads the Schneeflocke texture. d3_SetSnowEffectOptions changes count, wind and size targets. d3_UpdateSnowFlakes moves every flake by its drift, by the camera movement and rotation since the last update, wraps each coordinate back into -1..1 and projects it.",
+      "doc": "The screen space snow effect. d3t_CreateSnow allocates the 0x94 byte record and the flake list, seeds every flake with random coordinates in -1..1 and loads the Schneeflocke texture. d3t_SetSnow changes count, wind and size targets. d3t_UpdateSnow moves every flake by its drift, by the camera movement and rotation since the last update, wraps each coordinate back into -1..1 and projects it.",
       "machine": "d3-snow-effect"
     },
     {

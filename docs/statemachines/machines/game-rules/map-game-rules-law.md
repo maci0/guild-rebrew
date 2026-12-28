@@ -64,7 +64,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_TryRecordCrime` | C source | EXACT | GOLDTL `0x004f4f60` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
-| `gm_HandleLoesegeld` | C source | EXACT | GOLDTL `0x00569a90` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunLoesegeld` | C source | EXACT | GOLDTL `0x00569a90` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `gm_CheckPrivilege` | C source | EXACT | GOLDTL `0x004fa5b0` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |
 
 ## Sub-machines

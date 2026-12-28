@@ -1,8 +1,8 @@
-# ls_LoadSavegameHeader
+# ls_LoadHeader
 
 Generated from [`data/loadsave/ls-load-savegame-header.json`](../../data/loadsave/ls-load-savegame-header.json). Do not edit.
 
-[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_LoadSavegame read sequence](ls-load-savegame.md)
+[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_LoadGame read sequence](ls-load-savegame.md)
 
 Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture.
 
@@ -10,11 +10,11 @@ Reads the save header field by field. The first dword is the format version and 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 8 | 12 | `ls_FileVersion, position in ls_LoadSavegameHeader` |
+| sequence | 3 (Component) | 8 | 12 | `ls_FileVersion, position in ls_LoadHeader` |
 
 Reviewed: a second reader compared every transition with the code.
 
-![ls_LoadSavegameHeader](../../svg/loadsave/ls-load-savegame-header.svg)
+![ls_LoadHeader](../../svg/loadsave/ls-load-savegame-header.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -61,24 +61,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Version | step | `!read_ok` | Read failed | The file is empty or unreadable. | `ret = 0` | `m_alloc` | `ls_LoadSavegameHeader:18` |
-| 1 | Version | step |  | Basic fields | The format version is known. |  | `m_alloc` | `ls_LoadSavegameHeader:21` |
-| 2 | Basic fields | step | `!read_ok` | Read failed | The file ends inside the basic fields. | `ret = 0` |  | `ls_LoadSavegameHeader:22` |
-| 3 | Basic fields | step | `version >= 0x10028` | Session fields | The file is new enough to hold session fields and a preview. |  |  | `ls_LoadSavegameHeader:39` |
-| 4 | Basic fields | step |  | Tail fields | A very old file has neither session fields nor a preview. |  | `m_FreeTracked` | `ls_LoadSavegameHeader:107` |
-| 5 | Session fields | step | `!read_ok` | Read failed | The file ends inside the session fields. | `ret = 0` |  | `ls_LoadSavegameHeader:40` |
-| 6 | Session fields | step |  | Preview picture | The session fields are read. |  |  | `ls_LoadSavegameHeader:94` |
-| 7 | Preview picture | step | `!read_ok` | Read failed | The file ends inside the preview picture. | `ret = 0` |  | `ls_LoadSavegameHeader:94` |
-| 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `d2_PackColorForPixelFormat` `m_FreeTracked` | `ls_LoadSavegameHeader:107` |
-| 9 | Tail fields | step | `version < 0x10025` | Version too old | The game no longer reads this format. | `ret = 0` |  | `ls_LoadSavegameHeader:110` |
-| 10 | Tail fields | step | `!read_ok` | Read failed | The file ends inside the tail fields. | `ret = 0` |  | `ls_LoadSavegameHeader:114` |
-| 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `ls_LoadSavegameHeader:134` |
+| 0 | Version | step | `!read_ok` | Read failed | The file is empty or unreadable. | `ret = 0` | `m_alloc` | `ls_LoadHeader:18` |
+| 1 | Version | step |  | Basic fields | The format version is known. |  | `m_alloc` | `ls_LoadHeader:21` |
+| 2 | Basic fields | step | `!read_ok` | Read failed | The file ends inside the basic fields. | `ret = 0` |  | `ls_LoadHeader:22` |
+| 3 | Basic fields | step | `version >= 0x10028` | Session fields | The file is new enough to hold session fields and a preview. |  |  | `ls_LoadHeader:39` |
+| 4 | Basic fields | step |  | Tail fields | A very old file has neither session fields nor a preview. |  | `m_free_debug` | `ls_LoadHeader:106` |
+| 5 | Session fields | step | `!read_ok` | Read failed | The file ends inside the session fields. | `ret = 0` |  | `ls_LoadHeader:40` |
+| 6 | Session fields | step |  | Preview picture | The session fields are read. |  |  | `ls_LoadHeader:94` |
+| 7 | Preview picture | step | `!read_ok` | Read failed | The file ends inside the preview picture. | `ret = 0` |  | `ls_LoadHeader:94` |
+| 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `dd_Colword` `m_free_debug` | `ls_LoadHeader:106` |
+| 9 | Tail fields | step | `version < 0x10025` | Version too old | The game no longer reads this format. | `ret = 0` |  | `ls_LoadHeader:109` |
+| 10 | Tail fields | step | `!read_ok` | Read failed | The file ends inside the tail fields. | `ret = 0` |  | `ls_LoadHeader:113` |
+| 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `ls_LoadHeader:133` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `step` | Next field group | The next group of ls_ReadVfsDataChecked calls runs. |
+| `step` | Next field group | The next group of ls_memread calls runs. |
 
 ## Variables
 
@@ -92,11 +92,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_LoadSavegameHeader` | C source | EXACT | SERVER `0x10012470` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `ls_LoadSavegameHeader` | C source | EXACT | GOLDTL `0x00521eb0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadHeader` | C source | EXACT | SERVER `0x10012470` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadHeader` | C source | EXACT | GOLDTL `0x00521eb0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes
 
-- Field meanings come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. srv_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.
-- Every early return 0 before ls_LoadSavegameHeader:107 leaves the 0xe100 byte scratch buffer allocated.
-- The server build allocates with the tag "ls:tmp" and has no pixel conversion (ls_LoadSavegameHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function.
+- Field meanings come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. ls_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.
+- Every early return 0 before ls_LoadHeader:106 leaves the 0xe100 byte scratch buffer allocated.
+- The server build allocates with the tag "ls:tmp" and has no pixel conversion (ls_LoadHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function.

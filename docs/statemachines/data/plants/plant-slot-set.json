@@ -85,7 +85,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_DestroyObject ran on the old object."
+      "doc": "d3_KillObject ran on the old object."
     },
     {
       "name": "ret",
@@ -264,7 +264,7 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more.",
       "src": "plt_SetPlantMapSlot:50"
@@ -277,7 +277,7 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_DestroyObject",
+        "d3_KillObject",
         "init_SetPflanzenMap"
       ],
       "src": "plt_SetPlantMapSlot:62",

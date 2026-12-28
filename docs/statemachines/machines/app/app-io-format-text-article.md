@@ -2,9 +2,9 @@
 
 Generated from [`data/app/app-io-format-text-article.json`](../../data/app/app-io-format-text-article.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Text formatting directives (io_FormatTextBuffer)](app-io-format-text-directives.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Text formatting directives (io_sprintf)](app-io-format-text-directives.md)
 
-While io_FormatTextBuffer expands a text, a directive u, U, b, B, e or E announces that the next inserted noun needs an article. The noun directive (S, s or G) then looks up the article in one of three tables by the noun's gender kind and grammatical form, puts it in front of the noun and clears the request. A second flag remembers that a printed number was 0 or more than 1, which makes s nouns plural.
+While io_sprintf expands a text, a directive u, U, b, B, e or E announces that the next inserted noun needs an article. The noun directive (S, s or G) then looks up the article in one of three tables by the noun's gender kind and grammatical form, puts it in front of the noun and clears the request. A second flag remembers that a printed number was 0 or more than 1, which makes s nouns plural.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-format-text-article)
 
@@ -112,12 +112,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_FormatTextBuffer` | native disassembly | EXACT | GOLDTL `0x0051af00` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `io_sprintf` | native disassembly | EXACT | GOLDTL `0x0051af00` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 
 ## Notes
 
-- The six stores of the state value (1 to 6) and the comparisons against 2, 4 and 6 were confirmed in the GoldTL bytes (state at [esp+0x1c]). For the noun handlers S, s (jump target 0x0051b02b) and G (0x0051c11c) the native calls agree in order with the C: io_SelectDelimitedString for the noun, then for each article table io_SelectDelimitedString, sprintf, io_CopyTrailingDigits and main_GetLanguage, and toupper for the capital forms. Constants and branches beyond the article state were not compared.
+- The six stores of the state value (1 to 6) and the comparisons against 2, 4 and 6 were confirmed in the GoldTL bytes (state at [esp+0x1c]). For the noun handlers S, s (jump target 0x0051b02b) and G (0x0051c11c) the native calls agree in order with the C: io_GetCase for the noun, then for each article table io_GetCase, sprintf, io_GetDigitString and main_GetLanguage, and toupper for the capital forms. Constants and branches beyond the article state were not compared.
 - The store for U at 0x51bdef is written as [esp+0x28] because three arguments are already pushed; it is the same variable as [esp+0x1c] in the other five handlers.
 - In the C source the G handler clears the article state but not the plural flag; the S and s handlers clear both. The machine clears the flag for every article noun.
-- If digits stand directly before the article position they are moved between article and noun (io_CopyTrailingDigits).
-- In the S and s handlers the noun and the article are picked with io_SelectDelimitedString(text, digit, 4 or 8): 4 for s without the plural flag, 8 otherwise. io_SelectDelimitedString (GOLDTL 0x0042b2f0, EXACT) treats the text as a list of zero terminated strings: mode 4 returns string digit-1 and falls back to string 0 when it is empty; mode 8 returns string digit+3 and falls back to string 4 (string 6 if it is reached and not empty). So 4 reads the first four forms and 8 the next ones. The game's text data confirms the layout: each article and noun entry holds eight zero terminated forms, four singular cases then four plural cases (case 2 is the genitive, e.g. "of the", "of a"; nouns: "Storage Area" then "Storage Areas"). The article tables are views into the text entries (GOLDDETL defines in io_DirectivePrefixU:1, (address - txt_TextEntries) / 4): B = texts 0x38..0x3a, U = 0x3b..0x3d, E = 0x3e..0x40, one entry per noun gender kind. Only the English text data was available, where the three gender entries are identical. The G handler always uses 4.
+- If digits stand directly before the article position they are moved between article and noun (io_GetDigitString).
+- In the S and s handlers the noun and the article are picked with io_GetCase(text, digit, 4 or 8): 4 for s without the plural flag, 8 otherwise. io_GetCase (GOLDTL 0x0042b2f0, EXACT) treats the text as a list of zero terminated strings: mode 4 returns string digit-1 and falls back to string 0 when it is empty; mode 8 returns string digit+3 and falls back to string 4 (string 6 if it is reached and not empty). So 4 reads the first four forms and 8 the next ones. The game's text data confirms the layout: each article and noun entry holds eight zero terminated forms, four singular cases then four plural cases (case 2 is the genitive, e.g. "of the", "of a"; nouns: "Storage Area" then "Storage Areas"). The article tables are views into the text entries (GOLDDETL defines in io_DirectivePrefixU:1, (address - txt_TextEntries) / 4): B = texts 0x38..0x3a, U = 0x3b..0x3d, E = 0x3e..0x40, one entry per noun gender kind. Only the English text data was available, where the three gender entries are identical. The G handler always uses 4.

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetBlendAndAlphaState.",
+  "summary": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetRenderStates.",
   "stateVar": "d3d_AlternateBlend (fog), d3d_BlendDisablesZWrite (depth)",
   "sources": [
     {
@@ -42,14 +42,14 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3d_AlternateBlend, the remembered fog switch. d3d_SetBlendAndAlphaState turns fog off for additive blending and on again for normal blending only when it is set."
+      "doc": "d3d_AlternateBlend, the remembered fog switch. d3d_SetRenderStates turns fog off for additive blending and on again for normal blending only when it is set."
     },
     {
       "name": "depth",
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3d_BlendDisablesZWrite, the remembered depth switch. When it is set, d3d_SetBlendAndAlphaState turns depth writes off as blending starts and on again as it ends."
+      "doc": "d3d_BlendDisablesZWrite, the remembered depth switch. When it is set, d3d_SetRenderStates turns depth writes off as blending starts and on again as it ends."
     },
     {
       "name": "zwrite",
@@ -71,7 +71,7 @@
     {
       "id": "plain",
       "label": "No fog, no depth",
-      "doc": "A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_CreateSceneResource (0, 0, 0) and the sky dome pass when fog is off."
+      "doc": "A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_InitTransparency (0, 0, 0) and the sky dome pass when fog is off."
     },
     {
       "id": "depth",
@@ -81,7 +81,7 @@
     {
       "id": "fog",
       "label": "Fog only",
-      "doc": "Fog without depth testing. The sky dome pass uses it when fog is on: d3_UpdateAndRenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (GOLD.d3_UpdateAndRenderSky:44)."
+      "doc": "Fog without depth testing. The sky dome pass uses it when fog is on: d3sky_Draw calls d3d_BeginScene(d3_FogEnabled, colour, 0) (GOLD.d3sky_Draw:44)."
     },
     {
       "id": "fog-depth",
@@ -104,7 +104,7 @@
         "BeginScene",
         "SetTexture",
         "SetRenderState",
-        "d3d_LogResultError"
+        "dd_HandleDDCError"
       ],
       "doc": "The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode d3d_UsedCard.info.zmode.",
       "src": "d3d_BeginScene:47"
@@ -123,7 +123,7 @@
         "BeginScene",
         "SetTexture",
         "SetRenderState",
-        "d3d_LogResultError"
+        "dd_HandleDDCError"
       ],
       "doc": "Fog is switched on, depth testing and depth writes are switched off.",
       "src": "d3d_BeginScene:61"
@@ -142,7 +142,7 @@
         "BeginScene",
         "SetTexture",
         "SetRenderState",
-        "d3d_LogResultError"
+        "dd_HandleDDCError"
       ],
       "doc": "Fog is switched off and the fog colour left as it was. The depth buffer is on.",
       "src": "d3d_BeginScene:72"
@@ -160,7 +160,7 @@
         "BeginScene",
         "SetTexture",
         "SetRenderState",
-        "d3d_LogResultError"
+        "dd_HandleDDCError"
       ],
       "doc": "The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing.",
       "src": "d3d_BeginScene:95"
@@ -169,7 +169,7 @@
   "notes": [
     "Every call also clears texture stage 0 and sets the alpha test: reference 0xbf (state 0x18) and function 5, greater (state 0x19). Pixels with alpha of 191 or less are discarded where alpha testing is enabled.",
     "Render state numbers follow the DirectX 6 enum: 7 ZENABLE, 0xe ZWRITEENABLE, 0x18 ALPHAREF, 0x19 ALPHAFUNC, 0x1c FOGENABLE, 0x22 FOGCOLOR. The vtable slots (9, 38, 22) are read as BeginScene, SetTexture, SetRenderState of IDirect3DDevice3. The interface was not confirmed from a type definition.",
-    "Each failing call is logged through d3d_LogResultError with original line numbers 0x4cb to 0x4d5.",
-    "d3d_SetBlendAndAlphaState, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine."
+    "Each failing call is logged through dd_HandleDDCError with original line numbers 0x4cb to 0x4d5.",
+    "d3d_SetRenderStates, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine."
   ]
 }

@@ -37,7 +37,7 @@ extern int gm_LookupEntityRecordById(int);
  * were RELOC in round 183. Recheck before changing this declaration or cm_ExSellObjekt's tail
  * alignment. */
 extern int gm_QueryEntitySum(int, int);
-extern unsigned short* gm_NextEntityQueryMatch(void);
+extern unsigned short* gm_fn_Objekt(void);
 extern char* gm_FindSlotById(unsigned int, unsigned int);
 
 /* Entity management */

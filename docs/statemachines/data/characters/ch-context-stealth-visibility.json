@@ -105,7 +105,7 @@
       ],
       "calls": [
         "gm_GetEntityControlMask",
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "d3_ChangeObjectTransparency"
       ],
       "src": "0x004cf12a",
@@ -122,7 +122,7 @@
       "calls": [
         "gm_EntitiesDifferByOwnerPtr",
         "gm_CalcEntityFlatDistance",
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "d3_ChangeObjectTransparency"
       ],
       "src": "0x004cf247",
@@ -133,7 +133,7 @@
       "to": "hidden",
       "event": "update",
       "calls": [
-        "d3_SetSubtreeVisible"
+        "d3_SetObjectTreeVisible"
       ],
       "src": "0x004cf1e1",
       "doc": "No opponent is close, so the wearer is invisible to players who do not control it."

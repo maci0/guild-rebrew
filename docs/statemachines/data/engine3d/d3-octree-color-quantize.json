@@ -5,11 +5,11 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "Reduces a true color image to a palette when the file loader (vfs_LoadBmpBuffer:172; 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.",
+  "summary": "Reduces a true color image to a palette when the file loader (bmp_GetData:172; 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.",
   "stateVar": "d3_OctreeTablesInitialized (one-time latch); the steps run within one call",
   "sources": [
     {
-      "function": "d3_QuantizeImageOctree",
+      "function": "dl1quant",
       "module": "GOLDTL",
       "va": "0x0041bcd0",
       "status": "RELOC",
@@ -61,13 +61,13 @@
         "0": "failed",
         "1": "image quantized"
       },
-      "doc": "Return value of d3_QuantizeImageOctree."
+      "doc": "Return value of dl1quant."
     }
   ],
   "events": [
     {
       "id": "quantize",
-      "label": "d3_QuantizeImageOctree(dst, src, w, h, colors, pitch, palette)",
+      "label": "dl1quant(dst, src, w, h, colors, pitch, palette)",
       "doc": "The image loader asks for a palette version of a true color image."
     }
   ],
@@ -121,21 +121,21 @@
         "d3_InitOctreeTables"
       ],
       "doc": "The first call of the run builds the lookup tables and sets the latch.",
-      "src": "d3_QuantizeImageOctree:3"
+      "src": "dl1quant:3"
     },
     {
       "from": "idle",
       "to": "tables",
       "event": "quantize",
       "doc": "Later calls reuse the tables.",
-      "src": "d3_QuantizeImageOctree:3"
+      "src": "dl1quant:3"
     },
     {
       "from": "done",
       "to": "tables",
       "event": "quantize",
       "doc": "Another image is quantized with the existing tables.",
-      "src": "d3_QuantizeImageOctree:3"
+      "src": "dl1quant:3"
     },
     {
       "from": "tables",
@@ -145,7 +145,7 @@
         "d3_AllocOctreeNodes"
       ],
       "doc": "Node memory for the octree is allocated.",
-      "src": "d3_QuantizeImageOctree:7"
+      "src": "dl1quant:7"
     },
     {
       "from": "tables",
@@ -157,7 +157,7 @@
         "d3_FreeOctreeNodes"
       ],
       "doc": "Allocation failed; partial memory is freed and the image stays unconverted.",
-      "src": "d3_QuantizeImageOctree:8"
+      "src": "dl1quant:8"
     },
     {
       "from": "allocated",
@@ -167,7 +167,7 @@
         "d3_BuildOctreeHistogram"
       ],
       "doc": "Every pixel's color is counted in the tree.",
-      "src": "d3_QuantizeImageOctree:11"
+      "src": "dl1quant:11"
     },
     {
       "from": "allocated",
@@ -179,7 +179,7 @@
         "d3_FreeOctreeNodes"
       ],
       "doc": "Building the histogram failed; the tree is freed.",
-      "src": "d3_QuantizeImageOctree:12"
+      "src": "dl1quant:12"
     },
     {
       "from": "histogram",
@@ -191,7 +191,7 @@
         "d3_QuantizeImagePixels"
       ],
       "doc": "Heap nodes are merged into their parents until at most the requested number of colors remain, palette indexes are assigned and the pixels mapped.",
-      "src": "d3_QuantizeImageOctree:15"
+      "src": "dl1quant:15"
     },
     {
       "from": "histogram",
@@ -205,7 +205,7 @@
         "d3_FreeOctreeNodes"
       ],
       "doc": "Mapping the pixels failed; the tree is freed.",
-      "src": "d3_QuantizeImageOctree:18"
+      "src": "dl1quant:18"
     },
     {
       "from": "mapped",
@@ -218,7 +218,7 @@
         "d3_CopyOctreePalette"
       ],
       "doc": "The tree is freed and the palette copied to the caller.",
-      "src": "d3_QuantizeImageOctree:21"
+      "src": "dl1quant:21"
     }
   ],
   "notes": [

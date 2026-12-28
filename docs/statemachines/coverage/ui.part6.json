@@ -186,7 +186,7 @@
     "machine": "ui-d2-message-filter-mask"
   },
   {
-    "functions": ["d2_TurnBookPages"],
+    "functions": ["sv_ChangeBookPage"],
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
     "reason": "Moves the visible pair of pages and starts the page turn animation."
@@ -298,7 +298,7 @@
     "reason": "Maps the cursor state id (1, 3, 6, 7, 8 are screen edge scroll arrows, see d3_PanCameraFromInput) to a fixed hotspot offset. It never changes the state id."
   },
   {
-    "functions": ["d2_UpdateMouseHoverAndScroll"],
+    "functions": ["io_WindowHandler"],
     "verdict": "machine",
     "machine": "ui-d2-hover-latch",
     "reason": "The same function also feeds ui-d2-window-scroll-input."
@@ -325,7 +325,7 @@
     "machine": "ui-d2-produktion-slot-tile"
   },
   {
-    "functions": ["d2_UpdateProgressOverlay"],
+    "functions": ["sv_HandleLoadingProgress"],
     "verdict": "machine",
     "machine": "ui-d2-progress-overlay"
   },
@@ -387,7 +387,7 @@
     "reason": "Native evidence, GOLDTL 0x0052f7b0. Also primary source of ui-d2-selection-panel-buttons."
   },
   {
-    "functions": ["d2_UpdateSpinValue"],
+    "functions": ["io_GetDigitInputValue"],
     "verdict": "part-of",
     "machine": "ui-selected-control",
     "reason": "Turns the drag distance into the field value and clamps it."
@@ -490,45 +490,45 @@
   {
     "functions": [
       "d2_BlitBufferToSurface",
-      "d2_BlitSurface",
-      "d2_BlitSurfaceClipped",
+      "gfx_CopySurfaceFX",
+      "gfx_CopySurface2DD",
       "d2_BlitSurfaceCore",
-      "d2_BlitSurfaceToSurface",
-      "d2_BlitSurfaceToTexture",
-      "d2_ClearSurface",
-      "d2_ClearSurfaceClippedRect",
+      "gfx_CopySurface",
+      "gfx_CopyDD2Surface",
+      "gfx_Clear",
+      "gfx_ClearRect",
       "d2_ClearSurfaceRect",
       "d2_CloneSurface",
-      "d2_CompareRgb",
-      "d2_CopyRgb24ToSurface16",
-      "d2_CopySurface16ToRgb24",
-      "d2_CreateSurface",
+      "gfx_CompareRGBPixel",
+      "gfx_Copy24To16",
+      "gfx_Copy16To24",
+      "gfx_CreateSurface",
       "d2_DrawSurfaceLine",
-      "d2_DrawSurfaceRect",
+      "gfx_DrawBox",
       "d2_DrawVerticalLine",
       "d2_FillSurfaceConst",
-      "d2_GetBMPData",
+      "gfx_GetBMPData",
       "d2_GetBmpBitDepth",
       "d2_GetSurfaceDesc",
       "d2_LoadBitmap8",
-      "d2_LoadBmp24Surface",
+      "gfx_LoadBMP24",
       "d2_LoadBmpToSurface",
-      "d2_LockSurface",
-      "d2_QuerySurfaceDesc",
-      "d2_ReadBmp24Dimensions",
-      "d2_ReadBmp24Pixels",
-      "d2_ReadSurfacePixel",
+      "gfx_LockSurface",
+      "gfx_GetSurfaceInfo",
+      "gfx_GetBMP24Size",
+      "gfx_GetBMP24Data",
+      "gfx_GetPixel",
       "d2_ReadTextureDesc",
-      "d2_ReleaseSurface",
+      "gfx_KillSurface",
       "d2_SaveBMP24",
-      "d2_SetPixel16",
-      "d2_SetSurfaceClipRect",
-      "d2_UnlockSurface",
+      "gfx_FastPlotClipped",
+      "gfx_SetClipping",
+      "gfx_UnlockSurface",
       "d2_UpdateTextureBytes",
       "d2_WriteBmpFile",
-      "d2_WritePixel16",
-      "d2_WritePixelRgb",
-      "d2_WriteSurfacePixel"
+      "gfx_FastPlot",
+      "gfx_SetRGBPixel",
+      "gfx_Plot"
     ],
     "verdict": "machine",
     "machine": "ui-surface-pixel-write",
@@ -627,7 +627,7 @@
     "reason": "Jump table on scancode, read from GOLDTL bytes."
   },
   {
-    "functions": ["d2_OpenJournalBook"],
+    "functions": ["sv_OpenBook"],
     "verdict": "machine",
     "machine": "ui-journal-book-open",
     "reason": "Book record creation with per page form loop and failure exits."

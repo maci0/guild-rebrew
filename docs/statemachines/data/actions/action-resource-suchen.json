@@ -176,12 +176,12 @@
         "slots_released = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch",
+        "gm_ff_Objekt",
+        "gm_fn_Objekt",
         "cm_SendSellObjekt",
         "gm_CollectTradeItemsByKind",
         "gm_RandomMod",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
         "he_FreeAction"

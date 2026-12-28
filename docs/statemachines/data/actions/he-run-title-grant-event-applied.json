@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) obj)->f_b4.s32",
   "sources": [
     {
-      "function": "he_RunTitleGrantEvent",
+      "function": "he_RunTitelVergabe",
       "module": "GOLDTL",
       "va": "0x00554f00",
       "basis": "native"

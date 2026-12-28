@@ -214,7 +214,7 @@
         "gm_AllocateObjectSlot"
       ],
       "doc": "List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented.",
-      "src": "gm_AllocObjekt:114"
+      "src": "gm_AllocObjekt:104"
     },
     {
       "from": "free",
@@ -246,13 +246,13 @@
         "gm_AllocObjekt"
       ],
       "doc": "A missing entry is created with amount 0 and then lowered, so the amount goes negative.",
-      "src": "gm_SubObjectNoKill:33"
+      "src": "gm_SubObjectNoKill:28"
     },
     {
       "from": "initializing",
       "to": "live",
       "doc": "The object is fully set up and usable.",
-      "src": "gm_AllocObjekt:322"
+      "src": "gm_AllocObjekt:312"
     },
     {
       "from": "live",
@@ -317,7 +317,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The stock reaches exactly zero and the entry disappears.",
-      "src": "gm_SubObjectNoKill:38"
+      "src": "gm_SubObjectNoKill:33"
     },
     {
       "from": "live",
@@ -328,7 +328,7 @@
         "ret = 1"
       ],
       "doc": "No lower bound test. The entry survives with a negative amount.",
-      "src": "gm_SubObjectNoKill:36"
+      "src": "gm_SubObjectNoKill:31"
     },
     {
       "from": "live",

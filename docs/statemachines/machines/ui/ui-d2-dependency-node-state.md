@@ -57,9 +57,9 @@ stateDiagram-v2
 | 3 | 2 Available | refresh |  | Compute state | Recompute the node state from ownership, parent nodes and running Handlung records. | `st = is_upgrade ? (owned_building ? (handlung_active ? 3 : 1) : (parents_met ? 2 : 0)) : ((owned_target \|\| (target_is_fd && owned_building)) ? 1 : (parents_met ? (handlung_active ? 3 : 2) : 0))` |  | `0x0050eef3` |
 | 4 | 3 In progress | refresh |  | Compute state | Recompute the node state from ownership, parent nodes and running Handlung records. | `st = is_upgrade ? (owned_building ? (handlung_active ? 3 : 1) : (parents_met ? 2 : 0)) : ((owned_target \|\| (target_is_fd && owned_building)) ? 1 : (parents_met ? (handlung_active ? 3 : 2) : 0))` |  | `0x0050eef3` |
 | 5 | Compute state | automatic | `st == 0` | 0 Locked | Not owned and the parent rule fails: draw the locked frame. | `rebuilds += st != cur`<br>`cur = st` | `d2_CloseWindow` `d2_CreateChildWindow` `d2_AddElementToWindow` | `0x0050f247` |
-| 6 | Compute state | automatic | `st == 1` | 1 Owned | The item is owned: draw the owned frame and the name label. | `rebuilds += st != cur`<br>`cur = st` | `d2_CloseWindow` `d2_CreateChildWindow` `d2_AddElementToWindow` `io_AppendText` | `0x0050f2bb` |
-| 7 | Compute state | automatic | `st == 2` | 2 Available | The parent rule holds and the item is not owned: draw the available frame. | `rebuilds += st != cur`<br>`cur = st` | `d2_CloseWindow` `d2_CreateChildWindow` `d2_AddElementToWindow` `io_AppendText` | `0x0050f3dc` |
-| 8 | Compute state | automatic |  | 3 In progress | A matching Handlung record is running: draw the progress overlay. | `rebuilds += st != cur`<br>`cur = st` | `d2_CloseWindow` `d2_CreateChildWindow` `d2_AddElementToWindow` `io_AppendText` | `0x0050f4db` |
+| 6 | Compute state | automatic | `st == 1` | 1 Owned | The item is owned: draw the owned frame and the name label. | `rebuilds += st != cur`<br>`cur = st` | `d2_CloseWindow` `d2_CreateChildWindow` `d2_AddElementToWindow` `io_Text` | `0x0050f2bb` |
+| 7 | Compute state | automatic | `st == 2` | 2 Available | The parent rule holds and the item is not owned: draw the available frame. | `rebuilds += st != cur`<br>`cur = st` | `d2_CloseWindow` `d2_CreateChildWindow` `d2_AddElementToWindow` `io_Text` | `0x0050f3dc` |
+| 8 | Compute state | automatic |  | 3 In progress | A matching Handlung record is running: draw the progress overlay. | `rebuilds += st != cur`<br>`cur = st` | `d2_CloseWindow` `d2_CreateChildWindow` `d2_AddElementToWindow` `io_Text` | `0x0050f4db` |
 
 ## Events
 
@@ -72,8 +72,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `is_upgrade` | input | bool | 0 |  | Objekt prototype kind byte of the node item equals 6 (a building upgrade). |
-| `owned_building` | input | bool | 0 |  | gm_QueryEntities finds the item in the building's container (building+0x5d). |
-| `owned_target` | input | bool | 0 |  | gm_QueryEntities finds the item in the children of the second argument (b+0x14). Only read for non upgrade nodes. |
+| `owned_building` | input | bool | 0 |  | gm_ff_Objekt finds the item in the building's container (building+0x5d). |
+| `owned_target` | input | bool | 0 |  | gm_ff_Objekt finds the item in the children of the second argument (b+0x14). Only read for non upgrade nodes. |
 | `target_is_fd` | input | bool | 0 |  | Type word of the second argument equals 0xfd. |
 | `parents_met` | input | bool | 0 |  | The parent count rule holds: 0 owned parents and parent_a == 0, 1 owned parent and parent_b == 0, or 2 owned parents. |
 | `handlung_active` | input | bool | 0 |  | A matching Handlung record exists: kind 0xc with f_b4 == item for upgrades, kind 2 with f_b0 == b.entity_id and f_ac == item otherwise. |

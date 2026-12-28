@@ -186,7 +186,7 @@
         "lod_mode = opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_ReloadSceneResources"
       ],
       "doc": "LOD option 0 selects mode 2 (low detail models), option 1 mode 4 (high detail), anything else 0. When the mode changes, context 0 is selected and d3_ReloadSceneResources(0x40, 3, 0) swaps the models.",
@@ -210,7 +210,7 @@
       "to": "characters",
       "event": "step",
       "calls": [
-        "ch_SetLowPolyMode"
+        "ch_SetCharacterDetail"
       ],
       "doc": "All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option.",
       "src": "d3_ApplyGraphicsOptions:55"
@@ -237,7 +237,7 @@
         "highlight = gfx_details"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_ReleaseUnusedSceneObjects",
         "d3_SetHighlightMode"
       ],

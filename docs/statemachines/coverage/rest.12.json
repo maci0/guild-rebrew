@@ -30,12 +30,12 @@
     "reason": "Recursively frees a tutorial lesson list through the +0x70 next link together with each node's two attached buffers."
   },
   {
-    "functions": ["d2_GrabBit8"],
+    "functions": ["shp_GrabBit8"],
     "verdict": "stateless",
     "reason": "Scans an 8-bit pixel rectangle for its used bounds and marker colors and encodes the rows into a run-length shape block that it returns."
   },
   {
-    "functions": ["d2_InitHudPanels"],
+    "functions": ["sv_OpenPanel"],
     "verdict": "part-of",
     "machine": "ui-d2-game-options",
     "reason": "Creates the HUD clock slot, top bar window, the three tiled HUD surfaces, ground plan surface and event bar button; the options dialog calls it to rebuild the HUD after a panel layout change."
@@ -70,12 +70,12 @@
     "reason": "Reads a whole shape bank file into a zeroed buffer and returns it."
   },
   {
-    "functions": ["d3_AttachCachedModelParts"],
+    "functions": ["d3_AttachStockObject"],
     "verdict": "stateless",
     "reason": "Looks up cached model variants by formatted name and attaches the base part, the extra part and, in LOD mode 1, up to two more LOD parts to the object's draw data."
   },
   {
-    "functions": ["d3_BuildSceneQuadtree"],
+    "functions": ["d3q_Create"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Collects the active mesh objects of the scene into a root cell, splits it into the quad tree that the frustum walk visits and resets each object's cell stamp at +0xb0 to -1."
@@ -86,12 +86,12 @@
     "reason": "Builds the per-region material index and vertex lists of a terrain tile, choosing the material mask with the least overdraw; pure geometry output."
   },
   {
-    "functions": ["d3_CalculateAnimNormals"],
+    "functions": ["CalculateAnimNormals"],
     "verdict": "stateless",
     "reason": "Computes per-frame face and vertex normals, bounds and radius offset for a morph animation."
   },
   {
-    "functions": ["d3_CollectActiveMeshObjects"],
+    "functions": ["d3q_AddObject2Node"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Visitor that appends an object with draw data, an enabled mesh and flag bit 1 at +0x217 to the object list of the quad tree cell being built."
@@ -103,7 +103,7 @@
     "reason": "Allocates a floor record with its height and texture maps, loads the named floor textures and clears render flag bits 1 to 4 (and 0xe1), which resets the detail mode; native 0x004400b0 confirms the mask."
   },
   {
-    "functions": ["d3_CreateParticleSystem"],
+    "functions": ["d3ps_Create"],
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Allocates a particle effect with its texture and particle arrays, marks every particle slot dead, stores the update callback at +0x310 and appends the effect to the active scene's render list."
@@ -114,13 +114,13 @@
     "reason": "Recomputes bounds and normals of a loaded mesh, builds its render mesh, finds a mirror plane from a flagged material and converts faces into per-texture material and UV arrays."
   },
   {
-    "functions": ["d3_FreeMeshObject"],
+    "functions": ["d3ps_Delete"],
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Unlinks a finished particle effect from the scene render list (fixing the scene's head and tail), releases its texture and frees its particle arrays and record."
   },
   {
-    "functions": ["d3_FreeQuadtreeNode"],
+    "functions": ["d3q_Delete"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Recursively returns a quad tree cell, its four children and its object links to their pools."
@@ -142,16 +142,16 @@
     "reason": "Fills the floor light falloff table, allocates the active and sorted light lists and resets d3_SceneRenderLock to 0."
   },
   {
-    "functions": ["d3_LoadAGF"],
+    "functions": ["d3_LoadObjCollect"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
-    "reason": "Loads a .BGF model through its fast chunk; on a miss it appends the chunk with d3_AddFLChunk and retries, and only then parses the raw points, polygons and textures."
+    "reason": "Loads a .BGF model through its fast chunk; on a miss it appends the chunk with d3_AddFastLoadChunk2BGF and retries, and only then parses the raw points, polygons and textures."
   },
   {
     "functions": ["d3_LoadFastChunk"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
-    "reason": "Opens the 0xfab50005 fast chunk through vfs_OpenFastChunk and reads the precomputed points, triangles and texture records into a mesh object."
+    "reason": "Opens the 0xfab50005 fast chunk through d3_GoToFastChunk and reads the precomputed points, triangles and texture records into a mesh object."
   },
   {
     "functions": ["d3_LoadFloorTexture"],
@@ -176,15 +176,9 @@
     "reason": "GOLDDETL teardown of the light lists: zeroes the light counters, frees both lists and resets d3_SceneRenderLock to 0."
   },
   {
-    "functions": ["d3_SaveFloor"],
+    "functions": ["wr_floor"],
     "verdict": "stateless",
     "reason": "Writes the floor name, water regions with their flag bits, patch and texture names to a scene stream; a serializer with no state of its own."
-  },
-  {
-    "functions": ["d3_TriggerEmitter", "evt_SetEmitterInitFill", "evt_SetEmitterTriggerOnce"],
-    "verdict": "part-of",
-    "machine": "runtime-emitter-mode-flags",
-    "reason": "GOLD script commands SetEmitterInitFill (bit 5 of +0xcc), SetEmitterTriggerOnce (trigger-once bit of +0xcc) and TriggerEmitter (bit 1 of +0xcd); each first checks the handle with m_is_tracked."
   },
   {
     "functions": ["copy_43fa10", "d3_InitFloorGrid", "d3_LoadFloorPatch", "fill0_d3_InitFloorGrid"],
@@ -193,15 +187,15 @@
     "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0."
   },
   {
-    "functions": ["d3_int_io_LoadFloor"],
+    "functions": ["rd_floor"],
     "verdict": "stateless",
     "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's body was checked at 0x0044b920 and branches on the same version constants."
   },
   {
-    "functions": ["d3_CollectObjectsInBounds", "d3_SplitQuadtreeNode"],
+    "functions": ["d3q_AddAllInside", "d3q_SplitNode"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
-    "reason": "d3_CollectObjectsInBounds gathers a cell's objects inside a box and d3_SplitQuadtreeNode computes cell bounds and splits cells into four children down to the depth limit, building the tree the frustum walk visits."
+    "reason": "d3q_AddAllInside gathers a cell's objects inside a box and d3q_SplitNode computes cell bounds and splits cells into four children down to the depth limit, building the tree the frustum walk visits."
   },
   {
     "functions": ["d3s_AllocCache"],
@@ -222,22 +216,22 @@
     "reason": "Zeroes the shadow cache capacity and slot size and frees the entry array."
   },
   {
-    "functions": ["d3sm_CreateMap"],
+    "functions": ["d3sm_Create"],
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
-    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Rebuild."
+    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Update."
   },
   {
-    "functions": ["d3snd_FreeSoundSources"],
+    "functions": ["d3snd_Exit"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
-    "reason": "Frees tp_SoundSources, the positional sound source array, and clears the pointer at module shutdown so a later d3snd_InitSources can allocate again."
+    "reason": "Frees tp_SoundSources, the positional sound source array, and clears the pointer at module shutdown so a later d3snd_Init can allocate again."
   },
   {
-    "functions": ["d3snd_InitSources"],
+    "functions": ["d3snd_Init"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
-    "reason": "Allocates and zeroes tp_SoundSources (0x54 bytes per source, count remembered in d3snd_SourceCount); returns -1 when the array already exists or allocation fails."
+    "reason": "Both renderer implementations allocate and zero tp_SoundSources (0x54 bytes per source). An optional count replaces d3snd_SourceCount. Both return -1 if the array already exists or allocation fails."
   },
   {
     "functions": ["d3snd_RemoveActiveVoice"],
@@ -246,10 +240,10 @@
     "reason": "Unlinks one voice from the tracked voice list, clears its flag 0x10 and frees the node."
   },
   {
-    "functions": ["d3snd_Shutdown"],
+    "functions": ["sb_Exit"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
-    "reason": "Releases all sample banks, frees the sb_Voices pool and releases the wave driver through msx_ReleaseWaveDriver, clearing sb_WaveDriver."
+    "reason": "Releases all sample banks, frees the sb_Voices pool and releases the wave driver through sfx_CloseDigOutput, clearing sb_WaveDriver."
   },
   {
     "functions": ["d3snd_StopTrackedVoices"],
@@ -260,46 +254,19 @@
   {
     "functions": ["ecmd_SetPos"],
     "verdict": "stateless",
-    "reason": "Script command that copies x, y, z into an object's position and calls d3_SetNodePosition, logging a script error for a null handle."
+    "reason": "Script command that copies x, y, z into an object's position and calls d3_SetObjectPosition, logging a script error for a null handle."
   },
   {
-    "functions": ["evt_AllocVariable"],
+    "functions": ["evt_AllocVar"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Appends a variable record (type 1, 2, 6 or 7) with a zeroed data block to the script's variable table and increments the count at +0x114 while a script is parsed."
   },
   {
-    "functions": ["evt_ParseVarDecl"],
+    "functions": ["evt_AllocGlobalVars"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
-    "reason": "Parses one declaration while evt_ParseScript loads a script: a plain or initialized variable, a function header (records its body start) or an array, adding new symbols with evt_AllocVariable."
-  },
-  {
-    "functions": ["evt_SetEmitterColor"],
-    "verdict": "stateless",
-    "reason": "GOLD script command that writes the red, green, blue and alpha bytes at +0xc8 to +0xcb of an emitter after a handle check."
-  },
-  {
-    "functions": ["evt_SetEmitterDirection"],
-    "verdict": "stateless",
-    "reason": "GOLD script command that stores the emitter direction (hundredths) as floats at +0x6c to +0x74."
-  },
-  {
-    "functions": ["evt_SetEmitterFlags"],
-    "verdict": "part-of",
-    "machine": "runtime-emitter-mode-flags",
-    "reason": "GOLD SetEmitterFlags: stores the scale and the 5-bit kind and four flag bits of the emitter mode word at +0xcc."
-  },
-  {
-    "functions": ["evt_SetEmitterRebirthFill"],
-    "verdict": "part-of",
-    "machine": "runtime-emitter-mode-flags",
-    "reason": "GOLD script command that sets bit 6 of the emitter mode byte at +0xcc (rebirth fill) after a handle check."
-  },
-  {
-    "functions": ["evt_SetEmitterSize"],
-    "verdict": "stateless",
-    "reason": "Script command that stores three size values as floats at +0x68 to +0x70 of an emitter after a handle check."
+    "reason": "Parses one declaration while evt_PreparseScript loads a script: a plain or initialized variable, a function header (records its body start) or an array, adding new symbols with evt_AllocVar."
   },
   {
     "functions": ["gm_AllocAmbientAnimals"],
@@ -346,7 +313,7 @@
     "functions": ["ls_CaptureSavePreview"],
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
-    "reason": "Scales the current screen into a 160x120 surface and copies it into ls_SavePreviewPixels, which ls_WriteSaveHeader later writes into the save."
+    "reason": "Scales the current screen into a 160x120 surface and copies it into ls_SavePreviewPixels, which ls_SaveHeader later writes into the save."
   },
   {
     "functions": ["m_UnlinkAndFreeNode"],
@@ -364,7 +331,7 @@
     "functions": ["sb_Init"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
-    "reason": "Opens the wave driver with msx_OpenDigOutput when none is open, sets the sample memory limit (default 0x1fffcc) and allocates the voice pool with one sample handle per voice."
+    "reason": "Opens the wave driver with sfx_OpenDigOutput when none is open, sets the sample memory limit (default 0x1fffcc) and allocates the voice pool with one sample handle per voice."
   },
   {
     "functions": ["sbs_AddSample"],
@@ -385,7 +352,7 @@
     "reason": "Appends a new named set to the bank description and raises sbs_BankCount."
   },
   {
-    "functions": ["sbs_FreeSampleBank"],
+    "functions": ["sbs_DeleteVariation"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named set with its samples, or every set when no name is given, raising sbs_BankCount per removal."
@@ -397,13 +364,13 @@
     "reason": "Creates sbs_BankManager from a sample list file, reading the root samples and then every set with its variations."
   },
   {
-    "functions": ["sbs_RemoveSetSamples"],
+    "functions": ["sbs_DeleteSampleFromVariation"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named sample or all samples of a set, subtracting their sizes and raising sbs_BankCount."
   },
   {
-    "functions": ["sbs_UnloadSoundBanks"],
+    "functions": ["sbs_DeleteSample"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named root sample or all root samples of the bank description, raising sbs_BankCount per removal."
@@ -440,7 +407,7 @@
     "reason": "snd_PlayMarketAmbient attaches the market place ambience to the market entity once (snd_MarketAmbientVoice 0 to handle) and snd_StopMarketAmbient stops and clears it; the world HUD loop calls both."
   },
   {
-    "functions": ["SaveBMP24"],
+    "functions": ["bmp_Save24Bit"],
     "verdict": "stateless",
     "reason": "Writes a 24-bit BMP file from an RGB buffer, flipping rows and swapping red and blue."
   },
@@ -450,7 +417,7 @@
     "reason": "Writes an 8-bit BMP file with a given or grey ramp palette."
   },
   {
-    "functions": ["SetSoundControlValue"],
+    "functions": ["d3snd_LockSample"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Stores the voice retention value (keepVoice, +0x50) of a positional sound source, restarting the source first when the value is nonzero."
@@ -461,7 +428,7 @@
     "reason": "Writes a length and then the buffer bytes to a stream."
   },
   {
-    "functions": ["d3_CheckVfsHeaderFlag"],
+    "functions": ["d3_ShouldRemovePoints"],
     "verdict": "stateless",
     "reason": "Reads a model file header and returns 0 when the type byte is 2 and its flag byte has bit 2, else 1."
   },
@@ -558,7 +525,7 @@
     "reason": "Turns a random text tag digit 1 to 9 into variant kind 9 to 17 for the current entry, reporting a syntax error otherwise."
   },
   {
-    "functions": ["txt_ParseTextVariants"],
+    "functions": ["io_ParseSubstitution"],
     "verdict": "part-of",
     "machine": "runtime-txt-source-tokenizer",
     "reason": "Parses a '(m)', '(w)' or '(s)' text with bracketed variants into eight '|' separated strings, stores the kind and label and advances txt_EntryCount."
@@ -570,12 +537,12 @@
     "reason": "Writes one compiled text bank (count, id range, offsets, records, variant kinds, string block) to its .res file."
   },
   {
-    "functions": ["txt_SkipLeadingSpaces"],
+    "functions": ["io_Ltrim"],
     "verdict": "stateless",
     "reason": "Returns a pointer past leading spaces, or 0 for an all-space string."
   },
   {
-    "functions": ["txt_TrimTrailingSpaces"],
+    "functions": ["io_Rtrim"],
     "verdict": "stateless",
     "reason": "Cuts trailing spaces off a string in place."
   },
@@ -591,12 +558,12 @@
     "reason": "Lists the files of a directory node whose extension matches, returning names without extension and full paths."
   },
   {
-    "functions": ["vfs_SkipCString"],
+    "functions": ["BFGetName"],
     "verdict": "stateless",
     "reason": "Reads and discards one C string from a stream."
   },
   {
-    "functions": ["vfs_SkipDword"],
+    "functions": ["BFGetHeader"],
     "verdict": "stateless",
     "reason": "Reads and discards one dword from a stream."
   },
@@ -642,10 +609,10 @@
     "reason": "Sets or clears one of the 7 script event slots of an object's +0x1d4 table, allocating the table on first set and freeing it when the last slot is cleared."
   },
   {
-    "functions": ["d3_InitAGIPointBuffer", "d3_ReadObjectEvents", "d3_SetEffectPosition"],
+    "functions": ["d3_InitAGIPointBuffer", "d3_ReadObjectEvents", "d3ps_SetPosition"],
     "verdict": "part-of",
     "machine": "d3-scene-event-table",
-    "reason": "d3_ReadObjectEvents reads an object's event name/script pairs from a scene file into d3_SetObjectEvent; the file also holds d3_InitAGIPointBuffer and d3_SetEffectPosition, which keep no state."
+    "reason": "d3_ReadObjectEvents reads an object's event name/script pairs from a scene file into d3_SetObjectEvent; the file also holds d3_InitAGIPointBuffer and d3ps_SetPosition, which keep no state."
   },
   {
     "functions": ["d3e_ReadSceneEvents"],
@@ -663,7 +630,7 @@
     "functions": ["sb_LoadEntry"],
     "verdict": "machine",
     "machine": "sb-sample-bank",
-    "reason": "Loads a sample's or variation group's sound data on demand, calling sb_EnsureSampleMemory when the budget is short and stamping last_play_tick."
+    "reason": "Loads a sample's or variation group's sound data on demand, calling sb_FreeMem when the budget is short and stamping last_play_tick."
   },
   {
     "functions": ["sb_LoadSampleBank"],
@@ -696,13 +663,13 @@
     "reason": "GOLD loader that takes the first free text bank slot and reads textbin_german\\<name>.res into it and the shared text tables."
   },
   {
-    "functions": ["txt_ReleaseTextBank"],
+    "functions": ["io_FreeTextFile"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Frees the string buffer of a text bank found by name but keeps its name and id range in the slot."
   },
   {
-    "functions": ["txt_ReleaseTextBanks"],
+    "functions": ["io_CloseText"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Frees the buffer of every text bank slot that has one and clears those slots; slots already released keep their names."
@@ -720,10 +687,10 @@
     "reason": "Takes the first free text bank slot, reads textbin_<language>\\<name>.res into it and fills txt_TextRecords, txt_EntryVariantKinds and txt_TextEntries."
   },
   {
-    "functions": ["txt_FindTextBank", "txt_ReloadTextFile"],
+    "functions": ["io_GetTextFile", "txt_ReloadTextFile"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
-    "reason": "txt_FindTextBank looks a bank up by name and txt_ReloadTextFile reads a bank again from the german folder into a new buffer without freeing the old one."
+    "reason": "io_GetTextFile looks a bank up by name and txt_ReloadTextFile reads a bank again from the german folder into a new buffer without freeing the old one."
   },
   {
     "functions": ["gm_CalcScaledWealthValue"],
@@ -738,12 +705,12 @@
   },
   {
     "functions": [
-      "d3_FaceChunkTable",
-      "d3_FlInfoChunkTable",
-      "d3_MaterialChunkTable",
-      "d3_MaterialListChunkTable",
-      "d3_MeshChunkTable",
-      "d3_ObjectChunkTable"
+      "BFfacetable",
+      "bgftable",
+      "BFtextable",
+      "BFmattable",
+      "BFmeshtable",
+      "BFobjtable"
     ],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",

@@ -257,8 +257,8 @@
         "round = 0"
       ],
       "calls": [
-        "ch_QueueWalkToDummy",
-        "ch_CreateQueuedAction"
+        "ch_WalkToDummy",
+        "ch_ActionCallback"
       ],
       "src": "0x004e0b12",
       "doc": "Both start walking."
@@ -340,7 +340,7 @@
         "office_lost = 1"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "he_PostEntityMessage"
       ],
       "src": "0x004e1192",

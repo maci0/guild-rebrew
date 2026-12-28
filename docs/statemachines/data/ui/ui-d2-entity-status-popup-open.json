@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_GetObjectScreenRect found a screen rectangle for the character's 3D object."
+      "doc": "d3_GetRect found a screen rectangle for the character's 3D object."
     },
     {
       "name": "free_slot",
@@ -70,7 +70,7 @@
       "to": "place",
       "event": "enter",
       "calls": [
-        "d3_GetObjectScreenRect"
+        "d3_GetRect"
       ],
       "doc": "The game asks where the character is on screen.",
       "src": "d2_OpenEntityStatusPopup:10"

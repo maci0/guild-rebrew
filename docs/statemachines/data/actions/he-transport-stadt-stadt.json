@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The transporter object is found (in the origin or transit object list, by id, or by gm_QueryEntities(0, 2, 7, 1, id))."
+      "doc": "The transporter object is found (in the origin or transit object list, by id, or by gm_ff_Objekt(0, 2, 7, 1, id))."
     },
     {
       "name": "origin_warehouse",
@@ -95,14 +95,14 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "he_PickRandomTransporterDummy",
-        "d3_TransformPoint",
+        "d3r_World",
         "gm_IsWarehouse",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindRecordById",
         "he_ApplyTransportSpeedModifiers",
-        "d3sm_GetObjectSuperMap",
+        "ch_GetSupermap",
         "d3sm_3D2SuperMap",
         "cm_SendCreateAction0x38",
         "cm_RequestWalkOnPath",
@@ -117,12 +117,12 @@
       "event": "step",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "he_PickRandomTransporterDummy",
-        "d3_TransformPoint",
+        "d3r_World",
         "gm_IsWarehouse",
         "gm_FindRecordById",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The transporter cannot be found: +0xd0 stays 0 but +0xc4 is still set to the transit id, so the next ticks keep looking for it.",
       "src": "0x0055e1a7"
@@ -134,14 +134,14 @@
       "guard": "transporter_found && !busy && (near_target || ticks_over_6)",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_ApplyTransportSpeedModifiers",
-        "CompareVector3WithinTolerance",
+        "vCmp",
         "cm_RequestChangeBits",
         "gm_IsWarehouse",
         "cm_SendCreateAction0x38",
         "cm_RequestMoveObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
@@ -156,9 +156,9 @@
       "guard": "!(transporter_found && !busy && (near_target || ticks_over_6))",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_ApplyTransportSpeedModifiers",
-        "CompareVector3WithinTolerance"
+        "vCmp"
       ],
       "doc": "The transporter is still on the road, busy with a character action, or cannot be found, so the transport keeps waiting. A found transporter gets its speed modifiers applied again.",
       "src": "0x0055e246"

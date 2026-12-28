@@ -90,7 +90,7 @@
       ],
       "calls": [
         "d2_ClearWindowChildren",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowTxt",
         "d2_SetElementFont"
       ],

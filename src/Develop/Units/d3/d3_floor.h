@@ -1,7 +1,7 @@
 #ifndef D3_FLOOR_H
 #define D3_FLOOR_H
 
-void d3_FillWaterRegion(
+void DoFloodFill(
 	unsigned char* regionen,
 	int breite,
 	int x,

@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "dd_EnumerateDisplayModes could reach DirectDraw."
+      "doc": "dd_CheckModes could reach DirectDraw."
     },
     {
       "name": "configured",
@@ -128,7 +128,7 @@
       ],
       "calls": [
         "io_LoadIniSettings",
-        "dd_EnumerateDisplayModes"
+        "dd_CheckModes"
       ],
       "doc": "Before the window is sized the game checks what the display can do.",
       "src": "0x00531cb0"

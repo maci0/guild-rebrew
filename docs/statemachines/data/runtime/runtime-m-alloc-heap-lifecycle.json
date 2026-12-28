@@ -5,7 +5,7 @@
   "parent": "runtime-engine-lifecycle",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "m_init allocates the table of block slots and resets the statistics and the root group. m_ShutdownAllocator reports blocks that are still allocated, frees them, frees the group list and the slot table. While the slot table pointer is 0 every m_alloc call returns 0.",
+  "summary": "m_init allocates the table of block slots and resets the statistics and the root group. m_done_debug reports blocks that are still allocated, frees them, frees the group list and the slot table. While the slot table pointer is 0 every m_alloc call returns 0.",
   "stateVar": "m_TrackedSlotArray",
   "sources": [
     {
@@ -15,13 +15,13 @@
       "basis": "source"
     },
     {
-      "function": "m_ShutdownAllocator",
+      "function": "m_done_debug",
       "module": "GOLDTL",
       "va": "0x0041e0c0",
       "basis": "source"
     },
     {
-      "function": "m_ReportGroupInfo",
+      "function": "m_print_statistics",
       "module": "GOLDTL",
       "va": "0x0041df00",
       "basis": "source"
@@ -78,7 +78,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "m_ReportGroupInfo(0) ran."
+      "doc": "m_print_statistics(0) ran."
     },
     {
       "name": "leaks_freed",
@@ -96,7 +96,7 @@
     },
     {
       "id": "shutdown",
-      "label": "m_ShutdownAllocator()",
+      "label": "m_done_debug()",
       "doc": "Client exit, or the early exit when no Direct3D device could be created."
     }
   ],
@@ -145,12 +145,12 @@
         "capacity = 0"
       ],
       "calls": [
-        "ReportMessage",
-        "m_ReportGroupInfo",
+        "err_Inform",
+        "m_print_statistics",
         "free"
       ],
       "doc": "Reports used and leftover counts, then walks all slots, formats \"-> Pointer not freed:%s\" with the block's tag and frees each live pointer.",
-      "src": "m_ShutdownAllocator:9"
+      "src": "m_done_debug:9"
     },
     {
       "from": "ready",
@@ -164,11 +164,11 @@
         "capacity = 0"
       ],
       "calls": [
-        "m_ReportGroupInfo",
+        "m_print_statistics",
         "free"
       ],
       "doc": "Clean heap with reporting on: the group report runs and the slot walk finds nothing.",
-      "src": "m_ShutdownAllocator:27"
+      "src": "m_done_debug:27"
     },
     {
       "from": "ready",
@@ -184,13 +184,13 @@
         "free"
       ],
       "doc": "Clean heap: straight to cleanup. Counters are zeroed, group nodes after the root and the slot table are freed.",
-      "src": "m_ShutdownAllocator:25"
+      "src": "m_done_debug:25"
     }
   ],
   "notes": [
     "m_init has no guard against a second call. It would replace the slot table without freeing the old one.",
     "SERVER (not SERVERDE): m_alloc without m_init raises the fatal error \"m_alloc() called without prior call to m_init()!\" (m_alloc:18). The client returns 0 silently.",
-    "The client build of m_ReportGroupInfo and the leak sweep formats its texts but does not log them. Only SERVER builds have the LogMessageInternal calls (m_ReportGroupInfo:33, m_ShutdownAllocator:37).",
+    "The client build of m_print_statistics and the leak sweep formats its texts but does not log them. Only SERVER builds have the err_DoLog calls (m_print_statistics:33, m_done_debug:37).",
     "The group report lists each group as \"[name] w/ size (k) bytes in n block(s) (called n times)\" and skips groups whose name starts with '!' unless they still hold blocks."
   ]
 }

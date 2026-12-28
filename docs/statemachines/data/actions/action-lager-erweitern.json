@@ -135,7 +135,7 @@
       "doc": "Reports \"he_RunLagerErweitern():Wrong LagerID...\" and frees the action.",
       "calls": [
         "gm_ResolveEntityById",
-        "ReportMessage",
+        "err_Inform",
         "he_FreeAction"
       ],
       "src": "he_RunLagerErweitern:89"
@@ -177,7 +177,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_FindBuildingOwner",
         "gm_FindBuildingPrimarySlot",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],

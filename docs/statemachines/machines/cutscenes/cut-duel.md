@@ -79,7 +79,7 @@ stateDiagram-v2
 | 2 | Both there? | automatic | `skip` | Computed result | The result is worked out without pictures. |  | `cut_HandleDuellOfficeLoss` | `0x004e07d4` |
 | 3 | Both there? | automatic |  | Meeting at dawn | The scene opens. |  | `cut_StartSceneCutscene` `ch_SpawnEntityCharacter` | `0x004e07fa` |
 | 4 | Meeting at dawn | step |  | Turn around early? | Back to back, each thinks about honour. |  | `cut_RunTurnRound` | `0x004e0afb` |
-| 5 | Turn around early? | chosen |  | Walking the paces | Both start walking. | `round = 0` | `ch_QueueWalkToDummy` `ch_CreateQueuedAction` | `0x004e0b12` |
+| 5 | Turn around early? | chosen |  | Walking the paces | Both start walking. | `round = 0` | `ch_WalkToDummy` `ch_ActionCallback` | `0x004e0b12` |
 | 6 | Walking the paces | step |  | Choose an action | The paces are done. The finished flag is cleared here, so the first round is always asked for, even after a cheater's early shot. |  | `cut_RunTurnRound` | `0x004e0d04` |
 | 7 | Still standing? | automatic | `knockout` | Result | One man is down. | `loser = first_healthier ? 2 : 1` | `gm_GetEntityHealthRatio` | `0x004e0e62` |
 | 8 | Still standing? | automatic | `round >= 3` | Result | Three rounds are over and both still stand. The duel ends without a loser. |  |  | `0x004e0ecc` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | 10 | Choose an action | chosen |  | Actions play out | Both have chosen. | `round++` | `cut_RunDuelTurn` | `0x004e0d4e` |
 | 11 | Actions play out | step |  | Still standing? | The smoke clears. If both managed only to taunt or dodge, the doctor comments on it. |  |  | `0x004e0dc4` |
 | 12 | Result | step |  | Consequences | The duel doctor treats the wounds of a fighter who did not cheat and refuses to treat a cheater. |  | `gm_ApplyEntityHealthDelta` | `0x004e10f1` |
-| 13 | Consequences | automatic | `loser != 0 && loser_office && is_host` | Leaving the field | The loser has to give up his office and all players read about it. | `office_lost = 1` | `amt_SendOfficeCommand` `he_PostEntityMessage` | `0x004e1192` |
+| 13 | Consequences | automatic | `loser != 0 && loser_office && is_host` | Leaving the field | The loser has to give up his office and all players read about it. | `office_lost = 1` | `amt_RequestSetAmtInst` `he_PostEntityMessage` | `0x004e1192` |
 | 14 | Consequences | automatic |  | Leaving the field | There is nothing more to lose. |  |  | `0x004e123b` |
 | 15 | Leaving the field | step |  | Over | The quarrel is settled. On the hosting machine only (0x004e1269), the relation between both improves by 15 points each way. |  | `cm_RequestCopyEntityData` `cut_FadeToBlack` `cut_CleanupCutscene` | `0x004e127f` |
 

@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The room's byte in init_SceneContextIndices is 0xfe. Then the whole scene setup of gm_RunGebaeudeVisit:52-121 is skipped, including the write of d2_VisitedBuilding and the camera placement; what 0xfe stands for is not established."
+      "doc": "The room's byte in init_SceneContextIndices is 0xfe. Then the whole scene setup of gm_RunGebaeudeVisit:52-118 is skipped, including the write of d2_VisitedBuilding and the camera placement; what 0xfe stands for is not established."
     },
     {
       "name": "visited_cleared",
@@ -162,8 +162,8 @@
         "main_RunFrameLoop",
         "sv_ResetSelectionState",
         "sv_ClearObjectSelection",
-        "sb_PlayVoice",
-        "gm_QueryEntities",
+        "sb_PlayByName",
+        "gm_ff_Objekt",
         "sb_LoadBuildingVoiceBanks"
       ],
       "doc": "The requested room type is stored in building +0x29, the camera position is saved, selections are cleared (and d2_VisitedBuilding when the room argument is 0) and a door sound plays: one voice for an own building, another for a foreign business.",
@@ -174,7 +174,7 @@
       "to": "room",
       "guard": "room_found && scene_ready",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_DispatchTutorialInput"
       ],
       "doc": "The room's scene context byte is 0xfe, so the menu starts without any scene setup; d2_VisitedBuilding keeps its value.",
@@ -188,11 +188,11 @@
         "inside = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "init_LoadObjektScene",
-        "d3_DeinitUniverse",
-        "d3_SelectSceneContext",
-        "d3_InitUniverse",
+        "d3_DeflateUniverse",
+        "d3_SelectUniverse",
+        "d3_InflateUniverse",
         "ch_PreloadBuildingMotions",
         "d3_UpdateBuildingView",
         "d3_SetupInteriorScene",
@@ -216,12 +216,12 @@
         "inside = 0"
       ],
       "calls": [
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "d3_CleanupBuildingScene",
-        "d3_DeinitUniverse"
+        "d3_DeflateUniverse"
       ],
       "doc": "The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close.",
-      "src": "gm_RunGebaeudeVisit:280"
+      "src": "gm_RunGebaeudeVisit:277"
     },
     {
       "from": "room",
@@ -229,11 +229,11 @@
       "event": "menu-returns",
       "calls": [
         "gm_ChangeBuildingRoom",
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "d3_CleanupBuildingScene"
       ],
       "doc": "The player went to another room: gm_ChangeBuildingRoom stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up.",
-      "src": "gm_RunGebaeudeVisit:277"
+      "src": "gm_RunGebaeudeVisit:274"
     },
     {
       "from": "tick",
@@ -241,7 +241,7 @@
       "event": "frame",
       "guard": "loop_alive",
       "doc": "The visit continues with the next room.",
-      "src": "gm_RunGebaeudeVisit:284"
+      "src": "gm_RunGebaeudeVisit:281"
     },
     {
       "from": "tick",
@@ -255,12 +255,12 @@
         "sv_ResetSelectionState",
         "sv_ClearObjectSelection",
         "d3snd_FreeObjectSoundBanks",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_ResetWorldSceneState",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "The visit ends: the city scene and the saved camera are restored and the leaving sound plays.",
-      "src": "gm_RunGebaeudeVisit:304"
+      "src": "gm_RunGebaeudeVisit:301"
     }
   ],
   "notes": [

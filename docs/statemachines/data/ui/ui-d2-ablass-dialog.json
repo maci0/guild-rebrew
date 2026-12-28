@@ -30,7 +30,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, cost, town) returned nonzero."
+      "doc": "sv_CompareSpielerWaehrung(player, cost, town) returned nonzero."
     },
     {
       "name": "foreign_owner",
@@ -134,7 +134,7 @@
         "close_requested = 1"
       ],
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
@@ -143,9 +143,9 @@
         "he_NotifyAblassPurchase",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_GetKircheRank",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player buys the indulgence and can pay. The price is added to the player's field +0x1ac, the counted crimes are wiped, the price is paid, and a message box (text 0x1964 with the new +0x1ac value and the church rank) confirms it. In a foreign church the owner receives cost / log10(cost) of the price.",
       "src": "d2_RunAblassDialog:59"
@@ -156,12 +156,12 @@
       "event": "buy",
       "guard": "!stock_ok",
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "gm_QueryEntitySum",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
-      "doc": "The player cannot pay: gm_CheckEntityStock shows message 0x75 in a message box and the dialog stays open.",
+      "doc": "The player cannot pay: sv_CompareSpielerWaehrung shows message 0x75 in a message box and the dialog stays open.",
       "src": "d2_RunAblassDialog:61"
     },
     {

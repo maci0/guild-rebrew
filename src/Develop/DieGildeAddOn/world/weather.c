@@ -179,29 +179,29 @@ int ls_SaveWeatherState(int saveStream)
 /* ADDRESS: GOLDDE 0x005dc0c0 */
 int ls_LoadWeatherState(void* stream)
 {
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.day, 4, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.day, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.hour, 4, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.hour, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.minute, 4, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.minute, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.directionX, 0x60, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.directionX, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.directionZ, 0x60, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.directionZ, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(gm_WeatherWave.base, 0x60, 1, stream) == 0) {
+	if (ls_memread(gm_WeatherWave.base, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(gm_WeatherWave.swing, 0x60, 1, stream) == 0) {
+	if (ls_memread(gm_WeatherWave.swing, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(gm_WeatherWave.speed, 0x60, 1, stream) == 0) {
+	if (ls_memread(gm_WeatherWave.speed, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	return ls_ReadVfsDataChecked(&gm_WeatherWave.phase, 4, 1, stream) != 0;
+	return ls_memread(&gm_WeatherWave.phase, 4, 1, stream) != 0;
 }

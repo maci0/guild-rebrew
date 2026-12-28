@@ -251,7 +251,7 @@
       "to": "parents",
       "event": "intro-parents",
       "calls": [
-        "d2_OpenMessageBox",
+        "sv_AlertBox",
         "d2_RunParentProfessionSelection"
       ],
       "doc": "The player wants to choose parents.",
@@ -309,7 +309,7 @@
       "to": "player",
       "event": "profession-back",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "cut_PlayEventScript",
         "d2_RunChoosePlayerDialog"
       ],

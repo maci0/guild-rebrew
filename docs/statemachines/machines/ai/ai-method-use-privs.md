@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-method-use-privs.json`](../../data/ai/ai-method-use-
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Computer player method 0x2d: use an office privilege (Privileg). The pick callback asks ai_SelectPrivTarget for a privilege and target. The run callback forwards to ai_DispatchPrivilege.
+Computer player method 0x2d: use an office privilege (Privileg). The pick callback asks ai_SelectPrivTarget for a privilege and target. The run callback forwards to aimp_ExecActivePrivs.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-method-use-privs)
 
@@ -23,7 +23,7 @@ stateDiagram-v2
     state "Top-level call?" as s2
     state "Select privilege and target" as s3
     state "Selected (returns 0x2d)" as s4
-    state "ai_DispatchPrivilege" as s5
+    state "aimp_ExecActivePrivs" as s5
     state "Executed" as s6
     state "Run failed (returns 0)" as s7
     [*] --> s0
@@ -50,8 +50,8 @@ stateDiagram-v2
 | Top-level call? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
 | Select privilege and target |  | choice | Request starts as {type 0, privilege 0, check kind 0}. | [Privilege target selection](ai-select-priv-target.md) |
 | Selected (returns 0x2d) | `0x2d` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
-| ai_DispatchPrivilege |  | choice | The stored privilege request is handed to the privilege dispatcher, which performs the privilege against the chosen target. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| aimp_ExecActivePrivs |  | choice | The stored privilege request is handed to the privilege dispatcher, which performs the privilege against the chosen target. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -63,20 +63,20 @@ stateDiagram-v2
 | 2 | Selected (returns 0x2d) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs:1` |
 | 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs:1` |
 | 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs:1` |
-| 5 | Selected (returns 0x2d) | run |  | ai_DispatchPrivilege | The decision loop executes the stored method for the entity. |  |  | `ai_RunUsePrivs:1` |
+| 5 | Selected (returns 0x2d) | run |  | aimp_ExecActivePrivs | The decision loop executes the stored method for the entity. |  |  | `ai_RunUsePrivs:1` |
 | 6 | Top-level call? | automatic | `action_kind != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartUsePrivs:6` |
 | 7 | Top-level call? | automatic |  | Select privilege and target | The call is top-level, so the actor looks for a privilege it holds and a target for it. |  |  | `ai_StartUsePrivs:12` |
 | 8 | Select privilege and target | automatic | `!target_ok` | Rejected (returns 0) | The actor holds no usable privilege or no target fits, so the method is dropped. | returns `0` | `ai_SelectPrivTarget` | `ai_StartUsePrivs:16` |
 | 9 | Select privilege and target | automatic |  | Selected (returns 0x2d) | Both 0x18 byte records are copied to the outputs. | `ret = 0x2d`<br>returns `0x2d` | `ai_SelectPrivTarget` | `ai_StartUsePrivs:20` |
-| 10 | ai_DispatchPrivilege | automatic | `dispatch_ok` | Executed | The privilege was carried out. The method counts as executed. | `run_ret = 0x2d`<br>returns `0x2d` | `ai_DispatchPrivilege` | `ai_RunUsePrivs:3` |
-| 11 | ai_DispatchPrivilege | automatic |  | Run failed (returns 0) | The dispatcher refused the stored request, so nothing happens. | returns `0` | `ai_DispatchPrivilege` | `ai_RunUsePrivs:3` |
+| 10 | aimp_ExecActivePrivs | automatic | `dispatch_ok` | Executed | The privilege was carried out. The method counts as executed. | `run_ret = 0x2d`<br>returns `0x2d` | `aimp_ExecActivePrivs` | `ai_RunUsePrivs:3` |
+| 11 | aimp_ExecActivePrivs | automatic |  | Run failed (returns 0) | The dispatcher refused the stored request, so nothing happens. | returns `0` | `aimp_ExecActivePrivs` | `ai_RunUsePrivs:3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartUsePrivs() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunUsePrivs() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunUsePrivs() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -85,9 +85,9 @@ stateDiagram-v2
 | `action_kind` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `target_ok` | input | bool | 1 |  | ai_SelectPrivTarget returns nonzero. |
-| `dispatch_ok` | input | bool | 1 |  | ai_DispatchPrivilege returns nonzero. |
+| `dispatch_ok` | input | bool | 1 |  | aimp_ExecActivePrivs returns nonzero. |
 | `ret` | output | int | 0 |  | Return value of ai_StartUsePrivs. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunUsePrivs. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunUsePrivs. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

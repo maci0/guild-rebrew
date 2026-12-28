@@ -31,7 +31,7 @@ int ai_ComputeActionScore(
 	char* actor,
 	struct GM_LAW_ENTRY* lawEntry
 );
-int ai_ComputeBaseActionScore(
+int amt_EvalDesireStd(
 	float* firstScore,
 	float* secondScore,
 	int method,

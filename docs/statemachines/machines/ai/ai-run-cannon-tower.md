@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunCannonTower() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunCannonTower() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `o2_kind` | input | int | 4 | 0..32 | Kind of the second order: must be 4, the target building. |
 | `both_exist` | input | bool | 1 |  | Tower and target resolve. |
 | `fired` | input | bool | 1 |  | ai_FireCannonVolley succeeded. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

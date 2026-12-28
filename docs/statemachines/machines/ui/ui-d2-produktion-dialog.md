@@ -72,9 +72,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Owner check | The player opens the production dialog of a workshop to tell workers what to make. | `rows = 0`<br>`first_frame = 1`<br>`close_requested = 0`<br>`page_saved = 0`<br>`orders = 0` | `d2_CheckOwnerBlocked` | `0x005944ea` |
+| 0 | Not running | enter |  | Owner check | The player opens the production dialog of a workshop to tell workers what to make. | `rows = 0`<br>`first_frame = 1`<br>`close_requested = 0`<br>`page_saved = 0`<br>`orders = 0` | `sv_MeisterAktiv` | `0x005944ea` |
 | 1 | Owner check | automatic | `owner_blocked` | Rejected | The owner may not act right now, so the dialog does not open. |  |  | `0x005944f4` |
-| 2 | Owner check | automatic |  | Room lookups | The dialog appears with the player bar, the list of producible wares and its scrollbar. The tutorial is told that dialog 0x1f opened. d2_InitPlayerBar mode is 2 for building category 0x1e, else 0. Header text 0xb7. The panel frame id depends on the category: 0x72f for 0x13, 4, 0x10. 0x70f for 8, 0xe. 0x713 for 6. 0x717 for 0x16, 0xd, 0xc, 0xb. 0x70b otherwise. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_InitPlayerBar` `d2_SetForm` `io_AppendText` `d2_ResetBuildingUiSlots` `d2_DrawPanelFrame` `d2_CreateWindowScrollbar` `d2_SetOverlayAnimation` | `0x0059450d` |
+| 2 | Owner check | automatic |  | Room lookups | The dialog appears with the player bar, the list of producible wares and its scrollbar. The tutorial is told that dialog 0x1f opened. d2_InitPlayerBar mode is 2 for building category 0x1e, else 0. Header text 0xb7. The panel frame id depends on the category: 0x72f for 0x13, 4, 0x10. 0x70f for 8, 0xe. 0x713 for 6. 0x717 for 0x16, 0xd, 0xc, 0xb. 0x70b otherwise. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_InitPlayerBar` `d2_SetForm` `io_Text` `d2_ResetBuildingUiSlots` `d2_DrawPanelFrame` `d2_CreateWindowScrollbar` `d2_SetOverlayAnimation` | `0x0059450d` |
 | 3 | Room lookups | automatic | `!rooms_ok` | Aborted | The building lost its workshop or store room, for example because it was destroyed. The function gives up at once. Exits at 0x0059467b or 0x0059469b. |  |  | `0x0059467b` |
 | 4 | Room lookups | automatic |  | Open, no worker selected | The building still has its rooms, so the frame goes on to handle input. |  |  | `0x005946a1` |
 | 5 | Open, no worker selected | select-worker |  | Open, workers selected | The player picked a worker portrait. From now on a ware click means a production order. |  |  | `0x005946d6` |
@@ -82,7 +82,7 @@ stateDiagram-v2
 | 7 | Open, no worker selected | press-ware |  | Open, no worker selected | The player clicked a ware nobody produces. Nothing is picked. |  |  | `0x00594721` |
 | 8 | Open, workers selected | press-ware | `rows > 0` | Order checks | The player orders the picked workers to produce this ware. The order is checked before it is accepted. |  | `gm_eval_SlotVoll` | `0x005947c0` |
 | 9 | Order checks | order-assigned |  | Open, no worker selected | The order went through. Every selected worker is assigned to start on the ware and deselected. | `orders++` | `he_AssignActionSlot` | `0x005949e8` |
-| 10 | Order checks | order-refused |  | Open, workers selected | The order was refused (store full or ingredients missing). The workers stay picked so the player can choose another ware. |  | `d2_ShowModalMessageBox` | `0x005947de` |
+| 10 | Order checks | order-refused |  | Open, workers selected | The order was refused (store full or ingredients missing). The workers stay picked so the player can choose another ware. |  | `sv_MessageBox` | `0x005947de` |
 | 11 | Open, workers selected | right-click |  | Open, no worker selected | The first right click only drops the worker selection. The dialog stays open. Clears byte +0x188 of every listed worker (loop 0x00594a75 to 0x00594a95). |  |  | `0x00594a79` |
 | 12 | Open, no worker selected | right-click | `tutorial_can_close` | Open, no worker selected | With nobody picked, the right click closes the dialog and ends the camera and UI mode. | `close_requested = 1` | `d2_CanCloseWindowDuringTutorial` `d3_EndCameraAndUiMode` | `0x00594aa3` |
 | 13 | Open, no worker selected | right-click |  | Open, no worker selected | The tutorial wants the player to finish a step first, so the right click does not close the dialog. |  | `d2_CanCloseWindowDuringTutorial` | `0x00594aa1` |
@@ -104,15 +104,15 @@ stateDiagram-v2
 | `order-assigned` | Order sub machine ends in assigned | The order checks passed and the picked workers now produce the ware. |
 | `order-refused` | Order sub machine ends in refused | The order checks failed and the player was told why. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's usual way to back out of a dialog. |
-| `new-ware` | Query finds a ware not yet listed | gm_QueryEntities(room+0x14, 1, 5) returns an item with quantity above 1 whose type is not in the row list. |
+| `new-ware` | Query finds a ware not yet listed | gm_ff_Objekt(room+0x14, 1, 5) returns an item with quantity above 1 whose type is not in the row list. |
 | `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
-| `rooms_ok` | input | bool | 1 |  | Both gm_QueryEntities lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff) and (2, 6, 0, 0x2a). |
+| `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `rooms_ok` | input | bool | 1 |  | Both gm_ff_Objekt lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff) and (2, 6, 0, 0x2a). |
 | `workers_on_ware` | input | bool | 1 |  | At least one listed worker has an assigned action of type 4 in this building for the row's ware and does not have bit 0x800 in slot field +0x1c8. |
 | `tutorial_can_close` | input | bool | 1 |  | d2_CanCloseWindowDuringTutorial() == 1. |
 | `saved_page` | input | int | 0 | 0..15 | Signed byte building+0x59, the scroll page stored at the last close. |

@@ -13,18 +13,18 @@ typedef struct CH_QUEUE_SLOT {
 
 CH_QUEUE_SLOT* ch_GetFreeQueueEntry(void);
 struct CH_ACTION;
-void ch_ExecFinishAnimation(struct CH_ACTION* task);
-int ch_RemoveQueueEntry(char* task);
-int ch_CancelActionQueue(char* object);
-int ch_ClearActionQueue(void* object);
-void ch_ValidateActionLinks(void* object, void* task);
+void ch_Null(struct CH_ACTION* task);
+int ch_DeleteAction(char* task);
+int ch_Abort(char* object);
+int ch_DeleteActionQueue(void* object);
+void ch_CheckActionDependencies(void* object, void* task);
 char* ch_InsertAction(char* object, char* position, int kind, ...);
 
 #ifndef REBREW_SERVER
-unsigned int ch_BuildWalkPath(int rec, int gridContext);
+unsigned int ch_WalkOnPathInit(int rec, int gridContext);
 #endif
-void ch_ExecuteAttachAnimation(char* task);
-void ch_RunWalkToRandomDummy(char* ev);
-void ch_RunAnimationEvent(char* ev);
+void ch_ChangeMesh(char* task);
+void ch_WalkToRandomDummy(char* ev);
+void ch_SittingDown(char* ev);
 
 #endif

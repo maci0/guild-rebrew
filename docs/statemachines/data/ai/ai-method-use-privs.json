@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Computer player method 0x2d: use an office privilege (Privileg). The pick callback asks ai_SelectPrivTarget for a privilege and target. The run callback forwards to ai_DispatchPrivilege.",
+  "summary": "Computer player method 0x2d: use an office privilege (Privileg). The pick callback asks ai_SelectPrivTarget for a privilege and target. The run callback forwards to aimp_ExecActivePrivs.",
   "sources": [
     {
       "function": "ai_StartUsePrivs",
@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_DispatchPrivilege returns nonzero."
+      "doc": "aimp_ExecActivePrivs returns nonzero."
     },
     {
       "name": "ret",
@@ -70,7 +70,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunUsePrivs. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+      "doc": "Return value of ai_RunUsePrivs. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -82,7 +82,7 @@
     {
       "id": "run",
       "label": "ai_RunUsePrivs()",
-      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+      "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
   "initial": "idle",
@@ -118,14 +118,14 @@
     },
     {
       "id": "r-dispatch",
-      "label": "ai_DispatchPrivilege",
+      "label": "aimp_ExecActivePrivs",
       "kind": "choice",
       "doc": "The stored privilege request is handed to the privilege dispatcher, which performs the privilege against the chosen target."
     },
     {
       "id": "run-ok",
       "label": "Executed",
-      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+      "doc": "The run callback reported success, so am_ExecMethod applies the desire effects of the method."
     },
     {
       "id": "run-failed",
@@ -242,7 +242,7 @@
         "run_ret = 0x2d"
       ],
       "calls": [
-        "ai_DispatchPrivilege"
+        "aimp_ExecActivePrivs"
       ],
       "returns": "0x2d",
       "src": "ai_RunUsePrivs:3",
@@ -252,7 +252,7 @@
       "from": "r-dispatch",
       "to": "run-failed",
       "calls": [
-        "ai_DispatchPrivilege"
+        "aimp_ExecActivePrivs"
       ],
       "returns": "0",
       "src": "ai_RunUsePrivs:3",

@@ -286,7 +286,7 @@
       "calls": [
         "d2_CreateActionPopupSlot",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "Creates the popup (form Berufe Messagebox Meisterpruefung, type 0x5ec) with text 0x19b2.",
       "src": "he_RunCaptiveReleaseOffer:30"

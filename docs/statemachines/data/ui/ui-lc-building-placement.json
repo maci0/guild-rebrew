@@ -58,7 +58,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The randomly picked variant model loads (d3_LoadObjectFile returns an object)."
+      "doc": "The randomly picked variant model loads (d3_LoadObjectGroup returns an object)."
     },
     {
       "name": "map_pick",
@@ -219,7 +219,7 @@
       "id": "model-error",
       "label": "Model missing",
       "kind": "final",
-      "doc": "No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to ReportMessage and 0 is returned.",
+      "doc": "No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to err_Inform and 0 is returned.",
       "src": "0x00598b21"
     }
   ],
@@ -231,8 +231,8 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player already has this one-per-player kind of building and declines to build another.",
       "src": "0x00598986"
@@ -249,8 +249,8 @@
       "to": "model-error",
       "guard": "groups == 0",
       "calls": [
-        "vfs_ResolvePath",
-        "ReportMessage"
+        "vfs_TFindFileName",
+        "err_Inform"
       ],
       "doc": "Neither the base model file nor the first lettered variant (_A) exists. A missing base file alone does not stop the search (0x00598ac7).",
       "src": "0x00598afd"
@@ -260,7 +260,7 @@
       "to": "collect-sites",
       "guard": "groups > 0",
       "calls": [
-        "vfs_ResolvePath",
+        "vfs_TFindFileName",
         "gm_RandomMod"
       ],
       "doc": "The variant paths are stored and the result variant is chosen.",
@@ -282,7 +282,7 @@
       "guard": "prefix_ok && sites <= 0",
       "calls": [
         "d3_CollectUnusedSceneObjects",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "Every site of this kind is taken, so the player is told there is no room.",
       "src": "0x00598be3"
@@ -293,11 +293,11 @@
       "guard": "prefix_ok && sites > 0",
       "calls": [
         "d3_CollectUnusedSceneObjects",
-        "d3_TransformPoint",
-        "d3_LoadObjectFile",
+        "d3r_World",
+        "d3_LoadObjectGroup",
         "d3_ChangeObjectTransparency",
-        "d3_SetSubtreeColor",
-        "d3_ApplyObjectAnimation"
+        "d3t_HighlightObjectTreeColored",
+        "d3t_StartAnimation"
       ],
       "doc": "Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects.",
       "src": "0x00598be9"
@@ -307,8 +307,8 @@
       "to": "model-error",
       "guard": "!load_ok",
       "calls": [
-        "ReportMessage",
-        "d3_DestroyObject"
+        "err_Inform",
+        "d3_KillObject"
       ],
       "doc": "The chosen variant model fails to load; the pennants are removed.",
       "src": "0x00598dc0"
@@ -321,13 +321,13 @@
         "colour = near_site ? 1 : 2"
       ],
       "calls": [
-        "UpdateSceneLighting",
+        "d3l_Calc",
         "io_ClearInputButtonFlags",
         "gm_RandomMod",
-        "d3_LoadObjectFile",
-        "d3_AlignObjectToTerrain",
+        "d3_LoadObjectGroup",
+        "d3t_DropObject",
         "d3_FindNearestSceneObject",
-        "d3_SetSubtreeColor",
+        "d3t_HighlightObjectTreeColored",
         "d3_ComputeObjectWorldBounds"
       ],
       "doc": "The ghost appears and the first frame goes straight to the city map because of the preset scancode.",
@@ -383,17 +383,17 @@
       ],
       "calls": [
         "d3_FindNearestSceneObject",
-        "d3_TransformPoint",
-        "d3_SetNodePosition",
+        "d3r_World",
+        "d3_SetObjectPosition",
         "d3_ComputeObjectYawToTarget",
-        "d3_SetObjectRotation",
+        "d3_SetObjectAngle",
         "d2_ShowStatusBanner",
-        "d3_SetSubtreeColor",
+        "d3t_HighlightObjectTreeColored",
         "d3_UpdateCameraController",
-        "d3sm_RaycastScreenPoint",
-        "d3_GridPointToWorld",
-        "d3_AlignObjectToTerrain",
-        "d3_BuildEulerRotationMatrix",
+        "d3sm_Screen2SuperMap",
+        "d3sm_SuperMap23D",
+        "d3t_DropObject",
+        "vMatCalculateRotation",
         "main_RunFrameLoop"
       ],
       "doc": "The ghost is on or next to a free site: it snaps to it, takes its rotation and is green.",
@@ -410,13 +410,13 @@
       "calls": [
         "d3_FindNearestSceneObject",
         "d2_ShowStatusBanner",
-        "d3_SetSubtreeColor",
+        "d3t_HighlightObjectTreeColored",
         "d3_UpdateCameraController",
-        "d3sm_RaycastScreenPoint",
-        "d3_GridPointToWorld",
-        "d3_SetNodePosition",
-        "d3_AlignObjectToTerrain",
-        "d3_BuildEulerRotationMatrix",
+        "d3sm_Screen2SuperMap",
+        "d3sm_SuperMap23D",
+        "d3_SetObjectPosition",
+        "d3t_DropObject",
+        "vMatCalculateRotation",
         "main_RunFrameLoop"
       ],
       "doc": "No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1].",
@@ -447,8 +447,8 @@
       "guard": "near_site",
       "calls": [
         "gm_CalcBuildingCost",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player clicks while the ghost sits on a site and is asked to pay the cost.",
       "src": "0x00599194"
@@ -488,7 +488,7 @@
       "to": "placed",
       "guard": "result",
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "The pennants and the ghost are removed and the variant path is copied to name_aus.",
       "src": "0x005992d5"
@@ -498,7 +498,7 @@
       "to": "cancelled",
       "guard": "!result",
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "The ghost and the pennants are removed and name_aus is set to an empty string.",
       "src": "0x005992b9"
@@ -509,7 +509,7 @@
     "The variant returned in name_aus is drawn once before the loop (frame slot 0x28, 0x00598b47), while the ghost model is drawn separately (0x00598d7d), so the model shown during placement can differ from the one returned.",
     "The ghost load block runs only once: the reload flag (frame slot 0x58) is cleared at 0x00598ee1 and never set again, so its destroy-and-reload branch for an existing ghost is unreachable.",
     "Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.",
-    "io_LastKeyScancode (0x014cf950) is set to 0 at the start of each input drain (io_PollKeyboardInput, 0x004124b3), so no key stays set across drains and the city map does not reopen every frame.",
+    "io_LastKeyScancode (0x014cf950) is set to 0 at the start of each input drain (ctr_GetKeys, 0x004124b3), so no key stays set across drains and the city map does not reopen every frame.",
     "The placing states of ui-d2-stadt-bauen-dialog and ui-d2-building-menu both link here; the parent is the first of the two.",
     "Each frame the ghost follows the mouse only when d3_UpdateCameraController returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped."
   ]

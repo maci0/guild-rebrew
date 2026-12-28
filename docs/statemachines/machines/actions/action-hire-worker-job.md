@@ -63,32 +63,32 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Start | tick |  | 1 Wait and request | The first call only moves the action into its waiting state. |  |  | `he_RunHireWorkerJob:19` |
-| 1 | 1 Wait and request | tick | `!due` | 1 Wait and request | The hiring delay has not passed yet. |  |  | `he_RunHireWorkerJob:22` |
-| 2 | 1 Wait and request | tick | `due && !building_found` | Freed | The building no longer exists, so the hire is dropped. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunHireWorkerJob:27` |
-| 3 | 1 Wait and request | tick | `due && building_found && !can_pay` | Freed | Quickjump message 0x5f2 with text 0x1a40 to the building slot entity. | `error = 1` | `gm_GetHireWage` `gm_AccumulateTyped2` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunHireWorkerJob:47` |
-| 4 | 1 Wait and request | tick | `due && building_found && can_pay && to_hire <= 0` | Freed | No hire is wanted any more, so the action ends. |  | `he_FreeAction` | `he_RunHireWorkerJob:58` |
-| 5 | 1 Wait and request | tick | `due && building_found && can_pay && to_hire > 0` | 2 Wait for worker | The building asks for one new worker. cm_RequestAssignWorker(building, 0, byte +0xac, 0) is sent and its command id stored in +0xe4. The next call is one second later: gm_AddTime(t, 0, 0, 1). |  | `cm_RequestAssignWorker` `gm_AddTime` | `he_RunHireWorkerJob:63` |
-| 6 | 2 Wait for worker | tick | `!cmd_done` | 2 Wait for worker | The new worker has not been created yet; keep waiting. |  | `cm_GetCommandStatus` | `he_RunHireWorkerJob:68` |
-| 7 | 2 Wait for worker | tick | `cmd_done && !worker_created` | Freed | Message 0x5f2 with the string at s_6a625c to the house. | `error = 2` | `cm_GetCommandResult` `he_PostEntityMessage` `he_FreeAction` | `he_RunHireWorkerJob:84` |
-| 8 | 2 Wait for worker | tick | `cmd_done && worker_created && !building_found` | Freed | The worker was created but the building is gone, so the action ends without paying. |  | `he_FreeAction` | `he_RunHireWorkerJob:90` |
-| 9 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found` | 3 Pay and report | The new worker exists and goes into the building. The character id is stored at +0xe8. If the target object +0xe0 is -1 it becomes the building's primary slot. The next call is one second later: (0, 0, 1). |  | `gm_FindBuildingPrimarySlot` `cm_RequestChrMoveToUniverse` `gm_AddTime` | `he_RunHireWorkerJob:104` |
-| 10 | 3 Pay and report | tick | `!building_found` | Freed | The building no longer exists, so the action ends without paying. |  | `he_FreeAction` | `he_RunHireWorkerJob:112` |
-| 11 | 3 Pay and report | tick | `building_found && worker_found && to_hire > 1` | 1 Wait and request | The house pays the new worker and the building wants more. The first nonzero counter goes down by one. A player house gets text 0x1bab (message 0x60c when the building owner has bit 0 of +0x1b4 set, see character-script-flag, else 0x5f2). The wage goes from the house to the worker and is added to +0x4c of the house table entry. The next hire follows after gm_RandomMod(10) + 0x1e minutes. | `to_hire--`<br>`hired++` | `gm_GetHireWage` `gm_FindBuildingOwner` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `gm_RandomMod` `gm_AddTime` | `he_RunHireWorkerJob:190` |
-| 12 | 3 Pay and report | tick | `building_found && worker_found && to_hire <= 1` | Freed | Last hire: the same payment, report and +0x4c bookkeeping as above, then free. | `hired += to_hire > 0`<br>`to_hire = max(to_hire - 1, 0)` | `gm_GetHireWage` `gm_FindBuildingOwner` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `he_FreeAction` | `he_RunHireWorkerJob:184` |
-| 13 | 3 Pay and report | tick | `building_found && !worker_found && to_hire > 0` | 1 Wait and request | Worker record not found: nothing is paid and no counter changes; retry from state 1. |  | `gm_RandomMod` `gm_AddTime` | `he_RunHireWorkerJob:190` |
-| 14 | 3 Pay and report | tick | `building_found && !worker_found && to_hire <= 0` | Freed | The worker record is missing and no hire is wanted any more, so the action ends. |  | `he_FreeAction` | `he_RunHireWorkerJob:184` |
-| 15 | -1 / -2 Cancelled | tick |  | Freed | The hire was cancelled from outside; the record is freed. |  | `he_FreeAction` | `he_RunHireWorkerJob:198` |
-| 16 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:192` |
-| 17 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next worker. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:192` |
-| 18 | 2 Wait for worker | cancel |  | -1 / -2 Cancelled | The hire is called off while the requested worker is being created. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:192` |
-| 19 | 3 Pay and report | cancel |  | -1 / -2 Cancelled | The hire is called off after the worker was sent to the building but before the wage was paid. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireWorkerJob:192` |
+| 0 | 0 Start | tick |  | 1 Wait and request | The first call only moves the action into its waiting state. |  |  | `he_RunArbeiterEinstellen:19` |
+| 1 | 1 Wait and request | tick | `!due` | 1 Wait and request | The hiring delay has not passed yet. |  |  | `he_RunArbeiterEinstellen:22` |
+| 2 | 1 Wait and request | tick | `due && !building_found` | Freed | The building no longer exists, so the hire is dropped. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunArbeiterEinstellen:27` |
+| 3 | 1 Wait and request | tick | `due && building_found && !can_pay` | Freed | Quickjump message 0x5f2 with text 0x1a40 to the building slot entity. | `error = 1` | `gm_GetHireWage` `gm_AccumulateTyped2` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunArbeiterEinstellen:47` |
+| 4 | 1 Wait and request | tick | `due && building_found && can_pay && to_hire <= 0` | Freed | No hire is wanted any more, so the action ends. |  | `he_FreeAction` | `he_RunArbeiterEinstellen:58` |
+| 5 | 1 Wait and request | tick | `due && building_found && can_pay && to_hire > 0` | 2 Wait for worker | The building asks for one new worker. cm_RequestAssignWorker(building, 0, byte +0xac, 0) is sent and its command id stored in +0xe4. The next call is one second later: gm_AddTime(t, 0, 0, 1). |  | `cm_RequestAssignWorker` `gm_AddTime` | `he_RunArbeiterEinstellen:63` |
+| 6 | 2 Wait for worker | tick | `!cmd_done` | 2 Wait for worker | The new worker has not been created yet; keep waiting. |  | `cm_GetCommandStatus` | `he_RunArbeiterEinstellen:68` |
+| 7 | 2 Wait for worker | tick | `cmd_done && !worker_created` | Freed | Message 0x5f2 with the string at s_6a625c to the house. | `error = 2` | `cm_GetCommandResult` `he_PostEntityMessage` `he_FreeAction` | `he_RunArbeiterEinstellen:84` |
+| 8 | 2 Wait for worker | tick | `cmd_done && worker_created && !building_found` | Freed | The worker was created but the building is gone, so the action ends without paying. |  | `he_FreeAction` | `he_RunArbeiterEinstellen:90` |
+| 9 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found` | 3 Pay and report | The new worker exists and goes into the building. The character id is stored at +0xe8. If the target object +0xe0 is -1 it becomes the building's primary slot. The next call is one second later: (0, 0, 1). |  | `gm_FindBuildingPrimarySlot` `cm_RequestChrMoveToUniverse` `gm_AddTime` | `he_RunArbeiterEinstellen:104` |
+| 10 | 3 Pay and report | tick | `!building_found` | Freed | The building no longer exists, so the action ends without paying. |  | `he_FreeAction` | `he_RunArbeiterEinstellen:112` |
+| 11 | 3 Pay and report | tick | `building_found && worker_found && to_hire > 1` | 1 Wait and request | The house pays the new worker and the building wants more. The first nonzero counter goes down by one. A player house gets text 0x1bab (message 0x60c when the building owner has bit 0 of +0x1b4 set, see character-script-flag, else 0x5f2). The wage goes from the house to the worker and is added to +0x4c of the house table entry. The next hire follows after gm_RandomMod(10) + 0x1e minutes. | `to_hire--`<br>`hired++` | `gm_GetHireWage` `gm_FindBuildingOwner` `io_sprintf` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `gm_RandomMod` `gm_AddTime` | `he_RunArbeiterEinstellen:190` |
+| 12 | 3 Pay and report | tick | `building_found && worker_found && to_hire <= 1` | Freed | Last hire: the same payment, report and +0x4c bookkeeping as above, then free. | `hired += to_hire > 0`<br>`to_hire = max(to_hire - 1, 0)` | `gm_GetHireWage` `gm_FindBuildingOwner` `io_sprintf` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `he_FreeAction` | `he_RunArbeiterEinstellen:184` |
+| 13 | 3 Pay and report | tick | `building_found && !worker_found && to_hire > 0` | 1 Wait and request | Worker record not found: nothing is paid and no counter changes; retry from state 1. |  | `gm_RandomMod` `gm_AddTime` | `he_RunArbeiterEinstellen:190` |
+| 14 | 3 Pay and report | tick | `building_found && !worker_found && to_hire <= 0` | Freed | The worker record is missing and no hire is wanted any more, so the action ends. |  | `he_FreeAction` | `he_RunArbeiterEinstellen:184` |
+| 15 | -1 / -2 Cancelled | tick |  | Freed | The hire was cancelled from outside; the record is freed. |  | `he_FreeAction` | `he_RunArbeiterEinstellen:198` |
+| 16 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunArbeiterEinstellen:192` |
+| 17 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next worker. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunArbeiterEinstellen:192` |
+| 18 | 2 Wait for worker | cancel |  | -1 / -2 Cancelled | The hire is called off while the requested worker is being created. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunArbeiterEinstellen:192` |
+| 19 | 3 Pay and report | cancel |  | -1 / -2 Cancelled | The hire is called off after the worker was sent to the building but before the wage was paid. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunArbeiterEinstellen:192` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunHireWorkerJob(action) | One call from the action scheduler. |
+| `tick` | he_RunArbeiterEinstellen(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled or aborted. |
 
 ## Variables
@@ -109,13 +109,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHireWorkerJob` | C source | EXACT | GOLDTL `0x0055c740` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunArbeiterEinstellen` | C source | EXACT | GOLDTL `0x0055c740` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_StartHireWorkerJob` | C source | EXACT | GOLDTL `0x0055c700` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_RunHireWorkerJob` | C source | EXACT | GOLD `0x00554570` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunArbeiterEinstellen` | C source | EXACT | GOLD `0x00554570` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- he_RunHireWorkerJob (GOLD 0x00554570, RELOC) now shares the GoldTL body.
-- State 2 returns without waiting when +0xe4 is -1 (he_RunHireWorkerJob:67); nothing in this function writes -1 there.
+- he_RunArbeiterEinstellen (GOLD 0x00554570, RELOC) now shares the GoldTL body.
+- State 2 returns without waiting when +0xe4 is -1 (he_RunArbeiterEinstellen:67); nothing in this function writes -1 there.
 - The twelve counters are folded into one to_hire total; which counter is decremented does not change the control flow.
 - GOLDDETL 0x00542990 is the same function, status RELOC.

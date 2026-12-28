@@ -276,7 +276,7 @@
         "d2_CreateActionPopupSlot",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d3snd_QueueSound"
       ],
       "doc": "Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09.",

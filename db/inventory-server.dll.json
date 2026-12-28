@@ -149,7 +149,7 @@
   {
     "va": 268445248,
     "size": 290,
-    "name": "fcn.10002640"
+    "name": "err_DoOut"
   },
   {
     "va": 268445538,
@@ -159,7 +159,7 @@
   {
     "va": 268445552,
     "size": 2115,
-    "name": "fcn.10002770",
+    "name": "err_CrashHandler",
     "extent_history": [
       {
         "old_size": 2128,
@@ -221,12 +221,12 @@
   {
     "va": 268448544,
     "size": 404,
-    "name": "fcn.10003320"
+    "name": "err_Init"
   },
   {
     "va": 268448960,
     "size": 83,
-    "name": "fcn.100034c0"
+    "name": "err_Close"
   },
   {
     "va": 268449043,
@@ -236,7 +236,7 @@
   {
     "va": 268449056,
     "size": 155,
-    "name": "fcn.10003520",
+    "name": "err_DoMessage",
     "extent_history": [
       {
         "old_size": 30,
@@ -250,7 +250,7 @@
   {
     "va": 268449216,
     "size": 119,
-    "name": "fcn.100035c0",
+    "name": "err_Inform",
     "extent_history": [
       {
         "old_size": 35,
@@ -269,7 +269,7 @@
   {
     "va": 268449344,
     "size": 132,
-    "name": "fcn.10003640",
+    "name": "err_DoLog",
     "extent_history": [
       {
         "old_size": 144,
@@ -454,7 +454,7 @@
   {
     "va": 268462112,
     "size": 188,
-    "name": "fcn.10006820"
+    "name": "m_free_debug"
   },
   {
     "va": 268462304,
@@ -469,7 +469,7 @@
   {
     "va": 268462480,
     "size": 612,
-    "name": "fcn.10006990"
+    "name": "m_print_statistics"
   },
   {
     "va": 268463092,
@@ -479,12 +479,12 @@
   {
     "va": 268463104,
     "size": 283,
-    "name": "fcn.10006c00"
+    "name": "m_done_debug"
   },
   {
     "va": 268463392,
     "size": 270,
-    "name": "fcn.10006d20",
+    "name": "m_pool_alloc",
     "extent_history": [
       {
         "old_size": 272,
@@ -647,12 +647,12 @@
   {
     "va": 268471568,
     "size": 301,
-    "name": "fcn.10008d10"
+    "name": "vfs_fclose"
   },
   {
     "va": 268471872,
     "size": 472,
-    "name": "fcn.10008e40"
+    "name": "vfs_fread"
   },
   {
     "va": 268472344,
@@ -662,7 +662,7 @@
   {
     "va": 268472352,
     "size": 701,
-    "name": "fcn.10009020",
+    "name": "vfs_mopen",
     "extent_history": [
       {
         "old_size": 704,
@@ -865,7 +865,7 @@
   {
     "va": 268480960,
     "size": 205,
-    "name": "fcn.1000b1c0"
+    "name": "amt_ChkAmtsbewerbung"
   },
   {
     "va": 268481168,
@@ -1435,7 +1435,7 @@
   {
     "va": 268497056,
     "size": 37,
-    "name": "fcn.1000f0a0"
+    "name": "cm_ExStartCutscene"
   },
   {
     "va": 268497104,
@@ -1962,12 +1962,12 @@
   {
     "va": 268510272,
     "size": 37,
-    "name": "fcn.10012440"
+    "name": "ls_memread"
   },
   {
     "va": 268510320,
     "size": 857,
-    "name": "fcn.10012470",
+    "name": "ls_LoadHeader",
     "extent_history": [
       {
         "old_size": 864,
@@ -1981,7 +1981,7 @@
   {
     "va": 268511184,
     "size": 282,
-    "name": "fcn.100127d0"
+    "name": "ls_LoadObjects"
   },
   {
     "va": 268511472,
@@ -2039,7 +2039,7 @@
   {
     "va": 268517984,
     "size": 892,
-    "name": "fcn.10014260"
+    "name": "ls_RecvGame"
   },
   {
     "va": 268518880,
@@ -2350,12 +2350,12 @@
   {
     "va": 268526224,
     "size": 464,
-    "name": "fcn.10016290"
+    "name": "gm_fn_Objekt"
   },
   {
     "va": 268526688,
     "size": 316,
-    "name": "fcn.10016460",
+    "name": "gm_ff_Objekt",
     "extent_history": [
       {
         "old_size": 257,

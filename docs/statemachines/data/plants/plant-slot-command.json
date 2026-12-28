@@ -177,7 +177,7 @@
         "status = 1"
       ],
       "calls": [
-        "d3_DestroyObject",
+        "d3_KillObject",
         "init_SetPflanzenMap"
       ],
       "doc": "A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards.",

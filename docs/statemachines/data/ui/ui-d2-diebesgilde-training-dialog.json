@@ -29,7 +29,7 @@
    "role": "input",
    "type": "bool",
    "init": 0,
-   "doc": "d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+   "doc": "sv_MeisterAktiv(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
   }
  ],
  "events": [
@@ -71,7 +71,7 @@
    "id": "blocked",
    "label": "Not opened",
    "kind": "final",
-   "doc": "The building's master runs the business, so the training form does not open; d2_CheckOwnerBlocked shows message 0x78 with the master's name instead."
+   "doc": "The building's master runs the business, so the training form does not open; sv_MeisterAktiv shows message 0x78 with the master's name instead."
   },
   {
    "id": "clean",
@@ -96,7 +96,7 @@
    "to": "c-owner",
    "event": "open",
    "calls": [
-    "d2_CheckOwnerBlocked"
+    "sv_MeisterAktiv"
    ],
    "doc": "The player opens the training in the guild.",
    "src": "d2_RunDiebesgildeTraining:6"
@@ -107,7 +107,7 @@
    "guard": "owner_blocked",
    "calls": [
     "gm_FindBuildingOwner",
-    "d2_ShowModalMessageBox"
+    "sv_MessageBox"
    ],
    "doc": "The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it.",
    "src": "d2_RunDiebesgildeTraining:6"

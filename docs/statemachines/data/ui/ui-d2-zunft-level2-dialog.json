@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, cost, town) != 0."
+      "doc": "sv_CompareSpielerWaehrung(player, cost, town) != 0."
     },
     {
       "name": "executed",

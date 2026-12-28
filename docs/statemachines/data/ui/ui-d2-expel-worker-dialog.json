@@ -73,7 +73,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(actor, 5) != 0."
+      "doc": "sv_CompareSpielerAps(actor, 5) != 0."
     },
     {
       "name": "acked",
@@ -269,7 +269,7 @@
       "event": "call",
       "guard": "used",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_ShowExpelWorkerDialog:75",
       "doc": "The office holder already used this privilege (bit 0x80), so the player only gets a notice."
@@ -322,7 +322,7 @@
       "event": "pick-yes",
       "guard": "blockerOk",
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits"
       ],
@@ -346,7 +346,7 @@
       "event": "step",
       "guard": "acked",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_ShowExpelWorkerDialog:118",
       "doc": "The server accepted the order and the player gets the confirmation text."

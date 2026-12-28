@@ -8,14 +8,14 @@
   "summary": "Scene objects: the 16 machines of this part and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d3_ReleaseAnim",
+      "function": "d3a_Delete",
       "module": "GOLDTL",
       "va": "0x00434760",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "PreloadAnim",
+      "function": "ecmd_PreloadAnim",
       "module": "GOLDTL",
       "va": "0x0040eed0",
       "status": "RELOC",
@@ -106,7 +106,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UnlinkObject",
+      "function": "d3_EntangleObject",
       "module": "GOLDTL",
       "va": "0x0043a0a0",
       "basis": "source"
@@ -258,7 +258,7 @@
     {
       "id": "anm-queued-animal-models",
       "label": "Queued animal models",
-      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_ReleaseModelIfUsed, which calls d3_ReleaseAGFMesh. The queue count only grows.",
+      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_UnPreloadStockObject, which calls d3_ReleaseAGFMesh. The queue count only grows.",
       "machine": "anm-queued-animal-models"
     },
     {
@@ -294,13 +294,13 @@
     {
       "id": "d3-object-supermap-flags",
       "label": "Scene object supermap flags",
-      "doc": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit.",
+      "doc": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). SuperMapDrawPolysHelper leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; SuperMapFindExtentsHelper likewise counts only objects with layer 0 or the blocked bit.",
       "machine": "d3-object-supermap-flags"
     },
     {
       "id": "d3-object-teardown",
       "label": "Scene object unlink and teardown",
-      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
+      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_EntangleObject takes it out of its parent's child list, d3_KillObject unlinks and then disposes it.",
       "machine": "d3-object-teardown"
     }
   ],

@@ -121,7 +121,7 @@
         "ahm_PickRandomUnknownRecipe",
         "ahm_CalcUnlockDuration",
         "gm_AddTime",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_AssignActionSlot",
         "d3snd_PlayWorkerOrderVoice"
       ],
@@ -195,7 +195,7 @@
         "completed = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_NotifyDomizil01",
         "ahm_UnlockSlotRecipe",
         "he_AssignActionSlot",

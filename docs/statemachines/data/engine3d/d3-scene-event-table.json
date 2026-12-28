@@ -39,7 +39,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ClearSceneState",
+      "function": "d3_KickScene",
       "module": "GOLDTL",
       "va": "0x00442e30",
       "basis": "source"
@@ -60,7 +60,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Handler for the slot, returned by d3e_EventHandlerResolver (evt_GetLoadAndRunGfxScriptFunc) for the script name; 0 clears the slot."
+      "doc": "Handler for the slot, returned by d3e_EventHandlerResolver (evt_DefaultGetHandlerFunc) for the script name; 0 clears the slot."
     },
     {
       "name": "slot_set",
@@ -88,7 +88,7 @@
     {
       "id": "free",
       "label": "scene or object teardown",
-      "doc": "d3_ClearSceneState, d3_ResetScene and d3_Shutdown free the scene table; d3_DisposeObject frees the object table."
+      "doc": "d3_KickScene, d3_ResetScene and d3_Close free the scene table; d3_DisposeObject frees the object table."
     }
   ],
   "initial": "none",
@@ -158,7 +158,7 @@
         "used = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Clearing the last set slot frees the table.",
       "src": "d3e_RegisterSceneEvent:29"
@@ -179,17 +179,17 @@
         "used = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Scene teardown frees the table whatever slots are set.",
-      "src": "d3_ClearSceneState:27"
+      "src": "d3_KickScene:27"
     }
   ],
   "notes": [
     "d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.",
     "The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.",
-    "Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:269) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.",
-    "d3e_EventHandlerResolver is set to evt_GetLoadAndRunGfxScriptFunc in main_OpenEngine.",
+    "Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:266) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.",
+    "d3e_EventHandlerResolver is set to evt_DefaultGetHandlerFunc in main_OpenEngine.",
     "The object table is freed in d3_DisposeObject, see d3-object-dispose."
   ]
 }

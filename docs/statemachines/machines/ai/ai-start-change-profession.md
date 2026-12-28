@@ -88,14 +88,14 @@ stateDiagram-v2
 | 10 | Treasury / 32 >= 5000? | automatic |  | No pending action 0x24? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetSeasonTreasury` | `ai_StartChangeProfession:26` |
 | 11 | No pending action 0x24? | automatic | `action_pending` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartChangeProfession:31` |
 | 12 | No pending action 0x24? | automatic |  | Free profession slot? | This test is passed and the evaluation moves on to the next question. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartChangeProfession:31` |
-| 13 | Free profession slot? | automatic | `!slot_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:89` |
-| 14 | Free profession slot? | automatic |  | Building type known? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:89` |
+| 13 | Free profession slot? | automatic | `!slot_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:95` |
+| 14 | Free profession slot? | automatic |  | Building type known? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `ai_StartChangeProfession:95` |
 | 15 | Building type known? | automatic | `building_type == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetRangeStatId` `gm_JobToBuildingType` | `ai_StartChangeProfession:64` |
 | 16 | Building type known? | automatic |  | Build site prepared? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetRangeStatId` `gm_JobToBuildingType` | `ai_StartChangeProfession:64` |
-| 17 | Build site prepared? | automatic | `!site_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_PrepareBuildSite` | `ai_StartChangeProfession:75` |
-| 18 | Build site prepared? | automatic |  | Treasury covers the price? | This test is passed and the evaluation moves on to the next question. |  | `ai_PrepareBuildSite` | `ai_StartChangeProfession:75` |
-| 19 | Treasury covers the price? | automatic | `treasury < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:78` |
-| 20 | Treasury covers the price? | automatic |  | Selected (returns 0x34) | The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record. | `ret = 0x34` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:81` |
+| 17 | Build site prepared? | automatic | `!site_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_PssblGebaeudeBauen` | `ai_StartChangeProfession:81` |
+| 18 | Build site prepared? | automatic |  | Treasury covers the price? | This test is passed and the evaluation moves on to the next question. |  | `amt_PssblGebaeudeBauen` | `ai_StartChangeProfession:81` |
+| 19 | Treasury covers the price? | automatic | `treasury < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:84` |
+| 20 | Treasury covers the price? | automatic |  | Selected (returns 0x34) | The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record. | `ret = 0x34` | `gm_GetTypeProductValue` | `ai_StartChangeProfession:87` |
 
 ## Events
 
@@ -114,7 +114,7 @@ stateDiagram-v2
 | `action_pending` | input | bool | 0 |  | An active action 0x24 (HE_MEISTER_PRUEFUNG, master exam) already names the entity (+0xac). |
 | `slot_found` | input | bool | 1 |  | One of the 16 probed guild slots (random start, stepping by one) is nonzero, has rank 0 for the dynasty and a town-wide building count (all owners) below gm_RandomMod(4)+1. |
 | `building_type` | input | int | 20 |  | gm_JobToBuildingType(gm_GetRangeStatId(slot, 1)). |
-| `site_ok` | input | bool | 1 |  | ai_PrepareBuildSite(a0, entity, a2, build, site, 1) != 0. |
+| `site_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen(a0, entity, a2, build, site, 1) != 0. |
 | `price` | input | int | 100000 |  | gm_GetTypeProductValue(build type). |
 | `ret` | output | int | 0 |  | Return value of ai_StartChangeProfession. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
@@ -126,6 +126,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The first and third arguments are only forwarded to ai_PrepareBuildSite.
+- The first and third arguments are only forwarded to amt_PssblGebaeudeBauen.
 - The scan flagged a state write in this file; it is the local command record, not persistent state.
 - This machine calls entity kind 5 a dynasty because it owns a table entry with 16 profession slots and children records. The kind name is not in the code; gm_IsNpcEntityState lists kinds 2, 3, 4 and 5 as computer-run.

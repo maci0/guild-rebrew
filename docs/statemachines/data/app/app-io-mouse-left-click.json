@@ -8,7 +8,7 @@
   "summary": "Turns the raw left button state into what the game reacts to. A release counts as a click only if the button was down for at most 15 ticks and the cursor stayed within 3 pixels of the press point; otherwise the press becomes a drag and its release is swallowed. A second click within 0x28 (40) ticks of the first becomes a double click.",
   "sources": [
     {
-      "function": "io_UpdateMouseClickState",
+      "function": "ctr_MouseButtonEvent",
       "module": "GOLDTL",
       "va": "0x00411b80",
       "basis": "source",

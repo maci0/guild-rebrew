@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-auction-ai-bid.json`](../../data/cutscenes/c
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Auction of a lease (Auktion)](cut-auction.md)
 
-Decides whether a computer character bids in an auction round and how much. He spends at most 30 to about 47 percent of his wealth (cut_RandFloat() / 6 + 0.3).
+Decides whether a computer character bids in an auction round and how much. He spends at most 30 to about 47 percent of his wealth (cut_rndfloat() / 6 + 0.3).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-auction-ai-bid)
 

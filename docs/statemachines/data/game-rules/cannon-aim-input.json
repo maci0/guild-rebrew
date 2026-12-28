@@ -159,7 +159,7 @@
         "hits++"
       ],
       "calls": [
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "cut_PlayHitReaction"
       ],
       "doc": "The shot is heard and the character under the mouse reacts to being hit. The selected person is cleared.",
@@ -173,7 +173,7 @@
         "shots++"
       ],
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "The shot is heard but nobody is under the mouse. The selected person is cleared.",
       "src": "gm_HandleCannonAimInput:12"
@@ -192,8 +192,8 @@
         "bombs++"
       ],
       "calls": [
-        "d3sm_RaycastScreenPoint",
-        "d3_GridPointToWorld",
+        "d3sm_Screen2SuperMap",
+        "d3sm_SuperMap23D",
         "d3_SpawnBombObject",
         "io_ClearInputButtonFlags"
       ],
@@ -205,8 +205,8 @@
       "to": "aiming",
       "guard": "right_released",
       "calls": [
-        "d3sm_RaycastScreenPoint",
-        "d3_GridPointToWorld",
+        "d3sm_Screen2SuperMap",
+        "d3sm_SuperMap23D",
         "io_ClearInputButtonFlags"
       ],
       "doc": "The ray met no ground, or the hit point has no grid position. The click is consumed without effect.",

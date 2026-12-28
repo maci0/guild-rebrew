@@ -160,7 +160,7 @@
       "id": "t12",
       "label": "12 rebuild scene",
       "value": "12",
-      "doc": "Selects scene context 0, calls d3sm_Rebuild, restores the context and clears the pointer at 0x6b5c54."
+      "doc": "Selects scene context 0, calls d3sm_Update, restores the context and clears the pointer at 0x6b5c54."
     },
     {
       "id": "t13",
@@ -295,8 +295,8 @@
         "status = 1"
       ],
       "calls": [
-        "tb_IsCallbackPaused",
-        "tb_SetCallbackPaused"
+        "tb_FunctionPaused",
+        "tb_PauseFunction"
       ],
       "src": "0x004c960a",
       "doc": "All clients set their game clock to the host's time."
@@ -318,7 +318,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d3_UpdateBuildingView"
       ],
       "src": "0x004c9698",
@@ -379,7 +379,7 @@
         "status = 1"
       ],
       "src": "0x004c9704",
-      "doc": "The server sends each connected player its index in the connection loop at game start (ServerMainThread:190). What the client uses the value for was not traced."
+      "doc": "The server sends each connected player its index in the connection loop at game start (ServerMainThread:175). What the client uses the value for was not traced."
     },
     {
       "from": "t7",
@@ -475,8 +475,8 @@
         "status = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
-        "d3sm_Rebuild"
+        "d3_SelectUniverse",
+        "d3sm_Update"
       ],
       "src": "0x004c97c6",
       "doc": "The 3D scene is rebuilt, for example after a load."

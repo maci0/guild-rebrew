@@ -42,14 +42,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No track | frame | `inside && place == 1` | Track playing | The player enters the tavern guest room and the tavern track starts quietly. | `volume = 5` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:287` |
-| 1 | No track | frame | `inside && place == 2` | Track playing | The player enters the scriptorium room and its track starts. | `volume = min(64, people * 6)` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:302` |
-| 2 | No track | frame | `inside && place == 3 && producing` | Track playing | The player enters a working workshop and the craft noise starts. | `volume = min(64, people * 6)` | `msx_StartAmbientTrack` | `gm_UpdateAmbientAudio:314` |
-| 3 | No track | frame |  | No track | Outdoors, in a room without ambience, or in an idle workshop. |  |  | `gm_UpdateAmbientAudio:326` |
-| 4 | Track playing | frame | `!inside \|\| place == 0` | No track | The player left the room: the track stops. | `volume = 0` | `msx_StopAmbientTrack` | `gm_UpdateAmbientAudio:329` |
-| 5 | Track playing | frame | `place == 3 && !producing` | No track | Work in the workshop stopped, so the craft noise stops too. | `volume = 0` | `msx_StopAmbientTrack` | `gm_UpdateAmbientAudio:318` |
-| 6 | Track playing | frame | `place == 1` | Track playing | A fuller tavern is louder: 9 volume steps per guest. | `volume = min(64, people * 9)` | `msx_SetTrackVolume` | `gm_UpdateAmbientAudio:290` |
-| 7 | Track playing | frame |  | Track playing | Scriptorium and workshops: 6 volume steps per person. | `volume = min(64, people * 6)` | `msx_SetTrackVolume` | `gm_UpdateAmbientAudio:322` |
+| 0 | No track | frame | `inside && place == 1` | Track playing | The player enters the tavern guest room and the tavern track starts quietly. | `volume = 5` | `msx_PlayAmbient` | `gm_UpdateAmbientAudio:286` |
+| 1 | No track | frame | `inside && place == 2` | Track playing | The player enters the scriptorium room and its track starts. | `volume = min(64, people * 6)` | `msx_PlayAmbient` | `gm_UpdateAmbientAudio:301` |
+| 2 | No track | frame | `inside && place == 3 && producing` | Track playing | The player enters a working workshop and the craft noise starts. | `volume = min(64, people * 6)` | `msx_PlayAmbient` | `gm_UpdateAmbientAudio:313` |
+| 3 | No track | frame |  | No track | Outdoors, in a room without ambience, or in an idle workshop. |  |  | `gm_UpdateAmbientAudio:325` |
+| 4 | Track playing | frame | `!inside \|\| place == 0` | No track | The player left the room: the track stops. | `volume = 0` | `msx_StopAmbient` | `gm_UpdateAmbientAudio:328` |
+| 5 | Track playing | frame | `place == 3 && !producing` | No track | Work in the workshop stopped, so the craft noise stops too. | `volume = 0` | `msx_StopAmbient` | `gm_UpdateAmbientAudio:317` |
+| 6 | Track playing | frame | `place == 1` | Track playing | A fuller tavern is louder: 9 volume steps per guest. | `volume = min(64, people * 9)` | `msx_SetTrackVolumeByHandle` | `gm_UpdateAmbientAudio:289` |
+| 7 | Track playing | frame |  | Track playing | Scriptorium and workshops: 6 volume steps per person. | `volume = min(64, people * 6)` | `msx_SetTrackVolumeByHandle` | `gm_UpdateAmbientAudio:321` |
 
 ## Events
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | `inside` | input | bool | 0 |  | d2_VisitedBuilding is set and ambient sound is enabled. |
 | `place` | input | int | 0 | 0 = none, 1 = tavern: category 0x16, room 0x120, 2 = scriptorium: category 7, room 0xf7, 3 = workshop: category 0x12, 0x14, 8, 0x15 or 0x0e | Which ambience applies. |
 | `producing` | input | bool | 1 |  | Building field +0x95 is not -1. The same field holds the smoke effect id, so it reads as "the workshop is working". |
-| `people` | input | int | 2 | 0..30 | ch_CountCharacters in the current scene. |
+| `people` | input | int | 2 | 0..30 | ch_GetCharacterCount in the current scene. |
 | `volume` | output | int | 0 | 0..64 | Track volume, capped at 64. |
 
 ## Sources

@@ -80,7 +80,7 @@
         "d2_AddElementToWindow",
         "d2_CreateChildWindow",
         "d2_SetElementFont",
-        "io_AppendText",
+        "io_Text",
         "gm_MapEntityToCategorySlot"
       ],
       "doc": "Created in the second loop, after the row count for this call was taken.",
@@ -108,16 +108,16 @@
         "rows = 1"
       ],
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_DrawSegmentedBar",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_GetEntityHealthRatio",
         "d2_DestroyElement",
         "d2_SetForm",
         "d2_AddWindowField",
         "d2_GetControlValue",
         "d2_SetElementValue",
-        "gm_NextEntityQueryMatch",
+        "gm_fn_Objekt",
         "d2_AddDisplayCounter"
       ],
       "doc": "Refresh the name, health and bars and sync the item buttons.",

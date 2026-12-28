@@ -140,8 +140,8 @@
         "snow_effect = 1"
       ],
       "calls": [
-        "d3_CreateRain",
-        "d3_CreateSnowEffect",
+        "d3t_CreateRain",
+        "d3t_CreateSnow",
         "gm_InitWeatherWave"
       ],
       "doc": "Winter, and the roll falls under half the weather chance of the town: snow mixed with rain.",
@@ -156,8 +156,8 @@
         "snow_effect = 1"
       ],
       "calls": [
-        "d3_DestroyRain",
-        "d3_CreateSnowEffect",
+        "d3t_DeleteRain",
+        "d3t_CreateSnow",
         "gm_InitWeatherWave"
       ],
       "doc": "Winter otherwise: plain snow.",
@@ -171,8 +171,8 @@
         "snow_effect = 0"
       ],
       "calls": [
-        "d3_DestroySnowEffect",
-        "d3_CreateRain",
+        "d3t_DeleteSnow",
+        "d3t_CreateRain",
         "gm_InitWeatherWave"
       ],
       "doc": "Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths.",
@@ -187,7 +187,7 @@
         "snow_effect = 0"
       ],
       "calls": [
-        "d3_CreateRain",
+        "d3t_CreateRain",
         "d3_ApplySceneLightingPreset",
         "d3_UpdateDaylightPhase"
       ],
@@ -203,7 +203,7 @@
         "snow_effect = 1"
       ],
       "calls": [
-        "d3_CreateSnowEffect",
+        "d3t_CreateSnow",
         "d3_ApplySceneLightingPreset",
         "d3_UpdateDaylightPhase"
       ],
@@ -219,8 +219,8 @@
         "snow_effect = 1"
       ],
       "calls": [
-        "d3_CreateRain",
-        "d3_CreateSnowEffect",
+        "d3t_CreateRain",
+        "d3t_CreateSnow",
         "d3_ApplySceneLightingPreset",
         "d3_UpdateDaylightPhase"
       ],

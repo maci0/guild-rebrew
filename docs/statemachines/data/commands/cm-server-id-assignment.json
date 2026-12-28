@@ -20,7 +20,7 @@
       "basis": "source"
     },
     {
-      "function": "cm_ExAllocCutscene",
+      "function": "cm_ExStartCutscene",
       "module": "SERVER",
       "va": "0x1000f0a0",
       "basis": "source"
@@ -32,7 +32,7 @@
       "basis": "source"
     },
     {
-      "function": "cm_ExAllocCutscene",
+      "function": "cm_ExStartCutscene",
       "module": "GOLDTL",
       "va": "0x004c9e20",
       "basis": "source"
@@ -130,7 +130,7 @@
         "packet_id = server_next",
         "server_next++"
       ],
-      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (SERVER.cm_ExSetHE:5), cutscene id with timeGetTime stamp (SERVER.cm_ExAllocCutscene:7), object ids from gm_NextEntityId (for example cm_ExAllocRaum:7, SERVER.cm_ExSetAttribute:17, cm_ExAddCutsceneParticipant:3, SERVER.cm_ExAssignOffice:4).",
+      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (SERVER.cm_ExSetHE:5), cutscene id with timeGetTime stamp (SERVER.cm_ExStartCutscene:7), object ids from gm_NextEntityId (for example cm_ExAllocRaum:7, SERVER.cm_ExSetAttribute:17, cm_ExAddPlayerToCutscene:3, SERVER.cm_ExAssignOffice:4).",
       "src": "SERVER.cm_ExAddStraftat:5"
     },
     {
@@ -142,7 +142,7 @@
         "used_id = packet_id",
         "local_next = packet_id"
       ],
-      "doc": "The command arrives at a client that is connected to a server. Also cm_ExAllocCutscene:13 (cutscene), cm_ExAllocThemaPredigt:7 (sermon topic object), cm_ExCreateGeb:31 (building).",
+      "doc": "The command arrives at a client that is connected to a server. Also cm_ExStartCutscene:13 (cutscene), cm_ExAllocThemaPredigt:7 (sermon topic object), cm_ExCreateGeb:31 (building).",
       "src": "cm_ExAddStraftat:15"
     },
     {

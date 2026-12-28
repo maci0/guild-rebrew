@@ -144,13 +144,13 @@ typedef struct {
 	AI_WALK_CELL* cells;
 } AI_WALK_MAP;
 
-int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_SetNodePosition(void*, float*);
-void d3_SetSubtreeVisible(void*, int);
-char* d3sm_CreateMap(int* floor, int n, int mode);
+int d3_LoadObjectGroup(char* path, void* stream, char* parent);
+void d3_SetObjectPosition(void*, float*);
+void d3_SetObjectTreeVisible(void*, int);
+char* d3sm_Create(int* floor, int n, int mode);
 int lc_GetBauplatzPrefix(int key, char* out);
-int d3_TransformPoint(char* object, char* pos, float* result);
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
+int d3r_World(char* object, char* pos, float* result);
+char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
 int d3_CollectUnusedSceneObjects(int, int*);
 void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab);
 #endif
@@ -357,7 +357,7 @@ int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int 
 
 	map = (char*) plt_FindPlantInfo(plant_id);
 	if (zone_table == 0) {
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
 			0x83,
 			"plt_SetPlantMap(): Map is not alloced or PlantInfo not found...",
@@ -400,7 +400,7 @@ int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int 
 		record_cursor += 0x18;
 	}
 #endif
-	LogMessageInternal(
+	err_DoLog(
 		"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
 		0x9b,
 		"plt_SetPlantMap(): Could not find map-entry!",
@@ -449,7 +449,7 @@ char rd_AddBKBox(char* name)
 	int i;
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 290, "rd_AddBKBox(): enter", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 290, "rd_AddBKBox(): enter", 1);
 	if (strnicmp(name, "bk_", 3) != 0 && strnicmp(name, "!bk_", 4) != 0) {
 		return 1;
 	}
@@ -515,7 +515,7 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 	}
 	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 358, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 358, buf, 1);
 	return 0;
 }
 #endif
@@ -576,14 +576,14 @@ char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int
 			else {
 				slot->state = 0xff;
 				if (slot->object != 0) {
-					d3_DestroyObject(slot->object);
+					d3_KillObject(slot->object);
 					slot->object = 0;
 				}
 			}
 		}
 		else {
 			if (slot->object != 0) {
-				d3_DestroyObject(slot->object);
+				d3_KillObject(slot->object);
 				slot->object = 0;
 			}
 			init_SetPflanzenMap((char*) slot, mode);
@@ -615,7 +615,7 @@ void plt_UpdatePlantStages(void* entries)
 	for (i = 0; i < 64; i++) {
 		if (tab[i].state != -1) {
 			if (tab[i].obj != 0) {
-				d3_DestroyObject((tab[i].obj));
+				d3_KillObject((tab[i].obj));
 				tab[i].obj = 0;
 			}
 			id = tab[i].id;
@@ -662,10 +662,10 @@ void init_SetPflanzenMap(char* slot, int mode)
 		}
 		sprintf(model_path, "%svegetation/*pfl_%s_0%i_FALL.ogr", d3_GroupsPath, info + 2, growth_stage);
 	}
-	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(model_path, 0, 0);
+	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectGroup)(model_path, 0, 0);
 	if (obj == NULL) {
 		sprintf(text_buffer, "init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...", model_path);
-		ReportMessage(text_buffer);
+		err_Inform(text_buffer);
 		return;
 	}
 	*(char**) (slot + 0x14) = obj;
@@ -694,10 +694,10 @@ void init_SetPflanzenMap(char* slot, int mode)
 		axis_value =
 			*(unsigned char*) (*(int*) mat * (unsigned char) slot[9] + *(int*) (mat + 0x10) + (unsigned char) slot[8]);
 		pos[2] += (axis_value * *(float*) (mat + FLOOR_GRID + 0x38));
-		d3_SetNodePosition(obj, pos);
+		d3_SetObjectPosition(obj, pos);
 	}
 #ifdef REBREW_GOLD
-	d3_UpdateObjectHierarchyLighting(obj);
+	d3l_CalcObjectTree(obj);
 #endif
 }
 
@@ -718,7 +718,7 @@ void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
 						continue;
 					}
 				}
-				d3_SetSubtreeVisible(tab[i].obj, 1);
+				d3_SetObjectTreeVisible(tab[i].obj, 1);
 			}
 		}
 	}
@@ -734,7 +734,7 @@ void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
 	if (slots != 0) {
 		for (i = 0; i < 64; i++) {
 			if (slots[i].state != 0xff && slots[i].obj != 0) {
-				d3_SetSubtreeVisible(slots[i].obj, 0);
+				d3_SetObjectTreeVisible(slots[i].obj, 0);
 			}
 		}
 	}
@@ -836,7 +836,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	if ((*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)) == 0) {
 		return 0;
 	}
-	SUPERMAP->map = d3sm_CreateMap(
+	SUPERMAP->map = d3sm_Create(
 		(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
 		*(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
 		2
@@ -870,9 +870,9 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[0] = 0.0f;
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
-	d3_TransformToWorldSpace((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
+	d3r_WorldMember((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
 	*(int*) (ctx + 0x50) = 0;
-	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
+	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
 	if (*(int*) (ctx + 0x50) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
@@ -950,11 +950,11 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 			pz += step;
 		}
 	}
-	dst = d3_FindSceneObject((char*) sceneObjectArg, 0x100, 0, "dummy_TUER");
+	dst = d3_FindObject((char*) sceneObjectArg, 0x100, 0, "dummy_TUER");
 	if (dst == 0) {
 		dst = (char*) sceneObjectArg;
 	}
-	d3_TransformPoint(dst, dst + 0x4c, pos);
+	d3r_World(dst, dst + 0x4c, pos);
 	if (d3sm_3D2SuperMap((float*) SUPERMAP->map, pos, &i, &j, 0) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
@@ -1009,7 +1009,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		}
 #if defined(REBREW_GOLD)
 		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
-			d3_BuildFloorGeometry((int*) SUPERMAP->scene);
+			d3fl_CalcDivision((int*) SUPERMAP->scene);
 		}
 #else
 		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
@@ -1057,7 +1057,7 @@ int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 		*(int*) (obj + 0x1014) = 0;
 		*(int*) (obj + 0x1018) = 0x400;
 		*(int*) (obj + 0x101c) = obj + 0x10;
-		return FindPath((void*) (obj + 0x1014), *(char**) (obj + 4), x, y, i, j, 3) != 0xffff;
+		return pf_FindPath((void*) (obj + 0x1014), *(char**) (obj + 4), x, y, i, j, 3) != 0xffff;
 	}
 	return 0;
 }
@@ -1136,8 +1136,8 @@ char d3_MatchObjectByNameAndPos(char* e, char* obj)
 	float v[4];
 
 	if (strnicmp(e, obj, strlen(obj)) == 0 || strnicmp(e + 1, obj, strlen(obj)) == 0) {
-		d3_TransformPoint(e, e + 0x4c, v);
-		if (CompareVector3WithinTolerance((float*) (obj + 0x40), v, 100.0f) != 0) {
+		d3r_World(e, e + 0x4c, v);
+		if (vCmp((float*) (obj + 0x40), v, 100.0f) != 0) {
 			*(char**) (obj + 0x50) = e;
 			return 0;
 		}
@@ -1169,7 +1169,7 @@ void rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* obje
 {
 	float v[4];
 
-	d3_TransformToWorldSpace(object, position, v);
+	d3r_WorldMember(object, position, v);
 #ifdef REBREW_GOLD
 	*ox = (v[0] - *(float*) (*ctx + 0x90)) / *(float*) (*ctx + 0xa0);
 	*oy = (v[2] - *(float*) (*ctx + 0x98)) / *(float*) (*ctx + 0xb8);

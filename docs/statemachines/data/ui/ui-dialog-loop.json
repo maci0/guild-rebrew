@@ -178,7 +178,7 @@
         "d2_CenterDialogWindows",
         "d2_GetWindowListItem",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear.",
       "src": "d2_ChoosePlayerCount:9"
@@ -192,11 +192,11 @@
       ],
       "calls": [
         "main_PumpWindowMessages",
-        "io_PopQueuedInputState",
-        "io_ClearInputState",
+        "ctr_Update",
+        "ctr_ClearMouseButtons",
         "d2_ProcessMouseInput"
       ],
-      "doc": "The handler differs from the stack top, so io_ClearInputState runs first (main_RunFrameLoop:24).",
+      "doc": "The handler differs from the stack top, so ctr_ClearMouseButtons runs first (main_RunFrameLoop:24).",
       "src": "main_RunFrameLoop:51"
     },
     {
@@ -217,7 +217,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Message MASTER: Function already registrated.",
       "src": "main_RunFrameLoop:76"
@@ -257,7 +257,7 @@
         "d2_ProcessMouseInput",
         "he_RunQueuedActions",
         "d2_RenderAllElements",
-        "io_PollMouseInput",
+        "ctr_GetMouse",
         "d3_PresentFrame"
       ],
       "doc": "A normal frame while the dialog is open: input is polled, the game and the screen are updated, and the body may react to a button.",
@@ -304,7 +304,7 @@
         "cut_FindCutsceneById",
         "d2_ShowStatusBanner"
       ],
-      "doc": "main_RunFrameLoop:34: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:113: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:519: round end while d2_RunWorldHudLoop is on top.",
+      "doc": "main_RunFrameLoop:34: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:113: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:523: round end while d2_RunWorldHudLoop is on top.",
       "src": "main_RunFrameLoop:34"
     },
     {

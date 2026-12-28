@@ -89,10 +89,10 @@ typedef struct TEXT_PERSON {
 #pragma pack(pop)
 
 int sprintf(char*, const char*, ...);
-char* io_SelectDelimitedString(char*, int, int);
+char* io_GetCase(char*, int, int);
 #ifndef REBREW_GOLD
 #endif
-void ReportMessage(char*);
+void err_Inform(char*);
 int gm_RandomMod(int);
 void d2_DrawWindow(int, int);
 int d2_ClearWindowChildren(int, int);
@@ -107,7 +107,7 @@ int d2_SetForm(int, int);
 
 /* ADDRESS: GOLDDETL 0x00502600 */
 /* ADDRESS: GOLDDE 0x00514360 */
-int io_CopyTrailingDigits(char* s, int end, char* out)
+int io_GetDigitString(char* s, int end, char* out)
 {
 	int i;
 
@@ -125,7 +125,7 @@ int io_CopyTrailingDigits(char* s, int end, char* out)
 /* ADDRESS: GOLDDETL 0x00502670 */
 /* ADDRESS: GOLD 0x00514400 */
 /* ADDRESS: GOLDDE 0x005143d0 */
-int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, unsigned char format, char* nameOut)
+int io_SpielerName(int entityIndex, unsigned char name_variant, unsigned char format, char* nameOut)
 {
 	unsigned char b1[0x100] = "";
 	unsigned char b3[0x100] = "";
@@ -172,7 +172,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 				sprintf(
 					nameOut,
 					"%s %s",
-					io_SelectDelimitedString(
+					io_GetCase(
 						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 						1,
 						4
@@ -184,7 +184,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 				sprintf(
 					nameOut,
 					"%s %s %s",
-					io_SelectDelimitedString(
+					io_GetCase(
 						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 						1,
 						4
@@ -204,7 +204,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 				sprintf(
 					nameOut,
 					"%s %s %s",
-					io_SelectDelimitedString(
+					io_GetCase(
 						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 						1,
 						4
@@ -217,7 +217,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 				sprintf(
 					nameOut,
 					"%s %s",
-					io_SelectDelimitedString(
+					io_GetCase(
 						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 						1,
 						4
@@ -246,13 +246,13 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		if (((ENTITY_SLOT*) p)->occupation_code.u8) {
 			i = ((ENTITY_SLOT*) p)->occupation_code.u8;
 			i += p[9] != 0 ? 0x18f : 0x130;
-			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextTable.txt_TextEntries[i], 1, 4), p + 0x30);
+			sprintf(nameOut, "%s %s", io_GetCase(txt_TextTable.txt_TextEntries[i], 1, 4), p + 0x30);
 		}
 		else if (((ENTITY_SLOT*) p)->role_id.u8) {
 			sprintf(
 				nameOut,
 				"%s %s",
-				io_SelectDelimitedString(
+				io_GetCase(
 					txt_TextTable.txt_TextEntries[((ENTITY_SLOT*) p)->role_id.u8 + (p[9] != 0 ? 0x230 : 0x20d)],
 					1,
 					4
@@ -277,11 +277,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		sprintf(
 			nameOut,
 			"%s",
-			io_SelectDelimitedString(
-				txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
-				1,
-				4
-			)
+			io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4)
 		);
 		break;
 	case 6:
@@ -340,7 +336,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
 			strcpy(
 				(char*) b3,
-				io_SelectDelimitedString(
+				io_GetCase(
 					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 					name_variant,
 					4
@@ -350,7 +346,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		if (((ENTITY_SLOT*) p)->f_166.u8) {
 			strcpy(
 				(char*) b2,
-				io_SelectDelimitedString(
+				io_GetCase(
 					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 					name_variant,
 					4
@@ -399,7 +395,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
 			strcpy(
 				(char*) b3,
-				io_SelectDelimitedString(
+				io_GetCase(
 					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 					name_variant,
 					4
@@ -409,11 +405,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 		if (i != 0) {
 			strcpy(
 				(char*) b2,
-				io_SelectDelimitedString(
-					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i],
-					name_variant,
-					4
-				)
+				io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], name_variant, 4)
 			);
 		}
 		if (name_variant == 2) {
@@ -441,7 +433,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char name_variant, uns
 /* ADDRESS: GOLDTL 0x005186c0 */
 /* ADDRESS: GOLDDETL 0x00503130 */
 /* ADDRESS: GOLDDE 0x00514e90 */
-int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsigned char format, char* out)
+int io_SpielerNameMitUmbruch(int entityIndex, unsigned char name_variant, unsigned char format, char* out)
 {
 	unsigned char b1[0x100] = "";
 	unsigned char b3[0x100] = "";
@@ -486,7 +478,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 			sprintf(
 				out,
 				"%s$A%s",
-				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], 1, 4),
+				io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], 1, 4),
 				(char*) p + 0x30
 			);
 		}
@@ -500,11 +492,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 				sprintf(
 					out,
 					"%s %s %s",
-					io_SelectDelimitedString(
-						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]],
-						1,
-						4
-					),
+					io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4),
 					(char*) p + 0x30,
 					(char*) p + 0x40
 				);
@@ -513,11 +501,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 				sprintf(
 					out,
 					"%s %s",
-					io_SelectDelimitedString(
-						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]],
-						1,
-						4
-					),
+					io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4),
 					(char*) p + 0x30
 				);
 			}
@@ -543,7 +527,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 			sprintf(
 				out,
 				"%s$A%s",
-				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + p[0x164]], 1, 4),
+				io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + p[0x164]], 1, 4),
 				(char*) p + 0x30
 			);
 		}
@@ -551,7 +535,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 			sprintf(
 				out,
 				"%s$A%s",
-				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + p[0x165]], 1, 4),
+				io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + p[0x165]], 1, 4),
 				(char*) p + 0x30
 			);
 		}
@@ -577,11 +561,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 		}
 		break;
 	case 5:
-		sprintf(
-			out,
-			"%s",
-			io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4)
-		);
+		sprintf(out, "%s", io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4));
 		break;
 	case 6:
 		if (p[0x40]) {
@@ -627,16 +607,10 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 		break;
 	case 8:
 		if (p[0xd]) {
-			strcpy(
-				(char*) b3,
-				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], 1, 4)
-			);
+			strcpy((char*) b3, io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], 1, 4));
 		}
 		if (p[0x166]) {
-			strcpy(
-				(char*) b2,
-				io_SelectDelimitedString(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4)
-			);
+			strcpy((char*) b2, io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + p[0x166]], 1, 4));
 		}
 		if (name_variant == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
@@ -677,21 +651,13 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 		if (p[0xd]) {
 			strcpy(
 				(char*) b3,
-				io_SelectDelimitedString(
-					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]],
-					name_variant,
-					4
-				)
+				io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + p[0xd]], name_variant, 4)
 			);
 		}
 		if (i != 0) {
 			strcpy(
 				(char*) b2,
-				io_SelectDelimitedString(
-					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i],
-					name_variant,
-					4
-				)
+				io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], name_variant, 4)
 			);
 		}
 		if (name_variant == 2) {
@@ -718,7 +684,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsig
 
 /* ADDRESS: GOLDTL 0x00519190 */
 /* ADDRESS: GOLDDE 0x00515960 */
-int io_AppendText(char* format_selector, ...)
+int io_Text(char* format_selector, ...)
 {
 	char text[0x17d0];
 	char work[0x17d0];
@@ -849,10 +815,10 @@ int io_AppendText(char* format_selector, ...)
 						digit = 1;
 					}
 					if (text[text_index - 1] == 's' && plural == 0) {
-						source = io_SelectDelimitedString(source, digit, 4);
+						source = io_GetCase(source, digit, 4);
 					}
 					else {
-						source = io_SelectDelimitedString(source, digit, 8);
+						source = io_GetCase(source, digit, 8);
 					}
 				}
 				else if (source == 0) {
@@ -879,18 +845,16 @@ int io_AppendText(char* format_selector, ...)
 					}
 					if (inflection_mode == 1 || inflection_mode == 2) {
 						if (text[text_index - 1] == 's' && plural == 0) {
-							result = (int)
-								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 4);
+							result = (int) io_GetCase((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 4);
 						}
 						else {
-							result = (int)
-								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 8);
+							result = (int) io_GetCase((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 8);
 						}
 						if (e <= -1) {
 							sprintf(work, "%s %s", result, source);
 						}
 						else {
-							k = io_CopyTrailingDigits(text, e, digit_bufs[2]);
+							k = io_GetDigitString(text, e, digit_bufs[2]);
 							sprintf(work, "%s %s %s", result, digit_bufs[2], source);
 							directive_length = text_index - k;
 						}
@@ -900,18 +864,16 @@ int io_AppendText(char* format_selector, ...)
 					}
 					if (inflection_mode == 3 || inflection_mode == 4) {
 						if (text[text_index - 1] == 's' && plural == 0) {
-							result = (int)
-								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 4);
+							result = (int) io_GetCase((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 4);
 						}
 						else {
-							result = (int)
-								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 8);
+							result = (int) io_GetCase((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 8);
 						}
 						if (e <= -1) {
 							sprintf(work, "%s %s", result, source);
 						}
 						else {
-							k = io_CopyTrailingDigits(text, e, digit_bufs[1]);
+							k = io_GetDigitString(text, e, digit_bufs[1]);
 							sprintf(work, "%s %s %s", result, digit_bufs[1], source);
 							directive_length = text_index - k;
 						}
@@ -921,18 +883,16 @@ int io_AppendText(char* format_selector, ...)
 					}
 					if (inflection_mode == 5 || inflection_mode == 6) {
 						if (text[text_index - 1] == 's' && plural == 0) {
-							result = (int)
-								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 4);
+							result = (int) io_GetCase((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 4);
 						}
 						else {
-							result = (int)
-								io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 8);
+							result = (int) io_GetCase((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 8);
 						}
 						if (e <= -1) {
 							sprintf(work, "%s %s", result, source);
 						}
 						else {
-							k = io_CopyTrailingDigits(text, e, digit_bufs[0]);
+							k = io_GetDigitString(text, e, digit_bufs[0]);
 							sprintf(work, "%s %s %s", result, digit_bufs[0], source);
 							directive_length = text_index - k;
 						}
@@ -990,7 +950,7 @@ int io_AppendText(char* format_selector, ...)
 				}
 				strcpy(
 					work,
-					io_SelectDelimitedString(
+					io_GetCase(
 						(txt_TextTable.txt_TextEntries +
 						 0x9a8)[*(unsigned short*) (gm_TownBaseBlock.gm_TownTable + 0x54 + value * 0x2f4) * 2],
 						1,
@@ -1059,7 +1019,7 @@ int io_AppendText(char* format_selector, ...)
 					break;
 				}
 				if ((*(int*) (windows + window_offset + (IO_WINDOW_CHILD_COUNT))) > 0x40) {
-					ReportMessage("io_Text(): too many icons before redraw!");
+					err_Inform("io_Text(): too many icons before redraw!");
 					text_index += 2;
 					break;
 				}
@@ -1347,7 +1307,7 @@ int io_AppendText(char* format_selector, ...)
 			case 'N':
 				text_index++;
 				if (digit != -1 && text[text_index - 3] == '%' && text[text_index - 2] != '$') {
-					gm_FormatEntityTitleAndName(
+					io_SpielerName(
 						(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))),
 						digit,
 						text[text_index] - '0',
@@ -1408,7 +1368,7 @@ int io_AppendText(char* format_selector, ...)
 						}
 						break;
 					}
-					ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
+					err_Inform("io_Text(): Missing Random-Text (e.g. {r1})...");
 				}
 				break;
 			case 'D':
@@ -1434,7 +1394,7 @@ int io_AppendText(char* format_selector, ...)
 					variant = text_RecordTables.txt_EntryVariantKinds[value];
 				}
 				if (digit != -1) {
-					source = io_SelectDelimitedString(source, digit, 4);
+					source = io_GetCase(source, digit, 4);
 					text_index--;
 				}
 				if (source == 0) {
@@ -1469,21 +1429,21 @@ int io_AppendText(char* format_selector, ...)
 				}
 				else {
 					if (inflection_mode == 1 || inflection_mode == 2) {
-						article = io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 4);
+						article = io_GetCase((txt_TextTable.txt_TextEntries + 0x3b)[variant], digit, 4);
 						sprintf(work, "%s %s", article, name_buf);
 						if (main_GetLanguage() == 0 && inflection_mode == 2) {
 							work[0] = toupper(work[0]);
 						}
 					}
 					if (inflection_mode == 3 || inflection_mode == 4) {
-						article = io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 4);
+						article = io_GetCase((txt_TextTable.txt_TextEntries + 0x38)[variant], digit, 4);
 						sprintf(work, "%s %s", article, name_buf);
 						if (main_GetLanguage() == 0 && inflection_mode == 4) {
 							work[0] = toupper(work[0]);
 						}
 					}
 					if (inflection_mode == 5 || inflection_mode == 6) {
-						article = io_SelectDelimitedString((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 4);
+						article = io_GetCase((txt_TextTable.txt_TextEntries + 0x3e)[variant], digit, 4);
 						sprintf(work, "%s %s", article, name_buf);
 						if (main_GetLanguage() == 0 && inflection_mode == 6) {
 							work[0] = toupper(work[0]);
@@ -1555,7 +1515,7 @@ int io_AppendText(char* format_selector, ...)
 /* ADDRESS: GOLDTL 0x0051af00 */
 /* ADDRESS: GOLDDETL 0x00505970 */
 /* ADDRESS: GOLDDE 0x005176d0 */
-void io_FormatTextBuffer(char* output, int format_selector, ...)
+void io_sprintf(char* output, int format_selector, ...)
 {
 	char haupt_buf[0x17d0];
 	char zwischen_buf[0x17d0];
@@ -1654,10 +1614,10 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						r = 1;
 					}
 					if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-						eingabe_zeiger = io_SelectDelimitedString(eingabe_zeiger, r, 4);
+						eingabe_zeiger = io_GetCase(eingabe_zeiger, r, 4);
 					}
 					else {
-						eingabe_zeiger = io_SelectDelimitedString(eingabe_zeiger, r, 8);
+						eingabe_zeiger = io_GetCase(eingabe_zeiger, r, 8);
 					}
 				}
 				else if (eingabe_zeiger == 0) {
@@ -1684,16 +1644,16 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 					if (grammatik_zustand == 1 || grammatik_zustand == 2) {
 						if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-							ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixU[art], r, 4);
+							ergebnis = (int) io_GetCase(io_DirectivePrefixU[art], r, 4);
 						}
 						else {
-							ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixU[art], r, 8);
+							ergebnis = (int) io_GetCase(io_DirectivePrefixU[art], r, 8);
 						}
 						if (e <= -1) {
 							sprintf(zwischen_buf, "%s %s", ergebnis, eingabe_zeiger);
 						}
 						else {
-							k = io_CopyTrailingDigits(haupt_buf, e, slot258);
+							k = io_GetDigitString(haupt_buf, e, slot258);
 							sprintf(zwischen_buf, "%s %s %s", ergebnis, slot258, eingabe_zeiger);
 							k = i - k;
 						}
@@ -1703,16 +1663,16 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 					if (grammatik_zustand == 3 || grammatik_zustand == 4) {
 						if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-							ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixB[art], r, 4);
+							ergebnis = (int) io_GetCase(io_DirectivePrefixB[art], r, 4);
 						}
 						else {
-							ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixB[art], r, 8);
+							ergebnis = (int) io_GetCase(io_DirectivePrefixB[art], r, 8);
 						}
 						if (e <= -1) {
 							sprintf(zwischen_buf, "%s %s", ergebnis, eingabe_zeiger);
 						}
 						else {
-							k = io_CopyTrailingDigits(haupt_buf, e, slot198);
+							k = io_GetDigitString(haupt_buf, e, slot198);
 							sprintf(zwischen_buf, "%s %s %s", ergebnis, slot198, eingabe_zeiger);
 							k = i - k;
 						}
@@ -1722,16 +1682,16 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 					if (grammatik_zustand == 5 || grammatik_zustand == 6) {
 						if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-							ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixE[art], r, 4);
+							ergebnis = (int) io_GetCase(io_DirectivePrefixE[art], r, 4);
 						}
 						else {
-							ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixE[art], r, 8);
+							ergebnis = (int) io_GetCase(io_DirectivePrefixE[art], r, 8);
 						}
 						if (e <= -1) {
 							sprintf(zwischen_buf, "%s %s", ergebnis, eingabe_zeiger);
 						}
 						else {
-							k = io_CopyTrailingDigits(haupt_buf, e, slot218);
+							k = io_GetDigitString(haupt_buf, e, slot218);
 							sprintf(zwischen_buf, "%s %s %s", ergebnis, slot218, eingabe_zeiger);
 							k = i - k;
 						}
@@ -1852,7 +1812,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				entity = (*(int*) ((arg_cursor += sizeof(int)) - sizeof(int)));
 				strcpy(
 					zwischen_buf,
-					io_SelectDelimitedString(
+					io_GetCase(
 						(
 							(char**) ((char*) txt_TextTable.txt_TextEntries + 0x26a0)
 						)[*(unsigned short*) (((int) gm_TownBaseBlock.gm_TownTable + 0x54) + entity * 189 * 4) * 2],
@@ -1960,7 +1920,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 			case 'N':
 				i++;
 				if (r != -1 && haupt_buf[i - 3] == '%' && haupt_buf[i - 2] != '$') {
-					gm_FormatEntityTitleAndName(
+					io_SpielerName(
 						(*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))),
 						r,
 						haupt_buf[i] - '0',
@@ -2011,7 +1971,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				else {
 					k = 3;
 				}
-				wort = io_SelectDelimitedString(wort, r, 4);
+				wort = io_GetCase(wort, r, 4);
 				if (wort == 0) {
 					wort = txt_TextTable.txt_TextEntries[j];
 				}
@@ -2041,12 +2001,12 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						}
 					}
 					if (grammatik_zustand == 1 || grammatik_zustand == 2) {
-						eintrag = (int) io_SelectDelimitedString(io_DirectivePrefixU[art], r, 4);
+						eintrag = (int) io_GetCase(io_DirectivePrefixU[art], r, 4);
 						if (e <= -1) {
 							sprintf(zwischen_buf, "%s %s", eintrag, slot98);
 						}
 						else {
-							k = io_CopyTrailingDigits(haupt_buf, e, slot1d8);
+							k = io_GetDigitString(haupt_buf, e, slot1d8);
 							sprintf(zwischen_buf, "%s %s %s", eintrag, slot1d8, slot98);
 							k = i - k;
 						}
@@ -2055,12 +2015,12 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						}
 					}
 					if (grammatik_zustand == 3 || grammatik_zustand == 4) {
-						eintrag = (int) io_SelectDelimitedString(io_DirectivePrefixB[art], r, 4);
+						eintrag = (int) io_GetCase(io_DirectivePrefixB[art], r, 4);
 						if (e <= -1) {
 							sprintf(zwischen_buf, "%s %s", eintrag, slot98);
 						}
 						else {
-							k = io_CopyTrailingDigits(haupt_buf, e, slot118);
+							k = io_GetDigitString(haupt_buf, e, slot118);
 							sprintf(zwischen_buf, "%s %s %s", eintrag, slot118, slot98);
 							k = i - k;
 						}
@@ -2069,12 +2029,12 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						}
 					}
 					if (grammatik_zustand == 5 || grammatik_zustand == 6) {
-						eintrag = (int) io_SelectDelimitedString(io_DirectivePrefixE[art], r, 4);
+						eintrag = (int) io_GetCase(io_DirectivePrefixE[art], r, 4);
 						if (e <= -1) {
 							sprintf(zwischen_buf, "%s %s", eintrag, slot98);
 						}
 						else {
-							k = io_CopyTrailingDigits(haupt_buf, e, slot158);
+							k = io_GetDigitString(haupt_buf, e, slot158);
 							sprintf(zwischen_buf, "%s %s %s", eintrag, slot158, slot98);
 							k = i - k;
 						}
@@ -2123,7 +2083,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						}
 					}
 					else {
-						ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
+						err_Inform("io_Text(): Missing Random-Text (e.g. {r1})...");
 					}
 				}
 				break;
@@ -2146,7 +2106,7 @@ done:
 }
 
 /* ADDRESS: GOLDTL 0x0051c840 */
-int d2_AppendPlaceholderMarkup(int text_id)
+int io_TextFake(int text_id)
 {
 	char zahl_buf[0xc];
 	int grammatik_zustand;
@@ -2272,16 +2232,16 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 1 || grammatik_zustand == 2) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								praefix = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 4);
+								praefix = io_GetCase(io_DirectivePrefixU[0], r, 4);
 							}
 							else {
-								praefix = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
+								praefix = io_GetCase(io_DirectivePrefixU[0], r, 8);
 							}
 							if (e <= -1) {
 								sprintf(zwischen_buf, "%s %s", praefix, muster);
 							}
 							else {
-								k = io_CopyTrailingDigits(haupt_buf, e, slot_u);
+								k = io_GetDigitString(haupt_buf, e, slot_u);
 								sprintf(zwischen_buf, "%s %s %s", praefix, slot_u, muster);
 								k = i - k;
 							}
@@ -2291,16 +2251,16 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 3 || grammatik_zustand == 4) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								praefix = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 4);
+								praefix = io_GetCase(io_DirectivePrefixB[0], r, 4);
 							}
 							else {
-								praefix = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
+								praefix = io_GetCase(io_DirectivePrefixB[0], r, 8);
 							}
 							if (e <= -1) {
 								sprintf(zwischen_buf, "%s %s", praefix, muster);
 							}
 							else {
-								k = io_CopyTrailingDigits(haupt_buf, e, slot_b);
+								k = io_GetDigitString(haupt_buf, e, slot_b);
 								sprintf(zwischen_buf, "%s %s %s", praefix, slot_b, muster);
 								k = i - k;
 							}
@@ -2310,16 +2270,16 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 5 || grammatik_zustand == 6) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								praefix = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 4);
+								praefix = io_GetCase(io_DirectivePrefixE[0], r, 4);
 							}
 							else {
-								praefix = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
+								praefix = io_GetCase(io_DirectivePrefixE[0], r, 8);
 							}
 							if (e <= -1) {
 								sprintf(zwischen_buf, "%s %s", praefix, muster);
 							}
 							else {
-								k = io_CopyTrailingDigits(haupt_buf, e, slot_e);
+								k = io_GetDigitString(haupt_buf, e, slot_e);
 								sprintf(zwischen_buf, "%s %s %s", praefix, slot_e, muster);
 								k = i - k;
 							}
@@ -2369,7 +2329,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					i++;
 					break;
 				case 'w':
-					strcpy(zwischen_buf, io_SelectDelimitedString(txt_TextTable.txt_TextEntries[2596], 1, 8));
+					strcpy(zwischen_buf, io_GetCase(txt_TextTable.txt_TextEntries[2596], 1, 8));
 					memmove((haupt_buf + (i + strlen(zwischen_buf) - 1)), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					break;
@@ -2378,7 +2338,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					if (c == 'i' || c == 'c' || c == 'b' || c == 'a' || c == 'n' || c == 't') {
 						if ((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
 								.icon_count > 0x40) {
-							ReportMessage("io_Text(): too many icons before redraw!");
+							err_Inform("io_Text(): too many icons before redraw!");
 							i += 2;
 							break;
 						}
@@ -2688,7 +2648,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 							}
 						}
 						else {
-							ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
+							err_Inform("io_Text(): Missing Random-Text (e.g. {r1})...");
 						}
 					}
 					break;
@@ -2714,7 +2674,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						art = text_RecordTables.txt_EntryVariantKinds[j];
 					}
 					if (r != -1) {
-						wort = io_SelectDelimitedString(wort, r, 4);
+						wort = io_GetCase(wort, r, 4);
 						i--;
 					}
 					if (wort == 0) {
@@ -2741,21 +2701,21 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					}
 					else {
 						if (grammatik_zustand == 1 || grammatik_zustand == 2) {
-							wort = io_SelectDelimitedString(io_DirectivePrefixU[art], r, 4);
+							wort = io_GetCase(io_DirectivePrefixU[art], r, 4);
 							sprintf(zwischen_buf, "%s %s", wort, name);
 							if (main_GetLanguage() == 0 && grammatik_zustand == 2) {
 								zwischen_buf[0] = toupper(zwischen_buf[0]);
 							}
 						}
 						if (grammatik_zustand == 3 || grammatik_zustand == 4) {
-							wort = io_SelectDelimitedString(io_DirectivePrefixB[art], r, 4);
+							wort = io_GetCase(io_DirectivePrefixB[art], r, 4);
 							sprintf(zwischen_buf, "%s %s", wort, name);
 							if (main_GetLanguage() == 0 && grammatik_zustand == 4) {
 								zwischen_buf[0] = toupper(zwischen_buf[0]);
 							}
 						}
 						if (grammatik_zustand == 5 || grammatik_zustand == 6) {
-							wort = io_SelectDelimitedString(io_DirectivePrefixE[art], r, 4);
+							wort = io_GetCase(io_DirectivePrefixE[art], r, 4);
 							sprintf(zwischen_buf, "%s %s", wort, name);
 							if (main_GetLanguage() == 0 && grammatik_zustand == 6) {
 								zwischen_buf[0] = toupper(zwischen_buf[0]);

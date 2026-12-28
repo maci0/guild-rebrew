@@ -134,7 +134,7 @@ stateDiagram-v2
 | `d2_RunAmtsbewerbungDialog` | C source | EXACT | GOLDTL `0x005a96a0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunCreatePlayerWizard` | C source | EXACT | GOLDTL `0x005144a0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `d2_ShowCombatCommandForm` | C source | EXACT | GOLDTL `0x004cffe0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `d2_OpenJournalBook` | C source | EXACT | GOLD `0x0052f390` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_OpenBook` | C source | EXACT | GOLD `0x0052f390` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_AddDisplayCounter` | C source | EXACT | GOLDTL `0x00473690` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_UpdateAnimations` | C source | EXACT | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `d2_Open` | C source | EXACT | GOLDTL `0x004700a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |

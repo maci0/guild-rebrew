@@ -157,7 +157,7 @@ struct BUY_GOOD_MSG {
 };
 
 /* SIZE 0x8 */
-int amt_GetRoleTemplate(int idx, void* out);
+int amt_GetAmtProtByAmtType(int idx, void* out);
 void* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
@@ -190,10 +190,10 @@ void cm_SendCopyEntityData(char* msg);
 void cm_SendTraceEnd(char* s);
 void cm_RequestModifyHealth(int id, int k);
 int gm_HasActiveSpecialObject(void*, int);
-int amt_FindOfficeSlotByKey(int, void*);
+int amt_GetAmtInstById(int, void*);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
-OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
+OBJECT_INSTANCE* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2);
 void gm_ModifyHealth(int id, int v);
 int gm_AccumulateTyped2(void*);
 int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
@@ -242,7 +242,7 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 	else {
 		return 0;
 	}
-	if (amt_GetRoleTemplate(role_kind, &info) == 0) {
+	if (amt_GetAmtProtByAmtType(role_kind, &info) == 0) {
 		return 0;
 	}
 	n = amt_FindOfficeSlotsByKind(info.id, 6, recs);
@@ -287,7 +287,7 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 	for (tries = 6; tries != 0; i = (i + 1) % 6) {
 		p = list[i];
 		if (p != 0 && entity_id != p->entity_id) {
-			if (amt_GetRoleTemplate(p->x166, &other) == 0) {
+			if (amt_GetAmtProtByAmtType(p->x166, &other) == 0) {
 				return 0;
 			}
 			if (other.x8 > info.x8 && recs[i].status == 1) {
@@ -677,7 +677,7 @@ int ai_PreparePrivErpressung(int unused1, char* actor, int unused3, int unused4,
 	do {
 		if (d[i] >= 4) {
 			target = gm_LookupEntityRecordById(ids[i]);
-			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetRoleTemplate(target->f_166.u8, &info) &&
+			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetAmtProtByAmtType(target->f_166.u8, &info) &&
 				info.level >= 4) {
 				out[0] = 7;
 				*(int*) (out + 4) = target->entity_id.s32;
@@ -1279,7 +1279,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 /* ADDRESS: GOLDTL 0x004aa550 */
 /* ADDRESS: GOLDDETL 0x00498890 */
 /* ADDRESS: GOLDDE 0x004aa430 */
-int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)
+int aimp_ExecActivePrivs(unsigned short* actor, char* request, char* context)
 {
 	char privilege_label[0x40];
 	char privilege_query[0x220];
@@ -1637,7 +1637,7 @@ int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* ca
 	int k;
 
 	*unusedOut = 0;
-	if (amt_FindOfficeSlotByKey(officeKey, &info) == 0) {
+	if (amt_GetAmtInstById(officeKey, &info) == 0) {
 		return -1;
 	}
 	for (i = 0; i < 4; i++) {
@@ -1702,8 +1702,8 @@ int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* first_out, 
 		 building;
 		 building = gm_FindNextFilteredEntity()) {
 		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[building->type.u8].level > 1) {
-			room = gm_QueryEntities(building->object_list_head.s32, 1, 0, 0x120);
-			if (room && gm_QueryEntities(room->children, 1, 0, 0x12c) &&
+			room = gm_ff_Objekt(building->object_list_head.s32, 1, 0, 0x120);
+			if (room && gm_ff_Objekt(room->children, 1, 0, 0x12c) &&
 				!((HE_ACTION_RECORD * (*)(int, int, int, int, int) )
 					  he_StartHandlungSearch)(2, 0, 0x74, 3, building->entity_id.s32)) {
 				first_out->type = 4;
@@ -1812,8 +1812,8 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 				do {
 					if (*(unsigned short*) (ent + 0x27) != 0xffff && *(unsigned short*) (ent + 0x27) != *subject &&
 						((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*ent].level > 1 &&
-						(obj = (unsigned char*) gm_QueryEntities(*(unsigned int*) (ent + 0x5d), 1, 0, 0x120)) != 0 &&
-						(obj = (unsigned char*) gm_QueryEntities(*(unsigned int*) (obj + 0x14), 1, 0, 300)) != 0) {
+						(obj = (unsigned char*) gm_ff_Objekt(*(unsigned int*) (ent + 0x5d), 1, 0, 0x120)) != 0 &&
+						(obj = (unsigned char*) gm_ff_Objekt(*(unsigned int*) (obj + 0x14), 1, 0, 300)) != 0) {
 						found[n * 2] = (int) ent;
 						found[n * 2 + 1] = (int) obj;
 						n++;
@@ -1837,7 +1837,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 								&out1
 							) != 0 &&
 							!((float) total * 0.05f < (float) val)) {
-							amt_GetRoleTemplate(
+							amt_GetAmtProtByAmtType(
 								*(unsigned char*) ((out2 & 0xffff) * 0x21c +
 												   ((int) ((char*) &gm_ClockTimestampNow + 0x4) + 0x202)),
 								&rec
@@ -1873,7 +1873,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 /* ADDRESS: GOLDTL 0x004ab3e0 */
 /* ADDRESS: GOLDDETL 0x00499720 */
 /* ADDRESS: GOLDDE 0x004ab2c0 */
-int ai_RequestBuyGood(char* actor, char* good, char* target)
+int aip_ExecDunkleEcke(char* actor, char* good, char* target)
 {
 	struct BUY_GOOD_MSG msg;
 	BUILDING_RECORD* found;
@@ -1884,11 +1884,11 @@ int ai_RequestBuyGood(char* actor, char* good, char* target)
 	if (found == 0) {
 		return 0;
 	}
-	entry = (char*) gm_QueryEntities(found->object_list_head.s32, 1, 0, 0x120);
+	entry = (char*) gm_ff_Objekt(found->object_list_head.s32, 1, 0, 0x120);
 	if (entry == 0) {
 		return 0;
 	}
-	entry = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, 0x12c);
+	entry = (char*) gm_ff_Objekt(((OBJECT_INSTANCE*) entry)->children, 1, 0, 0x12c);
 	if (entry == 0) {
 		return 0;
 	}

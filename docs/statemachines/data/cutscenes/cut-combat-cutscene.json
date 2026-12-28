@@ -264,7 +264,7 @@
       "to": "start-dialog",
       "event": "advance",
       "calls": [
-        "d3_BlendSceneLightingPreset",
+        "d3_SetLightSet",
         "d3_UpdateDaylightPhase",
         "cut_RunCombatStartDialog"
       ],
@@ -276,7 +276,7 @@
       "to": "round1",
       "event": "advance",
       "calls": [
-        "cut_SetRandSeed",
+        "cut_randseed",
         "cut_RefreshCombatContextCharacters",
         "cut_RunTurnRound"
       ],
@@ -326,8 +326,8 @@
       "guard": "plundered != 0 && raider_is_human",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
-        "io_FormatTextBuffer",
+        "gm_ff_Objekt",
+        "io_sprintf",
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatCutscene:88",
@@ -353,8 +353,8 @@
         "outcome = 3"
       ],
       "calls": [
-        "msx_StopAmbientTrack",
-        "evt_LoadGfxScript",
+        "msx_StopAmbient",
+        "evt_OpenScript",
         "evt_RunScript",
         "evt_WaitAndCancelScript",
         "cut_CleanupCombatScene"

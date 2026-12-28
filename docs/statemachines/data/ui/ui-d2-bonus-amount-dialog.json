@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local player, 0x140, town) result."
+      "doc": "sv_CompareSpielerWaehrung(local player, 0x140, town) result."
     },
     {
       "name": "slider",
@@ -107,7 +107,7 @@
         "ret = 0"
       ],
       "calls": [
-        "gm_CheckEntityStock"
+        "sv_CompareSpielerWaehrung"
       ],
       "doc": "The game calls the function, which starts this dialog.",
       "src": "d2_RunBonusAmountDialog:10"
@@ -116,7 +116,7 @@
       "from": "check",
       "to": "cancelled",
       "guard": "!can_pay",
-      "doc": "The player holds less than 0x140 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned.",
+      "doc": "The player holds less than 0x140 of the town currency. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned.",
       "src": "d2_RunBonusAmountDialog:11"
     },
     {
@@ -139,7 +139,7 @@
         "ret = slider"
       ],
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "d2_GetControlValue",
         "d2_DestroyForm"
       ],

@@ -73,7 +73,7 @@ stateDiagram-v2
 | 1 | Open form | automatic |  | Who answers | A computer aggressor never backs out. |  | `d2_LoadForm` `gm_StartFilteredEntitySearch` `cut_GetBuildingCombatType` | `cut_RunCombatStartDialog:106` |
 | 2 | Aggressor confirms | accept |  | Who answers | The aggressor wants to fight. | `answer = 1` |  | `cut_RunCombatStartDialog:93` |
 | 3 | Aggressor confirms | decline |  | Called off | The aggressor backs out; the fight is marked resolved. | `resolved = 1`<br>`answer = 0` |  | `cut_RunCombatStartDialog:97` |
-| 4 | Who answers | automatic | `(flags & 1) && victim_human` | Victim's escape page | A raided human cart owner may try to escape. |  | `gm_QueryEntities` `gm_SearchTable67` `gm_GetScaledEntitySkill` `d2_DrawPartyStoreItems` `gm_FindRecordById` `gm_CalcEntityInventoryStats` `gm_GetSeasonPrice` `d2_SetSlotVisibility` | `cut_RunCombatStartDialog:106` |
+| 4 | Who answers | automatic | `(flags & 1) && victim_human` | Victim's escape page | A raided human cart owner may try to escape. |  | `gm_ff_Objekt` `gm_SearchTable67` `gm_GetScaledEntitySkill` `d2_DrawPartyStoreItems` `gm_FindRecordById` `gm_CalcEntityInventoryStats` `gm_GetSeasonPrice` `d2_SetSlotVisibility` | `cut_RunCombatStartDialog:106` |
 | 5 | Who answers | automatic | `flags & 1` | Computer victim decides | A raided computer cart owner decides by dice. |  | `gm_RandomMod` | `cut_RunCombatStartDialog:249` |
 | 6 | Who answers | automatic |  | Fight | Building attacks and ambushes have no escape choice. |  | `d2_DestroyForm` | `cut_RunCombatStartDialog:294` |
 | 7 | Victim's escape page | pay10 |  | Escape roll | The victim drops a tenth of the goods. | `offer = 10` |  | `cut_RunCombatStartDialog:214` |
@@ -85,8 +85,8 @@ stateDiagram-v2
 | 13 | Computer victim decides | automatic | `(escorts == 0 \|\| ai_roll5 > escort_level) && ai_roll4 == 1` | Escape roll | Same test, roll 1: drop 90 percent. | `offer = 90` |  | `cut_RunCombatStartDialog:269` |
 | 14 | Computer victim decides | automatic | `escorts == 0 \|\| ai_roll5 > escort_level` | Escape roll | Same test, roll 2 or 3: drop 50 percent. | `offer = 50` |  | `cut_RunCombatStartDialog:272` |
 | 15 | Computer victim decides | automatic |  | Fight | The computer owner trusts its escort and fights. | `answer = 1` |  | `cut_RunCombatStartDialog:263` |
-| 16 | Escape roll | automatic | `accept_roll + 10 <= offer` | Escaped | The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 "The escape is successful!". | `resolved = 1`<br>`plundered = 1`<br>`answer = 0` | `gm_RandomMod` `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `d2_ShowMessageBox` `cut_PlunderBuildingCarts` | `cut_RunCombatStartDialog:222` |
-| 17 | Escape roll | automatic |  | Fight | The escape fails and the fight follows. A human victim reads 0x1143 "The load is too heavy!"; for a computer victim the amount is set to -1. | `answer = 1`<br>`plundered = victim_human ? 0 : -1` | `gm_RandomMod` `io_FormatTextBuffer` `d2_ShowMessageBox` | `cut_RunCombatStartDialog:237` |
+| 16 | Escape roll | automatic | `accept_roll + 10 <= offer` | Escaped | The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 "The escape is successful!". | `resolved = 1`<br>`plundered = 1`<br>`answer = 0` | `gm_RandomMod` `gm_StartFilteredEntitySearch` `io_sprintf` `d2_ShowMessageBox` `cut_PlunderBuildingCarts` | `cut_RunCombatStartDialog:222` |
+| 17 | Escape roll | automatic |  | Fight | The escape fails and the fight follows. A human victim reads 0x1143 "The load is too heavy!"; for a computer victim the amount is set to -1. | `answer = 1`<br>`plundered = victim_human ? 0 : -1` | `gm_RandomMod` `io_sprintf` `d2_ShowMessageBox` | `cut_RunCombatStartDialog:237` |
 
 ## Events
 

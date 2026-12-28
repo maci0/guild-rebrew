@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-floor-chunk-lod-smoothing.json`](../../data/en
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md) / [Floor chunk LOD step with hysteresis](d3-floor-chunk-lod.md)
 
-GOLD d3_UpdateFloorChunkLods runs two passes over the 8 by 8 chunks. Pass one tests each chunk against the frustum. Pass two selects the LOD step of visible chunks, replaces a 4 next to a 1 (or the reverse) by 2, applies the minimum step of the floor render mode and reports whether any chunk changed.
+GOLD d3fl_DetermineLOD runs two passes over the 8 by 8 chunks. Pass one tests each chunk against the frustum. Pass two selects the LOD step of visible chunks, replaces a 4 next to a 1 (or the reverse) by 2, applies the minimum step of the floor render mode and reports whether any chunk changed.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-floor-chunk-lod-smoothing)
 
@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | chunk | `outside \|\| sel == 0` | Not drawn | The chunk lies outside the camera view or has no data: it is not drawn this frame. | `lod = 0`<br>`changed = changed \|\| old != 0` | `d3_BuildFloorChunkBounds` `d3_TestBoxAgainstFrustum` | `0x00443847` |
-| 1 | any state | chunk | `(sel == 4 && left == 1) \|\| (sel == 1 && left == 4)` | Drawn | The chunk would be two detail steps from its left neighbour. It gets the middle step so no cracks open in the terrain between them. | `lod = max(2, 1 << mode)`<br>`changed = changed \|\| old != lod` | `d3_SelectFloorChunkLod` | `0x00443960` |
-| 2 | any state | chunk | `(sel == 4 && up == 1) \|\| (sel == 1 && up == 4)` | Drawn | The same rule against the neighbour in the row above: a 4 next to a 1 becomes a 2. | `lod = max(2, 1 << mode)`<br>`changed = changed \|\| old != lod` | `d3_SelectFloorChunkLod` | `0x00443987` |
-| 3 | any state | chunk |  | Drawn | The chunk draws at the selected step, but never finer than the graphics detail setting allows. | `lod = max(sel, 1 << mode)`<br>`changed = changed \|\| old != lod` | `d3_SelectFloorChunkLod` | `0x004439a4` |
+| 0 | any state | chunk | `outside \|\| sel == 0` | Not drawn | The chunk lies outside the camera view or has no data: it is not drawn this frame. | `lod = 0`<br>`changed = changed \|\| old != 0` | `d3fl_GetTileBBox` `d3_IsBBoxVisible` | `0x00443847` |
+| 1 | any state | chunk | `(sel == 4 && left == 1) \|\| (sel == 1 && left == 4)` | Drawn | The chunk would be two detail steps from its left neighbour. It gets the middle step so no cracks open in the terrain between them. | `lod = max(2, 1 << mode)`<br>`changed = changed \|\| old != lod` | `rd2s` | `0x00443960` |
+| 2 | any state | chunk | `(sel == 4 && up == 1) \|\| (sel == 1 && up == 4)` | Drawn | The same rule against the neighbour in the row above: a 4 next to a 1 becomes a 2. | `lod = max(2, 1 << mode)`<br>`changed = changed \|\| old != lod` | `rd2s` | `0x00443987` |
+| 3 | any state | chunk |  | Drawn | The chunk draws at the selected step, but never finer than the graphics detail setting allows. | `lod = max(sel, 1 << mode)`<br>`changed = changed \|\| old != lod` | `rd2s` | `0x004439a4` |
 
 ## Events
 
@@ -55,8 +55,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `outside` | input | bool | 0 |  | Bit 0x40 of the frustum mask from d3_TestBoxAgainstFrustum. |
-| `sel` | input | int | 1 | 0 = 0, 1 = 1, 2 = 2, 4 = 4 | Step returned by d3_SelectFloorChunkLod. |
+| `outside` | input | bool | 0 |  | Bit 0x40 of the frustum mask from d3_IsBBoxVisible. |
+| `sel` | input | int | 1 | 0 = 0, 1 = 1, 2 = 2, 4 = 4 | Step returned by rd2s. |
 | `left` | input | int | 1 | 0..4 | Step of the previous chunk in the row (0 for the first column). |
 | `up` | input | int | 1 | 0..4 | Step of the chunk in the previous row (0 for the first row). |
 | `mode` | input | int | 0 | 0..2 | Low nibble of chunkRenderModeFlags. |
@@ -68,10 +68,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateFloorChunkLods` | native disassembly | RELOC | GOLD `0x004437f0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3fl_DetermineLOD` | native disassembly | RELOC | GOLD `0x004437f0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Notes
 
 - GOLD only; everything here was read from Europa1400Gold.exe 0x004437f0 to 0x004439dd.
-- Pass one also stores the frustum mask at +0x12, the averaged chunk centre and its squared distance, and counts visible chunks; the sum of squared distances and the count are passed to d3_SelectFloorChunkLod as its third and fourth arguments.
+- Pass one also stores the frustum mask at +0x12, the averaged chunk centre and its squared distance, and counts visible chunks; the sum of squared distances and the count are passed to rd2s as its third and fourth arguments.
 - GOLDTL splits this work between d3_UpdateFloorVisibility (visible byte, centre, distance) and code not covered by this machine.

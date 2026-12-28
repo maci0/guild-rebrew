@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 803 388" width="803" height="388" role="img" aria-labelledby="t d" data-machine="script-variable-assignment" data-key="985581dfce19" data-body="0 74 803 314">
-<title id="t">Script variable statement</title><desc id="d">evt_ParseVariableAssignment handles a statement that starts with a variable name. An optional index in square brackets selects an array element, then the delimiter decides: = assigns an expression, ++ adds one, -- subtracts one.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 803 388" width="803" height="388" role="img" aria-labelledby="t d" data-machine="script-variable-assignment" data-key="701e6c7f6763" data-body="0 74 803 314">
+<title id="t">Script variable statement</title><desc id="d">evt_ProcessSymbol handles a statement that starts with a variable name. An optional index in square brackets selects an array element, then the delimiter decides: = assigns an expression, ++ adds one, -- subtracts one.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

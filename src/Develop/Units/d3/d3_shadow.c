@@ -624,7 +624,7 @@ extern unsigned int d3s_ShadowGridSize;
 extern void* d3s_BuildingPolyBuffer;
 extern char* d3_FlaggedObjects[];
 extern int d3_FlaggedObjectCount;
-extern int* d3_InteriorSupermap;
+extern int* shadow_supermap;
 extern void* d3s_BuildingPointBuffer;
 extern void* g_633448;
 extern char d3s_ShadowsInitialized;
@@ -637,23 +637,23 @@ void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 int d3_DisposeObject(int);
 #else
 void d3_DisposeObject(char*);
-void d3_TraverseSceneObjects(int, int, int, int);
+void d3_EnumObjectsUniverseNoUserData(int, int, int, int);
 long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int, int, int, void**);
 
 #endif
 extern float d3_UnitAxisVectors[3];
-void d3_UpdateObjectCameraTransform(char*, char*, int);
-void d3_TransformPoint(char*, void*, void*);
-void d3_TransformDirection(char*, float*, D3_SHADOW_PROJ_VEC4*);
-unsigned char d3_TestBoxAgainstFrustum(float*, int, int);
+void d3_UpdateObjectMatrices(char*, char*, int);
+void d3r_World(char*, void*, void*);
+void d3r_WorldNormal(char*, float*, D3_SHADOW_PROJ_VEC4*);
+unsigned char d3_IsBBoxVisible(float*, int, int);
 extern int d3s_ShadowsDrawn;
 extern void* dd_LockedPixels;
 extern unsigned char d3_HardwareRendering;
 
 #if defined(REBREW_GOLD)
-void dd_FillSurfaceRect(int surf, int a, int b);
-int d3_LockSurface(unsigned int surf, int flags);
-void d3_BuildTextureMipMaps(unsigned int surf, int a);
+void dd_ClearSurface(int surf, int a, int b);
+int dd_LockSurfaceFlags(unsigned int surf, int flags);
+void d3d_SetMipMaps(unsigned int surf, int a);
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size);
 #else
 D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
@@ -666,8 +666,8 @@ void d3_LoadTextureSurface(D3_SHADOW_MAP_TEX* texture);
 #endif
 
 #if defined(REBREW_GOLD)
-int d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
-int d3_CollectFlaggedObjectCallback();
+int d3_EnumObjectsUniverse(int scene, int node, int flags, int callback, int context);
+int d3s_FillSLightHelper();
 #else
 int d3_BuildShadowPatchFromHeightGrid(
 	void* vb,
@@ -688,19 +688,19 @@ void __stdcall D3DXMatrixMultiply(float* out, float* a, float* b);
 void __stdcall D3DXMatrixTranslation(float* out, float x, float y, float z);
 void __stdcall D3DXMatrixRotationX(float* out, float angle);
 void __stdcall D3DXMatrixOrthoOffCenterLH(float* out, float l, float r, float b, float t, float zn, float zf);
-char d3_ClearMatchingAuxSlot(char* this, int id);
+char d3s_RemoveLightHelper(char* this, int id);
 #endif
 
 #if defined(REBREW_GOLD)
-float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx);
+float GetShadowLevel(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx);
 #else
-float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx);
+float GetShadowLevel(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx);
 #endif
 
 #if defined(REBREW_GOLD)
-char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid);
+char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid);
 #else
-char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid, char* target);
+char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid, char* target);
 char d3_SubmitShadowPatch(void* obj, void* map);
 int d3_BuildShadowPatchFromMap(
 	void* vb,
@@ -725,10 +725,10 @@ void d3_RenderProjectedShadow(
 void d3_DrawObjectShadowPatches(char* o);
 #endif
 
-const float d3_ShadowSizeThresholds[2] = {60.0f, 200.0f};
+const float d3s_size_table[2] = {60.0f, 200.0f};
 #if defined(REBREW_GOLD)
 /* black and white */
-const unsigned char d3_ShadowPalette[6] = {0, 0, 0, 0xff, 0xff, 0xff};
+const unsigned char d3s_pal[6] = {0, 0, 0, 0xff, 0xff, 0xff};
 #endif
 unsigned int d3s_ShadowCacheCapacity = 0;
 unsigned int d3s_ShadowCacheSlotSize = 0;
@@ -801,14 +801,14 @@ void d3s_FreeCache(void)
 	p = *(void**) &d3s_ShadowCacheEntries;
 	*(int*) &d3s_ShadowCacheSlotSize = 0;
 	*(int*) &d3s_ShadowCacheCapacity = 0;
-	m_FreeTracked(p);
+	m_free_debug(p);
 	*(int*) &d3s_ShadowCacheEntries = 0;
 }
 /* ADDRESS: GOLD 0x0045abb0 */
 /* ADDRESS: GOLDTL 0x00456590 */
 /* ADDRESS: GOLDDETL 0x0044bd50 */
 /* ADDRESS: GOLDDE 0x0045abc0 */
-int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int x8)
+int d3s_CacheReturn(Tex* t, int* owner, char flag, unsigned int id, int x8)
 {
 	Col c;
 
@@ -841,7 +841,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 		c.a = 0x7f;
 #endif
 #if defined(REBREW_GOLD)
-		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, (int) d3_ShadowPalette, flag);
+		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, (int) d3s_pal, flag);
 #else
 		t->h = d3_CreateTexture("*shadow", id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
 #endif
@@ -853,7 +853,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 /* ADDRESS: GOLDTL 0x00456630 */
 /* ADDRESS: GOLDDETL 0x0044bdf0 */
 /* ADDRESS: GOLDDE 0x0045ac60 */
-int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused)
+int d3s_CacheGet(int a, char b, unsigned int key, unsigned int stamp, int unused)
 {
 	D3_SHADOW_TEX_CACHE_SLOT* s;
 	D3_SHADOW_TEX_CACHE_SLOT* best;
@@ -869,11 +869,11 @@ int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int 
 			best = s;
 		}
 		if (s->key == 0) {
-			return d3_BindShadowMapTexture((Tex*) s, (int*) a, b, key, stamp);
+			return d3s_CacheReturn((Tex*) s, (int*) a, b, key, stamp);
 		}
 	}
 	if (best != 0 && stamp - bs > d3s_ShadowCacheSlotSize) {
-		return d3_BindShadowMapTexture((Tex*) best, (int*) a, b, key, stamp);
+		return d3s_CacheReturn((Tex*) best, (int*) a, b, key, stamp);
 	}
 	best = 0;
 	bs = stamp;
@@ -885,7 +885,7 @@ int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int 
 		}
 	}
 	if (best != 0 && stamp - bs > 1) {
-		return d3_BindShadowMapTexture((Tex*) best, (int*) a, b, key, stamp);
+		return d3s_CacheReturn((Tex*) best, (int*) a, b, key, stamp);
 	}
 	return 0;
 }
@@ -893,7 +893,7 @@ int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045ad70 */
 /* ADDRESS: GOLDDE 0x0045ad80 */
-void d3_InitShadowSystem(
+void d3s_Init(
 	unsigned int minSize,
 	unsigned int maxSize,
 	int cacheCount,
@@ -938,22 +938,22 @@ void d3_InitShadowSystem(
 
 /* ADDRESS: GOLD 0x0045aed0 */
 /* ADDRESS: GOLDDE 0x0045aee0 */
-void d3_ShutdownShadowSystem(void)
+void d3s_Done(void)
 {
 	d3_shadow_Globals.d3_ShadowMaxTextureSize = 0;
 	d3_ShadowTextureSize = 0;
 	d3s_ShadowGridSize = 0;
 	d3s_ShadowCellCount = 0;
 	d3s_BuildingPolyCount = 0;
-	m_FreeTracked(d3s_BuildingPolyBuffer);
+	m_free_debug(d3s_BuildingPolyBuffer);
 	d3s_BuildingPolyBuffer = 0;
 	d3s_BuildingPointCount = 0;
-	m_FreeTracked(d3s_BuildingPointBuffer);
+	m_free_debug(d3s_BuildingPointBuffer);
 	d3s_BuildingPointBuffer = 0;
 	d3s_FreeCache();
-	if (d3_InteriorSupermap != 0) {
-		((void (*)(void*)) d3sm_Destroy)(d3_InteriorSupermap);
-		d3_InteriorSupermap = 0;
+	if (shadow_supermap != 0) {
+		((void (*)(void*)) d3sm_Destroy)(shadow_supermap);
+		shadow_supermap = 0;
 	}
 }
 
@@ -961,7 +961,7 @@ void d3_ShutdownShadowSystem(void)
    Bit 7 of the subdivision map picks the diagonal of a cell. */
 /* ADDRESS: GOLD 0x0045af40 */
 /* ADDRESS: GOLDDE 0x0045af50 */
-char d3_BuildShadowLodMesh(
+char GenerateFloorShadow(
 	D3_FLOOR_GOLD* floor,
 	int* bounds,
 	ShadowDecalUv* uv,
@@ -1140,7 +1140,7 @@ char d3_BuildShadowLodMesh(
 /* bounds is x0, x1, z0, z1; every grid corner in it becomes a point, every cell two triangles */
 /* ADDRESS: GOLD 0x0045b500 */
 /* ADDRESS: GOLDDE 0x0045b510 */
-char d3_BuildShadowGridMesh(
+char GenerateSupermapShadow(
 	int* bounds,
 	int stride,
 	unsigned char* heights,
@@ -1253,7 +1253,7 @@ char d3_BuildShadowGridMesh(
 
 /* ADDRESS: GOLD 0x0045b8c0 */
 /* ADDRESS: GOLDDE 0x0045b8d0 */
-char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
+char GenerateShadowPolys(int* decal, D3_FLOOR_GOLD* floor)
 {
 	typedef struct ShadowDecal {
 		int tex;
@@ -1356,11 +1356,11 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 					if (floor != 0) {
 						lod = floor->floorCellSpan.s32;
 						if (mesh->vertCount + (w / lod + 1) * h + (h / lod + 1) * w + vertNeed < vertMax) {
-							ok = d3_BuildShadowLodMesh(floor, rect, &uv, mesh, tex, *(unsigned int*) c);
+							ok = GenerateFloorShadow(floor, rect, &uv, mesh, tex, *(unsigned int*) c);
 						}
 					}
 					else {
-						ok = d3_BuildShadowGridMesh(
+						ok = GenerateSupermapShadow(
 							rect,
 							gridSize,
 							heights,
@@ -1446,7 +1446,7 @@ char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 
 /* ADDRESS: GOLD 0x0045bcc0 */
 /* ADDRESS: GOLDDE 0x0045bcd0 */
-float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
+float GetShadowLevel(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 {
 	D3_SHADOW_OBJ* p;
 	D3_SHADOW_OV* ov;
@@ -1459,7 +1459,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 
 	res = 0.0f;
 	found = 0;
-	d3_TransformPoint((char*) o, &o->x4c, &pos);
+	d3r_World((char*) o, &o->x4c, &pos);
 	if (o->parent != 0) {
 		for (p = o->parent; p != 0; p = p->parent) {
 			if ((p->flags & 4) && p->ov != 0) {
@@ -1501,7 +1501,7 @@ done:
 
 /* ADDRESS: GOLD 0x0045be00 */
 /* ADDRESS: GOLDDE 0x0045be10 */
-void d3_RenderObjectShadowMap(
+void RecalcShadowTexture(
 	void* obj,
 	void* ctx,
 	unsigned int* meshBuf,
@@ -1530,13 +1530,13 @@ void d3_RenderObjectShadowMap(
 	decal[6] = ((int*) lightDir)[0];
 	decal[7] = ((int*) lightDir)[1];
 	decal[8] = ((int*) lightDir)[2];
-	planeY = ((float (*)(D3_SHADOW_OBJ*, D3_SHADOW_CTX*, void*)) d3_GetShadowPlaneHeight)(obj, ctx, lightObj);
+	planeY = ((float (*)(D3_SHADOW_OBJ*, D3_SHADOW_CTX*, void*)) GetShadowLevel)(obj, ctx, lightObj);
 	minZ = 1e+10f;
 	minX = 1e+10f;
 	maxZ = -1e+10f;
 	maxX = -1e+10f;
 	if (*(char*) &decal[0x1f] != 0) {
-		d3_TransformPoint(obj, (int*) ((char*) obj + 0x4c), pt);
+		d3r_World(obj, (int*) ((char*) obj + 0x4c), pt);
 		planeY += 3.0f;
 		minX = pt[0] - 16.0f;
 		maxX = pt[0] + 16.0f;
@@ -1685,26 +1685,26 @@ void d3_RenderObjectShadowMap(
 		v[5] = (v[2] - minZ) * scaleZ;
 	}
 	if (*(int*) (tex + 0x60) == 0 && d3_HardwareRendering != 0) {
-		((void (*)(int, int, char*)) d3_AcquireCachedSurface)(tex, 2, (char*) d3_ShadowPalette);
+		((void (*)(int, int, char*)) d3_AcquireCachedSurface)(tex, 2, (char*) d3s_pal);
 	}
 	if (*(int*) (tex + 0x60) != 0) {
-		dd_FillSurfaceRect(*(int*) (tex + 0x60), 0, 0);
-		*(int*) &dd_LockedPixels = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
+		dd_ClearSurface(*(int*) (tex + 0x60), 0, 0);
+		*(int*) &dd_LockedPixels = dd_LockSurfaceFlags(*(unsigned int*) (tex + 0x60), 0x20);
 		facePtr = (char*) meshBuf[1];
 		for (i = 0; i < (int) meshBuf[3]; i++, facePtr += 0x28) {
 			d3_RasterizeShadowTriangle(facePtr, *(unsigned char*) (tex + 0x7c), *(int*) (tex + 0x74));
 		}
-		((void (*)(unsigned int)) d3_UnlockSurface)(*(unsigned int*) (tex + 0x60));
+		((void (*)(unsigned int)) dd_UnlockSurface)(*(unsigned int*) (tex + 0x60));
 		*(int*) &dd_LockedPixels = 0;
 		if (*(char*) (decal[2] + 0x10) != 0) {
-			d3_BuildTextureMipMaps(*(unsigned int*) (tex + 0x60), 0);
+			d3d_SetMipMaps(*(unsigned int*) (tex + 0x60), 0);
 		}
 	}
 }
 
 /* ADDRESS: GOLD 0x0045c610 */
 /* ADDRESS: GOLDDE 0x0045c620 */
-char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid)
+char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid)
 {
 	D3_SHADOW_MAP_MASTER* m;
 	D3_SHADOW_MAP_ITEM* rec;
@@ -1776,7 +1776,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 					v = *(float*) ((char*) e + 0x1d8);
 					off = 0;
 					do {
-						if (v < *(float*) ((int) &d3_ShadowSizeThresholds + off)) {
+						if (v < *(float*) ((int) &d3s_size_table + off)) {
 							break;
 						}
 						off += 4;
@@ -1786,7 +1786,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 						lim = d3_shadow_Globals.d3_ShadowMaxTextureSize;
 					}
 				}
-				rec->f0 = (D3_SHADOW_MAP_TEX*) d3_AcquireCachedShadowTexture(
+				rec->f0 = (D3_SHADOW_MAP_TEX*) d3s_CacheGet(
 					(int) rec,
 					*(char*) &d3_shadow_Storage.d3_ShadowFormatFlag,
 					lim,
@@ -1810,19 +1810,19 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		if (m->f11f4 > 0 && m->f11f0 > 0) {
 			p1 = m->shadow_mesh;
 		}
-		d3_TransformPoint((char*) other, (float*) ((char*) other + 0x4c), vb);
+		d3r_World((char*) other, (float*) ((char*) other + 0x4c), vb);
 		if ((other->flags & NODE_DIRECTIONAL_LIGHT) != 0) {
 			tol = 0.01f;
-			((void (*)(char*, float*, float*)) d3_TransformDirection)((char*) other, d3_UnitAxisVectors, va);
+			((void (*)(char*, float*, float*)) d3r_WorldNormal)((char*) other, d3_UnitAxisVectors, va);
 		}
 		else {
 			tol = 1.0f;
-			d3_TransformPoint((char*) node, (float*) ((char*) node + 0x4c), vc);
+			d3r_World((char*) node, (float*) ((char*) node + 0x4c), vc);
 			va[0] = vc[0] - vb[0];
 			va[1] = vc[1] - vb[1];
 			va[2] = vc[2] - vb[2];
 		}
-		r = CompareVector3WithinTolerance(va, (float*) &rec->f1c, tol);
+		r = vCmp(va, (float*) &rec->f1c, tol);
 		b = (r != 0 && q->f4a0 == 0) ? 0 : 1;
 		if (grid != 0) {
 			unsigned char mx;
@@ -1860,9 +1860,9 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		}
 	submit:
 		((void (*)(char*, char*, char*, char*, float*, float*, char*, D3_SHADOW_MAP_ITEM*))
-			 d3_RenderObjectShadowMap)((char*) node, (char*) q, p1, grid, va, vb, (char*) other, rec);
+			 RecalcShadowTexture)((char*) node, (char*) q, p1, grid, va, vb, (char*) other, rec);
 	unchanged:
-		if (((char (*)(D3_SHADOW_MAP_ITEM*, int)) d3_SubmitShadowDecal)(rec, d3_CurrentFloor)) {
+		if (((char (*)(D3_SHADOW_MAP_ITEM*, int)) GenerateShadowPolys)(rec, d3_CurrentFloor)) {
 			((D3_SHADOW_MAP_NODE*) g_633448)->f210 |= 4;
 		}
 	}
@@ -1873,7 +1873,7 @@ end:
 /* Appends the object to the list when it is flagged; returns 0 once four are collected. */
 /* ADDRESS: GOLD 0x0045c9b0 */
 /* ADDRESS: GOLDDE 0x0045c9c0 */
-int d3_CollectFlaggedObjectCallback(char* object)
+int d3s_FillSLightHelper(char* object)
 {
 	if (object[0x211] & 4) {
 		d3_FlaggedObjects[d3_FlaggedObjectCount] = object;
@@ -1885,18 +1885,18 @@ int d3_CollectFlaggedObjectCallback(char* object)
 /* GOLD 0x0045c9b0, GOLDDE 0x0045c9c0 */
 /* ADDRESS: GOLD 0x0045c9e0 */
 /* ADDRESS: GOLDDE 0x0045c9f0 */
-void d3_CollectFlaggedObjects(void)
+void d3s_FillSLights(void)
 {
 	int self;
 
 	self = d3_ActiveScene;
 	d3_FlaggedObjectCount = 0;
-	d3_VisitSceneObjects(self, 0, 0x10, (int) d3_CollectFlaggedObjectCallback, 0);
+	d3_EnumObjectsUniverse(self, 0, 0x10, (int) d3s_FillSLightHelper, 0);
 }
 
 /* ADDRESS: GOLD 0x0045ca10 */
 /* ADDRESS: GOLDDE 0x0045ca20 */
-void d3_UpdateObjectShadowMaps(int obj)
+void d3s_CalculateHelper(int obj)
 {
 	unsigned int i;
 
@@ -1906,7 +1906,7 @@ void d3_UpdateObjectShadowMaps(int obj)
 	i = 0;
 	if (*(unsigned int*) &d3_FlaggedObjectCount > 0) {
 		do {
-			d3_UpdateNodeShadowMap(
+			CalculateShadow(
 				(D3_SHADOW_MAP_NODE*) obj,
 				(D3_SHADOW_MAP_NODE*) *(int*) (((int) d3_FlaggedObjects) + i * 4),
 				(char*) d3_CurrentFloor
@@ -2077,7 +2077,7 @@ second:
 
 /* ADDRESS: GOLDTL 0x00456b10 */
 /* ADDRESS: GOLDDETL 0x0044c2d0 */
-void d3_ReleaseMeshSlotTextures(void* s_ptr)
+void d3s_DeleteTexture(void* s_ptr)
 {
 	char* s = (char*) s_ptr;
 	int* p;
@@ -2107,13 +2107,13 @@ void d3_ReleaseMeshSlotTextures(void* s_ptr)
 
 /* ADDRESS: GOLDTL 0x00456b80 */
 /* ADDRESS: GOLDDETL 0x0044c340 */
-void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
+void d3s_DeleteAllTextures(D3_OBJECT* object)
 {
 	int i;
 	if (object->zusatz_flag && object->zeichendaten != 0) {
 		for (i = 0; i < 4; i++) {
 			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
-				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
+				d3s_DeleteTexture((char*) &object->zeichendaten->zusatz[i]);
 				object->zeichendaten->zusatz[i].objekt = 0;
 				object->zeichendaten->zusatz[i].unbekannt_a = 0;
 				object->zeichendaten->zusatz[i].unbekannt_b = 0;
@@ -2142,7 +2142,7 @@ void d3_ReleaseAllShadowTextures(void)
 /* ADDRESS: GOLDDETL 0x0044c420 */
 void d3_ResetSceneAuxSlots(void)
 {
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (int) d3_CleanupObjectAuxSlots);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (int) d3s_DeleteAllTextures);
 }
 
 /* ADDRESS: GOLDDETL 0x0044c440 */
@@ -2196,15 +2196,15 @@ void d3s_ReleaseCache(void)
 	(*(int*) &d3_shadow_Globals.d3_ShadowMaxTextureSize) = 0;
 	(*(int*) &d3_ShadowTextureSize) = 0;
 	d3s_FreeCache();
-	if (((int*) d3_InteriorSupermap) != 0) {
-		d3sm_Destroy((char*) d3_InteriorSupermap);
-		(*(int**) &d3_InteriorSupermap) = 0;
+	if (((int*) shadow_supermap) != 0) {
+		d3sm_Destroy((char*) shadow_supermap);
+		(*(int**) &shadow_supermap) = 0;
 	}
 }
 
 /* ADDRESS: GOLDTL 0x00456d50 */
 /* ADDRESS: GOLDDETL 0x0044c510 */
-char d3_ClearMatchingAuxSlot(char* this, int id)
+char d3s_RemoveLightHelper(char* this, int id)
 {
 	int i;
 
@@ -2212,7 +2212,7 @@ char d3_ClearMatchingAuxSlot(char* this, int id)
 		for (i = 0; i < 0x270; i += 0x9c) {
 			if (*(int*) (*(int*) (this + 0x1ec) + i + 0x1384) != 0 &&
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x138c) == id) {
-				d3_ReleaseMeshSlotTextures((void*) (*(int*) (this + 0x1ec) + i + 0x1384));
+				d3s_DeleteTexture((void*) (*(int*) (this + 0x1ec) + i + 0x1384));
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x138c) = 0;
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x13a0) = 0;
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x13a4) = 0;
@@ -2225,7 +2225,7 @@ char d3_ClearMatchingAuxSlot(char* this, int id)
 
 /* ADDRESS: GOLDTL 0x00456df0 */
 /* ADDRESS: GOLDDETL 0x0044c5b0 */
-void d3_ClearAuxSlotState(char* object)
+void d3s_Invalidate(char* object)
 {
 	int i;
 
@@ -2253,10 +2253,10 @@ void d3_BuildSceneShadows(void)
 		 ->vtbl->before_texture_stage_state[10])((d3_Direct3DDevice8), 0, 0);
 	if (d3_shadow_Storage.d3_ShadowRenderEnabled != 0) {
 		for (p = d3_VisibleObjectListHead; p != 0; p = *(char**) (p + 0x1f0)) {
-			d3_ProjectNodeShadows(p);
+			d3s_CalculateMaybeHelper(p);
 		}
 		for (p = d3_CulledObjectListHead; p != 0; p = *(char**) (p + 0x1f0)) {
-			d3_ProjectNodeShadows(p);
+			d3s_CalculateMaybeHelper(p);
 		}
 	}
 	((D3_SET_TRANSFORM_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
@@ -2269,7 +2269,7 @@ void d3_BuildSceneShadows(void)
 /* ADDRESS: GOLDDETL 0x0044c6b0 */
 /* ADDRESS: GOLD 0x0045ca50 */
 /* ADDRESS: GOLDDE 0x0045ca60 */
-void d3_ProjectNodeShadows(char* node)
+void d3s_CalculateMaybeHelper(char* node)
 {
 	D3_SHADOW_PROJ_VEC4 position;
 	D3_SHADOW_PROJ_VEC4 direction;
@@ -2289,7 +2289,7 @@ void d3_ProjectNodeShadows(char* node)
 
 	*(unsigned char*) (node + 0x213) &= 0xfd;
 	if (!(*(unsigned char*) (node + 0x212) & 0x80)) {
-		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
 	}
 	for (light_index = 0; light_index < *(unsigned int*) &d3_FlaggedObjectCount; light_index++) {
 		ctx = *(char**) (node + 0x1cc);
@@ -2297,9 +2297,9 @@ void d3_ProjectNodeShadows(char* node)
 		if (ctx == 0) {
 			break;
 		}
-		d3_TransformPoint(s, s + 0x4c, &position);
-		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
-		h = ((float (*)(char*, char*, char*)) d3_GetShadowPlaneHeight)(node, ctx, s);
+		d3r_World(s, s + 0x4c, &position);
+		d3r_WorldNormal(s, d3_UnitAxisVectors, &direction);
+		h = ((float (*)(char*, char*, char*)) GetShadowLevel)(node, ctx, s);
 		base = (*(float* (**)(char*, char*, char*) )(*(char**) (ctx + 0x10) + 0x1f4))(
 			node,
 			ctx,
@@ -2335,9 +2335,9 @@ void d3_ProjectNodeShadows(char* node)
 			q += 0x14;
 			i--;
 		} while (i != 0);
-		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
+		if (!(d3_IsBBoxVisible(base, 0, 0) & 0x40)) {
 			*(unsigned char*) (node + 0x213) |= 2;
-			((void (*)(char*, char*, int)) d3_UpdateNodeShadowMap)(node, s, d3_CurrentFloor);
+			((void (*)(char*, char*, int)) CalculateShadow)(node, s, d3_CurrentFloor);
 		}
 	}
 #else
@@ -2349,16 +2349,16 @@ void d3_ProjectNodeShadows(char* node)
 		return;
 	}
 	if (!(*(unsigned char*) (node + 0x216) & 0x20)) {
-		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x214) & 0x20) ? 0 : d3_ActiveCamera, 0);
+		d3_UpdateObjectMatrices(node, (*(unsigned char*) (node + 0x214) & 0x20) ? 0 : d3_ActiveCamera, 0);
 	}
 	for (s = d3_ShadowLightListHead; s != 0; s = *(char**) (s + 0x1f0)) {
 		ctx = *(char**) (node + 0x1cc);
 		if (ctx == 0) {
 			break;
 		}
-		d3_TransformPoint(s, s + 0x4c, &position);
-		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
-		h = ((float (*)(char*, char*, char*)) d3_GetShadowPlaneHeight)(node, ctx, s);
+		d3r_World(s, s + 0x4c, &position);
+		d3r_WorldNormal(s, d3_UnitAxisVectors, &direction);
+		h = ((float (*)(char*, char*, char*)) GetShadowLevel)(node, ctx, s);
 		base = ((D3_SHADOW_QUERY_API*) *(char**) (ctx + 0x318))->query(node, ctx, *(char**) (node + 0x1ec) + 8);
 		q = base;
 		i = 8;
@@ -2390,9 +2390,9 @@ void d3_ProjectNodeShadows(char* node)
 			q += 0x14;
 			i--;
 		} while (i != 0);
-		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
+		if (!(d3_IsBBoxVisible(base, 0, 0) & 0x40)) {
 			*(unsigned char*) (node + 0x216) |= 0x80;
-			((void (*)(char*, char*, int, float)) d3_UpdateNodeShadowMap)(node, s, d3_CurrentFloor, h);
+			((void (*)(char*, char*, int, float)) CalculateShadow)(node, s, d3_CurrentFloor, h);
 		}
 	}
 #endif
@@ -2401,7 +2401,7 @@ void d3_ProjectNodeShadows(char* node)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045cc80 */
 /* ADDRESS: GOLDDE 0x0045cc90 */
-void d3_ReleaseMeshSlotTextures(void* holder_ptr)
+void d3s_DeleteTexture(void* holder_ptr)
 {
 	int* holder = (int*) holder_ptr;
 	int* p;
@@ -2422,13 +2422,13 @@ void d3_ReleaseMeshSlotTextures(void* holder_ptr)
 
 /* ADDRESS: GOLD 0x0045ccc0 */
 /* ADDRESS: GOLDDE 0x0045ccd0 */
-void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
+void d3s_DeleteAllTextures(D3_OBJECT* object)
 {
 	int i;
 	if (object->zusatz_flag && object->zeichendaten != 0) {
 		for (i = 0; i < 4; i++) {
 			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
-				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
+				d3s_DeleteTexture((char*) &object->zeichendaten->zusatz[i]);
 				object->zeichendaten->zusatz[i].objekt = 0;
 				object->zeichendaten->zusatz[i].unbekannt_a = 0;
 				object->zeichendaten->zusatz[i].unbekannt_b = 0;
@@ -2440,7 +2440,7 @@ void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
 
 /* ADDRESS: GOLD 0x0045cd50 */
 /* ADDRESS: GOLDDE 0x0045cd60 */
-char d3_ClearMatchingAuxSlot(char* this, int id)
+char d3s_RemoveLightHelper(char* this, int id)
 {
 	int i;
 
@@ -2448,7 +2448,7 @@ char d3_ClearMatchingAuxSlot(char* this, int id)
 		for (i = 0; i < 0x200; i += 0x80) {
 			if (*(int*) (*(int*) (this + 0x1ec) + i + 0x754) != 0 &&
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x758) == id) {
-				d3_ReleaseMeshSlotTextures((int*) (*(int*) (this + 0x1ec) + i + 0x754));
+				d3s_DeleteTexture((int*) (*(int*) (this + 0x1ec) + i + 0x754));
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x758) = 0;
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x76c) = 0;
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x770) = 0;
@@ -2461,7 +2461,7 @@ char d3_ClearMatchingAuxSlot(char* this, int id)
 
 /* ADDRESS: GOLD 0x0045cdf0 */
 /* ADDRESS: GOLDDE 0x0045ce00 */
-void d3_ClearAuxSlotState(char* object)
+void d3s_Invalidate(char* object)
 {
 	int i;
 
@@ -2481,7 +2481,7 @@ void d3_ClearAuxSlotState(char* object)
 #else
 /* ADDRESS: GOLDTL 0x00457140 */
 /* ADDRESS: GOLDDETL 0x0044c900 */
-float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
+float GetShadowLevel(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 {
 	D3_SHADOW_H_OBJ* p;
 	D3_SHADOW_OVERLAY* ov;
@@ -2494,7 +2494,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 
 	res = 0.0f;
 	found = 0;
-	d3_TransformPoint((char*) node, &node->x4c, &pos);
+	d3r_World((char*) node, &node->x4c, &pos);
 	if (node->parent != 0) {
 		for (p = node->parent; p != 0; p = p->parent) {
 			if ((p->flags & 1) && p->ov != 0) {
@@ -2536,7 +2536,7 @@ done:
 
 /* ADDRESS: GOLDTL 0x00457290 */
 /* ADDRESS: GOLDDETL 0x0044ca50 */
-char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid, char* target)
+char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* grid, char* target)
 {
 	D3_SHADOW_MAP_MASTER* m;
 	D3_SHADOW_MAP_ITEM* rec;
@@ -2606,7 +2606,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 					v = *(float*) ((char*) e + 0x1d8);
 					off = 0;
 					do {
-						if (v < *(float*) ((int) &d3_ShadowSizeThresholds + off)) {
+						if (v < *(float*) ((int) &d3s_size_table + off)) {
 							break;
 						}
 						off += 4;
@@ -2616,7 +2616,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 						lim = *&d3_shadow_Globals.d3_ShadowMaxTextureSize;
 					}
 				}
-				rec->f0 = (D3_SHADOW_MAP_TEX*) d3_AcquireCachedShadowTexture(
+				rec->f0 = (D3_SHADOW_MAP_TEX*) d3s_CacheGet(
 					(int) rec,
 					*(char*) &d3_shadow_Storage.d3_ShadowFormatFlag,
 					lim,
@@ -2643,20 +2643,20 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		if (m->f11f4 > 0 && m->f11f0 > 0) {
 			p1 = m->shadow_mesh;
 		}
-		d3_TransformPoint((char*) other, (float*) ((char*) other + 0x4c), vb);
+		d3r_World((char*) other, (float*) ((char*) other + 0x4c), vb);
 		if ((other->flags & NODE_DIRECTIONAL_LIGHT) != 0) {
 			tol = 0.01f;
 			((void (*)(char*, float*, float*))
-				 d3_TransformDirection)((char*) other, (float*) &(*(char (*)[1]) d3_UnitAxisVectors), va);
+				 d3r_WorldNormal)((char*) other, (float*) &(*(char (*)[1]) d3_UnitAxisVectors), va);
 		}
 		else {
 			tol = 1.0f;
-			d3_TransformPoint((char*) node, (float*) ((char*) node + 0x4c), vc);
+			d3r_World((char*) node, (float*) ((char*) node + 0x4c), vc);
 			va[0] = vc[0] - vb[0];
 			va[1] = vc[1] - vb[1];
 			va[2] = vc[2] - vb[2];
 		}
-		r = CompareVector3WithinTolerance(va, (float*) &rec->f1c, tol);
+		r = vCmp(va, (float*) &rec->f1c, tol);
 		b = (r != 0 && q->f4a0 == 0) ? 0 : 1;
 		if (grid != 0) {
 			unsigned char mx;
@@ -3281,7 +3281,7 @@ void d3_RenderProjectedShadow(
 	maxz = -1.0e10f;
 	maxx = -1.0e10f;
 	if (*(unsigned char*) &rec[0x26] != 0) {
-		d3_TransformPoint(object, (float*) (object + 0x4c), d);
+		d3r_World(object, (float*) (object + 0x4c), d);
 		height = height + 5.0f;
 		minx = d[0] - 16.0f;
 		maxx = d[0] + 16.0f;
@@ -3384,25 +3384,25 @@ void d3_RenderProjectedShadow(
 				maxz = (float) rec[0x1b] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
 			}
 		}
-		else if (((float*) d3_InteriorSupermap) != 0 && *(unsigned char*) &rec[0x26] == 0) {
-			rec[0x18] = ((minx - ((float*) d3_InteriorSupermap)[0]) / ((float*) d3_InteriorSupermap)[4]);
-			rec[0x19] = ((maxx - ((float*) d3_InteriorSupermap)[0]) / ((float*) d3_InteriorSupermap)[4] + 1.0);
-			rec[0x1a] = ((maxz - ((float*) d3_InteriorSupermap)[2]) / ((float*) d3_InteriorSupermap)[6]);
-			rec[0x1b] = ((minz - ((float*) d3_InteriorSupermap)[2]) / ((float*) d3_InteriorSupermap)[6] + 1.0);
-			if (rec[0x18] < *(int*) &((float*) d3_InteriorSupermap)[8] && rec[0x19] > 0 &&
-				rec[0x1a] < *(int*) &((float*) d3_InteriorSupermap)[8] && rec[0x1b] > 0) {
-				rec[4] = *(int*) &((float*) d3_InteriorSupermap)[10];
-				rec[5] = *(int*) &((float*) d3_InteriorSupermap)[8];
-				rec[0xb] = *(int*) &((float*) d3_InteriorSupermap)[4];
-				rec[0xc] = *(int*) &((float*) d3_InteriorSupermap)[5];
-				rec[0xd] = *(int*) &((float*) d3_InteriorSupermap)[6];
-				rec[0xf] = *(int*) &((float*) d3_InteriorSupermap)[0];
-				rec[0x10] = *(int*) &((float*) d3_InteriorSupermap)[1];
-				rec[0x11] = *(int*) &((float*) d3_InteriorSupermap)[2];
-				minx = (float) rec[0x18] * ((float*) d3_InteriorSupermap)[4] + ((float*) d3_InteriorSupermap)[0];
-				maxx = (float) rec[0x19] * ((float*) d3_InteriorSupermap)[4] + ((float*) d3_InteriorSupermap)[0];
-				minz = (float) rec[0x1a] * ((float*) d3_InteriorSupermap)[6] + ((float*) d3_InteriorSupermap)[2];
-				maxz = (float) rec[0x1b] * ((float*) d3_InteriorSupermap)[6] + ((float*) d3_InteriorSupermap)[2];
+		else if (((float*) shadow_supermap) != 0 && *(unsigned char*) &rec[0x26] == 0) {
+			rec[0x18] = ((minx - ((float*) shadow_supermap)[0]) / ((float*) shadow_supermap)[4]);
+			rec[0x19] = ((maxx - ((float*) shadow_supermap)[0]) / ((float*) shadow_supermap)[4] + 1.0);
+			rec[0x1a] = ((maxz - ((float*) shadow_supermap)[2]) / ((float*) shadow_supermap)[6]);
+			rec[0x1b] = ((minz - ((float*) shadow_supermap)[2]) / ((float*) shadow_supermap)[6] + 1.0);
+			if (rec[0x18] < *(int*) &((float*) shadow_supermap)[8] && rec[0x19] > 0 &&
+				rec[0x1a] < *(int*) &((float*) shadow_supermap)[8] && rec[0x1b] > 0) {
+				rec[4] = *(int*) &((float*) shadow_supermap)[10];
+				rec[5] = *(int*) &((float*) shadow_supermap)[8];
+				rec[0xb] = *(int*) &((float*) shadow_supermap)[4];
+				rec[0xc] = *(int*) &((float*) shadow_supermap)[5];
+				rec[0xd] = *(int*) &((float*) shadow_supermap)[6];
+				rec[0xf] = *(int*) &((float*) shadow_supermap)[0];
+				rec[0x10] = *(int*) &((float*) shadow_supermap)[1];
+				rec[0x11] = *(int*) &((float*) shadow_supermap)[2];
+				minx = (float) rec[0x18] * ((float*) shadow_supermap)[4] + ((float*) shadow_supermap)[0];
+				maxx = (float) rec[0x19] * ((float*) shadow_supermap)[4] + ((float*) shadow_supermap)[0];
+				minz = (float) rec[0x1a] * ((float*) shadow_supermap)[6] + ((float*) shadow_supermap)[2];
+				maxz = (float) rec[0x1b] * ((float*) shadow_supermap)[6] + ((float*) shadow_supermap)[2];
 			}
 		}
 	}

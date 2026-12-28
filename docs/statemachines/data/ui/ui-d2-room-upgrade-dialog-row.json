@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(building+0x5d, 1, 0, room type) is nonzero."
+      "doc": "gm_ff_Objekt(building+0x5d, 1, 0, room type) is nonzero."
     },
     {
       "name": "enabled",
@@ -75,7 +75,7 @@
       ],
       "src": "0x005c3034",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_SetLabelText"
       ],
       "doc": "The room now exists in the building, so the row is marked as installed."
@@ -102,7 +102,7 @@
       "guard": "installed",
       "src": "0x005c3034",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_SetLabelText"
       ],
       "doc": "Construction finished and the room now exists in the building."

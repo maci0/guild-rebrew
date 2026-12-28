@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, cost) returned 1."
+      "doc": "sv_CompareSpielerAps(player, cost) returned 1."
     },
     {
       "name": "close_requested",
@@ -144,7 +144,7 @@
       "guard": "already_running",
       "calls": [
         "d3snd_QueueSound",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The graveyard already runs this action. A sound plays, a message box tells the player, and no dialog opens.",
       "src": "d2_OpenFriedhofFogDialog:19"

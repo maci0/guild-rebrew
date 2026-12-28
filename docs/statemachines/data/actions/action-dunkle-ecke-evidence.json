@@ -15,7 +15,7 @@
       "basis": "native"
     },
     {
-      "function": "he_InitDunkleEcke",
+      "function": "he_AllocDunkleEcke",
       "module": "GOLDTL",
       "va": "0x00557270",
       "basis": "source"
@@ -58,7 +58,7 @@
   "events": [
     {
       "id": "init",
-      "label": "he_InitDunkleEcke()",
+      "label": "he_AllocDunkleEcke()",
       "doc": "Create handler seeds the counters."
     },
     {
@@ -90,7 +90,7 @@
         "visits_left = visits_init",
         "evidence = 0"
       ],
-      "src": "he_InitDunkleEcke:13",
+      "src": "he_AllocDunkleEcke:13",
       "doc": "A new evidence hunt starts with 5 to 8 planned building visits and no evidence."
     },
     {

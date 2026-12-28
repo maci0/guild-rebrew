@@ -118,7 +118,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_AddWindowScrollButtons",
         "gm_CollectEntityCrimesByGroup",
         "gm_LookupEntityRecordById",
@@ -146,7 +146,7 @@
       ],
       "src": "d2_RunOwnBeweiseSichtenDialog:73",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_SetOverlayAnimation"
       ],
       "doc": "The player holds no evidence, so the dialog only shows a text saying so."

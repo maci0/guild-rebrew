@@ -74,34 +74,34 @@ stateDiagram-v2
 | Site chosen |  | final | Returns the site object; name_aus holds the variant path picked at the start. |  |
 | Cancelled |  | final | Returns 0 without building. Covers the refused duplicate warning, a missing site prefix, a refused cost and closing the map or right-clicking. |  |
 | No free site |  | final | No unused construction site exists for this building; the message box text at txt_TextEntries[0x17f0] is shown and 0 is returned. |  |
-| Model missing |  | final | No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to ReportMessage and 0 is returned. |  |
+| Model missing |  | final | No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to err_Inform and 0 is returned. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Duplicate check | automatic | `owns_same_type2 && !confirm_dup` | Cancelled | The player already has this one-per-player kind of building and declines to build another. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00598986` |
+| 0 | Duplicate check | automatic | `owns_same_type2 && !confirm_dup` | Cancelled | The player already has this one-per-player kind of building and declines to build another. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `io_sprintf` `sv_MessageBox` | `0x00598986` |
 | 1 | Duplicate check | automatic | `!owns_same_type2 \|\| confirm_dup` | Find variants | No duplicate, or the player wants a second one anyway. |  |  | `0x0059898c` |
-| 2 | Find variants | automatic | `groups == 0` | Model missing | Neither the base model file nor the first lettered variant (_A) exists. A missing base file alone does not stop the search (0x00598ac7). |  | `vfs_ResolvePath` `ReportMessage` | `0x00598afd` |
-| 3 | Find variants | automatic | `groups > 0` | Collect sites | The variant paths are stored and the result variant is chosen. |  | `vfs_ResolvePath` `gm_RandomMod` | `0x00598b36` |
+| 2 | Find variants | automatic | `groups == 0` | Model missing | Neither the base model file nor the first lettered variant (_A) exists. A missing base file alone does not stop the search (0x00598ac7). |  | `vfs_TFindFileName` `err_Inform` | `0x00598afd` |
+| 3 | Find variants | automatic | `groups > 0` | Collect sites | The variant paths are stored and the result variant is chosen. |  | `vfs_TFindFileName` `gm_RandomMod` | `0x00598b36` |
 | 4 | Collect sites | automatic | `!prefix_ok` | Cancelled | The building type has no construction site kind; the function returns 0 without a message. |  | `lc_GetBauplatzPrefix` | `0x00598b94` |
-| 5 | Collect sites | automatic | `prefix_ok && sites <= 0` | No free site | Every site of this kind is taken, so the player is told there is no room. |  | `d3_CollectUnusedSceneObjects` `d2_ShowModalMessageBox` | `0x00598be3` |
-| 6 | Collect sites | automatic | `prefix_ok && sites > 0` | Load ghost | Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects. |  | `d3_CollectUnusedSceneObjects` `d3_TransformPoint` `d3_LoadObjectFile` `d3_ChangeObjectTransparency` `d3_SetSubtreeColor` `d3_ApplyObjectAnimation` | `0x00598be9` |
-| 7 | Load ghost | automatic | `!load_ok` | Model missing | The chosen variant model fails to load; the pennants are removed. |  | `ReportMessage` `d3_DestroyObject` | `0x00598dc0` |
-| 8 | Load ghost | automatic | `load_ok` | City scroll map | The ghost appears and the first frame goes straight to the city map because of the preset scancode. | `colour = near_site ? 1 : 2` | `UpdateSceneLighting` `io_ClearInputButtonFlags` `gm_RandomMod` `d3_LoadObjectFile` `d3_AlignObjectToTerrain` `d3_FindNearestSceneObject` `d3_SetSubtreeColor` `d3_ComputeObjectWorldBounds` | `0x00598ee5` |
+| 5 | Collect sites | automatic | `prefix_ok && sites <= 0` | No free site | Every site of this kind is taken, so the player is told there is no room. |  | `d3_CollectUnusedSceneObjects` `sv_MessageBox` | `0x00598be3` |
+| 6 | Collect sites | automatic | `prefix_ok && sites > 0` | Load ghost | Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects. |  | `d3_CollectUnusedSceneObjects` `d3r_World` `d3_LoadObjectGroup` `d3_ChangeObjectTransparency` `d3t_HighlightObjectTreeColored` `d3t_StartAnimation` | `0x00598be9` |
+| 7 | Load ghost | automatic | `!load_ok` | Model missing | The chosen variant model fails to load; the pennants are removed. |  | `err_Inform` `d3_KillObject` | `0x00598dc0` |
+| 8 | Load ghost | automatic | `load_ok` | City scroll map | The ghost appears and the first frame goes straight to the city map because of the preset scancode. | `colour = near_site ? 1 : 2` | `d3l_Calc` `io_ClearInputButtonFlags` `gm_RandomMod` `d3_LoadObjectGroup` `d3t_DropObject` `d3_FindNearestSceneObject` `d3t_HighlightObjectTreeColored` `d3_ComputeObjectWorldBounds` | `0x00598ee5` |
 | 9 | City scroll map | automatic | `map_pick` | Placing ghost | The camera flies to the site picked on the map and the ghost is set down there. | `first_map = 0` | `d2_RunCityScrollMapDialog` `d3_AnimateCameraToObject` `d3_SetObjectGroundPosition` | `0x00598f2a` |
 | 10 | City scroll map | automatic | `!map_pick && first_map` | Closing | Closing the map the first time without a pick ends placement after this frame. | `first_map = 0`<br>`close_req = 1`<br>`result = 0` | `d2_RunCityScrollMapDialog` | `0x00598f57` |
 | 11 | City scroll map | automatic | `!map_pick && !first_map` | Placing ghost | Closing a later map leaves the ghost where it was. |  | `d2_RunCityScrollMapDialog` | `0x00598f61` |
-| 12 | Placing ghost | frame | `near_site` | Placing ghost | The ghost is on or next to a free site: it snaps to it, takes its rotation and is green. | `colour = 1` | `d3_FindNearestSceneObject` `d3_TransformPoint` `d3_SetNodePosition` `d3_ComputeObjectYawToTarget` `d3_SetObjectRotation` `d2_ShowStatusBanner` `d3_SetSubtreeColor` `d3_UpdateCameraController` `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `d3_AlignObjectToTerrain` `d3_BuildEulerRotationMatrix` `main_RunFrameLoop` | `0x00598f85` |
-| 13 | Placing ghost | frame | `!near_site` | Placing ghost | No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1]. | `colour = 2` | `d3_FindNearestSceneObject` `d2_ShowStatusBanner` `d3_SetSubtreeColor` `d3_UpdateCameraController` `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `d3_SetNodePosition` `d3_AlignObjectToTerrain` `d3_BuildEulerRotationMatrix` `main_RunFrameLoop` | `0x00598ff5` |
+| 12 | Placing ghost | frame | `near_site` | Placing ghost | The ghost is on or next to a free site: it snaps to it, takes its rotation and is green. | `colour = 1` | `d3_FindNearestSceneObject` `d3r_World` `d3_SetObjectPosition` `d3_ComputeObjectYawToTarget` `d3_SetObjectAngle` `d2_ShowStatusBanner` `d3t_HighlightObjectTreeColored` `d3_UpdateCameraController` `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `d3t_DropObject` `vMatCalculateRotation` `main_RunFrameLoop` | `0x00598f85` |
+| 13 | Placing ghost | frame | `!near_site` | Placing ghost | No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1]. | `colour = 2` | `d3_FindNearestSceneObject` `d2_ShowStatusBanner` `d3t_HighlightObjectTreeColored` `d3_UpdateCameraController` `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `d3_SetObjectPosition` `d3t_DropObject` `vMatCalculateRotation` `main_RunFrameLoop` | `0x00598ff5` |
 | 14 | Placing ghost | map-button |  | City scroll map | The player opens the city scroll map to jump to another site. |  |  | `0x00598ee5` |
 | 15 | Placing ghost | right-release |  | Closing | Right click gives up placement. | `close_req = 1`<br>`result = 0` |  | `0x0059902d` |
-| 16 | Placing ghost | left-click | `near_site` | Cost confirmation | The player clicks while the ghost sits on a site and is asked to pay the cost. |  | `gm_CalcBuildingCost` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00599194` |
+| 16 | Placing ghost | left-click | `near_site` | Cost confirmation | The player clicks while the ghost sits on a site and is asked to pay the cost. |  | `gm_CalcBuildingCost` `io_sprintf` `sv_MessageBox` | `0x00599194` |
 | 17 | Placing ghost | left-click | `!near_site` | Placing ghost | A click away from any site does nothing. |  |  | `0x005991a2` |
 | 18 | Cost confirmation | automatic | `confirm_cost` | Closing | The player accepts the cost; the site the ghost last snapped to becomes the result. | `close_req = 1`<br>`result = 1` |  | `0x00599226` |
 | 19 | Cost confirmation | automatic | `!confirm_cost` | Closing | The player declines the cost; placement ends without building. | `close_req = 1`<br>`result = 0` |  | `0x00599230` |
-| 20 | Closing | automatic | `result` | Site chosen | The pennants and the ghost are removed and the variant path is copied to name_aus. |  | `d3_DestroyObject` | `0x005992d5` |
-| 21 | Closing | automatic | `!result` | Cancelled | The ghost and the pennants are removed and name_aus is set to an empty string. |  | `d3_DestroyObject` | `0x005992b9` |
+| 20 | Closing | automatic | `result` | Site chosen | The pennants and the ghost are removed and the variant path is copied to name_aus. |  | `d3_KillObject` | `0x005992d5` |
+| 21 | Closing | automatic | `!result` | Cancelled | The ghost and the pennants are removed and name_aus is set to an empty string. |  | `d3_KillObject` | `0x005992b9` |
 
 ## Events
 
@@ -121,7 +121,7 @@ stateDiagram-v2
 | `groups` | input | int | 2 | 0..128 | Number of 3D variant files gebaeude/*gb_<NAME>.ogr, then gebaeude/*gb_<NAME>_A.ogr, _B and so on, that resolve in the file system; the search stops at the first missing lettered file. |
 | `prefix_ok` | input | bool | 1 |  | lc_GetBauplatzPrefix knows the construction site object prefix for this building type. |
 | `sites` | input | int | 3 | 0.. | Unused construction site objects with that prefix in the scene, as collected by d3_CollectUnusedSceneObjects; each gets a BAU_WIMPEL pennant. |
-| `load_ok` | input | bool | 1 |  | The randomly picked variant model loads (d3_LoadObjectFile returns an object). |
+| `load_ok` | input | bool | 1 |  | The randomly picked variant model loads (d3_LoadObjectGroup returns an object). |
 | `map_pick` | input | bool | 1 |  | The player clicks a site in the city scroll map dialog instead of closing it. |
 | `near_site` | input | bool | 1 |  | d3_FindNearestSceneObject finds a free site close to the ghost's position this frame. |
 | `confirm_cost` | input | bool | 1 |  | The player answers yes to text 0x17ef, which shows the cost from gm_CalcBuildingCost. |
@@ -142,6 +142,6 @@ stateDiagram-v2
 - The variant returned in name_aus is drawn once before the loop (frame slot 0x28, 0x00598b47), while the ghost model is drawn separately (0x00598d7d), so the model shown during placement can differ from the one returned.
 - The ghost load block runs only once: the reload flag (frame slot 0x58) is cleared at 0x00598ee1 and never set again, so its destroy-and-reload branch for an existing ghost is unreachable.
 - Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.
-- io_LastKeyScancode (0x014cf950) is set to 0 at the start of each input drain (io_PollKeyboardInput, 0x004124b3), so no key stays set across drains and the city map does not reopen every frame.
+- io_LastKeyScancode (0x014cf950) is set to 0 at the start of each input drain (ctr_GetKeys, 0x004124b3), so no key stays set across drains and the city map does not reopen every frame.
 - The placing states of ui-d2-stadt-bauen-dialog and ui-d2-building-menu both link here; the parent is the first of the two.
 - Each frame the ghost follows the mouse only when d3_UpdateCameraController returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped.

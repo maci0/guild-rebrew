@@ -90,9 +90,9 @@
         "shown = 0"
       ],
       "calls": [
-        "d3_TransformPoint",
+        "d3r_World",
         "gm_StartFilteredEntitySearch",
-        "CompareVector3WithinTolerance",
+        "vCmp",
         "lc_SetVegetationVisible"
       ],
       "doc": "A building was found on the site, so the vegetation is hidden.",

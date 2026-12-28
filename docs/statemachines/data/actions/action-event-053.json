@@ -73,7 +73,7 @@
       ],
       "doc": "The town festival takes place: every dynasty that qualifies receives 2 to 5 percent of its wealth and the players are told. Then the record is freed.",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_RandomMod",
         "ai_FindEntityInFavorRange",
         "gm_ResolveEntityById",

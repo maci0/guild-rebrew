@@ -160,7 +160,7 @@
         "he_GetActiveKrediteByLender",
         "gm_LookupEntityRecordById",
         "gm_SortEntitiesByName",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The list is rebuilt: all loans given by this building are grouped by borrower and sorted by name. Text 0x48d is shown when nobody owes money."
     },

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the SetTransient and SetBlocked commands.",
+  "summary": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). SuperMapDrawPolysHelper leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; SuperMapFindExtentsHelper likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the ecmd_SetTransient and ecmd_SetBlocked commands.",
   "stateVar": "obj[0x212] & 0x1c",
   "sources": [
     {
@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_InitSceneObject",
+      "function": "ResetObject",
       "module": "GOLD",
       "va": "0x0043ce60",
       "basis": "source"
@@ -33,13 +33,13 @@
       "basis": "source"
     },
     {
-      "function": "d3_ExpandObjectBounds",
+      "function": "SuperMapFindExtentsHelper",
       "module": "GOLD",
       "va": "0x0045e170",
       "basis": "source"
     },
     {
-      "function": "d3_ProjectObjectToSupermap",
+      "function": "SuperMapDrawPolysHelper",
       "module": "GOLD",
       "va": "0x0045e200",
       "basis": "native"
@@ -69,7 +69,7 @@
       "init": 0,
       "min": 0,
       "max": 255,
-      "doc": "Byte argument of the script command; SetTransient keeps its low two bits, SetBlocked its low bit."
+      "doc": "Byte argument of the script command; ecmd_SetTransient keeps its low two bits, ecmd_SetBlocked its low bit."
     },
     {
       "name": "map_mask",
@@ -98,18 +98,18 @@
   "events": [
     {
       "id": "init",
-      "label": "d3_InitSceneObject(obj)",
+      "label": "ResetObject(obj)",
       "doc": "A scene object is set up after loading."
     },
     {
       "id": "set-transient",
-      "label": "SetTransient(obj, tag)",
-      "doc": "Script command registered by evt_RegisterSceneCommands."
+      "label": "ecmd_SetTransient(obj, tag)",
+      "doc": "Script command registered by ecmd_d3_Open."
     },
     {
       "id": "set-blocked",
-      "label": "SetBlocked(obj, tag)",
-      "doc": "Script command registered by evt_RegisterSceneCommands."
+      "label": "ecmd_SetBlocked(obj, tag)",
+      "doc": "Script command registered by ecmd_d3_Open."
     },
     {
       "id": "mark-building",
@@ -118,7 +118,7 @@
     },
     {
       "id": "project",
-      "label": "d3_ProjectObjectToSupermap(obj, smap)",
+      "label": "SuperMapDrawPolysHelper(obj, smap)",
       "doc": "The supermap (height and walk map) is rebuilt from the scene objects."
     }
   ],
@@ -153,7 +153,7 @@
         "blocked = 0"
       ],
       "doc": "Object set-up keeps only bits 0x01, 0x40 and 0x80 of the byte, clearing layer and blocked bit.",
-      "src": "d3_InitSceneObject:31"
+      "src": "ResetObject:31"
     },
     {
       "from": "solid",
@@ -164,7 +164,7 @@
         "layer = tag & 3"
       ],
       "doc": "A script puts the object on a transient layer.",
-      "src": "ecmd_SetTransient:16"
+      "src": "GOLD.ecmd_SetTransient:16"
     },
     {
       "from": "transient",
@@ -175,7 +175,7 @@
         "layer = tag & 3"
       ],
       "doc": "A script moves the object to another transient layer.",
-      "src": "ecmd_SetTransient:16"
+      "src": "GOLD.ecmd_SetTransient:16"
     },
     {
       "from": "transient",
@@ -186,7 +186,7 @@
         "layer = 0"
       ],
       "doc": "A script makes the object part of every supermap again.",
-      "src": "ecmd_SetTransient:16"
+      "src": "GOLD.ecmd_SetTransient:16"
     },
     {
       "from": "blocked",
@@ -196,7 +196,7 @@
         "layer = tag & 3"
       ],
       "doc": "The layer changes, but the blocked bit still keeps the object in the supermap.",
-      "src": "ecmd_SetTransient:16"
+      "src": "GOLD.ecmd_SetTransient:16"
     },
     {
       "from": "solid",
@@ -207,7 +207,7 @@
         "blocked = 1"
       ],
       "doc": "A script marks the object as an obstacle.",
-      "src": "ecmd_SetBlocked:16"
+      "src": "GOLD.ecmd_SetBlocked:16"
     },
     {
       "from": "transient",
@@ -218,7 +218,7 @@
         "blocked = 1"
       ],
       "doc": "A script marks a transient object as an obstacle.",
-      "src": "ecmd_SetBlocked:16"
+      "src": "GOLD.ecmd_SetBlocked:16"
     },
     {
       "from": "blocked",
@@ -229,7 +229,7 @@
         "blocked = 0"
       ],
       "doc": "The obstacle mark is removed and the transient layer applies again.",
-      "src": "ecmd_SetBlocked:16"
+      "src": "GOLD.ecmd_SetBlocked:16"
     },
     {
       "from": "blocked",
@@ -240,7 +240,7 @@
         "blocked = 0"
       ],
       "doc": "The obstacle mark is removed from an object on layer 0.",
-      "src": "ecmd_SetBlocked:16"
+      "src": "GOLD.ecmd_SetBlocked:16"
     },
     {
       "from": "solid",
@@ -321,8 +321,8 @@
   "notes": [
     "GOLD only. The comment in d3_ClassifyBuildingSceneObject says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.",
     "Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.",
-    "Other C writers of the same byte: ch_SetBodyAttachment, he_CreateAnimatedEntityMarker, CreateSonnenstrahlen and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.",
-    "d3_ExpandObjectBounds (d3_ExpandObjectBounds:8) grows the scene bounds only from objects with layer 0 or the blocked bit.",
-    "d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well."
+    "Other C writers of the same byte: ch_AttachObject, he_CreateAnimatedEntityMarker, d3t_CreateSun and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.",
+    "SuperMapFindExtentsHelper (GOLD.SuperMapFindExtentsHelper:8) grows the scene bounds only from objects with layer 0 or the blocked bit.",
+    "SuperMapDrawPolysHelper returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; SuperMapFindExtentsHelper skips it as well."
   ]
 }

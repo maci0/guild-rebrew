@@ -63,8 +63,8 @@ stateDiagram-v2
 | 1 | Watch or compute | automatic | `must_run && human_here == 0` | Opening the text window | No local player is involved, but the result matters. The scene is only computed: its text window is loaded but hidden. cut_ResetEventSlots runs here only when no other cutscene is running (0x772f40 is 0, 0x004e5e0b). | `skip = 1` | `cut_ResetEventSlots` | `0x004e5e01` |
 | 2 | Watch or compute | automatic |  | Fading to black | The scene will be shown. |  | `d2_StartScreenFade` | `0x004e5c1f` |
 | 3 | Fading to black | faded |  | Preparing the stage | The screen is dark, so the stage can be changed unseen. | `world_paused = single` | `cut_PauseWorldAndCharacters` `tb_OpenFunction` | `0x004e5c7e` |
-| 4 | Preparing the stage | automatic |  | Opening the text window | The stage is ready. In widescreen events the view is narrowed first. |  | `d3_SetViewport` `d2_UpdateHudVisibility` | `0x004e5d2b` |
-| 5 | Opening the text window | automatic |  | Scene running | The handler of the event type takes over. |  | `d2_LoadForm` `cut_SetRandSeed` | `0x004e5eb2` |
+| 4 | Preparing the stage | automatic |  | Opening the text window | The stage is ready. In widescreen events the view is narrowed first. |  | `d3_SetViewVolume` `d2_UpdateHudVisibility` | `0x004e5d2b` |
+| 5 | Opening the text window | automatic |  | Scene running | The handler of the event type takes over. |  | `d2_LoadForm` `cut_randseed` | `0x004e5eb2` |
 | 6 | Scene running | handler-done |  | Returning to the town | The story is told and its text window closes. |  | `d2_DestroyForm` | `0x004e5ebd` |
 | 7 | Returning to the town | automatic | `skip` | Releasing the participants | Nothing was shown, so there is nothing to restore. |  |  | `0x004e5ed5` |
 | 8 | Returning to the town | automatic |  | Releasing the participants | The town comes back as it was before the scene. | `world_paused = 0` | `cut_DestroyAllActiveCharacters` `gm_ResumeGame` `tb_CloseFunction` `d2_StartScreenFade` | `0x004e5edb` |
@@ -106,6 +106,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:126) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
+- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:130) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
 - The handler table is filled in cut_InitCutsceneRegistry:9-49.
 - cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision.

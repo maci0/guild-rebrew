@@ -55,7 +55,7 @@ stateDiagram-v2
 | Reading body |  | normal | The length is known and the rest of the command is still arriving. |  |
 | Body recv |  | choice | The client tries to read the remaining bytes of the command. |  |
 | Sequence check |  | choice | The command is complete and its count is compared with the last one seen. |  |
-| Connection gone |  | final | The player has lost the connection to the server and no more commands arrive. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (0x004210b1). |  |
+| Connection gone |  | final | The player has lost the connection to the server and no more commands arrive. nt_Exit ran. Later calls return 1 because nt_ClientSocket is -1 (0x004210b1). |  |
 
 ## Transitions
 
@@ -63,22 +63,22 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No buffer | call |  | No buffer | Nobody asked for a command, so nothing is read. | `ret = 0` |  | `0x004210bf` |
 | 1 | No buffer | arm |  | Reading header | The command layer wants the next server command. | `rx = 0` |  | `cm_PollCommandQueue:17` |
-| 2 | Reading header | call | `n1 == 0` | Connection gone | The server closed the connection. | `ret = 1` | `nt_CloseClientConnection` | `0x004210f1` |
+| 2 | Reading header | call | `n1 == 0` | Connection gone | The server closed the connection. | `ret = 1` | `nt_Exit` | `0x004210f1` |
 | 3 | Reading header | call | `n1 == -1 && would_block` | Reading header | No data is waiting. The game loop tries again later. | `ret = 0` |  | `0x00421173` |
-| 4 | Reading header | call | `n1 == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `0x0042117a` |
+| 4 | Reading header | call | `n1 == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_Exit` | `0x0042117a` |
 | 5 | Reading header | call | `rx + n1 < 3` | Reading header | Only part of the head arrived. | `rx += n1`<br>`ret = 0` |  | `0x0042111f` |
 | 6 | Reading header | call |  | Body recv | The head is complete and the body is read in the same call. | `rx += n1` |  | `0x00421118` |
 | 7 | Reading body | call |  | Body recv | A later call continues with the body. |  |  | `0x004210d3` |
-| 8 | Body recv | automatic | `n2 == 0` | Connection gone | The server closed the connection in the middle of a command. | `ret = 1` | `nt_CloseClientConnection` | `0x00421150` |
+| 8 | Body recv | automatic | `n2 == 0` | Connection gone | The server closed the connection in the middle of a command. | `ret = 1` | `nt_Exit` | `0x00421150` |
 | 9 | Body recv | automatic | `n2 == -1 && would_block` | Reading body | The rest has not arrived yet. | `ret = 0` |  | `0x00421173` |
-| 10 | Body recv | automatic | `n2 == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `0x0042117a` |
+| 10 | Body recv | automatic | `n2 == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_Exit` | `0x0042117a` |
 | 11 | Body recv | automatic | `rx + n2 != len` | Reading body | A piece of the command has arrived; the rest is read on a later call. | `rx += n2`<br>`ret = 0` |  | `0x004211bd` |
 | 12 | Body recv | automatic |  | Sequence check | The whole command is in the buffer. | `rx += n2` |  | `0x004211b2` |
-| 13 | Sequence check | automatic | `target == -1` | No buffer | Server originated commands and broadcasts carry -1 and are accepted without a count check. | `verdict = 5`<br>`rx = 0`<br>`ret = 0` | `nt_RecordPacketStats` | `0x004211c7` |
-| 14 | Sequence check | automatic | `seq == last_seq + 1` | No buffer | The answer to the client's next request arrived in order. | `verdict = 1`<br>`last_seq = seq`<br>`rx = 0`<br>`ret = 0` | `nt_RecordPacketStats` | `0x004211db` |
-| 15 | Sequence check | automatic | `seq == sync_count` | No buffer | The command is the returned sync request. A message is formatted and the expected count stays unchanged. | `verdict = 2`<br>`rx = 0`<br>`ret = 0` | `nt_RecordPacketStats` | `0x004211e5` |
-| 16 | Sequence check | automatic | `is_sync` | No buffer | A sync message with an unexpected count. A message is formatted and the expected count stays unchanged. | `verdict = 3`<br>`rx = 0`<br>`ret = 0` | `nt_RecordPacketStats` | `0x00421204` |
-| 17 | Sequence check | automatic |  | No buffer | A command was skipped. The text "Lost a Command" is formatted and the client continues from the new count. | `verdict = 4`<br>`last_seq = seq`<br>`rx = 0`<br>`ret = 0` | `nt_RecordPacketStats` | `0x0042122d` |
+| 13 | Sequence check | automatic | `target == -1` | No buffer | Server originated commands and broadcasts carry -1 and are accepted without a count check. | `verdict = 5`<br>`rx = 0`<br>`ret = 0` | `nt_CountTraffic` | `0x004211c7` |
+| 14 | Sequence check | automatic | `seq == last_seq + 1` | No buffer | The answer to the client's next request arrived in order. | `verdict = 1`<br>`last_seq = seq`<br>`rx = 0`<br>`ret = 0` | `nt_CountTraffic` | `0x004211db` |
+| 15 | Sequence check | automatic | `seq == sync_count` | No buffer | The command is the returned sync request. A message is formatted and the expected count stays unchanged. | `verdict = 2`<br>`rx = 0`<br>`ret = 0` | `nt_CountTraffic` | `0x004211e5` |
+| 16 | Sequence check | automatic | `is_sync` | No buffer | A sync message with an unexpected count. A message is formatted and the expected count stays unchanged. | `verdict = 3`<br>`rx = 0`<br>`ret = 0` | `nt_CountTraffic` | `0x00421204` |
+| 17 | Sequence check | automatic |  | No buffer | A command was skipped. The text "Lost a Command" is formatted and the client continues from the new count. | `verdict = 4`<br>`last_seq = seq`<br>`rx = 0`<br>`ret = 0` | `nt_CountTraffic` | `0x0042122d` |
 
 ## Events
 

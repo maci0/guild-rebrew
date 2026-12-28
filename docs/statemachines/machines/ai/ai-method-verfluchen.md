@@ -68,7 +68,7 @@ stateDiagram-v2
 | Roll final strength |  | choice | The final curse strength is rolled between 0 and the affordable tier. |  |
 | Selected (returns 0x45) | `0x45` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Execute curse |  | choice | The curse is cast: the actor is flagged, pays the price and the curse action is sent to the game. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 
 ## Transitions
 
@@ -85,8 +85,8 @@ stateDiagram-v2
 | 8 | action is 0 or 0x45? | automatic |  | Top-level, has stat 0xe, not kind 3? | The character thinks of cursing someone on its own account, not for another method, so its own abilities are checked next. |  |  | `ai_StartVerfluchen:22` |
 | 9 | Top-level, has stat 0xe, not kind 3? | automatic | `busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | The actor lacks the skill, is the wrong kind of entity or was asked on behalf of another method. | returns `0` | `gm_CheckStatLevel` | `ai_StartVerfluchen:25` |
 | 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x28a? | The actor is able to curse. It now needs a place to do it. |  | `gm_CheckStatLevel` | `ai_StartVerfluchen:25` |
-| 11 | Building with object 0x28a? | automatic | `capacity == 0` | Rejected (returns 0) | The actor owns no building with the curse object 0x28a, so it cannot curse. | returns `0` | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
-| 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
+| 11 | Building with object 0x28a? | automatic | `capacity == 0` | Rejected (returns 0) | The actor owns no building with the curse object 0x28a, so it cannot curse. | returns `0` | `gm_ff_Objekt` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
+| 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  | `gm_ff_Objekt` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
 | 13 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartVerfluchen:50` |
 | 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` | `ai_SelectRankedCandidates` `gm_RandomMod` `gm_SumQueryEntryValues` `gm_CalcPersonWealth` | `ai_StartVerfluchen:56` |
 | 15 | Lower tier until affordable | automatic | `n <= 0` | Rejected (returns 0) | Even the weakest curse is too expensive, so the plan is dropped. | returns `0` |  | `ai_StartVerfluchen:62` |
@@ -100,7 +100,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartVerfluchen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunVerfluchen() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunVerfluchen() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -118,7 +118,7 @@ stateDiagram-v2
 | `n` | internal | int | 0 |  | Curse strength tier. |
 | `cost` | output | int | 0 |  | Value written to out+0x10: max(n,1) * 32. |
 | `ret` | output | int | 0 |  | Return value of ai_StartVerfluchen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunVerfluchen. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunVerfluchen. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

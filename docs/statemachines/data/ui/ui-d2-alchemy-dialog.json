@@ -136,8 +136,8 @@
       "to": "closed",
       "guard": "active_recipes == 0",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowGreenMessageBox",
+        "io_sprintf",
+        "sv_MessageBoxGreen",
         "d3_EndCameraAndUiMode"
       ],
       "doc": "No recipe is active. A green message box says so and the camera returns to the room.",

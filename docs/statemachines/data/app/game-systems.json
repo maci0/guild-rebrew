@@ -65,7 +65,7 @@
       "status": "RELOC"
     },
     {
-      "function": "evt_InitScriptEngine",
+      "function": "evt_Open",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"
@@ -114,7 +114,7 @@
       "basis": "source"
     },
     {
-      "function": "nt_ConnectTcp",
+      "function": "nt_InitTCP",
       "module": "GOLDTL",
       "va": "0x00420db0",
       "basis": "source"

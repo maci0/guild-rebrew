@@ -230,7 +230,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_CalcPersonWealth",
         "gm_GetMsgField",
         "gm_GetSeasonPrice",
@@ -239,7 +239,7 @@
         "gm_GetBuildingTechEffect",
         "cm_RequestAllocWarEvent",
         "gm_FindBuildingOwner",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
         "he_FreeAction"

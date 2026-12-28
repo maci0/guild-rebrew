@@ -23,7 +23,7 @@ from rebrew.metadata.bindings import SourceBinding, read_source_bindings
 from rebrew.metadata.replication import MetadataConflictError
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "src" / "Develop" / "Units" / "ch" / "ch.c"
+SOURCE = ROOT / "src" / "Develop" / "Units" / "character" / "character.c"
 
 
 def _bindings(target: str) -> list[SourceBinding]:
@@ -47,8 +47,8 @@ def test_shared_bound_function_is_the_transferred_body() -> None:
         # the missing-binary skip below; the operator reconciles replicas.
         pytest.skip(f"metadata replicas conflict, bindings unreadable: {exc}")
     assert len(gold) >= 1 and len(goldtl) >= 1
-    gold_hit = [b for b in gold if b.name == "ch_DequeueIfIdle"]
-    tl_hit = [b for b in goldtl if b.name == "ch_DequeueIfIdle"]
+    gold_hit = [b for b in gold if b.va == 0x0040ABD0]
+    tl_hit = [b for b in goldtl if b.va == 0x0040BA00]
     assert len(gold_hit) == 1 and len(tl_hit) == 1
     gold = gold_hit
     goldtl = tl_hit
@@ -100,6 +100,6 @@ def test_shared_bound_function_is_the_transferred_body() -> None:
         dry_run=True,
     )
     assert preview["action"] == "would-import-shared"
-    assert preview["filepath"].endswith("ch.c")
+    assert Path(preview["filepath"]).name == SOURCE.name
     assert preview["dst_va"] == f"0x{goldtl[0].va:08x}"
     assert preview["src_va"] == f"0x{gold[0].va:08x}"

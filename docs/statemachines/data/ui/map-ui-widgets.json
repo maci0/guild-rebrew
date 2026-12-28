@@ -51,7 +51,7 @@
       "basis": "native"
     },
     {
-      "function": "d2_UpdateMouseHoverAndScroll",
+      "function": "io_WindowHandler",
       "module": "GOLDTL",
       "va": "0x00473b10",
       "basis": "source"
@@ -131,14 +131,14 @@
       "basis": "source"
     },
     {
-      "function": "d2_RenderMarkupText",
+      "function": "d2_TextOut",
       "module": "GOLDTL",
       "va": "0x0046c5a0",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d2_AppendPlaceholderMarkup",
+      "function": "io_TextFake",
       "module": "GOLDTL",
       "va": "0x0051c840",
       "basis": "native"

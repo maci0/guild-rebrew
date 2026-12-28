@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "hst_HandleMercenaryPlunder",
+      "function": "hexc_SoeldnerPluendern",
       "module": "GOLDTL",
       "va": "0x004b1740",
       "basis": "source"
@@ -79,7 +79,7 @@
     {
       "id": "create",
       "label": "he_AllocSellObjekt()",
-      "doc": "Create handler of kind 0x57, run when the record made by hst_HandleMercenaryPlunder arrives."
+      "doc": "Create handler of kind 0x57, run when the record made by hexc_SoeldnerPluendern arrives."
     },
     {
       "id": "tick",
@@ -164,7 +164,7 @@
         "gm_FindNextFilteredEntity",
         "gm_GetBuildingTypeCategory",
         "gm_RandomMod",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_FreeAction"
       ],
       "src": "cm_RequestSellObjekt:21",
@@ -183,12 +183,12 @@
         "gm_FindNextFilteredEntity",
         "gm_GetBuildingTypeCategory",
         "gm_RandomMod",
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch",
+        "gm_ff_Objekt",
+        "gm_fn_Objekt",
         "gm_GetMsgField",
         "cm_SendSellObjekt",
         "gm_GetSeasonPrice",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
@@ -204,8 +204,8 @@
         "gm_FindNextFilteredEntity",
         "gm_GetBuildingTypeCategory",
         "gm_RandomMod",
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch",
+        "gm_ff_Objekt",
+        "gm_fn_Objekt",
         "gm_GetMsgField",
         "cm_SendSellObjekt",
         "gm_GetSeasonPrice",

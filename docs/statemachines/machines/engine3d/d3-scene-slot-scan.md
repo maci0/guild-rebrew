@@ -44,11 +44,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | scan | `n < 7` | Scanning | The answer is reset and the scene walk starts. | `found = 0` | `d3_VisitSceneObjects` | `d3_HasAnySceneObjectSlot:5` |
+| 0 | any state | scan | `n < 7` | Scanning | The answer is reset and the scene walk starts. | `found = 0` | `d3_EnumObjectsUniverse` | `d3_HasAnySceneObjectSlot:5` |
 | 1 | any state | scan |  | No scan | There are only seven slots, so a higher index is answered with no at once. | `found = 0` |  | `d3_HasAnySceneObjectSlot:8` |
-| 2 | Scanning | visit | `(kind == 5 \|\| kind == 6) && shaped && (d_pos \|\| e_pos)` | Found | For kinds 5 and 6 either of the two strength fields makes the slot live. | `found = 1` |  | `d3_CheckObjectHasActiveSlot:11` |
-| 3 | Scanning | visit | `kind == 7 && shaped && d_pos` | Found | For kind 7 only the first strength field counts. | `found = 1` |  | `d3_CheckObjectHasActiveSlot:20` |
-| 4 | Scanning | visit |  | Scanning | This object has no live slot n, or is of kind 8 or another kind. The walk goes on. |  |  | `d3_CheckObjectHasActiveSlot:28` |
+| 2 | Scanning | visit | `(kind == 5 \|\| kind == 6) && shaped && (d_pos \|\| e_pos)` | Found | For kinds 5 and 6 either of the two strength fields makes the slot live. | `found = 1` |  | `ValidLightSetHelper:11` |
+| 3 | Scanning | visit | `kind == 7 && shaped && d_pos` | Found | For kind 7 only the first strength field counts. | `found = 1` |  | `ValidLightSetHelper:20` |
+| 4 | Scanning | visit |  | Scanning | This object has no live slot n, or is of kind 8 or another kind. The walk goes on. |  |  | `ValidLightSetHelper:28` |
 | 5 | Scanning | end |  | No scan | No object had a live slot. The answer is no. |  |  | `d3_HasAnySceneObjectSlot:6` |
 | 6 | Found | end |  | No scan | An object has a live slot n, so the answer is yes. |  |  | `d3_HasAnySceneObjectSlot:6` |
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `scan` | d3_HasAnySceneObjectSlot(n) | A caller asks about slot n. |
-| `visit` | callback for one object | d3_VisitSceneObjects calls d3_CheckObjectHasActiveSlot for one object (mask 0x1e). |
+| `visit` | callback for one object | d3_EnumObjectsUniverse calls ValidLightSetHelper for one object (mask 0x1e). |
 | `end` | walk finished | The walk has no more objects. |
 
 ## Variables
@@ -76,10 +76,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_HasAnySceneObjectSlot` | C source | EXACT | GOLDTL `0x004463b0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_CheckObjectHasActiveSlot` | C source | EXACT | GOLDTL `0x004462b0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `ValidLightSetHelper` | C source | EXACT | GOLDTL `0x004462b0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Notes
 
 - Slot record: 0x38 bytes with floats a to e at +0x18 to +0x28. The table pointer is at object +0x1e8 and the kind at +0x218.
-- The slot table at object +0x1e8 is the data pointer whose seven 0x38 byte sub records d3_WriteSceneNodeTree writes for kinds 5 to 8, so fields a to e are the writer's vector c and the words at +0x24 and +0x28. No source read names their meaning, so shaped and strength still only describe the tests. d3_HasAnySceneObjectSlot (0x004463b0) has no call reference and its address is not stored anywhere in the GOLDTL image, so nothing in GOLDTL asks this question.
-- Only GOLDTL has rows for d3_HasAnySceneObjectSlot (0x004463b0) and d3_CheckObjectHasActiveSlot (0x004462b0).
+- The slot table at object +0x1e8 is the data pointer whose seven 0x38 byte sub records wr_object writes for kinds 5 to 8, so fields a to e are the writer's vector c and the words at +0x24 and +0x28. No source read names their meaning, so shaped and strength still only describe the tests. d3_HasAnySceneObjectSlot (0x004463b0) has no call reference and its address is not stored anywhere in the GOLDTL image, so nothing in GOLDTL asks this question.
+- Only GOLDTL has rows for d3_HasAnySceneObjectSlot (0x004463b0) and ValidLightSetHelper (0x004462b0).

@@ -8,14 +8,14 @@
   "summary": "A third character makes two office holders of the same group and level exchange seats, at a cost of 6 of his action points. For the local player the caller waits for the command result.",
   "sources": [
     {
-      "function": "amt_SendSameOfficeCommand",
+      "function": "amt_RequestSwapAemter",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8760",
       "status": "RELOC"
     },
     {
-      "function": "amt_SwapOfficeOccupants",
+      "function": "amt_ExSwapAemter",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8810",
@@ -111,7 +111,7 @@
     },
     {
       "id": "execute",
-      "label": "amt_SwapOfficeOccupants(request)",
+      "label": "amt_ExSwapAemter(request)",
       "doc": "The swap command executes through cm_ExSimCommand."
     }
   ],
@@ -158,7 +158,7 @@
       "to": "precheck",
       "event": "request",
       "doc": "The initiator asks for two holders to trade places.",
-      "src": "amt_SendSameOfficeCommand:9"
+      "src": "amt_RequestSwapAemter:9"
     },
     {
       "from": "precheck",
@@ -169,7 +169,7 @@
       ],
       "returns": "0",
       "doc": "A character is missing or one of the two holds no office.",
-      "src": "amt_SendSameOfficeCommand:10"
+      "src": "amt_RequestSwapAemter:10"
     },
     {
       "from": "precheck",
@@ -180,7 +180,7 @@
       ],
       "returns": "0",
       "doc": "Only seats of the same group and level may be exchanged.",
-      "src": "amt_SendSameOfficeCommand:18"
+      "src": "amt_RequestSwapAemter:18"
     },
     {
       "from": "precheck",
@@ -192,7 +192,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The command is sent and the player's dialog waits for its result.",
-      "src": "amt_SendSameOfficeCommand:25"
+      "src": "amt_RequestSwapAemter:25"
     },
     {
       "from": "precheck",
@@ -204,14 +204,14 @@
         "cm_SendSwapOfficeOccupants"
       ],
       "doc": "For an AI initiator the command is sent and the caller reports success without waiting.",
-      "src": "amt_SendSameOfficeCommand:25"
+      "src": "amt_RequestSwapAemter:25"
     },
     {
       "from": "sent",
       "to": "exec",
       "event": "execute",
       "doc": "The command runs on all machines.",
-      "src": "amt_SwapOfficeOccupants:11"
+      "src": "amt_ExSwapAemter:11"
     },
     {
       "from": "exec",
@@ -222,7 +222,7 @@
       ],
       "returns": "0",
       "doc": "The initiator cannot pay the 6 action points.",
-      "src": "amt_SwapOfficeOccupants:15"
+      "src": "amt_ExSwapAemter:15"
     },
     {
       "from": "exec",
@@ -233,7 +233,7 @@
       ],
       "returns": "0",
       "doc": "A seat or its holder vanished since the request.",
-      "src": "amt_SwapOfficeOccupants:25"
+      "src": "amt_ExSwapAemter:25"
     },
     {
       "from": "exec",
@@ -246,7 +246,7 @@
       ],
       "returns": "1",
       "doc": "The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text.",
-      "src": "amt_SwapOfficeOccupants:46"
+      "src": "amt_ExSwapAemter:46"
     }
   ],
   "notes": [

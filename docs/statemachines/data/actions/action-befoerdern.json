@@ -411,8 +411,8 @@
       "to": "s3",
       "event": "tick",
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit"
+        "evt_FindById",
+        "evt_ExitScript"
       ],
       "doc": "Requests exit of the character's script (character+0x28) when one is attached. action_state++ written directly.",
       "src": "he_RunBefoerdern:62"
@@ -450,13 +450,13 @@
         "busy_bit = host ? 0 : busy_bit"
       ],
       "calls": [
-        "d3_GetContextIndex",
-        "d3_SelectSceneContext",
-        "ch_DestroyCharacter",
+        "d3t_GetUniverseByPtr",
+        "d3_SelectUniverse",
+        "ch_Kill",
         "ch_SpawnEntityCharacter",
-        "ch_SetBodyAttachment",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction",
+        "ch_AttachObject",
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline",
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],

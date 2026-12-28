@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunBlutrache() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunBlutrache() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | `first_ok` | input | bool | 1 |  | The first participant named in the order exists. |
 | `failed_lookups` | input | int | 0 | 0..3 | How many of the three later participant lookups (order 1 field +8, order 2 fields +0xc and +8) found no entity. Each failure adds one entry to the participant count; a successful lookup is written into the next slot and overwritten by the following lookup without being counted. |
 | `hit` | output | int | 0 |  | Number of relation changes sent. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

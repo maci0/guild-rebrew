@@ -49,10 +49,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Stock check | The game calls the function, which starts this dialog. | `ret = 0` | `gm_CheckEntityStock` | `d2_RunBonusAmountDialog:10` |
-| 1 | Stock check | automatic | `!can_pay` | Returned 0 | The player holds less than 0x140 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned. |  |  | `d2_RunBonusAmountDialog:11` |
+| 0 | Not open | open |  | Stock check | The game calls the function, which starts this dialog. | `ret = 0` | `sv_CompareSpielerWaehrung` | `d2_RunBonusAmountDialog:10` |
+| 1 | Stock check | automatic | `!can_pay` | Returned 0 | The player holds less than 0x140 of the town currency. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned. |  |  | `d2_RunBonusAmountDialog:11` |
 | 2 | Stock check | automatic |  | Slider shown | The player has enough money, so the slider box appears. |  | `d2_LoadForm` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_RunBonusAmountDialog:14` |
-| 3 | Slider shown | click-accept |  | Amount returned | The player confirms the amount shown on the slider. | `ret = slider` | `d2_ShowModalMessageBox` `d2_GetControlValue` `d2_DestroyForm` | `d2_RunBonusAmountDialog:51` |
+| 3 | Slider shown | click-accept |  | Amount returned | The player confirms the amount shown on the slider. | `ret = slider` | `sv_MessageBox` `d2_GetControlValue` `d2_DestroyForm` | `d2_RunBonusAmountDialog:51` |
 | 4 | Slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog:40` |
 | 5 | Slider shown | key-esc |  | Returned 0 | The player presses Esc (key byte at io_RightButtonReleased + 0x1070 equals scancode 1). The dialog closes and no bonus is paid. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog:43` |
 | 6 | Slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunBonusAmountDialog:55` |
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, 0x140, town) result. |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(local player, 0x140, town) result. |
 | `slider` | input | int | 10 | 10..150 | Value of the slider control. It starts at its lowest value, 10, and its range ends at min(gm_AccumulateTyped2, 0x12c0) / 32. |
 | `ret` | output | int | 0 |  | Return value: the bonus amount. |
 

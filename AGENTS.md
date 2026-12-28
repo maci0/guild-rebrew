@@ -358,6 +358,8 @@ Log each deliverable's date, change, reason, evidence, decision owner, and verif
 
 Verify every edition compiling changed source. For shared source, declarations, function/global names, or providers, relink every compiling target and require zero new `LNK2001`, `LNK2019`, or `LNK2005`.
 
+Keep the [state machine atlas](docs/statemachines/AUTHORING.md) current in each batch. Update affected descriptions and evidence, then run `bun run refs`, `bun run check`, and `bun run build` in `tools/fsm-atlas` before committing. Resolve references opened by the batch and commit the atlas updates with their source changes.
+
 Commit and push each finished batch, merge, move, or fix immediately. Gate `main` on: `Europa1400Gold.exe` linking, raw-link byte identity for `server.dll`, `server_de.dll`, and `Europa1400Gold_TL.exe`, zero lint errors/warnings on all targets, and no stored status falls (except under [Behaviour fixes](#behaviour-fixes) and [Matching edits](#matching-edits)). Push ungated work to `wip/`.
 
 ## Matching edits
@@ -415,5 +417,7 @@ Native evidence stays here; tooling repairs go upstream.
 ## Naming and types
 
 [docs/naming_conventions.md](docs/naming_conventions.md) governs functions, globals, locals, types, constants, and files (preserve attested spellings, mark inferred names, use evidenced module prefixes, keep compiler literals, layout spans, and source-owned objects distinct).
+
+Keep the Gold and AddOn layout and translation-unit boundaries. Use earlier catalog paths to trace lineage and later native evidence to settle source placement.
 
 D3 definitions live in `src/Develop/Units/d3/d3_object.h`. Bindings keep stable IDs in `rebrew-types.toml`; after source/header edits, review native evidence and rebind the same IDs with `rebrew types bind`.

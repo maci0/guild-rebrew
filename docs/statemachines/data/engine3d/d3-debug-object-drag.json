@@ -156,8 +156,8 @@
         "right = right_held ? 1 : right"
       ],
       "calls": [
-        "d3_StepObjectBasisTransform",
-        "d3_SetObjectRotation"
+        "ConvertInput",
+        "d3_SetObjectAngle"
       ],
       "doc": "While the left button is still held, the cursor delta, scaled to pi per screen width or height, rotates the node; a frame with the flag set but the button up applies nothing. The three fixed view cameras and nodes without the field +0x218 cannot be rotated.",
       "src": "d3_HandleDebugObjectInput:51"
@@ -171,8 +171,8 @@
         "left = left_held ? 1 : left"
       ],
       "calls": [
-        "d3_StepObjectBasisTransform",
-        "d3_SetNodePosition"
+        "ConvertInput",
+        "d3_SetObjectPosition"
       ],
       "doc": "While the right button is still held, the cursor delta moves the node; a frame with the flag set but the button up applies nothing. Faster mouse movement is amplified up to three times.",
       "src": "d3_HandleDebugObjectInput:81"
@@ -183,9 +183,9 @@
       "event": "frame",
       "guard": "selected",
       "calls": [
-        "d3_StepObjectBasisTransform",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "ConvertInput",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "Rotation and movement are applied in one transform step.",
       "src": "d3_HandleDebugObjectInput:173"
@@ -199,8 +199,8 @@
         "right = 0"
       ],
       "calls": [
-        "UpdateSceneLighting",
-        "d3_HandleDebugCameraHotkeys"
+        "d3l_Calc",
+        "HandleKeys"
       ],
       "doc": "Every active drag ended. The lighting is recomputed once per released button so the moved node is lit correctly.",
       "src": "0x00449a3b"
@@ -213,8 +213,8 @@
         "left = 0"
       ],
       "calls": [
-        "UpdateSceneLighting",
-        "d3_HandleDebugCameraHotkeys"
+        "d3l_Calc",
+        "HandleKeys"
       ],
       "doc": "Only the right drag continues. If the left button was released the lighting is recomputed.",
       "src": "0x00449a3b"
@@ -227,8 +227,8 @@
         "right = 0"
       ],
       "calls": [
-        "UpdateSceneLighting",
-        "d3_HandleDebugCameraHotkeys"
+        "d3l_Calc",
+        "HandleKeys"
       ],
       "doc": "Only the left drag continues. If the right button was released the lighting is recomputed.",
       "src": "0x00449a63"
@@ -237,14 +237,14 @@
       "from": "settle",
       "to": "both",
       "calls": [
-        "d3_HandleDebugCameraHotkeys"
+        "HandleKeys"
       ],
       "doc": "Both buttons are still down.",
       "src": "d3_HandleDebugObjectInput:194"
     }
   ],
   "notes": [
-    "Read from GoldTL 0x00449630 in full: the four flag writes, both UpdateSceneLighting(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).",
+    "Read from GoldTL 0x00449630 in full: the four flag writes, both d3l_Calc(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).",
     "Only the release event of its button clears a drag flag, not the button no longer being held.",
     "Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (d3_HandleDebugObjectInput:116-133).",
     "d3_DebugMouseAxisXEnabled and d3_DebugMouseAxisYEnabled can lock one cursor axis.",

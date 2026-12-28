@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | call |  | Town view frame loop | The player arrives in the town view. Ambient sound starts and the game clock runs. | `inHud = 1` | `gm_GetSeason` `d3_ResetWorldSceneState` `d3_BuildFloorGeometry` `d2_ChooseWappen` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `d3_SnapCameraToEntity` `snd_PlayMarketAmbient` `tb_SetCallbackPaused` | `d2_RunWorldHudLoop:16` |
+| 0 | Setup | call |  | Town view frame loop | The player arrives in the town view. Ambient sound starts and the game clock runs. | `inHud = 1` | `gm_GetSeason` `d3_ResetWorldSceneState` `d3fl_CalcDivision` `d2_ChooseWappen` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `d3_SnapCameraToEntity` `snd_PlayMarketAmbient` `tb_PauseFunction` | `d2_RunWorldHudLoop:16` |
 | 1 | Town view frame loop | build-btn |  | In d2_ShowBuildingMenu | The player presses the build button in the info panel. |  | `d2_ShowBuildingMenu` | `d2_RunWorldHudLoop:135` |
 | 2 | In d2_ShowBuildingMenu | returned |  | Town view frame loop | The player has closed the build menu and is back in the town view. |  |  | `d2_RunWorldHudLoop:136` |
 | 3 | Town view frame loop | enter-click | `uiFlag1 && !locked && hasInterior && tutorialOk` | In d2_EnterGebaeudeInterior | The player clicks the selected building to go inside, and it has an interior the player may enter. |  | `d2_DispatchTutorialEvent` `d2_EnterGebaeudeInterior` | `d2_RunWorldHudLoop:148` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 | 11 | Town view frame loop | dbl-click |  | Town view frame loop | Needs the right button up and no active camera animation. |  | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:130` |
 | 12 | In d2_EnterGebaeudeInterior | returned |  | Town view frame loop | The player has left the building interior. |  |  | `d2_RunWorldHudLoop:192` |
 | 13 | In gm_RunGebaeudeVisit | returned |  | Town view frame loop | The building visit has ended. |  |  | `d2_RunWorldHudLoop:192` |
-| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_StopMarketAmbient` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_ResetSelectionState` `io_SetMouseCursorPos` `main_RunFrameLoop` | `d2_RunWorldHudLoop:194` |
+| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_StopMarketAmbient` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_ResetSelectionState` `ctr_SetMouse` `main_RunFrameLoop` | `d2_RunWorldHudLoop:194` |
 
 ## Events
 

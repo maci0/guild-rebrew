@@ -104,7 +104,7 @@ char* d3_ResolveTexturePath(int tex);
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
-void d3_SetNodePosition(char*, float*);
+void d3_SetObjectPosition(char*, float*);
 
 void* d3_ParseMatDone(void* parserContext, void* materialRecord);
 void d3_InitMeshFaces(void);
@@ -231,7 +231,7 @@ int d3_ValidateTextureDimensions(int tex, char verbose)
 
 	name = d3_ResolveTexturePath(tex);
 	if (name != 0) {
-		ok = ((unsigned char (*)(char*, int*, int*, int)) vfs_ReadBmpInfo)(name, &w, &h, 0);
+		ok = ((unsigned char (*)(char*, int*, int*, int)) bmp_GetSize)(name, &w, &h, 0);
 	}
 	if (name == 0 || ok == 0) {
 		if (verbose) {

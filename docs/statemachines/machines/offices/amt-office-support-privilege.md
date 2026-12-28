@@ -61,10 +61,10 @@ stateDiagram-v2
 | 1 | Who acts | automatic | `!is_local_player && used` | Not available | An AI character already used the privilege. | `ret = 0x20`<br>returns `0x20` |  | `amt_HandleOfficeSupport:14` |
 | 2 | Who acts | automatic | `!is_local_player && !ai_target_holds_office` | Not available | The AI's chosen target is gone or holds no city office. | `ret = 0x60`<br>returns `0x60` |  | `amt_HandleOfficeSupport:18` |
 | 3 | Who acts | automatic | `!is_local_player` | Support given | The AI character backs its target at once. | `ret = 0x10`<br>`used = 1`<br>returns `0x10` | `amt_ApplyOfficeSupportEffect` | `amt_HandleOfficeSupport:23` |
-| 4 | Who acts | automatic | `used` | Not available | The player is told in a message box that the privilege was already used. | `ret = 0x81`<br>returns `0x81` | `d2_ShowModalMessageBox` | `amt_HandleOfficeSupport:30` |
+| 4 | Who acts | automatic | `used` | Not available | The player is told in a message box that the privilege was already used. | `ret = 0x81`<br>returns `0x81` | `sv_MessageBox` | `amt_HandleOfficeSupport:30` |
 | 5 | Who acts | automatic |  | Target picker open | The player is asked to pick the office holder to support. |  | `d2_OpenTargetPicker` | `amt_HandleOfficeSupport:35` |
 | 6 | Target picker open | cancel-picker |  | Cancelled | No target was picked, so nothing happens. | `ret = 2`<br>returns `2` |  | `amt_HandleOfficeSupport:37` |
-| 7 | Target picker open | pick-target |  | Confirmation dialog open | The confirmation dialog opens for the picked character. |  | `d2_LoadForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `amt_HandleOfficeSupport:39` |
+| 7 | Target picker open | pick-target |  | Confirmation dialog open | The confirmation dialog opens for the picked character. |  | `d2_LoadForm` `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `amt_HandleOfficeSupport:39` |
 | 8 | Confirmation dialog open | confirm |  | Support given | The player confirms and the support takes effect. | `ret = 0x91`<br>`used = 1`<br>returns `0x91` | `amt_ApplyOfficeSupportEffect` `d2_DestroyForm` | `amt_HandleOfficeSupport:50` |
 | 9 | Confirmation dialog open | cancel |  | Cancelled | The player cancels with the second entry or the right mouse button. | `ret = 2`<br>returns `2` | `d2_DestroyForm` | `amt_HandleOfficeSupport:55` |
 

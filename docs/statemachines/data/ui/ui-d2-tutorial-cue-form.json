@@ -133,7 +133,7 @@
       ],
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "Past the last cue with no form open the code does not return: the lesson callback runs, then the cue record at the index past the end is read. If its side value equals the state 4, the same side path writes into form handle -1. What that record holds is not determined by this function.",
@@ -182,7 +182,7 @@
       ],
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "A cue with side 4 while no form exists matches the state value 4, so the same side path runs and writes the text into form handle -1 instead of failing.",
@@ -195,10 +195,10 @@
       "guard": "kind == 0",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
+        "sb_IsSamplePlaying",
+        "sb_Stop",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
@@ -214,10 +214,10 @@
       "guard": "kind == 1",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
+        "sb_IsSamplePlaying",
+        "sb_Stop",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
@@ -233,10 +233,10 @@
       "guard": "kind == 2",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
+        "sb_IsSamplePlaying",
+        "sb_Stop",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
@@ -252,10 +252,10 @@
       "guard": "kind == 3",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
+        "sb_IsSamplePlaying",
+        "sb_Stop",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
@@ -296,7 +296,7 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d3snd_PlaySoundEffect"
       ],
@@ -314,7 +314,7 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d3snd_PlaySoundEffect"
       ],
@@ -332,7 +332,7 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d3snd_PlaySoundEffect"
       ],
@@ -349,7 +349,7 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d3snd_PlaySoundEffect"
       ],

@@ -20,7 +20,7 @@
    "role": "input",
    "type": "bool",
    "init": 0,
-   "doc": "d2_CheckOwnerBlocked(building) != 0: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+   "doc": "sv_MeisterAktiv(building) != 0: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
   },
   {
    "name": "haveStorage",
@@ -48,14 +48,14 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_CheckEntityStock(player, 8000, town) != 0."
+   "doc": "sv_CompareSpielerWaehrung(player, 8000, town) != 0."
   },
   {
    "name": "money12800",
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_CheckEntityStock(player, 0x3200, town) != 0."
+   "doc": "sv_CompareSpielerWaehrung(player, 0x3200, town) != 0."
   },
   {
    "name": "paid",
@@ -197,8 +197,8 @@
    "event": "call",
    "guard": "ownerBlocked || !haveStorage",
    "calls": [
-    "d2_CheckOwnerBlocked",
-    "gm_QueryEntities"
+    "sv_MeisterAktiv",
+    "gm_ff_Objekt"
    ],
    "doc": "The owner check fails or no storage object exists.",
    "src": "0x005be151"
@@ -237,7 +237,7 @@
    ],
    "calls": [
     "gm_SumQueryEntryValues",
-    "gm_CheckEntityStock",
+    "sv_CompareSpielerWaehrung",
     "cm_RequestMoveCredits",
     "cm_StepCommandQueue",
     "gm_GetEntityTableEntry",
@@ -262,9 +262,9 @@
    "event": "btn-capacity",
    "guard": "!multi && capLevel < 3 && !capPending && money12800",
    "calls": [
-    "gm_CheckEntityStock",
-    "io_FormatTextBuffer",
-    "d2_ShowModalMessageBox"
+    "sv_CompareSpielerWaehrung",
+    "io_sprintf",
+    "sv_MessageBox"
    ],
    "doc": "The player wants a larger storage and can afford it, so the price is put to a yes/no question.",
    "src": "0x005be82b"

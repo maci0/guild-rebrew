@@ -176,14 +176,14 @@
         "slot++"
       ],
       "calls": [
-        "amt_FindOfficeSlotByKey",
-        "amt_GetRoleTemplate",
+        "amt_GetAmtInstById",
+        "amt_GetAmtProtByAmtType",
         "cm_RequestMoveCredits",
         "cm_RequestChangeAttribute",
         "gm_SetEntityAge",
-        "amt_AssignOfficeHolder",
+        "amt_RequestSetNewAmtstraeger",
         "cm_RequestChangeBits",
-        "amt_FindOfficeSlotByType"
+        "amt_GetAmtInstByType"
       ],
       "doc": "The holder gets his starting money and rank, his age, and is appointed to the shuffled seat by a status 1 system command that is waited for. Roles 0x18, 0x1a, 0x1b get flag mask 0x80 and roles 0x16, 0x17, 0x19 get mask 0x40. The holder of role 0x1b also gets title 0x25, role 0x1a title 0x24 and role 0x19 title 0x23.",
       "src": "0x005121a2"

@@ -41,7 +41,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 
 #if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
+#undef d3_FindObject
 #endif
 /* clang-format on */
 
@@ -492,19 +492,19 @@ void d2_PositionControl(D2_COORD x, D2_COORD y, int slot);
 char* gm_LookupEntityRecordById(int);
 int cm_SendRawEntityPacket(void*, int, char*);
 HE_ACTION* he_fn_Handlung(void);
-void d3_TransformPoint(char*, float*, float*);
-void d3_SetNodePosition(char*, int*);
+void d3r_World(char*, float*, float*);
+void d3_SetObjectPosition(char*, int*);
 
-char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
+char* d3_CreateObject(int parent, float* pos, float* dir, char* name);
 
 #if defined(REBREW_GOLD)
 void d3_ChangeObjectTransparency(char* obj, char* context, MarkerColor color);
-int d3_CreateObjectAnimation(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
+int d3a_CreateObject(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
 #else
 void d3_ChangeObjectTransparency(char* a, char* b, COLOR546590 c);
-int d3_CreateObjectAnimation(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
+int d3a_CreateObject(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
 #endif
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 char* gm_SearchTable67(int id);
 void d3_SetObjectVisible(int, int);
 void he_CreateEventGfxInfo(HE_ACTION*);
@@ -517,7 +517,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 void* ahm_GetWorkshopOwner(unsigned char*);
-char* gm_QueryEntities(int, int, int, ...);
+char* gm_ff_Objekt(int, int, int, ...);
 void cm_RequestRegularsTableAction(Msg* msg);
 void cm_RequestElectionOrTrade(Msg_he_ClearDunkleEcke* msg);
 int gm_AccumulateTyped2(ENTITY_RECORD*);
@@ -549,8 +549,8 @@ void cm_RequestChangeAttribute(void);
 int gm_GetRangeStatId(int k, int b);
 int gm_CalculateGebaeudeValue(unsigned char* building, int condition_percent);
 void gm_ReplenishPersonFunds(void);
-void io_FormatTextBuffer(char*, int, ...);
-int he_RegisterHandler(int index, int create_handler, int dispatch_handler);
+void io_sprintf(char*, int, ...);
+int he_Register(int index, int create_handler, int dispatch_handler);
 void he_FreeAction(HE_ACTION* u);
 
 unsigned char he_HandlungFilterKind = 255;
@@ -767,10 +767,10 @@ void he_RunDummyEvent(void)
 /* ADDRESS: GOLDDE 0x0053d4b0 */
 int he_InitEventSystem(void)
 {
-	if (he_RegisterHandler(0, (int) he_AllocNone, (int) he_RunNone) != 0) {
+	if (he_Register(0, (int) he_AllocNone, (int) he_RunNone) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(1, (int) he_AllocDummyEvent, (int) he_RunDummyEvent) != 0) {
+	if (he_Register(1, (int) he_AllocDummyEvent, (int) he_RunDummyEvent) != 0) {
 		return 1;
 	}
 	if (he_RegisterEventHandlers() != 0) {
@@ -838,13 +838,13 @@ int he_ShutdownEventSystem(void)
 /* ADDRESS: GOLDTL 0x00545580 */
 /* ADDRESS: GOLDDETL 0x0052bc30 */
 /* ADDRESS: GOLDDE 0x0053d600 */
-int he_RegisterHandler(int index, int create_handler, int dispatch_handler)
+int he_Register(int index, int create_handler, int dispatch_handler)
 {
 	if (index < 0 || index >= 0xa7) {
 		return 1;
 	}
-	((int*) he_State.he_EventCreateHandlers)[index] = create_handler;
-	((int*) he_State.he_EventDispatchHandlers)[index] = dispatch_handler;
+	((int*) he_State.he_AllocFunc)[index] = create_handler;
+	((int*) he_State.he_RunFunc)[index] = dispatch_handler;
 	return 0;
 }
 
@@ -1387,7 +1387,7 @@ int he_MessageBoxQuickjump(
 	m.code = 9;
 	if (name != 0) {
 		if (strlen(name) + 1 > 0x30) {
-			ReportMessage("he_MessageBoxQuickjump(): contactname is too long!");
+			err_Inform("he_MessageBoxQuickjump(): contactname is too long!");
 		}
 		else {
 			strcpy(m.name, name);
@@ -1418,8 +1418,8 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	HE_ACTION* u;
 
 	e = 0;
-	if (t->kind >= 0xa7 || (*(void (*(*) [1])(HE_ACTION*)) he_State.he_EventCreateHandlers)[t->kind] == 0 ||
-		((int*) he_State.he_EventDispatchHandlers)[t->kind] == 0) {
+	if (t->kind >= 0xa7 || (*(void (*(*) [1])(HE_ACTION*)) he_State.he_AllocFunc)[t->kind] == 0 ||
+		((int*) he_State.he_RunFunc)[t->kind] == 0) {
 		return 0;
 	}
 	if (t->owner != -1) {
@@ -1478,7 +1478,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 		u->actor_entity_ids[k] = t->extra[k];
 	}
 	memcpy(u->request_payload, &t->blob, sizeof(t->blob));
-	(*(void (*(*) [1])(HE_ACTION*)) he_State.he_EventCreateHandlers)[t->kind](u);
+	(*(void (*(*) [1])(HE_ACTION*)) he_State.he_AllocFunc)[t->kind](u);
 	he_State.he_ActiveActionCount++;
 	return u;
 }
@@ -1494,7 +1494,7 @@ void he_FreeAction(HE_ACTION* u)
 		return;
 	}
 	if (u->data != 0) {
-		m_FreeTracked(u->data);
+		m_free_debug(u->data);
 		u->data = 0;
 	}
 	if (u->flags & 8) {
@@ -1544,7 +1544,7 @@ HE_ACTION* he_fn_Handlung(void)
 		base = (HE_ACTION*) ((char*) he_State.he_ActionSlots + he_LastEventSlot * sizeof(HE_ACTION));
 	}
 	else {
-		ReportMessage("he_fn_Handlung(): invalid Handlungen_LAST");
+		err_Inform("he_fn_Handlung(): invalid Handlungen_LAST");
 	}
 	if (!he_State.he_HandlungSearchCursor || he_State.he_HandlungSearchCursor == base ||
 		he_State.he_HandlungSearchCursor > base) {
@@ -1684,23 +1684,24 @@ void he_ArrangeEntityMarkers(char* entity)
 	if (count != 1) {
 		t = 100.0f;
 	}
-	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
-	d3_GetObjectVerticalBounds(entity, &lo, &hi);
+	d3r_World(entity, (float*) (entity + 0x4c), pos);
+	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
 	for (i = 0; i < count; i++) {
 		slot = list[i];
-		d3_GetObjectVerticalBounds((char*) slot->d, &lo, &hi);
+		d3t_GetObjectExtentY((char*) slot->d, &lo, &hi);
 		angle = (float) i * 6.2831855f / (float) count;
 		out[0] = (float) sin(angle) * t + pos[0];
 		out[1] = (hi - lo) * 0.5 + pos[1];
 		out[2] = (float) cos(angle) * t + pos[2];
-		d3_SetNodePosition((char*) slot->d, (int*) out);
+		d3_SetObjectPosition((char*) slot->d, (int*) out);
 	}
 }
 
 #if defined(REBREW_GOLD)
-#define d3_GetObjectVerticalBounds ((void (*)(char*, float*, float*)) d3_GetObjectVerticalBounds)
-#define d3_SetObjectColorRgb ((void (*)(char*, unsigned char, unsigned char, unsigned char)) d3_SetObjectColorRgb)
+#define d3t_GetObjectExtentY ((void (*)(char*, float*, float*)) d3t_GetObjectExtentY)
+#define d3t_HighlightObjectColored                                                                                     \
+	((void (*)(char*, unsigned char, unsigned char, unsigned char)) d3t_HighlightObjectColored)
 #endif
 /* ADDRESS: GOLDTL 0x00546590 */
 /* ADDRESS: GOLDDETL 0x0052cc10 */
@@ -1717,10 +1718,10 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	float hi;
 	char* obj;
 
-	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
-	d3_GetObjectVerticalBounds(entity, &lo, &hi);
+	d3r_World(entity, (float*) (entity + 0x4c), pos);
+	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
-	obj = d3_CreateSceneModelObject(0, pos, (float*) d3_ZeroVec4, name);
+	obj = d3_CreateObject(0, pos, (float*) d3_ZeroVec4, name);
 	*(char**) (effectState + 0xc) = obj;
 	*(char**) (effectState + 8) = entity;
 	if (obj != 0) {
@@ -1733,7 +1734,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		color.f0 = 1;
 		color.r = 0x80;
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
-		d3_SetObjectColorRgb(obj, 0xc0, 0xa0, 0x80);
+		d3t_HighlightObjectColored(obj, 0xc0, 0xa0, 0x80);
 		memset(&flags, 0, sizeof(flags));
 		flags.f2 = 0;
 		flags.f4 = 0;
@@ -1754,7 +1755,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		frames[1].pos[1] = 0.0f;
 		frames[1].pos[2] = 0.0f;
 		frames[1].rot[1] = 201.061935f;
-		d3_CreateObjectAnimation(obj, flags, 2, frames);
+		d3a_CreateObject(obj, flags, 2, frames);
 		he_ArrangeEntityMarkers(entity);
 	}
 	return obj;
@@ -1767,10 +1768,10 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	float hi;
 	char* obj;
 
-	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
-	d3_GetObjectVerticalBounds(entity, &lo, &hi);
+	d3r_World(entity, (float*) (entity + 0x4c), pos);
+	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
-	obj = d3_CreateSceneModelObject(0, pos, d3_ZeroVec4, name);
+	obj = d3_CreateObject(0, pos, d3_ZeroVec4, name);
 	*(char**) (effectState + 0xc) = obj;
 	*(char**) (effectState + 8) = entity;
 	if (obj != 0) {
@@ -1783,7 +1784,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		color.f0 = 1;
 		color.r = 0x80;
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
-		d3_SetObjectColorRgb(obj, 0xc0, 0xa0, 0x80);
+		d3t_HighlightObjectColored(obj, 0xc0, 0xa0, 0x80);
 		memset(&flags, 0, sizeof(flags));
 		flags.f2 = 0;
 		flags.f4 = 0;
@@ -1804,18 +1805,17 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		frames[1].pos[1] = 0.0f;
 		frames[1].pos[2] = 0.0f;
 		frames[1].rot[1] = 201.061935f;
-		d3_CreateObjectAnimation(obj, flags, 2, frames);
+		d3a_CreateObject(obj, flags, 2, frames);
 		he_ArrangeEntityMarkers(entity);
 	}
 	return obj;
 #endif
 }
 #if defined(REBREW_GOLD)
-#undef d3_SetObjectColorRgb
-#undef d3_GetObjectVerticalBounds
+#undef d3t_HighlightObjectColored
+#undef d3t_GetObjectExtentY
 /* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
+#define d3_FindObject(root, flags, ptr, name) d3_FindObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
 #endif
 /* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */
@@ -1842,11 +1842,11 @@ void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 		goto done;
 	}
 	slot = &((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i];
-	d3_SelectSceneContext(0, 1);
-	created = d3_FindSceneObject(0, 0x40, entity, 0);
+	d3_SelectUniverse(0, 1);
+	created = d3_FindObject(0, 0x40, entity, 0);
 	if (created == 0) {
 		sprintf(buf, "he_CreateGfxInfo(): invalid parent :%s", entity);
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 	else {
 		slot->b = (char*) p;
@@ -1854,7 +1854,7 @@ void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 		slot->c = 0;
 		p->event_gfx_slot.up = (unsigned char*) slot;
 		he_CreateAnimatedEntityMarker((char*) slot, name, entity);
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 done:
 	return;
@@ -1871,19 +1871,19 @@ void d3_FreeEventGfxSlot(int* s)
 	if (s[3] != 0) {
 		save = d3_CurrentContextIndex;
 		s[2] = 0;
-		d3_SelectSceneContext(0, 1);
-		if (h != 0 && (int) d3_FindSceneObject(0, 0x1c0, (char*) h, 0) != 0) {
+		d3_SelectUniverse(0, 1);
+		if (h != 0 && (int) d3_FindObject(0, 0x1c0, (char*) h, 0) != 0) {
 			he_ArrangeEntityMarkers(h);
 		}
-		d3_DestroyObject((D3_OBJECT*) ((char*) s[3]));
+		d3_KillObject((D3_OBJECT*) ((char*) s[3]));
 		s[3] = 0;
-		d3_SelectSceneContext(save, 1);
+		d3_SelectUniverse(save, 1);
 	}
 	s[1] = 0;
 	s[0] = -1;
 }
 #if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
+#undef d3_FindObject
 
 #endif
 /* ADDRESS: GOLD 0x0053eb10 */
@@ -1940,7 +1940,7 @@ void he_CreateEventGfxInfo(HE_ACTION* event)
 	case 0x35:
 		o = (unsigned short*) gm_LookupEntityRecordById(action->f_bc);
 		if (o != 0 && *o == gm_LocalPlayerSlot && d3_CurrentContextIndex == 0) {
-			v = (int) d3_FindSceneObject(0, 0x40, 0, "ob_SCHWARZES_BRETT");
+			v = (int) d3_FindObject(0, 0x40, 0, "ob_SCHWARZES_BRETT");
 			if (v != 0) {
 				he_CreateGfxInfo((HE_ACTION_RECORD*) p, "he_ausrufezeichen", (char*) v);
 			}
@@ -1949,7 +1949,7 @@ void he_CreateEventGfxInfo(HE_ACTION* event)
 	case 0x6b:
 		if (action->action_state == 2 && d3_CurrentContextIndex == 0 &&
 			(((int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x1c8))[gm_LocalPlayerSlot * 135] & 0x20000) == 0) {
-			v = (int) d3_FindSceneObject(0, 0x40, 0, "ob_TRIBUENE");
+			v = (int) d3_FindObject(0, 0x40, 0, "ob_TRIBUENE");
 			if (v != 0) {
 				he_CreateGfxInfo((HE_ACTION_RECORD*) p, "he_ausrufezeichen", (char*) v);
 			}
@@ -2092,7 +2092,7 @@ void he_RunDueActions(void)
 				) > 0 &&
 				he_State.he_ActionSlots[i].kind < 0xa7) {
 				he_CancelInvalidBuildingAction((struct unit*) &he_State.he_ActionSlots[i]);
-				(*(void (*(*) [1])(unsigned char*)) he_State.he_EventDispatchHandlers)[he_State.he_ActionSlots[i].kind](
+				(*(void (*(*) [1])(unsigned char*)) he_State.he_RunFunc)[he_State.he_ActionSlots[i].kind](
 					&he_State.he_ActionSlots[i].kind
 				);
 			}
@@ -2111,7 +2111,7 @@ void he_RunQueuedActions(void)
 		action = he_State.he_ActiveActions[i];
 		if (action != 0 && *action < 0xa7) {
 			he_CancelInvalidBuildingAction((struct unit*) action);
-			(*(void (*(*) [1])(unsigned char*)) he_State.he_EventDispatchHandlers)[*action](action);
+			(*(void (*(*) [1])(unsigned char*)) he_State.he_RunFunc)[*action](action);
 		}
 	}
 }
@@ -2127,7 +2127,7 @@ void he_DispatchFlaggedEvents(void)
 		p = &he_State.he_ActionSlots[i].kind;
 		if (*p != 0 && (p[0x78] & 0x10) != 0 && *p < 0xa7) {
 			he_CancelInvalidBuildingAction((struct unit*) p);
-			(*(void (*(*) [1])(unsigned char*)) he_State.he_EventDispatchHandlers)[*p](p);
+			(*(void (*(*) [1])(unsigned char*)) he_State.he_RunFunc)[*p](p);
 		}
 	}
 }
@@ -2183,7 +2183,7 @@ HE_AP_EVENT* he_RegisterApEvent(int a, char* name, int b, int c)
 		}
 	}
 	if (i >= 256) {
-		ReportMessage("he_RegisterApEvent(): Too many ApEvents...");
+		err_Inform("he_RegisterApEvent(): Too many ApEvents...");
 		return 0;
 	}
 	r = &he_ApEvents[i];
@@ -2414,11 +2414,11 @@ void he_PruneStammtischSeats(void)
 	int i;
 
 	for (e = (char*) gm_StartFilteredEntitySearch(1, 5, 0x16); e != 0; e = (char*) gm_FindNextFilteredEntity()) {
-		w = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x120);
+		w = gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x120);
 		if (w == 0) {
 			continue;
 		}
-		w = gm_QueryEntities(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12d);
+		w = gm_ff_Objekt(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12d);
 		if (w == 0) {
 			continue;
 		}
@@ -2449,11 +2449,11 @@ void he_ClearDunkleEcke(void)
 	char* w;
 
 	for (e = gm_StartFilteredEntitySearch(1, 5, 0x16); e != 0; e = gm_FindNextFilteredEntity()) {
-		w = gm_QueryEntities(e->object_list_head.s32, 1, 0, 0x120);
+		w = gm_ff_Objekt(e->object_list_head.s32, 1, 0, 0x120);
 		if (w == 0) {
 			continue;
 		}
-		w = gm_QueryEntities(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12c);
+		w = gm_ff_Objekt(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12c);
 		if (w == 0) {
 			continue;
 		}
@@ -3307,7 +3307,7 @@ void gm_RolloverBuilding0x16Stats(void)
 				if ((double) *(short*) (((char*) e) + 0x6b) / e->f_69.s16 < 0.5) {
 					char text[0x200];
 
-					io_FormatTextBuffer(text, 0x18a1, e, e->f_69.s16, e->f_65.s32);
+					io_sprintf(text, 0x18a1, e, e->f_69.s16, e->f_65.s32);
 					he_MessageBoxQuickjump(
 						(&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16])
 							->entity_id,
@@ -3324,7 +3324,7 @@ void gm_RolloverBuilding0x16Stats(void)
 				else {
 					char text2[0x200];
 
-					io_FormatTextBuffer(text2, 0x18a2, e, e->f_69.s16, e->f_65.s32);
+					io_sprintf(text2, 0x18a2, e, e->f_69.s16, e->f_65.s32);
 					he_MessageBoxQuickjump(
 						(&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16])
 							->entity_id,

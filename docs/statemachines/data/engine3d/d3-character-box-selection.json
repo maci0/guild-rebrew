@@ -67,7 +67,7 @@
       "guard": "box_active && selectable && inside",
       "calls": [
         "gm_GetEntityUiFlags",
-        "d3_UpdateObjectCameraTransform",
+        "d3_UpdateObjectMatrices",
         "D3DXVec3Project"
       ],
       "doc": "The box covers the character on screen, so it is marked.",

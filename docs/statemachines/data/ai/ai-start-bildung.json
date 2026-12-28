@@ -65,7 +65,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities finds the training item for the chosen talent in the home inventory (home+0x5d)."
+      "doc": "gm_ff_Objekt finds the training item for the chosen talent in the home inventory (home+0x5d)."
     },
     {
       "name": "sub_ret",
@@ -325,7 +325,7 @@
         "request_code = 1"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}.",
       "src": "0x00495ecd"
@@ -337,7 +337,7 @@
         "ret = 4"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "returns": "4",
       "doc": "The character will train the chosen talent at home. out1 = {type 0xe, talent index, cost in points at +0x10}.",

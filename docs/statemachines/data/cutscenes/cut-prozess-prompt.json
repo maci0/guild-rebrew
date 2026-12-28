@@ -239,7 +239,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "cut_PromptProzessChoice:124",
+      "src": "cut_PromptProzessChoice:121",
       "doc": "The player is the torturer."
     },
     {
@@ -249,7 +249,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "cut_PromptProzessChoice:182",
+      "src": "cut_PromptProzessChoice:179",
       "doc": "The player sits on the bench."
     },
     {
@@ -260,14 +260,14 @@
         "gm_CalcProzessBasePenalty",
         "gm_ValidateProzessCharge"
       ],
-      "src": "cut_PromptProzessChoice:216",
+      "src": "cut_PromptProzessChoice:213",
       "doc": "The player is the judge."
     },
     {
       "from": "route",
       "to": "question6",
       "guard": "phase == 6 && role == 0",
-      "src": "cut_PromptProzessChoice:153",
+      "src": "cut_PromptProzessChoice:150",
       "doc": "The player is the defendant."
     },
     {
@@ -303,7 +303,7 @@
       "actions": [
         "answer = (drawn + pick - 1) % 7"
       ],
-      "src": "cut_PromptProzessChoice:111",
+      "src": "cut_PromptProzessChoice:108",
       "doc": "The player picks one of the three instruments."
     },
     {
@@ -317,7 +317,7 @@
       "calls": [
         "cm_RequestCopyEntityData"
       ],
-      "src": "cut_PromptProzessChoice:141",
+      "src": "cut_PromptProzessChoice:138",
       "doc": "Button 2 spares the defendant. The relation between the two improves by 35 points."
     },
     {
@@ -327,7 +327,7 @@
       "actions": [
         "answer = 0"
       ],
-      "src": "cut_PromptProzessChoice:138",
+      "src": "cut_PromptProzessChoice:135",
       "doc": "Button 1 shows no mercy."
     },
     {
@@ -337,7 +337,7 @@
       "actions": [
         "answer = pick == 2 ? 0 : 1"
       ],
-      "src": "cut_PromptProzessChoice:198",
+      "src": "cut_PromptProzessChoice:195",
       "doc": "Button 1 says not guilty, button 2 guilty."
     },
     {
@@ -347,7 +347,7 @@
       "actions": [
         "answer = base + pick - 1"
       ],
-      "src": "cut_PromptProzessChoice:249",
+      "src": "cut_PromptProzessChoice:246",
       "doc": "The judge picks the mild, middle or hard sentence."
     },
     {
@@ -357,7 +357,7 @@
       "actions": [
         "answer = pick == 1 ? 1 : 0"
       ],
-      "src": "cut_PromptProzessChoice:167",
+      "src": "cut_PromptProzessChoice:164",
       "doc": "Button 1 means yes, button 2 no."
     },
     {
@@ -378,35 +378,35 @@
       "from": "instrument",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:105",
+      "src": "cut_PromptProzessChoice:102",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "mercy",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:133",
+      "src": "cut_PromptProzessChoice:130",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "vote",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:193",
+      "src": "cut_PromptProzessChoice:190",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "sentence",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:244",
+      "src": "cut_PromptProzessChoice:241",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "question6",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:162",
+      "src": "cut_PromptProzessChoice:159",
       "doc": "The player took too long and the default answer counts."
     }
   ],

@@ -273,7 +273,7 @@
       "to": "ransom",
       "guard": "(flags & 1) && victim_human",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SearchTable67",
         "gm_GetScaledEntitySkill",
         "d2_DrawPartyStoreItems",
@@ -406,7 +406,7 @@
       "calls": [
         "gm_RandomMod",
         "gm_StartFilteredEntitySearch",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowMessageBox",
         "cut_PlunderBuildingCarts"
       ],
@@ -422,7 +422,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatStartDialog:237",

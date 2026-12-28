@@ -4,7 +4,7 @@ Generated from [`data/events/script-variable-assignment.json`](../../data/events
 
 [Atlas](../../README.md) / [events](README.md) / [All systems of the game](../app/game-systems.md) / [Event scripts overview](events-overview.md) / [Event script slot lifecycle](script-slot-lifecycle.md) / [Script statement interpreter](script-statement-dispatch.md)
 
-evt_ParseVariableAssignment handles a statement that starts with a variable name. An optional index in square brackets selects an array element, then the delimiter decides: = assigns an expression, ++ adds one, -- subtracts one.
+evt_ProcessSymbol handles a statement that starts with a variable name. An optional index in square brackets selects an array element, then the delimiter decides: = assigns an expression, ++ adds one, -- subtracts one.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/script-variable-assignment)
 
@@ -50,11 +50,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | After the variable name | automatic | `!is_delim` | No effect | No delimiter follows the variable name, so there is nothing to do here. |  |  | `evt_ParseVariableAssignment:9` |
-| 1 | After the variable name | automatic | `delim == 2` | Assign | An assignment: the right side is evaluated and written by variable type. |  | `evt_EvaluateExpression` | `evt_ParseVariableAssignment:16` |
-| 2 | After the variable name | automatic | `delim == 3 && (vtype == 1 \|\| vtype == 2)` | Increment | The ++ operator on a counting variable. |  |  | `evt_ParseVariableAssignment:32` |
-| 3 | After the variable name | automatic | `delim == 5 && (vtype == 1 \|\| vtype == 2)` | Decrement | The -- operator on a counting variable. |  |  | `evt_ParseVariableAssignment:40` |
-| 4 | After the variable name | automatic |  | No effect | Another delimiter, or ++ and -- on a string or float variable, is ignored without an error. |  |  | `evt_ParseVariableAssignment:15` |
+| 0 | After the variable name | automatic | `!is_delim` | No effect | No delimiter follows the variable name, so there is nothing to do here. |  |  | `evt_ProcessSymbol:9` |
+| 1 | After the variable name | automatic | `delim == 2` | Assign | An assignment: the right side is evaluated and written by variable type. |  | `evt_ParseExpression` | `evt_ProcessSymbol:16` |
+| 2 | After the variable name | automatic | `delim == 3 && (vtype == 1 \|\| vtype == 2)` | Increment | The ++ operator on a counting variable. |  |  | `evt_ProcessSymbol:32` |
+| 3 | After the variable name | automatic | `delim == 5 && (vtype == 1 \|\| vtype == 2)` | Decrement | The -- operator on a counting variable. |  |  | `evt_ProcessSymbol:40` |
+| 4 | After the variable name | automatic |  | No effect | Another delimiter, or ++ and -- on a string or float variable, is ignored without an error. |  |  | `evt_ProcessSymbol:15` |
 
 ## Variables
 
@@ -68,11 +68,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_ParseVariableAssignment` | C source | EXACT | GOLDTL `0x00428d50` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ProcessSymbol` | C source | EXACT | GOLDTL `0x00428d50` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 
 ## Notes
 
 - String elements are 0x60 bytes apart; the index is not range checked in this function.
 - The function always returns 0.
-- An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ParseVariableAssignment:16-30).
-- The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ParseVariableAssignment:13-15).
+- An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ProcessSymbol:16-30).
+- The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ProcessSymbol:13-15).

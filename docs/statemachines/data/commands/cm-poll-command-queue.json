@@ -133,7 +133,7 @@
       ],
       "calls": [
         "cm_EnqueueCommand",
-        "nt_CloseClientConnection"
+        "nt_Exit"
       ],
       "src": "cm_PollCommandQueue:15",
       "doc": "A packet arrived and could not be stored because the command memory is used up."

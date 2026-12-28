@@ -9,7 +9,7 @@
   "stateVar": "d3sndw_SlotStates[slot]",
   "sources": [
     {
-      "function": "d3snd_UpdateAmbientSources",
+      "function": "d3sndw_WaterUpdate",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",
@@ -50,7 +50,7 @@
     {
       "id": "probe-off-map",
       "label": "ring probe leaves the map",
-      "doc": "d3_GetFloorHeight fails for the probe point."
+      "doc": "d3fl_Project fails for the probe point."
     }
   ],
   "initial": "land",

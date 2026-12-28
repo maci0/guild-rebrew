@@ -174,7 +174,7 @@
         "ret = 0x81"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "returns": "0x81",
       "doc": "The player is told in a message box that the privilege was already used.",
@@ -207,7 +207,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The confirmation dialog opens for the picked character.",

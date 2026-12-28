@@ -73,13 +73,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Own church? | The game calls the function, which starts this dialog. |  |  | `d2_RunChurchSermonDialog:25` |
 | 1 | Own church? | automatic | `!is_owner` | Returned at once | The church belongs to someone else. |  |  | `d2_RunChurchSermonDialog:25` |
-| 2 | Own church? | automatic |  | Sermon object state? | A missing sermon object (entity kind 0x1b5 in the building inventory) is allocated first and a missing Handlung of type 0x2b is requested; both waits pump the command queue. |  | `gm_QueryEntities` `cm_RequestAllocThemaPredigt` `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_LoadForm` | `d2_RunChurchSermonDialog:34` |
+| 2 | Own church? | automatic |  | Sermon object state? | A missing sermon object (entity kind 0x1b5 in the building inventory) is allocated first and a missing Handlung of type 0x2b is requested; both waits pump the command queue. |  | `gm_ff_Objekt` `cm_RequestAllocThemaPredigt` `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_LoadForm` | `d2_RunChurchSermonDialog:34` |
 | 3 | Sermon object state? | automatic | `!prepared` | 0 Not prepared | No Predigt (sermon) is prepared yet, so the dialog offers to prepare one. |  |  | `d2_RunChurchSermonDialog:64` |
 | 4 | Sermon object state? | automatic | `has_target` | 2 Target chosen | A sermon against a person is already planned. |  | `gm_LookupEntityRecordById` | `d2_RunChurchSermonDialog:68` |
 | 5 | Sermon object state? | automatic |  | 1 Prepared, no target | A sermon is prepared but has no target. |  |  | `d2_RunChurchSermonDialog:73` |
-| 6 | 0 Not prepared | click-prepare | `not_blocked` | 1 Prepared, no target | Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with main_RunFrameLoop(0, 0x677c7). |  | `d2_CheckActionBlocker` `gm_ModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:181` |
-| 7 | 1 Prepared, no target | click-choose | `!busy && target_picked` | 2 Target chosen | Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d. |  | `d2_OpenTargetPicker` `gm_RandomMod` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:208` |
-| 8 | 2 Target chosen | click-withdraw | `!busy` | 1 Prepared, no target | The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d. |  | `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:240` |
+| 6 | 0 Not prepared | click-prepare | `not_blocked` | 1 Prepared, no target | Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with main_RunFrameLoop(0, 0x677c7). |  | `sv_CompareSpielerAps` `gm_ModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:175` |
+| 7 | 1 Prepared, no target | click-choose | `!busy && target_picked` | 2 Target chosen | Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d. |  | `d2_OpenTargetPicker` `gm_RandomMod` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:202` |
+| 8 | 2 Target chosen | click-withdraw | `!busy` | 1 Prepared, no target | The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d. |  | `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:234` |
 | 9 | 0 Not prepared | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:88` |
 | 10 | 1 Prepared, no target | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:88` |
 | 11 | 2 Target chosen | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:88` |
@@ -88,9 +88,9 @@ stateDiagram-v2
 | 14 | 0 Not prepared | tick | `prepared && has_target` | 2 Target chosen | The object now shows a prepared sermon with a target. |  |  | `d2_RunChurchSermonDialog:99` |
 | 15 | 1 Prepared, no target | tick | `has_target` | 2 Target chosen | The object now shows a target. |  |  | `d2_RunChurchSermonDialog:99` |
 | 16 | 0 Not prepared | tick | `prepared` | 1 Prepared, no target | d2_RunChurchSermonDialog:102 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged. |  |  | `d2_RunChurchSermonDialog:102` |
-| 17 | 3 Object lost | automatic |  | Closed | The dialog closes itself because there is nothing left to plan. |  |  | `d2_RunChurchSermonDialog:176` |
-| 18 | any state | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunChurchSermonDialog:255` |
-| 19 | any state | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChurchSermonDialog:176` |
+| 17 | 3 Object lost | automatic |  | Closed | The dialog closes itself because there is nothing left to plan. |  |  | `d2_RunChurchSermonDialog:170` |
+| 18 | any state | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunChurchSermonDialog:249` |
+| 19 | any state | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChurchSermonDialog:170` |
 
 ## Events
 
@@ -111,7 +111,7 @@ stateDiagram-v2
 | `is_owner` | input | bool | 1 |  | The building exists and its owner slot is the local player. |
 | `prepared` | input | bool | 0 |  | Sermon object byte +0x22, read at open and at each refresh. |
 | `has_target` | input | bool | 0 |  | Object bytes +0x1c and +0x1d are not -1 and the target entity at +0x1e resolves. |
-| `not_blocked` | input | bool | 1 |  | d2_CheckActionBlocker(player, 1) is nonzero: the player has at least 1 action point (field +0x194). Otherwise it shows text 0x74 and the state stays 0. |
+| `not_blocked` | input | bool | 1 |  | sv_CompareSpielerAps(player, 1) is nonzero: the player has at least 1 action point (field +0x194). Otherwise it shows text 0x74 and the state stays 0. |
 | `target_picked` | input | bool | 1 |  | d2_OpenTargetPicker returned a person and the sermon object still exists. |
 | `object_ok` | input | bool | 1 |  | At refresh: the sermon object exists and the building is still owned by the local player. |
 | `busy` | input | bool | 0 |  | Field +0x70 of the sermon Handlung is above 0. Disables the choose and withdraw buttons. |

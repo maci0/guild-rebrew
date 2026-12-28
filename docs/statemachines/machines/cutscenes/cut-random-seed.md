@@ -41,44 +41,44 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Startup value | seed |  | Seeded | The first cutscene sets its fixed starting seed. | `seed = new_seed` |  | `cut_SetRandSeed:5` |
-| 1 | any state | seed |  | same state | The cutscene gets its fixed starting seed, so all machines in a network game roll the same numbers. | `seed = new_seed` |  | `cut_SetRandSeed:5` |
-| 2 | any state | rand-mod | `n == 0` | same state | A draw over an empty range returns 0 and leaves the seed alone. | `result = 0` |  | `cut_RandMod:5` |
-| 3 | any state | rand-mod |  | same state | The seed advances one step and the caller gets a number below n taken from its high half. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff`<br>`result = raw15 % n` |  | `cut_RandMod:8` |
-| 4 | any state | rand-float |  | same state | The seed advances one step and the caller gets raw15 / 32767 as a fraction. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff` |  | `cut_RandFloat:5` |
-| 5 | any state | get |  | same state | The current seed is handed out unchanged so it can be restored later. | `result = seed` |  | `cut_GetRandSeed:6` |
+| 0 | Startup value | seed |  | Seeded | The first cutscene sets its fixed starting seed. | `seed = new_seed` |  | `cut_randseed:5` |
+| 1 | any state | seed |  | same state | The cutscene gets its fixed starting seed, so all machines in a network game roll the same numbers. | `seed = new_seed` |  | `cut_randseed:5` |
+| 2 | any state | rand-mod | `n == 0` | same state | A draw over an empty range returns 0 and leaves the seed alone. | `result = 0` |  | `cut_rnd:5` |
+| 3 | any state | rand-mod |  | same state | The seed advances one step and the caller gets a number below n taken from its high half. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff`<br>`result = raw15 % n` |  | `cut_rnd:8` |
+| 4 | any state | rand-float |  | same state | The seed advances one step and the caller gets raw15 / 32767 as a fraction. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff` |  | `cut_rndfloat:5` |
+| 5 | any state | get |  | same state | The current seed is handed out unchanged so it can be restored later. | `result = seed` |  | `cut_getrandseed:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `seed` | cut_SetRandSeed(new_seed) | A cutscene starts with its record's seed, or a caller puts back a saved seed after a decision so that thinking time does not change the outcome. |
-| `rand-mod` | cut_RandMod(n) | A cutscene step draws a whole number below n, for example a duel move or a fight's damage spread. |
-| `rand-float` | cut_RandFloat() | A cutscene step draws a fraction between 0 and 1. |
-| `get` | cut_GetRandSeed() | A caller reads the seed to save it before a player decision. |
+| `seed` | cut_randseed(new_seed) | A cutscene starts with its record's seed, or a caller puts back a saved seed after a decision so that thinking time does not change the outcome. |
+| `rand-mod` | cut_rnd(n) | A cutscene step draws a whole number below n, for example a duel move or a fight's damage spread. |
+| `rand-float` | cut_rndfloat() | A cutscene step draws a fraction between 0 and 1. |
+| `get` | cut_getrandseed() | A caller reads the seed to save it before a player decision. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `seed` | internal | int | 0 |  | cut_RandomSeed, the 32 bit generator state. Each draw replaces it with seed * 0x41c64e6d + 0x3039. |
-| `new_seed` | input | int | 0 |  | Value passed to cut_SetRandSeed: the seed field +0x78 of the cutscene record when a cutscene starts, or a value saved earlier with cut_GetRandSeed. |
-| `n` | input | int | 6 | 0.. | Range of a cut_RandMod draw. The result lies in 0..n-1; n = 0 returns 0 without advancing the seed. |
-| `result` | output | int | 0 |  | Last integer result: cut_RandMod returns the high 16 bits of the new seed modulo 0x7fff, then modulo n; cut_GetRandSeed returns the seed itself. |
-| `raw15` | output | int | 0 |  | High 16 bits of the seed after the last draw, modulo 0x7fff. cut_RandFloat returns raw15 / 32767 as a fraction between 0 and 1. |
+| `new_seed` | input | int | 0 |  | Value passed to cut_randseed: the seed field +0x78 of the cutscene record when a cutscene starts, or a value saved earlier with cut_getrandseed. |
+| `n` | input | int | 6 | 0.. | Range of a cut_rnd draw. The result lies in 0..n-1; n = 0 returns 0 without advancing the seed. |
+| `result` | output | int | 0 |  | Last integer result: cut_rnd returns the high 16 bits of the new seed modulo 0x7fff, then modulo n; cut_getrandseed returns the seed itself. |
+| `raw15` | output | int | 0 |  | High 16 bits of the seed after the last draw, modulo 0x7fff. cut_rndfloat returns raw15 / 32767 as a fraction between 0 and 1. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_SetRandSeed` | C source | EXACT | GOLDTL `0x004e6c60` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_RandMod` | C source | EXACT | GOLDTL `0x004e6cb0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_RandFloat` | C source | EXACT | GOLDTL `0x004e6d20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_GetRandSeed` | C source | EXACT | GOLDTL `0x004e6c80` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_SetRandSeed` | C source | EXACT | GOLD `0x004e52a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_randseed` | C source | EXACT | GOLDTL `0x004e6c60` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_rnd` | C source | EXACT | GOLDTL `0x004e6cb0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_rndfloat` | C source | EXACT | GOLDTL `0x004e6d20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_getrandseed` | C source | EXACT | GOLDTL `0x004e6c80` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_randseed` | C source | EXACT | GOLD `0x004e52a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
-- Callers that seed: cut_ExecuteCutscene:238 (from cutscene record +0x78); cut_RunTurnRound:199 and cut_RunCombatCutscene:67 restore a saved seed.
+- Callers that seed: cut_ExecuteCutscene:242 (from cutscene record +0x78); cut_RunTurnRound:199 and cut_RunCombatCutscene:67 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
-- cut_SetRandSeed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480.
+- cut_randseed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480.

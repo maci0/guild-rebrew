@@ -145,7 +145,7 @@
         "gm_ResolveEntityById",
         "gm_RandomMod",
         "gm_RandomQuadratic",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "init_SpawnBuildingCharacter",
         "ch_AssignHeadIcon",
         "m_alloc",
@@ -222,7 +222,7 @@
         "alchemist = 1"
       ],
       "calls": [
-        "ls_ReadVfsDataChecked",
+        "ls_memread",
         "m_alloc"
       ],
       "doc": "Loading a saved game reads the 0x3c byte record field by field and attaches it to the building. A read error leaves the building without a record.",

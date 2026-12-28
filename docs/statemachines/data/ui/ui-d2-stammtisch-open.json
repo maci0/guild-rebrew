@@ -81,7 +81,7 @@
       "to": "route",
       "event": "enter",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_StartHandlungSearch"
       ],
       "doc": "The game looks up the Stammtisch (regulars' table) object of this room.",

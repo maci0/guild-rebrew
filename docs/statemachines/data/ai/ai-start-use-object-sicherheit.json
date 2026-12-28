@@ -196,7 +196,7 @@
       "to": "rejected",
       "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 10",
       "calls": [
-        "gm_CheckEntityObjectSlots"
+        "amt_GetPlayerInventoryInfo"
       ],
       "returns": "0",
       "src": "ai_StartUseObjectSicherheit:25",
@@ -206,7 +206,7 @@
       "from": "c-slots",
       "to": "c-own",
       "calls": [
-        "gm_CheckEntityObjectSlots"
+        "amt_GetPlayerInventoryInfo"
       ],
       "src": "ai_StartUseObjectSicherheit:26",
       "doc": "This test is passed and the evaluation moves on to the next question."

@@ -5,11 +5,11 @@
   "parent": "ui-d2-message-box",
   "subsystem": "ui",
   "kind": "flags",
-  "summary": "The global d2_RunMsgBoxActiveLock. d2_RunMessageBox sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.",
+  "summary": "The global d2_RunMsgBoxActiveLock. sv_MessageBoxMaster sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.",
   "stateVar": "d2_RunMsgBoxActiveLock",
   "sources": [
     {
-      "function": "d2_RunMessageBox",
+      "function": "sv_MessageBoxMaster",
       "module": "GOLDTL",
       "va": "0x00526660",
       "status": "RELOC",
@@ -28,7 +28,7 @@
   "events": [
     {
       "id": "call",
-      "label": "d2_RunMessageBox called",
+      "label": "sv_MessageBoxMaster called",
       "doc": "Any game code asks for a message box."
     },
     {
@@ -57,7 +57,7 @@
       "from": "free",
       "to": "held",
       "event": "call",
-      "src": "d2_RunMessageBox:36",
+      "src": "sv_MessageBoxMaster:36",
       "doc": "A message box opens and takes the lock."
     },
     {
@@ -67,14 +67,14 @@
       "actions": [
         "refused++"
       ],
-      "src": "d2_RunMessageBox:15",
+      "src": "sv_MessageBoxMaster:15",
       "doc": "A second message box is requested while one is open. It is refused and counted."
     },
     {
       "from": "held",
       "to": "free",
       "event": "loop-end",
-      "src": "d2_RunMessageBox:85",
+      "src": "sv_MessageBoxMaster:85",
       "doc": "The open message box closes and releases the lock."
     }
   ]

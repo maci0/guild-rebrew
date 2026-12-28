@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-attached-model-follow.json`](../../data/char
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character update pass (ch_Update)](ch-update-frame.md)
 
-A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateAttachedModelPosition moves the model behind it at a distance of 70 units and eases its height to the ground.
+A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateTransport moves the model behind it at a distance of 70 units and eases its height to the ground.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-attached-model-follow)
 
@@ -43,21 +43,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Cache equals character position | owner-moved |  | Character moved since the last update | The character moved away from the position the model was last placed for. |  |  | `ch_UpdateAttachedModelPosition:24` |
-| 1 | Character moved since the last update | owner-moved |  | Character moved since the last update | The character moved again before the model caught up. |  |  | `ch_UpdateAttachedModelPosition:24` |
-| 2 | Cache equals character position | update | `!has_record \|\| !force` | Cache equals character position | The character did not move and no forced update was asked for, so the model stays. | `height_mode = 0` |  | `ch_UpdateAttachedModelPosition:26` |
-| 3 | Character moved since the last update | update | `!has_record` | Character moved since the last update | The character pulls nothing, so there is no model to move. | `height_mode = 0` |  | `ch_UpdateAttachedModelPosition:21` |
-| 4 | any state | update | `cell_found && plain_cell` | Cache equals character position | The model is placed behind the character on flat ground and keeps its height. | `height_mode = 0` | `d3_SetNodePosition` `d3_ComputeYawToTarget` `d3_SetObjectRotation` `d3sm_3D2SuperMap` | `ch_UpdateAttachedModelPosition:64` |
-| 5 | any state | update | `cell_found && force` | Cache equals character position | A forced update places the model and snaps it to the floor height at once. | `height_mode = 1` | `d3_SetNodePosition` `d3_ComputeYawToTarget` `d3_SetObjectRotation` `d3sm_3D2SuperMap` `d3_GetFloorHeight` | `ch_UpdateAttachedModelPosition:76` |
-| 6 | any state | update | `cell_found` | Cache equals character position | The model is placed behind the character and its height eases toward the floor. | `height_mode = 2` | `d3_SetNodePosition` `d3_ComputeYawToTarget` `d3_SetObjectRotation` `d3sm_3D2SuperMap` `d3_GetFloorHeight` | `ch_UpdateAttachedModelPosition:86` |
-| 7 | any state | update |  | Cache equals character position | The model's place is outside the map grid, so it is moved without a height correction. | `height_mode = 0` | `d3_SetNodePosition` `d3_ComputeYawToTarget` `d3_SetObjectRotation` `d3sm_3D2SuperMap` | `ch_UpdateAttachedModelPosition:89` |
+| 0 | Cache equals character position | owner-moved |  | Character moved since the last update | The character moved away from the position the model was last placed for. |  |  | `ch_UpdateTransport:24` |
+| 1 | Character moved since the last update | owner-moved |  | Character moved since the last update | The character moved again before the model caught up. |  |  | `ch_UpdateTransport:24` |
+| 2 | Cache equals character position | update | `!has_record \|\| !force` | Cache equals character position | The character did not move and no forced update was asked for, so the model stays. | `height_mode = 0` |  | `ch_UpdateTransport:25` |
+| 3 | Character moved since the last update | update | `!has_record` | Character moved since the last update | The character pulls nothing, so there is no model to move. | `height_mode = 0` |  | `ch_UpdateTransport:21` |
+| 4 | any state | update | `cell_found && plain_cell` | Cache equals character position | The model is placed behind the character on flat ground and keeps its height. | `height_mode = 0` | `d3_SetObjectPosition` `d3_GetYRotationAngle` `d3_SetObjectAngle` `d3sm_3D2SuperMap` | `ch_UpdateTransport:63` |
+| 5 | any state | update | `cell_found && force` | Cache equals character position | A forced update places the model and snaps it to the floor height at once. | `height_mode = 1` | `d3_SetObjectPosition` `d3_GetYRotationAngle` `d3_SetObjectAngle` `d3sm_3D2SuperMap` `d3fl_Project` | `ch_UpdateTransport:75` |
+| 6 | any state | update | `cell_found` | Cache equals character position | The model is placed behind the character and its height eases toward the floor. | `height_mode = 2` | `d3_SetObjectPosition` `d3_GetYRotationAngle` `d3_SetObjectAngle` `d3sm_3D2SuperMap` `d3fl_Project` | `ch_UpdateTransport:85` |
+| 7 | any state | update |  | Cache equals character position | The model's place is outside the map grid, so it is moved without a height correction. | `height_mode = 0` | `d3_SetObjectPosition` `d3_GetYRotationAngle` `d3_SetObjectAngle` `d3sm_3D2SuperMap` | `ch_UpdateTransport:88` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `owner-moved` | character moved | Position differs from the cache by more than 0.01. |
-| `update` | ch_UpdateAttachedModelPosition() | The per frame character update moves the pulled model, for example a cart, to follow its owner. |
+| `update` | ch_UpdateTransport() | The per frame character update moves the pulled model, for example a cart, to follow its owner. |
 
 ## Variables
 
@@ -73,10 +73,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateAttachedModelPosition` | C source | EXACT | GOLDTL `0x00403e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateTransport` | C source | EXACT | GOLDTL `0x00403e20` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
 - The model is turned to face the character.
-- On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateAttachedModelPosition:76).
-- The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateAttachedModelPosition:76); the code is modeled as written.
+- On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateTransport:75).
+- The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateTransport:75); the code is modeled as written.

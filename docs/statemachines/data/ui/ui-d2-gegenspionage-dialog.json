@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(ent, 6) is nonzero."
+      "doc": "sv_CompareSpielerAps(ent, 6) is nonzero."
     },
     {
       "name": "order_ok",
@@ -221,8 +221,8 @@
         "ret = 0"
       ],
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "An office is vacant; text 0x1dcb says the swap cannot be made.",
       "src": "d2_RunGegenspionageDialog:63"
@@ -245,9 +245,9 @@
         "ret = 1"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "amt_SendAndWaitOfficeCommand",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The swap is sent. Text 0x1dca reports success, 0x1dcb failure.",
       "src": "d2_RunGegenspionageDialog:79"

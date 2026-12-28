@@ -228,7 +228,7 @@
       "to": "rejected",
       "guard": "extensions == 0",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_CountBuildingExtensions"
       ],
       "returns": "0",
@@ -239,7 +239,7 @@
       "from": "c-building",
       "to": "c-rival",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_CountBuildingExtensions"
       ],
       "src": "ai_StartBlutrache:54",

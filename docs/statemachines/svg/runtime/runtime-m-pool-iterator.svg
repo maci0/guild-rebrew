@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1129 600" width="1129" height="600" role="img" aria-labelledby="t d" data-machine="runtime-m-pool-iterator" data-key="74c44ea2f979" data-body="0 74 1129 526">
-<title id="t">Pool item iterator</title><desc id="d">m_pool_first and m_pool_next walk all used items of a pool. The three word iterator holds the current block, the next slot index and the number of used items still to return from that block. It moves to the next block after the last used item.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1129 600" width="1129" height="600" role="img" aria-labelledby="t d" data-machine="runtime-m-pool-iterator" data-key="f91f94e1d567" data-body="0 74 1129 526">
+<title id="t">Pool item iterator</title><desc id="d">m_pool_ff and m_pool_fn walk all used items of a pool. The three word iterator holds the current block, the next slot index and the number of used items still to return from that block. It moves to the next block after the last used item.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

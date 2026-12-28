@@ -98,7 +98,7 @@
         "step = 0"
       ],
       "calls": [
-        "m_FreeTracked",
+        "m_free_debug",
         "d2_DestroyElement"
       ],
       "doc": "The hold time is over. The element and both pictures are freed and the dword at 0xf8abc8 is cleared.",

@@ -67,7 +67,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | check |  | Check | A flag change inside a group is tested in advance. |  |  | `cm_ChkChangeBits:8` |
 | 1 | Check | automatic | `!found` | Rejected, returns 1 | The person, building or object whose flags should change does not exist. | `ret = 1` |  | `cm_ChkChangeBits:10` |
-| 2 | Check | automatic | `lover_conflict` | Rejected, returns 1 | A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (SERVER.cm_ChkChangeBits:27). Geliebte means lover. | `ret = 1` |  | `cm_ChkChangeBits:15` |
+| 2 | Check | automatic | `lover_conflict` | Rejected, returns 1 | A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (SERVER.cm_ChkChangeBits:22). Geliebte means lover. | `ret = 1` |  | `cm_ChkChangeBits:15` |
 | 3 | Check | automatic |  | Check passed | Nothing speaks against the change. | `ret = 0` |  | `cm_ChkChangeBits:17` |
 | 4 | Idle | exec |  | Apply | A flag command arrives for execution. |  |  | `cm_ExModifyEntityFieldBits:8` |
 | 5 | Apply | automatic | `!found` | Rejected, returns 1 | The person, building or object whose flags should change does not exist. | `ret = 1` |  | `cm_ExModifyEntityFieldBits:10` |

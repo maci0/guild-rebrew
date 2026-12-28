@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Category 3 (public buildings): d2_CheckFundsAndNotify on the public treasury. Other categories: gm_CheckEntityStock on the player."
+      "doc": "Category 3 (public buildings): sv_CompareInventarBarvermoegen on the public treasury. Other categories: sv_CompareSpielerWaehrung on the player."
     },
     {
       "name": "placed",
@@ -217,8 +217,8 @@
       "guard": "fundsOk",
       "calls": [
         "gm_CalcBuildingCost",
-        "d2_CheckFundsAndNotify",
-        "gm_CheckEntityStock",
+        "sv_CompareInventarBarvermoegen",
+        "sv_CompareSpielerWaehrung",
         "d2_SetFormVisibility",
         "lc_GebaeudeAusrichten"
       ],
@@ -231,8 +231,8 @@
       "event": "type-btn",
       "calls": [
         "gm_CalcBuildingCost",
-        "d2_CheckFundsAndNotify",
-        "gm_CheckEntityStock"
+        "sv_CompareInventarBarvermoegen",
+        "sv_CompareSpielerWaehrung"
       ],
       "doc": "Not enough money: only the highlight moves to the clicked element.",
       "src": "0x00599963"
@@ -247,7 +247,7 @@
         "treasuryMode = 0"
       ],
       "calls": [
-        "d3_TransformPoint",
+        "d3r_World",
         "d3_ComputeObjectYawToTarget",
         "cm_SendCopyEntityData",
         "d2_DestroyForm",

@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not chosen | init |  | Ask DirectDraw for modes | Before the window is sized the game checks what the display can do. | `chosen = -1`<br>`ret = 0` | `io_LoadIniSettings` `dd_EnumerateDisplayModes` | `0x00531cb0` |
+| 0 | Not chosen | init |  | Ask DirectDraw for modes | Before the window is sized the game checks what the display can do. | `chosen = -1`<br>`ret = 0` | `io_LoadIniSettings` `dd_CheckModes` | `0x00531cb0` |
 | 1 | Ask DirectDraw for modes | automatic | `!enum_ok` | No usable mode | DirectDraw could not be created, so no mode list exists. |  |  | `0x00531d7d` |
 | 2 | Ask DirectDraw for modes | automatic | `!has800 && !has1024 && !has1152` | No usable mode | None of the three supported sizes is available. |  |  | `0x00531d9d` |
 | 3 | Ask DirectDraw for modes | automatic |  | Pick a resolution | At least one supported size exists. |  |  | `0x00531d9d` |
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `enum_ok` | input | bool | 1 |  | dd_EnumerateDisplayModes could reach DirectDraw. |
+| `enum_ok` | input | bool | 1 |  | dd_CheckModes could reach DirectDraw. |
 | `configured` | input | int | 1 | 0 = 800x600, 1 = 1024x768, 2 = 1152x864 | Resolution index stored at 0x006f2f94, from the player's settings. |
 | `has800` | input | bool | 1 |  | dd_HasMode800x600. |
 | `has1024` | input | bool | 1 |  | dd_HasMode1024x768. |
@@ -96,7 +96,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [GOLD DirectDraw display mode probe](runtime-dd-display-mode-enum.md): GOLD edition only. dd_EnumerateDisplayModes clears three flags, makes sure a DirectDraw object exists, and lets DirectDraw call dd_EnumVideoModesCallback once per display mode. The callback sets a flag for each of the sizes 800x600, 1024x768 and 1152x864 that exists as an RGB mode with the requested colour depth.
+- [GOLD DirectDraw display mode probe](runtime-dd-display-mode-enum.md): GOLD edition only. dd_CheckModes clears three flags, makes sure a DirectDraw object exists, and lets DirectDraw call dd_EnumVideoModesCallback once per display mode. The callback sets a flag for each of the sizes 800x600, 1024x768 and 1152x864 that exists as an RGB mode with the requested colour depth.
 
 ## Notes
 

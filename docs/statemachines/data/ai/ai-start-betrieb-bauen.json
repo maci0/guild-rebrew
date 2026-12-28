@@ -143,7 +143,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite(0, actor, phase, ...) finds a site for the new workshop."
+      "doc": "amt_PssblGebaeudeBauen(0, actor, phase, ...) finds a site for the new workshop."
     },
     {
       "name": "price",
@@ -476,7 +476,7 @@
         "ret = 0x13"
       ],
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "returns": "0x13",
@@ -492,7 +492,7 @@
         "shortfall = price - funds"
       ],
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "doc": "Less than a quarter is missing. The loan request here is made with parent id 0, not 0x13.",
@@ -503,7 +503,7 @@
       "to": "rejected",
       "guard": "site_ok",
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "returns": "0",
@@ -518,7 +518,7 @@
         "gm_MapZunftToBuildingCategory",
         "gm_StartFilteredEntitySearch",
         "he_StartHandlungSearch",
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_GetOppositeStatIndex",
         "he_fn_Handlung",
         "gm_FindNextFilteredEntity"

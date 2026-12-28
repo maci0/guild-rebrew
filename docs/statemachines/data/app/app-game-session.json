@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_ShowModalMessageBox result of the disc prompt. Nonzero shows the prompt again after one second."
+      "doc": "sv_MessageBox result of the disc prompt. Nonzero shows the prompt again after one second."
     },
     {
       "name": "dll_ok",
@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ls_LoadSavegame() result for the city file or the savegame."
+      "doc": "ls_LoadGame() result for the city file or the savegame."
     },
     {
       "name": "socket_ok",
@@ -126,12 +126,12 @@
     },
     {
       "id": "net-connect",
-      "label": "nt_ConnectTcp(host, port)",
+      "label": "nt_InitTCP(host, port)",
       "doc": "The client opens the TCP connection to the server named in game.INI or on the command line. A host connects to its own server."
     },
     {
       "id": "local-connect",
-      "label": "nt_ConnectTcp(0, 0) and disc check",
+      "label": "nt_InitTCP(0, 0) and disc check",
       "kind": "choice",
       "doc": "A single player game uses a local loopback instead of a socket, then checks for the game disc."
     },
@@ -159,7 +159,7 @@
     {
       "id": "new-city",
       "label": "New game from city file",
-      "doc": "Loads gamedata/cities/<town>.cty with ls_LoadSavegame(name, 2), creates the setup family, city and trade state, local data, market stock and optionally the bonus start buildings."
+      "doc": "Loads gamedata/cities/<town>.cty with ls_LoadGame(name, 2), creates the setup family, city and trade state, local data, market stock and optionally the bonus start buildings."
     },
     {
       "id": "net-game",
@@ -169,7 +169,7 @@
     {
       "id": "load-save",
       "label": "Load savegame",
-      "doc": "A single player savegame is loaded with the difficulty from the options. gm_DifficultyLevel = io_OptDifficultyLevel, ls_LoadSavegame(ls_NetworkSavePath, 1), then the daylight schedule and the season are set from the loaded date."
+      "doc": "A single player savegame is loaded with the difficulty from the options. gm_DifficultyLevel = io_OptDifficultyLevel, ls_LoadGame(ls_NetworkSavePath, 1), then the daylight schedule and the season are set from the loaded date."
     },
     {
       "id": "world",
@@ -237,7 +237,7 @@
       "from": "start",
       "to": "local-connect",
       "calls": [
-        "nt_ConnectTcp"
+        "nt_InitTCP"
       ],
       "doc": "Single player game: no network server is involved.",
       "src": "0x00543af0"
@@ -253,8 +253,8 @@
       "from": "host-disc-check",
       "to": "disc-prompt",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "No disc found; the player is asked to insert it.",
       "src": "0x00543923"
@@ -275,8 +275,8 @@
       "to": "disc-prompt",
       "calls": [
         "CheckGameDisc",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "No disc found; the player is asked to insert it.",
       "src": "0x00543b01"
@@ -314,7 +314,7 @@
         "exit_loop = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The server DLL could not be loaded or started; the player sees an error box and returns to the menu.",
       "src": "0x0054397e"
@@ -324,7 +324,7 @@
       "to": "net-connect",
       "event": "next",
       "calls": [
-        "nt_InitBroadcastSocket"
+        "bc_Init"
       ],
       "doc": "The host's server is running, so the host announces the game on the network and connects to it. It waits 2.5 seconds first (Sleep(0x9c4)), opens the broadcast socket on port 0x3039 and sets gm_GameSessionRunning = 1.",
       "src": "0x00543a6b"
@@ -334,7 +334,7 @@
       "to": "lobby",
       "event": "next",
       "calls": [
-        "nt_ConnectTcp",
+        "nt_InitTCP",
         "d2_DestroyForm",
         "cm_ResetCommandQueue"
       ],
@@ -391,7 +391,7 @@
       "to": "aborted-runtime",
       "guard": "(mode & 0x41) && !socket_ok",
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "gm_ShutdownGameRuntime",
         "main_FadeOutToBlack"
       ],
@@ -427,7 +427,7 @@
       "event": "next",
       "guard": "!load_ok",
       "calls": [
-        "ls_LoadSavegame",
+        "ls_LoadGame",
         "main_ShutdownEngine"
       ],
       "doc": "The city file is missing or broken; the whole engine is shut down.",
@@ -438,7 +438,7 @@
       "to": "world",
       "event": "next",
       "calls": [
-        "ls_LoadSavegame",
+        "ls_LoadGame",
         "gm_CreateSetupFamily",
         "gm_InitCityAndTradeState",
         "init_LocalData",
@@ -468,8 +468,8 @@
         "exit_loop = 1"
       ],
       "calls": [
-        "ls_LoadSavegame",
-        "d2_ShowModalMessageBox",
+        "ls_LoadGame",
+        "sv_MessageBox",
         "gm_ShutdownGameRuntime",
         "main_FadeOutToBlack"
       ],
@@ -481,7 +481,7 @@
       "to": "world",
       "event": "next",
       "calls": [
-        "ls_LoadSavegame",
+        "ls_LoadGame",
         "gm_UpdateDaylightSchedule",
         "gm_QuerySeason"
       ],
@@ -499,12 +499,12 @@
         "hst_LoadHistoryText",
         "d2_LoadCityMapImage",
         "main_FadeOutToBlack",
-        "d2_InitHudPanels",
+        "sv_OpenPanel",
         "d3_RebuildWorldScene",
         "d3_RebuildSceneQuadtree",
         "d2_InitDefaultBookmarks",
         "gm_ApplyGameSettings",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "gm_UpdateWeatherAndSky",
         "init_LoadObjektScene",
         "init_LoadGebaeudeScene",
@@ -527,7 +527,7 @@
       "to": "ended",
       "event": "next",
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "d2_ShutdownTutorial",
         "gm_ShutdownGameRuntime"
       ],

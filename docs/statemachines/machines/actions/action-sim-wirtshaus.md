@@ -44,16 +44,16 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | init |  | Waiting for next batch | The action is stamped with the current game time, its due fields +0x56 and +0x58 are set to 0x16 and 0x1e, and the cursor and +0xb0 start at 0. | `cursor = 0` |  | `he_InitSimulateWirtshaus:3` |
 | 1 | Waiting for next batch | step | `action_state == -2` | Freed | The action was cancelled by clearing the entity's actions; the record is released. |  | `he_FreeAction` | `0x0055551f` |
-| 2 | Waiting for next batch | step | `action_state != 0` | Waiting for next batch | The action is in some other state; it only collects the taverns and returns without visits or rescheduling. |  | `gm_StartFilteredEntitySearch` `gm_QueryEntities` | `0x005555ec` |
-| 3 | Waiting for next batch | step | `cursor + 0x180 < 0x300` | Waiting for next batch | The next 0x180 people may visit their tavern, and the action is due again in 15 minutes. | `cursor = cursor + 0x180`<br>`day_wrap = 0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gm_FindMatchingSimEntry` `gm_GetSeasonPrice` `gm_AccumulateTyped2` `cm_SendSellObjekt` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `0x005559e5` |
-| 4 | Waiting for next batch | step |  | Waiting for next batch | The last batch reached slot 0x300. The cursor and +0xb0 are cleared, the date word at +0x52 is advanced by one and +0x56 and +0x58 are set to 0x16 and 0x1e again, so the town visits the taverns once per day. | `cursor = 0`<br>`day_wrap = 1` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gm_FindMatchingSimEntry` `gm_GetSeasonPrice` `gm_AccumulateTyped2` `cm_SendSellObjekt` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `0x005559f3` |
+| 2 | Waiting for next batch | step | `action_state != 0` | Waiting for next batch | The action is in some other state; it only collects the taverns and returns without visits or rescheduling. |  | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `0x005555ec` |
+| 3 | Waiting for next batch | step | `cursor + 0x180 < 0x300` | Waiting for next batch | The next 0x180 people may visit their tavern, and the action is due again in 15 minutes. | `cursor = cursor + 0x180`<br>`day_wrap = 0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_FindMatchingSimEntry` `gm_GetSeasonPrice` `gm_AccumulateTyped2` `cm_SendSellObjekt` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `0x005559e5` |
+| 4 | Waiting for next batch | step |  | Waiting for next batch | The last batch reached slot 0x300. The cursor and +0xb0 are cleared, the date word at +0x52 is advanced by one and +0x56 and +0x58 are set to 0x16 and 0x1e again, so the town visits the taverns once per day. | `cursor = 0`<br>`day_wrap = 1` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_FindMatchingSimEntry` `gm_GetSeasonPrice` `gm_AccumulateTyped2` `cm_SendSellObjekt` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `0x005559f3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `init` | he_InitSimulateWirtshaus() | The standing action is created at the start of a player turn (player-turn-begin) when none exists. |
-| `step` | gm_SimulateWirtshaus() | The action queue runs the action because its due time has come. |
+| `step` | he_RunSimWirtshaus() | The action queue runs the action because its due time has come. |
 
 ## Variables
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_InitSimulateWirtshaus` | C source | EXACT | GOLDTL `0x00555440` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `gm_SimulateWirtshaus` | native disassembly | EXACT | GOLDTL `0x00555510` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSimWirtshaus` | native disassembly | EXACT | GOLDTL `0x00555510` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

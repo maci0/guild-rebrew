@@ -8,9 +8,9 @@ extern float d3_CameraTargetPos[3];
 
 void d3_SetActiveCamera(char* object);
 
-int SetCameraToDummy(char** name);
-void d3_GetObjectEulerRotation(void* obj, int out_angles);
-void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity);
+int emcd_SetCameraToDummy(char** name);
+void d3r_WorldAngle(void* obj, int out_angles);
+void d3t_CalcBBoxAlongAxisRec(float* minBounds, float* maxBounds, char* entity);
 void d3_SetCameraHeightFraction(float t);
 char d3_VisitRenderSceneNode(char* e, void* parent);
 #endif

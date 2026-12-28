@@ -162,7 +162,7 @@
       "to": "skipped",
       "guard": "!file_exists",
       "calls": [
-        "vfs_LookupPath"
+        "vfs_TFindFileAndDir"
       ],
       "doc": "This shop type has no greeting script.",
       "src": "evt_StartShopIntroScript:70"
@@ -194,9 +194,9 @@
         "shop_script = 1"
       ],
       "calls": [
-        "evt_FindScriptById",
-        "evt_RequestScriptExit",
-        "evt_CallScriptFunction"
+        "evt_FindById",
+        "evt_ExitScript",
+        "evt_RunScriptWithCommandline"
       ],
       "doc": "The owner was still playing another script. That one is ended first, then the greeting starts.",
       "src": "evt_StartShopIntroScript:80"
@@ -208,7 +208,7 @@
         "shop_script = 1"
       ],
       "calls": [
-        "evt_CallScriptFunction"
+        "evt_RunScriptWithCommandline"
       ],
       "doc": "The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting.",
       "src": "evt_StartShopIntroScript:83"
@@ -216,8 +216,8 @@
   ],
   "notes": [
     "The path format string is %slocations\\%s\\Einkauf_%s.esc, read from the binary. The name passed twice is the prototype address plus 1, the name field of the prototype record.",
-    "The script's field +0xc94 is set to the owner's scene record; evt_RequestScriptExit later resets that record's script id (+0x28) to -1.",
-    "The result of evt_CallScriptFunction is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (evt_StartShopIntroScript:89-91); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.",
+    "The script's field +0xc94 is set to the owner's scene record; evt_ExitScript later resets that record's script id (+0x28) to -1.",
+    "The result of evt_RunScriptWithCommandline is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (evt_StartShopIntroScript:89-91); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.",
     "In the non building branch a null object prototype pointer falls back to a zero local; that path formats from address 1 and looks like dead code."
   ]
 }

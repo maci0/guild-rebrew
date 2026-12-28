@@ -305,7 +305,7 @@
       "to": "c-sub",
       "guard": "!kind3 && !has_0x14",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "Buy request {type 2, object 0x14, 1, f 0.22 (0x3e6147ae)} for the residence {type 4, building id}.",
       "src": "ai_StartBestechung:50"
@@ -316,7 +316,7 @@
       "calls": [
         "gm_GetSeasonTreasury",
         "gm_RandomMod",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "ai_StartBestechung:53",
       "doc": "The actor is equipped. A third of its treasury is the most it will offer."

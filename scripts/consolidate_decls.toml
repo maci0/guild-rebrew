@@ -27,7 +27,7 @@ skip_header_symbols = [
     "d2_DefaultFontSpacing",
     "d2_LastTextHeight",
     "d2_LastTextWidth",
-    "io_AppendText",
+    "io_Text",
     "m_init",
     "m_is_tracked",
     "str_fmt_s",

@@ -104,7 +104,7 @@
    "to": "listed",
    "event": "frame",
    "calls": [
-    "gm_QueryEntities",
+    "gm_ff_Objekt",
     "gm_StartFilteredEntitySearch",
     "gm_EvalEntityInventoryValue",
     "d2_CreateRadioGroup",

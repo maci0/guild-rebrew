@@ -54,8 +54,8 @@ stateDiagram-v2
 | 3 | -1 Unset | demand-npc | `coin == 1` | 1 Pays | A computer owner who did not give in outright still pays when the coin flip comes up 1. |  |  | `0x00553729` |
 | 4 | -1 Unset | demand-npc |  | 0 Refused | The coin flip comes up 0 and the computer owner refuses to pay. |  |  | `0x00553729` |
 | 5 | -1 Unset | demand-player |  | 2 No answer / already protected | Default while the dialog is open. |  |  | `0x005537f8` |
-| 6 | 2 No answer / already protected | dialog-pay |  | 1 Pays | The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld). |  |  | `he_RunSchutzgeldDialog:53` |
-| 7 | 2 No answer / already protected | dialog-refuse |  | 0 Refused | The human owner pressed the refuse button in the Schutzgeld dialog. |  |  | `he_RunSchutzgeldDialog:72` |
+| 6 | 2 No answer / already protected | dialog-pay |  | 1 Pays | The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld). |  |  | `he_RunSchutzgeldMsg:53` |
+| 7 | 2 No answer / already protected | dialog-refuse |  | 0 Refused | The human owner pressed the refuse button in the Schutzgeld dialog. |  |  | `he_RunSchutzgeldMsg:72` |
 
 ## Events
 
@@ -64,8 +64,8 @@ stateDiagram-v2
 | `init` | he_InitSchutzgeld | Action start. |
 | `demand-npc` | State 2, computer owner | he_RunSchutzgeld state 2 when the owner's slot kind is not 6 or 7. |
 | `demand-player` | State 2, human owner | he_RunSchutzgeld state 2 when the owner's slot kind is 6 or 7. |
-| `dialog-pay` | Dialog button 2 | he_RunSchutzgeldDialog. |
-| `dialog-refuse` | Dialog button 1 | he_RunSchutzgeldDialog. |
+| `dialog-pay` | Dialog button 2 | he_RunSchutzgeldMsg. |
+| `dialog-refuse` | Dialog button 1 | he_RunSchutzgeldMsg. |
 
 ## Variables
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_InitSchutzgeld` | C source | EXACT | GOLDTL `0x00553420` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_RunSchutzgeld` | native disassembly | EXACT | GOLDTL `0x00553490` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_RunSchutzgeldDialog` | C source | EXACT | GOLDTL `0x00553110` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunSchutzgeldMsg` | C source | EXACT | GOLDTL `0x00553110` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

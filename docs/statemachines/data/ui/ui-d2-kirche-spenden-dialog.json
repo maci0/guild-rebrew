@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(object_list_head, 2, 6, 0, 0xe8) returned an object. It receives the credits."
+      "doc": "gm_ff_Objekt(object_list_head, 2, 6, 0, 0xe8) returned an object. It receives the credits."
     },
     {
       "name": "can_afford",
@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock accepts the amount chosen on the slider."
+      "doc": "sv_CompareSpielerWaehrung accepts the amount chosen on the slider."
     },
     {
       "name": "close_requested",
@@ -159,29 +159,29 @@
       "from": "precheck",
       "to": "rejected",
       "guard": "!priest_found",
-      "src": "d2_RunKircheSpendenDialog:45",
+      "src": "d2_RunKircheSpendenDialog:44",
       "doc": "No object of type 0xe8 was found in the church to receive the money (its exact role is unknown)."
     },
     {
       "from": "precheck",
       "to": "refused",
       "guard": "!can_afford",
-      "src": "d2_RunKircheSpendenDialog:65",
+      "src": "d2_RunKircheSpendenDialog:64",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The player's funds are below the minimum donation of 1 percent of both players' wealth. The form shows a refusal text only."
     },
     {
       "from": "precheck",
       "to": "open",
-      "src": "d2_RunKircheSpendenDialog:73",
+      "src": "d2_RunKircheSpendenDialog:72",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_ClampAmountToRange",
         "d2_SetElementValue"
       ],
@@ -194,7 +194,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKircheSpendenDialog:95",
+      "src": "d2_RunKircheSpendenDialog:94",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -202,7 +202,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKircheSpendenDialog:145",
+      "src": "d2_RunKircheSpendenDialog:144",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -213,7 +213,7 @@
       "from": "refused",
       "to": "refused",
       "event": "frame",
-      "src": "d2_RunKircheSpendenDialog:145",
+      "src": "d2_RunKircheSpendenDialog:144",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     },
     {
@@ -223,7 +223,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKircheSpendenDialog:95",
+      "src": "d2_RunKircheSpendenDialog:94",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -235,15 +235,15 @@
         "donated = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunKircheSpendenDialog:102",
+      "src": "d2_RunKircheSpendenDialog:101",
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "cm_RequestMoveCredits",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player donates. The money moves to the church object, the owner's opinion of the player rises with the size of the gift, every other person of the owner's faith (byte +0xc, 0 Catholic, 1 Protestant) is pleased a little, and a thank you box (text 0x198a) is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for each of the 0x300 slots with a valid id and the owner's faith, except the player and the owner."
     },
@@ -251,13 +251,13 @@
       "from": "open",
       "to": "open",
       "event": "donate",
-      "src": "d2_RunKircheSpendenDialog:102",
+      "src": "d2_RunKircheSpendenDialog:101",
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock"
+        "sv_CompareSpielerWaehrung"
       ],
-      "doc": "The player pressed donate but holds less money than chosen. gm_CheckEntityStock shows text 0x75 in a message box; nothing is sent and the dialog stays open."
+      "doc": "The player pressed donate but holds less money than chosen. sv_CompareSpielerWaehrung shows text 0x75 in a message box; nothing is sent and the dialog stays open."
     },
     {
       "from": "open",
@@ -266,7 +266,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKircheSpendenDialog:141",
+      "src": "d2_RunKircheSpendenDialog:140",
       "doc": "The player presses cancel and leaves without donating."
     },
     {
@@ -274,7 +274,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKircheSpendenDialog:145",
+      "src": "d2_RunKircheSpendenDialog:144",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -285,7 +285,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunKircheSpendenDialog:145",
+      "src": "d2_RunKircheSpendenDialog:144",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

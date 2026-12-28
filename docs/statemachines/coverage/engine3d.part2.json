@@ -23,7 +23,7 @@
       "d3_LerpRangeInt",
       "d3_LoadAnimatedTextureFrames",
       "d3_LoadOrReuseTexture",
-      "d3_LoadTexturePaletteBmp",
+      "LoadTextureSoft",
       "d3_LoadTextureSurface",
       "d3_PackTextureFlags",
       "d3_ReleaseAllRenderTextures",
@@ -47,13 +47,13 @@
     "machine": "d3-texture-bank-reload"
   },
   {
-    "functions": ["copy0", "copy0_d3_RenderFloor", "d3_RenderFloor"],
+    "functions": ["copy0", "copy0_d3_RenderFloor", "d3fl_Draw"],
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "GOLD floor draw stage of the scene pass. Only the entry guards were read, see the machine notes."
   },
   {
-    "functions": ["d3_RenderScene"],
+    "functions": ["d3_Draw"],
     "verdict": "machine",
     "machine": "d3-render-scene-frame",
     "reason": "Primary source of d3-render-scene-frame. Also a source of d3-gold-material-clip-plane."
@@ -65,21 +65,21 @@
   },
   {
     "functions": [
-      "InitColorTable",
-      "d3_CreateSky",
+      "d3sky_Init",
+      "d3sky_Create",
       "d3_CreateSkyDomeBuffers",
-      "d3_CreateSkyLayer",
-      "d3_DestroySkySystem",
-      "d3_FreeSkyDome",
-      "d3_RebuildSkyDomeMesh",
+      "d3sky_CreateLayer",
+      "d3sky_Done",
+      "d3sky_Delete",
+      "d3sky_RecalcVertices",
       "d3_ReleaseSkyDomeBuffers",
-      "d3_RemoveSkyLayer",
-      "d3_RenderSkyLayer",
-      "d3_InvalidateSkyGrid",
-      "d3_SetSkyLayerScrollSpeed",
-      "d3_SetSkyLayerTexture",
-      "d3_SetSkyLayerTransition",
-      "d3_UpdateAndRenderSky"
+      "d3sky_DeleteLayer",
+      "d3sky_DrawLayer",
+      "d3sky_Invalidate",
+      "d3sky_LayerSetMove",
+      "d3sky_LayerReplaceTexture",
+      "d3sky_LayerSetFade",
+      "d3sky_Draw"
     ],
     "verdict": "machine",
     "machine": "d3-sky-dome-update"
@@ -87,7 +87,7 @@
   {
     "functions": ["d3_ResampleHeightMapRegion"],
     "verdict": "stateless",
-    "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to d3_EvalHermiteSpline."
+    "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to Hermite."
   },
   {
     "functions": ["d3_ResetWorldSceneState"],
@@ -100,22 +100,22 @@
     "reason": "Writes the display options to the registry; the switch only maps the fill mode value 1..3 to a stored setting."
   },
   {
-    "functions": ["d3_SelectFloorChunkLod"],
+    "functions": ["rd2s"],
     "verdict": "machine",
     "machine": "d3-floor-chunk-lod"
   },
   {
-    "functions": ["d3_SelectObjectLod"],
+    "functions": ["d3_GetActiveLOD"],
     "verdict": "machine",
     "machine": "d3-object-lod-select"
   },
   {
-    "functions": ["d3_SetFloorRenderMode"],
+    "functions": ["d3fl_ChangeLOD"],
     "verdict": "machine",
     "machine": "d3-floor-render-mode"
   },
   {
-    "functions": ["d3_SetFloorTextureMode"],
+    "functions": ["d3fl_SetMipMap"],
     "verdict": "machine",
     "machine": "d3-floor-texture-mode"
   },
@@ -150,12 +150,12 @@
     "machine": "d3-camera-animation"
   },
   {
-    "functions": ["d3_StartCameraFlight"],
+    "functions": ["d3t_CameraFly"],
     "verdict": "machine",
     "machine": "d3-camera-animation"
   },
   {
-    "functions": ["d3_AttachChildToParentPoint"],
+    "functions": ["d3_LinkSubObject2Dummy"],
     "verdict": "machine",
     "machine": "d3-child-anim-pose"
   },
@@ -165,13 +165,13 @@
     "machine": "d3-projectile-flight"
   },
   {
-    "functions": ["d3_StepObjectBasisTransform"],
+    "functions": ["ConvertInput"],
     "verdict": "part-of",
     "machine": "d3-free-camera-input",
     "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. Bytes not read."
   },
   {
-    "functions": ["d3_StepParticleEmitter"],
+    "functions": ["d3ps_UpdEmitterBox"],
     "verdict": "machine",
     "machine": "d3-emitter-particle-slot"
   },
@@ -197,55 +197,55 @@
     "reason": "Terrain hit test that produces the terrain_hit input of the flight machine."
   },
   {
-    "functions": ["d3_UpdateAllObjectLods"],
+    "functions": ["d3_FillCameCoord"],
     "verdict": "part-of",
     "machine": "d3-object-lod-select",
     "reason": "Visits every node with mask 0x40 and fires the update-mesh event."
   },
   {
-    "functions": ["d3_UpdateAndRenderEffect"],
+    "functions": ["d3ps_Add2DrawingQueue"],
     "verdict": "machine",
     "machine": "d3-particle-effect-lifecycle"
   },
   {
-    "functions": ["d3_UpdateAnimatedFloorMaterials"],
+    "functions": ["UpdateWaterRegions"],
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "Advances floor texture frames, scroll and wave phases inside the water stage; phases are derived from elapsed ticks."
   },
   {
-    "functions": ["d3_UpdateBloodParticles"],
+    "functions": ["upd_particle"],
     "verdict": "stateless",
     "reason": "Moves each blood drip along its velocity and wraps it back to height 100 when it passes below 0; a continuous loop without modes and it always returns the same value."
   },
   {
     "functions": [
-      "d3_CreateExplosionEmitter",
+      "d3t_PartCreateExp",
       "d3_CreateLensFlareEmitter",
-      "d3_CreateObjectParticleEffect",
-      "d3_CreateRain",
-      "d3_CreateSmokeEmitter",
-      "d3_CreateSnowEffect",
-      "d3_DestroyRain",
-      "d3_DestroySnowEffect",
+      "d3t_PartCreateSphereFlow",
+      "d3t_CreateRain",
+      "d3t_PartCreateExpSmoke",
+      "d3t_CreateSnow",
+      "d3t_DeleteRain",
+      "d3t_DeleteSnow",
       "d3_InitLensFlareParticles",
-      "d3_InitSnowMipMaps",
-      "d3_RenderRainLines",
-      "d3_UpdateAndRenderSnow",
+      "d3t_Open",
+      "d3t_DrawRain",
+      "d3t_DrawSnow",
       "d3_ResetParticleEmitter",
-      "d3_SetRainEffectOptions",
-      "d3_SetSnowEffectOptions",
-      "d3_SpawnBlutEffect",
-      "d3_SpawnRockDebrisEffect",
-      "d3_UpdateBloodSprayParticles",
-      "d3_UpdateExplosionParticles",
+      "d3t_SetRain",
+      "d3t_SetSnow",
+      "d3t_PartCreateBlut",
+      "d3t_PartCreateExpSpray",
+      "d3t_PartUpdBlut",
+      "d3t_PartUpdExp",
       "d3_UpdateLensFlareParticles",
       "d3_UpdateParticleEmitter",
-      "d3_UpdateParticleSystem",
-      "d3_UpdateRain",
-      "d3_UpdateRockDebrisParticles",
-      "d3_UpdateSmokeParticles",
-      "d3_UpdateSnowFlakes"
+      "d3t_PartUpdSphereFlow",
+      "d3t_UpdateRain",
+      "d3t_PartUpdExpSpray",
+      "d3t_PartUpdExpSmoke",
+      "d3t_UpdateSnow"
     ],
     "verdict": "machine",
     "machine": "d3-blood-spray-particles"
@@ -281,7 +281,7 @@
     "reason": "Applies the owner colour texture set to the Wimpel (pennant) objects of a player and their buildings in one pass; derived from the dynasty record each call."
   },
   {
-    "functions": ["d3_UpdateCameraAnimAndSunRays"],
+    "functions": ["d3t_Update"],
     "verdict": "machine",
     "machine": "d3-camera-animation"
   },
@@ -323,7 +323,7 @@
     "machine": "d3-character-box-selection"
   },
   {
-    "functions": ["d3_UpdateChildObjectLightCallback"],
+    "functions": ["LightCalcRandomHelper"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Child light refresh in the last stage of GOLD relighting."
@@ -344,12 +344,12 @@
     "reason": "Maps the entity id to a texture variant index (modulo the variant count) and applies it."
   },
   {
-    "functions": ["d3_UpdateFloorChunkLods"],
+    "functions": ["d3fl_DetermineLOD"],
     "verdict": "machine",
     "machine": "d3-floor-chunk-lod-smoothing"
   },
   {
-    "functions": ["d3_UpdateFloorLighting", "fill0_d3_UpdateFloorLighting"],
+    "functions": ["d3fl_CalcLight", "fill0_d3_UpdateFloorLighting"],
     "verdict": "stateless",
     "reason": "Rebuilds the whole floor light byte map and the vertex colours from the lights in one pass, only when floor render flag 2 is clear and the floor has a light mask. Native GOLDTL 0x0043ef20 checked: no global writes."
   },
@@ -365,7 +365,7 @@
     "machine": "d3-free-camera-input"
   },
   {
-    "functions": ["d3_UpdateFrustumCellVisibility"],
+    "functions": ["d3q_MarkHidden"],
     "verdict": "machine",
     "machine": "d3-frustum-cell-visibility"
   },
@@ -386,60 +386,54 @@
     "machine": "d3-camera-debug-drag"
   },
   {
-    "functions": ["d3_UpdateNodeShadowMap"],
+    "functions": ["CalculateShadow"],
     "verdict": "machine",
     "machine": "d3-shadow-map-slot"
   },
   {
-    "functions": ["d3_UpdateObjectAnimPose"],
+    "functions": ["d3a_UpdateDummies"],
     "verdict": "machine",
     "machine": "d3-child-anim-pose"
   },
   {
-    "functions": ["d3_UpdateObjectCameraTransform"],
+    "functions": ["d3_UpdateObjectMatrices"],
     "verdict": "machine",
     "machine": "d3-object-view-matrix-cache"
   },
   {
-    "functions": ["d3_UpdateObjectHierarchyLighting"],
+    "functions": ["d3l_CalcObjectTree"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Visitor that fires the update event for every node with mask 0x240."
   },
   {
-    "functions": ["d3_UpdateObjectLighting"],
+    "functions": ["d3l_CalcObject"],
     "verdict": "machine",
     "machine": "d3-object-lighting-update"
   },
   {
-    "functions": ["d3_UpdateObjectLodAndLighting"],
+    "functions": ["d3l_PrepObject"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Prepare stage of GOLD relighting: view position, LOD mesh and mesh callback."
   },
   {
-    "functions": ["d3_UpdateObjectLodMesh"],
+    "functions": ["d3_FillCameCoordObject"],
     "verdict": "part-of",
     "machine": "d3-object-lod-select",
     "reason": "Stores the selected LOD page on the object, the update-mesh event."
   },
   {
-    "functions": ["d3_UpdateObjectShadowMaps"],
+    "functions": ["d3s_CalculateHelper"],
     "verdict": "part-of",
     "machine": "d3-shadow-map-slot",
     "reason": "GOLD caller that fires the slot update for every active light."
   },
   {
-    "functions": ["d3_StopCameraFlight"],
+    "functions": ["StopCameraFlight"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
-    "reason": "GOLD name of the stop event."
-  },
-  {
-    "functions": ["d3_RemoveCameraAnim"],
-    "verdict": "part-of",
-    "machine": "d3-camera-animation",
-    "reason": "GOLDTL name of the stop event."
+    "reason": "Stops a scripted camera flight in both renderer families."
   },
   {
     "functions": ["d3_ToggleSceneObjFlag"],
@@ -458,5 +452,29 @@
     "verdict": "part-of",
     "machine": "d3-render-material-state",
     "reason": "Source of the reset event."
+  },
+  {
+    "functions": [
+      "d3_CheckWindowModeDiscarded"
+    ],
+    "verdict": "lookup",
+    "reason": "Maps the two window-mode strings to integer IDs. The linker discards this copy, and main owns the live checks."
+  },
+  {
+    "functions": [
+      "d3_EvictManagedTexturesDiscarded"
+    ],
+    "verdict": "part-of",
+    "machine": "d3-select-scene-context-steps",
+    "reason": "The linker discards this literal-placement helper. The live DirectDraw eviction runs during scene selection."
+  },
+  {
+    "functions": [
+      "d3_FloorScaleDiscarded",
+      "d3_FreeCameraScaleDiscarded",
+      "d3_SnowFadeScaleDiscarded"
+    ],
+    "verdict": "stateless",
+    "reason": "Discarded literal-placement helpers return arithmetic results without side effects."
   }
 ]

@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "1 when d3_GetObjectScreenRect finds a screen rectangle for the unit's 3D object, 0 when the unit is not visible."
+      "doc": "1 when d3_GetRect finds a screen rectangle for the unit's 3D object, 0 when the unit is not visible."
     },
     {
       "name": "form_id",
@@ -73,7 +73,7 @@
         "form_id = 1"
       ],
       "calls": [
-        "d3_GetObjectScreenRect",
+        "d3_GetRect",
         "d2_LoadForm"
       ],
       "doc": "The unit is visible, so the popup is loaded next to it.",
@@ -97,7 +97,7 @@
       ],
       "calls": [
         "d2_DestroyForm",
-        "d3_GetObjectScreenRect",
+        "d3_GetRect",
         "d2_LoadForm"
       ],
       "doc": "The old popup is destroyed and a new one is loaded next to the unit, so it follows the newly chosen unit.",

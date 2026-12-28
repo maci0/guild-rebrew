@@ -5,23 +5,23 @@
   "parent": "audio-overview",
   "subsystem": "audio",
   "kind": "fsm",
-  "summary": "Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVolume arms a linear ramp toward a target scale and msx_UpdateTracks advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.",
+  "summary": "Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). msx_Fade arms a linear ramp toward a target scale and msx_PositionTracker advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.",
   "stateVar": "msx_MasterFadeTarget",
   "sources": [
     {
-      "function": "FadeMasterVolume",
+      "function": "msx_Fade",
       "module": "GOLDTL",
       "va": "0x00420530",
       "basis": "source"
     },
     {
-      "function": "msx_UpdateTracks",
+      "function": "msx_PositionTracker",
       "module": "GOLDTL",
       "va": "0x00420210",
       "basis": "native"
     },
     {
-      "function": "SetMasterVolume",
+      "function": "msx_SetMasterVolume",
       "module": "GOLDTL",
       "va": "0x0041fc80",
       "basis": "source"
@@ -98,12 +98,12 @@
   "events": [
     {
       "id": "fade",
-      "label": "FadeMasterVolume(target, duration)",
+      "label": "msx_Fade(target, duration)",
       "doc": "The game asks to duck or restore the overall music loudness, for example around a cutscene."
     },
     {
       "id": "tick",
-      "label": "msx_UpdateTracks",
+      "label": "msx_PositionTracker",
       "doc": "The 50 ms music update advances a running master fade."
     }
   ],
@@ -129,14 +129,14 @@
       "event": "fade",
       "guard": "!driver",
       "doc": "Ignored without a track driver. A target outside 0.0 to 1.0 is ignored the same way.",
-      "src": "FadeMasterVolume:4"
+      "src": "msx_Fade:4"
     },
     {
       "from": "fading",
       "to": "fading",
       "event": "fade",
       "guard": "!driver",
-      "src": "FadeMasterVolume:4",
+      "src": "msx_Fade:4",
       "doc": "A fade request without an open music driver is ignored while an earlier fade keeps running."
     },
     {
@@ -148,9 +148,9 @@
         "scale = req"
       ],
       "calls": [
-        "SetMasterVolume"
+        "msx_SetMasterVolume"
       ],
-      "src": "FadeMasterVolume:8",
+      "src": "msx_Fade:8",
       "doc": "A request with duration 0 changes the overall music loudness at once, with no ramp."
     },
     {
@@ -162,10 +162,10 @@
         "scale = req"
       ],
       "calls": [
-        "SetMasterVolume"
+        "msx_SetMasterVolume"
       ],
       "doc": "The scale jumps, but the armed ramp is not cancelled and overwrites it on the next update.",
-      "src": "FadeMasterVolume:8"
+      "src": "msx_Fade:8"
     },
     {
       "from": "*",
@@ -176,7 +176,7 @@
         "start = scale",
         "dur = duration"
       ],
-      "src": "FadeMasterVolume:14",
+      "src": "msx_Fade:14",
       "doc": "A ramp toward the requested loudness is armed. It starts from the current loudness so the change is smooth."
     },
     {
@@ -188,7 +188,7 @@
         "scale = start + (target - start) * elapsed / dur"
       ],
       "calls": [
-        "SetMasterVolume"
+        "msx_SetMasterVolume"
       ],
       "src": "0x004204c6",
       "doc": "The ramp is running: the overall music loudness moves a little closer to the requested value."
@@ -202,16 +202,16 @@
         "target = -1"
       ],
       "calls": [
-        "SetMasterVolume"
+        "msx_SetMasterVolume"
       ],
       "src": "0x004204fc",
       "doc": "The ramp time is over. The loudness is set exactly to the requested value and the fade ends."
     }
   ],
   "notes": [
-    "The tick transitions come from msx_UpdateTracks, GOLDTL 0x00420491 to 0x00420519. The tick does nothing when msx_TrackDriver is 0.",
-    "SetMasterVolume clamps msx_MasterFadeScale to 0.0 and 1.0 and sends vol * scale to the track driver. The ambient driver is not scaled.",
-    "msx_FadeMasterVolumeIfTrackActive forwards to FadeMasterVolume only when tp_msx_CurrentTrack is not null.",
+    "The tick transitions come from msx_PositionTracker, GOLDTL 0x00420491 to 0x00420519. The tick does nothing when msx_TrackDriver is 0.",
+    "msx_SetMasterVolume clamps msx_MasterFadeScale to 0.0 and 1.0 and sends vol * scale to the track driver. The ambient driver is not scaled.",
+    "msx_FadeMasterVolumeIfTrackActive forwards to msx_Fade only when tp_msx_CurrentTrack is not null.",
     "Time is gm_GameTicks * 13, the same millisecond clock the voice code uses."
   ]
 }

@@ -101,7 +101,7 @@ Reviewed five public `guild` search results and related repos ([search](https://
 ### Assets, graphics and audio
 
 - `guild-hd`: Gold asset extractor/decisions; GoldTL confirms tags `0x0a` (alpha type `0x0044da30`), `0x26` (alpha value `0x0044da60`), `0x0b` (properties `0x0044da90`, bit 0 = black color key); 161 keyed textures, 4/440 OGRs with unknown group type; BAF indexes original vertices (subdivision breaks it; skins composite by part name) ([materials.py](https://github.com/maci0/guild-hd/blob/8305ff428add24d987409c3c2da100e9f217d738/scripts/materials.py), [README](https://github.com/maci0/guild-hd/blob/8305ff428add24d987409c3c2da100e9f217d738/README.md), [catalog](https://github.com/maci0/guild-hd/blob/8305ff428add24d987409c3c2da100e9f217d738/docs/catalog-decisions.tsv)).
-- `Gold-Guild-Patch`: explains GOG D3D8 UI cropping (`d2_CreateSurface` `0x004770a0` power-of-two branch; device caps copied to `0x014ce740`; DxWrapper override) ([readme](https://github.com/maci0/Gold-Guild-Patch/blob/f6976d135f0037b8c4d8eac77966d08d0d56b2be/readme.md), [d8_vesa.c](../src/Develop/Units/d8_vesa/d8_vesa.c), [GFX.c](../src/Develop/Units/d2.v1/GFX.c)).
+- `Gold-Guild-Patch`: explains GOG D3D8 UI cropping (`gfx_CreateSurface` `0x004770a0` power-of-two branch; device caps copied to `0x014ce740`; DxWrapper override) ([readme](https://github.com/maci0/Gold-Guild-Patch/blob/f6976d135f0037b8c4d8eac77966d08d0d56b2be/readme.md), [d8_vesa.c](../src/Develop/Units/d8_vesa/d8_vesa.c), [GFX.c](../src/Develop/Units/d2.v1/GFX.c)).
 - OpenMiles: GoldTL run under Wine 11.6 (4 ASI plugins, 3 drivers, 48 sample handles, MP3/WAV); export parity notes versioned ABIs; verify against pinned Miles 6.1c SDK ([API_STATUS](https://github.com/maci0/openmiles/blob/5f85bb1d2d64ec7734742c1a99bc1ec5a8a26529/docs/API_STATUS.md#test-coverage-2026-04-14), [EXPORT_PARITY](https://github.com/maci0/openmiles/blob/5f85bb1d2d64ec7734742c1a99bc1ec5a8a26529/docs/EXPORT_PARITY.md), [mss-6.1c](../references/mss-6.1c/README.md)).
 
 ### Analysis and project tooling
@@ -121,13 +121,13 @@ has none of these strings. [Naming](naming_conventions.md) owns adoption rules.
 
 - Both client images contain `ch_SetVisible(): invalid character`. GoldTL
   `0x00402a00` and Gold `0x00402480` are both bound to `ch_SetVisible` in the
-  shared `src/Develop/Units/ch/ch.c`.
+  shared `src/Develop/Units/character/character.c`.
 - Both client images contain `ch_Create:Too many characters!`. Keep that
   spelling, including the missing space, when reviewing the GoldTL `0x00403200`
-  name. The current definition is `ch_Create` in `src/Develop/Units/ch/ch.c`
+  name. The current definition is `ch_Create` in `src/Develop/Units/character/character.c`
   and reports the string through `ReportMessage`.
-- GoldTL `0x004050c0` and Gold `0x004047a0` are named `ch_RemoveQueueEntry`.
-  That name describes the body. No original spelling is attested for it.
+- GoldTL `0x004050c0` and Gold `0x004047a0` use `ch_DeleteAction`, attested by
+  the base catalog.
 - Both client images contain
   `gs_AddBeweis(): Executed---- owner = %i, st_id = %i, slot = %i`. Keep
   `Beweis`. The shared definition is `gs_AddBeweis` in

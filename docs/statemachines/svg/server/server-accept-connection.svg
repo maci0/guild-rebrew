@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 623 886" width="623" height="886" role="img" aria-labelledby="t d" data-machine="server-accept-connection" data-key="a9ccf7895c50" data-body="0 74 623 812">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 623 886" width="623" height="886" role="img" aria-labelledby="t d" data-machine="server-accept-connection" data-key="1997501e047e" data-body="0 74 623 812">
 <title id="t">srv_AcceptConnections</title><desc id="d">Accepts at most one pending TCP connection per call and prepares a connection slot, the first with a zero flag word. When all 8 are taken the ninth (overflow) slot is used if free.</desc>
 <style>
 .fa-bg{fill:#0a1130}

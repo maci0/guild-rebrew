@@ -62,7 +62,7 @@ stateDiagram-v2
 | 6 | 0 Waiting for notice time | tick | `replica` | 0 Waiting for notice time | This peer only holds a copy of the threat. It posts no notice and waits for the driving peer to end it. |  |  | `he_HandleAction0x2e:8` |
 | 7 | 0 Waiting for notice time | tick | `!cmd_done` | 0 Waiting for notice time | Waits for the pending command. |  |  | `he_HandleAction0x2e:11` |
 | 8 | 0 Waiting for notice time | tick | `!(a_found && b_found)` | -1 Cancelled | One of the two characters has vanished since creation, so the action is called off without the notice. |  | `cm_SendSetHE` | `he_HandleAction0x2e:18` |
-| 9 | 0 Waiting for notice time | tick | `flag2` | -1 Cancelled | The waiting time is over. The threatener gets the notice, text 0x175d (icon 0x5fa), and the action ends; due_time = now + 1 minute, cm_SendSetHE(-1). | `notice_posted = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e:26` |
+| 9 | 0 Waiting for notice time | tick | `flag2` | -1 Cancelled | The waiting time is over. The threatener gets the notice, text 0x175d (icon 0x5fa), and the action ends; due_time = now + 1 minute, cm_SendSetHE(-1). | `notice_posted = 1` | `io_sprintf` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e:26` |
 | 10 | 0 Waiting for notice time | tick |  | -1 Cancelled | The waiting time is over and the action ends. This peer does not post the notice because flags & 2 is clear. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e:30` |
 
 ## Events

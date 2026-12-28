@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_HandleDebugCameraHotkeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
+| `HandleKeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
 
 ## Notes
 

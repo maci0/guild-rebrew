@@ -206,7 +206,7 @@
       ],
       "calls": [
         "amt_NotifyOfficeLost",
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],

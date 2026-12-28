@@ -56,10 +56,10 @@ stateDiagram-v2
 | 3 | any state | run-pamphlete |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecPamphlet` | `ai_RunPamphlete:3` |
 | 4 | any state | run-anschwaerzen | `exec_ok` | Deed done | The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x2a`<br>`flags_1e8 \|= 0x200`<br>returns `0x2a` | `aip_ExecAnschwaerzen` `cm_RequestChangeBits` | `ai_RunAnschwaerzen:3` |
 | 5 | any state | run-anschwaerzen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecAnschwaerzen` | `ai_RunAnschwaerzen:3` |
-| 6 | any state | run-beleidigen | `exec_ok` | Deed done | The character insults (Beleidigen) the chosen person in public, using privilege 8. | `ret = 0x2b`<br>returns `0x2b` | `ai_DispatchPrivilege` | `ai_RunBeleidigen:3` |
-| 7 | any state | run-beleidigen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_DispatchPrivilege` | `ai_RunBeleidigen:3` |
-| 8 | any state | run-erpressen | `exec_ok` | Deed done | The character blackmails (Erpressen) the chosen person, using privilege 4. | `ret = 0x2c`<br>returns `0x2c` | `ai_DispatchPrivilege` | `ai_RunErpressen:3` |
-| 9 | any state | run-erpressen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_DispatchPrivilege` | `ai_RunErpressen:3` |
+| 6 | any state | run-beleidigen | `exec_ok` | Deed done | The character insults (Beleidigen) the chosen person in public, using privilege 8. | `ret = 0x2b`<br>returns `0x2b` | `aimp_ExecActivePrivs` | `ai_RunBeleidigen:3` |
+| 7 | any state | run-beleidigen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aimp_ExecActivePrivs` | `ai_RunBeleidigen:3` |
+| 8 | any state | run-erpressen | `exec_ok` | Deed done | The character blackmails (Erpressen) the chosen person, using privilege 4. | `ret = 0x2c`<br>returns `0x2c` | `aimp_ExecActivePrivs` | `ai_RunErpressen:3` |
+| 9 | any state | run-erpressen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aimp_ExecActivePrivs` | `ai_RunErpressen:3` |
 | 10 | any state | run-use-amt | `exec_ok` | Deed done | The office holder uses a power of its office (Amt). | `ret = 0x27`<br>returns `0x27` | `ai_ExecuteAmtAction` | `ai_RunUseAmt:3` |
 | 11 | any state | run-use-amt |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_ExecuteAmtAction` | `ai_RunUseAmt:3` |
 
@@ -67,18 +67,18 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run-drohen` | ai_RunDrohen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-pamphlete` | ai_RunPamphlete() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-anschwaerzen` | ai_RunAnschwaerzen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-beleidigen` | ai_RunBeleidigen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-erpressen` | ai_RunErpressen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-use-amt` | ai_RunUseAmt() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-drohen` | ai_RunDrohen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-pamphlete` | ai_RunPamphlete() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-anschwaerzen` | ai_RunAnschwaerzen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-beleidigen` | ai_RunBeleidigen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-erpressen` | ai_RunErpressen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-use-amt` | ai_RunUseAmt() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `exec_ok` | input | bool | 1 |  | The executor (aip_Exec..., ai_DispatchPrivilege or ai_ExecuteAmtAction) returned nonzero. |
+| `exec_ok` | input | bool | 1 |  | The executor (aip_Exec..., aimp_ExecActivePrivs or ai_ExecuteAmtAction) returned nonzero. |
 | `flags_1e8` | output | int | 0 |  | Cooldown bits set on the character at +0x1e8 by these routines. |
 | `ret` | output | int | 0 |  | Executed method id or 0. |
 

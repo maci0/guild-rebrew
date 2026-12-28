@@ -87,8 +87,8 @@ stateDiagram-v2
 | 7 | Next participant | automatic | `exists == 0` | Next participant | This person is gone. The place is struck off the list. | `i++` | `gm_LookupEntityRecordById` | `0x004e52bd` |
 | 8 | Next participant | automatic | `human` | Player decides | The player is asked and gets a full turn of time. |  |  | `0x004e52fb` |
 | 9 | Next participant | automatic |  | Computer decides | A computer character is asked. |  |  | `0x004e531e` |
-| 10 | Player decides | decided |  | Next participant | The answer of the player appears in the text window. | `i++` | `d2_SetForm` `io_AppendText` | `0x004e5332` |
-| 11 | Computer decides | decided |  | Next participant | The answer of the computer character appears in the text window. | `i++` | `d2_SetForm` `io_AppendText` | `0x004e5332` |
+| 10 | Player decides | decided |  | Next participant | The answer of the player appears in the text window. | `i++` | `d2_SetForm` `io_Text` | `0x004e5332` |
+| 11 | Computer decides | decided |  | Next participant | The answer of the computer character appears in the text window. | `i++` | `d2_SetForm` `io_Text` | `0x004e5332` |
 | 12 | Host plays the AI | decided | `local_takes_part` | Own decision | The host has sent the answers of the computer characters. Other machines skip this part. |  | `gm_LookupEntityRecordById` `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` `d2_AppendPendingPlayerNames` `main_RunFrameLoop` | `0x004e54e8` |
 | 13 | Host plays the AI | decided |  | Waiting for the others | The local player only watches this event. |  |  | `0x004e5527` |
 | 14 | Own decision | decided |  | Waiting for the others | The own answer goes out to all machines. |  | `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` | `0x004e55bd` |
@@ -97,7 +97,7 @@ stateDiagram-v2
 | 17 | Waiting for the predecessor | frame |  | Waiting for the predecessor | Others are still thinking. |  | `d2_AppendPendingPlayerNames` | `0x004e5685` |
 | 18 | Own turn | decided |  | Waiting for the others | The own answer goes out to all machines. |  | `gm_LookupEntityRecordById` `d2_AppendPendingPlayerNames` `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` `main_RunFrameLoop` | `0x004e578d` |
 | 19 | Waiting for the predecessor | all-done |  | Round complete | All answers arrived while the local player was watching. |  | `cut_AreAllPlayersDone` | `0x004e5933` |
-| 20 | Waiting for the others | all-done |  | Round complete | The last answer has arrived and the story goes on. |  | `cut_AreAllPlayersDone` `cut_SetRandSeed` | `0x004e55ee` |
+| 20 | Waiting for the others | all-done |  | Round complete | The last answer has arrived and the story goes on. |  | `cut_AreAllPlayersDone` `cut_randseed` | `0x004e55ee` |
 | 21 | Waiting for the others | frame |  | Waiting for the others | Answers are still missing: the player sees the waiting banner and the names of those who have not decided yet. |  | `cut_AreAllPlayersDone` `d2_AppendPendingPlayerNames` `d2_ShowStatusBanner` `main_RunFrameLoop` | `0x004e55f4` |
 
 ## Events

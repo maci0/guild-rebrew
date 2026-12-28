@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Skills halved | tick |  | Freed | Two days have passed and the victim's skills return to normal. The victim gets text 0x4035 'Your poisoning ends!' and the other party text 0x4036 'Your attempt at poisoning!', both saying the paralysing poison has lost its effect, then the record is removed. | `notices = first_found + second_found` | `io_FormatTextBuffer` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x9b:10` |
+| 0 | 0 Skills halved | tick |  | Freed | Two days have passed and the victim's skills return to normal. The victim gets text 0x4035 'Your poisoning ends!' and the other party text 0x4036 'Your attempt at poisoning!', both saying the paralysing poison has lost its effect, then the record is removed. | `notices = first_found + second_found` | `io_sprintf` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x9b:10` |
 | 1 | 0 Skills halved | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 2 | -2 Owner invalid | tick |  | Freed | Any nonzero state frees without messages. |  | `he_FreeAction` | `he_RunAction0x9b:21` |
 

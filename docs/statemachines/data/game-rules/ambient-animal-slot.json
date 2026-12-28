@@ -232,7 +232,7 @@
       ],
       "calls": [
         "gm_DestroyAmbientAnimal",
-        "ch_DestroyCharacter"
+        "ch_Kill"
       ],
       "doc": "The marked animal is removed: it is not visible, it is winter, or there are more animals than the detail setting allows.",
       "src": "gm_UpdateAmbientAnimals:82"

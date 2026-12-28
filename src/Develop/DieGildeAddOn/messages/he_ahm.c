@@ -18,11 +18,11 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 /* clang-format on */
 
-int he_RegisterHandler(int, void*, void*);
+int he_Register(int, void*, void*);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ahm_CalcUnlockDuration(char*, int*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
-int gm_QueryEntities(int, int, int, int, int);
+int gm_ff_Objekt(int, int, int, int, int);
 void he_FreeAction(char*);
 int gm_GetSeason(pos14_7f4c00*);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
@@ -51,10 +51,10 @@ void he_RunAhmAction0x98(char* e);
 /* ADDRESS: GOLDDE 0x0056d220 */
 int he_RegisterAhmHandlers(void)
 {
-	if (he_RegisterHandler(0x95, (void*) he_StartAhmUnlockRecipe, (void*) he_RunAhmUnlockRecipe) != 0 ||
-		he_RegisterHandler(0x96, (void*) he_StartAhmRefineRecipe, (void*) he_RunAhmRefineRecipe) != 0 ||
-		he_RegisterHandler(0x97, (void*) he_StartAhmBoostEssence, (void*) he_RunAhmBoostEssence) != 0 ||
-		he_RegisterHandler(0x98, (void*) he_StartAhmAction0x98, (void*) he_RunAhmAction0x98) != 0) {
+	if (he_Register(0x95, (void*) he_StartAhmUnlockRecipe, (void*) he_RunAhmUnlockRecipe) != 0 ||
+		he_Register(0x96, (void*) he_StartAhmRefineRecipe, (void*) he_RunAhmRefineRecipe) != 0 ||
+		he_Register(0x97, (void*) he_StartAhmBoostEssence, (void*) he_RunAhmBoostEssence) != 0 ||
+		he_Register(0x98, (void*) he_StartAhmAction0x98, (void*) he_RunAhmAction0x98) != 0) {
 		return 1;
 	}
 	he_RegisterActionMeta(0x95, "erforschen", 1, 0x500, -1);
@@ -84,7 +84,7 @@ void he_StartAhmUnlockRecipe(char* u)
 			((HE_ACTION_RECORD*) u)->action_state = 0;
 			((void (*)(char*, int, int, char*)) he_AssignActionSlot)(
 				h->home_building.p,
-				gm_QueryEntities(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
+				gm_ff_Objekt(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
 				h->entity_index.u16,
 				u
 			);
@@ -114,7 +114,7 @@ void he_RunAhmUnlockRecipe(char* u)
 		t = (unsigned short) gm_ClockTimestampNow.b;
 		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
 			if (((HE_ACTION_RECORD*) u)->action_state == 1) {
-				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
+				q = gm_ff_Objekt(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
 				o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 				if (o != 0) {
 					he_NotifyDomizil01(o, h, q, ((HE_ACTION_RECORD*) u)->f_b0);
@@ -169,7 +169,7 @@ void he_StartAhmRefineRecipe(char* u)
 				((HE_ACTION_RECORD*) u)->action_state = 0;
 				he_AssignActionSlot(
 					(struct BUILDING_RECORD*) h->home_building.p,
-					(char*) gm_QueryEntities(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
+					(char*) gm_ff_Objekt(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
 					h->entity_index.u16,
 					(unsigned char*) u
 				);
@@ -207,7 +207,7 @@ void he_RunAhmRefineRecipe(char* u)
 				return;
 			}
 			if (((HE_ACTION_RECORD*) u)->action_state == 1) {
-				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
+				q = gm_ff_Objekt(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
 				o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 				if (o != 0) {
 					he_NotifyDomizil03(o, h, q, ((HE_ACTION_RECORD*) u)->f_b0);
@@ -258,7 +258,7 @@ void he_StartAhmBoostEssence(char* u)
 			((HE_ACTION_RECORD*) u)->action_state = 0;
 			he_AssignActionSlot(
 				(struct BUILDING_RECORD*) h->home_building.p,
-				(char*) gm_QueryEntities(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
+				(char*) gm_ff_Objekt(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
 				h->entity_index.u16,
 				(unsigned char*) u
 			);
@@ -290,7 +290,7 @@ void he_RunAhmBoostEssence(char* u)
 		t = (unsigned short) gm_ClockTimestampNow.b;
 		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
 			if (((HE_ACTION_RECORD*) u)->action_state == 1) {
-				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
+				q = gm_ff_Objekt(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
 				o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 				if (o != 0) {
 					he_NotifyAlchemistEssence(o, h, q, ((HE_ACTION_RECORD*) u)->f_b0);
@@ -355,7 +355,7 @@ int ahm_HasActiveLabFeature(char* e, unsigned short t)
 	OBJECT_INSTANCE* r;
 
 	if (t == 0x24b || t == 0x256 || t == 0x266) {
-		r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, t);
+		r = gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, t);
 		if (r != 0 && r->f_1c.s32 > 0) {
 			return 1;
 		}
@@ -460,15 +460,15 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 			}
 		}
 	}
-	found[0] = gm_QueryEntities(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x24b);
+	found[0] = gm_ff_Objekt(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x24b);
 	if (found[0] != 0 && *(int*) ((char*) found[0] + 0x1c) == 0) {
 		flags[1] = 1;
 	}
-	found[1] = gm_QueryEntities(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x256);
+	found[1] = gm_ff_Objekt(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x256);
 	if (found[1] != 0 && *(int*) ((char*) found[1] + 0x1c) == 0) {
 		flags[1] = 1;
 	}
-	found[2] = gm_QueryEntities(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x266);
+	found[2] = gm_ff_Objekt(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x266);
 	if (found[2] != 0 && *(int*) ((char*) found[2] + 0x1c) == 0) {
 		flags[1] = 1;
 	}

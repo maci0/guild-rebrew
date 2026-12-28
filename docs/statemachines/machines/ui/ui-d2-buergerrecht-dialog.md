@@ -55,12 +55,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Wealth check | The game calls the function, which starts this dialog. | `granted = 0` | `gm_AccumulateTyped2` `gm_QueryEntities` | `d2_RunBuergerrechtDialog:12` |
-| 1 | Wealth check | automatic | `!wealth_ok` | Too poor | The player owns too little, so only a refusal message appears. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog:15` |
+| 0 | Not open | open |  | Wealth check | The game calls the function, which starts this dialog. | `granted = 0` | `gm_AccumulateTyped2` `gm_ff_Objekt` | `d2_RunBuergerrechtDialog:12` |
+| 1 | Wealth check | automatic | `!wealth_ok` | Too poor | The player owns too little, so only a refusal message appears. |  | `io_sprintf` `sv_MessageBox` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog:15` |
 | 2 | Wealth check | automatic |  | Offer shown | The town hall shows the offer with its price. |  | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` | `d2_RunBuergerrechtDialog:23` |
 | 3 | Offer shown | click-accept |  | Accept pressed | The player agrees to buy the citizenship. |  |  | `d2_RunBuergerrechtDialog:39` |
-| 4 | Accept pressed | automatic | `can_pay` | Closed, right granted | Sends message type 0x69 for the buyer and for the other entities of type 6 or 7 (slots 0 to 767, at most gm_PlayerCount of them), moves 0x3e80 (slot kind 0) from the player to the town hall entity and clears mask 0x4000 in the flags at +0x1c8. Confirmation text 0x19ff and tutorial input 0x2e follow. | `granted = 1` | `gm_CheckEntityStock` `d2_IsTutorialInactive` `gm_AddTime` `gm_RandomMod` `cm_SendCopyEntityData` `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeBits` `io_FormatTextBuffer` `d2_DispatchTutorialInput` `d2_ShowModalMessageBox` | `d2_RunBuergerrechtDialog:39` |
-| 5 | Accept pressed | automatic |  | Closed without purchase | The player holds less than 0x3e80 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) and the dialog closes without a purchase. |  | `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `d2_RunBuergerrechtDialog:170` |
+| 4 | Accept pressed | automatic | `can_pay` | Closed, right granted | Sends message type 0x69 for the buyer and for the other entities of type 6 or 7 (slots 0 to 767, at most gm_PlayerCount of them), moves 0x3e80 (slot kind 0) from the player to the town hall entity and clears mask 0x4000 in the flags at +0x1c8. Confirmation text 0x19ff and tutorial input 0x2e follow. | `granted = 1` | `sv_CompareSpielerWaehrung` `d2_IsTutorialInactive` `gm_AddTime` `gm_RandomMod` `cm_SendCopyEntityData` `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeBits` `io_sprintf` `d2_DispatchTutorialInput` `sv_MessageBox` | `d2_RunBuergerrechtDialog:39` |
+| 5 | Accept pressed | automatic |  | Closed without purchase | The player holds less than 0x3e80 of the town currency. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) and the dialog closes without a purchase. |  | `sv_CompareSpielerWaehrung` `sv_MessageBox` | `d2_RunBuergerrechtDialog:170` |
 | 6 | Offer shown | click-other |  | Closed without purchase | The player declines with another button. |  |  | `d2_RunBuergerrechtDialog:170` |
 | 7 | Offer shown | right-click |  | Closed without purchase | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog:35` |
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `wealth_ok` | input | bool | 1 |  | gm_AccumulateTyped2(local player) >= 0x3e80: the summed amount of the player's currency objects for the active town reaches the price. |
-| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(player, 0x3e80, town) result. |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, 0x3e80, town) result. |
 | `granted` | output | bool | 0 |  | Local ok flag: the purchase was sent. |
 
 ## Sources

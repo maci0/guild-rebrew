@@ -150,7 +150,7 @@
         "ret = -1"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "A file being written cannot jump to another position. The message \"Seeking only supported in read-only files\" is reported.",
       "src": "vfs_fseek:71"
@@ -228,7 +228,7 @@
         "unztell",
         "m_alloc",
         "unzReadCurrentFile",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Target lies ahead: bytes are read into a scratch block and thrown away.",
       "src": "vfs_fseek:22"
@@ -247,7 +247,7 @@
         "unzOpenCurrentFile",
         "m_alloc",
         "unzReadCurrentFile",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Target lies behind: the member is closed and reopened, which rewinds it, then bytes up to the target are read and discarded.",
       "src": "vfs_fseek:30"
@@ -285,7 +285,7 @@
       "calls": [
         "m_alloc",
         "unzReadCurrentFile",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Relative seek forward: bytes are read and thrown away. The fast chunk scan skips chunks this way.",
       "src": "vfs_fseek:46"
@@ -310,7 +310,7 @@
         "ret = -1"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Relative seek backward is not supported in a zip member. The message \"Unsupported vfs_fseek(inzip,SEEK_CUR)\" is reported.",
       "src": "vfs_fseek:54"
@@ -323,7 +323,7 @@
         "ret = -1"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Seeking from the end is not supported in a zip member. The message \"Unsupported vfs_fseek(inzip,SEEK_END)\" is reported.",
       "src": "vfs_fseek:58"

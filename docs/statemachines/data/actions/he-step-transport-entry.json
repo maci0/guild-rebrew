@@ -102,13 +102,13 @@
         "cm_RequestMoveObjekt",
         "cm_RequestChrMoveToUniverse",
         "init_AllocateGebaeudeSceneSlot",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "he_PickRandomTransporterDummy",
         "d3sm_3D2SuperMap",
         "cm_RequestWalkOnPath",
         "cm_RequestChangeBits",
         "gm_IsWarehouse",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
       ],
@@ -127,7 +127,7 @@
         "ch_StartMovement"
       ],
       "doc": "The transporter stopped walking without reaching the door, so its walk is restarted and +0xd4 = 0.",
-      "src": "he_StepTransportEntry:165"
+      "src": "he_StepTransportEntry:159"
     },
     {
       "from": "d1",

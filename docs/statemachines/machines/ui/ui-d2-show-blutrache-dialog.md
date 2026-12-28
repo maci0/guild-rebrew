@@ -56,14 +56,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Form loaded, first refresh pending | refresh | `active && started` | Action running | On opening, the action is already under way, so the player only sees its progress. | `textId = 0x41f9` | `he_HasActiveAction0xa0` `gm_GetElapsedMinutes` `d2_SetElementValue` | `d2_ShowBlutracheDialog:95` |
 | 1 | Form loaded, first refresh pending | refresh | `active` | Action scheduled, not started | On opening, the action is booked but has not begun; the player sees the planned time. | `textId = 0x41f8` | `he_HasActiveAction0xa0` `gm_GetElapsedMinutes` `d2_SetElementValue` | `d2_ShowBlutracheDialog:92` |
-| 2 | Form loaded, first refresh pending | refresh |  | Choosing an option | On opening, nothing is booked, so the player can pick an option with the slider. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` | `d2_GetControlValue` `io_AppendText` | `d2_ShowBlutracheDialog:99` |
+| 2 | Form loaded, first refresh pending | refresh |  | Choosing an option | On opening, nothing is booked, so the player can pick an option with the slider. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` | `d2_GetControlValue` `io_Text` | `d2_ShowBlutracheDialog:99` |
 | 3 | Choosing an option | refresh | `active && started` | Action running | The booked action has begun since the last refresh. | `textId = 0x41f9` | `he_HasActiveAction0xa0` | `d2_ShowBlutracheDialog:95` |
 | 4 | Choosing an option | refresh | `active` | Action scheduled, not started | An action was booked since the last refresh, so the choice is locked. | `textId = 0x41f8` | `he_HasActiveAction0xa0` | `d2_ShowBlutracheDialog:92` |
-| 5 | Choosing an option | refresh |  | Choosing an option | The player moved the slider; the text shows the newly selected option and its action point cost. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3` | `d2_GetControlValue` `io_AppendText` | `d2_ShowBlutracheDialog:99` |
+| 5 | Choosing an option | refresh |  | Choosing an option | The player moved the slider; the text shows the newly selected option and its action point cost. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3` | `d2_GetControlValue` `io_Text` | `d2_ShowBlutracheDialog:99` |
 | 6 | Action scheduled, not started | refresh | `active && started` | Action running | The booked action has now begun. | `textId = 0x41f9` |  | `d2_ShowBlutracheDialog:95` |
 | 7 | Action scheduled, not started | refresh | `!active` | Choosing an option | The booked action is gone, so a new choice is possible. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` |  | `d2_ShowBlutracheDialog:99` |
 | 8 | Action running | refresh | `!active` | Choosing an option | The action has finished, so a new choice is possible. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` |  | `d2_ShowBlutracheDialog:99` |
-| 9 | Choosing an option | btn-ok | `blockerOk` | Form destroyed | The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index. | `sent = 1` | `d2_CheckActionBlocker` `gm_ModifyHealth` `cm_SendCopyEntityData` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:120` |
+| 9 | Choosing an option | btn-ok | `blockerOk` | Form destroyed | The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index. | `sent = 1` | `sv_CompareSpielerAps` `gm_ModifyHealth` `cm_SendCopyEntityData` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:120` |
 | 10 | Choosing an option | btn-cancel |  | Form destroyed | The player cancels with the second button. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:135` |
 | 11 | any state | rmb |  | Form destroyed | The player right clicks to leave the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:114` |
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 | `active` | input | bool | 0 |  | he_HasActiveAction0xa0(building) returned a record. |
 | `started` | input | bool | 0 |  | Field +0x70 of the active record is nonzero. |
 | `slider` | input | int | 0 | 0..9 | Slider value, 0 to gm_GetBuildingOptionCount(building) - 1. |
-| `blockerOk` | input | bool | 1 |  | d2_CheckActionBlocker(player, cost) == 1. |
+| `blockerOk` | input | bool | 1 |  | sv_CompareSpielerAps(player, cost) == 1. |
 | `idx` | internal | int | 0 |  | Option shown at the last refresh. |
 | `cost` | internal | int | 2 |  | Action point cost: 2 for options 0 to 3, 3 for 4 to 6, 4 for 7 and above. |
 | `textId` | output | int | 0 |  | Body text id. |

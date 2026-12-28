@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-vfs-read-dispatch.json`](../../data/runtim
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Engine runtime bring-up and teardown](runtime-engine-lifecycle.md) / [Virtual file system lifecycle](runtime-vfs-lifecycle.md) / [Stream handle lifecycle](runtime-vfs-stream-lifecycle.md)
 
-vfs_ReadData checks the stream and the request, then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. It returns the number of bytes or items read, or -1 for a bad call.
+vfs_fread checks the stream and the request, then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. It returns the number of bytes or items read, or -1 for a bad call.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-vfs-read-dispatch)
 
@@ -46,23 +46,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | read | `!stream_ok` | Idle | No file was given, so nothing can be read (null stream). | `ret = -1`<br>`backend = 0` |  | `vfs_ReadData:11` |
-| 1 | Idle | read | `(mode & 1) == 0` | Idle | The stream was opened for writing and cannot be read. | `ret = -1`<br>`backend = 0` |  | `vfs_ReadData:15` |
-| 2 | Idle | read | `!has_source && (mode & 0x20) == 0` | Idle | A file stream without a handle is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs_ReadData:20` |
-| 3 | Idle | read | `total == 0 \|\| ((mode & 0x28) == 0x20 && avail == 0)` | Idle | Nothing to read: a zero size request, or a raw memory stream that is used up. The caller sees end of data. | `ret = 0`<br>`backend = 0` |  | `vfs_ReadData:33` |
-| 4 | Idle | read | `!buf_ok` | Idle | A null destination is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs_ReadData:37` |
-| 5 | Idle | read |  | Select back end | The request is in order; next the kind of file decides how it is read. | `probed = 0` |  | `vfs_ReadData:40` |
-| 6 | Select back end | automatic | `(mode & 0x28) == 0x28` | Idle | Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced. | `backend = 1`<br>`ret = total` | `inflate` | `vfs_ReadData:44` |
-| 7 | Select back end | automatic | `mode & 0x20` | Idle | Raw memory stream: bytes are copied out of the buffer, at most as many as are left. | `backend = 2`<br>`ret = min(total, avail)` |  | `vfs_ReadData:49` |
-| 8 | Select back end | automatic | `mode & 0x10` | Idle | Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text "vfs: gz-compressed file ... in zip found!" is formatted when it matches. The first-read bit is cleared. | `backend = 3`<br>`ret = total`<br>`probed = (mode & 4) != 0` | `unzReadCurrentFile` | `vfs_ReadData:99` |
-| 9 | Select back end | automatic | `mode & 8` | Idle | A file on disk is read and unpacked by the gzip layer. | `backend = 4`<br>`ret = total` | `gzread` | `vfs_ReadData:116` |
-| 10 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fread. | `backend = 5`<br>`ret = total` | `fread` | `vfs_ReadData:119` |
+| 0 | Idle | read | `!stream_ok` | Idle | No file was given, so nothing can be read (null stream). | `ret = -1`<br>`backend = 0` |  | `vfs_fread:11` |
+| 1 | Idle | read | `(mode & 1) == 0` | Idle | The stream was opened for writing and cannot be read. | `ret = -1`<br>`backend = 0` |  | `vfs_fread:15` |
+| 2 | Idle | read | `!has_source && (mode & 0x20) == 0` | Idle | A file stream without a handle is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs_fread:20` |
+| 3 | Idle | read | `total == 0 \|\| ((mode & 0x28) == 0x20 && avail == 0)` | Idle | Nothing to read: a zero size request, or a raw memory stream that is used up. The caller sees end of data. | `ret = 0`<br>`backend = 0` |  | `vfs_fread:33` |
+| 4 | Idle | read | `!buf_ok` | Idle | A null destination is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs_fread:37` |
+| 5 | Idle | read |  | Select back end | The request is in order; next the kind of file decides how it is read. | `probed = 0` |  | `vfs_fread:40` |
+| 6 | Select back end | automatic | `(mode & 0x28) == 0x28` | Idle | Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced. | `backend = 1`<br>`ret = total` | `inflate` | `vfs_fread:44` |
+| 7 | Select back end | automatic | `mode & 0x20` | Idle | Raw memory stream: bytes are copied out of the buffer, at most as many as are left. | `backend = 2`<br>`ret = min(total, avail)` |  | `vfs_fread:49` |
+| 8 | Select back end | automatic | `mode & 0x10` | Idle | Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text "vfs: gz-compressed file ... in zip found!" is formatted when it matches. The first-read bit is cleared. | `backend = 3`<br>`ret = total`<br>`probed = (mode & 4) != 0` | `unzReadCurrentFile` | `vfs_fread:99` |
+| 9 | Select back end | automatic | `mode & 8` | Idle | A file on disk is read and unpacked by the gzip layer. | `backend = 4`<br>`ret = total` | `gzread` | `vfs_fread:116` |
+| 10 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fread. | `backend = 5`<br>`ret = total` | `fread` | `vfs_fread:119` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `read` | vfs_ReadData(buf, size, count, stream) | Game code reads size * count bytes from a stream. |
+| `read` | vfs_fread(buf, size, count, stream) | Game code reads size * count bytes from a stream. |
 
 ## Variables
 
@@ -82,9 +82,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_ReadData` | C source | EXACT | GOLDTL `0x004306b0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_fread` | C source | EXACT | GOLDTL `0x004306b0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 
 ## Notes
 
 - The gzip-in-zip text is not logged in the client build. A gzip file stored inside an archive is delivered still compressed.
-- For a raw memory stream the request is clamped to the bytes left before the zero test (vfs_ReadData:29).
+- For a raw memory stream the request is clamped to the bytes left before the zero test (vfs_fread:29).

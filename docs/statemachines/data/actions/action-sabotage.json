@@ -15,7 +15,7 @@
       "basis": "native"
     },
     {
-      "function": "he_ScheduleSabotage",
+      "function": "he_AllocSabotage",
       "module": "GOLDTL",
       "va": "0x005612e0",
       "basis": "source"
@@ -159,7 +159,7 @@
   "events": [
     {
       "id": "schedule",
-      "label": "he_ScheduleSabotage(action)",
+      "label": "he_AllocSabotage(action)",
       "doc": "Start handler registered for action kind 0x19."
     },
     {
@@ -262,7 +262,7 @@
         "cm_SendAllocCharacter"
       ],
       "doc": "A house orders a sabotage and a saboteur is hired for it. +0x52 is set one minute ahead. If no origin building is given (+0x10 == -1) a building of class 5 and type 0x16 is picked, or one of type 0xf when no type 0x16 building exists. The saboteur id is cleared (+0xc4 = -1) and cm_SendAllocCharacter(..., 0x174, \"SABOTAGE\") requests the character; the command id goes to +0xc8.",
-      "src": "he_ScheduleSabotage:14"
+      "src": "he_AllocSabotage:14"
     },
     {
       "from": "s0",
@@ -517,7 +517,7 @@
         "gm_CalcSkillDuelScore",
         "gm_RandomFloat01",
         "gm_HasActiveSpecialObject",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestCopyEntityData",
         "gm_TryRecordCrime",
@@ -538,7 +538,7 @@
       "calls": [
         "gm_HasActiveSpecialObject",
         "gm_ModifyHealth",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "The owner has special object 0x2c0 (also taken when the duel was won). The saboteur's house loses 1 action point; human parties get texts 0x1013 and 0x1011 (voice _NACHRICHTEN_HS_17). The state still advances to 5.",
@@ -553,7 +553,7 @@
         "result = 2"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "gm_TryRecordCrime"
       ],
@@ -585,15 +585,15 @@
         "fx_count++"
       ],
       "calls": [
-        "sb_PrepareVoice",
-        "d3snd_PlayObjectSound",
-        "d3_SelectSceneContext",
+        "sb_GetHandle",
+        "d3snd_PlayOnce",
+        "d3_SelectUniverse",
         "gm_RandomMod",
         "cm_SendCopyEntityData",
-        "d3_TransformPoint",
-        "d3_CreateSmokeEmitter",
-        "d3_SpawnRockDebrisEffect",
-        "d3_CreateExplosionEmitter",
+        "d3r_World",
+        "d3t_PartCreateExpSmoke",
+        "d3t_PartCreateExpSpray",
+        "d3t_PartCreateExp",
         "gm_AddTime"
       ],
       "doc": "If the building has a scene object (+0x61): sends an event record of kind 0x4f for the building with value rand(16) + 20 - 3 * building prototype byte +0x247, and, when the caller's scene context is 0, plays the Explosion sound and spawns smoke, rock debris and an explosion emitter at it. Then stamps +0x52 with now + rand(2) minutes and increments the byte at +0xc2.",
@@ -760,11 +760,11 @@
   ],
   "notes": [
     "Every transition of he_RunSabotage (GOLDDETL 0x00547550) was read from the GOLDTL disassembly (jump table at 0x00562158, index action_state + 2, range -2 to 8).",
-    "In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_RegisterActionHandlers:141: he_StartHausbrand, he_RunHausbrand; see action-hausbrand): the request (he_RunSabotage:282-291) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunHausbrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.",
+    "In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_RegisterActionHandlers:141: he_StartHausbrand, he_RunEvtBrand; see action-hausbrand): the request (he_RunSabotage:282-291) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunEvtBrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.",
     "State 5 has a second effect branch for +0xc2 != 0 (random dummy_TUER, dummy_FAHNE or dummy_RAUCH_0 anchor), unreachable because the state is left as soon as +0xc2 >= 1 (0x00561c33).",
     "Only state 4 compares +0x52 with the game time. The other waits rely on the scheduler honoring +0x52, which is outside this function.",
     "States 3 (to 4), 5 and 6 do not test the saboteur's arrival before acting; state 4 uses the time at +0x52 left by state 2.",
     "The handler of the kind 0x4f event record (building damage) is outside this slice part.",
-    "he_ScheduleSabotage: GOLD 0x005590c0, GOLDDE 0x00558e70, GOLDTL 0x005612e0 and GOLDDETL 0x005474b0. he_RunSabotage: GOLD 0x00559160, GOLDDE 0x00558f10, GOLDTL 0x00561380 and GOLDDETL 0x00547550."
+    "he_AllocSabotage: GOLD 0x005590c0, GOLDDE 0x00558e70, GOLDTL 0x005612e0 and GOLDDETL 0x005474b0. he_RunSabotage: GOLD 0x00559160, GOLDDE 0x00558f10, GOLDTL 0x00561380 and GOLDDETL 0x00547550."
   ]
 }

@@ -53,22 +53,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request |  | Client pre-check | The initiator asks for two holders to trade places. |  |  | `amt_SendSameOfficeCommand:9` |
-| 1 | Client pre-check | automatic | `!args_ok \|\| !both_hold_office` | Refused | A character is missing or one of the two holds no office. | `ret = 0`<br>returns `0` |  | `amt_SendSameOfficeCommand:10` |
-| 2 | Client pre-check | automatic | `!same_group_level` | Refused | Only seats of the same group and level may be exchanged. | `ret = 0`<br>returns `0` |  | `amt_SendSameOfficeCommand:18` |
-| 3 | Client pre-check | automatic | `initiator_is_local_player` | Swap command sent | The command is sent and the player's dialog waits for its result. |  | `cm_SendSwapOfficeOccupants` `cm_GetCommandStatus` `cm_StepCommandQueue` | `amt_SendSameOfficeCommand:25` |
-| 4 | Client pre-check | automatic |  | Swap command sent | For an AI initiator the command is sent and the caller reports success without waiting. | `ret = 1` | `cm_SendSwapOfficeOccupants` | `amt_SendSameOfficeCommand:25` |
-| 5 | Swap command sent | execute |  | Execution check | The command runs on all machines. |  |  | `amt_SwapOfficeOccupants:11` |
-| 6 | Execution check | automatic | `points < 6` | Refused | The initiator cannot pay the 6 action points. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_SwapOfficeOccupants:15` |
-| 7 | Execution check | automatic | `!holders_alive` | Refused | A seat or its holder vanished since the request. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_SwapOfficeOccupants:25` |
-| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `amt_SwapOfficeOccupants:46` |
+| 0 | Idle | request |  | Client pre-check | The initiator asks for two holders to trade places. |  |  | `amt_RequestSwapAemter:9` |
+| 1 | Client pre-check | automatic | `!args_ok \|\| !both_hold_office` | Refused | A character is missing or one of the two holds no office. | `ret = 0`<br>returns `0` |  | `amt_RequestSwapAemter:10` |
+| 2 | Client pre-check | automatic | `!same_group_level` | Refused | Only seats of the same group and level may be exchanged. | `ret = 0`<br>returns `0` |  | `amt_RequestSwapAemter:18` |
+| 3 | Client pre-check | automatic | `initiator_is_local_player` | Swap command sent | The command is sent and the player's dialog waits for its result. |  | `cm_SendSwapOfficeOccupants` `cm_GetCommandStatus` `cm_StepCommandQueue` | `amt_RequestSwapAemter:25` |
+| 4 | Client pre-check | automatic |  | Swap command sent | For an AI initiator the command is sent and the caller reports success without waiting. | `ret = 1` | `cm_SendSwapOfficeOccupants` | `amt_RequestSwapAemter:25` |
+| 5 | Swap command sent | execute |  | Execution check | The command runs on all machines. |  |  | `amt_ExSwapAemter:11` |
+| 6 | Execution check | automatic | `points < 6` | Refused | The initiator cannot pay the 6 action points. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_ExSwapAemter:15` |
+| 7 | Execution check | automatic | `!holders_alive` | Refused | A seat or its holder vanished since the request. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_ExSwapAemter:25` |
+| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `amt_ExSwapAemter:46` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `request` | amt_SendAndWaitOfficeCommand(initiator, a, b) | Called from d2_RunGegenspionageDialog for the player and for AI characters. |
-| `execute` | amt_SwapOfficeOccupants(request) | The swap command executes through cm_ExSimCommand. |
+| `execute` | amt_ExSwapAemter(request) | The swap command executes through cm_ExSimCommand. |
 
 ## Variables
 
@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_SendSameOfficeCommand` | C source | EXACT | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SwapOfficeOccupants` | C source | EXACT | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_RequestSwapAemter` | C source | EXACT | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExSwapAemter` | C source | EXACT | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SendAndWaitOfficeCommand` | C source | EXACT | GOLDTL `0x005d75d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `amt_NotifyOfficeSwap` | C source | EXACT | GOLDTL `0x005b2900` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
 | `amt_SwapOfficeHolders` | C source | EXACT | SERVER `0x1000b880` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |

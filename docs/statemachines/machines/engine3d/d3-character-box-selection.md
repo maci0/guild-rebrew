@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `box_active && selectable && inside` | In box | The box covers the character on screen, so it is marked. |  | `gm_GetEntityUiFlags` `d3_UpdateObjectCameraTransform` `D3DXVec3Project` | `d3_UpdateCharacterBoxSelection:75` |
+| 0 | any state | update | `box_active && selectable && inside` | In box | The box covers the character on screen, so it is marked. |  | `gm_GetEntityUiFlags` `d3_UpdateObjectMatrices` `D3DXVec3Project` | `d3_UpdateCharacterBoxSelection:75` |
 | 1 | any state | update | `box_active` | Not in box | The mark is cleared for every live character in the list and stays cleared when the box does not cover it or it is not the player's to command. Empty list entries and entries whose byte +8 is 0 are skipped and keep their old mark. |  | `gm_GetEntityUiFlags` | `d3_UpdateCharacterBoxSelection:37` |
 | 2 | any state | update |  | same state | No drag is in progress: the marks keep their last values for the code that applies the selection. |  |  | `d3_UpdateCharacterBoxSelection:18` |
 

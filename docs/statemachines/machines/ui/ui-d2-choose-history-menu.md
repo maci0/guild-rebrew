@@ -68,12 +68,12 @@ stateDiagram-v2
 | 4 | Mission list | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseHistoryMenu:52` |
 | 5 | Player data wizard | player-back |  | Mission list | The player backed out of the player data; the list returns. |  | `cut_PlayEventScript` `cut_WaitForScript` `d2_SetFormVisibility` | `d2_RunChooseHistoryMenu:87` |
 | 6 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. |  | `d2_RunChooseCharacterIntroDialog` | `d2_RunChooseHistoryMenu:93` |
-| 7 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `d2_OpenMessageBox` `d2_RunParentProfessionSelection` | `d2_RunChooseHistoryMenu:94` |
+| 7 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `sv_AlertBox` `d2_RunParentProfessionSelection` | `d2_RunChooseHistoryMenu:94` |
 | 8 | Creation mode dialog | intro-profession |  | Profession dialog | The player wants to pick a profession directly. |  | `d2_ShowChooseProfessionDialog` | `d2_RunChooseHistoryMenu:102` |
 | 9 | Creation mode dialog | intro-back |  | Player data wizard | The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path. |  | `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:118` |
 | 10 | Parent profession selection | parents-done |  | Returned 1 | Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero. | `mode_flag8 = players >= 1`<br>`ret = 1` |  | `d2_RunChooseHistoryMenu:124` |
 | 11 | Profession dialog | profession-ok |  | Returned 1 | A profession was picked; the setup is complete. | `mode_flag8 = players >= 1`<br>`ret = 1` | `gm_GetStatRecord` `gm_FindHeadIconIndex` | `d2_RunChooseHistoryMenu:103` |
-| 12 | Profession dialog | profession-back |  | Player data wizard | The player backed out of the profession choice. |  | `d3_SelectSceneContext` `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:113` |
+| 12 | Profession dialog | profession-back |  | Player data wizard | The player backed out of the profession choice. |  | `d3_SelectUniverse` `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:113` |
 
 ## Events
 

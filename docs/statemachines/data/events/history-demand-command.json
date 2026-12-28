@@ -8,7 +8,7 @@
   "summary": "The command NACHFRAGE-PLUS_WAFFEN_20 raises or lowers the demand for one class of goods in the active town. Every traded object of that class gets a new price, the given percentage above or below its base price.",
   "sources": [
     {
-      "function": "hst_AdjustMarketCategoryPrices",
+      "function": "hexc_Nachfrage",
       "module": "GOLDTL",
       "va": "0x004b1320",
       "basis": "source"
@@ -125,7 +125,7 @@
       "guard": "!syntax_ok",
       "returns": "0",
       "doc": "The command word is written wrongly and changes nothing.",
-      "src": "hst_AdjustMarketCategoryPrices:6"
+      "src": "hexc_Nachfrage:6"
     },
     {
       "from": "idle",
@@ -136,7 +136,7 @@
         "changed = 0"
       ],
       "doc": "Demand for weapons changes, for example in times of war.",
-      "src": "hst_AdjustMarketCategoryPrices:52"
+      "src": "hexc_Nachfrage:52"
     },
     {
       "from": "idle",
@@ -147,7 +147,7 @@
         "changed = 0"
       ],
       "doc": "Demand for books changes.",
-      "src": "hst_AdjustMarketCategoryPrices:74"
+      "src": "hexc_Nachfrage:74"
     },
     {
       "from": "idle",
@@ -157,7 +157,7 @@
         "changed = 0"
       ],
       "doc": "Demand for finished goods changes.",
-      "src": "hst_AdjustMarketCategoryPrices:95"
+      "src": "hexc_Nachfrage:95"
     },
     {
       "from": "weapons",
@@ -173,14 +173,14 @@
         "cm_SendUpdateSlot80"
       ],
       "doc": "This object is a weapon. Its price and value are recalculated and sent to all players.",
-      "src": "hst_AdjustMarketCategoryPrices:68"
+      "src": "hexc_Nachfrage:68"
     },
     {
       "from": "weapons",
       "to": "weapons",
       "event": "slot",
       "doc": "The place is empty, not traded, or holds something other than a weapon.",
-      "src": "hst_AdjustMarketCategoryPrices:58"
+      "src": "hexc_Nachfrage:58"
     },
     {
       "from": "weapons",
@@ -188,7 +188,7 @@
       "event": "end",
       "returns": "1",
       "doc": "All prices of this class are adjusted.",
-      "src": "hst_AdjustMarketCategoryPrices:72"
+      "src": "hexc_Nachfrage:72"
     },
     {
       "from": "books",
@@ -204,14 +204,14 @@
         "cm_SendUpdateSlot80"
       ],
       "doc": "This object is a book. Its price and value are recalculated and sent to all players.",
-      "src": "hst_AdjustMarketCategoryPrices:89"
+      "src": "hexc_Nachfrage:89"
     },
     {
       "from": "books",
       "to": "books",
       "event": "slot",
       "doc": "The place is empty, not traded, or holds something other than a book.",
-      "src": "hst_AdjustMarketCategoryPrices:80"
+      "src": "hexc_Nachfrage:80"
     },
     {
       "from": "books",
@@ -219,7 +219,7 @@
       "event": "end",
       "returns": "1",
       "doc": "All prices of this class are adjusted.",
-      "src": "hst_AdjustMarketCategoryPrices:93"
+      "src": "hexc_Nachfrage:93"
     },
     {
       "from": "products",
@@ -235,14 +235,14 @@
         "cm_SendUpdateSlot80"
       ],
       "doc": "This object is a finished product. Its price and value are recalculated and sent to all players.",
-      "src": "hst_AdjustMarketCategoryPrices:110"
+      "src": "hexc_Nachfrage:110"
     },
     {
       "from": "products",
       "to": "products",
       "event": "slot",
       "doc": "The place is empty, not traded, or holds something other than a finished product.",
-      "src": "hst_AdjustMarketCategoryPrices:101"
+      "src": "hexc_Nachfrage:101"
     },
     {
       "from": "products",
@@ -250,7 +250,7 @@
       "event": "end",
       "returns": "1",
       "doc": "All prices of this class are adjusted.",
-      "src": "hst_AdjustMarketCategoryPrices:118"
+      "src": "hexc_Nachfrage:118"
     }
   ],
   "notes": [

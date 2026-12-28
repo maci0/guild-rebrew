@@ -53,14 +53,14 @@ stateDiagram-v2
 | 0 | Queue empty | enqueue |  | Head waiting | A sound is queued and becomes the head. The queue writer is not covered by this machine. | `queued = 1` |  | `d3snd_UpdateVoiceQueue:12` |
 | 1 | Head waiting | enqueue |  | Head waiting | Another sound is queued behind the waiting head. | `queued++` |  | `d3snd_UpdateVoiceQueue:12` |
 | 2 | Head playing | enqueue |  | Head playing | Another sound is queued behind the playing head. | `queued++` |  | `d3snd_UpdateVoiceQueue:12` |
-| 3 | Head waiting | update | `!paused && delay_over && has_sample && is_fanfare && !fanfare` | Head playing | A fanfare starts: the music is faded to silence over 2000 ms so the fanfare stands alone. | `fanfare = 1` | `msx_FadeMasterVolumeIfTrackActive` `sb_StartVoice` | `d3snd_UpdateVoiceQueue:20` |
-| 4 | Head waiting | update | `!paused && delay_over && has_sample` | Head playing | The delay is over and the head sound starts. |  | `sb_StartVoice` | `d3snd_UpdateVoiceQueue:25` |
-| 5 | Head waiting | update | `!paused && delay_over` | Head playing | The head has no usable sample. It is marked as started so that it is removed on a later update. |  |  | `d3snd_UpdateVoiceQueue:34` |
-| 6 | Head playing | update | `!paused && !voice_playing` | Head finished | The head sound has finished. Its voice is released and the entry freed. | `queued--` | `d3snd_SetVoiceFlag0x10` `m_FreeTracked` | `d3snd_UpdateVoiceQueue:45` |
-| 7 | Head finished | automatic | `queued == 0` | Queue empty | The last waiting sound has been played and nothing follows. |  |  | `d3snd_UpdateVoiceQueue:53` |
-| 8 | Head finished | automatic | `fanfare && next_is_click && queued == 1` | Head waiting | The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms. Here it was the last entry, the state falls through to empty. | `queued--`<br>`fanfare = 0` | `d3snd_SetVoiceFlag0x10` `m_FreeTracked` `msx_FadeMasterVolumeIfTrackActive` | `d3snd_UpdateVoiceQueue:55` |
-| 9 | Head finished | automatic | `fanfare && next_is_click` | Head waiting | The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms. | `queued--`<br>`fanfare = 0` | `d3snd_SetVoiceFlag0x10` `m_FreeTracked` `msx_FadeMasterVolumeIfTrackActive` | `d3snd_UpdateVoiceQueue:55` |
-| 10 | Head finished | automatic |  | Head waiting | The next entry becomes the head and starts waiting for its own delay. |  |  | `d3snd_UpdateVoiceQueue:51` |
+| 3 | Head waiting | update | `!paused && delay_over && has_sample && is_fanfare && !fanfare` | Head playing | A fanfare starts: the music is faded to silence over 2000 ms so the fanfare stands alone. | `fanfare = 1` | `msx_FadeMasterVolumeIfTrackActive` `sb_Play` | `d3snd_UpdateVoiceQueue:20` |
+| 4 | Head waiting | update | `!paused && delay_over && has_sample` | Head playing | The delay is over and the head sound starts. |  | `sb_Play` | `d3snd_UpdateVoiceQueue:24` |
+| 5 | Head waiting | update | `!paused && delay_over` | Head playing | The head has no usable sample. It is marked as started so that it is removed on a later update. |  |  | `d3snd_UpdateVoiceQueue:30` |
+| 6 | Head playing | update | `!paused && !voice_playing` | Head finished | The head sound has finished. Its voice is released and the entry freed. | `queued--` | `sb_LockSample` `m_free_debug` | `d3snd_UpdateVoiceQueue:41` |
+| 7 | Head finished | automatic | `queued == 0` | Queue empty | The last waiting sound has been played and nothing follows. |  |  | `d3snd_UpdateVoiceQueue:46` |
+| 8 | Head finished | automatic | `fanfare && next_is_click && queued == 1` | Head waiting | The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms. Here it was the last entry, the state falls through to empty. | `queued--`<br>`fanfare = 0` | `sb_LockSample` `m_free_debug` `msx_FadeMasterVolumeIfTrackActive` | `d3snd_UpdateVoiceQueue:48` |
+| 9 | Head finished | automatic | `fanfare && next_is_click` | Head waiting | The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms. | `queued--`<br>`fanfare = 0` | `sb_LockSample` `m_free_debug` `msx_FadeMasterVolumeIfTrackActive` | `d3snd_UpdateVoiceQueue:48` |
+| 10 | Head finished | automatic |  | Head waiting | The next entry becomes the head and starts waiting for its own delay. |  |  | `d3snd_UpdateVoiceQueue:44` |
 | 11 | Head waiting | automatic | `queued == 0` | Queue empty | Nothing is left in the list. |  |  | `d3snd_UpdateVoiceQueue:13` |
 
 ## Events
@@ -78,7 +78,7 @@ stateDiagram-v2
 | `delay_over` | input | bool | 1 |  | The head's delay is smaller than the time since the last queue step (gm_GameTicks * 13 minus d3snd_VoiceQueueLastTick). |
 | `has_sample` | input | bool | 1 |  | The head has a voice with sample data. |
 | `is_fanfare` | input | bool | 0 |  | The head's sample name contains Fanfare. |
-| `voice_playing` | input | bool | 1 |  | sb_CheckVoicePlaying for the head voice. |
+| `voice_playing` | input | bool | 1 |  | sb_IsSamplePlaying for the head voice. |
 | `next_is_click` | input | bool | 0 |  | The following entry's sample name contains MausclickLinks. |
 | `queued` | internal | int | 0 | 0.. | Entries in the list. |
 | `fanfare` | internal | bool | 0 |  | d3snd_FanfareActive: the music is faded out for a fanfare. |
@@ -94,5 +94,5 @@ stateDiagram-v2
 - While d3snd_VoiceQueuePaused is set the function returns at once (d3snd_UpdateVoiceQueue:8). It is written by d3snd_SetVoiceQueuePaused, not covered by this machine.
 - d3snd_FanfareActive is also cleared by d3snd_StopTrackedVoices (found by grep, not modeled).
 - The queue clock is gm_GameTicks * 13 (d3snd_UpdateVoiceQueue:11).
-- The callers confirm the MausclickLinks entry as an end marker: he_RunMeisterpruefungPassed (0x00565350, RELOC, he_RunMeisterpruefungPassed:119), he_RunTitleGrantEvent:98,129, d2_ShowTitleAward (0x0055b020, RELOC, d2_ShowTitleAward:144) and d2_HandleTalentLevelDialog (0x00555a80, RELOC, d2_HandleTalentLevelDialog:78) queue MausclickLinks_s_01 with d3snd_QueueSound(-7, ...) as the last entry after a fanfare and the spoken announcement. The queue drops it unplayed, so the sample itself is never heard; nothing in the code says why this sample name was chosen.
+- The callers confirm the MausclickLinks entry as an end marker: he_RunMeisterBestanden (0x00565350, RELOC, he_RunMeisterBestanden:119), he_RunTitelVergabe:98,129, d2_ShowTitleAward (0x0055b020, RELOC, d2_ShowTitleAward:144) and he_RunTalentStufe (0x00555a80, RELOC, he_RunTalentStufe:78) queue MausclickLinks_s_01 with d3snd_QueueSound(-7, ...) as the last entry after a fanfare and the spoken announcement. The queue drops it unplayed, so the sample itself is never heard; nothing in the code says why this sample name was chosen.
 - Gold 0x004c02e0 and GOLDDETL 0x004ae660 share the body.

@@ -298,7 +298,7 @@
       ],
       "calls": [
         "amt_ProcessPrivilegeIncome",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ShowPrivilegMessage"
       ],
       "returns": "2",
@@ -314,7 +314,7 @@
         "ret = 2"
       ],
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "returns": "2",
       "doc": "The privilege list is being built: the name of the privilege is written into the request for display.",

@@ -43,9 +43,9 @@ stateDiagram-v2
 | 0 | Available | claim | `suitable` | Reserved | The first suitable citizen in slot order is reserved and returned to the caller. | `reserved = 1` |  | `gm_FindAndReserveEntity:46` |
 | 1 | Available | claim |  | Available | This citizen does not fit the job and is passed over. |  |  | `gm_FindAndReserveEntity:8` |
 | 2 | Reserved | claim |  | Reserved | A reserved citizen is never offered again. |  |  | `gm_FindAndReserveEntity:9` |
-| 3 | Reserved | employ |  | Available | The citizen starts work and the reservation ends. | `reserved = 0` |  | `cm_ExEmployWorker:95` |
+| 3 | Reserved | employ |  | Available | The citizen starts work and the reservation ends. | `reserved = 0` |  | `cm_ExEmployWorker:90` |
 | 4 | Reserved | reset |  | Available | The whole flag word is cleared. | `reserved = 0` |  | `gm_ChangePlayerIdentityImpl:152` |
-| 5 | Available | employ |  | Available | Hiring a citizen that was not reserved leaves the flag clear. |  |  | `cm_ExEmployWorker:95` |
+| 5 | Available | employ |  | Available | Hiring a citizen that was not reserved leaves the flag clear. |  |  | `cm_ExEmployWorker:90` |
 
 ## Events
 

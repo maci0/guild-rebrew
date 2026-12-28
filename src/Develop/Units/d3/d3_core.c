@@ -36,7 +36,7 @@ float d3_TriangleOffsetU;
 float d3_TriangleOffsetV;
 #endif
 
-/* --- d3_ApplyAnimDelta.c --- */
+/* --- d3a_UpdateObject.c --- */
 
 struct D3_ANIM_FRAME {
 	char pad0[0x20];
@@ -46,14 +46,14 @@ struct D3_ANIM_FRAME {
 };
 /* SIZE 0xc0 */
 
-void d3_SetNodePosition(char* p, int* v);
-void d3_SetObjectRotation(char* o, int* v);
+void d3_SetObjectPosition(char* p, int* v);
+void d3_SetObjectAngle(char* o, int* v);
 
 /* ADDRESS: GOLD 0x004315c0 */
 /* ADDRESS: GOLDTL 0x004311a0 */
 /* ADDRESS: GOLDDETL 0x0042a8b0 */
 /* ADDRESS: GOLDDE 0x004315c0 */
-void d3_ApplyAnimDelta(char* node, char* anim, int from_frame, int to_frame, int flags)
+void d3a_UpdateObject(char* node, char* anim, int from_frame, int to_frame, int flags)
 {
 	float delta[4];
 	float new_position[4];
@@ -74,7 +74,7 @@ void d3_ApplyAnimDelta(char* node, char* anim, int from_frame, int to_frame, int
 		new_position[0] += *(float*) (node + 0x4c);
 		new_position[1] += *(float*) (node + 0x50);
 		new_position[2] += *(float*) (node + 0x54);
-		d3_SetNodePosition(node, (int*) new_position);
+		d3_SetObjectPosition(node, (int*) new_position);
 	}
 	if ((flags & 2) == 2) {
 		delta[0] = ((struct D3_ANIM_FRAME*) (*(D3_ANIM**) ((anim) + 0x68))->frame_data)[to_frame].rotation[0] -
@@ -86,11 +86,11 @@ void d3_ApplyAnimDelta(char* node, char* anim, int from_frame, int to_frame, int
 		delta[0] += *(float*) (node + 0x84);
 		delta[1] += *(float*) (node + 0x88);
 		delta[2] += *(float*) (node + 0x8c);
-		d3_SetObjectRotation(node, (int*) delta);
+		d3_SetObjectAngle(node, (int*) delta);
 	}
 }
 
-/* --- d3_AccumulateAnimDelta.c --- */
+/* --- d3a_UpdateObjectManual.c --- */
 struct AnimFrame {
 	char pad0[4];
 	int len;
@@ -103,7 +103,7 @@ struct AnimFrame {
 /* ADDRESS: GOLDTL 0x00431330 */
 /* ADDRESS: GOLDDETL 0x0042aa40 */
 /* ADDRESS: GOLDDE 0x00431750 */
-void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags)
+void d3a_UpdateObjectManual(char* node, char* an, int t, int key, int flags)
 {
 	int cur;
 	int curt;
@@ -172,13 +172,13 @@ void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags)
 		d[0] += *(float*) (node + 0x4c);
 		d[1] += *(float*) (node + 0x50);
 		d[2] += *(float*) (node + 0x54);
-		d3_SetNodePosition(node, (int*) d);
+		d3_SetObjectPosition(node, (int*) d);
 	}
 	((D3_BUILDING_ANIM_SLOT*) an)->f_c = key;
 	((D3_BUILDING_ANIM_SLOT*) an)->f_10 = t;
 }
 
-/* --- d3_BindAnimTrackNodes.c --- */
+/* --- d3a_UpdateDummyIndices.c --- */
 
 /* Edition offsets verified against native track binding bodies. */
 #if defined(REBREW_GOLD)
@@ -194,7 +194,7 @@ void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags)
 /* ADDRESS: GOLDDE 0x004319e0 */
 /* ADDRESS: GOLDTL 0x004315c0 */
 /* ADDRESS: GOLDDETL 0x0042acd0 */
-char d3_BindAnimTrackNodes(char* obj)
+char d3a_UpdateDummyIndices(char* obj)
 {
 	char* child;
 	char* rec;
@@ -241,7 +241,7 @@ char d3_BindAnimTrackNodes(char* obj)
 	return 0;
 }
 
-/* --- d3_UpdateObjectAnimPose.c --- */
+/* --- d3a_UpdateDummies.c --- */
 
 /* Field offsets that differ between the editions. */
 #ifdef REBREW_GOLD
@@ -288,8 +288,8 @@ typedef struct PoseState {
 	Edge slots[3];
 } PoseState;
 
-/* forward decl removed: d3_SetNodePosition defined below */
-/* forward decl removed: d3_SetObjectRotation defined below */
+/* forward decl removed: d3_SetObjectPosition defined below */
+/* forward decl removed: d3_SetObjectAngle defined below */
 #if defined(REBREW_GOLDTL) || defined(REBREW_GOLD)
 int strcmp(const char* a, const char* b);
 #endif
@@ -302,7 +302,7 @@ char* strcpy(char* a, const char* b);
 /* ADDRESS: GOLDDE 0x00431ae0 */
 /* ADDRESS: GOLDTL 0x004316c0 */
 /* ADDRESS: GOLDDETL 0x0042add0 */
-void d3_UpdateObjectAnimPose(int obj)
+void d3a_UpdateDummies(int obj)
 {
 	PathRec rec[4];
 	float right[0x10];
@@ -403,7 +403,7 @@ void d3_UpdateObjectAnimPose(int obj)
 								}
 							}
 							w = (float) edge->weight / *(int*) (*(char**) (nblock + 0x15c) + edge->from * 0xc0 + 4);
-							d3_LerpVec3(
+							vInterpolate(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x54),
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x54),
 								w,
@@ -418,23 +418,23 @@ void d3_UpdateObjectAnimPose(int obj)
 							rec[count].target[0] = (float) ((double) rec[count].target[0] + rec[count].pos[0]);
 							rec[count].target[1] = rec[count].pos[1] + rec[count].target[1];
 							rec[count].target[2] += rec[count].pos[2];
-							d3_BuildEulerRotationMatrix(
+							vMatCalculateRotation(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x60),
 								left
 							);
-							d3_BuildEulerRotationMatrix(
+							vMatCalculateRotation(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x60),
 								right
 							);
 							for (k = 0; k < 3; k++) {
-								d3_LerpVec3(left + k * 4, right + k * 4, w, rec[count].mat[k]);
+								vInterpolate(left + k * 4, right + k * 4, w, rec[count].mat[k]);
 							}
 							rec[count].flag = 1;
 							count++;
 						}
 						else {
 							w = (float) edge->weight / *(int*) (*(char**) (nblock + 0x15c) + edge->from * 0xc0 + 4);
-							d3_LerpVec3(
+							vInterpolate(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x54),
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x54),
 								w,
@@ -446,16 +446,16 @@ void d3_UpdateObjectAnimPose(int obj)
 							rec[j].target[0] = (float) ((double) edge->k * out[0] + rec[j].target[0]);
 							rec[j].target[1] = (float) ((double) edge->k * out[1]) + rec[j].target[1];
 							rec[j].target[2] += (double) edge->k * out[2];
-							d3_BuildEulerRotationMatrix(
+							vMatCalculateRotation(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x60),
 								left
 							);
-							d3_BuildEulerRotationMatrix(
+							vMatCalculateRotation(
 								(float*) (*(char**) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x60),
 								right
 							);
 							for (k = 0; k < 3; k++) {
-								d3_LerpVec3(left + k * 4, right + k * 4, w, out);
+								vInterpolate(left + k * 4, right + k * 4, w, out);
 								rec[j].mat[k][0] = out[0] + rec[j].mat[k][0];
 								rec[j].mat[k][1] = out[1] + rec[j].mat[k][1];
 								rec[j].mat[k][2] = out[2] + rec[j].mat[k][2];
@@ -480,8 +480,8 @@ void d3_UpdateObjectAnimPose(int obj)
 				}
 			}
 			if (k < pose[POSE_NAME_COUNT]) {
-				d3_SetNodePosition((char*) child, (int*) (pose + k * 0x58 + 0xb4));
-				d3_SetObjectRotation((char*) child, (int*) (pose + k * 0x58 + 0xc0));
+				d3_SetObjectPosition((char*) child, (int*) (pose + k * 0x58 + 0xb4));
+				d3_SetObjectAngle((char*) child, (int*) (pose + k * 0x58 + 0xc0));
 			}
 		}
 	}
@@ -495,12 +495,12 @@ void d3_UpdateObjectAnimPose(int obj)
 				rec[i].mat[k][1] = w * rec[i].mat[k][1];
 				rec[i].mat[k][2] = w * rec[i].mat[k][2];
 			}
-			d3_MatrixToEulerAngles(rec[i].mat[0], q);
+			vMatGetAngle(rec[i].mat[0], q);
 			for (child = *(int*) (obj + POSE_FIRST_CHILD); child != 0; child = *(int*) (child + POSE_NEXT_CHILD)) {
 				if (*(int*) (child + 0x1ec) != 0 &&
 					strcmp(rec[i].name, (char*) (*(int*) (child + 0x1ec) + 0xb4)) == 0) {
-					d3_SetNodePosition((char*) child, (int*) rec[i].target);
-					d3_SetObjectRotation((char*) child, (int*) q);
+					d3_SetObjectPosition((char*) child, (int*) rec[i].target);
+					d3_SetObjectAngle((char*) child, (int*) q);
 				}
 			}
 		}
@@ -508,16 +508,16 @@ void d3_UpdateObjectAnimPose(int obj)
 }
 #pragma optimize("", on)
 
-/* --- d3_GetAnimFrameOffset.c --- */
+/* --- d3a_GetObjectPos.c --- */
 /* ADDRESS: GOLDTL 0x00431d70 */
-void d3_GetAnimFrameOffset(char* obj, char* data, int idx, int unused, float* out)
+void d3a_GetObjectPos(char* obj, char* data, int idx, int unused, float* out)
 {
 	out[0] = *(float*) (*(char**) (*(char**) (data + 0x68) + 0x15c) + idx * 0xc0 + 0x2c) + *(float*) (obj + 0x84);
 	out[1] = *(float*) (*(char**) (*(char**) (data + 0x68) + 0x15c) + idx * 0xc0 + 0x30) + *(float*) (obj + 0x88);
 	out[2] = *(float*) (*(char**) (*(char**) (data + 0x68) + 0x15c) + idx * 0xc0 + 0x34) + *(float*) (obj + 0x8c);
 }
 
-/* --- d3_EvalAnimSlotPosition.c --- */
+/* --- d3a_GetRealPos.c --- */
 
 typedef struct D3_ANIMATION_CAMERA_STATE {
 	char pad_00[0x4c];
@@ -555,10 +555,9 @@ typedef struct D3_ANIMATION_PATH_STATE {
 	D3_ANIMATION_PATH_INFO* info;
 } D3_ANIMATION_PATH_STATE;
 #if defined(REBREW_GOLD)
-/* Inferred name: evaluates animation displacement in object coordinates. */
 /* ADDRESS: GOLD 0x00432190 */
 /* ADDRESS: GOLDDE 0x00432190 */
-void d3_EvaluateAnimationPosition(
+void d3a_GetRealPos(
 	D3_ANIMATION_CAMERA_STATE* cam,
 	D3_ANIMATION_PATH_STATE* ps,
 	int segmentIndex,
@@ -655,7 +654,7 @@ void d3_EvaluateAnimationPosition(
 #else
 /* ADDRESS: GOLDTL 0x00431dd0 */
 /* ADDRESS: GOLDDETL 0x0042b480 */
-void d3_EvalAnimSlotPosition(D3_ANIMATION_CAMERA_STATE* cam, D3_ANIMATION_PATH_STATE* ps, int key, int t, float* out)
+void d3a_GetRealPos(D3_ANIMATION_CAMERA_STATE* cam, D3_ANIMATION_PATH_STATE* ps, int key, int t, float* out)
 {
 	D3_ANIMATION_PATH_INFO* info;
 	D3_PATH_SEGMENT* frames;
@@ -751,7 +750,7 @@ void d3_EvalAnimSlotPosition(D3_ANIMATION_CAMERA_STATE* cam, D3_ANIMATION_PATH_S
 }
 #endif
 
-/* --- d3_ReadAnimFramePose.c --- */
+/* --- d3a_GetObjectPosLocal.c --- */
 /* SIZE 0xc0 */
 typedef struct Rec {
 	int pad[8];
@@ -760,7 +759,7 @@ typedef struct Rec {
 	int rest[34];
 } Rec;
 
-void d3_ReadAnimFramePose(int unused, char* obj, int idx, int* a, int* b)
+void d3a_GetObjectPosLocal(int unused, char* obj, int idx, int* a, int* b)
 {
 	a[0] = (*(Rec**) (*(char**) (obj + 0x68) + 0x15c))[idx].a[0];
 	a[1] = (*(Rec**) (*(char**) (obj + 0x68) + 0x15c))[idx].a[1];
@@ -772,21 +771,21 @@ void d3_ReadAnimFramePose(int unused, char* obj, int idx, int* a, int* b)
 
 /* --- d3_anim_frames.c --- */
 /* The native callers 0x434970, 0x436A00 and 0x4339E0 keep live register state across calls to
- * 0x4321A0 (d3_StepAnimFrame), which MSVC 6 only emits when the callee is defined in the same
+ * 0x4321A0 (d3a_GetNextBaseFrame), which MSVC 6 only emits when the callee is defined in the same
  * translation unit. The scene callback 0x432480 (Gold 0x432750) keeps edx across its call likewise.
  * The bodies live here in ascending VA order. */
 
-void d3_CalculateAnimNormals(D3_ANIM*, D3_MESH*);
+void CalculateAnimNormals(D3_ANIM*, D3_MESH*);
 struct D3_MESH_INTERFACE;
 struct D3_MESH_INTERFACE* d3_CreateObjectMesh(char*);
-void d3_InvalidateSubTreeFlags(int, int);
-void d3_FreeObjectAnimation(char*);
+void d3_InvalidateObject(int, int);
+void d3a_DeleteObject(char*);
 
 /* ADDRESS: GOLD 0x004324e0 */
 /* ADDRESS: GOLDTL 0x004321a0 */
 /* ADDRESS: GOLDDETL 0x0042b7d0 */
 /* ADDRESS: GOLDDE 0x004324e0 */
-int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
+int d3a_GetNextBaseFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 {
 	unsigned char f;
 
@@ -892,28 +891,21 @@ typedef struct WALK_STATE {
 #define PART_FLAGS(data) ((data)[0x96d])
 #define PART_STRIDE 0x198
 #define PART_SLOTS_OFFSET 0x110
-void d3_EvaluateAnimationPosition(D3_ANIMATION_CAMERA_STATE*, D3_ANIMATION_PATH_STATE*, int, int, float*);
-void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame);
-#define d3_EvalAnimSlotPosition d3_EvaluateAnimationPosition
+void d3a_GetRealPos(D3_ANIMATION_CAMERA_STATE*, D3_ANIMATION_PATH_STATE*, int, int, float*);
+void d3l_CalcAnimObject(char* object, char* morph_frame);
 #else
 #define PART_COUNT(data) (*(unsigned char*) ((data) + 0x163c))
 #define PART_FLAGS(data) ((data)[0x163d])
 #define PART_STRIDE 0x4a4
 #define PART_SLOTS_OFFSET 0x41c
-void d3_EvalAnimSlotPosition(
-	D3_ANIMATION_CAMERA_STATE* cam,
-	D3_ANIMATION_PATH_STATE* path,
-	int frame,
-	int time,
-	float* out
-);
+void d3a_GetRealPos(D3_ANIMATION_CAMERA_STATE* cam, D3_ANIMATION_PATH_STATE* path, int frame, int time, float* out);
 #endif
 
-/* forward decl removed: d3_SetNodePosition defined below */
-/* forward decl removed: d3_SetObjectRotation defined below */
-void d3_TransformDirection(char*, float*, float*);
+/* forward decl removed: d3_SetObjectPosition defined below */
+/* forward decl removed: d3_SetObjectAngle defined below */
+void d3r_WorldNormal(char*, float*, float*);
 typedef struct D3_SPLINE_KEY D3_SPLINE_KEY;
-void d3_ComputeSplineTangents(D3_SPLINE_KEY*, D3_SPLINE_KEY*, D3_SPLINE_KEY*);
+void GetHermiteS(D3_SPLINE_KEY*, D3_SPLINE_KEY*, D3_SPLINE_KEY*);
 
 /* Second argument of the scene walk: clock in milliseconds, top bit set = leave the textures alone. */
 /* SIZE 0x4 */
@@ -930,10 +922,10 @@ typedef struct SCENE_CLOCK {
  * The millisecond stamp drives both halves. Half one walks the animation slots
  * of the drawing parts; half two walks the keyframe path at o+0x1d0. Both
  * carry the fraction of the clock into the whole-unit counter, move the frame
- * cursor through d3_StepAnimFrame, and finish by pushing the frame position
+ * cursor through d3a_GetNextBaseFrame, and finish by pushing the frame position
  * and rotation into the object.
  */
-/* --- d3_ComputeSplineTangents.c --- */
+/* --- GetHermiteS.c --- */
 
 typedef struct D3_SPLINE_KEY {
 	int i;
@@ -943,7 +935,7 @@ typedef struct D3_SPLINE_KEY {
 /* ADDRESS: GOLDTL 0x004321f0 */
 /* ADDRESS: GOLDDETL 0x0042b820 */
 /* ADDRESS: GOLDDE 0x00432530 */
-void d3_ComputeSplineTangents(D3_SPLINE_KEY* previous, D3_SPLINE_KEY* current, D3_SPLINE_KEY* next)
+void GetHermiteS(D3_SPLINE_KEY* previous, D3_SPLINE_KEY* current, D3_SPLINE_KEY* next)
 {
 	float d[4];
 	float e[4];
@@ -1040,7 +1032,7 @@ int d3_FindAnimTrackIndex(void* object, const char* name)
 /* ADDRESS: GOLDTL 0x00432480 */
 /* ADDRESS: GOLDDETL 0x0042ba40 */
 /* ADDRESS: GOLDDE 0x00432750 */
-char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
+char d3a_AdvanceObject(char* o, void* ctx)
 {
 	unsigned int now;
 	unsigned int delta;
@@ -1111,7 +1103,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						max = anim->frame_count;
 						slot->options.layer &= ~0x20;
 						anim->last_used_tick = d3_CurrentTick;
-						d3_InvalidateSubTreeFlags((int) o, 1);
+						d3_InvalidateObject((int) o, 1);
 
 						completed = 0;
 						if (slot->fade_start != slot->fade_end) {
@@ -1158,7 +1150,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 											}
 											slot->options.layer &= ~2;
 											slot->frame = lo;
-											slot->next_frame = d3_StepAnimFrame(slot->options, lo, lo, hi, max);
+											slot->next_frame = d3a_GetNextBaseFrame(slot->options, lo, lo, hi, max);
 											if (slot->options.mode > 0) {
 												slot->options.mode--;
 												if (slot->options.mode == 1) {
@@ -1178,12 +1170,13 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 											slot->frame = hi;
 											slot->time += ((ANIM_FRAME*) (anim)->frame_data)[slot->frame].duration;
 											slot->next_frame =
-												d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+												d3a_GetNextBaseFrame(slot->options, slot->frame, lo, hi, max);
 										}
 									}
 									else {
 										slot->frame--;
-										slot->next_frame = d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+										slot->next_frame =
+											d3a_GetNextBaseFrame(slot->options, slot->frame, lo, hi, max);
 										slot->time += ((ANIM_FRAME*) (anim)->frame_data)[slot->next_frame].duration;
 									}
 								}
@@ -1219,7 +1212,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 										slot->time -= ((ANIM_FRAME*) (anim)->frame_data)[slot->frame].duration;
 										slot->frame = lo;
 										if (anim->loop == 0) {
-											d3_ApplyAnimDelta(
+											d3a_UpdateObject(
 												o,
 												(char*) slot,
 												slot->start_frame,
@@ -1233,7 +1226,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 									slot->time -= ((ANIM_FRAME*) (anim)->frame_data)[slot->frame].duration;
 									slot->frame++;
 								}
-								slot->next_frame = d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+								slot->next_frame = d3a_GetNextBaseFrame(slot->options, slot->frame, lo, hi, max);
 							}
 
 							status = (*(unsigned char*) ((char*) &(slot)->options + 8));
@@ -1245,7 +1238,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 									slot->time < ((ANIM_FRAME*) (anim)->frame_data)[slot->frame].duration) {
 									time = slot->time;
 								}
-								d3_EvalAnimSlotPosition(
+								d3a_GetRealPos(
 									(D3_ANIMATION_CAMERA_STATE*) o,
 									(D3_ANIMATION_PATH_STATE*) slot,
 									slot->frame,
@@ -1267,7 +1260,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								   (slot->options.layer & 2))));
 
 						if (anim->loop != 0) {
-							d3_AccumulateAnimDelta(
+							d3a_UpdateObjectManual(
 								o,
 								(char*) slot,
 								slot->time,
@@ -1299,7 +1292,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 									slot->node_position[1] = *(float*) (node + 0x50);
 									slot->node_position[2] = *(float*) (node + 0x54);
 								}
-								d3_LerpVec3(
+								vInterpolate(
 									((ANIM_FRAME*) (anim)->frame_data)[slot->frame].tracks[slot->track].position,
 									((ANIM_FRAME*) (anim)->frame_data)[slot->next_frame].tracks[slot->track].position,
 									(float) slot->time /
@@ -1318,7 +1311,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								offset[0] = grab[0] - point[0];
 								offset[1] = grab[1] - point[1];
 								offset[2] = grab[2] - point[2];
-								d3_TransformDirection(o, offset, world);
+								d3r_WorldNormal(o, offset, world);
 								offset[0] = world[0] * *(float*) (node + 0x18c) + world[1] * *(float*) (node + 0x19c) +
 											world[2] * *(float*) (node + 0x1ac);
 								offset[1] = world[0] * *(float*) (node + 0x190) + world[1] * *(float*) (node + 0x1a0) +
@@ -1328,7 +1321,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								offset[0] += slot->node_position[0];
 								offset[1] += slot->node_position[1];
 								offset[2] += slot->node_position[2];
-								d3_SetNodePosition(node, (int*) offset);
+								d3_SetObjectPosition(node, (int*) offset);
 							}
 						}
 #if defined(REBREW_GOLD)
@@ -1341,7 +1334,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								removed = 1;
 #endif
 								if (anim->loop == 0) {
-									d3_ApplyAnimDelta(
+									d3a_UpdateObject(
 										o,
 										(char*) slot,
 										slot->start_frame,
@@ -1349,10 +1342,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 										((*(int*) ((char*) &(slot)->options + 4) << 30) >> 30)
 									);
 								}
-								d3_RemoveObjectAnimation(
-									(((*(char**) ((o) + 0x1ec))) + (i) *PART_STRIDE + 0xf4),
-									(char*) anim
-								);
+								d3a_Detach((((*(char**) ((o) + 0x1ec))) + (i) *PART_STRIDE + 0xf4), (char*) anim);
 							}
 							else {
 								slot->options.layer |= 0x20;
@@ -1374,7 +1364,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 		}
 	}
 
-	d3_UpdateObjectAnimPose((int) o);
+	d3a_UpdateDummies((int) o);
 	walk = (*(WALK_STATE**) ((o) + 0x1d0));
 	if (walk != 0 && ((*(unsigned char*) ((char*) &(walk)->options + 8)) & 2)) {
 		unsigned char reverse;
@@ -1404,21 +1394,21 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				out[0] = -walk->keys[walk->next_frame].position_out[0];
 				out[1] = -walk->keys[walk->next_frame].position_out[1];
 				out[2] = -walk->keys[walk->next_frame].position_out[2];
-				out[0] = d3_EvalHermiteSpline(
+				out[0] = Hermite(
 					walk->keys[walk->frame].position[0],
 					walk->keys[walk->next_frame].position[0],
 					out[0],
 					in[0],
 					current
 				);
-				out[1] = d3_EvalHermiteSpline(
+				out[1] = Hermite(
 					walk->keys[walk->frame].position[1],
 					walk->keys[walk->next_frame].position[1],
 					out[1],
 					in[1],
 					current
 				);
-				out[2] = d3_EvalHermiteSpline(
+				out[2] = Hermite(
 					walk->keys[walk->frame].position[2],
 					walk->keys[walk->next_frame].position[2],
 					out[2],
@@ -1428,7 +1418,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				out[0] += walk->position[0];
 				out[1] += walk->position[1];
 				out[2] += walk->position[2];
-				d3_SetNodePosition(o, (int*) out);
+				d3_SetObjectPosition(o, (int*) out);
 				if ((*(int*) ((o) + 0x218)) < 5) {
 					in[0] = -walk->keys[walk->next_frame].rotation_in[0];
 					in[1] = -walk->keys[walk->next_frame].rotation_in[1];
@@ -1436,21 +1426,21 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					out[0] = -walk->keys[walk->next_frame].rotation_out[0];
 					out[1] = -walk->keys[walk->next_frame].rotation_out[1];
 					out[2] = -walk->keys[walk->next_frame].rotation_out[2];
-					out[0] = d3_EvalHermiteSpline(
+					out[0] = Hermite(
 						walk->keys[walk->frame].rotation[0],
 						walk->keys[walk->next_frame].rotation[0],
 						out[0],
 						in[0],
 						current
 					);
-					out[1] = d3_EvalHermiteSpline(
+					out[1] = Hermite(
 						walk->keys[walk->frame].rotation[1],
 						walk->keys[walk->next_frame].rotation[1],
 						out[1],
 						in[1],
 						current
 					);
-					out[2] = d3_EvalHermiteSpline(
+					out[2] = Hermite(
 						walk->keys[walk->frame].rotation[2],
 						walk->keys[walk->next_frame].rotation[2],
 						out[2],
@@ -1460,25 +1450,25 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					out[0] += walk->rotation[0];
 					out[1] += walk->rotation[1];
 					out[2] += walk->rotation[2];
-					d3_SetObjectRotation(o, (int*) out);
+					d3_SetObjectAngle(o, (int*) out);
 				}
 			}
 			else {
-				vec[0] = d3_EvalHermiteSpline(
+				vec[0] = Hermite(
 					walk->keys[walk->frame].position[0],
 					walk->keys[walk->next_frame].position[0],
 					walk->keys[walk->frame].position_in[0],
 					walk->keys[walk->frame].position_out[0],
 					current
 				);
-				vec[1] = d3_EvalHermiteSpline(
+				vec[1] = Hermite(
 					walk->keys[walk->frame].position[1],
 					walk->keys[walk->next_frame].position[1],
 					walk->keys[walk->frame].position_in[1],
 					walk->keys[walk->frame].position_out[1],
 					current
 				);
-				vec[2] = d3_EvalHermiteSpline(
+				vec[2] = Hermite(
 					walk->keys[walk->frame].position[2],
 					walk->keys[walk->next_frame].position[2],
 					walk->keys[walk->frame].position_in[2],
@@ -1488,23 +1478,23 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				vec[0] += walk->position[0];
 				vec[1] += walk->position[1];
 				vec[2] += walk->position[2];
-				d3_SetNodePosition(o, (int*) vec);
+				d3_SetObjectPosition(o, (int*) vec);
 				if ((*(int*) ((o) + 0x218)) < 5) {
-					vec[0] = d3_EvalHermiteSpline(
+					vec[0] = Hermite(
 						walk->keys[walk->frame].rotation[0],
 						walk->keys[walk->next_frame].rotation[0],
 						walk->keys[walk->frame].rotation_in[0],
 						walk->keys[walk->frame].rotation_out[0],
 						current
 					);
-					vec[1] = d3_EvalHermiteSpline(
+					vec[1] = Hermite(
 						walk->keys[walk->frame].rotation[1],
 						walk->keys[walk->next_frame].rotation[1],
 						walk->keys[walk->frame].rotation_in[1],
 						walk->keys[walk->frame].rotation_out[1],
 						current
 					);
-					vec[2] = d3_EvalHermiteSpline(
+					vec[2] = Hermite(
 						walk->keys[walk->frame].rotation[2],
 						walk->keys[walk->next_frame].rotation[2],
 						walk->keys[walk->frame].rotation_in[2],
@@ -1514,7 +1504,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					vec[0] += walk->rotation[0];
 					vec[1] += walk->rotation[1];
 					vec[2] += walk->rotation[2];
-					d3_SetObjectRotation(o, (int*) vec);
+					d3_SetObjectAngle(o, (int*) vec);
 				}
 			}
 		}
@@ -1530,11 +1520,11 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			vec[0] += part[0];
 			vec[1] += part[1];
 			vec[2] += part[2];
-			if (!CompareVector3WithinTolerance(vec, (float*) d3_ZeroVec4, 0.0f)) {
+			if (!vCmp(vec, (float*) d3_ZeroVec4, 0.0f)) {
 				vec[0] += walk->position[0];
 				vec[1] += walk->position[1];
 				vec[2] += walk->position[2];
-				d3_SetNodePosition(o, (int*) vec);
+				d3_SetObjectPosition(o, (int*) vec);
 			}
 			if ((*(int*) ((o) + 0x218)) < 5) {
 				vec[0] = walk->keys[walk->frame].rotation[0] * next;
@@ -1549,7 +1539,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				vec[0] += walk->rotation[0];
 				vec[1] += walk->rotation[1];
 				vec[2] += walk->rotation[2];
-				d3_SetObjectRotation(o, (int*) vec);
+				d3_SetObjectAngle(o, (int*) vec);
 			}
 		}
 
@@ -1633,7 +1623,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					walk->time += walk->keys[next_frame].duration;
 					walk->frame--;
 				}
-				walk->next_frame = d3_StepAnimFrame(walk->options, walk->frame, 0, max - 1, max);
+				walk->next_frame = d3a_GetNextBaseFrame(walk->options, walk->frame, 0, max - 1, max);
 			}
 			else {
 				if (walk->time < walk->keys[walk->frame].duration) {
@@ -1651,7 +1641,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				) {
 					if (((*(unsigned char*) ((char*) &(walk)->options + 8)) & 0x10) &&
 						!(walk->options.layer & (0x10 | 1)) && (walk->options.layer & 4)) {
-						d3_ComputeSplineTangents(
+						GetHermiteS(
 							(D3_SPLINE_KEY*) &walk->keys[walk->count - 1],
 							(D3_SPLINE_KEY*) &walk->keys[0],
 							(D3_SPLINE_KEY*) &walk->keys[1]
@@ -1688,19 +1678,19 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						}
 					}
 				}
-				walk->next_frame = d3_StepAnimFrame(walk->options, walk->frame, 0, max - 1, max);
+				walk->next_frame = d3a_GetNextBaseFrame(walk->options, walk->frame, 0, max - 1, max);
 			}
 			if (completed) {
 				vec[0] = walk->keys[walk->next_frame].position[0] + walk->position[0];
 				vec[1] = walk->keys[walk->next_frame].position[1] + walk->position[1];
 				vec[2] = walk->keys[walk->next_frame].position[2] + walk->position[2];
-				d3_SetNodePosition(o, (int*) vec);
+				d3_SetObjectPosition(o, (int*) vec);
 				vec[0] = walk->keys[walk->next_frame].rotation[0] + walk->rotation[0];
 				vec[1] = walk->keys[walk->next_frame].rotation[1] + walk->rotation[1];
 				vec[2] = walk->keys[walk->next_frame].rotation[2] + walk->rotation[2];
-				d3_SetObjectRotation(o, (int*) vec);
+				d3_SetObjectAngle(o, (int*) vec);
 				if (!(walk->options.layer & 8)) {
-					d3_FreeObjectAnimation(o);
+					d3a_DeleteObject(o);
 				}
 				else {
 					(*(unsigned char*) ((char*) &(walk)->options + 8)) &= ~2;
@@ -1722,29 +1712,29 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 		if (morph_frame != 0) {
 			ANIM_SLOT* base;
 
-			base = (ANIM_SLOT*) d3_SelectBaseMorphSlot(*(char**) (o + 0x1cc));
+			base = (ANIM_SLOT*) d3a_GetStrongest(*(char**) (o + 0x1cc));
 			if (base != 0) {
 				morph_frame = (char*) &((ANIM_FRAME*) (base->anim)->frame_data)[base->frame];
 			}
 		}
-		d3_UpdateAnimatedObjectLighting(o, morph_frame);
+		d3l_CalcAnimObject(o, morph_frame);
 #endif
 	}
 	return 1;
 }
 
-/* forward decl removed: m_FreeTracked from m_alloc.h */
+/* forward decl removed: m_free_debug from m_alloc.h */
 
 /* ADDRESS: GOLD 0x00433b10 */
 /* ADDRESS: GOLDTL 0x00433780 */
 /* ADDRESS: GOLDDETL 0x0042cd40 */
 /* ADDRESS: GOLDDE 0x00433b10 */
-void d3_FreeObjectAnimation(char* object)
+void d3a_DeleteObject(char* object)
 {
 	if (*(int*) ((char*) object + 0x1d0) != 0) {
-		m_FreeTracked((void*) *(int*) ((char*) *(int*) ((char*) object + 0x1d0) + 0x40));
+		m_free_debug((void*) *(int*) ((char*) *(int*) ((char*) object + 0x1d0) + 0x40));
 		*(int*) ((char*) *(int*) ((char*) object + 0x1d0) + 0x40) = 0;
-		m_FreeTracked((void*) *(int*) ((char*) object + 0x1d0));
+		m_free_debug((void*) *(int*) ((char*) object + 0x1d0));
 		*(int*) ((char*) object + 0x1d0) = 0;
 	}
 }
@@ -1753,7 +1743,7 @@ void d3_FreeObjectAnimation(char* object)
 /* ADDRESS: GOLDTL 0x004337c0 */
 /* ADDRESS: GOLDDETL 0x0042cd80 */
 /* ADDRESS: GOLDDE 0x00433b50 */
-void d3_BuildAnimSplineTangents(WALK_STATE* walk)
+void PrepareObjectAnim(WALK_STATE* walk)
 {
 	int i;
 
@@ -1768,7 +1758,7 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 		if (walk->count > 0) {
 			for (; i < walk->count; i++) {
 				if (((*(unsigned char*) ((char*) &(walk)->options + 8)) & 1) != 0 && i < walk->count - 1) {
-					d3_WrapEulerAnglesPi(
+					vAngleSimplify(
 						walk->keys[i + 1].rotation,
 						walk->keys[i].rotation,
 						walk->keys[i + 1].rotation,
@@ -1793,7 +1783,7 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 	else {
 		for (i = 0; i < walk->count; i++) {
 			if (((*(unsigned char*) ((char*) &(walk)->options + 8)) & 1) != 0 && i < walk->count - 1) {
-				d3_WrapEulerAnglesPi(
+				vAngleSimplify(
 					walk->keys[i + 1].rotation,
 					walk->keys[i].rotation,
 					walk->keys[i + 1].rotation,
@@ -1819,7 +1809,7 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 						walk->keys[i].rotation_out[2] = 0;
 					}
 				}
-				d3_ComputeSplineTangents(
+				GetHermiteS(
 					(D3_SPLINE_KEY*) &walk->keys[i - 1],
 					(D3_SPLINE_KEY*) &walk->keys[i],
 					(D3_SPLINE_KEY*) &walk->keys[i + 1]
@@ -1827,7 +1817,7 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 			}
 			else {
 				if ((walk->options.layer & 0x10) == 0 && (walk->options.layer & 1) == 0) {
-					d3_ComputeSplineTangents(
+					GetHermiteS(
 						(D3_SPLINE_KEY*) &walk->keys[i - 1],
 						(D3_SPLINE_KEY*) &walk->keys[i],
 						(D3_SPLINE_KEY*) &walk->keys[0]
@@ -1864,7 +1854,7 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 /* ADDRESS: GOLD 0x00433d70 */
 /* ADDRESS: GOLDDETL 0x0042cfa0 */
 /* ADDRESS: GOLDDE 0x00433d70 */
-int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
+int* d3a_CreateObject(char* object, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
 {
 	WALK_STATE* animation;
 	WALK_KEY* frame_data;
@@ -1874,7 +1864,7 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 
 	animation = 0;
 	if ((*(WALK_STATE**) ((object) + 0x1d0)) != 0) {
-		d3_FreeObjectAnimation(object);
+		d3a_DeleteObject(object);
 	}
 	if (D3_OBJECT_TAKES_ANIMATION(object)) {
 		animation = (WALK_STATE*) m_alloc(sizeof(WALK_STATE), "d3_int:CreateObjAnim");
@@ -1944,24 +1934,24 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 			last_frame = animation->count - 1;
 			animation->frame = last_frame;
 			animation->time = animation->keys[last_frame].duration - 1;
-			animation->next_frame = d3_StepAnimFrame(animation->options, last_frame, 0, last_frame, last_frame);
+			animation->next_frame = d3a_GetNextBaseFrame(animation->options, last_frame, 0, last_frame, last_frame);
 		}
-		d3_BuildAnimSplineTangents(animation);
+		PrepareObjectAnim(animation);
 	}
 	(*(WALK_STATE**) ((object) + 0x1d0)) = animation;
 	(*(unsigned int*) ((object) + 0x40)) = gm_GameTicks;
 	return (int*) animation;
 }
 
-/* d3_AttachAnimationToContext (GOLD 0x00435550) is placed after d3_CalculateAnimNormals below. */
+/* d3a_Attach (GOLD 0x00435550) is placed after CalculateAnimNormals below. */
 
-/* --- d3_FindAnimByName.c --- */
+/* --- d3a_Find.c --- */
 #if defined(REBREW_GOLD)
 extern char d3_AnimListTailSentinel[360];
 
 /* ADDRESS: GOLD 0x00433f40 */
 /* ADDRESS: GOLDDE 0x00433f40 */
-char* d3_FindAnimByName(const char* name)
+char* d3a_Find(const char* name)
 {
 	char* node;
 
@@ -1978,7 +1968,7 @@ char* d3_FindAnimByName(const char* name)
 
 /* ADDRESS: GOLDTL 0x00433ba0 */
 /* ADDRESS: GOLDDETL 0x0042d160 */
-char* d3_FindAnimByName(const char* name)
+char* d3a_Find(const char* name)
 {
 	char* p;
 
@@ -2041,12 +2031,12 @@ struct D3_MORPH_MESH_SLOT {
 
 #if defined(REBREW_GOLD)
 int d3_FindAnimTrackIndex(void* object, const char* name);
-void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags);
+void d3a_UpdateObjectManual(char* node, char* an, int t, int key, int flags);
 #endif
 /* Inferred name; C-only recovery of the native morph transition builder. */
 /* ADDRESS: GOLD 0x00433f80 */
 /* ADDRESS: GOLDDE 0x00433f80 */
-char* d3_CreateMorphAnimation(
+char* d3a_CreateMorph(
 	char* source_mesh,
 	char* source_attachment_animation,
 	char* source_frame,
@@ -2281,7 +2271,7 @@ char* d3_CreateMorphAnimation(
 					scaled /= range[2];
 					*(unsigned char*) (*(int*) (*(int*) (animation + 0x15c) + 0x174) + i * 3 + 2) = scaled;
 				}
-				m_FreeTracked(points);
+				m_free_debug(points);
 			}
 		}
 		else {
@@ -2410,15 +2400,15 @@ char* d3_CreateMorphAnimation(
 
 unsigned int d3_AnimCacheBudget = 0x400000;
 
-/* --- d3_CreateMorphAnimation.c --- */
+/* --- d3a_CreateMorph.c --- */
 #if !defined(REBREW_GOLD)
 #pragma intrinsic(memcpy, strcpy, strcmp)
 
 /* forward decl removed: m_alloc from m_alloc.h */
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 int _ftol(void);
 #if defined(REBREW_GOLDDETL)
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 #endif
 
 /* Native 3D morph vertex record (SIZE 0xc). */
@@ -2433,7 +2423,7 @@ struct D3_MORPH_POINT {
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00433be0 */
 /* ADDRESS: GOLDDETL 0x0042d1a0 */
-char* d3_CreateMorphAnimation(
+char* d3a_CreateMorph(
 	char* source_model,
 	char* source_animation,
 	char* source_frame,
@@ -2678,7 +2668,7 @@ char* d3_CreateMorphAnimation(
 					*(unsigned char*) (*(int*) (*(int*) (p + 0x15c) + 0x174) + i * 3 + 2) =
 						((float) (D3C_11_delta.z * 255.0f) / size.z);
 				}
-				m_FreeTracked(points);
+				m_free_debug(points);
 			}
 		}
 		else {
@@ -2801,11 +2791,11 @@ char* d3_CreateMorphAnimation(
 #pragma optimize("", on)
 #endif
 
-/* --- d3_GetAnimSize.c --- */
+/* --- d3a_GetAnimStreamSize.c --- */
 /* ADDRESS: GOLDTL 0x004346f0 */
 /* ADDRESS: GOLDDETL 0x0042dcb0 */
 /* ADDRESS: GOLDDE 0x00434a80 */
-int d3_GetAnimSize(char* o)
+int d3a_GetAnimStreamSize(char* o)
 {
 	int r = 0;
 	char* m;
@@ -2825,14 +2815,14 @@ int d3_GetAnimSize(char* o)
 	return (r + 0xc0) * *(int*) (o + 0x148) + 0x16c;
 }
 
-/* --- d3_ReleaseAnim.c (TL order: before d3_ReleaseUnusedAnimations) --- */
+/* --- d3a_Delete.c (TL order: before MakeAnimCacheSpace) --- */
 
 /* Drops a reference to an animation; an unreferenced one stays cached
  * while the cache has room, otherwise it is unlinked and freed. */
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00434760 */
 /* ADDRESS: GOLDDETL 0x0042dd20 */
-void d3_ReleaseAnim(char* a, char force)
+void d3a_Delete(char* a, char force)
 {
 	char* e;
 	unsigned int n;
@@ -2845,21 +2835,21 @@ void d3_ReleaseAnim(char* a, char force)
 			*(char**) (((D3_ANIM*) a)->previous + 0x160) = ((D3_ANIM*) a)->next;
 			for (; (int) n < ((D3_ANIM*) a)->frame_count; n++) {
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) = 0;
 				}
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) = 0;
 				}
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) = 0;
 				}
 			}
-			m_FreeTracked(((D3_ANIM*) a)->frame_data);
+			m_free_debug(((D3_ANIM*) a)->frame_data);
 			((D3_ANIM*) a)->frame_data = 0;
-			m_FreeTracked(a);
+			m_free_debug(a);
 			return;
 		}
 		((D3_ANIM*) a)->reference_count = 0;
@@ -2867,28 +2857,28 @@ void d3_ReleaseAnim(char* a, char force)
 			 e != d3_SceneCtxData.d3_AnimListSentinel;
 			 e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
-				n += d3_GetAnimSize(e);
+				n += d3a_GetAnimStreamSize(e);
 			}
 		}
-		size = d3_GetAnimSize(a);
+		size = d3a_GetAnimStreamSize(a);
 		if (size + n <= d3_AnimCacheBudget) {
 			return;
 		}
-		if (d3_ReleaseUnusedAnimations(d3_AnimCacheBudget - size, n)) {
+		if (MakeAnimCacheSpace(d3_AnimCacheBudget - size, n)) {
 			return;
 		}
 		force = 1;
 	}
 }
 #else
-void d3_ReleaseAnim(char* a, char force);
+void d3a_Delete(char* a, char force);
 #endif
 
-/* --- d3_ReleaseUnusedAnimations.c --- */
+/* --- MakeAnimCacheSpace.c --- */
 
 /* ADDRESS: GOLDDETL 0x0042deb0 */
 /* ADDRESS: GOLDDE 0x00434af0 */
-char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
+char MakeAnimCacheSpace(int cache_budget, int cached_bytes)
 {
 	char* animation;
 	char* oldest_unused;
@@ -2918,17 +2908,17 @@ char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
 		if (oldest_unused == 0) {
 			return 0;
 		}
-		cached_bytes -= d3_GetAnimSize(oldest_unused);
-		d3_ReleaseAnim(oldest_unused, 1);
+		cached_bytes -= d3a_GetAnimStreamSize(oldest_unused);
+		d3a_Delete(oldest_unused, 1);
 	}
 	return 1;
 }
 
-/* --- d3_ReleaseAnim.c (GOLD order: after d3_ReleaseUnusedAnimations) --- */
+/* --- d3a_Delete.c (GOLD order: after MakeAnimCacheSpace) --- */
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00434b70 */
 /* ADDRESS: GOLDDE 0x00434b70 */
-void d3_ReleaseAnim(char* a, char force)
+void d3a_Delete(char* a, char force)
 {
 	char* e;
 	unsigned int n;
@@ -2941,35 +2931,35 @@ void d3_ReleaseAnim(char* a, char force)
 			*(char**) (((D3_ANIM*) a)->previous + 0x160) = ((D3_ANIM*) a)->next;
 			for (; (int) n < ((D3_ANIM*) a)->frame_count; n++) {
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) = 0;
 				}
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) = 0;
 				}
 				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
+					m_free_debug(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
 					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) = 0;
 				}
 			}
-			m_FreeTracked(((D3_ANIM*) a)->frame_data);
+			m_free_debug(((D3_ANIM*) a)->frame_data);
 			((D3_ANIM*) a)->frame_data = 0;
-			m_FreeTracked(a);
+			m_free_debug(a);
 			return;
 		}
 		((D3_ANIM*) a)->reference_count = 0;
 		for (e = (*(char**) (d3_AnimListTailSentinel + 0x160)); e != (char*) d3_SceneCtxData.d3_AnimListSentinel;
 			 e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
-				n += d3_GetAnimSize(e);
+				n += d3a_GetAnimStreamSize(e);
 			}
 		}
-		size = d3_GetAnimSize(a);
+		size = d3a_GetAnimStreamSize(a);
 		if (size + n <= d3_AnimCacheBudget) {
 			return;
 		}
-		if (d3_ReleaseUnusedAnimations(d3_AnimCacheBudget - size, n)) {
+		if (MakeAnimCacheSpace(d3_AnimCacheBudget - size, n)) {
 			return;
 		}
 		force = 1;
@@ -2982,7 +2972,7 @@ void d3_ReleaseAnim(char* a, char force)
  * named animation and the 12-byte options block, and returns the slot. */
 /* ADDRESS: GOLDTL 0x00434970 */
 /* ADDRESS: GOLDDETL 0x0042df30 */
-char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options)
+char* d3a_Attach(char* context, char* name, D3_ANIMATION_OPTIONS options)
 {
 	D3_ANIM* object;
 	char* base;
@@ -2992,7 +2982,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 	int table;
 
 	if (context != 0) {
-		object = (D3_ANIM*) d3_FindAnimByName(name);
+		object = (D3_ANIM*) d3a_Find(name);
 		for (slot = 0, scan = context + 0x390; slot < 3; slot++, scan += 0x7c) {
 			if (*(int*) scan == 0) {
 				break;
@@ -3015,7 +3005,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					object->last_used_tick = d3_CurrentTick;
 					if (object->normals_calculated == 0) {
 						if (*(int*) (context + 0x318) != 0) {
-							d3_CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x318));
+							CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x318));
 							object->normals_calculated = 1;
 						}
 					}
@@ -3044,7 +3034,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
 						*(int*) entry = object->frame_count - 1;
 						*(int*) (entry + 8) = *(int*) (object->frame_data + *(int*) entry * 0xc0 + 4) - 1;
-						*(int*) (entry + 4) = d3_StepAnimFrame(
+						*(int*) (entry + 4) = d3a_GetNextBaseFrame(
 							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
 							*(int*) entry,
 							object->first_frame,
@@ -3069,8 +3059,8 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 						}
 					}
 
-					d3_BindAnimTrackNodes(base);
-					d3_UpdateObjectAnimPose((int) base);
+					d3a_UpdateDummyIndices(base);
+					d3a_UpdateDummies((int) base);
 					d3_SceneRenderLock--;
 					return entry;
 				}
@@ -3081,7 +3071,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 }
 #endif
 
-/* --- d3_CalculateAnimNormals.c --- */
+/* --- CalculateAnimNormals.c --- */
 
 /* SIZE 0x10 */
 typedef struct D3_DISTANCE_VERTEX {
@@ -3093,7 +3083,7 @@ typedef struct D3_DISTANCE_VERTEX {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLDDE 0x00434d00 */
-float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* vertices, int vertex_count)
+float GetAnimRadius(D3_DISTANCE_VERTEX* vertices, int vertex_count)
 {
 	float max_distance_squared;
 	float distance_squared;
@@ -3118,7 +3108,7 @@ typedef int MESH_INDEX;
 #define MESH_TRIANGLE_SIZE 0x38
 #define MESH_TRIANGLE_INDEX(i) (0x18 + (i) * 4)
 #else
-float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* v, int n);
+float GetAnimRadius(D3_DISTANCE_VERTEX* v, int n);
 
 /* Vertex and triangle records of a mesh. */
 typedef unsigned short MESH_INDEX;
@@ -3133,7 +3123,7 @@ typedef unsigned short MESH_INDEX;
 /* ADDRESS: GOLDTL 0x00434ba0 */
 /* ADDRESS: GOLDDETL 0x0042e160 */
 /* ADDRESS: GOLDDE 0x00434d60 */
-void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
+void CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 {
 	float* points;
 	float* normals;
@@ -3189,10 +3179,9 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 					working_vector[2] + *(float*) (mesh->MESH_VERTICES + vertex_or_face_index * MESH_VERTEX_SIZE + 8);
 			}
 		}
-		*(float*) (frame + 0x38) =
-			mesh->f_1d4 - d3_GetMaxVertexDistance((D3_DISTANCE_VERTEX*) points, mesh->vertexCount);
+		*(float*) (frame + 0x38) = mesh->f_1d4 - GetAnimRadius((D3_DISTANCE_VERTEX*) points, mesh->vertexCount);
 		for (vertex_or_face_index = 0; vertex_or_face_index < mesh->triangleCount; vertex_or_face_index++) {
-			d3_CalculateTriangleNormal(
+			vNormal(
 				points + *(MESH_INDEX*) (mesh->MESH_TRIANGLES + vertex_or_face_index * MESH_TRIANGLE_SIZE +
 										 MESH_TRIANGLE_INDEX(0)) *
 							 4,
@@ -3245,7 +3234,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 					working_vector[2] = working_vector[2] + normals[adjacent_face_index * 4 + 2];
 				}
 			}
-			d3_NormalizeVector(working_vector);
+			vNormalize(working_vector);
 			working_vector[0] = working_vector[0] + 1.0f;
 			working_vector[1] = working_vector[1] + 1.0f;
 			working_vector[2] = working_vector[2] + 1.0f;
@@ -3260,8 +3249,8 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 		*(float*) (frame + 0x4c) = D3C_15_bounds_max.y;
 		*(float*) (frame + 0x50) = D3C_15_bounds_max.z;
 	}
-	m_FreeTracked(normals);
-	m_FreeTracked(points);
+	m_free_debug(normals);
+	m_free_debug(points);
 	frame_bounds = m_alloc(anim->frame_count << 5, "d3_anim:CalculateAnimNormals(bbox_points)");
 	for (frame_index = 0; frame_index < anim->frame_count; frame_index++) {
 		frame_bounds[frame_index * 8 + 0] = *(float*) (anim->frame_data + frame_index * 0xc0 + 0x3c);
@@ -3346,13 +3335,13 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 		*(float*) (anim->frame_data + frame_index * 0xc0 + 0x50) = frame_bounds[frame_index * 8 + 6];
 	}
 
-	m_FreeTracked(frame_bounds);
+	m_free_debug(frame_bounds);
 }
 
-/* --- d3_GetMaxVertexDistance.c --- */
+/* --- GetAnimRadius.c --- */
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x0042e970 */
-float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* vertices, int vertex_count)
+float GetAnimRadius(D3_DISTANCE_VERTEX* vertices, int vertex_count)
 {
 	float max_distance_squared;
 	float distance_squared;
@@ -3488,7 +3477,7 @@ D3_MESH_INTERFACE* d3_CreateObjectMesh(char* e)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435550 */
 /* ADDRESS: GOLDDE 0x00435550 */
-char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options)
+char* d3a_Attach(char* context, char* name, D3_ANIMATION_OPTIONS options)
 {
 	D3_ANIM* object;
 	char* base;
@@ -3498,7 +3487,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 	int table;
 
 	if (context != 0) {
-		object = (D3_ANIM*) d3_FindAnimByName(name);
+		object = (D3_ANIM*) d3a_Find(name);
 		for (slot = 0, scan = context + 0x84; slot < 3; slot++, scan += 0x7c) {
 			if (*(int*) scan == 0) {
 				break;
@@ -3521,7 +3510,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					object->last_used_tick = d3_CurrentTick;
 					if (object->normals_calculated == 0) {
 						if (*(int*) (context + 0x10) != 0) {
-							d3_CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x10));
+							CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x10));
 							object->normals_calculated = 1;
 						}
 					}
@@ -3550,7 +3539,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
 						*(int*) entry = object->frame_count - 1;
 						*(int*) (entry + 8) = *(int*) (object->frame_data + *(int*) entry * 0xc0 + 4) - 1;
-						*(int*) (entry + 4) = d3_StepAnimFrame(
+						*(int*) (entry + 4) = d3a_GetNextBaseFrame(
 							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
 							*(int*) entry,
 							object->first_frame,
@@ -3563,8 +3552,8 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 						*(int*) entry = 0;
 						*(int*) (entry + 4) = 1;
 					}
-					d3_BindAnimTrackNodes(base);
-					d3_UpdateObjectAnimPose((int) base);
+					d3a_UpdateDummyIndices(base);
+					d3a_UpdateDummies((int) base);
 					d3_SceneRenderLock--;
 					return entry;
 				}
@@ -3575,7 +3564,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 }
 #endif
 
-/* --- d3_RemoveObjectAnimation.c --- */
+/* --- d3a_Detach.c --- */
 
 /* SIZE 0x7c */
 typedef struct D3C_18_Slot {
@@ -3587,12 +3576,12 @@ typedef struct D3C_18_Slot {
 	int rest[27];
 } D3C_18_Slot;
 
-void d3_UpdateObjectAnimPose(int);
+void d3a_UpdateDummies(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435740 */
 /* ADDRESS: GOLDDE 0x00435740 */
-void d3_RemoveObjectAnimation(char* o, char* name)
+void d3a_Detach(char* o, char* name)
 {
 	int h;
 	D3C_18_Slot* slots;
@@ -3606,7 +3595,7 @@ void d3_RemoveObjectAnimation(char* o, char* name)
 	for (i = 0; i < 3; i++) {
 		if (slots[i].name != 0 && strcmp(name, slots[i].name) == 0) {
 			slots[i].active = 0;
-			d3_ReleaseAnim(slots[i].name, 0);
+			d3a_Delete(slots[i].name, 0);
 			slots[i].name = 0;
 		}
 	}
@@ -3618,13 +3607,13 @@ void d3_RemoveObjectAnimation(char* o, char* name)
 	if (i == 3) {
 		o[0x194] = 0;
 	}
-	d3_BindAnimTrackNodes((char*) h);
-	d3_UpdateObjectAnimPose(h);
+	d3a_UpdateDummyIndices((char*) h);
+	d3a_UpdateDummies(h);
 }
 
 #else
 /* ADDRESS: GOLDDETL 0x0042eac0 */
-void d3_RemoveObjectAnimation(char* o, char* name)
+void d3a_Detach(char* o, char* name)
 {
 	int h;
 	D3C_18_Slot* slots;
@@ -3638,7 +3627,7 @@ void d3_RemoveObjectAnimation(char* o, char* name)
 	for (i = 0; i < 3; i++) {
 		if (slots[i].name != 0 && strcmp(name, slots[i].name) == 0) {
 			slots[i].active = 0;
-			d3_ReleaseAnim(slots[i].name, 0);
+			d3a_Delete(slots[i].name, 0);
 			slots[i].name = 0;
 		}
 	}
@@ -3650,13 +3639,13 @@ void d3_RemoveObjectAnimation(char* o, char* name)
 	if (i == 3) {
 		o[0x4a0] = 0;
 	}
-	d3_BindAnimTrackNodes((char*) h);
-	d3_UpdateObjectAnimPose(h);
+	d3a_UpdateDummyIndices((char*) h);
+	d3a_UpdateDummies(h);
 }
 
 #endif
 
-/* --- d3_DeactivateObjectAnimation.c --- */
+/* --- d3a_Pause.c --- */
 
 typedef struct Ent7c {
 	int f0;
@@ -3674,7 +3663,7 @@ typedef struct Ent7c {
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435810 */
 /* ADDRESS: GOLDDE 0x00435810 */
-void d3_DeactivateObjectAnimation(char* sceneObject, char* animationName)
+void d3a_Pause(char* sceneObject, char* animationName)
 {
 	char* animationSlot;
 	char* slotName;
@@ -3694,7 +3683,7 @@ void d3_DeactivateObjectAnimation(char* sceneObject, char* animationName)
 #else
 /* ADDRESS: GOLDTL 0x004355d0 */
 /* ADDRESS: GOLDDETL 0x0042eb90 */
-void d3_DeactivateObjectAnimation(char* sceneObject, const char* animationName)
+void d3a_Pause(char* sceneObject, const char* animationName)
 {
 	int slotIndex;
 	Ent7c* animationSlot;
@@ -3711,7 +3700,7 @@ void d3_DeactivateObjectAnimation(char* sceneObject, const char* animationName)
 }
 #endif
 
-/* --- d3_SetObjectAnimationActive.c --- */
+/* --- d3a_Unpause.c --- */
 
 /* SIZE 0x7c */
 typedef struct D3C_20_Slot {
@@ -3727,7 +3716,7 @@ typedef struct D3C_20_Slot {
 
 /* ADDRESS: GOLD 0x00435870 */
 /* ADDRESS: GOLDDE 0x00435870 */
-void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
+void d3a_Unpause(char* obj, char* name, unsigned char bit)
 {
 	char* rec;
 	char* clock_base;
@@ -3752,7 +3741,7 @@ void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
 
 /* ADDRESS: GOLDTL 0x00435630 */
 /* ADDRESS: GOLDDETL 0x0042ebf0 */
-void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
+void d3a_Unpause(char* obj, char* name, unsigned char bit)
 {
 	D3C_20_Slot* slots;
 	int i;
@@ -3772,12 +3761,12 @@ void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
 }
 #endif
 
-/* --- d3_SelectBaseMorphSlot.c --- */
+/* --- d3a_GetStrongest.c --- */
 
 /* ADDRESS: GOLDTL 0x004356c0 */
 /* ADDRESS: GOLDDETL 0x0042ec80 */
 /* ADDRESS: GOLDDE 0x00435900 */
-char* d3_SelectBaseMorphSlot(char* a)
+char* d3a_GetStrongest(char* a)
 {
 	float best;
 	char* res;
@@ -3834,8 +3823,8 @@ void d3_StartAnimWeightBlend(char* o, float a, float b, unsigned int t0, unsigne
 
 /* --- d3_BlendMeshVertices.c --- */
 /* Blend visible morph layers (3 layers x cur/next byte pos/normal frames) into vertex buffer;
- * d3_SelectBaseMorphSlot provides slot 0 and output normals; vertices duplicate per UV pair.
- * Keep d3_CalcMorphFrameWeights above caller so MSVC6 knows layer fields survive the call. */
+ * d3a_GetStrongest provides slot 0 and output normals; vertices duplicate per UV pair.
+ * Keep GetAnimOffsets above caller so MSVC6 knows layer fields survive the call. */
 
 /* SIZE 0xc0 */
 typedef struct MORPH_FRAME {
@@ -3894,11 +3883,11 @@ typedef struct MORPH_POINT {
 /* Scale vector v by f into o. */
 
 #if !defined(REBREW_GOLD)
-char* d3_SelectBaseMorphSlot(char* a);
+char* d3a_GetStrongest(char* a);
 
 /* ADDRESS: GOLDTL 0x004357b0 */
 /* ADDRESS: GOLDDETL 0x0042ecd0 */
-void d3_CalcMorphFrameWeights(MORPH_LAYER* layer, float* next_weight, float* weight)
+void GetAnimOffsets(MORPH_LAYER* layer, float* next_weight, float* weight)
 {
 	MORPH_ANIM* an;
 	float step;
@@ -3968,7 +3957,7 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 	int count;
 	int i;
 
-	base = (MORPH_LAYER*) d3_SelectBaseMorphSlot((char*) object);
+	base = (MORPH_LAYER*) d3a_GetStrongest((char*) object);
 	mesh = (*(D3_MESH**) ((char*) (object) + 0x318));
 	uv = (int*) mesh->vertexIdPairs;
 	count = 1;
@@ -4006,7 +3995,7 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 			((offset[index][1])[0] = (anim->frames[layer->next_frame].offset)[0] * (layer->weight),
 			 (offset[index][1])[1] = (anim->frames[layer->next_frame].offset)[1] * (layer->weight),
 			 (offset[index][1])[2] = (anim->frames[layer->next_frame].offset)[2] * (layer->weight));
-			d3_CalcMorphFrameWeights(layer, &weight[index][1], &weight[index][0]);
+			GetAnimOffsets(layer, &weight[index][1], &weight[index][0]);
 			((scale[index][0])[0] = (scale[index][0])[0] * (weight[index][0]),
 			 (scale[index][0])[1] = (scale[index][0])[1] * (weight[index][0]),
 			 (scale[index][0])[2] = (scale[index][0])[2] * (weight[index][0]));
@@ -4278,13 +4267,13 @@ void d3_SetAnimFrame(int object, char* animState, int index)
 			*(int*) (animState + 8) = 0;
 		}
 		*(int*) animState = index;
-		*(int*) (animState + 4) = d3_StepAnimFrame(
+		*(int*) (animState + 4) = d3a_GetNextBaseFrame(
 			*(D3_ANIMATION_OPTIONS*) (animState + 0x6c),
 			index,
 			*(int*) (owner + 0x150),
 			*(int*) (owner + 0x154),
 			*(int*) (owner + 0x148)
 		);
-		d3_InvalidateSubTreeFlags(object, 1);
+		d3_InvalidateObject(object, 1);
 	}
 }

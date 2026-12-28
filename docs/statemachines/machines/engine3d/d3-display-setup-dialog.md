@@ -46,7 +46,7 @@ stateDiagram-v2
 | 1 | Dialog open | adapter-changed | `sel == last_adapter` | Dialog open | The same adapter was picked again, so the mode list is left alone. | `ret = 1` |  | `0x0041ae2c` |
 | 2 | Dialog open | adapter-changed |  | Dialog open | A different card was picked: the mode list is emptied and refilled with that adapter's modes as 'width x height x bits', first entry selected. | `last_adapter = sel`<br>`ret = 1` | `d3_GetFormatName` `d3_GetFormatBpp` | `0x0041ae32` |
 | 3 | Dialog open | ok |  | Dialog open | The OK button only posts WM_CLOSE; saving happens in the close handler. | `close_posted = 1`<br>`ret = 1` |  | `0x0041af3e` |
-| 4 | Dialog open | wm-close |  | Dialog not shown | The selected adapter GUID is stored as 'd8_Guid' and the selected mode as 'd8_Mode' under the 'd8_vesa' key, the cursor is hidden again and EndDialog returns 0 to the caller. | `ret = 1`<br>`close_posted = 0` | `io_OpenRegistryKey` `d3_FormatGuid` `d3_FormatDisplayMode` `io_WriteRegistryString` `io_CloseRegistryKey` | `0x0041b0c6` |
+| 4 | Dialog open | wm-close |  | Dialog not shown | The selected adapter GUID is stored as 'd8_Guid' and the selected mode as 'd8_Mode' under the 'd8_vesa' key, the cursor is hidden again and EndDialog returns 0 to the caller. | `ret = 1`<br>`close_posted = 0` | `cfg_OpenConfig` `dd_Guid2String` `d3_FormatDisplayMode` `cfg_SetString` `cfg_CloseConfig` | `0x0041b0c6` |
 | 5 | Dialog open | other |  | Dialog open | Unhandled messages go back to the default dialog handling. | `ret = 0` |  | `0x0041adfd` |
 | 6 | Dialog not shown | other |  | Dialog not shown | Messages before WM_INITDIALOG are not handled. | `ret = 0` |  | `0x0041adfd` |
 

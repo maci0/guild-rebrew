@@ -28,7 +28,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_CheckEntityStock(player, 0x3e80, town) result."
+   "doc": "sv_CompareSpielerWaehrung(player, 0x3e80, town) result."
   },
   {
    "name": "granted",
@@ -113,7 +113,7 @@
    ],
    "calls": [
     "gm_AccumulateTyped2",
-    "gm_QueryEntities"
+    "gm_ff_Objekt"
    ],
    "doc": "The game calls the function, which starts this dialog.",
    "src": "d2_RunBuergerrechtDialog:12"
@@ -123,8 +123,8 @@
    "to": "refused",
    "guard": "!wealth_ok",
    "calls": [
-    "io_FormatTextBuffer",
-    "d2_ShowModalMessageBox",
+    "io_sprintf",
+    "sv_MessageBox",
     "d3_EndCameraAndUiMode"
    ],
    "doc": "The player owns too little, so only a refusal message appears.",
@@ -156,16 +156,16 @@
     "granted = 1"
    ],
    "calls": [
-    "gm_CheckEntityStock",
+    "sv_CompareSpielerWaehrung",
     "d2_IsTutorialInactive",
     "gm_AddTime",
     "gm_RandomMod",
     "cm_SendCopyEntityData",
     "cm_RequestTransferCurrencyNoKill",
     "cm_RequestChangeBits",
-    "io_FormatTextBuffer",
+    "io_sprintf",
     "d2_DispatchTutorialInput",
-    "d2_ShowModalMessageBox"
+    "sv_MessageBox"
    ],
    "doc": "Sends message type 0x69 for the buyer and for the other entities of type 6 or 7 (slots 0 to 767, at most gm_PlayerCount of them), moves 0x3e80 (slot kind 0) from the player to the town hall entity and clears mask 0x4000 in the flags at +0x1c8. Confirmation text 0x19ff and tutorial input 0x2e follow.",
    "src": "d2_RunBuergerrechtDialog:39"
@@ -174,10 +174,10 @@
    "from": "pay",
    "to": "closed",
    "calls": [
-    "gm_CheckEntityStock",
-    "d2_ShowModalMessageBox"
+    "sv_CompareSpielerWaehrung",
+    "sv_MessageBox"
    ],
-   "doc": "The player holds less than 0x3e80 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) and the dialog closes without a purchase.",
+   "doc": "The player holds less than 0x3e80 of the town currency. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) and the dialog closes without a purchase.",
    "src": "d2_RunBuergerrechtDialog:170"
   },
   {

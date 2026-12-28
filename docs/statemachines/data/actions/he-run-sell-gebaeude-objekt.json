@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "In state 1 gm_QueryEntities finds an object of the ordered type (+0xb0) in the building."
+      "doc": "In state 1 gm_ff_Objekt finds an object of the ordered type (+0xb0) in the building."
     },
     {
       "name": "busy_bit",
@@ -176,8 +176,8 @@
       "event": "step",
       "guard": "building_ok && object_present",
       "calls": [
-        "gm_QueryEntities",
-        "io_FormatTextBuffer",
+        "gm_ff_Objekt",
+        "io_sprintf",
         "gm_FindBuildingOwner",
         "he_MessageBoxQuickjump",
         "gm_CheckEntityType",
@@ -194,7 +194,7 @@
       "event": "step",
       "guard": "building_ok",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_CheckEntityType",
         "gm_AddTime",
         "cm_RequestSysMessage",

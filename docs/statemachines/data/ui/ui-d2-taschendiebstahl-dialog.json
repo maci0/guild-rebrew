@@ -147,7 +147,7 @@
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_RunTaschendiebstahlDialog:74",
       "doc": "The player confirmed without having anyone selected."
@@ -167,7 +167,7 @@
         "he_fn_Handlung",
         "cm_SendCopyEntityData",
         "d3snd_PlayWorkerOrderVoice",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_RunTaschendiebstahlDialog:90",
       "doc": "More than six men were selected; the first six are sent and the player is told about the limit."

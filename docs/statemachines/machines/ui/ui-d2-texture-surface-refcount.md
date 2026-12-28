@@ -45,8 +45,8 @@ stateDiagram-v2
 | 0 | 0 created | append |  | > 0 in use | The first node using the surface joins a bank. | `refs++` |  | `d2_AppendShapeNode:7` |
 | 1 | > 0 in use | append |  | > 0 in use | Another node shares the surface. | `refs++` |  | `d2_AppendShapeNode:7` |
 | 2 | > 0 in use | release | `refs > 1` | > 0 in use | One of several nodes goes away; the surface stays. | `refs--` |  | `d2_ReleaseSurfaceGroup:6` |
-| 3 | > 0 in use | release | `refs <= 1` | released | The last node goes away, so the texture surface is released and taken off the memory and surface totals. | `refs--`<br>`surfaces--` | `d2_ReleaseSurface` | `d2_ReleaseSurfaceGroup:7` |
-| 4 | 0 created | release |  | released | A surface group that never joined a bank is freed: the count drops below 1 at once and the surface is released. The HUD bars (d2_DestroyAllHudPanels) and the city map preview (d2_LoadCityMapImage, d2_ClearPreviewTexture) are freed this way. | `refs--`<br>`surfaces--` | `d2_ReleaseSurface` | `d2_ReleaseSurfaceGroup:7` |
+| 3 | > 0 in use | release | `refs <= 1` | released | The last node goes away, so the texture surface is released and taken off the memory and surface totals. | `refs--`<br>`surfaces--` | `gfx_KillSurface` | `d2_ReleaseSurfaceGroup:7` |
+| 4 | 0 created | release |  | released | A surface group that never joined a bank is freed: the count drops below 1 at once and the surface is released. The HUD bars (d2_DestroyAllHudPanels) and the city map preview (d2_LoadCityMapImage, d2_ClearPreviewTexture) are freed this way. | `refs--`<br>`surfaces--` | `gfx_KillSurface` | `d2_ReleaseSurfaceGroup:7` |
 
 ## Events
 
@@ -72,4 +72,4 @@ stateDiagram-v2
 ## Notes
 
 - d2_BuildShapeBank creates the surfaces and raises d2_TextureSurfaceCount and d2_TextureMemoryBytes; it was not read in full for this machine.
-- d2_BuildShapeBank is a second writer of +0x48. When DXT5 textures are on, it copies each finished sheet into a new DXT5 surface, points every node of that sheet at it and raises the new surface's count once per node (native 0x0047b53d..0x0047b55b). The old sheet surface, whose count d2_AppendShapeNode had raised, is then released directly with d2_ReleaseSurface (0x0047b562), outside this count.
+- d2_BuildShapeBank is a second writer of +0x48. When DXT5 textures are on, it copies each finished sheet into a new DXT5 surface, points every node of that sheet at it and raises the new surface's count once per node (native 0x0047b53d..0x0047b55b). The old sheet surface, whose count d2_AppendShapeNode had raised, is then released directly with gfx_KillSurface (0x0047b562), outside this count.

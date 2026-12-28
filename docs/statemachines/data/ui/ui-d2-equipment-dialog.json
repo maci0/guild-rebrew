@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+      "doc": "sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "has_store",
@@ -111,7 +111,7 @@
       "id": "refused",
       "label": "Not opened",
       "kind": "final",
-      "doc": "The dialog does not open. Either d2_CheckOwnerBlocked has shown its message 0x78 (the master takes care of it) or message txt_TextEntries[0x19de] says that no store exists."
+      "doc": "The dialog does not open. Either sv_MeisterAktiv has shown its message 0x78 (the master takes care of it) or message txt_TextEntries[0x19de] says that no store exists."
     },
     {
       "id": "clean",
@@ -136,8 +136,8 @@
       "to": "c-pre",
       "event": "open",
       "calls": [
-        "d2_CheckOwnerBlocked",
-        "gm_QueryEntities"
+        "sv_MeisterAktiv",
+        "gm_ff_Objekt"
       ],
       "doc": "The owner opens the equipment view of a building.",
       "src": "d2_RunEquipmentDialog:20"
@@ -147,10 +147,10 @@
       "to": "refused",
       "guard": "owner_blocked || !has_store",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The owner is blocked, or there is no store and message txt_TextEntries[0x19de] says so.",
-      "src": "d2_RunEquipmentDialog:30"
+      "src": "d2_RunEquipmentDialog:29"
     },
     {
       "from": "c-pre",
@@ -162,7 +162,7 @@
         "d2_CreateWindowScrollbar"
       ],
       "doc": "The dialog opens with header text 0x19db.",
-      "src": "d2_RunEquipmentDialog:34"
+      "src": "d2_RunEquipmentDialog:33"
     },
     {
       "from": "clean",
@@ -173,7 +173,7 @@
         "d2_UpdateTrainingRows"
       ],
       "doc": "The player ticks a weapon in the store or a worker's gear slot. The next click decides who gets it or where it goes.",
-      "src": "d2_RunEquipmentDialog:64"
+      "src": "d2_RunEquipmentDialog:63"
     },
     {
       "from": "marked",
@@ -183,7 +183,7 @@
         "d2_UpdateTrainingRows"
       ],
       "doc": "The player ticks something else as well.",
-      "src": "d2_RunEquipmentDialog:185"
+      "src": "d2_RunEquipmentDialog:184"
     },
     {
       "from": "marked",
@@ -191,10 +191,10 @@
       "event": "click-worker",
       "guard": "!item_is_weapon",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The ticked item is not a weapon; message txt_TextEntries[0x19dd].",
-      "src": "d2_RunEquipmentDialog:117"
+      "src": "d2_RunEquipmentDialog:116"
     },
     {
       "from": "marked",
@@ -202,10 +202,10 @@
       "event": "click-worker",
       "guard": "worker_armed",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The worker already carries a weapon; message txt_TextEntries[0x19df]. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned.",
-      "src": "d2_RunEquipmentDialog:85"
+      "src": "d2_RunEquipmentDialog:84"
     },
     {
       "from": "marked",
@@ -213,10 +213,10 @@
       "event": "click-worker",
       "guard": "!fits_worker",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "This kind of worker may not carry the item; message txt_TextEntries[0x19e0].",
-      "src": "d2_RunEquipmentDialog:113"
+      "src": "d2_RunEquipmentDialog:112"
     },
     {
       "from": "marked",
@@ -233,7 +233,7 @@
         "ch_UpdateHeldObjectAttachment"
       ],
       "doc": "One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered.",
-      "src": "d2_RunEquipmentDialog:92"
+      "src": "d2_RunEquipmentDialog:91"
     },
     {
       "from": "marked",
@@ -249,7 +249,7 @@
         "ch_UpdateHeldObjectAttachment"
       ],
       "doc": "Every ticked gear slot of every worker goes back to the store.",
-      "src": "d2_RunEquipmentDialog:187"
+      "src": "d2_RunEquipmentDialog:186"
     },
     {
       "from": "marked",
@@ -261,7 +261,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The first right click only clears all ticks.",
-      "src": "d2_RunEquipmentDialog:236"
+      "src": "d2_RunEquipmentDialog:235"
     },
     {
       "from": "clean",
@@ -272,14 +272,14 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "With nothing ticked the right click closes the dialog.",
-      "src": "d2_RunEquipmentDialog:232"
+      "src": "d2_RunEquipmentDialog:231"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).",
-    "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (d2_RunEquipmentDialog:122-169).",
-    "Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (d2_RunEquipmentDialog:57-66).",
+    "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (d2_RunEquipmentDialog:121-168).",
+    "Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (d2_RunEquipmentDialog:56-65).",
     "Loop flags are 0x7d6c6 when mask 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only."
   ]
 }

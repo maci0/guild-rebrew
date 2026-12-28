@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local slot, bid, town) is nonzero."
+      "doc": "sv_CompareSpielerWaehrung(local slot, bid, town) is nonzero."
     },
     {
       "name": "close_requested",
@@ -142,7 +142,7 @@
       ],
       "src": "0x005c35ff",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player lacks the right to this building type; a message box explains it. Call at 0x5c3609."
     },
@@ -156,7 +156,7 @@
         "gm_CalculateGebaeudeValue",
         "gm_AmountToUnits",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_SetElementValue",
         "d2_SetOverlayAnimation",
@@ -187,7 +187,7 @@
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "cm_SendCopyEntityData",
         "cm_RequestChangeBits"
       ],
@@ -204,10 +204,10 @@
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerWaehrung",
+        "sv_MessageBox"
       ],
-      "doc": "The player cannot pay the bid. gm_CheckEntityStock shows its not enough money message (text 0x75), nothing is sent and the dialog closes."
+      "doc": "The player cannot pay the bid. sv_CompareSpielerWaehrung shows its not enough money message (text 0x75), nothing is sent and the dialog closes."
     },
     {
       "from": "open",

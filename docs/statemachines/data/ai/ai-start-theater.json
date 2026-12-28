@@ -204,7 +204,7 @@
       "to": "rejected",
       "guard": "best == 0",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_HasActiveAction0xa0"
       ],
       "returns": "0",

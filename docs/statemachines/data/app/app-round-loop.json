@@ -359,7 +359,7 @@
       "to": "advance-clock",
       "event": "hud-returns",
       "calls": [
-        "tb_SetCallbackPaused"
+        "tb_PauseFunction"
       ],
       "doc": "The playable part of the round ended normally; the clock is stopped for the evening.",
       "src": "0x0054441c"
@@ -415,7 +415,7 @@
       "to": "count",
       "event": "step",
       "calls": [
-        "tb_SetCallbackPaused",
+        "tb_PauseFunction",
         "gm_AddTime",
         "sim_SetSyncParams",
         "cm_RequestUpdateGameTime",

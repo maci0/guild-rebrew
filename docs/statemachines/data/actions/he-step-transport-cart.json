@@ -115,12 +115,12 @@
         "gm_StartFilteredEntitySearch",
         "gm_FindRecordById",
         "he_ApplyTransportSpeedModifiers",
-        "CompareVector3WithinTolerance",
+        "vCmp",
         "gm_IsWarehouse",
         "cm_RequestMoveObjekt",
         "cm_SendCreateAction0x38",
         "cm_RequestChangeBits",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
@@ -143,7 +143,7 @@
     }
   ],
   "notes": [
-    "The stepper saves d3_CurrentContextIndex and restores it with d3_SelectSceneContext on every path after the transporter lookup."
+    "The stepper saves d3_CurrentContextIndex and restores it with d3_SelectUniverse on every path after the transporter lookup."
   ],
   "subsystem": "actions"
 }

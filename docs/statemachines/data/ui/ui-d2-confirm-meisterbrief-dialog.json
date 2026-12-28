@@ -130,7 +130,7 @@
       "to": "open",
       "guard": "mode == 0x20",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player does not yet meet the listed level: the text explains this and offers to request anyway or to leave.",
@@ -141,7 +141,7 @@
       "to": "open",
       "guard": "mode == 0x10",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player meets the level: two text lines and a single confirm entry are shown.",
@@ -179,9 +179,9 @@
         "he_StartHandlungSearch",
         "gm_CheckEntityType",
         "cm_SendCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ResetSelectionAndInput",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown.",
       "src": "d2_ConfirmMeisterbrief:45"

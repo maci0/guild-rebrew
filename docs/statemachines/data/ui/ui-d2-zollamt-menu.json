@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(building, 2, 6, 0, 0x147) or (..., 0x148) is nonzero. The two upgrades register different hotspot strings (0x6ab384, 0x6ab368)."
+      "doc": "gm_ff_Objekt(building, 2, 6, 0, 0x147) or (..., 0x148) is nonzero. The two upgrades register different hotspot strings (0x6ab384, 0x6ab368)."
     },
     {
       "name": "opened",

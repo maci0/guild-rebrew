@@ -83,7 +83,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | call |  | Find outdoor group | The active group, if any, loses 0x1e score and its active flag first. | `track = 0`<br>`started = 0` |  | `msx_SelectOutdoorTrack:9` |
 | 1 | Find outdoor group | automatic | `!group` | No outdoor group | No outdoor group exists in the table. The function gives up without starting music. |  |  | `msx_SelectOutdoorTrack:16` |
-| 2 | Find outdoor group | automatic | `has_name` | Track started | The outdoor piece starts. The outdoor group becomes active and its score rises by 30, so the next change of place is more likely to interrupt it. | `track = 15`<br>`started = 1` | `msx_StartTrack` | `msx_SelectOutdoorTrack:20` |
+| 2 | Find outdoor group | automatic | `has_name` | Track started | The outdoor piece starts. The outdoor group becomes active and its score rises by 30, so the next change of place is more likely to interrupt it. | `track = 15`<br>`started = 1` | `msx_PlayTrackByName` | `msx_SelectOutdoorTrack:20` |
 | 3 | Find outdoor group | automatic |  | switch (season) | No remembered piece: go on to the seasonal draw. |  |  | `msx_SelectOutdoorTrack:28` |
 | 4 | switch (season) | automatic | `season == 0` | 0 GM_SPRING | The calendar season is spring. |  |  | `msx_SelectOutdoorTrack:29` |
 | 5 | 0 GM_SPRING | automatic | `special < 4` | Compare with last outdoor track | The first roll picked the season's featured piece, the herbal piece KraeuterUndPhiolen (chance 4 in 11). | `track = 1` |  | `msx_SelectOutdoorTrack:31` |
@@ -106,7 +106,7 @@ stateDiagram-v2
 | 22 | 3 GM_WINTER | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): InkalterNovembernacht is chosen. | `track = 13` |  | `msx_SelectOutdoorTrack:89` |
 | 23 | 3 GM_WINTER | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): ImmerKalt is chosen. | `track = 14` |  | `msx_SelectOutdoorTrack:92` |
 | 24 | Compare with last outdoor track | automatic | `same_as_last` | Draw again | The draw produced the same piece that played last, so it is thrown away and drawn again. |  |  | `msx_SelectOutdoorTrack:103` |
-| 25 | Compare with last outdoor track | automatic |  | Track started | The drawn seasonal piece starts as the new outdoor music. The name was written into the outdoor group's name field, so a later call resumes it until the season changes or the piece ends within 20 s of its length. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1. | `started = 1` | `msx_StartTrack` | `msx_SelectOutdoorTrack:107` |
+| 25 | Compare with last outdoor track | automatic |  | Track started | The drawn seasonal piece starts as the new outdoor music. The name was written into the outdoor group's name field, so a later call resumes it until the season changes or the piece ends within 20 s of its length. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1. | `started = 1` | `msx_PlayTrackByName` | `msx_SelectOutdoorTrack:107` |
 | 26 | Draw again | reroll |  | switch (season) | A fresh pair of random numbers is drawn for the season. |  |  | `msx_SelectOutdoorTrack:27` |
 
 ## Events
@@ -127,7 +127,7 @@ stateDiagram-v2
 | `roll` | input | int | 0 | 0..3 | gm_RandomMod(0x75) % 4, drawn before the featured-piece roll: 0 has 30 of 117 chances, 1, 2 and 3 have 29 each. Picks one of the pieces of the season. |
 | `same_as_last` | input | bool | 0 |  | msx_LastOutdoorTrackName is not empty and equals the drawn name. |
 | `track` | output | int | 0 | 0 = none, 1 = CD2\KraeuterUndPhiolen.mp3, 2 = cd1\Burgfraeulein.mp3, 3 = cd1\ImFruehling.mp3, 4 = CD3\Crescendo.mp3, 5 = CD3\Heldenglanz.mp3, 6 = cd1\ZurSommerzeit.mp3, 7 = CD3\MitFlinkemStich.mp3, 8 = CD3\DerStolzenTraum.mp3, 9 = cd1\AufDenStrassen.mp3, 10 = cd1\ImHerbst.mp3, 11 = CD3\BurgUndFeste.mp3, 12 = CD3\SchmerzlichErinnerung.mp3, 13 = cd1\InkalterNovembernacht.mp3, 14 = cd1\ImmerKalt.mp3, 15 = remembered track | Music file that is started for the outdoor view. |
-| `started` | output | bool | 0 |  | msx_StartTrack was called and tp_msx_CurrentTrack and tp_msx_BackgroundTrack were set. |
+| `started` | output | bool | 0 |  | msx_PlayTrackByName was called and tp_msx_CurrentTrack and tp_msx_BackgroundTrack were set. |
 
 ## Sources
 

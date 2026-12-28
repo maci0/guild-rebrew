@@ -65,7 +65,7 @@ stateDiagram-v2
 | 2 | Drop crime records | step |  | Drop belongings | Cases against the dead are closed. |  | `he_NotifyStraftatExpired` | `gm_KillSpieler:38` |
 | 3 | Drop belongings | step | `is_client` | Leave scene, home and work | The inventory is gone. The client continues with the visible world. |  | `gm_FreeObjectListRecursive` | `gm_KillSpieler:63` |
 | 4 | Drop belongings | step | `!is_client` | Keep or erase | The dead person's belongings are gone. On the server nothing visible has to be removed. |  | `gm_FreeObjectListRecursive` | `SERVER.gm_KillSpieler:18` |
-| 5 | Leave scene, home and work | step |  | Keep or erase | The figure disappears from the town and the house has room for someone else. |  | `ch_DestroyCharacter` | `gm_KillSpieler:64` |
+| 5 | Leave scene, home and work | step |  | Keep or erase | The figure disappears from the town and the house has room for someone else. |  | `ch_Kill` | `gm_KillSpieler:64` |
 | 6 | Keep or erase | automatic | `mode == 0` | Dead, data kept | The dead person stays on record for the family tree. |  |  | `gm_KillSpieler:109` |
 | 7 | Keep or erase | automatic |  | Forget in all families | The person is to be erased, together with every reference to him or her. |  |  | `gm_KillSpieler:77` |
 | 8 | Forget in all families | step |  | Erase the slot | Relatives no longer point at the person. |  |  | `gm_KillSpieler:81` |

@@ -93,7 +93,7 @@
       "event": "key-enter",
       "src": "0x00592b6a",
       "calls": [
-        "d2_SelectControl"
+        "io_SetCurrentInput"
       ],
       "doc": "The player presses Enter to start a chat line; the chat control gets the keyboard focus."
     },

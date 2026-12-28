@@ -74,9 +74,9 @@ stateDiagram-v2
 | 7 | Joined and ready | ready | `want_ready` | Joined and ready | The player repeats 'ready'. The lobby is told again. |  |  | `lb_ExPlayerReadyStatus:26` |
 | 8 | Joined, not ready | leave |  | Leave requested | The player leaves. The others are told, and whether the leaver was the host. |  |  | `lb_BroadcastStateChange:13` |
 | 9 | Joined and ready | leave |  | Leave requested | A ready player leaves. The others are told. |  |  | `lb_BroadcastStateChange:13` |
-| 10 | Leave requested | loop | `!is_host` | Free slot | The lobby loop finds the leave mark on a guest and closes its connection. The slot is free again. |  | `cm_ClosePlayerConnection` | `ServerMainThread:146` |
-| 11 | Leave requested | loop | `is_host` | Session ended by host | The lobby loop finds the leave mark on the host. The server logs 'Terminating, serving host requested <<END OF SESSION>>' and shuts down. | `session_over = 1` |  | `ServerMainThread:141` |
-| 12 | Joined and ready | loop | `all_ready` | In game | All seats are taken and everybody is ready. The server logs 'SERVER>>>> ALL PLAYER ARE READY', leaves the lobby loop and moves every active slot into the game. |  |  | `ServerMainThread:157` |
+| 10 | Leave requested | loop | `!is_host` | Free slot | The lobby loop finds the leave mark on a guest and closes its connection. The slot is free again. |  | `cm_ClosePlayerConnection` | `ServerMainThread:131` |
+| 11 | Leave requested | loop | `is_host` | Session ended by host | The lobby loop finds the leave mark on the host. The server logs 'Terminating, serving host requested <<END OF SESSION>>' and shuts down. | `session_over = 1` |  | `ServerMainThread:126` |
+| 12 | Joined and ready | loop | `all_ready` | In game | All seats are taken and everybody is ready. The server logs 'SERVER>>>> ALL PLAYER ARE READY', leaves the lobby loop and moves every active slot into the game. |  |  | `ServerMainThread:142` |
 | 13 | Connected, not introduced | drop |  | Free slot | The connection breaks before the client introduced itself. |  |  | `cm_ClosePlayerConnection:1` |
 | 14 | In lobby, not yet joined | drop |  | Free slot | The connection breaks before the player joined. |  |  | `cm_ClosePlayerConnection:1` |
 | 15 | Joined, not ready | drop |  | Free slot | The connection breaks. The slot is cleared without a leave message from this function. |  |  | `cm_ClosePlayerConnection:1` |
@@ -119,8 +119,8 @@ stateDiagram-v2
 ## Notes
 
 - Other flag bits in the word are transport state, not modelled: 0x80 packet ready, 0x20 and 0x40 set by system messages 1 and 0xe during the game.
-- The start condition reads the slot count, not the joined count: connected_players counts every slot with a nonzero flag word (ServerMainThread:77-83), and each must have 0x800 (ServerMainThread:88-100). A connection that has not joined therefore blocks the start.
-- While waiting, the server broadcasts its announce packet every 3000 ms with the current player count (ServerMainThread:108-112).
+- The start condition reads the slot count, not the joined count: connected_players counts every slot with a nonzero flag word (ServerMainThread:77-83), and each must have 0x800 (ServerMainThread:88-99). A connection that has not joined therefore blocks the start.
+- While waiting, the server broadcasts its announce packet every 3000 ms with the current player count (ServerMainThread:103-107).
 - The start transition sets (flags & ~0x200) | 0x4004 on every slot with mask 1, including one that never set ready, although the condition before it excludes that case.
 - The server tells nobody when a connection drops without a leave request. cm_ClosePlayerConnection (cm_ClosePlayerConnection:1, SERVER 0x1000a2e0, EXACT) shuts the socket, clears the flag word, the id and 87 bytes of the slot and logs Connection dropped.; it sends nothing despite its comment. Its drop callers srv_ReceivePacketHeader (0x1000a340, EXACT, srv_ReceivePacketHeader:26,35,59,68) and srv_SendPlayerData (0x1000a490, EXACT, srv_SendPlayerData:21,29) only log the timeout or Winsock error first. The cleared slot drops out of the player count of the next announce packet and of the start condition. Whether the remaining clients detect the loss by other means is not traced here.
 - The code after the lobby loop (map transfer and game loop) belongs to the server slice.

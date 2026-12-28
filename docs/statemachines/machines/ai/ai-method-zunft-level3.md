@@ -62,7 +62,7 @@ stateDiagram-v2
 | Picker returned a target? |  | choice | The privilege pickers return the id of the entity to act on, or 0. |  |
 | Selected (returns 0x38) | `0x38` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Record type 7 or 0x16? |  | choice | The stored request must be one of the two record types the pick callback writes: a rival entity (7) or a privilege target (0x16). |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
@@ -94,7 +94,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartZunftLevel3() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunZunftLevel3() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunZunftLevel3() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -109,7 +109,7 @@ stateDiagram-v2
 | `out_type` | output | int | 0 | 7 = rival entity, 22 = 0x16 privilege target | Record type written to out[0]. |
 | `out_mode` | output | int | 0 |  | Value written to out+0x10. |
 | `ret` | output | int | 0 |  | Return value of ai_StartZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftLevel3. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftLevel3. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 

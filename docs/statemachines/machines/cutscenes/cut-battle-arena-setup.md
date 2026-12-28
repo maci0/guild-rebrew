@@ -84,10 +84,10 @@ stateDiagram-v2
 | 11 | Load voice sets | automatic | `type_two == type_target` | Prepare map | Both buildings have the same combat type, so the five banks loaded for the building at +0x10c are reused for the other side. | `shared_voices = 1` | `sb_LoadLocalizedSampleBank` | `0x004d23a7` |
 | 12 | Load voice sets | automatic |  | Prepare map | The sides differ, so a second voice set (DIEBE, RAEUBER or SOELDNER) is loaded. | `shared_voices = 0` | `sb_LoadLocalizedSampleBank` | `0x004d23ad` |
 | 13 | Prepare map | advance | `local_is_host && (flags & 1)` | Sync raided carts | This machine owns the cutscene and the fight is a cart raid. |  | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `cm_AreQueuedCommandsDone` `cm_StepCommandQueue` | `0x004d25a9` |
-| 14 | Prepare map | advance |  | Spawn fighters | No cart bookkeeping is needed. |  | `cut_SpawnCombatActor` `SelectTextureSet` | `0x004d2608` |
-| 15 | Sync raided carts | advance |  | Spawn fighters | All queued commands are confirmed. |  | `cut_SpawnCombatActor` `SelectTextureSet` | `0x004d2604` |
-| 16 | Spawn fighters | advance |  | Place carts and goods | The units standing in the arena scene are collected into ch_ContextCharacters. |  | `d3_TraverseSceneObjects` `d3_FindSceneObject` `d3_SetObjectVisible` `gm_ShuffleBytes` `gm_QueryEntities` `gm_FindRecordById` `gm_NextEntityQueryMatch` `d3_TransformPoint` `d3_LoadObjectFile` `d3_SetNodePosition` `d3_SetSubtreeVisible` | `0x004d270b` |
-| 17 | Place carts and goods | advance |  | Block border | Carts and crates are placed. |  | `d3sm_Rebuild` | `0x004d297a` |
+| 14 | Prepare map | advance |  | Spawn fighters | No cart bookkeeping is needed. |  | `cut_SpawnCombatActor` `d3_SelectTextureSet` | `0x004d2608` |
+| 15 | Sync raided carts | advance |  | Spawn fighters | All queued commands are confirmed. |  | `cut_SpawnCombatActor` `d3_SelectTextureSet` | `0x004d2604` |
+| 16 | Spawn fighters | advance |  | Place carts and goods | The units standing in the arena scene are collected into ch_ContextCharacters. |  | `d3_EnumObjectsUniverseNoUserData` `d3_FindObject` `d3_SetObjectVisible` `gm_ShuffleBytes` `gm_ff_Objekt` `gm_FindRecordById` `gm_fn_Objekt` `d3r_World` `d3_LoadObjectGroup` `d3_SetObjectPosition` `d3_SetObjectTreeVisible` | `0x004d270b` |
+| 17 | Place carts and goods | advance |  | Block border | Carts and crates are placed. |  | `d3sm_Update` | `0x004d297a` |
 | 18 | Block border | advance |  | Arena ready | The rim is blocked. |  | `gm_GetBuildingTechEffect` | `0x004d2a21` |
 
 ## Events

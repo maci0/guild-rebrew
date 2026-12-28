@@ -183,7 +183,7 @@
       "event": "load",
       "calls": [
         "srv_InitBuildingTypeTable",
-        "ls_ReadVfsDataChecked"
+        "ls_memread"
       ],
       "doc": "The loader resets the table first, then reads the count.",
       "src": "amt_fio_LoadAemter:9"
@@ -259,7 +259,7 @@
   ],
   "notes": [
     "srv_InitBuildingTypeTable, the recovered name of the office table reset, is misleading: the body only touches the office table.",
-    "The server loader (SERVER 0x1000baf0) has the same checks and logs a message per failed field through LogMessageInternal. The client loader fails silently.",
+    "The server loader (SERVER 0x1000baf0) has the same checks and logs a message per failed field through err_DoLog. The client loader fails silently.",
     "amt_fio_SaveAemter formats the text 'amt_fio_SaveAemter(): count is %i' into a local buffer and never uses it.",
     "A savegame older than 0x10051 fills 37 slots. Slots 37 to 41 (roles 0x23 to 0x27) then keep their reset values."
   ]

@@ -58,7 +58,7 @@
       "id": "staffed",
       "label": "1 Staffed",
       "value": "1",
-      "doc": "A mercenary holds the position; the row shows him and how he stands towards the employer. Portrait, name from gm_FormatEntityTitleAndName and a gauge fed by gm_GetEntityRelation."
+      "doc": "A mercenary holds the position; the row shows him and how he stands towards the employer. Portrait, name from io_SpielerName and a gauge fed by gm_GetEntityRelation."
     },
     {
       "id": "pending",
@@ -80,7 +80,7 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText",
         "d2_AddWindowValueGauge",
         "gm_GetEntityRelation",
@@ -112,7 +112,7 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText",
         "d2_AddWindowValueGauge",
         "gm_GetEntityRelation",

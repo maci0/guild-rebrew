@@ -59,13 +59,13 @@ stateDiagram-v2
 | 0 | Idle | call | `!listen_valid` | Nothing accepted | Without a listen socket the server cannot take players, so the call gives up at once. | `ret = -1` |  | `srv_AcceptConnections:12` |
 | 1 | Idle | call |  | Find free slot | The search for a free player seat starts. |  |  | `srv_AcceptConnections:16` |
 | 2 | Find free slot | automatic | `free_index < 8` | accept() | A free seat exists and the new player will get it. | `slot = free_index` |  | `srv_AcceptConnections:28` |
-| 3 | Find free slot | automatic |  | No more slots | All eight seats are taken, so the server falls back to the spare slot used to turn clients away. |  | `LogMessageInternal` | `srv_AcceptConnections:34` |
+| 3 | Find free slot | automatic |  | No more slots | All eight seats are taken, so the server falls back to the spare slot used to turn clients away. |  | `err_DoLog` | `srv_AcceptConnections:34` |
 | 4 | No more slots | automatic | `overflow_busy` | Nothing accepted | The spare slot is still busy with an earlier refused client, so this client must wait. | `ret = -1` |  | `srv_AcceptConnections:35` |
 | 5 | No more slots | automatic |  | accept() | The spare slot is free and takes the client so that it can be answered and dropped. | `slot = 8` |  | `srv_AcceptConnections:38` |
 | 6 | accept() | automatic | `!accept_ok` | Nothing accepted | No client was waiting to connect. | `ret = -1`<br>`slot = -1` |  | `srv_AcceptConnections:43` |
 | 7 | accept() | automatic |  | Initialize slot | A client connected and its socket buffers are sized. |  | `accept` `setsockopt` | `srv_AcceptConnections:47` |
-| 8 | Initialize slot | automatic | `slot == 0` | Connection accepted | Slot index 0 becomes the host. | `flags = 0x2103 \| 0x400`<br>`ret = 1` | `GetTickCount` `sprintf` `LogMessageInternal` | `srv_AcceptConnections:64` |
-| 9 | Initialize slot | automatic |  | Connection accepted | A normal player seat is prepared and waits for the client's hello. | `flags = 0x2103`<br>`ret = 1` | `GetTickCount` `sprintf` `LogMessageInternal` | `srv_AcceptConnections:59` |
+| 8 | Initialize slot | automatic | `slot == 0` | Connection accepted | Slot index 0 becomes the host. | `flags = 0x2103 \| 0x400`<br>`ret = 1` | `GetTickCount` `sprintf` `err_DoLog` | `srv_AcceptConnections:64` |
+| 9 | Initialize slot | automatic |  | Connection accepted | A normal player seat is prepared and waits for the client's hello. | `flags = 0x2103`<br>`ret = 1` | `GetTickCount` `sprintf` `err_DoLog` | `srv_AcceptConnections:59` |
 
 ## Events
 

@@ -66,21 +66,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between entries | quote | `text_overflow` | Scan aborted | The entry text would pass 0xfff bytes. "String too long in file %s in line %i" is formatted, the text buffer freed and the compile ends without a box. | `err = 4` | `sprintf` `m_FreeTracked` | `0x0042d22c` |
+| 0 | Between entries | quote | `text_overflow` | Scan aborted | The entry text would pass 0xfff bytes. "String too long in file %s in line %i" is formatted, the text buffer freed and the compile ends without a box. | `err = 4` | `sprintf` `m_free_debug` | `0x0042d22c` |
 | 1 | Between entries | quote | `!bad_syntax` | Text read, ';' expected | The text between the quotes is taken as the wording of the current entry. A comment inside the quotes is cut out; a "*/" before the "/*" or a missing "*/" shows "Missing '/*'" or "Missing '*/'" but the text is still stored. Further pieces after a comma on the same line are appended, joined with '\|'. | `pending = 1` |  | `0x0042ca94` |
 | 2 | Between entries | quote |  | Between entries | The quoted text has no closing quote or is longer than 0xff bytes: "Syntax error in file %s in line %i" or "Line too long in file %s in line %i" is shown. Scanning goes on after the opening quote and no text is stored. | `err = 2` | `sprintf` `MessageBoxA` | `0x0042c857` |
-| 3 | Text read, ';' expected | quote | `text_overflow` | Scan aborted | The entry text would pass 0xfff bytes. "String too long in file %s in line %i" is formatted, the text buffer freed and the compile ends without a box. | `err = 4` | `sprintf` `m_FreeTracked` | `0x0042d22c` |
+| 3 | Text read, ';' expected | quote | `text_overflow` | Scan aborted | The entry text would pass 0xfff bytes. "String too long in file %s in line %i" is formatted, the text buffer freed and the compile ends without a box. | `err = 4` | `sprintf` `m_free_debug` | `0x0042d22c` |
 | 4 | Text read, ';' expected | quote | `!bad_syntax` | Text read, ';' expected | A further quoted piece before the ';' is appended to the text of the same entry. The flag stays set. |  |  | `0x0042ca94` |
 | 5 | Text read, ';' expected | quote |  | Text read, ';' expected | A further quoted piece is malformed. The box is shown, scanning goes on after the quote and the pending flag stays set. | `err = 2` | `sprintf` `MessageBoxA` | `0x0042c857` |
-| 6 | Text read, ';' expected | semicolon | `entries >= 0x4800` | Scan aborted | The entry table is full. "Zuviele Textenums!" (too many text enums) is shown. | `err = 3` | `MessageBoxA` `m_FreeTracked` | `0x0042cc9b` |
+| 6 | Text read, ';' expected | semicolon | `entries >= 0x4800` | Scan aborted | The entry table is full. "Zuviele Textenums!" (too many text enums) is shown. | `err = 3` | `MessageBoxA` `m_free_debug` | `0x0042cc9b` |
 | 7 | Text read, ';' expected | semicolon |  | Between entries | The entry is complete and counted. | `pending = 0`<br>`entries++` |  | `0x0042ccbc` |
-| 8 | Between entries | semicolon | `entries >= 0x4800` | Scan aborted | The entry table is full also for an empty entry. "Zuviele Textenums!" (too many text enums) is shown. | `err = 3` | `MessageBoxA` `m_FreeTracked` | `0x0042cc9b` |
+| 8 | Between entries | semicolon | `entries >= 0x4800` | Scan aborted | The entry table is full also for an empty entry. "Zuviele Textenums!" (too many text enums) is shown. | `err = 3` | `MessageBoxA` `m_free_debug` | `0x0042cc9b` |
 | 9 | Between entries | semicolon |  | Between entries | A ';' without a text before it still adds and counts an entry under the current label, with empty text. | `entries++` |  | `0x0042cbf1` |
-| 10 | Text read, ';' expected | underscore |  | Scan aborted | A new label starts although the previous text has no ';'. The box says "Syntax error in file %s in line %i: missing ';'". | `err = 1` | `sprintf` `MessageBoxA` `m_FreeTracked` | `0x0042d160` |
-| 11 | Between entries | underscore | `labels_full` | Scan aborted | Too many labels: "Zuviele Label! Zeile:%i" is shown and the compile ends. | `err = 5` | `sprintf` `MessageBoxA` `m_FreeTracked` | `0x0042d1d7` |
+| 10 | Text read, ';' expected | underscore |  | Scan aborted | A new label starts although the previous text has no ';'. The box says "Syntax error in file %s in line %i: missing ';'". | `err = 1` | `sprintf` `MessageBoxA` `m_free_debug` | `0x0042d160` |
+| 11 | Between entries | underscore | `labels_full` | Scan aborted | Too many labels: "Zuviele Label! Zeile:%i" is shown and the compile ends. | `err = 5` | `sprintf` `MessageBoxA` `m_free_debug` | `0x0042d1d7` |
 | 12 | Between entries | underscore |  | Between entries | A label name is read and becomes the id of the following text. |  |  | `0x0042c615` |
-| 13 | Between entries | paren | `!bad_syntax` | Between entries | A parenthesised list gives several variants of one text, parsed by a helper. |  | `txt_ParseTextVariants` | `0x0042c53c` |
-| 14 | Between entries | paren |  | Between entries | txt_ParseTextVariants rejects the list: "Syntax error in file %s in line %i" is shown, the rest of the line is skipped and scanning goes on with the next line. | `err = 2` | `sprintf` `MessageBoxA` | `0x0042c55b` |
+| 13 | Between entries | paren | `!bad_syntax` | Between entries | A parenthesised list gives several variants of one text, parsed by a helper. |  | `io_ParseSubstitution` | `0x0042c53c` |
+| 14 | Between entries | paren |  | Between entries | io_ParseSubstitution rejects the list: "Syntax error in file %s in line %i" is shown, the rest of the line is skipped and scanning goes on with the next line. | `err = 2` | `sprintf` `MessageBoxA` | `0x0042c55b` |
 | 15 | Between entries | brace |  | Between entries | A braced list gives texts from which one is picked at random, parsed by a helper. |  | `txt_ParseRandomText` | `0x0042c582` |
 | 16 | Between entries | open-comment | `closes_on_line` | Between entries | A comment that opens and closes on one line: the depth goes up and straight down again. The rest of the line, also text after the "*/", is skipped. |  |  | `0x0042c5be` |
 | 17 | Between entries | open-comment |  | Inside a block comment | A block comment opens and continues on later lines. | `depth++` |  | `0x0042c5a3` |
@@ -112,7 +112,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `closes_on_line` | input | bool | 0 |  | For an opening comment: the same line also holds the closing "*/". For a new line inside a comment: the line holds "*/" and no quote. |
-| `bad_syntax` | input | bool | 0 |  | The quoted text has no closing quote on its line or is longer than 0xff bytes, or txt_ParseTextVariants rejects the variant list. The scanner shows a box and carries on. |
+| `bad_syntax` | input | bool | 0 |  | The quoted text has no closing quote on its line or is longer than 0xff bytes, or io_ParseSubstitution rejects the variant list. The scanner shows a box and carries on. |
 | `text_overflow` | input | bool | 0 |  | The quoted piece would make the text of the current entry longer than 0xfff bytes (checks at 0x0042ca0b, 0x0042ca4a and 0x0042cb1c). |
 | `labels_full` | input | bool | 0 |  | The label count passes 0x4800 when this label is stored (compare at 0x0042c7e2). |
 | `depth` | internal | int | 0 |  | Comment depth, the local at [esp+0x20]. A stray "*/" makes it -1, which the line start test treats like an open comment. |
@@ -130,6 +130,6 @@ stateDiagram-v2
 
 - Character jump table at 0x0042d558 with index bytes at 0x0042d57c (character minus 9): tab 0x0042c530, '"' 0x0042c81d, '(' 0x0042c53c, '*' 0x0042c5da, '/' 0x0042c597, ';' 0x0042cbf1, '_' 0x0042c615, '{' 0x0042c582, all others 0x0042ccc8.
 - Verified in the native code: the jump table targets, the depth increments and decrements, the line start test at 0x0042c493 to 0x0042c4c2, the pending flag set at 0x0042ca94, cleared at 0x0042ccbc and tested at 0x0042c615, and the entry limit compare at 0x0042cc9b.
-- Unverified remainder: the label bookkeeping behind '_' beyond the pending test and the label limit, and the work of txt_ParseTextVariants and txt_ParseRandomText. The entry limit fails when the incremented count is greater than 0x4800 (0x0042cc9b), which the guard entries >= 0x4800 on the old count expresses.
+- Unverified remainder: the label bookkeeping behind '_' beyond the pending test and the label limit, and the work of io_ParseSubstitution and txt_ParseRandomText. The entry limit fails when the incremented count is greater than 0x4800 (0x0042cc9b), which the guard entries >= 0x4800 on the old count expresses.
 - The C source of this function was not used for line references.
 - A line inside a comment that holds a quote is skipped and does not end the comment, even when it holds "*/" (0x0042c4a0 to 0x0042c4c2).

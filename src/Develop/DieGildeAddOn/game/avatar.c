@@ -962,7 +962,7 @@ int ls_LoadAvatarStates(void* file)
 	if (file == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&savedAvatarCount, 4, 1, file)) {
+	if (!ls_memread(&savedAvatarCount, 4, 1, file)) {
 		return 0;
 	}
 	if (savedAvatarCount != 32) {
@@ -972,10 +972,10 @@ int ls_LoadAvatarStates(void* file)
 		gm_PresetCharacterSlots[presetSlotIndex].state = 0xff;
 	}
 	for (avatarRecordIndex = 0; avatarRecordIndex < savedAvatarCount; avatarRecordIndex++) {
-		if (!ls_ReadVfsDataChecked(&avatarKey, 4, 1, file)) {
+		if (!ls_memread(&avatarKey, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&savedState, 1, 1, file)) {
+		if (!ls_memread(&savedState, 1, 1, file)) {
 			return 0;
 		}
 		for (presetSlotIndex = 0; presetSlotIndex < 32; presetSlotIndex++) {

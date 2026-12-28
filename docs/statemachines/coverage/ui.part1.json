@@ -47,7 +47,7 @@
     "reason": "Reads two fields of the tutorial state record (index 16 values 2 and 3) and turns the book pages forward or back. Changes no tutorial state."
   },
   {
-    "functions": ["d2_AppendPlaceholderMarkup"],
+    "functions": ["io_TextFake"],
     "verdict": "machine",
     "machine": "ui-d2-placeholder-markup-dispatch",
     "reason": "Primary source of ui-d2-placeholder-markup-dispatch."
@@ -64,17 +64,17 @@
     "reason": "Clipped 16-bit copy with three draw modes (copy, half-dark, palette remap); records the last drawn shape size. Native GOLD 0x0047ba50 checked."
   },
   {
-    "functions": ["d2_BlitRleShape16Clipped"],
+    "functions": ["shp_ShowShapeBit16Clipped"],
     "verdict": "stateless",
-    "reason": "Same as d2_BlitRleSprite with a per-pixel x counter in 0xf8a108 for left and right clipping; all those globals are reset at entry. Native GOLD 0x0047d200 checked."
+    "reason": "Same as shp_ShowShapeBit16 with a per-pixel x counter in 0xf8a108 for left and right clipping; all those globals are reset at entry. Native GOLD 0x0047d200 checked."
   },
   {
-    "functions": ["d2_BlitRleShapePal16"],
+    "functions": ["shp_ShowShapeBit8OnBit16"],
     "verdict": "lookup",
     "reason": "Switch over the draw mode (1 remap, 2 half-dark, 3 blend, default palette expand) inside one blit call; the scratch globals are reset at entry. Native GOLD 0x0047d700 checked."
   },
   {
-    "functions": ["d2_BlitShape"],
+    "functions": ["shp_ShowShape"],
     "verdict": "lookup",
     "reason": "Switch over the shape kind (0, 1, 2) that picks the blitter."
   },
@@ -341,7 +341,7 @@
     "reason": "Primary source of ui-d2-slider-input."
   },
   {
-    "functions": ["d2_HandleTalentLevelDialog"],
+    "functions": ["he_RunTalentStufe"],
     "verdict": "machine",
     "machine": "ui-d2-talent-level-dialog",
     "reason": "Primary source of ui-d2-talent-level-dialog."
@@ -369,7 +369,7 @@
     "reason": "One time setup of the map dialog elements."
   },
   {
-    "functions": ["d2_InitOverlayState"],
+    "functions": ["io_Open"],
     "verdict": "part-of",
     "machine": "ui-d2-display-counter-slots",
     "reason": "One time setup: sets all six d2_DisplayCounters keys to -1 (the machine's free state), resets d2_CursorStateId to 0 and the overlay slots to -1, and creates the overlay textures."

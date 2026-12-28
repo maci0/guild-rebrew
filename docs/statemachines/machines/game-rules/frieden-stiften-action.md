@@ -69,7 +69,7 @@ stateDiagram-v2
 | 7 | Pick first person | picked |  | Pick second person | The first person is chosen. The picker opens again for the second. |  | `d2_OpenTargetPicker` | `gm_HandleFriedenStiften:53` |
 | 8 | Pick second person | picker-cancelled |  | Returned | The player left the second picker. Nothing is spent. | `ret = 0` |  | `gm_HandleFriedenStiften:54` |
 | 9 | Pick second person | picked |  | Modal dialog open | Both persons are chosen. The player sees a confirmation form. |  | `d2_LoadForm` | `gm_HandleFriedenStiften:57` |
-| 10 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8. | `ap -= 3`<br>`result = 1` | `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `d2_ShowModalMessageBox` `he_PostEntityMessage` | `gm_HandleFriedenStiften:67` |
+| 10 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8. | `ap -= 3`<br>`result = 1` | `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `sv_MessageBox` `he_PostEntityMessage` | `gm_HandleFriedenStiften:67` |
 | 11 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleFriedenStiften:88` |
 | 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleFriedenStiften:92` |
 | 13 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleFriedenStiften:96` |
@@ -91,7 +91,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `is_local` | input | bool | 1 |  | Entity kind byte +2 equals 6 (local player). |
 | `ap` | input | int | 9 | 0..20 | Entity field +0x194, the action points the action spends. cm_RequestModifyHealth takes them off. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(entity, cost) is nonzero: the player has enough action points and nothing blocks the action. |
 | `result` | internal | int | 0 |  | Local result variable. |
 | `ret` | output | int | 0 |  | Return value. |
 | `first_found` | input | bool | 1 |  | NPC: request +0x214 resolves to the first person. |

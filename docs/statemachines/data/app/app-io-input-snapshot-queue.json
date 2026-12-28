@@ -5,24 +5,24 @@
   "parent": "app-io-input-frame-poll",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "A table of 32 mouse state records (0x4c bytes each, base 0x14ce980, pending flag at +0x48). io_UpdateMouseClickState appends a copy of the device-side state whenever a button, click, drag or wheel field differs from the last published copy. io_PopQueuedInputState hands the oldest record to the game once per frame. New records go behind the highest pending slot and slot 0 is never written, so at most 31 records wait.",
+  "summary": "A table of 32 mouse state records (0x4c bytes each, base 0x14ce980, pending flag at +0x48). ctr_MouseButtonEvent appends a copy of the device-side state whenever a button, click, drag or wheel field differs from the last published copy. ctr_Update hands the oldest record to the game once per frame. New records go behind the highest pending slot and slot 0 is never written, so at most 31 records wait.",
   "sources": [
     {
-      "function": "io_UpdateMouseClickState",
+      "function": "ctr_MouseButtonEvent",
       "module": "GOLDTL",
       "va": "0x00411b80",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_PopQueuedInputState",
+      "function": "ctr_Update",
       "module": "GOLDTL",
       "va": "0x00412630",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_PopQueuedInputState",
+      "function": "ctr_Update",
       "module": "GOLD",
       "va": "0x00411440",
       "basis": "source",
@@ -73,12 +73,12 @@
   "events": [
     {
       "id": "publish",
-      "label": "io_UpdateMouseClickState ends",
+      "label": "ctr_MouseButtonEvent ends",
       "doc": "The click detector finished an update and offers the resulting mouse state to the queue."
     },
     {
       "id": "pop",
-      "label": "io_PopQueuedInputState",
+      "label": "ctr_Update",
       "doc": "The frame loop takes the oldest queued mouse state and makes it the one the game reads."
     }
   ],
@@ -178,10 +178,10 @@
       "to": "empty",
       "event": "pop",
       "calls": [
-        "io_PollKeyboardInput"
+        "ctr_GetKeys"
       ],
       "doc": "No snapshot: the frame only gets its click, press and release edges cleared.",
-      "src": "io_PopQueuedInputState:63"
+      "src": "ctr_Update:63"
     },
     {
       "from": "queued",
@@ -192,10 +192,10 @@
         "lo++"
       ],
       "calls": [
-        "io_PollKeyboardInput"
+        "ctr_GetKeys"
       ],
       "doc": "The oldest record is copied into the published mouse state and its pending flag is cleared.",
-      "src": "io_PopQueuedInputState:21"
+      "src": "ctr_Update:21"
     },
     {
       "from": "full",
@@ -206,10 +206,10 @@
         "lo++"
       ],
       "calls": [
-        "io_PollKeyboardInput"
+        "ctr_GetKeys"
       ],
       "doc": "The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records.",
-      "src": "io_PopQueuedInputState:21"
+      "src": "ctr_Update:21"
     },
     {
       "from": "after-pop",
@@ -220,27 +220,27 @@
         "hi = 0"
       ],
       "doc": "The game has seen every waiting mouse state; that was the last record.",
-      "src": "io_PopQueuedInputState:38"
+      "src": "ctr_Update:38"
     },
     {
       "from": "after-pop",
       "to": "full",
       "guard": "hi == 31",
       "doc": "Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet.",
-      "src": "io_PopQueuedInputState:38"
+      "src": "ctr_Update:38"
     },
     {
       "from": "after-pop",
       "to": "queued",
       "doc": "More records wait for later frames.",
-      "src": "io_PopQueuedInputState:38"
+      "src": "ctr_Update:38"
     }
   ],
   "notes": [
-    "The append logic was read from the GoldTL bytes of io_UpdateMouseClickState, 0x411e7e to 0x411f80. It scans pending flags from slot 31 down, stores into the slot after the first pending one found, and into slot 1 when none is pending.",
+    "The append logic was read from the GoldTL bytes of ctr_MouseButtonEvent, 0x411e7e to 0x411f80. It scans pending flags from slot 31 down, stores into the slot after the first pending one found, and into slot 1 when none is pending.",
     "The compared fields are state indices 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16 and 17 (left released, held, drag, double click; right released, held, drag; middle released, held, drag; wheel up and down). Cursor movement alone queues nothing.",
-    "io_PopQueuedInputState copies indices 3 to 17 and the three shorts at +6, +8 and +10 (movement deltas). The cursor position is taken from the polled state only when CursorOsBypass is set.",
+    "ctr_Update copies indices 3 to 17 and the three shorts at +6, +8 and +10 (movement deltas). The cursor position is taken from the polled state only when CursorOsBypass is set.",
     "GOLD and GOLDDE have the same pop at 0x00411440 (table at 0x1467440).",
-    "If io_InputSuspended (0x6b5c90) is nonzero io_UpdateMouseClickState returns at once and nothing is queued or published."
+    "If io_InputSuspended (0x6b5c90) is nonzero ctr_MouseButtonEvent returns at once and nothing is queued or published."
   ]
 }

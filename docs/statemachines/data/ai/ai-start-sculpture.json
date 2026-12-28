@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite returns nonzero."
+      "doc": "amt_PssblGebaeudeBauen returns nonzero."
     },
     {
       "name": "price",
@@ -205,7 +205,7 @@
       "guard": "has_building && upgradable",
       "calls": [
         "gm_GetTypeProductValue",
-        "ai_PrepareBuildSite"
+        "amt_PssblGebaeudeBauen"
       ],
       "doc": "The building can grow one level. The upgrade costs 30% of the next type's value.",
       "src": "0x0048e850"
@@ -222,7 +222,7 @@
       "from": "c-have",
       "to": "c-new-site",
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "doc": "The actor has no such building and looks for a place to build one.",
@@ -233,7 +233,7 @@
       "to": "rejected",
       "guard": "!site_ok",
       "returns": "0",
-      "doc": "The monument cannot be enlarged, because ai_PrepareBuildSite finds no usable site. The plan is dropped for this turn.",
+      "doc": "The monument cannot be enlarged, because amt_PssblGebaeudeBauen finds no usable site. The plan is dropped for this turn.",
       "src": "0x0048e850"
     },
     {
@@ -272,7 +272,7 @@
       "to": "rejected",
       "guard": "!site_ok",
       "returns": "0",
-      "doc": "The monument cannot be built, because ai_PrepareBuildSite finds no usable site. The plan is dropped for this turn.",
+      "doc": "The monument cannot be built, because amt_PssblGebaeudeBauen finds no usable site. The plan is dropped for this turn.",
       "src": "0x0048e850"
     },
     {

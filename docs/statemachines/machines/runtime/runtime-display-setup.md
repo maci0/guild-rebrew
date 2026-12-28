@@ -57,15 +57,15 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No display yet | create |  | Window sized and centred | The player's saved settings are read and the window takes the configured resolution. | `ret = 0`<br>`mouse_mode = 0`<br>`screensaver_disabled = 0`<br>`runtime_torn_down = 0` | `io_LoadIniSettings` `SystemParametersInfoA` `AdjustWindowRectEx` `SetWindowPos` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:38` |
-| 1 | Window sized and centred | automatic | `!device_ok` | Setup failed | No Direct3D 8.1 device can be created, for example without a suitable graphics card. The failure text is reported and the base services are shut down at once. | `runtime_torn_down = 1` | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `ReportMessage` `d3_ClearDisplayAdapterList` `m_ShutdownAllocator` `ShutdownClientLogAndErrorHandler` | `main_CreateGameWindowAndDevice:88` |
+| 1 | Window sized and centred | automatic | `!device_ok` | Setup failed | No Direct3D 8.1 device can be created, for example without a suitable graphics card. The failure text is reported and the base services are shut down at once. | `runtime_torn_down = 1` | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `err_Inform` `d3_ClearDisplayAdapterList` `m_done_debug` `err_Close` | `main_CreateGameWindowAndDevice:88` |
 | 2 | Window sized and centred | automatic |  | Direct3D device created | A device exists for the wanted mode and the adapter list is no longer needed. |  | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `d3_ClearDisplayAdapterList` | `main_CreateGameWindowAndDevice:94` |
 | 3 | Direct3D device created | automatic | `!d3_ok` | Setup failed | The 3D engine cannot start on the device. The function returns 0 without tearing anything down. |  | `d3_Init` | `main_CreateGameWindowAndDevice:96` |
-| 4 | Direct3D device created | automatic |  | 3D engine started | The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own. |  | `d3_Init` `d3_CreateSceneCameras` `ShowCursor` | `main_CreateGameWindowAndDevice:98` |
-| 5 | 3D engine started | automatic | `windowed == 0 && !is_nt && screensaver_on` | Mouse set up | Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken. | `mouse_mode = 1`<br>`screensaver_disabled = 1` | `main_IsScreensaverActive` `main_SetScreensaverActive` `io_InitDirectInput` `io_SetMouseSensitivity` | `main_CreateGameWindowAndDevice:105` |
-| 6 | 3D engine started | automatic | `windowed == 0` | Mouse set up | Full screen: the mouse is opened with mode value 1 and sensitivity 0x50. | `mouse_mode = 1` | `io_InitDirectInput` `io_SetMouseSensitivity` | `main_CreateGameWindowAndDevice:108` |
-| 7 | 3D engine started | automatic |  | Mouse set up | Windowed: the mouse is opened with mode value 6, so other windows keep working. | `mouse_mode = 6` | `io_InitDirectInput` | `main_CreateGameWindowAndDevice:112` |
+| 4 | Direct3D device created | automatic |  | 3D engine started | The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own. |  | `d3_Init` `d3_temp_init` `ShowCursor` | `main_CreateGameWindowAndDevice:98` |
+| 5 | 3D engine started | automatic | `windowed == 0 && !is_nt && screensaver_on` | Mouse set up | Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken. | `mouse_mode = 1`<br>`screensaver_disabled = 1` | `main_IsScreensaverActive` `main_SetScreensaverActive` `ctr_Init` `ctr_SetMouseSpeed` | `main_CreateGameWindowAndDevice:105` |
+| 6 | 3D engine started | automatic | `windowed == 0` | Mouse set up | Full screen: the mouse is opened with mode value 1 and sensitivity 0x50. | `mouse_mode = 1` | `ctr_Init` `ctr_SetMouseSpeed` | `main_CreateGameWindowAndDevice:108` |
+| 7 | 3D engine started | automatic |  | Mouse set up | Windowed: the mouse is opened with mode value 6, so other windows keep working. | `mouse_mode = 6` | `ctr_Init` | `main_CreateGameWindowAndDevice:112` |
 | 8 | Mouse set up | automatic | `!d2_ok` | Setup failed | The interface graphics cannot be opened. The function returns 0. |  | `gm_ApplyGameSettings` `d3_ApplyGraphicsOptions` `d2_Open` | `main_CreateGameWindowAndDevice:124` |
-| 9 | Mouse set up | automatic |  | Interface open | The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height. | `ret = 1` | `gm_ApplyGameSettings` `d3_ApplyGraphicsOptions` `d2_Open` `d2_InitOverlayState` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:126` |
+| 9 | Mouse set up | automatic |  | Interface open | The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height. | `ret = 1` | `gm_ApplyGameSettings` `d3_ApplyGraphicsOptions` `d2_Open` `io_Open` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:126` |
 
 ## Events
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 | `d2_ok` | input | bool | 1 |  | d2_Open loads the interface graphics project for the configured language. |
 | `is_nt` | input | bool | 1 |  | main_IsWindowsNT: the game runs on an NT based Windows. |
 | `screensaver_on` | input | bool | 0 |  | The Windows screen saver is enabled (only asked on Windows 9x). |
-| `mouse_mode` | output | int | 0 | 0 = not set up, 1 = full screen mode value 1, sensitivity 0x50, 6 = windowed mode value 6 | Cooperative mode value given to io_InitDirectInput. |
+| `mouse_mode` | output | int | 0 | 0 = not set up, 1 = full screen mode value 1, sensitivity 0x50, 6 = windowed mode value 6 | Cooperative mode value given to ctr_Init. |
 | `screensaver_disabled` | output | bool | 0 |  | The game switched the screen saver off and remembers to restore it. |
 | `runtime_torn_down` | output | bool | 0 |  | Allocator and error handler were shut down by the failure path. |
 | `ret` | output | int | 0 |  | 1 when the game can start drawing. |

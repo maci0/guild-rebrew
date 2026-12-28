@@ -9,14 +9,14 @@
   "stateVar": "slot+0x74 mask 0x40",
   "sources": [
     {
-      "function": "d3_UpdateSceneObjectAnimCallback",
+      "function": "d3a_AdvanceObject",
       "module": "GOLDTL",
       "va": "0x00432480",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_AttachAnimationToContext",
+      "function": "d3a_Attach",
       "module": "GOLDTL",
       "va": "0x00434970",
       "basis": "source"
@@ -64,13 +64,13 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_SetNodePosition was called on the node at slot+0x30 in this update."
+      "doc": "d3_SetObjectPosition was called on the node at slot+0x30 in this update."
     }
   ],
   "events": [
     {
       "id": "attach",
-      "label": "d3_AttachAnimationToContext",
+      "label": "d3a_Attach",
       "doc": "A new animation is bound to the slot."
     },
     {
@@ -115,7 +115,7 @@
         "node = 0",
         "moved = 0"
       ],
-      "src": "d3_AttachAnimationToContext:44",
+      "src": "d3a_Attach:44",
       "doc": "A newly attached animation has no follow window."
     },
     {
@@ -140,9 +140,9 @@
         "moved = 1"
       ],
       "calls": [
-        "d3_LerpVec3",
-        "d3_TransformDirection",
-        "d3_SetNodePosition"
+        "vInterpolate",
+        "d3r_WorldNormal",
+        "d3_SetObjectPosition"
       ],
       "doc": "Playback entered the marked range. The node's current position (node+0x4c..0x54) is stored in slot+0x20..0x28 and the node is moved by the track point's offset from the start frame.",
       "src": "0x00432a86"
@@ -156,9 +156,9 @@
         "moved = 1"
       ],
       "calls": [
-        "d3_LerpVec3",
-        "d3_TransformDirection",
-        "d3_SetNodePosition"
+        "vInterpolate",
+        "d3r_WorldNormal",
+        "d3_SetObjectPosition"
       ],
       "src": "0x00432aa1",
       "doc": "Playback went back before the marked range, so the node is left alone for now."

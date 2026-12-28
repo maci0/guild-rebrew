@@ -8,7 +8,7 @@
     "functions": ["cm_ChkOfficeCandidateGold"],
     "verdict": "part-of",
     "machine": "amt-office-application",
-    "reason": "GOLD group check that accepts the office application command when amt_ValidateOfficeCandidate on its payload returns 0."
+    "reason": "GOLD group check that accepts the office application command when amt_ChkAmtsbewerbung on its payload returns 0."
   },
   {
     "functions": ["cm_CompleteAction0x0f"],
@@ -123,10 +123,10 @@
   {
     "functions": ["AttachObject"],
     "verdict": "stateless",
-    "reason": "Script command that maps d3_LeftHand, d3_RightHand or d3_Head to body slot 1, 2 or 3 and passes the model to ch_SetBodyAttachment."
+    "reason": "Script command that maps d3_LeftHand, d3_RightHand or d3_Head to body slot 1, 2 or 3 and passes the model to ch_AttachObject."
   },
   {
-    "functions": ["CameraFlight"],
+    "functions": ["ecmd_CameraFlight"],
     "verdict": "stateless",
     "reason": "Script command that starts a camera flight between two waypoints with the duration divided by 17 and logs an error when it cannot start."
   },
@@ -151,10 +151,10 @@
     "reason": "Forwards to CloseHandle."
   },
   {
-    "functions": ["CreateAnimationEvent"],
+    "functions": ["ch_SitDown"],
     "verdict": "part-of",
     "machine": "ch-animation-event",
-    "reason": "Allocates a character action of kind 0x2f with state 0, handler ch_RunAnimationEvent and the clip name at +0xf0."
+    "reason": "Allocates a character action of kind 0x2f with state 0, handler ch_SittingDown and the clip name at +0xf0."
   },
   {
     "functions": ["CreateCharacter"],
@@ -184,21 +184,21 @@
     "reason": "Script command that returns the first character in the active scene and context standing within range of the dummy or walking toward it with action 0x2d."
   },
   {
-    "functions": ["ExpandPathNode"],
+    "functions": ["pf_EvalFlds"],
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode:24-33) does the same, so the machine needs no finding."
+    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (pf_EvalFlds:24-33) does the same, so the machine needs no finding."
   },
   {
-    "functions": ["FindPath"],
+    "functions": ["pf_FindPath"],
     "verdict": "part-of",
     "machine": "grid-path-search",
     "reason": "Runs the forward or bidirectional search chosen by ch_PathUseForwardSearch and unrolls the returned chain into the caller's cell list."
   },
   {
-    "functions": ["FindScript"],
+    "functions": ["ecmd_FindScript"],
     "verdict": "stateless",
-    "reason": "Script command wrapper around evt_FindScriptByName."
+    "reason": "Script command wrapper around evt_FindScript."
   },
   {
     "functions": ["FindStraftatIndexById", "gm_CollectFrequentCrimeTargets"],
@@ -212,7 +212,7 @@
     "reason": "Script command that finds a character by name and logs an error when none exists."
   },
   {
-    "functions": ["GetTime"],
+    "functions": ["ecmd_GetTime"],
     "verdict": "stateless",
     "reason": "Returns gm_GameTicks times tb_TimerDelay."
   },
@@ -230,7 +230,7 @@
   {
     "functions": ["KillCharacter"],
     "verdict": "stateless",
-    "reason": "Script command wrapper around ch_DestroyCharacter."
+    "reason": "Script command wrapper around ch_Kill."
   },
   {
     "functions": ["KillCharacterAnimations"],
@@ -262,7 +262,7 @@
     "reason": "Script command that starts a flight animation of an object along up to five named waypoints and parks itself in the script's wait field +0xc60 while the camera flight runs or in single step mode."
   },
   {
-    "functions": ["PlayEntitySound"],
+    "functions": ["ecmd_playsound"],
     "verdict": "stateless",
     "reason": "Prepares the voice named at +0x130 of the command and plays it at the character's scene object with range 3000 inside a building floor, else 1000."
   },
@@ -293,7 +293,7 @@
     "reason": "Registers the script variables GILDE_SEASON, GILDE_DISASTER and GILDE_DAYTIME, bound to three fixed globals."
   },
   {
-    "functions": ["ReversePathLinks"],
+    "functions": ["pf_InvertPath"],
     "verdict": "part-of",
     "machine": "grid-path-search",
     "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 does the same walk."
@@ -335,11 +335,6 @@
     "reason": "Run handler of kind 0x66 that rolls accidents for 12 person slots per run along a random stride and reschedules every 30 minutes between 10:00 and 18:00."
   },
   {
-    "functions": ["SetBlocked"],
-    "verdict": "stateless",
-    "reason": "Script command that writes the blocked bit 0x04 of display flag byte +0x216 of a scene object; no reader of that bit was found."
-  },
-  {
     "functions": ["SetCharacterCamera"],
     "verdict": "stateless",
     "reason": "Script command that maps CLOSEUP, LEFT_SHOULDER, RIGHT_SHOULDER or EGO to camera view 0 to 3 of a character."
@@ -347,7 +342,7 @@
   {
     "functions": ["SetCharacterStepSample"],
     "verdict": "stateless",
-    "reason": "Copies the given name into ch_StepSampleName, the footstep sample used for characters."
+    "reason": "Copies the given name into ch_cur_stepsample, the footstep sample used for characters."
   },
   {
     "functions": ["SetCharacterToDummy"],
@@ -375,12 +370,12 @@
     "reason": "Script command that stores an emitter's random velocity vector scaled by 0.01 after checking the handle."
   },
   {
-    "functions": ["SetFogSet"],
+    "functions": ["ecmd_SetFogSet"],
     "verdict": "stateless",
     "reason": "Script command that blends between two fog sets by a percentage clamped to 0..100."
   },
   {
-    "functions": ["SetLightSet"],
+    "functions": ["ecmd_SetLightSet"],
     "verdict": "stateless",
     "reason": "Script command that applies a scene lighting preset at full weight."
   },
@@ -391,16 +386,10 @@
     "reason": "Script command that sets or clears flag 0x200 at +0x8c, the force flag that ch_Updatelowpoly tests."
   },
   {
-    "functions": ["SetNoTextures"],
+    "functions": ["ecmd_NoTextures"],
     "verdict": "part-of",
     "machine": "d3-debug-camera-hotkeys",
     "reason": "Script command that writes d3_NoTextures, the flag the debug camera hotkeys toggle."
-  },
-  {
-    "functions": ["SetTransient"],
-    "verdict": "part-of",
-    "machine": "d3-building-slot-visibility",
-    "reason": "Script command that writes bits 0..1 of display flag byte +0x216 of a scene object; a value of 1 keeps the node visible in building slot hiding."
   },
   {
     "functions": ["ShowPersonTooltip"],
@@ -429,7 +418,7 @@
     "functions": ["StopCharacter"],
     "verdict": "part-of",
     "machine": "ch-action-entry-lifecycle",
-    "reason": "Script command that empties a character's action queue with ch_CancelActionQueue."
+    "reason": "Script command that empties a character's action queue with ch_Abort."
   },
   {
     "functions": ["StopScript"],
@@ -449,7 +438,7 @@
     "reason": "Left-hand twin of TakeObject that parks itself in +0xc60 while the take runs."
   },
   {
-    "functions": ["UsingGate"],
+    "functions": ["ch_UsingGate"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Handler of character action kind 52: unless already in the target room, inserts a walk to the exit door, fade out, room change (0x33) and fade in, then removes itself."
@@ -615,19 +604,19 @@
     "reason": "Decides in state 2 whether a guest accepts: refuses its own patrol target, else accepts when favor plus 2.5 per rank difference reaches a random value below 75."
   },
   {
-    "functions": ["ai_CheckLaw0x07"],
+    "functions": ["aig_eval_Pachtpreise"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law check callback of law 7 reached through ai_CheckLawActionPredicate: proposes a value 1..4 from the character's factor when it differs from the current one."
   },
   {
-    "functions": ["ai_CheckLaw0x15"],
+    "functions": ["aig_eval_Verpruegeln"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law check callback of law 0x15 reached through ai_CheckLawActionPredicate: proposes switching the law on or off from skill 3 against the town average and the character's weighted drives."
   },
   {
-    "functions": ["ai_CheckLaw0x1a"],
+    "functions": ["aig_eval_Entfuehrung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law check callback of law 0x1a, like law 0x15 but on skill 2 with factor 1.3 for stat range 11 and 0.9 otherwise."
@@ -681,25 +670,25 @@
     "reason": "Fills a price calculation for one of 0x25 recipes: season price over base value for each good, the best, worst and average ratio."
   },
   {
-    "functions": ["ai_EvalSteuernLaw0f"],
+    "functions": ["aig_eval_Amtseinkommen"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xf check callback (gm_LawEntries +0x20, run by ai_CheckLawActionPredicate): after day 4 picks level 0..4 from the town treasury against office salaries and proposes one step toward it when 2 or more away."
   },
   {
-    "functions": ["ai_EvalStrafrechtLaw13"],
+    "functions": ["aig_eval_Drohung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x13 check callback: proposes switching the law on or off from skill 4 times 0.8 against the town average and the character's weighted drives."
   },
   {
-    "functions": ["ai_EvalStrafrechtLaw17"],
+    "functions": ["aig_eval_Diebstahl"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x17 check callback: on/off proposal from skill 2, factor 1.3 for stat range 11 and 0.9 otherwise, against the weighted drives."
   },
   {
-    "functions": ["ai_EvalStrafrechtLaw19"],
+    "functions": ["aig_eval_Raeubertum"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x19 check callback: on/off proposal from skill 3, factor 1.3 for stat range 12 and 0.9 otherwise, with the drive comparisons reversed."
@@ -711,43 +700,43 @@
     "reason": "Law 0x1b check callback: on/off proposal from skill 2, factor 1.4 for stat range 13 and 0.9 otherwise, against the weighted drives."
   },
   {
-    "functions": ["ai_EvaluateBuildingCostLaw"],
+    "functions": ["aig_eval_Baupreise"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 6 check callback: proposes level min(4, (float +0xac - 2) * 5) when it differs from the current value."
   },
   {
-    "functions": ["ai_EvaluateConfessionLaw"],
+    "functions": ["aig_eval_Stadtglauben"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 2 check callback: proposes value 0, 1 or 2 from the character's faith byte +0xc and float +0x1d0 (below 0.4 or above 0.8) against the current value."
   },
   {
-    "functions": ["ai_EvaluateLaw0x00"],
+    "functions": ["aig_eval_RechtsprechungHaerte"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0 check callback: compares the character's crime severity sum with a skill 4 based tolerance and proposes raising or lowering the law by 1..3 levels, or 4 above ratio 1.4."
   },
   {
-    "functions": ["ai_EvaluateLaw0x01"],
+    "functions": ["aig_eval_Folter"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 1 check callback: on/off proposal from crime severity against skill 4 and age, else from the favor of office holder type 0x11."
   },
   {
-    "functions": ["ai_EvaluateLaw0x03"],
+    "functions": ["aig_eval_Pamphlete"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 3 check callback: on/off proposal from skill 4, factor 1.1 for stat range 7 and 0.9 for 11 or 12, against the weighted drives."
   },
   {
-    "functions": ["ai_EvaluateLaw0x04"],
+    "functions": ["aig_eval_Beleidigung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 4 check callback: on/off proposal from skill 3 times 1.1 against the weighted drives."
   },
   {
-    "functions": ["ai_EvaluateLaw0x05"],
+    "functions": ["aig_eval_Mietpreise"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 5 check callback: proposes level min(4, (3 - mood) * 5), capped at 1 for stat ranges 8 and 9, when it differs from the current value."
@@ -759,61 +748,61 @@
     "reason": "Law 8 check callback: when a building of type 0x4b..0x4d exists, proposes on or off depending on the character's class byte +2 and whether it owns one."
   },
   {
-    "functions": ["ai_EvaluateLaw0x0b"],
+    "functions": ["aig_eval_Kirchenzehnt"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xb check callback: maps mood onto the law's range and proposes a raise for stat range 7 or a cut otherwise."
   },
   {
-    "functions": ["ai_EvaluateLaw0x0c"],
+    "functions": ["aig_eval_Zoll"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xc check callback: after day 4 pushes the value near the minimum for stat range 8 or near the maximum otherwise."
   },
   {
-    "functions": ["ai_EvaluateLaw0x0d"],
+    "functions": ["aig_eval_Erbschaftsteuer"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xd check callback: maps (3 - mood) times float +0x1c / 700 onto the law's range and proposes it when more than 3 away."
   },
   {
-    "functions": ["ai_EvaluateLaw0x0e"],
+    "functions": ["aig_eval_Wucherzinssatz"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0xe check callback: after day 4 pushes the value near the maximum for stat range 9 or near the minimum otherwise."
   },
   {
-    "functions": ["ai_EvaluateLaw0x10"],
+    "functions": ["aig_eval_Bestechung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x10 check callback: on/off proposal from the larger of drives +0xd0 and +0xdc, weighted by stat range, against threshold 0.5."
   },
   {
-    "functions": ["ai_EvaluateLaw0x11"],
+    "functions": ["aig_eval_Parfuems"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x11 check callback: on/off proposal from drive +0x100, factor 1.5 for stat ranges 5 and 6 and 0.9 for 7, against threshold 0.5."
   },
   {
-    "functions": ["ai_EvaluateLaw0x12"],
+    "functions": ["aig_eval_Traenke"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x12 check callback with the same body as law 0x11 on law entry 0x12."
   },
   {
-    "functions": ["ai_EvaluateLaw0x14"],
+    "functions": ["aig_eval_Duell"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x14 check callback: on/off proposal from skill 3 times 1.1 against the weighted drives."
   },
   {
-    "functions": ["ai_EvaluateLaw0x16"],
+    "functions": ["aig_eval_Erpressung"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x16 check callback: on/off proposal from skill 4, factor 1.1 for stat ranges 11 and 12 and 0.9 otherwise."
   },
   {
-    "functions": ["ai_EvaluateLaw0x18"],
+    "functions": ["aig_eval_Sabotage"],
     "verdict": "part-of",
     "machine": "ai-select-privilege-action",
     "reason": "Law 0x18 check callback: on/off proposal from skill 2, times 1.1 for stat ranges 11 and 12."
@@ -870,7 +859,7 @@
     "functions": ["ai_FindPathFromNearestWalkable"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
-    "reason": "When no start cell is given, picks the road cell (type 6 or 0xb) nearest to x,y, then runs FindPath from it with a 0x400 node buffer. Native GOLDTL 0x004bdbe0 checked: matches the C."
+    "reason": "When no start cell is given, picks the road cell (type 6 or 0xb) nearest to x,y, then runs pf_FindPath from it with a 0x400 node buffer. Native GOLDTL 0x004bdbe0 checked: matches the C."
   },
   {
     "functions": ["ai_InitContextAndGoodsLists"],
@@ -938,7 +927,7 @@
     "reason": "Plans purchases for requests without flags 0x20 and 0x200 whose stock is below a quarter of capacity and whose season price is under 80 percent of base, choosing the market when the town holds 5 or more spare."
   },
   {
-    "functions": ["ai_PrepareBuildSite"],
+    "functions": ["amt_PssblGebaeudeBauen"],
     "verdict": "part-of",
     "machine": "ai-start-betrieb-bauen",
     "reason": "Supplies site_ok: checks the build privilege or gm_CanBuildBuildingType for the requested building type and, when asked, picks a site and fills a build request (type 0xc)."
@@ -1010,7 +999,7 @@
     "reason": "For a Meister with bit 1 of +0x1b4, sends a kind 0x10 repair message due in 10 minutes for each building object whose condition +0x12 is below a random 40..71."
   },
   {
-    "functions": ["ai_RequestBuyGood"],
+    "functions": ["aip_ExecDunkleEcke"],
     "verdict": "part-of",
     "machine": "ai-run-dunkle-ecke",
     "reason": "Buys a crime evidence piece offered in room 0x120 object 0x12c of the target building: sends trade code 'buy ', links the evidence to the actor and pays the owner."

@@ -5,11 +5,11 @@
   "parent": "runtime-vfs-dir-node-lifecycle",
   "subsystem": "runtime",
   "kind": "fsm",
-  "summary": "When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or an archive member. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive ranking before its kept archive number can take it back.",
+  "summary": "When the same file name is offered more than once, vfs_IAddFile decides which copy the game will read: the loose file on disk or an archive member. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive ranking before its kept archive number can take it back.",
   "stateVar": "entry.source",
   "sources": [
     {
-      "function": "vfs_AddFile",
+      "function": "vfs_IAddFile",
       "module": "GOLDTL",
       "va": "0x0042e740",
       "status": "RELOC",
@@ -59,7 +59,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "vfs_MakeDirs could create the folders of the path. It runs for a new name and for an archive member, not for a loose file."
+      "doc": "vfs_ICreateDirectories could create the folders of the path. It runs for a new name and for an archive member, not for a loose file."
     },
     {
       "name": "date",
@@ -86,7 +86,7 @@
   "events": [
     {
       "id": "add",
-      "label": "vfs_AddFile(name, dir, source, pos, num, archive, date)",
+      "label": "vfs_IAddFile(name, dir, source, pos, num, archive, date)",
       "doc": "The scan offers one more copy of this file name."
     },
     {
@@ -241,7 +241,7 @@
       "event": "open-write",
       "guard": "!dirs_ok",
       "calls": [
-        "vfs_MakeDirs"
+        "vfs_ICreateDirectories"
       ],
       "doc": "A missing folder cannot be created. vfs_Tfopen returns 0 and no entry is added.",
       "src": "0x00430412"
@@ -256,8 +256,8 @@
         "replaced = 1"
       ],
       "calls": [
-        "vfs_MakeDirs",
-        "vfs_AddFilePath"
+        "vfs_ICreateDirectories",
+        "vfs_IAddFileAndDir"
       ],
       "doc": "The game writes a new file. Missing folders are created and the name is entered with the date 0xffffffff.",
       "src": "0x00430438"
@@ -279,7 +279,7 @@
       "event": "open-write",
       "guard": "!dirs_ok",
       "calls": [
-        "vfs_MakeDirs"
+        "vfs_ICreateDirectories"
       ],
       "doc": "A missing folder cannot be created. vfs_Tfopen returns 0 and the archive member stays in use.",
       "src": "0x00430412"
@@ -293,7 +293,7 @@
         "replaced = 1"
       ],
       "calls": [
-        "vfs_MakeDirs"
+        "vfs_ICreateDirectories"
       ],
       "doc": "The game writes a file that so far only existed inside an archive. Missing folders are created and the entry is redirected to the new file on disk: date 0xffffffff, source and position 0. The archive number and the entry count stay as they were.",
       "src": "0x0043047b"

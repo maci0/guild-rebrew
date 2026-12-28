@@ -116,12 +116,12 @@
         "count++"
       ],
       "calls": [
-        "d2_ReadBmp24Dimensions",
-        "d2_LoadBmp24Surface",
+        "gfx_GetBMP24Size",
+        "gfx_LoadBMP24",
         "shp_CreateSpriteFromSurface",
-        "d2_AppendShapeToBank",
-        "m_FreeTracked",
-        "d2_ReleaseSurface"
+        "shp_AddShapeToBank",
+        "m_free_debug",
+        "gfx_KillSurface"
       ],
       "doc": "Only when the BMP loads and a sprite is created. The entry name is the file name without extension.",
       "src": "sim_LoadBmpShape:20"
@@ -134,7 +134,7 @@
         "count = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The count global is not reset by this function, the model zeroes it for display.",
       "src": "gm_FreeHeadIconTable:3"

@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(entity, 2) is nonzero: the player has at least 2 action points (entity +0x194). Otherwise it shows text 0x74 in a message box."
+      "doc": "sv_CompareSpielerAps(entity, 2) is nonzero: the player has at least 2 action points (entity +0x194). Otherwise it shows text 0x74 in a message box."
     },
     {
       "name": "result",
@@ -160,7 +160,7 @@
       "actions": [
         "ret = 0x20"
       ],
-      "doc": "The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege:54, ai_ExecuteAmtAction:64).",
+      "doc": "The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (aimp_ExecActivePrivs:54, ai_ExecuteAmtAction:64).",
       "src": "gm_HandleDrainTargetAP:14"
     },
     {
@@ -199,7 +199,7 @@
         "gm_LookupEntityRecordById",
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "The AI person spends 2 points, the victim loses 3 and the privilege is marked used. A victim who is a player character (kind 6 or 7) also gets message 0x1dda. Code 0x10 tells the AI caller the action was carried out.",
@@ -213,8 +213,8 @@
         "ret = 0x81"
       ],
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player already used this privilege. A message box (text 0x1ce0, 'You have already used this privilege here...') says so.",
       "src": "gm_HandleDrainTargetAP:35"
@@ -223,7 +223,7 @@
       "from": "branch",
       "to": "picker",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is shown the list of persons to choose a victim.",
@@ -245,7 +245,7 @@
       "event": "picked",
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "A victim is chosen. The player sees a confirmation form.",
@@ -262,13 +262,13 @@
         "result = 0x81"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox",
+        "io_sprintf",
+        "sv_MessageBox",
         "he_PostEntityMessage"
       ],
       "doc": "The player confirms: 2 points are spent, the victim loses 3 and the privilege is marked used. The game waits for the flag change command, shows result box 0x1dd9 and, when the victim is a player character (kind 6 or 7), posts message 0x1dda to the victim.",
@@ -280,8 +280,8 @@
       "event": "ok",
       "guard": "!blocker_ok",
       "calls": [
-        "d2_CheckActionBlocker",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerAps",
+        "sv_MessageBox"
       ],
       "doc": "The player confirms with fewer than 2 action points: message 0x74 says so, nothing is spent and the form stays open.",
       "src": "gm_HandleDrainTargetAP:59"
@@ -291,14 +291,14 @@
       "to": "closed",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "gm_HandleDrainTargetAP:84"
+      "src": "gm_HandleDrainTargetAP:76"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleDrainTargetAP:88"
+      "src": "gm_HandleDrainTargetAP:80"
     },
     {
       "from": "closed",
@@ -310,11 +310,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
-      "src": "gm_HandleDrainTargetAP:92"
+      "src": "gm_HandleDrainTargetAP:84"
     }
   ],
   "notes": [
-    "Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien:175-185), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien:134-150). Result 2 (cancel) leaves the panel unchanged.",
+    "Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien:173-183), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien:132-148). Result 2 (cancel) leaves the panel unchanged.",
     "Texts used (game's text data): 0x1dd7 asks whom to interrogate, 0x1dd8 is the confirmation dialog with the cost, 0x1dd9 tells the actor the target lost the points, 0x1dda tells the target 'You are being interrogated!' and that it cost him points."
   ]
 }

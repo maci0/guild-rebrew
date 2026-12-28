@@ -20,7 +20,7 @@
       "basis": "source"
     },
     {
-      "function": "RunBidirectionalPathSearch",
+      "function": "pf_DoFindPath",
       "module": "GOLDTL",
       "va": "0x004214c0",
       "basis": "source"
@@ -82,7 +82,7 @@
     {
       "id": "grid-path-search",
       "label": "Grid path search",
-      "doc": "RunBidirectionalPathSearch finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.",
+      "doc": "pf_DoFindPath finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.",
       "machine": "grid-path-search"
     },
     {

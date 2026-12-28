@@ -6,17 +6,17 @@
   "subsystem": "engine3d",
   "kind": "fsm",
   "summary": "The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch and after every scene load, depending on whether the scene has a floor. Engine shutdown frees it.",
-  "stateVar": "d3_InteriorSupermap",
+  "stateVar": "shadow_supermap",
   "sources": [
     {
-      "function": "d3_SelectSceneContext",
+      "function": "d3_SelectUniverse",
       "module": "GOLDTL",
       "va": "0x004432d0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_InitUniverse",
+      "function": "d3_InflateUniverse",
       "module": "GOLDTL",
       "va": "0x0043aa30",
       "status": "RELOC",
@@ -50,18 +50,18 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_UniverseStateFlags ends at 0 in d3_InitUniverse."
+      "doc": "d3_UniverseStateFlags ends at 0 in d3_InflateUniverse."
     }
   ],
   "events": [
     {
       "id": "context-switch",
       "label": "non-quiet context switch",
-      "doc": "d3_SelectSceneContext reached the supermap phase."
+      "doc": "d3_SelectUniverse reached the supermap phase."
     },
     {
       "id": "init-universe",
-      "label": "d3_InitUniverse(flags)",
+      "label": "d3_InflateUniverse(flags)",
       "doc": "The current scene's released runtime data is rebuilt, which also decides whether the interior needs its walk map."
     },
     {
@@ -72,7 +72,7 @@
     {
       "id": "release-cache",
       "label": "d3s_ReleaseCache",
-      "doc": "The shadow cache is released, called by d3_Shutdown."
+      "doc": "The shadow cache is released, called by d3_Close."
     }
   ],
   "initial": "absent",
@@ -81,12 +81,12 @@
       "id": "absent",
       "label": "No supermap",
       "value": "0",
-      "doc": "d3_InteriorSupermap is 0."
+      "doc": "shadow_supermap is 0."
     },
     {
       "id": "present",
       "label": "Supermap allocated",
-      "doc": "d3_InteriorSupermap points at a map."
+      "doc": "shadow_supermap points at a map."
     }
   ],
   "transitions": [
@@ -96,18 +96,18 @@
       "event": "context-switch",
       "guard": "!has_floor",
       "calls": [
-        "d3sm_CreateMap",
-        "d3_TraverseSceneObjects"
+        "d3sm_Create",
+        "d3_EnumObjectsUniverseNoUserData"
       ],
-      "doc": "d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState.",
-      "src": "d3_SelectSceneContext:297"
+      "doc": "d3sm_Create(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3s_Invalidate.",
+      "src": "d3_SelectUniverse:296"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "context-switch",
       "doc": "The new scene has terrain and there was no interior shadow map, so nothing is needed.",
-      "src": "d3_SelectSceneContext:301"
+      "src": "d3_SelectUniverse:300"
     },
     {
       "from": "present",
@@ -115,10 +115,10 @@
       "event": "context-switch",
       "guard": "!has_floor",
       "calls": [
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
-      "src": "d3_SelectSceneContext:294"
+      "src": "d3_SelectUniverse:293"
     },
     {
       "from": "present",
@@ -128,7 +128,7 @@
         "d3sm_Destroy"
       ],
       "doc": "The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed.",
-      "src": "d3_SelectSceneContext:302"
+      "src": "d3_SelectUniverse:301"
     },
     {
       "from": "present",
@@ -136,10 +136,10 @@
       "event": "init-universe",
       "guard": "flags_clear && !has_floor",
       "calls": [
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "doc": "A background scene was made live again and it is an indoor scene, so its shadow map is recomputed.",
-      "src": "d3_InitUniverse:30"
+      "src": "d3_InflateUniverse:30"
     },
     {
       "from": "absent",
@@ -147,9 +147,9 @@
       "event": "scene-load",
       "guard": "!has_floor",
       "calls": [
-        "d3sm_CreateMap"
+        "d3sm_Create"
       ],
-      "doc": "The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here.",
+      "doc": "The loaded scene has no floor. d3sm_Create(0, -d3_ShadowSupermapDepth, 1); no d3s_Invalidate pass here.",
       "src": "d3_LoadScene:170"
     },
     {
@@ -165,7 +165,7 @@
       "event": "scene-load",
       "guard": "!has_floor",
       "calls": [
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "doc": "The loaded scene has no floor; the existing map is rebuilt.",
       "src": "d3_LoadScene:167"
@@ -192,6 +192,6 @@
     }
   ],
   "notes": [
-    "GOLD keeps the same test in d3_InitUniverse with d3_InteriorSupermap and d3sm_Rebuild (d3_InitUniverse:30)."
+    "GOLD keeps the same test in d3_InflateUniverse with shadow_supermap and d3sm_Update (d3_InflateUniverse:30)."
   ]
 }

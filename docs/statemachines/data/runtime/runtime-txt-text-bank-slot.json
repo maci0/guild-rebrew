@@ -27,13 +27,13 @@
       "basis": "source"
     },
     {
-      "function": "txt_ReleaseTextBank",
+      "function": "io_FreeTextFile",
       "module": "GOLDDETL",
       "va": "0x00427610",
       "basis": "source"
     },
     {
-      "function": "txt_ReleaseTextBanks",
+      "function": "io_CloseText",
       "module": "GOLDTL",
       "va": "0x0042d5f0",
       "basis": "source"
@@ -82,7 +82,7 @@
     },
     {
       "id": "release",
-      "label": "txt_ReleaseTextBank(name)",
+      "label": "io_FreeTextFile(name)",
       "doc": "Free the string buffer of a bank found by name; txt_ResetHistoryTextBanks calls it for every history bank."
     },
     {
@@ -92,7 +92,7 @@
     },
     {
       "id": "release-all",
-      "label": "txt_ReleaseTextBanks()",
+      "label": "io_CloseText()",
       "doc": "Shutdown of the game modules (main_ShutdownGameModules)."
     }
   ],
@@ -124,10 +124,10 @@
         "sprintf",
         "vfs_Tfopen",
         "vfs_fseek",
-        "vfs_ReadData",
+        "vfs_fread",
         "m_alloc",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The name is copied in, the header (count, first id, last id), the offset table, the 0x50 byte records, the variant kinds and the string block are read, and txt_TextEntries is pointed into the new buffer. txt_EntryCount becomes last id + 1 when the last id exceeds txt_EntryCount + 1.",
       "src": "txt_loadTextFile:49"
@@ -139,7 +139,7 @@
       "guard": "free_slot && !file_ok",
       "calls": [
         "vfs_Tfopen",
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "The file cannot be opened: \"Could not open textfile:<path>\" is reported and 0 is returned before the name is stored.",
       "src": "txt_loadTextFile:40"
@@ -149,22 +149,22 @@
       "to": "released",
       "event": "release",
       "calls": [
-        "txt_FindTextBank",
-        "m_FreeTracked"
+        "io_GetTextFile",
+        "m_free_debug"
       ],
       "doc": "The string buffer is freed and the pointer cleared; the rest of the slot is left as is.",
-      "src": "txt_ReleaseTextBank:10"
+      "src": "io_FreeTextFile:10"
     },
     {
       "from": "released",
       "to": "released",
       "event": "release",
       "calls": [
-        "txt_FindTextBank",
-        "m_FreeTracked"
+        "io_GetTextFile",
+        "m_free_debug"
       ],
-      "doc": "Releasing an already released bank passes the null buffer to m_FreeTracked again and changes nothing.",
-      "src": "txt_ReleaseTextBank:8"
+      "doc": "Releasing an already released bank passes the null buffer to m_free_debug again and changes nothing.",
+      "src": "io_FreeTextFile:8"
     },
     {
       "from": "released",
@@ -172,14 +172,14 @@
       "event": "reload",
       "guard": "file_ok",
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "sprintf",
         "vfs_Tfopen",
         "vfs_fseek",
-        "vfs_ReadData",
+        "vfs_fread",
         "m_alloc",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "The bank is read again from textbin_german\\<name>.res, whatever the configured language, and txt_TextEntries is pointed into a new buffer.",
       "src": "txt_ReloadTextFile:15"
@@ -190,7 +190,7 @@
       "event": "reload",
       "guard": "!file_ok",
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "sprintf",
         "vfs_Tfopen"
       ],
@@ -203,14 +203,14 @@
       "event": "reload",
       "guard": "file_ok",
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "sprintf",
         "vfs_Tfopen",
         "vfs_fseek",
-        "vfs_ReadData",
+        "vfs_fread",
         "m_alloc",
-        "CloseVfsStream",
-        "m_FreeTracked"
+        "vfs_fclose",
+        "m_free_debug"
       ],
       "doc": "A reload of a bank that still has its buffer allocates a new buffer without freeing the old one.",
       "src": "txt_ReloadTextFile:44"
@@ -220,22 +220,22 @@
       "to": "free",
       "event": "release-all",
       "calls": [
-        "m_FreeTracked",
+        "m_free_debug",
         "memset"
       ],
       "doc": "The buffer is freed and the whole 0x74 byte slot is cleared.",
-      "src": "txt_ReleaseTextBanks:6"
+      "src": "io_CloseText:6"
     },
     {
       "from": "released",
       "to": "released",
       "event": "release-all",
       "doc": "Slots without a buffer are skipped, so a released bank keeps its name after the final cleanup.",
-      "src": "txt_ReleaseTextBanks:6"
+      "src": "io_CloseText:6"
     }
   ],
   "notes": [
-    "txt_FindTextBank (txt_FindTextBank:1) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).",
+    "io_GetTextFile (io_GetTextFile:1) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).",
     "txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine:20).",
     "txt_LoadTextFileDefinition collects at most 0x80 #include names and stops at the first bank that fails to load, returning 0.",
     "txt_ReloadTextFile always uses the \"german\" folder (native string confirmed at GOLDTL 0x0042d6ef); txt_loadTextFile uses main_IniLanguage. The GOLD loader txt_LoadTextPointerTable also uses \"german\".",

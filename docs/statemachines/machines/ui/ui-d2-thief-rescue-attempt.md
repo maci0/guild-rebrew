@@ -43,7 +43,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog function has not been called. Nothing of it is on screen. |  |
-| Confirmation box |  | normal | Text 0x3fea with the cost, d2_ShowModalMessageBox flags 0x11. |  |
+| Confirmation box |  | normal | Text 0x3fea with the cost, sv_MessageBox flags 0x11. |  |
 | Action point check |  | choice | The game checks whether the player can afford the action point cost of the attempt. |  |
 | Skill roll |  | choice | One random roll against the skill based chance decides the attempt. |  |
 | Captive freed |  | final | The captive is free and walks home. Both sides receive a message and the interior view closes. |  |
@@ -54,9 +54,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | attempt |  | Confirmation box | The player asks to break out. A yes/no box states the cost of the attempt. | `outcome = 0` | `d2_SetOverlayAnimation` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_AttemptThiefRescue:16` |
+| 0 | Not running | attempt |  | Confirmation box | The player asks to break out. A yes/no box states the cost of the attempt. | `outcome = 0` | `d2_SetOverlayAnimation` `io_sprintf` `sv_MessageBox` | `d2_AttemptThiefRescue:16` |
 | 1 | Confirmation box | no |  | Not attempted | The player answers no, so nothing is attempted. | `outcome = 3` | `d3_EndCameraAndUiMode` | `d2_AttemptThiefRescue:18` |
-| 2 | Confirmation box | yes |  | Action point check | The player answers yes and the cost check follows. |  | `d2_CheckActionBlocker` | `d2_AttemptThiefRescue:21` |
+| 2 | Confirmation box | yes |  | Action point check | The player answers yes and the cost check follows. |  | `sv_CompareSpielerAps` | `d2_AttemptThiefRescue:21` |
 | 3 | Action point check | automatic | `!points_ok` | Not attempted | The player lacks the action points for the attempt, so it is dropped without a roll. | `outcome = 3` | `d3_EndCameraAndUiMode` | `d2_AttemptThiefRescue:21` |
 | 4 | Action point check | automatic |  | Skill roll | The player can pay the action points. cm_RequestModifyHealth(player, -cost) is sent before the breakout roll, so the cost is paid on failure too. |  | `gm_GetEntitySkill` `cm_RequestModifyHealth` `gm_RandomFloat01` | `d2_AttemptThiefRescue:28` |
 | 5 | Skill roll | automatic | `roll_wins` | Captive freed | The breakout works: the player's character is free and walks home. Field +0x65 of the building (the prisoner) is set to -1, the character is unblocked and the type 0x3d action (kidnapping) ends. The player gets message 0x3feb, the owner of the building 0x3fed. | `outcome = 1` | `cm_RequestChangeAttribute` `cm_SendBlockCharacter` `ch_StartMovement` `he_StartHandlungSearch` `cm_SendSetHE` `he_PostEntityMessage` `d3_EndCameraAndUiMode` | `d2_AttemptThiefRescue:29` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `points_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, cost) is nonzero. cost is byte +0x1b1 (rounds the character is still held) times 2. |
+| `points_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, cost) is nonzero. cost is byte +0x1b1 (rounds the character is still held) times 2. |
 | `roll_wins` | input | bool | 0 |  | gm_RandomFloat01() < (skill 4 + skill 3 + skill 2) * 0.2 + 0.15. |
 | `outcome` | output | int | 0 | 0 = none, 1 = freed, 2 = failed, 3 = not attempted | How the breakout ended: the captive was freed, the attempt failed, or it was not tried at all. |
 

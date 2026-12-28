@@ -46,7 +46,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  | `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartCourtTrial:17` |
-| 1 | Record filled, action_state 0 | create | `same_accuser_trial` | -1 Cancel requested | The same accuser already has a case at this court; the game refuses a second one and informs the accuser. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartCourtTrial:27` |
+| 1 | Record filled, action_state 0 | create | `same_accuser_trial` | -1 Cancel requested | The same accuser already has a case at this court; the game refuses a second one and informs the accuser. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartCourtTrial:27` |
 | 2 | Record filled, action_state 0 | create | `later_trial_exists` | 0 Requested: trial scheduled | Other trials are already booked at this court, so this one is scheduled one day after the latest. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours. | `queued_behind = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial:37` |
 | 3 | Record filled, action_state 0 | create |  | 0 Requested: trial scheduled | The court is free: the trial keeps its default date of tomorrow at hour 10. | `requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial:42` |
 
@@ -74,5 +74,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Create handler registered for action kind 0x2c; the per-step handler is he_RunAction0x2c, which owns the states after this decision.
+- Create handler registered for action kind 0x2c; the per-step handler is he_RunProzess, which owns the states after this decision.
 - The scan visits records in slot order and returns on the first same-accuser hit, so a stamp push from an earlier record can precede the rejection. The model checks the rejection first.

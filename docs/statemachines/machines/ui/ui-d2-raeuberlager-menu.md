@@ -52,8 +52,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Scene setup | The player enters the Raeuberlager (robber camp) main room. | `opened = 0`<br>`sword_visible = -1` | `d2_ClearStatusTextSlots` | `d2_RunRaeuberlagerMenu:20` |
-| 1 | Scene setup | automatic | `sword_found` | Menu loop | The sword object exists in the scene, so it is shown for a level 2 camp and hidden for a level 1 camp. | `sword_visible = level_ge_2` | `d3_FindSceneObject` `d3_SetSubtreeVisible` | `d2_RunRaeuberlagerMenu:22` |
-| 2 | Scene setup | automatic |  | Menu loop | The scene has no sword object, so nothing is changed. |  | `d3_FindSceneObject` | `d2_RunRaeuberlagerMenu:34` |
+| 1 | Scene setup | automatic | `sword_found` | Menu loop | The sword object exists in the scene, so it is shown for a level 2 camp and hidden for a level 1 camp. | `sword_visible = level_ge_2` | `d3_FindObject` `d3_SetObjectTreeVisible` | `d2_RunRaeuberlagerMenu:22` |
+| 2 | Scene setup | automatic |  | Menu loop | The scene has no sword object, so nothing is changed. |  | `d3_FindObject` | `d2_RunRaeuberlagerMenu:34` |
 | 3 | Menu loop | click-einbruch | `ui_flag_200` | Menu loop | Starts choosing the building to break into. | `opened = 1` | `d2_StartEinbruchTargetSelect` | `d2_RunRaeuberlagerMenu:59` |
 | 4 | Menu loop | click-ausspionieren | `ui_flag_200` | Menu loop | Opens the thieves guild spy picker to choose a building to scout. | `opened = 2` | `d2_StartThievesGuildSpyPicker` | `d2_RunRaeuberlagerMenu:62` |
 | 5 | Menu loop | click-angriff | `ui_flag_200 && level_ge_2` | Menu loop | Opens the attack dialog. A level 1 camp does not offer it. | `opened = 3` | `d2_OpenAngriffDialog` | `d2_RunRaeuberlagerMenu:65` |
@@ -82,7 +82,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `level_ge_2` | input | bool | 1 |  | Byte +0x247 of the building's lpGebaeudePROT record (size 0x24d, index building[0]) is 2 or more. |
-| `sword_found` | input | bool | 1 |  | d3_FindSceneObject(0, 0xc0, 0, ub_GROSSSCHWERT) found the object. |
+| `sword_found` | input | bool | 1 |  | d3_FindObject(0, 0xc0, 0, ub_GROSSSCHWERT) found the object. |
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. |
 | `ui_flag_400` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x400. Enables ob_PERSONALBUCH and ob_MEISTERBRIEF. |
 | `sword_visible` | output | int | -1 | 0 = hidden, 1 = shown, -1 = not touched | Visibility set on ub_GROSSSCHWERT at entry. |

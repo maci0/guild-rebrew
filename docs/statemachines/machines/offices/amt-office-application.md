@@ -55,14 +55,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No application | apply |  | Pick seats | The character asks to apply for an office. |  |  | `amt_ApplyForOffice:9` |
-| 1 | Pick seats | automatic | `applied` | No application | The character already has a pending application and cannot apply for a second office. | `ret = -1`<br>returns `-1` |  | `amt_ApplyForOffice:10` |
-| 2 | Pick seats | automatic | `!role_known` | No application | No city office with that role exists, so nothing is sent. | `ret = -1`<br>returns `-1` |  | `amt_ApplyForOffice:18` |
-| 3 | Pick seats | automatic | `twin_role && (seat_a_open \|\| seat_b_open)` | Command sent | Two seat role: an open first seat becomes the primary seat and an open second seat the alternate, or the primary if only it is open. | `alt_named = seat_a_open && seat_b_open`<br>`primary_b = !seat_a_open`<br>`ret = 1` | `cm_SendAssignOffice` | `amt_ApplyForOffice:50` |
-| 4 | Pick seats | automatic | `twin_role` | No application | Neither seat of this office is open, so the character cannot apply. | `ret = -1`<br>returns `-1` |  | `amt_ApplyForOffice:56` |
-| 5 | Pick seats | automatic | `seat_a_open` | Command sent | The office has one seat and it is vacant and open, so the application is sent. | `alt_named = 0`<br>`primary_b = 0`<br>`ret = 1` | `cm_SendAssignOffice` | `amt_ApplyForOffice:67` |
-| 6 | Pick seats | automatic |  | No application | The seat is held, closed or already has 4 applicants, so the application is not sent. | `ret = -1`<br>returns `-1` |  | `amt_ApplyForOffice:56` |
-| 7 | Command sent | validate |  | Check on execution | The application command reaches execution. |  | `amt_ValidateOfficeApplication` | `cm_ExAssignOffice:7` |
+| 0 | No application | apply |  | Pick seats | The character asks to apply for an office. |  |  | `amt_RequestBewerbung:9` |
+| 1 | Pick seats | automatic | `applied` | No application | The character already has a pending application and cannot apply for a second office. | `ret = -1`<br>returns `-1` |  | `amt_RequestBewerbung:10` |
+| 2 | Pick seats | automatic | `!role_known` | No application | No city office with that role exists, so nothing is sent. | `ret = -1`<br>returns `-1` |  | `amt_RequestBewerbung:18` |
+| 3 | Pick seats | automatic | `twin_role && (seat_a_open \|\| seat_b_open)` | Command sent | Two seat role: an open first seat becomes the primary seat and an open second seat the alternate, or the primary if only it is open. | `alt_named = seat_a_open && seat_b_open`<br>`primary_b = !seat_a_open`<br>`ret = 1` | `cm_SendAssignOffice` | `amt_RequestBewerbung:50` |
+| 4 | Pick seats | automatic | `twin_role` | No application | Neither seat of this office is open, so the character cannot apply. | `ret = -1`<br>returns `-1` |  | `amt_RequestBewerbung:56` |
+| 5 | Pick seats | automatic | `seat_a_open` | Command sent | The office has one seat and it is vacant and open, so the application is sent. | `alt_named = 0`<br>`primary_b = 0`<br>`ret = 1` | `cm_SendAssignOffice` | `amt_RequestBewerbung:67` |
+| 6 | Pick seats | automatic |  | No application | The seat is held, closed or already has 4 applicants, so the application is not sent. | `ret = -1`<br>returns `-1` |  | `amt_RequestBewerbung:56` |
+| 7 | Command sent | validate |  | Check on execution | The application command reaches execution. |  | `amt_ExecBewerbung` | `cm_ExAssignOffice:7` |
 | 8 | Check on execution | automatic | `!record_ok \|\| applied` | No application | The applicant vanished or applied elsewhere in the meantime, so the application is refused. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8008` |
 | 9 | Check on execution | automatic | `alt_named && seat_a_open && seat_b_open` | Applicant registered | With an alternate seat: both seats must share the role, the template id must equal the role and its two seat flag must be set. Primary: holder -1, status 3, count below 4. Alternate: holder -1 and count below 4, its status is not tested. Both counts are raised. | `applied = 1`<br>`seats_counted = 2`<br>`reply = 1` |  | `0x004e8125` |
 | 10 | Check on execution | automatic | `alt_named` | No application | An alternate seat was named but one of the two seats no longer passes its test, so the whole application is refused, with no fallback to the seat still open. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `apply` | amt_ApplyForOffice(character, role) | A player picks an office in the application dialog, or an AI character decides to apply. |
+| `apply` | amt_RequestBewerbung(character, role) | A player picks an office in the application dialog, or an AI character decides to apply. |
 | `validate` | cm_ExAssignOffice() | The assign office command is executed and checked on all machines. |
 | `appointed` | Appointed to the applied role | The applicant wins the seat in the election. |
 | `dropped` | Released or daily synchronisation | The application ends without appointment: the applicant is released or the daily clean-up clears it. |
@@ -92,7 +92,7 @@ stateDiagram-v2
 | `record_ok` | input | bool | 1 |  | The character record exists and its index word is not 0xffff. |
 | `alt_named` | internal | bool | 0 |  | The sent command names an alternate seat (byte 5 not 0xff): both seats of a two seat role were open when the client picked them. |
 | `primary_b` | internal | bool | 0 |  | The sent command's primary seat is the second seat of a two seat role, because only that seat was open when the client picked it. |
-| `ret` | output | int | 0 |  | Return value of amt_ApplyForOffice: -1 or the command handle (shown as 1). |
+| `ret` | output | int | 0 |  | Return value of amt_RequestBewerbung: -1 or the command handle (shown as 1). |
 | `seats_counted` | output | int | 0 |  | Number of seats whose applicant count was raised. |
 | `reply` | output | int | 0 |  | Reply code of cm_ExAssignOffice: 1 accepted, 2 refused. |
 
@@ -100,11 +100,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_ApplyForOffice` | C source | EXACT | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeApplication` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ApplyForOffice` | C source | EXACT | GOLD `0x004e6180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_RequestBewerbung` | C source | EXACT | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecBewerbung` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_RequestBewerbung` | C source | EXACT | GOLD `0x004e6180` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateAndAssignOffice` | C source | EXACT | SERVER `0x1000b290` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeCandidate` | C source | EXACT | GOLDTL `0x004e7f20` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ChkAmtsbewerbung` | C source | EXACT | GOLDTL `0x004e7f20` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `cm_ExAssignOffice` | C source | EXACT | GOLDTL `0x004cc410` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
@@ -113,9 +113,9 @@ stateDiagram-v2
 
 ## Notes
 
-- The checks and writes of amt_ValidateOfficeApplication were read from GoldTL 0x004e7ff0 and agree with the C body.
-- amt_ApplyForOffice: GOLD 0x004e6180, GOLDDE 0x004e6180, GOLDTL 0x004e7d40 and GOLDDETL 0x004d4350.
-- The server uses amt_ValidateAndAssignOffice (amt_ValidateAndAssignOffice:1) with the same tests and writes. amt_ValidateOfficeCandidate (amt_ValidateOfficeCandidate:1) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
-- In amt_ApplyForOffice, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at amt_ApplyForOffice:55-63 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.
+- The checks and writes of amt_ExecBewerbung were read from GoldTL 0x004e7ff0 and agree with the C body.
+- amt_RequestBewerbung: GOLD 0x004e6180, GOLDDE 0x004e6180, GOLDTL 0x004e7d40 and GOLDDETL 0x004d4350.
+- The server uses amt_ValidateAndAssignOffice (amt_ValidateAndAssignOffice:1) with the same tests and writes. amt_ChkAmtsbewerbung (amt_ChkAmtsbewerbung:1) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
+- In amt_RequestBewerbung, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at amt_RequestBewerbung:55-63 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.
 - Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.
 - A character whose application is pending cannot apply again until +0x168 is cleared.

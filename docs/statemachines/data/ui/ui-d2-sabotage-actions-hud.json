@@ -105,7 +105,7 @@
       ],
       "src": "d2_RunSabotageActionsHud:16",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_RunCityScrollMapDialog"
       ],
       "doc": "The player picks a building to sabotage on the city map and continues in the sabotage order dialog. Building request: a = 1, size = -1, kind = 6, c = 0xe07c43b4, d = 3, id = 0x727, prompt text 0x16ff."
@@ -119,7 +119,7 @@
       ],
       "src": "d2_RunSabotageActionsHud:68",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_OpenTargetPicker",
         "d3_EndCameraAndUiMode"
       ],

@@ -74,18 +74,18 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not called | open |  | Level limit? | The game calls the function, which starts this dialog. | `sent = 0` |  | `0x005c30e0` |
-| 1 | Level limit? | automatic | `at_max_level` | Refused: level limit | The building is already at its highest level. |  | `d2_ShowModalMessageBox` | `0x005c3114` |
+| 1 | Level limit? | automatic | `at_max_level` | Refused: level limit | The building is already at its highest level. |  | `sv_MessageBox` | `0x005c3114` |
 | 2 | Level limit? | automatic | `all_controllable` | Site fits? | Cheat or debug mode controls everything, so the permission check is skipped. |  | `gm_GetBuildingTypeCategory` | `0x005c315d` |
 | 3 | Level limit? | automatic |  | May build next level? | The normal case: the permission for the next level is checked. |  | `gm_GetBuildingTypeCategory` | `0x005c314c` |
-| 4 | May build next level? | automatic | `!can_build` | Refused: not allowed | The player may not build the next level yet. |  | `gm_CanBuildBuildingType` `d2_ShowModalMessageBox` | `0x005c3182` |
+| 4 | May build next level? | automatic | `!can_build` | Refused: not allowed | The player may not build the next level yet. |  | `gm_CanBuildBuildingType` `sv_MessageBox` | `0x005c3182` |
 | 5 | May build next level? | automatic |  | Site fits? | The player is allowed to build the next level. |  |  | `0x005c318d` |
-| 6 | Site fits? | automatic | `!site_ok` | Refused: site not suitable | The building site does not suit the next building type. |  | `lc_GetGebaeudeBauplatz` `lc_GetBauplatzPrefix` `d2_ShowModalMessageBox` | `0x005c3212` |
-| 7 | Site fits? | automatic |  | Who pays? | The plot fits, so the price is worked out and shown. |  | `gm_GetTypeProductValue` `io_FormatTextBuffer` | `0x005c3302` |
+| 6 | Site fits? | automatic | `!site_ok` | Refused: site not suitable | The building site does not suit the next building type. |  | `lc_GetGebaeudeBauplatz` `lc_GetBauplatzPrefix` `sv_MessageBox` | `0x005c3212` |
+| 7 | Site fits? | automatic |  | Who pays? | The plot fits, so the price is worked out and shown. |  | `gm_GetTypeProductValue` `io_sprintf` | `0x005c3302` |
 | 8 | Who pays? | automatic | `kind == 3 \|\| kind == 5` | Guild or treasury pays | Guild houses and public buildings are paid from their own funds. |  |  | `0x005c3348` |
 | 9 | Who pays? | automatic |  | Player pays | All other buildings are paid by the player. |  |  | `0x005c3364` |
-| 10 | Player pays | automatic | `confirm && can_pay && slot_ok` | Upgrade requested | Credits move from the local player. A final message box (text 0x17da, style 4) confirms. | `sent = 1` | `d2_ShowModalMessageBox` `gm_CheckEntityStock` `gm_SearchTable67` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c33c0` |
-| 11 | Player pays | automatic |  | No request | The player declined, cannot pay (gm_CheckEntityStock shows text 0x75), gm_SearchTable67 found nothing for the building, or its state flags have mask 0x400. The meaning of the last two tests was not traced. |  |  | `0x005c336e` |
-| 12 | Guild or treasury pays | automatic | `confirm && can_pay && (kind == 3 \|\| treasury)` | Upgrade requested | Kind 3 pays from the guild hall entity, kind 5 from the building treasury. No closing message box on this path. | `sent = 1` | `gm_GetGuildHall` `gm_QueryEntities` `gm_FindBuildingTreasury` `d2_ShowModalMessageBox` `d2_CheckFundsAndNotify` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c352f` |
+| 10 | Player pays | automatic | `confirm && can_pay && slot_ok` | Upgrade requested | Credits move from the local player. A final message box (text 0x17da, style 4) confirms. | `sent = 1` | `sv_MessageBox` `sv_CompareSpielerWaehrung` `gm_SearchTable67` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c33c0` |
+| 11 | Player pays | automatic |  | No request | The player declined, cannot pay (sv_CompareSpielerWaehrung shows text 0x75), gm_SearchTable67 found nothing for the building, or its state flags have mask 0x400. The meaning of the last two tests was not traced. |  |  | `0x005c336e` |
+| 12 | Guild or treasury pays | automatic | `confirm && can_pay && (kind == 3 \|\| treasury)` | Upgrade requested | Kind 3 pays from the guild hall entity, kind 5 from the building treasury. No closing message box on this path. | `sent = 1` | `gm_GetGuildHall` `gm_ff_Objekt` `gm_FindBuildingTreasury` `sv_MessageBox` `sv_CompareInventarBarvermoegen` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c352f` |
 | 13 | Guild or treasury pays | automatic |  | No request | The player declined or the paying fund is missing or too small. |  |  | `0x005c3506` |
 
 ## Events
@@ -104,7 +104,7 @@ stateDiagram-v2
 | `can_build` | input | bool | 1 |  | gm_CanBuildBuildingType(type + 1, local player) == 1. |
 | `site_ok` | input | bool | 1 |  | The Bauplatz (building site) prefix of type + 1 matches the site of this building. |
 | `confirm` | input | bool | 1 |  | Answer to the cost message box (text 0x17d5, style 0x11). |
-| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock (kinds other than 3 and 5) or d2_CheckFundsAndNotify (kinds 3 and 5). |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung (kinds other than 3 and 5) or sv_CompareInventarBarvermoegen (kinds 3 and 5). |
 | `slot_ok` | input | bool | 1 |  | gm_SearchTable67(building id) is nonzero and the building state flags (+0x5a) do not have mask 0x400. |
 | `treasury` | input | bool | 1 |  | Kind 5 only: gm_FindBuildingTreasury found an entity. |
 | `sent` | output | bool | 0 |  | The upgrade request (message type 0x1e) was sent. |
@@ -118,5 +118,5 @@ stateDiagram-v2
 ## Notes
 
 - The transitions were read from GoldTL 0x005c30e0 and agree with the C body.
-- This function has no frame loop of its own. Every dialog in it is a d2_ShowModalMessageBox call.
-- For kind 3 the native code does not test the queried guild hall entity for null before d2_CheckFundsAndNotify (0x005c34e0).
+- This function has no frame loop of its own. Every dialog in it is a sv_MessageBox call.
+- For kind 3 the native code does not test the queried guild hall entity for null before sv_CompareInventarBarvermoegen (0x005c34e0).

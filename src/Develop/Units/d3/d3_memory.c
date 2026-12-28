@@ -76,7 +76,7 @@ typedef struct Count {
 	int flags;
 } Count;
 
-void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 
 /* --- d3_ResetMemoryCountFlags.c --- */
 /* ADDRESS: GOLDTL 0x00459be0 */
@@ -135,7 +135,7 @@ int d3_GetAnimMemorySize(char* a)
 
 	r = 0;
 	if (a != 0 && a[0x16a] == 0) {
-		r = d3_GetAnimSize(a);
+		r = d3a_GetAnimStreamSize(a);
 		a[0x16a] = 1;
 	}
 	return r;
@@ -396,7 +396,7 @@ int d3_GetSceneMemorySize(int mask, int flags, char keep)
 	}
 	c.flags = flags | 0x114;
 	c.n = 0;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, mask, d3_AccumulateObjectMemorySize, &c);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, mask, d3_AccumulateObjectMemorySize, &c);
 	if ((flags & 0x200) != 0 && d3_CurrentFloor != 0) {
 		c.n += d3_GetTerrainMemorySize((D3_TERRAIN_TEX*) d3_CurrentFloor, 1);
 	}

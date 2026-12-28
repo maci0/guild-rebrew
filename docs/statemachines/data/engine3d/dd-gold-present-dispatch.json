@@ -5,10 +5,10 @@
   "parent": "dd-gold-frame-present",
   "subsystem": "engine3d",
   "kind": "protocol",
-  "summary": "dd_PresentDrawingBuffer shows the frame in the way the display mode needs: GDI BitBlt, a windowed Blt, a copy into the back surface followed by Blt or Flip, or a plain Flip. The DirectDraw calls are repeated after a lost surface was restored.",
+  "summary": "dd_Flip shows the frame in the way the display mode needs: GDI BitBlt, a windowed Blt, a copy into the back surface followed by Blt or Flip, or a plain Flip. The DirectDraw calls are repeated after a lost surface was restored.",
   "sources": [
     {
-      "function": "dd_PresentDrawingBuffer",
+      "function": "dd_Flip",
       "module": "GOLD",
       "va": "0x0041e390",
       "status": "RELOC",
@@ -30,7 +30,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "dd_LockPrimarySurface on the back surface returned a pointer."
+      "doc": "dd_LockSurface on the back surface returned a pointer."
     },
     {
       "name": "hr",
@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "dd_RestoreAllSurfacesIfActive returned nonzero."
+      "doc": "dd_Restore returned nonzero."
     },
     {
       "name": "page",
@@ -133,7 +133,7 @@
       "event": "begin",
       "guard": "mode == 2 || mode == 4",
       "calls": [
-        "dd_LockPrimarySurface"
+        "dd_LockSurface"
       ],
       "doc": "Buffered modes lock the back surface first (mode 4 enters at 0x0041e3d7).",
       "src": "0x0041e45c"
@@ -159,7 +159,7 @@
       "event": "copied",
       "guard": "mode == 2 && lock_ok",
       "calls": [
-        "d3_UnlockSurface"
+        "dd_UnlockSurface"
       ],
       "doc": "The frame is in the back surface; mode 2 now blits it with flags 0x1000000.",
       "src": "0x0041e4e9"
@@ -178,7 +178,7 @@
       "event": "copied",
       "guard": "lock_ok",
       "calls": [
-        "d3_UnlockSurface"
+        "dd_UnlockSurface"
       ],
       "doc": "The frame is in the back surface; mode 4 now flips.",
       "src": "0x0041e428"
@@ -204,7 +204,7 @@
       "event": "result",
       "guard": "hr == 1 && restore_ok",
       "calls": [
-        "dd_RestoreAllSurfacesIfActive"
+        "dd_Restore"
       ],
       "doc": "The surface was lost; after all surfaces are restored the Blt is repeated.",
       "src": "0x0041e520"
@@ -230,7 +230,7 @@
       "event": "result",
       "guard": "hr == 1 && restore_ok",
       "calls": [
-        "dd_RestoreAllSurfacesIfActive"
+        "dd_Restore"
       ],
       "doc": "Lost surface restored; the Flip is repeated.",
       "src": "0x0041e453"
@@ -259,7 +259,7 @@
       "event": "result",
       "guard": "hr == 1 && restore_ok",
       "calls": [
-        "dd_RestoreAllSurfacesIfActive"
+        "dd_Restore"
       ],
       "doc": "Lost surface restored; the Flip is repeated.",
       "src": "0x0041e54d"

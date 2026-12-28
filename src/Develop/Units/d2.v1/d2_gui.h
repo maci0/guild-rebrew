@@ -177,8 +177,8 @@ int d2_HitTestWindow(int x, int y);
 #endif
 #endif
 
-void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite);
-void d2_BlitRleShapePal16(void);
+void shp_ShowShapeBit16(int x, int y, int dst_bits, int sprite);
+void shp_ShowShapeBit8OnBit16(void);
 int d2_ConfirmEinbruch(int unused, char* e);
 int d2_ConfirmUseObjekt(unsigned short* item);
 int d2_CreateRenderToSurface(void);
@@ -242,7 +242,7 @@ void d2_StartZollkasseTargetSelect(int building);
 #ifndef REBREW_SERVER
 void d2_UpdateEntityOverlays(int context);
 #endif
-int shp_ConvertTo16(char* p, int mode);
+int shp_ConvertShape(char* p, int mode);
 int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags);
 void d2_SetEditControlText(int slot, char* text);
 void d2_ShowAlchemyFormulaBook(int alchemyObjectArg);
@@ -265,7 +265,7 @@ void d2_OpenBeichteDialog(unsigned char* e);
 #endif
 int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags);
 void d2_DrawLawCandidateStatus(int* o);
-void d2_SelectControl(int slot);
+void io_SetCurrentInput(int slot);
 void d2_SetBildArgument(int i, int v);
 
 #ifndef REBREW_SERVER
@@ -298,7 +298,7 @@ int d2_AddWindowImage(D2_GUI_COORD x, D2_GUI_COORD y, int image, int window_id, 
 int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char flags, int win);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 int d2_AllocGuiElement(void);
-int d2_AllocHudRectSlot(int a, int b, int c, int d, int e);
+int io_OpenMouseWatch(int a, int b, int c, int d, int e);
 int d2_AllocateElement(void);
 /* Text table names below are unused. Their number decides operand order in d2_CreateTutorialChapter2. */
 extern int d2_AlternLassenTitleTextId;
@@ -353,7 +353,7 @@ void d2_CloseAllEntityStatusPopups(void);
 void d2_CloseDependencyDiagram(void);
 void d2_CloseInventoryPanel(void);
 void d2_CloseTutorialProgress(void);
-int d2_CompareRgb(char* left, char* right);
+int gfx_CompareRGBPixel(char* left, char* right);
 int d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int* countOut, int* sizesOut, int allowSplit);
 int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k);
 int d2_ConfirmFireAlchemist(char* a, int* unused);
@@ -378,10 +378,10 @@ int d2_CreateRouteWareSlot(
 	int layer,
 	int* out
 );
-int d2_CreateScrollPerga(void);
+int sv_OpenScrollPerga(void);
 int d2_CreateShowTxtElement(D2_GUI_COORD xpos, D2_GUI_COORD ypos, char* name);
-int d2_CreateTextButton(int x, int y, int resourceId, int text);
-int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
+int d2_CreateButton(int x, int y, int resourceId, int text);
+int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 int d2_CreateWindowTextButton(int a, int b, int c);
 extern int d2_CurrentElementId;
 extern int d2_CurrentFont;
@@ -399,7 +399,7 @@ void d2_DestroyElement(int index);
 void d2_DestroyHudForm(void);
 void d2_DestroyHudOverlay(void);
 void d2_DestroyMapDialog(int* obj);
-void d2_DestroyScrollPerga(void);
+void sv_CloseScrollPerga(void);
 void d2_DestroySelectionPanel(void);
 int d2_DestroyWindow(int win);
 extern int d2_DialogCloseRequested;
@@ -430,7 +430,7 @@ int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, fl
 void d2_DrawSegmentedBar(int x0, int y, int len, int t);
 int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
 void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar);
-void d2_DrawTextButton(int slotIndex, int surface);
+void d2_UpdateButton(int slotIndex, int surface);
 void d2_DrawTexturedQuad(int a1, int a2, int a3, int a4, int tex, float alpha);
 void d2_DrawValueGauge(int slotIndex, int surfaceArg);
 void d2_DrawPanelFrame(int wnd, int page, int icon);
@@ -446,7 +446,7 @@ void d2_FormatWorkerFullName(void* record, void* output);
 extern char d2_FormsPath[256];
 void d2_FreeAllSprites(void);
 void d2_ClearAnimationSlot(int index);
-void d2_FreeHudRectSlot(int i);
+void io_CloseMouseWatch(int i);
 void d2_ReleaseOverlaySprite(void* node);
 void d2_FreeSpriteRemapLut(void);
 void d2_DestroyForm(int index);
@@ -471,7 +471,7 @@ void d2_InitCombatUnitCards(void);
 void d2_InitDefaultBookmarks(void);
 void d2_InitDefaultMenueProfile(void);
 void d2_InitNetLobbyButtons(void);
-void d2_InitOverlayState(void);
+void io_Open(void);
 void d2_InitWorkerOverlaySlots(char* window_context, char* building);
 int d2_IsTutorialActionAllowed(int mask);
 int d2_IsTutorialInactive(void);
@@ -524,10 +524,10 @@ int d2_PromptNetworkHost(void);
 int d2_PromptSoeldnerAmountDialog(void);
 void d2_PruneBookmarkSlots(void);
 int d2_QueryElementResourceSize(int id, int* out, int* out2);
-int d2_QuerySurfaceDesc(char* parent, int* out);
+int gfx_GetSurfaceInfo(char* parent, int* out);
 extern int d2_QueuedQuadCount;
 extern int d2_QuickChatLastTick;
-int d2_ReadBmp24Dimensions(const char* name);
+int gfx_GetBMP24Size(const char* name);
 void d2_RebuildQuadVertexBuffer(void);
 void d2_RefreshNetLobbyChatLog(void);
 void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel);
@@ -545,7 +545,7 @@ void d2_RenderDialogIconsAndText(int a);
 void d2_RenderDiceRollIcons(int a, unsigned char* p);
 void d2_RenderFormToTextures(int slot);
 void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int newflags, int xstart, int xlimit);
-void d2_RenderMarkupText(int a0, int a1);
+void d2_TextOut(int a0, int a1);
 void d2_RenderPlayerDiceIcons(int text, unsigned char* player);
 void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode);
 extern int d2_RenderSurfaceWidth;
@@ -673,7 +673,7 @@ void d2_SetFieldEntryText(int index, int text_index);
 void d2_SetFormVisibilityIfAllowed(int k, int flag);
 void d2_SetFormControlsEnabled(int k, int flag);
 void d2_SetProgressPercent(int a, int pct);
-void d2_SetSurfaceClipRect(int x, int y, int w, int h, char* surf);
+void gfx_SetClipping(int x, int y, int w, int h, char* surf);
 void d2_SetValueGaugeFlags(int i, int v);
 void d2_ShowAmountDialog(void);
 void d2_ShowAnschwaerzenDialog(int selected_obj);
@@ -722,7 +722,7 @@ void d2_ShowTutorialInlineForm(void);
 int d2_ShowTutorialPage(void);
 void d2_ShowTutorialStepMessage(void);
 void d2_ShowUseObjDialog(char* text);
-void d2_ShutdownOverlayState(void);
+void io_Close(void);
 void d2_ShutdownTutorial(void);
 void d2_StartGrabpflege(int a);
 int d2_StartLocalSessionSetup(void);
@@ -731,7 +731,7 @@ int d2_StartSinglePlayerChooseCity(void);
 extern int d2_SuppressOverlay;
 void d2_ToggleActionPopupBar(int a);
 void d2_ToggleMessageFilterFlag(int id, int on);
-void d2_ToggleMouseClipBounds(int save);
+void ctr_LimitMouse(int save);
 extern int d2_TutorialActive;
 int d2_TutorialAllowsFlag(int mask);
 extern int d2_TutorialPaused;
@@ -748,11 +748,11 @@ void d2_UpdateGauge(unsigned char* e, void* g, int full);
 void d2_UpdateHudVisibility(int show);
 void d2_UpdateKanoneCamera(char* o, float dt);
 void d2_UpdateMouseCursorOffset(void);
-void d2_UpdateMouseHoverAndScroll(void);
+void io_WindowHandler(void);
 int d2_UpdateProgressBar(int h, int total, int reset);
-void d2_UpdateProgressOverlay(int phase, int cur, int max);
+void sv_HandleLoadingProgress(int phase, int cur, int max);
 int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int* controlIds, int* selectedIndex);
-void d2_UpdateScrollPerga(void);
+void sv_UpdateScrollPerga(void);
 int d2_UpdateSelectedControlDrag(void);
 void d2_UpdateSelectionPanel(void);
 void d2_UpdateSelectionPanels(void);
@@ -763,7 +763,7 @@ void d2_UpdateVoteTallyIcons(int a1, int reset, int row);
 void d2_UpdateWindowScroll(int win);
 void d2_UpdateWorkerOverlaySlots(int book_window, int current_building);
 extern int d2_WorkerOverlayCartCount;
-void d2_WritePixelRgb(char* pixel, char r, char g, char b);
+void gfx_SetRGBPixel(char* pixel, char r, char g, char b);
 extern int d3_ActiveCameraAnimation;
 extern short io_CursorXGold;
 extern short io_CursorYGold;
@@ -798,7 +798,7 @@ void d2_SetElementEnabled(int idx, int flag);
 void d2_RenderAndPresentFrame(void);
 void d2_InitWindowBounds(int index);
 void main_Menue(void);
-int shp_BuildLightTable(signed char bias);
+int shp_InitLightTable(signed char bias);
 #endif
 
 #endif

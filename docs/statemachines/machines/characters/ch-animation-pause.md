@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-animation-pause.json`](../../data/characters
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character flag word (+0x8c)](ch-character-flags.md)
 
-ch_SetAnimationPaused deactivates or reactivates the current clip of a character that has an action, and mirrors the state in flag 0x4. ch_Update skips characters with that flag.
+ch_PauseCharacter deactivates or reactivates the current clip of a character that has an action, and mirrors the state in flag 0x4. ch_Update skips characters with that flag.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-animation-pause)
 
@@ -40,19 +40,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Running | pause | `has_action && cur_anim` | Paused | A character that is busy with an animated action is frozen in place. |  | `d3_DeactivateObjectAnimation` | `ch_SetAnimationPaused:13` |
-| 1 | Running | pause |  | Running | The character has no action or no clip, so there is nothing to freeze. |  |  | `ch_SetAnimationPaused:5` |
-| 2 | Paused | pause |  | Paused | The character is already frozen. |  |  | `ch_SetAnimationPaused:17` |
-| 3 | Paused | resume | `has_action && cur_anim` | Running | The frozen clip plays on from where it stopped. |  | `d3_SetObjectAnimationActive` | `ch_SetAnimationPaused:20` |
-| 4 | Paused | resume |  | Paused | Without an action or a clip the call returns and the flag stays set. |  |  | `ch_SetAnimationPaused:5` |
-| 5 | Running | resume |  | Running | The character was not frozen, so the resume changes nothing. |  |  | `ch_SetAnimationPaused:25` |
+| 0 | Running | pause | `has_action && cur_anim` | Paused | A character that is busy with an animated action is frozen in place. |  | `d3a_Pause` | `ch_PauseCharacter:13` |
+| 1 | Running | pause |  | Running | The character has no action or no clip, so there is nothing to freeze. |  |  | `ch_PauseCharacter:5` |
+| 2 | Paused | pause |  | Paused | The character is already frozen. |  |  | `ch_PauseCharacter:14` |
+| 3 | Paused | resume | `has_action && cur_anim` | Running | The frozen clip plays on from where it stopped. |  | `d3a_Unpause` | `ch_PauseCharacter:17` |
+| 4 | Paused | resume |  | Paused | Without an action or a clip the call returns and the flag stays set. |  |  | `ch_PauseCharacter:5` |
+| 5 | Running | resume |  | Running | The character was not frozen, so the resume changes nothing. |  |  | `ch_PauseCharacter:18` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `pause` | ch_SetAnimationPaused(obj, 1) | Game code freezes a character's animation, for example while a camera shot holds the scene. |
-| `resume` | ch_SetAnimationPaused(obj, 0) | Game code lets a frozen character animate again. |
+| `pause` | ch_PauseCharacter(obj, 1) | Game code freezes a character's animation, for example while a camera shot holds the scene. |
+| `resume` | ch_PauseCharacter(obj, 0) | Game code lets a frozen character animate again. |
 
 ## Variables
 
@@ -65,9 +65,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_SetAnimationPaused` | C source | EXACT | GOLDTL `0x00405540` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_PauseCharacter` | C source | EXACT | GOLDTL `0x00405540` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
-- ch_GetCameraView in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. This lookup is not part of this machine.
-- GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one.
+- ch_GetCameraPos in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. This lookup is not part of this machine.
+- GOLD has the same function under the name ch_PauseCharacter (0x00404c20, 94 bytes, RELOC), directly before ch_GetCameraPos (0x00404c80); its body is identical to the GOLDTL one.

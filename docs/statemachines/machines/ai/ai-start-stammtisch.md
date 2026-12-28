@@ -68,7 +68,7 @@ stateDiagram-v2
 | 2 | Not seated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`op = 0` | `gm_RandomMod` | `ai_StartStammtisch:1` |
 | 3 | Seated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`op = 0` | `gm_RandomMod` | `ai_StartStammtisch:1` |
 | 4 | Preconditions | automatic | `flag_25 \|\| busy != 0 \|\| pending != 0` | Return | The actor is barred or the call is nested, so nothing is offered. | returns `0` |  | `ai_StartStammtisch:22` |
-| 5 | Preconditions | automatic |  | Any table sampled? | The actor may think about the Stammtisch and samples up to four taverns. |  | `gm_QueryEntities` | `ai_StartStammtisch:34` |
+| 5 | Preconditions | automatic |  | Any table sampled? | The actor may think about the Stammtisch and samples up to four taverns. |  | `gm_ff_Objekt` | `ai_StartStammtisch:34` |
 | 6 | Any table sampled? | automatic | `tables == 0 && rnd_pct > 33` | Return | No table: 'noop' with probability about 0.67. | `op = 0x6e6f6f70`<br>`ret = 0x35`<br>returns `0x35` | `gm_RandomFloat01` | `ai_StartStammtisch:121` |
 | 7 | Any table sampled? | automatic | `tables == 0` | Return | No tavern with a table was found and the roll for doing nothing failed. | returns `0` |  | `ai_StartStammtisch:51` |
 | 8 | Any table sampled? | automatic | `seated` | Seated: leave or stay? | The actor sits at one of the sampled tables. |  |  | `ai_StartStammtisch:64` |

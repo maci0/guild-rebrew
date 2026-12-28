@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-sky-layer-alpha-fade.json`](../../data/engine3
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md) / [Sky dome update and draw](d3-sky-dome-update.md)
 
-Each sky layer blends its alpha from a start value to a target value. d3_SetSkyLayerTransition starts or cancels a fade, the per frame sky update advances it and stops it at progress 1.
+Each sky layer blends its alpha from a start value to a target value. d3sky_LayerSetFade starts or cancels a fade, the per frame sky update advances it and stops it at progress 1.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-sky-layer-alpha-fade)
 
@@ -40,18 +40,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start |  | Fading | A new fade begins from the layer's current opacity, so a fade interrupted halfway does not jump. | `from_alpha = alpha`<br>`to_alpha = target`<br>`progress = 0` |  | `d3_SetSkyLayerTransition:1` |
-| 1 | any state | snap |  | Steady | The target argument is ignored; both ends are set to the current alpha. | `from_alpha = alpha`<br>`to_alpha = alpha`<br>`progress = 100` |  | `d3_SetSkyLayerTransition:16` |
-| 2 | Fading | frame | `progress + rate > 100` | Steady | The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in. | `progress = 100`<br>`alpha = to_alpha` |  | `d3_UpdateAndRenderSky:23` |
-| 3 | Fading | frame |  | Fading | The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing. | `progress = progress + rate`<br>`alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)` |  | `d3_UpdateAndRenderSky:28` |
-| 4 | Steady | frame |  | Steady | No fade is running: the layer keeps its opacity. | `alpha = to_alpha` |  | `d3_UpdateAndRenderSky:32` |
+| 0 | any state | start |  | Fading | A new fade begins from the layer's current opacity, so a fade interrupted halfway does not jump. | `from_alpha = alpha`<br>`to_alpha = target`<br>`progress = 0` |  | `d3sky_LayerSetFade:1` |
+| 1 | any state | snap |  | Steady | The target argument is ignored; both ends are set to the current alpha. | `from_alpha = alpha`<br>`to_alpha = alpha`<br>`progress = 100` |  | `d3sky_LayerSetFade:16` |
+| 2 | Fading | frame | `progress + rate > 100` | Steady | The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in. | `progress = 100`<br>`alpha = to_alpha` |  | `d3sky_Draw:23` |
+| 3 | Fading | frame |  | Fading | The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing. | `progress = progress + rate`<br>`alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)` |  | `d3sky_Draw:28` |
+| 4 | Steady | frame |  | Steady | No fade is running: the layer keeps its opacity. | `alpha = to_alpha` |  | `d3sky_Draw:32` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | d3_SetSkyLayerTransition(target, duration != 0) | The weather or daylight code asks a sky layer (clouds, night sky) to fade to a new opacity over a given time. |
-| `snap` | d3_SetSkyLayerTransition(target, duration 0) | The same call with duration 0, used to stop a running fade at once. |
+| `start` | d3sky_LayerSetFade(target, duration != 0) | The weather or daylight code asks a sky layer (clouds, night sky) to fade to a new opacity over a given time. |
+| `snap` | d3sky_LayerSetFade(target, duration 0) | The same call with duration 0, used to stop a running fade at once. |
 | `frame` | Sky update | The per frame sky update advances every layer. |
 
 ## Variables
@@ -62,16 +62,16 @@ stateDiagram-v2
 | `rate` | input | int | 10 | 1..100 | Progress gained per frame in percent; stands for elapsed ticks times the rate at +0x10. |
 | `from_alpha` | internal | int | 255 | 0..255 | Start alpha at +0x28. |
 | `to_alpha` | internal | int | 255 | 0..255 | Target alpha at +0x29. |
-| `target` | input | int | 0 | 0..255 | Target alpha passed to d3_SetSkyLayerTransition. |
+| `target` | input | int | 0 | 0..255 | Target alpha passed to d3sky_LayerSetFade. |
 | `alpha` | output | int | 255 | 0..255 | Current alpha at +0x2a. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateAndRenderSky` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_UpdateAndRenderSky` | C source | EXACT | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
-| `d3_SetSkyLayerTransition` | C source | EXACT | GOLDTL `0x00459980` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3sky_Draw` | C source | EXACT | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3sky_Draw` | C source | EXACT | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3sky_LayerSetFade` | C source | EXACT | GOLDTL `0x00459980` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 
 ## Notes
 

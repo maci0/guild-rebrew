@@ -9,7 +9,7 @@
   "stateVar": "int at 0x014635ac (display mode)",
   "sources": [
     {
-      "function": "dd_InitDisplayMode",
+      "function": "dd_Init",
       "module": "GOLD",
       "va": "0x0041d2e0",
       "basis": "source",
@@ -223,7 +223,7 @@
         "mem_picture = 1"
       ],
       "calls": [
-        "dd_BuildGlyphIndexTable",
+        "dd_InitFont",
         "m_alloc"
       ],
       "doc": "Fullscreen with a software picture: a system memory buffer for one full frame is allocated and zeroed first.",
@@ -237,7 +237,7 @@
         "mem_picture = 1"
       ],
       "calls": [
-        "dd_BuildGlyphIndexTable",
+        "dd_InitFont",
         "m_alloc"
       ],
       "doc": "Window with a software picture: a system memory buffer for one full frame is allocated and zeroed first.",
@@ -248,7 +248,7 @@
       "to": "fullscreen",
       "guard": "mode == 3",
       "calls": [
-        "dd_BuildGlyphIndexTable"
+        "dd_InitFont"
       ],
       "doc": "The player uses fullscreen with hardware drawing.",
       "src": "0x0041d44a"
@@ -258,7 +258,7 @@
       "to": "window",
       "guard": "mode == 1",
       "calls": [
-        "dd_BuildGlyphIndexTable"
+        "dd_InitFont"
       ],
       "doc": "The player uses a window with hardware drawing.",
       "src": "0x0041d44a"
@@ -268,7 +268,7 @@
       "to": "gdi",
       "guard": "mode == 0",
       "calls": [
-        "dd_BuildGlyphIndexTable"
+        "dd_InitFont"
       ],
       "doc": "The player uses the plain Windows path.",
       "src": "0x0041d44a"
@@ -277,7 +277,7 @@
       "from": "check",
       "to": "layout",
       "calls": [
-        "dd_BuildGlyphIndexTable"
+        "dd_InitFont"
       ],
       "doc": "An unknown mode creates no surface and goes on to the pixel layout.",
       "src": "0x0041d444"
@@ -305,8 +305,8 @@
         "GetDC",
         "CreateDIBSection",
         "ReleaseDC",
-        "d3_ClearSoftwareViewport",
-        "dd_SetSoftwareClipRect"
+        "dd_EraseBack",
+        "dd_SetClippingWindow"
       ],
       "returns": "1",
       "doc": "The DIB is cleared. Fixed colour layouts are stored: 5 bits per colour for 16 bit, 8 bits for 24 and 32 bit.",
@@ -317,7 +317,7 @@
       "to": "no-screen",
       "guard": "!step_ok",
       "calls": [
-        "dd_ReleaseDisplayResources"
+        "dd_Close"
       ],
       "returns": "0",
       "doc": "Window mode, the visible surface, the clipper or the hidden surface failed. Everything created so far is released.",
@@ -328,8 +328,8 @@
       "to": "layout",
       "calls": [
         "dd_EnumVideoModesCallback",
-        "dd_SetSurfaceStringTag",
-        "dd_RestoreAllSurfacesIfActive"
+        "dd_SetSurfaceUserData",
+        "dd_Restore"
       ],
       "doc": "The window has a visible surface with a clipper, so drawing stays inside it, and a hidden surface for the frame.",
       "src": "0x0041d939"
@@ -339,7 +339,7 @@
       "to": "no-screen",
       "guard": "!step_ok",
       "calls": [
-        "dd_ReleaseDisplayResources"
+        "dd_Close"
       ],
       "returns": "0",
       "doc": "Windows refused exclusive use or the monitor refused the resolution.",
@@ -359,7 +359,7 @@
       "to": "no-screen",
       "guard": "!step_ok",
       "calls": [
-        "dd_ReleaseDisplayResources"
+        "dd_Close"
       ],
       "returns": "0",
       "doc": "No surface chain could be created, the back surface is missing or the surfaces cannot be restored.",
@@ -373,8 +373,8 @@
         "triple = 1"
       ],
       "calls": [
-        "dd_SetSurfaceStringTag",
-        "dd_RestoreAllSurfacesIfActive"
+        "dd_SetSurfaceUserData",
+        "dd_Restore"
       ],
       "doc": "Two back surfaces fit into video memory. The game can prepare the next frame while the last one waits.",
       "src": "0x0041d5fc"
@@ -383,8 +383,8 @@
       "from": "flip-chain",
       "to": "layout",
       "calls": [
-        "dd_SetSurfaceStringTag",
-        "dd_RestoreAllSurfacesIfActive"
+        "dd_SetSurfaceUserData",
+        "dd_Restore"
       ],
       "doc": "One back surface is used, either by choice or because two did not fit.",
       "src": "0x0041d5a2"
@@ -397,8 +397,8 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_ClearSoftwareViewport",
-        "dd_SetSoftwareClipRect"
+        "dd_EraseBack",
+        "dd_SetClippingWindow"
       ],
       "returns": "1",
       "doc": "More than 8 bits per pixel: the colour masks come from the back surface and become shift counts and bit widths.",
@@ -411,8 +411,8 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_ClearSoftwareViewport",
-        "dd_SetSoftwareClipRect"
+        "dd_EraseBack",
+        "dd_SetClippingWindow"
       ],
       "returns": "1",
       "doc": "8 bit mode: no mask is read.",
@@ -420,7 +420,7 @@
     }
   ],
   "notes": [
-    "This function stores its fourth argument as the display mode at 0x0041d30c; together with the step down in dd_ReleaseDisplayResources it is the only writer of 0x014635ac (see dd-display-mode-release).",
+    "This function stores its fourth argument as the display mode at 0x0041d30c; together with the step down in dd_Close it is the only writer of 0x014635ac (see dd-display-mode-release).",
     "The caller is GOLD 0x0043bc20 at 0x0043bd60. It forces software drawing for modes 0, 2 and 4 by clearing the word at 0x00fe73f0.",
     "Failures of EnumDisplayModes, SetHWnd, SetClipper and GetPixelFormat are only logged. step_ok does not cover them.",
     "The flag names come from the failing call texts stored in the program (Dd_vesa.c lines 0x503 to 0x5b7). Surface caps: 0x2218 fullscreen chain, 0x200 window screen, 0x2040 hidden surface.",

@@ -9,7 +9,7 @@
   "stateVar": "action_record[0xb8] >= action_record[0xb9]",
   "sources": [
     {
-      "function": "he_RunCourtship",
+      "function": "he_RunWerbung",
       "module": "GOLDTL",
       "va": "0x0054ca10",
       "basis": "native"
@@ -71,7 +71,7 @@
     {
       "id": "daily-check",
       "label": "state 0 dispatch",
-      "doc": "One daily call of he_RunCourtship in action_state 0 that passed the eligibility tests."
+      "doc": "One daily call of he_RunWerbung in action_state 0 that passed the eligibility tests."
     }
   ],
   "initial": "courting",
@@ -84,7 +84,7 @@
     {
       "id": "reached",
       "label": "completed >= required",
-      "doc": "The suitor has done enough to win the other person, and the engagement can follow. he_RunCourtship sends cm_SendSetHE(1).",
+      "doc": "The suitor has done enough to win the other person, and the engagement can follow. he_RunWerbung sends cm_SendSetHE(1).",
       "kind": "final"
     }
   ],

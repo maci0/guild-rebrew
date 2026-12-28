@@ -4,7 +4,7 @@ Generated from [`data/actions/action-0x79-leaderboard.json`](../../data/actions/
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-World event of kind 0x79 that ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through nt_SendBroadcast on each step during the day, pausing over night.
+World event of kind 0x79 that ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through bc_Send on each step during the day, pausing over night.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x79-leaderboard)
 
@@ -41,16 +41,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Being created | create |  | 0 Broadcasting | The ranking event starts: the due time is today at 7:00 (hour field +0x56 set to 7, minute 0), so it runs at once when created later in the day. |  |  | `he_InitAction0x79Report:3` |
-| 1 | 0 Broadcasting | tick | `late` | 1 Done for today | The ranking is sent: one header with the five column captions, the town name and the labels Vermoegen and Gewinnpunkte, then one row per ranked player with name, wealth, points and four status texts. The next due time falls at or after 21, so this was the last one today. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard:68` |
-| 2 | 0 Broadcasting | tick |  | 0 Broadcasting | The ranking is sent as above and the next broadcast is due one hour after the current game time. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard:20` |
-| 3 | 1 Done for today | tick |  | 0 Broadcasting | Night pause: the due time moves 24 hours ahead with the hour field +0x56 back at 7, so broadcasting resumes the next morning. |  | `gm_AddTime` | `he_BroadcastLeaderboard:14` |
+| 1 | 0 Broadcasting | tick | `late` | 1 Done for today | The ranking is sent: one header with the five column captions, the town name and the labels Vermoegen and Gewinnpunkte, then one row per ranked player with name, wealth, points and four status texts. The next due time falls at or after 21, so this was the last one today. | `broadcasts++` | `gm_RankPlayers` `bc_Send` `gm_AmountToUnits` `gm_AddTime` | `he_RunBroadcast:68` |
+| 2 | 0 Broadcasting | tick |  | 0 Broadcasting | The ranking is sent as above and the next broadcast is due one hour after the current game time. | `broadcasts++` | `gm_RankPlayers` `bc_Send` `gm_AmountToUnits` `gm_AddTime` | `he_RunBroadcast:20` |
+| 3 | 1 Done for today | tick |  | 0 Broadcasting | Night pause: the due time moves 24 hours ahead with the hour field +0x56 back at 7, so broadcasting resumes the next morning. |  | `gm_AddTime` | `he_RunBroadcast:14` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `create` | he_InitAction0x79Report() | Create handler, called once from he_CreateEventFromRequest. |
-| `tick` | he_BroadcastLeaderboard() | Run handler, called by he_RunDueActions when the due time has passed. |
+| `tick` | he_RunBroadcast() | Run handler, called by he_RunDueActions when the due time has passed. |
 
 ## Variables
 
@@ -63,11 +63,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_BroadcastLeaderboard` | C source | EXACT | GOLDTL `0x00559200` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunBroadcast` | C source | EXACT | GOLDTL `0x00559200` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_InitAction0x79Report` | C source | EXACT | GOLDTL `0x005591c0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
 - The handler has no case for -1 or -2 and never calls he_FreeAction, so this record lives until the action table is reset. The framework can still write -2, after which every call does nothing.
-- nt_SendBroadcast sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_RunGameLoop:86, nt_InitBroadcastSocket:12-28); on every other client the call does nothing. The only listener in the game is the server browser (nt_ListenForServerAnnouncements), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN. The header comment of he_BroadcastLeaderboard (trade or shop inventory page) is wrong.
-- The kind 0x79 handler pair is registered in he_RegisterEventHandlers (121, he_InitAction0x79Report, he_BroadcastLeaderboard).
+- bc_Send sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_RunGameLoop:86, bc_Init:12-28); on every other client the call does nothing. The only listener in the game is the server browser (bc_LookupServer), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN. The header comment of he_RunBroadcast (trade or shop inventory page) is wrong.
+- The kind 0x79 handler pair is registered in he_RegisterEventHandlers (121, he_InitAction0x79Report, he_RunBroadcast).

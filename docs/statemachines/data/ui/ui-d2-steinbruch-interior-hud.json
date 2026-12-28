@@ -28,14 +28,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(building, 2, 6, 0, 0x34) != 0."
+      "doc": "gm_ff_Objekt(building, 2, 6, 0, 0x34) != 0."
     },
     {
       "name": "hasStrohpuppe",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(building, 2, 6, 0, 0x35) != 0."
+      "doc": "gm_ff_Objekt(building, 2, 6, 0, 0x35) != 0."
     },
     {
       "name": "opened",
@@ -84,7 +84,7 @@
     {
       "id": "click-training",
       "label": "Click ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy)",
-      "doc": "The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_QueryEntities finds upgrade 0x34 or 0x35 respectively in the building."
+      "doc": "The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_ff_Objekt finds upgrade 0x34 or 0x35 respectively in the building."
     },
     {
       "id": "returned",
@@ -289,7 +289,7 @@
         "opened = 7"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "RegisterStatusText",
         "d3_UpdateBuildingInteriorState",
         "d2_RunWorkerTrainingDialog"

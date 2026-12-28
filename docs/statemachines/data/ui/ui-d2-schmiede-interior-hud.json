@@ -28,14 +28,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0x35) is nonzero."
+      "doc": "gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x35) is nonzero."
     },
     {
       "name": "has_zielscheibe",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0x34) is nonzero."
+      "doc": "gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x34) is nonzero."
     },
     {
       "name": "opened",

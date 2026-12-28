@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local slot, converted bonus, town) is nonzero."
+      "doc": "sv_CompareSpielerWaehrung(local slot, converted bonus, town) is nonzero."
     },
     {
       "name": "hire_action_exists",
@@ -77,7 +77,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_ShowModalMessageBox(text at 0x14abbf8, 1) returned nonzero."
+      "doc": "sv_MessageBox(text at 0x14abbf8, 1) returned nonzero."
     },
     {
       "name": "page_busy",
@@ -240,7 +240,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The book is closed. d2_ClearRadioGroup when a group exists, d3_CloseBookPagerDialog, tail jump to d3_EndCameraAndUiMode."
+      "doc": "The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to d3_EndCameraAndUiMode."
     }
   ],
   "transitions": [
@@ -256,12 +256,12 @@
       ],
       "src": "0x005b78f3",
       "calls": [
-        "d2_OpenJournalBook",
+        "sv_OpenBook",
         "d2_UpdatePagedPanel",
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "gm_FindBuildingOwner",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_AddElementToWindow",
         "d2_CreateRadioGroup",
@@ -309,7 +309,7 @@
       "calls": [
         "gm_GetHireWage",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The chosen position is vacant, so the hire offer is shown."
@@ -320,7 +320,7 @@
       "src": "0x005b838e",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The chosen position is filled, so the dismiss offer is shown. Needs row state 1. The promote button (text 0x1a25) is added after the compare at 0x005b83d3."
@@ -338,7 +338,7 @@
       "calls": [
         "he_StartHandlungSearch",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "A hiring process already runs for this building; the position is added to it. Writes 1 to dword +0xb0 + 4 * row of the found action record. No packet is sent on this path."
     },
@@ -356,7 +356,7 @@
         "gm_CheckEntityType",
         "cm_SendCopyEntityData",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The player starts hiring for this position; the order goes to the server. Packet type 6, mode byte +0x36 = 1, +8 local entity id, +0xc building id, time = gm_GameTime, dword +0x5c + 4 * row = 1, byte +0x58 = 0x13, byte +0x59 = 0, dword +0x8c = -1 when gm_CheckEntityType(building) is nonzero, else the dword at +2 of the object at 0x7746cc."
     },
@@ -366,7 +366,7 @@
       "event": "click-dismiss",
       "src": "0x005b8562",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player wants to dismiss the mercenary and is asked to confirm."
     },
@@ -381,7 +381,7 @@
       "src": "0x005b8701",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "cm_SendCopyEntityData"
       ],
       "doc": "The player confirmed; the dismissal is sent to the server. Packet type 0x31, mode 1, +8 local entity id, +0xc building id, +0x58 id of the row's entity, time = gm_GameTime."
@@ -417,8 +417,8 @@
       ],
       "src": "0x005b8658",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The mercenary does not meet the requirement of 4 for a promotion and the player is told so. Text 0x1a27 with the value 4: 'The promotion requires %i years of apprenticeship!'."
     },
@@ -432,7 +432,7 @@
       "src": "0x005b8276",
       "calls": [
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The chosen mercenary is no longer employed here, so the choice is dropped. Runs only while a dismiss button exists. Handles are reset and part 2 of pages 1 to 3 is cleared."
     },
@@ -448,13 +448,13 @@
       "calls": [
         "d2_PromptSoeldnerAmountDialog",
         "gm_ConvertUnitsToAmount",
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "cm_SendLogAction",
         "cm_RequestMoveCredits",
         "cm_RequestCopyEntityData",
         "cm_SendTraceEnd"
       ],
-      "doc": "The player pays a bonus that is split evenly among all staff. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35. When the player cannot pay, gm_CheckEntityStock shows its not enough money message (text 0x75) and nothing is paid; a cancelled prompt (amount 0) also pays nothing."
+      "doc": "The player pays a bonus that is split evenly among all staff. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35. When the player cannot pay, sv_CompareSpielerWaehrung shows its not enough money message (text 0x75) and nothing is paid; a cancelled prompt (amount 0) also pays nothing."
     },
     {
       "from": "sel-empty",
@@ -486,7 +486,7 @@
       "src": "0x005b8727",
       "calls": [
         "d2_ClearRadioGroup",
-        "d3_CloseBookPagerDialog",
+        "sv_CloseBook",
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The book closes after a right click."
@@ -497,7 +497,7 @@
       "event": "key-right",
       "src": "0x005b7cb9",
       "calls": [
-        "d2_TurnBookPagesForward"
+        "sv_NextBookPage"
       ],
       "doc": "The book turns one page forward. The row selection stays as it is."
     },
@@ -507,7 +507,7 @@
       "event": "key-left",
       "src": "0x005b7cc6",
       "calls": [
-        "d2_TurnBookPagesBack"
+        "sv_PrevBookPage"
       ],
       "doc": "The book turns one page back. The row selection stays as it is."
     },
@@ -518,7 +518,7 @@
       "src": "0x005b7cac",
       "calls": [
         "d2_HandleBookPageButton",
-        "d2_TurnBookPagesForward"
+        "sv_NextBookPage"
       ],
       "doc": "The book turns one page forward. The row selection stays as it is."
     },
@@ -529,7 +529,7 @@
       "src": "0x005b7cac",
       "calls": [
         "d2_HandleBookPageButton",
-        "d2_TurnBookPagesBack"
+        "sv_PrevBookPage"
       ],
       "doc": "The book turns one page back. The row selection stays as it is."
     },
@@ -578,7 +578,7 @@
   ],
   "notes": [
     "This machine was read from the GOLDTL listing (0x005b7880); GOLDDETL is at 0x0059a080. The C body was used for names only.",
-    "The arrow keys and the page buttons are handled every frame before the row logic (0x005b7ca6 to 0x005b7cd5), in every state. The helpers are RELOC: d2_HandleBookPageButton (0x00534c20) turns forward on action 0x767 and back on 0x768, d2_TurnBookPagesForward and d2_TurnBookPagesBack call d2_TurnBookPages(book, 2) and d2_TurnBookPages(book, -2). They change only the book record, not the selected row (a local of this function), so they are self transitions on every state.",
+    "The arrow keys and the page buttons are handled every frame before the row logic (0x005b7ca6 to 0x005b7cd5), in every state. The helpers are RELOC: d2_HandleBookPageButton (0x00534c20) turns forward on action 0x767 and back on 0x768, sv_NextBookPage and sv_PrevBookPage call sv_ChangeBookPage(book, 2) and sv_ChangeBookPage(book, -2). They change only the book record, not the selected row (a local of this function), so they are self transitions on every state.",
     "Verified instruction by instruction: 0x005b7c74 to 0x005b7e7f and 0x005b8252 to 0x005b8752. Read from the decompile and the call and branch list only: the setup 0x005b7880 to 0x005b7c74 and the row refill and repaint 0x005b7e7f to 0x005b8252.",
     "Action 0x32 is HE_BEFOERDERN (promote) in he_ActionNames. Entity field +0x174 is the years of apprenticeship (text 0x1a27) and byte +0x165 the job; button texts were read from the game's text data (key _MN_PERSONALBUCH_OPTIONEN).",
     "A hire click on a row that already shows the pending label sets the same flag again or sends another type 6 packet when the action no longer exists."

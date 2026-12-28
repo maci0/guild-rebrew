@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunObjektReparatur",
+      "function": "he_RunReparatur",
       "module": "GOLDTL",
       "va": "0x0055f300",
       "basis": "source"
@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The object named by +0xac resolves (gm_ResolveEntityById in the start handler, gm_QueryEntities(0, 2, 7, 1, id) in state 0)."
+      "doc": "The object named by +0xac resolves (gm_ResolveEntityById in the start handler, gm_ff_Objekt(0, 2, 7, 1, id) in state 0)."
     },
     {
       "name": "already_busy",
@@ -84,7 +84,7 @@
     },
     {
       "id": "tick",
-      "label": "he_RunObjektReparatur(action)",
+      "label": "he_RunReparatur(action)",
       "doc": "One call from the action scheduler."
     },
     {
@@ -160,10 +160,10 @@
       "event": "tick",
       "guard": "!object_found",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_FreeAction"
       ],
-      "src": "he_RunObjektReparatur:18",
+      "src": "he_RunReparatur:18",
       "doc": "The object being repaired no longer exists, so the repair is dropped."
     },
     {
@@ -176,7 +176,7 @@
         "gm_ChangeObjektZustand",
         "gm_AddTime"
       ],
-      "src": "he_RunObjektReparatur:22",
+      "src": "he_RunReparatur:22",
       "doc": "The repair goes on: the object's condition improves by the time worked since the last tick."
     },
     {
@@ -184,7 +184,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "condition >= target",
-      "src": "he_RunObjektReparatur:27",
+      "src": "he_RunReparatur:27",
       "doc": "The object has reached the planned condition, so the work stops and the repair is wrapped up next."
     },
     {
@@ -197,7 +197,7 @@
       ],
       "calls": [
         "gm_ResolveEntityById",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
         "cm_AppendPacketFieldDelta",
@@ -205,7 +205,7 @@
         "he_FreeAction"
       ],
       "doc": "The repair is finished and the object can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49.",
-      "src": "he_RunObjektReparatur:73"
+      "src": "he_RunReparatur:73"
     },
     {
       "from": "cancelled",
@@ -220,20 +220,20 @@
         "he_FreeAction"
       ],
       "doc": "The repair was called off, so the object can be used again with the condition it has reached. The busy bit is cleared if the object still exists.",
-      "src": "he_RunObjektReparatur:81"
+      "src": "he_RunReparatur:81"
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunObjektReparatur:75",
+      "src": "he_RunReparatur:75",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunObjektReparatur:75",
+      "src": "he_RunReparatur:75",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],
@@ -242,6 +242,6 @@
     "State 1 does not check the result of gm_ResolveEntityById.",
     "The start handler lives in he_StartReparatur and is registered for kind 0x10 in he_RegisterActionHandlers.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
-    "he_RunObjektReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each."
+    "he_RunReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each."
   ]
 }

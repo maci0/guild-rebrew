@@ -21,7 +21,7 @@
     "functions": ["he_NotifyLawChange"],
     "verdict": "part-of",
     "machine": "cm-command-dispatch-40-5f",
-    "reason": "Tells the local player (text 0x20c5) that another entity changed a law; called from gm_ApplyLawChange under the cm_ExSetLaw command."
+    "reason": "Tells the local player (text 0x20c5) that another entity changed a law; called from gm_ApplyLawChange under the cm_ExSetGesetz command."
   },
   {
     "functions": ["he_NotifyObjektMessage"],
@@ -39,7 +39,7 @@
     "functions": ["he_NotifyPlagueInfection"],
     "verdict": "part-of",
     "machine": "action-plague-event",
-    "reason": "Picks one of two plague texts (0x20ca or 0x20cb) and picture KATASTROPHE_PEST_HS_0_3 or _4 and posts it to an infected player-kind entity for he_RunPlagueEvent."
+    "reason": "Picks one of two plague texts (0x20ca or 0x20cb) and picture KATASTROPHE_PEST_HS_0_3 or _4 and posts it to an infected player-kind entity for he_RunEvtPest."
   },
   {
     "functions": ["he_NotifyPlotSlotPurchase"],
@@ -63,10 +63,10 @@
     "functions": ["he_PickNearestWirtshaus"],
     "verdict": "part-of",
     "machine": "action-daily-routine",
-    "reason": "Scores each listed Wirtshaus (tavern) by distance and tech effect 9, returns the best one's id and its entity id, used by he_RunDailyRoutine and gm_SimulatePoliticians to send a person there."
+    "reason": "Scores each listed Wirtshaus (tavern) by distance and tech effect 9, returns the best one's id and its entity id, used by he_RunSimPersonal and gm_SimulatePoliticians to send a person there."
   },
   {
-    "functions": ["he_PickNextSensenmannTarget"],
+    "functions": ["he_AllocSensenmann"],
     "verdict": "part-of",
     "machine": "evt-sensenmann",
     "reason": "Create handler of event kind 120: stamps the game time, walks the 256 building cursor f_b8 by stride f_bc to the next building of a matching category, spawns the reaper there and sets the next wake 15 minutes later, freeing the event when nothing is found."
@@ -465,18 +465,18 @@
     "reason": "Ensures the scene context of the target building or object, spawns the person's character at a random or entrance dummy there, stores building type and object at +0x2c and +0x30 and hides it when the player views another interior."
   },
   {
-    "functions": ["io_BuildKeyTranslateTable"],
+    "functions": ["ctr_InitKeyMap"],
     "verdict": "stateless",
-    "reason": "Fills the 256 entry io_KeyTranslateTable once from VkKeyScanA and MapVirtualKeyA (0xffff for unmapped characters); the table is constant afterwards."
+    "reason": "Fills the 256 entry ctr_KeyMap once from VkKeyScanA and MapVirtualKeyA (0xffff for unmapped characters); the table is constant afterwards."
   },
   {
     "functions": ["io_ClearInputButtonFlags"],
     "verdict": "part-of",
     "machine": "app-io-input-frame-poll",
-    "reason": "Clears the selected mouse button edge and held flags (mask bits 0 to 5) in the active and polled cursor state, mapping left and right through io_SwapMouseButtonsFlag, so a consumed click is not seen again."
+    "reason": "Clears the selected mouse button edge and held flags (mask bits 0 to 5) in the active and polled cursor state, mapping left and right through ctr_SwapMouseButtons, so a consumed click is not seen again."
   },
   {
-    "functions": ["io_ClearInputState"],
+    "functions": ["ctr_ClearMouseButtons"],
     "verdict": "part-of",
     "machine": "app-io-input-frame-poll",
     "reason": "Zeroes the button edge and held fields 4, 5, 6, 8, 9, 10 and 11 of the active, polled and queued input state."
@@ -488,12 +488,12 @@
     "reason": "Zeroes the four right button release fields in the live, polled and third input state copies."
   },
   {
-    "functions": ["io_CopyTrailingDigits"],
+    "functions": ["io_GetDigitString"],
     "verdict": "stateless",
     "reason": "Copies the run of digits that ends at index end of s into out and returns its start index."
   },
   {
-    "functions": ["io_FormatInputError"],
+    "functions": ["Complain"],
     "verdict": "stateless",
     "reason": "Formats an input error message with the HRESULT into a local buffer that is then discarded."
   },
@@ -503,7 +503,7 @@
     "reason": "Parses up to max comma separated integers from s into out and returns the count."
   },
   {
-    "functions": ["io_ReadRegistryDword"],
+    "functions": ["cfg_GetInt"],
     "verdict": "stateless",
     "reason": "Reads a DWORD registry value through the imported RegQueryValueExA pointer and returns it, or 0 on failure."
   },
@@ -513,7 +513,7 @@
     "reason": "Reads a registry string value and returns it converted with atof, or 0.0."
   },
   {
-    "functions": ["io_ReadRegistryString"],
+    "functions": ["cfg_GetString"],
     "verdict": "stateless",
     "reason": "Reads a registry string of up to 0x80 bytes into out and returns 1, or 0 when the value is missing."
   },
@@ -529,7 +529,7 @@
     "reason": "Writes main_MessageFilterMask as a decimal string to the INI key Game/message_filter_mask."
   },
   {
-    "functions": ["io_SelectDelimitedString"],
+    "functions": ["io_GetCase"],
     "verdict": "lookup",
     "reason": "Returns the index-th string of a packed string list, with fallbacks to the first entry (mode 4) or to entry 4 or 6 (mode 8)."
   },
@@ -540,12 +540,12 @@
     "reason": "Sets or clears the given bits of main_MessageFilterMask."
   },
   {
-    "functions": ["io_SetMouseSensitivity"],
+    "functions": ["ctr_SetMouseSpeed"],
     "verdict": "stateless",
-    "reason": "Stores value + 0x100 in io_MouseSensitivityLevel; plain setting, no C code tests it."
+    "reason": "Stores value + 0x100 in MouseSpeed; plain setting, no C code tests it."
   },
   {
-    "functions": ["io_ShutdownInput"],
+    "functions": ["ctr_Done"],
     "verdict": "part-of",
     "machine": "app-io-directinput-devices",
     "reason": "Clears the input window, unacquires mouse and keyboard and releases the device objects, DirectInput and the mouse event handle."
@@ -557,32 +557,32 @@
     "reason": "Returns main_MessageFilterMask (0x7749f4) AND v, the test message code uses to hide a message type."
   },
   {
-    "functions": ["io_TranslateKeyCode"],
+    "functions": ["ctr_GetASCII"],
     "verdict": "lookup",
-    "reason": "Maps numeric keypad scan codes to '0' to '9', '-' and '+' and otherwise looks up the character whose io_KeyTranslateTable entry equals the key with shift, ctrl and alt bits."
+    "reason": "Maps numeric keypad scan codes to '0' to '9', '-' and '+' and otherwise looks up the character whose ctr_KeyMap entry equals the key with shift, ctrl and alt bits."
   },
   {
-    "functions": ["io_TryReadRegistryDword"],
+    "functions": ["cfg_GetIntSafe"],
     "verdict": "stateless",
     "reason": "Reads a DWORD registry value into out and returns 1, or 0 on failure."
   },
   {
-    "functions": ["io_TryReadRegistryFloat"],
+    "functions": ["cfg_GetFloatSafe"],
     "verdict": "stateless",
     "reason": "Reads a registry string, converts it with atof and stores it in out unless the conversion failed."
   },
   {
-    "functions": ["io_WriteRegistryDword"],
+    "functions": ["cfg_SetInt"],
     "verdict": "stateless",
     "reason": "Writes a REG_DWORD registry value."
   },
   {
-    "functions": ["io_WriteRegistryFloat"],
+    "functions": ["cfg_SetFloat"],
     "verdict": "stateless",
     "reason": "Formats a float and writes it as a registry string."
   },
   {
-    "functions": ["io_WriteRegistryString"],
+    "functions": ["cfg_SetString"],
     "verdict": "stateless",
     "reason": "Writes a NUL terminated REG_SZ registry value."
   },
@@ -795,7 +795,7 @@
       "PlayCharacterAniScript",
       "PlayCharacterAniScriptInt",
       "PlayCharacterAniSound",
-      "ch_RunAnimationScript"
+      "ecmd_runscript"
     ],
     "verdict": "part-of",
     "machine": "script-command-call",
@@ -837,7 +837,7 @@
   {
     "functions": ["rt_FreeRoutePoints"],
     "verdict": "stateless",
-    "reason": "Frees every point of a route point list with m_FreeTracked."
+    "reason": "Frees every point of a route point list with m_free_debug."
   },
   {
     "functions": ["sinus"],
@@ -848,7 +848,7 @@
     "functions": ["gm_ApplyBardPoemEffect", "gm_CalcBardPoemCost"],
     "verdict": "part-of",
     "machine": "action-barde-event",
-    "reason": "gm_CalcBardPoemCost prices a poem from the person's wealth relative to the richest (1600 to 16000); gm_ApplyBardPoemEffect pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBardeEvent clears, and raises one attribute or relations with persons of the matching occupation."
+    "reason": "gm_CalcBardPoemCost prices a poem from the person's wealth relative to the richest (1600 to 16000); gm_ApplyBardPoemEffect pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBarde clears, and raises one attribute or relations with persons of the matching occupation."
   },
   {
     "functions": [
@@ -912,9 +912,9 @@
     "reason": "Sets the character node position, places it on the ground and moves its attached and low poly models along (Gold also refreshes lighting)."
   },
   {
-    "functions": ["ch_FindCharacterByKey", "ch_FindCharacterByName"],
+    "functions": ["ch_FindCharacterByObj", "ch_FindCharacter"],
     "verdict": "lookup",
-    "reason": "ch_FindCharacterByName and ch_FindCharacterByKey return the first of the 768 character slots whose model name (case-insensitive) or key at +0x34 matches."
+    "reason": "ch_FindCharacter and ch_FindCharacterByObj return the first of the 768 character slots whose model name (case-insensitive) or key at +0x34 matches."
   },
   {
     "functions": ["ls_AssignSavegameSlot"],
@@ -1035,30 +1035,30 @@
     "reason": "Gold twin of the message filter dialog: nine check boxes for message types 0x605 to 0x60d; right click or Escape closes it and writes each box through d2_ToggleMessageFilterFlag."
   },
   {
-    "functions": ["d3_ProjectPointsToScreen"],
+    "functions": ["mirror_func"],
     "verdict": "stateless",
     "reason": "Gold-only: mirrors each 20-float vertex across the reflection plane, stores the plane distance and projects it to screen x and y."
   },
   {
-    "functions": ["d3_RefreshObjectMesh"],
+    "functions": ["EnumChangeLODModeHelper"],
     "verdict": "stateless",
     "reason": "Gold-only scene visitor callback: for objects of the requested scene kind it reports progress, strips a 3D/LW suffix from the model name, reloads the model and reassigns the mesh, or only counts objects in counting mode."
   },
   {
     "functions": ["GetSampleBankHandle"],
     "verdict": "stateless",
-    "reason": "Script command wrapper that returns sb_FindBankByName for the bank name argument."
+    "reason": "Script command wrapper that returns sb_GetSampleBankHandle for the bank name argument."
   },
   {
     "functions": ["GetSampleHandle"],
     "verdict": "part-of",
     "machine": "voice-playback",
-    "reason": "Script command that prepares a voice for the named sample of a bank through sb_PrepareVoice and returns its handle without starting it."
+    "reason": "Script command that prepares a voice for the named sample of a bank through sb_GetHandle and returns its handle without starting it."
   },
   {
     "functions": ["KillSampleBank"],
     "verdict": "stateless",
-    "reason": "Script command wrapper that releases a sample bank through sb_ReleaseSampleBank and returns 0."
+    "reason": "Script command wrapper that releases a sample bank through sb_UnloadSampleBank and returns 0."
   },
   {
     "functions": ["PlaySample"],
@@ -1076,7 +1076,7 @@
     "functions": ["StopSample"],
     "verdict": "part-of",
     "machine": "voice-playback",
-    "reason": "Script command that stops a voice immediately through sb_StopVoice and returns 0."
+    "reason": "Script command that stops a voice immediately through sb_Stop and returns 0."
   },
   {
     "functions": ["msx_ApplyAudioSettings"],
@@ -1092,22 +1092,22 @@
   {
     "functions": ["msx_CountActiveWaveDrivers"],
     "verdict": "stateless",
-    "reason": "Counts the occupied entries of the msx_WaveDrivers table."
+    "reason": "Counts the occupied entries of the sfx_pOutputDevs table."
   },
   {
-    "functions": ["msx_FindFreeSampleSlot"],
+    "functions": ["getFreeSampleSlot"],
     "verdict": "stateless",
     "reason": "Returns the first empty sample handle slot of a registered wave driver below its handle limit, or -1."
   },
   {
-    "functions": ["msx_FindFreeStreamSlot"],
+    "functions": ["getFreeStreamSlot"],
     "verdict": "stateless",
     "reason": "Returns the first empty stream handle slot of a registered wave driver below its handle limit, or -1."
   },
   {
     "functions": ["msx_FindFreeWaveDriver"],
     "verdict": "stateless",
-    "reason": "Returns the first empty entry of the 16-slot msx_WaveDrivers table, or -1."
+    "reason": "Returns the first empty entry of the 16-slot sfx_pOutputDevs table, or -1."
   },
   {
     "functions": ["msx_FindGroupByKey"],
@@ -1115,29 +1115,29 @@
     "reason": "Maps a location key to the index of the msx_LocationTrackGroups entry whose id list contains it, or -1."
   },
   {
-    "functions": ["msx_FindSampleDriverIndex"],
+    "functions": ["getDigDriverSlotBySampleHandle"],
     "verdict": "stateless",
     "reason": "Returns the wave driver index whose sample handle table holds the given sample handle, or -1."
   },
   {
-    "functions": ["msx_FindSampleHandleIndex"],
+    "functions": ["getSampleSlotByHandle"],
     "verdict": "stateless",
     "reason": "Returns the slot index of the given sample handle in the sample handle table of its wave driver, or -1."
   },
   {
-    "functions": ["msx_FindStreamDriverIndex"],
+    "functions": ["getDigDriverSlotByStreamHandle"],
     "verdict": "stateless",
     "reason": "Returns the wave driver index whose stream handle table holds the given stream handle, or -1."
   },
   {
-    "functions": ["msx_FindStreamIndex"],
+    "functions": ["getStreamSlotByHandle"],
     "verdict": "stateless",
     "reason": "Returns the slot index of the given stream handle in the stream handle table of its wave driver, or -1."
   },
   {
     "functions": ["msx_FindWaveDriverIndex"],
     "verdict": "stateless",
-    "reason": "Returns the index of a wave driver pointer in msx_WaveDrivers, or -1."
+    "reason": "Returns the index of a wave driver pointer in sfx_pOutputDevs, or -1."
   },
   {
     "functions": ["msx_GetActiveSampleCount"],
@@ -1145,7 +1145,7 @@
     "reason": "Writes AIL_active_sample_count of a registered wave driver to the out parameter; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_GetStreamLengthMs"],
+    "functions": ["sfx_GetStreamMsLength"],
     "verdict": "stateless",
     "reason": "Passes the out pointer as the total length argument of AIL_stream_ms_position for a registered stream; -1 when uninitialised or unknown."
   },
@@ -1155,7 +1155,7 @@
     "reason": "Writes AIL_stream_loop_count of a registered stream to the out parameter; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_GetStreamMsPosition"],
+    "functions": ["sfx_GetStreamMsPosition"],
     "verdict": "stateless",
     "reason": "Writes the current millisecond position of a registered stream through AIL_stream_ms_position; -1 when uninitialised or unknown."
   },
@@ -1170,7 +1170,7 @@
     "reason": "Writes AIL_stream_playback_rate of a registered stream to the out parameter; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_GetStreamStatus"],
+    "functions": ["sfx_GetStreamStatus"],
     "verdict": "stateless",
     "reason": "Returns AIL_stream_status of a registered stream, or -1 when uninitialised or unknown."
   },
@@ -1180,27 +1180,27 @@
     "reason": "Writes AIL_stream_volume of a registered stream to the out parameter; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_GetTimerHighestDelay"],
+    "functions": ["sfx_GetDelayPeak"],
     "verdict": "stateless",
     "reason": "Import forwarder that jumps through the AIL_get_timer_highest_delay import slot."
   },
   {
-    "functions": ["msx_InitSample"],
+    "functions": ["sfx_InitSample"],
     "verdict": "part-of",
     "machine": "voice-playback",
-    "reason": "Resets a registered sample handle to AIL defaults through AIL_init_sample, the step sb_AllocVoice uses to make a voice ready; -1 when uninitialised or unknown."
+    "reason": "Resets a registered sample handle to AIL defaults through AIL_init_sample, the step sb_GetFreePlaybackHandle uses to make a voice ready; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_PauseStream"],
+    "functions": ["sfx_PauseStream"],
     "verdict": "part-of",
     "machine": "music-track-channel",
     "reason": "Pauses or resumes a registered stream through AIL_pause_stream, the call the track channel uses to hold a queued piece and to stop one; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_ReacquireAllWaveDrivers"],
+    "functions": ["sfx_ReacquireAllDigOutputs"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
-    "reason": "Calls msx_ReacquireWaveDriver for every open wave driver, taking each from suspended back to open when the window regains focus."
+    "reason": "Calls sfx_ReacquireDigOutput for every open wave driver, taking each from suspended back to open when the window regains focus."
   },
   {
     "functions": ["msx_RegisterStreamCallback"],
@@ -1208,22 +1208,22 @@
     "reason": "Registers an end callback on a registered stream through AIL_register_stream_callback; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_ReleaseAllDrivers"],
+    "functions": ["sfx_TempReleaseAllDigOutputs"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
-    "reason": "Calls msx_ReleaseDigitalHandle for every open wave driver, moving each to suspended, and returns -1 if any release fails or the system is uninitialised."
+    "reason": "Calls sfx_TempReleaseDigOutput for every open wave driver, moving each to suspended, and returns -1 if any release fails or the system is uninitialised."
   },
   {
-    "functions": ["msx_ReleaseAllWaveSamples"],
+    "functions": ["sfx_DestroyAllSamples"],
     "verdict": "part-of",
     "machine": "msx-sample-handle",
-    "reason": "Releases every allocated sample handle of every open wave driver through msx_ReleaseSampleHandle, returning -1 on any failure."
+    "reason": "Releases every allocated sample handle of every open wave driver through sfx_DestroySample, returning -1 on any failure."
   },
   {
     "functions": ["msx_ReleaseWaveDriverSamples"],
     "verdict": "part-of",
     "machine": "msx-sample-handle",
-    "reason": "Releases every allocated sample handle of one registered wave driver through msx_ReleaseSampleHandle, returning -1 on failure or an unknown driver."
+    "reason": "Releases every allocated sample handle of one registered wave driver through sfx_DestroySample, returning -1 on failure or an unknown driver."
   },
   {
     "functions": ["msx_RestoreMusicIfAllowed"],
@@ -1232,12 +1232,12 @@
     "reason": "Calls msx_RestoreMusicVolume unless cutscene skip mode is active."
   },
   {
-    "functions": ["msx_SetMasterVolume"],
+    "functions": ["sfx_SetMasterVolume"],
     "verdict": "stateless",
     "reason": "Sets AIL digital master volume of a registered wave driver for values 0 to 0x7f, else returns -1."
   },
   {
-    "functions": ["msx_SetSampleData"],
+    "functions": ["sfx_SetNamedSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle",
     "reason": "Gives a registered sample handle its sound data through AIL_set_named_sample_file, preparing a ready handle for start; -1 on failure."
@@ -1260,12 +1260,12 @@
     "reason": "Sets format and flags of a registered sample handle through AIL_set_sample_type; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_SetStreamLoopCount"],
+    "functions": ["sfx_SetStreamLoopCount"],
     "verdict": "stateless",
     "reason": "Sets the loop count of a registered stream through AIL_set_stream_loop_count; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_SetStreamMsPosition"],
+    "functions": ["sfx_SetStreamMsPosition"],
     "verdict": "part-of",
     "machine": "music-track-channel",
     "reason": "Seeks a registered stream through AIL_set_stream_ms_position, the call msx.c uses to resume a piece at the remembered play position; -1 when uninitialised or unknown."
@@ -1281,7 +1281,7 @@
     "reason": "Sets the playback rate of a registered stream through AIL_set_stream_playback_rate; -1 when uninitialised or unknown."
   },
   {
-    "functions": ["msx_SetStreamVolume"],
+    "functions": ["sfx_SetStreamVolume"],
     "verdict": "part-of",
     "machine": "music-track-fade",
     "reason": "Sets the volume of a registered stream through AIL_set_stream_volume, the step the track fades apply each update; -1 when uninitialised or unknown."
@@ -1290,7 +1290,7 @@
     "functions": ["msx_StopActiveSample"],
     "verdict": "part-of",
     "machine": "sbs-preview-sample",
-    "reason": "Stops the editor preview sample sbs_ActivePreviewSample through msx_StopSample when one exists."
+    "reason": "Stops the editor preview sample sbs_ActivePreviewSample through sfx_StopSample when one exists."
   },
   {
     "functions": [
@@ -1299,18 +1299,18 @@
       "msx_GetSamplePlaybackRate",
       "msx_GetSamplePosition",
       "msx_GetSamplePositionMs",
-      "msx_GetSampleStatus",
+      "sfx_GetSampleStatus",
       "msx_GetSampleVolume",
       "msx_RegisterSampleEosCallback",
-      "msx_SetSampleLoopCount",
+      "sfx_SetSampleLoopCount",
       "msx_SetSampleMsPosition",
-      "msx_SetSamplePan",
+      "sfx_SetSamplePan",
       "msx_SetSamplePlaybackRate",
-      "msx_SetSampleVolume"
+      "sfx_SetSampleVolume"
     ],
     "verdict": "part-of",
     "machine": "msx-sample-handle",
-    "reason": "Checked AIL accessors for registered sample handles: rate, volume, pan, loop count and position setters and getters, EOS callback registration, and msx_GetSampleStatus whose status 4 marks a finished sample."
+    "reason": "Checked AIL accessors for registered sample handles: rate, volume, pan, loop count and position setters and getters, EOS callback registration, and sfx_GetSampleStatus whose status 4 marks a finished sample."
   },
   {
     "functions": ["sb_CountFlaggedVoices"],
@@ -1318,43 +1318,43 @@
     "reason": "Counts pool voices whose playback flags have bit 0x10 set."
   },
   {
-    "functions": ["sb_EnsureSampleMemory"],
+    "functions": ["sb_FreeMem"],
     "verdict": "part-of",
     "machine": "voice-start",
     "reason": "Frees the loaded payload of the oldest unused bank samples and lowers MemUsed until the requested bytes fit under sb_MaxSampleMemory, returning -1 when nothing more can be evicted."
   },
   {
-    "functions": ["sb_FindBankByName"],
+    "functions": ["sb_GetSampleBankHandle"],
     "verdict": "stateless",
     "reason": "Walks the loaded sample bank list and returns the bank whose name matches case-insensitively, or 0."
   },
   {
-    "functions": ["sb_FindBankByPath"],
+    "functions": ["sb_GetSampleBankByFilename"],
     "verdict": "stateless",
     "reason": "Walks the loaded sample bank list and returns the first bank whose file path contains the fragment, or 0."
   },
   {
-    "functions": ["sb_FindSampleBank"],
+    "functions": ["sb_GetSamplebankHandleWithEntry"],
     "verdict": "stateless",
     "reason": "Returns the loaded bank that holds a sample slot, or the null bank when no wave driver is open."
   },
   {
-    "functions": ["sb_FindSampleByName"],
+    "functions": ["sb_GetEntryHandle"],
     "verdict": "stateless",
     "reason": "Returns the sample slot with a matching name in one bank, or in all loaded banks when bank is 0; the voice pool base as a dummy without a wave driver."
   },
   {
     "functions": [
-      "sb_FindOldestUnusedSample",
-      "sb_FindVoiceBySample",
-      "sb_ReleaseSampleBank",
-      "snd_ReleaseAllSampleBanks"
+      "sb_GetLruEntry",
+      "sb_GetPlaybackHandleWithEntry",
+      "sb_UnloadSampleBank",
+      "sb_UnloadAll"
     ],
     "verdict": "machine",
     "machine": "sb-sample-bank"
   },
   {
-    "functions": ["sb_GetLastBank"],
+    "functions": ["sb_GetLastSampleBank"],
     "verdict": "stateless",
     "reason": "Returns the last bank of the loaded sample bank list, or the null bank without a wave driver."
   },
@@ -1365,7 +1365,7 @@
     "reason": "Calls sb_Init with the default sample memory limit, 3 voices, 2 channels, 16 bits and 44100 Hz, which opens the sound effect wave driver and allocates the voice pool."
   },
   {
-    "functions": ["sb_IsSampleType2"],
+    "functions": ["sb_IsEntryVariation"],
     "verdict": "stateless",
     "reason": "Reports whether a named sample is a variation group (type 2); returns 1 without a wave driver."
   },
@@ -1400,19 +1400,19 @@
     "reason": "Takes a pool voice for a variation group sample, loads its data if needed, sets loop, pan, volume, flag 4 and the variation index and starts it; returns 0 when the sample or variation is missing."
   },
   {
-    "functions": ["sb_PlayVoice"],
+    "functions": ["sb_PlayByName"],
     "verdict": "part-of",
     "machine": "voice-playback",
     "reason": "Takes a pool voice for a named sample, sets loop, pan and volume and starts it with the given fade-in and repeat interval."
   },
   {
-    "functions": ["sb_PreparePrioritizedVoice"],
+    "functions": ["sb_GetHandleFromVariation"],
     "verdict": "part-of",
     "machine": "voice-playback",
     "reason": "Takes a pool voice for a variation group sample, loads its data if needed and sets defaults, flag 4 and the variation index without starting it."
   },
   {
-    "functions": ["sb_PrepareVoice"],
+    "functions": ["sb_GetHandle"],
     "verdict": "part-of",
     "machine": "voice-playback",
     "reason": "Takes a pool voice for a named sample and sets loop count 1, centre pan and full volume on it and its AIL sample handle without starting it."
@@ -1420,21 +1420,21 @@
   {
     "functions": ["sb_SetMasterVolume"],
     "verdict": "stateless",
-    "reason": "Sets the master volume of the sound effect wave driver through msx_SetMasterVolume when it is open."
+    "reason": "Sets the master volume of the sound effect wave driver through sfx_SetMasterVolume when it is open."
   },
   {
-    "functions": ["sb_SetSampleBasePath"],
+    "functions": ["sb_SetSampleBankRootPath"],
     "verdict": "stateless",
-    "reason": "Copies the sample bank base path into sb_SampleBasePath and appends a backslash when missing."
+    "reason": "Copies the sample bank base path into sb_rootPath and appends a backslash when missing."
   },
   {
     "functions": ["sb_ShutdownAudio"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
-    "reason": "Destroys the editor bank description, releases and clears the preview sample handle and data, then calls d3snd_Shutdown, which releases all banks and the wave driver."
+    "reason": "Destroys the editor bank description, releases and clears the preview sample handle and data, then calls sb_Exit, which releases all banks and the wave driver."
   },
   {
-    "functions": ["sbs_CalcCompiledSize"],
+    "functions": ["sbs_GetPhysicalSize"],
     "verdict": "stateless",
     "reason": "Computes the compiled bank size from the root sample, set and set entry counts and the stored total sample file bytes; 0 without a bank."
   },
@@ -1449,7 +1449,7 @@
     "reason": "Counts the entries of the root sample list of sbs_BankManager."
   },
   {
-    "functions": ["sbs_CountSetEntries"],
+    "functions": ["sbs_SamplesInVariationCount"],
     "verdict": "stateless",
     "reason": "Counts the sample entries of a named set, or of all sets when the name is 0."
   },
@@ -1465,13 +1465,13 @@
     "reason": "Destroys any current bank description, allocates and zeroes a new root set record with the given name and raises sbs_BankCount; -1 without a name or memory."
   },
   {
-    "functions": ["sbs_DestroySB"],
+    "functions": ["sbs_DestroySampleBank"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Frees all sets and root samples and the bank description and sets sbs_BankManager and sbs_BankCount to 0; -1 when no bank exists."
   },
   {
-    "functions": ["sbs_ExtractBaseName"],
+    "functions": ["sbs_GetCompiledSampleName"],
     "verdict": "stateless",
     "reason": "Copies the file name between the last backslash and the following dot into a buffer of n bytes without a terminator; -1 when either is missing or the name is too long (strrchr on the dot runs before the backslash is checked)."
   }

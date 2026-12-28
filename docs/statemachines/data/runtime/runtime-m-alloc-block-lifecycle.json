@@ -5,7 +5,7 @@
   "parent": "runtime-m-alloc-heap-lifecycle",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "Life of one heap block from m_alloc to m_FreeTracked. A block is tracked when a 16 byte slot holds its pointer, tag, size and group node. The call also maintains the global byte and block counters, their peaks and the per group statistics.",
+  "summary": "Life of one heap block from m_alloc to m_free_debug. A block is tracked when a 16 byte slot holds its pointer, tag, size and group node. The call also maintains the global byte and block counters, their peaks and the per group statistics.",
   "sources": [
     {
       "function": "m_alloc",
@@ -14,13 +14,13 @@
       "basis": "source"
     },
     {
-      "function": "m_FreeTracked",
+      "function": "m_free_debug",
       "module": "GOLDTL",
       "va": "0x0041ddd0",
       "basis": "source"
     },
     {
-      "function": "m_is_tracked",
+      "function": "m_is_valid_ptr",
       "module": "GOLDTL",
       "va": "0x0041dd90",
       "basis": "source"
@@ -68,7 +68,7 @@
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "m_AllocationBalance: m_alloc calls minus m_FreeTracked calls."
+      "doc": "m_AllocationBalance: m_alloc calls minus m_free_debug calls."
     },
     {
       "name": "blocks",
@@ -124,7 +124,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Result of m_is_tracked for this pointer."
+      "doc": "Result of m_is_valid_ptr for this pointer."
     }
   ],
   "events": [
@@ -135,12 +135,12 @@
     },
     {
       "id": "free",
-      "label": "m_FreeTracked(ptr)",
+      "label": "m_free_debug(ptr)",
       "doc": "Game code returns a block it no longer needs."
     },
     {
       "id": "is-tracked",
-      "label": "m_is_tracked(ptr)",
+      "label": "m_is_valid_ptr(ptr)",
       "doc": "Game code checks whether a pointer is a live block, used as a handle check by script commands."
     }
   ],
@@ -255,7 +255,7 @@
         "free"
       ],
       "doc": "The game gives back memory it no longer needs. Clears the slot pointer, frees the memory and lowers the global and the group counts and byte totals.",
-      "src": "m_FreeTracked:65"
+      "src": "m_free_debug:65"
     },
     {
       "from": "untracked",
@@ -265,7 +265,7 @@
         "balance--"
       ],
       "doc": "The pointer is not found in the slot table. The function returns without freeing.",
-      "src": "m_FreeTracked:62"
+      "src": "m_free_debug:62"
     },
     {
       "from": "free",
@@ -274,8 +274,8 @@
       "actions": [
         "balance--"
       ],
-      "doc": "Double free or foreign pointer: only the balance changes. A null pointer returns before that (m_FreeTracked:50).",
-      "src": "m_FreeTracked:62"
+      "doc": "Double free or foreign pointer: only the balance changes. A null pointer returns before that (m_free_debug:50).",
+      "src": "m_free_debug:62"
     },
     {
       "from": "tracked",
@@ -284,7 +284,7 @@
       "actions": [
         "tracked = 1"
       ],
-      "src": "m_is_tracked:18",
+      "src": "m_is_valid_ptr:18",
       "doc": "The pointer is known to the allocator, so callers may treat it as a valid game object handle."
     },
     {
@@ -294,7 +294,7 @@
       "actions": [
         "tracked = 0"
       ],
-      "src": "m_is_tracked:18",
+      "src": "m_is_valid_ptr:18",
       "doc": "The pointer has no slot, so the allocator does not recognise it even though the memory is valid."
     },
     {
@@ -304,14 +304,14 @@
       "actions": [
         "tracked = 0"
       ],
-      "src": "m_is_tracked:18",
+      "src": "m_is_valid_ptr:18",
       "doc": "The pointer was freed or never came from the allocator and is reported as unknown."
     }
   ],
   "notes": [
-    "m_is_tracked(0) returns 1 (m_is_tracked:20). Script commands such as SetEmitterFlags use it as their handle check.",
+    "m_is_valid_ptr(0) returns 1 (m_is_valid_ptr:20). Script commands such as SetEmitterFlags use it as their handle check.",
     "A tag prefix of 16 or more characters formats the warning \"m_alloc_debug: GroupInformation too long: %s\" and is still copied into a 16 byte stack buffer (m_alloc:35).",
-    "SERVER: the untracked case raises the fatal error \"No more free memory slots...\" and m_FreeTracked logs \"Memory freed more than once or tried to free invalid pointer\" and raises \"Memory-Underflow Error\" when the byte total goes negative (m_alloc:177, m_FreeTracked:23, m_FreeTracked:42). SERVERDE keeps the log line but not the fatal errors.",
+    "SERVER: the untracked case raises the fatal error \"No more free memory slots...\" and m_free_debug logs \"Memory freed more than once or tried to free invalid pointer\" and raises \"Memory-Underflow Error\" when the byte total goes negative (m_alloc:177, m_free_debug:23, m_free_debug:42). SERVERDE keeps the log line but not the fatal errors.",
     "Group nodes are never removed before shutdown, so the groups variable only grows."
   ]
 }

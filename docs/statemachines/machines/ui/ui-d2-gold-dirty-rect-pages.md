@@ -48,8 +48,8 @@ stateDiagram-v2
 | 1 | Drawing page 0 | note |  | Drawing page 0 | The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair. | `count_a++` |  | `GOLD.d2_AddDirtyRect:43` |
 | 2 | Drawing page 1 | note | `count_b >= 768 \|\| empty_rect \|\| inside_view` | Drawing page 1 | The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted. |  |  | `GOLD.d2_AddDirtyRect:11` |
 | 3 | Drawing page 1 | note |  | Drawing page 1 | The rectangle is stored for the second page. | `count_b++` |  | `GOLD.d2_AddDirtyRect:43` |
-| 4 | Drawing page 0 | repair |  | Drawing page 0 | Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty. | `repaired = count_a`<br>`count_a = 0` | `d2_BlitSurfaceToSurface` | `d2_FlushDirtyRects:10` |
-| 5 | Drawing page 1 | repair |  | Drawing page 1 | The second page is repaired from the same clean picture and its list starts empty. | `repaired = count_b`<br>`count_b = 0` | `d2_BlitSurfaceToSurface` | `d2_FlushDirtyRects:10` |
+| 4 | Drawing page 0 | repair |  | Drawing page 0 | Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty. | `repaired = count_a`<br>`count_a = 0` | `gfx_CopySurface` | `d2_FlushDirtyRects:10` |
+| 5 | Drawing page 1 | repair |  | Drawing page 1 | The second page is repaired from the same clean picture and its list starts empty. | `repaired = count_b`<br>`count_b = 0` | `gfx_CopySurface` | `d2_FlushDirtyRects:10` |
 | 6 | Drawing page 0 | present | `flips` | Drawing page 1 | The page just drawn becomes visible and the game goes on with the other one. Its list still holds what was painted there two frames ago. |  |  | `0x0041e558` |
 | 7 | Drawing page 1 | present | `flips` | Drawing page 0 | The second page becomes visible and drawing returns to the first. |  |  | `0x0041e558` |
 | 8 | any state | present |  | same state | Window modes and copied fullscreen frames use one page only. |  |  | `0x0041e390` |
@@ -60,7 +60,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `note` | d2_AddDirtyRect(x, y, w, h) | An interface part was painted over the clean picture. |
 | `repair` | d2_FlushDirtyRects() | A new frame starts and the traces of the old one must go. |
-| `present` | dd_PresentDrawingBuffer() | The finished frame is shown to the player. |
+| `present` | dd_Flip() | The finished frame is shown to the player. |
 
 ## Variables
 
@@ -79,11 +79,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_AddDirtyRect` | C source | EXACT | GOLD `0x00468ea0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_FlushDirtyRects` | C source | RELOC | GOLD `0x00468e20` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `dd_PresentDrawingBuffer` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_Flip` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 
 - GOLDTL keeps the two page lists but never uses them. d2_Open allocates d2_RedrawInfo0 and d2_RedrawInfo1 (0x4000 bytes each, pointers 0x0077257c and 0x00772580, stores at 0x00470107 and 0x0047011b) and vfs_ShutdownResources frees them. d2_AddClippedDirtyRect (GOLDTL 0x004660f0, RELOC) appends one rectangle to both lists (counts 0x0077258c and 0x00772590, no capacity test, left edge made even and the rectangle cut to d2_ClipTop and d2_ClipBottom), but no instruction in GOLDTL calls or references that function, and no other code reads the lists or the counts. The list GOLDTL does use is the single owner list of d2_AddDirtyRect (pointer 0x00772588, d2:RedrawInfoVirtual), which matches GOLD d2_QueueDirtyRect (0x00468fa0) with the list at 0x006ed9a0.
 - GOLD has 32 direct calls to 0x00468ea0, among them d2_DestroyElement (0x0046e899) for controls whose window is not active.
 - d2_Open allocates 0x3000 bytes for each page list (text d2:d2_RedrawInfo2 for the second). That is 768 entries of 16 bytes.
-- The meaning of the skipped area is inferred from its use. Only d2_Open, cut_ExecuteCutscene, d2_InitHudPanels and d2_ShowAmountDialog were seen to touch it.
+- The meaning of the skipped area is inferred from its use. Only d2_Open, cut_ExecuteCutscene, sv_OpenPanel and d2_ShowAmountDialog were seen to touch it.

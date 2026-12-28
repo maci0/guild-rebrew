@@ -4,7 +4,7 @@ Generated from [`data/actions/he-step-sensenmann-move.json`](../../data/actions/
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Movement step of the Sensenmann plague event (kind 120). EvtSensenmann calls it in action_state 0; the return value tells the caller whether the figure is still flying (1), has reached the target building (2) or is not ready (0). Each moving call advances the 3D node toward the target by the game ticks elapsed since the previous call.
+Movement step of the Sensenmann plague event (kind 120). he_RunSensenmann calls it in action_state 0; the return value tells the caller whether the figure is still flying (1), has reached the target building (2) or is not ready (0). Each moving call advances the 3D node toward the target by the game ticks elapsed since the previous call.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-step-sensenmann-move)
 
@@ -48,13 +48,13 @@ stateDiagram-v2
 | 0 | any state | step | `!ready` | Not ready | The reaper model or the target building is not loaded in the 3D scene, so the figure cannot be moved. The caller treats 0 as nothing to do. | `ret = 0` |  | `0x005589b9` |
 | 1 | any state | step | `busy` | Waiting on object | The reaper object is busy (field +0x1d0, meaning unknown, probably a running animation). The flight pauses and the pause is not counted as travel time. | `ret = 1` |  | `0x00558726` |
 | 2 | any state | step | `dist < 45` | Arrived | The figure has reached the target building. The caller then picks the next target or ends the event. | `ret = 2` |  | `0x0055880a` |
-| 3 | any state | step |  | Flying | Step length is (ticks since +0xec) * (game speed * 0.25 + 0.5). The step aims at a point 80 units above the terrain at the target. When the new point would be lower than the terrain under it plus 80 (0x005588f6 to 0x0055890a), the figure instead climbs by step * 0.978 and its horizontal move is cut to a tenth (constants [0x665ea8] and [0x662a3c] in native code), so it rises over obstacles rather than being held at 80 units. The old node position is saved in +0xe0..+0xe8 and the new one in +0xd0..+0xd8. | `ret = 1` | `d3sm_3D2SuperMap` `gm_GetGameSpeedSetting` `d3_NormalizeVector` `d3_SetNodePosition` | `0x005589a7` |
+| 3 | any state | step |  | Flying | Step length is (ticks since +0xec) * (game speed * 0.25 + 0.5). The step aims at a point 80 units above the terrain at the target. When the new point would be lower than the terrain under it plus 80 (0x005588f6 to 0x0055890a), the figure instead climbs by step * 0.978 and its horizontal move is cut to a tenth (constants [0x665ea8] and [0x662a3c] in native code), so it rises over obstacles rather than being held at 80 units. The old node position is saved in +0xe0..+0xe8 and the new one in +0xd0..+0xd8. | `ret = 1` | `d3sm_3D2SuperMap` `gm_GetGameSpeedSetting` `vNormalize` `d3_SetObjectPosition` | `0x005589a7` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `step` | he_StepSensenmannMove() | One call from EvtSensenmann. |
+| `step` | he_StepSensenmannMove() | One call from he_RunSensenmann. |
 
 ## Variables
 
@@ -74,5 +74,5 @@ stateDiagram-v2
 ## Notes
 
 - he_StepSensenmannMove was NEAR_MATCHING at the time in all three editions. The branches and return values were read from the GOLDTL disassembly at 0x00558680; the C body shows the same control flow.
-- The function keeps no state variable; the states here are the four outcomes of a call. The caller EvtSensenmann owns action_state and is outside this chunk, so it does not link to this machine.
+- The function keeps no state variable; the states here are the four outcomes of a call. The caller he_RunSensenmann owns action_state and is outside this chunk, so it does not link to this machine.
 - GOLD tests model field +0x10 instead of +0x318 (SENSEN_MODEL_READY_OFF).

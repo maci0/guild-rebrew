@@ -93,7 +93,7 @@
       "id": "cx",
       "label": "-1/-2 Cancel requested",
       "value": "-1, -2",
-      "doc": "A cancel or abort request is stored in action_state. The next call frees a still tracked effect object with d3_FreeMeshObject, then the record."
+      "doc": "A cancel or abort request is stored in action_state. The next call frees a still tracked effect object with d3ps_Delete, then the record."
     },
     {
       "id": "freed",
@@ -118,9 +118,9 @@
         "effect_ptr = 0"
       ],
       "calls": [
-        "m_is_tracked",
-        "d3_SelectSceneContext",
-        "d3_FreeMeshObject",
+        "m_is_valid_ptr",
+        "d3_SelectUniverse",
+        "d3ps_Delete",
         "he_FreeAction"
       ],
       "src": "he_RunTimedEffectAction:49",
@@ -166,7 +166,7 @@
         "effect_ptr = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "he_SpawnTimedRauchEffect",
         "he_SpawnTimedPunkteEffect"
       ],
@@ -186,7 +186,7 @@
       "event": "step",
       "guard": "expired",
       "calls": [
-        "m_is_tracked"
+        "m_is_valid_ptr"
       ],
       "src": "he_RunTimedEffectAction:28",
       "doc": "The effect's time is up: new particles stop and the remaining ones fade out."

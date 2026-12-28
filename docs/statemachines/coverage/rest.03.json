@@ -10,11 +10,6 @@
     "reason": "Script command that looks up a named child object under a parent scene object and logs \"unknown object\" when the search fails."
   },
   {
-    "functions": ["ecmd_KillEmitter"],
-    "verdict": "stateless",
-    "reason": "Script command that destroys an effect emitter if its handle is still tracked by the allocator, otherwise logs a script error."
-  },
-  {
     "functions": ["ecmd_LoadScene"],
     "verdict": "stateless",
     "reason": "Script command that loads a scene file and logs a script error when the scene is not on disk."
@@ -25,12 +20,12 @@
     "reason": "Script command with an empty body that returns 0."
   },
   {
-    "functions": ["ecmd_Rnd"],
+    "functions": ["ecmd_Random"],
     "verdict": "stateless",
     "reason": "Script command returning rand() modulo the given maximum, or 0 for a zero maximum."
   },
   {
-    "functions": ["ecmd_ZoomOnObject"],
+    "functions": ["ZoomOnObject"],
     "verdict": "part-of",
     "machine": "script-step-mode",
     "reason": "Script command that, while a camera zoom it started is still running or the script is in single step mode, parks the script on itself through +0xc60, otherwise starts a camera flight to the named object."
@@ -45,38 +40,38 @@
       "ecmd_SetAngle"
     ],
     "verdict": "stateless",
-    "reason": "Six script commands (SetAngle, MoveObject, RotateObject, the two relative variants, ReplaceObject) that write an object's rotation or hand absolute or relative targets to d3_AnimateObjectToTransform or d3_ReplaceObjectModel, logging an error for a missing object."
+    "reason": "Six script commands (SetAngle, MoveObject, RotateObject, the two relative variants, ReplaceObject) that write an object's rotation or hand absolute or relative targets to d3t_SetObjectDirect or d3_ReplaceObject, logging an error for a missing object."
   },
   {
-    "functions": ["CallUserFunction", "CallUserFunctionExtended", "KillLocalScripts"],
+    "functions": ["CallUserFunction", "CallUserFunctionExtended", "ecmd_KillAllLocalScripts"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
-    "reason": "KillLocalScripts requests exit for every running script slot with the same owner as the current script; CallUserFunction and CallUserFunctionExtended call a function pointer passed in by the script."
+    "reason": "ecmd_KillAllLocalScripts requests exit for every running script slot with the same owner as the current script; CallUserFunction and CallUserFunctionExtended call a function pointer passed in by the script."
   },
   {
-    "functions": ["evt_AllocateLocalVariable"],
+    "functions": ["evt_AllocLocalVar"],
     "verdict": "part-of",
     "machine": "script-call-frame-stack",
     "reason": "Takes one of the eight local slots of the current call frame, carves the variable from the script stack at +0xc38 and requests script exit on stack overflow."
   },
   {
-    "functions": ["evt_CalcScriptMemSize"],
+    "functions": ["evt_GetScriptMemory"],
     "verdict": "stateless",
     "reason": "Adds up the byte size of a script record from its function, variable and text counts."
   },
   {
-    "functions": ["evt_ClassifyScriptType"],
+    "functions": ["evt_GetSymbol"],
     "verdict": "lookup",
     "reason": "Maps a type keyword (int, float, void, string, braces, byte or char) to a script value type constant."
   },
   {
-    "functions": ["evt_CountActiveScripts"],
+    "functions": ["evt_GetScriptCnt"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Counts the 128 script slots that are in use with an owner or have the running flag set."
   },
   {
-    "functions": ["evt_FindChildScript"],
+    "functions": ["evt_FindInclude"],
     "verdict": "stateless",
     "reason": "Searches the eight included child scripts at +0xc3c for a name."
   },
@@ -86,22 +81,22 @@
     "reason": "Searches the 256 entry command table for a command name."
   },
   {
-    "functions": ["evt_FindDefinition"],
+    "functions": ["evt_FindFunction"],
     "verdict": "stateless",
     "reason": "Searches the function definitions of a script, or of the member scope script when one is set, for a name."
   },
   {
-    "functions": ["evt_FindLogicalOp"],
+    "functions": ["evt_SearchOperator"],
     "verdict": "stateless",
     "reason": "Scans an expression up to a bracket, semicolon or the end for the first && or || operator."
   },
   {
-    "functions": ["evt_FindScriptById"],
+    "functions": ["evt_FindById"],
     "verdict": "stateless",
     "reason": "Linear search of the 128 script slots for the slot whose id at +0x100 matches."
   },
   {
-    "functions": ["evt_FindScriptByName"],
+    "functions": ["evt_FindScript"],
     "verdict": "stateless",
     "reason": "Case insensitive search of the 128 script slots by name."
   },
@@ -122,9 +117,9 @@
     "reason": "Returns 0."
   },
   {
-    "functions": ["evt_GetLoadAndRunGfxScriptFunc"],
+    "functions": ["evt_DefaultGetHandlerFunc"],
     "verdict": "stateless",
-    "reason": "Returns the address of evt_LoadAndRunGfxScript."
+    "reason": "Returns the address of evt_DefaultHandler."
   },
   {
     "functions": ["evt_ImportCommand"],
@@ -132,25 +127,25 @@
     "reason": "Registers a script command with its argument types in the first free entry of the command table at engine start, rejecting long or duplicate names."
   },
   {
-    "functions": ["evt_IncludeScript"],
+    "functions": ["evt_ProcessInclude"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch",
     "reason": "Handler of the #include keyword: loads and parses the named gfx script into the first free child slot, or logs an error and requests script exit."
   },
   {
-    "functions": ["evt_InitScriptEngine"],
+    "functions": ["evt_Open"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "GOLD engine start (native 0x0042b050 read): allocates the command, console and script buffers, marks all 128 slots free with id -1 and copies the keyword table."
   },
   {
-    "functions": ["evt_LoadAndRunGfxScript"],
+    "functions": ["evt_DefaultHandler"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Loads a gfx script, starts it with evt_RunScript and stores its id, or -1 on failure, in evt_LastGfxScriptId."
   },
   {
-    "functions": ["evt_LoadGfxScript"],
+    "functions": ["evt_OpenScript"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Builds the path under x:\\engine\\gfx\\scripts\\ and loads the script into a slot, the load event of the slot lifecycle."
@@ -167,13 +162,13 @@
     "reason": "Returns the length of b when a starts with b, else 0."
   },
   {
-    "functions": ["evt_ParseScript"],
+    "functions": ["evt_PreparseScript"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Parse pass run before a script starts: collects variable and function declarations, handles #include and fails the load on unbalanced braces."
   },
   {
-    "functions": ["evt_ParseSymbolDeclaration"],
+    "functions": ["evt_ParseAllocLocalVar"],
     "verdict": "part-of",
     "machine": "script-call-frame-stack",
     "reason": "Reads a variable name and optional array size from the script text and allocates it as a local in the current frame, requesting exit on a duplicate or bad name."
@@ -184,18 +179,18 @@
     "reason": "Print script command with an empty body that returns 0."
   },
   {
-    "functions": ["evt_ParseFunctionArgs", "evt_ParseIfHead", "evt_ReadToken"],
+    "functions": ["evt_AllocFunction", "evt_ProcessIf", "evt_GetToken"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch",
-    "reason": "Holds the lexer that advances the script text cursor and the brace depth, evt_ParseIfHead (pushes an if block level with its condition and skip flag) and evt_ParseFunctionArgs (records a function's parameter types and names)."
+    "reason": "Holds the lexer that advances the script text cursor and the brace depth, evt_ProcessIf (pushes an if block level with its condition and skip flag) and evt_AllocFunction (records a function's parameter types and names)."
   },
   {
-    "functions": ["evt_RegisterCoreCommands"],
+    "functions": ["ecmd_sc_Open"],
     "verdict": "stateless",
-    "reason": "Registers the core script commands (Print, rnd, RunScript variants, StopScript, Sleep, KillLocalScripts, CallUserFunction) at engine start."
+    "reason": "Registers the core script commands (Print, rnd, RunScript variants, StopScript, Sleep, ecmd_KillAllLocalScripts, CallUserFunction) at engine start."
   },
   {
-    "functions": ["evt_RegisterSceneCommands"],
+    "functions": ["ecmd_d3_Open"],
     "verdict": "stateless",
     "reason": "Registers the scene script commands (object creation, movement, animation, scene loading, camera) at engine start, one evt_ImportCommand call each."
   },
@@ -205,12 +200,12 @@
     "reason": "Registers the sinus script command."
   },
   {
-    "functions": ["evt_RegisterSoundCommands"],
+    "functions": ["ecmd_sfx_Open"],
     "verdict": "stateless",
     "reason": "Registers the sound script commands and the SND_ voice constants as script variables."
   },
   {
-    "functions": ["evt_RegisterVariable"],
+    "functions": ["evt_AllocSymbol"],
     "verdict": "stateless",
     "reason": "Appends a named script variable bound to a C variable to the global variable table, growing the table when needed."
   },
@@ -221,24 +216,24 @@
     "reason": "Requests exit for every slot that is in use or has an id."
   },
   {
-    "functions": ["evt_ResetCurrentContextId"],
+    "functions": ["evt_Reset"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Sets evt_ActiveContextId to -1, the owner value that scripts loaded afterwards record at +0x104."
   },
   {
-    "functions": ["evt_SeekSemicolon"],
+    "functions": ["evt_SkipSemi"],
     "verdict": "stateless",
     "reason": "Advances the current script's text cursor past the next semicolon and reports whether one was found."
   },
   {
-    "functions": ["evt_ShutdownScripts"],
+    "functions": ["evt_Close"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Engine shutdown: frees every used slot, clears the command table and releases all script engine buffers."
   },
   {
-    "functions": ["evt_SkipBlock"],
+    "functions": ["evt_SkipBricks"],
     "verdict": "stateless",
     "reason": "Moves the current script's text cursor forward past a brace block or backward to its opening brace."
   },
@@ -315,13 +310,13 @@
     "reason": "Applies a health change to a person (age curve plus bonus, or a servant's flat health) and at zero health clears the alive byte and sends kill message 0x72, which starts the death action."
   },
   {
-    "functions": ["gm_ApplyEntityPercentCredit"],
+    "functions": ["rndm_ExKirchenzehntMin"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Turn event handler that pays a person 1 to 4 percent of his wealth from the town and messages him, skipped (0x400) when he holds object 0x290 or has stat range 7."
   },
   {
-    "functions": ["gm_ApplyEntityPercentDebit"],
+    "functions": ["rndm_ExErbschaft"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Turn event handler that takes 2 to 5 percent of a person's wealth and messages him."
@@ -351,7 +346,7 @@
     "reason": "Applies one of six miracle effects (the listing has the same calls and constants): a wealth gift of 2 to 4 percent, a coin flip per person below -20 health that raises health by half its size, lightning that takes 10 to 25 off byte +0x5c of a building (text 0x1dfc), loss of an office seat, a talent set to 0 to 20, or money to the poorest dynasty, then messages all players."
   },
   {
-    "functions": ["gm_ApplyOfficePercentCredit"],
+    "functions": ["rndm_ExWohltat"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Turn event handler that pays an office holder or graded person 1 to 4 percent of his wealth, skipped (0x400) for others or holders of object 0x290."
@@ -369,7 +364,7 @@
     "reason": "Fills the next free tax slot with law 0x0a's percentage of the person's value at +0x19c, pays it to the guild hall treasury when flag 1 is set and adds it to a running total when flag 2 is set."
   },
   {
-    "functions": ["gm_ApplyType16PercentDebit"],
+    "functions": ["rndm_ExMallorca"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Turn event handler that needs at least one type 0x16 building, picks one of up to twelve at random and takes 2 to 6 percent of the person's wealth, else returns 0x400."
@@ -417,7 +412,7 @@
     "reason": "Returns the favor gain of Becircen (charm) from the difference of the two persons' effective role levels times the given factor."
   },
   {
-    "functions": ["gm_CalcBuildingRepairCost"],
+    "functions": ["amt_CalcBuildingRepairCost"],
     "verdict": "stateless",
     "reason": "Returns 0.5 percent of the building value times 1, 2 or 4 for repair levels 10, 30 and 50, else 0."
   },
@@ -495,7 +490,7 @@
   {
     "functions": ["gm_CancelEntityActionQueue"],
     "verdict": "stateless",
-    "reason": "Command helper that, for a set flag and a known person, hands the person's character instance to ch_CancelActionQueue."
+    "reason": "Command helper that, for a set flag and a known person, hands the person's character instance to ch_Abort."
   },
   {
     "functions": ["gm_CheckBuildingCategoryForItem"],
@@ -542,12 +537,12 @@
     "reason": "Mission condition helper: from game time 10 on, filters the candidate count with limit mode 0 or 1 depending on whether the spec value is below city stat 6."
   },
   {
-    "functions": ["gm_CheckEntityObjectSlots"],
+    "functions": ["amt_GetPlayerInventoryInfo"],
     "verdict": "stateless",
     "reason": "Reports for a list of special object ids which ones a person carries and whether each is free to use or blocked by its flag mask or an active use, with totals."
   },
   {
-    "functions": ["gm_CheckEntityStock"],
+    "functions": ["sv_CompareSpielerWaehrung"],
     "verdict": "stateless",
     "reason": "Shows a message box and returns 0 when the person holds less than the required amount of an item, else returns 1."
   },
@@ -664,7 +659,7 @@
     "functions": ["gm_CalcWerbungSteps"],
     "verdict": "part-of",
     "machine": "action-courtship",
-    "reason": "GOLD (native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_RunCourtship stores it in the action at +0xb9."
+    "reason": "GOLD (native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_RunWerbung stores it in the action at +0xb9."
   },
   {
     "functions": ["gm_CountBoardCardRanksAndSuits"],
@@ -730,7 +725,7 @@
     "reason": "Draws the fourth card for each of the three seats, marks it dealt and counts it in the card counter at +0xb5."
   },
   {
-    "functions": ["gm_DeductRandomBuildingGood"],
+    "functions": ["rndu_HandleLagerMinus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44",
     "reason": "Helper of turn events 0x32 and 0x33: picks one of the person's first eight shops or workshops at random and sells off the given share of every stocked good in its store."
@@ -738,7 +733,7 @@
   {
     "functions": ["gm_EntityMessageNoop"],
     "verdict": "stateless",
-    "reason": "Empty body, called by gm_HandleEntityMsg0c."
+    "reason": "Empty body, called by rndm_ExSteuermin."
   },
   {
     "functions": ["gm_EquipDuelist"],
@@ -1209,16 +1204,16 @@
     "functions": ["ecmd_SetBlocked"],
     "verdict": "machine",
     "machine": "d3-object-supermap-flags",
-    "reason": "GOLD script command SetBlocked: copies bit 0 of the tag into bit 0x10 of scene object byte +0x212, which keeps the object in the supermap whatever its transient layer; logs a script error for a null object."
+    "reason": "GOLD script command ecmd_SetBlocked: copies bit 0 of the tag into bit 0x10 of scene object byte +0x212, which keeps the object in the supermap whatever its transient layer; logs a script error for a null object."
   },
   {
     "functions": ["ecmd_SetTransient"],
     "verdict": "machine",
     "machine": "d3-object-supermap-flags",
-    "reason": "GOLD script command SetTransient: copies the low two tag bits into bits 2 and 3 of scene object byte +0x212, the layer that supermaps with a matching mask skip; logs a script error for a null object."
+    "reason": "GOLD script command ecmd_SetTransient: copies the low two tag bits into bits 2 and 3 of scene object byte +0x212, the layer that supermaps with a matching mask skip; logs a script error for a null object."
   },
   {
-    "functions": ["evt_LogScriptError"],
+    "functions": ["evt_ScriptError"],
     "verdict": "part-of",
     "machine": "script-run-line",
     "reason": "Formats a script error with the source line found from the script's line offset table and writes it into the next entry of the 31-entry error ring, wrapping evt_ScriptErrorCount to 0 above 0x1e; no C code reads the ring."

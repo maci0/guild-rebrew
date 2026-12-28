@@ -1,6 +1,6 @@
 {
   "id": "net-client-send",
-  "title": "Client command send (nt_FlushSend)",
+  "title": "Client command send (nt_Send)",
   "level": 3,
   "parent": "net-client-connection",
   "subsystem": "network",
@@ -9,7 +9,7 @@
   "stateVar": "nt_SendBuffer, nt_SendOffset",
   "sources": [
     {
-      "function": "nt_FlushSend",
+      "function": "nt_Send",
       "module": "GOLDTL",
       "va": "0x00421290",
       "basis": "source"
@@ -81,7 +81,7 @@
     },
     {
       "id": "call",
-      "label": "nt_FlushSend()",
+      "label": "nt_Send()",
       "doc": "Called from cm_FlushCommandQueue."
     }
   ],
@@ -101,7 +101,7 @@
     {
       "id": "closed",
       "label": "Connection gone",
-      "doc": "The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (nt_FlushSend:6).",
+      "doc": "The player has lost the connection to the server and no command goes out any more. nt_Exit ran. Later calls return 1 because nt_ClientSocket is -1 (nt_Send:6).",
       "kind": "final"
     }
   ],
@@ -114,7 +114,7 @@
         "ret = 0"
       ],
       "doc": "Nothing is queued for the server.",
-      "src": "nt_FlushSend:9"
+      "src": "nt_Send:9"
     },
     {
       "from": "idle",
@@ -135,7 +135,7 @@
         "ret = 0"
       ],
       "doc": "The socket is full right now. The same bytes are tried again later.",
-      "src": "nt_FlushSend:16"
+      "src": "nt_Send:16"
     },
     {
       "from": "sending",
@@ -147,10 +147,10 @@
       ],
       "calls": [
         "nt_LogWinsockError",
-        "nt_CloseClientConnection"
+        "nt_Exit"
       ],
       "doc": "A network error is logged and the connection is shut.",
-      "src": "nt_FlushSend:19"
+      "src": "nt_Send:19"
     },
     {
       "from": "sending",
@@ -163,10 +163,10 @@
         "ret = 0"
       ],
       "calls": [
-        "nt_RecordPacketStats"
+        "nt_CountTraffic"
       ],
       "doc": "The whole command went out and is counted in the statistics.",
-      "src": "nt_FlushSend:25"
+      "src": "nt_Send:25"
     },
     {
       "from": "sending",
@@ -177,12 +177,12 @@
         "ret = 0"
       ],
       "doc": "Only part of the command went out.",
-      "src": "nt_FlushSend:23"
+      "src": "nt_Send:23"
     }
   ],
   "notes": [
     "cm_FlushCommandQueue (cm_FlushCommandQueue:1) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.",
-    "nt_SentBytes grows by every send result (nt_FlushSend:24).",
+    "nt_SentBytes grows by every send result (nt_Send:24).",
     "The server build's nt_Send (nt_Send:1) has the same flow and is discarded at link time."
   ]
 }

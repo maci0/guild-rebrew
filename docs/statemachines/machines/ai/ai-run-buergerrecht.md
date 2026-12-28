@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `!townhall \|\| !treasury` | Rejected | Without a town hall and treasury nobody can sell citizenship. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` | `ai_RunBuergerrecht:13` |
-| 1 | any state | run |  | Citizenship bought | The character becomes a citizen. Rival dynasties' new citizens are announced to the players. | `ret = 0x19`<br>`notices = kind == 5 ? players : 0`<br>returns `0x19` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_RequestChangeBits` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `ai_RunBuergerrecht:20` |
+| 0 | any state | run | `!townhall \|\| !treasury` | Rejected | Without a town hall and treasury nobody can sell citizenship. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `ai_RunBuergerrecht:13` |
+| 1 | any state | run |  | Citizenship bought | The character becomes a citizen. Rival dynasties' new citizens are announced to the players. | `ret = 0x19`<br>`notices = kind == 5 ? players : 0`<br>returns `0x19` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_RequestChangeBits` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `ai_RunBuergerrecht:20` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunBuergerrecht() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunBuergerrecht() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | `kind` | input | int | 5 | 0..10 | Kind of the buyer. |
 | `players` | input | int | 1 | 0..8 | Number of human players. |
 | `notices` | output | int | 0 |  | Notices (message kind 0x69) sent to human players. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

@@ -73,7 +73,7 @@ stateDiagram-v2
 | Open the buffer as a stream |  | choice | The received buffer is wrapped as a memory stream in "rb" mode, which also unpacks gzip data. |  |
 | Check the save header |  | choice | The header carries the save version and option bits. |  |
 | Read global counters |  | choice | The next entity id, the event serial, the game time, the active town, the city entity, the dynasty counter, the human family count and the entity count are read. |  |
-| Load existing entities |  | choice | Entity slots that already exist on this client are matched with the save (ls_LoadExistingEntities). |  |
+| Load existing entities |  | choice | Entity slots that already exist on this client are matched with the save (ls_LoadObjects). |  |
 | Load building state |  | choice | The state of the Gebaeude (buildings) is read (ls_LoadClientBuildingEntityState). |  |
 | Load dynamic entities |  | choice | Entities that are created at run time are read (ls_LoadDynamicEntities). |  |
 | Load entity records |  | choice | The entity records themselves are read (ls_LoadEntities). Afterwards every used slot of kind 6 (the local human player) is set back to kind 5 (computer dynasty). |  |
@@ -91,28 +91,28 @@ stateDiagram-v2
 | 0 | No load requested | load |  | Waiting for the save data | The client was told to load the game state from the host. | `ret = 0` |  | `ls_WaitAndLoadNetSave:8` |
 | 1 | Waiting for the save data | pump | `!buffer_complete` | Waiting for the save data | Not all bytes are there yet. Window messages and network commands are processed and the loop continues. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_WaitAndLoadNetSave:10` |
 | 2 | Waiting for the save data | pump |  | Open the buffer as a stream | The buffer exists and its fill offset has reached its size. |  |  | `ls_WaitAndLoadNetSave:13` |
-| 3 | Open the buffer as a stream | automatic | `fail_at == 1` | Load failed | The buffer cannot be opened as a stream, for example when its gzip header is damaged. |  | `vfs_OpenStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:15` |
-| 4 | Open the buffer as a stream | automatic |  | Check the save header | The stream is open and the header is read. |  | `vfs_OpenStream` `ls_LoadSavegameHeader` | `ls_WaitAndLoadNetSave:20` |
-| 5 | Check the save header | automatic | `fail_at == 2 \|\| version > 0x1005a` | Load failed | Header flag mask 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:22` |
+| 3 | Open the buffer as a stream | automatic | `fail_at == 1` | Load failed | The buffer cannot be opened as a stream, for example when its gzip header is damaged. |  | `vfs_mopen` `m_free_debug` | `ls_WaitAndLoadNetSave:15` |
+| 4 | Open the buffer as a stream | automatic |  | Check the save header | The stream is open and the header is read. |  | `vfs_mopen` `ls_LoadHeader` | `ls_WaitAndLoadNetSave:20` |
+| 5 | Check the save header | automatic | `fail_at == 2 \|\| version > 0x1005a` | Load failed | Header flag mask 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused. |  | `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:22` |
 | 6 | Check the save header | automatic |  | Read global counters | The host's save carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; ls_SaveNetworkGame sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5). |  |  | `ls_WaitAndLoadNetSave:27` |
-| 7 | Read global counters | automatic | `fail_at == 3` | Load failed | The save data ends inside the global counters. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:35` |
-| 8 | Read global counters | automatic |  | Load existing entities | The counters are in place. The sync time is set to the loaded game time; saves from version 0x10030 also carry the next cutscene id and from 0x1003d the last crime id (older saves start it at 1000000). |  |  | `ls_WaitAndLoadNetSave:52` |
-| 9 | Load existing entities | automatic | `fail_at == 4` | Load failed | The existing entity block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:53` |
-| 10 | Load existing entities | automatic |  | Load building state | Existing entities are matched. |  |  | `ls_WaitAndLoadNetSave:58` |
-| 11 | Load building state | automatic | `fail_at == 5` | Load failed | The building block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:59` |
-| 12 | Load building state | automatic |  | Load dynamic entities | The buildings are known. Next come the records created while playing. |  |  | `ls_WaitAndLoadNetSave:64` |
-| 13 | Load dynamic entities | automatic | `fail_at == 6` | Load failed | The dynamic entity block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:65` |
-| 14 | Load dynamic entities | automatic |  | Load entity records | Dynamic entities are loaded. |  |  | `ls_WaitAndLoadNetSave:70` |
-| 15 | Load entity records | automatic | `fail_at == 7` | Load failed | The entity records cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:71` |
-| 16 | Load entity records | automatic |  | Load town data | Entity records are loaded and the local human player records (kind 6) became computer dynasty records (kind 5). |  |  | `ls_WaitAndLoadNetSave:82` |
-| 17 | Load town data | automatic | `fail_at == 8` | Load failed | The town block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:83` |
-| 18 | Load town data | automatic |  | Load offices | The town is known. Next come the Aemter (public offices). |  |  | `ls_WaitAndLoadNetSave:88` |
-| 19 | Load offices | automatic | `version >= 0x10045 && fail_at == 9` | Load failed | The office block cannot be read. |  | `amt_fio_LoadAemter` `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:89` |
-| 20 | Load offices | automatic |  | Load scene and terrain | Offices are loaded, or the save is older than version 0x10045 and has none. |  |  | `ls_WaitAndLoadNetSave:94` |
-| 21 | Load scene and terrain | automatic | `has_scene && fail_at == 10` | Load failed | The scene block cannot be read. |  | `d3_LoadSceneAndTerrain` `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:95` |
-| 22 | Load scene and terrain | automatic |  | Rebuild references | Scene and terrain are loaded, or the save carries none. |  |  | `ls_WaitAndLoadNetSave:100` |
-| 23 | Rebuild references | automatic | `fail_at == 11` | Load failed | An id in the save points at an object that does not exist. |  | `gm_RebuildLoadedReferences` `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:101` |
-| 24 | Rebuild references | automatic |  | Save loaded | Everything is linked. The multiplayer game can start on this client. | `ret = 1` | `gm_RebuildLoadedReferences` `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave:106` |
+| 7 | Read global counters | automatic | `fail_at == 3` | Load failed | The save data ends inside the global counters. |  | `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:31` |
+| 8 | Read global counters | automatic |  | Load existing entities | The counters are in place. The sync time is set to the loaded game time; saves from version 0x10030 also carry the next cutscene id and from 0x1003d the last crime id (older saves start it at 1000000). |  |  | `ls_WaitAndLoadNetSave:48` |
+| 9 | Load existing entities | automatic | `fail_at == 4` | Load failed | The existing entity block cannot be read. |  | `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:49` |
+| 10 | Load existing entities | automatic |  | Load building state | Existing entities are matched. |  |  | `ls_WaitAndLoadNetSave:54` |
+| 11 | Load building state | automatic | `fail_at == 5` | Load failed | The building block cannot be read. |  | `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:55` |
+| 12 | Load building state | automatic |  | Load dynamic entities | The buildings are known. Next come the records created while playing. |  |  | `ls_WaitAndLoadNetSave:60` |
+| 13 | Load dynamic entities | automatic | `fail_at == 6` | Load failed | The dynamic entity block cannot be read. |  | `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:61` |
+| 14 | Load dynamic entities | automatic |  | Load entity records | Dynamic entities are loaded. |  |  | `ls_WaitAndLoadNetSave:66` |
+| 15 | Load entity records | automatic | `fail_at == 7` | Load failed | The entity records cannot be read. |  | `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:67` |
+| 16 | Load entity records | automatic |  | Load town data | Entity records are loaded and the local human player records (kind 6) became computer dynasty records (kind 5). |  |  | `ls_WaitAndLoadNetSave:78` |
+| 17 | Load town data | automatic | `fail_at == 8` | Load failed | The town block cannot be read. |  | `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:79` |
+| 18 | Load town data | automatic |  | Load offices | The town is known. Next come the Aemter (public offices). |  |  | `ls_WaitAndLoadNetSave:84` |
+| 19 | Load offices | automatic | `version >= 0x10045 && fail_at == 9` | Load failed | The office block cannot be read. |  | `amt_fio_LoadAemter` `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:85` |
+| 20 | Load offices | automatic |  | Load scene and terrain | Offices are loaded, or the save is older than version 0x10045 and has none. |  |  | `ls_WaitAndLoadNetSave:90` |
+| 21 | Load scene and terrain | automatic | `has_scene && fail_at == 10` | Load failed | The scene block cannot be read. |  | `d3_LoadSceneAndTerrain` `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:91` |
+| 22 | Load scene and terrain | automatic |  | Rebuild references | Scene and terrain are loaded, or the save carries none. |  |  | `ls_WaitAndLoadNetSave:96` |
+| 23 | Rebuild references | automatic | `fail_at == 11` | Load failed | An id in the save points at an object that does not exist. |  | `gm_RebuildLoadedReferences` `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:97` |
+| 24 | Rebuild references | automatic |  | Save loaded | Everything is linked. The multiplayer game can start on this client. | `ret = 1` | `gm_RebuildLoadedReferences` `vfs_fclose` `m_free_debug` | `ls_WaitAndLoadNetSave:102` |
 
 ## Events
 
@@ -139,9 +139,9 @@ stateDiagram-v2
 
 ## Notes
 
-- Every failure path runs the same three steps: CloseVfsStream, m_FreeTracked(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.
-- The return value of ls_LoadSavegameHeader is not checked (ls_WaitAndLoadNetSave:20). gm_CityEntity is cleared before it (ls_WaitAndLoadNetSave:19) and stays 0 when the header check fails.
+- Every failure path runs the same three steps: vfs_fclose, m_free_debug(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.
+- The return value of ls_LoadHeader is not checked (ls_WaitAndLoadNetSave:20). gm_CityEntity is cleared before it (ls_WaitAndLoadNetSave:19) and stays 0 when the header check fails.
 - The wait loop has no timeout. If the host never completes the transfer the client stays in it.
-- The reads at ls_WaitAndLoadNetSave:41 to ls_WaitAndLoadNetSave:47 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.
+- The reads at ls_WaitAndLoadNetSave:37 to ls_WaitAndLoadNetSave:43 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.
 - The state is the person kind byte +0x02: 5 is a computer dynasty, 6 the local human player, 7 another human player (see entity-kind-lifecycle). Which record is made kind 6 again after the load was not traced here.
 - GOLD 0x00520bb0 and GOLDDETL 0x0050ee10 are built from the same source text (status RELOC in all three targets).

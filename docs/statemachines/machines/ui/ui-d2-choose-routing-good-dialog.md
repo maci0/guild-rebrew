@@ -39,7 +39,7 @@ stateDiagram-v2
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Icons shown |  | normal | Form misc\routing_choose_good_enhanced. Icons are laid out four per row, 64 pixels apart. |  |
 | Good picked |  | normal | result is nonzero; the close is requested in the next frame. A click in that frame is still matched after the close request and overwrites result, so a click on the empty entry then returns 0. |  |
-| Returned |  | final | d2_DestroyForm and io_ClearInputState. |  |
+| Returned |  | final | d2_DestroyForm and ctr_ClearMouseButtons. |  |
 
 ## Transitions
 

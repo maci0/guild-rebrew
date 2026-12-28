@@ -64,7 +64,7 @@ stateDiagram-v2
 | 6 | any state | superseded | `f166 == role` | Evaluate | The character loses his city office because the seat went to somebody else. | `f166 = 0` |  | `amt_ApplyOfficeAssignment:41` |
 | 7 | any state | superseded | `f169 == role` | Evaluate | The character loses his council seat because it went to somebody else. | `f169 = 0` |  | `amt_ApplyOfficeAssignment:44` |
 | 8 | any state | superseded |  | Evaluate | The character loses his title because the title slot was emptied or given away. | `bits &= ~(role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))` |  | `amt_ApplyOfficeAssignment:47` |
-| 9 | any state | swapped |  | Evaluate | Each of the two holders takes the role of the other slot. +0x167 is not updated. | `f166 = role` |  | `amt_SwapOfficeOccupants:47` |
+| 9 | any state | swapped |  | Evaluate | Each of the two holders takes the role of the other slot. +0x167 is not updated. | `f166 = role` |  | `amt_ExSwapAemter:47` |
 | 10 | any state | released-all |  | Evaluate | The title bits in +0x1cc are not touched. | `f166 = 0`<br>`f169 = 0`<br>`f168 = 0` |  | `amt_ClearEntityOffices:36` |
 | 11 | any state | released-application |  | Evaluate | A blocked character stops being an applicant but keeps office and council seat. | `f168 = 0` |  | `amt_ReleaseEntityOffices:21` |
 | 12 | any state | daily-sync | `holder_dead && f166 != 0` | Evaluate | A dead character still listed as holder of a city seat loses his city office byte through an attribute change, after the seat is vacated if it was not already status 3. His application byte is cleared by the second loop as for everyone. | `f166 = 0`<br>`f168 = 0` |  | `0x004ea3ab` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 | `application-accepted` | Application accepted | The character's application for a city office was counted on a seat. |
 | `appointed` | Office command names this character | Routes on the role as in amt_ApplyOfficeAssignment. |
 | `superseded` | Another character gets the slot with role | The office the character held is given to somebody else or emptied. |
-| `swapped` | amt_SwapOfficeOccupants() | Two holders of the same group and rank exchange their seats. |
+| `swapped` | amt_ExSwapAemter() | Two holders of the same group and rank exchange their seats. |
 | `released-all` | amt_ClearEntityOffices() or release with flag | The character dies, is removed or changes identity and loses every office. |
 | `released-application` | amt_ReleaseEntityOffices(flag 0) | The character is blocked but keeps his offices. Only his application is withdrawn. |
 | `daily-sync` | amt_SyncAllOfficeSlots() | The daily clean-up after the council session withdraws all pending applications. |
@@ -111,8 +111,8 @@ stateDiagram-v2
 | `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ClearEntityOffices` | C source | EXACT | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ReleaseEntityOffices` | C source | EXACT | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SwapOfficeOccupants` | C source | EXACT | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeApplication` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExSwapAemter` | C source | EXACT | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecBewerbung` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SyncAllOfficeSlots` | native disassembly | EXACT | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ProcessPrivilegeIncome` | C source | EXACT | GOLDTL `0x004fcda0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `amt_InitRulerEntity` | C source | EXACT | GOLDTL `0x004adcd0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
@@ -128,4 +128,4 @@ stateDiagram-v2
 - Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.
 - No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.
 - amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcOfficeFavor uses the same order.
-- amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome:37-42). It pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office.
+- amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome:37-42). It pays only when its pay argument is nonzero, a guild hall exists and gm_ff_Objekt finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office.

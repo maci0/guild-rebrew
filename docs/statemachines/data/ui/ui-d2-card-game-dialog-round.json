@@ -384,7 +384,7 @@
       "calls": [
         "gm_StepCardGameRound",
         "d2_LayoutCardGameRow",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The round is settled and the winner announced.",
       "src": "0x005e7998"

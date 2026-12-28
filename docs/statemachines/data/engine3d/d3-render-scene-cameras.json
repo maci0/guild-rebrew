@@ -115,7 +115,7 @@
     {
       "id": "quad",
       "label": "Four viewports",
-      "doc": "Top, front and side cameras into three quarter viewports, then d3_MegaCamera with d3_RenderScene and d3_UpdateScene."
+      "doc": "Top, front and side cameras into three quarter viewports, then d3_MegaCamera with d3_Draw and d3_Advance."
     },
     {
       "id": "single",
@@ -140,10 +140,10 @@
         "text = 0"
       ],
       "calls": [
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d3_SetActiveCamera",
-        "d3_RenderScene",
-        "d3_UpdateScene"
+        "d3_Draw",
+        "d3_Advance"
       ],
       "src": "0x00444354",
       "doc": "The built-in scene editor has its four pane layout on: draw top, front and side views plus the main camera."
@@ -158,10 +158,10 @@
         "text = 0"
       ],
       "calls": [
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d3_SetActiveCamera",
-        "d3_RenderScene",
-        "d3_UpdateScene"
+        "d3_Draw",
+        "d3_Advance"
       ],
       "src": "0x00444441",
       "doc": "Normal play: draw one full viewport through the active camera."

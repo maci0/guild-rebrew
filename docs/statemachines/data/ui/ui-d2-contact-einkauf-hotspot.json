@@ -78,7 +78,7 @@
       "event": "frame",
       "guard": "counter_found && clicked_counter",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "RegisterStatusText",
         "d2_OpenTransportPanel"
       ],
@@ -90,7 +90,7 @@
       "to": "watching",
       "event": "frame",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "RegisterStatusText"
       ],
       "doc": "The first counter object found in the room gets its status text for this frame. Nothing was clicked.",

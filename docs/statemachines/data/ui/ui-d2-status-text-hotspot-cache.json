@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_FindSceneObjectByName(name, 2) finds the object in the current scene."
+      "doc": "d3t_FindObject(name, 2) finds the object in the current scene."
     },
     {
       "name": "pickable",
@@ -115,9 +115,9 @@
         "pickable = 1"
       ],
       "calls": [
-        "d3_FindSceneObjectByName"
+        "d3t_FindObject"
       ],
-      "src": "RegisterStatusText:34",
+      "src": "RegisterStatusText:33",
       "doc": "The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable."
     },
     {

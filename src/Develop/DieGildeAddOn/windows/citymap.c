@@ -119,16 +119,16 @@ extern char* d2_CityScrollMapObjects;
 extern char* d2_CurrentWindow;
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
-void d3_TransformPoint(char*, float*, float*);
+void d3r_World(char*, float*, float*);
 void d2_PositionControl(D2_GUI_COORD, D2_GUI_COORD, int);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 extern int d2_CityMapPreviewSurface;
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
-int io_AppendText(char*, ...);
-void io_SetMouseCursorPos(int x, int y);
+int io_Text(char*, ...);
+void ctr_SetMouse(int x, int y);
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;
 extern int d2_SceneTooltipFormId;
@@ -140,7 +140,7 @@ extern short io_PolledCursorX;
 void ShowPersonTooltip(char*);
 int d2_CreateElement(short x, short y, int type);
 #else
-void io_FormatTextBuffer(int, int, int);
+void io_sprintf(int, int, int);
 extern int io_MouseLeftBound;
 #endif
 
@@ -210,7 +210,7 @@ CITYMAP_STORAGE citymap_Storage;
 /* ADDRESS: GOLDDETL 0x00594ad0 */
 void d2_FormatPriceText(int price, int output)
 {
-	io_FormatTextBuffer(output, (int) "%1G", price);
+	io_sprintf(output, (int) "%1G", price);
 }
 
 #endif
@@ -349,7 +349,7 @@ void d2_BuildCityScrollMap(char* town)
 	for (i = 0; i < g_town_count(town); i++) {
 		if (*(char**) (CITY_SLOTS[i].ent + 0x61) != 0) {
 			p = CITY_SLOTS[i].ent;
-			d3_TransformPoint(*(char**) (p + 0x61), (float*) (*(char**) (p + 0x61) + 0x4c), pos);
+			d3r_World(*(char**) (p + 0x61), (float*) (*(char**) (p + 0x61) + 0x4c), pos);
 			d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
 			slot = &CITY_SLOTS[i];
 			slot->x = bld_x;
@@ -483,7 +483,7 @@ void d2_BuildCityScrollMap(char* town)
 
 	if (g_town_flags(town) & 4) {
 		mode = d3_CurrentContextIndex;
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		d2_CurrentWindowId = g_town_dir(town);
 		d2_CurrentWindow = CITY_WINDOW(d2_CurrentWindowId);
 		for (i = 0; i < 0x10; i++) {
@@ -491,9 +491,9 @@ void d2_BuildCityScrollMap(char* town)
 		}
 		tab = (int*) (town + 0x26dc);
 		for (i = 0; i < 8; i++) {
-			obj = d3_FindSceneObject(0, 0x100, 0, g_AmbushLocationNames[i]);
+			obj = d3_FindObject(0, 0x100, 0, g_AmbushLocationNames[i]);
 			if (obj != 0) {
-				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
+				d3r_World(obj, (float*) (obj + 0x4c), pos);
 				d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
 				tmp.x = bld_x;
 				tmp.y = bld_y;
@@ -509,7 +509,7 @@ void d2_BuildCityScrollMap(char* town)
 				tab++;
 			}
 		}
-		d3_SelectSceneContext(mode, 1);
+		d3_SelectUniverse(mode, 1);
 	}
 
 	if (g_town_flags(town) & 8) {
@@ -523,7 +523,7 @@ void d2_BuildCityScrollMap(char* town)
 			obj = *(char**) (d2_CityScrollMapObjects + count);
 #endif
 			if (obj != 0) {
-				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
+				d3r_World(obj, (float*) (obj + 0x4c), pos);
 				d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
 				tmp.x = bld_x;
 				tmp.y = bld_y;
@@ -548,10 +548,10 @@ void d2_BuildCityScrollMap(char* town)
 	}
 	if (obj != 0 && *(int*) (obj + 0x61) != 0) {
 		handle = *(int*) (obj + 0x61);
-		d3_TransformPoint((char*) handle, (float*) (handle + 0x4c), pos);
+		d3r_World((char*) handle, (float*) (handle + 0x4c), pos);
 	}
 	else {
-		d3_TransformPoint((char*) dir, (float*) (dir + 0x4c), pos);
+		d3r_World((char*) dir, (float*) (dir + 0x4c), pos);
 	}
 
 	d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
@@ -618,7 +618,7 @@ int d2_InitLandkarteDialog(MsgBox* m)
 	if (m->text != 0) {
 		d2_SetForm(m->dlg, 1);
 		d2_BringWindowToFront(d2_CurrentWindowId);
-		io_AppendText(m->text);
+		io_Text(m->text);
 	}
 	if (m->flags & 0x10) {
 		d2_SetForm(m->dlg, 2);
@@ -664,7 +664,7 @@ int d2_UpdateWindowDrag(char* w)
 			d2_GoldDragStartCursorY = 0;
 			io_MouseTopBound = d2_GoldDragSavedMouseTopBound;
 			CursorOsBypass = 1;
-			io_SetMouseCursorPos(d2_CursorScreenX, d2_CursorScreenY);
+			ctr_SetMouse(d2_CursorScreenX, d2_CursorScreenY);
 			d2_GoldWindowDragActive = 0;
 			return 0;
 		}
@@ -704,16 +704,16 @@ int d2_ScrollMinimapViewport(char* widget)
 	else if ((*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) >= io_MouseBottomBound) {
 		y += 10;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8)) != 0) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xc8)) != 0) {
 		y -= 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xd0)) != 0) {
 		y += 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcb)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcb)) != 0) {
 		x -= 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcd)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcd)) != 0) {
 		x += 10;
 	}
 	d2_CityMapScrollX = x < 0 ? 0 : x;
@@ -768,15 +768,14 @@ int d2_UpdateWindowDrag(char* w)
 			d2_WindowDragStartMouseY = 0;
 			io_MouseTopBound = d2_WindowDragSavedTopBound;
 			CursorOsBypass = 1;
-			io_SetMouseCursorPos(d2_CursorScreenX, d2_CursorScreenY);
+			ctr_SetMouse(d2_CursorScreenX, d2_CursorScreenY);
 			d2_WindowDragActive = 0;
 			return 0;
 		}
 		goto done;
 	}
-	dx = (int) (float) (*(short*) control_QueueBuffers.io_PolledCursorState - d2_WindowDragStartMouseX);
-	dy = (int) (float) ((*(short*) ((char*) control_QueueBuffers.io_PolledCursorState + 0x2)) -
-						d2_WindowDragStartMouseY);
+	dx = (int) (float) (*(short*) control_QueueBuffers.ctr_MouseIntern - d2_WindowDragStartMouseX);
+	dy = (int) (float) ((*(short*) ((char*) control_QueueBuffers.ctr_MouseIntern + 0x2)) - d2_WindowDragStartMouseY);
 	if (*(int*) (w + 0x268) != d2_WindowDragStartWindowX + dx ||
 		*(int*) (w + 0x258) != d2_WindowDragStartWindowY + dy) {
 		r = 1;
@@ -810,16 +809,16 @@ int d2_ScrollMapViewport(char* w)
 	else if ((*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)) >= io_MouseBottomBound) {
 		y += 10;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8)) != 0) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xc8)) != 0) {
 		y -= 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xd0)) != 0) {
 		y += 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcb)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcb)) != 0) {
 		x -= 10;
 	}
-	else if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcd)) != 0) {
+	else if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcd)) != 0) {
 		x += 10;
 	}
 	d2_CityMapScrollX = x < 0 ? 0 : x;
@@ -905,7 +904,7 @@ void d2_UpdateCityScrollMap(int* state)
 	d2_CurrentWindowId = state[2];
 	for (i = 0; i < 0x300; i++) {
 		slot = state + 0x637 + i;
-		obj = (int) ch_Storage.ch_CharacterSlots[i];
+		obj = (int) ch_Storage.ch_CharacterStock[i];
 		if (obj == 0) {
 			goto next;
 		}
@@ -913,7 +912,7 @@ void d2_UpdateCityScrollMap(int* state)
 			goto check;
 		}
 		e = *(char**) (obj + 0x34);
-		d3_TransformPoint(e, (float*) (e + 0x4c), pos);
+		d3r_World(e, (float*) (e + 0x4c), pos);
 		x =
 			(((double) pos[0] - *(float*) view) / *(float*) (view + 0x10) -
 			 *(int*) (*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) + 0x20) * 0.5);
@@ -1015,19 +1014,19 @@ void d2_UpdateCityScrollMap(int* state)
 		}
 	next:;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xc8))) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xc8))) {
 		d2_ScrollWindow(0, -4, d2_CurrentWindowId);
 		return;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xd0))) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xd0))) {
 		d2_ScrollWindow(0, 4, d2_CurrentWindowId);
 		return;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcb))) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcb))) {
 		d2_ScrollWindow(-4, 0, d2_CurrentWindowId);
 		return;
 	}
-	if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0xcd))) {
+	if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0xcd))) {
 		d2_ScrollWindow(4, 0, d2_CurrentWindowId);
 	}
 }

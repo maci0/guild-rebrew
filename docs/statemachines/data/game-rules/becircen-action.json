@@ -65,7 +65,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, points) is nonzero: the player has enough action points and nothing blocks the action."
+      "doc": "sv_CompareSpielerAps(player, points) is nonzero: the player has enough action points and nothing blocks the action."
     },
     {
       "name": "ret",
@@ -208,8 +208,8 @@
       "to": "done",
       "guard": "same_gender",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The chosen person has the player's gender. A message box (text 0x1db1 with 0x1db2 or 0x1db3 by gender) refuses the charm and nothing is spent.",
       "src": "d2_ShowBecircenDialog:85"
@@ -226,7 +226,7 @@
         "gm_CalcBecircenFavor",
         "cm_RequestModifyHealth",
         "cm_RequestCopyEntityData",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player confirms: the chosen points are spent, the target's favor toward the player rises by the amount gm_CalcBecircenFavor computes, and a message (text 0x1db5) names the target.",
       "src": "d2_ShowBecircenDialog:104"
@@ -257,6 +257,6 @@
     }
   ],
   "notes": [
-    "d2_ShowBecircenDialog (GoldTL 0x005d6ea0, RELOC) was read. OK with a failing d2_CheckActionBlocker leaves the dialog open (d2_ShowBecircenDialog:106). Whether d2_OpenTargetPicker passes the callback's result back as its return value was not traced, so ret = 1 is set when the picker reports a pick."
+    "d2_ShowBecircenDialog (GoldTL 0x005d6ea0, RELOC) was read. OK with a failing sv_CompareSpielerAps leaves the dialog open (d2_ShowBecircenDialog:106). Whether d2_OpenTargetPicker passes the callback's result back as its return value was not traced, so ret = 1 is set when the picker reports a pick."
   ]
 }

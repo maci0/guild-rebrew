@@ -8,25 +8,25 @@
   "summary": "Per frame sky work: rebuild the dome mesh when it was invalidated, advance the alpha fade and texture scroll of every layer, find the last fully opaque layer and draw from it to the end of the list.",
   "sources": [
     {
-      "function": "d3_UpdateAndRenderSky",
+      "function": "d3sky_Draw",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateAndRenderSky",
+      "function": "d3sky_Draw",
       "module": "GOLD",
       "va": "0x0045d4f0",
       "basis": "source"
     },
     {
-      "function": "d3_RenderSkyLayer",
+      "function": "d3sky_DrawLayer",
       "module": "GOLDTL",
       "va": "0x00458e00",
       "basis": "native"
     },
     {
-      "function": "d3_InvalidateSkyGrid",
+      "function": "d3sky_Invalidate",
       "module": "GOLD",
       "va": "0x0045d680",
       "basis": "native"
@@ -88,12 +88,12 @@
   "events": [
     {
       "id": "invalidate",
-      "label": "GOLD d3_InvalidateSkyGrid()",
+      "label": "GOLD d3sky_Invalidate()",
       "doc": "Marks the dome mesh for a rebuild."
     },
     {
       "id": "frame",
-      "label": "d3_UpdateAndRenderSky(dome)",
+      "label": "d3sky_Draw(dome)",
       "doc": "The scene pass reaches its sky stage."
     },
     {
@@ -140,7 +140,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_UpdateAndRenderSky:64",
+      "src": "d3sky_Draw:64",
       "doc": "No sky dome was passed, as in interiors: nothing is drawn."
     },
     {
@@ -153,9 +153,9 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_RebuildSkyDomeMesh"
+        "d3sky_RecalcVertices"
       ],
-      "src": "d3_UpdateAndRenderSky:13",
+      "src": "d3sky_Draw:13",
       "doc": "The dome was invalidated: rebuild its mesh for the current camera, then advance the cloud and weather layers."
     },
     {
@@ -166,7 +166,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d3_UpdateAndRenderSky:20",
+      "src": "d3sky_Draw:20",
       "doc": "The dome mesh is still valid: only advance the cloud and weather layers."
     },
     {
@@ -178,10 +178,10 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_RebuildSkyDomeMesh"
+        "d3sky_RecalcVertices"
       ],
       "doc": "No layers: only the rebuild (when the dome was invalidated) and the tick bookkeeping run.",
-      "src": "d3_UpdateAndRenderSky:18"
+      "src": "d3sky_Draw:18"
     },
     {
       "from": "layers",
@@ -192,16 +192,16 @@
         "drawn++"
       ],
       "calls": [
-        "d3_RenderSkyLayer"
+        "d3sky_DrawLayer"
       ],
-      "src": "d3_UpdateAndRenderSky:42",
+      "src": "d3sky_Draw:42",
       "doc": "The dome has geometry and the pass is not nested too deep: draw the sky layers back to front."
     },
     {
       "from": "layers",
       "to": "idle",
       "event": "step",
-      "src": "d3_UpdateAndRenderSky:42",
+      "src": "d3sky_Draw:42",
       "doc": "The dome has no vertices or the call is nested inside another pass: the layers were advanced but are not drawn."
     },
     {
@@ -209,13 +209,13 @@
       "to": "idle",
       "event": "step",
       "doc": "Render state 0x88 back to 1; Z mode restored to W buffer, Z buffer or off from d3_LightingEnabled and d3_WBufferEnabled.",
-      "src": "d3_UpdateAndRenderSky:59"
+      "src": "d3sky_Draw:59"
     }
   ],
   "notes": [
-    "GOLD d3_UpdateAndRenderSky (0x0045d4f0, RELOC) has the same stages but also requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.",
-    "The invalidate event was read from GOLD bytes (d3_InvalidateSkyGrid): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.",
-    "d3_RenderSkyLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.",
-    "d3_RebuildSkyDomeMesh is not covered by this machine."
+    "GOLD d3sky_Draw (0x0045d4f0, RELOC) has the same stages but also requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.",
+    "The invalidate event was read from GOLD bytes (d3sky_Invalidate): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.",
+    "d3sky_DrawLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.",
+    "d3sky_RecalcVertices is not covered by this machine."
   ]
 }

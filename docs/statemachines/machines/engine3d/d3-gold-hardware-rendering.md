@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-gold-hardware-rendering.json`](../../data/engi
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md)
 
-Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.
+Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareStatus turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-gold-hardware-rendering)
 
@@ -38,23 +38,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Software | set | `device && enabled` | 1 Hardware | Hardware rendering is switched on. Object aux slots are cleaned when the engine is up, the floor tile cache and the active sky's dome vertices are reset, and because the value changed the scene cache, textures and lighting are rebuilt when the engine is initialised. | `hw = 1` | `d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)` `d3_ResetFloorTileCache` `d3_InvalidateSkyGrid` `d3_InvalidateSceneRenderCache` `d3_ReloadAllTextures` `UpdateSceneLighting` | `d3_SetHardwareRendering:9` |
-| 1 | 1 Hardware | set | `device && enabled` | 1 Hardware | A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change. |  | `d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)` `d3_ResetFloorTileCache` `d3_InvalidateSkyGrid` | `d3_SetHardwareRendering:7` |
-| 2 | 1 Hardware | set | `!(device && enabled)` | 0 Software | Hardware rendering is switched off, or no device exists. When the engine is initialised the scene cache, textures and lighting are rebuilt for the software path. | `hw = 0` | `d3_InvalidateSceneRenderCache` `d3_ReloadAllTextures` `UpdateSceneLighting` | `d3_SetHardwareRendering:19` |
-| 3 | 0 Software | set | `!(device && enabled)` | 0 Software | Software rendering stays on; nothing is rebuilt. |  |  | `d3_SetHardwareRendering:21` |
+| 0 | 0 Software | set | `device && enabled` | 1 Hardware | Hardware rendering is switched on. Object aux slots are cleaned when the engine is up, the floor tile cache and the active sky's dome vertices are reset, and because the value changed the scene cache, textures and lighting are rebuilt when the engine is initialised. | `hw = 1` | `d3_EnumObjectsUniverseNoUserData(d3s_DeleteAllTextures)` `fltx_CacheInvalidate` `d3sky_Invalidate` `d3_InvalidateAll` `d3_ReloadAllTextures` `d3l_Calc` | `d3_SetHardwareStatus:9` |
+| 1 | 1 Hardware | set | `device && enabled` | 1 Hardware | A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change. |  | `d3_EnumObjectsUniverseNoUserData(d3s_DeleteAllTextures)` `fltx_CacheInvalidate` `d3sky_Invalidate` | `d3_SetHardwareStatus:7` |
+| 2 | 1 Hardware | set | `!(device && enabled)` | 0 Software | Hardware rendering is switched off, or no device exists. When the engine is initialised the scene cache, textures and lighting are rebuilt for the software path. | `hw = 0` | `d3_InvalidateAll` `d3_ReloadAllTextures` `d3l_Calc` | `d3_SetHardwareStatus:24` |
+| 3 | 0 Software | set | `!(device && enabled)` | 0 Software | Software rendering stays on; nothing is rebuilt. |  |  | `d3_SetHardwareStatus:26` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `set` | d3_SetHardwareRendering(enabled) | A caller asks for hardware or software rendering. The only caller found in source is the character debug dialog (call at 0x0043c0ae in d2_RunCharacterDebugDialog). |
+| `set` | d3_SetHardwareStatus(enabled) | A caller asks for hardware or software rendering. The only caller found in source is the character debug dialog (call at 0x0043c0ae in d2_RunCharacterDebugDialog). |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `enabled` | input | bool | 0 |  | Argument of d3_SetHardwareRendering: the caller wants hardware rendering. |
-| `device` | input | bool | 0 |  | d3_HardwareAvailable: a Direct3D render device exists. d3_Shutdown releases the device only when this byte is set. |
+| `enabled` | input | bool | 0 |  | Argument of d3_SetHardwareStatus: the caller wants hardware rendering. |
+| `device` | input | bool | 0 |  | d3_HardwareAvailable: a Direct3D render device exists. d3_Close releases the device only when this byte is set. |
 | `initialized` | input | bool | 0 |  | d3_Initialized: the 3D engine has finished its init, so scene objects, textures and lighting exist. |
 | `hw` | output | bool | 0 |  | The byte at 0x00633450. Read as the hardware rendering switch by the light flicker, object lighting, floor tile texture and sky dome code. |
 
@@ -62,9 +62,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_SetHardwareStatus` | C source | RELOC | GOLD `0x0043bb70` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Notes
 
-- The rebuild at d3_SetHardwareRendering:21-23 runs only when d3_Initialized is set; before init a change only stores the byte.
-- 0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareRendering (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (d3_Init, GOLD 0x0043bc20), which passes the device byte d3_HardwareAvailable after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild.
+- The rebuild at d3_SetHardwareStatus:26-28 runs only when d3_Initialized is set; before init a change only stores the byte.
+- 0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareStatus (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (d3_Init, GOLD 0x0043bc20), which passes the device byte d3_HardwareAvailable after d3d_Use3DHardware and d3d_InitDirect3D and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild.

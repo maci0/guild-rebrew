@@ -240,7 +240,7 @@
       "from": "c-pre",
       "to": "c-tables",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "ai_StartStammtisch:34",
       "doc": "The actor may think about the Stammtisch and samples up to four taverns."

@@ -49,21 +49,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunTrainierenSkill:89` |
-| 1 | -1/-2 Cancel requested | step |  | Freed | Training cancelled: the record is released without a message. |  | `he_FreeAction` | `he_RunTrainierenSkill:95` |
-| 2 | 0 Training | step | `!trainee_ok \|\| skill_full` | 1 Finish | The trainee is gone or the talent is already at its maximum of 252: go to the finish step. |  |  | `he_RunTrainierenSkill:48` |
-| 3 | 0 Training | step | `!building_ok` | Freed | The training building no longer exists: the job ends silently. |  | `he_FreeAction` | `he_RunTrainierenSkill:21` |
-| 4 | 0 Training | step | `!end_reached` | 0 Training | Gain = minutes / 30 * 8 * (1 + tech effect 0xc / 100) / (1 + talent / 252), capped so the talent stays at 252. The tick time at +0x60 is reset. | `ticks++` | `gm_CalcElapsedWorkMinutes` `gm_GetBuildingTechEffect` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunTrainierenSkill:45` |
-| 5 | 0 Training | step |  | 1 Finish | Last tick: the gain is computed up to the end time and action_state becomes 1. | `ticks++` | `gm_CalcElapsedWorkMinutes` `gm_GetBuildingTechEffect` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunTrainierenSkill:30` |
-| 6 | 1 Finish | step | `!building_ok \|\| !trainee_ok` | Freed | Building or trainee is gone at the finish step: the job ends without a message. |  | `he_FreeAction` | `he_RunTrainierenSkill:54` |
-| 7 | 1 Finish | step | `ai_managed` | Freed | A manager runs the building (owner bit 0x01 at +0x1b4), so no message is shown; the trainee is released. |  | `gm_FindBuildingOwner` `he_AssignActionSlot` `he_FreeAction` | `he_RunTrainierenSkill:87` |
-| 8 | 1 Finish | step |  | Freed | Message 0x1bc8 with icon 0x5f2 and sound _NACHRICHTEN_HS_81 to the house. The quick jump target is object 0x60 in a category 4 building, 0x145 in category 0x13, otherwise the result of gm_SetupEntityQuery. Without a target no message is sent. | `notified = 1` | `gm_QueryEntities` `gm_SetupEntityQuery` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunTrainierenSkill:87` |
+| 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSpielerTrainieren:89` |
+| 1 | -1/-2 Cancel requested | step |  | Freed | Training cancelled: the record is released without a message. |  | `he_FreeAction` | `he_RunSpielerTrainieren:95` |
+| 2 | 0 Training | step | `!trainee_ok \|\| skill_full` | 1 Finish | The trainee is gone or the talent is already at its maximum of 252: go to the finish step. |  |  | `he_RunSpielerTrainieren:48` |
+| 3 | 0 Training | step | `!building_ok` | Freed | The training building no longer exists: the job ends silently. |  | `he_FreeAction` | `he_RunSpielerTrainieren:21` |
+| 4 | 0 Training | step | `!end_reached` | 0 Training | Gain = minutes / 30 * 8 * (1 + tech effect 0xc / 100) / (1 + talent / 252), capped so the talent stays at 252. The tick time at +0x60 is reset. | `ticks++` | `gm_CalcElapsedWorkMinutes` `gm_GetBuildingTechEffect` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunSpielerTrainieren:45` |
+| 5 | 0 Training | step |  | 1 Finish | Last tick: the gain is computed up to the end time and action_state becomes 1. | `ticks++` | `gm_CalcElapsedWorkMinutes` `gm_GetBuildingTechEffect` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunSpielerTrainieren:30` |
+| 6 | 1 Finish | step | `!building_ok \|\| !trainee_ok` | Freed | Building or trainee is gone at the finish step: the job ends without a message. |  | `he_FreeAction` | `he_RunSpielerTrainieren:54` |
+| 7 | 1 Finish | step | `ai_managed` | Freed | A manager runs the building (owner bit 0x01 at +0x1b4), so no message is shown; the trainee is released. |  | `gm_FindBuildingOwner` `he_AssignActionSlot` `he_FreeAction` | `he_RunSpielerTrainieren:87` |
+| 8 | 1 Finish | step |  | Freed | Message 0x1bc8 with icon 0x5f2 and sound _NACHRICHTEN_HS_81 to the house. The quick jump target is object 0x60 in a category 4 building, 0x145 in category 0x13, otherwise the result of gm_SetupEntityQuery. Without a target no message is sent. | `notified = 1` | `gm_ff_Objekt` `gm_SetupEntityQuery` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunSpielerTrainieren:87` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `step` | he_RunTrainierenSkill() | One call of the run handler for this action record. |
+| `step` | he_RunSpielerTrainieren() | One call of the run handler for this action record. |
 | `cancel` | action_state = -1 or -2 | A cancel (-1) or abort (-2) request is written to action_state from outside, for example by cm_SendSetHE(-1) or by the code that clears an entity's actions. |
 
 ## Variables
@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTrainierenSkill` | C source | EXACT | GOLDTL `0x00560eb0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunSpielerTrainieren` | C source | EXACT | GOLDTL `0x00560eb0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 

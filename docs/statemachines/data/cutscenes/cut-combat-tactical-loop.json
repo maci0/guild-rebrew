@@ -111,7 +111,7 @@
       "event": "space",
       "guard": "single",
       "calls": [
-        "ch_SetAnimationPaused"
+        "ch_PauseCharacter"
       ],
       "src": "cut_RunTacticalCombat:25",
       "doc": "The player stops the fight to think. Network games cannot be paused."
@@ -122,7 +122,7 @@
       "event": "space",
       "guard": "single",
       "calls": [
-        "ch_SetAnimationPaused"
+        "ch_PauseCharacter"
       ],
       "src": "cut_RunTacticalCombat:26",
       "doc": "The fight goes on."

@@ -139,7 +139,7 @@
       "calls": [
         "gm_GetEntityMood",
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_AddWindowValueGauge",
         "d2_CreateWindowTextButton"
       ],

@@ -5,39 +5,39 @@
   "parent": "map-engine3d-camera",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DisposeSceneContext. Every transition is one call of the listed function.",
+  "summary": "Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DeleteUniverse. Every transition is one call of the listed function.",
   "stateVar": "d3_CurrentContextIndex, d3_Universes[i]",
   "sources": [
     {
-      "function": "d3_SelectSceneContext",
+      "function": "d3_SelectUniverse",
       "module": "GOLDTL",
       "va": "0x004432d0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_DisposeSceneContext",
+      "function": "d3_DeleteUniverse",
       "module": "GOLDTL",
       "va": "0x004437a0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_ClearSceneState",
+      "function": "d3_KickScene",
       "module": "GOLDTL",
       "va": "0x00442e30",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_InitSceneLevel",
+      "function": "d3_InitUniverse",
       "module": "GOLDTL",
       "va": "0x00443030",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_FindFreeSceneContext",
+      "function": "d3t_GetFreeUniverse",
       "module": "GOLDTL",
       "va": "0x00413160",
       "status": "RELOC",
@@ -57,14 +57,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Second argument of d3_SelectSceneContext. Nonzero skips the supermap, fog and switched flag work."
+      "doc": "Second argument of d3_SelectUniverse. Nonzero skips the supermap, fog and switched flag work."
     },
     {
       "name": "used",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The slot's saved object list head (+0x80, read through d3_SceneContextSlots, which starts 0x80 bytes into d3_Universes) is nonzero. Only then does d3_DisposeSceneContext tear down a parked slot."
+      "doc": "The slot's saved object list head (+0x80, read through d3_SceneContextSlots, which starts 0x80 bytes into d3_Universes) is nonzero. Only then does d3_DeleteUniverse tear down a parked slot."
     },
     {
       "name": "switched",
@@ -84,17 +84,17 @@
   "events": [
     {
       "id": "select",
-      "label": "d3_SelectSceneContext(this, quiet)",
+      "label": "d3_SelectUniverse(this, quiet)",
       "doc": "Select this slot."
     },
     {
       "id": "select-other",
-      "label": "d3_SelectSceneContext(other, quiet)",
+      "label": "d3_SelectUniverse(other, quiet)",
       "doc": "Another valid slot is selected while this one is current."
     },
     {
       "id": "dispose",
-      "label": "d3_DisposeSceneContext(this)",
+      "label": "d3_DeleteUniverse(this)",
       "doc": "Dispose this slot."
     }
   ],
@@ -103,7 +103,7 @@
     {
       "id": "free",
       "label": "Free slot",
-      "doc": "Object list head (+0x80) and render list head (+0xa4) are 0. d3_FindFreeSceneContext reports a slot as free when the bytes at +0x3d4 and +0x3d5 are both 0."
+      "doc": "Object list head (+0x80) and render list head (+0xa4) are 0. d3t_GetFreeUniverse reports a slot as free when the bytes at +0x3d4 and +0x3d5 are both 0."
     },
     {
       "id": "current",
@@ -127,7 +127,7 @@
         "ret = 0"
       ],
       "doc": "An index of 64 or more is rejected; nothing changes and the caller gets 0.",
-      "src": "d3_SelectSceneContext:3"
+      "src": "d3_SelectUniverse:3"
     },
     {
       "from": "parked",
@@ -138,7 +138,7 @@
         "ret = 0"
       ],
       "doc": "An index of 64 or more is rejected; nothing changes and the caller gets 0.",
-      "src": "d3_SelectSceneContext:3"
+      "src": "d3_SelectUniverse:3"
     },
     {
       "from": "current",
@@ -149,7 +149,7 @@
         "ret = 0"
       ],
       "doc": "An index of 64 or more is rejected; nothing changes and the caller gets 0.",
-      "src": "d3_SelectSceneContext:3"
+      "src": "d3_SelectUniverse:3"
     },
     {
       "from": "free",
@@ -160,10 +160,10 @@
         "switched = quiet ? switched : 1"
       ],
       "calls": [
-        "d3_InitSceneLevel"
+        "d3_InitUniverse"
       ],
-      "doc": "The target has no object list, so d3_InitSceneLevel spawns its MegaCam and default lighting before the globals are loaded from the slot.",
-      "src": "d3_SelectSceneContext:159"
+      "doc": "The target has no object list, so d3_InitUniverse spawns its MegaCam and default lighting before the globals are loaded from the slot.",
+      "src": "d3_SelectUniverse:159"
     },
     {
       "from": "parked",
@@ -174,7 +174,7 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Globals are loaded from the slot and d3_CurrentContextIndex and d3_ActiveScene are updated.",
-      "src": "d3_SelectSceneContext:171"
+      "src": "d3_SelectUniverse:171"
     },
     {
       "from": "current",
@@ -185,14 +185,14 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "Selecting the current index does no work apart from the switched flag.",
-      "src": "d3_SelectSceneContext:318"
+      "src": "d3_SelectUniverse:317"
     },
     {
       "from": "current",
       "to": "parked",
       "event": "select-other",
       "doc": "The outgoing context saves list heads, floor, sky, universe state flags, ambient and light vectors, lighting preset (0x2a0 bytes), fog palette (0x48 bytes) and the MegaCam position and rotation. Empty lists are stored as 0.",
-      "src": "d3_SelectSceneContext:17"
+      "src": "d3_SelectUniverse:17"
     },
     {
       "from": "parked",
@@ -203,15 +203,15 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_DisposeObject",
-        "d3_FreeMeshObject",
+        "d3ps_Delete",
         "d3_ReleaseRenderDeviceContext",
-        "d3_FreeSkyDome",
-        "m_FreeTracked"
+        "d3sky_Delete",
+        "m_free_debug"
       ],
-      "doc": "The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0. The byte at +0 and the bytes +0x3d4 and +0x3d5 stay set, so d3_FindFreeSceneContext still reports the slot as taken.",
-      "src": "d3_DisposeSceneContext:11"
+      "doc": "The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0. The byte at +0 and the bytes +0x3d4 and +0x3d5 stay set, so d3t_GetFreeUniverse still reports the slot as taken.",
+      "src": "d3_DeleteUniverse:11"
     },
     {
       "from": "parked",
@@ -222,7 +222,7 @@
         "ret = 1"
       ],
       "doc": "The slot saved an empty object list (+0x80 is 0), nothing is torn down.",
-      "src": "d3_DisposeSceneContext:11"
+      "src": "d3_DeleteUniverse:11"
     },
     {
       "from": "free",
@@ -233,7 +233,7 @@
         "ret = 1"
       ],
       "doc": "Disposing a slot that was never used does nothing and still reports success.",
-      "src": "d3_DisposeSceneContext:11"
+      "src": "d3_DeleteUniverse:11"
     },
     {
       "from": "current",
@@ -244,10 +244,10 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_ClearSceneState"
+        "d3_KickScene"
       ],
       "doc": "Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags reset, the four scene cameras recreated and the slot bytes +0, +0x3d4 and +0x3d5 zeroed. The slot stays current.",
-      "src": "d3_DisposeSceneContext:67"
+      "src": "d3_DeleteUniverse:67"
     },
     {
       "from": "free",
@@ -257,7 +257,7 @@
         "ret = 0"
       ],
       "doc": "An index outside 0..63 is rejected with result 0.",
-      "src": "d3_DisposeSceneContext:7"
+      "src": "d3_DeleteUniverse:7"
     },
     {
       "from": "parked",
@@ -267,7 +267,7 @@
         "ret = 0"
       ],
       "doc": "An index outside 0..63 is rejected with result 0.",
-      "src": "d3_DisposeSceneContext:7"
+      "src": "d3_DeleteUniverse:7"
     },
     {
       "from": "current",
@@ -277,12 +277,12 @@
         "ret = 0"
       ],
       "doc": "An index outside 0..63 is rejected with result 0.",
-      "src": "d3_DisposeSceneContext:7"
+      "src": "d3_DeleteUniverse:7"
     }
   ],
   "notes": [
-    "GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3_FreeMeshObject, d3_DestroyFloor and d3_FreeSkyDome as callees. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetNodePosition, d3_SetObjectRotation and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_TraverseSceneObjects, d3sm_Destroy) and d3_SetFog (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.",
-    "The bytes at +0x3d4 and +0x3d5 that d3_FindFreeSceneContext tests are written by callers outside this slice part (for example the init_ scene loaders). Only their reset in d3_ClearSceneState is covered here.",
-    "d3_Shutdown walks all 64 slots and disposes their objects as well; it is listed with d3-engine-init."
+    "GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DeleteUniverse is the same code with d3_KickScene, d3ps_Delete, d3fl_Dispose and d3sky_Delete as callees. GOLD d3_SelectUniverse (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitUniverse for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Update, d3sm_Create, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.",
+    "The bytes at +0x3d4 and +0x3d5 that d3t_GetFreeUniverse tests are written by callers outside this slice part (for example the init_ scene loaders). Only their reset in d3_KickScene is covered here.",
+    "d3_Close walks all 64 slots and disposes their objects as well; it is listed with d3-engine-init."
   ]
 }

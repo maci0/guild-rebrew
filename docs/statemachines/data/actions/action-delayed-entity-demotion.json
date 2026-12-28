@@ -5,11 +5,11 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. he_RunMeisterpruefungFinish (also the file name) counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate.",
+  "summary": "A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. he_RunMeisterPruefung (also the file name) counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunMeisterpruefungFinish",
+      "function": "he_RunMeisterPruefung",
       "module": "GOLDTL",
       "va": "0x00564fc0",
       "basis": "source"
@@ -72,7 +72,7 @@
     },
     {
       "id": "tick",
-      "label": "he_RunMeisterpruefungFinish()",
+      "label": "he_RunMeisterPruefung()",
       "doc": "One dispatch from he_RunDueActions."
     },
     {
@@ -129,7 +129,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungFinish:9",
+      "src": "he_RunMeisterPruefung:9",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
     },
     {
@@ -141,7 +141,7 @@
         "counter--"
       ],
       "doc": "Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler.",
-      "src": "he_RunMeisterpruefungFinish:14"
+      "src": "he_RunMeisterPruefung:14"
     },
     {
       "from": "s0",
@@ -158,7 +158,7 @@
         "cm_RequestSetEntityLevel",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungFinish:23",
+      "src": "he_RunMeisterPruefung:23",
       "doc": "The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank."
     },
     {
@@ -173,7 +173,7 @@
         "cm_RequestSetEntityLevel",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungFinish:25",
+      "src": "he_RunMeisterPruefung:25",
       "doc": "The delay is over for a computer controlled character: it gets the next higher rank without a notice."
     }
   ],
@@ -181,6 +181,6 @@
     "The handler never changes the due time, so after the first due dispatch it runs on every he_RunDueActions pass until the counter is below zero.",
     "If the character lookup fails the counter keeps decreasing and the record stays allocated until a cancel value is written.",
     "GOLD 0x0055cd50 and GOLDDETL 0x0054b140 are the same function (262 bytes each).",
-    "occupation_code - 1 is a promotion: he_RunMeisterpruefungPassed sets the same code - 1 while it shows the popup Berufe\\Meisterpruefung_BESTANDEN (exam passed), and gm_SetEntityLevel keeps the lowest code reached as the best rank per profession. The word demotion in the file name is wrong."
+    "occupation_code - 1 is a promotion: he_RunMeisterBestanden sets the same code - 1 while it shows the popup Berufe\\Meisterpruefung_BESTANDEN (exam passed), and gm_SetEntityLevel keeps the lowest code reached as the best rank per profession. The word demotion in the file name is wrong."
   ]
 }

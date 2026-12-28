@@ -158,7 +158,7 @@
         "gm_CalcPersonWealth",
         "d2_CreateActionPopupSlot",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "he_RunMeisterpruefungExam:32",
       "doc": "The player is offered a share in a venture for 5 percent of the house's wealth."

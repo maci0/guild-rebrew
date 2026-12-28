@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `request` | gm_FindFallbackPublicBuilding(entity, &id, &sub) | A character needs a place to go. Callers are he_HandleEntlassen (after a dismissal), he_RunWorkerQuitAction, he_UpdateGebAbreissen (building torn down) and he_GetEntityHomeTarget. |
+| `request` | gm_FindFallbackPublicBuilding(entity, &id, &sub) | A character needs a place to go. Callers are he_RunEntlassen (after a dismissal), he_RunPersonalKuendigen, he_RunGebAbreissen (building torn down) and he_GetEntityHomeTarget. |
 | `probe` | test one record | The scan looks at one building record. |
 
 ## Variables

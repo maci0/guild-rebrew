@@ -2,17 +2,17 @@
   {
     "va": 4198400,
     "size": 52,
-    "name": "fcn.00401000"
+    "name": "bio_crc32"
   },
   {
     "va": 4198464,
     "size": 67,
-    "name": "fcn.00401040"
+    "name": "bio_strip"
   },
   {
     "va": 4198544,
     "size": 32,
-    "name": "fcn.00401090"
+    "name": "bio_fileexists"
   },
   {
     "va": 4198576,
@@ -22,57 +22,57 @@
   {
     "va": 4198784,
     "size": 23,
-    "name": "fcn.00401180"
+    "name": "bio_rd_byte"
   },
   {
     "va": 4198816,
     "size": 34,
-    "name": "fcn.004011a0"
+    "name": "bio_rd_string"
   },
   {
     "va": 4198864,
     "size": 23,
-    "name": "fcn.004011d0"
+    "name": "bio_rd_int"
   },
   {
     "va": 4198896,
     "size": 23,
-    "name": "fcn.004011f0"
+    "name": "bio_wr_byte"
   },
   {
     "va": 4198928,
     "size": 35,
-    "name": "fcn.00401210"
+    "name": "bio_wr_string"
   },
   {
     "va": 4198976,
     "size": 43,
-    "name": "fcn.00401240"
+    "name": "bio_rd_vec"
   },
   {
     "va": 4199024,
     "size": 53,
-    "name": "fcn.00401270"
+    "name": "bio_rd_vec4"
   },
   {
     "va": 4199088,
     "size": 45,
-    "name": "fcn.004012b0"
+    "name": "bio_wr_vec"
   },
   {
     "va": 4199136,
     "size": 55,
-    "name": "fcn.004012e0"
+    "name": "bio_wr_vec4"
   },
   {
     "va": 4199200,
     "size": 23,
-    "name": "fcn.00401320"
+    "name": "bio_wr_int"
   },
   {
     "va": 4199232,
     "size": 49,
-    "name": "fcn.00401340"
+    "name": "bio_wr_array"
   },
   {
     "va": 4199296,
@@ -82,12 +82,12 @@
   {
     "va": 4199440,
     "size": 192,
-    "name": "fcn.00401410"
+    "name": "bmp_GetSize"
   },
   {
     "va": 4199632,
     "size": 1718,
-    "name": "fcn.004014d0",
+    "name": "bmp_GetData",
     "extent_history": [
       {
         "old_size": 1728,
@@ -101,7 +101,7 @@
   {
     "va": 4201360,
     "size": 439,
-    "name": "fcn.00401b90",
+    "name": "bmp_Save24Bit",
     "extent_history": [
       {
         "old_size": 448,
@@ -115,37 +115,37 @@
   {
     "va": 4201808,
     "size": 256,
-    "name": "fcn.00401d50"
+    "name": "bc_Init"
   },
   {
     "va": 4202064,
     "size": 28,
-    "name": "fcn.00401e50"
+    "name": "bc_Exit"
   },
   {
     "va": 4202096,
     "size": 37,
-    "name": "fcn.00401e70"
+    "name": "bc_Send"
   },
   {
     "va": 4202144,
     "size": 672,
-    "name": "fcn.00401ea0"
+    "name": "bc_LookupServer"
   },
   {
     "va": 4202816,
     "size": 212,
-    "name": "fcn.00402140"
+    "name": "ch_GetSupermap"
   },
   {
     "va": 4203040,
     "size": 185,
-    "name": "fcn.00402220"
+    "name": "ch_GetSupermapForUniverse"
   },
   {
     "va": 4203232,
     "size": 404,
-    "name": "fcn.004022e0"
+    "name": "ch_HandleFades"
   },
   {
     "va": 4203648,
@@ -164,7 +164,7 @@
   {
     "va": 4203840,
     "size": 119,
-    "name": "fcn.00402540"
+    "name": "ch_InflateCharacter"
   },
   {
     "va": 4203968,
@@ -174,32 +174,32 @@
   {
     "va": 4204096,
     "size": 127,
-    "name": "fcn.00402640"
+    "name": "ch_MoveToDummy"
   },
   {
     "va": 4204224,
     "size": 85,
-    "name": "fcn.004026c0"
+    "name": "ch_GetCharacterCount"
   },
   {
     "va": 4204320,
     "size": 133,
-    "name": "fcn.00402720"
+    "name": "ch_GetCharacterCountRadius"
   },
   {
     "va": 4204464,
     "size": 66,
-    "name": "fcn.004027b0"
+    "name": "ch_SetNewPosition"
   },
   {
     "va": 4204544,
     "size": 149,
-    "name": "fcn.00402800"
+    "name": "ch_RestorePosition"
   },
   {
     "va": 4204704,
     "size": 284,
-    "name": "fcn.004028a0",
+    "name": "ch_Kill",
     "extent_history": [
       {
         "old_size": 288,
@@ -218,22 +218,22 @@
   {
     "va": 4205104,
     "size": 64,
-    "name": "fcn.00402a30"
+    "name": "ch_CreateByHandle"
   },
   {
     "va": 4205168,
     "size": 80,
-    "name": "fcn.00402a70"
+    "name": "ch_FindCharacter"
   },
   {
     "va": 4205248,
     "size": 48,
-    "name": "fcn.00402ac0"
+    "name": "ch_FindCharacterByObj"
   },
   {
     "va": 4205296,
     "size": 176,
-    "name": "fcn.00402af0"
+    "name": "ch_SetCharacterDetail"
   },
   {
     "va": 4205472,
@@ -266,7 +266,7 @@
   {
     "va": 4207504,
     "size": 48,
-    "name": "fcn.00403390"
+    "name": "ch_Load"
   },
   {
     "va": 4207552,
@@ -286,7 +286,7 @@
   {
     "va": 4208160,
     "size": 801,
-    "name": "fcn.00403620"
+    "name": "ch_UpdateTransport"
   },
   {
     "va": 4208976,
@@ -296,22 +296,22 @@
   {
     "va": 4209328,
     "size": 80,
-    "name": "fcn.00403ab0"
+    "name": "ch_CheckAniEnd"
   },
   {
     "va": 4209408,
     "size": 272,
-    "name": "fcn.00403b00"
+    "name": "ch_AttachNextAni"
   },
   {
     "va": 4209680,
     "size": 331,
-    "name": "fcn.00403c10"
+    "name": "ch_CreateMorph"
   },
   {
     "va": 4210016,
     "size": 89,
-    "name": "fcn.00403d60"
+    "name": "ch_KillMorph"
   },
   {
     "va": 4210112,
@@ -330,12 +330,12 @@
   {
     "va": 4211200,
     "size": 342,
-    "name": "fcn.00404200"
+    "name": "ch_AniPreload"
   },
   {
     "va": 4211552,
     "size": 305,
-    "name": "fcn.00404360"
+    "name": "ch_AniPreloadLowPoly"
   },
   {
     "va": 4211872,
@@ -354,7 +354,7 @@
   {
     "va": 4212288,
     "size": 283,
-    "name": "fcn.00404640",
+    "name": "ch_UpdateAni",
     "extent_history": [
       {
         "old_size": 288,
@@ -373,7 +373,7 @@
   {
     "va": 4212640,
     "size": 110,
-    "name": "fcn.004047a0",
+    "name": "ch_DeleteAction",
     "extent_history": [
       {
         "old_size": 112,
@@ -387,12 +387,12 @@
   {
     "va": 4212752,
     "size": 78,
-    "name": "fcn.00404810"
+    "name": "ch_DeleteActionQueue"
   },
   {
     "va": 4212832,
     "size": 68,
-    "name": "fcn.00404860"
+    "name": "ch_CheckActionDependencies"
   },
   {
     "va": 4212912,
@@ -411,17 +411,17 @@
   {
     "va": 4213376,
     "size": 272,
-    "name": "fcn.00404a80"
+    "name": "ch_UpdateCharacterHeight"
   },
   {
     "va": 4213648,
     "size": 144,
-    "name": "fcn.00404b90"
+    "name": "ch_UpdateAction"
   },
   {
     "va": 4213792,
     "size": 94,
-    "name": "fcn.00404c20",
+    "name": "ch_PauseCharacter",
     "extent_history": [
       {
         "old_size": 96,
@@ -435,17 +435,17 @@
   {
     "va": 4213888,
     "size": 256,
-    "name": "fcn.00404c80"
+    "name": "ch_GetCameraPos"
   },
   {
     "va": 4214144,
     "size": 66,
-    "name": "fcn.00404d80"
+    "name": "ch_SetCamera"
   },
   {
     "va": 4214224,
     "size": 99,
-    "name": "fcn.00404dd0"
+    "name": "ch_MoveCamera"
   },
   {
     "va": 4214336,
@@ -455,17 +455,17 @@
   {
     "va": 4214368,
     "size": 102,
-    "name": "fcn.00404e60"
+    "name": "ch_BackupSupermap"
   },
   {
     "va": 4214480,
     "size": 227,
-    "name": "fcn.00404ed0"
+    "name": "ch_RestoreSupermap"
   },
   {
     "va": 4214720,
     "size": 415,
-    "name": "fcn.00404fc0",
+    "name": "ch_SetEntryBlocked",
     "extent_history": [
       {
         "old_size": 416,
@@ -479,12 +479,12 @@
   {
     "va": 4215136,
     "size": 256,
-    "name": "fcn.00405160"
+    "name": "ch_GetNextPosition"
   },
   {
     "va": 4215392,
     "size": 170,
-    "name": "fcn.00405260"
+    "name": "ch_CheckForSamePosition"
   },
   {
     "va": 4215568,
@@ -503,7 +503,7 @@
   {
     "va": 4216336,
     "size": 87,
-    "name": "fcn.00405610",
+    "name": "ch_Abort",
     "extent_history": [
       {
         "old_size": 96,
@@ -517,52 +517,52 @@
   {
     "va": 4216432,
     "size": 112,
-    "name": "fcn.00405670"
+    "name": "ch_DeclareFunction"
   },
   {
     "va": 4216544,
     "size": 187,
-    "name": "fcn.004056e0"
+    "name": "ch_PlayAni"
   },
   {
     "va": 4216736,
     "size": 112,
-    "name": "fcn.004057a0"
+    "name": "ch_PlayAnimation"
   },
   {
     "va": 4216848,
     "size": 96,
-    "name": "fcn.00405810"
+    "name": "ch_PlayAnimationSpeed"
   },
   {
     "va": 4216944,
     "size": 256,
-    "name": "fcn.00405870"
+    "name": "ch_SittingDown"
   },
   {
     "va": 4217200,
     "size": 80,
-    "name": "fcn.00405970"
+    "name": "ch_SitDown"
   },
   {
     "va": 4217280,
     "size": 93,
-    "name": "fcn.004059c0"
+    "name": "ch_StandUp"
   },
   {
     "va": 4217376,
     "size": 176,
-    "name": "fcn.00405a20"
+    "name": "ch_GettingUp"
   },
   {
     "va": 4217552,
     "size": 96,
-    "name": "fcn.00405ad0"
+    "name": "ch_GetUp"
   },
   {
     "va": 4217648,
     "size": 374,
-    "name": "fcn.00405b30",
+    "name": "ch_UsingGate",
     "extent_history": [
       {
         "old_size": 384,
@@ -586,7 +586,7 @@
   {
     "va": 4218480,
     "size": 148,
-    "name": "fcn.00405e70",
+    "name": "ch_TakeObject",
     "extent_history": [
       {
         "old_size": 160,
@@ -600,7 +600,7 @@
   {
     "va": 4218640,
     "size": 148,
-    "name": "fcn.00405f10",
+    "name": "ch_TakeObjectLeft",
     "extent_history": [
       {
         "old_size": 160,
@@ -619,7 +619,7 @@
   {
     "va": 4219088,
     "size": 147,
-    "name": "fcn.004060d0",
+    "name": "ch_DropObject",
     "extent_history": [
       {
         "old_size": 160,
@@ -633,7 +633,7 @@
   {
     "va": 4219248,
     "size": 147,
-    "name": "fcn.00406170",
+    "name": "ch_DropObjectLeft",
     "extent_history": [
       {
         "old_size": 160,
@@ -647,7 +647,7 @@
   {
     "va": 4219408,
     "size": 191,
-    "name": "fcn.00406210",
+    "name": "ch_LookAt",
     "extent_history": [
       {
         "old_size": 304,
@@ -661,7 +661,7 @@
   {
     "va": 4219600,
     "size": 103,
-    "name": "fcn.004062d0",
+    "name": "ch_ChangeMesh",
     "extent_history": [
       {
         "old_size": null,
@@ -675,12 +675,12 @@
   {
     "va": 4219712,
     "size": 1102,
-    "name": "fcn.00406340"
+    "name": "ch_GetPossibleEntryDummyHelper"
   },
   {
     "va": 4220816,
     "size": 96,
-    "name": "fcn.00406790",
+    "name": "ch_GetPossibleEntryDummy",
     "extent_history": [
       {
         "old_size": 736,
@@ -708,17 +708,17 @@
   {
     "va": 4221552,
     "size": 336,
-    "name": "fcn.00406a70"
+    "name": "ch_SetCharacterHeight"
   },
   {
     "va": 4221888,
     "size": 159,
-    "name": "fcn.00406bc0"
+    "name": "ch_GetWaypoints"
   },
   {
     "va": 4222048,
     "size": 466,
-    "name": "fcn.00406c60",
+    "name": "ch_AttachObject",
     "extent_history": [
       {
         "old_size": 480,
@@ -732,7 +732,7 @@
   {
     "va": 4222528,
     "size": 30,
-    "name": "fcn.00406e40",
+    "name": "ch_Null",
     "extent_history": [
       {
         "old_size": 960,
@@ -746,7 +746,7 @@
   {
     "va": 4222560,
     "size": 915,
-    "name": "fcn.00406e60",
+    "name": "ch_Drehen",
     "extent_history": [
       {
         "old_size": null,
@@ -760,12 +760,12 @@
   {
     "va": 4223488,
     "size": 146,
-    "name": "fcn.00407200"
+    "name": "ch_CheckForCollision"
   },
   {
     "va": 4223648,
     "size": 1006,
-    "name": "fcn.004072a0",
+    "name": "ch_FindUnblocked",
     "extent_history": [
       {
         "old_size": 1008,
@@ -779,7 +779,7 @@
   {
     "va": 4224656,
     "size": 23,
-    "name": "fcn.00407690"
+    "name": "ch_CreateMap"
   },
   {
     "va": 4224688,
@@ -812,7 +812,7 @@
   {
     "va": 4224736,
     "size": 91,
-    "name": "fcn.004076e0"
+    "name": "ch_3DToMap"
   },
   {
     "va": 4224832,
@@ -822,12 +822,12 @@
   {
     "va": 4224912,
     "size": 534,
-    "name": "fcn.00407790"
+    "name": "ch_CreateCollisionPoints"
   },
   {
     "va": 4225456,
     "size": 2774,
-    "name": "fcn.004079b0",
+    "name": "ch_GetNewPath",
     "extent_history": [
       {
         "old_size": 2784,
@@ -841,7 +841,7 @@
   {
     "va": 4228240,
     "size": 511,
-    "name": "fcn.00408490",
+    "name": "ch_TrackEnemy",
     "extent_history": [
       {
         "old_size": 512,
@@ -855,7 +855,7 @@
   {
     "va": 4228752,
     "size": 1044,
-    "name": "fcn.00408690",
+    "name": "ch_WalkOnPathInit",
     "extent_history": [
       {
         "old_size": 1056,
@@ -869,17 +869,17 @@
   {
     "va": 4229808,
     "size": 505,
-    "name": "fcn.00408ab0"
+    "name": "ch_WalkOnPathSound"
   },
   {
     "va": 4230320,
     "size": 432,
-    "name": "fcn.00408cb0"
+    "name": "ch_WalkOnPathAttachAni"
   },
   {
     "va": 4230752,
     "size": 1383,
-    "name": "fcn.00408e60",
+    "name": "ch_WalkOnPathHandlePath",
     "extent_history": [
       {
         "old_size": 1392,
@@ -921,7 +921,7 @@
   {
     "va": 4234192,
     "size": 3376,
-    "name": "fcn.00409bd0",
+    "name": "ch_WalkOnPathRC",
     "extent_history": [
       {
         "old_size": null,
@@ -935,7 +935,7 @@
   {
     "va": 4237568,
     "size": 188,
-    "name": "fcn.0040a900",
+    "name": "ch_WalkToDummy",
     "extent_history": [
       {
         "old_size": 192,
@@ -949,22 +949,22 @@
   {
     "va": 4237760,
     "size": 304,
-    "name": "fcn.0040a9c0"
+    "name": "ch_WalkToRandomDummy"
   },
   {
     "va": 4238064,
     "size": 219,
-    "name": "fcn.0040aaf0"
+    "name": "ch_WalkToDummyAndRotate"
   },
   {
     "va": 4238288,
     "size": 36,
-    "name": "fcn.0040abd0"
+    "name": "ch_ActSetVisible"
   },
   {
     "va": 4238336,
     "size": 833,
-    "name": "fcn.0040ac00",
+    "name": "ch_Fade",
     "extent_history": [
       {
         "old_size": 848,
@@ -978,37 +978,37 @@
   {
     "va": 4239184,
     "size": 58,
-    "name": "fcn.0040af50"
+    "name": "ch_Pause"
   },
   {
     "va": 4239248,
     "size": 26,
-    "name": "fcn.0040af90"
+    "name": "ch_Init"
   },
   {
     "va": 4239280,
     "size": 496,
-    "name": "fcn.0040afb0"
+    "name": "ch_Open"
   },
   {
     "va": 4239776,
     "size": 155,
-    "name": "fcn.0040b1a0"
+    "name": "ch_Close"
   },
   {
     "va": 4239936,
     "size": 40,
-    "name": "fcn.0040b240"
+    "name": "ch_KillAllCharacter"
   },
   {
     "va": 4239984,
     "size": 128,
-    "name": "fcn.0040b270"
+    "name": "ch_CreateAction"
   },
   {
     "va": 4240112,
     "size": 264,
-    "name": "fcn.0040b2f0",
+    "name": "ch_Action",
     "extent_history": [
       {
         "old_size": 272,
@@ -1022,7 +1022,7 @@
   {
     "va": 4240384,
     "size": 198,
-    "name": "fcn.0040b400",
+    "name": "ch_ActionCallback",
     "extent_history": [
       {
         "old_size": 208,
@@ -1036,7 +1036,7 @@
   {
     "va": 4240592,
     "size": 83,
-    "name": "fcn.0040b4d0"
+    "name": "ch_KillCallbacks"
   },
   {
     "va": 4240688,
@@ -1055,7 +1055,7 @@
   {
     "va": 4240768,
     "size": 26,
-    "name": "fcn.0040b580",
+    "name": "ecmd_Random",
     "extent_history": [
       {
         "old_size": null,
@@ -1069,7 +1069,7 @@
   {
     "va": 4240800,
     "size": 13,
-    "name": "fcn.0040b5a0"
+    "name": "ecmd_GetTime"
   },
   {
     "va": 4240816,
@@ -1093,7 +1093,7 @@
   {
     "va": 4241024,
     "size": 99,
-    "name": "fcn.0040b680",
+    "name": "RunScriptInt",
     "extent_history": [
       {
         "old_size": 112,
@@ -1126,7 +1126,7 @@
   {
     "va": 4241312,
     "size": 15,
-    "name": "fcn.0040b7a0",
+    "name": "ecmd_FindScript",
     "extent_history": [
       {
         "old_size": 113,
@@ -1140,7 +1140,7 @@
   {
     "va": 4241328,
     "size": 97,
-    "name": "fcn.0040b7b0",
+    "name": "ecmd_KillAllLocalScripts",
     "extent_history": [
       {
         "old_size": null,
@@ -1164,7 +1164,7 @@
   {
     "va": 4241568,
     "size": 360,
-    "name": "fcn.0040b8a0"
+    "name": "ecmd_sc_Open"
   },
   {
     "va": 4241936,
@@ -1258,7 +1258,7 @@
   {
     "va": 4243136,
     "size": 145,
-    "name": "fcn.0040bec0",
+    "name": "PlayCharacterAni",
     "extent_history": [
       {
         "old_size": 160,
@@ -1272,7 +1272,7 @@
   {
     "va": 4243296,
     "size": 96,
-    "name": "fcn.0040bf60"
+    "name": "ecmd_playsound"
   },
   {
     "va": 4243392,
@@ -1291,7 +1291,7 @@
   {
     "va": 4243600,
     "size": 51,
-    "name": "fcn.0040c090",
+    "name": "ecmd_runscript",
     "extent_history": [
       {
         "old_size": null,
@@ -1310,7 +1310,7 @@
   {
     "va": 4243920,
     "size": 60,
-    "name": "fcn.0040c1d0"
+    "name": "ecmd_runscript_int"
   },
   {
     "va": 4243984,
@@ -1564,17 +1564,17 @@
   {
     "va": 4248176,
     "size": 1033,
-    "name": "fcn.0040d270"
+    "name": "ecmd_ch_Open"
   },
   {
     "va": 4249216,
     "size": 92,
-    "name": "fcn.0040d680"
+    "name": "ecmd_GetObjectHandle"
   },
   {
     "va": 4249312,
     "size": 69,
-    "name": "fcn.0040d6e0"
+    "name": "ch_GetRndDummyHelper"
   },
   {
     "va": 4249392,
@@ -1603,12 +1603,12 @@
   {
     "va": 4249808,
     "size": 107,
-    "name": "fcn.0040d8d0"
+    "name": "ecmd_CreateObject"
   },
   {
     "va": 4249920,
     "size": 87,
-    "name": "fcn.0040d940",
+    "name": "ecmd_CreateObjectAtDummy",
     "extent_history": [
       {
         "old_size": 96,
@@ -1716,12 +1716,12 @@
   {
     "va": 4250960,
     "size": 52,
-    "name": "fcn.0040dd50"
+    "name": "ecmd_SetAmbiente"
   },
   {
     "va": 4251024,
     "size": 21,
-    "name": "fcn.0040dd90"
+    "name": "ecmd_CalcLight"
   },
   {
     "va": 4251056,
@@ -1761,7 +1761,7 @@
   {
     "va": 4251184,
     "size": 400,
-    "name": "fcn.0040de30",
+    "name": "ecmd_AttachAnim",
     "extent_history": [
       {
         "old_size": 688,
@@ -1775,7 +1775,7 @@
   {
     "va": 4251584,
     "size": 288,
-    "name": "fcn.0040dfc0",
+    "name": "ecmd_PreloadAnim",
     "extent_history": [
       {
         "old_size": null,
@@ -1789,27 +1789,27 @@
   {
     "va": 4251872,
     "size": 464,
-    "name": "fcn.0040e0e0"
+    "name": "ecmd_AttachAnimLooped"
   },
   {
     "va": 4252336,
     "size": 371,
-    "name": "fcn.0040e2b0"
+    "name": "ecmd_AttachAnimLoopedToAllHelper"
   },
   {
     "va": 4252720,
     "size": 134,
-    "name": "fcn.0040e430"
+    "name": "ecmd_AttachAnimLoopedToAll"
   },
   {
     "va": 4252864,
     "size": 36,
-    "name": "fcn.0040e4c0"
+    "name": "ecmd_DetachAnimFromAllHelper"
   },
   {
     "va": 4252912,
     "size": 111,
-    "name": "fcn.0040e4f0",
+    "name": "ecmd_DetachAnimFromAll",
     "extent_history": [
       {
         "old_size": 336,
@@ -1823,7 +1823,7 @@
   {
     "va": 4253024,
     "size": 64,
-    "name": "fcn.0040e560",
+    "name": "SelectAllTextureSetsHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -1851,7 +1851,7 @@
   {
     "va": 4253216,
     "size": 18,
-    "name": "fcn.0040e620",
+    "name": "ecmd_NoTextures",
     "extent_history": [
       {
         "old_size": null,
@@ -1865,22 +1865,22 @@
   {
     "va": 4253248,
     "size": 33,
-    "name": "fcn.0040e640"
+    "name": "ecmd_SetLightSet"
   },
   {
     "va": 4253296,
     "size": 114,
-    "name": "fcn.0040e670"
+    "name": "ecmd_SetFogSet"
   },
   {
     "va": 4253424,
     "size": 84,
-    "name": "fcn.0040e6f0"
+    "name": "ecmd_CameraFlight"
   },
   {
     "va": 4253520,
     "size": 186,
-    "name": "fcn.0040e750",
+    "name": "ecmd_CameraFlight2",
     "extent_history": [
       {
         "old_size": 192,
@@ -1894,7 +1894,7 @@
   {
     "va": 4253712,
     "size": 160,
-    "name": "fcn.0040e810",
+    "name": "ecmd_NewCameraFlight",
     "extent_history": [
       {
         "old_size": 688,
@@ -1922,7 +1922,7 @@
   {
     "va": 4254208,
     "size": 144,
-    "name": "fcn.0040ea00",
+    "name": "ZoomOnObject",
     "extent_history": [
       {
         "old_size": null,
@@ -1936,7 +1936,7 @@
   {
     "va": 4254352,
     "size": 16,
-    "name": "fcn.0040ea90",
+    "name": "ecmd_CreateRain",
     "extent_history": [
       {
         "old_size": null,
@@ -1950,7 +1950,7 @@
   {
     "va": 4254368,
     "size": 32,
-    "name": "fcn.0040eaa0",
+    "name": "ecmd_DeleteRain",
     "extent_history": [
       {
         "old_size": null,
@@ -1964,7 +1964,7 @@
   {
     "va": 4254400,
     "size": 432,
-    "name": "fcn.0040eac0",
+    "name": "upd_particle",
     "extent_history": [
       {
         "old_size": 768,
@@ -1978,7 +1978,7 @@
   {
     "va": 4254832,
     "size": 336,
-    "name": "fcn.0040ec70",
+    "name": "ecmd_CreateParticle",
     "extent_history": [
       {
         "old_size": null,
@@ -1997,7 +1997,7 @@
   {
     "va": 4255248,
     "size": 137,
-    "name": "fcn.0040ee10",
+    "name": "emcd_SetCameraToDummy",
     "extent_history": [
       {
         "old_size": 144,
@@ -2011,12 +2011,12 @@
   {
     "va": 4255392,
     "size": 27,
-    "name": "fcn.0040eea0"
+    "name": "StopCameraFlight"
   },
   {
     "va": 4255424,
     "size": 48,
-    "name": "fcn.0040eec0"
+    "name": "ecmd_RenameObject"
   },
   {
     "va": 4255472,
@@ -2036,7 +2036,7 @@
   {
     "va": 4255936,
     "size": 80,
-    "name": "fcn.0040f0c0"
+    "name": "KillEmitter"
   },
   {
     "va": 4256016,
@@ -2069,7 +2069,7 @@
   {
     "va": 4256336,
     "size": 101,
-    "name": "fcn.0040f250",
+    "name": "SetEmitterDirection",
     "extent_history": [
       {
         "old_size": 112,
@@ -2144,7 +2144,7 @@
   {
     "va": 4257008,
     "size": 102,
-    "name": "fcn.0040f4f0",
+    "name": "SetEmitterTimeAndAlpha",
     "extent_history": [
       {
         "old_size": 112,
@@ -2158,7 +2158,7 @@
   {
     "va": 4257120,
     "size": 102,
-    "name": "fcn.0040f560",
+    "name": "SetEmitterColor",
     "extent_history": [
       {
         "old_size": 112,
@@ -2172,7 +2172,7 @@
   {
     "va": 4257232,
     "size": 185,
-    "name": "fcn.0040f5d0",
+    "name": "SetEmitterFlags",
     "extent_history": [
       {
         "old_size": 192,
@@ -2186,12 +2186,12 @@
   {
     "va": 4257424,
     "size": 96,
-    "name": "fcn.0040f690"
+    "name": "SetEmitterInitFill"
   },
   {
     "va": 4257520,
     "size": 96,
-    "name": "fcn.0040f6f0"
+    "name": "SetEmitterRebirthFill"
   },
   {
     "va": 4257616,
@@ -2224,7 +2224,7 @@
   {
     "va": 4257792,
     "size": 79,
-    "name": "fcn.0040f800",
+    "name": "SetEmitterTriggerOnce",
     "extent_history": [
       {
         "old_size": 160,
@@ -2252,7 +2252,7 @@
   {
     "va": 4257952,
     "size": 80,
-    "name": "fcn.0040f8a0"
+    "name": "TriggerEmitter"
   },
   {
     "va": 4258032,
@@ -2262,7 +2262,7 @@
   {
     "va": 4258144,
     "size": 1623,
-    "name": "fcn.0040f960"
+    "name": "ecmd_d3_Open"
   },
   {
     "va": 4259776,
@@ -2371,22 +2371,22 @@
   {
     "va": 4260384,
     "size": 382,
-    "name": "fcn.00410220"
+    "name": "ecmd_sfx_Open"
   },
   {
     "va": 4260768,
     "size": 144,
-    "name": "fcn.004103a0"
+    "name": "cfg_OpenConfig"
   },
   {
     "va": 4260912,
     "size": 12,
-    "name": "fcn.00410430"
+    "name": "cfg_CloseConfig"
   },
   {
     "va": 4260928,
     "size": 102,
-    "name": "fcn.00410440",
+    "name": "cfg_GetString",
     "extent_history": [
       {
         "old_size": 112,
@@ -2400,27 +2400,27 @@
   {
     "va": 4261040,
     "size": 39,
-    "name": "fcn.004104b0"
+    "name": "cfg_SetString"
   },
   {
     "va": 4261088,
     "size": 113,
-    "name": "fcn.004104e0"
+    "name": "ctr_InitKeyMap"
   },
   {
     "va": 4261216,
     "size": 176,
-    "name": "fcn.00410560"
+    "name": "ctr_GetASCII"
   },
   {
     "va": 4261392,
     "size": 15,
-    "name": "fcn.00410610"
+    "name": "ctr_SetMouseSpeed"
   },
   {
     "va": 4261408,
     "size": 108,
-    "name": "fcn.00410620"
+    "name": "ctr_ClearMouseButtons"
   },
   {
     "va": 4261520,
@@ -2430,7 +2430,7 @@
   {
     "va": 4261584,
     "size": 64,
-    "name": "fcn.004106d0"
+    "name": "Complain"
   },
   {
     "va": 4261648,
@@ -2440,12 +2440,12 @@
   {
     "va": 4261696,
     "size": 48,
-    "name": "fcn.00410740"
+    "name": "ctr_AcquireMouse"
   },
   {
     "va": 4261744,
     "size": 733,
-    "name": "fcn.00410770",
+    "name": "ctr_Init",
     "extent_history": [
       {
         "old_size": 736,
@@ -2459,37 +2459,37 @@
   {
     "va": 4262480,
     "size": 107,
-    "name": "fcn.00410a50"
+    "name": "ctr_Done"
   },
   {
     "va": 4262592,
     "size": 1040,
-    "name": "fcn.00410ac0"
+    "name": "ctr_MouseButtonEvent"
   },
   {
     "va": 4263632,
     "size": 77,
-    "name": "fcn.00410ed0"
+    "name": "ctr_SwapButtons"
   },
   {
     "va": 4263712,
     "size": 960,
-    "name": "fcn.00410f20"
+    "name": "ctr_GetMouse"
   },
   {
     "va": 4264672,
     "size": 266,
-    "name": "fcn.004112e0"
+    "name": "ctr_GetKeys"
   },
   {
     "va": 4264944,
     "size": 66,
-    "name": "fcn.004113f0"
+    "name": "ctr_SetMouse"
   },
   {
     "va": 4265024,
     "size": 354,
-    "name": "fcn.00411440",
+    "name": "ctr_Update",
     "extent_history": [
       {
         "old_size": 576,
@@ -2531,7 +2531,7 @@
   {
     "va": 4265600,
     "size": 474,
-    "name": "fcn.00411680",
+    "name": "d3t_SetObjectDirect",
     "extent_history": [
       {
         "old_size": 480,
@@ -2545,27 +2545,27 @@
   {
     "va": 4266080,
     "size": 54,
-    "name": "fcn.00411860"
+    "name": "d3t_SetObject"
   },
   {
     "va": 4266144,
     "size": 38,
-    "name": "fcn.004118a0"
+    "name": "d3t_ZoomOnObject"
   },
   {
     "va": 4266192,
     "size": 48,
-    "name": "fcn.004118d0"
+    "name": "d3t_CheckName"
   },
   {
     "va": 4266240,
     "size": 96,
-    "name": "fcn.00411900"
+    "name": "d3t_FindObject"
   },
   {
     "va": 4266336,
     "size": 407,
-    "name": "fcn.00411960",
+    "name": "d3t_StartAnimation",
     "extent_history": [
       {
         "old_size": 416,
@@ -2579,37 +2579,37 @@
   {
     "va": 4266752,
     "size": 97,
-    "name": "fcn.00411b00"
+    "name": "d3t_KillAnimation"
   },
   {
     "va": 4266864,
     "size": 63,
-    "name": "fcn.00411b70"
+    "name": "d3t_KillAllAnimations"
   },
   {
     "va": 4266928,
     "size": 38,
-    "name": "fcn.00411bb0"
+    "name": "d3t_GetFreeUniverse"
   },
   {
     "va": 4266976,
     "size": 39,
-    "name": "fcn.00411be0"
+    "name": "d3t_GetUniverseByPtr"
   },
   {
     "va": 4267024,
     "size": 94,
-    "name": "fcn.00411c10"
+    "name": "d3t_Update"
   },
   {
     "va": 4267120,
     "size": 160,
-    "name": "fcn.00411c70"
+    "name": "d3t_GetObjectExtentY"
   },
   {
     "va": 4267280,
     "size": 406,
-    "name": "fcn.00411d10",
+    "name": "d3t_GetObjectBaseBBox",
     "extent_history": [
       {
         "old_size": 416,
@@ -2623,17 +2623,17 @@
   {
     "va": 4267696,
     "size": 336,
-    "name": "fcn.00411eb0"
+    "name": "d3t_GetObjectRadius"
   },
   {
     "va": 4268032,
     "size": 144,
-    "name": "fcn.00412000"
+    "name": "d3t_GetFloorHeightInLine"
   },
   {
     "va": 4268176,
     "size": 1004,
-    "name": "fcn.00412090",
+    "name": "d3t_GetFloorHeightInTri",
     "extent_history": [
       {
         "old_size": 1008,
@@ -2647,7 +2647,7 @@
   {
     "va": 4269184,
     "size": 205,
-    "name": "fcn.00412480",
+    "name": "d3t_GetFloorHeightInQuad",
     "extent_history": [
       {
         "old_size": 208,
@@ -2661,7 +2661,7 @@
   {
     "va": 4269392,
     "size": 229,
-    "name": "fcn.00412550",
+    "name": "d3t_GetFloorHeight",
     "extent_history": [
       {
         "old_size": 240,
@@ -2675,7 +2675,7 @@
   {
     "va": 4269632,
     "size": 441,
-    "name": "fcn.00412640",
+    "name": "d3t_IsFaceBelowBBox",
     "extent_history": [
       {
         "old_size": 448,
@@ -2689,7 +2689,7 @@
   {
     "va": 4270080,
     "size": 619,
-    "name": "fcn.00412800",
+    "name": "d3t_IntersectObjects",
     "extent_history": [
       {
         "old_size": 624,
@@ -2703,7 +2703,7 @@
   {
     "va": 4270704,
     "size": 1485,
-    "name": "fcn.00412a70",
+    "name": "d3t_DropObject",
     "extent_history": [
       {
         "old_size": 1488,
@@ -2717,7 +2717,7 @@
   {
     "va": 4272192,
     "size": 263,
-    "name": "fcn.00413040"
+    "name": "d3t_CalcBBoxAlongAxisRec"
   },
   {
     "va": 4272464,
@@ -2727,12 +2727,12 @@
   {
     "va": 4272912,
     "size": 394,
-    "name": "fcn.00413310"
+    "name": "d3t_CalcBBoxAlongAxis"
   },
   {
     "va": 4273312,
     "size": 168,
-    "name": "fcn.004134a0",
+    "name": "d3t_HighlightObject",
     "extent_history": [
       {
         "old_size": 176,
@@ -2746,7 +2746,7 @@
   {
     "va": 4273488,
     "size": 198,
-    "name": "fcn.00413550",
+    "name": "d3t_HighlightObjectColored",
     "extent_history": [
       {
         "old_size": 208,
@@ -2760,12 +2760,12 @@
   {
     "va": 4273696,
     "size": 31,
-    "name": "fcn.00413620"
+    "name": "HighlightColoredHelper"
   },
   {
     "va": 4273728,
     "size": 131,
-    "name": "fcn.00413640",
+    "name": "d3t_HighlightObjectTreeColored",
     "extent_history": [
       {
         "old_size": 144,
@@ -2779,7 +2779,7 @@
   {
     "va": 4273872,
     "size": 651,
-    "name": "fcn.004136d0",
+    "name": "d3t_CameraFly",
     "extent_history": [
       {
         "old_size": 656,
@@ -2793,17 +2793,17 @@
   {
     "va": 4274528,
     "size": 416,
-    "name": "fcn.00413960"
+    "name": "d3t_ObjectFlight"
   },
   {
     "va": 4274944,
     "size": 45,
-    "name": "fcn.00413b00"
+    "name": "d3t_InflateGroup"
   },
   {
     "va": 4274992,
     "size": 451,
-    "name": "fcn.00413b30",
+    "name": "d3t_CreateRain",
     "extent_history": [
       {
         "old_size": 464,
@@ -2817,17 +2817,17 @@
   {
     "va": 4275456,
     "size": 43,
-    "name": "fcn.00413d00"
+    "name": "d3t_DeleteRain"
   },
   {
     "va": 4275504,
     "size": 509,
-    "name": "fcn.00413d30"
+    "name": "d3t_SetRain"
   },
   {
     "va": 4276016,
     "size": 1627,
-    "name": "fcn.00413f30",
+    "name": "d3t_UpdateRain",
     "extent_history": [
       {
         "old_size": 1632,
@@ -2841,12 +2841,12 @@
   {
     "va": 4277648,
     "size": 854,
-    "name": "d3_RenderRainLines"
+    "name": "d3t_DrawRain"
   },
   {
     "va": 4278512,
     "size": 607,
-    "name": "d3_CreateSnowEffect",
+    "name": "d3t_CreateSnow",
     "extent_history": [
       {
         "old_size": 608,
@@ -2860,12 +2860,12 @@
   {
     "va": 4279120,
     "size": 261,
-    "name": "fcn.00414b50"
+    "name": "d3t_DeleteSnow"
   },
   {
     "va": 4279392,
     "size": 572,
-    "name": "fcn.00414c60",
+    "name": "d3t_SetSnow",
     "extent_history": [
       {
         "old_size": 576,
@@ -2879,22 +2879,22 @@
   {
     "va": 4279968,
     "size": 1244,
-    "name": "fcn.00414ea0"
+    "name": "d3t_UpdateSnow"
   },
   {
     "va": 4281216,
     "size": 793,
-    "name": "d3_RenderSnowLines"
+    "name": "d3t_DrawSnow"
   },
   {
     "va": 4282016,
     "size": 1065,
-    "name": "fcn.004156a0"
+    "name": "d3t_PartUpdSphereFlow"
   },
   {
     "va": 4283088,
     "size": 222,
-    "name": "d3_CreateObjectParticleEffect",
+    "name": "d3t_PartCreateSphereFlow",
     "extent_history": [
       {
         "old_size": 960,
@@ -2908,7 +2908,7 @@
   {
     "va": 4283312,
     "size": 723,
-    "name": "d3_UpdateBloodSprayParticles",
+    "name": "d3t_PartUpdBlut",
     "extent_history": [
       {
         "old_size": null,
@@ -2922,27 +2922,27 @@
   {
     "va": 4284048,
     "size": 152,
-    "name": "fcn.00415e90"
+    "name": "d3t_PartCreateBlut"
   },
   {
     "va": 4284208,
     "size": 266,
-    "name": "fcn.00415f30"
+    "name": "d3t_PartUpdExp"
   },
   {
     "va": 4284480,
     "size": 509,
-    "name": "fcn.00416040"
+    "name": "d3t_PartCreateExp"
   },
   {
     "va": 4284992,
     "size": 252,
-    "name": "fcn.00416240"
+    "name": "d3t_PartUpdExpSmoke"
   },
   {
     "va": 4285248,
     "size": 527,
-    "name": "fcn.00416340",
+    "name": "d3t_PartCreateExpSmoke",
     "extent_history": [
       {
         "old_size": 1440,
@@ -2956,7 +2956,7 @@
   {
     "va": 4285776,
     "size": 904,
-    "name": "fcn.00416550",
+    "name": "d3t_PartUpdExpSpray",
     "extent_history": [
       {
         "old_size": null,
@@ -2970,17 +2970,17 @@
   {
     "va": 4286688,
     "size": 151,
-    "name": "fcn.004168e0"
+    "name": "d3t_PartCreateExpSpray"
   },
   {
     "va": 4286848,
     "size": 1986,
-    "name": "fcn.00416980"
+    "name": "d3t_Open"
   },
   {
     "va": 4288848,
     "size": 31,
-    "name": "fcn.00417150"
+    "name": "d3t_FadeOutSun"
   },
   {
     "va": 4288880,
@@ -2990,17 +2990,17 @@
   {
     "va": 4288912,
     "size": 211,
-    "name": "fcn.00417190"
+    "name": "d3t_CreateSun"
   },
   {
     "va": 4289136,
     "size": 112,
-    "name": "fcn.00417270"
+    "name": "iHermite"
   },
   {
     "va": 4289248,
     "size": 626,
-    "name": "fcn.004172e0",
+    "name": "d3t_UpdateSun",
     "extent_history": [
       {
         "old_size": 640,
@@ -3014,17 +3014,17 @@
   {
     "va": 4289888,
     "size": 90,
-    "name": "fcn.00417560"
+    "name": "d3t_DestroySun"
   },
   {
     "va": 4289984,
     "size": 135,
-    "name": "fcn.004175c0"
+    "name": "d3t_Close"
   },
   {
     "va": 4290128,
     "size": 154,
-    "name": "fcn.00417650",
+    "name": "d3snd_Init",
     "extent_history": [
       {
         "old_size": 160,
@@ -3038,67 +3038,67 @@
   {
     "va": 4290288,
     "size": 29,
-    "name": "fcn.004176f0"
+    "name": "d3snd_Exit"
   },
   {
     "va": 4290320,
     "size": 150,
-    "name": "fcn.00417710"
+    "name": "d3snd_AttachSoundH"
   },
   {
     "va": 4290480,
     "size": 79,
-    "name": "fcn.004177b0"
+    "name": "d3snd_DestroySample"
   },
   {
     "va": 4290560,
     "size": 64,
-    "name": "fcn.00417800"
+    "name": "d3snd_GetFreeSampleHandle"
   },
   {
     "va": 4290624,
     "size": 328,
-    "name": "fcn.00417840"
+    "name": "d3snd_MotionUpdate"
   },
   {
     "va": 4290960,
     "size": 54,
-    "name": "fcn.00417990"
+    "name": "d3snd_DestroyAll"
   },
   {
     "va": 4291024,
     "size": 18,
-    "name": "fcn.004179d0"
+    "name": "d3snd_DisposalUpdate"
   },
   {
     "va": 4291056,
     "size": 283,
-    "name": "fcn.004179f0"
+    "name": "d3snd_CalcPanning"
   },
   {
     "va": 4291344,
     "size": 480,
-    "name": "fcn.00417b10"
+    "name": "d3snd_CalcVolume"
   },
   {
     "va": 4291824,
     "size": 192,
-    "name": "fcn.00417cf0"
+    "name": "d3snd_Play"
   },
   {
     "va": 4292016,
     "size": 25,
-    "name": "fcn.00417db0"
+    "name": "d3snd_Stop"
   },
   {
     "va": 4292048,
     "size": 48,
-    "name": "fcn.00417dd0"
+    "name": "d3snd_LockSample"
   },
   {
     "va": 4292096,
     "size": 12,
-    "name": "fcn.00417e00"
+    "name": "d3snd_SetSampleBasevolume"
   },
   {
     "va": 4292112,
@@ -3108,7 +3108,7 @@
   {
     "va": 4292144,
     "size": 144,
-    "name": "fcn.00417e30"
+    "name": "d3snd_PlayOnce"
   },
   {
     "va": 4292288,
@@ -3118,12 +3118,12 @@
   {
     "va": 4292656,
     "size": 76,
-    "name": "fcn.00418030"
+    "name": "d3sndw_Exit"
   },
   {
     "va": 4292736,
     "size": 845,
-    "name": "fcn.00418080",
+    "name": "d3sndw_GetHandleForWaterSound",
     "extent_history": [
       {
         "old_size": 848,
@@ -3137,7 +3137,7 @@
   {
     "va": 4293584,
     "size": 2319,
-    "name": "fcn.004183d0",
+    "name": "d3sndw_WaterUpdate",
     "extent_history": [
       {
         "old_size": 2320,
@@ -3151,12 +3151,12 @@
   {
     "va": 4295904,
     "size": 424,
-    "name": "fcn.00418ce0"
+    "name": "dd_InitFont"
   },
   {
     "va": 4296336,
     "size": 12082,
-    "name": "fcn.00418e90",
+    "name": "dd_HandleDDCError",
     "extent_history": [
       {
         "old_size": 5017,
@@ -3755,12 +3755,12 @@
   {
     "va": 4308432,
     "size": 48,
-    "name": "fcn.0041bdd0"
+    "name": "dd_Restore"
   },
   {
     "va": 4308480,
     "size": 379,
-    "name": "fcn.0041be00",
+    "name": "dd_Close",
     "extent_history": [
       {
         "old_size": 384,
@@ -3774,12 +3774,12 @@
   {
     "va": 4308864,
     "size": 246,
-    "name": "fcn.0041bf80"
+    "name": "mDDEnumCallback"
   },
   {
     "va": 4309120,
     "size": 928,
-    "name": "fcn.0041c080"
+    "name": "d3d_ConvertInformation"
   },
   {
     "va": 4310048,
@@ -3798,7 +3798,7 @@
   {
     "va": 4310112,
     "size": 644,
-    "name": "fcn.0041c460",
+    "name": "d3d_EnumDeviceCallback",
     "extent_history": [
       {
         "old_size": 656,
@@ -3812,17 +3812,17 @@
   {
     "va": 4310768,
     "size": 100,
-    "name": "fcn.0041c6f0"
+    "name": "dd_Guid2String"
   },
   {
     "va": 4310880,
     "size": 195,
-    "name": "fcn.0041c760"
+    "name": "dd_String2Guid"
   },
   {
     "va": 4311088,
     "size": 1830,
-    "name": "fcn.0041c830",
+    "name": "dd_SelDevDlgProc",
     "extent_history": [
       {
         "old_size": 1840,
@@ -3836,12 +3836,12 @@
   {
     "va": 4312928,
     "size": 77,
-    "name": "fcn.0041cf60"
+    "name": "dd_SelectDeviceDlg"
   },
   {
     "va": 4313008,
     "size": 474,
-    "name": "fcn.0041cfb0",
+    "name": "dd_CreateDD",
     "extent_history": [
       {
         "old_size": 480,
@@ -3855,7 +3855,7 @@
   {
     "va": 4313488,
     "size": 39,
-    "name": "fcn.0041d190"
+    "name": "dd_SetClippingWindow"
   },
   {
     "va": 4313536,
@@ -3865,7 +3865,7 @@
   {
     "va": 4313648,
     "size": 162,
-    "name": "fcn.0041d230",
+    "name": "dd_CheckModes",
     "extent_history": [
       {
         "old_size": 176,
@@ -3879,7 +3879,7 @@
   {
     "va": 4313824,
     "size": 2764,
-    "name": "dd_InitDisplayMode",
+    "name": "dd_Init",
     "extent_history": [
       {
         "old_size": 2768,
@@ -3893,7 +3893,7 @@
   {
     "va": 4316592,
     "size": 119,
-    "name": "fcn.0041ddb0",
+    "name": "dd_LockSurface",
     "extent_history": [
       {
         "old_size": 128,
@@ -3907,7 +3907,7 @@
   {
     "va": 4316720,
     "size": 134,
-    "name": "fcn.0041de30",
+    "name": "dd_LockSurfaceFlags",
     "extent_history": [
       {
         "old_size": 144,
@@ -3921,12 +3921,12 @@
   {
     "va": 4316864,
     "size": 192,
-    "name": "fcn.0041dec0"
+    "name": "dd_StartDrawing"
   },
   {
     "va": 4317056,
     "size": 196,
-    "name": "fcn.0041df80",
+    "name": "dd_StartDrawingNoSysLock",
     "extent_history": [
       {
         "old_size": 208,
@@ -3940,12 +3940,12 @@
   {
     "va": 4317264,
     "size": 80,
-    "name": "fcn.0041e050"
+    "name": "dd_StopDrawing"
   },
   {
     "va": 4317344,
     "size": 85,
-    "name": "fcn.0041e0a0",
+    "name": "dd_ClearSurface",
     "extent_history": [
       {
         "old_size": 96,
@@ -3959,12 +3959,12 @@
   {
     "va": 4317440,
     "size": 656,
-    "name": "fcn.0041e100"
+    "name": "dd_EraseBack"
   },
   {
     "va": 4318096,
     "size": 732,
-    "name": "fcn.0041e390",
+    "name": "dd_Flip",
     "extent_history": [
       {
         "old_size": 736,
@@ -3978,12 +3978,12 @@
   {
     "va": 4318832,
     "size": 82,
-    "name": "fcn.0041e670"
+    "name": "dd_Colword"
   },
   {
     "va": 4318928,
     "size": 75,
-    "name": "fcn.0041e6d0"
+    "name": "dd_UnColword"
   },
   {
     "va": 4319008,
@@ -3993,12 +3993,12 @@
   {
     "va": 4319040,
     "size": 20,
-    "name": "fcn.0041e740"
+    "name": "dd_UnlockSurface"
   },
   {
     "va": 4319072,
     "size": 395,
-    "name": "fcn.0041e760",
+    "name": "dd_Line_NoLock",
     "extent_history": [
       {
         "old_size": 400,
@@ -4012,22 +4012,22 @@
   {
     "va": 4319472,
     "size": 48,
-    "name": "fcn.0041e8f0"
+    "name": "dd_Line"
   },
   {
     "va": 4319520,
     "size": 253,
-    "name": "fcn.0041e920"
+    "name": "dd_GetShiftValues"
   },
   {
     "va": 4319776,
     "size": 214,
-    "name": "fcn.0041ea20"
+    "name": "dd_CreateRGBTables"
   },
   {
     "va": 4320000,
     "size": 178,
-    "name": "fcn.0041eb00",
+    "name": "dd_SetSurfaceUserData",
     "extent_history": [
       {
         "old_size": 192,
@@ -4041,47 +4041,47 @@
   {
     "va": 4320192,
     "size": 132,
-    "name": "fcn.0041ebc0"
+    "name": "dd_StretchCopySurfDwn8"
   },
   {
     "va": 4320336,
     "size": 541,
-    "name": "fcn.0041ec50"
+    "name": "dd_StretchCopySurfDwn16"
   },
   {
     "va": 4320880,
     "size": 388,
-    "name": "fcn.0041ee70"
+    "name": "dd_StretchCopySurfDwn24"
   },
   {
     "va": 4321280,
     "size": 537,
-    "name": "fcn.0041f000"
+    "name": "dd_StretchCopySurfDwn32"
   },
   {
     "va": 4321824,
     "size": 131,
-    "name": "fcn.0041f220"
+    "name": "dd_StretchCopySurfUp8"
   },
   {
     "va": 4321968,
     "size": 1348,
-    "name": "fcn.0041f2b0"
+    "name": "dd_StretchCopySurfUp16"
   },
   {
     "va": 4323328,
     "size": 1021,
-    "name": "fcn.0041f800"
+    "name": "dd_StretchCopySurfUp24"
   },
   {
     "va": 4324352,
     "size": 1332,
-    "name": "fcn.0041fc00"
+    "name": "dd_StretchCopySurfUp32"
   },
   {
     "va": 4325696,
     "size": 388,
-    "name": "fcn.00420140",
+    "name": "dd_StretchCopySurf",
     "extent_history": [
       {
         "old_size": 400,
@@ -4095,17 +4095,17 @@
   {
     "va": 4326096,
     "size": 372,
-    "name": "fcn.004202d0"
+    "name": "dd_ConvertSurf8_16"
   },
   {
     "va": 4326480,
     "size": 365,
-    "name": "fcn.00420450"
+    "name": "dd_ConvertSurf24_16"
   },
   {
     "va": 4326848,
     "size": 268,
-    "name": "fcn.004205c0",
+    "name": "dd_ConvertSurf",
     "extent_history": [
       {
         "old_size": 272,
@@ -4119,7 +4119,7 @@
   {
     "va": 4327120,
     "size": 176,
-    "name": "fcn.004206d0"
+    "name": "dl1quant"
   },
   {
     "va": 4327296,
@@ -4201,12 +4201,12 @@
   {
     "va": 4330656,
     "size": 284,
-    "name": "fcn.004214a0"
+    "name": "err_DoOut"
   },
   {
     "va": 4330944,
     "size": 1936,
-    "name": "fcn.004215c0"
+    "name": "err_CrashHandler"
   },
   {
     "va": 4332880,
@@ -4240,17 +4240,17 @@
   {
     "va": 4333744,
     "size": 404,
-    "name": "fcn.004220b0"
+    "name": "err_Init"
   },
   {
     "va": 4334160,
     "size": 83,
-    "name": "fcn.00422250"
+    "name": "err_Close"
   },
   {
     "va": 4334256,
     "size": 119,
-    "name": "fcn.004222b0",
+    "name": "err_Inform",
     "extent_history": [
       {
         "old_size": 128,
@@ -4264,7 +4264,7 @@
   {
     "va": 4334384,
     "size": 132,
-    "name": "fcn.00422330",
+    "name": "err_DoLog",
     "extent_history": [
       {
         "old_size": 144,
@@ -4283,12 +4283,12 @@
   {
     "va": 4335072,
     "size": 64,
-    "name": "fcn.004225e0"
+    "name": "m_is_valid_ptr"
   },
   {
     "va": 4335136,
     "size": 117,
-    "name": "fcn.00422620"
+    "name": "m_free_debug"
   },
   {
     "va": 4335264,
@@ -4298,17 +4298,17 @@
   {
     "va": 4335440,
     "size": 440,
-    "name": "fcn.00422750"
+    "name": "m_print_statistics"
   },
   {
     "va": 4335888,
     "size": 262,
-    "name": "fcn.00422910"
+    "name": "m_done_debug"
   },
   {
     "va": 4336160,
     "size": 272,
-    "name": "fcn.00422a20"
+    "name": "m_pool_alloc"
   },
   {
     "va": 4336432,
@@ -4318,12 +4318,12 @@
   {
     "va": 4336544,
     "size": 144,
-    "name": "fcn.00422ba0"
+    "name": "m_pool_fn"
   },
   {
     "va": 4336688,
     "size": 48,
-    "name": "fcn.00422c30"
+    "name": "m_pool_ff"
   },
   {
     "va": 4336736,
@@ -4438,62 +4438,62 @@
   {
     "va": 4339568,
     "size": 182,
-    "name": "fcn.00423770"
+    "name": "msx_ThreadFunc"
   },
   {
     "va": 4339760,
     "size": 176,
-    "name": "fcn.00423830"
+    "name": "msx_Init"
   },
   {
     "va": 4339936,
     "size": 77,
-    "name": "fcn.004238e0"
+    "name": "msx_Exit"
   },
   {
     "va": 4340016,
     "size": 98,
-    "name": "fcn.00423930"
+    "name": "msx_SetTrackVolumeByHandle"
   },
   {
     "va": 4340128,
     "size": 168,
-    "name": "fcn.004239a0"
+    "name": "msx_SetMasterVolume"
   },
   {
     "va": 4340304,
     "size": 59,
-    "name": "fcn.00423a50"
+    "name": "msx_SetAmbientMasterVolume"
   },
   {
     "va": 4340368,
     "size": 160,
-    "name": "fcn.00423a90"
+    "name": "msx_PlayTrackByName"
   },
   {
     "va": 4340528,
     "size": 704,
-    "name": "fcn.00423b30"
+    "name": "msx_PlayTrackByHandle"
   },
   {
     "va": 4341232,
     "size": 128,
-    "name": "fcn.00423df0"
+    "name": "msx_StopTrackByHandle"
   },
   {
     "va": 4341360,
     "size": 10,
-    "name": "fcn.00423e70"
+    "name": "msx_SetFadeMsTime"
   },
   {
     "va": 4341376,
     "size": 791,
-    "name": "fcn.00423e80"
+    "name": "msx_PositionTracker"
   },
   {
     "va": 4342176,
     "size": 175,
-    "name": "fcn.004241a0",
+    "name": "msx_Fade",
     "extent_history": [
       {
         "old_size": 176,
@@ -4507,7 +4507,7 @@
   {
     "va": 4342352,
     "size": 112,
-    "name": "fcn.00424250"
+    "name": "msx_FindTrack"
   },
   {
     "va": 4342464,
@@ -4522,22 +4522,22 @@
   {
     "va": 4342640,
     "size": 81,
-    "name": "fcn.00424370"
+    "name": "msx_FadeTrack"
   },
   {
     "va": 4342736,
     "size": 22,
-    "name": "fcn.004243d0"
+    "name": "msx_SetRootPath"
   },
   {
     "va": 4342768,
     "size": 192,
-    "name": "fcn.004243f0"
+    "name": "msx_PlayAmbient"
   },
   {
     "va": 4342960,
     "size": 82,
-    "name": "fcn.004244b0"
+    "name": "msx_StopAmbient"
   },
   {
     "va": 4343056,
@@ -4547,22 +4547,22 @@
   {
     "va": 4343776,
     "size": 37,
-    "name": "fcn.004247e0"
+    "name": "nt_ClearTraffic"
   },
   {
     "va": 4343824,
     "size": 80,
-    "name": "fcn.00424810"
+    "name": "nt_CountTraffic"
   },
   {
     "va": 4343904,
     "size": 302,
-    "name": "fcn.00424860"
+    "name": "nt_LogTraffic"
   },
   {
     "va": 4344208,
     "size": 667,
-    "name": "fcn.00424990",
+    "name": "nt_InitTCP",
     "extent_history": [
       {
         "old_size": 672,
@@ -4576,7 +4576,7 @@
   {
     "va": 4344880,
     "size": 68,
-    "name": "fcn.00424c30"
+    "name": "nt_Exit"
   },
   {
     "va": 4344960,
@@ -4595,7 +4595,7 @@
   {
     "va": 4345456,
     "size": 192,
-    "name": "fcn.00424e70"
+    "name": "nt_Send"
   },
   {
     "va": 4345648,
@@ -4657,12 +4657,12 @@
   {
     "va": 4349152,
     "size": 62,
-    "name": "fcn.00425ce0"
+    "name": "sb_Exit"
   },
   {
     "va": 4349216,
     "size": 777,
-    "name": "fcn.00425d20",
+    "name": "sb_SampleWatcher",
     "extent_history": [
       {
         "old_size": 784,
@@ -4676,47 +4676,47 @@
   {
     "va": 4350000,
     "size": 144,
-    "name": "fcn.00426030"
+    "name": "sb_GetHandle"
   },
   {
     "va": 4350144,
     "size": 176,
-    "name": "fcn.004260c0"
+    "name": "sb_GetEntryHandle"
   },
   {
     "va": 4350320,
     "size": 32,
-    "name": "fcn.00426170"
+    "name": "sb_LockSample"
   },
   {
     "va": 4350352,
     "size": 176,
-    "name": "fcn.00426190"
+    "name": "sb_GetHandleFromVariation"
   },
   {
     "va": 4350528,
     "size": 73,
-    "name": "fcn.00426240"
+    "name": "sb_SetSampleBankRootPath"
   },
   {
     "va": 4350608,
     "size": 47,
-    "name": "fcn.00426290"
+    "name": "sb_GetSampleBankHandle"
   },
   {
     "va": 4350656,
     "size": 48,
-    "name": "fcn.004262c0"
+    "name": "sb_GetSampleBankByFilename"
   },
   {
     "va": 4350704,
     "size": 96,
-    "name": "fcn.004262f0"
+    "name": "sb_GetPlaybackHandleWithEntry"
   },
   {
     "va": 4350800,
     "size": 249,
-    "name": "fcn.00426350",
+    "name": "sb_GetLruEntry",
     "extent_history": [
       {
         "old_size": 256,
@@ -4730,12 +4730,12 @@
   {
     "va": 4351056,
     "size": 80,
-    "name": "fcn.00426450"
+    "name": "sb_GetSamplebankHandleWithEntry"
   },
   {
     "va": 4351136,
     "size": 154,
-    "name": "fcn.004264a0",
+    "name": "sb_FreeMem",
     "extent_history": [
       {
         "old_size": 160,
@@ -4749,12 +4749,12 @@
   {
     "va": 4351296,
     "size": 240,
-    "name": "fcn.00426540"
+    "name": "sb_GetFreePlaybackHandle"
   },
   {
     "va": 4351536,
     "size": 48,
-    "name": "fcn.00426630"
+    "name": "sb_GetLastSampleBank"
   },
   {
     "va": 4351584,
@@ -4787,7 +4787,7 @@
   {
     "va": 4352928,
     "size": 521,
-    "name": "fcn.00426ba0",
+    "name": "sb_UnloadSampleBank",
     "extent_history": [
       {
         "old_size": 528,
@@ -4801,22 +4801,22 @@
   {
     "va": 4353456,
     "size": 364,
-    "name": "fcn.00426db0"
+    "name": "sb_UnloadAll"
   },
   {
     "va": 4353824,
     "size": 64,
-    "name": "fcn.00426f20"
+    "name": "sb_IsSamplePlaying"
   },
   {
     "va": 4353888,
     "size": 64,
-    "name": "fcn.00426f60"
+    "name": "sb_IsEntryVariation"
   },
   {
     "va": 4353952,
     "size": 102,
-    "name": "fcn.00426fa0",
+    "name": "sb_PlayByName",
     "extent_history": [
       {
         "old_size": 112,
@@ -4830,7 +4830,7 @@
   {
     "va": 4354064,
     "size": 64,
-    "name": "fcn.00427010"
+    "name": "sb_Resume"
   },
   {
     "va": 4354128,
@@ -4840,7 +4840,7 @@
   {
     "va": 4354320,
     "size": 371,
-    "name": "fcn.00427110",
+    "name": "sb_Play",
     "extent_history": [
       {
         "old_size": 384,
@@ -4854,17 +4854,17 @@
   {
     "va": 4354704,
     "size": 96,
-    "name": "fcn.00427290"
+    "name": "sb_Stop"
   },
   {
     "va": 4354800,
     "size": 54,
-    "name": "fcn.004272f0"
+    "name": "sb_SetPan"
   },
   {
     "va": 4354864,
     "size": 54,
-    "name": "fcn.00427330"
+    "name": "sb_SetVolume"
   },
   {
     "va": 4354928,
@@ -4874,27 +4874,27 @@
   {
     "va": 4354960,
     "size": 40,
-    "name": "fcn.00427390"
+    "name": "sb_SetLoopCount"
   },
   {
     "va": 4355008,
     "size": 14,
-    "name": "fcn.004273c0"
+    "name": "sbs_IsInitialized"
   },
   {
     "va": 4355024,
     "size": 416,
-    "name": "fcn.004273d0"
+    "name": "evt_ScriptError"
   },
   {
     "va": 4355440,
     "size": 293,
-    "name": "fcn.00427570"
+    "name": "evt_AllocSymbol"
   },
   {
     "va": 4355744,
     "size": 277,
-    "name": "fcn.004276a0",
+    "name": "evt_AllocLocalVar",
     "extent_history": [
       {
         "old_size": 288,
@@ -4908,7 +4908,7 @@
   {
     "va": 4356032,
     "size": 272,
-    "name": "fcn.004277c0"
+    "name": "evt_ParseAllocLocalVar"
   },
   {
     "va": 4356304,
@@ -4927,27 +4927,27 @@
   {
     "va": 4356640,
     "size": 112,
-    "name": "fcn.00427a20"
+    "name": "evt_FindInclude"
   },
   {
     "va": 4356752,
     "size": 144,
-    "name": "fcn.00427a90"
+    "name": "evt_FindFunction"
   },
   {
     "va": 4356896,
     "size": 112,
-    "name": "fcn.00427b20"
+    "name": "evt_SkipSemi"
   },
   {
     "va": 4357008,
     "size": 224,
-    "name": "fcn.00427b90"
+    "name": "evt_SkipBricks"
   },
   {
     "va": 4357232,
     "size": 352,
-    "name": "fcn.00427c70"
+    "name": "evt_GetSymbol"
   },
   {
     "va": 4357584,
@@ -4957,12 +4957,12 @@
   {
     "va": 4357632,
     "size": 96,
-    "name": "fcn.00427e00"
+    "name": "evt_SearchOperator"
   },
   {
     "va": 4357728,
     "size": 1084,
-    "name": "fcn.00427e60",
+    "name": "evt_GetToken",
     "extent_history": [
       {
         "old_size": 1088,
@@ -4976,7 +4976,7 @@
   {
     "va": 4358816,
     "size": 507,
-    "name": "fcn.004282a0",
+    "name": "evt_ClearSourceCode",
     "extent_history": [
       {
         "old_size": 512,
@@ -4990,12 +4990,12 @@
   {
     "va": 4359328,
     "size": 64,
-    "name": "fcn.004284a0"
+    "name": "evt_FindById"
   },
   {
     "va": 4359392,
     "size": 80,
-    "name": "fcn.004284e0"
+    "name": "evt_FindScript"
   },
   {
     "va": 4359472,
@@ -5014,17 +5014,17 @@
   {
     "va": 4360112,
     "size": 48,
-    "name": "fcn.004287b0"
+    "name": "evt_OpenScript"
   },
   {
     "va": 4360160,
     "size": 528,
-    "name": "fcn.004287e0"
+    "name": "evt_ProcessWhile"
   },
   {
     "va": 4360688,
     "size": 511,
-    "name": "fcn.004289f0",
+    "name": "evt_ProcessIf",
     "extent_history": [
       {
         "old_size": 512,
@@ -5038,7 +5038,7 @@
   {
     "va": 4361200,
     "size": 162,
-    "name": "fcn.00428bf0",
+    "name": "evt_ProcessInclude",
     "extent_history": [
       {
         "old_size": 176,
@@ -5072,12 +5072,12 @@
   {
     "va": 4361488,
     "size": 96,
-    "name": "fcn.00428d10"
+    "name": "evt_ProcessElse"
   },
   {
     "va": 4361584,
     "size": 306,
-    "name": "fcn.00428d70",
+    "name": "evt_AllocFunction",
     "extent_history": [
       {
         "old_size": 320,
@@ -5091,12 +5091,12 @@
   {
     "va": 4361904,
     "size": 231,
-    "name": "fcn.00428eb0"
+    "name": "evt_AllocVar"
   },
   {
     "va": 4362144,
     "size": 783,
-    "name": "fcn.00428fa0",
+    "name": "evt_AllocGlobalVars",
     "extent_history": [
       {
         "old_size": 784,
@@ -5110,7 +5110,7 @@
   {
     "va": 4362928,
     "size": 256,
-    "name": "fcn.004292b0"
+    "name": "evt_ExitFunction"
   },
   {
     "va": 4363184,
@@ -5129,7 +5129,7 @@
   {
     "va": 4363888,
     "size": 803,
-    "name": "fcn.00429670",
+    "name": "evt_PreparseScript",
     "extent_history": [
       {
         "old_size": 816,
@@ -5148,7 +5148,7 @@
   {
     "va": 4364976,
     "size": 396,
-    "name": "fcn.00429ab0",
+    "name": "evt_RunScriptWithCommandline",
     "extent_history": [
       {
         "old_size": 400,
@@ -5162,17 +5162,17 @@
   {
     "va": 4365376,
     "size": 592,
-    "name": "fcn.00429c40"
+    "name": "evt_ParseCommandline"
   },
   {
     "va": 4365968,
     "size": 160,
-    "name": "fcn.00429e90"
+    "name": "evt_ExitScript"
   },
   {
     "va": 4366128,
     "size": 1352,
-    "name": "fcn.00429f30",
+    "name": "evt_ParseExpression",
     "extent_history": [
       {
         "old_size": 1360,
@@ -5186,7 +5186,7 @@
   {
     "va": 4367488,
     "size": 416,
-    "name": "fcn.0042a480"
+    "name": "evt_ProcessSymbol"
   },
   {
     "va": 4367904,
@@ -5196,12 +5196,12 @@
   {
     "va": 4368624,
     "size": 720,
-    "name": "fcn.0042a8f0"
+    "name": "evt_ParseLine"
   },
   {
     "va": 4369344,
     "size": 476,
-    "name": "fcn.0042abc0",
+    "name": "evt_ReenterCommand",
     "extent_history": [
       {
         "old_size": 480,
@@ -5215,27 +5215,27 @@
   {
     "va": 4369824,
     "size": 326,
-    "name": "fcn.0042ada0"
+    "name": "evt_ExecuteScript"
   },
   {
     "va": 4370160,
     "size": 59,
-    "name": "fcn.0042aef0"
+    "name": "evt_ExecuteScripts"
   },
   {
     "va": 4370224,
     "size": 209,
-    "name": "fcn.0042af30"
+    "name": "evt_Close"
   },
   {
     "va": 4370448,
     "size": 49,
-    "name": "fcn.0042b010"
+    "name": "evt_FreeAllScripts"
   },
   {
     "va": 4370512,
     "size": 948,
-    "name": "fcn.0042b050"
+    "name": "evt_Open"
   },
   {
     "va": 4371472,
@@ -5264,7 +5264,7 @@
   {
     "va": 4372160,
     "size": 52,
-    "name": "fcn.0042b6c0",
+    "name": "evt_DefaultHandler",
     "extent_history": [
       {
         "old_size": 64,
@@ -5278,7 +5278,7 @@
   {
     "va": 4372224,
     "size": 6,
-    "name": "fcn.0042b700",
+    "name": "evt_DefaultGetHandlerFunc",
     "extent_history": [
       {
         "old_size": null,
@@ -5292,27 +5292,27 @@
   {
     "va": 4372240,
     "size": 11,
-    "name": "fcn.0042b710"
+    "name": "evt_Reset"
   },
   {
     "va": 4372256,
     "size": 48,
-    "name": "fcn.0042b720"
+    "name": "sfx_Init"
   },
   {
     "va": 4372304,
     "size": 48,
-    "name": "fcn.0042b750"
+    "name": "sfx_Exit"
   },
   {
     "va": 4372352,
     "size": 64,
-    "name": "fcn.0042b780"
+    "name": "sfx_SetMasterVolume"
   },
   {
     "va": 4372416,
     "size": 423,
-    "name": "fcn.0042b7c0",
+    "name": "sfx_OpenDigOutput",
     "extent_history": [
       {
         "old_size": 432,
@@ -5326,7 +5326,7 @@
   {
     "va": 4372848,
     "size": 125,
-    "name": "fcn.0042b970",
+    "name": "sfx_CloseDigOutput",
     "extent_history": [
       {
         "old_size": 128,
@@ -5340,27 +5340,27 @@
   {
     "va": 4372976,
     "size": 64,
-    "name": "fcn.0042b9f0"
+    "name": "sfx_CloseAllDigOutputs"
   },
   {
     "va": 4373040,
     "size": 64,
-    "name": "fcn.0042ba30"
+    "name": "sfx_TempReleaseDigOutput"
   },
   {
     "va": 4373104,
     "size": 64,
-    "name": "fcn.0042ba70"
+    "name": "sfx_TempReleaseAllDigOutputs"
   },
   {
     "va": 4373168,
     "size": 70,
-    "name": "fcn.0042bab0"
+    "name": "sfx_ReacquireDigOutput"
   },
   {
     "va": 4373248,
     "size": 57,
-    "name": "fcn.0042bb00"
+    "name": "sfx_ReacquireAllDigOutputs"
   },
   {
     "va": 4373312,
@@ -5370,32 +5370,32 @@
   {
     "va": 4373376,
     "size": 112,
-    "name": "fcn.0042bb80"
+    "name": "sfx_CreateSample"
   },
   {
     "va": 4373488,
     "size": 80,
-    "name": "fcn.0042bbf0"
+    "name": "sfx_SetNamedSample"
   },
   {
     "va": 4373568,
     "size": 96,
-    "name": "fcn.0042bc40"
+    "name": "sfx_DestroySample"
   },
   {
     "va": 4373664,
     "size": 96,
-    "name": "fcn.0042bca0"
+    "name": "sfx_DestroyAllSamples"
   },
   {
     "va": 4373760,
     "size": 48,
-    "name": "fcn.0042bd00"
+    "name": "sfx_InitSample"
   },
   {
     "va": 4373808,
     "size": 48,
-    "name": "fcn.0042bd30",
+    "name": "sfx_StartSample",
     "extent_history": [
       {
         "old_size": 96,
@@ -5409,7 +5409,7 @@
   {
     "va": 4373856,
     "size": 48,
-    "name": "fcn.0042bd60",
+    "name": "sfx_ResumeSample",
     "extent_history": [
       {
         "old_size": null,
@@ -5423,82 +5423,82 @@
   {
     "va": 4373904,
     "size": 48,
-    "name": "fcn.0042bd90"
+    "name": "sfx_EndSample"
   },
   {
     "va": 4373952,
     "size": 64,
-    "name": "fcn.0042bdc0"
+    "name": "sfx_SetSampleVolume"
   },
   {
     "va": 4374016,
     "size": 64,
-    "name": "fcn.0042be00"
+    "name": "sfx_SetSamplePan"
   },
   {
     "va": 4374080,
     "size": 64,
-    "name": "fcn.0042be40"
+    "name": "sfx_SetSampleLoopCount"
   },
   {
     "va": 4374144,
     "size": 48,
-    "name": "fcn.0042be80"
+    "name": "sfx_GetSampleStatus"
   },
   {
     "va": 4374192,
     "size": 112,
-    "name": "fcn.0042beb0"
+    "name": "sfx_OpenStream"
   },
   {
     "va": 4374304,
     "size": 96,
-    "name": "fcn.0042bf20"
+    "name": "sfx_CloseStream"
   },
   {
     "va": 4374400,
     "size": 96,
-    "name": "fcn.0042bf80"
+    "name": "sfx_CloseAllStreams"
   },
   {
     "va": 4374496,
     "size": 48,
-    "name": "fcn.0042bfe0"
+    "name": "sfx_StartStream"
   },
   {
     "va": 4374544,
     "size": 64,
-    "name": "fcn.0042c010"
+    "name": "sfx_PauseStream"
   },
   {
     "va": 4374608,
     "size": 64,
-    "name": "fcn.0042c050"
+    "name": "sfx_SetStreamVolume"
   },
   {
     "va": 4374672,
     "size": 64,
-    "name": "fcn.0042c090"
+    "name": "sfx_SetStreamLoopCount"
   },
   {
     "va": 4374736,
     "size": 64,
-    "name": "fcn.0042c0d0"
+    "name": "sfx_SetStreamMsPosition"
   },
   {
     "va": 4374800,
     "size": 48,
-    "name": "fcn.0042c110"
+    "name": "sfx_GetStreamStatus"
   },
   {
     "va": 4374848,
     "size": 64,
-    "name": "fcn.0042c140"
+    "name": "sfx_GetStreamMsPosition"
   },
   {
     "va": 4374912,
     "size": 64,
-    "name": "fcn.0042c180"
+    "name": "sfx_GetStreamMsLength"
   },
   {
     "va": 4374976,
@@ -5513,32 +5513,32 @@
   {
     "va": 4375040,
     "size": 61,
-    "name": "fcn.0042c200"
+    "name": "getFreeSampleSlot"
   },
   {
     "va": 4375104,
     "size": 61,
-    "name": "fcn.0042c240"
+    "name": "getFreeStreamSlot"
   },
   {
     "va": 4375168,
     "size": 59,
-    "name": "fcn.0042c280"
+    "name": "getSampleSlotByHandle"
   },
   {
     "va": 4375232,
     "size": 59,
-    "name": "fcn.0042c2c0"
+    "name": "getStreamSlotByHandle"
   },
   {
     "va": 4375296,
     "size": 59,
-    "name": "fcn.0042c300"
+    "name": "getDigDriverSlotBySampleHandle"
   },
   {
     "va": 4375360,
     "size": 59,
-    "name": "fcn.0042c340"
+    "name": "getDigDriverSlotByStreamHandle"
   },
   {
     "va": 4375424,
@@ -5562,7 +5562,7 @@
   {
     "va": 4375472,
     "size": 125,
-    "name": "fcn.0042c3b0",
+    "name": "io_GetCase",
     "extent_history": [
       {
         "old_size": null,
@@ -5576,17 +5576,17 @@
   {
     "va": 4375600,
     "size": 80,
-    "name": "fcn.0042c430"
+    "name": "io_Ltrim"
   },
   {
     "va": 4375680,
     "size": 48,
-    "name": "fcn.0042c480"
+    "name": "io_Rtrim"
   },
   {
     "va": 4375728,
     "size": 1173,
-    "name": "fcn.0042c4b0"
+    "name": "io_ParseSubstitution"
   },
   {
     "va": 4376912,
@@ -5624,17 +5624,17 @@
   {
     "va": 4383392,
     "size": 54,
-    "name": "fcn.0042e2a0"
+    "name": "io_CloseText"
   },
   {
     "va": 4383456,
     "size": 64,
-    "name": "fcn.0042e2e0"
+    "name": "io_GetTextFile"
   },
   {
     "va": 4383520,
     "size": 60,
-    "name": "fcn.0042e320"
+    "name": "io_FreeTextFile"
   },
   {
     "va": 4383584,
@@ -5707,7 +5707,7 @@
   {
     "va": 4385424,
     "size": 293,
-    "name": "fcn.0042ea90",
+    "name": "tr_startup",
     "extent_history": [
       {
         "old_size": 304,
@@ -5721,7 +5721,7 @@
   {
     "va": 4385728,
     "size": 64,
-    "name": "fcn.0042ebc0"
+    "name": "tr_shutdown"
   },
   {
     "va": 4385792,
@@ -5793,17 +5793,17 @@
   {
     "va": 4386064,
     "size": 39,
-    "name": "fcn.0042ed10"
+    "name": "vfs_ConvertSlashes"
   },
   {
     "va": 4386112,
     "size": 39,
-    "name": "fcn.0042ed40"
+    "name": "vfs_ConvertBackSlashes"
   },
   {
     "va": 4386160,
     "size": 157,
-    "name": "fcn.0042ed70",
+    "name": "vfs_IAddDir",
     "extent_history": [
       {
         "old_size": 160,
@@ -5817,12 +5817,12 @@
   {
     "va": 4386320,
     "size": 64,
-    "name": "fcn.0042ee10"
+    "name": "vfs_ISearchCompare"
   },
   {
     "va": 4386384,
     "size": 15,
-    "name": "fcn.0042ee50",
+    "name": "vfs_ISearchCompareI",
     "extent_history": [
       {
         "old_size": 192,
@@ -5836,7 +5836,7 @@
   {
     "va": 4386400,
     "size": 161,
-    "name": "fcn.0042ee60",
+    "name": "vfs_IGetFile",
     "extent_history": [
       {
         "old_size": null,
@@ -5850,17 +5850,17 @@
   {
     "va": 4386576,
     "size": 1472,
-    "name": "fcn.0042ef10"
+    "name": "vfs_IAddFile"
   },
   {
     "va": 4388048,
     "size": 225,
-    "name": "fcn.0042f4d0"
+    "name": "vfs_IAddFileAndDir"
   },
   {
     "va": 4388288,
     "size": 63,
-    "name": "fcn.0042f5c0",
+    "name": "vfs_ISortCompare",
     "extent_history": [
       {
         "old_size": 96,
@@ -5874,7 +5874,7 @@
   {
     "va": 4388352,
     "size": 25,
-    "name": "fcn.0042f600",
+    "name": "vfs_ISortCompareI",
     "extent_history": [
       {
         "old_size": null,
@@ -5888,12 +5888,12 @@
   {
     "va": 4388384,
     "size": 436,
-    "name": "fcn.0042f620"
+    "name": "vfs_ISortFiles"
   },
   {
     "va": 4388832,
     "size": 270,
-    "name": "fcn.0042f7e0",
+    "name": "vfs_TFindDir",
     "extent_history": [
       {
         "old_size": 272,
@@ -5907,12 +5907,12 @@
   {
     "va": 4389104,
     "size": 288,
-    "name": "fcn.0042f8f0"
+    "name": "vfs_TFindFileAndDir"
   },
   {
     "va": 4389392,
     "size": 471,
-    "name": "fcn.0042fa10",
+    "name": "vfs_TGetFileName",
     "extent_history": [
       {
         "old_size": 480,
@@ -5926,17 +5926,17 @@
   {
     "va": 4389872,
     "size": 176,
-    "name": "fcn.0042fbf0"
+    "name": "vfs_TGetDirName"
   },
   {
     "va": 4390048,
     "size": 64,
-    "name": "fcn.0042fca0"
+    "name": "vfs_TFindFileName"
   },
   {
     "va": 4390112,
     "size": 1101,
-    "name": "fcn.0042fce0"
+    "name": "vfs_ReadDir"
   },
   {
     "va": 4391216,
@@ -5946,12 +5946,12 @@
   {
     "va": 4391520,
     "size": 120,
-    "name": "fcn.00430260"
+    "name": "vfs_FreeDir"
   },
   {
     "va": 4391648,
     "size": 400,
-    "name": "fcn.004302e0"
+    "name": "vfs_ICreateDirectories"
   },
   {
     "va": 4392048,
@@ -5970,12 +5970,12 @@
   {
     "va": 4393632,
     "size": 296,
-    "name": "fcn.00430aa0"
+    "name": "vfs_fclose"
   },
   {
     "va": 4393936,
     "size": 446,
-    "name": "fcn.00430bd0",
+    "name": "vfs_fread",
     "extent_history": [
       {
         "old_size": 448,
@@ -6018,12 +6018,12 @@
   {
     "va": 4395376,
     "size": 96,
-    "name": "fcn.00431170"
+    "name": "vfs_ftell"
   },
   {
     "va": 4395472,
     "size": 693,
-    "name": "fcn.004311d0",
+    "name": "vfs_mopen",
     "extent_history": [
       {
         "old_size": 704,
@@ -6037,32 +6037,32 @@
   {
     "va": 4396176,
     "size": 119,
-    "name": "fcn.00431490"
+    "name": "vfs_Init"
   },
   {
     "va": 4396304,
     "size": 172,
-    "name": "fcn.00431510"
+    "name": "vfs_Done"
   },
   {
     "va": 4396480,
     "size": 390,
-    "name": "fcn.004315c0"
+    "name": "d3a_UpdateObject"
   },
   {
     "va": 4396880,
     "size": 648,
-    "name": "fcn.00431750"
+    "name": "d3a_UpdateObjectManual"
   },
   {
     "va": 4397536,
     "size": 250,
-    "name": "fcn.004319e0"
+    "name": "d3a_UpdateDummyIndices"
   },
   {
     "va": 4397792,
     "size": 1697,
-    "name": "fcn.00431ae0",
+    "name": "d3a_UpdateDummies",
     "extent_history": [
       {
         "old_size": 1712,
@@ -6076,7 +6076,7 @@
   {
     "va": 4399504,
     "size": 836,
-    "name": "fcn.00432190",
+    "name": "d3a_GetRealPos",
     "extent_history": [
       {
         "old_size": 848,
@@ -6090,27 +6090,27 @@
   {
     "va": 4400352,
     "size": 80,
-    "name": "fcn.004324e0"
+    "name": "d3a_GetNextBaseFrame"
   },
   {
     "va": 4400432,
     "size": 533,
-    "name": "fcn.00432530"
+    "name": "GetHermiteS"
   },
   {
     "va": 4400976,
     "size": 5056,
-    "name": "fcn.00432750"
+    "name": "d3a_AdvanceObject"
   },
   {
     "va": 4406032,
     "size": 64,
-    "name": "fcn.00433b10"
+    "name": "d3a_DeleteObject"
   },
   {
     "va": 4406096,
     "size": 535,
-    "name": "fcn.00433b50",
+    "name": "PrepareObjectAnim",
     "extent_history": [
       {
         "old_size": 544,
@@ -6124,12 +6124,12 @@
   {
     "va": 4406640,
     "size": 455,
-    "name": "fcn.00433d70"
+    "name": "d3a_CreateObject"
   },
   {
     "va": 4407104,
     "size": 58,
-    "name": "fcn.00433f40",
+    "name": "d3a_Find",
     "extent_history": [
       {
         "old_size": 64,
@@ -6143,22 +6143,22 @@
   {
     "va": 4407168,
     "size": 2814,
-    "name": "fcn.00433f80"
+    "name": "d3a_CreateMorph"
   },
   {
     "va": 4409984,
     "size": 112,
-    "name": "fcn.00434a80"
+    "name": "d3a_GetAnimStreamSize"
   },
   {
     "va": 4410096,
     "size": 128,
-    "name": "fcn.00434af0"
+    "name": "MakeAnimCacheSpace"
   },
   {
     "va": 4410224,
     "size": 390,
-    "name": "fcn.00434b70",
+    "name": "d3a_Delete",
     "extent_history": [
       {
         "old_size": 400,
@@ -6172,17 +6172,17 @@
   {
     "va": 4410624,
     "size": 83,
-    "name": "fcn.00434d00"
+    "name": "GetAnimRadius"
   },
   {
     "va": 4410720,
     "size": 2023,
-    "name": "fcn.00434d60"
+    "name": "CalculateAnimNormals"
   },
   {
     "va": 4412752,
     "size": 487,
-    "name": "fcn.00435550",
+    "name": "d3a_Attach",
     "extent_history": [
       {
         "old_size": 496,
@@ -6196,22 +6196,22 @@
   {
     "va": 4413248,
     "size": 203,
-    "name": "fcn.00435740"
+    "name": "d3a_Detach"
   },
   {
     "va": 4413456,
     "size": 95,
-    "name": "fcn.00435810"
+    "name": "d3a_Pause"
   },
   {
     "va": 4413552,
     "size": 134,
-    "name": "fcn.00435870"
+    "name": "d3a_Unpause"
   },
   {
     "va": 4413696,
     "size": 69,
-    "name": "fcn.00435900"
+    "name": "d3a_GetStrongest"
   },
   {
     "va": 4413776,
@@ -6221,7 +6221,7 @@
   {
     "va": 4413936,
     "size": 594,
-    "name": "fcn.004359f0",
+    "name": "d3d_EnumTextureFormatsCallback",
     "extent_history": [
       {
         "old_size": 608,
@@ -6235,12 +6235,12 @@
   {
     "va": 4414544,
     "size": 273,
-    "name": "fcn.00435c50"
+    "name": "d3d_InitTextures"
   },
   {
     "va": 4414832,
     "size": 567,
-    "name": "fcn.00435d70",
+    "name": "d3d_Use3DHardware",
     "extent_history": [
       {
         "old_size": 576,
@@ -6254,22 +6254,22 @@
   {
     "va": 4415408,
     "size": 190,
-    "name": "fcn.00435fb0"
+    "name": "d3d_Clear"
   },
   {
     "va": 4415600,
     "size": 110,
-    "name": "fcn.00436070"
+    "name": "d3d_EnumZBufferFormatsCallback"
   },
   {
     "va": 4415712,
     "size": 117,
-    "name": "fcn.004360e0"
+    "name": "d3d_PrecacheTexture"
   },
   {
     "va": 4415840,
     "size": 903,
-    "name": "fcn.00436160",
+    "name": "d3d_InitDirect3D",
     "extent_history": [
       {
         "old_size": 912,
@@ -6283,17 +6283,17 @@
   {
     "va": 4416752,
     "size": 25,
-    "name": "fcn.004364f0"
+    "name": "d3d_GetVertexBuffer"
   },
   {
     "va": 4416784,
     "size": 74,
-    "name": "fcn.00436510"
+    "name": "d3d_RenderVertexBuffer"
   },
   {
     "va": 4416864,
     "size": 2164,
-    "name": "fcn.00436560",
+    "name": "d3d_InitD3DRenderState",
     "extent_history": [
       {
         "old_size": 2176,
@@ -6307,12 +6307,12 @@
   {
     "va": 4419040,
     "size": 635,
-    "name": "fcn.00436de0"
+    "name": "d3d_SetViewport"
   },
   {
     "va": 4419680,
     "size": 106,
-    "name": "fcn.00437060"
+    "name": "d3d_SetWBufferMode"
   },
   {
     "va": 4419792,
@@ -6331,17 +6331,17 @@
   {
     "va": 4419808,
     "size": 240,
-    "name": "fcn.004370e0"
+    "name": "d3d_Close"
   },
   {
     "va": 4420048,
     "size": 433,
-    "name": "fcn.004371d0"
+    "name": "d3d_SetMipMaps"
   },
   {
     "va": 4420496,
     "size": 3554,
-    "name": "fcn.00437390",
+    "name": "d3d_LoadTexture",
     "extent_history": [
       {
         "old_size": 3568,
@@ -6355,12 +6355,12 @@
   {
     "va": 4424064,
     "size": 592,
-    "name": "fcn.00438180"
+    "name": "d3d_PrepSurface"
   },
   {
     "va": 4424656,
     "size": 454,
-    "name": "fcn.004383d0"
+    "name": "d3d_CreateTexture"
   },
   {
     "va": 4425120,
@@ -6384,17 +6384,17 @@
   {
     "va": 4425648,
     "size": 1140,
-    "name": "fcn.004387b0"
+    "name": "d3d_SetRenderStates"
   },
   {
     "va": 4426800,
     "size": 45,
-    "name": "fcn.00438c30"
+    "name": "d3_GetNextObject"
   },
   {
     "va": 4426848,
     "size": 216,
-    "name": "fcn.00438c60",
+    "name": "enumcheck",
     "extent_history": [
       {
         "old_size": 224,
@@ -6408,12 +6408,12 @@
   {
     "va": 4427072,
     "size": 288,
-    "name": "fcn.00438d40"
+    "name": "d3_EnumObjectsUniverse"
   },
   {
     "va": 4427360,
     "size": 244,
-    "name": "fcn.00438e60",
+    "name": "d3_EnumObjectsUniverseNoUserData",
     "extent_history": [
       {
         "old_size": 256,
@@ -6427,17 +6427,17 @@
   {
     "va": 4427616,
     "size": 620,
-    "name": "fcn.00438f60"
+    "name": "TransformPoints"
   },
   {
     "va": 4428240,
     "size": 1145,
-    "name": "fcn.004391d0"
+    "name": "SetupClippingPlanes"
   },
   {
     "va": 4429392,
     "size": 537,
-    "name": "fcn.00439650",
+    "name": "d3_IsBBoxVisible",
     "extent_history": [
       {
         "old_size": 544,
@@ -6451,12 +6451,12 @@
   {
     "va": 4429936,
     "size": 366,
-    "name": "fcn.00439870"
+    "name": "d3_UpdateObjectMatrices"
   },
   {
     "va": 4430304,
     "size": 120,
-    "name": "fcn.004399e0",
+    "name": "ObjectRemove",
     "extent_history": [
       {
         "old_size": 128,
@@ -6470,12 +6470,12 @@
   {
     "va": 4430432,
     "size": 555,
-    "name": "fcn.00439a60"
+    "name": "ClipObject"
   },
   {
     "va": 4430992,
     "size": 871,
-    "name": "fcn.00439c90",
+    "name": "ClipPoly2ArbPlanes",
     "extent_history": [
       {
         "old_size": 880,
@@ -6489,7 +6489,7 @@
   {
     "va": 4431872,
     "size": 343,
-    "name": "fcn.0043a000",
+    "name": "d3_GetActiveLOD",
     "extent_history": [
       {
         "old_size": 352,
@@ -6503,7 +6503,7 @@
   {
     "va": 4432224,
     "size": 1197,
-    "name": "fcn.0043a160",
+    "name": "d3_AddObject2DrawingQueue",
     "extent_history": [
       {
         "old_size": 1200,
@@ -6517,12 +6517,12 @@
   {
     "va": 4433424,
     "size": 215,
-    "name": "fcn.0043a610"
+    "name": "d3_CalculateFogValues"
   },
   {
     "va": 4433648,
     "size": 214,
-    "name": "fcn.0043a6f0",
+    "name": "d3_SetFogMode",
     "extent_history": [
       {
         "old_size": 224,
@@ -6536,72 +6536,72 @@
   {
     "va": 4433872,
     "size": 2211,
-    "name": "d3_RenderSortedTrianglesHW"
+    "name": "DrawPolys_D3D"
   },
   {
     "va": 4436096,
     "size": 636,
-    "name": "d3_RenderSortedTrianglesSW"
+    "name": "DrawPolys_Software"
   },
   {
     "va": 4436736,
     "size": 767,
-    "name": "fcn.0043b300"
+    "name": "SortPolys"
   },
   {
     "va": 4437504,
     "size": 100,
-    "name": "fcn.0043b600"
+    "name": "d3_DrawPolys"
   },
   {
     "va": 4437616,
     "size": 52,
-    "name": "fcn.0043b670"
+    "name": "InvalidateObject"
   },
   {
     "va": 4437680,
     "size": 41,
-    "name": "fcn.0043b6b0"
+    "name": "d3_InvalidateObject"
   },
   {
     "va": 4437728,
     "size": 171,
-    "name": "fcn.0043b6e0"
+    "name": "d3_InvalidateAll"
   },
   {
     "va": 4437904,
     "size": 83,
-    "name": "fcn.0043b790"
+    "name": "d3_SetObjectPosition"
   },
   {
     "va": 4438000,
     "size": 46,
-    "name": "fcn.0043b7f0"
+    "name": "d3_SetObjectPositionDirect"
   },
   {
     "va": 4438048,
     "size": 64,
-    "name": "fcn.0043b820"
+    "name": "d3_SetObjectPostCenter"
   },
   {
     "va": 4438112,
     "size": 192,
-    "name": "fcn.0043b860"
+    "name": "d3_SetObjectAngle"
   },
   {
     "va": 4438304,
     "size": 46,
-    "name": "fcn.0043b920"
+    "name": "d3_SetObjectAngleDirect"
   },
   {
     "va": 4438352,
     "size": 538,
-    "name": "fcn.0043b950"
+    "name": "d3_SetViewVolume"
   },
   {
     "va": 4438896,
     "size": 162,
-    "name": "fcn.0043bb70"
+    "name": "d3_SetHardwareStatus"
   },
   {
     "va": 4439072,
@@ -6620,12 +6620,12 @@
   {
     "va": 4440640,
     "size": 668,
-    "name": "fcn.0043c240"
+    "name": "d3_Close"
   },
   {
     "va": 4441312,
     "size": 137,
-    "name": "fcn.0043c4e0"
+    "name": "d3_ChangeDetailSettings"
   },
   {
     "va": 4441456,
@@ -6635,7 +6635,7 @@
   {
     "va": 4441712,
     "size": 290,
-    "name": "fcn.0043c670"
+    "name": "d3_ClearObject"
   },
   {
     "va": 4442016,
@@ -6645,7 +6645,7 @@
   {
     "va": 4442656,
     "size": 136,
-    "name": "fcn.0043ca20",
+    "name": "d3_RegisterObject",
     "extent_history": [
       {
         "old_size": 144,
@@ -6659,17 +6659,17 @@
   {
     "va": 4442800,
     "size": 112,
-    "name": "fcn.0043cab0"
+    "name": "d3_UnregisterObject"
   },
   {
     "va": 4442912,
     "size": 87,
-    "name": "fcn.0043cb20"
+    "name": "d3_AddNextObject"
   },
   {
     "va": 4443008,
     "size": 96,
-    "name": "fcn.0043cb80"
+    "name": "d3_AddSubObject"
   },
   {
     "va": 4443104,
@@ -6679,37 +6679,37 @@
   {
     "va": 4443152,
     "size": 119,
-    "name": "fcn.0043cc10"
+    "name": "AllocateObjectMemory"
   },
   {
     "va": 4443280,
     "size": 239,
-    "name": "fcn.0043cc90"
+    "name": "FreeOneLOD"
   },
   {
     "va": 4443520,
     "size": 137,
-    "name": "fcn.0043cd80"
+    "name": "FreeObjectMemory"
   },
   {
     "va": 4443664,
     "size": 73,
-    "name": "fcn.0043ce10"
+    "name": "ResetObjData"
   },
   {
     "va": 4443744,
     "size": 323,
-    "name": "fcn.0043ce60"
+    "name": "ResetObject"
   },
   {
     "va": 4444080,
     "size": 292,
-    "name": "fcn.0043cfb0"
+    "name": "AddObjectDrawData"
   },
   {
     "va": 4444384,
     "size": 154,
-    "name": "fcn.0043d0e0"
+    "name": "d3_EntangleObject"
   },
   {
     "va": 4444544,
@@ -6733,17 +6733,17 @@
   {
     "va": 4445744,
     "size": 89,
-    "name": "fcn.0043d630"
+    "name": "ChangeTreeTransparencyHelper"
   },
   {
     "va": 4445840,
     "size": 40,
-    "name": "fcn.0043d690"
+    "name": "d3_ChangeObjectTreeTransparency"
   },
   {
     "va": 4445888,
     "size": 248,
-    "name": "fcn.0043d6c0",
+    "name": "d3_LinkSubObject2Dummy",
     "extent_history": [
       {
         "old_size": 256,
@@ -6757,27 +6757,27 @@
   {
     "va": 4446144,
     "size": 113,
-    "name": "fcn.0043d7c0"
+    "name": "d3_FillCameCoordObject"
   },
   {
     "va": 4446272,
     "size": 24,
-    "name": "fcn.0043d840"
+    "name": "d3_FillCameCoord"
   },
   {
     "va": 4446304,
     "size": 416,
-    "name": "fcn.0043d860"
+    "name": "d3_GetObjectRadius"
   },
   {
     "va": 4446720,
     "size": 289,
-    "name": "fcn.0043da00"
+    "name": "d3_DeflateObject"
   },
   {
     "va": 4447024,
     "size": 130,
-    "name": "fcn.0043db30"
+    "name": "d3_DeflateUniverse"
   },
   {
     "va": 4447168,
@@ -6787,12 +6787,12 @@
   {
     "va": 4447920,
     "size": 167,
-    "name": "fcn.0043deb0"
+    "name": "d3_InflateUniverse"
   },
   {
     "va": 4448096,
     "size": 292,
-    "name": "fcn.0043df60",
+    "name": "EnumChangeLODModeHelper",
     "extent_history": [
       {
         "old_size": 304,
@@ -6851,17 +6851,17 @@
   {
     "va": 4448768,
     "size": 705,
-    "name": "fcn.0043e200"
+    "name": "d3_Draw"
   },
   {
     "va": 4449488,
     "size": 424,
-    "name": "fcn.0043e4d0"
+    "name": "d3_Advance"
   },
   {
     "va": 4449920,
     "size": 37,
-    "name": "fcn.0043e680"
+    "name": "d3_ElementalDraw"
   },
   {
     "va": 4449968,
@@ -6871,7 +6871,7 @@
       {
         "old_size": null,
         "new_size": 6,
-        "reason": "mov eax, imm32; ret. Referenced from gm_EntityTurnEventHandlers and d3e_EventHandlerResolver",
+        "reason": "mov eax, imm32; ret. Referenced from rndv_ExFunc and d3e_EventHandlerResolver",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-24T20:59:36.654051+00:00"
       }
@@ -6915,42 +6915,42 @@
   {
     "va": 4450992,
     "size": 704,
-    "name": "d3_BlitWeightedFloorRows16NoMMX"
+    "name": "fltx_CreateTile"
   },
   {
     "va": 4451696,
     "size": 382,
-    "name": "fcn.0043ed70"
+    "name": "fltx_MMXCreateTile"
   },
   {
     "va": 4452080,
     "size": 391,
-    "name": "fcn.0043eef0"
+    "name": "fltx_CreateTexture"
   },
   {
     "va": 4452480,
     "size": 254,
-    "name": "fcn.0043f080"
+    "name": "fltx_CalcAlphaTable"
   },
   {
     "va": 4452736,
     "size": 239,
-    "name": "fcn.0043f180"
+    "name": "fltx_Init"
   },
   {
     "va": 4452976,
     "size": 130,
-    "name": "fcn.0043f270"
+    "name": "fltx_Done"
   },
   {
     "va": 4453120,
     "size": 1429,
-    "name": "fcn.0043f300"
+    "name": "UpdateFakeBuildingPolyTable"
   },
   {
     "va": 4454560,
     "size": 104,
-    "name": "fcn.0043f8a0"
+    "name": "d3fl_SetTextureSize"
   },
   {
     "va": 4454672,
@@ -6960,22 +6960,22 @@
   {
     "va": 4454704,
     "size": 89,
-    "name": "fcn.0043f930"
+    "name": "d3fl_SetMipMap"
   },
   {
     "va": 4454800,
     "size": 264,
-    "name": "fcn.0043f990"
+    "name": "fltx_CacheInvalidate"
   },
   {
     "va": 4455072,
     "size": 96,
-    "name": "fcn.0043faa0"
+    "name": "fltx_CacheGetFree"
   },
   {
     "va": 4455168,
     "size": 261,
-    "name": "fcn.0043fb00",
+    "name": "fltx_CacheFind",
     "extent_history": [
       {
         "old_size": 272,
@@ -6989,42 +6989,42 @@
   {
     "va": 4455440,
     "size": 496,
-    "name": "fcn.0043fc10"
+    "name": "fltx_CacheGet"
   },
   {
     "va": 4455936,
     "size": 203,
-    "name": "fcn.0043fe00"
+    "name": "d3fl_Init"
   },
   {
     "va": 4456144,
     "size": 16,
-    "name": "fcn.0043fed0"
+    "name": "d3fl_Done"
   },
   {
     "va": 4456160,
     "size": 176,
-    "name": "fcn.0043fee0"
+    "name": "rd2s"
   },
   {
     "va": 4456336,
     "size": 427,
-    "name": "fcn.0043ff90"
+    "name": "d3fl_Dispose"
   },
   {
     "va": 4456768,
     "size": 47,
-    "name": "fcn.00440140"
+    "name": "d3fl_ForceRedraw"
   },
   {
     "va": 4456816,
     "size": 268,
-    "name": "fcn.00440170"
+    "name": "DoFloodFill"
   },
   {
     "va": 4457088,
     "size": 100,
-    "name": "fcn.00440280",
+    "name": "GetWaterPoint",
     "extent_history": [
       {
         "old_size": 112,
@@ -7038,7 +7038,7 @@
   {
     "va": 4457200,
     "size": 105,
-    "name": "fcn.004402f0"
+    "name": "DrawHeightStrip"
   },
   {
     "va": 4457312,
@@ -7057,17 +7057,17 @@
   {
     "va": 4461168,
     "size": 144,
-    "name": "fcn.00441270"
+    "name": "is_simple"
   },
   {
     "va": 4461312,
     "size": 852,
-    "name": "fcn.00441300"
+    "name": "d3fl_CalcDivision"
   },
   {
     "va": 4462176,
     "size": 498,
-    "name": "fcn.00441660",
+    "name": "d3fl_LightCalcHelper",
     "extent_history": [
       {
         "old_size": 512,
@@ -7081,32 +7081,32 @@
   {
     "va": 4462688,
     "size": 1008,
-    "name": "fcn.00441860"
+    "name": "d3fl_CalcLight"
   },
   {
     "va": 4463696,
     "size": 346,
-    "name": "fcn.00441c50"
+    "name": "d3fl_AllocTile"
   },
   {
     "va": 4464048,
     "size": 229,
-    "name": "fcn.00441db0"
+    "name": "d3fl_Shrink"
   },
   {
     "va": 4464288,
     "size": 162,
-    "name": "fcn.00441ea0"
+    "name": "d3fl_Inflate"
   },
   {
     "va": 4464464,
     "size": 300,
-    "name": "fcn.00441f50"
+    "name": "PrepFloorAlloc"
   },
   {
     "va": 4464768,
     "size": 390,
-    "name": "fcn.00442080",
+    "name": "d3fl_LoadTexture",
     "extent_history": [
       {
         "old_size": 400,
@@ -7120,17 +7120,17 @@
   {
     "va": 4465168,
     "size": 108,
-    "name": "fcn.00442210"
+    "name": "d3fl_ReplaceTexture"
   },
   {
     "va": 4465280,
     "size": 259,
-    "name": "fcn.00442280"
+    "name": "d3fl_ReloadTextures"
   },
   {
     "va": 4465552,
     "size": 1832,
-    "name": "fcn.00442390",
+    "name": "d3fl_Create",
     "extent_history": [
       {
         "old_size": 1840,
@@ -7144,32 +7144,32 @@
   {
     "va": 4467392,
     "size": 1028,
-    "name": "fcn.00442ac0"
+    "name": "d3fl_GetTileBBox"
   },
   {
     "va": 4468432,
     "size": 492,
-    "name": "fcn.00442ed0"
+    "name": "UpdateWaterRegions"
   },
   {
     "va": 4468928,
     "size": 1825,
-    "name": "fcn.004430c0"
+    "name": "DrawFloorWater"
   },
   {
     "va": 4470768,
     "size": 494,
-    "name": "fcn.004437f0"
+    "name": "d3fl_DetermineLOD"
   },
   {
     "va": 4471264,
     "size": 10143,
-    "name": "fcn.004439e0"
+    "name": "d3fl_Draw"
   },
   {
     "va": 4481408,
     "size": 550,
-    "name": "fcn.00446180",
+    "name": "d3fl_Precache",
     "extent_history": [
       {
         "old_size": 560,
@@ -7183,7 +7183,7 @@
   {
     "va": 4481968,
     "size": 920,
-    "name": "fcn.004463b0",
+    "name": "d3fl_Project",
     "extent_history": [
       {
         "old_size": 928,
@@ -7197,7 +7197,7 @@
   {
     "va": 4482896,
     "size": 440,
-    "name": "fcn.00446750",
+    "name": "d3fl_GetIndex",
     "extent_history": [
       {
         "old_size": 448,
@@ -7211,12 +7211,12 @@
   {
     "va": 4483344,
     "size": 128,
-    "name": "fcn.00446910"
+    "name": "d3fl_GetWaterRegionIndex"
   },
   {
     "va": 4483472,
     "size": 1067,
-    "name": "fcn.00446990",
+    "name": "d3fl_GetCameraDistance",
     "extent_history": [
       {
         "old_size": 1072,
@@ -7230,12 +7230,12 @@
   {
     "va": 4484544,
     "size": 78,
-    "name": "fcn.00446dc0"
+    "name": "d3fl_ChangeLOD"
   },
   {
     "va": 4484624,
     "size": 280,
-    "name": "fcn.00446e10",
+    "name": "d3_CreateObject",
     "extent_history": [
       {
         "old_size": 288,
@@ -7249,7 +7249,7 @@
   {
     "va": 4484912,
     "size": 601,
-    "name": "fcn.00446f30",
+    "name": "d3_SelectTextureSet",
     "extent_history": [
       {
         "old_size": 608,
@@ -7263,7 +7263,7 @@
   {
     "va": 4485520,
     "size": 32,
-    "name": "fcn.00447190"
+    "name": "d3_KillObject"
   },
   {
     "va": 4485552,
@@ -7273,17 +7273,17 @@
   {
     "va": 4485728,
     "size": 160,
-    "name": "fcn.00447260"
+    "name": "SetTreeVisibleHelper"
   },
   {
     "va": 4485888,
     "size": 64,
-    "name": "fcn.00447300"
+    "name": "d3_SetObjectTreeVisible"
   },
   {
     "va": 4485952,
     "size": 163,
-    "name": "fcn.00447340",
+    "name": "d3_ReplaceObject",
     "extent_history": [
       {
         "old_size": 176,
@@ -7297,12 +7297,12 @@
   {
     "va": 4486128,
     "size": 502,
-    "name": "fcn.004473f0"
+    "name": "d3_KickScene"
   },
   {
     "va": 4486640,
     "size": 514,
-    "name": "fcn.004475f0",
+    "name": "d3_InitUniverse",
     "extent_history": [
       {
         "old_size": 528,
@@ -7316,17 +7316,17 @@
   {
     "va": 4487168,
     "size": 86,
-    "name": "fcn.00447800"
+    "name": "PrecacheTextureEnumHelper"
   },
   {
     "va": 4487264,
     "size": 113,
-    "name": "fcn.00447860"
+    "name": "d3_PrecacheTextures"
   },
   {
     "va": 4487392,
     "size": 1400,
-    "name": "fcn.004478e0",
+    "name": "d3_SelectUniverse",
     "extent_history": [
       {
         "old_size": 1408,
@@ -7340,7 +7340,7 @@
   {
     "va": 4488800,
     "size": 264,
-    "name": "fcn.00447e60",
+    "name": "d3_DeleteUniverse",
     "extent_history": [
       {
         "old_size": 272,
@@ -7359,7 +7359,7 @@
   {
     "va": 4489168,
     "size": 516,
-    "name": "fcn.00447fd0",
+    "name": "d3_MoveObject2Universe",
     "extent_history": [
       {
         "old_size": 528,
@@ -7373,12 +7373,12 @@
   {
     "va": 4489696,
     "size": 18,
-    "name": "fcn.004481e0"
+    "name": "d3_DoneTransparency"
   },
   {
     "va": 4489728,
     "size": 102,
-    "name": "fcn.00448200",
+    "name": "d3_InitTransparency",
     "extent_history": [
       {
         "old_size": 112,
@@ -7392,7 +7392,7 @@
   {
     "va": 4489840,
     "size": 711,
-    "name": "fcn.00448270",
+    "name": "d3_Transparency",
     "extent_history": [
       {
         "old_size": 720,
@@ -7406,17 +7406,17 @@
   {
     "va": 4490560,
     "size": 240,
-    "name": "fcn.00448540"
+    "name": "GetObjectDistanceHelper"
   },
   {
     "va": 4490800,
     "size": 164,
-    "name": "fcn.00448630"
+    "name": "d3_GetObject"
   },
   {
     "va": 4490976,
     "size": 547,
-    "name": "fcn.004486e0",
+    "name": "d3_GetRect",
     "extent_history": [
       {
         "old_size": 560,
@@ -7430,12 +7430,12 @@
   {
     "va": 4491536,
     "size": 310,
-    "name": "fcn.00448910"
+    "name": "d3_temp_init"
   },
   {
     "va": 4491856,
     "size": 110,
-    "name": "fcn.00448a50",
+    "name": "d3_Update",
     "extent_history": [
       {
         "old_size": 112,
@@ -7449,12 +7449,12 @@
   {
     "va": 4491968,
     "size": 347,
-    "name": "fcn.00448ac0"
+    "name": "d3_GetYRotationAngle"
   },
   {
     "va": 4492320,
     "size": 573,
-    "name": "fcn.00448c20",
+    "name": "FindTextureBBox",
     "extent_history": [
       {
         "old_size": 576,
@@ -7468,7 +7468,7 @@
   {
     "va": 4492896,
     "size": 1923,
-    "name": "fcn.00448e60",
+    "name": "d3_GetTextureCoords",
     "extent_history": [
       {
         "old_size": 1936,
@@ -7482,12 +7482,12 @@
   {
     "va": 4494832,
     "size": 156,
-    "name": "fcn.004495f0"
+    "name": "FindObjHelper"
   },
   {
     "va": 4494992,
     "size": 127,
-    "name": "fcn.00449690",
+    "name": "d3_FindObject",
     "extent_history": [
       {
         "old_size": 224,
@@ -7501,7 +7501,7 @@
   {
     "va": 4495120,
     "size": 81,
-    "name": "fcn.00449710",
+    "name": "FindObjHelperInSensitive",
     "extent_history": [
       {
         "old_size": null,
@@ -7515,22 +7515,22 @@
   {
     "va": 4495216,
     "size": 128,
-    "name": "fcn.00449770"
+    "name": "d3_FindObjectInSensitive"
   },
   {
     "va": 4495344,
     "size": 304,
-    "name": "fcn.004497f0"
+    "name": "d3_Object2World"
   },
   {
     "va": 4495648,
     "size": 64,
-    "name": "fcn.00449920"
+    "name": "d3_MoveObject2World"
   },
   {
     "va": 4495712,
     "size": 446,
-    "name": "fcn.00449960",
+    "name": "d3_MoveObject2Object",
     "extent_history": [
       {
         "old_size": 448,
@@ -7544,7 +7544,7 @@
   {
     "va": 4496160,
     "size": 599,
-    "name": "fcn.00449b20",
+    "name": "d3_SetObjectLightSet",
     "extent_history": [
       {
         "old_size": 608,
@@ -7558,17 +7558,17 @@
   {
     "va": 4496768,
     "size": 25,
-    "name": "fcn.00449d80"
+    "name": "SetPLightScaleHelper"
   },
   {
     "va": 4496800,
     "size": 57,
-    "name": "fcn.00449da0"
+    "name": "SetLightSetHelper"
   },
   {
     "va": 4496864,
     "size": 898,
-    "name": "fcn.00449de0",
+    "name": "d3_SetLightSet",
     "extent_history": [
       {
         "old_size": 912,
@@ -7582,7 +7582,7 @@
   {
     "va": 4497776,
     "size": 336,
-    "name": "fcn.0044a170"
+    "name": "d3_SetFogSet"
   },
   {
     "va": 4498112,
@@ -7592,7 +7592,7 @@
   {
     "va": 4499312,
     "size": 612,
-    "name": "fcn.0044a770"
+    "name": "wr_floor"
   },
   {
     "va": 4499936,
@@ -7630,7 +7630,7 @@
   {
     "va": 4503840,
     "size": 1330,
-    "name": "fcn.0044b920",
+    "name": "rd_floor",
     "extent_history": [
       {
         "old_size": 1344,
@@ -7658,22 +7658,22 @@
   {
     "va": 4506608,
     "size": 288,
-    "name": "fcn.0044c3f0"
+    "name": "d3_LoadObjectGroup"
   },
   {
     "va": 4506896,
     "size": 25,
-    "name": "fcn.0044c510"
+    "name": "d3_InitObjectDir"
   },
   {
     "va": 4506928,
     "size": 155,
-    "name": "fcn.0044c530"
+    "name": "d3_FindObjectOnDisk"
   },
   {
     "va": 4507088,
     "size": 60,
-    "name": "fcn.0044c5d0",
+    "name": "d3_GetStock",
     "extent_history": [
       {
         "old_size": 64,
@@ -7687,17 +7687,17 @@
   {
     "va": 4507152,
     "size": 949,
-    "name": "d3_AttachModelPart"
+    "name": "d3_AttachStockHelper"
   },
   {
     "va": 4508112,
     "size": 480,
-    "name": "fcn.0044c9d0"
+    "name": "d3_GetObjLODName"
   },
   {
     "va": 4508592,
     "size": 387,
-    "name": "fcn.0044cbb0",
+    "name": "d3_AttachStockObject",
     "extent_history": [
       {
         "old_size": 400,
@@ -7711,12 +7711,12 @@
   {
     "va": 4508992,
     "size": 251,
-    "name": "fcn.0044cd40"
+    "name": "d3_DeleteStockObject"
   },
   {
     "va": 4509248,
     "size": 882,
-    "name": "fcn.0044ce40"
+    "name": "CalculateObjectSize"
   },
   {
     "va": 4510144,
@@ -7731,7 +7731,7 @@
   {
     "va": 4510512,
     "size": 3054,
-    "name": "d3_LoadAGF",
+    "name": "d3_LoadObjCollect",
     "extent_history": [
       {
         "old_size": 3088,
@@ -7745,7 +7745,7 @@
   {
     "va": 4513568,
     "size": 29,
-    "name": "d3_GetModelRadius",
+    "name": "d3io_GetRadius",
     "extent_history": [
       {
         "old_size": null,
@@ -7759,17 +7759,17 @@
   {
     "va": 4513600,
     "size": 307,
-    "name": "fcn.0044df40"
+    "name": "d3_LoadObjHelper"
   },
   {
     "va": 4513920,
     "size": 272,
-    "name": "fcn.0044e080"
+    "name": "d3_LoadObj2Stock"
   },
   {
     "va": 4514192,
     "size": 297,
-    "name": "fcn.0044e190",
+    "name": "d3_PreloadStockObject",
     "extent_history": [
       {
         "old_size": 304,
@@ -7783,7 +7783,7 @@
   {
     "va": 4514496,
     "size": 28,
-    "name": "fcn.0044e2c0"
+    "name": "d3_UnPreloadStockObject"
   },
   {
     "va": 4514528,
@@ -8236,7 +8236,7 @@
   {
     "va": 4519456,
     "size": 16,
-    "name": "fcn.0044f620",
+    "name": "BFGetTimeIndex",
     "extent_history": [
       {
         "old_size": 82,
@@ -8307,7 +8307,7 @@
   {
     "va": 4519840,
     "size": 23,
-    "name": "fcn.0044f7a0"
+    "name": "BFGetHeader"
   },
   {
     "va": 4519872,
@@ -8332,12 +8332,12 @@
   {
     "va": 4523744,
     "size": 161,
-    "name": "fcn.004506e0"
+    "name": "d3_ShouldRemovePoints"
   },
   {
     "va": 4523920,
     "size": 184,
-    "name": "fcn.00450790",
+    "name": "d3_GoToFastChunk",
     "extent_history": [
       {
         "old_size": 192,
@@ -8356,22 +8356,22 @@
   {
     "va": 4525488,
     "size": 244,
-    "name": "fcn.00450db0"
+    "name": "FSCalculatePointNormals"
   },
   {
     "va": 4525744,
     "size": 696,
-    "name": "fcn.00450eb0"
+    "name": "FSCalculateObjectSize"
   },
   {
     "va": 4526448,
     "size": 203,
-    "name": "fcn.00451170"
+    "name": "d3_GetFastChunkSize"
   },
   {
     "va": 4526656,
     "size": 3117,
-    "name": "fcn.00451240",
+    "name": "d3_AddFastLoadChunk2BGF",
     "extent_history": [
       {
         "old_size": 3120,
@@ -8385,17 +8385,17 @@
   {
     "va": 4529776,
     "size": 135,
-    "name": "fcn.00451e70"
+    "name": "ResetRandomLight"
   },
   {
     "va": 4529920,
     "size": 924,
-    "name": "d3_ApplyLightFlicker"
+    "name": "AdvanceRandomLight"
   },
   {
     "va": 4530848,
     "size": 1673,
-    "name": "fcn.004522a0",
+    "name": "calclight",
     "extent_history": [
       {
         "old_size": 1680,
@@ -8409,22 +8409,22 @@
   {
     "va": 4532528,
     "size": 1098,
-    "name": "fcn.00452930"
+    "name": "calcrlight"
   },
   {
     "va": 4533632,
     "size": 124,
-    "name": "fcn.00452d80"
+    "name": "LightCalcRandomHelper"
   },
   {
     "va": 4533760,
     "size": 45,
-    "name": "fcn.00452e00"
+    "name": "d3l_AdvanceRandom"
   },
   {
     "va": 4533808,
     "size": 166,
-    "name": "fcn.00452e30",
+    "name": "d3l_FreeRandomData",
     "extent_history": [
       {
         "old_size": 176,
@@ -8438,17 +8438,17 @@
   {
     "va": 4533984,
     "size": 167,
-    "name": "fcn.00452ee0"
+    "name": "d3l_PrepObject"
   },
   {
     "va": 4534160,
     "size": 363,
-    "name": "fcn.00452f90"
+    "name": "d3l_UpdateAlphaValues"
   },
   {
     "va": 4534528,
     "size": 353,
-    "name": "fcn.00453100",
+    "name": "CreateLightCacheHelper",
     "extent_history": [
       {
         "old_size": 368,
@@ -8462,7 +8462,7 @@
   {
     "va": 4534896,
     "size": 760,
-    "name": "fcn.00453270",
+    "name": "d3l_CalcObject",
     "extent_history": [
       {
         "old_size": 768,
@@ -8476,37 +8476,37 @@
   {
     "va": 4535664,
     "size": 35,
-    "name": "fcn.00453570"
+    "name": "d3l_CalcObjectTree"
   },
   {
     "va": 4535712,
     "size": 739,
-    "name": "d3_UpdateAnimatedObjectLighting"
+    "name": "d3l_CalcAnimObject"
   },
   {
     "va": 4536464,
     "size": 128,
-    "name": "fcn.00453890"
+    "name": "d3l_Calc"
   },
   {
     "va": 4536592,
     "size": 107,
-    "name": "fcn.00453910"
+    "name": "d3l_Init"
   },
   {
     "va": 4536704,
     "size": 28,
-    "name": "fcn.00453980"
+    "name": "d3l_Done"
   },
   {
     "va": 4536736,
     "size": 57,
-    "name": "fcn.004539a0"
+    "name": "vInterpolate"
   },
   {
     "va": 4536800,
     "size": 334,
-    "name": "fcn.004539e0",
+    "name": "vGetYAngleBetweenOneWay",
     "extent_history": [
       {
         "old_size": 336,
@@ -8520,12 +8520,12 @@
   {
     "va": 4537136,
     "size": 38,
-    "name": "fcn.00453b30"
+    "name": "vGetYAngleBetween"
   },
   {
     "va": 4537184,
     "size": 483,
-    "name": "fcn.00453b60",
+    "name": "vDir2Matrix",
     "extent_history": [
       {
         "old_size": 496,
@@ -8539,17 +8539,17 @@
   {
     "va": 4537680,
     "size": 188,
-    "name": "fcn.00453d50"
+    "name": "vAngleSimplify"
   },
   {
     "va": 4537872,
     "size": 83,
-    "name": "fcn.00453e10"
+    "name": "Hermite"
   },
   {
     "va": 4537968,
     "size": 84,
-    "name": "fcn.00453e70",
+    "name": "vCmp",
     "extent_history": [
       {
         "old_size": 96,
@@ -8563,52 +8563,52 @@
   {
     "va": 4538064,
     "size": 342,
-    "name": "fcn.00453ed0"
+    "name": "vMatConcenate"
   },
   {
     "va": 4538416,
     "size": 46,
-    "name": "fcn.00454030"
+    "name": "vMatInverse"
   },
   {
     "va": 4538464,
     "size": 1176,
-    "name": "fcn.00454060"
+    "name": "vMatInverseReal"
   },
   {
     "va": 4539648,
     "size": 72,
-    "name": "fcn.00454500"
+    "name": "vMatIdentity"
   },
   {
     "va": 4539728,
     "size": 96,
-    "name": "fcn.00454550"
+    "name": "vNormalize"
   },
   {
     "va": 4539824,
     "size": 198,
-    "name": "fcn.004545b0"
+    "name": "vMatCalculateRotation"
   },
   {
     "va": 4540032,
     "size": 112,
-    "name": "fcn.00454680"
+    "name": "vMatGetAngle"
   },
   {
     "va": 4540144,
     "size": 121,
-    "name": "fcn.004546f0"
+    "name": "vNormal"
   },
   {
     "va": 4540272,
     "size": 266,
-    "name": "fcn.00454770"
+    "name": "CalcConvexHullGiftWrap"
   },
   {
     "va": 4540544,
     "size": 844,
-    "name": "d3_CreateOutline",
+    "name": "CreateOutlineFromPoints",
     "extent_history": [
       {
         "old_size": 848,
@@ -8622,7 +8622,7 @@
   {
     "va": 4541392,
     "size": 721,
-    "name": "d3_AllocMaterialClipBuffer",
+    "name": "CreateClippingPlanes4Texture",
     "extent_history": [
       {
         "old_size": 736,
@@ -8636,12 +8636,12 @@
   {
     "va": 4542128,
     "size": 165,
-    "name": "fcn.00454eb0"
+    "name": "mirror_func"
   },
   {
     "va": 4542304,
     "size": 358,
-    "name": "d3_IsMirroredObjectVisible",
+    "name": "d3_ObjectMirrorVisible",
     "extent_history": [
       {
         "old_size": 368,
@@ -8655,12 +8655,12 @@
   {
     "va": 4542672,
     "size": 974,
-    "name": "fcn.004550d0"
+    "name": "HandleMirror"
   },
   {
     "va": 4543648,
     "size": 369,
-    "name": "fcn.004554a0",
+    "name": "d3_PrepareMirrorData",
     "extent_history": [
       {
         "old_size": 384,
@@ -8674,32 +8674,32 @@
   {
     "va": 4544032,
     "size": 123,
-    "name": "fcn.00455620"
+    "name": "d3ps_Init"
   },
   {
     "va": 4544160,
     "size": 34,
-    "name": "fcn.004556a0"
+    "name": "d3ps_Done"
   },
   {
     "va": 4544208,
     "size": 119,
-    "name": "fcn.004556d0"
+    "name": "d3ps_RemoveFromList"
   },
   {
     "va": 4544336,
     "size": 200,
-    "name": "fcn.00455750"
+    "name": "d3ps_Delete"
   },
   {
     "va": 4544544,
     "size": 488,
-    "name": "fcn.00455820"
+    "name": "d3ps_Create"
   },
   {
     "va": 4545040,
     "size": 23,
-    "name": "fcn.00455a10"
+    "name": "d3ps_SetPosition"
   },
   {
     "va": 4545072,
@@ -8709,7 +8709,7 @@
   {
     "va": 4545152,
     "size": 2239,
-    "name": "fcn.00455a80",
+    "name": "d3ps_Add2DrawingQueue",
     "extent_history": [
       {
         "old_size": 4304,
@@ -8723,7 +8723,7 @@
   {
     "va": 4547392,
     "size": 2054,
-    "name": "d3_UpdateDirectedEmitter",
+    "name": "d3ps_UpdEmitterSphere",
     "extent_history": [
       {
         "old_size": null,
@@ -8737,7 +8737,7 @@
   {
     "va": 4549456,
     "size": 2302,
-    "name": "d3_UpdateDriftEmitter",
+    "name": "d3ps_UpdEmitterCylinder",
     "extent_history": [
       {
         "old_size": 4048,
@@ -8751,7 +8751,7 @@
   {
     "va": 4551760,
     "size": 1739,
-    "name": "d3_StepParticleEmitter",
+    "name": "d3ps_UpdEmitterBox",
     "extent_history": [
       {
         "old_size": null,
@@ -8765,7 +8765,7 @@
   {
     "va": 4553504,
     "size": 248,
-    "name": "fcn.00457b20"
+    "name": "d3ps_CreateEmitter"
   },
   {
     "va": 4553760,
@@ -8843,27 +8843,27 @@
   {
     "va": 4556800,
     "size": 247,
-    "name": "fcn.00458800"
+    "name": "d3r_WorldNormal"
   },
   {
     "va": 4557056,
     "size": 63,
-    "name": "fcn.00458900"
+    "name": "d3r_WorldAngle"
   },
   {
     "va": 4557120,
     "size": 208,
-    "name": "fcn.00458940"
+    "name": "d3r_CamNormal"
   },
   {
     "va": 4557328,
     "size": 254,
-    "name": "fcn.00458a10"
+    "name": "d3r_World"
   },
   {
     "va": 4557584,
     "size": 229,
-    "name": "fcn.00458b10",
+    "name": "d3r_Cam",
     "extent_history": [
       {
         "old_size": 240,
@@ -8877,17 +8877,17 @@
   {
     "va": 4557824,
     "size": 194,
-    "name": "fcn.00458c00"
+    "name": "d3r_WorldMember"
   },
   {
     "va": 4558032,
     "size": 192,
-    "name": "fcn.00458cd0"
+    "name": "MakeRotationMatrixHelper"
   },
   {
     "va": 4558224,
     "size": 193,
-    "name": "fcn.00458d90",
+    "name": "d3r_MakeMatrix",
     "extent_history": [
       {
         "old_size": 208,
@@ -8901,7 +8901,7 @@
   {
     "va": 4558432,
     "size": 811,
-    "name": "fcn.00458e60",
+    "name": "PreparePNormals",
     "extent_history": [
       {
         "old_size": 816,
@@ -8915,12 +8915,12 @@
   {
     "va": 4559248,
     "size": 352,
-    "name": "fcn.00459190"
+    "name": "GetAnimOffsets"
   },
   {
     "va": 4559600,
     "size": 1484,
-    "name": "fcn.004592f0",
+    "name": "d3r_Object",
     "extent_history": [
       {
         "old_size": 1488,
@@ -8934,12 +8934,12 @@
   {
     "va": 4561088,
     "size": 167,
-    "name": "fcn.004598c0"
+    "name": "d3r_PNormals"
   },
   {
     "va": 4561264,
     "size": 303,
-    "name": "d3_TransformMorphNormalsToView",
+    "name": "d3r_AnimPNormals",
     "extent_history": [
       {
         "old_size": 304,
@@ -8953,7 +8953,7 @@
   {
     "va": 4561568,
     "size": 711,
-    "name": "fcn.00459aa0",
+    "name": "d3r_BoundingBox",
     "extent_history": [
       {
         "old_size": 720,
@@ -9035,37 +9035,37 @@
   {
     "va": 4565936,
     "size": 150,
-    "name": "fcn.0045abb0"
+    "name": "d3s_CacheReturn"
   },
   {
     "va": 4566096,
     "size": 288,
-    "name": "fcn.0045ac50"
+    "name": "d3s_CacheGet"
   },
   {
     "va": 4566384,
     "size": 342,
-    "name": "fcn.0045ad70"
+    "name": "d3s_Init"
   },
   {
     "va": 4566736,
     "size": 108,
-    "name": "fcn.0045aed0"
+    "name": "d3s_Done"
   },
   {
     "va": 4566848,
     "size": 1470,
-    "name": "fcn.0045af40"
+    "name": "GenerateFloorShadow"
   },
   {
     "va": 4568320,
     "size": 960,
-    "name": "fcn.0045b500"
+    "name": "GenerateSupermapShadow"
   },
   {
     "va": 4569280,
     "size": 1015,
-    "name": "fcn.0045b8c0",
+    "name": "GenerateShadowPolys",
     "extent_history": [
       {
         "old_size": 1024,
@@ -9079,17 +9079,17 @@
   {
     "va": 4570304,
     "size": 320,
-    "name": "fcn.0045bcc0"
+    "name": "GetShadowLevel"
   },
   {
     "va": 4570624,
     "size": 2059,
-    "name": "fcn.0045be00"
+    "name": "RecalcShadowTexture"
   },
   {
     "va": 4572688,
     "size": 928,
-    "name": "fcn.0045c610",
+    "name": "CalculateShadow",
     "extent_history": [
       {
         "old_size": 976,
@@ -9103,7 +9103,7 @@
   {
     "va": 4573616,
     "size": 48,
-    "name": "d3_CollectFlaggedObjectCallback",
+    "name": "d3s_FillSLightHelper",
     "extent_history": [
       {
         "old_size": null,
@@ -9117,42 +9117,42 @@
   {
     "va": 4573664,
     "size": 36,
-    "name": "fcn.0045c9e0"
+    "name": "d3s_FillSLights"
   },
   {
     "va": 4573712,
     "size": 62,
-    "name": "fcn.0045ca10"
+    "name": "d3s_CalculateHelper"
   },
   {
     "va": 4573776,
     "size": 553,
-    "name": "fcn.0045ca50"
+    "name": "d3s_CalculateMaybeHelper"
   },
   {
     "va": 4574336,
     "size": 63,
-    "name": "fcn.0045cc80"
+    "name": "d3s_DeleteTexture"
   },
   {
     "va": 4574400,
     "size": 133,
-    "name": "fcn.0045ccc0"
+    "name": "d3s_DeleteAllTextures"
   },
   {
     "va": 4574544,
     "size": 154,
-    "name": "fcn.0045cd50"
+    "name": "d3s_RemoveLightHelper"
   },
   {
     "va": 4574704,
     "size": 90,
-    "name": "fcn.0045cdf0"
+    "name": "d3s_Invalidate"
   },
   {
     "va": 4574800,
     "size": 457,
-    "name": "fcn.0045ce50",
+    "name": "d3sky_DrawLayer",
     "extent_history": [
       {
         "old_size": 464,
@@ -9166,12 +9166,12 @@
   {
     "va": 4575264,
     "size": 1217,
-    "name": "fcn.0045d020"
+    "name": "d3sky_RecalcVertices"
   },
   {
     "va": 4576496,
     "size": 392,
-    "name": "fcn.0045d4f0",
+    "name": "d3sky_Draw",
     "extent_history": [
       {
         "old_size": 400,
@@ -9185,17 +9185,17 @@
   {
     "va": 4576896,
     "size": 358,
-    "name": "fcn.0045d680"
+    "name": "d3sky_Invalidate"
   },
   {
     "va": 4577264,
     "size": 128,
-    "name": "fcn.0045d7f0"
+    "name": "d3sky_DeleteLayer"
   },
   {
     "va": 4577392,
     "size": 218,
-    "name": "fcn.0045d870",
+    "name": "d3sky_CreateLayer",
     "extent_history": [
       {
         "old_size": 224,
@@ -9209,12 +9209,12 @@
   {
     "va": 4577616,
     "size": 64,
-    "name": "fcn.0045d950"
+    "name": "d3sky_LayerSetMove"
   },
   {
     "va": 4577680,
     "size": 79,
-    "name": "fcn.0045d990",
+    "name": "d3sky_LayerSetFade",
     "extent_history": [
       {
         "old_size": 80,
@@ -9228,37 +9228,37 @@
   {
     "va": 4577760,
     "size": 61,
-    "name": "fcn.0045d9e0"
+    "name": "d3sky_LayerReplaceTexture"
   },
   {
     "va": 4577824,
     "size": 106,
-    "name": "fcn.0045da20"
+    "name": "d3sky_Create"
   },
   {
     "va": 4577936,
     "size": 50,
-    "name": "fcn.0045da90"
+    "name": "d3sky_Delete"
   },
   {
     "va": 4578000,
     "size": 53,
-    "name": "fcn.0045dad0"
+    "name": "d3sky_Init"
   },
   {
     "va": 4578064,
     "size": 29,
-    "name": "fcn.0045db10"
+    "name": "d3sky_Done"
   },
   {
     "va": 4578096,
     "size": 192,
-    "name": "fcn.0045db30"
+    "name": "FloorEntry2Type"
   },
   {
     "va": 4578288,
     "size": 1394,
-    "name": "fcn.0045dbf0",
+    "name": "DrawFloor2SuperMap",
     "extent_history": [
       {
         "old_size": 1119,
@@ -9278,27 +9278,27 @@
   {
     "va": 4579696,
     "size": 137,
-    "name": "fcn.0045e170"
+    "name": "SuperMapFindExtentsHelper"
   },
   {
     "va": 4579840,
     "size": 844,
-    "name": "fcn.0045e200"
+    "name": "SuperMapDrawPolysHelper"
   },
   {
     "va": 4580688,
     "size": 182,
-    "name": "fcn.0045e550"
+    "name": "d3sm_CrossSubstitute"
   },
   {
     "va": 4580880,
     "size": 2184,
-    "name": "fcn.0045e610"
+    "name": "d3sm_Update"
   },
   {
     "va": 4583072,
     "size": 174,
-    "name": "fcn.0045eea0",
+    "name": "d3sm_Create",
     "extent_history": [
       {
         "old_size": 176,
@@ -9317,12 +9317,12 @@
   {
     "va": 4583344,
     "size": 320,
-    "name": "fcn.0045efb0"
+    "name": "d3sm_FindUnblocked"
   },
   {
     "va": 4583664,
     "size": 112,
-    "name": "fcn.0045f0f0"
+    "name": "d3sm_SuperMap23D"
   },
   {
     "va": 4583776,
@@ -9341,7 +9341,7 @@
   {
     "va": 4584096,
     "size": 856,
-    "name": "fcn.0045f2a0",
+    "name": "d3sm_Screen2SuperMap",
     "extent_history": [
       {
         "old_size": 864,
@@ -9526,7 +9526,7 @@
   {
     "va": 4588048,
     "size": 338,
-    "name": "fcn.00460210"
+    "name": "LoadTextureSoft"
   },
   {
     "va": 4588400,
@@ -10528,7 +10528,7 @@
   {
     "va": 4629680,
     "size": 1174,
-    "name": "fcn.0046a4b0",
+    "name": "d2_OpenSlider",
     "extent_history": [
       {
         "old_size": 1184,
@@ -10590,17 +10590,17 @@
   {
     "va": 4636144,
     "size": 264,
-    "name": "fcn.0046bdf0"
+    "name": "d2_CreateButton"
   },
   {
     "va": 4636416,
     "size": 80,
-    "name": "fcn.0046bf00"
+    "name": "d2_CreateButtonOnWin"
   },
   {
     "va": 4636496,
     "size": 612,
-    "name": "fcn.0046bf50"
+    "name": "d2_UpdateButton"
   },
   {
     "va": 4637120,
@@ -11117,7 +11117,7 @@
   {
     "va": 4651920,
     "size": 6169,
-    "name": "fcn.0046fb90",
+    "name": "d2_TextOut",
     "extent_history": [
       {
         "old_size": 6176,
@@ -11611,7 +11611,7 @@
   {
     "va": 4678880,
     "size": 531,
-    "name": "fcn.004764e0",
+    "name": "d2_Line",
     "extent_history": [
       {
         "old_size": 544,
@@ -11718,22 +11718,22 @@
   {
     "va": 4681712,
     "size": 796,
-    "name": "fcn.00476ff0"
+    "name": "io_WindowHandler"
   },
   {
     "va": 4682512,
     "size": 249,
-    "name": "fcn.00477310"
+    "name": "io_Open"
   },
   {
     "va": 4682768,
     "size": 115,
-    "name": "fcn.00477410"
+    "name": "io_Close"
   },
   {
     "va": 4682896,
     "size": 132,
-    "name": "fcn.00477490"
+    "name": "io_GetDigitInputValue"
   },
   {
     "va": 4683040,
@@ -11763,7 +11763,7 @@
   {
     "va": 4686608,
     "size": 415,
-    "name": "fcn.00478310",
+    "name": "io_SetCurrentInput",
     "extent_history": [
       {
         "old_size": 416,
@@ -11787,7 +11787,7 @@
   {
     "va": 4688000,
     "size": 85,
-    "name": "fcn.00478880",
+    "name": "io_OpenMouseWatch",
     "extent_history": [
       {
         "old_size": 96,
@@ -11801,27 +11801,27 @@
   {
     "va": 4688096,
     "size": 50,
-    "name": "fcn.004788e0"
+    "name": "io_CloseMouseWatch"
   },
   {
     "va": 4688160,
     "size": 48,
-    "name": "fcn.00478920"
+    "name": "gfx_CompareRGBPixel"
   },
   {
     "va": 4688208,
     "size": 25,
-    "name": "fcn.00478950"
+    "name": "gfx_SetRGBPixel"
   },
   {
     "va": 4688240,
     "size": 128,
-    "name": "fcn.00478970"
+    "name": "gfx_GetBMP24Size"
   },
   {
     "va": 4688368,
     "size": 325,
-    "name": "fcn.004789f0",
+    "name": "gfx_GetBMP24Data",
     "extent_history": [
       {
         "old_size": 336,
@@ -11835,7 +11835,7 @@
   {
     "va": 4688704,
     "size": 122,
-    "name": "d2_LoadBmp24Surface",
+    "name": "gfx_LoadBMP24",
     "extent_history": [
       {
         "old_size": 128,
@@ -11849,17 +11849,17 @@
   {
     "va": 4688832,
     "size": 122,
-    "name": "fcn.00478bc0"
+    "name": "gfx_Copy24To16"
   },
   {
     "va": 4688960,
     "size": 109,
-    "name": "fcn.00478c40"
+    "name": "gfx_Copy16To24"
   },
   {
     "va": 4689072,
     "size": 754,
-    "name": "fcn.00478cb0",
+    "name": "gfx_CreateSurface",
     "extent_history": [
       {
         "old_size": 768,
@@ -11873,7 +11873,7 @@
   {
     "va": 4689840,
     "size": 91,
-    "name": "fcn.00478fb0",
+    "name": "gfx_KillSurface",
     "extent_history": [
       {
         "old_size": 96,
@@ -11887,7 +11887,7 @@
   {
     "va": 4689936,
     "size": 179,
-    "name": "fcn.00479010",
+    "name": "gfx_LockSurface",
     "extent_history": [
       {
         "old_size": 192,
@@ -11901,7 +11901,7 @@
   {
     "va": 4690128,
     "size": 53,
-    "name": "fcn.004790d0",
+    "name": "gfx_UnlockSurface",
     "extent_history": [
       {
         "old_size": 64,
@@ -11915,12 +11915,12 @@
   {
     "va": 4690192,
     "size": 48,
-    "name": "fcn.00479110"
+    "name": "gfx_GetSurfaceInfo"
   },
   {
     "va": 4690240,
     "size": 808,
-    "name": "fcn.00479140",
+    "name": "gfx_CopySurfaceFX",
     "extent_history": [
       {
         "old_size": 816,
@@ -11934,12 +11934,12 @@
   {
     "va": 4691056,
     "size": 51,
-    "name": "fcn.00479470"
+    "name": "gfx_CopySurface"
   },
   {
     "va": 4691120,
     "size": 324,
-    "name": "fcn.004794b0",
+    "name": "gfx_CopySurface2DD",
     "extent_history": [
       {
         "old_size": 336,
@@ -11953,12 +11953,12 @@
   {
     "va": 4691456,
     "size": 176,
-    "name": "fcn.00479600"
+    "name": "gfx_CopyDD2Surface"
   },
   {
     "va": 4691632,
     "size": 178,
-    "name": "fcn.004796b0",
+    "name": "gfx_Clear",
     "extent_history": [
       {
         "old_size": 192,
@@ -11977,7 +11977,7 @@
   {
     "va": 4691904,
     "size": 279,
-    "name": "fcn.004797c0",
+    "name": "gfx_ClearRect",
     "extent_history": [
       {
         "old_size": 288,
@@ -11991,7 +11991,7 @@
   {
     "va": 4692192,
     "size": 226,
-    "name": "fcn.004798e0",
+    "name": "gfx_GetPixel",
     "extent_history": [
       {
         "old_size": 240,
@@ -12005,32 +12005,32 @@
   {
     "va": 4692432,
     "size": 384,
-    "name": "fcn.004799d0"
+    "name": "gfx_Plot"
   },
   {
     "va": 4692816,
     "size": 36,
-    "name": "fcn.00479b50"
+    "name": "gfx_FastPlot"
   },
   {
     "va": 4692864,
     "size": 96,
-    "name": "fcn.00479b80"
+    "name": "gfx_FastPlotClipped"
   },
   {
     "va": 4692960,
     "size": 216,
-    "name": "fcn.00479be0"
+    "name": "gfx_DrawBox"
   },
   {
     "va": 4693184,
     "size": 43,
-    "name": "fcn.00479cc0"
+    "name": "gfx_SetClipping"
   },
   {
     "va": 4693232,
     "size": 230,
-    "name": "fcn.00479cf0",
+    "name": "shp_InitLightTable",
     "extent_history": [
       {
         "old_size": 240,
@@ -12079,7 +12079,7 @@
   {
     "va": 4697392,
     "size": 1233,
-    "name": "fcn.0047ad30"
+    "name": "shp_GrabBit8"
   },
   {
     "va": 4698640,
@@ -12127,7 +12127,7 @@
   {
     "va": 4701536,
     "size": 336,
-    "name": "fcn.0047bd60"
+    "name": "shp_ShowShape"
   },
   {
     "va": 4701872,
@@ -12160,22 +12160,22 @@
   {
     "va": 4703168,
     "size": 64,
-    "name": "fcn.0047c3c0"
+    "name": "shp_ConvertShape"
   },
   {
     "va": 4703232,
     "size": 464,
-    "name": "fcn.0047c400"
+    "name": "shp_ConvertShapeBank"
   },
   {
     "va": 4703696,
     "size": 48,
-    "name": "fcn.0047c5d0"
+    "name": "shp_SetPalette"
   },
   {
     "va": 4703744,
     "size": 224,
-    "name": "fcn.0047c600"
+    "name": "shp_AddShapeToBank"
   },
   {
     "va": 4703968,
@@ -12233,7 +12233,7 @@
   {
     "va": 4705072,
     "size": 39,
-    "name": "fcn.0047cb30"
+    "name": "shp_SetClipping"
   },
   {
     "va": 4705120,
@@ -12282,27 +12282,27 @@
   {
     "va": 4706032,
     "size": 772,
-    "name": "fcn.0047cef0"
+    "name": "shp_ShowShapeBit16"
   },
   {
     "va": 4706816,
     "size": 994,
-    "name": "fcn.0047d200"
+    "name": "shp_ShowShapeBit16Clipped"
   },
   {
     "va": 4707824,
     "size": 258,
-    "name": "fcn.0047d5f0"
+    "name": "shp_ShowShapeBit8"
   },
   {
     "va": 4708096,
     "size": 585,
-    "name": "fcn.0047d700"
+    "name": "shp_ShowShapeBit8OnBit16"
   },
   {
     "va": 4708688,
     "size": 121,
-    "name": "fcn.0047d950"
+    "name": "shp_ShadeBoxAsm"
   },
   {
     "va": 4708816,
@@ -12404,7 +12404,7 @@
   {
     "va": 4712832,
     "size": 654,
-    "name": "fcn.0047e980",
+    "name": "ai_CalcMeister",
     "extent_history": [
       {
         "old_size": 656,
@@ -12673,7 +12673,7 @@
   {
     "va": 4751264,
     "size": 1266,
-    "name": "fcn.00487fa0",
+    "name": "ai_MeisterUpgrades",
     "extent_history": [
       {
         "old_size": 1280,
@@ -12687,7 +12687,7 @@
   {
     "va": 4752544,
     "size": 649,
-    "name": "fcn.004884a0"
+    "name": "ai_MeisterLagerBauen"
   },
   {
     "va": 4753200,
@@ -13126,7 +13126,7 @@
   {
     "va": 4787696,
     "size": 434,
-    "name": "fcn.00490df0",
+    "name": "aig_eval_RechtsprechungHaerte",
     "extent_history": [
       {
         "old_size": null,
@@ -13140,7 +13140,7 @@
   {
     "va": 4788144,
     "size": 563,
-    "name": "fcn.00490fb0",
+    "name": "aig_eval_Folter",
     "extent_history": [
       {
         "old_size": 576,
@@ -13154,12 +13154,12 @@
   {
     "va": 4788720,
     "size": 224,
-    "name": "fcn.004911f0"
+    "name": "aig_eval_Stadtglauben"
   },
   {
     "va": 4788944,
     "size": 334,
-    "name": "fcn.004912d0",
+    "name": "aig_eval_Pamphlete",
     "extent_history": [
       {
         "old_size": 640,
@@ -13173,7 +13173,7 @@
   {
     "va": 4789280,
     "size": 292,
-    "name": "fcn.00491420",
+    "name": "aig_eval_Beleidigung",
     "extent_history": [
       {
         "old_size": null,
@@ -13187,17 +13187,17 @@
   {
     "va": 4789584,
     "size": 144,
-    "name": "fcn.00491550"
+    "name": "aig_eval_Mietpreise"
   },
   {
     "va": 4789728,
     "size": 96,
-    "name": "fcn.004915e0"
+    "name": "aig_eval_Baupreise"
   },
   {
     "va": 4789824,
     "size": 118,
-    "name": "fcn.00491640",
+    "name": "aig_eval_Pachtpreise",
     "extent_history": [
       {
         "old_size": 128,
@@ -13211,7 +13211,7 @@
   {
     "va": 4789952,
     "size": 395,
-    "name": "fcn.004916c0",
+    "name": "aig_eval_Umsatzsteuer",
     "extent_history": [
       {
         "old_size": 400,
@@ -13225,7 +13225,7 @@
   {
     "va": 4790352,
     "size": 470,
-    "name": "fcn.00491850",
+    "name": "aig_eval_Gildensteuer",
     "extent_history": [
       {
         "old_size": 480,
@@ -13239,37 +13239,37 @@
   {
     "va": 4790832,
     "size": 224,
-    "name": "fcn.00491a30"
+    "name": "aig_eval_Kirchenzehnt"
   },
   {
     "va": 4791056,
     "size": 208,
-    "name": "fcn.00491b10"
+    "name": "aig_eval_Zoll"
   },
   {
     "va": 4791264,
     "size": 192,
-    "name": "fcn.00491be0"
+    "name": "aig_eval_Erbschaftsteuer"
   },
   {
     "va": 4791456,
     "size": 208,
-    "name": "fcn.00491ca0"
+    "name": "aig_eval_Wucherzinssatz"
   },
   {
     "va": 4791664,
     "size": 256,
-    "name": "fcn.00491d70"
+    "name": "aig_eval_Amtseinkommen"
   },
   {
     "va": 4791920,
     "size": 304,
-    "name": "fcn.00491e70"
+    "name": "aig_eval_Bestechung"
   },
   {
     "va": 4792224,
     "size": 266,
-    "name": "fcn.00491fa0",
+    "name": "aig_eval_Parfuems",
     "extent_history": [
       {
         "old_size": 272,
@@ -13283,7 +13283,7 @@
   {
     "va": 4792496,
     "size": 266,
-    "name": "fcn.004920b0",
+    "name": "aig_eval_Traenke",
     "extent_history": [
       {
         "old_size": 272,
@@ -13297,7 +13297,7 @@
   {
     "va": 4792768,
     "size": 270,
-    "name": "fcn.004921c0",
+    "name": "aig_eval_Drohung",
     "extent_history": [
       {
         "old_size": 576,
@@ -13311,7 +13311,7 @@
   {
     "va": 4793040,
     "size": 292,
-    "name": "fcn.004922d0",
+    "name": "aig_eval_Duell",
     "extent_history": [
       {
         "old_size": null,
@@ -13325,32 +13325,32 @@
   {
     "va": 4793344,
     "size": 304,
-    "name": "fcn.00492400"
+    "name": "aig_eval_Verpruegeln"
   },
   {
     "va": 4793648,
     "size": 320,
-    "name": "fcn.00492530"
+    "name": "aig_eval_Erpressung"
   },
   {
     "va": 4793968,
     "size": 320,
-    "name": "fcn.00492670"
+    "name": "aig_eval_Diebstahl"
   },
   {
     "va": 4794288,
     "size": 320,
-    "name": "fcn.004927b0"
+    "name": "aig_eval_Sabotage"
   },
   {
     "va": 4794608,
     "size": 320,
-    "name": "fcn.004928f0"
+    "name": "aig_eval_Raeubertum"
   },
   {
     "va": 4794928,
     "size": 320,
-    "name": "fcn.00492a30"
+    "name": "aig_eval_Entfuehrung"
   },
   {
     "va": 4795248,
@@ -13370,27 +13370,27 @@
   {
     "va": 4796352,
     "size": 560,
-    "name": "fcn.00492fc0"
+    "name": "ain_WSSetupAIPlayer"
   },
   {
     "va": 4796912,
     "size": 400,
-    "name": "fcn.004931f0"
+    "name": "ain_InitWuerfelspiel"
   },
   {
     "va": 4797312,
     "size": 64,
-    "name": "fcn.00493380"
+    "name": "ain_WSCommandPossible"
   },
   {
     "va": 4797376,
     "size": 80,
-    "name": "fcn.004933c0"
+    "name": "ain_WSUpdateCommandStatus"
   },
   {
     "va": 4797456,
     "size": 890,
-    "name": "fcn.00493410",
+    "name": "ain_WSEvalWurf",
     "extent_history": [
       {
         "old_size": 896,
@@ -13404,17 +13404,17 @@
   {
     "va": 4798352,
     "size": 240,
-    "name": "fcn.00493790"
+    "name": "ain_WSExecCommand"
   },
   {
     "va": 4798592,
     "size": 432,
-    "name": "fcn.00493880"
+    "name": "ain_WS_AIEvalCommand"
   },
   {
     "va": 4799024,
     "size": 405,
-    "name": "fcn.00493a30",
+    "name": "ain_WS_UpdateStatus",
     "extent_history": [
       {
         "old_size": 416,
@@ -13595,7 +13595,7 @@
   {
     "va": 4804192,
     "size": 1700,
-    "name": "fcn.00494e60",
+    "name": "am_Open",
     "extent_history": [
       {
         "old_size": 1712,
@@ -13657,7 +13657,7 @@
   {
     "va": 4807888,
     "size": 497,
-    "name": "fcn.00495cd0",
+    "name": "am_ExecMethod",
     "extent_history": [
       {
         "old_size": 512,
@@ -15092,7 +15092,7 @@
   {
     "va": 4868512,
     "size": 309,
-    "name": "fcn.004a49a0"
+    "name": "amt_EvalDesireStd"
   },
   {
     "va": 4868832,
@@ -15107,12 +15107,12 @@
   {
     "va": 4869680,
     "size": 64,
-    "name": "fcn.004a4e30"
+    "name": "amt_CalcBuildingRepairCost"
   },
   {
     "va": 4869744,
     "size": 718,
-    "name": "fcn.004a4e70",
+    "name": "amt_FindBauplatz",
     "extent_history": [
       {
         "old_size": 720,
@@ -15126,7 +15126,7 @@
   {
     "va": 4870464,
     "size": 480,
-    "name": "fcn.004a5140"
+    "name": "amt_PssblGebaeudeBauen"
   },
   {
     "va": 4870944,
@@ -15159,7 +15159,7 @@
   {
     "va": 4872032,
     "size": 358,
-    "name": "fcn.004a5760"
+    "name": "amt_GetPlayerInventoryInfo"
   },
   {
     "va": 4872400,
@@ -15553,7 +15553,7 @@
   {
     "va": 4891696,
     "size": 328,
-    "name": "fcn.004aa430",
+    "name": "aimp_ExecActivePrivs",
     "extent_history": [
       {
         "old_size": 336,
@@ -15658,7 +15658,7 @@
   {
     "va": 4895424,
     "size": 288,
-    "name": "fcn.004ab2c0"
+    "name": "aip_ExecDunkleEcke"
   },
   {
     "va": 4895712,
@@ -16019,42 +16019,42 @@
   {
     "va": 4907360,
     "size": 288,
-    "name": "fcn.004ae160"
+    "name": "hchk_Buergermeister"
   },
   {
     "va": 4907648,
     "size": 288,
-    "name": "fcn.004ae280"
+    "name": "hchk_Bischof"
   },
   {
     "va": 4907936,
     "size": 608,
-    "name": "fcn.004ae3a0"
+    "name": "hchk_RndGildenmeister"
   },
   {
     "va": 4908544,
     "size": 768,
-    "name": "fcn.004ae600"
+    "name": "hchk_RndAmtstraegerin"
   },
   {
     "va": 4909312,
     "size": 768,
-    "name": "fcn.004ae900"
+    "name": "hchk_RndAmtstraeger"
   },
   {
     "va": 4910080,
     "size": 784,
-    "name": "fcn.004aec00"
+    "name": "hchk_RndAmtsperson"
   },
   {
     "va": 4910864,
     "size": 384,
-    "name": "fcn.004aef10"
+    "name": "hchk_ReichsterEinwohner"
   },
   {
     "va": 4911248,
     "size": 278,
-    "name": "fcn.004af090",
+    "name": "hchk_BestesWirtshaus",
     "extent_history": [
       {
         "old_size": 288,
@@ -16068,17 +16068,17 @@
   {
     "va": 4911536,
     "size": 272,
-    "name": "fcn.004af1b0"
+    "name": "hchk_Geld"
   },
   {
     "va": 4911808,
     "size": 304,
-    "name": "fcn.004af2c0"
+    "name": "hchk_Stadtkasse"
   },
   {
     "va": 4912112,
     "size": 710,
-    "name": "fcn.004af3f0",
+    "name": "hchk_RndKirchenberuf",
     "extent_history": [
       {
         "old_size": 720,
@@ -16092,7 +16092,7 @@
   {
     "va": 4912832,
     "size": 519,
-    "name": "fcn.004af6c0",
+    "name": "hchk_RndReich",
     "extent_history": [
       {
         "old_size": 528,
@@ -16106,12 +16106,12 @@
   {
     "va": 4913360,
     "size": 336,
-    "name": "fcn.004af8d0"
+    "name": "hchk_RndNPCEinwohner"
   },
   {
     "va": 4913696,
     "size": 517,
-    "name": "fcn.004afa20",
+    "name": "hchk_RndHandelsherr",
     "extent_history": [
       {
         "old_size": 528,
@@ -16125,37 +16125,37 @@
   {
     "va": 4914224,
     "size": 416,
-    "name": "fcn.004afc30"
+    "name": "hchk_RndSpieler"
   },
   {
     "va": 4914640,
     "size": 176,
-    "name": "fcn.004afdd0"
+    "name": "hexc_Fest"
   },
   {
     "va": 4914816,
     "size": 161,
-    "name": "fcn.004afe80"
+    "name": "hexc_BelagerungStart"
   },
   {
     "va": 4914992,
     "size": 140,
-    "name": "fcn.004aff30"
+    "name": "hexc_Aufstand"
   },
   {
     "va": 4915136,
     "size": 138,
-    "name": "fcn.004affc0"
+    "name": "hexc_Brand"
   },
   {
     "va": 4915280,
     "size": 138,
-    "name": "fcn.004b0050"
+    "name": "hexc_Wirbelsturm"
   },
   {
     "va": 4915424,
     "size": 438,
-    "name": "fcn.004b00e0",
+    "name": "hexc_Stadtkasse",
     "extent_history": [
       {
         "old_size": 448,
@@ -16169,17 +16169,17 @@
   {
     "va": 4915872,
     "size": 192,
-    "name": "fcn.004b02a0"
+    "name": "hexc_VermoegenSteuer"
   },
   {
     "va": 4916064,
     "size": 320,
-    "name": "fcn.004b0360"
+    "name": "hexc_Vermoegen"
   },
   {
     "va": 4916384,
     "size": 308,
-    "name": "fcn.004b04a0",
+    "name": "hexc_AnsehenBeiAmtstraegern",
     "extent_history": [
       {
         "old_size": 320,
@@ -16193,12 +16193,12 @@
   {
     "va": 4916704,
     "size": 96,
-    "name": "fcn.004b05e0"
+    "name": "hexc_KillPlayer"
   },
   {
     "va": 4916800,
     "size": 666,
-    "name": "fcn.004b0640",
+    "name": "hexc_StrafeHinrichtung",
     "extent_history": [
       {
         "old_size": 672,
@@ -16212,7 +16212,7 @@
   {
     "va": 4917472,
     "size": 111,
-    "name": "fcn.004b08e0",
+    "name": "hexc_StrafeKerker",
     "extent_history": [
       {
         "old_size": 272,
@@ -16226,7 +16226,7 @@
   {
     "va": 4917584,
     "size": 155,
-    "name": "fcn.004b0950",
+    "name": "hexc_AmtstraegerInventarPlus",
     "extent_history": [
       {
         "old_size": null,
@@ -16240,17 +16240,17 @@
   {
     "va": 4917744,
     "size": 352,
-    "name": "fcn.004b09f0"
+    "name": "hexc_Gesetz"
   },
   {
     "va": 4918096,
     "size": 496,
-    "name": "fcn.004b0b50"
+    "name": "hexc_GesetzRel"
   },
   {
     "va": 4918592,
     "size": 645,
-    "name": "fcn.004b0d40",
+    "name": "hexc_Glaubenwechsel",
     "extent_history": [
       {
         "old_size": 656,
@@ -16264,17 +16264,17 @@
   {
     "va": 4919248,
     "size": 135,
-    "name": "fcn.004b0fd0"
+    "name": "hexc_Aufruhr"
   },
   {
     "va": 4919392,
     "size": 384,
-    "name": "fcn.004b1060"
+    "name": "hexc_GildensitzeBrach"
   },
   {
     "va": 4919776,
     "size": 1055,
-    "name": "fcn.004b11e0",
+    "name": "hexc_Nachfrage",
     "extent_history": [
       {
         "old_size": 1280,
@@ -16288,7 +16288,7 @@
   {
     "va": 4920832,
     "size": 213,
-    "name": "fcn.004b1600",
+    "name": "hexc_SoeldnerPluendern",
     "extent_history": [
       {
         "old_size": null,
@@ -16302,12 +16302,12 @@
   {
     "va": 4921056,
     "size": 213,
-    "name": "fcn.004b16e0"
+    "name": "hexc_SoeldnerMarodieren"
   },
   {
     "va": 4921280,
     "size": 190,
-    "name": "fcn.004b17c0",
+    "name": "hexc_FernhandelRaubritter",
     "extent_history": [
       {
         "old_size": 608,
@@ -16363,7 +16363,7 @@
   {
     "va": 4922320,
     "size": 187,
-    "name": "fcn.004b1bd0",
+    "name": "hexc_Pest",
     "extent_history": [
       {
         "old_size": null,
@@ -16377,7 +16377,7 @@
   {
     "va": 4922512,
     "size": 144,
-    "name": "fcn.004b1c90"
+    "name": "hexc_InventarPlus"
   },
   {
     "va": 4922656,
@@ -17540,7 +17540,7 @@
       {
         "old_size": null,
         "new_size": 6,
-        "reason": "mov eax, imm32; ret. Referenced from gm_EntityTurnEventHandlers and d3e_EventHandlerResolver",
+        "reason": "mov eax, imm32; ret. Referenced from rndv_ExFunc and d3e_EventHandlerResolver",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-24T20:59:36.654051+00:00"
       }
@@ -18223,7 +18223,7 @@
   {
     "va": 4981296,
     "size": 174,
-    "name": "fcn.004c0230",
+    "name": "snd_AddToQueue",
     "extent_history": [
       {
         "old_size": 176,
@@ -19539,17 +19539,17 @@
   {
     "va": 5017744,
     "size": 64,
-    "name": "fcn.004c9090"
+    "name": "cm_ExKillStraftat"
   },
   {
     "va": 5017808,
     "size": 61,
-    "name": "fcn.004c90d0"
+    "name": "cm_ExAddBeweis"
   },
   {
     "va": 5017872,
     "size": 96,
-    "name": "fcn.004c9110"
+    "name": "cm_ExKillBeweis"
   },
   {
     "va": 5017968,
@@ -19559,7 +19559,7 @@
   {
     "va": 5018240,
     "size": 190,
-    "name": "fcn.004c9280",
+    "name": "cm_ExStartCutscene",
     "extent_history": [
       {
         "old_size": 384,
@@ -19573,7 +19573,7 @@
   {
     "va": 5018432,
     "size": 111,
-    "name": "fcn.004c9340",
+    "name": "cm_ExAllocCutscene",
     "extent_history": [
       {
         "old_size": null,
@@ -19587,7 +19587,7 @@
   {
     "va": 5018544,
     "size": 70,
-    "name": "fcn.004c93b0",
+    "name": "cm_ExAddPlayerToCutscene",
     "extent_history": [
       {
         "old_size": null,
@@ -19601,7 +19601,7 @@
   {
     "va": 5018624,
     "size": 80,
-    "name": "fcn.004c9400"
+    "name": "cm_ExDelPlayerInCutscene"
   },
   {
     "va": 5018704,
@@ -19690,12 +19690,12 @@
   {
     "va": 5020688,
     "size": 112,
-    "name": "fcn.004c9c10"
+    "name": "cm_ExChrAbort"
   },
   {
     "va": 5020800,
     "size": 128,
-    "name": "fcn.004c9c80"
+    "name": "cm_ExChrSetPos"
   },
   {
     "va": 5020928,
@@ -19724,7 +19724,7 @@
   {
     "va": 5023904,
     "size": 384,
-    "name": "fcn.004ca8a0",
+    "name": "cm_ExChrUseGate",
     "extent_history": [
       {
         "old_size": 512,
@@ -19738,7 +19738,7 @@
   {
     "va": 5024288,
     "size": 117,
-    "name": "fcn.004caa20",
+    "name": "cm_ExChrPlayAni",
     "extent_history": [
       {
         "old_size": null,
@@ -19829,7 +19829,7 @@
   {
     "va": 5027824,
     "size": 82,
-    "name": "fcn.004cb7f0"
+    "name": "cm_ExUpdateSmoke"
   },
   {
     "va": 5027920,
@@ -19867,7 +19867,7 @@
   {
     "va": 5028112,
     "size": 44,
-    "name": "fcn.004cb910"
+    "name": "cm_ExSetGesetz"
   },
   {
     "va": 5028160,
@@ -19892,7 +19892,7 @@
   {
     "va": 5028816,
     "size": 208,
-    "name": "fcn.004cbbd0"
+    "name": "cm_ExChatMessage"
   },
   {
     "va": 5029024,
@@ -19911,7 +19911,7 @@
   {
     "va": 5029872,
     "size": 96,
-    "name": "fcn.004cbff0"
+    "name": "cm_ExChrKillScript"
   },
   {
     "va": 5029968,
@@ -19997,7 +19997,7 @@
   {
     "va": 5032160,
     "size": 61,
-    "name": "fcn.004cc8e0",
+    "name": "cm_ExSimDesaster",
     "extent_history": [
       {
         "old_size": null,
@@ -20025,7 +20025,7 @@
   {
     "va": 5032320,
     "size": 143,
-    "name": "fcn.004cc980",
+    "name": "cm_ExKillCutscene",
     "extent_history": [
       {
         "old_size": null,
@@ -21944,22 +21944,22 @@
   {
     "va": 5132960,
     "size": 32,
-    "name": "fcn.004e52a0"
+    "name": "cut_randseed"
   },
   {
     "va": 5132992,
     "size": 33,
-    "name": "fcn.004e52c0"
+    "name": "cut_getrandseed"
   },
   {
     "va": 5133040,
     "size": 112,
-    "name": "fcn.004e52f0"
+    "name": "cut_rnd"
   },
   {
     "va": 5133152,
     "size": 127,
-    "name": "fcn.004e5360"
+    "name": "cut_rndfloat"
   },
   {
     "va": 5133280,
@@ -22057,7 +22057,7 @@
   {
     "va": 5136768,
     "size": 465,
-    "name": "fcn.004e6180",
+    "name": "amt_RequestBewerbung",
     "extent_history": [
       {
         "old_size": 480,
@@ -22071,7 +22071,7 @@
   {
     "va": 5137248,
     "size": 205,
-    "name": "fcn.004e6360",
+    "name": "amt_ChkAmtsbewerbung",
     "extent_history": [
       {
         "old_size": 208,
@@ -22085,7 +22085,7 @@
   {
     "va": 5137456,
     "size": 425,
-    "name": "fcn.004e6430",
+    "name": "amt_ExecBewerbung",
     "extent_history": [
       {
         "old_size": 432,
@@ -22104,22 +22104,22 @@
   {
     "va": 5137920,
     "size": 80,
-    "name": "fcn.004e6600"
+    "name": "amt_RequestKickAmtstraeger"
   },
   {
     "va": 5138000,
     "size": 48,
-    "name": "fcn.004e6650"
+    "name": "amt_RequestSetNewAmtstraeger"
   },
   {
     "va": 5138048,
     "size": 144,
-    "name": "fcn.004e6680"
+    "name": "amt_RequestSetAmtInst"
   },
   {
     "va": 5138192,
     "size": 144,
-    "name": "fcn.004e6710"
+    "name": "amt_ChkSetAmtInst"
   },
   {
     "va": 5138336,
@@ -22139,12 +22139,12 @@
   {
     "va": 5139360,
     "size": 176,
-    "name": "fcn.004e6ba0"
+    "name": "amt_RequestSwapAemter"
   },
   {
     "va": 5139536,
     "size": 304,
-    "name": "fcn.004e6c50"
+    "name": "amt_ExSwapAemter"
   },
   {
     "va": 5139840,
@@ -22159,17 +22159,17 @@
   {
     "va": 5140160,
     "size": 80,
-    "name": "fcn.004e6ec0"
+    "name": "amt_GetAmtInstByType"
   },
   {
     "va": 5140240,
     "size": 32,
-    "name": "fcn.004e6f10"
+    "name": "amt_GetAmtClassByType"
   },
   {
     "va": 5140272,
     "size": 68,
-    "name": "fcn.004e6f30",
+    "name": "amt_GetAmtInstById",
     "extent_history": [
       {
         "old_size": 80,
@@ -22183,7 +22183,7 @@
   {
     "va": 5140352,
     "size": 52,
-    "name": "fcn.004e6f80",
+    "name": "amt_GetAmtProtByAmtType",
     "extent_history": [
       {
         "old_size": 64,
@@ -25210,7 +25210,7 @@
   {
     "va": 5242048,
     "size": 451,
-    "name": "fcn.004ffcc0",
+    "name": "gm_fn_Objekt",
     "extent_history": [
       {
         "old_size": 464,
@@ -25224,7 +25224,7 @@
   {
     "va": 5242512,
     "size": 304,
-    "name": "fcn.004ffe90"
+    "name": "gm_ff_Objekt"
   },
   {
     "va": 5242816,
@@ -27084,22 +27084,22 @@
   {
     "va": 5325712,
     "size": 109,
-    "name": "fcn.00514390"
+    "name": "io_GetDigitString"
   },
   {
     "va": 5325824,
     "size": 2752,
-    "name": "fcn.00514400"
+    "name": "io_SpielerName"
   },
   {
     "va": 5328576,
     "size": 2768,
-    "name": "fcn.00514ec0"
+    "name": "io_SpielerNameMitUmbruch"
   },
   {
     "va": 5331344,
     "size": 7527,
-    "name": "fcn.00515990",
+    "name": "io_Text",
     "extent_history": [
       {
         "old_size": 7536,
@@ -27113,7 +27113,7 @@
   {
     "va": 5338880,
     "size": 6455,
-    "name": "fcn.00517700",
+    "name": "io_sprintf",
     "extent_history": [
       {
         "old_size": 6464,
@@ -27160,7 +27160,7 @@
   {
     "va": 5346544,
     "size": 1340,
-    "name": "fcn.005194f0",
+    "name": "ls_SaveHeader",
     "extent_history": [
       {
         "old_size": 1344,
@@ -27189,7 +27189,7 @@
   {
     "va": 5348384,
     "size": 304,
-    "name": "fcn.00519c20"
+    "name": "ls_SaveObjects"
   },
   {
     "va": 5348688,
@@ -27342,7 +27342,7 @@
   {
     "va": 5358368,
     "size": 342,
-    "name": "fcn.0051c320",
+    "name": "ls_SaveCuts",
     "extent_history": [
       {
         "old_size": 352,
@@ -27356,7 +27356,7 @@
   {
     "va": 5358720,
     "size": 261,
-    "name": "fcn.0051c480",
+    "name": "ls_SaveHistory",
     "extent_history": [
       {
         "old_size": 272,
@@ -27398,12 +27398,12 @@
   {
     "va": 5359952,
     "size": 37,
-    "name": "fcn.0051c950"
+    "name": "ls_memread"
   },
   {
     "va": 5360000,
     "size": 1421,
-    "name": "fcn.0051c980",
+    "name": "ls_LoadGame",
     "extent_history": [
       {
         "old_size": 1424,
@@ -27417,7 +27417,7 @@
   {
     "va": 5361424,
     "size": 995,
-    "name": "fcn.0051cf10",
+    "name": "ls_LoadHeader",
     "extent_history": [
       {
         "old_size": 1008,
@@ -27436,7 +27436,7 @@
   {
     "va": 5362688,
     "size": 282,
-    "name": "fcn.0051d400",
+    "name": "ls_LoadObjects",
     "extent_history": [
       {
         "old_size": 288,
@@ -27614,7 +27614,7 @@
   {
     "va": 5374000,
     "size": 498,
-    "name": "fcn.00520030",
+    "name": "ls_LoadCuts",
     "extent_history": [
       {
         "old_size": 512,
@@ -27628,7 +27628,7 @@
   {
     "va": 5374512,
     "size": 263,
-    "name": "fcn.00520230",
+    "name": "ls_LoadHistory",
     "extent_history": [
       {
         "old_size": 272,
@@ -27723,22 +27723,22 @@
   {
     "va": 5377984,
     "size": 80,
-    "name": "fcn.00520fc0"
+    "name": "sv_CompareSpielerAps"
   },
   {
     "va": 5378064,
     "size": 96,
-    "name": "fcn.00521010"
+    "name": "sv_MeisterAktiv"
   },
   {
     "va": 5378160,
     "size": 96,
-    "name": "fcn.00521070"
+    "name": "sv_CompareSpielerWaehrung"
   },
   {
     "va": 5378256,
     "size": 161,
-    "name": "fcn.005210d0",
+    "name": "sv_CompareInventarBarvermoegen",
     "extent_history": [
       {
         "old_size": 176,
@@ -27752,7 +27752,7 @@
   {
     "va": 5378432,
     "size": 697,
-    "name": "d2_ShowModalMessageBox",
+    "name": "sv_MessageBox",
     "extent_history": [
       {
         "old_size": 704,
@@ -27766,7 +27766,7 @@
   {
     "va": 5379136,
     "size": 644,
-    "name": "d2_ShowGreenMessageBox",
+    "name": "sv_MessageBoxGreen",
     "extent_history": [
       {
         "old_size": 656,
@@ -27780,7 +27780,7 @@
   {
     "va": 5379792,
     "size": 607,
-    "name": "fcn.005216d0",
+    "name": "sv_MessageBoxMaster",
     "extent_history": [
       {
         "old_size": 608,
@@ -27794,7 +27794,7 @@
   {
     "va": 5380400,
     "size": 83,
-    "name": "fcn.00521930"
+    "name": "sv_AlertBox"
   },
   {
     "va": 5380496,
@@ -27827,12 +27827,12 @@
   {
     "va": 5381200,
     "size": 607,
-    "name": "fcn.00521c50"
+    "name": "sv_HandleLoadingProgress"
   },
   {
     "va": 5381808,
     "size": 464,
-    "name": "fcn.00521eb0"
+    "name": "sv_OpenPanel"
   },
   {
     "va": 5382272,
@@ -28556,7 +28556,7 @@
   {
     "va": 5436304,
     "size": 452,
-    "name": "fcn.0052f390",
+    "name": "sv_OpenBook",
     "extent_history": [
       {
         "old_size": 464,
@@ -28570,7 +28570,7 @@
   {
     "va": 5436768,
     "size": 208,
-    "name": "fcn.0052f560"
+    "name": "sv_CloseBook"
   },
   {
     "va": 5436976,
@@ -28580,22 +28580,22 @@
   {
     "va": 5437248,
     "size": 736,
-    "name": "fcn.0052f740"
+    "name": "sv_ChangeBookPage"
   },
   {
     "va": 5437984,
     "size": 16,
-    "name": "fcn.0052fa20"
+    "name": "sv_NextBookPage"
   },
   {
     "va": 5438000,
     "size": 16,
-    "name": "fcn.0052fa30"
+    "name": "sv_PrevBookPage"
   },
   {
     "va": 5438016,
     "size": 125,
-    "name": "fcn.0052fa40",
+    "name": "sv_OpenScrollPerga",
     "extent_history": [
       {
         "old_size": 128,
@@ -28609,12 +28609,12 @@
   {
     "va": 5438144,
     "size": 50,
-    "name": "fcn.0052fac0"
+    "name": "sv_CloseScrollPerga"
   },
   {
     "va": 5438208,
     "size": 119,
-    "name": "fcn.0052fb00"
+    "name": "sv_UpdateScrollPerga"
   },
   {
     "va": 5438336,
@@ -29280,7 +29280,7 @@
   {
     "va": 5494880,
     "size": 48,
-    "name": "fcn.0053d860"
+    "name": "he_Register"
   },
   {
     "va": 5494928,
@@ -29699,7 +29699,7 @@
   {
     "va": 5514048,
     "size": 897,
-    "name": "fcn.00542340",
+    "name": "he_RunStammtisch",
     "extent_history": [
       {
         "old_size": 912,
@@ -29746,7 +29746,7 @@
   {
     "va": 5516704,
     "size": 1209,
-    "name": "fcn.00542da0",
+    "name": "he_RunProzess",
     "extent_history": [
       {
         "old_size": null,
@@ -29817,7 +29817,7 @@
   {
     "va": 5520656,
     "size": 1455,
-    "name": "he_RunInvitation",
+    "name": "he_RunFestMsg",
     "extent_history": [
       {
         "old_size": 2160,
@@ -29878,7 +29878,7 @@
   {
     "va": 5524112,
     "size": 3480,
-    "name": "fcn.00544a90",
+    "name": "he_RunWerbung",
     "extent_history": [
       {
         "old_size": 3488,
@@ -29902,7 +29902,7 @@
   {
     "va": 5527744,
     "size": 462,
-    "name": "fcn.005458c0",
+    "name": "he_AllocStreife",
     "extent_history": [
       {
         "old_size": 2704,
@@ -29916,7 +29916,7 @@
   {
     "va": 5528208,
     "size": 2230,
-    "name": "fcn.00545a90",
+    "name": "he_RunStreife",
     "extent_history": [
       {
         "old_size": null,
@@ -30039,7 +30039,7 @@
   {
     "va": 5538272,
     "size": 373,
-    "name": "fcn.005481e0"
+    "name": "he_RunRandomGeselle"
   },
   {
     "va": 5538656,
@@ -30359,7 +30359,7 @@
   {
     "va": 5545200,
     "size": 575,
-    "name": "fcn.00549cf0",
+    "name": "he_RunTalentSpieler",
     "extent_history": [
       {
         "old_size": 576,
@@ -30392,7 +30392,7 @@
   {
     "va": 5546608,
     "size": 1740,
-    "name": "fcn.0054a270",
+    "name": "he_RunEvtPest",
     "extent_history": [
       {
         "old_size": 1744,
@@ -30439,7 +30439,7 @@
   {
     "va": 5550256,
     "size": 773,
-    "name": "he_RunSchutzgeldDialog",
+    "name": "he_RunSchutzgeldMsg",
     "extent_history": [
       {
         "old_size": null,
@@ -30576,7 +30576,7 @@
   {
     "va": 5557920,
     "size": 1336,
-    "name": "fcn.0054cea0",
+    "name": "he_RunTitelVergabe",
     "extent_history": [
       {
         "old_size": null,
@@ -30600,7 +30600,7 @@
   {
     "va": 5559472,
     "size": 1317,
-    "name": "fcn.0054d4b0",
+    "name": "he_RunSimWirtshaus",
     "extent_history": [
       {
         "old_size": 1328,
@@ -30619,7 +30619,7 @@
   {
     "va": 5560864,
     "size": 582,
-    "name": "fcn.0054da20",
+    "name": "he_RunTalentStufe",
     "extent_history": [
       {
         "old_size": 592,
@@ -30638,7 +30638,7 @@
   {
     "va": 5561552,
     "size": 984,
-    "name": "fcn.0054dcd0",
+    "name": "he_RunBarde",
     "extent_history": [
       {
         "old_size": 992,
@@ -30671,7 +30671,7 @@
   {
     "va": 5564864,
     "size": 275,
-    "name": "fcn.0054e9c0",
+    "name": "he_AllocGeliebte",
     "extent_history": [
       {
         "old_size": null,
@@ -30718,7 +30718,7 @@
   {
     "va": 5566912,
     "size": 484,
-    "name": "fcn.0054f1c0",
+    "name": "he_AllocDunkleEcke",
     "extent_history": [
       {
         "old_size": 496,
@@ -30771,7 +30771,7 @@
   {
     "va": 5570928,
     "size": 332,
-    "name": "fcn.00550170"
+    "name": "he_RunPotionUnkendunk"
   },
   {
     "va": 5571264,
@@ -30832,12 +30832,12 @@
   {
     "va": 5573696,
     "size": 357,
-    "name": "fcn.00550c40"
+    "name": "he_AllocSensenmann"
   },
   {
     "va": 5574064,
     "size": 826,
-    "name": "fcn.00550db0",
+    "name": "he_RunSensenmann",
     "extent_history": [
       {
         "old_size": 832,
@@ -30865,7 +30865,7 @@
   {
     "va": 5574960,
     "size": 978,
-    "name": "fcn.00551130",
+    "name": "he_RunBroadcast",
     "extent_history": [
       {
         "old_size": null,
@@ -31165,7 +31165,7 @@
   {
     "va": 5588336,
     "size": 1272,
-    "name": "fcn.00554570",
+    "name": "he_RunArbeiterEinstellen",
     "extent_history": [
       {
         "old_size": null,
@@ -31191,7 +31191,7 @@
   {
     "va": 5589680,
     "size": 1104,
-    "name": "fcn.00554ab0"
+    "name": "he_RunMeisterEinstellen"
   },
   {
     "va": 5590784,
@@ -31300,7 +31300,7 @@
   {
     "va": 5599520,
     "size": 656,
-    "name": "fcn.00557120",
+    "name": "he_RunReparatur",
     "extent_history": [
       {
         "old_size": null,
@@ -31328,7 +31328,7 @@
   {
     "va": 5600224,
     "size": 1800,
-    "name": "fcn.005573e0",
+    "name": "he_RunMessageBox",
     "extent_history": [
       {
         "old_size": null,
@@ -31399,7 +31399,7 @@
   {
     "va": 5605280,
     "size": 872,
-    "name": "fcn.005587a0",
+    "name": "he_RunGetierFangen",
     "extent_history": [
       {
         "old_size": null,
@@ -31418,7 +31418,7 @@
   {
     "va": 5606544,
     "size": 928,
-    "name": "fcn.00558c90"
+    "name": "he_RunSpielerTrainieren"
   },
   {
     "va": 5607472,
@@ -31433,7 +31433,7 @@
   {
     "va": 5607616,
     "size": 160,
-    "name": "fcn.005590c0",
+    "name": "he_AllocSabotage",
     "extent_history": [
       {
         "old_size": 3760,
@@ -31461,7 +31461,7 @@
   {
     "va": 5611376,
     "size": 780,
-    "name": "fcn.00559f70",
+    "name": "he_AllocSpionage",
     "extent_history": [
       {
         "old_size": 784,
@@ -31489,7 +31489,7 @@
   {
     "va": 5613632,
     "size": 320,
-    "name": "fcn.0055a840"
+    "name": "he_AllocPruegel"
   },
   {
     "va": 5613952,
@@ -31508,7 +31508,7 @@
   {
     "va": 5616064,
     "size": 464,
-    "name": "fcn.0055b1c0"
+    "name": "he_AllocGebVerkaufen"
   },
   {
     "va": 5616528,
@@ -31541,7 +31541,7 @@
   {
     "va": 5617536,
     "size": 484,
-    "name": "fcn.0055b780",
+    "name": "he_RunGebRenovieren",
     "extent_history": [
       {
         "old_size": null,
@@ -31569,7 +31569,7 @@
   {
     "va": 5618304,
     "size": 463,
-    "name": "fcn.0055ba80",
+    "name": "he_RunGebUpgraden",
     "extent_history": [
       {
         "old_size": null,
@@ -31625,7 +31625,7 @@
   {
     "va": 5619664,
     "size": 464,
-    "name": "fcn.0055bfd0",
+    "name": "he_RunGebAbreissen",
     "extent_history": [
       {
         "old_size": 592,
@@ -31686,7 +31686,7 @@
   {
     "va": 5623120,
     "size": 272,
-    "name": "fcn.0055cd50"
+    "name": "he_RunMeisterPruefung"
   },
   {
     "va": 5623392,
@@ -31696,17 +31696,17 @@
   {
     "va": 5623440,
     "size": 496,
-    "name": "fcn.0055ce90"
+    "name": "he_RunMeisterPruefungMsg"
   },
   {
     "va": 5623936,
     "size": 92,
-    "name": "fcn.0055d080"
+    "name": "he_AllocMeisterBestanden"
   },
   {
     "va": 5624032,
     "size": 1200,
-    "name": "fcn.0055d0e0"
+    "name": "he_RunMeisterBestanden"
   },
   {
     "va": 5625232,
@@ -31744,7 +31744,7 @@
   {
     "va": 5625920,
     "size": 1560,
-    "name": "fcn.0055d840",
+    "name": "he_RunErnten",
     "extent_history": [
       {
         "old_size": 1568,
@@ -31758,7 +31758,7 @@
   {
     "va": 5627488,
     "size": 392,
-    "name": "fcn.0055de60",
+    "name": "he_RunEntlassen",
     "extent_history": [
       {
         "old_size": 400,
@@ -31805,12 +31805,12 @@
   {
     "va": 5629008,
     "size": 544,
-    "name": "fcn.0055e450"
+    "name": "he_RunPersonalKuendigen"
   },
   {
     "va": 5629552,
     "size": 496,
-    "name": "fcn.0055e670"
+    "name": "he_RunPersonalStehlen"
   },
   {
     "va": 5630048,
@@ -31937,7 +31937,7 @@
   {
     "va": 5632688,
     "size": 2648,
-    "name": "fcn.0055f2b0",
+    "name": "he_RunSimPersonal",
     "extent_history": [
       {
         "old_size": 2656,
@@ -32008,7 +32008,7 @@
   {
     "va": 5642080,
     "size": 1248,
-    "name": "fcn.00561760",
+    "name": "he_RunLoesegeld",
     "extent_history": [
       {
         "old_size": 1376,
@@ -32098,7 +32098,7 @@
   {
     "va": 5654400,
     "size": 892,
-    "name": "fcn.00564780",
+    "name": "he_RunEvtGrossBrand",
     "extent_history": [
       {
         "old_size": 896,
@@ -32126,7 +32126,7 @@
   {
     "va": 5655632,
     "size": 2304,
-    "name": "fcn.00564c50"
+    "name": "he_RunEvtBrand"
   },
   {
     "va": 5657936,
@@ -32213,7 +32213,7 @@
   {
     "va": 5662224,
     "size": 1208,
-    "name": "fcn.00566610",
+    "name": "he_RunNachtwaechter",
     "extent_history": [
       {
         "old_size": 1216,
@@ -32274,7 +32274,7 @@
   {
     "va": 5667920,
     "size": 193,
-    "name": "fcn.00567c50"
+    "name": "he_AllocHelpSupervisor"
   },
   {
     "va": 5668128,
@@ -32426,7 +32426,7 @@
   {
     "va": 5678096,
     "size": 496,
-    "name": "fcn.0056a410",
+    "name": "he_RunVorkommenSuchen",
     "extent_history": [
       {
         "old_size": 608,

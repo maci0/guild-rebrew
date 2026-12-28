@@ -83,9 +83,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | call |  | Find stores | The pass starts for one graveyard Meister. | `flag8 = 0`<br>`flag10 = 0`<br>`log = 0`<br>`ctx_want = 0`<br>`action_4 = 0`<br>`action_8c = 0`<br>`trade_ran = 0` | `gm_QueryEntities` | `0x00483480` |
+| 0 | Not running | call |  | Find stores | The pass starts for one graveyard Meister. | `flag8 = 0`<br>`flag10 = 0`<br>`log = 0`<br>`ctx_want = 0`<br>`action_4 = 0`<br>`action_8c = 0`<br>`trade_ran = 0` | `gm_ff_Objekt` | `0x00483480` |
 | 1 | Find stores | automatic | `!stores_found` | Not running | The production list or the craft store is missing. The function returns without doing anything. |  |  | `0x004834b3` |
-| 2 | Find stores | automatic |  | Upkeep done | Both stores exist, so the plan table is built and upkeep runs. |  | `ai_CollectBuildingGoodsPlan` `ai_TryHireWorker` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` `ai_FlagWorkerTrainingNeeded` `ai_SendAction0x8f` `ai_ClearWorkerAiFlag` | `0x004834e3` |
+| 2 | Find stores | automatic |  | Upkeep done | Both stores exist, so the plan table is built and upkeep runs. |  | `ai_CollectBuildingGoodsPlan` `ai_TryHireWorker` `ai_MeisterLagerBauen` `ai_RequestAusbauUpgrade` `ai_MeisterUpgrades` `ai_FlagWorkerTrainingNeeded` `ai_SendAction0x8f` `ai_ClearWorkerAiFlag` | `0x004834e3` |
 | 3 | Upkeep done | step |  | Check the hour | The game hour is read to decide whether the product is kept. |  |  | `0x00483518` |
 | 4 | Check the hour | automatic | `hour != 8 && hour != 13` | Try remembered product | Any hour other than 8 and 13: the hour latch is cleared and the remembered product is tried first. | `latch_100 = 0` |  | `0x00483535` |
 | 5 | Check the hour | automatic | `!latch_100` | Human owner | First pass in hour 8 or 13: the remembered product is forgotten and the latch is set, so a fresh choice is made. | `f_1bc = 0`<br>`latch_100 = 1` |  | `0x00483642` |
@@ -113,7 +113,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_PlanMasterProduction(meister) | ai_EvaluateMeister evaluates a graveyard Meister. |
+| `call` | ai_PlanMasterProduction(meister) | ai_CalcMeister evaluates a graveyard Meister. |
 | `step` | next phase | The function moves on to its next phase. |
 
 ## Variables

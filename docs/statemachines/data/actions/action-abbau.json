@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found ware +0xac in the source object +0xbc."
+      "doc": "gm_ff_Objekt found ware +0xac in the source object +0xbc."
     },
     {
       "name": "work_left",
@@ -163,7 +163,7 @@
         "exhausted_msg = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
         "he_FreeAction"

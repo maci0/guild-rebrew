@@ -59,7 +59,7 @@ stateDiagram-v2
 | 2 | 1 Evening: send workers home | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x3a is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `0x00567fc4` |
 | 4 | 0 Morning: send workers to work | tick | `hour >= open_hour` | 1 Evening: send workers home | The shops open, and every worker not yet there is put straight at the workplace entrance. Applies to every worker without flag 0x1000 whose return target differs from the current place; each is placed at dummy_EINGANG of the workplace and flagged. due = today at the closing hour, action_state = 1, +0xac = 0. | `rechecks += walk_started`<br>`all_at_work = 1` | `he_GetEntityReturnTarget` `cm_RequestCancelEntityEvent` `cm_RequestChrMoveToUniverse` `cm_RequestChrWalkToDummy` `sim_SetSyncParams` | `0x0056795d` |
-| 5 | 0 Morning: send workers to work | tick | `walk_started` | 0 Morning: send workers to work | Before opening: the scan stops after the first worker it sends walking ("Go to work"). That needs hour < open_hour - 1, a workplace not owned by a human player (slot kind not 6 or 7), fewer than 0x20 characters from ch_CountCharacters(0, 0) and workplace and the building the worker is in closer than the float at 0x665ec4. due = now + 5 minutes. | `rechecks++` | `he_GetEntityReturnTarget` `ch_StartMovement` `gm_AddTime` | `0x00567834` |
+| 5 | 0 Morning: send workers to work | tick | `walk_started` | 0 Morning: send workers to work | Before opening: the scan stops after the first worker it sends walking ("Go to work"). That needs hour < open_hour - 1, a workplace not owned by a human player (slot kind not 6 or 7), fewer than 0x20 characters from ch_GetCharacterCount(0, 0) and workplace and the building the worker is in closer than the float at 0x665ec4. due = now + 5 minutes. | `rechecks++` | `he_GetEntityReturnTarget` `ch_StartMovement` `gm_AddTime` | `0x00567834` |
 | 6 | 0 Morning: send workers to work | tick | `early_place` | 0 Morning: send workers to work | Before opening, a worker whose workplace is accepted by gm_CheckEntityType or has no 3D object is put straight at dummy_EINGANG of the workplace and flagged 0x1000. Nobody walks, so the due time stays and the handler runs again on the next pass. |  | `he_GetEntityReturnTarget` `gm_CheckEntityType` `cm_RequestCancelEntityEvent` `cm_RequestChrMoveToUniverse` `cm_RequestChrWalkToDummy` | `0x005677b0` |
 | 7 | 0 Morning: send workers to work | tick |  | 0 Morning: send workers to work | Nothing to move and not yet opening time. The due time is left unchanged, so the handler runs again on the next he_RunDueActions pass. |  |  | `0x00567860` |
 | 8 | 1 Evening: send workers home | tick | `mode_bit7` | Record freed | The client mode flag with bit 7 is set; in that mode the evening phase is skipped and the routine ends. What the mode stands for is unknown. |  | `he_FreeAction` | `0x00567980` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `create` | he_StartSimPersonal() | Create handler. |
-| `tick` | he_RunDailyRoutine() | One dispatch from he_RunDueActions. |
+| `tick` | he_RunSimPersonal() | One dispatch from he_RunDueActions. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework writes action_state = -2. |
 
 ## Variables
@@ -95,7 +95,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDailyRoutine` | native disassembly | EXACT | GOLDTL `0x00567590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunSimPersonal` | native disassembly | EXACT | GOLDTL `0x00567590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_StartSimPersonal` | C source | EXACT | GOLDTL `0x00566fa0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 

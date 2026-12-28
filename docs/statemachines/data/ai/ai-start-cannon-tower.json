@@ -225,7 +225,7 @@
       "from": "c-building",
       "to": "c-object",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_StartFilteredEntitySearch"
       ],
       "src": "ai_StartCannonTower:23",

@@ -1,44 +1,44 @@
 [
   {
     "functions": [
-      "FadeMasterVolume",
+      "msx_Fade",
       "FindFreeTrack",
-      "FindTrackByName",
-      "SetMasterVolume",
-      "SetTrackPath",
+      "msx_FindTrack",
+      "msx_SetMasterVolume",
+      "msx_SetRootPath",
       "SetTrackVolume",
       "StopTrackByName",
       "msx_FindActiveTrack",
-      "msx_InitDrivers",
+      "msx_Init",
       "msx_IsStreamIdle",
-      "msx_RunTrackThread",
-      "msx_SetAmbientVolume",
-      "msx_SetFadeDuration",
-      "msx_SetTrackVolume",
-      "msx_ShutdownDrivers",
-      "msx_StartAmbientTrack",
-      "msx_StartTrack",
-      "msx_StartTrackFade",
-      "msx_StartTrackInternal",
-      "msx_StopAmbientTrack",
-      "msx_StopTrack",
-      "msx_UpdateTracks"
+      "msx_ThreadFunc",
+      "msx_SetAmbientMasterVolume",
+      "msx_SetFadeMsTime",
+      "msx_SetTrackVolumeByHandle",
+      "msx_Exit",
+      "msx_PlayAmbient",
+      "msx_PlayTrackByName",
+      "msx_FadeTrack",
+      "msx_PlayTrackByHandle",
+      "msx_StopAmbient",
+      "msx_StopTrackByHandle",
+      "msx_PositionTracker"
     ],
     "verdict": "machine",
     "machine": "music-track-channel"
   },
   {
-    "functions": ["msx_CloseAllStreams"],
+    "functions": ["sfx_CloseAllStreams"],
     "verdict": "part-of",
     "machine": "msx-stream-handle"
   },
   {
-    "functions": ["msx_CloseAllWaveDrivers"],
+    "functions": ["sfx_CloseAllDigOutputs"],
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },
   {
-    "functions": ["msx_CloseStream"],
+    "functions": ["sfx_CloseStream"],
     "verdict": "part-of",
     "machine": "msx-stream-handle"
   },
@@ -48,12 +48,12 @@
     "machine": "msx-stream-handle"
   },
   {
-    "functions": ["msx_EndSample"],
+    "functions": ["sfx_EndSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "functions": ["msx_OpenStream"],
+    "functions": ["sfx_OpenStream"],
     "verdict": "machine",
     "machine": "msx-stream-handle"
   },
@@ -73,22 +73,17 @@
     "machine": "music-location-track-start"
   },
   {
-    "functions": ["msx_StartSample"],
+    "functions": ["sfx_StartSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "functions": ["msx_StartSamplePlayback"],
-    "verdict": "part-of",
-    "machine": "msx-sample-handle"
-  },
-  {
-    "functions": ["msx_StartStream"],
+    "functions": ["sfx_StartStream"],
     "verdict": "part-of",
     "machine": "msx-stream-handle"
   },
   {
-    "functions": ["sb_CheckVoicePlaying"],
+    "functions": ["sb_IsSamplePlaying"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
@@ -98,7 +93,7 @@
     "machine": "voice-playback"
   },
   {
-    "functions": ["sb_ResumeOrStartVoice"],
+    "functions": ["sb_Resume"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
@@ -108,32 +103,32 @@
     "machine": "voice-playback"
   },
   {
-    "functions": ["sb_SetVoiceLoopCount"],
+    "functions": ["sb_SetLoopCount"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "functions": ["sb_SetVoicePan"],
+    "functions": ["sb_SetPan"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "functions": ["sb_SetVoiceVolume"],
+    "functions": ["sb_SetVolume"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "functions": ["sb_StartVoice"],
+    "functions": ["sb_Play"],
     "verdict": "machine",
     "machine": "voice-start"
   },
   {
-    "functions": ["sb_StopVoice"],
+    "functions": ["sb_Stop"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "functions": ["sb_UpdateVoices"],
+    "functions": ["sb_SampleWatcher"],
     "verdict": "machine",
     "machine": "voice-playback"
   },
@@ -168,58 +163,58 @@
     "machine": "music-group-score"
   },
   {
-    "functions": ["msx_InitAIL"],
+    "functions": ["sfx_Init"],
     "verdict": "machine",
     "machine": "msx-ail-lifecycle"
   },
   {
-    "functions": ["msx_ShutdownAIL"],
+    "functions": ["sfx_Exit"],
     "verdict": "part-of",
     "machine": "msx-ail-lifecycle"
   },
   {
-    "functions": ["msx_OpenDigOutput"],
+    "functions": ["sfx_OpenDigOutput"],
     "verdict": "machine",
     "machine": "msx-wave-driver",
     "reason": "Primary source of msx-wave-driver."
   },
   {
-    "functions": ["msx_ReleaseWaveDriver"],
+    "functions": ["sfx_CloseDigOutput"],
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },
   {
-    "functions": ["msx_ReleaseDigitalHandle"],
+    "functions": ["sfx_TempReleaseDigOutput"],
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },
   {
-    "functions": ["msx_ReacquireWaveDriver"],
+    "functions": ["sfx_ReacquireDigOutput"],
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },
   {
-    "functions": ["msx_AllocateSampleHandle", "msx_GetSampleHandleLimit", "msx_SetSampleHandleLimit"],
+    "functions": ["sfx_CreateSample", "msx_GetSampleHandleLimit", "msx_SetSampleHandleLimit"],
     "verdict": "machine",
     "machine": "msx-sample-handle"
   },
   {
-    "functions": ["msx_ReleaseSampleHandle"],
+    "functions": ["sfx_DestroySample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "functions": ["msx_StopSample"],
+    "functions": ["sfx_StopSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "functions": ["msx_ResumeSample"],
+    "functions": ["sfx_ResumeSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "functions": ["sb_AllocVoice"],
+    "functions": ["sb_GetFreePlaybackHandle"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },

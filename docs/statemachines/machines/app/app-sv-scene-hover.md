@@ -56,14 +56,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `!cursor_busy && (!in_view \|\| kind == 0)` | Nothing hovered | The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip. | `cursor = 0` | `d3_FindSceneObjectAtScreenPoint` `d2_ClearAnimationSlot` | `0x0052fecd` |
+| 0 | any state | frame | `!cursor_busy && (!in_view \|\| kind == 0)` | Nothing hovered | The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip. | `cursor = 0` | `d3_GetObject` `d2_ClearAnimationSlot` | `0x0052fecd` |
 | 1 | any state | frame | `!cursor_busy && pick_on && kind == 1 && usable` | Objekt hovered | The player can enter or use the item. The tooltip adds the hint text txt_TextEntries[0x83] and the cursor changes to the use shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530193` |
 | 2 | any state | frame | `!cursor_busy && pick_on && kind == 1` | Objekt hovered | An item the player can only look at or pick as a target; the cursor takes the item shape. | `cursor = 0x16` | `gm_GetEntityUiFlags` | `0x005301bd` |
 | 3 | any state | frame | `!cursor_busy && pick_on && kind == 2 && usable` | Gebaeude hovered | The hovered building is the selected one and may be entered, so the cursor shows the enter shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530214` |
 | 4 | any state | frame | `!cursor_busy && pick_on && kind == 2` | Gebaeude hovered | A building the player can select but not enter right now. | `cursor = 0` | `gm_GetEntityUiFlags` | `0x00530073` |
-| 5 | any state | frame | `!cursor_busy && pick_on && kind == 3 && patrol_target` | Character hovered | A person of role 0x1c that the player may act on: the tooltip switches to text 0x414c and the cursor to shape 0x2e. Role 0x1c is the job Gatherer (text 0x229 in the game's text data), the apprentice job (prototype byte +0x230) of Graveyard, God's Acre and Churchyard in A_Geb.dat. | `cursor = 0x2e` | `gm_GetEntityUiFlags` `gm_FormatEntityTitleAndName` `io_FormatTextBuffer` | `0x00530047` |
-| 6 | any state | frame | `!cursor_busy && pick_on && kind == 3` | Character hovered | A person the player can click to select or address. | `cursor = 0` | `gm_GetEntityUiFlags` `gm_FormatEntityTitleAndName` | `0x0052ffd2` |
-| 7 | any state | frame | `!cursor_busy && pick_on && kind == 4 && is_door && usable` | Other scene object hovered | A door or gate the player may walk through; the tooltip names the building or room behind it. | `cursor = 0x0b` | `gm_QueryEntities` `gm_GetEntityUiFlags` | `0x005303d0` |
+| 5 | any state | frame | `!cursor_busy && pick_on && kind == 3 && patrol_target` | Character hovered | A person of role 0x1c that the player may act on: the tooltip switches to text 0x414c and the cursor to shape 0x2e. Role 0x1c is the job Gatherer (text 0x229 in the game's text data), the apprentice job (prototype byte +0x230) of Graveyard, God's Acre and Churchyard in A_Geb.dat. | `cursor = 0x2e` | `gm_GetEntityUiFlags` `io_SpielerName` `io_sprintf` | `0x00530047` |
+| 6 | any state | frame | `!cursor_busy && pick_on && kind == 3` | Character hovered | A person the player can click to select or address. | `cursor = 0` | `gm_GetEntityUiFlags` `io_SpielerName` | `0x0052ffd2` |
+| 7 | any state | frame | `!cursor_busy && pick_on && kind == 4 && is_door && usable` | Other scene object hovered | A door or gate the player may walk through; the tooltip names the building or room behind it. | `cursor = 0x0b` | `gm_ff_Objekt` `gm_GetEntityUiFlags` | `0x005303d0` |
 | 8 | any state | frame | `!cursor_busy && pick_on && kind == 4` | Other scene object hovered | A door the player may not use, or a hotspot that brings its own tooltip and cursor. | `cursor = 0` |  | `0x00530494` |
 | 9 | Nothing hovered | frame |  | Nothing hovered | A fixed cursor is active or picking is off; the hover state is left as it is. |  |  | `0x0052fdfd` |
 | 10 | Objekt hovered | frame |  | Objekt hovered | A fixed cursor is active or picking is off; the hover state is left as it is. |  |  | `0x0052ff40` |
@@ -103,8 +103,8 @@ stateDiagram-v2
 ## Notes
 
 - Read from the GoldTL bytes at 0x52fde0. The native control flow agrees with the C source.
-- The pick tries object class mask 0x20 first and 0x40 second (d3_FindSceneObjectAtScreenPoint).
-- Inside a building a contact_gate_ object is matched by name against the building's fittings (gm_QueryEntities with class 6 inside, 2 when visiting); fitting type 0xfd is the fallback exit.
+- The pick tries object class mask 0x20 first and 0x40 second (d3_GetObject).
+- Inside a building a contact_gate_ object is matched by name against the building's fittings (gm_ff_Objekt with class 6 inside, 2 when visiting); fitting type 0xfd is the fallback exit.
 - With picking switched off the function returns after the pick, so d2_HoveredSceneObject is updated but the typed hover pointers keep their old values. The simulator keeps the state in that case.
 - Cursor ids are passed to the cursor code as numbers; their pictures are not defined in this function.
 - The door and gate checks run after the kind switch for every hovered object, so they can also change the cursor of an Objekt, Gebaeude or character hover. The gate branch sets cursor 0x0b at 0x530327.

@@ -66,8 +66,8 @@ stateDiagram-v2
 | 8 | Scan for a free slot | automatic | `free_slot` | Write id and apply mode | An unused slot is taken for the cell and gets the next free slot id, which also names its 3D object. | `new_id = 1` |  | `plt_SetPlantMapSlot:38` |
 | 9 | Scan for a free slot | automatic |  | Returned 0 | The garden is full: all 64 slots hold plants, so the new plant is refused. | `ret = 0` |  | `plt_SetPlantMapSlot:35` |
 | 10 | Write id and apply mode | automatic | `mode == 0 && id != 0` | Slot returned | Plain planting: the cell gets the plant type as a stage 1 seedling without an owner. | `stage_write = 1`<br>`ret = 1` |  | `plt_SetPlantMapSlot:47` |
-| 11 | Write id and apply mode | automatic | `mode == 0` | Slot returned | Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more. | `stage_write = 255`<br>`destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` | `plt_SetPlantMapSlot:50` |
-| 12 | Write id and apply mode | automatic |  | Slot returned | Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is unchanged. | `destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot:62` |
+| 11 | Write id and apply mode | automatic | `mode == 0` | Slot returned | Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more. | `stage_write = 255`<br>`destroyed = had_object`<br>`ret = 1` | `d3_KillObject` | `plt_SetPlantMapSlot:50` |
+| 12 | Write id and apply mode | automatic |  | Slot returned | Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is unchanged. | `destroyed = had_object`<br>`ret = 1` | `d3_KillObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot:62` |
 
 ## Events
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `had_object` | input | bool | 0 |  | The cell already showed a 3D model before this call, which then has to be removed. |
 | `new_id` | output | bool | 0 |  | A new slot id was taken from plt_NextPlantSlotId. |
 | `stage_write` | output | int | 0 |  | Value written to slot->state: 1, 255, or 0 for no write. |
-| `destroyed` | output | bool | 0 |  | d3_DestroyObject ran on the old object. |
+| `destroyed` | output | bool | 0 |  | d3_KillObject ran on the old object. |
 | `ret` | output | bool | 0 |  | 1 when a slot pointer is returned, 0 otherwise. |
 
 ## Sources

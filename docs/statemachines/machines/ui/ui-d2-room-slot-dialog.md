@@ -48,9 +48,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Build form | The form is loaded and gets its heading. | `result = 0`<br>`close_requested = 0`<br>`has_a = 0`<br>`has_b = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_RunRoomSlotDialog:12` |
-| 1 | Build form | automatic | `room_116` | Dialog loop | Room type 0x116 has a single slot kind. It is offered unless the building type's limit for it is reached. | `has_a = !a_full` | `io_AppendText` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog:30` |
-| 2 | Build form | automatic |  | Dialog loop | Other rooms have two slot kinds. Each is offered unless the building type's limit for that kind is reached. | `has_a = !a_full`<br>`has_b = !b_full` | `io_AppendText` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog:15` |
+| 0 | Not running | enter |  | Build form | The form is loaded and gets its heading. | `result = 0`<br>`close_requested = 0`<br>`has_a = 0`<br>`has_b = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` | `d2_RunRoomSlotDialog:12` |
+| 1 | Build form | automatic | `room_116` | Dialog loop | Room type 0x116 has a single slot kind. It is offered unless the building type's limit for it is reached. | `has_a = !a_full` | `io_Text` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog:30` |
+| 2 | Build form | automatic |  | Dialog loop | Other rooms have two slot kinds. Each is offered unless the building type's limit for that kind is reached. | `has_a = !a_full`<br>`has_b = !b_full` | `io_Text` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog:15` |
 | 3 | Dialog loop | press-a | `has_a` | Dialog loop | The player buys the first slot kind. The caller performs the purchase. | `result = 1`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog:39` |
 | 4 | Dialog loop | press-b | `has_b` | Dialog loop | The player buys the second slot kind. The caller performs the purchase. | `result = 2`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog:43` |
 | 5 | Dialog loop | press-close |  | Dialog loop | The player closes the dialog without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog:47` |

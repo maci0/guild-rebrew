@@ -78,7 +78,7 @@ stateDiagram-v2
 | 4 | Top-level, not kind 3? | automatic |  | Category 0x1e building? | The actor may use a secret room. It needs the building first. |  |  | `ai_StartSecretRoom:8` |
 | 5 | Category 0x1e building? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `gm_StartFilteredEntitySearch` | `ai_StartSecretRoom:12` |
 | 6 | Category 0x1e building? | automatic |  | Object 0x266 present? | The building exists. Does it have the secret room object? |  |  | `ai_StartSecretRoom:15` |
-| 7 | Object 0x266 present? | automatic | `!has_0x266` | Delegate: buy object 0x266 | The secret room is not built yet, so the actor plans to buy it. |  | `gm_QueryEntities` | `ai_StartSecretRoom:16` |
+| 7 | Object 0x266 present? | automatic | `!has_0x266` | Delegate: buy object 0x266 | The secret room is not built yet, so the actor plans to buy it. |  | `gm_ff_Objekt` | `ai_StartSecretRoom:16` |
 | 8 | Object 0x266 present? | automatic |  | Action 0x99 already running? | The secret room exists. Is it free? |  |  | `ai_StartSecretRoom:30` |
 | 9 | Delegate: buy object 0x266 | automatic | `sub_ret != 0` | Selected (returns 0x41 or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartSecretRoom:23` |
 | 10 | Delegate: buy object 0x266 | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartSecretRoom:28` |

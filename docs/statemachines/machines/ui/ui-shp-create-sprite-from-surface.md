@@ -49,7 +49,7 @@ stateDiagram-v2
 | 0 | Idle | create |  | Pick grabber | A part of a picture is to be cut out as a sprite. The result starts as null. | `grabber = 0`<br>`kind = -1`<br>`shapeMode = -1`<br>`ret = 0` |  | `shp_CreateSpriteFromSurface:6` |
 | 1 | Pick grabber | automatic | `alpha && bpp == 0x18` | Stamp result | Alpha, 24 bit: shp_GrabBit24, kind 2. | `grabber = 1`<br>`kind = 2` | `shp_GrabBit24` | `shp_CreateSpriteFromSurface:9` |
 | 2 | Pick grabber | automatic | `alpha && bpp == 0x10` | Stamp result | Alpha, 16 bit: shp_EncodeSpriteBlock, kind 1. | `grabber = 2`<br>`kind = 1` | `shp_EncodeSpriteBlock` | `shp_CreateSpriteFromSurface:14` |
-| 3 | Pick grabber | automatic | `alpha && bpp == 8` | Stamp result | Alpha, 8 bit: d2_GrabBit8, kind 0. | `grabber = 3`<br>`kind = 0` | `d2_GrabBit8` | `shp_CreateSpriteFromSurface:26` |
+| 3 | Pick grabber | automatic | `alpha && bpp == 8` | Stamp result | Alpha, 8 bit: shp_GrabBit8, kind 0. | `grabber = 3`<br>`kind = 0` | `shp_GrabBit8` | `shp_CreateSpriteFromSurface:26` |
 | 4 | Pick grabber | automatic | `!alpha && bpp == 0x18` | Stamp result | No alpha, 24 bit: shp_GrabBit24NoRS, kind 2. | `grabber = 4`<br>`kind = 2` | `shp_GrabBit24NoRS` | `shp_CreateSpriteFromSurface:37` |
 | 5 | Pick grabber | automatic | `!alpha && bpp == 0x10` | Stamp result | No alpha, 16 bit: shp_GrabBit16, kind 1. | `grabber = 5`<br>`kind = 1` | `shp_GrabBit16` | `shp_CreateSpriteFromSurface:49` |
 | 6 | Pick grabber | automatic |  | Idle | Unsupported depth (15 and 32 always, 8 without alpha): returns null. | `kind = -1`<br>`ret = 0` |  | `shp_CreateSpriteFromSurface:54` |
@@ -70,7 +70,7 @@ stateDiagram-v2
 | `bpp` | input | int | 16 | 8 = 8, 16 = 0x10, 24 = 0x18 | Bit depth byte at surface +0x14. |
 | `grabOk` | input | bool | 1 |  | The grab routine returned a shape. |
 | `mode` | input | int | 0 | 0..255 | Mode argument, passed to the grabber and stored in the shape. |
-| `grabber` | output | int | 0 | 0 = none, 1 = shp_GrabBit24, 2 = shp_EncodeSpriteBlock, 3 = d2_GrabBit8, 4 = shp_GrabBit24NoRS, 5 = shp_GrabBit16 | Routine called. |
+| `grabber` | output | int | 0 | 0 = none, 1 = shp_GrabBit24, 2 = shp_EncodeSpriteBlock, 3 = shp_GrabBit8, 4 = shp_GrabBit24NoRS, 5 = shp_GrabBit16 | Routine called. |
 | `kind` | output | int | -1 | 0 = 0 (8 bit), 1 = 1 (16 bit), 2 = 2 (24 bit), -1 = not set | Byte written to shape +0x0c. |
 | `shapeMode` | output | int | -1 |  | Byte written to shape +0x0d. |
 | `ret` | output | bool | 0 |  | 1 when a shape is returned, 0 for null. |

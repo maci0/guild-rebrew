@@ -107,5 +107,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twin cm_ChkChangeAttribute: cm_ChkChangeAttribute:1-100, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.
+- Server twin cm_ChkChangeAttribute: cm_ChkChangeAttribute:1-95, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.
 - The check only runs for members of a 5..6 group. A lone command 0x16 goes straight to the handler.

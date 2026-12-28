@@ -52,8 +52,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fight in progress | space | `single` | Fight paused | The player stops the fight to think. Network games cannot be paused. |  | `ch_SetAnimationPaused` | `cut_RunTacticalCombat:25` |
-| 1 | Fight paused | space | `single` | Fight in progress | The fight goes on. |  | `ch_SetAnimationPaused` | `cut_RunTacticalCombat:26` |
+| 0 | Fight in progress | space | `single` | Fight paused | The player stops the fight to think. Network games cannot be paused. |  | `ch_PauseCharacter` | `cut_RunTacticalCombat:25` |
+| 1 | Fight paused | space | `single` | Fight in progress | The fight goes on. |  | `ch_PauseCharacter` | `cut_RunTacticalCombat:26` |
 | 2 | Fight paused | frame | `gave_up \|\| resolved` | Battle over | The fight was settled while it was paused. |  | `d2_ShowStatusBanner` `d2_DestroyCombatHud` | `cut_RunTacticalCombat:44` |
 | 3 | Fight paused | frame |  | Fight paused | The pause message stays on screen. |  | `d2_ShowStatusBanner` | `cut_RunTacticalCombat:39` |
 | 4 | Fight in progress | frame | `gave_up \|\| resolved` | Battle over | One side has lost, so the battle screen closes. |  | `d2_DestroyCombatHud` | `cut_RunTacticalCombat:44` |

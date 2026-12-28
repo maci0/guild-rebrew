@@ -48,16 +48,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `o1_kind == 2 && mode == 1` | Item bought | The character buys the item without a seller; the flag marks that it has done so. | `ret = 0x48`<br>returns `0x48` | `cm_SendSellObjekt` `cm_RequestChangeBits` | `ai_RunAlchemistryItems:9` |
-| 1 | any state | run | `o1_kind == 2 && mode == 2 && o2_kind == 4 && seller_has_stock` | Item bought from seller | The character buys the item from an alchemist who has it in stock. | `ret = 0x48`<br>returns `0x48` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_SendSellObjekt` | `ai_RunAlchemistryItems:29` |
+| 1 | any state | run | `o1_kind == 2 && mode == 2 && o2_kind == 4 && seller_has_stock` | Item bought from seller | The character buys the item from an alchemist who has it in stock. | `ret = 0x48`<br>returns `0x48` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `cm_SendSellObjekt` | `ai_RunAlchemistryItems:29` |
 | 2 | any state | run | `o1_kind == 2` | Rejected | Unknown buy mode, or the seller is gone or sold out. | `ret = 0`<br>returns `0` |  | `ai_RunAlchemistryItems:15` |
-| 3 | any state | run | `o1_kind == 1 && item_owned && use_ok` | Item used | The character uses the item. The routine reports method 0x1c (use object for Ansehen), not 0x48. | `ret = 0x1c`<br>`effect_sign = direction == 1 ? 2 : (direction == -1 ? -1 : 0)`<br>returns `0x1c` | `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunAlchemistryItems:47` |
-| 4 | any state | run |  | Rejected | Wrong order kind, item not owned, or the use failed. | `ret = 0`<br>returns `0` |  | `ai_RunAlchemistryItems:60` |
+| 3 | any state | run | `o1_kind == 1 && item_owned && use_ok` | Item used | The character uses the item. The routine reports method 0x1c (use object for Ansehen), not 0x48. | `ret = 0x1c`<br>`effect_sign = direction == 1 ? 2 : (direction == -1 ? -1 : 0)`<br>returns `0x1c` | `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunAlchemistryItems:46` |
+| 4 | any state | run |  | Rejected | Wrong order kind, item not owned, or the use failed. | `ret = 0`<br>returns `0` |  | `ai_RunAlchemistryItems:59` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunAlchemistryItems() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunAlchemistryItems() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 | `use_ok` | input | bool | 1 |  | gm_UseSpecialObject returned 1. |
 | `direction` | input | int | 1 | -1..1 | effect_direction reported by the use: 1 helped, -1 backfired, 0 neutral. |
 | `effect_sign` | output | int | 0 |  | Sign applied to the method's stored effect after use: 2 full, -1 half and negative, 0 unchanged. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
@@ -82,5 +82,5 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:55).
+- On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:54).
 - A direct purchase (mode 1) sets bit 0x40000000 of flags_1cc here. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset). Its reader is the pick callback ai_StartAlchemistryItems (RELOC, GOLDTL 0x0048eba0, ai_StartAlchemistryItems:43), which offers no further direct purchase while it is set, so the character buys at most one alchemy item directly per round.

@@ -199,7 +199,7 @@
       "event": "retire-check",
       "guard": "end_reached",
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_RequestKillSpieler",
         "he_PostEntityMessage"
       ],

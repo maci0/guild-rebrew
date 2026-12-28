@@ -4,7 +4,7 @@ Generated from [`data/engine3d/dd-gold-present-dispatch.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Frame clear and present cycle (GOLD)](dd-gold-frame-present.md)
 
-dd_PresentDrawingBuffer shows the frame in the way the display mode needs: GDI BitBlt, a windowed Blt, a copy into the back surface followed by Blt or Flip, or a plain Flip. The DirectDraw calls are repeated after a lost surface was restored.
+dd_Flip shows the frame in the way the display mode needs: GDI BitBlt, a windowed Blt, a copy into the back surface followed by Blt or Flip, or a plain Flip. The DirectDraw calls are repeated after a lost surface was restored.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/dd-gold-present-dispatch)
 
@@ -63,21 +63,21 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Select path | begin | `mode == 0` | Present finished | GDI mode: the DIB is selected into a memory device context and BitBlt copies it to the window. |  |  | `0x0041e5e9` |
 | 1 | Select path | begin | `mode == 1` | Present finished | Windowed surface mode: one Blt with flags 0x1000200 into the client rectangle, without a retry. |  |  | `0x0041e56f` |
-| 2 | Select path | begin | `mode == 2 \|\| mode == 4` | Copy memory buffer to back surface | Buffered modes lock the back surface first (mode 4 enters at 0x0041e3d7). |  | `dd_LockPrimarySurface` | `0x0041e45c` |
+| 2 | Select path | begin | `mode == 2 \|\| mode == 4` | Copy memory buffer to back surface | Buffered modes lock the back surface first (mode 4 enters at 0x0041e3d7). |  | `dd_LockSurface` | `0x0041e45c` |
 | 3 | Select path | begin | `mode == 3` | Flip drawn surface | The frame was drawn straight into the hidden picture, so it only has to be swapped onto the screen. Mode 3 goes straight to Flip. |  |  | `0x0041e529` |
 | 4 | Select path | begin |  | Present finished | A mode above 4 presents nothing. |  |  | `0x0041e3ca` |
-| 5 | Copy memory buffer to back surface | copied | `mode == 2 && lock_ok` | Blt back surface to screen | The frame is in the back surface; mode 2 now blits it with flags 0x1000000. |  | `d3_UnlockSurface` | `0x0041e4e9` |
+| 5 | Copy memory buffer to back surface | copied | `mode == 2 && lock_ok` | Blt back surface to screen | The frame is in the back surface; mode 2 now blits it with flags 0x1000000. |  | `dd_UnlockSurface` | `0x0041e4e9` |
 | 6 | Copy memory buffer to back surface | copied | `mode == 2` | Flip drawn surface | In mode 2 a failed lock jumps into the Flip code of mode 3 without copying anything. |  |  | `0x0041e470` |
-| 7 | Copy memory buffer to back surface | copied | `lock_ok` | Flip after copy | The frame is in the back surface; mode 4 now flips. |  | `d3_UnlockSurface` | `0x0041e428` |
+| 7 | Copy memory buffer to back surface | copied | `lock_ok` | Flip after copy | The frame is in the back surface; mode 4 now flips. |  | `dd_UnlockSurface` | `0x0041e428` |
 | 8 | Copy memory buffer to back surface | copied |  | Present finished | In mode 4 a failed lock ends the present; this frame is not shown. |  |  | `0x0041e3ea` |
 | 9 | Blt back surface to screen | result | `hr == 0` | Present finished | The frame is visible in the game window. |  |  | `0x0041e508` |
-| 10 | Blt back surface to screen | result | `hr == 1 && restore_ok` | Blt back surface to screen | The surface was lost; after all surfaces are restored the Blt is repeated. |  | `dd_RestoreAllSurfacesIfActive` | `0x0041e520` |
+| 10 | Blt back surface to screen | result | `hr == 1 && restore_ok` | Blt back surface to screen | The surface was lost; after all surfaces are restored the Blt is repeated. |  | `dd_Restore` | `0x0041e520` |
 | 11 | Blt back surface to screen | result |  | Present finished | Another error, or the surfaces cannot be restored while the game is inactive: give up for this frame. |  |  | `0x0041e513` |
 | 12 | Flip after copy | result | `hr == 0` | Present finished | The copied frame is visible. This path does not toggle the page flag. |  |  | `0x0041e43b` |
-| 13 | Flip after copy | result | `hr == 1 && restore_ok` | Flip after copy | Lost surface restored; the Flip is repeated. |  | `dd_RestoreAllSurfacesIfActive` | `0x0041e453` |
+| 13 | Flip after copy | result | `hr == 1 && restore_ok` | Flip after copy | Lost surface restored; the Flip is repeated. |  | `dd_Restore` | `0x0041e453` |
 | 14 | Flip after copy | result |  | Present finished | This frame cannot be shown and is dropped; the game goes on with the next one. |  |  | `0x0041e446` |
 | 15 | Flip drawn surface | result | `hr == 0` | Present finished | The drawn surface is visible and the page toggle at 0x0063120c changes, so the next frame is drawn on the other surface. | `page = !page` |  | `0x0041e556` |
-| 16 | Flip drawn surface | result | `hr == 1 && restore_ok` | Flip drawn surface | Lost surface restored; the Flip is repeated. |  | `dd_RestoreAllSurfacesIfActive` | `0x0041e54d` |
+| 16 | Flip drawn surface | result | `hr == 1 && restore_ok` | Flip drawn surface | Lost surface restored; the Flip is repeated. |  | `dd_Restore` | `0x0041e54d` |
 | 17 | Flip drawn surface | result |  | Present finished | Give up for this frame without toggling the page. |  |  | `0x0041e540` |
 
 ## Events
@@ -93,16 +93,16 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `mode` | input | int | 3 | 0..5 | Display mode at 0x014635ac. |
-| `lock_ok` | input | bool | 1 |  | dd_LockPrimarySurface on the back surface returned a pointer. |
+| `lock_ok` | input | bool | 1 |  | dd_LockSurface on the back surface returned a pointer. |
 | `hr` | input | int | 0 | 0 = ok, 1 = 0x887601c2 surface lost, 2 = other error | Result of Blt or Flip. |
-| `restore_ok` | input | bool | 1 |  | dd_RestoreAllSurfacesIfActive returned nonzero. |
+| `restore_ok` | input | bool | 1 |  | dd_Restore returned nonzero. |
 | `page` | output | bool | 0 |  | Flip toggle at 0x0063120c. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_PresentDrawingBuffer` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_Flip` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 

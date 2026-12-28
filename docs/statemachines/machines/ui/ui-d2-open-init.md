@@ -66,7 +66,7 @@ stateDiagram-v2
 | 1 | Allocate tables | automatic | `resource_file_open` | Start-up failed | The resource file handle is still set from an earlier start, so a second start is refused. |  |  | `d2_Open:200` |
 | 2 | Allocate tables | automatic |  | Read resource index | The path of the resource index is built from the project name and remembered together with its directory. |  | `sprintf` `fopen` | `d2_Open:219` |
 | 3 | Read resource index | automatic | `!index_opened` | Start-up failed | The resource index file cannot be opened. An error text is formatted and start-up stops. |  |  | `d2_Open:222` |
-| 4 | Read resource index | automatic | `resource_count > 0x800` | Start-up failed | The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops. |  | `fclose` `ReportMessage` | `d2_Open:228` |
+| 4 | Read resource index | automatic | `resource_count > 0x800` | Start-up failed | The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops. |  | `fclose` `err_Inform` | `d2_Open:228` |
 | 5 | Read resource index | automatic |  | Read excluded shapes | All index entries are read into the resource table. |  | `fread` `fclose` | `d2_Open:231` |
 | 6 | Read excluded shapes | automatic |  | Pick resolution tier | If the excluded shape list exists, its quoted names are counted and stored. Then every resource with flag mask 1 at byte +0x44 and a nonzero field +0x38 (meaning unknown) is loaded up front with d2_Show. |  | `fopen` `fgets` `m_alloc` `shp_InitRenderState` `d2_Show` | `d2_Open:286` |
 | 7 | Pick resolution tier | automatic | `screen_width == 0x320` | Create helper surfaces | The game runs at 800x600, so the smallest UI art is used. | `tier = 0` |  | `d2_Open:295` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | 10 | Pick resolution tier | automatic |  | Create helper surfaces | Any other width keeps the tier that was set before. The UI scale factor still follows the width (width / 800). |  |  | `d2_Open:303` |
 | 11 | Create helper surfaces | automatic | `!screen_surface_ok` | Start-up failed | The screen sized surface cannot be created, usually for lack of video memory. Start-up stops. |  |  | `d2_Open:323` |
 | 12 | Create helper surfaces | automatic | `!white_surface_ok` | Start-up failed | The white helper surface cannot be created. Start-up stops. |  |  | `d2_Open:338` |
-| 13 | Create helper surfaces | automatic |  | UI layer ready | Both surfaces exist. The screen surface is cleared, the white one filled, the default font selected and the standard art ids resolved. | `result = 1` | `d2_ClearSurface` `d2_WriteSurfacePixel` `d2_SelectFont` `d3_LoadTextureWithDefaultTint` `d2_FindResourceByName` | `d2_Open:362` |
+| 13 | Create helper surfaces | automatic |  | UI layer ready | Both surfaces exist. The screen surface is cleared, the white one filled, the default font selected and the standard art ids resolved. | `result = 1` | `gfx_Clear` `gfx_Plot` `d2_SelectFont` `d3_LoadTextureWithDefaultTint` `d2_FindResourceByName` | `d2_Open:362` |
 
 ## Events
 
@@ -91,8 +91,8 @@ stateDiagram-v2
 | `index_opened` | input | bool | 1 |  | fopen of the resource index file succeeded. |
 | `resource_count` | input | int | 0 | 0..4096 | Entry count read from the index file. More than 0x800 (2048) is rejected. |
 | `screen_width` | input | int | 800 | 800 = 800x600, 1024 = 1024x768, 1152 = 1152x864 | Screen width argument in pixels. |
-| `screen_surface_ok` | input | bool | 1 |  | d2_CreateSurface for the screen sized surface returned a handle. |
-| `white_surface_ok` | input | bool | 1 |  | d2_CreateSurface for the 32x32 white surface returned a handle. |
+| `screen_surface_ok` | input | bool | 1 |  | gfx_CreateSurface for the screen sized surface returned a handle. |
+| `white_surface_ok` | input | bool | 1 |  | gfx_CreateSurface for the 32x32 white surface returned a handle. |
 | `tier` | output | int | 0 | 0 = 800 wide, 1 = 1024 wide, 2 = 1152 wide | d2_ResourceResolutionTier: which set of resolution dependent UI resources is used. |
 | `result` | output | bool | 0 |  | Return value. 1 means the UI layer is usable. |
 

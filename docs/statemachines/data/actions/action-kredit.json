@@ -179,7 +179,7 @@
       "event": "tick",
       "guard": "cmd_done && active && lender_found && !borrower_found",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
@@ -218,12 +218,12 @@
       ],
       "calls": [
         "gm_CollectPaymentOrLiquidate",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "he_FreeAction"
       ],
       "doc": "Last interest payment, then the principal: text 0x18ea (sound str_NACHRICHTEN_HS_69) when the borrower has less than the principal, else 0x18e9; a player lender also gets text 0x18d8. Free.",
-      "src": "he_RunKredit:130"
+      "src": "he_RunKredit:124"
     },
     {
       "from": "s0",
@@ -249,7 +249,7 @@
         "he_FreeAction"
       ],
       "doc": "Term over on an inactive loan: free without collecting.",
-      "src": "he_RunKredit:130"
+      "src": "he_RunKredit:124"
     },
     {
       "from": "ending",
@@ -259,19 +259,19 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "he_FreeAction"
       ],
       "doc": "If the lender exists and the borrower does not, post text 0x18e7 to the lender slot again. Free.",
-      "src": "he_RunKredit:130"
+      "src": "he_RunKredit:124"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The loan is ended from outside before its term is up, so the rest is not collected. he_CancelEntityActions0x23 sends -1 when the borrower's actions are cleaned up; the scheduler writes -2 when the acting house is gone.",
-      "src": "he_RunKredit:118"
+      "src": "he_RunKredit:112"
     }
   ],
   "notes": [

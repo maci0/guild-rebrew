@@ -39,17 +39,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No smoke | update | `worker_busy && !worker_hidden && open && has_chimney` | Smoking | Work has started: the smoke script is started at the world position of the chimney marker. | `smoking = 1` | `d3_FindSceneObject` `evt_LoadGfxScript` `evt_CallScriptFunction` | `gm_UpdateBuildingSmokeEffect:61` |
+| 0 | No smoke | update | `worker_busy && !worker_hidden && open && has_chimney` | Smoking | Work has started: the smoke script is started at the world position of the chimney marker. | `smoking = 1` | `d3_FindObject` `evt_OpenScript` `evt_RunScriptWithCommandline` | `gm_UpdateBuildingSmokeEffect:61` |
 | 1 | No smoke | update |  | No smoke | Nobody works, it is outside opening hours, or the building has no chimney marker. |  |  | `gm_UpdateBuildingSmokeEffect:47` |
-| 2 | Smoking | update | `!worker_busy \|\| worker_hidden` | No smoke | Work has stopped: the script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `gm_UpdateBuildingSmokeEffect:34` |
+| 2 | Smoking | update | `!worker_busy \|\| worker_hidden` | No smoke | Work has stopped: the script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindById` `evt_ExitScript` | `gm_UpdateBuildingSmokeEffect:34` |
 | 3 | Smoking | update |  | Smoking | Still working; the running script is left alone, also after closing time. |  |  | `gm_UpdateBuildingSmokeEffect:43` |
-| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `cm_ExDestroyBuilding:60` |
+| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindById` `evt_ExitScript` | `cm_ExDestroyBuilding:60` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | gm_UpdateBuildingSmokeEffect(building) | Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (d3_RebuildWorldScene), by the command cm_ExUpdateBuildingSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade). |
+| `update` | gm_UpdateBuildingSmokeEffect(building) | Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (d3_RebuildWorldScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade). |
 | `destroy` | cm_ExDestroyBuilding | The building is torn down; its scene object is destroyed. |
 
 ## Variables
@@ -59,7 +59,7 @@ stateDiagram-v2
 | `worker_busy` | input | bool | 0 |  | Some living character (kind not 10) has this building as workplace (+0x16c) and work state byte +0x180 equal to 4. |
 | `worker_hidden` | input | bool | 0 |  | The character object of the first busy worker found has field +0xc8 set. Its meaning is not established; when set the smoke is stopped even if another worker of the building is busy. |
 | `open` | input | bool | 1 |  | The hour is inside gm_BuildingOpenHours and gm_BuildingCloseHours of the season. |
-| `has_chimney` | input | bool | 1 |  | The building model has a marker dummy_RAUCH_0, the script loads and evt_CallScriptFunction returns nonzero; otherwise +0x95 stays -1 and the start is retried on the next update. |
+| `has_chimney` | input | bool | 1 |  | The building model has a marker dummy_RAUCH_0, the script loads and evt_RunScriptWithCommandline returns nonzero; otherwise +0x95 stays -1 and the start is retried on the next update. |
 | `smoking` | output | bool | 0 |  | Building +0x95 holds a script id. |
 
 ## Sources
@@ -74,4 +74,4 @@ stateDiagram-v2
 - Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.
 - The same field +0x95 gates the workshop ambience track in interior-ambient-track.
 - The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4.
-- +0x95 is also set to -1 when a building record is initialised (gm_AllocGebaeude:323) and after loading a save (ls_LoadBuildingEntityState:220), so smoke always restarts from off.
+- +0x95 is also set to -1 when a building record is initialised (gm_AllocGebaeude:323) and after loading a save (ls_LoadBuildingEntityState:185), so smoke always restarts from off.

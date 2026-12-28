@@ -14,31 +14,31 @@
       "basis": "source"
     },
     {
-      "function": "msx_InitAIL",
+      "function": "sfx_Init",
       "module": "GOLDTL",
       "va": "0x0042a080",
       "basis": "source"
     },
     {
-      "function": "msx_InitDrivers",
+      "function": "msx_Init",
       "module": "GOLDTL",
       "va": "0x0041fad0",
       "basis": "source"
     },
     {
-      "function": "FadeMasterVolume",
+      "function": "msx_Fade",
       "module": "GOLDTL",
       "va": "0x00420530",
       "basis": "source"
     },
     {
-      "function": "msx_StartTrack",
+      "function": "msx_PlayTrackByName",
       "module": "GOLDTL",
       "va": "0x0041fd70",
       "basis": "source"
     },
     {
-      "function": "sb_AllocVoice",
+      "function": "sb_GetFreePlaybackHandle",
       "module": "GOLDTL",
       "va": "0x004229b0",
       "basis": "source"
@@ -75,7 +75,7 @@
     {
       "id": "to-music-track-channel",
       "label": "Music track channel",
-      "doc": "A music track is started, queued, faded or stopped: Music track channel (msx_Tracks slot)."
+      "doc": "A music track is started, queued, faded or stopped: Music track channel (msx_trackCache slot)."
     },
     {
       "id": "to-voice-playback",
@@ -109,25 +109,25 @@
     {
       "id": "msx-ail-lifecycle",
       "label": "Miles Sound System startup flag",
-      "doc": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers.",
+      "doc": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). sfx_Init sets it to -1 after AIL_startup and sfx_Exit clears it after closing all streams, samples and wave drivers.",
       "machine": "msx-ail-lifecycle"
     },
     {
       "id": "music-driver-lifecycle",
       "label": "Music drivers and update thread",
-      "doc": "msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers.",
+      "doc": "msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers.",
       "machine": "music-driver-lifecycle"
     },
     {
       "id": "music-master-fade",
       "label": "Music master volume fade",
-      "doc": "Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVolume arms a linear ramp toward a target scale and msx_UpdateTracks advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.",
+      "doc": "Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). msx_Fade arms a linear ramp toward a target scale and msx_PositionTracker advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.",
       "machine": "music-master-fade"
     },
     {
       "id": "music-track-channel",
       "label": "Music track channel",
-      "doc": "One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track still playing, fades in or out, and is closed when its stream ends or its fade out finishes.",
+      "doc": "One of the 10 music track slots in msx_trackCache. A slot is started by name, may wait behind the track still playing, fades in or out, and is closed when its stream ends or its fade out finishes.",
       "machine": "music-track-channel"
     },
     {
@@ -139,7 +139,7 @@
     {
       "id": "sb-sample-bank",
       "label": "Sound effect sample bank",
-      "doc": "One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one.",
+      "doc": "One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_UnloadSampleBank drops one reference and frees the bank with the last one.",
       "machine": "sb-sample-bank"
     }
   ],

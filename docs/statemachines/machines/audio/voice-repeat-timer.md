@@ -34,27 +34,27 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Sample playing |  | initial | The repeated sound is being heard; the waiting time has not begun. repeat_start_tick was set to 0 by sb_StartVoice. |  |
+| Sample playing |  | initial | The repeated sound is being heard; the waiting time has not begun. repeat_start_tick was set to 0 by sb_Play. |  |
 | Interval running |  | normal | The sound has ended and the waiting time until the next repeat runs. repeat_start_tick holds the time of the first update after the sample ended. |  |
-| Repeat off |  | normal | The callback branch of sb_UpdateVoices runs instead. |  |
+| Repeat off |  | normal | The callback branch of sb_SampleWatcher runs instead. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Sample playing | sample-done-tick | `blocked` | Repeat off | The sound finished and must not repeat (single play, stopped or fixed variation). The end callback runs instead. |  |  | `sb_UpdateVoices:78` |
-| 1 | Sample playing | sample-done-tick |  | Interval running | The sound finished and is set to repeat. The waiting time starts now. | `start_tick = now` |  | `sb_UpdateVoices:75` |
-| 2 | Interval running | sample-done-tick | `blocked` | Repeat off | The voice was stopped while it waited for its repeat. The repeat is cancelled. |  |  | `sb_UpdateVoices:78` |
-| 3 | Interval running | sample-done-tick | `start_tick + interval < now` | Sample playing | The waiting time is over and the sound is played again. sb_StartVoice(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1. | `loop_count = loop_count != 0 ? loop_count - 1 : 0`<br>`start_tick = 0`<br>`restarts++` | `sb_StartVoice` | `sb_UpdateVoices:71` |
-| 4 | Interval running | sample-done-tick |  | Interval running | The waiting time between two plays is not over yet. |  |  | `sb_UpdateVoices:66` |
-| 5 | Repeat off | started |  | Sample playing | A new start of the voice arms the repeat logic again. | `start_tick = 0` |  | `sb_StartVoice:80` |
+| 0 | Sample playing | sample-done-tick | `blocked` | Repeat off | The sound finished and must not repeat (single play, stopped or fixed variation). The end callback runs instead. |  |  | `sb_SampleWatcher:78` |
+| 1 | Sample playing | sample-done-tick |  | Interval running | The sound finished and is set to repeat. The waiting time starts now. | `start_tick = now` |  | `sb_SampleWatcher:75` |
+| 2 | Interval running | sample-done-tick | `blocked` | Repeat off | The voice was stopped while it waited for its repeat. The repeat is cancelled. |  |  | `sb_SampleWatcher:78` |
+| 3 | Interval running | sample-done-tick | `start_tick + interval < now` | Sample playing | The waiting time is over and the sound is played again. sb_Play(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1. | `loop_count = loop_count != 0 ? loop_count - 1 : 0`<br>`start_tick = 0`<br>`restarts++` | `sb_Play` | `sb_SampleWatcher:71` |
+| 4 | Interval running | sample-done-tick |  | Interval running | The waiting time between two plays is not over yet. |  |  | `sb_SampleWatcher:66` |
+| 5 | Repeat off | started |  | Sample playing | A new start of the voice arms the repeat logic again. | `start_tick = 0` |  | `sb_Play:80` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `sample-done-tick` | sb_UpdateVoices: status is not 4 | A sound update finds that the sample is no longer playing. |
-| `started` | sb_StartVoice finished | The voice was started again by the game. |
+| `sample-done-tick` | sb_SampleWatcher: status is not 4 | A sound update finds that the sample is no longer playing. |
+| `started` | sb_Play finished | The voice was started again by the game. |
 
 ## Variables
 
@@ -71,12 +71,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sb_UpdateVoices` | C source | EXACT | GOLDTL `0x00422150` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_StartVoice` | C source | EXACT | GOLDTL `0x00423670` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sb_SampleWatcher` | C source | EXACT | GOLDTL `0x00422150` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
+| `sb_Play` | C source | EXACT | GOLDTL `0x00423670` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
 
 ## Notes
 
 - loop_count counts down to 1, at which point the repeat stops. A loop_count of 0 is never decremented and repeats forever.
-- If the restart fails (sb_StartVoice returns -1 before sb_StartVoice:80), repeat_start_tick keeps its old value, so every later update retries and decrements loop_count again until it reaches 1 (sb_UpdateVoices:66-71).
-- A voice with flag mask 4 gets repeat_interval 0 from sb_StartVoice, so it never repeats this way.
+- If the restart fails (sb_Play returns -1 before sb_Play:80), repeat_start_tick keeps its old value, so every later update retries and decrements loop_count again until it reaches 1 (sb_SampleWatcher:66-71).
+- A voice with flag mask 4 gets repeat_interval 0 from sb_Play, so it never repeats this way.
 - The comparison is unsigned in the code.

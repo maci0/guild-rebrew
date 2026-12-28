@@ -5,22 +5,22 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "The screen space snow effect. d3_CreateSnowEffect allocates the 0x94 byte record and the flake list, seeds every flake with random coordinates in -1..1 and loads the Schneeflocke texture. d3_SetSnowEffectOptions changes count, wind and size targets. d3_UpdateSnowFlakes moves every flake by its drift, by the camera movement and rotation since the last update, wraps each coordinate back into -1..1 and projects it.",
+  "summary": "The screen space snow effect. d3t_CreateSnow allocates the 0x94 byte record and the flake list, seeds every flake with random coordinates in -1..1 and loads the Schneeflocke texture. d3t_SetSnow changes count, wind and size targets. d3t_UpdateSnow moves every flake by its drift, by the camera movement and rotation since the last update, wraps each coordinate back into -1..1 and projects it.",
   "sources": [
     {
-      "function": "d3_CreateSnowEffect",
+      "function": "d3t_CreateSnow",
       "module": "GOLDTL",
       "va": "0x00416060",
       "basis": "source"
     },
     {
-      "function": "d3_SetSnowEffectOptions",
+      "function": "d3t_SetSnow",
       "module": "GOLDTL",
       "va": "0x00416300",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateSnowFlakes",
+      "function": "d3t_UpdateSnow",
       "module": "GOLDTL",
       "va": "0x00416540",
       "status": "RELOC",
@@ -68,17 +68,17 @@
   "events": [
     {
       "id": "create",
-      "label": "d3_CreateSnowEffect(count)",
+      "label": "d3t_CreateSnow(count)",
       "doc": "World setup creates the snowfall."
     },
     {
       "id": "set-options",
-      "label": "d3_SetSnowEffectOptions",
+      "label": "d3t_SetSnow",
       "doc": "The weather code sends a list of changes."
     },
     {
       "id": "update",
-      "label": "d3_UpdateSnowFlakes(effect, dt)",
+      "label": "d3t_UpdateSnow(effect, dt)",
       "doc": "One frame: flakes drift and follow the camera."
     }
   ],
@@ -107,7 +107,7 @@
       "from": "absent",
       "to": "alloc",
       "event": "create",
-      "src": "d3_CreateSnowEffect:10",
+      "src": "d3t_CreateSnow:10",
       "doc": "The game creates the snowfall with an initial number of flakes."
     },
     {
@@ -118,7 +118,7 @@
         "m_alloc"
       ],
       "doc": "No memory for the snowfall record, so no snow is created. Returns 0.",
-      "src": "d3_CreateSnowEffect:12"
+      "src": "d3t_CreateSnow:12"
     },
     {
       "from": "alloc",
@@ -126,10 +126,10 @@
       "guard": "!list_ok",
       "calls": [
         "m_alloc",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "No memory for the flakes, so the half-built snowfall is discarded. The record is freed again. Returns 0.",
-      "src": "d3_CreateSnowEffect:54"
+      "src": "d3t_CreateSnow:54"
     },
     {
       "from": "alloc",
@@ -145,13 +145,13 @@
         "d3_LoadTextureSurface"
       ],
       "doc": "The snowfall exists: flakes are scattered at random around the camera and the flake picture is loaded. All four count fields get the request, field +0x10 is 5, the camera angles and position are stored, and a count below 1 still allocates one flake.",
-      "src": "d3_CreateSnowEffect:15"
+      "src": "d3t_CreateSnow:15"
     },
     {
       "from": "alive",
       "to": "alive",
       "event": "set-options",
-      "src": "d3_SetSnowEffectOptions:1",
+      "src": "d3t_SetSnow:1",
       "doc": "The weather code changes how much snow falls and how the wind pushes it."
     },
     {
@@ -159,14 +159,14 @@
       "to": "alive",
       "event": "update",
       "calls": [
-        "d3_BuildEulerRotationMatrix"
+        "vMatCalculateRotation"
       ],
       "doc": "Flakes fall and drift in a box around the camera, so snow leaving on one side comes back on the other. Loop from 0x0041683b to 0x00416a0b over the active count: x and y wrap by steps of 2.0 into -1..1 (0x0041685c, 0x004168db), z likewise (0x00416956), then the screen position and the streak end point are written to flake +0x18..+0x24.",
       "src": "0x00416585"
     }
   ],
   "notes": [
-    "d3_UpdateSnowFlakes was read from GoldTL 0x00416540. Loop bounds, the three wrap loops and the single call were checked. The float factors were re-read from the GOLDTL constant pool and match the C text: 0.0025 camera move scale (0x00662a70, used at 0x0041667f to 0x00416697), 1.9 rotation scale (0x006629b8, at 0x004165ab and 0x004165fa) and 13.5 streak length (0x00662a90, at 0x004169e4).",
+    "d3t_UpdateSnow was read from GoldTL 0x00416540. Loop bounds, the three wrap loops and the single call were checked. The float factors were re-read from the GOLDTL constant pool and match the C text: 0.0025 camera move scale (0x00662a70, used at 0x0041667f to 0x00416697), 1.9 rotation scale (0x006629b8, at 0x004165ab and 0x004165fa) and 13.5 streak length (0x00662a90, at 0x004169e4).",
     "The effect is destroyed not covered by this machine.",
     "The three functions share the record type D3_SNOW (0x94 bytes) with the flake list pointer at +0x38."
   ]

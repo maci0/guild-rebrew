@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ReleaseAnim",
+      "function": "d3a_Delete",
       "module": "GOLDTL",
       "va": "0x00434760",
       "status": "RELOC",
@@ -34,7 +34,7 @@
       "basis": "source"
     },
     {
-      "function": "d3snd_UpdateAmbientSources",
+      "function": "d3sndw_WaterUpdate",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",
@@ -48,7 +48,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_DispatchBinaryChunks",
+      "function": "LoadBFHelper",
       "module": "GOLDTL",
       "va": "0x0044d7e0",
       "status": "RELOC",

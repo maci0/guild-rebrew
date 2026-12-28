@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The debug window is built with its seven buttons. | `frame_no = 0`<br>`opened = 0`<br>`redraws = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunSceneChecker:23` |
+| 0 | Not running | enter |  | Dialog loop | The debug window is built with its seven buttons. | `frame_no = 0`<br>`opened = 0`<br>`redraws = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `d2_RunSceneChecker:23` |
 | 1 | Dialog loop | btn-dummies |  | Dialog loop | Shows diagnostics for the scene's dummy and map data. | `opened = 1` | `d2_ShowSmapDiagnostics` | `d2_RunSceneChecker:39` |
 | 2 | Dialog loop | btn-script |  | Dialog loop | Shows how much memory the scripts use. | `opened = 2` | `d2_ShowScriptMemory` | `d2_RunSceneChecker:43` |
 | 3 | Dialog loop | btn-memory |  | Dialog loop | Shows general memory statistics. | `opened = 3` | `d2_ShowMemoryStats` | `d2_RunSceneChecker:46` |

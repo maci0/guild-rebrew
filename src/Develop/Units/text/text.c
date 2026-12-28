@@ -28,7 +28,7 @@ int hst_CommandlineErrorFlag;
 /* ADDRESS: GOLDDETL 0x004256a0 */
 /* ADDRESS: GOLD 0x0042c3b0 */
 /* ADDRESS: GOLDDE 0x0042c3b0 */
-char* io_SelectDelimitedString(char* base, int count, char mode)
+char* io_GetCase(char* base, int count, char mode)
 {
 	char* p;
 	int n;
@@ -195,7 +195,7 @@ void txt_GenerateTextIndexHeader(void)
 /* ADDRESS: GOLDTL 0x0042b790 */
 /* ADDRESS: GOLDDETL 0x00425720 */
 /* ADDRESS: GOLDDE 0x0042c430 */
-char* txt_SkipLeadingSpaces(char* s)
+char* io_Ltrim(char* s)
 {
 	unsigned int i;
 
@@ -216,7 +216,7 @@ char* txt_SkipLeadingSpaces(char* s)
 
 /* ADDRESS: GOLDDETL 0x00425770 */
 /* ADDRESS: GOLDDE 0x0042c480 */
-void txt_TrimTrailingSpaces(char* s)
+void io_Rtrim(char* s)
 {
 	int n;
 
@@ -240,7 +240,7 @@ void txt_TrimTrailingSpaces(char* s)
 /* ADDRESS: GOLDTL 0x0042b810 */
 /* ADDRESS: GOLDDETL 0x004257a0 */
 /* ADDRESS: GOLDDE 0x0042c4b0 */
-int txt_ParseTextVariants(char* text, int index)
+int io_ParseSubstitution(char* text, int index)
 {
 	char suffixText[128];
 	char secondVariantText[128];
@@ -270,8 +270,8 @@ int txt_ParseTextVariants(char* text, int index)
 	while (currentToken != 0) {
 		if (count == 0) {
 			strcpy(tokenCopy, currentToken);
-			trimmedToken = txt_SkipLeadingSpaces(tokenCopy);
-			txt_TrimTrailingSpaces(trimmedToken);
+			trimmedToken = io_Ltrim(tokenCopy);
+			io_Rtrim(trimmedToken);
 			if (strcmpi(trimmedToken, "(m)") == 0) {
 				kind = 0;
 			}
@@ -283,9 +283,9 @@ int txt_ParseTextVariants(char* text, int index)
 			}
 		}
 		else {
-			trimmedToken = txt_SkipLeadingSpaces(currentToken);
+			trimmedToken = io_Ltrim(currentToken);
 			if (trimmedToken != 0) {
-				txt_TrimTrailingSpaces(trimmedToken);
+				io_Rtrim(trimmedToken);
 				openBracket = strchr(trimmedToken, '[');
 				if (openBracket == 0) {
 					strcpy(commonText, trimmedToken);
@@ -375,7 +375,7 @@ void txt_ParseRandomText(char* s)
 			kind = v + 9;
 		}
 		else {
-			ReportMessage("txt_ParseRandomText(): Syntax error...");
+			err_Inform("txt_ParseRandomText(): Syntax error...");
 		}
 	}
 	text_RecordTables.txt_EntryVariantKinds[txt_EntryCount] = kind;
@@ -413,7 +413,7 @@ int txt_LoadTextDefinitionList(const char* path)
 	stream = fopen(path, "rt");
 	if (stream == 0) {
 		MessageBoxA(0, "Could not open Textfiledefinition!", "Error", 0x30);
-		m_FreeTracked(*(void**) &txt_TextBuffer);
+		m_free_debug(*(void**) &txt_TextBuffer);
 		*(void**) &txt_TextBuffer = 0;
 		return 0;
 	}
@@ -425,14 +425,14 @@ int txt_LoadTextDefinitionList(const char* path)
 			if (start != 0) {
 				start = strchr(start, '"');
 				if (start == 0) {
-					m_FreeTracked(*(void**) &txt_TextBuffer);
+					m_free_debug(*(void**) &txt_TextBuffer);
 					*(void**) &txt_TextBuffer = 0;
 					return 0;
 				}
 				start++;
 				finish = strchr(start, '"');
 				if (finish == 0) {
-					m_FreeTracked(*(void**) &txt_TextBuffer);
+					m_free_debug(*(void**) &txt_TextBuffer);
 					*(void**) &txt_TextBuffer = 0;
 					return 0;
 				}
@@ -440,7 +440,7 @@ int txt_LoadTextDefinitionList(const char* path)
 				*strrchr(start, '.') = 0;
 				strcpy(files[count++], start);
 				if (count > 128) {
-					m_FreeTracked(*(void**) &txt_TextBuffer);
+					m_free_debug(*(void**) &txt_TextBuffer);
 					*(void**) &txt_TextBuffer = 0;
 					return 0;
 				}
@@ -469,7 +469,7 @@ typedef struct {
 
 extern int txt_LabelCount;
 
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 
 char* itoa(int value, char* buf, int radix);
 
@@ -584,7 +584,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	fp = (FILE*) fopen(definitionPath, "rt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not open Textfiledefinition!", "Error", 0x30);
-		m_FreeTracked(txt_TextBuffer);
+		m_free_debug(txt_TextBuffer);
 		txt_TextBuffer = 0;
 		return 0;
 	}
@@ -600,13 +600,13 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		if (start != 0) {
 			start = strchr(start, '"');
 			if (start == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			finish = strchr(++start, '"');
 			if (finish == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
@@ -617,13 +617,13 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		if (start != 0) {
 			start = strchr(start, '"');
 			if (start == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			finish = strchr(++start, '"');
 			if (finish == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
@@ -634,20 +634,20 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		if (start != 0) {
 			start = strchr(start, '"');
 			if (start == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			finish = strchr(++start, '"');
 			if (finish == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			*finish = 0;
 			strcpy(included_source_paths[source_file_count++], start);
 			if (source_file_count > 0x80) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
@@ -664,7 +664,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		if (fp == 0) {
 			sprintf(msg, "Could not open TextFile: '%s' !", line);
 			MessageBoxA((HWND) 0, msg, "Error", 0x30);
-			m_FreeTracked(txt_TextBuffer);
+			m_free_debug(txt_TextBuffer);
 			txt_TextBuffer = 0;
 			return 0;
 		}
@@ -701,7 +701,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					column_or_offset += 4;
 					continue;
 				case '(':
-					if (txt_ParseTextVariants(line + scan_index, label_count) == 0) {
+					if (io_ParseSubstitution(line + scan_index, label_count) == 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 					}
@@ -737,7 +737,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 							lineNo
 						);
 						MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
-						m_FreeTracked(txt_TextBuffer);
+						m_free_debug(txt_TextBuffer);
 						txt_TextBuffer = 0;
 						fclose(fp);
 						return 0;
@@ -778,7 +778,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 							if (label_count > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", lineNo);
 								MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
-								m_FreeTracked(txt_TextBuffer);
+								m_free_debug(txt_TextBuffer);
 								txt_TextBuffer = 0;
 								fclose(fp);
 								return 0;
@@ -835,7 +835,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 								included_source_paths[source_file_index],
 								lineNo
 							);
-							m_FreeTracked(txt_TextBuffer);
+							m_free_debug(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
 						}
@@ -850,7 +850,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 								included_source_paths[source_file_index],
 								lineNo
 							);
-							m_FreeTracked(txt_TextBuffer);
+							m_free_debug(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
 						}
@@ -879,7 +879,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 									included_source_paths[source_file_index],
 									lineNo
 								);
-								m_FreeTracked(txt_TextBuffer);
+								m_free_debug(txt_TextBuffer);
 								txt_TextBuffer = 0;
 								return 0;
 							}
@@ -903,7 +903,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					txt_TextBufferSize++;
 					if (++txt_EntryCount > 0x4800) {
 						MessageBoxA((HWND) 0, "Zuviele Textenums!", "txt_OpenText", 0x30);
-						m_FreeTracked(txt_TextBuffer);
+						m_free_debug(txt_TextBuffer);
 						txt_TextBuffer = 0;
 						fclose(fp);
 						return 0;
@@ -920,7 +920,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		if (p == 0) {
 			MessageBoxA((HWND) 0, "Memory could not be allocated!", "txt_openText", 0x30);
 			if (txt_TextBuffer != 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 			}
 			return 0;
@@ -936,7 +936,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			txt_TextTable.txt_TextEntries[scan_index] = BANK(source_file_index).text + text_offset;
 			text_offset += strlen((*TEXT_TABLE)[scan_index]) + 1;
 			if (text_offset > txt_TextBufferSize) {
-				ReportMessage("txt_OpenText():Zugriffsverletzung!");
+				err_Inform("txt_OpenText():Zugriffsverletzung!");
 			}
 			text_length = strlen((*TEXT_TABLE)[scan_index]);
 			for (k = 0; k < text_length; k++) {
@@ -962,7 +962,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		fp = (FILE*) fopen(line, "wb");
 		if (fp == 0) {
 			MessageBoxA((HWND) 0, "Could not write ResourceFile!", "txt_OpenText", 0x30);
-			m_FreeTracked(txt_TextBuffer);
+			m_free_debug(txt_TextBuffer);
 			txt_TextBuffer = 0;
 			return 0;
 		}
@@ -996,7 +996,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		fp = (FILE*) fopen(line, "wt");
 		if (fp == 0) {
 			MessageBoxA((HWND) 0, "Could not write HeaderFile!", "txt_OpenText", 0x30);
-			m_FreeTracked(txt_TextBuffer);
+			m_free_debug(txt_TextBuffer);
 			txt_TextBuffer = 0;
 			return 0;
 		}
@@ -1020,7 +1020,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	}
 
 	if (txt_TextBuffer != 0) {
-		m_FreeTracked(txt_TextBuffer);
+		m_free_debug(txt_TextBuffer);
 		txt_TextBuffer = 0;
 	}
 	txt_LabelCount = label_count;
@@ -1061,7 +1061,7 @@ int txt_LoadTextFileDefinition(char* path)
 	n = 0;
 	if (!f) {
 		MessageBoxA(0, "Could not open Textfiledefinition!", "Error", 0x30);
-		m_FreeTracked(txt_TextBuffer);
+		m_free_debug(txt_TextBuffer);
 		txt_TextBuffer = 0;
 		return 0;
 	}
@@ -1073,14 +1073,14 @@ int txt_LoadTextFileDefinition(char* path)
 			if (inc) {
 				p = strchr(inc, '"');
 				if (!p) {
-					m_FreeTracked(txt_TextBuffer);
+					m_free_debug(txt_TextBuffer);
 					txt_TextBuffer = 0;
 					return 0;
 				}
 				p++;
 				q = strchr(p, '"');
 				if (!q) {
-					m_FreeTracked(txt_TextBuffer);
+					m_free_debug(txt_TextBuffer);
 					txt_TextBuffer = 0;
 					return 0;
 				}
@@ -1089,7 +1089,7 @@ int txt_LoadTextFileDefinition(char* path)
 				*r = 0;
 				strcpy(names[n++], p);
 				if (n > 0x80) {
-					m_FreeTracked(txt_TextBuffer);
+					m_free_debug(txt_TextBuffer);
 					txt_TextBuffer = 0;
 					return 0;
 				}
@@ -1120,7 +1120,7 @@ typedef struct {
 
 extern int txt_LabelCount;
 
-void m_FreeTracked(void* p);
+void m_free_debug(void* p);
 
 /* Reads the stdio EOF flag at FILE+0xc. */
 #define STREAM_FLAG(f) (*(int*) ((char*) (f) + 0xc))
@@ -1250,7 +1250,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	fp = (FILE*) fopen(definitionPath, "rt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not open Textfiledefinition!", "Error", 0x30);
-		m_FreeTracked(txt_TextBuffer);
+		m_free_debug(txt_TextBuffer);
 		txt_TextBuffer = 0;
 		return 0;
 	}
@@ -1266,14 +1266,14 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		if (directive != 0) {
 			name_start = strchr(directive, '"');
 			if (name_start == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			name_start++;
 			name_end = strchr(name_start, '"');
 			if (name_end == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
@@ -1284,14 +1284,14 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		if (directive != 0) {
 			name_start = strchr(directive, '"');
 			if (name_start == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			name_start++;
 			name_end = strchr(name_start, '"');
 			if (name_end == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
@@ -1302,21 +1302,21 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		if (directive != 0) {
 			name_start = strchr(directive, '"');
 			if (name_start == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			name_start++;
 			name_end = strchr(name_start, '"');
 			if (name_end == 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			*name_end = 0;
 			strcpy(included_source_paths[datei_zahl++], name_start);
 			if (datei_zahl > 0x80) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
@@ -1334,7 +1334,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		if (fp == 0) {
 			sprintf(msg, "Could not open TextFile: '%s' !", line);
 			MessageBoxA((HWND) 0, msg, "Error", 0x30);
-			m_FreeTracked(txt_TextBuffer);
+			m_free_debug(txt_TextBuffer);
 			txt_TextBuffer = 0;
 			return 0;
 		}
@@ -1371,7 +1371,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 					spalten_pos += 4;
 					continue;
 				case '(':
-					if (txt_ParseTextVariants(cursor, label_count) == 0) {
+					if (io_ParseSubstitution(cursor, label_count) == 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", datei_name, zeilen_nr);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 					}
@@ -1412,7 +1412,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 							zeilen_nr
 						);
 						MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
-						m_FreeTracked(txt_TextBuffer);
+						m_free_debug(txt_TextBuffer);
 						txt_TextBuffer = 0;
 						fclose(fp);
 						return 0;
@@ -1454,7 +1454,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 							if (label_count > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", zeilen_nr);
 								MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
-								m_FreeTracked(txt_TextBuffer);
+								m_free_debug(txt_TextBuffer);
 								txt_TextBuffer = 0;
 								fclose(fp);
 								return 0;
@@ -1511,7 +1511,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 								included_source_paths[datei_index],
 								zeilen_nr
 							);
-							m_FreeTracked(txt_TextBuffer);
+							m_free_debug(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
 						}
@@ -1526,7 +1526,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 								included_source_paths[datei_index],
 								zeilen_nr
 							);
-							m_FreeTracked(txt_TextBuffer);
+							m_free_debug(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
 						}
@@ -1555,7 +1555,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 									included_source_paths[datei_index],
 									zeilen_nr
 								);
-								m_FreeTracked(txt_TextBuffer);
+								m_free_debug(txt_TextBuffer);
 								txt_TextBuffer = 0;
 								return 0;
 							}
@@ -1580,7 +1580,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 					txt_EntryCount = txt_EntryCount + 1;
 					if (txt_EntryCount > 0x4800) {
 						MessageBoxA((HWND) 0, "Zuviele Textenums!", "txt_OpenText", 0x30);
-						m_FreeTracked(txt_TextBuffer);
+						m_free_debug(txt_TextBuffer);
 						txt_TextBuffer = 0;
 						fclose(fp);
 						return 0;
@@ -1599,7 +1599,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		if (cursor == 0) {
 			MessageBoxA((HWND) 0, "Memory could not be allocated!", "txt_openText", 0x30);
 			if (txt_TextBuffer != 0) {
-				m_FreeTracked(txt_TextBuffer);
+				m_free_debug(txt_TextBuffer);
 				txt_TextBuffer = 0;
 			}
 			return 0;
@@ -1611,7 +1611,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 			txt_TextTable.txt_TextEntries[zeilen_pos] = BANK(datei_index).text + offset;
 			offset += strlen(TEXT_ROWS[0][zeilen_pos]) + 1;
 			if (offset > txt_TextBufferSize) {
-				ReportMessage("txt_OpenText():Zugriffsverletzung!");
+				err_Inform("txt_OpenText():Zugriffsverletzung!");
 			}
 			len = (int) strlen(TEXT_ROWS[0][zeilen_pos]);
 			for (k = 0; k < len; k++) {
@@ -1637,7 +1637,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		fp = (FILE*) fopen(line, "wb");
 		if (fp == 0) {
 			MessageBoxA((HWND) 0, "Could not write ResourceFile!", "txt_OpenText", 0x30);
-			m_FreeTracked(txt_TextBuffer);
+			m_free_debug(txt_TextBuffer);
 			txt_TextBuffer = 0;
 			return 0;
 		}
@@ -1673,7 +1673,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	fp = (FILE*) fopen(line, "wt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not write HeaderFile!", "txt_OpenText", 0x30);
-		m_FreeTracked(txt_TextBuffer);
+		m_free_debug(txt_TextBuffer);
 		txt_TextBuffer = 0;
 		return 0;
 	}
@@ -1695,7 +1695,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 
 success:
 	if (txt_TextBuffer != 0) {
-		m_FreeTracked(txt_TextBuffer);
+		m_free_debug(txt_TextBuffer);
 		txt_TextBuffer = 0;
 	}
 	txt_LabelCount = label_count;
@@ -1710,13 +1710,13 @@ success:
 /* ADDRESS: GOLDTL 0x0042d5f0 */
 /* ADDRESS: GOLDDETL 0x00427590 */
 /* ADDRESS: GOLDDE 0x0042e2a0 */
-void txt_ReleaseTextBanks(void)
+void io_CloseText(void)
 {
 	int i;
 
 	for (i = 0; i < 128; i++) {
 		if (*(void**) (text_FullTables.txt_TextBanks[i] + 0x68) != 0) {
-			m_FreeTracked(*(void**) (text_FullTables.txt_TextBanks[i] + 0x68));
+			m_free_debug(*(void**) (text_FullTables.txt_TextBanks[i] + 0x68));
 			*(void**) (text_FullTables.txt_TextBanks[i] + 0x68) = 0;
 			memset(text_FullTables.txt_TextBanks[i], 0, 0x74);
 		}
@@ -1733,15 +1733,15 @@ typedef struct {
 	char pad6c[8];
 } TEXT_BANK_ENTRY;
 
-extern int txt_FindTextBank(const char* name);
+extern int io_GetTextFile(const char* name);
 void vfs_fseek(void* f, int off, int whence);
-int vfs_ReadData(char* buf, int size, int count, char* f);
+int vfs_fread(char* buf, int size, int count, char* f);
 
 /* ADDRESS: GOLD 0x0042e2e0 */
 /* ADDRESS: GOLDTL 0x0042d630 */
 /* ADDRESS: GOLDDETL 0x004275d0 */
 /* ADDRESS: GOLDDE 0x0042e2e0 */
-int txt_FindTextBank(const char* name)
+int io_GetTextFile(const char* name)
 {
 	int i;
 
@@ -1757,16 +1757,16 @@ int txt_FindTextBank(const char* name)
 
 /* ADDRESS: GOLDDETL 0x00427610 */
 /* ADDRESS: GOLDDE 0x0042e320 */
-void txt_ReleaseTextBank(int bankName)
+void io_FreeTextFile(int bankName)
 {
 	int i;
 	int x;
-	i = txt_FindTextBank((const char*) bankName);
+	i = io_GetTextFile((const char*) bankName);
 	if (i == -1) {
 		return;
 	}
 	x = ((int*) ((char*) &text_FullTables.txt_TextBanks + 0x68))[i * 29];
-	m_FreeTracked((void*) x);
+	m_free_debug((void*) x);
 	((int*) ((char*) &text_FullTables.txt_TextBanks + 0x68))[i * 29] = 0;
 }
 
@@ -1785,7 +1785,7 @@ int txt_ReloadTextFile(const char* name)
 	int* ofs;
 	char path[0x100];
 
-	idx = txt_FindTextBank(name);
+	idx = io_GetTextFile(name);
 	if (idx == -1) {
 		return 0;
 	}
@@ -1795,13 +1795,13 @@ int txt_ReloadTextFile(const char* name)
 		return 0;
 	}
 	vfs_fseek(f, 0, 0);
-	vfs_ReadData((char*) &n, 4, 1, f);
-	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].first, 4, 1, f);
-	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].count, 4, 1, f);
+	vfs_fread((char*) &n, 4, 1, f);
+	vfs_fread((char*) &((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].first, 4, 1, f);
+	vfs_fread((char*) &((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].count, 4, 1, f);
 	ofs = m_alloc(n * 4, "txt_txt:txt_ReloadTextFile:PointerTable");
-	vfs_ReadData((char*) ofs, n * 4, 1, f);
+	vfs_fread((char*) ofs, n * 4, 1, f);
 	for (i = 0; i < n; i++) {
-		vfs_ReadData(
+		vfs_fread(
 			text_RecordTables.txt_TextRecords[((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].first + i],
 			0x50,
 			1,
@@ -1809,7 +1809,7 @@ int txt_ReloadTextFile(const char* name)
 		);
 	}
 	for (i = 0; i < n; i++) {
-		vfs_ReadData(
+		vfs_fread(
 			(char*) &text_RecordTables
 				.txt_EntryVariantKinds[((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].first + i],
 			1,
@@ -1817,10 +1817,10 @@ int txt_ReloadTextFile(const char* name)
 			f
 		);
 	}
-	vfs_ReadData((char*) &size, 4, 1, f);
+	vfs_fread((char*) &size, 4, 1, f);
 	((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].text =
 		(char*) m_alloc(size, "txt_txt:txt_ReloadTextFile:Pointer");
-	vfs_ReadData(((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].text, size, 1, f);
+	vfs_fread(((TEXT_BANK_ENTRY*) text_FullTables.txt_TextBanks)[idx].text, size, 1, f);
 	i = 0;
 	if (n > 0) {
 		char** dst;
@@ -1833,8 +1833,8 @@ int txt_ReloadTextFile(const char* name)
 			i++;
 		} while (i < n);
 	}
-	CloseVfsStream(f);
-	m_FreeTracked(ofs);
+	vfs_fclose(f);
+	m_free_debug(ofs);
 	return 1;
 }
 
@@ -1843,7 +1843,7 @@ int txt_ReloadTextFile(const char* name)
 
 struct VFS_DIR;
 
-extern int vfs_ReadData(char* buf, int size, int count, char* stream);
+extern int vfs_fread(char* buf, int size, int count, char* stream);
 
 /* Loader of one text table set: finds the next free name slot, opens the
  * record file for it, then reads counts, pointer tables and record payloads
@@ -1893,7 +1893,7 @@ unsigned int txt_loadTextFile(char* name)
 		stream = vfs_Tfopen(path, "rb", vfs_RootDir);
 		if (!stream) {
 			sprintf(msg, "Could not open textfile:%s", path);
-			ReportMessage(msg);
+			err_Inform(msg);
 			return 0;
 		}
 		vfs_fseek(stream, 0, 0);
@@ -1905,22 +1905,22 @@ unsigned int txt_loadTextFile(char* name)
 			rec[q - name] = ch;
 			q++;
 		} while (ch);
-		vfs_ReadData((char*) &a, 4, 1, stream);
+		vfs_fread((char*) &a, 4, 1, stream);
 		rec = (char*) (TEXT_FILE_SLOTS + i + 0x60);
-		vfs_ReadData((char*) rec, 4, 1, stream);
+		vfs_fread((char*) rec, 4, 1, stream);
 		pcount = (int*) (TEXT_FILE_SLOTS + i + 0x64);
-		vfs_ReadData((char*) pcount, 4, 1, stream);
+		vfs_fread((char*) pcount, 4, 1, stream);
 		table = m_alloc(a * 4, "txt_txt:txt_loadTextFile:PointerTable");
-		vfs_ReadData(table, 4, a, stream);
+		vfs_fread(table, 4, a, stream);
 		for (count = 0; count < a; count++) {
-			vfs_ReadData((char*) &text_RecordTables.txt_TextRecords[*(volatile int*) rec + count], 0x50, 1, stream);
+			vfs_fread((char*) &text_RecordTables.txt_TextRecords[*(volatile int*) rec + count], 0x50, 1, stream);
 		}
 		for (count = 0; count < a; count++) {
-			vfs_ReadData((char*) &text_RecordTables.txt_EntryVariantKinds[*(volatile int*) rec + count], 1, 1, stream);
+			vfs_fread((char*) &text_RecordTables.txt_EntryVariantKinds[*(volatile int*) rec + count], 1, 1, stream);
 		}
-		vfs_ReadData((char*) &b, 4, 1, stream);
+		vfs_fread((char*) &b, 4, 1, stream);
 		*(int*) (TEXT_FILE_SLOTS + i + 0x68) = (int) m_alloc(b, "txt_txt:txt_loadTextFile:Pointer");
-		vfs_ReadData((char*) *(int*) (TEXT_FILE_SLOTS + i + 0x68), b, 1, stream);
+		vfs_fread((char*) *(int*) (TEXT_FILE_SLOTS + i + 0x68), b, 1, stream);
 		limit = a;
 		count = 0;
 		if (limit > 0) {
@@ -1934,8 +1934,8 @@ unsigned int txt_loadTextFile(char* name)
 		if (*pcount > txt_EntryCount + 1) {
 			txt_EntryCount = *pcount + 1;
 		}
-		CloseVfsStream(stream);
-		m_FreeTracked(table);
+		vfs_fclose(stream);
+		m_free_debug(table);
 		return 1;
 	}
 	return 0;
@@ -1961,7 +1961,7 @@ int txt_SaveTextFile(int a)
 	f = fopen(buf, "wb");
 	if (f == 0) {
 		MessageBoxA(0, "Could not write ResourceFile!", "txt_SaveTextFile", 0x30);
-		m_FreeTracked((void*) txt_TextBuffer);
+		m_free_debug((void*) txt_TextBuffer);
 		txt_TextBuffer = 0;
 		return 0;
 	}
@@ -1998,7 +1998,7 @@ int txt_SaveTextFile(int a)
 #if defined(REBREW_GOLD)
 /* --- txt_LoadTextPointerTable.c --- */
 
-int vfs_ReadData(char* buffer, int size, int count, char* file);
+int vfs_fread(char* buffer, int size, int count, char* file);
 struct VFS_DIR;
 
 /* Gold txt_loadTextFile (GOLDTL 0x42d880): loads one text table set into the
@@ -2046,7 +2046,7 @@ int txt_LoadTextPointerTable(const char* name)
 		stream = vfs_Tfopen(path, "rb", vfs_RootDir);
 		if (!stream) {
 			sprintf(msg, "Could not open textfile:%s", path);
-			ReportMessage(msg);
+			err_Inform(msg);
 			return 0;
 		}
 		vfs_fseek(stream, 0, 0);
@@ -2058,22 +2058,22 @@ int txt_LoadTextPointerTable(const char* name)
 			rec[q - name] = ch;
 			q++;
 		} while (ch);
-		vfs_ReadData((char*) &a, 4, 1, stream);
+		vfs_fread((char*) &a, 4, 1, stream);
 		rec = (char*) ((int) text_FullTables.txt_TextBanks + i + 0x60);
-		vfs_ReadData((char*) rec, 4, 1, stream);
+		vfs_fread((char*) rec, 4, 1, stream);
 		pcount = (int*) ((int) text_FullTables.txt_TextBanks + i + 0x64);
-		vfs_ReadData((char*) pcount, 4, 1, stream);
+		vfs_fread((char*) pcount, 4, 1, stream);
 		table = m_alloc(a * 4, "txt_txt:txt_loadTextFile:PointerTable");
-		vfs_ReadData(table, 4, a, stream);
+		vfs_fread(table, 4, a, stream);
 		for (count = 0; count < a; count++) {
-			vfs_ReadData((char*) &text_RecordTables.txt_TextRecords[*(volatile int*) rec + count], 0x50, 1, stream);
+			vfs_fread((char*) &text_RecordTables.txt_TextRecords[*(volatile int*) rec + count], 0x50, 1, stream);
 		}
 		for (count = 0; count < a; count++) {
-			vfs_ReadData((char*) &text_RecordTables.txt_EntryVariantKinds[*(volatile int*) rec + count], 1, 1, stream);
+			vfs_fread((char*) &text_RecordTables.txt_EntryVariantKinds[*(volatile int*) rec + count], 1, 1, stream);
 		}
-		vfs_ReadData((char*) &b, 4, 1, stream);
+		vfs_fread((char*) &b, 4, 1, stream);
 		*(int*) ((int) text_FullTables.txt_TextBanks + i + 0x68) = (int) m_alloc(b, "txt_txt:txt_loadTextFile:Pointer");
-		vfs_ReadData((char*) *(int*) ((int) text_FullTables.txt_TextBanks + i + 0x68), b, 1, stream);
+		vfs_fread((char*) *(int*) ((int) text_FullTables.txt_TextBanks + i + 0x68), b, 1, stream);
 		limit = a;
 		count = 0;
 		if (limit > 0) {
@@ -2087,8 +2087,8 @@ int txt_LoadTextPointerTable(const char* name)
 		if (*pcount > txt_EntryCount + 1) {
 			txt_EntryCount = *pcount + 1;
 		}
-		CloseVfsStream(stream);
-		m_FreeTracked(table);
+		vfs_fclose(stream);
+		m_free_debug(table);
 		return 1;
 	}
 	return 0;

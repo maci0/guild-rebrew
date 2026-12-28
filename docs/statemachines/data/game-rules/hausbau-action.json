@@ -359,7 +359,7 @@
         "gm_ResolveEntityById",
         "he_CreateGebaeudeSceneModel",
         "cm_SendSetHE",
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "The 3D model of the building could not be created. Construction is cancelled.",
       "src": "0x00574755"
@@ -388,11 +388,11 @@
       "event": "tick",
       "guard": "!pending_busy && (!building_ok || !lot_ok)",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "gm_ResolveEntityById",
         "lc_GetGebaeudeBauplatz",
-        "d3_TransformPoint",
-        "d3_FindSceneObject",
+        "d3r_World",
+        "d3_FindObject",
         "cm_SendSetHE"
       ],
       "doc": "The building, its Bauplatz (building lot) or a nearby building with a door object cannot be found. Construction is cancelled.",
@@ -408,13 +408,13 @@
       ],
       "calls": [
         "lc_GetGebaeudeBauplatz",
-        "d3_FindSceneObject",
-        "d3_VisitSceneObjects",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction",
-        "evt_RunGfxScript",
+        "d3_FindObject",
+        "d3_EnumObjectsUniverse",
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline",
+        "evt_ExecuteScript",
         "gm_AddTime",
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "One removal script (SpecialEvents\\Hausbau.esc) starts for each counted plant or tree on the lot, with d3_AnimateBuildStage as its completion callback. The state advances locally and the next check is due in 10 minutes.",
       "src": "0x00574aaa"
@@ -430,7 +430,7 @@
       "doc": "One plant has finished its removal script: the callback moves it by 1.47 units on x and counts it off.",
       "src": "d3_AnimateBuildStage:9",
       "calls": [
-        "d3_AnimateObjectTransform"
+        "d3t_SetObject"
       ]
     },
     {
@@ -451,7 +451,7 @@
       "guard": "!pending_busy && clearing == 0 && !lot_ok",
       "calls": [
         "gm_AddTime",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "gm_ResolveEntityById",
         "lc_GetGebaeudeBauplatz",
         "cm_SendSetHE"
@@ -466,12 +466,12 @@
       "guard": "!pending_busy && clearing == 0",
       "calls": [
         "gm_AddTime",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "gm_ResolveEntityById",
         "lc_GetGebaeudeBauplatz",
-        "d3_VisitSceneObjects",
-        "d3_RemoveSubTreeFromCellTree",
-        "d3_DestroyObject"
+        "d3_EnumObjectsUniverse",
+        "d3q_RemoveObjectTree",
+        "d3_KillObject"
       ],
       "doc": "The lot is clear. The plant objects are deleted, the work clock (+0x60) starts at the current time with no carried minutes (+0xb4 = 0), and the state advances locally. The next check is due in 10 minutes.",
       "src": "0x00574c1d"
@@ -487,13 +487,13 @@
       ],
       "calls": [
         "gm_CalcWorkMinutesBetween",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction",
-        "evt_RunGfxScript",
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline",
+        "evt_ExecuteScript",
         "gm_AddTime",
         "d3_UpdateBuildStageMeshes",
-        "evt_FindScriptById",
-        "evt_RequestScriptExit",
+        "evt_FindById",
+        "evt_ExitScript",
         "gm_GetSeason",
         "d3_ApplySeasonTextureSet",
         "d3_CreateEntityFlagPennant",
@@ -501,9 +501,9 @@
         "rd_ConnectBuildingToSupermap",
         "cm_RequestChangeBits",
         "cm_RequestChangeAttribute",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
-        "sb_PlayVoice",
+        "sb_PlayByName",
         "cm_RequestSysMessage",
         "sim_PriorityUpdate",
         "he_FreeAction"
@@ -522,9 +522,9 @@
       "calls": [
         "gm_CalcWorkMinutesBetween",
         "gm_ResolveEntityById",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction",
-        "evt_RunGfxScript",
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline",
+        "evt_ExecuteScript",
         "gm_AddTime",
         "d3_UpdateBuildStageMeshes",
         "cm_RequestSysMessage"
@@ -553,9 +553,9 @@
       ],
       "calls": [
         "gm_ResolveEntityById",
-        "d3_SelectSceneContext",
-        "evt_FindScriptById",
-        "evt_RequestScriptExit",
+        "d3_SelectUniverse",
+        "evt_FindById",
+        "evt_ExitScript",
         "d3_UpdateBuildStageMeshes",
         "cm_RequestDestroyBuilding",
         "cm_RequestSysMessage",

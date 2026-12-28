@@ -1,6 +1,6 @@
 /* clang-format off */
-#define evt_ParseVariableAssignment evt_ParseVariableAssignment_in_header
-#define evt_PopCallFrame evt_PopCallFrame_in_header
+#define evt_ProcessSymbol evt_ParseVariableAssignment_in_header
+#define evt_ExitFunction evt_PopCallFrame_in_header
 #include <stdarg.h>
 #include "Units/units_storage.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
@@ -23,8 +23,8 @@
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
-#undef evt_ParseVariableAssignment
-#undef evt_PopCallFrame
+#undef evt_ProcessSymbol
+#undef evt_ExitFunction
 /* clang-format on */
 
 /* The text of the running script: read position, start and length. */
@@ -141,18 +141,18 @@ typedef struct script_427b40 {
 	void* owner;
 } EVT_SCRIPT;
 
-char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
-int evt_ClassifyScriptType(const char* s);
-int vfs_ReadData(char* buf, int size, int count, char* stream);
-int evt_RequestScriptExit(char* c);
-int evt_EvaluateExpression(char* pEnd);
-unsigned int evt_ParseVarDecl(char* script, unsigned int kind);
-void evt_RunGfxScript(char* c);
+char* evt_AllocLocalVar(char* obj, int mode, int size, char* name);
+int evt_GetSymbol(const char* s);
+int vfs_fread(char* buf, int size, int count, char* stream);
+int evt_ExitScript(char* c);
+int evt_ParseExpression(char* pEnd);
+unsigned int evt_AllocGlobalVars(char* script, unsigned int kind);
+void evt_ExecuteScript(char* c);
 int ecmd_Sleep();
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 int evt_ExecuteCommand(EVT_COMMAND* c);
 EVT_COMMAND* evt_FindCommand(const char* name);
-int evt_PopCallFrame(EVT_SCRIPT* s);
+int evt_ExitFunction(EVT_SCRIPT* s);
 
 /* The variables of this unit, in native order. */
 char evt_ScriptPath[256] = "x:\\engine\\gfx\\scripts\\";
@@ -183,7 +183,7 @@ SCRIPT_STORAGE script_Storage;
 /* ADDRESS: GOLDTL 0x00425bf0 */
 /* ADDRESS: GOLDDETL 0x004206c0 */
 /* ADDRESS: GOLDDE 0x004273d0 */
-void evt_LogScriptError(char* s, unsigned int pos, const char* msg)
+void evt_ScriptError(char* s, unsigned int pos, const char* msg)
 {
 	int line;
 	char buf[0x200];
@@ -233,7 +233,7 @@ void evt_LogScriptError(char* s, unsigned int pos, const char* msg)
 /* ADDRESS: GOLDTL 0x00425d90 */
 /* ADDRESS: GOLDDETL 0x00420860 */
 /* ADDRESS: GOLDDE 0x00427570 */
-EVT_VARIABLE* evt_RegisterVariable(char* name, void* ptr, int type)
+EVT_VARIABLE* evt_AllocSymbol(char* name, void* ptr, int type)
 {
 	EVT_VARIABLE* vars;
 
@@ -249,7 +249,7 @@ EVT_VARIABLE* evt_RegisterVariable(char* name, void* ptr, int type)
 				((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables),
 				(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).count * sizeof(EVT_VARIABLE)
 			);
-			m_FreeTracked(
+			m_free_debug(
 				((EVT_VARIABLE*) (*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables)
 			);
 		}
@@ -285,7 +285,7 @@ EVT_VARIABLE* evt_RegisterVariable(char* name, void* ptr, int type)
 /* ADDRESS: GOLD 0x004276a0 */
 /* ADDRESS: GOLDDETL 0x00420990 */
 /* ADDRESS: GOLDDE 0x004276a0 */
-char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name)
+char* evt_AllocLocalVar(char* obj, int mode, int size, char* name)
 {
 	int* slot;
 	char* rec;
@@ -304,7 +304,7 @@ char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name)
 		i++;
 		slot++;
 	} while (i < 8);
-	evt_LogScriptError(obj, *(int*) &(((EVT_SCRIPT_RECORD*) (obj))->skript_text_zeiger.p) - 1, "Too many locals!");
+	evt_ScriptError(obj, *(int*) &(((EVT_SCRIPT_RECORD*) (obj))->skript_text_zeiger.p) - 1, "Too many locals!");
 	goto done;
 found:
 	/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
@@ -347,8 +347,8 @@ found:
 	sz = sz * size + 0x30;
 	*(int*) (obj + 0xc38) += sz;
 	if (*(unsigned int*) (obj + 0xc38) > *(unsigned int*) (obj + 0xc34) + 0x400) {
-		evt_LogScriptError(obj, *(int*) &(((EVT_SCRIPT_RECORD*) (obj))->skript_text_zeiger.p), "Stack Overflow!");
-		evt_RequestScriptExit(obj);
+		evt_ScriptError(obj, *(int*) &(((EVT_SCRIPT_RECORD*) (obj))->skript_text_zeiger.p), "Stack Overflow!");
+		evt_ExitScript(obj);
 	}
 	*(char**) (*(char**) (obj + 0xc28) + 0x10 + i * 4) = rec;
 done:
@@ -359,7 +359,7 @@ done:
 /* ADDRESS: GOLDTL 0x00425fe0 */
 /* ADDRESS: GOLDDETL 0x00420ab0 */
 /* ADDRESS: GOLDDE 0x004277c0 */
-int evt_ParseSymbolDeclaration(char* g, int arg)
+int evt_ParseAllocLocalVar(char* g, int arg)
 {
 	EVT_TOKEN t;
 	char name[0x20];
@@ -368,19 +368,19 @@ int evt_ParseSymbolDeclaration(char* g, int arg)
 
 	kind = 1;
 	r = 0;
-	evt_ReadToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
+	evt_GetToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
 	if (t.type != evt_TOKEN_TEXT && (t.type != evt_TOKEN_SYMBOL || *(int*) (t.u.sym + 0x28) != 0)) {
 		if (t.type == evt_TOKEN_SYMBOL) {
-			evt_LogScriptError(
+			evt_ScriptError(
 				g,
 				(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32),
 				"Syntax error: Propably duplicate symbol..."
 			);
 		}
 		else {
-			evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), "Syntax error: unknown");
+			evt_ScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), "Syntax error: unknown");
 		}
-		evt_RequestScriptExit(g);
+		evt_ExitScript(g);
 	}
 	else {
 		if (t.type == evt_TOKEN_TEXT) {
@@ -389,14 +389,14 @@ int evt_ParseSymbolDeclaration(char* g, int arg)
 		else {
 			strcpy(name, t.u.sym + 4);
 		}
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
+		evt_GetToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
 		if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0x1b) {
-			evt_ReadToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
+			evt_GetToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
 			if (t.type == evt_TOKEN_INTEGER) {
 				kind = t.u.num;
 			}
 		}
-		r = (int) evt_AllocateLocalVariable(g, arg, kind, name);
+		r = (int) evt_AllocLocalVar(g, arg, kind, name);
 	}
 	return r;
 }
@@ -445,7 +445,7 @@ void* evt_FindSymbol(char* ctx, char* name)
 
 /* ADDRESS: GOLDDETL 0x00420d10 */
 /* ADDRESS: GOLDDE 0x00427a20 */
-char* evt_FindChildScript(char* o, const char* name)
+char* evt_FindInclude(char* o, const char* name)
 {
 	int i;
 	char** p;
@@ -461,7 +461,7 @@ char* evt_FindChildScript(char* o, const char* name)
 
 /* ADDRESS: GOLDDETL 0x00420d80 */
 /* ADDRESS: GOLDDE 0x00427a90 */
-EVT_FUNCTION* evt_FindDefinition(EVT_SCRIPT* s, const char* name)
+EVT_FUNCTION* evt_FindFunction(EVT_SCRIPT* s, const char* name)
 {
 	EVT_SCRIPT* o;
 	EVT_FUNCTION* defs;
@@ -493,7 +493,7 @@ EVT_FUNCTION* evt_FindDefinition(EVT_SCRIPT* s, const char* name)
 
 /* ADDRESS: GOLDDETL 0x00420e10 */
 /* ADDRESS: GOLDDE 0x00427b20 */
-int evt_SeekSemicolon(void)
+int evt_SkipSemi(void)
 {
 	while (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p <
 		   (char*) (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_laenge +
@@ -509,7 +509,7 @@ int evt_SeekSemicolon(void)
 
 /* ADDRESS: GOLDDETL 0x00420e80 */
 /* ADDRESS: GOLDDE 0x00427b90 */
-int evt_SkipBlock(char dir)
+int evt_SkipBricks(char dir)
 {
 	int depth;
 
@@ -550,7 +550,7 @@ int evt_SkipBlock(char dir)
 /* ADDRESS: GOLDTL 0x00426490 */
 /* ADDRESS: GOLDDETL 0x00420f60 */
 /* ADDRESS: GOLDDE 0x00427c70 */
-int evt_ClassifyScriptType(const char* s)
+int evt_GetSymbol(const char* s)
 {
 	char* p;
 	int type;
@@ -614,7 +614,7 @@ int evt_MatchTokenPrefix(char* a, char* b)
 /* ADDRESS: GOLDTL 0x00426620 */
 /* ADDRESS: GOLDDETL 0x004210f0 */
 /* ADDRESS: GOLDDE 0x00427e00 */
-char* evt_FindLogicalOp(char* s, int unused, char* end)
+char* evt_SearchOperator(char* s, int unused, char* end)
 {
 	int i;
 	char* p;
@@ -648,7 +648,7 @@ char* evt_FindLogicalOp(char* s, int unused, char* end)
 /* ADDRESS: GOLDTL 0x00426680 */
 /* ADDRESS: GOLDDETL 0x00421150 */
 /* ADDRESS: GOLDDE 0x00427e60 */
-void evt_ReadToken(char* source_text, void* token_out)
+void evt_GetToken(char* source_text, void* token_out)
 {
 	EVT_TOKEN* token = token_out;
 	char token_text[0x100];
@@ -758,12 +758,12 @@ void evt_ReadToken(char* source_text, void* token_out)
 			token->u.sym = resolved_entry;
 			return;
 		}
-		if ((r = evt_ClassifyScriptType(token_text)) != 0) {
+		if ((r = evt_GetSymbol(token_text)) != 0) {
 			token->type = evt_TOKEN_SCRIPT_TYPE;
 			token->u.num = r;
 			return;
 		}
-		if ((resolved_entry = (char*) evt_FindDefinition((EVT_SCRIPT*) evt_CurrentScript, token_text)) != 0) {
+		if ((resolved_entry = (char*) evt_FindFunction((EVT_SCRIPT*) evt_CurrentScript, token_text)) != 0) {
 			token->type = evt_TOKEN_DEFINITION;
 			token->u.sym = resolved_entry;
 			return;
@@ -773,7 +773,7 @@ void evt_ReadToken(char* source_text, void* token_out)
 			token->u.sym = resolved_entry;
 			return;
 		}
-		if ((resolved_entry = evt_FindChildScript(evt_CurrentScript, token_text)) != 0) {
+		if ((resolved_entry = evt_FindInclude(evt_CurrentScript, token_text)) != 0) {
 			token->type = evt_TOKEN_CHILD_SCRIPT;
 			token->u.sym = resolved_entry;
 			return;
@@ -789,7 +789,7 @@ void evt_ReadToken(char* source_text, void* token_out)
 /* ADDRESS: GOLDTL 0x00426ac0 */
 /* ADDRESS: GOLDDETL 0x00421590 */
 /* ADDRESS: GOLDDE 0x004282a0 */
-int evt_NormalizeScriptSource(char* src, char* dst, int* lines)
+int evt_ClearSourceCode(char* src, char* dst, int* lines)
 {
 	char* q;
 	int i;
@@ -859,7 +859,7 @@ int evt_NormalizeScriptSource(char* src, char* dst, int* lines)
 /* ADDRESS: GOLDTL 0x00426cc0 */
 /* ADDRESS: GOLDDETL 0x00421790 */
 /* ADDRESS: GOLDDE 0x004284a0 */
-void* evt_FindScriptById(int recordId)
+void* evt_FindById(int recordId)
 {
 	int i;
 	char* base;
@@ -879,7 +879,7 @@ void* evt_FindScriptById(int recordId)
 
 /* ADDRESS: GOLDDETL 0x004217d0 */
 /* ADDRESS: GOLDDE 0x004284e0 */
-EVT_SCRIPT* evt_FindScriptByName(char* name)
+EVT_SCRIPT* evt_FindScript(char* name)
 {
 	int i;
 
@@ -909,7 +909,7 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f == 0) {
 		sprintf(msg, "evt_LoadScript: Could not open t_vfs_file: %s!", name);
-		ReportMessage(msg);
+		err_Inform(msg);
 		return 0;
 	}
 	sc = (EVT_SCRIPT*) evt_ScriptSlots;
@@ -924,7 +924,7 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 			"evt_LoadScript: Could not load script %s, because too many scripts are currently in memory!",
 			name
 		);
-		CloseVfsStream(f);
+		vfs_fclose(f);
 		return 0;
 	}
 	script_Storage.evt_LoadedScriptLen = i;
@@ -933,9 +933,9 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 	out = m_alloc(0xfa01, "ect_LoadScript:output");
 	memset(out, 0, 0xfa01);
 	memset(tmp, 0, 0xfa01);
-	vfs_ReadData(tmp, 0xfa00, 1, f);
-	CloseVfsStream(f);
-	len = evt_NormalizeScriptSource(tmp, out, script_Storage.evt_NormalizeDebugOffsets);
+	vfs_fread(tmp, 0xfa00, 1, f);
+	vfs_fclose(f);
+	len = evt_ClearSourceCode(tmp, out, script_Storage.evt_NormalizeDebugOffsets);
 	for (sc->line_count = 0; sc->line_count < 0x800; sc->line_count++) {
 		if (script_Storage.evt_NormalizeDebugOffsets[sc->line_count] == -1) {
 			break;
@@ -952,10 +952,10 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 	strcpy(sc->name, name + strlen(evt_ScriptPath));
 	memset(sc->frames, 0, sizeof(sc->frames));
 	if (tmp != 0) {
-		m_FreeTracked(tmp);
+		m_free_debug(tmp);
 	}
 	if (out != 0) {
-		m_FreeTracked(out);
+		m_free_debug(out);
 	}
 	sc->stack_top = sc->stack = m_alloc(0x400, "evt:stack");
 	sc->scene_context = d3_CurrentContextIndex;
@@ -969,7 +969,7 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 
 /* ADDRESS: GOLDDETL 0x00421aa0 */
 /* ADDRESS: GOLDDE 0x004287b0 */
-EVT_SCRIPT* evt_LoadGfxScript(const char* name)
+EVT_SCRIPT* evt_OpenScript(const char* name)
 {
 	char path[0x100];
 
@@ -988,7 +988,7 @@ int evt_ProcessString(char* msg, char* src, char* dst)
 	semi = strchr(src, 0x3b);
 	if (quote != 0) {
 		if ((unsigned int) semi < (unsigned int) quote) {
-			evt_LogScriptError(msg, 0, "evt_ProcessString: Missing \"");
+			evt_ScriptError(msg, 0, "evt_ProcessString: Missing \"");
 			return 0;
 		}
 	}
@@ -1009,30 +1009,30 @@ int evt_GetDefaultParseResult(void)
 /* ADDRESS: GOLDTL 0x00427070 */
 /* ADDRESS: GOLDDETL 0x00421ad0 */
 /* ADDRESS: GOLDDE 0x004287e0 */
-int evt_ParseWhile(void)
+int evt_ProcessWhile(void)
 {
 	EVT_TOKEN t;
 	char* pos;
 	int cond;
 
 	pos = POS - strlen(script_Storage.evt_Keywords[1]);
-	evt_ReadToken(POS, &t);
+	evt_GetToken(POS, &t);
 	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
-		evt_LogScriptError(evt_CurrentScript, LEX, "Syntax error: '(' missing!");
+		evt_ScriptError(evt_CurrentScript, LEX, "Syntax error: '(' missing!");
 		return 0;
 	}
-	cond = evt_EvaluateExpression(0);
+	cond = evt_ParseExpression(0);
 	FRAME->loop[FRAME->level].cond = cond;
 	if (cond == 0) {
-		evt_ReadToken(POS, &t);
+		evt_GetToken(POS, &t);
 		if (t.type == evt_TOKEN_DELIMITER) {
 			if (t.u.num == 8) {
 				POS = pos;
-				evt_SkipBlock(1);
+				evt_SkipBricks(1);
 			}
 		}
-		else if (evt_SeekSemicolon() == 0) {
-			evt_LogScriptError(evt_CurrentScript, LEX, "Syntax error: ';' missing!");
+		else if (evt_SkipSemi() == 0) {
+			evt_ScriptError(evt_CurrentScript, LEX, "Syntax error: ';' missing!");
 		}
 		return 0;
 	}
@@ -1040,7 +1040,7 @@ int evt_ParseWhile(void)
 	FRAME->loop[FRAME->level].active = 1;
 	FRAME->loop[FRAME->level].pos = (int) pos;
 	pos = POS;
-	evt_ReadToken(pos, &t);
+	evt_GetToken(pos, &t);
 	if (t.type == evt_TOKEN_DELIMITER && t.u.num == 8) {
 		FRAME->loop[FRAME->level].skip = 0;
 	}
@@ -1050,7 +1050,7 @@ int evt_ParseWhile(void)
 	}
 	FRAME->level++;
 	if (FRAME->level > 8) {
-		evt_LogScriptError(evt_CurrentScript, LEX, "Too many looplevel...");
+		evt_ScriptError(evt_CurrentScript, LEX, "Too many looplevel...");
 		FRAME->level--;
 	}
 	return 0;
@@ -1060,7 +1060,7 @@ int evt_ParseWhile(void)
 /* ADDRESS: GOLDTL 0x00427280 */
 /* ADDRESS: GOLDDETL 0x00421ce0 */
 /* ADDRESS: GOLDDE 0x004289f0 */
-int evt_ParseIfHead(void)
+int evt_ProcessIf(void)
 {
 	EVT_TOKEN t;
 	char* pos;
@@ -1069,18 +1069,18 @@ int evt_ParseIfHead(void)
 	int num;
 
 	pos = POS - strlen(script_Storage.evt_Keywords[2]);
-	evt_ReadToken(POS, (void*) &t);
+	evt_GetToken(POS, (void*) &t);
 	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
-		evt_LogScriptError(evt_CurrentScript, LEX, "Syntax error: '(' missing!");
+		evt_ScriptError(evt_CurrentScript, LEX, "Syntax error: '(' missing!");
 		return 0;
 	}
-	cond = evt_EvaluateExpression(0);
+	cond = evt_ParseExpression(0);
 	memset(&FRAME->loop[FRAME->level], 0, sizeof(EVT_LOOP));
 	FRAME->loop[FRAME->level].active = 2;
 	FRAME->loop[FRAME->level].pos = (int) pos;
 	FRAME->loop[FRAME->level].cond = cond;
 	pos = POS;
-	evt_ReadToken(pos, (void*) &t);
+	evt_GetToken(pos, (void*) &t);
 	type = t.type;
 	num = t.u.num;
 	if (type == 1 && num == 8) {
@@ -1092,7 +1092,7 @@ int evt_ParseIfHead(void)
 	}
 	FRAME->level++;
 	if (FRAME->level > 8) {
-		evt_LogScriptError(evt_CurrentScript, LEX, "Too many looplevel...");
+		evt_ScriptError(evt_CurrentScript, LEX, "Too many looplevel...");
 		FRAME->level--;
 	}
 	if (cond == 0) {
@@ -1101,12 +1101,12 @@ int evt_ParseIfHead(void)
 				return 0;
 			}
 			POS = pos;
-			evt_SkipBlock(type);
+			evt_SkipBricks(type);
 			LEX--;
 			return 0;
 		}
-		if (evt_SeekSemicolon() == 0) {
-			evt_LogScriptError(evt_CurrentScript, LEX, "Syntax error: ';' missing!");
+		if (evt_SkipSemi() == 0) {
+			evt_ScriptError(evt_CurrentScript, LEX, "Syntax error: ';' missing!");
 			return 0;
 		}
 		LEX--;
@@ -1116,17 +1116,17 @@ int evt_ParseIfHead(void)
 
 /* ADDRESS: GOLDDETL 0x00421ee0 */
 /* ADDRESS: GOLDDE 0x00428bf0 */
-void evt_IncludeScript(void)
+void evt_ProcessInclude(void)
 {
 	EVT_TOKEN tok;
 	char* s;
 	int i;
 
-	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok);
+	evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok);
 	if (tok.type == evt_TOKEN_STRING) {
-		s = (char*) evt_LoadGfxScript(tok.u.text);
+		s = (char*) evt_OpenScript(tok.u.text);
 		if (s != 0) {
-			evt_ParseScript(s);
+			evt_PreparseScript(s);
 			for (i = 0; i < 8; i++) {
 				if (((char**) (evt_CurrentScript + 0xc3c))[i] == 0) {
 					((char**) (evt_CurrentScript + 0xc3c))[i] = s;
@@ -1135,12 +1135,12 @@ void evt_IncludeScript(void)
 			}
 			return;
 		}
-		evt_LogScriptError(evt_CurrentScript, LEX, "Error including the script!");
-		evt_RequestScriptExit(evt_CurrentScript);
+		evt_ScriptError(evt_CurrentScript, LEX, "Error including the script!");
+		evt_ExitScript(evt_CurrentScript);
 		return;
 	}
-	evt_LogScriptError(evt_CurrentScript, LEX, "Wrong include parameter!");
-	evt_RequestScriptExit(evt_CurrentScript);
+	evt_ScriptError(evt_CurrentScript, LEX, "Wrong include parameter!");
+	evt_ExitScript(evt_CurrentScript);
 }
 
 /* ADDRESS: GOLDDETL 0x00421f90 */
@@ -1149,9 +1149,9 @@ void evt_ReturnFromFunction(void)
 {
 	int x;
 
-	x = evt_EvaluateExpression(0);
-	if (evt_PopCallFrame((EVT_SCRIPT*) evt_CurrentScript) == 0) {
-		evt_RequestScriptExit(evt_CurrentScript);
+	x = evt_ParseExpression(0);
+	if (evt_ExitFunction((EVT_SCRIPT*) evt_CurrentScript) == 0) {
+		evt_ExitScript(evt_CurrentScript);
 	}
 	evt_ReturnValue = x;
 }
@@ -1182,7 +1182,7 @@ void evt_ClearScriptFlowState(void)
 
 /* ADDRESS: GOLDDETL 0x00422000 */
 /* ADDRESS: GOLDDE 0x00428d10 */
-int evt_TrySkipIfFalseBlock(void)
+int evt_ProcessElse(void)
 {
 	int buf[0x19];
 	char* g;
@@ -1191,12 +1191,12 @@ int evt_TrySkipIfFalseBlock(void)
 	g = evt_CurrentScript;
 	x = *(char**) (g + 0xc28);
 	if (*(int*) (x + *(int*) (x + 8) * 16 + 0x44) != 0) {
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, buf);
+		evt_GetToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, buf);
 		if (buf[0] == 0xa && buf[1] == 4) {
-			evt_SkipBlock(1);
+			evt_SkipBricks(1);
 			return 0;
 		}
-		evt_SeekSemicolon();
+		evt_SkipSemi();
 	}
 	return 0;
 }
@@ -1204,7 +1204,7 @@ int evt_TrySkipIfFalseBlock(void)
 /* ADDRESS: GOLDTL 0x00427600 */
 /* ADDRESS: GOLDDETL 0x00422060 */
 /* ADDRESS: GOLDDE 0x00428d70 */
-int evt_ParseFunctionArgs(char* script, int result_on_success)
+int evt_AllocFunction(char* script, int result_on_success)
 {
 	char* function_entry;
 	EVT_TOKEN token;
@@ -1214,33 +1214,29 @@ int evt_ParseFunctionArgs(char* script, int result_on_success)
 	function_entry[0x24] = 0;
 	memset(&token, 0, sizeof(token));
 	for (;;) {
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
+		evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
 		if (token.type == evt_TOKEN_SCRIPT_TYPE && ((token.u.num >= 1 && token.u.num <= 2) || token.u.num == 6)) {
 			*(int*) (function_entry + 0x28 + function_entry[0x24] * 4) = token.u.num;
-			evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
+			evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
 			if (token.type != evt_TOKEN_TEXT) {
 				if (token.type == evt_TOKEN_SYMBOL) {
-					evt_LogScriptError(
+					evt_ScriptError(
 						script,
 						(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
 						"Dublicate symbolname!"
 					);
-					evt_RequestScriptExit(script);
+					evt_ExitScript(script);
 					return 0;
 				}
-				evt_LogScriptError(
-					script,
-					(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
-					"Missing operand!"
-				);
-				evt_RequestScriptExit(script);
+				evt_ScriptError(script, (((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32), "Missing operand!");
+				evt_ExitScript(script);
 				return 0;
 			}
 			parameter_name_dest = function_entry + 0x48 + function_entry[0x24] * 0x20;
 			strcpy(parameter_name_dest, token.u.text);
 			function_entry[0x24]++;
 		}
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
+		evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
 		if (token.type == evt_TOKEN_DELIMITER && token.u.num == 0xd) {
 			break;
 		}
@@ -1253,7 +1249,7 @@ int evt_ParseFunctionArgs(char* script, int result_on_success)
 /* ADDRESS: GOLDTL 0x00427740 */
 /* ADDRESS: GOLDDETL 0x004221a0 */
 /* ADDRESS: GOLDDE 0x00428eb0 */
-int evt_AllocVariable(char* obj, int type, int count)
+int evt_AllocVar(char* obj, int type, int count)
 {
 	int size;
 
@@ -1298,7 +1294,7 @@ int evt_AllocVariable(char* obj, int type, int count)
 /* ADDRESS: GOLDTL 0x00427830 */
 /* ADDRESS: GOLDDETL 0x00422290 */
 /* ADDRESS: GOLDDE 0x00428fa0 */
-unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
+unsigned int evt_AllocGlobalVars(char* script, unsigned int kind)
 {
 	char name[32];
 	struct {
@@ -1315,7 +1311,7 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 	char* q;
 	int record;
 
-	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
+	evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
 	if (tok.status) {
 		return 1;
 	}
@@ -1325,7 +1321,7 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 		name[idxOrScript] = copiedChar;
 		idxOrScript++;
 	} while (copiedChar);
-	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
+	evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
 	idxOrScript = (int) script;
 	if (tok.status != 1) {
 		return 1;
@@ -1335,14 +1331,14 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 		if (symbol) {
 			return 1;
 		}
-		q = (char*) (evt_AllocVariable((char*) idxOrScript, kind, 1) + 4);
+		q = (char*) (evt_AllocVar((char*) idxOrScript, kind, 1) + 4);
 		strcpy(q, name);
 		return 1;
 	}
 	if (tok.data[0] == 2) {
 		symbol = (int) evt_FindSymbol(script, name);
 		if (!symbol) {
-			record = evt_AllocVariable((char*) idxOrScript, kind, 1);
+			record = evt_AllocVar((char*) idxOrScript, kind, 1);
 			q = (char*) (record + 4);
 			strcpy(q, name);
 		}
@@ -1363,7 +1359,7 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 			/* clang-format on */
 #endif
 		}
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
+		evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
 		if (tok.status != 5) {
 			return 1;
 		}
@@ -1372,7 +1368,7 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 	}
 	if (tok.data[0] == 0xc) {
 		savedTextCursor = ((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p;
-		symbol = evt_ParseFunctionArgs(script, (int) tok.data);
+		symbol = evt_AllocFunction(script, (int) tok.data);
 		if (!symbol) {
 			return 0;
 		}
@@ -1392,37 +1388,37 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 	if (tok.data[0] != 0x1b) {
 		return 1;
 	}
-	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
+	evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
 	idxOrScript = (int) script;
 	if (tok.status == 5) {
 		symbol = tok.data[0];
 	}
 	else {
 		symbol = 1;
-		evt_LogScriptError(
+		evt_ScriptError(
 			script,
 			*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.p),
 			"Illegal array size..."
 		);
 	}
 	if (!evt_FindSymbol((char*) idxOrScript, name)) {
-		symbol = evt_AllocVariable((char*) idxOrScript, kind, symbol);
+		symbol = evt_AllocVar((char*) idxOrScript, kind, symbol);
 		q = (char*) (symbol + 4);
 		strcpy(q, name);
 	}
-	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
+	evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
 	if (tok.data[0] != 0x1c) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			(char*) idxOrScript,
 			*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (idxOrScript))->skript_text_zeiger.p),
 			"Missing ']'!"
 		);
 	}
-	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
+	evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok.status);
 	if (tok.data[0] == 10) {
 		return 1;
 	}
-	evt_LogScriptError(
+	evt_ScriptError(
 		(char*) idxOrScript,
 		*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (idxOrScript))->skript_text_zeiger.p),
 		"Expecting ';'"
@@ -1435,7 +1431,7 @@ unsigned int evt_ParseVarDecl(char* script, unsigned int kind)
 /* ADDRESS: GOLDTL 0x00427b40 */
 /* ADDRESS: GOLDDETL 0x004225a0 */
 /* ADDRESS: GOLDDE 0x004292b0 */
-int evt_PopCallFrame(EVT_SCRIPT* s)
+int evt_ExitFunction(EVT_SCRIPT* s)
 {
 	int i;
 	int k;
@@ -1488,7 +1484,7 @@ void evt_EnterFunction(EVT_SCRIPT* context, EVT_FUNCTION* script_function)
 
 	frameIndex = 0;
 	if (script_function == 0) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			(char*) context,
 			(unsigned int) context->skript_text_zeiger,
 			"evt_EnterFunction: Unknown function..."
@@ -1502,7 +1498,7 @@ void evt_EnterFunction(EVT_SCRIPT* context, EVT_FUNCTION* script_function)
 		frameIndex++;
 	}
 	if (frameIndex >= 16) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			(char*) context,
 			(unsigned int) context->skript_text_zeiger,
 			"evt_EnterFunction: Callstack overflow..."
@@ -1512,7 +1508,7 @@ void evt_EnterFunction(EVT_SCRIPT* context, EVT_FUNCTION* script_function)
 	if (frameIndex > 0) {
 		context->skript_text_zeiger = context->skript_text_zeiger + 1;
 		for (argumentIndex = 0; argumentIndex < script_function->argc; argumentIndex++) {
-			expression = evt_EvaluateExpression(0);
+			expression = evt_ParseExpression(0);
 			if (script_function->types[argumentIndex] == 6) {
 				strcpy(storage[argumentIndex], (char*) expression);
 			}
@@ -1539,19 +1535,19 @@ void evt_EnterFunction(EVT_SCRIPT* context, EVT_FUNCTION* script_function)
 	context->frames[frameIndex].stack_top = context->stack_top;
 	context->frames[frameIndex].function = script_function;
 	for (argumentIndex = 0; argumentIndex < script_function->argc; argumentIndex++) {
-		symbol = (EVT_VARIABLE*) evt_AllocateLocalVariable(
+		symbol = (EVT_VARIABLE*) evt_AllocLocalVar(
 			(char*) context,
 			script_function->types[argumentIndex],
 			1,
 			script_function->params[argumentIndex]
 		);
 		if (symbol == 0) {
-			evt_LogScriptError(
+			evt_ScriptError(
 				(char*) context,
 				(unsigned int) context->skript_text_zeiger,
 				"Could not allocate symbol...out of memory!"
 			);
-			evt_RequestScriptExit((char*) context);
+			evt_ExitScript((char*) context);
 			return;
 		}
 		switch (symbol->type) {
@@ -1579,7 +1575,7 @@ void evt_EnterFunction(EVT_SCRIPT* context, EVT_FUNCTION* script_function)
 /* ADDRESS: GOLDDETL 0x00422960 */
 /* ADDRESS: GOLD 0x00429670 */
 /* ADDRESS: GOLDDE 0x00429670 */
-int evt_ParseScript(char* script)
+int evt_PreparseScript(char* script)
 {
 	int token_words[0x19];
 	int* temporary_functions;
@@ -1599,14 +1595,14 @@ int evt_ParseScript(char* script)
 	(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32) =
 		(((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.s32);
 	for (;;) {
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, token_words);
+		evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, token_words);
 		if (token_words[0] == 8 && brace_depth == 0) {
-			if (evt_ParseVarDecl(script, token_words[1]) == 0) {
-				m_FreeTracked(temporary_functions);
-				m_FreeTracked(temporary_variables);
-				m_FreeTracked(*(void**) (script + 0x108));
+			if (evt_AllocGlobalVars(script, token_words[1]) == 0) {
+				m_free_debug(temporary_functions);
+				m_free_debug(temporary_variables);
+				m_free_debug(*(void**) (script + 0x108));
 				*(void**) (script + 0x108) = 0;
-				m_FreeTracked(*(void**) (script + 0x10c));
+				m_free_debug(*(void**) (script + 0x10c));
 				*(void**) (script + 0x10c) = 0;
 				return 0;
 			}
@@ -1621,22 +1617,22 @@ int evt_ParseScript(char* script)
 			}
 		}
 		if (brace_depth < 0) {
-			evt_LogScriptError(
+			evt_ScriptError(
 				script,
 				(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
 				"Syntax Error: too many '}'..."
 			);
-			m_FreeTracked(temporary_functions);
-			m_FreeTracked(temporary_variables);
-			m_FreeTracked(*(void**) (script + 0x108));
+			m_free_debug(temporary_functions);
+			m_free_debug(temporary_variables);
+			m_free_debug(*(void**) (script + 0x108));
 			*(void**) (script + 0x108) = 0;
-			m_FreeTracked(*(void**) (script + 0x10c));
+			m_free_debug(*(void**) (script + 0x10c));
 			*(void**) (script + 0x10c) = 0;
 			return 0;
 		}
 		if (token_words[0] == 0xa) {
 			if (token_words[1] == 5) {
-				evt_IncludeScript();
+				evt_ProcessInclude();
 			}
 		}
 		else if (token_words[0] == 0xc) {
@@ -1644,40 +1640,40 @@ int evt_ParseScript(char* script)
 		}
 	}
 	if (brace_depth != 0) {
-		evt_LogScriptError(script, 0, "Syntax Error: Wrong braces-count...");
-		m_FreeTracked(temporary_functions);
-		m_FreeTracked(temporary_variables);
-		m_FreeTracked(*(void**) (script + 0x108));
+		evt_ScriptError(script, 0, "Syntax Error: Wrong braces-count...");
+		m_free_debug(temporary_functions);
+		m_free_debug(temporary_variables);
+		m_free_debug(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
-		m_FreeTracked(*(void**) (script + 0x10c));
+		m_free_debug(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 		return 0;
 	}
 	if (*(int*) (script + 0x114) != 0) {
 		memcpy(temporary_variables, *(void**) (script + 0x108), *(int*) (script + 0x114) * 0x30);
-		m_FreeTracked(*(void**) (script + 0x108));
+		m_free_debug(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
 		*(void**) (script + 0x108) = m_alloc(*(int*) (script + 0x114) * 0x30, "evt:sc->Vars");
 		memcpy(*(void**) (script + 0x108), temporary_variables, *(int*) (script + 0x114) * 0x30);
 	}
 	else {
-		m_FreeTracked(*(void**) (script + 0x108));
+		m_free_debug(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
 	}
 	if (*(int*) (script + 0x110) != 0) {
 		memcpy(temporary_functions, *(void**) (script + 0x10c), *(int*) (script + 0x110) * 0x14c);
-		m_FreeTracked(*(void**) (script + 0x10c));
+		m_free_debug(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 		*(void**) (script + 0x10c) = m_alloc(*(int*) (script + 0x110) * 0x14c, "evt:sc->Functions");
 		memcpy(*(void**) (script + 0x10c), temporary_functions, *(int*) (script + 0x110) * 0x14c);
 	}
 	else {
-		m_FreeTracked(*(void**) (script + 0x10c));
+		m_free_debug(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 	}
 	evt_CurrentScript = saved_current_script;
-	m_FreeTracked(temporary_functions);
-	m_FreeTracked(temporary_variables);
+	m_free_debug(temporary_functions);
+	m_free_debug(temporary_variables);
 	return 1;
 }
 
@@ -1694,13 +1690,13 @@ int evt_RunScript(char* script)
 	if (script == 0) {
 		return 0;
 	}
-	if (evt_ParseScript(script) == 0) {
+	if (evt_PreparseScript(script) == 0) {
 		evt_FreeScript(script);
 		return 0;
 	}
-	entry = evt_FindDefinition((EVT_SCRIPT*) script, "main");
+	entry = evt_FindFunction((EVT_SCRIPT*) script, "main");
 	if (entry == 0) {
-		evt_LogScriptError(script, (unsigned int) entry, "evt_RunScript:No entrypoint(main) found in script...");
+		evt_ScriptError(script, (unsigned int) entry, "evt_RunScript:No entrypoint(main) found in script...");
 		return 0;
 	}
 	evt_EnterFunction((EVT_SCRIPT*) script, entry);
@@ -1721,7 +1717,7 @@ int evt_RunScript(char* script)
 /* ADDRESS: GOLDDE 0x00429ab0 */
 /* ADDRESS: GOLDTL 0x00428340 */
 /* ADDRESS: GOLDDETL 0x00422da0 */
-int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
+int evt_RunScriptWithCommandline(char* scriptCtx, int argCount, ...)
 {
 	int obj;
 	int i;
@@ -1732,17 +1728,17 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	if (scriptCtx == 0) {
 		return 0;
 	}
-	if (evt_ParseScript(scriptCtx) == 0) {
+	if (evt_PreparseScript(scriptCtx) == 0) {
 		return 0;
 	}
-	obj = (int) evt_FindDefinition((EVT_SCRIPT*) scriptCtx, "main");
+	obj = (int) evt_FindFunction((EVT_SCRIPT*) scriptCtx, "main");
 	if (obj == 0) {
-		evt_LogScriptError(scriptCtx, 0, "evt_RunScript:No entrypoint(main) found in script...");
+		evt_ScriptError(scriptCtx, 0, "evt_RunScript:No entrypoint(main) found in script...");
 		return 0;
 	}
 	if (argCount != *(char*) (obj + 0x24)) {
-		evt_LogScriptError(scriptCtx, 0, "evt_RunScript:Wrong parameter count...");
-		evt_RequestScriptExit(scriptCtx);
+		evt_ScriptError(scriptCtx, 0, "evt_RunScript:Wrong parameter count...");
+		evt_ExitScript(scriptCtx);
 		return 0;
 	}
 	i = 0;
@@ -1786,7 +1782,7 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 /* ADDRESS: GOLDDETL 0x00422f30 */
 /* ADDRESS: GOLD 0x00429c40 */
 /* ADDRESS: GOLDDE 0x00429c40 */
-void evt_RunScriptLine(char* o, char* line)
+void evt_ParseCommandline(char* o, char* line)
 {
 	char delim[2];
 	unsigned int values[16];
@@ -1832,25 +1828,25 @@ void evt_RunScriptLine(char* o, char* line)
 		evt_RunScript(o);
 		return;
 	case 1:
-		evt_CallScriptFunction(o, 1, values[0]);
+		evt_RunScriptWithCommandline(o, 1, values[0]);
 		return;
 	case 2:
-		evt_CallScriptFunction(o, 2, values[0], values[1]);
+		evt_RunScriptWithCommandline(o, 2, values[0], values[1]);
 		return;
 	case 3:
-		evt_CallScriptFunction(o, 3, values[0], values[1], values[2]);
+		evt_RunScriptWithCommandline(o, 3, values[0], values[1], values[2]);
 		return;
 	case 4:
-		evt_CallScriptFunction(o, 4, values[0], values[1], values[2], values[3]);
+		evt_RunScriptWithCommandline(o, 4, values[0], values[1], values[2], values[3]);
 		return;
 	case 5:
-		evt_CallScriptFunction(o, 5, values[0], values[1], values[2], values[3], values[4]);
+		evt_RunScriptWithCommandline(o, 5, values[0], values[1], values[2], values[3], values[4]);
 		return;
 	case 6:
-		evt_CallScriptFunction(o, 6, values[0], values[1], values[2], values[3], values[4], values[5]);
+		evt_RunScriptWithCommandline(o, 6, values[0], values[1], values[2], values[3], values[4], values[5]);
 		return;
 	case 7:
-		evt_CallScriptFunction(o, 7, values[0], values[1], values[2], values[3], values[4], values[5], values[6]);
+		evt_RunScriptWithCommandline(o, 7, values[0], values[1], values[2], values[3], values[4], values[5], values[6]);
 		return;
 	default:
 		return;
@@ -1859,7 +1855,7 @@ void evt_RunScriptLine(char* o, char* line)
 
 /* ADDRESS: GOLDDETL 0x00423180 */
 /* ADDRESS: GOLDDE 0x00429e90 */
-int evt_RequestScriptExit(char* c)
+int evt_ExitScript(char* c)
 {
 	unsigned int flags;
 	EVT_FUNCTION* d;
@@ -1872,12 +1868,12 @@ int evt_RequestScriptExit(char* c)
 	*(int*) (c + 0xc5c) = 0;
 	*(int*) (c + 0xc60) = 0;
 	if ((flags & evt_SCRIPT_EXIT_REQUESTED) == 0) {
-		d = evt_FindDefinition((EVT_SCRIPT*) c, "exit");
+		d = evt_FindFunction((EVT_SCRIPT*) c, "exit");
 		if (d != 0) {
 			*(unsigned int*) (c + 0x124) = flags | evt_SCRIPT_RUNNING_EXIT_REQUESTED;
 			evt_EnterFunction((EVT_SCRIPT*) c, d);
 			*(int*) (c + 0xc84) = 2;
-			evt_RunGfxScript(c);
+			evt_ExecuteScript(c);
 			return 0;
 		}
 	}
@@ -1887,7 +1883,7 @@ int evt_RequestScriptExit(char* c)
 	if (t != 0) {
 		*(int*) (t + 0x28) = -1;
 	}
-	evt_LogScriptError(c, 0, "Script done...");
+	evt_ScriptError(c, 0, "Script done...");
 	evt_FreeScript(c);
 	return 1;
 }
@@ -1901,7 +1897,7 @@ void evt_RequestAllScriptsExit(void)
 	for (i = 0; i < 0x64c00; i += 0xc98) {
 		p = evt_ScriptSlots + i;
 		if (*(unsigned char*) p != 0 || *(int*) (p + 0x100) != -1) {
-			evt_RequestScriptExit(p);
+			evt_ExitScript(p);
 		}
 	}
 }
@@ -1912,7 +1908,7 @@ void evt_RequestAllScriptsExit(void)
 /* ADDRESS: GOLDDETL 0x00423220 */
 /* ADDRESS: GOLD 0x00429f30 */
 /* ADDRESS: GOLDDE 0x00429f30 */
-int evt_EvaluateExpression(char* pEnd)
+int evt_ParseExpression(char* pEnd)
 {
 	EVT_TOKEN t;
 	char msg[0x200];
@@ -1939,24 +1935,24 @@ int evt_EvaluateExpression(char* pEnd)
 				break;
 			}
 			if (end != 0) {
-				p = evt_FindLogicalOp(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, (int) "&&", end);
+				p = evt_SearchOperator(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, (int) "&&", end);
 				if (p != 0 && p < end) {
-					value = n = evt_EvaluateExpression(p);
+					value = n = evt_ParseExpression(p);
 					g = evt_CurrentScript;
 				}
 			}
 			else {
-				p = evt_FindLogicalOp(
+				p = evt_SearchOperator(
 					((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p,
 					(int) "&&",
 					((EVT_SCRIPT_RECORD*) (g))->skript_text_basis.p + ((EVT_SCRIPT_RECORD*) (g))->skript_text_laenge
 				);
 				if (p != 0) {
-					value = n = evt_EvaluateExpression(p);
+					value = n = evt_ParseExpression(p);
 					g = evt_CurrentScript;
 				}
 			}
-			evt_ReadToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
+			evt_GetToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
 			level = 0;
 			if (t.type == evt_TOKEN_DELIMITER) {
 				*&evt_MemberScopeScript = 0;
@@ -1970,9 +1966,9 @@ int evt_EvaluateExpression(char* pEnd)
 				int pos = (int) ((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p;
 				int index;
 
-				evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
+				evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
 				if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0x1b) {
-					index = evt_EvaluateExpression(0);
+					index = evt_ParseExpression(0);
 				}
 				else {
 					(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32) = pos;
@@ -1980,12 +1976,12 @@ int evt_EvaluateExpression(char* pEnd)
 				}
 				if (index > sym->count - 1 || index < 0) {
 					sprintf(msg, "Array index out of bounce: '%s'", sym->name);
-					evt_LogScriptError(
+					evt_ScriptError(
 						evt_CurrentScript,
 						(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32),
 						msg
 					);
-					evt_RequestScriptExit(evt_CurrentScript);
+					evt_ExitScript(evt_CurrentScript);
 					return 0;
 				}
 				switch (sym->type) {
@@ -2041,12 +2037,12 @@ int evt_EvaluateExpression(char* pEnd)
 			}
 			else if (t.type == evt_TOKEN_TEXT) {
 				sprintf(msg, "Unknown symbol: '%s'", t.u.text);
-				evt_LogScriptError(
+				evt_ScriptError(
 					evt_CurrentScript,
 					(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32),
 					msg
 				);
-				evt_RequestScriptExit(evt_CurrentScript);
+				evt_ExitScript(evt_CurrentScript);
 				return 0;
 			}
 			else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
@@ -2058,27 +2054,27 @@ int evt_EvaluateExpression(char* pEnd)
 			}
 			switch (level) {
 			case 0xc:
-				n = evt_EvaluateExpression(end);
+				n = evt_ParseExpression(end);
 				break;
 			case 0xd:
 			case 0x1c:
 				return value;
 			case 0x11:
-				return value < evt_EvaluateExpression(end);
+				return value < evt_ParseExpression(end);
 			case 0x13:
-				return value > evt_EvaluateExpression(end);
+				return value > evt_ParseExpression(end);
 			case 1:
-				return value == evt_EvaluateExpression(end);
+				return value == evt_ParseExpression(end);
 			case 7:
-				return value != evt_EvaluateExpression(end);
+				return value != evt_ParseExpression(end);
 			case 0x10:
-				return value <= evt_EvaluateExpression(end);
+				return value <= evt_ParseExpression(end);
 			case 0x12:
-				return value >= evt_EvaluateExpression(end);
+				return value >= evt_ParseExpression(end);
 			case 0x17:
-				return evt_EvaluateExpression(end) & value;
+				return evt_ParseExpression(end) & value;
 			case 0x16:
-				return evt_EvaluateExpression(end) | value;
+				return evt_ParseExpression(end) | value;
 			}
 			switch (op) {
 			case 2:
@@ -2131,33 +2127,33 @@ int evt_EvaluateExpression(char* pEnd)
 /* ADDRESS: GOLDTL 0x00428d50 */
 /* ADDRESS: GOLDDETL 0x00423770 */
 /* ADDRESS: GOLDDE 0x0042a480 */
-int evt_ParseVariableAssignment(EVT_VARIABLE* v)
+int evt_ProcessSymbol(EVT_VARIABLE* v)
 {
 	EVT_TOKEN t;
 	int idx;
 
 	idx = 0;
-	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
+	evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
 	if (t.type != evt_TOKEN_DELIMITER) {
 		goto done;
 	}
 	if (t.u.num == 0x1b) {
-		idx = evt_EvaluateExpression((char*) idx);
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
+		idx = evt_ParseExpression((char*) idx);
+		evt_GetToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
 	}
 	switch (t.u.num) {
 	case 2:
 		if (v->type == evt_TYPE_INT) {
-			((int*) v->data)[idx] = evt_EvaluateExpression(0);
+			((int*) v->data)[idx] = evt_ParseExpression(0);
 		}
 		else if (v->type == evt_TYPE_BYTE) {
-			v->data[idx] = evt_EvaluateExpression(0);
+			v->data[idx] = evt_ParseExpression(0);
 		}
 		else if (v->type == evt_TYPE_FLOAT) {
-			((float*) v->data)[idx] = evt_EvaluateExpression(0);
+			((float*) v->data)[idx] = evt_ParseExpression(0);
 		}
 		else if (v->type == evt_TYPE_STRING) {
-			if (evt_EvaluateExpression(0) != 0) {
+			if (evt_ParseExpression(0) != 0) {
 				strcpy(v->data + idx * 0x60, script_Storage.evt_StringResult);
 			}
 		}
@@ -2203,7 +2199,7 @@ int evt_ExecuteCommand(EVT_COMMAND* c)
 	((EVT_SCRIPT*) evt_CurrentScript)->skript_text_zeiger++;
 	result = -99;
 	for (i = 0; i < c->argc; i++) {
-		v = evt_EvaluateExpression(0);
+		v = evt_ParseExpression(0);
 		result = v;
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (c->types[i] == evt_TYPE_FLOAT) {
@@ -2222,12 +2218,12 @@ int evt_ExecuteCommand(EVT_COMMAND* c)
 		}
 	}
 	if (c->argc != 0 && evt_LastTokenKind != 0xd) {
-		evt_LogScriptError(
+		evt_ScriptError(
 			evt_CurrentScript,
 			(unsigned int) ((EVT_SCRIPT*) evt_CurrentScript)->skript_text_zeiger,
 			"Expecting ')'...possible wrong parameter-count"
 		);
-		evt_RequestScriptExit(evt_CurrentScript);
+		evt_ExitScript(evt_CurrentScript);
 		return 0;
 	}
 	if (c->argc == 0) {
@@ -2286,7 +2282,7 @@ int evt_ExecuteCommand(EVT_COMMAND* c)
 /* ADDRESS: GOLDTL 0x004291c0 */
 /* ADDRESS: GOLDDETL 0x00423be0 */
 /* ADDRESS: GOLDDE 0x0042a8f0 */
-int evt_ExecuteStatements(char* g)
+int evt_ParseLine(char* g)
 {
 	EVT_TOKEN t;
 	char msg[0x100];
@@ -2296,7 +2292,7 @@ int evt_ExecuteStatements(char* g)
 
 	evt_BraceDepth = 0;
 	do {
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
+		evt_GetToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
 		if (t.type == evt_TOKEN_DELIMITER) {
 			(*(int*) &evt_MemberScopeScript) = 0;
 			if (t.u.num == 9) {
@@ -2309,8 +2305,8 @@ int evt_ExecuteStatements(char* g)
 					}
 					return 0;
 				}
-				if (evt_PopCallFrame((EVT_SCRIPT*) g) == 0) {
-					evt_RequestScriptExit(g);
+				if (evt_ExitFunction((EVT_SCRIPT*) g) == 0) {
+					evt_ExitScript(g);
 				}
 				return 0;
 			}
@@ -2319,16 +2315,16 @@ int evt_ExecuteStatements(char* g)
 			(*(int*) &evt_MemberScopeScript) = 0;
 			switch (t.u.num) {
 			case 1:
-				evt_ParseWhile();
+				evt_ProcessWhile();
 				break;
 			case 2:
-				evt_ParseIfHead();
+				evt_ProcessIf();
 				break;
 			case 4:
-				evt_TrySkipIfFalseBlock();
+				evt_ProcessElse();
 				break;
 			case 5:
-				evt_IncludeScript();
+				evt_ProcessInclude();
 				break;
 			case 6:
 				evt_SetScriptFlowState1();
@@ -2344,8 +2340,8 @@ int evt_ExecuteStatements(char* g)
 				break;
 			default:
 				sprintf(msg2, "Keyword is not surported!");
-				evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), msg2);
-				evt_RequestScriptExit(g);
+				evt_ScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), msg2);
+				evt_ExitScript(g);
 				return 0;
 			}
 		}
@@ -2353,13 +2349,13 @@ int evt_ExecuteStatements(char* g)
 			evt_ExecuteCommand((EVT_COMMAND*) t.u.num);
 		}
 		else if (t.type == evt_TOKEN_SYMBOL) {
-			evt_ParseVariableAssignment((EVT_VARIABLE*) t.u.num);
+			evt_ProcessSymbol((EVT_VARIABLE*) t.u.num);
 		}
 		else if (t.type == evt_TOKEN_DEFINITION) {
 			evt_EnterFunction((EVT_SCRIPT*) g, (EVT_FUNCTION*) t.u.num);
 		}
 		else if (t.type == evt_TOKEN_SCRIPT_TYPE) {
-			evt_ParseSymbolDeclaration(g, t.u.num);
+			evt_ParseAllocLocalVar(g, t.u.num);
 		}
 		else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
 			(*(int*) &evt_MemberScopeScript) = t.u.num;
@@ -2367,8 +2363,8 @@ int evt_ExecuteStatements(char* g)
 		}
 		else if (t.type != evt_TOKEN_END) {
 			sprintf(msg, "Unknown symbol : '%s'", t.u.text);
-			evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), msg);
-			evt_RequestScriptExit(g);
+			evt_ScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), msg);
+			evt_ExitScript(g);
 		}
 	} while ((*(unsigned char*) (g + 0x124) & evt_SCRIPT_RUNNING) && t.type != evt_TOKEN_END &&
 			 !(t.type == evt_TOKEN_DELIMITER && t.u.num == 10));
@@ -2393,7 +2389,7 @@ int evt_ExecuteStatements(char* g)
 /* ADDRESS: GOLDTL 0x00429490 */
 /* ADDRESS: GOLDDETL 0x00423eb0 */
 /* ADDRESS: GOLDDE 0x0042abc0 */
-int evt_InvokeExternalCommand(char* ctx)
+int evt_ReenterCommand(char* ctx)
 {
 	char* cb;
 	int result;
@@ -2468,7 +2464,7 @@ done:
 /* ADDRESS: GOLDTL 0x00429670 */
 /* ADDRESS: GOLDDETL 0x00424090 */
 /* ADDRESS: GOLDDE 0x0042ada0 */
-void evt_RunGfxScript(char* s)
+void evt_ExecuteScript(char* s)
 {
 	int saved;
 	char* c;
@@ -2492,18 +2488,18 @@ void evt_RunGfxScript(char* s)
 		}
 		if (*(int*) (s + 0xc8c) != 0 || (s[0x124] & evt_SCRIPT_EXIT_REQUESTED)) {
 			saved = d3_CurrentContextIndex;
-			d3_SelectSceneContext(*(int*) (s + 0xc90), 1);
+			d3_SelectUniverse(*(int*) (s + 0xc90), 1);
 		}
 		if (*(int*) (s + 0xc60) != 0) {
-			evt_InvokeExternalCommand(s);
+			evt_ReenterCommand(s);
 		}
 		if (*(int*) (s + 0xc60) == 0) {
 			do {
-				evt_ExecuteStatements(s);
+				evt_ParseLine(s);
 			} while (*(int*) (s + 0xc84) == 2 && (s[0x124] & evt_SCRIPT_RUNNING));
 		}
 		if (saved != -1) {
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectUniverse(saved, 1);
 		}
 	}
 	if (evt_GfxScriptStackDepth > 0) {
@@ -2514,7 +2510,7 @@ void evt_RunGfxScript(char* s)
 
 /* ADDRESS: GOLDDETL 0x004241e0 */
 /* ADDRESS: GOLDDE 0x0042aef0 */
-void ProcessActiveContexts(void)
+void evt_ExecuteScripts(void)
 {
 	int i;
 	unsigned char* e;
@@ -2522,7 +2518,7 @@ void ProcessActiveContexts(void)
 		e = ((unsigned char*) evt_ScriptSlots) + i;
 		if (e[0x124] & 1) {
 			(*(unsigned char**) &evt_CurrentScript) = e;
-			evt_RunGfxScript(e);
+			evt_ExecuteScript(e);
 		}
 	}
 	(*(unsigned char**) &evt_CurrentScript) = 0;
@@ -2530,7 +2526,7 @@ void ProcessActiveContexts(void)
 
 /* ADDRESS: GOLDDETL 0x00424220 */
 /* ADDRESS: GOLDDE 0x0042af30 */
-void evt_ShutdownScripts(void)
+void evt_Close(void)
 {
 	int i;
 
@@ -2543,34 +2539,34 @@ void evt_ShutdownScripts(void)
 		(*(EVT_COMMAND**) &evt_CommandEntryTable)[i].name[0] = 0;
 	}
 	if ((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables != 0) {
-		m_FreeTracked((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables);
+		m_free_debug((*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables);
 		(*(struct EVT_VARIABLE_TABLE*) (&script_Storage.evt_GlobalVariables)).variables = 0;
 	}
 	if ((*(EVT_COMMAND**) &evt_CommandEntryTable) != 0) {
-		m_FreeTracked((*(EVT_COMMAND**) &evt_CommandEntryTable));
+		m_free_debug((*(EVT_COMMAND**) &evt_CommandEntryTable));
 		(*(EVT_COMMAND**) &evt_CommandEntryTable) = 0;
 	}
 	if (evt_CommandLineArgs != 0) {
-		m_FreeTracked(evt_CommandLineArgs);
+		m_free_debug(evt_CommandLineArgs);
 		evt_CommandLineArgs = 0;
 	}
 	if (evt_ConsoleBuffer != 0) {
-		m_FreeTracked(evt_ConsoleBuffer);
+		m_free_debug(evt_ConsoleBuffer);
 		evt_ConsoleBuffer = 0;
 	}
 	if (script_Storage.evt_ScriptErrorLog != 0) {
-		m_FreeTracked(script_Storage.evt_ScriptErrorLog);
+		m_free_debug(script_Storage.evt_ScriptErrorLog);
 		script_Storage.evt_ScriptErrorLog = 0;
 	}
 	if ((*(EVT_SCRIPT**) &evt_ScriptSlots) != 0) {
-		m_FreeTracked((*(EVT_SCRIPT**) &evt_ScriptSlots));
+		m_free_debug((*(EVT_SCRIPT**) &evt_ScriptSlots));
 		(*(EVT_SCRIPT**) &evt_ScriptSlots) = 0;
 	}
 }
 
 /* ADDRESS: GOLDDETL 0x00424300 */
 /* ADDRESS: GOLDDE 0x0042b010 */
-void evt_CloseAllScripts(void)
+void evt_FreeAllScripts(void)
 {
 	int o;
 	char* p;
@@ -2587,7 +2583,7 @@ void evt_CloseAllScripts(void)
 /* ADDRESS: GOLDDETL 0x00424340 */
 /* ADDRESS: GOLD 0x0042b050 */
 /* ADDRESS: GOLDDE 0x0042b050 */
-int evt_InitScriptEngine(void)
+int evt_Open(void)
 {
 	unsigned long* p;
 	int i;
@@ -2651,7 +2647,7 @@ int evt_InitScriptEngine(void)
 	return 1;
 }
 
-int evt_CalcScriptMemSize(void* script)
+int evt_GetScriptMemory(void* script)
 {
 	EVT_SCRIPT* s = script;
 	int size_bytes;
@@ -2679,7 +2675,7 @@ int evt_FreeScript(char* script)
 	if (*(EVT_VARIABLE**) (script + 0x108) != 0) {
 		for (i = 0; i < *(int*) (script + 0x114); i++) {
 			if ((*(EVT_VARIABLE**) (script + 0x108))[i].data != 0) {
-				m_FreeTracked((*(EVT_VARIABLE**) (script + 0x108))[i].data);
+				m_free_debug((*(EVT_VARIABLE**) (script + 0x108))[i].data);
 				(*(EVT_VARIABLE**) (script + 0x108))[i].data = 0;
 				(*(EVT_VARIABLE**) (script + 0x108))[i].data = 0;
 			}
@@ -2694,23 +2690,23 @@ int evt_FreeScript(char* script)
 		child++;
 	}
 	if (*(void**) (script + 0x108) != 0) {
-		m_FreeTracked(*(void**) (script + 0x108));
+		m_free_debug(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
 	}
 	if (*(void**) (script + 0x10c) != 0) {
-		m_FreeTracked(*(void**) (script + 0x10c));
+		m_free_debug(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 	}
 	if (((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p != 0) {
-		m_FreeTracked(((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p);
+		m_free_debug(((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p);
 		((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p = 0;
 	}
 	if (*(void**) (script + 0xc30) != 0) {
-		m_FreeTracked(*(void**) (script + 0xc30));
+		m_free_debug(*(void**) (script + 0xc30));
 		*(void**) (script + 0xc30) = 0;
 	}
 	if (*(void**) (script + 0xc34) != 0) {
-		m_FreeTracked(*(void**) (script + 0xc34));
+		m_free_debug(*(void**) (script + 0xc34));
 		*(void**) (script + 0xc34) = 0;
 	}
 	memset(script, 0, 0xc98);
@@ -2749,11 +2745,11 @@ int evt_ImportCommand(const char* name, void* callback, int flags, int nargs, ..
 
 	i = 0;
 	if (strlen(name) > 0x1f) {
-		ReportMessage("evt_ImportCommand: Commandnamelength is invalid...");
+		err_Inform("evt_ImportCommand: Commandnamelength is invalid...");
 		return 0;
 	}
 	if (evt_FindCommand(name)) {
-		ReportMessage("evt_ImportCommand: Commandname already exists...");
+		err_Inform("evt_ImportCommand: Commandname already exists...");
 		return 0;
 	}
 	for (; i < 0x100; i++) {
@@ -2762,7 +2758,7 @@ int evt_ImportCommand(const char* name, void* callback, int flags, int nargs, ..
 		}
 	}
 	if (i >= 0x100) {
-		ReportMessage("evt_ImportCommand: Too many commands!");
+		err_Inform("evt_ImportCommand: Too many commands!");
 		return 0;
 	}
 	((EVT_COMMAND*) evt_CommandEntryTable)[i].fn = callback;
@@ -2779,7 +2775,7 @@ int evt_ImportCommand(const char* name, void* callback, int flags, int nargs, ..
 
 /* ADDRESS: GOLDDETL 0x004249b0 */
 /* ADDRESS: GOLDDE 0x0042b6c0 */
-int evt_LoadAndRunGfxScript(int unused1, int unused2, int script_name)
+int evt_DefaultHandler(int unused1, int unused2, int script_name)
 {
 	int result;
 	EVT_SCRIPT_RECORD* script;
@@ -2787,7 +2783,7 @@ int evt_LoadAndRunGfxScript(int unused1, int unused2, int script_name)
 	(void) unused1;
 	(void) unused2;
 
-	script = (EVT_SCRIPT_RECORD*) evt_LoadGfxScript((char*) script_name);
+	script = (EVT_SCRIPT_RECORD*) evt_OpenScript((char*) script_name);
 	if (script != 0) {
 		evt_RunScript((void*) script);
 		result = script->f_100;
@@ -2802,12 +2798,12 @@ int evt_LoadAndRunGfxScript(int unused1, int unused2, int script_name)
 /* ADDRESS: GOLD 0x0042b700 */
 /* ADDRESS: GOLDDE 0x0042b700 */
 /* ADDRESS: GOLDDETL 0x004249f0 */
-int evt_GetLoadAndRunGfxScriptFunc(void)
+int evt_DefaultGetHandlerFunc(void)
 {
-	return (int) evt_LoadAndRunGfxScript;
+	return (int) evt_DefaultHandler;
 }
 
-int evt_CountActiveScripts(void)
+int evt_GetScriptCnt(void)
 {
 	int n;
 	int i;
@@ -2826,7 +2822,7 @@ int evt_CountActiveScripts(void)
 /* ADDRESS: GOLDTL 0x0042a070 */
 /* ADDRESS: GOLDDETL 0x00424a00 */
 /* ADDRESS: GOLDDE 0x0042b710 */
-void evt_ResetCurrentContextId(void)
+void evt_Reset(void)
 {
 	evt_ActiveContextId = -1;
 }

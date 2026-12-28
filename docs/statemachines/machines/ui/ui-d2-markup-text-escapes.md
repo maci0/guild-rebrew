@@ -97,7 +97,7 @@ stateDiagram-v2
 | 2 | Plain text | dollar |  | Which command? | A $ starts a layout command. The following letter is looked up. |  |  | `0x0046c785` |
 | 3 | Which command? | automatic | `cmd == 65 \|\| cmd == 78 \|\| cmd == 89` | Line break ($A, $N, $Y) | The command letter selects this handler. Line break ($A, $N, $Y). |  | `d2_RenderMarkupLine` | `0x0046c785` |
 | 4 | Line break ($A, $N, $Y) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046c785` |
-| 5 | Which command? | automatic | `cmd == 105` | Inline picture or button ($i) | The command letter selects this handler. Inline picture or button ($i). |  | `d2_FindResourceByName` `d2_AddWindowTextButton` `d2_SetControlText` `d2_AddElementToWindow` | `0x0046c8e5` |
+| 5 | Which command? | automatic | `cmd == 105` | Inline picture or button ($i) | The command letter selects this handler. Inline picture or button ($i). |  | `d2_FindResourceByName` `d2_CreateButtonOnWin` `d2_SetControlText` `d2_AddElementToWindow` | `0x0046c8e5` |
 | 6 | Inline picture or button ($i) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046c8e5` |
 | 7 | Which command? | automatic | `cmd == 67` | Clear and restart ($C) | The command letter selects this handler. Clear and restart ($C). |  |  | `0x0046cd56` |
 | 8 | Clear and restart ($C) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046cd56` |
@@ -125,7 +125,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `begin` | d2_RenderMarkupText(text) | Text is appended to the current window, usually through io_AppendText. |
+| `begin` | d2_TextOut(text) | Text is appended to the current window, usually through io_Text. |
 | `char` | Ordinary character | Any character other than $. |
 | `dollar` | $ or % character | Start of a command: a $ or a % (0x0046c700). |
 | `end` | End of string | The terminating zero byte. |
@@ -140,7 +140,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RenderMarkupText` | native disassembly | EXACT | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_TextOut` | native disassembly | EXACT | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Sub-machines
 
@@ -151,4 +151,4 @@ stateDiagram-v2
 
 - Read from GOLDTL native code. The command switch uses the byte table at 0x0046dd04 and the jump table at 0x0046dcb0 with base character 0x25; all case targets were decoded from them. The handlers of A, N, Y, M, %, the default and the command test agree with the C body; the $i variants are described only as far as marked.
 - Handler addresses: A 0x0046c785, N 0x0046c80f, Y 0x0046c88d, i 0x0046c8e5, C 0x0046cd56, m 0x0046cd99, l 0x0046cf4c, M 0x0046cff3, t 0x0046d066, T 0x0046d17b, > 0x0046d240, < 0x0046d2a2, [ 0x0046d308, ] 0x0046d379, Z 0x0046d3a8, R 0x0046d3bb, B 0x0046d3fa, L 0x0046d40d, F 0x0046d429, % 0x0046d50a, default 0x0046d516.
-- The plain text path was read natively and matches d2_RenderMarkupText:626-742: command test at 0x0046c700 ('%' or '$' starts a command; an optional digit after it becomes the numeric argument, 0x0046c736..0x0046c760), end of string at 0x0046c6d8 and 0x0046d546, plain text from 0x0046d53e: runs of spaces are skipped (0x0046d54c..0x0046d55c), the word ends at the next space, at a single '%' unless the $% flag [ebp-0x60] is set (0x0046d587..0x0046d5a0), or at the next '$' (0x0046d5a2..0x0046d5bc); it is measured with d2_MeasureTextWidth (0x0046d613). When it overflows the line, a window with flag 0x2000 is resized with d2_ResizeWindow (0x0046d632..0x0046d676), otherwise the word is split after a '~' or '-' and the line is drawn and advanced (from 0x0046d6de).
+- The plain text path was read natively and matches d2_TextOut:626-742: command test at 0x0046c700 ('%' or '$' starts a command; an optional digit after it becomes the numeric argument, 0x0046c736..0x0046c760), end of string at 0x0046c6d8 and 0x0046d546, plain text from 0x0046d53e: runs of spaces are skipped (0x0046d54c..0x0046d55c), the word ends at the next space, at a single '%' unless the $% flag [ebp-0x60] is set (0x0046d587..0x0046d5a0), or at the next '$' (0x0046d5a2..0x0046d5bc); it is measured with d2_MeasureTextWidth (0x0046d613). When it overflows the line, a window with flag 0x2000 is resized with d2_ResizeWindow (0x0046d632..0x0046d676), otherwise the word is split after a '~' or '-' and the line is drawn and advanced (from 0x0046d6de).

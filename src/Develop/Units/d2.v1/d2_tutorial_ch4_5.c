@@ -1339,10 +1339,10 @@ int d2_ChooseTutorial(void)
 	menu = (char*) d2_LoadForm(0, 0, "tutorial\\CHOOSE_tutorial");
 	d2_CenterDialogWindows((int) menu);
 	d2_SetForm((int) menu, 1);
-	io_AppendText("$Z%s", 0x3f1a);
+	io_Text("$Z%s", 0x3f1a);
 	d2_SetForm((int) menu, 2);
 	for (; i < 5; i++) {
-		item = (char*) io_AppendText("%ia[%s]$N", 0x3f1b + i);
+		item = (char*) io_Text("%ia[%s]$N", 0x3f1b + i);
 		item = (char*) d2_GetWindowListItem((int) menu, 2, (int) item);
 		ids[i] = (int) item;
 		index = (int) item;
@@ -1350,9 +1350,9 @@ int d2_ChooseTutorial(void)
 		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].value_038) = d2_CompletedTutorialFlags[i];
 		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].flags_1d0) &= -3;
 	}
-	item = (char*) io_AppendText("%ia[%s]$N", 0x3f20);
+	item = (char*) io_Text("%ia[%s]$N", 0x3f20);
 	result = d2_GetWindowListItem((int) menu, 2, (int) item);
-	item = (char*) io_AppendText("%ia[%s]$N", 0x3f21);
+	item = (char*) io_Text("%ia[%s]$N", 0x3f21);
 	result2 = d2_GetWindowListItem((int) menu, 2, (int) item);
 	d2_SetForm((int) menu, 2);
 
@@ -1420,13 +1420,13 @@ extern char* d2_TutorialAnimStateNames[5];
 void d2_RenderTutorialDebugInfo(void)
 {
 	if (d2_TutorialActive == 0) {
-		io_AppendText("Tutorial Framework is not running");
+		io_Text("Tutorial Framework is not running");
 		return;
 	}
-	io_AppendText("Cur exec state     : %s$A", d2_TutorialExecStateNames[d2_TutorialState[0]]);
-	io_AppendText("Cur exec goal state: %s$A", d2_TutorialExecStateNames[d2_TutorialState[1]]);
-	io_AppendText("Cur anim           : %i$A", d2_TutorialState[21]);
-	io_AppendText("Cur anim state     : %s$A", d2_TutorialAnimStateNames[d2_TutorialState[22]]);
-	io_AppendText("Cur anim start time: %i$A", d2_TutorialState[23]);
-	io_AppendText("Cur anim obj       : %i$A", d2_TutorialState[24]);
+	io_Text("Cur exec state     : %s$A", d2_TutorialExecStateNames[d2_TutorialState[0]]);
+	io_Text("Cur exec goal state: %s$A", d2_TutorialExecStateNames[d2_TutorialState[1]]);
+	io_Text("Cur anim           : %i$A", d2_TutorialState[21]);
+	io_Text("Cur anim state     : %s$A", d2_TutorialAnimStateNames[d2_TutorialState[22]]);
+	io_Text("Cur anim start time: %i$A", d2_TutorialState[23]);
+	io_Text("Cur anim obj       : %i$A", d2_TutorialState[24]);
 }

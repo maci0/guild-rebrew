@@ -245,7 +245,7 @@
       ],
       "calls": [
         "he_GetActionProgress",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player clicks the production spot while the alchemist is busy. A message box names his task and production stays closed.",
       "src": "d2_RunAlchemistMenu:51"

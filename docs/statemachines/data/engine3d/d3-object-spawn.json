@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_CreateSceneModelObject",
+      "function": "d3_CreateObject",
       "module": "GOLD",
       "va": "0x00446e10",
       "basis": "source"
@@ -93,7 +93,7 @@
       "id": "plain",
       "label": "Kind as requested",
       "value": "0..4",
-      "doc": "No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_CreateSceneModelObject requests kind 4 for models.",
+      "doc": "No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_CreateObject requests kind 4 for models.",
       "machine": "d3-spawn-model-object"
     },
     {
@@ -133,7 +133,7 @@
       ],
       "calls": [
         "m_alloc",
-        "d3_InitSceneObject"
+        "ResetObject"
       ],
       "src": "d3_SpawnObject:5",
       "doc": "A node is allocated and initialised. Kinds 5 and above also get the extension block that holds their extra parameters."

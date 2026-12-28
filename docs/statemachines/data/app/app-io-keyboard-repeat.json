@@ -5,10 +5,10 @@
   "parent": "app-io-input-frame-poll",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "io_PollKeyboardInput drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. The game's own repeat timer reports a held key again: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.",
+  "summary": "ctr_GetKeys drains the buffered DirectInput keyboard events, keeps a key-down table, and reports at most one key per frame in io_LastKeyScancode. The game's own repeat timer reports a held key again: first after 15 timer ticks, then every 6 ticks, measured with tb_TimerTicks.",
   "sources": [
     {
-      "function": "io_PollKeyboardInput",
+      "function": "ctr_GetKeys",
       "module": "GOLDTL",
       "va": "0x004124b0",
       "basis": "source",
@@ -109,7 +109,7 @@
         "last_key = key"
       ],
       "doc": "A key press is reported to the frame and becomes the repeat candidate. The stamp is set 9 ticks ahead, which lengthens the first wait.",
-      "src": "io_PollKeyboardInput:37"
+      "src": "ctr_GetKeys:37"
     },
     {
       "from": "idle",
@@ -119,7 +119,7 @@
         "last_key = 0"
       ],
       "doc": "Input is suspended, so the press is discarded.",
-      "src": "io_PollKeyboardInput:25"
+      "src": "ctr_GetKeys:25"
     },
     {
       "from": "delay",
@@ -132,7 +132,7 @@
         "last_key = 0"
       ],
       "doc": "The key was released before it repeated.",
-      "src": "io_PollKeyboardInput:55"
+      "src": "ctr_GetKeys:55"
     },
     {
       "from": "repeating",
@@ -145,7 +145,7 @@
         "last_key = 0"
       ],
       "doc": "The key was released; repeating stops.",
-      "src": "io_PollKeyboardInput:55"
+      "src": "ctr_GetKeys:55"
     },
     {
       "from": "delay",
@@ -157,7 +157,7 @@
         "stamp = now"
       ],
       "doc": "The key was held long enough: it is reported again and the fast repeat begins.",
-      "src": "io_PollKeyboardInput:50"
+      "src": "ctr_GetKeys:50"
     },
     {
       "from": "repeating",
@@ -169,7 +169,7 @@
         "stamp = now"
       ],
       "doc": "Another repeat of the held key.",
-      "src": "io_PollKeyboardInput:50"
+      "src": "ctr_GetKeys:50"
     },
     {
       "from": "delay",
@@ -179,7 +179,7 @@
         "last_key = 0"
       ],
       "doc": "Still waiting; this frame sees no key.",
-      "src": "io_PollKeyboardInput:12"
+      "src": "ctr_GetKeys:12"
     },
     {
       "from": "repeating",
@@ -189,7 +189,7 @@
         "last_key = 0"
       ],
       "doc": "Between two repeats; this frame sees no key.",
-      "src": "io_PollKeyboardInput:12"
+      "src": "ctr_GetKeys:12"
     },
     {
       "from": "idle",
@@ -199,7 +199,7 @@
         "last_key = 0"
       ],
       "doc": "No key is pressed or held, so the game gets no key in this frame.",
-      "src": "io_PollKeyboardInput:12"
+      "src": "ctr_GetKeys:12"
     }
   ],
   "notes": [

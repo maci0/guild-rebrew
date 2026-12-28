@@ -225,7 +225,7 @@
         "created = 0"
       ],
       "calls": [
-        "ch_DestroyCharacter"
+        "ch_Kill"
       ],
       "doc": "The captive had no visible character, so a temporary one was created for the scene. It is destroyed again.",
       "src": "d2_RunKerkerZelleMenu:61"

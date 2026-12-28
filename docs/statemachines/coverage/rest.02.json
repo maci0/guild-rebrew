@@ -183,7 +183,7 @@
     "reason": "Empty function; native 0x495950 is a single ret (status EXACT)."
   },
   {
-    "functions": ["am_InitMethods"],
+    "functions": ["am_Open"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Clears the 73-entry method table that the selection walks, then either registers all method groups from the INI and writes them to ai_data_2.dfn or, without a script buffer, reads names and effect weights back from that file."
@@ -201,7 +201,7 @@
     "reason": "Stores one method record in am_Methods[type], reading its four short and long desire effects from the method INI (or clearing them) and copying the short effects to the saved block used to rate the method."
   },
   {
-    "functions": ["ch_AnimateCameraView"],
+    "functions": ["ch_MoveCamera"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "Script helper: reads camera view 0..3 of the object, frees the running camera animation, clears d3_CameraAnimating and d3_ActiveCameraAnimation and starts a new transform animation of the active camera."
@@ -222,16 +222,16 @@
     "reason": "Loads gfx script script_id, calls its function 1 with the name sp_<entity id>, and cross-links the script and the entity's model object; the caller keeps the returned script."
   },
   {
-    "functions": ["ch_BackupGrid"],
+    "functions": ["ch_BackupSupermap"],
     "verdict": "part-of",
     "machine": "ch-update-frame",
     "reason": "Copies the cell types of the path grid or of the active scene's grid into backup layer A or B, as called from ch_Update."
   },
   {
-    "functions": ["ch_BuildWalkPathBuffer"],
+    "functions": ["ch_TrackEnemy"],
     "verdict": "part-of",
     "machine": "ch-walk-waypoint-advance",
-    "reason": "Converts the walker's and the target's positions to supermap cells, runs FindPath, replaces the walk entry's waypoint buffer (+0xf4, count +0xf0), resets the waypoint index +0xf8 to 0 and +0xfc to -1, and stores the target position."
+    "reason": "Converts the walker's and the target's positions to supermap cells, runs pf_FindPath, replaces the walk entry's waypoint buffer (+0xf4, count +0xf0), resets the waypoint index +0xf8 to 0 and +0xfc to -1, and stores the target position."
   },
   {
     "functions": ["ch_CancelActionQueueWithMotion"],
@@ -240,13 +240,13 @@
     "reason": "Marks the head action of the character as cancelled, removes every following entry, removes a kind 0x2e head together with its clip at +0x70, and clears the sitting state when flag 0x10 is set."
   },
   {
-    "functions": ["ch_ClearCharacters"],
+    "functions": ["ch_KillAllCharacter"],
     "verdict": "part-of",
     "machine": "ch-character-slot-lifecycle",
-    "reason": "Destroys every character in the 768 entries of ch_CharacterSlots and zeroes each slot."
+    "reason": "Destroys every character in the 768 entries of ch_CharacterStock and zeroes each slot."
   },
   {
-    "functions": ["ch_ClearSceneActionFinishCallbacks"],
+    "functions": ["ch_KillCallbacks"],
     "verdict": "part-of",
     "machine": "ch-action-entry-lifecycle",
     "reason": "Walks the 2000 action pool entries and clears the finish callback field of each active entry whose owner character belongs to the given scene."
@@ -268,12 +268,12 @@
     "reason": "Counts characters with a pulled model in the given context, skipping hidden ones without an action unless asked to include them."
   },
   {
-    "functions": ["ch_CountCharacters"],
+    "functions": ["ch_GetCharacterCount"],
     "verdict": "stateless",
     "reason": "Counts characters in the given universe (or all), optionally skipping models with type 1."
   },
   {
-    "functions": ["ch_CountCharactersNear"],
+    "functions": ["ch_GetCharacterCountRadius"],
     "verdict": "stateless",
     "reason": "Counts characters of a universe whose model position lies within a tolerance of the given point, optionally skipping stationary models."
   },
@@ -283,75 +283,75 @@
     "reason": "Counts the occupied entries among the 2000 action pool slots."
   },
   {
-    "functions": ["ch_CreateAction"],
+    "functions": ["ch_Action"],
     "verdict": "part-of",
     "machine": "ch-action-entry-lifecycle",
-    "reason": "Claims a pool entry with ch_NewAction, fills handler, kind, owner and state 0 and copies the kind's argument count from the varargs; drops a kind 0x33 entry whose parameter and link fields disagree."
+    "reason": "Claims a pool entry with ch_CreateAction, fills handler, kind, owner and state 0 and copies the kind's argument count from the varargs; drops a kind 0x33 entry whose parameter and link fields disagree."
   },
   {
-    "functions": ["ch_CreateAtPosition"],
+    "functions": ["ch_Load"],
     "verdict": "part-of",
     "machine": "ch-character-slot-lifecycle",
     "reason": "Creates a character with ch_Create and loads its mesh at the position, destroying the character again when the mesh fails."
   },
   {
-    "functions": ["ch_CreateQueuedAction"],
+    "functions": ["ch_ActionCallback"],
     "verdict": "part-of",
     "machine": "ch-action-entry-lifecycle",
-    "reason": "Like ch_CreateAction but also sets the completion callback and level of the new entry and skips the kind 0x33 check."
+    "reason": "Like ch_Action but also sets the completion callback and level of the new entry and skips the kind 0x33 check."
   },
   {
-    "functions": ["ch_DequeueIfIdle"],
+    "functions": ["ch_ActSetVisible"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Handler of action kind 55: on its first call (step counter +0xc still 0) it applies the stored visibility to the target character and removes the entry."
   },
   {
-    "functions": ["ch_EnsureCharacterMeshes"],
+    "functions": ["ch_InflateCharacter"],
     "verdict": "stateless",
     "reason": "Gold body inflates the character's model, carried model, pulled model and low poly model when their mesh data at +0x1cc is still null; the GoldTL body is an empty function (EXACT), so nothing is tracked by the caller."
   },
   {
-    "functions": ["ch_ExecFinishAnimation"],
+    "functions": ["ch_Null"],
     "verdict": "part-of",
     "machine": "ch-finish-animation",
-    "reason": "Handler of action kind 0: removes the entry once ch_FinishAnimation reports -1."
+    "reason": "Handler of action kind 0: removes the entry once ch_UpdateAni reports -1."
   },
   {
-    "functions": ["ch_ExecPlayAnimation"],
+    "functions": ["ch_PlayAni"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Handler of action kinds 23 and 46: on the first call loads the named motion (setting flag 2 for an endless loop), later removes the entry when cancelled or finished and checks for a morph, and copies the entry's speed to the clip."
   },
   {
-    "functions": ["ch_ExecTurnTowards"],
+    "functions": ["ch_LookAt"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Handler of action kind 53: computes the yaw toward the event's target object, inserts a turn action (kind 7) by that angle and removes itself."
   },
   {
-    "functions": ["ch_ExecuteAttachAnimation"],
+    "functions": ["ch_ChangeMesh"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Handler of action kind 54: on the first call attaches the clip, sets character flag 2 and the clip's started byte; later removes the entry once the clip reports done bit 0x20."
   },
   {
-    "functions": ["ch_ExecuteTurn90"],
+    "functions": ["ch_Drehen"],
     "verdict": "machine",
     "machine": "ch-turn90-action"
   },
   {
-    "functions": ["ch_FindNearbyCharacters"],
+    "functions": ["ch_CheckForSamePosition"],
     "verdict": "stateless",
     "reason": "Lists up to 16 other characters in the same universe and room that are not walking (kind 0x2d) and are visible, within the given range of the caller."
   },
   {
-    "functions": ["ch_FindNearbyWalkers"],
+    "functions": ["ch_CheckForCollision"],
     "verdict": "stateless",
     "reason": "Lists up to 16 other visible characters in the same universe and room within 300 units, for the walk handler's blocker check."
   },
   {
-    "functions": ["ch_FindWalkableCell"],
+    "functions": ["ch_FindUnblocked"],
     "verdict": "stateless",
     "reason": "Searches a diamond of growing radius around a grid cell for a cell whose type is neither 0 nor 0xd, returning the first hit or the one with the shortest source plus target distance."
   },
@@ -366,7 +366,7 @@
     "reason": "Completion callback that hides the character model of the entity's linked record at +0x17c."
   },
   {
-    "functions": ["ch_IsAnimationFinished"],
+    "functions": ["ch_CheckAniEnd"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Guard for animation handlers: true when the character has no clip and no pending stream, or when the current clip passed its end frame or reports done bit 0x20."
@@ -383,13 +383,13 @@
     "reason": "Checks that the next two waypoints of the character's walk entry lie on walkable cells; no caller in the source tree."
   },
   {
-    "functions": ["ch_LoadCharacterMotion"],
+    "functions": ["ch_AttachNextAni"],
     "verdict": "part-of",
     "machine": "ch-ani-morph",
     "reason": "Unless a stream is already pending at +0x80, finds or loads the character's motion file for the name, stores it as the pending stream with its slot at +0x84 and takes a reference."
   },
   {
-    "functions": ["ch_MarkGridDiamond"],
+    "functions": ["ch_SetEntryBlocked"],
     "verdict": "part-of",
     "machine": "ch-replan-blocked-path",
     "reason": "Writes a cell type into a diamond of the given radius in the path grid of the scene (only the shared or active scene grid) and widens the dirty rectangle ch_DirtyGridMin/Max that the restore step later resets."
@@ -398,7 +398,7 @@
     "functions": ["ch_MarkGridDiamondAtPos"],
     "verdict": "part-of",
     "machine": "ch-replan-blocked-path",
-    "reason": "Converts a world position to a cell of the scene's path grid and marks a diamond there with ch_MarkGridDiamond, returning -1 when the scene has no grid or the point is outside."
+    "reason": "Converts a world position to a cell of the scene's path grid and marks a diamond there with ch_SetEntryBlocked, returning -1 when the scene has no grid or the point is outside."
   },
   {
     "functions": ["ch_Move2Universe"],
@@ -407,16 +407,16 @@
     "reason": "Handler of action kind 51, one call: rejects bad universe and scene id combinations, moves the character to the target universe, picks the texture set, clears sitting, places it at the given position or the entrance dummy, sets scene and sector ids and visibility, and removes the entry."
   },
   {
-    "functions": ["ch_NewAction"],
+    "functions": ["ch_CreateAction"],
     "verdict": "part-of",
     "machine": "ch-action-entry-lifecycle",
     "reason": "Claims a free pool entry (reporting \"no free task slot\" when none), zeroes it and appends it to the tail of the character's queue at +0x128 with step 0."
   },
   {
-    "functions": ["ch_NewAnimationAction"],
+    "functions": ["ch_PlayAnimationSpeed"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
-    "reason": "Appends an action of kind 0x2e with handler ch_ExecPlayAnimation, the clip name at +0xf0, the loop parameter and the playback speed."
+    "reason": "Appends an action of kind 0x2e with handler ch_PlayAni, the clip name at +0xf0, the loop parameter and the playback speed."
   },
   {
     "functions": ["ch_PreloadBuildingMotions"],
@@ -425,43 +425,43 @@
     "reason": "When a building is entered, rebuilds the context character list for it and preloads the 16 motions of the building category's motion set for every character that lives or stands in the building."
   },
   {
-    "functions": ["ch_QueueDropObject"],
+    "functions": ["ch_DropObject"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Appends a put-down action (kind 0x32, handler ch_DroppingObject) with hand selector 2, the object and dummy names and the parameter."
   },
   {
-    "functions": ["ch_QueueDropObjectLeft"],
+    "functions": ["ch_DropObjectLeft"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Same put-down action of kind 0x32 with hand selector 1 (left hand); in Gold the handler is the separate routine at 0x405fb0."
   },
   {
-    "functions": ["ch_QueuePlayAnimation"],
+    "functions": ["ch_PlayAnimation"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
-    "reason": "Appends a play animation action (kind 0x2e, handler ch_ExecPlayAnimation) with the clip name, loop parameter and speed 1.0."
+    "reason": "Appends a play animation action (kind 0x2e, handler ch_PlayAni) with the clip name, loop parameter and speed 1.0."
   },
   {
-    "functions": ["ch_QueueTakeObject"],
+    "functions": ["ch_TakeObject"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Appends a pick-up action (kind 0x31, handler ch_TakingObject) with hand selector 2 and the source object's model name, and drops the entry again when the source has no model name."
   },
   {
-    "functions": ["ch_QueueTakeObjectLeft"],
+    "functions": ["ch_TakeObjectLeft"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Same pick-up action of kind 0x31 with hand selector 1 (left hand)."
   },
   {
-    "functions": ["ch_QueueWalkToDummy"],
+    "functions": ["ch_WalkToDummy"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Queues a walk action (kind 0x2d) to the supermap cell of a dummy object in its scene, with exact target flag 0x10 and the dummy's world position, and returns the entry."
   },
   {
-    "functions": ["ch_QueueWalkToDummyRotate"],
+    "functions": ["ch_WalkToDummyAndRotate"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Queues a walk action (kind 0x2d) to a dummy object's cell and then a turn action (kind 7, absolute heading mode) to face the dummy's direction."
@@ -478,46 +478,46 @@
     "reason": "Refills ch_ContextCharacters with up to 31 entities from the 768-slot table whose character model belongs to the active scene; no caller in the source tree."
   },
   {
-    "functions": ["ch_ReleaseMorphAnimation"],
+    "functions": ["ch_KillMorph"],
     "verdict": "part-of",
     "machine": "ch-ani-morph",
     "reason": "When a morph clip is set at +0x7c, removes the named morph animation from the model, releases it and clears the slot."
   },
   {
-    "functions": ["ch_ResetGridAndUniverseCache"],
+    "functions": ["ch_Init"],
     "verdict": "part-of",
     "machine": "ch-update-frame",
     "reason": "Called at session start: sets two grid cache coordinates to -1 and clears ch_PathGridSceneCache and ch_RenderContextSceneCache, so the next ch_Update backs up the path grids again."
   },
   {
-    "functions": ["ch_RestoreGridRegion"],
+    "functions": ["ch_RestoreSupermap"],
     "verdict": "part-of",
     "machine": "ch-replan-blocked-path",
     "reason": "Copies the backed-up cell types back into the dirty rectangle of the shared or active scene grid and then resets the rectangle to empty (min = size, max = 0)."
   },
   {
-    "functions": ["ch_SelectNearbyPosition"],
+    "functions": ["ch_GetNextPosition"],
     "verdict": "stateless",
-    "reason": "Picks a start cell 4 below to 5 above the position's cell on each axis (clamped to 2..size-2), places the marker on the walkable cell ch_FindWalkableCell finds from there (limit 600) or on the position's own cell, and returns 0 without writing anything when the active scene has no room map."
+    "reason": "Picks a start cell 4 below to 5 above the position's cell on each axis (clamped to 2..size-2), places the marker on the walkable cell ch_FindUnblocked finds from there (limit 600) or on the position's own cell, and returns 0 without writing anything when the active scene has no room map."
   },
   {
-    "functions": ["ch_SetBodyAttachment"],
+    "functions": ["ch_AttachObject"],
     "verdict": "part-of",
     "machine": "ch-held-object-attachment",
     "reason": "Replaces or clears the model in attachment slot 1, 2 or 3 (+0x68, +0x64, +0x6c) by name and binds the new model to d3_LeftHand, d3_RightHand or d3_Head."
   },
   {
-    "functions": ["ch_SetCameraView"],
+    "functions": ["ch_SetCamera"],
     "verdict": "stateless",
     "reason": "Moves the active camera directly to the character's camera view (position and rotation)."
   },
   {
-    "functions": ["ch_SetToDummy"],
+    "functions": ["ch_MoveToDummy"],
     "verdict": "stateless",
     "reason": "Places a character at a dummy object's world position and turns it to the dummy's heading."
   },
   {
-    "functions": ["ch_ShutdownCharacters"],
+    "functions": ["ch_Close"],
     "verdict": "part-of",
     "machine": "ch-character-slot-lifecycle",
     "reason": "Shutdown: frees the path grid map, the path buffers of all walk entries (kind 0x2d) in the action pool, destroys every character in the 768 slots and frees the action pool itself."
@@ -550,10 +550,10 @@
     "functions": ["ch_UseGate"],
     "verdict": "part-of",
     "machine": "ch-action-queue",
-    "reason": "Appends a gate action (kind 0x34, handler UsingGate) with the two dummy names and three parameters, reporting \"task value unset\" when the old value field holds -1."
+    "reason": "Appends a gate action (kind 0x34, handler ch_UsingGate) with the two dummy names and three parameters, reporting \"task value unset\" when the old value field holds -1."
   },
   {
-    "functions": ["ch_ValidateActionLinks"],
+    "functions": ["ch_CheckActionDependencies"],
     "verdict": "stateless",
     "reason": "Debug check that breaks into the debugger when an action's previous and next links or the queue's owner pointers are inconsistent."
   },
@@ -565,7 +565,7 @@
   {
     "functions": ["ch_ValidateCharacterTable"],
     "verdict": "stateless",
-    "reason": "Debug pass that runs ch_ValidateActorPtrs on every used character slot."
+    "reason": "Debug pass that runs tr_Character on every used character slot."
   },
   {
     "functions": ["ch_ValidateObjectTables"],
@@ -580,7 +580,7 @@
   {
     "functions": ["ch_ValidateQueueTable"],
     "verdict": "stateless",
-    "reason": "Debug pass that runs ch_ValidateActorPtrs on the owner of every used action entry."
+    "reason": "Debug pass that runs tr_Character on the owner of every used action entry."
   },
   {
     "functions": ["ch_ValidateSceneObjects"],
@@ -588,13 +588,13 @@
     "reason": "Runs the object table validation and the empty scene traversal hook."
   },
   {
-    "functions": ["ch_CollectMatchingDummyNodes", "ch_SelectRandomDummy"],
+    "functions": ["ch_GetPossibleEntryDummyHelper", "ch_GetPossibleEntryDummy"],
     "verdict": "part-of",
     "machine": "ch-walk-to-random-dummy",
-    "reason": "ch_SelectRandomDummy visits the active scene, collects up to 32 objects whose names contain one of the fixed dummy names (WAIT, FEGEN, PAUSE, LAUFEN, STEHPLATZ) through ch_CollectMatchingDummyNodes, and returns a random one as the walk target."
+    "reason": "ch_GetPossibleEntryDummy visits the active scene, collects up to 32 objects whose names contain one of the fixed dummy names (WAIT, FEGEN, PAUSE, LAUFEN, STEHPLATZ) through ch_GetPossibleEntryDummyHelper, and returns a random one as the walk target."
   },
   {
-    "functions": ["MoveCharacterCamera", "PreloadSitMesh", "WalkToDummy", "ch_RegisterScriptCommands"],
+    "functions": ["MoveCharacterCamera", "PreloadSitMesh", "WalkToDummy", "ecmd_ch_Open"],
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Script commands: WalkToDummy queues a walk and in blocking mode stores itself in the script wait field +0xc60, repeating while the character still has an action; MoveCharacterCamera animates one of four named camera views; also registers the 41 character script commands."
@@ -720,7 +720,7 @@
     "functions": ["cut_CreateCharacterIfActive"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
-    "reason": "Gold variant of the same wrapper: returns 0 in skip mode, else calls ch_CreateAtPosition."
+    "reason": "Gold variant of the same wrapper: returns 0 in skip mode, else calls ch_Load."
   },
   {
     "functions": ["cut_DestroyActiveCharacter"],
@@ -788,7 +788,7 @@
     "reason": "Maps the building's prototype category to a combat scene type: 0x10 gives 1, 4 gives 2, 0x13 and everything else 0."
   },
   {
-    "functions": ["cut_GetRandSeed"],
+    "functions": ["cut_getrandseed"],
     "verdict": "part-of",
     "machine": "cut-random-seed",
     "reason": "Returns the current cutscene random seed (and formats a debug string that is never shown)."
@@ -869,12 +869,12 @@
     "reason": "Cutscene command step that queues a level 5 animation action (kind 0x2e) on the fighter's character with ch_HideAttachedCharacter as completion callback, so the fighter vanishes when the clip ends."
   },
   {
-    "functions": ["cut_RandFloat"],
+    "functions": ["cut_rndfloat"],
     "verdict": "machine",
     "machine": "cut-random-seed"
   },
   {
-    "functions": ["cut_RandMod"],
+    "functions": ["cut_rnd"],
     "verdict": "machine",
     "machine": "cut-random-seed"
   },
@@ -915,7 +915,7 @@
     "reason": "Gives a fighter task 8 (leave through an exit) and sends the order with cm_SendUpdateCutsceneEntitySlot."
   },
   {
-    "functions": ["cut_SetRandSeed"],
+    "functions": ["cut_randseed"],
     "verdict": "machine",
     "machine": "cut-random-seed"
   },
@@ -1006,7 +1006,7 @@
     "functions": ["d2_ShowMedicusDialog"],
     "verdict": "part-of",
     "machine": "action-request-mode-dispatch",
-    "reason": "Physician visit. A computer character with at least 2 at +0x194 pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests); on a coin flip he is paid back 2 percent of wealth, healed by half his health value and cured of one affliction. A human gets a dialog with the price; on OK, when d2_CheckActionBlocker(e, 2) and gm_CheckEntityStock(price) pass, he loses 2 health, gets bit 0x40 and on a coin flip the 2 percent credit move and an affliction cured, without the half heal."
+    "reason": "Physician visit. A computer character with at least 2 at +0x194 pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests); on a coin flip he is paid back 2 percent of wealth, healed by half his health value and cured of one affliction. A human gets a dialog with the price; on OK, when sv_CompareSpielerAps(e, 2) and sv_CompareSpielerWaehrung(price) pass, he loses 2 health, gets bit 0x40 and on a coin flip the 2 percent credit move and an affliction cured, without the half heal."
   },
   {
     "functions": ["d3s_ReleaseCache"],

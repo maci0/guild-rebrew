@@ -109,7 +109,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite(0, entity, 1, {a 8, b 1}, ..., 1) returns nonzero."
+      "doc": "amt_PssblGebaeudeBauen(0, entity, 1, {a 8, b 1}, ..., 1) returns nonzero."
     },
     {
       "name": "upgrade_to",
@@ -256,7 +256,7 @@
       "to": "rejected",
       "guard": "funds < (rnd3000 + 1000) * 32",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SumQueryEntryValues",
         "gm_RandomMod"
       ],
@@ -268,7 +268,7 @@
       "from": "c-funds",
       "to": "c-scan",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SumQueryEntryValues",
         "gm_RandomMod"
       ],
@@ -339,7 +339,7 @@
         "ret = 0x2f"
       ],
       "calls": [
-        "ai_PrepareBuildSite"
+        "amt_PssblGebaeudeBauen"
       ],
       "returns": "0x2f",
       "src": "ai_StartBaumeister:104",

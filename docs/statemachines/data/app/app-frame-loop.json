@@ -21,7 +21,7 @@
       "role": "input",
       "type": "int",
       "init": 131079,
-      "doc": "Second argument, also stored in main_LoopFlags (0x7e46ac). Bits: 0x1 run queued actions and cutscenes, 0x4 d2_ProcessMouseInput, 0x8 camera scroll arrows, 0x10 click handling (sv_HandleObjects), 0x20 person selection, 0x40 render the 3D scene, 0x80 draw and present the 2D layer, 0x100 building camera, HUD and town view, 0x200 ProcessActiveContexts, 0x400 scene tooltip, 0x1000 hover labels and mouse tooltip, 0x2000 keyboard hotkeys and HUD buttons, 0x4000 weather, 0x8000 alternate selection mode, 0x10000 suppress round end, cutscenes and daylight, 0x20000 pump the command queue every 7 ticks, 0x40000 daylight phase and outdoor music, 0x80000 camera pan arrows, 0x100000 no hover, picking or hotkeys, 0x200000 hold pending saves."
+      "doc": "Second argument, also stored in main_LoopFlags (0x7e46ac). Bits: 0x1 run queued actions and cutscenes, 0x4 d2_ProcessMouseInput, 0x8 camera scroll arrows, 0x10 click handling (sv_HandleObjects), 0x20 person selection, 0x40 render the 3D scene, 0x80 draw and present the 2D layer, 0x100 building camera, HUD and town view, 0x200 evt_ExecuteScripts, 0x400 scene tooltip, 0x1000 hover labels and mouse tooltip, 0x2000 keyboard hotkeys and HUD buttons, 0x4000 weather, 0x8000 alternate selection mode, 0x10000 suppress round end, cutscenes and daylight, 0x20000 pump the command queue every 7 ticks, 0x40000 daylight phase and outdoor music, 0x80000 camera pan arrows, 0x100000 no hover, picking or hotkeys, 0x200000 hold pending saves."
     },
     {
       "name": "handler_ok",
@@ -106,7 +106,7 @@
     {
       "id": "input",
       "label": "Pump messages and queued input",
-      "doc": "The frame starts by taking in what Windows and the player did since the last one. main_LoopFlags = flags, then main_PumpWindowMessages and io_PopQueuedInputState. A new handler also clears the input state, so an old click does not reach a new window. A local player whose character is dead and who is in a kind 8 cutscene is taken back to the base depth, which closes all open windows, and sees banner txt_TextEntries[0x89].",
+      "doc": "The frame starts by taking in what Windows and the player did since the last one. main_LoopFlags = flags, then main_PumpWindowMessages and ctr_Update. A new handler also clears the input state, so an old click does not reach a new window. A local player whose character is dead and who is in a kind 8 cutscene is taken back to the base depth, which closes all open windows, and sees banner txt_TextEntries[0x89].",
       "machine": "app-io-input-frame-poll"
     },
     {
@@ -150,7 +150,7 @@
     {
       "id": "mouse",
       "label": "Poll mouse",
-      "doc": "Mouse movement and clicks since the last poll are read for the coming frames and the view centre is updated (io_PollMouseInput, d2_UpdateViewportCenter).",
+      "doc": "Mouse movement and clicks since the last poll are read for the coming frames and the view centre is updated (ctr_GetMouse, d2_UpdateViewportCenter).",
       "machine": "app-io-mouse-event-dispatch"
     },
     {
@@ -191,8 +191,8 @@
       "event": "step",
       "calls": [
         "main_PumpWindowMessages",
-        "io_PopQueuedInputState",
-        "io_ClearInputState",
+        "ctr_Update",
+        "ctr_ClearMouseButtons",
         "cut_FindCutsceneById",
         "d2_ShowStatusBanner",
         "d2_ProcessMouseInput",
@@ -236,7 +236,7 @@
         "modal += (result == 0 || inside_building) ? 1 : 0"
       ],
       "calls": [
-        "ProcessActiveContexts"
+        "evt_ExecuteScripts"
       ],
       "doc": "The draw permission for this frame is fixed.",
       "src": "main_RunFrameLoop:124"
@@ -250,9 +250,9 @@
       ],
       "calls": [
         "d3_UpdateDaylightPhase",
-        "d3_UpdateFrustumCellVisibility",
-        "d3_UpdateCameraAnimAndSunRays",
-        "d3_RenderDefaultFrame"
+        "d3q_MarkHidden",
+        "d3t_Update",
+        "d3_Update"
       ],
       "doc": "The town or interior was rendered, unless drawing is blocked.",
       "src": "main_RunFrameLoop:130"
@@ -265,9 +265,9 @@
         "ch_CollectContextCharacters",
         "d3_UpdateBuildingSceneScripts",
         "d2_UpdateBuildingWorkerSlots",
-        "ch_UpdatePendingPositions",
+        "ch_RestorePosition",
         "ch_Update",
-        "ch_UpdateCharacterObjectPositions",
+        "ch_SetNewPosition",
         "gm_UpdateWeatherWave",
         "d3_UpdateCannonProjectiles",
         "d3_UpdateWeatherAndSkyBlend",
@@ -276,13 +276,13 @@
         "msx_StopOutdoorTrackOnSeason",
         "d3snd_UpdateRainSoundTier",
         "d3_UpdateLightningAndThunder",
-        "d3_RenderRainLines",
+        "d3t_DrawRain",
         "d3_UpdateSelectionBoxCharacters",
         "d3_UpdateCharacterBoxSelection",
         "d3_DrawSelectionBox",
-        "d3snd_UpdateSoundSources",
-        "d3snd_UpdateAmbientSources",
-        "sb_UpdateVoices"
+        "d3snd_MotionUpdate",
+        "d3sndw_WaterUpdate",
+        "sb_SampleWatcher"
       ],
       "doc": "Characters moved, weather and sound were updated.",
       "src": "main_RunFrameLoop:149"
@@ -334,7 +334,7 @@
       "to": "present",
       "event": "step",
       "calls": [
-        "io_PollMouseInput",
+        "ctr_GetMouse",
         "d2_UpdateViewportCenter"
       ],
       "doc": "New mouse movement and button events were read from DirectInput for the next frame.",
@@ -386,13 +386,13 @@
       "to": "saves",
       "event": "step",
       "calls": [
-        "tb_SetCallbackPaused",
-        "d2_RunMessageBox",
+        "tb_PauseFunction",
+        "sv_MessageBoxMaster",
         "main_ExitToFrameHandler",
         "d2_ShowMissionDoneDialog"
       ],
       "doc": "The frame counter went up and the checks for round end and mission end ran.",
-      "src": "main_RunFrameLoop:498"
+      "src": "main_RunFrameLoop:502"
     },
     {
       "from": "saves",
@@ -406,12 +406,12 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "Pending saves were written and the caller learns whether its loop goes on.",
-      "src": "main_RunFrameLoop:529"
+      "src": "main_RunFrameLoop:533"
     }
   ],
   "notes": [
     "Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.",
-    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:434); the simulator output shows the flag part only.",
-    "The mission overlay check at main_RunFrameLoop:521 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
+    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:438); the simulator output shows the flag part only.",
+    "The mission overlay check at main_RunFrameLoop:525 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
   ]
 }

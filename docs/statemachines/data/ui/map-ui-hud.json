@@ -57,7 +57,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_AllocHudRectSlot",
+      "function": "io_OpenMouseWatch",
       "module": "GOLDTL",
       "va": "0x00475290",
       "basis": "source"
@@ -82,7 +82,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateProgressOverlay",
+      "function": "sv_HandleLoadingProgress",
       "module": "GOLDTL",
       "va": "0x00526bf0",
       "basis": "source"

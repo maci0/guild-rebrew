@@ -270,10 +270,10 @@
       ],
       "calls": [
         "gm_GetBuildingTechEffect",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_RandomMod",
         "cut_GetBuildingCombatType",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump"
       ],
       "doc": "Branch at 0x0056c2ce. Text 0x114b to the attacker's owner; text 0x1c56 to the target's owner when that owner has entity type 6 or 7.",
@@ -304,7 +304,7 @@
       ],
       "calls": [
         "gm_TransferAndSellAssets",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "gm_AddTime",
         "cm_SendRemoveLinkedObject"

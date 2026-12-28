@@ -73,6 +73,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Create handler registered for action kind 0x41; the per-step handler is he_RunCourtship, which owns the states after this decision.
+- Create handler registered for action kind 0x41; the per-step handler is he_RunWerbung, which owns the states after this decision.
 - he_StartCourtship:19-32 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.
 - The duplicate scan includes the new record itself; it matches only when its f_b0 equals the suitor's own id.

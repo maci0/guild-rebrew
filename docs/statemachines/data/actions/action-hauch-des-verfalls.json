@@ -180,7 +180,7 @@
       "guard": "duplicate",
       "calls": [
         "he_StartHandlungSearch",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE",
         "he_FreeAction"

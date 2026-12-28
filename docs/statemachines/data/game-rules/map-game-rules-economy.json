@@ -8,7 +8,7 @@
   "summary": "Buildings, goods and the market: the 9 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over.",
   "sources": [
     {
-      "function": "gm_TryAutoUpgradeBuildingSlots",
+      "function": "ai_MeisterLagerBauen",
       "module": "GOLDTL",
       "va": "0x00487970",
       "basis": "source"
@@ -38,7 +38,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_QueryEntities",
+      "function": "gm_ff_Objekt",
       "module": "GOLDTL",
       "va": "0x00502cd0",
       "basis": "source"
@@ -50,7 +50,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_SetupDiceGame",
+      "function": "ain_InitWuerfelspiel",
       "module": "GOLDTL",
       "va": "0x004927c0",
       "basis": "source"
@@ -125,7 +125,7 @@
     {
       "id": "ai-slot-upgrade",
       "label": "AI building slot upgrade",
-      "doc": "gm_TryAutoUpgradeBuildingSlots lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.",
+      "doc": "ai_MeisterLagerBauen lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.",
       "machine": "ai-slot-upgrade"
     },
     {
@@ -155,7 +155,7 @@
     {
       "id": "object-query-setup",
       "label": "Object query filter setup",
-      "doc": "gm_QueryEntities starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_NextEntityQueryMatch.",
+      "doc": "gm_ff_Objekt starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_fn_Objekt.",
       "machine": "object-query-setup"
     },
     {
@@ -167,7 +167,7 @@
     {
       "id": "wirtshaus-offer-direction",
       "label": "Tavern deal direction bias",
-      "doc": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_SetupDiceGame prices it from the player's wealth and decides whether the player is the seller or the buyer.",
+      "doc": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), ain_InitWuerfelspiel prices it from the player's wealth and decides whether the player is the seller or the buyer.",
       "machine": "wirtshaus-offer-direction"
     },
     {

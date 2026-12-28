@@ -112,7 +112,7 @@
       "to": "done",
       "guard": "eligibility == -1",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The standard 'action failed' message is shown.",
       "src": "d2_RunHighOfficePrivilegeDialog:12"
@@ -122,9 +122,9 @@
       "to": "done",
       "guard": "eligibility != 1",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
-      "doc": "With fewer than 8 player points at +0x194, d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing.",
+      "doc": "With fewer than 8 player points at +0x194, sv_CompareSpielerAps(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing.",
       "src": "d2_RunHighOfficePrivilegeDialog:16"
     },
     {

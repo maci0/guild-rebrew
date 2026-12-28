@@ -91,9 +91,9 @@ typedef struct {
 	(face)->u_scroll = 0.0f;                                                                                           \
 	(face)->flags = 0;                                                                                                 \
 	(face)->f18 = 16.0f;                                                                                               \
-	(face)->vertices[0] = (D3_FLOOR_VERTEX*) d3_FindMappedVertex((char*) chunk, xa, ya, (face)->material);             \
-	(face)->vertices[1] = (D3_FLOOR_VERTEX*) d3_FindMappedVertex((char*) chunk, xb, yb, (face)->material);             \
-	(face)->vertices[2] = (D3_FLOOR_VERTEX*) d3_FindMappedVertex((char*) chunk, xc, yc, (face)->material);             \
+	(face)->vertices[0] = (D3_FLOOR_VERTEX*) GetWaterPoint((char*) chunk, xa, ya, (face)->material);                   \
+	(face)->vertices[1] = (D3_FLOOR_VERTEX*) GetWaterPoint((char*) chunk, xb, yb, (face)->material);                   \
+	(face)->vertices[2] = (D3_FLOOR_VERTEX*) GetWaterPoint((char*) chunk, xc, yc, (face)->material);                   \
 	(face)->uv = (coords)
 #define TILE_BOUNDS_AT 0x13c
 #define TILE_SIZE 0x64
@@ -554,13 +554,8 @@ typedef struct Nibbles {
 /* MMX floor-row blitter. Asm because MSVC 6 emits no MMX instructions from C
  * and the body uses ebp as a pointer (docs/handwritten-asm.md). */
 extern unsigned char dd_CpuHasMmx;
-extern void d3_BlitWeightedFloorRows16NoMMX(
-	char* output,
-	unsigned char* weights,
-	unsigned char** sources,
-	unsigned int size
-);
-char* d3_FindFloorTileCacheEntry(
+extern void fltx_CreateTile(char* output, unsigned char* weights, unsigned char** sources, unsigned int size);
+char* fltx_CacheFind(
 	unsigned char* grid,
 	unsigned int dimension,
 	unsigned int x,
@@ -568,7 +563,7 @@ char* d3_FindFloorTileCacheEntry(
 	unsigned int extent,
 	unsigned int* checksum
 );
-void* d3_AcquireFloorTextureCacheSlot(void);
+void* fltx_CacheGetFree(void);
 int* d3_CreateHardwareTexture(
 	char* name,
 	int texSize,
@@ -577,7 +572,7 @@ int* d3_CreateHardwareTexture(
 	unsigned char frameDelay,
 	char noMipmaps
 );
-extern void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
+extern void dd_CreateRGBTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
 #endif
 
 char* d3_FindTextureByName(const char* name);
@@ -590,9 +585,9 @@ void d3_AddRefTexture(void* tex, char all);
 
 /* forward decl removed: d3_RebuildFloorMeshes defined above */
 
-void d3_TransformPoint(char* object, float* in, float* out);
+void d3r_World(char* object, float* in, float* out);
 extern float d3_UnitAxisVectors[3];
-void d3_TransformDirection(char* node, float* input, float* output);
+void d3r_WorldNormal(char* node, float* input, float* output);
 
 #if defined(REBREW_GOLD)
 /* Gold 44217a..4421a0 uses the resolver's result as a pathname pointer. */
@@ -600,7 +595,7 @@ char* d3_ResolveTexturePath(char* name);
 #endif
 
 #if defined(REBREW_GOLD)
-char* vfs_BuildDirPath(void* directory, void* root, char* path);
+char* vfs_TGetDirName(void* directory, void* root, char* path);
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 extern volatile float d3_FogVertexDistSquared;
 extern int* d3_PolyListWritePtr;
@@ -611,7 +606,7 @@ extern int d3_FrameVisibleVertexCount;
 extern VECTOR3 d3_SceneLightingVec;
 
 #if !defined(REBREW_GOLD)
-void vfs_BuildDirPath(int, int, char*);
+void vfs_TGetDirName(int, int, char*);
 void d3_InitFloorGrid(Grid*);
 /* SIZE 0x4 */
 int d3_ResolveTexturePath(char* name);
@@ -625,15 +620,15 @@ int d3_LoadFloorTexture(D3_FLOOR_TL*, char* name, int slot);
 int d3_FindTextureVariant(int, int);
 #endif
 
-unsigned char d3_TestBoxAgainstFrustum(float* box, float* pmin, float* pmax);
+unsigned char d3_IsBBoxVisible(float* box, float* pmin, float* pmax);
 
 #if defined(REBREW_GOLD)
-float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY);
+float* d3fl_GetTileBBox(char* floor, char* chunk, int gridX, int gridY);
 extern unsigned char d3_HardwareRendering;
-void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int material_count, char* material);
+void UpdateWaterRegions(unsigned int animation_time, unsigned int material_count, char* material);
 char* d3_EnsureTextureSurface(char* texture);
-void* d3_LockSurface(void* surface, unsigned int flags);
-void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk);
+void* dd_LockSurfaceFlags(void* surface, unsigned int flags);
+void DrawFloorWater(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk);
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -644,14 +639,14 @@ float* __stdcall D3DXVec3Project(float*, float*, D3_PICK_VIEWPORT*, float*, floa
 #endif
 
 #if !defined(REBREW_GOLD)
-char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n);
+char rd2s(char* floor, char* cell, int unused, int n);
 #endif
 
 #if defined(REBREW_GOLD)
-void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self);
+void d3fl_CalcLight(D3_FLOOR_GOLD* self);
 #endif
 
-unsigned char d3_GetFloorHeight(
+unsigned char d3fl_Project(
 	int* floor,
 	float* worldPos,
 	unsigned char coarse,
@@ -661,13 +656,13 @@ unsigned char d3_GetFloorHeight(
 );
 
 #if !defined(REBREW_GOLD)
-float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot);
+float d3fl_GetCameraDistance(float* floor, float* camPos, float* camRot);
 #endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005fb970 */
 /* ADDRESS: GOLDDE 0x005fb970 */
-void* d3_BlitWeightedFloorRowsProc = (void*) d3_BlitWeightedFloorRows16NoMMX;
+void* d3_BlitWeightedFloorRowsProc = (void*) fltx_CreateTile;
 const char d3_FloorMipmapPrefixes[3][11] = {"", "_high_1", "_high_2"};
 D3_FLOOR_BOX_VERTEX d3_FloorBoxVertices[8] = {0};
 #endif
@@ -724,7 +719,7 @@ D3_FLOOR_GLOBALS d3_floor_Globals;
  * Advances the four source rows. */
 /* ADDRESS: GOLD 0x0043eab0 */
 /* ADDRESS: GOLDDE 0x0043eab0 */
-void d3_BlitWeightedFloorRows16NoMMX(char* output, unsigned char* weights, unsigned char** sources, unsigned int size)
+void fltx_CreateTile(char* output, unsigned char* weights, unsigned char** sources, unsigned int size)
 {
 	unsigned char* a;
 	unsigned char* b;
@@ -785,7 +780,7 @@ void d3_BlitWeightedFloorRows16NoMMX(char* output, unsigned char* weights, unsig
 
 /* ADDRESS: GOLD 0x0043ed70 */
 /* ADDRESS: GOLDDE 0x0043ed70 */
-void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned char** sources, unsigned int rows)
+void fltx_MMXCreateTile(char* output, unsigned char* weights, unsigned char** sources, unsigned int rows)
 {
 #ifdef NOASM
 	unsigned int columns, row, offset, pixel, red, green, blue, result;
@@ -994,7 +989,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 
 /* ADDRESS: GOLD 0x0043eef0 */
 /* ADDRESS: GOLDDE 0x0043eef0 */
-void d3_BlitFloorTileCells(char* buffer, char* desc)
+void fltx_CreateTexture(char* buffer, char* desc)
 {
 	int* corners[4];
 	int* src;
@@ -1050,7 +1045,7 @@ void d3_BlitFloorTileCells(char* buffer, char* desc)
 /* Inferred from the four fixed-point floor blend channels. */
 /* ADDRESS: GOLD 0x0043f080 */
 /* ADDRESS: GOLDDE 0x0043f080 */
-void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
+void fltx_CalcAlphaTable(unsigned char* output, unsigned int size)
 {
 	int step;
 	unsigned int row;
@@ -1084,7 +1079,7 @@ void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
 /* Inferred from the floor-cache allocation and weight-table setup. */
 /* ADDRESS: GOLD 0x0043f180 */
 /* ADDRESS: GOLDDE 0x0043f180 */
-void d3_InitFloorTileCache(unsigned int count)
+void fltx_Init(unsigned int count)
 {
 	unsigned int i;
 	unsigned char flag;
@@ -1133,19 +1128,19 @@ void d3_InitFloorTileCache(unsigned int count)
 #endif
 		}
 	}
-	d3_BuildFloorBlendWeights(d3_FloorBlendWeights64, 64);
-	d3_BuildFloorBlendWeights(d3_FloorBlendWeights32, 32);
-	d3_BuildFloorBlendWeights(d3_FloorBlendWeights16, 16);
+	fltx_CalcAlphaTable(d3_FloorBlendWeights64, 64);
+	fltx_CalcAlphaTable(d3_FloorBlendWeights32, 32);
+	fltx_CalcAlphaTable(d3_FloorBlendWeights16, 16);
 	flag = dd_CpuHasMmx;
-	d3_BlitWeightedFloorRowsProc = (void*) d3_BlitWeightedFloorRows16;
+	d3_BlitWeightedFloorRowsProc = (void*) fltx_MMXCreateTile;
 	if (flag == 0) {
-		d3_BlitWeightedFloorRowsProc = (void*) d3_BlitWeightedFloorRows16NoMMX;
+		d3_BlitWeightedFloorRowsProc = (void*) fltx_CreateTile;
 	}
 }
 
 /* ADDRESS: GOLD 0x0043f270 */
 /* ADDRESS: GOLDDE 0x0043f270 */
-void d3_ShutdownFloorTileCache(void)
+void fltx_Done(void)
 {
 	unsigned int slot_index;
 	unsigned int count;
@@ -1176,9 +1171,9 @@ void d3_ShutdownFloorTileCache(void)
 		} while (slot_index < count);
 	}
 	d3_FloorCacheCapacity = 0;
-	m_FreeTracked(table);
+	m_free_debug(table);
 	d3_FloorCacheSlots = 0;
-	*(int*) &d3_BlitWeightedFloorRowsProc = ((int) d3_BlitWeightedFloorRows16NoMMX);
+	*(int*) &d3_BlitWeightedFloorRowsProc = ((int) fltx_CreateTile);
 }
 
 /* Rotate a point of the tile plane; its height stays. */
@@ -1196,7 +1191,7 @@ __inline static D3_ATLAS_POINT d3_RotateAtlasPoint(float* m, D3_ATLAS_POINT* p)
  * the tile up to the inset, the others shift, scale and rotate every triangle at random. */
 /* ADDRESS: GOLD 0x0043f300 */
 /* ADDRESS: GOLDDE 0x0043f300 */
-void d3_BuildFloorTileAtlasCoordinates(float* output)
+void UpdateFakeBuildingPolyTable(float* output)
 {
 	D3_ATLAS_POINT rotated;
 	D3_ATLAS_POINT right, corner, bottom;
@@ -1269,7 +1264,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		angles.x = 0.0f;
 		angles.y = 0.0f;
 		angles.z = turn;
-		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		vMatCalculateRotation(&angles.x, matrix);
 		face = tile + 0;
 		face->u1 = x;
 		face->v1 = y;
@@ -1287,7 +1282,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		angles.x = 0.0f;
 		angles.y = 0.0f;
 		angles.z = turn;
-		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		vMatCalculateRotation(&angles.x, matrix);
 		face = tile + 1;
 		rotated = d3_RotateAtlasPoint(matrix, &unit_right);
 		face->u0 = rotated.x * scale + x;
@@ -1306,7 +1301,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		angles.x = 0.0f;
 		angles.y = 0.0f;
 		angles.z = turn;
-		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		vMatCalculateRotation(&angles.x, matrix);
 		face = tile + 2;
 		face->u0 = x;
 		face->v0 = y;
@@ -1324,7 +1319,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		angles.x = 0.0f;
 		angles.y = 0.0f;
 		angles.z = turn;
-		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		vMatCalculateRotation(&angles.x, matrix);
 		face = tile + 3;
 		face->u0 = x;
 		face->v0 = y;
@@ -1339,7 +1334,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 
 /* ADDRESS: GOLD 0x0043f8a0 */
 /* ADDRESS: GOLDDE 0x0043f8a0 */
-void d3_SetFloorTextureResolution(unsigned int n)
+void d3fl_SetTextureSize(unsigned int n)
 {
 	unsigned int v, shift;
 	unsigned char level;
@@ -1359,8 +1354,8 @@ void d3_SetFloorTextureResolution(unsigned int n)
 	if (level <= 2) {
 		d3_FloorTextureMipLevel = level;
 	}
-	d3_BuildFloorTileAtlasCoordinates((float*) d3_FloorTileUvs);
-	d3_ResetFloorTileCache();
+	UpdateFakeBuildingPolyTable((float*) d3_FloorTileUvs);
+	fltx_CacheInvalidate();
 }
 
 /* ADDRESS: GOLD 0x0043f910 */
@@ -1368,13 +1363,13 @@ void d3_SetFloorTextureResolution(unsigned int n)
 void d3_RefreshFloorTexturesIfPresent(int a)
 {
 	if (a) {
-		d3_ReloadFloorTextureMipmaps((char*) (unsigned int) a);
+		d3fl_ReloadTextures((char*) (unsigned int) a);
 	}
 }
 
 /* ADDRESS: GOLD 0x0043f930 */
 /* ADDRESS: GOLDDE 0x0043f930 */
-void d3_SetFloorTextureMode(unsigned char c)
+void d3fl_SetMipMap(unsigned char c)
 {
 	int p;
 	int s;
@@ -1382,7 +1377,7 @@ void d3_SetFloorTextureMode(unsigned char c)
 	if (c == d3_FloorMipmapEnabled) {
 		return;
 	}
-	d3_ResetFloorTileCache();
+	fltx_CacheInvalidate();
 	p = d3_CurrentFloor;
 	d3_FloorMipmapEnabled = c;
 	if (p != 0) {
@@ -1400,7 +1395,7 @@ void d3_SetFloorTextureMode(unsigned char c)
 
 /* ADDRESS: GOLD 0x0043f990 */
 /* ADDRESS: GOLDDE 0x0043f990 */
-void d3_ResetFloorTileCache(void)
+void fltx_CacheInvalidate(void)
 {
 	unsigned int slot_index;
 	unsigned int offset;
@@ -1465,19 +1460,19 @@ void d3_ResetFloorTileCache(void)
 #endif
 	}
 	if ((void*) d3_CurrentFloor != 0) {
-		d3_InvalidateFloorChunks((void*) d3_CurrentFloor);
+		d3fl_ForceRedraw((void*) d3_CurrentFloor);
 	}
 	for (offset = 0; offset < 0xf800; offset += 0x3e0) {
 		resource = *(char**) (((int) ((char (*)[992])(&d3_SceneCtxData.d3_Universes)) + 0xac) + offset);
 		if (resource != 0 && resource != (char*) d3_CurrentFloor) {
-			d3_InvalidateFloorChunks(resource);
+			d3fl_ForceRedraw(resource);
 		}
 	}
 }
 
 /* ADDRESS: GOLD 0x0043faa0 */
 /* ADDRESS: GOLDDE 0x0043faa0 */
-void* d3_AcquireFloorTextureCacheSlot(void)
+void* fltx_CacheGetFree(void)
 {
 	char* slot;
 	char* oldest;
@@ -1515,7 +1510,7 @@ void* d3_AcquireFloorTextureCacheSlot(void)
 /* Inferred from wrapped patch hashing and the 68-byte cache-entry scan. */
 /* ADDRESS: GOLD 0x0043fb00 */
 /* ADDRESS: GOLDDE 0x0043fb00 */
-char* d3_FindFloorTileCacheEntry(
+char* fltx_CacheFind(
 	unsigned char* grid,
 	unsigned int dimension,
 	unsigned int x,
@@ -1574,7 +1569,7 @@ char* d3_FindFloorTileCacheEntry(
 			patch[row * 5 + column] = grid[((y + row) & mask) * dimension + ((x + column) & mask)];
 		}
 	}
-	key = vfs_CalcCrc32(patch, 25) + *(unsigned int*) &d3_CurrentContextIndex;
+	key = bio_crc32(patch, 25) + *(unsigned int*) &d3_CurrentContextIndex;
 	if (checksum) {
 		*checksum = key;
 	}
@@ -1590,24 +1585,17 @@ char* d3_FindFloorTileCacheEntry(
 
 /* ADDRESS: GOLD 0x0043fc10 */
 /* ADDRESS: GOLDDE 0x0043fc10 */
-int d3_AcquireFloorTileTexture(
-	unsigned char* grid,
-	unsigned int dim,
-	unsigned int x,
-	unsigned int y,
-	unsigned int extent,
-	int arg6
-)
+int fltx_CacheGet(unsigned char* grid, unsigned int dim, unsigned int x, unsigned int y, unsigned int extent, int arg6)
 {
 	unsigned int checksum;
 	char* p;
 	int* slot;
 
-	p = d3_FindFloorTileCacheEntry(grid, dim, x, y, extent, &checksum);
+	p = fltx_CacheFind(grid, dim, x, y, extent, &checksum);
 	if (p != 0) {
 		return *(int*) p;
 	}
-	slot = (int*) d3_AcquireFloorTextureCacheSlot();
+	slot = (int*) fltx_CacheGetFree();
 	if (slot != 0) {
 		char names[5][7] = {"*", "*fltx1", "*fltx2", "*", "*fltx4"};
 		unsigned int j;
@@ -1661,16 +1649,16 @@ int d3_AcquireFloorTileTexture(
 
 /* ADDRESS: GOLD 0x0043fe00 */
 /* ADDRESS: GOLDDE 0x0043fe00 */
-void d3_InitFloorTileRenderer(int count, unsigned int resolution, unsigned char mode, unsigned char option)
+void d3fl_Init(int count, unsigned int resolution, unsigned char mode, unsigned char option)
 {
-	dd_BuildPixelChannelTables(
+	dd_CreateRGBTables(
 		d3d_UsedTexFormat.alpha_format.red_mask,
 		d3d_UsedTexFormat.alpha_format.green_mask,
 		d3d_UsedTexFormat.alpha_format.blue_mask,
 		((unsigned int*) &d3_FloorBlueTable)
 	);
-	d3_InitFloorTileCache(count);
-	d3_SetFloorTextureResolution(resolution);
+	fltx_Init(count);
+	d3fl_SetTextureSize(resolution);
 	d3_FloorMipmapEnabled = mode;
 	d3_FloorRenderModeFlags = option;
 	d3_FloorWaterLowerUv.u0 = 0.0f;
@@ -1685,13 +1673,13 @@ void d3_InitFloorTileRenderer(int count, unsigned int resolution, unsigned char 
 	d3_FloorWaterUpperUv.v1 = 0.0f;
 	d3_FloorWaterUpperUv.u2 = 1.0f;
 	d3_FloorWaterUpperUv.v2 = 1.0f;
-	d3_BuildFloorTileAtlasCoordinates((float*) d3_FloorTileUvs);
+	UpdateFakeBuildingPolyTable((float*) d3_FloorTileUvs);
 }
 
 /* ADDRESS: GOLDDE 0x0043fed0 */
-void d3_ShutdownFloorTiles(void)
+void d3fl_Done(void)
 {
-	d3_ShutdownFloorTileCache();
+	fltx_Done();
 	d3_FloorTileTexResolution = 0;
 }
 
@@ -1936,7 +1924,7 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 		} while (--j);
 		start = rec;
 	} while (--i);
-	d3_UpdateFloorLighting(terrainObject);
+	d3fl_CalcLight(terrainObject);
 }
 
 #endif
@@ -1982,7 +1970,7 @@ void d3_ShutdownNoop(void)
 /* The b + (a + s) grouping keeps s on the FPU stack across both compares. */
 /* ADDRESS: GOLD 0x0043fee0 */
 /* ADDRESS: GOLDDE 0x0043fee0 */
-char d3_SelectFloorChunkLod(char* a, char* b, int unused, int n)
+char rd2s(char* a, char* b, int unused, int n)
 {
 	float t;
 	float s;
@@ -2021,7 +2009,7 @@ char d3_SelectFloorChunkLod(char* a, char* b, int unused, int n)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043bc30 */
-char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n)
+char rd2s(char* floor, char* cell, int unused, int n)
 {
 	float t;
 	float s;
@@ -2061,7 +2049,7 @@ char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043ff90 */
 /* ADDRESS: GOLDDE 0x0043ff90 */
-void d3_DestroyFloor(char* scene)
+void d3fl_Dispose(char* scene)
 {
 	D3_FLOOR_GOLD* floor;
 	D3_FLOOR_CHUNK* chunk;
@@ -2072,7 +2060,7 @@ void d3_DestroyFloor(char* scene)
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 3; j++) {
 			if (((void*(*) [8])(floor)->pad_30)[j][i] != 0) {
-				m_FreeTracked(((void*(*) [8])(floor)->pad_30)[j][i]);
+				m_free_debug(((void*(*) [8])(floor)->pad_30)[j][i]);
 				((void*(*) [8])(floor)->pad_30)[j][i] = 0;
 			}
 		}
@@ -2080,59 +2068,59 @@ void d3_DestroyFloor(char* scene)
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 8; j++) {
 			chunk = &floor->chunks[i][j];
-			m_FreeTracked(chunk->vertices);
+			m_free_debug(chunk->vertices);
 			chunk->vertices = 0;
-			m_FreeTracked(chunk->faces);
+			m_free_debug(chunk->faces);
 			chunk->faces = 0;
-			m_FreeTracked(chunk->splits);
+			m_free_debug(chunk->splits);
 			chunk->splits = 0;
-			m_FreeTracked(chunk->uvs);
+			m_free_debug(chunk->uvs);
 			chunk->uvs = 0;
 			if (chunk->has_water) {
-				m_FreeTracked(chunk->water_rows);
+				m_free_debug(chunk->water_rows);
 				chunk->water_rows = 0;
-				m_FreeTracked(chunk->water_vertices);
+				m_free_debug(chunk->water_vertices);
 				chunk->water_vertices = 0;
-				m_FreeTracked(chunk->water_faces);
+				m_free_debug(chunk->water_faces);
 				chunk->water_faces = 0;
 			}
 		}
 	}
 	if (floor->heightMap.up != 0) {
-		m_FreeTracked(floor->heightMap.up);
+		m_free_debug(floor->heightMap.up);
 		floor->heightMap.up = 0;
 	}
 	if (floor->textureMap != 0) {
-		m_FreeTracked(floor->textureMap);
+		m_free_debug(floor->textureMap);
 		floor->textureMap = 0;
 	}
 	if (floor->waterHeightMap.vp != 0) {
-		m_FreeTracked(floor->waterHeightMap.vp);
+		m_free_debug(floor->waterHeightMap.vp);
 		floor->waterHeightMap.vp = 0;
 	}
 	if (floor->lightMask.vp != 0) {
-		m_FreeTracked(floor->lightMask.vp);
+		m_free_debug(floor->lightMask.vp);
 		floor->lightMask.vp = 0;
 	}
 	if (floor->lightOffsets.vp != 0) {
-		m_FreeTracked(floor->lightOffsets.vp);
+		m_free_debug(floor->lightOffsets.vp);
 		floor->lightOffsets.vp = 0;
 	}
 	if (floor->waterRegions.vp != 0) {
 		for (i = 0; i < floor->waterRegionCount; i++) {
 			d3_ReleaseTexture((SCENE_RESOURCE*) ((D3_FLOOR_MATERIAL*) floor->waterRegions.vp)[i].base_texture);
 		}
-		m_FreeTracked(floor->waterRegions.vp);
+		m_free_debug(floor->waterRegions.vp);
 		floor->waterRegions.vp = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		if (((void**) &floor->fullResolutionSubdivision)[i] != 0) {
-			m_FreeTracked(((void**) &floor->fullResolutionSubdivision)[i]);
+			m_free_debug(((void**) &floor->fullResolutionSubdivision)[i]);
 			((void**) &floor->fullResolutionSubdivision)[i] = 0;
 		}
 	}
-	d3_ResetFloorTileCache();
-	m_FreeTracked(floor);
+	fltx_CacheInvalidate();
+	m_free_debug(floor);
 }
 
 #endif
@@ -2161,9 +2149,9 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		e = q;
 		for (j = 0; j < 8; j++) {
 			if (e[4] != 0) {
-				m_FreeTracked((void*) *(int*) e);
+				m_free_debug((void*) *(int*) e);
 				*(int*) e = 0;
-				m_FreeTracked((void*) *(int*) (e - 4));
+				m_free_debug((void*) *(int*) (e - 4));
 				*(int*) (e - 4) = 0;
 				p = (int*) *(int*) (e - 0x18);
 				if (p != 0) {
@@ -2189,23 +2177,23 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 					*(int*) s = 0;
 				}
 				if (*(int*) (s - 0x14) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 0x14));
+					m_free_debug((void*) *(int*) (s - 0x14));
 					*(int*) (s - 0x14) = 0;
 				}
 				if (*(int*) (s - 0x10) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 0x10));
+					m_free_debug((void*) *(int*) (s - 0x10));
 					*(int*) (s - 0x10) = 0;
 				}
 				if (*(int*) (s - 0xc) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 0xc));
+					m_free_debug((void*) *(int*) (s - 0xc));
 					*(int*) (s - 0xc) = 0;
 				}
 				if (*(int*) (s - 8) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 8));
+					m_free_debug((void*) *(int*) (s - 8));
 					*(int*) (s - 8) = 0;
 				}
 				if (*(int*) (s - 0x18) != 0) {
-					m_FreeTracked((void*) *(int*) (s - 0x18));
+					m_free_debug((void*) *(int*) (s - 0x18));
 					*(int*) (s - 0x18) = 0;
 				}
 				s += 0x34;
@@ -2215,39 +2203,39 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		q = e;
 	}
 	if (a->heightMap.s32 != 0) {
-		m_FreeTracked((void*) a->heightMap.s32);
+		m_free_debug((void*) a->heightMap.s32);
 		a->heightMap.s32 = 0;
 	}
 	if (a->textureMap.s32 != 0) {
-		m_FreeTracked((void*) a->textureMap.s32);
+		m_free_debug((void*) a->textureMap.s32);
 		a->textureMap.s32 = 0;
 	}
 	if (a->waterHeightMap.s32 != 0) {
-		m_FreeTracked((void*) a->waterHeightMap.s32);
+		m_free_debug((void*) a->waterHeightMap.s32);
 		a->waterHeightMap.s32 = 0;
 	}
 	if (a->lightMask != 0) {
-		m_FreeTracked((void*) a->lightMask);
+		m_free_debug((void*) a->lightMask);
 		a->lightMask = 0;
 	}
 	if (a->textureCoords != 0) {
-		m_FreeTracked(a->textureCoords);
+		m_free_debug(a->textureCoords);
 		a->textureCoords = 0;
 	}
 	if (a->waterRegions != 0) {
 		for (i = 0; i < a->waterRegionCount; i++) {
 			d3_ReleaseTexture(*(int*) (a->waterRegions + i * 0x158));
 		}
-		m_FreeTracked((void*) a->waterRegions);
+		m_free_debug((void*) a->waterRegions);
 		a->waterRegions = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		if (*(int*) (((int) a) + 0x24 + i * 4) != 0) {
-			m_FreeTracked((void*) *(int*) (((int) a) + 0x24 + i * 4));
+			m_free_debug((void*) *(int*) (((int) a) + 0x24 + i * 4));
 			*(int*) (((int) a) + 0x24 + i * 4) = 0;
 		}
 	}
-	m_FreeTracked((void*) a);
+	m_free_debug((void*) a);
 }
 
 #endif
@@ -2255,7 +2243,7 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00440140 */
 /* ADDRESS: GOLDDE 0x00440140 */
-void d3_InvalidateFloorChunks(char* obj)
+void d3fl_ForceRedraw(char* obj)
 {
 	int row;
 	int col;
@@ -2276,7 +2264,7 @@ void d3_InvalidateFloorChunks(char* obj)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0043bf20 */
 /* ADDRESS: GOLDDETL 0x00434be0 */
-void d3_InvalidateFloorChunks(char* floor)
+void d3fl_ForceRedraw(char* floor)
 {
 	int i;
 	int j;
@@ -2296,7 +2284,7 @@ void d3_InvalidateFloorChunks(char* floor)
 /* Native expects valid coordinates and distinct low-byte region values. */
 /* ADDRESS: GOLDDETL 0x00434c20 */
 /* ADDRESS: GOLDDE 0x00440170 */
-void d3_FillWaterRegion(
+void DoFloodFill(
 	unsigned char* regionen,
 	int breite,
 	int x,
@@ -2307,23 +2295,23 @@ void d3_FillWaterRegion(
 {
 	regionen[y * breite + x] = neue_region;
 	if (x + 1 < breite && regionen[y * breite + x + 1] == alte_region) {
-		d3_FillWaterRegion(regionen, breite, x + 1, y, alte_region, neue_region);
+		DoFloodFill(regionen, breite, x + 1, y, alte_region, neue_region);
 	}
 	if (x - 1 >= 0 && regionen[y * breite + x - 1] == alte_region) {
-		d3_FillWaterRegion(regionen, breite, x - 1, y, alte_region, neue_region);
+		DoFloodFill(regionen, breite, x - 1, y, alte_region, neue_region);
 	}
 	if (y + 1 < breite && regionen[(y + 1) * breite + x] == alte_region) {
-		d3_FillWaterRegion(regionen, breite, x, y + 1, alte_region, neue_region);
+		DoFloodFill(regionen, breite, x, y + 1, alte_region, neue_region);
 	}
 	if (y - 1 >= 0 && regionen[(y - 1) * breite + x] == alte_region) {
-		d3_FillWaterRegion(regionen, breite, x, y - 1, alte_region, neue_region);
+		DoFloodFill(regionen, breite, x, y - 1, alte_region, neue_region);
 	}
 }
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00440280 */
 /* ADDRESS: GOLDDE 0x00440280 */
-int d3_FindMappedVertex(char* p, int position, int kind, unsigned char value)
+int GetWaterPoint(char* p, int position, int kind, unsigned char value)
 {
 	int result;
 	int* entry;
@@ -2380,7 +2368,7 @@ int d3_MapWaterRangeIndex(char* floor_cell, int x, int id, unsigned char tag)
 /* ADDRESS: GOLDDETL 0x00434d90 */
 /* ADDRESS: GOLD 0x004402f0 */
 /* ADDRESS: GOLDDE 0x004402f0 */
-void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)
+void DrawHeightStrip(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)
 {
 	float schritt;
 	float wert;
@@ -2540,7 +2528,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 								((1) > (floor->heightMap.up[index - 1] - 2) ? (1)
 																			: (floor->heightMap.up[index - 1] - 2));
 						}
-						d3_InterpolateByteSpan(
+						DrawHeightStrip(
 							floor->waterHeightMap.up + row * floor->heightGridSide.u32,
 							start,
 							col - 1,
@@ -2554,7 +2542,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 						((1) > (floor->heightMap.up[(row + 1) * floor->heightGridSide.u32 - 1] - 2)
 							 ? (1)
 							 : (floor->heightMap.up[(row + 1) * floor->heightGridSide.u32 - 1] - 2));
-					d3_InterpolateByteSpan(
+					DrawHeightStrip(
 						floor->waterHeightMap.up + row * floor->heightGridSide.u32,
 						start,
 						floor->heightGridSide.u32 - 1,
@@ -2609,7 +2597,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 			for (y = 0; y < floor->heightGridSide.s32 - 1; y++) {
 				for (col = 0; col < floor->heightGridSide.s32 - 1; col++) {
 					if (regions[y * floor->heightGridSide.u32 + col] == 0xfe) {
-						d3_FillWaterRegion(regions, floor->heightGridSide.s32, col, y, 0xfe, floor->waterRegionCount++);
+						DoFloodFill(regions, floor->heightGridSide.s32, col, y, 0xfe, floor->waterRegionCount++);
 					}
 				}
 			}
@@ -2666,7 +2654,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 					}
 				}
 				if (floor->waterRegions.vp) {
-					m_FreeTracked(floor->waterRegions.vp);
+					m_free_debug(floor->waterRegions.vp);
 					floor->waterRegions.vp = 0;
 				}
 				floor->waterRegions.vp = materials;
@@ -2728,7 +2716,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 						}
 						strip->row = -1;
 						if (chunk->water_vertices && chunk->water_vertex_count != vertex_count) {
-							m_FreeTracked(chunk->water_vertices);
+							m_free_debug(chunk->water_vertices);
 							chunk->water_vertices = 0;
 						}
 						chunk->water_vertex_count = vertex_count;
@@ -2746,7 +2734,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 							vertices[i].diffuse.color = vertices[i].specular = 0x7fffffff;
 						}
 						if (chunk->water_faces && chunk->water_face_count != face_count) {
-							m_FreeTracked(chunk->water_faces);
+							m_free_debug(chunk->water_faces);
 							chunk->water_faces = 0;
 						}
 						chunk->water_face_count = face_count;
@@ -2794,26 +2782,26 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 					}
 				}
 			}
-			m_FreeTracked(regions);
+			m_free_debug(regions);
 		}
 		else {
 			floor->waterTextureSlot.u8 = 0xff;
 		}
-		m_FreeTracked(water_mask);
+		m_free_debug(water_mask);
 	}
 	for (row = 0; row < 8; row++) {
 		for (col = 0; col < 8; col++) {
 			if (!floor->chunks[row][col].has_water) {
 				if (floor->chunks[row][col].water_rows) {
-					m_FreeTracked(floor->chunks[row][col].water_rows);
+					m_free_debug(floor->chunks[row][col].water_rows);
 					floor->chunks[row][col].water_rows = 0;
 				}
 				if (floor->chunks[row][col].water_vertices) {
-					m_FreeTracked(floor->chunks[row][col].water_vertices);
+					m_free_debug(floor->chunks[row][col].water_vertices);
 					floor->chunks[row][col].water_vertices = 0;
 				}
 				if (floor->chunks[row][col].water_faces) {
-					m_FreeTracked(floor->chunks[row][col].water_faces);
+					m_free_debug(floor->chunks[row][col].water_faces);
 					floor->chunks[row][col].water_faces = 0;
 				}
 			}
@@ -2824,12 +2812,12 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 			for (i = 0; i < floor->waterRegionCount; i++) {
 				d3_ReleaseTexture((SCENE_RESOURCE*) ((D3_FLOOR_MATERIAL*) floor->waterRegions.vp)[i].base_texture);
 			}
-			m_FreeTracked(floor->waterRegions.vp);
+			m_free_debug(floor->waterRegions.vp);
 			floor->waterRegions.vp = 0;
 		}
 		floor->waterRegionCount = 0;
 		if (floor->waterHeightMap.vp) {
-			m_FreeTracked(floor->waterHeightMap.vp);
+			m_free_debug(floor->waterHeightMap.vp);
 			floor->waterHeightMap.vp = 0;
 		}
 	}
@@ -2843,7 +2831,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 /* ADDRESS: GOLDTL 0x0043c140 */
 /* ADDRESS: GOLDDETL 0x00434e00 */
 /* ADDRESS: GOLDDE 0x00441270 */
-char d3_IsFloorBlockUniform(int* img, int x, int y, int n)
+char is_simple(int* img, int x, int y, int n)
 {
 	unsigned char c = 0xff;
 	int i;
@@ -2882,7 +2870,7 @@ void d3_MarkFloorUniformBlocks(int* floor)
 		m = floor[0] / d;
 		for (j = 0; j < m; j++) {
 			for (i = 0; i < m; i++) {
-				if (d3_IsFloorBlockUniform(floor, i * d, j * d, d)) {
+				if (is_simple(floor, i * d, j * d, d)) {
 					((unsigned char*) floor[9 + k])[j * m + i] |= 0x40;
 				}
 				else {
@@ -2899,7 +2887,7 @@ void d3_MarkFloorUniformBlocks(int* floor)
 /* ADDRESS: GOLDDETL 0x00434e90 */
 /* ADDRESS: GOLD 0x00441300 */
 /* ADDRESS: GOLDDE 0x00441300 */
-void d3_BuildFloorGeometry(int* floor)
+void d3fl_CalcDivision(int* floor)
 {
 	unsigned char steps[3];
 	int mask, size;
@@ -2923,7 +2911,7 @@ void d3_BuildFloorGeometry(int* floor)
 				  abs(((D3_FLOOR_HEAD*) (floor))->heights[y * size + ((x + 1) & mask)] -
 					  ((D3_FLOOR_HEAD*) (floor))->heights[next_row + x])) *
 					 2 |
-				 d3_IsFloorBlockUniform(floor, x, y, 1)) *
+				 is_simple(floor, x, y, 1)) *
 				0x40;
 		}
 	}
@@ -2944,7 +2932,7 @@ void d3_BuildFloorGeometry(int* floor)
 						  ((D3_FLOOR_HEAD*) (floor))
 							  ->heights[((y * step + step) & mask) * ((D3_FLOOR_HEAD*) (floor))->size + x * step])) *
 						 2 |
-					 d3_IsFloorBlockUniform(floor, x * step, y * step, step)) *
+					 is_simple(floor, x * step, y * step, step)) *
 					0x40;
 			}
 		}
@@ -3231,27 +3219,27 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 				mesh->blendFaceCount = 0;
 				mesh->uniqueFaceCount = 0;
 				if (mesh->uniqueVertices != 0) {
-					m_FreeTracked(mesh->uniqueVertices);
+					m_free_debug(mesh->uniqueVertices);
 					mesh->uniqueVertices = 0;
 				}
 				if (mesh->blendVertices != 0) {
-					m_FreeTracked(mesh->blendVertices);
+					m_free_debug(mesh->blendVertices);
 					mesh->blendVertices = 0;
 				}
 				if (mesh->blendVertices != 0) {
-					m_FreeTracked(mesh->blendVertices);
+					m_free_debug(mesh->blendVertices);
 					mesh->blendVertices = 0;
 				}
 				if (mesh->uniqueIndices != 0) {
-					m_FreeTracked(mesh->uniqueIndices);
+					m_free_debug(mesh->uniqueIndices);
 					mesh->uniqueIndices = 0;
 				}
 				if (mesh->blendIndices != 0) {
-					m_FreeTracked(mesh->blendIndices);
+					m_free_debug(mesh->blendIndices);
 					mesh->blendIndices = 0;
 				}
 				if (mesh->blendAttributes != 0) {
-					m_FreeTracked(mesh->blendAttributes);
+					m_free_debug(mesh->blendAttributes);
 					mesh->blendAttributes = 0;
 				}
 				fill0_d3_BuildTerrainTileMeshes(squares, floor->floorCellSpan * floor->floorCellSpan);
@@ -3523,7 +3511,7 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 						}
 					}
 					if (mesh->blended == 0) {
-						m_FreeTracked(mesh->blendAttributes);
+						m_free_debug(mesh->blendAttributes);
 						mesh->blendAttributes = 0;
 					}
 					mesh->blendVertexCount = count;
@@ -3531,10 +3519,10 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 			}
 		}
 	}
-	m_FreeTracked(vertex_map);
-	m_FreeTracked(overdraw);
-	m_FreeTracked(best_overdraw);
-	m_FreeTracked(squares);
+	m_free_debug(vertex_map);
+	m_free_debug(overdraw);
+	m_free_debug(best_overdraw);
+	m_free_debug(squares);
 }
 #pragma optimize("", on)
 
@@ -3732,7 +3720,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 								((1) > (floor->heightMap.up[index - 1] - 2) ? (1)
 																			: (floor->heightMap.up[index - 1] - 2));
 						}
-						d3_InterpolateByteSpan(
+						DrawHeightStrip(
 							floor->waterHeightMap.up + row * floor->heightGridSide,
 							start,
 							col - 1,
@@ -3746,7 +3734,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 						((1) > (floor->heightMap.up[(row + 1) * floor->heightGridSide - 1] - 2)
 							 ? (1)
 							 : (floor->heightMap.up[(row + 1) * floor->heightGridSide - 1] - 2));
-					d3_InterpolateByteSpan(
+					DrawHeightStrip(
 						floor->waterHeightMap.up + row * floor->heightGridSide,
 						start,
 						floor->heightGridSide - 1,
@@ -3802,7 +3790,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 			for (y = 0; y < floor->heightGridSide - 1; y++) {
 				for (x = 0; x < floor->heightGridSide - 1; x++) {
 					if (regions[y * floor->heightGridSide + x] == 0xfe) {
-						d3_FillWaterRegion(regions, floor->heightGridSide, x, y, 0xfe, floor->waterRegionCount++);
+						DoFloodFill(regions, floor->heightGridSide, x, y, 0xfe, floor->waterRegionCount++);
 					}
 				}
 			}
@@ -3859,7 +3847,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 					}
 				}
 				if (floor->waterRegions) {
-					m_FreeTracked((void*) floor->waterRegions);
+					m_free_debug((void*) floor->waterRegions);
 					floor->waterRegions = 0;
 				}
 				floor->waterRegions = (int) materials;
@@ -3959,7 +3947,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 							}
 						}
 						if (cell->waterDrawRecords && cell->waterDrawRecordCount != draw_count) {
-							m_FreeTracked(cell->waterDrawRecords);
+							m_free_debug(cell->waterDrawRecords);
 							cell->waterDrawRecords = 0;
 						}
 						cell->waterDrawRecordCount = draw_count;
@@ -4063,23 +4051,23 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 					}
 				}
 			}
-			m_FreeTracked(regions);
+			m_free_debug(regions);
 		}
 		else {
 			floor->waterTextureSlot = 0xff;
 		}
-		m_FreeTracked(water_mask);
+		m_free_debug(water_mask);
 	}
 	for (row = 0; row < 8; row++) {
 		for (col = 0; col < 8; col++) {
 			cell = &floor->cells[row][col];
 			if (!cell->waterCellEnabled) {
 				if (cell->waterSpanMap) {
-					m_FreeTracked(cell->waterSpanMap);
+					m_free_debug(cell->waterSpanMap);
 					cell->waterSpanMap = 0;
 				}
 				if (cell->waterDrawRecords) {
-					m_FreeTracked(cell->waterDrawRecords);
+					m_free_debug(cell->waterDrawRecords);
 					cell->waterDrawRecords = 0;
 				}
 				if (cell->indexBuffer) {
@@ -4098,12 +4086,12 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 			for (i = 0; i < floor->waterRegionCount; i++) {
 				d3_ReleaseTexture((int) ((D3_FLOOR_MATERIAL*) floor->waterRegions)[i].base_texture);
 			}
-			m_FreeTracked((void*) floor->waterRegions);
+			m_free_debug((void*) floor->waterRegions);
 			floor->waterRegions = 0;
 		}
 		floor->waterRegionCount = 0;
 		if (floor->waterHeightMap.vp) {
-			m_FreeTracked(floor->waterHeightMap.vp);
+			m_free_debug(floor->waterHeightMap.vp);
 			floor->waterHeightMap.vp = 0;
 		}
 	}
@@ -4116,7 +4104,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 /* ADDRESS: GOLDDETL 0x00437900 */
 /* ADDRESS: GOLD 0x00441660 */
 /* ADDRESS: GOLDDE 0x00441660 */
-char d3_CollectFloorLightCallback(char* node, LightIter* it)
+char d3fl_LightCalcHelper(char* node, LightIter* it)
 {
 	float pt[4];
 	float val;
@@ -4151,9 +4139,8 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 	}
 	sc = (Scene*) it->obj;
 	light_radius = *(float*) (node + 0x90);
-	d3_TransformPoint(node, (float*) (node + 0x4c), pt);
-	if (!(unsigned char)
-			d3_GetFloorHeight(&sc->width, pt, 0, (unsigned int*) &centerX, (unsigned int*) &centerY, &val)) {
+	d3r_World(node, (float*) (node + 0x4c), pt);
+	if (!(unsigned char) d3fl_Project(&sc->width, pt, 0, (unsigned int*) &centerX, (unsigned int*) &centerY, &val)) {
 		return 1;
 	}
 	t = light_radius * light_radius - (pt[1] - val) * (pt[1] - val);
@@ -4253,7 +4240,7 @@ __inline static void round_to_int(float value, int* out)
  * levels of detail. */
 /* ADDRESS: GOLD 0x00441860 */
 /* ADDRESS: GOLDDE 0x00441860 */
-void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
+void d3fl_CalcLight(D3_FLOOR_GOLD* self)
 {
 	D3C_87_LIGHT_SEARCH search;
 	/* The rounded light value, later the level of detail. Inferred: native keeps both in one stack slot. */
@@ -4264,12 +4251,12 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 	if ((self->renderFlags.c & 2) != 0 || self->lightMask.vp == 0) {
 		return;
 	}
-	d3_InvalidateFloorChunks((char*) self);
+	d3fl_ForceRedraw((char*) self);
 	size = self->heightGridSide.s32;
 	fill0_d3_UpdateFloorLighting(self->lightMask.vp, size * size);
 	search.floor = self;
 	search.light = 0;
-	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &search);
+	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 0xe, d3fl_LightCalcHelper, &search);
 	if (search.light != 0) {
 		unsigned char *heights, *mask;
 		float normal[4];
@@ -4281,7 +4268,7 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 		self->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
 		self->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
 		self->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
-		d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+		d3r_WorldNormal(search.light, d3_UnitAxisVectors, direction);
 		wrap = size - 1;
 		heights = self->heightMap.up;
 		slope_x_scale = self->negativeCellStep;
@@ -4304,7 +4291,7 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 				normal[2] = dy * scale;
 				dot = direction[0] * normal[0] + direction[1] * normal[1] + direction[2] * normal[2];
 				if (dot < 0.0f) {
-					round_to_int(strength * d3_FloorLightFalloffTable[(int) (dot * -1023.0)], (int*) &value);
+					round_to_int(strength * d3l_ACosTable[(int) (dot * -1023.0)], (int*) &value);
 					mask[y * size + x] |= value > 0x7f ? 0x7f : value;
 				}
 			}
@@ -4365,7 +4352,7 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 
 /* ADDRESS: GOLD 0x00441c50 */
 /* ADDRESS: GOLDDE 0x00441c50 */
-void d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, unsigned char lod)
+void d3fl_AllocTile(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, unsigned char lod)
 {
 	unsigned int side, count, byte_offset;
 	char* point;
@@ -4488,19 +4475,19 @@ L_156:;
 /* Inferred: release masks and the raw geometry owned by the 64 Gold chunks. */
 /* ADDRESS: GOLD 0x00441db0 */
 /* ADDRESS: GOLDDE 0x00441db0 */
-void d3_ReleaseFloorGeometryBuffers(char* floor)
+void d3fl_Shrink(char* floor)
 {
 	char* chunk;
 	void** mip;
 	int i, j;
 	if (*(void**) (floor + 0x1c) != 0) {
-		m_FreeTracked(*(void**) (floor + 0x1c));
+		m_free_debug(*(void**) (floor + 0x1c));
 		*(void**) (floor + 0x1c) = 0;
 	}
 	mip = (void**) (floor + 0x24);
 	for (i = 0; i < 3; ++i, ++mip) {
 		if (*mip != 0) {
-			m_FreeTracked(*mip);
+			m_free_debug(*mip);
 			*mip = 0;
 		}
 	}
@@ -4512,27 +4499,27 @@ void d3_ReleaseFloorGeometryBuffers(char* floor)
 			*(int*) (chunk - 0x3e) = 0;
 			*(int*) (chunk - 0x4e) = 0;
 			if (*(void**) (chunk - 0x46) != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x46));
+				m_free_debug(*(void**) (chunk - 0x46));
 				*(void**) (chunk - 0x46) = 0;
 			}
 			if (*(void**) (chunk - 0x36) != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x36));
+				m_free_debug(*(void**) (chunk - 0x36));
 				*(void**) (chunk - 0x36) = 0;
 			}
 			if (*(void**) (chunk - 0x2e) != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x2e));
+				m_free_debug(*(void**) (chunk - 0x2e));
 				*(void**) (chunk - 0x2e) = 0;
 			}
 			if (*(void**) (chunk - 0x22) != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x22));
+				m_free_debug(*(void**) (chunk - 0x22));
 				*(void**) (chunk - 0x22) = 0;
 			}
 			if (chunk[2] != 0) {
-				m_FreeTracked(*(void**) (chunk - 0x2a));
+				m_free_debug(*(void**) (chunk - 0x2a));
 				*(void**) (chunk - 0x2a) = 0;
-				m_FreeTracked(*(void**) (chunk - 0x42));
+				m_free_debug(*(void**) (chunk - 0x42));
 				*(void**) (chunk - 0x42) = 0;
-				m_FreeTracked(*(void**) (chunk - 0x32));
+				m_free_debug(*(void**) (chunk - 0x32));
 				*(void**) (chunk - 0x32) = 0;
 			}
 		}
@@ -4542,7 +4529,7 @@ void d3_ReleaseFloorGeometryBuffers(char* floor)
 /* Inferred: lazily allocate Gold's masks and initialize all 64 floor chunks. */
 /* ADDRESS: GOLD 0x00441ea0 */
 /* ADDRESS: GOLDDE 0x00441ea0 */
-void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor)
+void d3fl_Inflate(D3_FLOOR_GOLD* floor)
 {
 	int i, j, side;
 	D3_FLOOR_CHUNK_GOLD* chunk;
@@ -4562,17 +4549,17 @@ void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor)
 	chunk = (D3_FLOOR_CHUNK_GOLD*) (((char*) floor) + 0xe0);
 	for (i = 0; i < 8; ++i) {
 		for (j = 0; j < 8; ++j) {
-			d3_InitFloorChunkGeometry(&chunk[i * 8 + j], floor->floorCellSpan.u32, (floor->chunkRenderModeFlags & 15));
+			d3fl_AllocTile(&chunk[i * 8 + j], floor->floorCellSpan.u32, (floor->chunkRenderModeFlags & 15));
 		}
 	}
-	d3_BuildFloorGeometry((int*) floor);
+	d3fl_CalcDivision((int*) floor);
 	floor->renderFlags.c |= 1;
 }
 
 /* Inferred: allocate Gold's initial floor masks and clear/init its raw chunks. */
 /* ADDRESS: GOLD 0x00441f50 */
 /* ADDRESS: GOLDDE 0x00441f50 */
-void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
+void PrepFloorAlloc(D3_FLOOR_GOLD* floor)
 {
 	unsigned int n;
 	D3_FLOOR_CHUNK* chunk;
@@ -4634,22 +4621,18 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 				}
 #endif
 			}
-			d3_InitFloorChunkGeometry(
-				(D3_FLOOR_CHUNK_GOLD*) chunk,
-				floor->floorCellSpan.u32,
-				floor->chunkRenderModeFlags & 15
-			);
+			d3fl_AllocTile((D3_FLOOR_CHUNK_GOLD*) chunk, floor->floorCellSpan.u32, floor->chunkRenderModeFlags & 15);
 		}
 	}
-	d3_BuildFloorGeometry((int*) floor);
-	d3_UpdateFloorLighting(floor);
+	d3fl_CalcDivision((int*) floor);
+	d3fl_CalcLight(floor);
 	floor->renderFlags.c |= 1;
 }
 
 /* Inferred: load base/_high_1/_high_2 source bitmaps for a Gold floor slot. */
 /* ADDRESS: GOLD 0x00442080 */
 /* ADDRESS: GOLDDE 0x00442080 */
-int d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
+int d3fl_LoadTexture(char* floor, char* name, int slot)
 {
 	char path[256];
 	char *slot_name, *resolved;
@@ -4678,7 +4661,7 @@ int d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
 			resolved = d3_ResolveTexturePath(path);
 			if (resolved != 0) {
 				*(char**) (floor + 0x30 + idx * 4 + i * 32) = m_alloc(0x4000, "d3_fl:fltx_SourceData");
-				vfs_LoadBmpBuffer(resolved, *(char**) (floor + 0x30 + idx * 4 + i * 32), 0, 0x11);
+				bmp_GetData(resolved, *(char**) (floor + 0x30 + idx * 4 + i * 32), 0, 0x11);
 			}
 			else {
 				strcat(path, " not found (FloorTexture)!");
@@ -4692,7 +4675,7 @@ int d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
 
 /* ADDRESS: GOLD 0x00442210 */
 /* ADDRESS: GOLDDE 0x00442210 */
-int d3_ReloadFloorTextureSlot(char* p, int a, int b)
+int d3fl_ReplaceTexture(char* p, int a, int b)
 {
 	void** slot;
 	int count, result;
@@ -4701,15 +4684,15 @@ int d3_ReloadFloorTextureSlot(char* p, int a, int b)
 	count = 3;
 	do {
 		if (*slot) {
-			m_FreeTracked(*slot);
+			m_free_debug(*slot);
 			*slot = 0;
 		}
 		slot += 8;
 	} while (--count);
-	result = d3_LoadFloorTextureMipmaps(p, (char*) a, b);
+	result = d3fl_LoadTexture(p, (char*) a, b);
 	if (result >= 0) {
-		d3_ResetFloorTileCache();
-		d3_InvalidateFloorChunks(p);
+		fltx_CacheInvalidate();
+		d3fl_ForceRedraw(p);
 	}
 	return result;
 }
@@ -4717,7 +4700,7 @@ int d3_ReloadFloorTextureSlot(char* p, int a, int b)
 /* Inferred: reload existing Gold floor bitmap planes without allocating storage. */
 /* ADDRESS: GOLD 0x00442280 */
 /* ADDRESS: GOLDDE 0x00442280 */
-void d3_ReloadFloorTextureMipmaps(char* floor)
+void d3fl_ReloadTextures(char* floor)
 {
 	char path[256];
 	char *resolved, *pixels;
@@ -4725,7 +4708,7 @@ void d3_ReloadFloorTextureMipmaps(char* floor)
 	if (floor == 0) {
 		return;
 	}
-	d3_InvalidateFloorChunks(floor);
+	d3fl_ForceRedraw(floor);
 	for (slot = 0; slot < 8; ++slot) {
 		for (level = 0; level < 3; ++level) {
 			strcpy(path, ((D3_FLOOR_GOLD*) floor)->textureNames + slot * 64);
@@ -4734,7 +4717,7 @@ void d3_ReloadFloorTextureMipmaps(char* floor)
 			if (resolved != 0) {
 				pixels = *(char**) (floor + 0x30 + slot * 4 + level * 32);
 				if (pixels != 0) {
-					vfs_LoadBmpBuffer(resolved, pixels, 0, 0x11);
+					bmp_GetData(resolved, pixels, 0, 0x11);
 				}
 			}
 		}
@@ -4776,7 +4759,7 @@ __inline static void CopyBytes(char* dst, char* src, int n)
 /* Inferred: construct a Gold floor patch from supplied maps or bitmap paths. */
 /* ADDRESS: GOLD 0x00442390 */
 /* ADDRESS: GOLDDE 0x00442390 */
-int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
+int* d3fl_Create(D3_FLOOR_SPEC* floorSpec)
 {
 	int width;
 	int height;
@@ -4808,7 +4791,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		);
 	}
 	else {
-		vfs_BuildDirPath(((void*) d3_ObjectBasePathDir), vfs_RootDir, path);
+		vfs_TGetDirName(((void*) d3_ObjectBasePathDir), vfs_RootDir, path);
 		strcat(path, "boden/");
 		i = 0;
 		do {
@@ -4816,10 +4799,10 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		} while (path[i++]);
 		strcat(path, (char*) floorSpec->height_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
+		if (bmp_GetSize(path, &width, &height, 0) && width == height) {
 			floor->heightGridSide.s32 = width;
 			floor->heightMap.up = (unsigned char*) m_alloc(width * width, "d3_fl:Height");
-			vfs_LoadBmpBuffer(path, (char*) floor->heightMap.up, 0, 5);
+			bmp_GetData(path, (char*) floor->heightMap.up, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open HeightMap-File %s or HeightMap has wrong size!!!", path);
@@ -4846,10 +4829,10 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 			} while (prefix[i++]);
 			strcat(path, (char*) floorSpec->height_map_basename);
 			strcat(path, "_w.bmp");
-			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
+			if (bmp_GetSize(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
 				floor->waterHeightMap.up = (unsigned char*)
 					m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(height)");
-				vfs_LoadBmpBuffer(path, (char*) floor->waterHeightMap.up, 0, 5);
+				bmp_GetData(path, (char*) floor->waterHeightMap.up, 0, 5);
 			}
 			else {
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
@@ -4881,10 +4864,10 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		} while (prefix[i++]);
 		strcat(path, (char*) floorSpec->texture_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
+		if (bmp_GetSize(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
 			floor->textureMap =
 				(unsigned char*) m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Texture");
-			vfs_LoadBmpBuffer(path, (char*) floor->textureMap, 0, 5);
+			bmp_GetData(path, (char*) floor->textureMap, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);
@@ -4902,7 +4885,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	}
 
 	if (!floor->textureMap || !floor->heightMap.up) {
-		d3_DestroyFloor((char*) floor);
+		d3fl_Dispose((char*) floor);
 		return 0;
 	}
 
@@ -4931,7 +4914,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	for (i = 0; i < 8; i++) {
 		floor->textureNames[i * 64] = ""[0];
 		if (textureNames[i] && *textureNames[i]) {
-			d3_LoadFloorTextureMipmaps((char*) floor, textureNames[i], -1);
+			d3fl_LoadTexture((char*) floor, textureNames[i], -1);
 		}
 	}
 
@@ -4946,14 +4929,14 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	for (i = 0; i < floor->heightGridSide.s32 * floor->heightGridSide.s32; i++) {
 		floor->textureMap[i] -= minValue;
 	}
-	d3_InitializeFloorGrid(floor);
+	PrepFloorAlloc(floor);
 	return (int*) floor;
 }
 
 /* Inferred Gold layout: eight projected floor-chunk box corners. */
 /* ADDRESS: GOLD 0x00442ac0 */
 /* ADDRESS: GOLDDE 0x00442ac0 */
-float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
+float* d3fl_GetTileBBox(char* floor, char* chunk, int gridX, int gridY)
 {
 	int n;
 	float fx0, fx1, fy0, fy1, z;
@@ -5049,7 +5032,7 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
  * all floor meshes. */
 /* ADDRESS: GOLDTL 0x0043ef20 */
 /* ADDRESS: GOLDDETL 0x00437af0 */
-void d3_UpdateFloorLighting(char* floor_data)
+void d3fl_CalcLight(char* floor_data)
 {
 	D3_FLOOR_TL* floor = (D3_FLOOR_TL*) floor_data;
 	D3C_87_LIGHT_SEARCH search;
@@ -5059,20 +5042,14 @@ void d3_UpdateFloorLighting(char* floor_data)
 	if ((floor->renderFlags & 2) || floor->lightMask == 0) {
 		return;
 	}
-	d3_InvalidateFloorChunks((char*) floor);
+	d3fl_ForceRedraw((char*) floor);
 	{
 		int size = floor->heightGridSide;
 
 		fill0_d3_UpdateFloorLighting((void*) floor->lightMask, floor->heightGridSide * floor->heightGridSide);
 		search.floor = floor;
 		search.light = 0;
-		d3_VisitSceneObjects(
-			(char*) d3_ActiveScene,
-			0,
-			0xe,
-			(char (*)(char*, void*)) d3_CollectFloorLightCallback,
-			&search
-		);
+		d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 0xe, (char (*)(char*, void*)) d3fl_LightCalcHelper, &search);
 		if (search.light != 0) {
 			unsigned char *heights, *mask;
 			float normal[4];
@@ -5084,7 +5061,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 			floor->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
 			floor->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
 			floor->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
-			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+			d3r_WorldNormal(search.light, d3_UnitAxisVectors, direction);
 			wrap = size - 1;
 			heights = floor->heightMap.up;
 			slope_x_scale = floor->cellYAxisZ.f32 * floor->cellZAxisY.f32;
@@ -5102,7 +5079,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 					normal[2] = dy * scale;
 					dot = direction[0] * normal[0] + direction[1] * normal[1] + direction[2] * normal[2];
 					if (dot < 0.0f) {
-						round_to_int(strength * d3_FloorLightFalloffTable[(int) (dot * -1023.0)], &value);
+						round_to_int(strength * d3l_ACosTable[(int) (dot * -1023.0)], &value);
 						mask[y * size + x] |= (unsigned int) value > 0x7f ? 0x7f : value;
 					}
 				}
@@ -5134,34 +5111,25 @@ void d3_UpdateFloorLighting(char* floor_data)
 						light = ((unsigned char*) floor->lightMask)[point];
 						shade = (light & 0x7f) * 2.0f;
 						if (light & 0x80) {
-							round_to_int(
-								d3_SceneLightingVec.x + (shade * floor->lightRed + d3_SceneAmbientColor.x),
-								&red
-							);
+							round_to_int(d3_SceneLightingVec.x + (shade * floor->lightRed + d3l_AmbColor.x), &red);
 							if ((unsigned int) red > 0xff) {
 								red = 0xff;
 							}
-							round_to_int(
-								d3_SceneLightingVec.y + (shade * floor->lightGreen + d3_SceneAmbientColor.y),
-								&green
-							);
+							round_to_int(d3_SceneLightingVec.y + (shade * floor->lightGreen + d3l_AmbColor.y), &green);
 							if ((unsigned int) green > 0xff) {
 								green = 0xff;
 							}
-							round_to_int(
-								d3_SceneLightingVec.z + (shade * floor->lightBlue + d3_SceneAmbientColor.z),
-								&blue
-							);
+							round_to_int(d3_SceneLightingVec.z + (shade * floor->lightBlue + d3l_AmbColor.z), &blue);
 							if ((unsigned int) blue > 0xff) {
 								blue = 0xff;
 							}
 						}
 						else {
-							round_to_int(shade * floor->lightRed + d3_SceneAmbientColor.x, &red);
+							round_to_int(shade * floor->lightRed + d3l_AmbColor.x, &red);
 							red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-							round_to_int(shade * floor->lightGreen + d3_SceneAmbientColor.y, &green);
+							round_to_int(shade * floor->lightGreen + d3l_AmbColor.y, &green);
 							green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-							round_to_int(shade * floor->lightBlue + d3_SceneAmbientColor.z, &blue);
+							round_to_int(shade * floor->lightBlue + d3l_AmbColor.z, &blue);
 							blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 						}
 						vertex->color = (mesh->uniqueVertices[i] & 0xff000000) + (((red << 8) + green) << 8) + blue;
@@ -5181,34 +5149,25 @@ void d3_UpdateFloorLighting(char* floor_data)
 						light = ((unsigned char*) floor->lightMask)[point];
 						shade = (light & 0x7f) * 2.0f;
 						if (light & 0x80) {
-							round_to_int(
-								d3_SceneLightingVec.x + (shade * floor->lightRed + d3_SceneAmbientColor.x),
-								&red
-							);
+							round_to_int(d3_SceneLightingVec.x + (shade * floor->lightRed + d3l_AmbColor.x), &red);
 							if ((unsigned int) red > 0xff) {
 								red = 0xff;
 							}
-							round_to_int(
-								d3_SceneLightingVec.y + (shade * floor->lightGreen + d3_SceneAmbientColor.y),
-								&green
-							);
+							round_to_int(d3_SceneLightingVec.y + (shade * floor->lightGreen + d3l_AmbColor.y), &green);
 							if ((unsigned int) green > 0xff) {
 								green = 0xff;
 							}
-							round_to_int(
-								d3_SceneLightingVec.z + (shade * floor->lightBlue + d3_SceneAmbientColor.z),
-								&blue
-							);
+							round_to_int(d3_SceneLightingVec.z + (shade * floor->lightBlue + d3l_AmbColor.z), &blue);
 							if ((unsigned int) blue > 0xff) {
 								blue = 0xff;
 							}
 						}
 						else {
-							round_to_int(shade * floor->lightRed + d3_SceneAmbientColor.x, &red);
+							round_to_int(shade * floor->lightRed + d3l_AmbColor.x, &red);
 							red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-							round_to_int(shade * floor->lightGreen + d3_SceneAmbientColor.y, &green);
+							round_to_int(shade * floor->lightGreen + d3l_AmbColor.y, &green);
 							green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-							round_to_int(shade * floor->lightBlue + d3_SceneAmbientColor.z, &blue);
+							round_to_int(shade * floor->lightBlue + d3l_AmbColor.z, &blue);
 							blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 						}
 						vertex->color = (mesh->blendVertices[i] & 0xff000000) + (((red << 8) + green) << 8) + blue;
@@ -5327,7 +5286,7 @@ void d3_InitFloorGrid(Grid* g)
 			((void (*)(char*, int, unsigned char)) d3_InitializeGridCell)(g->cells[i][j], g->x4, g->x8037 & 0xf);
 		}
 	}
-	d3_BuildFloorGeometry((int*) g);
+	d3fl_CalcDivision((int*) g);
 	g->x8036 |= 1;
 }
 #pragma optimize("", on)
@@ -5377,14 +5336,14 @@ int d3_LoadFloorTexture(D3_FLOOR_TL* floorView, char* textureName, int textureSl
 }
 
 /* ADDRESS: GOLDDETL 0x00438540 */
-int d3_ReloadFloorTextureSlot(char* floor, int name, int idx)
+int d3fl_ReplaceTexture(char* floor, int name, int idx)
 {
 	int r;
 
 	((D3_FLOOR_TL*) floor)->textureNames[idx * 64] = ""[0];
 	r = d3_LoadFloorTexture((D3_FLOOR_TL*) floor, (char*) name, idx);
 	if (r >= 0) {
-		d3_InvalidateFloorChunks(floor);
+		d3fl_ForceRedraw(floor);
 	}
 	return r;
 }
@@ -5402,7 +5361,7 @@ void d3_ReloadFloorTextureSlots(void* o_ptr)
 	if (o == 0) {
 		return;
 	}
-	d3_InvalidateFloorChunks((char*) o);
+	d3fl_ForceRedraw((char*) o);
 	for (i = 0; i < 8; i++) {
 		d3_LoadFloorTexture(o, o->textureNames + i * 0x40, i);
 	}
@@ -5500,7 +5459,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_data, *floor_patch * *floor_patch);
 	}
 	else {
-		vfs_BuildDirPath((int) d3_ObjectBasePathDir, (int) vfs_RootDir, path);
+		vfs_TGetDirName((int) d3_ObjectBasePathDir, (int) vfs_RootDir, path);
 		strcat(path, "boden/");
 		{
 			n = 0;
@@ -5510,11 +5469,11 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		}
 		strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
+		if (bmp_GetSize(path, &width, &height, 0) && width == height) {
 			*floor_patch = width;
 			dst = m_alloc(width * width, "d3_fl:Height");
 			floor_patch[4] = (int) dst;
-			vfs_LoadBmpBuffer(path, dst, 0, 5);
+			bmp_GetData(path, dst, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open HeightMap-File %s or HeightMap has wrong size!!!", path);
@@ -5538,10 +5497,10 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 			}
 			strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
 			strcat(path, "_w.bmp");
-			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
+			if (bmp_GetSize(path, &width, &height, 0) && width == height && width == *floor_patch) {
 				dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
 				floor_patch[6] = (int) dst;
-				vfs_LoadBmpBuffer(path, dst, 0, 5);
+				bmp_GetData(path, dst, 0, 5);
 			}
 			else {
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
@@ -5570,10 +5529,10 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		}
 		strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
+		if (bmp_GetSize(path, &width, &height, 0) && width == height && width == *floor_patch) {
 			dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
 			floor_patch[5] = (int) dst;
-			vfs_LoadBmpBuffer(path, dst, 0, 5);
+			bmp_GetData(path, dst, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);
@@ -5777,7 +5736,7 @@ unsigned int d3_ProjectFloorCellBounds(D3_FLOOR_TL* floor, int cell, int gridX, 
 /* ADDRESS: GOLDTL 0x00440670 */
 /* ADDRESS: GOLDDETL 0x00439030 */
 /* ADDRESS: GOLDDE 0x00442ed0 */
-void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int material_count, char* material)
+void UpdateWaterRegions(unsigned int animation_time, unsigned int material_count, char* material)
 {
 	char* base_texture;
 	float elapsed_ticks_float;
@@ -5854,7 +5813,7 @@ void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int m
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */
 /* ADDRESS: GOLD 0x004430c0 */
 /* ADDRESS: GOLDDE 0x004430c0 */
-void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
+void DrawFloorWater(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 {
 	float offset[4];
 	float position[4];
@@ -5895,7 +5854,7 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 	offset[0] = d3_FloorAxisZ[0];
 	offset[1] = d3_FloorAxisZ[1];
 	offset[2] = d3_FloorAxisZ[2];
-	d3_NormalizeVector(offset);
+	vNormalize(offset);
 	side = floor->heightGridSide.s32;
 	mask = floor->gridWrapMask;
 	heights = floor->waterHeightMap.up;
@@ -5973,13 +5932,7 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 			position[2] = position[2] + d3_FloorAxisX[2];
 		}
 	}
-	d3_ClassifyMeshClipFlags(
-		chunk->clip_mask,
-		(char*) chunk->water_vertices,
-		count,
-		(char*) chunk->water_faces,
-		face_count
-	);
+	ClipObject(chunk->clip_mask, (char*) chunk->water_vertices, count, (char*) chunk->water_faces, face_count);
 	clip_planes = (D3_CLIP_PLANE_SET*) &d3_FrustumPlaneSets[chunk->clip_mask & 0x3f];
 	if (d3_FogEnabled) {
 		vertex = chunk->water_vertices;
@@ -6052,7 +6005,7 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 
 /* ADDRESS: GOLD 0x004437f0 */
 /* ADDRESS: GOLDDE 0x004437f0 */
-unsigned char d3_UpdateFloorChunkLods(char* floor)
+unsigned char d3fl_DetermineLOD(char* floor)
 {
 	char* cell;
 	float* box;
@@ -6070,8 +6023,8 @@ unsigned char d3_UpdateFloorChunkLods(char* floor)
 	changed = 0;
 	for (y = 0, cell = floor + 0x130; y < 8; y++) {
 		for (x = 0; x < 8; x++) {
-			box = d3_BuildFloorChunkBounds(floor, cell - 0x50, x, y);
-			cell[0x12] = d3_TestBoxAgainstFrustum(box, (float*) cell, (float*) (cell + 4));
+			box = d3fl_GetTileBBox(floor, cell - 0x50, x, y);
+			cell[0x12] = d3_IsBBoxVisible(box, (float*) cell, (float*) (cell + 4));
 			if (cell[0x12] & 0x40) {
 				cell[0x0e] = 0;
 			}
@@ -6105,8 +6058,7 @@ unsigned char d3_UpdateFloorChunkLods(char* floor)
 	for (y = 0; y < 8; y++) {
 		for (x = 0; x < 8;) {
 			if ((unsigned char) cell[0] > 0) {
-				cell[0] = ((unsigned char (*)(char*, char*, float, int))
-							   d3_SelectFloorChunkLod)(floor, cell - 0x5e, sum, count);
+				cell[0] = ((unsigned char (*)(char*, char*, float, int)) rd2s)(floor, cell - 0x5e, sum, count);
 				if ((unsigned char) cell[0] > 0) {
 					if (x > 0) {
 						if ((cell[0] == 4 && cell[-0x64] == 1) || (cell[0] == 1 && cell[-0x64] == 4)) {
@@ -6174,7 +6126,7 @@ __inline static void copy0_d3_RenderFloor(void* dst, void* src, unsigned int len
 
 /* ADDRESS: GOLD 0x004439e0 */
 /* ADDRESS: GOLDDE 0x004439e0 */
-void d3_RenderFloor(FLOOR* floor, unsigned char animate)
+void d3fl_Draw(FLOOR* floor, unsigned char animate)
 {
 	unsigned int span;
 	unsigned int side;
@@ -6261,9 +6213,9 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 		d3_FloorLight[2] = 1.0f;
 	}
 	else {
-		d3_FloorAmbient[0] = d3_SceneAmbientColor.x;
-		d3_FloorAmbient[1] = d3_SceneAmbientColor.y;
-		d3_FloorAmbient[2] = d3_SceneAmbientColor.z;
+		d3_FloorAmbient[0] = d3l_AmbColor.x;
+		d3_FloorAmbient[1] = d3l_AmbColor.y;
+		d3_FloorAmbient[2] = d3l_AmbColor.z;
 		d3_FloorHighlight[0] = d3_SceneLightingVec.x;
 		d3_FloorHighlight[1] = d3_SceneLightingVec.y;
 		d3_FloorHighlight[2] = d3_SceneLightingVec.z;
@@ -6308,7 +6260,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 						 (floor->axis_z)[1] * ((float*) (d3_ActiveCamera + 0x18c))[6] +
 						 (floor->axis_z)[2] * ((float*) (d3_ActiveCamera + 0x18c))[10];
 	if (floor->geometry_changed) {
-		changed = d3_UpdateFloorChunkLods((char*) floor);
+		changed = d3fl_DetermineLOD((char*) floor);
 		for (row = 0; row < 8; row++) {
 			y0 = row * span;
 			for (col = 0; col < 8; col++) {
@@ -6383,7 +6335,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 							else {
 								variant = 0;
 							}
-							texture = (char*) d3_AcquireFloorTileTexture(
+							texture = (char*) fltx_CacheGet(
 								textures,
 								side,
 								x0 + j * step,
@@ -6742,7 +6694,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 				}
 				count = floor->chunks[row][col].vertex_count;
 				face_count = floor->chunks[row][col].face_count;
-				d3_ClassifyMeshClipFlags(
+				ClipObject(
 					floor->chunks[row][col].clip_mask,
 					(char*) floor->chunks[row][col].vertices,
 					count,
@@ -6816,11 +6768,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 		floor->geometry_changed = 0;
 	}
 	if (animate) {
-		d3_UpdateAnimatedFloorMaterials(
-			(*(unsigned int*) &gm_GameTicks),
-			floor->water_region_count,
-			floor->water_regions
-		);
+		UpdateWaterRegions((*(unsigned int*) &gm_GameTicks), floor->water_region_count, floor->water_regions);
 	}
 	for (row = 0; row < 8; row++) {
 		for (col = 0; col < 8; col++) {
@@ -6855,12 +6803,12 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 							if (*(void**) (texture + 0x60) == 0) {
 								d3_EnsureTextureSurface(texture);
 							}
-							buffer = d3_LockSurface(*(void**) (texture + 0x60), 0x20);
+							buffer = dd_LockSurfaceFlags(*(void**) (texture + 0x60), 0x20);
 							if (buffer != 0) {
-								d3_BlitFloorTileCells(buffer, tile_cells + 0x10);
-								d3_UnlockSurface(*(void**) (texture + 0x60));
+								fltx_CreateTexture(buffer, tile_cells + 0x10);
+								dd_UnlockSurface(*(void**) (texture + 0x60));
 								if (d3_FloorMipmapEnabled) {
-									d3_BuildTextureMipMaps(*(void**) (texture + 0x60), 0);
+									d3d_SetMipMaps(*(void**) (texture + 0x60), 0);
 								}
 								tile_cells[0x40] = 1;
 							}
@@ -6879,14 +6827,14 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 					d3_PolyListCount++;
 				}
 			}
-			d3_PrepareFloorWaterBatch((D3_FLOOR_GOLD*) floor, chunk);
+			DrawFloorWater((D3_FLOOR_GOLD*) floor, chunk);
 		}
 	}
 }
 
 /* ADDRESS: GOLD 0x00446180 */
 /* ADDRESS: GOLDDE 0x00446180 */
-int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
+int d3fl_Precache(D3_FLOOR_GOLD* floor)
 {
 	int created;
 	unsigned int size;
@@ -6913,7 +6861,7 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 	size = floor->floorCellSpan.u32;
 	grid_side = floor->heightGridSide.u32;
 	texture_map = floor->textureMap;
-	d3_UpdateFloorChunkLods((char*) floor);
+	d3fl_DetermineLOD((char*) floor);
 	for (row = 0; row < 8; row++) {
 		for (column = 0; column < 8; column++) {
 			base_x = column * size;
@@ -6939,7 +6887,7 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 				}
 				for (y = 0; y < ny - 1; y++) {
 					for (x = 0; x < nx - 1; x++) {
-						resource = (char*) d3_AcquireFloorTileTexture(
+						resource = (char*) fltx_CacheGet(
 							texture_map,
 							grid_side,
 							base_x + x * step,
@@ -6954,19 +6902,19 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 								if (*(void**) (resource + 0x60) == 0) {
 									d3_EnsureTextureSurface(resource);
 								}
-								buffer = d3_LockSurface(*(void**) (resource + 0x60), 0x20);
+								buffer = dd_LockSurfaceFlags(*(void**) (resource + 0x60), 0x20);
 								if (buffer != 0) {
-									d3_BlitFloorTileCells(buffer, description + 0x10);
-									d3_UnlockSurface(*(void**) (resource + 0x60));
+									fltx_CreateTexture(buffer, description + 0x10);
+									dd_UnlockSurface(*(void**) (resource + 0x60));
 									if (d3_FloorMipmapEnabled != 0) {
-										d3_BuildTextureMipMaps(*(void**) (resource + 0x60), 0);
+										d3d_SetMipMaps(*(void**) (resource + 0x60), 0);
 									}
 									description[0x40] = 1;
 									created++;
 								}
 							}
 							if ((*(unsigned char*) (resource + 0x68) & 0x80) == 0) {
-								d3_PrecacheTexture(*(void**) (resource + 0x64));
+								d3d_PrecacheTexture(*(void**) (resource + 0x64));
 								*(unsigned char*) (resource + 0x68) |= 0x80;
 							}
 						}
@@ -7037,7 +6985,7 @@ void d3_RenderFloorCellWater(char* floor, void* cellArg)
 	cell_normal[0] = FLOOR_AXIS_Z[0];
 	cell_normal[1] = FLOOR_AXIS_Z[1];
 	cell_normal[2] = FLOOR_AXIS_Z[2];
-	d3_NormalizeVector(cell_normal);
+	vNormalize(cell_normal);
 	height_map_stride = *(int*) floor;
 	height_map_mask = *(int*) (floor + 0xc);
 	height_map = *(char**) (floor + 0x18);
@@ -7129,32 +7077,32 @@ void d3_RenderFloorCellWater(char* floor, void* cellArg)
 					if ((lighting_sample & 0x80) != 0) {
 						d3_FloatToInt(
 							&red,
-							d3_SceneLightingVec.x + (shade * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x)
+							d3_SceneLightingVec.x + (shade * *(float*) (floor + 0x90) + d3l_AmbColor.x)
 						);
 						if ((unsigned int) red > 0xff) {
 							red = 0xff;
 						}
 						d3_FloatToInt(
 							&green,
-							d3_SceneLightingVec.y + (shade * *(float*) (floor + 0x94) + d3_SceneAmbientColor.y)
+							d3_SceneLightingVec.y + (shade * *(float*) (floor + 0x94) + d3l_AmbColor.y)
 						);
 						if ((unsigned int) green > 0xff) {
 							green = 0xff;
 						}
 						d3_FloatToInt(
 							&blue,
-							d3_SceneLightingVec.z + (shade * *(float*) (floor + 0x98) + d3_SceneAmbientColor.z)
+							d3_SceneLightingVec.z + (shade * *(float*) (floor + 0x98) + d3l_AmbColor.z)
 						);
 						if ((unsigned int) blue > 0xff) {
 							blue = 0xff;
 						}
 					}
 					else {
-						d3_FloatToInt(&red, shade * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x);
+						d3_FloatToInt(&red, shade * *(float*) (floor + 0x90) + d3l_AmbColor.x);
 						red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-						d3_FloatToInt(&green, shade * *(float*) (floor + 0x94) + d3_SceneAmbientColor.y);
+						d3_FloatToInt(&green, shade * *(float*) (floor + 0x94) + d3l_AmbColor.y);
 						green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-						d3_FloatToInt(&blue, shade * *(float*) (floor + 0x98) + d3_SceneAmbientColor.z);
+						d3_FloatToInt(&blue, shade * *(float*) (floor + 0x98) + d3l_AmbColor.z);
 						blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 					}
 					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);
@@ -7217,7 +7165,7 @@ void d3_RenderWaterFloorCells(char* floor, char update_animated_materials)
 	D3DXMatrixMultiply(floor_transform, floor_transform, (float*) ((d3_ActiveCamera) + 0x18c));
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, floor_transform);
 	if (update_animated_materials != 0) {
-		d3_UpdateAnimatedFloorMaterials(
+		UpdateWaterRegions(
 			gm_GameTicks,
 			((D3_FLOOR_TL*) floor)->waterRegionCount,
 			(char*) ((D3_FLOOR_TL*) floor)->waterRegions
@@ -7310,8 +7258,8 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 		for (j = 0; j < 8; j++) {
 			cell = &((FloorCells*) floor)->cells[i][j];
 			p = ((float* (*)(D3_FLOOR_TL*, VisCell*, int, int) ) d3_ProjectFloorCellBounds)(floor, cell, j, i);
-			cell->clip = ((ClipResult (*)(float*, float*, float*))
-							  d3_TestBoxAgainstFrustum)(p, &cell->minDepth, &cell->maxDepth);
+			cell->clip =
+				((ClipResult (*)(float*, float*, float*)) d3_IsBBoxVisible)(p, &cell->minDepth, &cell->maxDepth);
 			if (cell->clip.b6) {
 				cell->visible = 0;
 			}
@@ -7470,7 +7418,7 @@ void d3_SetFloorScale(char* floor, float scale)
 	if (floor != 0) {
 		((D3_FLOOR_TL*) floor)->cellYAxisZ.f32 = -scale;
 		((D3_FLOOR_TL*) floor)->cellXAxisX.f32 = scale;
-		d3_BuildFloorGeometry((int*) floor);
+		d3fl_CalcDivision((int*) floor);
 	}
 }
 
@@ -7479,7 +7427,7 @@ void d3_SetFloorHeightScale(void* p, int v)
 {
 	if (p) {
 		*(int*) ((char*) p + 0x84) = v;
-		d3_BuildFloorGeometry(p);
+		d3fl_CalcDivision(p);
 	}
 }
 
@@ -7509,7 +7457,7 @@ void d3_SetFloorHeightScale(void* p, int v)
 /* ADDRESS: GOLDDE 0x004463b0 */
 /* ADDRESS: GOLDTL 0x00441720 */
 /* ADDRESS: GOLDDETL 0x0043a0a0 */
-unsigned char d3_GetFloorHeight(
+unsigned char d3fl_Project(
 	int* floor,
 	float* worldPos,
 	unsigned char coarse,
@@ -7616,7 +7564,7 @@ success:
 /* Inferred: pick from already projected visible floor-grid vertices. */
 /* ADDRESS: GOLD 0x00446750 */
 /* ADDRESS: GOLDDE 0x00446750 */
-int d3_PickProjectedFloorPoint(char* floor, int mouseX, int mouseY, float radius, float* out)
+int d3fl_GetIndex(char* floor, int mouseX, int mouseY, float radius, float* out)
 {
 	float radiusSquared;
 	float best;
@@ -7803,7 +7751,7 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 /* ADDRESS: GOLDDE 0x00446910 */
 /* ADDRESS: GOLDTL 0x00441f10 */
 /* ADDRESS: GOLDDETL 0x0043a890 */
-int d3_GetFloorWaterType(int* floor, int x, int y)
+int d3fl_GetWaterRegionIndex(int* floor, int x, int y)
 {
 	D3_WATER_TYPE_RUN* water_run;
 
@@ -7890,7 +7838,7 @@ void d3_ResampleHeightMapRegion(
 					}
 					if (row + offset >= 0) {
 						pixels[(row + offset) * image_size + column] =
-							(unsigned char) ((255.0f) < (((d3_EvalHermiteSpline(
+							(unsigned char) ((255.0f) < (((Hermite(
 															  start_height,
 															  end_height,
 															  start_tangent,
@@ -7898,7 +7846,7 @@ void d3_ResampleHeightMapRegion(
 															  parameter
 														  )) < (0.0f)
 															  ? (0.0f)
-															  : (d3_EvalHermiteSpline(
+															  : (Hermite(
 																	start_height,
 																	end_height,
 																	start_tangent,
@@ -7906,7 +7854,7 @@ void d3_ResampleHeightMapRegion(
 																	parameter
 																))))
 												 ? (255.0f)
-												 : (((d3_EvalHermiteSpline(
+												 : (((Hermite(
 														 start_height,
 														 end_height,
 														 start_tangent,
@@ -7914,7 +7862,7 @@ void d3_ResampleHeightMapRegion(
 														 parameter
 													 )) < (0.0f)
 														 ? (0.0f)
-														 : (d3_EvalHermiteSpline(
+														 : (Hermite(
 															   start_height,
 															   end_height,
 															   start_tangent,
@@ -7953,7 +7901,7 @@ void d3_ResampleHeightMapRegion(
 					break;
 				}
 				if (column + offset >= 0) {
-					pixels[row_offset + column + offset] = (unsigned char) ((255.0f) < (((d3_EvalHermiteSpline(
+					pixels[row_offset + column + offset] = (unsigned char) ((255.0f) < (((Hermite(
 																							 start_height,
 																							 end_height,
 																							 start_tangent,
@@ -7961,7 +7909,7 @@ void d3_ResampleHeightMapRegion(
 																							 parameter
 																						 )) < (0.0f)
 																							 ? (0.0f)
-																							 : (d3_EvalHermiteSpline(
+																							 : (Hermite(
 																								   start_height,
 																								   end_height,
 																								   start_tangent,
@@ -7969,7 +7917,7 @@ void d3_ResampleHeightMapRegion(
 																								   parameter
 																							   ))))
 																				? (255.0f)
-																				: (((d3_EvalHermiteSpline(
+																				: (((Hermite(
 																						start_height,
 																						end_height,
 																						start_tangent,
@@ -7977,7 +7925,7 @@ void d3_ResampleHeightMapRegion(
 																						parameter
 																					)) < (0.0f)
 																						? (0.0f)
-																						: (d3_EvalHermiteSpline(
+																						: (Hermite(
 																							  start_height,
 																							  end_height,
 																							  start_tangent,
@@ -7995,7 +7943,7 @@ void d3_ResampleHeightMapRegion(
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00446990 */
 /* ADDRESS: GOLDDE 0x00446990 */
-float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
+float d3fl_GetCameraDistance(float* floor, float* camPos, float* camRot)
 {
 	float* tp;
 	float t[4];
@@ -8110,7 +8058,7 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
  * literals. */
 /* ADDRESS: GOLDTL 0x004424c0 */
 /* ADDRESS: GOLDDETL 0x0043a910 */
-float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
+float d3fl_GetCameraDistance(float* floor, float* camPos, float* camRot)
 {
 	float* tp;
 	float t[4];
@@ -8215,18 +8163,18 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00446dc0 */
 /* ADDRESS: GOLDDE 0x00446dc0 */
-void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag)
+void d3fl_ChangeLOD(int obj, unsigned char tag, unsigned char flag)
 {
 	unsigned char cur;
 
 	cur = *(unsigned char*) &((D3_FLOOR_GOLD*) obj)->chunkRenderModeFlags;
 	if ((cur & 0xf) != tag) {
-		d3_ReleaseFloorGeometryBuffers((char*) obj);
+		d3fl_Shrink((char*) obj);
 		cur = *(unsigned char*) &((D3_FLOOR_GOLD*) obj)->chunkRenderModeFlags;
 		*(unsigned char*) &((D3_FLOOR_GOLD*) obj)->chunkRenderModeFlags = ((cur & ~0xf) | (tag & 0xf));
-		d3_InitFloorGeometryBuffers((D3_FLOOR_GOLD*) obj);
+		d3fl_Inflate((D3_FLOOR_GOLD*) obj);
 		if (flag) {
-			d3_UpdateFloorLighting((D3_FLOOR_GOLD*) obj);
+			d3fl_CalcLight((D3_FLOOR_GOLD*) obj);
 		}
 	}
 }
@@ -8242,7 +8190,7 @@ void d3_SetFloorDetailLevel(char* floor, unsigned char level, char update)
 	if (((Nibbles*) (floor + 0x8037))->lo != level) {
 		((Nibbles*) (floor + 0x8037))->lo = level;
 		if (update) {
-			d3_UpdateFloorLighting(floor);
+			d3fl_CalcLight(floor);
 		}
 	}
 }

@@ -328,7 +328,7 @@
       "to": "ownership",
       "guard": "category == 4 || category == 0x10 || category == 0x13",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendRemoveLinkedObject",
         "gm_SearchTable67",
         "gm_GetBuildingProtLevel",

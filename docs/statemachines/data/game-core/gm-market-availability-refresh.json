@@ -142,7 +142,7 @@
       "event": "step",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindNextFilteredEntity"
       ],
       "doc": "Products that some workshop in town can make, and their ingredients, are now marked available.",
@@ -153,7 +153,7 @@
       "to": "count-stalls",
       "event": "step",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_AllocObjekt"
       ],
       "doc": "Each market stall now holds one unit of every available product it sells.",
@@ -167,11 +167,11 @@
         "done = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch"
+        "gm_ff_Objekt",
+        "gm_fn_Objekt"
       ],
       "doc": "Each stall knows how many different goods it offers.",
-      "src": "gm_ObjectsAvailble:112"
+      "src": "gm_ObjectsAvailble:111"
     }
   ],
   "notes": [

@@ -5,16 +5,16 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls it every frame, draws the live particles batched by texture, and frees the whole effect once the callback reports it finished.",
+  "summary": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3ps_Add2DrawingQueue calls it every frame, draws the live particles batched by texture, and frees the whole effect once the callback reports it finished.",
   "sources": [
     {
-      "function": "d3_UpdateAndRenderEffect",
+      "function": "d3ps_Add2DrawingQueue",
       "module": "GOLDTL",
       "va": "0x00452740",
       "basis": "native"
     },
     {
-      "function": "d3_SpawnRockDebrisEffect",
+      "function": "d3t_PartCreateExpSpray",
       "module": "GOLDTL",
       "va": "0x004185a0",
       "basis": "source"
@@ -26,7 +26,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The effect has an update callback at +0x310. Each effect type installs its own, for example d3_UpdateRockDebrisParticles."
+      "doc": "The effect has an update callback at +0x310. Each effect type installs its own, for example d3t_PartUpdExpSpray."
     },
     {
       "name": "cb_alive",
@@ -55,12 +55,12 @@
   "events": [
     {
       "id": "create",
-      "label": "d3_CreateParticleSystem()",
-      "doc": "Game code spawns an effect, for example d3_SpawnRockDebrisEffect when a mine goes off."
+      "label": "d3ps_Create()",
+      "doc": "Game code spawns an effect, for example d3t_PartCreateExpSpray when a mine goes off."
     },
     {
       "id": "frame",
-      "label": "d3_UpdateAndRenderEffect(effect)",
+      "label": "d3ps_Add2DrawingQueue(effect)",
       "doc": "The scene pass visits the effect once per frame."
     }
   ],
@@ -90,10 +90,10 @@
       "to": "running",
       "event": "create",
       "calls": [
-        "d3_CreateParticleSystem"
+        "d3ps_Create"
       ],
       "doc": "An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here.",
-      "src": "d3_SpawnRockDebrisEffect:22"
+      "src": "d3t_PartCreateExpSpray:22"
     },
     {
       "from": "running",
@@ -101,7 +101,7 @@
       "event": "frame",
       "guard": "!has_callback || !cb_alive",
       "calls": [
-        "d3_FreeMeshObject"
+        "d3ps_Delete"
       ],
       "doc": "The update callback returned 0 (all particles burned out) or the effect never had one. The effect removes itself; no owner has to clean it up.",
       "src": "0x00452ba5"
@@ -132,10 +132,10 @@
   ],
   "notes": [
     "GOLDTL and GOLDDETL (0x00447ff0) share a body; GOLD (0x00455a80) has 2239 bytes. Read from GOLDTL bytes: the callback load at 0x0045274b and call at 0x00452761, the alive and alpha tests at 0x004527b5 and 0x004527bb, the material state call at 0x004528a4 and the free call at 0x00452ba5.",
-    "GOLDTL 0x004528b0 to 0x00452b10 only writes vertex records, clears the per texture batch counts and calls a COM method at vtable +0x2c twice (0x00452917, 0x00452a29); it writes nothing in the effect object, so it does not affect this machine. GOLD 0x00455a80 has the same lifecycle: it calls the +0x310 callback with the global at 0x006333cc (0x00455aa9) and calls d3_FreeMeshObject (0x0045632c) when there is no callback or it returns 0. Instead of drawing, GOLD queues the live particles into a sort list at 0x00fc2dc8.",
-    "Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3_UpdateRockDebrisParticles is not covered by this machine (see d3-rock-debris-particles).",
-    "d3_SpawnRockDebrisEffect creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.",
-    "d3_UpdateRain is not a +0x310 callback and is not a source of this machine: its only caller is d3_RenderRainLines (call at 0x00415e7c) and it returns nothing. Read natively at 0x00415710: it moves the rain anchor to the camera, adds wind and camera motion to every drop and wraps each coordinate into the range -1 to 1 by steps of 2 (constants at 0x00662a50, 0x00662a48, 0x006629c8). A coordinate beyond -1000 or 1000 is formatted into a local buffer (Drop %li: X is %f, 0x00415a60) and set to 0. It keeps no state outside the rain record.",
-    "GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3_FreeMeshObject 0x0045632c, GOLDTL d3_FreeMeshObject 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3_BuildViewMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from d3_FindTextureVariant or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too."
+    "GOLDTL 0x004528b0 to 0x00452b10 only writes vertex records, clears the per texture batch counts and calls a COM method at vtable +0x2c twice (0x00452917, 0x00452a29); it writes nothing in the effect object, so it does not affect this machine. GOLD 0x00455a80 has the same lifecycle: it calls the +0x310 callback with the global at 0x006333cc (0x00455aa9) and calls d3ps_Delete (0x0045632c) when there is no callback or it returns 0. Instead of drawing, GOLD queues the live particles into a sort list at 0x00fc2dc8.",
+    "Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3t_PartUpdExpSpray is not covered by this machine (see d3-rock-debris-particles).",
+    "d3t_PartCreateExpSpray creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.",
+    "d3t_UpdateRain is not a +0x310 callback and is not a source of this machine: its only caller is d3t_DrawRain (call at 0x00415e7c) and it returns nothing. Read natively at 0x00415710: it moves the rain anchor to the camera, adds wind and camera motion to every drop and wraps each coordinate into the range -1 to 1 by steps of 2 (constants at 0x00662a50, 0x00662a48, 0x006629c8). A coordinate beyond -1000 or 1000 is formatted into a local buffer (Drop %li: X is %f, 0x00415a60) and set to 0. It keeps no state outside the rain record.",
+    "GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3ps_Delete 0x0045632c, GOLDTL d3ps_Delete 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3r_MakeMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from d3_FindTextureVariant or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too."
   ]
 }

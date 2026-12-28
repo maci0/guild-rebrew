@@ -118,7 +118,7 @@
       "to": "dispatch",
       "event": "element",
       "calls": [
-        "d2_SetClipRect"
+        "shp_SetClipping"
       ],
       "doc": "The next control in z order is due for drawing.",
       "src": "0x0046a110"
@@ -169,7 +169,7 @@
         "d2_DrawScaledSpriteQuad",
         "d2_DrawHighlightSprite",
         "d2_DrawDimmedSpriteFrame",
-        "d2_SetClipRect",
+        "shp_SetClipping",
         "d2_SelectFont",
         "d2_GetElementResourceSize",
         "d2_DrawWordWrappedText"
@@ -188,7 +188,7 @@
       "to": "text-button",
       "guard": "kind == 9",
       "calls": [
-        "d2_DrawTextButton"
+        "d2_UpdateButton"
       ],
       "doc": "The control is of this kind, so the text button routine draws it.",
       "src": "0x0046aa7c"
@@ -253,7 +253,7 @@
       "to": "gauge",
       "guard": "kind == 0x45",
       "calls": [
-        "d2_SetSurfaceClipRect",
+        "gfx_SetClipping",
         "d2_DrawValueGauge"
       ],
       "doc": "The control is of this kind, so the value gauge routine draws it.",

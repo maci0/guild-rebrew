@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3sm_CreateMap returned a map."
+      "doc": "d3sm_Create returned a map."
     },
     {
       "name": "prefix_ok",
@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_VisitSceneObjects found the plot object by name and position."
+      "doc": "d3_EnumObjectsUniverse found the plot object by name and position."
     },
     {
       "name": "size_ok",
@@ -170,7 +170,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d3sm_CreateMap"
+        "d3sm_Create"
       ],
       "src": "0x004bd502",
       "doc": "The temporary path map could not be created, so no path is built."
@@ -184,7 +184,7 @@
         "floor_dirty = 0"
       ],
       "calls": [
-        "d3sm_CreateMap",
+        "d3sm_Create",
         "rd_AddUnusedBauplatzToSupermap"
       ],
       "doc": "Node kinds default to 1 (PRUNK_WEG) and 2 (EINFACHER_WEG) when the texture names are missing.",
@@ -214,7 +214,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "rd_GetBKSize",
         "d3sm_Destroy"
       ],
@@ -226,8 +226,8 @@
       "to": "plot-located",
       "event": "next",
       "calls": [
-        "d3_TransformToWorldSpace",
-        "d3_VisitSceneObjects",
+        "d3r_WorldMember",
+        "d3_EnumObjectsUniverse",
         "rd_GetBKSize",
         "rd_ProjectWorldToSupermap"
       ],
@@ -300,8 +300,8 @@
         "ret = 0"
       ],
       "calls": [
-        "d3_FindSceneObject",
-        "d3_TransformPoint",
+        "d3_FindObject",
+        "d3r_World",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
         "d3sm_Destroy"
@@ -315,7 +315,7 @@
       "event": "next",
       "guard": "wide_map",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
         "d3sm_Destroy"
@@ -328,7 +328,7 @@
       "to": "painted",
       "event": "next",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
         "d3sm_Destroy"

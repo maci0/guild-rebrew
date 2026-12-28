@@ -32,26 +32,26 @@ struct CH_ACTION {
 	char pad191[3];
 };
 
-int ch_ExecuteAction(char* object);
-void ch_ClearSitting(unsigned char* object);
+int ch_UpdateAction(char* object);
+void ch_StandUp(unsigned char* object);
 
 #ifndef REBREW_SERVER
-CH_ACTION* ch_NewAction(char* e);
+CH_ACTION* ch_CreateAction(char* e);
 #endif
 
 #ifndef REBREW_SERVER
-int ch_QueueDropObject(char* e, const char* name, const char* name2, int param);
+int ch_DropObject(char* e, const char* name, const char* name2, int param);
 #endif
 
 #ifndef REBREW_SERVER
-int ch_FindNearbyWalkers(char* self, char** out);
+int ch_CheckForCollision(char* self, char** out);
 #endif
 
 #ifndef REBREW_SERVER
-void ch_RunQueuedAniScript(char* task);
+void ecmd_runscript_int(char* task);
 #endif
 char* ch_AttachEntityGfxScript(char* ent, int script_id);
-int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers);
+int ch_GetNewPath(int character, int blocker_count, int* blockers);
 int ch_ConvertGridPointToCharacterGrid(
 	int grid_x,
 	int grid_y,
@@ -61,10 +61,10 @@ int ch_ConvertGridPointToCharacterGrid(
 	int* out_grid_y
 );
 int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out);
-int ch_WorldToGridCoordinates(float* grid_origin, float* world_position, int* out_grid_x, int* out_grid_z);
+int ch_3DToMap(float* grid_origin, float* world_position, int* out_grid_x, int* out_grid_z);
 void ch_CollectContextCharacters(char* building);
-char* ch_QueueWalkToDummy(char* owner, char* e);
-char ch_FindWalkableCell(char* map, float* from, float* to, int x, int y, int* outX, int* outY, int maxRows, int flags);
+char* ch_WalkToDummy(char* owner, char* e);
+char ch_FindUnblocked(char* map, float* from, float* to, int x, int y, int* outX, int* outY, int maxRows, int flags);
 char* ch_AttachAni(char* obj, char* name, unsigned char force);
 
 #endif

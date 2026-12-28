@@ -49,15 +49,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No compile running | compile |  | Check the description | A compile always starts by dropping the bank in memory. | `bank_ready = 0`<br>`ret = 0` | `sb_ReleaseSampleBank` | `0x004248b5` |
+| 0 | No compile running | compile |  | Check the description | A compile always starts by dropping the bank in memory. | `bank_ready = 0`<br>`ret = 0` | `sb_UnloadSampleBank` | `0x004248b5` |
 | 1 | Check the description | automatic | `!has_description` | No compile running | No description was loaded, so there is nothing to compile. | `ret = -1` |  | `0x004248c4` |
 | 2 | Check the description | automatic |  | Measure the samples | The description is walked to count entries and to refresh the sample sizes for the language. |  | `sbs_CountRootSamples` `sbs_CountSets` `sbs_UpdateSampleSizes` | `0x004248e6` |
 | 3 | Measure the samples | automatic | `!sizes_ok` | No compile running | A sample file is missing or unreadable. The compile fails before any memory is taken. | `ret = -1` |  | `0x004248f3` |
-| 4 | Measure the samples | automatic |  | Allocate the bank block | The total size is known and the block requested. |  | `sbs_CalcCompiledSize` `m_alloc` | `0x004248f4` |
+| 4 | Measure the samples | automatic |  | Allocate the bank block | The total size is known and the block requested. |  | `sbs_GetPhysicalSize` `m_alloc` | `0x004248f4` |
 | 5 | Allocate the bank block | automatic | `!alloc_ok` | No compile running | No memory for the bank. The function still returns 0, so the caller cannot tell this from success. | `ret = 0` |  | `0x00424910` |
 | 6 | Allocate the bank block | automatic |  | Fill directory and load samples | The header gets the bank name and the entry count, and the memory use counter grows by the block size. |  | `strncpy` | `0x00424901` |
-| 7 | Fill directory and load samples | automatic | `!samples_ok` | No compile running | A single sample path has no backslash or extension or a base name of 0x32 bytes or more, a sample has an unknown audio format, or its file cannot be read. The half built bank is released again. | `ret = -1` | `sbs_ExtractBaseName` `sbs_GetAudioFormat` `sbs_ReadSampleFile` `sb_ReleaseSampleBank` | `0x00424dad` |
-| 8 | Fill directory and load samples | automatic |  | No compile running | All single samples (loop from 0x00424a29) and all sets (loop from 0x00424bdf) are loaded. The game has its sound effects in memory. | `ret = 0`<br>`bank_ready = 1` | `sbs_ExtractBaseName` `sbs_GetAudioFormat` `sbs_ReadSampleFile` `sbs_CountSetEntries` `sbs_CalcSetDataSize` | `0x00424dd0` |
+| 7 | Fill directory and load samples | automatic | `!samples_ok` | No compile running | A single sample path has no backslash or extension or a base name of 0x32 bytes or more, a sample has an unknown audio format, or its file cannot be read. The half built bank is released again. | `ret = -1` | `sbs_GetCompiledSampleName` `sbs_GetCompiledSampleType` `sbs_CopyFileDataToSample` `sb_UnloadSampleBank` | `0x00424dad` |
+| 8 | Fill directory and load samples | automatic |  | No compile running | All single samples (loop from 0x00424a29) and all sets (loop from 0x00424bdf) are loaded. The game has its sound effects in memory. | `ret = 0`<br>`bank_ready = 1` | `sbs_GetCompiledSampleName` `sbs_GetCompiledSampleType` `sbs_CopyFileDataToSample` `sbs_SamplesInVariationCount` `sbs_CalcSetDataSize` | `0x00424dd0` |
 
 ## Events
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | `has_description` | input | bool | 1 |  | sbs_BankManager is set: a bank description was parsed before. |
 | `sizes_ok` | input | bool | 1 |  | sbs_UpdateSampleSizes could measure every sample file. |
 | `alloc_ok` | input | bool | 1 |  | m_alloc returns the block. |
-| `samples_ok` | input | bool | 1 |  | Every single sample has a base name that fits the 0x32 byte directory field (sbs_ExtractBaseName finds a backslash and a dot), every sample has a known audio format and its file could be read. |
+| `samples_ok` | input | bool | 1 |  | Every single sample has a base name that fits the 0x32 byte directory field (sbs_GetCompiledSampleName finds a backslash and a dot), every sample has a known audio format and its file could be read. |
 | `ret` | output | int | 0 |  | Return value: 0 or -1. |
 | `bank_ready` | output | bool | 0 |  | sb_BankListHead points at a complete bank. |
 
@@ -80,11 +80,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sbs_Compile` | native disassembly | EXACT | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_Compile` | native disassembly | EXACT | GOLDTL `0x004248a0` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
 
 ## Sub-machines
 
-- [Sample bank description and unsaved edit counter](runtime-sbs-bank-edits.md): The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. Outside the sbs_ functions only sb_ShutdownAudio calls one of them (sbs_DestroySB), and nothing in src/Develop calls sb_ShutdownAudio.
+- [Sample bank description and unsaved edit counter](runtime-sbs-bank-edits.md): The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. Outside the sbs_ functions only sb_ShutdownAudio calls one of them (sbs_DestroySampleBank), and nothing in src/Develop calls sb_ShutdownAudio.
 
 ## Notes
 

@@ -202,7 +202,7 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_SetElementValue",
         "d2_AddWindowValueGauge",

@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Every listed map file opened and ls_LoadSavegameHeader succeeded."
+      "doc": "Every listed map file opened and ls_LoadHeader succeeded."
     },
     {
       "name": "ret",
@@ -173,7 +173,7 @@
         "d3_ClearSceneObjectCache",
         "d2_ClearStatusTextSlots",
         "vfs_ListFilesByExtension",
-        "ls_LoadSavegameHeader",
+        "ls_LoadHeader",
         "d3_SpawnCityMapMarker",
         "RegisterStatusText"
       ],
@@ -191,8 +191,8 @@
       "from": "c-load",
       "to": "browsing",
       "calls": [
-        "d3_CreateSceneModelObject",
-        "d3_ApplyObjectAnimation",
+        "d3_CreateObject",
+        "d3t_StartAnimation",
         "cut_PlayEventScript",
         "cut_WaitForScript",
         "d2_LoadForm",
@@ -206,7 +206,7 @@
       "to": "browsing",
       "event": "click-city",
       "calls": [
-        "d3_AnimateObjectTransform",
+        "d3t_SetObject",
         "txt_FindEntryIndex",
         "d3_SetObjectVisible"
       ],

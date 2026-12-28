@@ -5,7 +5,7 @@
   "parent": "app-frame-hotkeys",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop:410; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.",
+  "summary": "In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop:414; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.",
   "sources": [
     {
       "function": "main_RunAdvanceGameDialog",
@@ -126,7 +126,7 @@
         "d2_DispatchTutorialInput",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The player pressed End: time now runs at top speed and a small notice is shown.",
       "src": "main_RunAdvanceGameDialog:9"

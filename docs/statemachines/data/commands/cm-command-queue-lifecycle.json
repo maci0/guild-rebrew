@@ -177,7 +177,7 @@
       "to": "closed",
       "guard": "reply != 1",
       "calls": [
-        "nt_CloseClientConnection"
+        "nt_Exit"
       ],
       "doc": "No valid answer came, so the client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket:6,9). A type 3 reply with the wrong magic stays in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks here too.",
       "src": "cm_ResetCommandQueue:35"
@@ -201,7 +201,7 @@
       "to": "closed",
       "event": "pool-exhausted",
       "calls": [
-        "nt_CloseClientConnection"
+        "nt_Exit"
       ],
       "doc": "So many commands are waiting that no memory is left for another one. The client treats this as fatal and drops the connection. cm_EnqueueCommand found the free list empty while a socket is open.",
       "src": "cm_EnqueueCommand:9",

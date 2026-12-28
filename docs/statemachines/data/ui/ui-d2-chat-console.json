@@ -81,7 +81,7 @@
    "calls": [
     "d2_LoadForm",
     "d2_AddElementToWindow",
-    "d2_AddWindowTextButton"
+    "d2_CreateButtonOnWin"
    ],
    "doc": "d2_QuickChatLastTick is reset. A checkbox is added for every entity slot of kind 7, preset from d2_ChatFilterChannelFlags.",
    "src": "d2_RunChatConsole:20"

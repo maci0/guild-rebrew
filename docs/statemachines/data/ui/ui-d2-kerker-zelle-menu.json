@@ -69,7 +69,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "ch_DestroyCharacter ran on exit."
+      "doc": "ch_Kill ran on exit."
     }
   ],
   "events": [
@@ -215,7 +215,7 @@
       ],
       "src": "d2_RunKerkerZelleMenu:62",
       "calls": [
-        "ch_DestroyCharacter"
+        "ch_Kill"
       ],
       "doc": "The player leaves the cell. A figure spawned on entry is destroyed so the prisoner is not left standing there."
     }

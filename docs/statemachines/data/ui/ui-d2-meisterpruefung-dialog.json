@@ -207,7 +207,7 @@
       ],
       "src": "d2_RunMeisterpruefungDialog:79",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player confirms but lacks the 4 action points the examination costs (field +0x194). A warning box appears."
     },

@@ -298,7 +298,7 @@
       "to": "rejected",
       "guard": "already_there",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SearchTable67"
       ],
       "returns": "0",
@@ -318,7 +318,7 @@
       "to": "rejected",
       "guard": "!prereq_ok",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "returns": "0",
       "doc": "An object this one builds on is still missing.",
@@ -328,7 +328,7 @@
       "from": "c-fit",
       "to": "c-pay",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SearchTable67"
       ],
       "doc": "The object fits and its prerequisites are present.",
@@ -375,6 +375,6 @@
     }
   ],
   "notes": [
-    "The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-154."
+    "The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-146."
   ]
 }

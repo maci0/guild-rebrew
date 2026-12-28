@@ -57,8 +57,8 @@ stateDiagram-v2
 | 1 | +0xc0 = 0 Session running | tick | `paused` | +0xc0 = 0 Session running | The session is run by another peer, so this one does nothing. flags & 4: return. |  |  | `0x0054a231` |
 | 2 | +0xc0 = 1 Open pending | tick | `cmd_pending` | +0xc0 = 1 Open pending | Previous command not finished: return. |  | `cm_GetCommandStatus` | `0x0054a246` |
 | 3 | +0xc0 = 0 Session running | tick | `cmd_pending` | +0xc0 = 0 Session running | Previous command not finished: return. |  | `cm_GetCommandStatus` | `0x0054a246` |
-| 4 | +0xc0 = 1 Open pending | tick | `!building_found \|\| !room_found` | +0xc0 = 1 Open pending | Building (0x54a27c) or room 0x12d (0x54a2b7) missing: gm_AddTime(+0x52, 0, 5, 0) (5 minutes), cm_SendSetHE(-1, action), return. |  | `gm_ResolveEntityById` `gm_QueryEntities` `gm_AddTime` `cm_SendSetHE` | `0x0054a27c` |
-| 5 | +0xc0 = 0 Session running | tick | `!building_found \|\| !room_found` | +0xc0 = 0 Session running | Same retry path as in phase 1. |  | `gm_ResolveEntityById` `gm_QueryEntities` `gm_AddTime` `cm_SendSetHE` | `0x0054a27c` |
+| 4 | +0xc0 = 1 Open pending | tick | `!building_found \|\| !room_found` | +0xc0 = 1 Open pending | Building (0x54a27c) or room 0x12d (0x54a2b7) missing: gm_AddTime(+0x52, 0, 5, 0) (5 minutes), cm_SendSetHE(-1, action), return. |  | `gm_ResolveEntityById` `gm_ff_Objekt` `gm_AddTime` `cm_SendSetHE` | `0x0054a27c` |
+| 5 | +0xc0 = 0 Session running | tick | `!building_found \|\| !room_found` | +0xc0 = 0 Session running | Same retry path as in phase 1. |  | `gm_ResolveEntityById` `gm_ff_Objekt` `gm_AddTime` `cm_SendSetHE` | `0x0054a27c` |
 | 6 | +0xc0 = 1 Open pending | tick | `owner_valid` | +0xc0 = 0 Session running | Sends gm_HandleAllianceCommand('new ', building, room, -1), decrements +0xc0, sets +0x52 to now + 1 hour and +0xb0 to now + 24 hours, then sets the deadline hour (+0xb4) to gm_RandomMod(4) + 0x13 and its minute (+0xb6) to 0, so the session runs until 19:00 to 22:00 of the next day, cm_SendSetHE(0, action). | `command = 1` | `gm_HandleAllianceCommand` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `0x0054a332` |
 | 7 | +0xc0 = 0 Session running | tick | `owner_valid && deadline_open` | +0xc0 = 0 Session running | Deadline not reached: gm_AddTime(+0x52, 1, 0, 0) (1 hour), cm_SendSetHE(0, action). |  | `gm_GetElapsedMinutes` `gm_AddTime` `cm_SendSetHE` | `0x0054a3d3` |
 | 8 | +0xc0 = 0 Session running | tick | `owner_valid && !deadline_open` | +0xc0 = 0 Session running | Sends gm_HandleAllianceCommand('exec', building, room, -1) and rearms +0x52 (now + 1 hour), +0xb0 (now + 24 hours), +0xb6 and +0xb4 as on open. | `command = 2` | `gm_HandleAllianceCommand` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `0x0054a3f4` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunElectionCampaign(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunStammtisch(action) | One call from he_RunQueuedActions through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables
@@ -82,7 +82,7 @@ stateDiagram-v2
 | `paused` | input | bool | 0 |  | Mask 4 of flags (+0x78): the record is a copy on a peer that does not drive the action. The handler does nothing while it is set. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus returns 0. |
 | `building_found` | input | bool | 1 |  | gm_ResolveEntityById found the building named by +0xac. |
-| `room_found` | input | bool | 1 |  | gm_QueryEntities(building+0x5d, 2, 6, 0, 0x12d) found the room object. |
+| `room_found` | input | bool | 1 |  | gm_ff_Objekt(building+0x5d, 2, 6, 0, 0x12d) found the room object. |
 | `owner_valid` | input | bool | 1 |  | The building owner slot (+0x27) is not 0xffff, is not gm_CityEntity, has nonzero health byte (+8) and entity_type (+2) is not 0xf. |
 | `deadline_open` | input | bool | 1 |  | gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 lies in the future. Every writer sets it to now + 24 hours and then overwrites its hour (+0xb4) with gm_RandomMod(4) + 0x13 and its minute and second words (+0xb6) with 0, so the deadline is the next day at 19:00, 20:00, 21:00 or 22:00. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, sim.c), and the native call at 0x0054a3c7 passes gm_GameTime as start. |
 | `command` | output | int | 0 | 0 = none, 1 = 'new ' 0x6e657720, 2 = 'exec' 0x65786563, 3 = 'cler' 0x636c6572 leave request | Last command sent. |
@@ -91,12 +91,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunElectionCampaign` | C source | EXACT | GOLDTL `0x0054a210` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunStammtisch` | C source | EXACT | GOLDTL `0x0054a210` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_StartElectionCampaign` | C source | EXACT | GOLDTL `0x00549b90` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
-- Status of he_RunElectionCampaign was SIZE_MISMATCH at the time in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.
+- Status of he_RunStammtisch was SIZE_MISMATCH at the time in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.
 - This function never writes action_state. The -1 and -2 values come from outside; the cancel event stands for that.
 - With owner_valid the native code tests +0xc0 == 1 and treats every other value as the running phase. This function and he_StartElectionCampaign write only 0 and 1.
 - he_StartElectionCampaign returns without initialising anything when flags & 4 is set (he_StartElectionCampaign:3). Otherwise it sets +0xc0 = 1 (he_StartElectionCampaign:12), +0x52 = now + 1 hour, +0xb0 = now + 24 hours and stores the cm_SendSetHE(0, action) command id in pending_command_id.

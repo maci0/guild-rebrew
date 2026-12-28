@@ -44,31 +44,31 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Open popup | `0` | initial | The notice is about to be shown: a character of the house can now train for the next job level. |  |
 | 1 Wait for answer | `1` | normal | The popup is on screen, waiting without a deadline for the player to press a button. |  |
-| -1 / -2 Cancelled | `-1` | normal | The training notice is out of date because the same house has received its diploma. he_InitMeisterpruefungPassed writes -1 into the pending notice; the next call removes it. |  |
+| -1 / -2 Cancelled | `-1` | normal | The training notice is out of date because the same house has received its diploma. he_AllocMeisterBestanden writes -1 into the pending notice; the next call removes it. |  |
 | Freed |  | final | The training notice was answered, closed or withdrawn. he_FreeAction released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Open popup | tick | `!due` | 0 Open popup | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterpruefungNotice:10` |
-| 1 | 1 Wait for answer | tick | `!due` | 1 Wait for answer | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterpruefungNotice:10` |
-| 2 | -1 / -2 Cancelled | tick | `!due` | -1 / -2 Cancelled | The time gate runs before the state switch. |  |  | `he_RunMeisterpruefungNotice:10` |
-| 3 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterpruefungNotice:17` |
-| 4 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | Sound bank by gender and job range (BERUF_TRAINING_SPIELER_MAENNLICH / WEIBLICH, ADDON_ prefix for job index above 12). |  | `d2_CreateActionPopupSlot` `gm_LookupEntityRecordById` `sb_FindBankByName` `d3snd_QueueSound` `io_AppendText` | `he_RunMeisterpruefungNotice:45` |
-| 5 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungNotice:48` |
-| 6 | 1 Wait for answer | tick | `button == 2` | Freed | The player accepts and is taken into the building where the character is, to start the training there. | `entered = in_building` | `gm_LookupEntityRecordById` `gm_QueryEntities` `d2_EnterBuildingObjekt` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNotice:52` |
-| 7 | 1 Wait for answer | tick | `button == 1` | Freed | Falls through into the -1 / -2 case. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNotice:65` |
-| 8 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterpruefungNotice:62` |
-| 9 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNotice:65` |
-| 10 | 0 Open popup | cancel |  | -1 / -2 Cancelled | The house has just received a master diploma, so the unread notice about training is withdrawn. he_InitMeisterpruefungPassed finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1. |  | `he_InitMeisterpruefungPassed` | `he_InitMeisterpruefungPassed:8` |
-| 11 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | The house receives its diploma while the notice is on screen, so the notice is withdrawn. he_InitMeisterpruefungPassed finds the first matching kind 0x25 record of the house and sets action_state = -1; the next call closes the popup. |  | `he_InitMeisterpruefungPassed` | `he_InitMeisterpruefungPassed:8` |
+| 0 | 0 Open popup | tick | `!due` | 0 Open popup | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterPruefungMsg:10` |
+| 1 | 1 Wait for answer | tick | `!due` | 1 Wait for answer | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterPruefungMsg:10` |
+| 2 | -1 / -2 Cancelled | tick | `!due` | -1 / -2 Cancelled | The time gate runs before the state switch. |  |  | `he_RunMeisterPruefungMsg:10` |
+| 3 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterPruefungMsg:17` |
+| 4 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | Sound bank by gender and job range (BERUF_TRAINING_SPIELER_MAENNLICH / WEIBLICH, ADDON_ prefix for job index above 12). |  | `d2_CreateActionPopupSlot` `gm_LookupEntityRecordById` `sb_GetSampleBankHandle` `d3snd_QueueSound` `io_Text` | `he_RunMeisterPruefungMsg:45` |
+| 5 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterPruefungMsg:48` |
+| 6 | 1 Wait for answer | tick | `button == 2` | Freed | The player accepts and is taken into the building where the character is, to start the training there. | `entered = in_building` | `gm_LookupEntityRecordById` `gm_ff_Objekt` `d2_EnterBuildingObjekt` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterPruefungMsg:52` |
+| 7 | 1 Wait for answer | tick | `button == 1` | Freed | Falls through into the -1 / -2 case. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterPruefungMsg:65` |
+| 8 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterPruefungMsg:62` |
+| 9 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterPruefungMsg:65` |
+| 10 | 0 Open popup | cancel |  | -1 / -2 Cancelled | The house has just received a master diploma, so the unread notice about training is withdrawn. he_AllocMeisterBestanden finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1. |  | `he_AllocMeisterBestanden` | `he_AllocMeisterBestanden:8` |
+| 11 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | The house receives its diploma while the notice is on screen, so the notice is withdrawn. he_AllocMeisterBestanden finds the first matching kind 0x25 record of the house and sets action_state = -1; the next call closes the popup. |  | `he_AllocMeisterBestanden` | `he_AllocMeisterBestanden:8` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunMeisterpruefungNotice(action) | One call from the action scheduler. |
+| `tick` | he_RunMeisterPruefungMsg(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables
@@ -87,14 +87,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunMeisterpruefungNotice` | C source | EXACT | GOLDTL `0x00565100` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunMeisterPruefungMsg` | C source | EXACT | GOLDTL `0x00565100` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_InitMeisterpruefungNotice` | C source | EXACT | GOLDTL `0x005650d0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_InitMeisterpruefungPassed` | C source | EXACT | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocMeisterBestanden` | C source | EXACT | GOLDTL `0x005652f0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
 - In GOLD the accept value is 0 instead of 2 (compile time constant in the source).
-- State 1 reads the slot pointer at +0x74 without a null check. On accept it also uses the character record and the object 0x13 query result without null checks (he_RunMeisterpruefungNotice:53-56).
-- When the character at +0xac is not found in state 0 the popup still opens and action_state still becomes 1, but without sound or text (he_RunMeisterpruefungNotice:21-45).
+- State 1 reads the slot pointer at +0x74 without a null check. On accept it also uses the character record and the object 0x13 query result without null checks (he_RunMeisterPruefungMsg:53-56).
+- When the character at +0xac is not found in state 0 the popup still opens and action_state still becomes 1, but without sound or text (he_RunMeisterPruefungMsg:21-45).
 - Hand-off: creating the passed diploma (action 0x26, machine action-meisterpruefung-passed) cancels a pending notice.
 - GOLD 0x0055ce90 and GOLDDETL 0x0054b250 have the same size (492 bytes).

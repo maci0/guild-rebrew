@@ -59,7 +59,7 @@ stateDiagram-v2
 | 1 | Route | automatic | `!online` | Done | In single player the history mission dialog is finished directly. |  | `d2_FinishHistoryMissionDialog` | `d2_ShowMissionDoneDialog:10` |
 | 2 | Route | automatic | `holder && mission == 5` | Done | The holder of the history mission chooses a follow up mission, continues, or leaves. |  | `d2_RunActiveHistoryMissionDialog` | `d2_DispatchMissionDialog:4` |
 | 3 | Route | automatic | `holder` | Done | The holder of an ordinary mission gets the mission dialog. |  | `d2_RunMissionDialog` | `d2_DispatchMissionDialog:6` |
-| 4 | Route | automatic | `mission == 5` | Waiting for holder | Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog:9-20). | `r = 0` | `d2_WaitHistoryMissionDialog` `gm_LookupMissionSpec` `d2_LoadForm` `d2_ShowMissionSuccessCongrats` `io_AppendText` | `d2_DispatchMissionBriefing:4` |
+| 4 | Route | automatic | `mission == 5` | Waiting for holder | Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog:9-20). | `r = 0` | `d2_WaitHistoryMissionDialog` `gm_LookupMissionSpec` `d2_LoadForm` `d2_ShowMissionSuccessCongrats` `io_Text` | `d2_DispatchMissionBriefing:4` |
 | 5 | Route | automatic |  | Done | Other players of an ordinary mission only see the mission briefing. |  | `d2_ShowMissionDialog` | `d2_DispatchMissionBriefing:6` |
 | 6 | Waiting for holder | frame | `!missionActive && exitGame` | Closing | The holder finished and the game is being left, so the exit to the game loop follows. | `r = 3` |  | `d2_WaitHistoryMissionDialog:24` |
 | 7 | Waiting for holder | frame | `!missionActive` | Closing | The holder finished. If the history mission is still selected the mission spec dialog follows, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at d2_WaitHistoryMissionDialog:29. | `r = (mission != 5) + 1` |  | `d2_WaitHistoryMissionDialog:27` |
@@ -101,6 +101,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The frame loop condition is main_RunFrameLoop:521: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
+- The frame loop condition is main_RunFrameLoop:525: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
 - d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (d2_WaitHistoryMissionDialog:16), and adds 0x80 for its own frame loop (d2_WaitHistoryMissionDialog:31).
 - For mission index 5 d2_DispatchMissionBriefing calls d2_WaitHistoryMissionDialog in every client (GOLD 0x004b5f10, GOLDDE 0x004b5f10, GOLDTL 0x004b60e0 and GOLDDETL 0x004a4370).

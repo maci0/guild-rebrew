@@ -120,9 +120,9 @@
       ],
       "calls": [
         "d3_TestCooperativeLevel",
-        "msx_ReacquireAllWaveDrivers",
+        "sfx_ReacquireAllDigOutputs",
         "io_AcquireKeyboard",
-        "io_AcquireMouse"
+        "ctr_AcquireMouse"
       ],
       "doc": "The 3D device survived the switch. Audio and input are taken back and the game timer runs again.",
       "src": "main_WindowProc:32"
@@ -189,9 +189,9 @@
         "d2_ResetRenderToSurface",
         "d3_AcquireBackBuffer",
         "d3_CreateRenderVertexBuffers",
-        "msx_ReacquireAllWaveDrivers",
+        "sfx_ReacquireAllDigOutputs",
         "io_AcquireKeyboard",
-        "io_AcquireMouse"
+        "ctr_AcquireMouse"
       ],
       "doc": "Device objects are rebuilt, then audio, input and the timer resume and the player can go on playing.",
       "src": "main_WindowProc:48"
@@ -207,8 +207,8 @@
       ],
       "calls": [
         "io_AcquireKeyboard",
-        "io_AcquireMouse",
-        "msx_ReleaseAllDrivers",
+        "ctr_AcquireMouse",
+        "sfx_TempReleaseAllDigOutputs",
         "SetWindowPos"
       ],
       "doc": "The player switched away: input and audio are released, the game timer stops and the window goes behind all others.",
@@ -237,6 +237,6 @@
     "The wait loop runs inside the window procedure, so no frames are drawn and no messages are pumped while it waits.",
     "In the code the reset and the resume happen in the same call as the activation; the poll event on reset-device only lets the simulator show the step.",
     "main_RunFrameLoop sets d2_SceneOverlayModalCount to 1 on every frame while main_WindowMinimized is set, so nothing is drawn in the background.",
-    "GOLD (main_WindowProc at 0x005317b0) has no Direct3D device check. On reactivation it loops until dd_RestoreAllSurfacesIfActive succeeds, then, while the byte at 0x00633450 is set, until main_ReturnTrue8000 returns true, then flushes the dirty rectangles, locks the drawing surface, redraws all GUI elements and presents the DirectDraw buffer before it resumes audio, keyboard and mouse. Losing the focus works as in GOLDTL."
+    "GOLD (main_WindowProc at 0x005317b0) has no Direct3D device check. On reactivation it loops until dd_Restore succeeds, then, while the byte at 0x00633450 is set, until main_ReturnTrue8000 returns true, then flushes the dirty rectangles, locks the drawing surface, redraws all GUI elements and presents the DirectDraw buffer before it resumes audio, keyboard and mouse. Losing the focus works as in GOLDTL."
   ]
 }

@@ -194,7 +194,7 @@
       "to": "c-sub",
       "guard": "has_home && !kind3 && !has_0x15",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1}, request code 1.",
       "src": "ai_StartDrohen:49"
@@ -203,7 +203,7 @@
       "from": "c-home",
       "to": "c-target",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "ai_StartDrohen:58",
       "doc": "The actor is equipped and chooses a victim."

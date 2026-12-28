@@ -184,7 +184,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_AddTime",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestChangeBits",
         "cm_RequestModifyHealth"
@@ -205,7 +205,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_AddTime",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_TryRecordCrime",
         "cm_RequestCopyEntityData",
@@ -231,7 +231,7 @@
         "gm_LookupEntityRecordById",
         "cm_RequestChangeBits",
         "cm_RequestCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "gm_AddTime",
         "cm_SendSetHE"

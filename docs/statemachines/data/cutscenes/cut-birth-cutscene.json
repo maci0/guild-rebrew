@@ -161,7 +161,7 @@
         "ret = 1"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_SendCmdMessage"
       ],
       "src": "gm_NotifyGeburt:18",
@@ -219,18 +219,18 @@
       "guard": "!skipped",
       "calls": [
         "d3snd_QueueSoundIfAllowed",
-        "cut_RandMod",
+        "cut_rnd",
         "gm_RandomMod",
         "cut_WaitForTimeoutOrInput",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_SetBildArgument",
-        "d2_SelectControl"
+        "io_SetCurrentInput"
       ],
       "src": "cut_PlayBirthCutscene:34",
-      "doc": "The birth sound _GEBURT variant 0 to 7 is picked from byte 9 of parent and child plus a random bit, then cut_RandMod(4) + 2 cries _GEBURT_GESCHREI are queued with random variant and delay, and the naming form opens after the 7000 wait."
+      "doc": "The birth sound _GEBURT variant 0 to 7 is picked from byte 9 of parent and child plus a random bit, then cut_rnd(4) + 2 cries _GEBURT_GESCHREI are queued with random variant and delay, and the naming form opens after the 7000 wait."
     },
     {
       "from": "scene",
@@ -240,10 +240,10 @@
         "cut_WaitForTimeoutOrInput",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_SetBildArgument",
-        "d2_SelectControl"
+        "io_SetCurrentInput"
       ],
       "src": "cut_PlayBirthCutscene:53",
       "doc": "A right click during a wait skips the rest of the sounds and opens the naming form at once."
@@ -254,7 +254,7 @@
       "guard": "!confirmed && !loop_ended",
       "calls": [
         "d2_GetControlValue",
-        "d2_SelectControl",
+        "io_SetCurrentInput",
         "main_RunFrameLoop"
       ],
       "src": "cut_PlayBirthCutscene:72",

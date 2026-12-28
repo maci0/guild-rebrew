@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-smoke-particle-window.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
 
-One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration). There it moves along its direction by the progress fraction, and its level rises linearly until peakProgress, then decays.
+One keyframe record of a smoke track updated by d3t_PartUpdExpSmoke. A puff is active only while the tick lies inside its window (startTick to startTick + duration). There it moves along its direction by the progress fraction, and its level rises linearly until peakProgress, then decays.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-smoke-particle-window)
 
@@ -40,15 +40,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `!in_window` | Inactive | The puff has not started yet or its time is over, so it is not drawn. |  |  | `d3_UpdateSmokeParticles:26` |
-| 1 | any state | update | `progress < peak` | Rising | Early in its time the puff thickens while it drifts away from the source. |  |  | `d3_UpdateSmokeParticles:18` |
-| 2 | any state | update |  | Decaying | Past its peak the puff thins out until its time ends. |  |  | `d3_UpdateSmokeParticles:21` |
+| 0 | any state | update | `!in_window` | Inactive | The puff has not started yet or its time is over, so it is not drawn. |  |  | `d3t_PartUpdExpSmoke:26` |
+| 1 | any state | update | `progress < peak` | Rising | Early in its time the puff thickens while it drifts away from the source. |  |  | `d3t_PartUpdExpSmoke:18` |
+| 2 | any state | update |  | Decaying | Past its peak the puff thins out until its time ends. |  |  | `d3t_PartUpdExpSmoke:21` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d3_UpdateSmokeParticles(track, tick) | One frame of the smoke track. |
+| `update` | d3t_PartUpdExpSmoke(track, tick) | One frame of the smoke track. |
 
 ## Variables
 
@@ -62,9 +62,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSmokeParticles` | C source | EXACT | GOLDTL `0x00417f00` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3t_PartUpdExpSmoke` | C source | EXACT | GOLDTL `0x00417f00` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 
-- The function returns 1 while at least one record is active and 0 when all are inactive (d3_UpdateSmokeParticles:32).
+- The function returns 1 while at least one record is active and 0 when all are inactive (d3t_PartUpdExpSmoke:32).
 - Gold stores the keyframe count at track+0xd0, the add-ons at +0xd8.

@@ -51,15 +51,15 @@ stateDiagram-v2
 | 1 | Record allocated | create |  | 0 Waiting | The person will be plundered. The requested time at +0x44 becomes the due time at +0x52. |  |  | `he_AllocSellObjekt:3` |
 | 2 | any state | cancel |  | -2 Cancelled | The framework cancels the plunder. The run handler tests for -2 before anything else. |  |  | `cm_RequestSellObjekt:18` |
 | 3 | -2 Cancelled | tick |  | Record freed | A cancelled plunder is freed without taking any wares. |  | `he_FreeAction` | `cm_RequestSellObjekt:90` |
-| 4 | 0 Waiting | tick | `buildings == 0 \|\| !has_storage` | Record freed | The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `he_FreeAction` | `cm_RequestSellObjekt:21` |
-| 5 | 0 Waiting | tick | `player_kind && value_lost != 0` | Record freed | Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost. | `messages++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `cm_RequestSellObjekt:57` |
-| 6 | 0 Waiting | tick |  | Record freed | Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `he_FreeAction` | `cm_RequestSellObjekt:57` |
+| 4 | 0 Waiting | tick | `buildings == 0 \|\| !has_storage` | Record freed | The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `he_FreeAction` | `cm_RequestSellObjekt:21` |
+| 5 | 0 Waiting | tick | `player_kind && value_lost != 0` | Record freed | Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost. | `messages++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `gm_fn_Objekt` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeAction` | `cm_RequestSellObjekt:57` |
+| 6 | 0 Waiting | tick |  | Record freed | Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `gm_fn_Objekt` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `he_FreeAction` | `cm_RequestSellObjekt:57` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_AllocSellObjekt() | Create handler of kind 0x57, run when the record made by hst_HandleMercenaryPlunder arrives. |
+| `create` | he_AllocSellObjekt() | Create handler of kind 0x57, run when the record made by hexc_SoeldnerPluendern arrives. |
 | `tick` | cm_RequestSellObjekt() | Run handler of kind 0x57, called by he_RunDueActions when the due time at +0x52 has passed. |
 | `cancel` | action_state = -2 | The action framework marks the record cancelled, for example because its owner no longer exists. |
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `cm_RequestSellObjekt` | C source | EXACT | GOLDTL `0x00550de0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_AllocSellObjekt` | C source | EXACT | GOLDTL `0x00550da0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `hst_HandleMercenaryPlunder` | C source | EXACT | GOLDTL `0x004b1740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_SoeldnerPluendern` | C source | EXACT | GOLDTL `0x004b1740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Notes
 

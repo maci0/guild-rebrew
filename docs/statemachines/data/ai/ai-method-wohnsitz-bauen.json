@@ -129,7 +129,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite succeeds for the first plan (upgrade, type 6, or the request)."
+      "doc": "amt_PssblGebaeudeBauen succeeds for the first plan (upgrade, type 6, or the request)."
     },
     {
       "name": "price",
@@ -143,7 +143,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite succeeds for a new type 4 house."
+      "doc": "amt_PssblGebaeudeBauen succeeds for a new type 4 house."
     },
     {
       "name": "price4",
@@ -216,7 +216,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunWohnsitzBauen. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+      "doc": "Return value of ai_RunWohnsitzBauen. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
@@ -228,7 +228,7 @@
     {
       "id": "run",
       "label": "ai_RunWohnsitzBauen()",
-      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+      "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
   "initial": "idle",
@@ -324,7 +324,7 @@
     {
       "id": "run-ok",
       "label": "Executed",
-      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+      "doc": "The run callback reported success, so am_ExecMethod applies the desire effects of the method."
     },
     {
       "id": "run-failed",
@@ -472,7 +472,7 @@
         "plan = 1"
       ],
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "doc": "The home is enlarged to the next type (4 to 5, 6 to 7). A home of type 7 cannot reach this branch (its level byte is 4); if it did, the native loop would read the stack slot before the type list, which holds the scan index of the residence building found (0x0049811d), not 0.",
@@ -537,7 +537,7 @@
         "ret = 0x11"
       ],
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "returns": "0x11",
@@ -566,7 +566,7 @@
       "to": "rejected",
       "guard": "!site4_ok",
       "calls": [
-        "ai_PrepareBuildSite"
+        "amt_PssblGebaeudeBauen"
       ],
       "returns": "0",
       "doc": "No site for a type 4 house either.",
@@ -622,7 +622,7 @@
       ],
       "calls": [
         "gm_GetTypeProductValue",
-        "ai_PrepareBuildSite"
+        "amt_PssblGebaeudeBauen"
       ],
       "doc": "The home is upgraded to the requested type. The price is 30% of the new type's value.",
       "src": "0x00497ec0"
@@ -643,7 +643,7 @@
         "plan = 5"
       ],
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "doc": "The actor has no home and plans a new house of the requested type. Only entities of kind 5 do this.",

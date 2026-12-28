@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local player, cost, town) is nonzero. When it is zero, gm_CheckEntityStock itself has already shown message box text 0x75 (not enough money)."
+      "doc": "sv_CompareSpielerWaehrung(local player, cost, town) is nonzero. When it is zero, sv_CompareSpielerWaehrung itself has already shown message box text 0x75 (not enough money)."
     },
     {
       "name": "workshop_busy",
@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_ShowModalMessageBox(question, 1) returned nonzero."
+      "doc": "sv_MessageBox(question, 1) returned nonzero."
     },
     {
       "name": "command_valid",
@@ -91,7 +91,7 @@
       "id": "check",
       "label": "Money and workshop check",
       "kind": "choice",
-      "doc": "Without enough money the player only gets the money notice from gm_CheckEntityStock. A player who already employs an alchemist gets a notice instead of the question."
+      "doc": "Without enough money the player only gets the money notice from sv_CompareSpielerWaehrung. A player who already employs an alchemist gets a notice instead of the question."
     },
     {
       "id": "busy-notice",
@@ -131,7 +131,7 @@
       ],
       "calls": [
         "ahm_GetWorkshopOwner",
-        "gm_CheckEntityStock"
+        "sv_CompareSpielerWaehrung"
       ],
       "doc": "The dialog asks to hire the selected alchemist.",
       "src": "d2_DispatchAlchemyOrder:7"
@@ -140,7 +140,7 @@
       "from": "check",
       "to": "not-placed",
       "guard": "!can_pay",
-      "doc": "The player cannot pay the price. gm_CheckEntityStock shows message box text 0x75 with the amount, and the function returns 0 without asking.",
+      "doc": "The player cannot pay the price. sv_CompareSpielerWaehrung shows message box text 0x75 with the amount, and the function returns 0 without asking.",
       "src": "d2_DispatchAlchemyOrder:9"
     },
     {
@@ -148,7 +148,7 @@
       "to": "busy-notice",
       "guard": "workshop_busy",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The country seat (building class 0x1e) already has an alchemist bound through its field +0x65.",
       "src": "d2_DispatchAlchemyOrder:14"
@@ -157,8 +157,8 @@
       "from": "check",
       "to": "confirm",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "Hiring is possible, so the player is asked to confirm it.",
       "src": "d2_DispatchAlchemyOrder:17"

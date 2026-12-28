@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDailyRoutine` | native disassembly | EXACT | GOLDTL `0x00567590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunSimPersonal` | native disassembly | EXACT | GOLDTL `0x00567590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `gm_BeginPlayerTurn` | native disassembly | EXACT | GOLDTL `0x00540020` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `gm_SimulatePoliticians` | native disassembly | EXACT | GOLDTL `0x00559aa0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 

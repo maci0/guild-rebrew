@@ -40,7 +40,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(local player, effort) is nonzero."
+      "doc": "sv_CompareSpielerAps(local player, effort) is nonzero."
     },
     {
       "name": "roll_ok",
@@ -149,7 +149,7 @@
         "gm_RandomFloat01",
         "he_StartHandlungSearch",
         "cm_SendSetHE",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes.",
       "src": "d2_RunFireExtinguishDialog:68"
@@ -163,7 +163,7 @@
       ],
       "calls": [
         "gm_ModifyHealth",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The attempt fails; text 0x17f8 says so and the player may try again.",
       "src": "d2_RunFireExtinguishDialog:84"

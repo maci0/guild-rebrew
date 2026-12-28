@@ -140,7 +140,7 @@ void gm_AddObjekt(int p1, int p2, int p3);
 int gm_LookupEntityRecordById(int);
 #endif
 void gm_KillSpieler(int index, int param);
-void* gm_NextEntityQueryMatch(void);
+void* gm_fn_Objekt(void);
 extern unsigned char ahm_AvatarTable[];
 int* gm_LookupWeaponSpec(int);
 
@@ -148,7 +148,7 @@ int* gm_LookupWeaponSpec(int);
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
+unsigned int vfs_fread(char* buf, unsigned int size, unsigned int count, void* f);
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);
 int gm_FindObjektPrototypeByName(char* name);
@@ -161,7 +161,7 @@ int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
 #if defined(REBREW_SERVER)
 int ahm_CountActiveSlots(char* entity);
 #endif
-unsigned short* gm_QueryEntities(int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, ...);
 extern void gm_RemoveObjectByType(int*, int);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
@@ -652,7 +652,7 @@ int ahm_LoadAlchemyDataIni(void)
 		goto drop_first;
 	}
 	if (ahm_PlayerPrototypes) {
-		m_FreeTracked(ahm_PlayerPrototypes);
+		m_free_debug(ahm_PlayerPrototypes);
 		ahm_PlayerPrototypes = 0;
 	}
 	ahm_PlayerPrototypes = m_alloc(ahm_PlayerPrototypeCount * 0xc, "ahm_AllocPlayerPrototypes");
@@ -693,7 +693,7 @@ int ahm_LoadAlchemyDataIni(void)
 		goto drop_first;
 	}
 	if (ahm_RecipePrototypes) {
-		m_FreeTracked(ahm_RecipePrototypes);
+		m_free_debug(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
 	ahm_RecipePrototypes = m_alloc(ahm_RecipePrototypeCount * 0xc, "ahm_AllocRecipePrototypes");
@@ -719,12 +719,12 @@ int ahm_LoadAlchemyDataIni(void)
 	return 1;
 drop_first:
 	if (ahm_PlayerPrototypes) {
-		m_FreeTracked(ahm_PlayerPrototypes);
+		m_free_debug(ahm_PlayerPrototypes);
 		ahm_PlayerPrototypes = 0;
 	}
 drop_second:
 	if (ahm_RecipePrototypes) {
-		m_FreeTracked(ahm_RecipePrototypes);
+		m_free_debug(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
 	ahm_RecipePrototypeCount = 0;
@@ -749,20 +749,20 @@ int ahm_LoadAlchemyData(void)
 	if (f == 0) {
 		goto done;
 	}
-	if (vfs_ReadData((char*) &magic, 4, 1, f) <= 0) {
+	if (vfs_fread((char*) &magic, 4, 1, f) <= 0) {
 		goto fail;
 	}
 	if (magic != 0x61486d52) {
 		goto fail;
 	}
-	if (vfs_ReadData((char*) &ahm_PlayerPrototypeCount, 4, 1, f) <= 0) {
+	if (vfs_fread((char*) &ahm_PlayerPrototypeCount, 4, 1, f) <= 0) {
 		goto fail;
 	}
 	if (ahm_PlayerPrototypeCount < 1 || ahm_PlayerPrototypeCount > 100) {
 		goto fail;
 	}
 	if (ahm_PlayerPrototypes != 0) {
-		m_FreeTracked(ahm_PlayerPrototypes);
+		m_free_debug(ahm_PlayerPrototypes);
 		ahm_PlayerPrototypes = 0;
 	}
 	ahm_PlayerPrototypes =
@@ -772,33 +772,33 @@ int ahm_LoadAlchemyData(void)
 	}
 	for (i = 0; i < ahm_PlayerPrototypeCount; i++) {
 		off = i * 12;
-		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off, 1, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_PlayerPrototypes + off, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 1, 1, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_PlayerPrototypes + off + 1, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 2, 1, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_PlayerPrototypes + off + 2, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 3, 1, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_PlayerPrototypes + off + 3, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 4, 1, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_PlayerPrototypes + off + 4, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 8, 4, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_PlayerPrototypes + off + 8, 4, 1, f) <= 0) {
 			goto fail;
 		}
 	}
-	if (vfs_ReadData((char*) &ahm_RecipePrototypeCount, 4, 1, f) <= 0) {
+	if (vfs_fread((char*) &ahm_RecipePrototypeCount, 4, 1, f) <= 0) {
 		goto fail;
 	}
 	if (ahm_RecipePrototypeCount < 1 || ahm_RecipePrototypeCount > 100) {
 		goto fail;
 	}
 	if (ahm_RecipePrototypes != 0) {
-		m_FreeTracked(ahm_RecipePrototypes);
+		m_free_debug(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
 	ahm_RecipePrototypes =
@@ -808,28 +808,28 @@ int ahm_LoadAlchemyData(void)
 	}
 	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
 		off = i * 12;
-		if (vfs_ReadData((char*) ahm_RecipePrototypes + off, 4, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_RecipePrototypes + off, 4, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_ReadData((char*) ahm_RecipePrototypes + off + 4, 4, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_RecipePrototypes + off + 4, 4, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_ReadData((char*) ahm_RecipePrototypes + off + 8, 4, 1, f) <= 0) {
+		if (vfs_fread((char*) ahm_RecipePrototypes + off + 8, 4, 1, f) <= 0) {
 			goto fail;
 		}
 	}
-	CloseVfsStream(f);
+	vfs_fclose(f);
 	return 1;
 
 fail:
-	CloseVfsStream(f);
+	vfs_fclose(f);
 done:
 	if (ahm_PlayerPrototypes != 0) {
-		m_FreeTracked(ahm_PlayerPrototypes);
+		m_free_debug(ahm_PlayerPrototypes);
 		ahm_PlayerPrototypes = 0;
 	}
 	if (ahm_RecipePrototypes != 0) {
-		m_FreeTracked(ahm_RecipePrototypes);
+		m_free_debug(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
 	ahm_RecipePrototypeCount = 0;
@@ -894,10 +894,10 @@ int ahm_fio_SaveAlchemyData(void)
 			goto fail;
 		}
 	}
-	CloseVfsStream(f);
+	vfs_fclose(f);
 	return 1;
 fail:
-	CloseVfsStream(f);
+	vfs_fclose(f);
 no_file:
 	return 0;
 }
@@ -919,11 +919,11 @@ int ahm_FindObjektByObName(char* name)
 void ahm_FreeAlchemyPrototypes(void)
 {
 	if (ahm_PlayerPrototypes != 0) {
-		m_FreeTracked(ahm_PlayerPrototypes);
+		m_free_debug(ahm_PlayerPrototypes);
 		ahm_PlayerPrototypes = 0;
 	}
 	if (ahm_RecipePrototypes != 0) {
-		m_FreeTracked(ahm_RecipePrototypes);
+		m_free_debug(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
 	ahm_RecipePrototypeCount = 0;
@@ -996,50 +996,50 @@ int ls_LoadAlchemyDrawSlots(void* file)
 {
 	int drawSlotIndex;
 
-	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotYCursor, 4, 1, file)) {
+	if (!ls_memread(&ahm_DrawSlotYCursor, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotYStep, 4, 1, file)) {
+	if (!ls_memread(&ahm_DrawSlotYStep, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotXCursor, 4, 1, file)) {
+	if (!ls_memread(&ahm_DrawSlotXCursor, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotXStep, 4, 1, file)) {
+	if (!ls_memread(&ahm_DrawSlotXStep, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_PlayerPrototypeDrawIdx, 4, 1, file)) {
+	if (!ls_memread(&ahm_PlayerPrototypeDrawIdx, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_AlchemyRngSeed, 2, 1, file)) {
+	if (!ls_memread(&ahm_AlchemyRngSeed, 2, 1, file)) {
 		return 0;
 	}
 	for (drawSlotIndex = 0; drawSlotIndex < 3; drawSlotIndex++) {
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].is_active, 4, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].is_active, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].screen_y, 4, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].screen_y, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].screen_x, 4, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].screen_x, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_0, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_0, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_1, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_1, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_2, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_2, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_3, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_3, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.alchemist_kind, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.alchemist_kind, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.recipe_object_id, 4, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.recipe_object_id, 4, 1, file)) {
 			return 0;
 		}
 	}
@@ -1222,7 +1222,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	gm_ResolveEntityById(&dynamic, 0, 0, building_id);
 	if (dynamic == 0) {
 #if defined(REBREW_SERVER)
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			0x449,
 			"ahm_ExAllocAlchemist: cant find target geb...",
@@ -1235,7 +1235,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	building_type = (unsigned char) *(char*) dynamic;
 	if (*((char*) (AHM_BUILDING_PROTOTYPES + building_type + building_type * 0x24c)) != 0x1e) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			0x451,
 			"ahm_ExAllocAlchemist: wrong type of target geb...",
@@ -1260,7 +1260,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		}
 		if (slot_index == 0x300) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 				0x45d,
 				"ahm_ExAllocAlchemist: array overflow...",
@@ -1449,7 +1449,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	/* The client re-registers the slot with the building it belongs to and then
 	 * releases the query record; the server reference has neither the query nor
 	 * the two calls, and its body is 80 bytes shorter. */
-	query_result = (int*) gm_QueryEntities(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
+	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
 	init_SpawnBuildingCharacter(
 		*(int*) (slot + 4),
 		*(int*) ((char*) dynamic + 1),
@@ -1488,7 +1488,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(int*) (alch_data_ptr + 0xc) = *(int*) (cmd_payload + 0x14);
 
-	query_result = (int*) gm_QueryEntities(*(int*) ((char*) dynamic + 0x5d), 2, 6, 0, 0xff);
+	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 2, 6, 0, 0xff);
 	found_record = (int) query_result;
 
 	if (found_record != 0) {
@@ -1603,7 +1603,7 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 
 	for (i = 0; i < 6; i++) {
 		if (*(int*) (tgt + 0xc + i * 8) == 0) {
-			query = gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
+			query = gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 			*(int*) (obj + 0x14) = gm_NextEntityId;
 			*(int*) (tgt + 0xc + i * 8) = *(int*) (obj + 8);
 			*(int*) (tgt + 0x10 + i * 8) = *(int*) (obj + 0x10);
@@ -1632,7 +1632,7 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 
 	for (i = 0; i < 6; i++) {
 		if (*(int*) (tgt + 0xc + i * 8) == 0) {
-			query = (char*) gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
+			query = (char*) gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 			if (nt_ClientSocket != -1) {
 				gm_NextEntityId = *(int*) (obj + 0x14);
 			}
@@ -1691,7 +1691,7 @@ int ahm_SlotClearMatch(char* data, char* target, char* src)
 	}
 	return 0;
 found:
-	ent = (int) gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
+	ent = (int) gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 	if (ent) {
 		gm_RemoveObjectByType((int*) (ent + 0x14), *(unsigned int*) (data + 8));
 	}
@@ -1811,7 +1811,7 @@ int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 
 	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*ids);
 	if (entity != 0) {
-		query = gm_QueryEntities(((BUILDING_RECORD*) parent)->object_list_head.s32, 2, 6, 0, 0xff);
+		query = gm_ff_Objekt(((BUILDING_RECORD*) parent)->object_list_head.s32, 2, 6, 0, 0xff);
 		entity->current_building.s32 = 0;
 		entity->home_building.s32 = 0;
 		slot = (unsigned int*) (ids + 3);
@@ -1911,7 +1911,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 	(void) cmd;
 	entity = (unsigned short*) gm_LookupEntityRecordById(*entity_id_ptr);
 	if (entity != (unsigned short*) 0) {
-		query_result = gm_QueryEntities(*(int*) (parent_record + 0x5d), 2, 6, 0, 0xff);
+		query_result = gm_ff_Objekt(*(int*) (parent_record + 0x5d), 2, 6, 0, 0xff);
 		*(int*) (entity + 0xb8) = 0;
 		*(int*) (entity + 0xb6) = 0;
 		slot_iter = (unsigned int*) (entity_id_ptr + 3);
@@ -1958,7 +1958,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	}
 	if (vfs_fwrite(data, 4, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			833,
 			"ahm_fio_SaveAhmInfo(): Can't save field 0x00",
@@ -1968,7 +1968,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	}
 	if (vfs_fwrite(data + 4, 4, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			838,
 			"ahm_fio_SaveAhmInfo(): Can't save field 0x04",
@@ -1978,7 +1978,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	}
 	if (vfs_fwrite(data + 8, 1, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			843,
 			"ahm_fio_SaveAhmInfo(): Can't save field 0x08",
@@ -1988,7 +1988,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	}
 	if (vfs_fwrite(data + 9, 1, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			848,
 			"ahm_fio_SaveAhmInfo(): Can't save field 0x09",
@@ -1998,7 +1998,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	}
 	if (vfs_fwrite(data + 0xa, 1, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			853,
 			"ahm_fio_SaveAhmInfo(): Can't save field 0x0a",
@@ -2008,7 +2008,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	}
 	if (vfs_fwrite(data + 0xb, 1, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			858,
 			"ahm_fio_SaveAhmInfo(): Can't save field 0x0b",
@@ -2019,7 +2019,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	for (i = 0; i < 6; i++) {
 		if (vfs_fwrite(data + 0xc + i * 8, 4, 1, file) <= 0) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 				864,
 				"ahm_fio_SaveAhmInfo(): Can't save slot id",
@@ -2029,7 +2029,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 		}
 		if (vfs_fwrite(data + 0x10 + i * 8, 4, 1, file) <= 0) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 				869,
 				"ahm_fio_SaveAhmInfo(): Can't save slot value",
@@ -2100,29 +2100,29 @@ int ahm_AllocAhmInfo(void* stream, int arg2)
 	char buf[0x3c];
 	int i;
 
-	if (!ls_ReadVfsDataChecked(buf, 4, 1, stream)) {
+	if (!ls_memread(buf, 4, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 4, 4, 1, stream)) {
+	if (!ls_memread(buf + 4, 4, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 8, 1, 1, stream)) {
+	if (!ls_memread(buf + 8, 1, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 9, 1, 1, stream)) {
+	if (!ls_memread(buf + 9, 1, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 0xa, 1, 1, stream)) {
+	if (!ls_memread(buf + 0xa, 1, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 0xb, 1, 1, stream)) {
+	if (!ls_memread(buf + 0xb, 1, 1, stream)) {
 		return 0;
 	}
 	for (i = 0; i < 6; i++) {
-		if (!ls_ReadVfsDataChecked(buf + 0xc + i * 8, 4, 1, stream)) {
+		if (!ls_memread(buf + 0xc + i * 8, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(buf + 0x10 + i * 8, 4, 1, stream)) {
+		if (!ls_memread(buf + 0x10 + i * 8, 4, 1, stream)) {
 			return 0;
 		}
 	}
@@ -2197,12 +2197,7 @@ unsigned char* ahm_FindAvatar(int key)
 		}
 	}
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal(
-		"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
-		970,
-		"ahm_FindAvatar(): avatar not found",
-		1
-	);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 970, "ahm_FindAvatar(): avatar not found", 1);
 	return 0;
 }
 
@@ -2246,9 +2241,9 @@ int ahm_fio_LoadAvatars(void* file)
 	if (file == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&count, 4, 1, file)) {
+	if (!ls_memread(&count, 4, 1, file)) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 			1016,
 			"ahm_fio_LoadAvatars(): Can't load count",
@@ -2259,15 +2254,15 @@ int ahm_fio_LoadAvatars(void* file)
 	if (count != 32) {
 		sprintf(buf, "Inconsisten Avatar count: <Expected: %i> <Found: %i>", 32, count);
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1022, buf, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1022, buf, 1);
 	}
 	for (k = 0; k < 32; k++) {
 		ahm_AvatarTable[4 + k * 0xf4 + 0xf2] = 0xff;
 	}
 	for (i = 0; i < count; i++) {
-		if (!ls_ReadVfsDataChecked(&key, 4, 1, file)) {
+		if (!ls_memread(&key, 4, 1, file)) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 				1030,
 				"ahm_fio_LoadAvatars(): Can't load key",
@@ -2275,9 +2270,9 @@ int ahm_fio_LoadAvatars(void* file)
 			);
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&state, 1, 1, file)) {
+		if (!ls_memread(&state, 1, 1, file)) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
 				1035,
 				"ahm_fio_LoadAvatars(): Can't load state",
@@ -2299,7 +2294,7 @@ int ahm_fio_LoadAvatars(void* file)
 			fourcc[4] = 0;
 			sprintf(buf, "Avatar >%s< not found in savegame, initializing to >unused<", fourcc);
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1052, buf, 1);
+			err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1052, buf, 1);
 		}
 	}
 	for (k = 0; k < 32; k++) {
@@ -2310,7 +2305,7 @@ int ahm_fio_LoadAvatars(void* file)
 				(char*) (ahm_AvatarTable + 4 + k * 0xf4 + 4)
 			);
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1060, buf, 1);
+			err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1060, buf, 1);
 			ahm_AvatarTable[4 + k * 0xf4 + 0xf2] = 0;
 		}
 	}
@@ -2407,23 +2402,23 @@ void ahm_GetLabUpgrades(char* lab, int* furnace, int* tools)
 {
 	*tools = 0;
 	*furnace = 0;
-	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x265)) {
+	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x265)) {
 		*furnace = 2;
 	}
 	else {
-		*furnace = gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x263) != 0;
+		*furnace = gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x263) != 0;
 	}
-	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x264)) {
+	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x264)) {
 		*tools = 4;
 	}
-	else if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x262)) {
+	else if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x262)) {
 		*tools = 3;
 	}
-	else if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25e)) {
+	else if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25e)) {
 		*tools = 2;
 	}
 	else {
-		*tools = gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25a) != 0;
+		*tools = gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25a) != 0;
 	}
 }
 
@@ -2434,15 +2429,15 @@ void ahm_GetLabRisk(char* lab, float* explode, float* fail)
 
 	x = 0.02f;
 	y = 0.2f;
-	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25c)) {
+	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25c)) {
 		x = 0.02f - 0.003f;
 		y = 0.17f;
 	}
-	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25f)) {
+	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25f)) {
 		x -= 0.003f;
 		y -= 0.03f;
 	}
-	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x260)) {
+	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x260)) {
 		x -= 0.004f;
 		y -= 0.04f;
 	}
@@ -2455,13 +2450,13 @@ float ahm_GetLabYieldFactor(char* lab)
 	float v;
 
 	v = 1.0f;
-	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x259)) {
+	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x259)) {
 		v = 1.05f;
 	}
-	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25b)) {
+	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25b)) {
 		v = v + 0.05f;
 	}
-	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x261)) {
+	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x261)) {
 		return v + 0.05f;
 	}
 	return v;

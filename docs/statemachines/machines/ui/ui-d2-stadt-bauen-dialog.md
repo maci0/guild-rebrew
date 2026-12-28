@@ -52,11 +52,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The list opens and the HUD money display switches to the town treasury. | `treasury_hud_city = 1`<br>`form_visible = 1`<br>`sent_category = -1`<br>`scroll = 0`<br>`close_requested = 0` | `gm_GetGuildHall` `gm_QueryEntities` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_CalcBuildingCost` `d2_AddElementToWindow` `d2_FormatCurrencyString` `d2_ShowTxt` `d2_SetElementFont` `d2_SetLabelText` | `0x00599b61` |
-| 1 | Dialog loop | click-building |  | Funds check | The player chose a building; it becomes the highlighted entry. |  | `gm_CalcBuildingCost` `d2_CheckFundsAndNotify` | `0x00599d4c` |
+| 0 | Not running | enter |  | Dialog loop | The list opens and the HUD money display switches to the town treasury. | `treasury_hud_city = 1`<br>`form_visible = 1`<br>`sent_category = -1`<br>`scroll = 0`<br>`close_requested = 0` | `gm_GetGuildHall` `gm_ff_Objekt` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `gm_CalcBuildingCost` `d2_AddElementToWindow` `d2_FormatCurrencyString` `d2_ShowTxt` `d2_SetElementFont` `d2_SetLabelText` | `0x00599b61` |
+| 1 | Dialog loop | click-building |  | Funds check | The player chose a building; it becomes the highlighted entry. |  | `gm_CalcBuildingCost` `sv_CompareInventarBarvermoegen` | `0x00599d4c` |
 | 2 | Funds check | automatic | `!funds_ok` | Dialog loop | The treasury cannot pay; the player was notified and the list stays. |  |  | `0x00599de0` |
 | 3 | Funds check | automatic |  | Placement step | The money is there; the list is hidden for the placement. | `form_visible = 0` | `d2_SetFormVisibility` `lc_GebaeudeAusrichten` | `0x00599de9` |
-| 4 | Placement step | automatic | `placed` | Dialog loop | The player placed the building; the build order is sent to the server and the dialog ends. Packet kind 0x0d, mode 2, actor and target = local entity id, time = gm_GameTime, owner = city entity id (+4 of the pointer at 0x773da8), category, cost, location, rotation and the name returned by the placement. The form stays hidden. | `sent_category = category`<br>`close_requested = 1` | `gm_CalcBuildingCost` `d3_TransformPoint` `d3_ComputeObjectYawToTarget` `cm_SendCopyEntityData` | `0x00599ec6` |
+| 4 | Placement step | automatic | `placed` | Dialog loop | The player placed the building; the build order is sent to the server and the dialog ends. Packet kind 0x0d, mode 2, actor and target = local entity id, time = gm_GameTime, owner = city entity id (+4 of the pointer at 0x773da8), category, cost, location, rotation and the name returned by the placement. The form stays hidden. | `sent_category = category`<br>`close_requested = 1` | `gm_CalcBuildingCost` `d3r_World` `d3_ComputeObjectYawToTarget` `cm_SendCopyEntityData` | `0x00599ec6` |
 | 5 | Placement step | automatic |  | Dialog loop | Placement aborted, the form is shown again. | `form_visible = 1` | `d2_SetFormVisibility` | `0x00599ee3` |
 | 6 | Dialog loop | scroll-up |  | Dialog loop | The list scrolls up by one step. | `scroll -= 0x46` | `d2_SetForm` `d2_ScrollWindow` | `0x00599ef7` |
 | 7 | Dialog loop | scroll-down |  | Dialog loop | The list scrolls down by one step. | `scroll += 0x46` | `d2_SetForm` `d2_ScrollWindow` | `0x00599f0e` |
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `funds_ok` | input | bool | 1 |  | d2_CheckFundsAndNotify(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_QueryEntities(guild hall +0x5d, 2, 6, 0, 0x115). |
+| `funds_ok` | input | bool | 1 |  | sv_CompareInventarBarvermoegen(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_ff_Objekt(guild hall +0x5d, 2, 6, 0, 0x115). |
 | `placed` | input | bool | 1 |  | lc_GebaeudeAusrichten(category, name) returned a placement object. |
 | `category` | input | int | 8 | 1 = prototype 1, 8 = prototype 8, 9 = prototype 9, 10 = prototype 10 | d2_DialogButtonAction - 0x427 of the clicked building button. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested (0x774654). |

@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "(100 - gm_GetEntityMood(building)) * 0.01 > 0.2, or gm_QueryEntities(0, 2, 7, 4, 0x1d) finds an object of this building with f_12 < 0x50."
+      "doc": "(100 - gm_GetEntityMood(building)) * 0.01 > 0.2, or gm_ff_Objekt(0, 2, 7, 4, 0x1d) finds an object of this building with f_12 < 0x50."
     },
     {
       "name": "fined",
@@ -222,7 +222,7 @@
       ],
       "calls": [
         "gm_GetEntityMood",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_CalculateGebaeudeValue",
         "cm_RequestTransferCurrencyNoKill",
         "he_PostEntityMessage",
@@ -240,7 +240,7 @@
       ],
       "calls": [
         "gm_GetEntityMood",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_PostEntityMessage",
         "he_MessageBoxQuickjump"
       ],

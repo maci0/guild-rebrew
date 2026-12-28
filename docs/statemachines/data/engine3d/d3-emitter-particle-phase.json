@@ -8,13 +8,13 @@
   "summary": "Each live particle carries five phase angles: opacityPhase, sizePhase and positionPhaseX, Y, Z. Each starts at a random angle in 0..2*pi, advances by elapsed ticks times its emitter rate on every update, and is folded back with fmod 2*pi. Their sines scale the opacity, point size and position offsets.",
   "sources": [
     {
-      "function": "d3_UpdateDirectedEmitter",
+      "function": "d3ps_UpdEmitterSphere",
       "module": "GOLDTL",
       "va": "0x00452c60",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateDriftEmitter",
+      "function": "d3ps_UpdEmitterCylinder",
       "module": "GOLDTL",
       "va": "0x00453470",
       "basis": "source"
@@ -86,7 +86,7 @@
       "actions": [
         "phase = rnd"
       ],
-      "src": "d3_UpdateDirectedEmitter:49",
+      "src": "d3ps_UpdEmitterSphere:49",
       "doc": "A new particle starts each of its waves at a random point, so particles do not pulse in step."
     },
     {
@@ -97,7 +97,7 @@
       "actions": [
         "phase = (phase + elapsed * rate) % 6283"
       ],
-      "src": "d3_UpdateDirectedEmitter:124",
+      "src": "d3ps_UpdEmitterSphere:124",
       "doc": "The wave completed a cycle and continues from the start of the next one."
     },
     {
@@ -107,12 +107,12 @@
       "actions": [
         "phase = phase + elapsed * rate"
       ],
-      "src": "d3_UpdateDirectedEmitter:120",
+      "src": "d3ps_UpdEmitterSphere:120",
       "doc": "Time passed, so the wave moves on."
     }
   ],
   "notes": [
     "fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.",
-    "The same statements appear for the drift emitter at d3_UpdateDriftEmitter:180-187."
+    "The same statements appear for the drift emitter at d3ps_UpdEmitterCylinder:180-187."
   ]
 }

@@ -92,8 +92,8 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. Enables the nine robber action entries. |
 | `ui_flag_400` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x400. Enables contact_LAGER, contact_GELAGE and TRANSPORT. |
-| `has_strohpuppe` | input | bool | 1 |  | gm_QueryEntities(e+0x5d, 2, 6, 0, 0x35) is nonzero, so ob_STROHPUPPE is registered. |
-| `has_zielscheibe` | input | bool | 1 |  | gm_QueryEntities(e+0x5d, 2, 6, 0, 0x34) is nonzero, so ob_ZIELSCHEIBE is registered. |
+| `has_strohpuppe` | input | bool | 1 |  | gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x35) is nonzero, so ob_STROHPUPPE is registered. |
+| `has_zielscheibe` | input | bool | 1 |  | gm_ff_Objekt(e+0x5d, 2, 6, 0, 0x34) is nonzero, so ob_ZIELSCHEIBE is registered. |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_ShowLagerOptions, 2 = d2_RunGelageDialog, 3 = d2_OpenTransportPanel, 4 = d2_RunEquipmentDialog, 5 = d2_RunWorkerTrainingDialog, 6 = d2_OpenUeberfallDialog, 7 = d2_SelectPickpocketTarget, 8 = d2_SelectSchutzgeldTarget, 9 = d2_SelectBriberyTarget, 10 = d2_StartRaubzugTargetSelect | Last action started. |
 
 ## Sources

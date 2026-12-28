@@ -262,8 +262,8 @@
    "to": "c-quit",
    "event": "click-quit",
    "calls": [
-    "io_FormatTextBuffer",
-    "d2_ShowModalMessageBox"
+    "io_sprintf",
+    "sv_MessageBox"
    ],
    "doc": "The player presses the quit button during the round.",
    "src": "0x005e6f82"

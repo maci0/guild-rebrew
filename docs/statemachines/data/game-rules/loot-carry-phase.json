@@ -171,7 +171,7 @@
       "event": "tick",
       "guard": "tile_found",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3sm_3D2SuperMap",
         "gm_FindNearestWalkableTile",
         "cm_SendCutCommand51",

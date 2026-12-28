@@ -52,17 +52,17 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Player flag check | The player asks for a seance at the Friedhof (graveyard). |  |  | `d2_OpenSeanceDialog:15` |
-| 1 | Player flag check | automatic | `flag8` | Closed | The player's flag mask 8 is set. A green message box explains that no seance is possible and nothing is chosen. |  | `d2_ShowGreenMessageBox` | `d2_OpenSeanceDialog:26` |
-| 2 | Player flag check | automatic |  | Dialog open | The seance is possible. The price list appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenSeanceDialog:34` |
-| 3 | Dialog open | pick-4 | `blocker_ok` | Dialog open | The player picks the cheapest seance and has the 4 action points. Level 1 is recorded for the caller and the dialog closes. | `kind = 1`<br>`cost = 4`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog:56` |
-| 4 | Dialog open | pick-6 | `blocker_ok` | Dialog open | The player picks the middle seance and has the 6 action points. Level 2 is recorded for the caller and the dialog closes. | `kind = 2`<br>`cost = 6`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog:62` |
-| 5 | Dialog open | pick-8 | `blocker_ok` | Dialog open | The player picks the most expensive seance and has the 8 action points. Level 3 is recorded for the caller and the dialog closes. | `kind = 3`<br>`cost = 8`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog:69` |
-| 6 | Dialog open | pick-4 |  | Dialog open | The player has fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog:79` |
-| 7 | Dialog open | pick-6 |  | Dialog open | The player has fewer than 6 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog:79` |
-| 8 | Dialog open | pick-8 |  | Dialog open | The player has fewer than 8 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog:79` |
-| 9 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog:52` |
-| 10 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog:48` |
-| 11 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenSeanceDialog:87` |
+| 1 | Player flag check | automatic | `flag8` | Closed | The player's flag mask 8 is set. A green message box explains that no seance is possible and nothing is chosen. |  | `sv_MessageBoxGreen` | `d2_OpenSeanceDialog:26` |
+| 2 | Player flag check | automatic |  | Dialog open | The seance is possible. The price list appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenSeanceDialog:30` |
+| 3 | Dialog open | pick-4 | `blocker_ok` | Dialog open | The player picks the cheapest seance and has the 4 action points. Level 1 is recorded for the caller and the dialog closes. | `kind = 1`<br>`cost = 4`<br>`result = 1`<br>`close_requested = 1` | `sv_CompareSpielerAps` | `d2_OpenSeanceDialog:52` |
+| 4 | Dialog open | pick-6 | `blocker_ok` | Dialog open | The player picks the middle seance and has the 6 action points. Level 2 is recorded for the caller and the dialog closes. | `kind = 2`<br>`cost = 6`<br>`result = 1`<br>`close_requested = 1` | `sv_CompareSpielerAps` | `d2_OpenSeanceDialog:58` |
+| 5 | Dialog open | pick-8 | `blocker_ok` | Dialog open | The player picks the most expensive seance and has the 8 action points. Level 3 is recorded for the caller and the dialog closes. | `kind = 3`<br>`cost = 8`<br>`result = 1`<br>`close_requested = 1` | `sv_CompareSpielerAps` | `d2_OpenSeanceDialog:65` |
+| 6 | Dialog open | pick-4 |  | Dialog open | The player has fewer than 4 action points. sv_CompareSpielerAps shows message 0x74, nothing is recorded and the dialog stays open. |  | `sv_CompareSpielerAps` | `d2_OpenSeanceDialog:75` |
+| 7 | Dialog open | pick-6 |  | Dialog open | The player has fewer than 6 action points. sv_CompareSpielerAps shows message 0x74, nothing is recorded and the dialog stays open. |  | `sv_CompareSpielerAps` | `d2_OpenSeanceDialog:75` |
+| 8 | Dialog open | pick-8 |  | Dialog open | The player has fewer than 8 action points. sv_CompareSpielerAps shows message 0x74, nothing is recorded and the dialog stays open. |  | `sv_CompareSpielerAps` | `d2_OpenSeanceDialog:75` |
+| 9 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog:48` |
+| 10 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog:44` |
+| 11 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenSeanceDialog:83` |
 
 ## Events
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `flag8` | input | bool | 0 |  | The local player's entity flags have mask 8 set. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, cost) returned nonzero. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, cost) returned nonzero. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `kind` | output | int | 0 | 0 = none, 1 = level 1, 2 = level 2, 3 = level 3 | out->kind: the seance level the player picked, read by the caller that starts the seance. |
 | `cost` | output | int | 0 |  | out->cost: action points the chosen seance costs, 4, 6 or 8. |

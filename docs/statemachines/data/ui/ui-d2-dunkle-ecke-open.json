@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found an object of type 0x12c in the room."
+      "doc": "gm_ff_Objekt found an object of type 0x12c in the room."
     },
     {
       "name": "own_building",
@@ -80,7 +80,7 @@
       "to": "route",
       "event": "enter",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The game looks up the Dunkle Ecke (dark corner) object of this room.",
       "src": "d2_OpenDunkleEcke:5"

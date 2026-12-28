@@ -100,7 +100,7 @@
     {
       "id": "tables",
       "label": "Network stub and game tables",
-      "doc": "The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_ConnectTcp(0, 0), cm_ResetCommandQueue, gm_InitGameData, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da."
+      "doc": "The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_InitTCP(0, 0), cm_ResetCommandQueue, gm_InitGameData, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da."
     },
     {
       "id": "sound",
@@ -170,7 +170,7 @@
         "d2_LoadForm",
         "d2_PositionWindow",
         "d2_PositionControl",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The first loading picture appears with the version text at the bottom of the screen.",
       "src": "main_OpenEngine:22"
@@ -180,7 +180,7 @@
       "to": "sound",
       "event": "next",
       "calls": [
-        "nt_ConnectTcp",
+        "nt_InitTCP",
         "cm_ResetCommandQueue",
         "main_ClearStartupBuffer",
         "gm_InitGameData",
@@ -201,11 +201,11 @@
         "music_on = 0"
       ],
       "calls": [
-        "msx_InitAIL",
+        "sfx_Init",
         "sb_Init",
-        "d3snd_InitSources",
+        "d3snd_Init",
         "d3sndw_Init",
-        "sb_SetSampleBasePath",
+        "sb_SetSampleBankRootPath",
         "sb_LoadSampleBank",
         "main_PreloadSound"
       ],
@@ -221,11 +221,11 @@
         "music_on = music_enabled"
       ],
       "calls": [
-        "msx_InitAIL",
+        "sfx_Init",
         "sb_Init",
-        "d3snd_InitSources",
+        "d3snd_Init",
         "d3sndw_Init",
-        "sb_SetSampleBasePath",
+        "sb_SetSampleBankRootPath",
         "sb_LoadSampleBank",
         "main_PreloadSound"
       ],
@@ -247,8 +247,8 @@
       "to": "subsystems",
       "guard": "music_on",
       "calls": [
-        "msx_InitDrivers",
-        "SetTrackPath",
+        "msx_Init",
+        "msx_SetRootPath",
         "msx_ApplyAudioSettings"
       ],
       "doc": "Music is enabled; the music drivers start and the track path is set.",
@@ -270,7 +270,7 @@
       "calls": [
         "main_InitFrameProfile",
         "d3_ResetSceneContextIndices",
-        "ch_InitActionQueue",
+        "ch_Open",
         "d3_InitRenderVertexBuffers",
         "ai_InitContextAndGoodsLists",
         "ahm_ReloadAlchemyPrototypes",
@@ -313,11 +313,11 @@
         "result = 1"
       ],
       "calls": [
-        "evt_InitScriptEngine",
-        "evt_RegisterCoreCommands",
-        "evt_RegisterSceneCommands",
-        "ch_RegisterScriptCommands",
-        "evt_RegisterSoundCommands",
+        "evt_Open",
+        "ecmd_sc_Open",
+        "ecmd_d3_Open",
+        "ecmd_ch_Open",
+        "ecmd_sfx_Open",
         "gm_ApplyGameSettings",
         "main_PumpWindowMessages"
       ],
@@ -326,7 +326,7 @@
     }
   ],
   "notes": [
-    "Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_ConnectTcp, main_InitFrameRateTimer, d3_InitSnowMipMaps, evt_InitScriptEngine, main_PumpWindowMessages).",
+    "Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_InitTCP, main_InitFrameRateTimer, d3t_Open, evt_Open, main_PumpWindowMessages).",
     "GoldDETL (0x520500) prints the literal \"$ADie Gilde - Gold Edition - Version 2.05$X\" on the loading form instead of text 0x73.",
     "The function always returns 1, so the engine_ok failure branch in WinMain is not reachable from this body."
   ]

@@ -52,22 +52,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Lock check | Some part of the game wants to show a message or ask a yes or no question. | `result = 0`<br>`layout = 0`<br>`close_requested = 0` |  | `d2_RunMessageBox:12` |
-| 1 | Lock check | automatic | `locked` | Refused, returns 0 | A message box is already running. The new request is ignored. |  |  | `d2_RunMessageBox:15` |
-| 2 | Lock check | automatic |  | Box loop | The box opens in the size the caller asked for and takes the lock. | `layout = (flags & 2) ? 2 : (flags & 0x10) ? 3 : (flags & 0x20) ? 4 : 1` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_RunMessageBox:19` |
-| 3 | Box loop | button-yes |  | Box loop | The player presses the yes or OK button. | `result = 1`<br>`close_requested = 1` |  | `d2_RunMessageBox:70` |
-| 4 | Box loop | button-no |  | Box loop | The player presses the no or cancel button. | `result = 0`<br>`close_requested = 1` |  | `d2_RunMessageBox:65` |
-| 5 | Box loop | right-click |  | Box loop | The player right clicks. The box closes with whatever answer was set so far, normally 0. | `close_requested = 1` |  | `d2_RunMessageBox:74` |
-| 6 | Box loop | timeout | `flags & 4` | Box loop | A timed box has been up for 0x1f4 game ticks and closes by itself. | `close_requested = 1` |  | `d2_RunMessageBox:80` |
-| 7 | Box loop | timeout |  | Box loop | Time passes on a box without the timeout flag. It stays open. Without flag 4 the elapsed time only moves the gauge. |  |  | `d2_RunMessageBox:79` |
-| 8 | Box loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_RunMessageBox:85` |
-| 9 | Box loop | frame |  | Box loop | A frame passes. The button highlight is updated and a timed box advances its progress bar. |  | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_RunMessageBox:58` |
+| 0 | Not running | enter |  | Lock check | Some part of the game wants to show a message or ask a yes or no question. | `result = 0`<br>`layout = 0`<br>`close_requested = 0` |  | `sv_MessageBoxMaster:12` |
+| 1 | Lock check | automatic | `locked` | Refused, returns 0 | A message box is already running. The new request is ignored. |  |  | `sv_MessageBoxMaster:15` |
+| 2 | Lock check | automatic |  | Box loop | The box opens in the size the caller asked for and takes the lock. | `layout = (flags & 2) ? 2 : (flags & 0x10) ? 3 : (flags & 0x20) ? 4 : 1` | `d2_LoadForm` `io_Text` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `sv_MessageBoxMaster:19` |
+| 3 | Box loop | button-yes |  | Box loop | The player presses the yes or OK button. | `result = 1`<br>`close_requested = 1` |  | `sv_MessageBoxMaster:70` |
+| 4 | Box loop | button-no |  | Box loop | The player presses the no or cancel button. | `result = 0`<br>`close_requested = 1` |  | `sv_MessageBoxMaster:65` |
+| 5 | Box loop | right-click |  | Box loop | The player right clicks. The box closes with whatever answer was set so far, normally 0. | `close_requested = 1` |  | `sv_MessageBoxMaster:74` |
+| 6 | Box loop | timeout | `flags & 4` | Box loop | A timed box has been up for 0x1f4 game ticks and closes by itself. | `close_requested = 1` |  | `sv_MessageBoxMaster:80` |
+| 7 | Box loop | timeout |  | Box loop | Time passes on a box without the timeout flag. It stays open. Without flag 4 the elapsed time only moves the gauge. |  |  | `sv_MessageBoxMaster:79` |
+| 8 | Box loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_ClearRadioGroup` `d2_DestroyForm` | `sv_MessageBoxMaster:85` |
+| 9 | Box loop | frame |  | Box loop | A frame passes. The button highlight is updated and a timed box advances its progress bar. |  | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `sv_MessageBoxMaster:58` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunMessageBox(text, flags) | The game calls this function to open the screen. |
+| `enter` | sv_MessageBoxMaster(text, flags) | The game calls this function to open the screen. |
 | `button-yes` | Button action 2 | The player presses the confirming button. |
 | `button-no` | Button action 1 | The player presses the rejecting button. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
@@ -88,11 +88,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMessageBox` | C source | EXACT | GOLDTL `0x00526660` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_MessageBoxMaster` | C source | EXACT | GOLDTL `0x00526660` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 
-- [Message box reentry lock](ui-d2-message-box-active-lock.md): The global d2_RunMsgBoxActiveLock. d2_RunMessageBox sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.
+- [Message box reentry lock](ui-d2-message-box-active-lock.md): The global d2_RunMsgBoxActiveLock. sv_MessageBoxMaster sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.
 
 ## Notes
 

@@ -310,7 +310,7 @@
       "to": "parents",
       "event": "intro-parents",
       "calls": [
-        "d2_OpenMessageBox",
+        "sv_AlertBox",
         "d2_RunParentProfessionSelection"
       ],
       "doc": "The player wants to choose parents.",
@@ -351,7 +351,7 @@
       "to": "resume",
       "event": "parents-back",
       "calls": [
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "again keeps the nonzero player result.",
       "src": "0x0053df25"
@@ -378,7 +378,7 @@
         "again = 0"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "hst_SetHistoryScrollModeFlag",
         "d2_RunChooseMissionDialog"
       ],

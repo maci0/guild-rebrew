@@ -60,7 +60,7 @@ typedef struct Msg {
 
 /* SIZE 0x21c */
 unsigned short gm_RandomMod(int n);
-int gm_QueryEntities(int, int, int, int, int);
+int gm_ff_Objekt(int, int, int, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int ai_SelectRankedCandidates(char* e, int a, int* p, float lo, float hi, unsigned short* out);
 int ai_FindEntityInFavorRange(
@@ -132,7 +132,7 @@ int ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 	if (((ENTITY_SLOT*) e)->f_194.s32 < 4) {
 		return 0;
 	}
-	if (gm_QueryEntities(q->object_list_head.s32, 2, 0, 0x1fc, 6) == 0) {
+	if (gm_ff_Objekt(q->object_list_head.s32, 2, 0, 0x1fc, 6) == 0) {
 		return 0;
 	}
 	h = (int*) ai_PickIdleGraveyardWorker((int) q);
@@ -219,7 +219,7 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 	if ((unsigned int) ((h + 2) * (w + 2)) > ((ENTITY_SLOT*) actor)->f_194.u32) {
 		return 0;
 	}
-	if (!gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x211, 6)) {
+	if (!gm_ff_Objekt(building->object_list_head.s32, 2, 0, 0x211, 6)) {
 		return 0;
 	}
 	if (he_StartHandlungSearch(2, 0, 0x90, 3, building->entity_id.s32)) {
@@ -282,7 +282,7 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 	t = 0;
 	b1->d = 2;
 	b1->c = q->entity_id.s32;
-	if (gm_QueryEntities(q->object_list_head.s32, 2, 0, 0x204, 6) == 0) {
+	if (gm_ff_Objekt(q->object_list_head.s32, 2, 0, 0x204, 6) == 0) {
 		return 0;
 	}
 	h = (int*) ai_PickIdleGraveyardWorker((int) q);
@@ -370,7 +370,7 @@ int ai_PlanDeathPact(int unused, char* actor, char* req, char* out)
 
 	*(int*) (req + 0x10) = 3;
 	*(int*) (req + 0xc) = ((BUILDING_RECORD*) actor)->entity_id.s32;
-	if (!gm_QueryEntities(((BUILDING_RECORD*) actor)->object_list_head.s32, 2, 0, 0x1fb, 6)) {
+	if (!gm_ff_Objekt(((BUILDING_RECORD*) actor)->object_list_head.s32, 2, 0, 0x1fb, 6)) {
 		return 0;
 	}
 	worker = ai_PickIdleGraveyardWorker(actor);
@@ -700,7 +700,7 @@ int ai_RegisterGraveyardMethods(char* e)
 	}
 	d.type = 0x3d;
 	strcpy(d.name, "Graveyard Owner");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartGraveyardOwner;
 	d.run = ai_RunGraveyardOwner;
 	d.flags = 0x1c3;
@@ -752,7 +752,7 @@ int ai_RegisterGraveyardMethods(char* e)
 	}
 	d.type = 0x3e;
 	strcpy(d.name, "Handle Grave");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartHandleGrave;
 	d.run = ai_RunHandleGrave;
 	d.flags = 1;
@@ -804,7 +804,7 @@ int ai_RegisterGraveyardMethods(char* e)
 	}
 	d.type = 0x3f;
 	strcpy(d.name, "Use Seance");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartUseSeance;
 	d.run = ai_RunUseSeance;
 	d.flags = 1;

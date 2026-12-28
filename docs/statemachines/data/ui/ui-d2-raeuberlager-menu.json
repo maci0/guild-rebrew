@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_FindSceneObject(0, 0xc0, 0, ub_GROSSSCHWERT) found the object."
+      "doc": "d3_FindObject(0, 0xc0, 0, ub_GROSSSCHWERT) found the object."
     },
     {
       "name": "ui_flag_200",
@@ -170,8 +170,8 @@
       ],
       "src": "d2_RunRaeuberlagerMenu:22",
       "calls": [
-        "d3_FindSceneObject",
-        "d3_SetSubtreeVisible"
+        "d3_FindObject",
+        "d3_SetObjectTreeVisible"
       ],
       "doc": "The sword object exists in the scene, so it is shown for a level 2 camp and hidden for a level 1 camp."
     },
@@ -180,7 +180,7 @@
       "to": "menu",
       "src": "d2_RunRaeuberlagerMenu:34",
       "calls": [
-        "d3_FindSceneObject"
+        "d3_FindObject"
       ],
       "doc": "The scene has no sword object, so nothing is changed."
     },

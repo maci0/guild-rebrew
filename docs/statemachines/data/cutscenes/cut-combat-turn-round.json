@@ -313,7 +313,7 @@
       ],
       "calls": [
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "0x004e5332",
       "doc": "The answer of the player appears in the text window."
@@ -327,7 +327,7 @@
       ],
       "calls": [
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "0x004e5332",
       "doc": "The answer of the computer character appears in the text window."
@@ -431,7 +431,7 @@
       "event": "all-done",
       "calls": [
         "cut_AreAllPlayersDone",
-        "cut_SetRandSeed"
+        "cut_randseed"
       ],
       "src": "0x004e55ee",
       "doc": "The last answer has arrived and the story goes on."

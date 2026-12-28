@@ -110,7 +110,7 @@
     {
       "id": "runtime",
       "label": "Thread and runtime",
-      "doc": "The server gets its priority, its log and its memory. SetThreadPriority(current, 2), InitializeLogAndErrorHandler(srv_CleanupSockets, 0, 0, 3), m_init(0x7fa6)."
+      "doc": "The server gets its priority, its log and its memory. SetThreadPriority(current, 2), err_Init(srv_CleanupSockets, 0, 0, 3), m_init(0x7fa6)."
     },
     {
       "id": "game-files",
@@ -198,7 +198,7 @@
       "event": "step",
       "calls": [
         "SetThreadPriority",
-        "InitializeLogAndErrorHandler",
+        "err_Init",
         "m_init"
       ],
       "src": "srv_Init:7",

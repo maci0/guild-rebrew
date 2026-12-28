@@ -42,21 +42,21 @@ stateDiagram-v2
 | Not running |  | initial | The route settings dialog is not shown. |  |
 | Dialog loop |  | normal | The player edits a trade route: a five step slider, a two way mode switch, a button that clears the route and a button that closes. Form s_681730. Window 1 shows text 0x42e2, window 2 holds the gauge (range 0 to 4, flags 0x82, five step labels), window 3 the three buttons, window 4 the mode text, redrawn every frame. |  |
 | Commit gauge |  | choice | The dialog is closing and checks whether the player moved the slider. |  |
-| Closed |  | final | The dialog is gone. Changed settings are on their way to the server. d2_DestroyForm and io_ClearInputState. |  |
+| Closed |  | final | The dialog is gone. Changed settings are on their way to the server. d2_DestroyForm and ctr_ClearMouseButtons. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The form is built with the current slider step and the current mode text of the route. | `close_requested = 0`<br>`route_cleared = 0`<br>`toggle_sent = 0`<br>`gauge_sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_CreateButtonRow` `d2_SetElementValue` `d2_SetValueGaugeFlags` `d2_SetValueGaugeStepLabels` | `d2_RunRoutingSettingsDialog:11` |
+| 0 | Not running | enter |  | Dialog loop | The form is built with the current slider step and the current mode text of the route. | `close_requested = 0`<br>`route_cleared = 0`<br>`toggle_sent = 0`<br>`gauge_sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_CreateButtonRow` `d2_SetElementValue` `d2_SetValueGaugeFlags` `d2_SetValueGaugeStepLabels` | `d2_RunRoutingSettingsDialog:11` |
 | 1 | Dialog loop | press-ok |  | Dialog loop | The player is done with the settings. | `close_requested = 1` |  | `d2_RunRoutingSettingsDialog:45` |
 | 2 | Dialog loop | right-click |  | Dialog loop | The player leaves the dialog. Slider changes are still committed. | `close_requested = 1` |  | `d2_RunRoutingSettingsDialog:45` |
 | 3 | Dialog loop | press-clear |  | Dialog loop | All planned stops are discarded and the route starts again from its first point. The close count 2 ends this dialog and then the enclosing trade route editor loop (d2_RunTradeRouteEditor), so the player lands outside the route editor. Frees d2_ActiveRouteListHead, clears the eight radio slots, sets d2_RouteRadioSlotCount to 0 and allocates a new first point from p+0x1c and p+2. | `route_cleared = 1`<br>`close_requested = 2` | `rt_FreeRoutePoints` `d2_ClearRoutePointSlot` `d2_ResetRouteRadioGroup` `rt_AllocRoutePoint` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `d2_RunRoutingSettingsDialog:54` |
 | 4 | Dialog loop | press-toggle |  | Dialog loop | The route mode flips between its two values and the change is sent to the server at once. The code does not name the two modes. | `mode33 = !mode33`<br>`toggle_sent++` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `d2_RunRoutingSettingsDialog:72` |
 | 5 | Dialog loop | frame | `close_requested != 0` | Commit gauge | The dialog was asked to close and goes on to commit the slider. |  |  | `d2_RunRoutingSettingsDialog:43` |
 | 6 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRoutingSettingsDialog:43` |
-| 7 | Commit gauge | automatic | `gauge_changed` | Closed | The player moved the slider, so the new step is sent to the server before the form is destroyed. | `gauge_sent = 1` | `d2_GetControlValue` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `d2_DestroyForm` `io_ClearInputState` | `d2_RunRoutingSettingsDialog:81` |
-| 8 | Commit gauge | automatic |  | Closed | The slider is unchanged, so nothing is sent and the form is destroyed. |  | `d2_DestroyForm` `io_ClearInputState` | `d2_RunRoutingSettingsDialog:89` |
+| 7 | Commit gauge | automatic | `gauge_changed` | Closed | The player moved the slider, so the new step is sent to the server before the form is destroyed. | `gauge_sent = 1` | `d2_GetControlValue` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `d2_DestroyForm` `ctr_ClearMouseButtons` | `d2_RunRoutingSettingsDialog:81` |
+| 8 | Commit gauge | automatic |  | Closed | The slider is unchanged, so nothing is sent and the form is destroyed. |  | `d2_DestroyForm` `ctr_ClearMouseButtons` | `d2_RunRoutingSettingsDialog:89` |
 
 ## Events
 

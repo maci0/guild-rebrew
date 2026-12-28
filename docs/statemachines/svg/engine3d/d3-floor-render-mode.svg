@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" role="img" aria-labelledby="t d" data-machine="d3-floor-render-mode" data-key="96db222dd36a" data-body="0 74 420 286">
-<title id="t">GOLD floor render mode switch</title><desc id="d">The low nibble of the floor's chunkRenderModeFlags is the render mode. d3_SetFloorRenderMode rebuilds the floor geometry buffers only when the requested mode differs.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" role="img" aria-labelledby="t d" data-machine="d3-floor-render-mode" data-key="3eddaa8f99cf" data-body="0 74 420 286">
+<title id="t">GOLD floor render mode switch</title><desc id="d">The low nibble of the floor's chunkRenderModeFlags is the render mode. d3fl_ChangeLOD rebuilds the floor geometry buffers only when the requested mode differs.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

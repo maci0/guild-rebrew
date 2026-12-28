@@ -130,7 +130,7 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_LoadForm",
         "d2_AddWindowValueGauge",
         "d2_RenderAndPresentFrame",
@@ -151,7 +151,7 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_LoadForm",
         "d2_SetForm",
         "d2_AddWindowValueGauge",
@@ -172,7 +172,7 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_LoadForm",
         "d2_AddWindowValueGauge",
         "d2_RenderAndPresentFrame",
@@ -193,7 +193,7 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_LoadForm",
         "d2_SetForm",
         "d2_AddWindowValueGauge",
@@ -255,7 +255,7 @@
       "event": "status",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The status window is cleared and the network load message is written into it.",
@@ -267,7 +267,7 @@
       "event": "status",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_RenderAndPresentFrame"
       ],
       "doc": "d2_ShowNetworkLoadStatus does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",
@@ -285,7 +285,7 @@
         "d2_StartScreenFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again.",
       "src": "main_FadeOutToBlack:23"
@@ -299,7 +299,7 @@
         "d2_StartScreenFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1.",
       "src": "main_FadeOutToBlack:23"
@@ -313,7 +313,7 @@
         "d2_StartScreenFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "A second fade without a new loading screen destroys the stale handle again; nothing resets it.",
       "src": "main_FadeOutToBlack:23"

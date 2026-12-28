@@ -180,7 +180,7 @@
       "to": "rest",
       "event": "step",
       "calls": [
-        "d3_InterpolateSceneFog"
+        "d3_SetFogSet"
       ],
       "src": "0x004e2db4",
       "doc": "The picture has vanished in the fog."
@@ -190,7 +190,7 @@
       "to": "bell",
       "event": "step",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "0x004e2dda",
       "doc": "The silence ends."
@@ -200,7 +200,7 @@
       "to": "bell",
       "event": "right-click",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "0x004e2c62",
       "doc": "The player skips the scene."
@@ -210,7 +210,7 @@
       "to": "bell",
       "event": "right-click",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "0x004e2cf1",
       "doc": "The player skips the scene."
@@ -220,7 +220,7 @@
       "to": "rest",
       "event": "right-click",
       "calls": [
-        "d3_InterpolateSceneFog"
+        "d3_SetFogSet"
       ],
       "src": "0x004e2d13",
       "doc": "The player cuts the rising fog short."
@@ -230,7 +230,7 @@
       "to": "bell",
       "event": "right-click",
       "calls": [
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "src": "0x004e2dc2",
       "doc": "The player cuts the silence short."

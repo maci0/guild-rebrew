@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Available | frame | `installed` | Installed | The room now exists in the building, so the row is marked as installed. | `enabled = 0` | `gm_QueryEntities` `d2_SetLabelText` | `0x005c3034` |
+| 0 | Available | frame | `installed` | Installed | The room now exists in the building, so the row is marked as installed. | `enabled = 0` | `gm_ff_Objekt` `d2_SetLabelText` | `0x005c3034` |
 | 1 | Available | frame | `action_running` | In progress | A build order for this room is running, so the row turns into a progress display. | `enabled = 0` | `d2_SetLabelText` `gm_GetElapsedMinutes` | `0x005c2f6e` |
-| 2 | In progress | frame | `installed` | Installed | Construction finished and the room now exists in the building. |  | `gm_QueryEntities` `d2_SetLabelText` | `0x005c3034` |
+| 2 | In progress | frame | `installed` | Installed | Construction finished and the room now exists in the building. |  | `gm_ff_Objekt` `d2_SetLabelText` | `0x005c3034` |
 | 3 | In progress | frame | `action_running` | In progress | Construction continues and the progress bar grows. The gauge value is updated. |  | `gm_GetElapsedMinutes` | `0x005c2fd2` |
 
 ## Events
@@ -56,7 +56,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `action_running` | input | bool | 0 |  | An action record of type 0x1f for this building has word +0xb0 equal to the room type. |
-| `installed` | input | bool | 0 |  | gm_QueryEntities(building+0x5d, 1, 0, room type) is nonzero. |
+| `installed` | input | bool | 0 |  | gm_ff_Objekt(building+0x5d, 1, 0, room type) is nonzero. |
 | `enabled` | output | bool | 1 |  | Control field +0x5c of the row button. |
 
 ## Sources

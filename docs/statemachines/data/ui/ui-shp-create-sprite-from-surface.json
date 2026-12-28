@@ -66,7 +66,7 @@
         "0": "none",
         "1": "shp_GrabBit24",
         "2": "shp_EncodeSpriteBlock",
-        "3": "d2_GrabBit8",
+        "3": "shp_GrabBit8",
         "4": "shp_GrabBit24NoRS",
         "5": "shp_GrabBit16"
       },
@@ -178,10 +178,10 @@
         "kind = 0"
       ],
       "calls": [
-        "d2_GrabBit8"
+        "shp_GrabBit8"
       ],
       "src": "shp_CreateSpriteFromSurface:26",
-      "doc": "Alpha, 8 bit: d2_GrabBit8, kind 0."
+      "doc": "Alpha, 8 bit: shp_GrabBit8, kind 0."
     },
     {
       "from": "pick",

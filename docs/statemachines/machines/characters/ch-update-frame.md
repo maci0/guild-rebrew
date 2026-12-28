@@ -73,27 +73,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between passes | update | `!update_enabled` | Between passes | All persons stand still, because character updates are switched off. ch_UpdateTime is stamped and ch_FootstepVoicesThisFrame reset before the test. | `ret = 0` |  | `ch_Update:15` |
-| 1 | Between passes | update |  | Slot check | Backs up the path grid and the render context grid when their cached scene differs from d3_ActiveScene. |  | `ch_BackupGrid` | `ch_Update:18` |
+| 0 | Between passes | update | `!update_enabled` | Between passes | All persons stand still, because character updates are switched off. ch_Timer is stamped and ch_FootstepVoicesThisFrame reset before the test. | `ret = 0` |  | `ch_Update:15` |
+| 1 | Between passes | update |  | Slot check | Backs up the path grid and the render context grid when their cached scene differs from d3_ActiveScene. |  | `ch_BackupSupermap` | `ch_Update:18` |
 | 2 | Slot check | next | `!slot_used \|\| paused` | Next slot | Empty slots and paused characters are skipped. |  |  | `ch_Update:31` |
 | 3 | Slot check | next |  | Animation morph check | A live character starts its frame with the animation and morph check. |  | `ch_CheckAniMorph` | `ch_Update:35` |
-| 4 | Animation morph check | next | `has_action && noise_attached && cur_anim` | Run head action | The idle noise animation is removed before the action runs. | `noise_attached = 0`<br>`cur_anim = 0` | `d3_RemoveObjectAnimation` `ch_ExecuteAction` | `ch_Update:37` |
-| 5 | Animation morph check | next | `has_action` | Run head action | The character has a queued action, so its handler runs. |  | `ch_ExecuteAction` | `ch_Update:45` |
-| 6 | Animation morph check | next | `in_active_scene && !avoid_blocked` | Idle avoidance | An idle character in the visible scene is checked for standing too close to others. |  |  | `ch_Update:48` |
-| 7 | Animation morph check | next |  | Attached model follow | An idle character outside the visible scene, or one that is in an animation event, sits, is hidden, carries a model or has flag 0x8000, gets no crowd check, and its debug walk marker is cleared. | `debug_flag8 = 0` |  | `ch_Update:60` |
-| 8 | Run head action | next |  | Attached model follow | The action handler returned and the pass goes on with the carried object. |  |  | `ch_Update:62` |
-| 9 | Idle avoidance | next | `nearby && cell_found` | Attached model follow | Other characters stand too close, so the idle character gets a short walk to a free cell nearby. | `avoid_walk_queued = 1` | `ch_FindNearbyCharacters` `ch_SelectNearbyPosition` `d3sm_3D2SuperMap` `ch_CreateAction` | `ch_Update:55` |
-| 10 | Idle avoidance | next |  | Attached model follow | Nobody is too close or no free cell was found, so the character stays where it is. |  | `ch_FindNearbyCharacters` `ch_SelectNearbyPosition` `d3sm_3D2SuperMap` | `ch_Update:51` |
-| 11 | Attached model follow | next | `has_attached` | Low poly switch | The character carries an object, which is moved along with it. |  | `ch_UpdateAttachedModelPosition` | `ch_Update:63` |
-| 12 | Attached model follow | next |  | Low poly switch | The character carries nothing. |  |  | `ch_Update:62` |
-| 13 | Low poly switch | next | `has_lowpoly` | Idle noise animation | The character has a simple model, so the detail switch is evaluated. |  | `ch_Updatelowpoly` | `ch_Update:66` |
-| 14 | Low poly switch | next |  | Idle noise animation | The character has no simple model. |  |  | `ch_Update:65` |
-| 15 | Idle noise animation | next |  | Universe consistency check | The idle animation step runs and the pass goes on to the debug check. |  | `ch_AttachAni` | `ch_Update:68` |
-| 16 | Universe consistency check | next | `!universe_ok` | Next slot | Reports "ch_Update(): invalid c->universe!". |  | `ReportMessage` | `ch_Update:98` |
-| 17 | Universe consistency check | next |  | Next slot | The debug check is done and the pass leaves this character. |  |  | `ch_Update:97` |
+| 4 | Animation morph check | next | `has_action && noise_attached && cur_anim` | Run head action | The idle noise animation is removed before the action runs. | `noise_attached = 0`<br>`cur_anim = 0` | `d3a_Detach` `ch_UpdateAction` | `ch_Update:37` |
+| 5 | Animation morph check | next | `has_action` | Run head action | The character has a queued action, so its handler runs. |  | `ch_UpdateAction` | `ch_Update:42` |
+| 6 | Animation morph check | next | `in_active_scene && !avoid_blocked` | Idle avoidance | An idle character in the visible scene is checked for standing too close to others. |  |  | `ch_Update:45` |
+| 7 | Animation morph check | next |  | Attached model follow | An idle character outside the visible scene, or one that is in an animation event, sits, is hidden, carries a model or has flag 0x8000, gets no crowd check, and its debug walk marker is cleared. | `debug_flag8 = 0` |  | `ch_Update:57` |
+| 8 | Run head action | next |  | Attached model follow | The action handler returned and the pass goes on with the carried object. |  |  | `ch_Update:59` |
+| 9 | Idle avoidance | next | `nearby && cell_found` | Attached model follow | Other characters stand too close, so the idle character gets a short walk to a free cell nearby. | `avoid_walk_queued = 1` | `ch_CheckForSamePosition` `ch_GetNextPosition` `d3sm_3D2SuperMap` `ch_Action` | `ch_Update:52` |
+| 10 | Idle avoidance | next |  | Attached model follow | Nobody is too close or no free cell was found, so the character stays where it is. |  | `ch_CheckForSamePosition` `ch_GetNextPosition` `d3sm_3D2SuperMap` | `ch_Update:48` |
+| 11 | Attached model follow | next | `has_attached` | Low poly switch | The character carries an object, which is moved along with it. |  | `ch_UpdateTransport` | `ch_Update:60` |
+| 12 | Attached model follow | next |  | Low poly switch | The character carries nothing. |  |  | `ch_Update:59` |
+| 13 | Low poly switch | next | `has_lowpoly` | Idle noise animation | The character has a simple model, so the detail switch is evaluated. |  | `ch_Updatelowpoly` | `ch_Update:63` |
+| 14 | Low poly switch | next |  | Idle noise animation | The character has no simple model. |  |  | `ch_Update:62` |
+| 15 | Idle noise animation | next |  | Universe consistency check | The idle animation step runs and the pass goes on to the debug check. |  | `ch_AttachAni` | `ch_Update:65` |
+| 16 | Universe consistency check | next | `!universe_ok` | Next slot | Reports "ch_Update(): invalid c->universe!". |  | `err_Inform` | `ch_Update:95` |
+| 17 | Universe consistency check | next |  | Next slot | The debug check is done and the pass leaves this character. |  |  | `ch_Update:94` |
 | 18 | Next slot | next | `more_slots` | Slot check | More character slots remain in this pass. |  |  | `ch_Update:30` |
-| 19 | Next slot | next |  | Global fade slots | All slots were visited, so the pass ends with the global fades. |  | `ch_UpdateFades` | `ch_Update:101` |
-| 20 | Global fade slots | next |  | Between passes | Every person has been moved for this frame. ch_LastUpdateTime is stamped and the function returns 1. | `ret = 1` |  | `ch_Update:103` |
+| 19 | Next slot | next |  | Global fade slots | All slots were visited, so the pass ends with the global fades. |  | `ch_HandleFades` | `ch_Update:98` |
+| 20 | Global fade slots | next |  | Between passes | Every person has been moved for this frame. ch_LastUpdateTime is stamped and the function returns 1. | `ret = 1` |  | `ch_Update:100` |
 
 ## Events
 
@@ -108,13 +108,13 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `update_enabled` | input | bool | 1 |  | ch_SkipUpdateFlag. The pass only runs while it is nonzero, despite the name. |
 | `slot_used` | input | bool | 1 |  | Slot pointer is not null. |
-| `paused` | input | bool | 0 |  | Flag 0x4 of the character flag word (+0x8c), set by ch_SetAnimationPaused. |
+| `paused` | input | bool | 0 |  | Flag 0x4 of the character flag word (+0x8c), set by ch_PauseCharacter. |
 | `has_action` | input | bool | 0 |  | Head of the action queue (+0x128) is not null. Sampled before ch_CheckAniMorph. |
 | `noise_attached` | input | bool | 0 |  | Flag 0x2000 (+0x8d bit 0x20): an idle noise animation is attached. |
 | `cur_anim` | input | bool | 0 |  | Current animation slot (+0x70) is not null. |
 | `in_active_scene` | input | bool | 1 |  | Character scene (+0x88) equals d3_ActiveScene. |
 | `avoid_blocked` | input | bool | 0 |  | Any of flags 0x2, 0x10, 0x20 or 0x8000 is set, or a model is attached (+0x124). |
-| `nearby` | input | bool | 0 |  | ch_FindNearbyCharacters found a character within 20 units. |
+| `nearby` | input | bool | 0 |  | ch_CheckForSamePosition found a character within 20 units. |
 | `cell_found` | input | bool | 1 |  | d3sm_3D2SuperMap mapped the chosen nearby position to a grid cell. |
 | `has_attached` | input | bool | 0 |  | Attached model record (+0x124) is not null. |
 | `has_lowpoly` | input | bool | 0 |  | Low poly model (+0x22c) is not null. |
@@ -128,13 +128,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Update` | C source | EXACT | GOLDTL `0x00405e20` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Update` | C source | EXACT | GOLDTL `0x00405e20` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Sub-machines
 
-- [Animation slots and morph transitions](ch-ani-morph.md): A character has three animation slots: the current clip (+0x70), the morph clip that blends between two clips (+0x7c) and the pending animation stream (+0x80). ch_CheckAniMorph runs once per ch_Update pass and moves a pending stream through a morph into the current slot. ch_FinishAni starts a morph back to the standing pose.
-- [Attached model follow (cart)](ch-attached-model-follow.md): A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateAttachedModelPosition moves the model behind it at a distance of 70 units and eases its height to the ground.
-- [Global fade slots](ch-fade-slots.md): ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_UpdateFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.
+- [Animation slots and morph transitions](ch-ani-morph.md): A character has three animation slots: the current clip (+0x70), the morph clip that blends between two clips (+0x7c) and the pending animation stream (+0x80). ch_CheckAniMorph runs once per ch_Update pass and moves a pending stream through a morph into the current slot. ch_CreateMorph starts a morph back to the standing pose.
+- [Attached model follow (cart)](ch-attached-model-follow.md): A character can pull an attached model, referenced by the record at +0x124, which caches the character's last position. Whenever the character left that position, ch_UpdateTransport moves the model behind it at a distance of 70 units and eases its height to the ground.
+- [Global fade slots](ch-fade-slots.md): ch_FadeInfo holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.
 - [Idle noise animation](ch-idle-noise-animation.md): ch_Update plays a looping idle animation on a character without action or animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.
 - [Low poly model switch](ch-lowpoly-switch.md): A character can carry a second, low poly model (+0x22c). ch_Updatelowpoly decides on every call which of the two models is shown: by the global low poly mode, the force flag, the camera distance in the city and whether the character is in the rendered sector.
 

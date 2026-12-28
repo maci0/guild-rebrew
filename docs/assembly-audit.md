@@ -11,6 +11,11 @@ Positive native evidence can support original assembly at a specific site.
 Actual alignment bytes can support padding. A failed C search, byte match,
 blocker or `REBREW_ALLOW_NAKED` define establishes neither.
 
+An earlier `.asm` filename establishes that build's source provenance.
+Confirm the corresponding instruction sites in each later edition before
+recording a target receipt. Keep the historical label and file in the evidence.
+See the [Gold sprite comparisons](handwritten-asm.md#gold-directdraw-rle-blitters).
+
 Review source/context freshness and each target independently. Gold evidence does
 not exempt GoldTL. Matching source hashes confirm unchanged source text,
 not a receipt's reasoning or other inputs.

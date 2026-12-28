@@ -1,21 +1,21 @@
 {
   "id": "net-connect-tcp",
-  "title": "nt_ConnectTcp connect sequence",
+  "title": "nt_InitTCP connect sequence",
   "level": 3,
   "parent": "net-client-connection",
   "subsystem": "network",
   "kind": "sequence",
   "summary": "Opens the non blocking TCP socket to the server: reset state, start winsock, create the socket, set five options, resolve the host, start the connect and wait for it with up to 16 select calls of 500 ms.",
-  "stateVar": "position in nt_ConnectTcp; select_poll_count (local)",
+  "stateVar": "position in nt_InitTCP; select_poll_count (local)",
   "sources": [
     {
-      "function": "nt_ConnectTcp",
+      "function": "nt_InitTCP",
       "module": "GOLDTL",
       "va": "0x00420db0",
       "basis": "source"
     },
     {
-      "function": "nt_ConnectTcp",
+      "function": "nt_InitTCP",
       "module": "GOLD",
       "va": "0x00424990",
       "basis": "source"
@@ -170,20 +170,20 @@
         "ret = -1"
       ],
       "calls": [
-        "nt_ResetPacketStats"
+        "nt_ClearTraffic"
       ],
       "doc": "No server is wanted, so nothing is opened.",
-      "src": "nt_ConnectTcp:24"
+      "src": "nt_InitTCP:24"
     },
     {
       "from": "reset",
       "to": "socket",
       "event": "step",
       "calls": [
-        "nt_ResetPacketStats"
+        "nt_ClearTraffic"
       ],
       "doc": "A server name was given and the network start up begins.",
-      "src": "nt_ConnectTcp:27"
+      "src": "nt_InitTCP:27"
     },
     {
       "from": "socket",
@@ -195,7 +195,7 @@
         "socket"
       ],
       "doc": "A TCP socket exists and gets its options next.",
-      "src": "nt_ConnectTcp:29"
+      "src": "nt_InitTCP:29"
     },
     {
       "from": "socket",
@@ -208,7 +208,7 @@
         "WSACleanup"
       ],
       "doc": "No socket could be created. Only WSACleanup runs on this path.",
-      "src": "nt_ConnectTcp:31"
+      "src": "nt_InitTCP:31"
     },
     {
       "from": "options",
@@ -220,7 +220,7 @@
         "ioctlsocket"
       ],
       "doc": "All five settings were accepted.",
-      "src": "nt_ConnectTcp:34"
+      "src": "nt_InitTCP:34"
     },
     {
       "from": "options",
@@ -235,7 +235,7 @@
         "WSACleanup"
       ],
       "doc": "One setting was refused, so the attempt is abandoned without a log line.",
-      "src": "nt_ConnectTcp:35"
+      "src": "nt_InitTCP:35"
     },
     {
       "from": "resolve",
@@ -248,7 +248,7 @@
         "htons"
       ],
       "doc": "The server address is known.",
-      "src": "nt_ConnectTcp:54"
+      "src": "nt_InitTCP:54"
     },
     {
       "from": "resolve",
@@ -263,7 +263,7 @@
         "WSACleanup"
       ],
       "doc": "The server's name leads to no address, so the player cannot connect.",
-      "src": "nt_ConnectTcp:58"
+      "src": "nt_InitTCP:58"
     },
     {
       "from": "connect",
@@ -280,7 +280,7 @@
         "WSACleanup"
       ],
       "doc": "The connect was refused outright and the winsock error text is logged.",
-      "src": "nt_ConnectTcp:66"
+      "src": "nt_InitTCP:66"
     },
     {
       "from": "connect",
@@ -293,7 +293,7 @@
         "connect"
       ],
       "doc": "The connect is under way and the client starts waiting for it.",
-      "src": "nt_ConnectTcp:70"
+      "src": "nt_InitTCP:70"
     },
     {
       "from": "poll",
@@ -307,7 +307,7 @@
         "getsockopt"
       ],
       "doc": "The socket became writable, which means the server accepted the connection.",
-      "src": "nt_ConnectTcp:87"
+      "src": "nt_InitTCP:87"
     },
     {
       "from": "poll",
@@ -324,7 +324,7 @@
         "WSACleanup"
       ],
       "doc": "The wait itself failed and the winsock error text is logged.",
-      "src": "nt_ConnectTcp:78"
+      "src": "nt_InitTCP:78"
     },
     {
       "from": "poll",
@@ -335,7 +335,7 @@
         "polls++"
       ],
       "doc": "Half a second passed without an answer and the client waits again.",
-      "src": "nt_ConnectTcp:81"
+      "src": "nt_InitTCP:81"
     },
     {
       "from": "poll",
@@ -352,12 +352,12 @@
         "WSACleanup"
       ],
       "doc": "The server did not answer within 16 rounds, so the client gives up.",
-      "src": "nt_ConnectTcp:85"
+      "src": "nt_InitTCP:85"
     }
   ],
   "notes": [
-    "The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp:71).",
+    "The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_InitTCP:71).",
     "net.c holds one body for all four clients: GOLD 0x00424990, GOLDDE 0x00424990, GOLDTL 0x00420db0 and GOLDDETL 0x0041dc80.",
-    "The server build's nt_Connect (nt_Connect:1) writes the wait as a for loop of the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. The linker discards that code."
+    "The server-only nt_InitTCP in net.c uses a for loop for the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. The linker discards that body."
   ]
 }

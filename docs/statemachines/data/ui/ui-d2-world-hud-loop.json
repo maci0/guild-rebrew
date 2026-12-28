@@ -161,13 +161,13 @@
       "calls": [
         "gm_GetSeason",
         "d3_ResetWorldSceneState",
-        "d3_BuildFloorGeometry",
+        "d3fl_CalcDivision",
         "d2_ChooseWappen",
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",
         "d3_SnapCameraToEntity",
         "snd_PlayMarketAmbient",
-        "tb_SetCallbackPaused"
+        "tb_PauseFunction"
       ],
       "src": "d2_RunWorldHudLoop:16",
       "doc": "The player arrives in the town view. Ambient sound starts and the game clock runs."
@@ -322,7 +322,7 @@
         "d2_SetMouseTooltip",
         "d2_ShowStatusBanner",
         "sv_ResetSelectionState",
-        "io_SetMouseCursorPos",
+        "ctr_SetMouse",
         "main_RunFrameLoop"
       ],
       "src": "d2_RunWorldHudLoop:194",

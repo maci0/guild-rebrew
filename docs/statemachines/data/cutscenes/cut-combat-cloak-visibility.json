@@ -78,7 +78,7 @@
       "calls": [
         "gm_GetEquippedCombatGear",
         "gm_GetEntityControlMask",
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "d3_ChangeObjectTransparency"
       ],
       "src": "0x004d017b",
@@ -94,7 +94,7 @@
         "gm_GetEntityControlMask",
         "gm_EntitiesDifferByOwnerPtr",
         "gm_CalcEntityFlatDistance",
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "d3_ChangeObjectTransparency"
       ],
       "src": "0x004d02b7",
@@ -110,7 +110,7 @@
         "gm_GetEntityControlMask",
         "gm_EntitiesDifferByOwnerPtr",
         "gm_CalcEntityFlatDistance",
-        "d3_SetSubtreeVisible"
+        "d3_SetObjectTreeVisible"
       ],
       "src": "0x004d0251",
       "doc": "Nobody is near, so he stays unseen."

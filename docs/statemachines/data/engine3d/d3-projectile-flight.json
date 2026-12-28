@@ -165,33 +165,33 @@
       ],
       "calls": [
         "d3_TraceTerrainSegment",
-        "d3_CreateSceneModelObject",
-        "d3_SetNodePosition"
+        "d3_CreateObject",
+        "d3_SetObjectPosition"
       ],
       "returns": "1",
       "doc": "The ball catches up with the game clock: the step function runs one integration substep under gravity and drag for every tick from +0x60 to gm_GameTicks (0x006b7fac), stopping early at a terrain hit, so one call can move the ball many steps or none. The model is then placed at the new position.",
-      "src": "d3_UpdateCannonProjectiles:83"
+      "src": "d3_UpdateCannonProjectiles:79"
     },
     {
       "from": "lost",
       "to": "idle",
       "event": "collect",
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "The ball model is removed and the owner's shot record is marked -1 (no target reached) before its callback runs.",
-      "src": "d3_UpdateCannonProjectiles:102"
+      "src": "d3_UpdateCannonProjectiles:98"
     },
     {
       "from": "impact",
       "to": "idle",
       "event": "collect",
       "calls": [
-        "d3_DestroyObject",
+        "d3_KillObject",
         "gm_ApplyCannonImpact"
       ],
       "doc": "The ball model is removed and gm_ApplyCannonImpact deals the damage at the impact point; then the owner's callback is told which ball landed.",
-      "src": "d3_UpdateCannonProjectiles:125"
+      "src": "d3_UpdateCannonProjectiles:121"
     }
   ],
   "notes": [

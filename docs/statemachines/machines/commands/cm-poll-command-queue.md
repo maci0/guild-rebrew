@@ -45,7 +45,7 @@ stateDiagram-v2
 | 0 | Idle | poll | `!online` | Idle | Single player has no socket to read. | `ret = 0` |  | `cm_PollCommandQueue:4` |
 | 1 | Idle | poll |  | Receive loop | Multiplayer: ask the socket for data. |  | `nt_Recv` | `cm_PollCommandQueue:6` |
 | 2 | Receive loop | automatic | `ready == 0` | Idle | No further complete packet is available right now. Also the loop exit at cm_PollCommandQueue:19. | `ret = 0` |  | `cm_PollCommandQueue:9` |
-| 3 | Receive loop | automatic | `!free_nodes` | No free command node, returns 1 | A packet arrived and could not be stored because the command memory is used up. | `polled++`<br>`ret = 1` | `cm_EnqueueCommand` `nt_CloseClientConnection` | `cm_PollCommandQueue:15` |
+| 3 | Receive loop | automatic | `!free_nodes` | No free command node, returns 1 | A packet arrived and could not be stored because the command memory is used up. | `polled++`<br>`ret = 1` | `cm_EnqueueCommand` `nt_Exit` | `cm_PollCommandQueue:15` |
 | 4 | Receive loop | automatic |  | Receive loop | A complete packet is put at the end of the execute queue and the next one is requested. | `polled++`<br>`ready--` | `cm_EnqueueCommand` `nt_Recv` | `cm_PollCommandQueue:14` |
 | 5 | No free command node, returns 1 | return |  | Idle | The caller is told about the failure. |  |  | `cm_PollCommandQueue:15` |
 

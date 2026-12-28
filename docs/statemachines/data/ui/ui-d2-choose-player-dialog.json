@@ -170,7 +170,7 @@
       "event": "key-enter",
       "calls": [
         "d2_GetControlValue",
-        "d2_SelectControl"
+        "io_SetCurrentInput"
       ],
       "doc": "The player confirms the first name and goes on to the family name. The edit text is copied to d2_PlayerFirstName and the scancode is cleared.",
       "src": "0x0053d8d0"

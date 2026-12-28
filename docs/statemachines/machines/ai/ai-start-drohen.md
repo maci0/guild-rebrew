@@ -65,8 +65,8 @@ stateDiagram-v2
 | 4 | a2 == 0? | automatic |  | Residence and object 0x15? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartDrohen:14` |
 | 5 | Residence and object 0x15? | automatic | `!has_home && !kind3` | Delegate to sub-method | Request {type 5, a 4, b 1} with request code 1: get a residence. |  |  | `ai_StartDrohen:22` |
 | 6 | Residence and object 0x15? | automatic | `kind3 && !flag_4` | Rejected (returns 0) | A character of kind 3 cannot threaten anyone without mask 4 at +0x1e8, which stands in for a residence with object 0x15. See ai_StartDrohen:29,34. | returns `0` |  | `ai_StartDrohen:30` |
-| 7 | Residence and object 0x15? | automatic | `has_home && !kind3 && !has_0x15` | Delegate to sub-method | Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1}, request code 1. |  | `gm_QueryEntities` | `ai_StartDrohen:49` |
-| 8 | Residence and object 0x15? | automatic |  | Target chosen? | The actor is equipped and chooses a victim. |  | `gm_QueryEntities` | `ai_StartDrohen:58` |
+| 7 | Residence and object 0x15? | automatic | `has_home && !kind3 && !has_0x15` | Delegate to sub-method | Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1}, request code 1. |  | `gm_ff_Objekt` | `ai_StartDrohen:49` |
+| 8 | Residence and object 0x15? | automatic |  | Target chosen? | The actor is equipped and chooses a victim. |  | `gm_ff_Objekt` | `ai_StartDrohen:58` |
 | 9 | Target chosen? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_SelectDrohenTarget` | `ai_StartDrohen:59` |
 | 10 | Target chosen? | automatic | `roll_ok` | Selected (returns 0x28 or sub-method id) | The skill roll succeeds, so the threat itself is selected. | `ret = 0x28`<br>returns `0x28` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `ai_SelectDrohenTarget` | `ai_StartDrohen:66` |
 | 11 | Target chosen? | automatic |  | Delegate to sub-method | Request {type 4, a 3, b 1, f 0.0} with request code 0. |  | `ai_SelectDrohenTarget` `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `ai_StartDrohen:74` |

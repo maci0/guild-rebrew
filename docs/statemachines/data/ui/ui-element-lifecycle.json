@@ -209,7 +209,7 @@
         "released = kind"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Kind 0x43 owns a heap block in its data field, which is freed.",
       "src": "GOLD.d2_DestroyElement:17"
@@ -262,7 +262,7 @@
         "released = kind"
       ],
       "calls": [
-        "d2_ReleaseSurface"
+        "gfx_KillSurface"
       ],
       "doc": "The slider's own surface is destroyed.",
       "src": "GOLD.d2_DestroyElement:39"
@@ -288,7 +288,7 @@
         "released = kind"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Kind 0x47 owns a buffer, which is freed.",
       "src": "GOLD.d2_DestroyElement:47"

@@ -1,10 +1,10 @@
-# gm_QueryEntities object query iterator
+# gm_ff_Objekt object query iterator
 
 Generated from [`data/game-core/gm-objekt-query-iterator.json`](../../data/game-core/gm-objekt-query-iterator.json). Do not edit.
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md)
 
-One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_NextEntityQueryMatch each further one. A new start overwrites a running query, so queries cannot nest.
+One global iterator over object records. gm_ff_Objekt resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_fn_Objekt each further one. A new start overwrites a running query, so queries cannot nest.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-objekt-query-iterator)
 
@@ -14,7 +14,7 @@ One global iterator over object records. gm_QueryEntities resets the filter glob
 
 Reviewed: a second reader compared every transition with the code.
 
-![gm_QueryEntities object query iterator](../../svg/game-core/gm-objekt-query-iterator.svg)
+![gm_ff_Objekt object query iterator](../../svg/game-core/gm-objekt-query-iterator.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -44,7 +44,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No query |  | initial | No object search has run yet. gm_QueryCursor is 0 after program start. |  |
-| Filters set, first step pending |  | choice | The search conditions are set and the first object is about to be tested. gm_QueryActive = 1, visited count 0, traversal depth 0. | [gm_QueryEntities filter tag dispatcher](gm-objekt-query-filter-args.md) |
+| Filters set, first step pending |  | choice | The search conditions are set and the first object is about to be tested. gm_QueryActive = 1, visited count 0, traversal depth 0. | [gm_ff_Objekt filter tag dispatcher](gm-objekt-query-filter-args.md) |
 | Armed on old cursor |  | normal | Start with an empty list returns 0 before the cursor is written. gm_QueryActive stays 1 and the cursor keeps the value of the previous query. |  |
 | Match returned |  | normal | The cursor already points past the returned record. | [Object query traversal stack](gm-objekt-query-traversal.md) |
 | End of walk |  | normal | Cursor is 0 (list walk) or the visited count reached gm_ActiveObjectCount (array walk). |  |
@@ -53,25 +53,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start | `!has_table` | No query | Nothing is written. Shown as idle for simplicity. | `ret = 0` |  | `SERVER.gm_QueryEntities:8` |
-| 1 | any state | start | `scan_array && children` | Armed on old cursor | Logs 'gm_ff_Objekt: Invalid Combination of Flags'. Filters are already reset. | `active = 1`<br>`ret = 0` |  | `SERVER.gm_QueryEntities:65` |
-| 2 | any state | start | `list_empty && !scan_array` | Armed on old cursor | The container is empty, so there is nothing to find. The old cursor is left in place, which is a quirk of the code. | `active = 1`<br>`ret = 0` |  | `SERVER.gm_QueryEntities:79` |
-| 3 | any state | start |  | Filters set, first step pending | With tag 7 the cursor is the base of lpObjekteINST. | `active = 1` |  | `SERVER.gm_QueryEntities:83` |
-| 4 | Filters set, first step pending | automatic | `more` | Match returned | The first object that passes the filters is handed to the caller. | `active = 0`<br>`ret = 1` | `gm_NextEntityQueryMatch` | `SERVER.gm_QueryEntities:84` |
-| 5 | Filters set, first step pending | automatic | `!more` | End of walk | Nothing in the container passes the filters. | `active = 0`<br>`ret = 0` | `gm_NextEntityQueryMatch` | `SERVER.gm_QueryEntities:84` |
-| 6 | Armed on old cursor | next | `more` | Match returned | Continues from the previous query's cursor with the new filters. | `active = 0`<br>`ret = 1` |  | `gm_NextEntityQueryMatch:14` |
-| 7 | Armed on old cursor | next | `!more` | End of walk | Nothing passes the filters from the old position on. | `active = 0`<br>`ret = 0` |  | `gm_NextEntityQueryMatch:11` |
-| 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `gm_NextEntityQueryMatch:22` |
-| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `gm_NextEntityQueryMatch:114` |
-| 10 | End of walk | next |  | End of walk | The search is over and finds no further object. | `ret = 0` |  | `gm_NextEntityQueryMatch:11` |
-| 11 | No query | next |  | No query | No lookup is running, so there is nothing to return. | `ret = 0` |  | `gm_NextEntityQueryMatch:11` |
+| 0 | any state | start | `!has_table` | No query | Nothing is written. Shown as idle for simplicity. | `ret = 0` |  | `SERVER.gm_ff_Objekt:8` |
+| 1 | any state | start | `scan_array && children` | Armed on old cursor | Logs 'gm_ff_Objekt: Invalid Combination of Flags'. Filters are already reset. | `active = 1`<br>`ret = 0` |  | `SERVER.gm_ff_Objekt:65` |
+| 2 | any state | start | `list_empty && !scan_array` | Armed on old cursor | The container is empty, so there is nothing to find. The old cursor is left in place, which is a quirk of the code. | `active = 1`<br>`ret = 0` |  | `SERVER.gm_ff_Objekt:79` |
+| 3 | any state | start |  | Filters set, first step pending | With tag 7 the cursor is the base of lpObjekteINST. | `active = 1` |  | `SERVER.gm_ff_Objekt:83` |
+| 4 | Filters set, first step pending | automatic | `more` | Match returned | The first object that passes the filters is handed to the caller. | `active = 0`<br>`ret = 1` | `gm_fn_Objekt` | `SERVER.gm_ff_Objekt:84` |
+| 5 | Filters set, first step pending | automatic | `!more` | End of walk | Nothing in the container passes the filters. | `active = 0`<br>`ret = 0` | `gm_fn_Objekt` | `SERVER.gm_ff_Objekt:84` |
+| 6 | Armed on old cursor | next | `more` | Match returned | Continues from the previous query's cursor with the new filters. | `active = 0`<br>`ret = 1` |  | `gm_fn_Objekt:14` |
+| 7 | Armed on old cursor | next | `!more` | End of walk | Nothing passes the filters from the old position on. | `active = 0`<br>`ret = 0` |  | `gm_fn_Objekt:11` |
+| 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `gm_fn_Objekt:22` |
+| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `gm_fn_Objekt:114` |
+| 10 | End of walk | next |  | End of walk | The search is over and finds no further object. | `ret = 0` |  | `gm_fn_Objekt:11` |
+| 11 | No query | next |  | No query | No lookup is running, so there is nothing to return. | `ret = 0` |  | `gm_fn_Objekt:11` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | gm_QueryEntities(list, n, tags...) | Some game code looks something up in an inventory, for example how much of a good a store holds. |
-| `next` | gm_NextEntityQueryMatch() | The same code asks for the next object of the lookup. |
+| `start` | gm_ff_Objekt(list, n, tags...) | Some game code looks something up in an inventory, for example how much of a good a store holds. |
+| `next` | gm_fn_Objekt() | The same code asks for the next object of the lookup. |
 
 ## Variables
 
@@ -89,18 +89,18 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_QueryEntities` | C source | EXACT | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_NextEntityQueryMatch` | C source | EXACT | GOLDTL `0x00502850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ff_Objekt` | C source | EXACT | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_fn_Objekt` | C source | EXACT | GOLDTL `0x00502850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_NextQueryItemMatch` | C source | UNKNOWN |  | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines
 
-- [gm_QueryEntities filter tag dispatcher](gm-objekt-query-filter-args.md): gm_QueryEntities reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.
+- [gm_ff_Objekt filter tag dispatcher](gm-objekt-query-filter-args.md): gm_ff_Objekt reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.
 - [Object query traversal stack](gm-objekt-query-traversal.md): In list mode with tag 6 the iterator walks a tree depth first, keeping a stack of child list heads in gm_ObjectQueryTraversalStack with the depth in gm_ObjectQueryTraversalDepth. It pushes when it reaches a record with children and pops when a sibling list ends.
 
 ## Notes
 
-- Filter order in gm_NextEntityQueryMatch: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.
+- Filter order in gm_fn_Objekt: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.
 - The visited count is incremented only in array mode. In list mode the walk ends on a null sibling pointer with an empty traversal stack.
 - gm_NextQueryItemMatch (gm_NextQueryItemMatch:1) is a second iterator over the same globals that returns on the first match without advancing past it. No target has a row for it, and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.
-- gm_QueryEntities: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (SERVER.gm_QueryEntities:1): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_ObjectQueryVisitedCount and gm_QueryMatchCount for the visited count and traversal depth).
+- gm_ff_Objekt: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (SERVER.gm_ff_Objekt:1): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_fn_Objekt. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_ObjectQueryVisitedCount and gm_QueryMatchCount for the visited count and traversal depth).

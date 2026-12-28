@@ -80,7 +80,7 @@
       "label": "2 Mode forced",
       "value": "2",
       "kind": "choice",
-      "doc": "d2_BlitShape runs with mode byte 2."
+      "doc": "shp_ShowShape runs with mode byte 2."
     }
   ],
   "transitions": [
@@ -120,7 +120,7 @@
         "mode = 2"
       ],
       "calls": [
-        "d2_BlitShape"
+        "shp_ShowShape"
       ],
       "doc": "The shape is found through the offset table at bank +0x45 + idx * 4.",
       "src": "shp_ShowShapeFromBankMode2:28"
@@ -137,7 +137,7 @@
     }
   ],
   "notes": [
-    "The override does not persist between calls. It writes shape byte +0xd (0x00479dc7), but d2_BlitShape (0x00478fc0, RELOC) switches on byte +0xc (0x00479011, cases 0, 1 and 2), and of its callees only d2_BlitRleSprite (0x0047a320, EXACT) reads +0xd: it loads it into al at 0x0047a407 and overwrites eax before any use. In GOLDTL the forced value therefore has no visible effect on the blit.",
+    "The override does not persist between calls. It writes shape byte +0xd (0x00479dc7), but shp_ShowShape (0x00478fc0, RELOC) switches on byte +0xc (0x00479011, cases 0, 1 and 2), and of its callees only shp_ShowShapeBit16 (0x0047a320, EXACT) reads +0xd: it loads it into al at 0x0047a407 and overwrites eax before any use. In GOLDTL the forced value therefore has no visible effect on the blit.",
     "GOLD (0x0047c960) truncates the index to one byte for both the range check and the table lookup."
   ]
 }

@@ -26,7 +26,7 @@ typedef struct VAL_OBJ {
 	void* f080;
 } CH_ACTOR_VALIDATE_OBJ;
 
-void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, int callback, int context);
 #endif
 
 char* err_TraceGuardHeadStr = "*bRaIn DeaD%&";
@@ -39,7 +39,7 @@ char* err_TraceStackBase = 0;
 /* ADDRESS: GOLDTL 0x0042dfb0 */
 /* ADDRESS: GOLDDETL 0x00427d80 */
 /* ADDRESS: GOLDDE 0x0042ea90 */
-int tr_AllocTraceBuffer(unsigned short count)
+int tr_startup(unsigned short count)
 {
 	char tmpl[0x84];
 	int len;
@@ -148,10 +148,10 @@ int tr_AllocTraceBuffer(unsigned short count)
 /* ADDRESS: GOLDTL 0x0042e0e0 */
 /* ADDRESS: GOLDDETL 0x00427eb0 */
 /* ADDRESS: GOLDDE 0x0042ebc0 */
-void tr_FreeStartupBuffer(void)
+void tr_shutdown(void)
 {
 	if (err_TraceStackBase != 0 && err_TraceStackBase >= err_TraceStackTop) {
-		m_FreeTracked(err_TraceStackBase);
+		m_free_debug(err_TraceStackBase);
 		err_TraceStackTop = 0;
 		err_TraceStackEnd = 0;
 		err_TraceStackBase = 0;
@@ -275,28 +275,28 @@ void PopErrorContext(void)
 }
 
 /* ADDRESS: GOLDTL 0x0042e220 */
-void DumpErrorContext(void)
+void tr_log(void)
 {
 	char* p;
 
 	p = err_TraceStackTop;
 	while (p > err_TraceStackBase) {
 		p -= 0x84;
-		LogMessageInternal(p + 0x3e, *(int*) (p + 0x70), p + 0xe, 0x400);
+		err_DoLog(p + 0x3e, *(int*) (p + 0x70), p + 0xe, 0x400);
 	}
 }
 
 /* SIZE 0x84 */
 /* ADDRESS: GOLDTL 0x0042e260 */
-void ch_ValidateActorPtrs(struct VAL_OBJ* o)
+void tr_Character(struct VAL_OBJ* o)
 {
 	void* p;
 
 	if (o == 0) {
 		return;
 	}
-	if (!m_is_tracked(o)) {
-		DumpErrorContext();
+	if (!m_is_valid_ptr(o)) {
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -314,8 +314,8 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 #endif
 	}
 	p = o->f034;
-	if (p != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+	if (p != 0 && !m_is_valid_ptr(p)) {
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -332,8 +332,8 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f070 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f070)->f068) != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+	if (o->f070 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f070)->f068) != 0 && !m_is_valid_ptr(p)) {
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -350,8 +350,8 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f074 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f074)->f068) != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+	if (o->f074 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f074)->f068) != 0 && !m_is_valid_ptr(p)) {
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -369,8 +369,8 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 #endif
 	}
 	p = o->f078;
-	if (p != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+	if (p != 0 && !m_is_valid_ptr(p)) {
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -387,8 +387,8 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 		/* clang-format on */
 #endif
 	}
-	if (o->f07c != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f07c)->f068) != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+	if (o->f07c != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f07c)->f068) != 0 && !m_is_valid_ptr(p)) {
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -406,8 +406,8 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 #endif
 	}
 	p = o->f080;
-	if (p != 0 && !m_is_tracked(p)) {
-		DumpErrorContext();
+	if (p != 0 && !m_is_valid_ptr(p)) {
+		tr_log();
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);
@@ -431,11 +431,11 @@ void ch_ValidateQueueTable(void)
 	int o;
 	char* base;
 
-	base = ch_ActionQueuePool;
+	base = ch_ActionQueue;
 	for (o = 0; o < 0xc5440; o += 0x194) {
 		if (*(unsigned char*) (base + o + 9) != 0) {
-			ch_ValidateActorPtrs((struct VAL_OBJ*) *(int*) (base + o + 0x14));
-			base = ch_ActionQueuePool;
+			tr_Character((struct VAL_OBJ*) *(int*) (base + o + 0x14));
+			base = ch_ActionQueue;
 		}
 	}
 }
@@ -445,10 +445,10 @@ void ch_ValidateCharacterTable(void)
 	int a;
 	int v;
 
-	for (a = (int) ch_Storage.ch_CharacterSlots; a < ((int) ch_Storage.ch_CharacterSlots + 0xc00); a += 4) {
+	for (a = (int) ch_Storage.ch_CharacterStock; a < ((int) ch_Storage.ch_CharacterStock + 0xc00); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
-			ch_ValidateActorPtrs((struct VAL_OBJ*) v);
+			tr_Character((struct VAL_OBJ*) v);
 		}
 	}
 }
@@ -467,7 +467,7 @@ char d3_MeshVisitNoopCallback(void)
 
 void d3_VisitSceneMeshesNoop(void)
 {
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, (int) d3_MeshVisitNoopCallback, 0);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x40, (int) d3_MeshVisitNoopCallback, 0);
 }
 
 /* ADDRESS: GOLDTL 0x0042e3f0 */

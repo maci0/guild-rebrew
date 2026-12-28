@@ -55,8 +55,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 4 | period |  | 3 | A period passed, so the character loses lifespan and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_RandMod` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
-| 1 | 3 | period |  | 2 | A period passed, so the character loses lifespan again and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_RandMod` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
+| 0 | 4 | period |  | 3 | A period passed, so the character loses lifespan and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
+| 1 | 3 | period |  | 2 | A period passed, so the character loses lifespan again and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
 | 2 | 2 | period |  | 100 (countdown off) | The decremented value 1 is overwritten with 100 and no request is sent. | `damage = 0` |  | `0x004cf054` |
 | 3 | 1 | period |  | 0 | Follows from the code for a start value of 1: stored as 0 and a request with stage 0 is sent. | `damage = 1` | `cm_RequestFightPoisonDamage` | `0x004cf04f` |
 | 4 | 100 (countdown off) | period |  | 100 (countdown off) | The countdown is switched off, so the period passes without effect. | `damage = 0` |  | `0x004cf023` |

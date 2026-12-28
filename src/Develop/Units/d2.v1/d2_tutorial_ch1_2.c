@@ -29,7 +29,7 @@ void d2_ShutdownTutorial(void)
 
 	for (i = 0; i < 6; i++) {
 		if (d2_TutorialSampleBanks[i] != 0) {
-			sb_ReleaseSampleBank((char*) d2_TutorialSampleBanks[i]);
+			sb_UnloadSampleBank((char*) d2_TutorialSampleBanks[i]);
 		}
 	}
 	d2_FreeTutorialNodes(d2_TutorialNodeList);
@@ -62,14 +62,14 @@ void d2_FreeTutorialNodes(char* node)
 			d2_FreeTutorialNodes(*(char**) (node + 0x70));
 		}
 		if (*(void**) (node + 0x58) != 0) {
-			m_FreeTracked(*(void**) (node + 0x58));
+			m_free_debug(*(void**) (node + 0x58));
 			*(void**) (node + 0x58) = 0;
 		}
 		if (*(void**) (node + 0x64) != 0) {
-			m_FreeTracked(*(void**) (node + 0x64));
+			m_free_debug(*(void**) (node + 0x64));
 			*(void**) (node + 0x64) = 0;
 		}
-		m_FreeTracked(node);
+		m_free_debug(node);
 	}
 }
 

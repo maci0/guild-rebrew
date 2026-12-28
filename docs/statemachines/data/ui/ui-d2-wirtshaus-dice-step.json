@@ -100,7 +100,7 @@
       "to": "still",
       "guard": "fast || mode == 3 || mode == 4",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetForm",
         "d2_RenderPlayerDiceIcons"
       ],
@@ -114,7 +114,7 @@
       "doc": "The game announces who rolls the dice. Mode 1, text 0x1883.",
       "src": "d2_ShowWirtshausDiceStep:20",
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ]
     },
     {
@@ -124,7 +124,7 @@
       "doc": "The dice roll on the table. Mode 2, text 0x1884.",
       "src": "d2_ShowWirtshausDiceStep:38",
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ]
     },
     {

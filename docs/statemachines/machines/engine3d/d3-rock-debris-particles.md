@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-rock-debris-particles.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
 
-One debris particle of the rock effect updated by d3_UpdateRockDebrisParticles. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle. A flying particle falls under gravity, bounces on the floor height with damped velocity, comes to rest once its vertical speed after a bounce is below 0.2, and loses alpha every update until it is switched off.
+One debris particle of the rock effect updated by d3t_PartUpdExpSpray. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle. A flying particle falls under gravity, bounces on the floor height with damped velocity, comes to rest once its vertical speed after a bounce is below 0.2, and loses alpha every update until it is switched off.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-rock-debris-particles)
 
@@ -43,20 +43,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Inactive | burst |  | Flying | A rock debris burst is requested: the chip is thrown out with random colour, direction and speed. Which game event asks for it is not covered by this machine. Random colour around the emitter colour, random offset and velocity. A launch speed outside 0.4..1.0 of emitter+0x10 in the xz plane is rescaled. | `alpha = rnd + 0xc0` | `rand` | `d3_UpdateRockDebrisParticles:36` |
-| 1 | Flying | update | `alpha - fade <= 0` | Inactive | The chip has faded out completely while still moving and is removed. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles:118` |
-| 2 | Flying | update | `below_floor && slow` | Resting | The chip hit the ground with too little bounce left and stays where it landed. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles:101` |
-| 3 | Flying | update | `below_floor` | Flying | The chip hits the ground and bounces back up, losing most of its speed. y is clamped to the floor, vx *= 0.71, vy *= -0.34, vz *= 0.69. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles:95` |
-| 4 | Flying | update |  | Flying | The chip flies on and gravity pulls it down. vy -= dt * emitter+0x04 while vy is not exactly 0. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles:108` |
-| 5 | Resting | update | `alpha - fade <= 0` | Inactive | The lying chip has faded out completely and is removed. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles:118` |
-| 6 | Resting | update |  | Resting | The chip lies still and keeps getting fainter. | `alpha = alpha - fade` |  | `d3_UpdateRockDebrisParticles:113` |
+| 0 | Inactive | burst |  | Flying | A rock debris burst is requested: the chip is thrown out with random colour, direction and speed. Which game event asks for it is not covered by this machine. Random colour around the emitter colour, random offset and velocity. A launch speed outside 0.4..1.0 of emitter+0x10 in the xz plane is rescaled. | `alpha = rnd + 0xc0` | `rand` | `d3t_PartUpdExpSpray:36` |
+| 1 | Flying | update | `alpha - fade <= 0` | Inactive | The chip has faded out completely while still moving and is removed. | `alpha = alpha - fade` |  | `d3t_PartUpdExpSpray:118` |
+| 2 | Flying | update | `below_floor && slow` | Resting | The chip hit the ground with too little bounce left and stays where it landed. | `alpha = alpha - fade` |  | `d3t_PartUpdExpSpray:101` |
+| 3 | Flying | update | `below_floor` | Flying | The chip hits the ground and bounces back up, losing most of its speed. y is clamped to the floor, vx *= 0.71, vy *= -0.34, vz *= 0.69. | `alpha = alpha - fade` |  | `d3t_PartUpdExpSpray:95` |
+| 4 | Flying | update |  | Flying | The chip flies on and gravity pulls it down. vy -= dt * emitter+0x04 while vy is not exactly 0. | `alpha = alpha - fade` |  | `d3t_PartUpdExpSpray:108` |
+| 5 | Resting | update | `alpha - fade <= 0` | Inactive | The lying chip has faded out completely and is removed. | `alpha = alpha - fade` |  | `d3t_PartUpdExpSpray:118` |
+| 6 | Resting | update |  | Resting | The chip lies still and keeps getting fainter. | `alpha = alpha - fade` |  | `d3t_PartUpdExpSpray:113` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `burst` | update with bit 0x01 of emitter+0x20 set | The bit is cleared by the update. The spawner that sets it is not covered by this machine. |
-| `update` | d3_UpdateRockDebrisParticles(emitter, now) | One frame of the debris effect. |
+| `update` | d3t_PartUpdExpSpray(emitter, now) | One frame of the debris effect. |
 
 ## Variables
 
@@ -72,10 +72,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateRockDebrisParticles` | C source | EXACT | GOLDTL `0x00418210` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
+| `d3t_PartUpdExpSpray` | C source | EXACT | GOLDTL `0x00418210` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 
-- The function returns 0 when every particle is inactive and bit 0x02 of emitter+0x20 is clear, otherwise 1 (d3_UpdateRockDebrisParticles:125).
+- The function returns 0 when every particle is inactive and bit 0x02 of emitter+0x20 is clear, otherwise 1 (d3t_PartUpdExpSpray:125).
 - dt is (now - particle+0x30) / 3.
 - Gold reads the particle capacity at emitter+0xd0 and the texture info at +0xd4. GoldTL and GOLDDETL use +0xd8 and +0xdc. Same logic.

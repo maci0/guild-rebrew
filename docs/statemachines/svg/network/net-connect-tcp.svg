@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761 1282" width="761" height="1282" role="img" aria-labelledby="t d" data-machine="net-connect-tcp" data-key="85bf5888918d" data-body="0 74 761 1208">
-<title id="t">nt_ConnectTcp connect sequence</title><desc id="d">Opens the non blocking TCP socket to the server: reset state, start winsock, create the socket, set five options, resolve the host, start the connect and wait for it with up to 16 select calls of 500 ms.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761 1282" width="761" height="1282" role="img" aria-labelledby="t d" data-machine="net-connect-tcp" data-key="8cb410bad572" data-body="0 74 761 1208">
+<title id="t">nt_InitTCP connect sequence</title><desc id="d">Opens the non blocking TCP socket to the server: reset state, start winsock, create the socket, set five options, resolve the host, start the connect and wait for it with up to 16 select calls of 500 ms.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="761" height="1282" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · network · 9 states · 14 transitions</text>
-<text class="fa-title" x="24" y="53">nt_ConnectTcp connect sequence</text>
+<text class="fa-title" x="24" y="53">nt_InitTCP connect sequence</text>
 <line class="fa-rule" x1="24" y1="66" x2="364.5" y2="66"/><line class="fa-rule" x1="396.5" y1="66" x2="737" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="380.5" cy="66.0" r="7"/><circle cx="380.5" cy="66.0" r="2.4"/><line x1="387.5" y1="66.0" x2="390.5" y2="66.0"/><line x1="385.4" y1="70.9" x2="387.6" y2="73.1"/><line x1="380.5" y1="73.0" x2="380.5" y2="76.0"/><line x1="375.6" y1="70.9" x2="373.4" y2="73.1"/><line x1="373.5" y1="66.0" x2="370.5" y2="66.0"/><line x1="375.6" y1="61.1" x2="373.4" y2="58.9"/><line x1="380.5" y1="59.0" x2="380.5" y2="56.0"/><line x1="385.4" y1="61.1" x2="387.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

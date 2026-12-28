@@ -51,13 +51,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not loading | load |  | Parked on context 1 | d3_SelectSceneContext(1, 0). |  | `d3_SelectSceneContext` | `d3_LoadSceneAndTerrain:5` |
-| 1 | Parked on context 1 | step |  | Context 0 disposed | The previous world scene is destroyed before the new one is read. |  | `d3_DisposeSceneContext` | `d3_LoadSceneAndTerrain:6` |
-| 2 | Context 0 disposed | step |  | Scene stream loaded into context 0 | d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress). |  | `d3_SelectSceneContext` `d3_LoadScene` | `d3_LoadSceneAndTerrain:7` |
-| 3 | Scene stream loaded into context 0 | step |  | Context 1 then 0 selected again | Selecting context 1 and back stores the new scene in its slot and reloads it, the same way any later switch will. |  | `d3_SelectSceneContext` | `d3_LoadSceneAndTerrain:9` |
-| 4 | Context 1 then 0 selected again | step |  | Path grid supermap built | Floor kind 0x40 gives a 0x80 grid, every other kind 0x100. The third argument is 2. | `grid_res = floor_kind == 0x40 ? 0x80 : 0x100` | `d3sm_CreateMap` | `d3_LoadSceneAndTerrain:12` |
-| 5 | Path grid supermap built | step |  | Floor detail set, scene objects bound | The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag. |  | `d3_SelectSceneContext` `d3_TraverseSceneObjects` | `d3_LoadSceneAndTerrain:22` |
-| 6 | Floor detail set, scene objects bound | step |  | Not loading | The context that was current before the bind phase is selected again. | `ret = 1` | `d3_SelectSceneContext` | `d3_LoadSceneAndTerrain:28` |
+| 0 | Not loading | load |  | Parked on context 1 | d3_SelectUniverse(1, 0). |  | `d3_SelectUniverse` | `d3_LoadSceneAndTerrain:5` |
+| 1 | Parked on context 1 | step |  | Context 0 disposed | The previous world scene is destroyed before the new one is read. |  | `d3_DeleteUniverse` | `d3_LoadSceneAndTerrain:6` |
+| 2 | Context 0 disposed | step |  | Scene stream loaded into context 0 | d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress). |  | `d3_SelectUniverse` `d3_LoadScene` | `d3_LoadSceneAndTerrain:7` |
+| 3 | Scene stream loaded into context 0 | step |  | Context 1 then 0 selected again | Selecting context 1 and back stores the new scene in its slot and reloads it, the same way any later switch will. |  | `d3_SelectUniverse` | `d3_LoadSceneAndTerrain:9` |
+| 4 | Context 1 then 0 selected again | step |  | Path grid supermap built | Floor kind 0x40 gives a 0x80 grid, every other kind 0x100. The third argument is 2. | `grid_res = floor_kind == 0x40 ? 0x80 : 0x100` | `d3sm_Create` | `d3_LoadSceneAndTerrain:12` |
+| 5 | Path grid supermap built | step |  | Floor detail set, scene objects bound | The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag. |  | `d3_SelectUniverse` `d3_EnumObjectsUniverseNoUserData` | `d3_LoadSceneAndTerrain:22` |
+| 6 | Floor detail set, scene objects bound | step |  | Not loading | The context that was current before the bind phase is selected again. | `ret = 1` | `d3_SelectUniverse` | `d3_LoadSceneAndTerrain:28` |
 
 ## Events
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `floor_kind` | input | int | 128 | 64 = 0x40, 128 = 0x80 | First int of the loaded floor. |
-| `grid_res` | output | int | 0 |  | Resolution passed to d3sm_CreateMap for tp_ch_PathGrid. |
+| `grid_res` | output | int | 0 |  | Resolution passed to d3sm_Create for tp_ch_PathGrid. |
 | `ret` | output | int | 0 |  | Return value. |
 
 ## Sources
@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_CreateMap, adds d3_SetFloorTextureResolution(0x80) and uses d3_BindBuildingSceneObjects plus the callback at 0x51d560 for the two visits.
+- GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_Create, adds d3fl_SetTextureSize(0x80) and uses d3_BindBuildingSceneObjects plus the callback at 0x51d560 for the two visits.

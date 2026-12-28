@@ -38,7 +38,7 @@ int ai_RunBuergerrecht(char* entity);
 int ai_RunEducationObject(char* entity, int* action);
 int ai_RunSabotieren(char* actor, char* cmd);
 int ai_RunSecretRoomMode1(char* entity, char* request, char* params);
-int ai_RunSelectedMethod(int entity_idx);
+int am_ExecMethod(int entity_idx);
 int ai_RunTheater(char* actor, char* x);
 int ai_RunUseObjectAnsehen(char* e, int* p, int* q);
 int ai_RunUseObjectUnversehrtheit(char* entity, int* args);
@@ -48,7 +48,7 @@ int ai_RunZunftLevel3(int a, char* e);
 void RunSimUnfall(char* s);
 
 int ahm_UnlockSlotRecipe(char* p, int id);
-int FindScript(int* a);
+int ecmd_FindScript(int* a);
 void LoadSampleBank(int* p);
 int ai_RunBeatUp(int actor, char* request);
 int StopScript(int* p);
@@ -112,7 +112,7 @@ void d2_RunTheaterInteriorHud(int a);
 void d2_RunUpgradeTechTreeHud(int a);
 void d2_ShowBuildingTurnSummary(unsigned char* a);
 void d2_ShowGebaeudeSaleDialog(char* e);
-int ecmd_ZoomOnObject(int* duration, int* object_name);
+int ZoomOnObject(int* duration, int* object_name);
 unsigned int gm_ApplyRandomAffliction(unsigned short* objectContext);
 int gm_ExecCannonFire(int* a, int flag);
 int gm_FindStraftatId(unsigned int key, int start, int* out);
@@ -163,7 +163,7 @@ int ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p);
 #endif
 
 #ifndef REBREW_SERVER
-void he_RunHireJourneymanAction(char* action);
+void he_RunRandomGeselle(char* action);
 #endif
 
 #ifndef REBREW_SERVER
@@ -278,7 +278,7 @@ int d2_RunDivorceAction(char* p);
 int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2);
 int d2_ShowExpelWorkersDialog(char* e);
 int d2_RunZunftLevel2Dialog(int unused, char* target);
-char d3_RemoveAnimationIfNameContains(int a, int b);
+char ecmd_DetachAnimFromAllHelper(int a, int b);
 void d2_SelectWealthOverviewTarget(void);
 #endif
 
@@ -306,19 +306,19 @@ int gm_FindEntityCandidate(
 	float maxScore,
 	unsigned short* outId
 );
-void gm_HandleLoesegeld(char* action);
+void he_RunLoesegeld(char* action);
 int gm_HasEntityTypes13AndOptionalOwnership(int key);
 int gm_HasNoType5Owner(void);
 int gm_HasZeroWeightedLawFactor(const void*, const void*);
 unsigned int gm_NextRandMod(unsigned int n);
 void gm_PushCityHistorySample(void);
-int gm_SendRandomTurnEvents(int maxExtra, int entityId);
+int rndv_AllocRandomEvents(int maxExtra, int entityId);
 void gm_UpdateActiveEntities(void);
 int gv_RequestActivateSection(char* owner, char* entity, int fieldType);
-void he_InitDunkleEcke(char* u);
+void he_AllocDunkleEcke(char* u);
 void he_RunApTraitAction(char* t);
 void he_RunTimedEffectAction(char* action);
-void UsingGate(char* ev);
+void ch_UsingGate(char* ev);
 unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude);
 int gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out);
 int gm_GetJobTrainingAttributes(int skill, int* first, int* second);
@@ -369,7 +369,7 @@ void he_AllocSmokeEffect(char* o);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2);
+int aimp_ExecActivePrivs(unsigned short* a0, char* request, char* a2);
 #endif
 
 #ifndef REBREW_SERVER

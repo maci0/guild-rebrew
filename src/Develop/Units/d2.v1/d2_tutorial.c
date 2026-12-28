@@ -212,8 +212,8 @@ struct tutor {
 	int button;
 };
 
-int sb_CheckVoicePlaying(int);
-void sb_StopVoice(int, int);
+int sb_IsSamplePlaying(int);
+void sb_Stop(int, int);
 void d2_SetOverlayAnimation(int, int);
 int d3snd_PlaySoundEffect(int, int, int, int);
 void d2_ShowStatusBanner(char*);
@@ -221,20 +221,20 @@ void d2_HighlightSelectedControl(int);
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_ShowTutorialStep(void);
 void* gm_StartFilteredEntitySearch(int arg_count, ...);
-char* gm_QueryEntities(int, int, int, int);
+char* gm_ff_Objekt(int, int, int, int);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 char* gm_FindCityItemHolder(int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void d2_TurnBookPagesForward(int);
-void d2_TurnBookPagesBack(int);
+void sv_NextBookPage(int);
+void sv_PrevBookPage(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 int amt_SelectOfficeCandidates(EntityStruct* slot, int mode, int* out);
 void d2_CreateActionPopupSlot(int, int, int, char*, int);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
-int io_AppendText(char*, ...);
+int io_Text(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetFormVisibility(int, int);
 int d2_LoadForm(int, int, char*);
@@ -460,8 +460,8 @@ int d2_StepTutorialStateMachine(void)
 		d2_ShowStatusBanner(*(char**) (*(int*) (d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextTable.txt_TextEntries));
 		if (*(int*) (d2_TutorialState[6] + 0x28) != 0) {
 			if (d2_TutorialState[5] != 0) {
-				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
-					sb_StopVoice(d2_TutorialState[5], 0);
+				if (sb_IsSamplePlaying(d2_TutorialState[5]) != 0) {
+					sb_Stop(d2_TutorialState[5], 0);
 				}
 				d2_TutorialState[5] = 0;
 			}
@@ -492,8 +492,8 @@ int d2_StepTutorialStateMachine(void)
 		d2_ShowStatusBanner(*(char**) (*(int*) (d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextTable.txt_TextEntries));
 		if (*(int*) (d2_TutorialState[6] + 0x28) != 0) {
 			if (d2_TutorialState[5] != 0) {
-				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
-					sb_StopVoice(d2_TutorialState[5], 0);
+				if (sb_IsSamplePlaying(d2_TutorialState[5]) != 0) {
+					sb_Stop(d2_TutorialState[5], 0);
 				}
 				d2_TutorialState[5] = 0;
 			}
@@ -1547,11 +1547,11 @@ int d2_AdvanceTutCh3BookCue(void)
 
 	g = d2_TutorialState;
 	if (g[16] == 2 && g[20] != 0) {
-		d2_TurnBookPagesForward(g[20]);
+		sv_NextBookPage(g[20]);
 		return 0;
 	}
 	if (g[16] == 3 && g[20] != 0) {
-		d2_TurnBookPagesBack(g[20]);
+		sv_PrevBookPage(g[20]);
 	}
 	return 0;
 }
@@ -1569,7 +1569,7 @@ void d2_FocusTutorialBuilding0x12(int a)
 						 .category)) != 0x12) {
 			e = (char*) gm_StartFilteredEntitySearch(1, 5, 0x12);
 			if (e != 0) {
-				r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x74);
+				r = gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x74);
 				if (r != 0) {
 					d2_EnterBuildingObjekt(e, ((OBJECT_INSTANCE*) r)->entity_id.s32, "");
 				}
@@ -1591,7 +1591,7 @@ void d2_FocusTutorialBuilding0x02(int a)
 				 .category) != 2) {
 			e = (char*) gm_StartFilteredEntitySearch(2, 5, 2, 4, gm_LocalPlayerSlot);
 			if (e != 0) {
-				r = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x13);
+				r = gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x13);
 				if (r != 0) {
 					d2_EnterBuildingObjekt(e, ((OBJECT_INSTANCE*) r)->entity_id.s32, "");
 				}
@@ -1637,7 +1637,7 @@ void d2_RunTutorialOfficeStep(int action)
 		if (*p == 5) {
 			slot = (EntityStruct*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + index * 0x21c);
 			if (amt_SelectOfficeCandidates(slot, 1, value) > 0) {
-				amt_ApplyForOffice((char*) slot, value[0]);
+				amt_RequestBewerbung((char*) slot, value[0]);
 			}
 			break;
 		}
@@ -1710,7 +1710,7 @@ int d2_OpenTutorialMainDialog(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3);
 	d2_TutorialState[8] =
-		d2_GetWindowListItem(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3, io_AppendText("$Z%s", 0x7d));
+		d2_GetWindowListItem(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3, io_Text("$Z%s", 0x7d));
 	return 0;
 }
 
@@ -1746,9 +1746,9 @@ int d2_ClearTutorialText(void)
 		return -4;
 	}
 	d2_SetForm(*(int*) (p + 8), 1);
-	io_AppendText((void*) str_dollar_C);
+	io_Text((void*) str_dollar_C);
 	d2_SetForm(*(int*) (*(int*) (*(int*) ((int) d2_TutorialState + 0x1c) + 0x74) + 8), 2);
-	io_AppendText((void*) str_dollar_C);
+	io_Text((void*) str_dollar_C);
 	return 0;
 }
 
@@ -1769,19 +1769,19 @@ int d2_ShowTutorialPage(void)
 		 ((struct page_fsm*) d2_TutorialState)->page->mode == 2) &&
 		(((struct page_fsm*) d2_TutorialState)->next == 0xa || ((struct page_fsm*) d2_TutorialState)->next == 0xb)) {
 		d2_SetForm(*(int*) (*(char**) (((struct page_fsm*) d2_TutorialState)->dlg + 0x74) + 8), 1);
-		io_AppendText((char*) (0x3fd3));
+		io_Text((char*) (0x3fd3));
 		d2_SetForm(*(int*) (*(char**) (((struct page_fsm*) d2_TutorialState)->dlg + 0x74) + 8), 2);
-		io_AppendText((char*) (0x3fd4));
+		io_Text((char*) (0x3fd4));
 		return 0;
 	}
 	d2_SetForm(*(int*) (*(char**) (((struct page_fsm*) d2_TutorialState)->dlg + 0x74) + 8), 1);
-	io_AppendText((char*) (((struct page_fsm*) d2_TutorialState)->page->text));
+	io_Text((char*) (((struct page_fsm*) d2_TutorialState)->page->text));
 	d2_SetForm(*(int*) (*(char**) (((struct page_fsm*) d2_TutorialState)->dlg + 0x74) + 8), 2);
-	io_AppendText((char*) (((struct page_fsm*) d2_TutorialState)->page->text + 1));
+	io_Text((char*) (((struct page_fsm*) d2_TutorialState)->page->text + 1));
 	if (((struct page_fsm*) d2_TutorialState)->page->voice != 0) {
 		if (((struct page_fsm*) d2_TutorialState)->sound != 0) {
-			if (sb_CheckVoicePlaying(((struct page_fsm*) d2_TutorialState)->sound) != 0) {
-				sb_StopVoice(((struct page_fsm*) d2_TutorialState)->sound, 0);
+			if (sb_IsSamplePlaying(((struct page_fsm*) d2_TutorialState)->sound) != 0) {
+				sb_Stop(((struct page_fsm*) d2_TutorialState)->sound, 0);
 			}
 			((struct page_fsm*) d2_TutorialState)->sound = 0;
 		}
@@ -1810,8 +1810,8 @@ int d2_PollTutorialVoiceDone(void)
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == d2_TutorialState[8]) {
 				if (d2_TutorialState[5] != 0) {
-					if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
-						sb_StopVoice(d2_TutorialState[5], 0);
+					if (sb_IsSamplePlaying(d2_TutorialState[5]) != 0) {
+						sb_Stop(d2_TutorialState[5], 0);
 					}
 					d2_TutorialState[5] = 0;
 				}
@@ -1820,8 +1820,8 @@ int d2_PollTutorialVoiceDone(void)
 		}
 		else if (io_LastKeyCode == 0x1c) {
 			if (d2_TutorialState[5] != 0) {
-				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
-					sb_StopVoice(d2_TutorialState[5], 0);
+				if (sb_IsSamplePlaying(d2_TutorialState[5]) != 0) {
+					sb_Stop(d2_TutorialState[5], 0);
 				}
 				d2_TutorialState[5] = 0;
 			}
@@ -1838,13 +1838,13 @@ void d2_ShowTutorialInlineForm(void)
 	if (d2_TutorialState[6] != 0 && *(int*) (d2_TutorialState[6] + 0x14) != 0) {
 		d2_ShowStatusBanner("");
 		d2_SetForm(d2_TutorialState[9], 0);
-		io_AppendText(str_dollar_C);
-		io_AppendText(*(char**) (d2_TutorialState[6] + 0x14));
+		io_Text(str_dollar_C);
+		io_Text(*(char**) (d2_TutorialState[6] + 0x14));
 		d2_SetFormVisibility(d2_TutorialState[9], 1);
 		if (*(int*) (d2_TutorialState[6] + 0x18) != 0) {
 			if (d2_TutorialState[5] != 0) {
-				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
-					sb_StopVoice(d2_TutorialState[5], 0);
+				if (sb_IsSamplePlaying(d2_TutorialState[5]) != 0) {
+					sb_Stop(d2_TutorialState[5], 0);
 				}
 				d2_TutorialState[5] = 0;
 			}
@@ -1860,7 +1860,7 @@ void d2_ShowTutorialInlineForm(void)
 void d2_HideTutorialHint(void)
 {
 	d2_SetForm(*(int*) (*(int*) &d2_TutorialState + 0x24), 0);
-	io_AppendText((char*) ((int) &str_dollar_C));
+	io_Text((char*) ((int) &str_dollar_C));
 	d2_SetFormVisibility(*(int*) (*(int*) &d2_TutorialState + 0x24), 0);
 }
 
@@ -1873,13 +1873,13 @@ void d2_ShowTutorialStepMessage(void)
 	if (d2_TutorialState[6] != 0 && *(int*) (d2_TutorialState[6] + 0x1c) != 0) {
 		d2_ShowStatusBanner("");
 		d2_SetForm(d2_TutorialState[13], 0);
-		io_AppendText(str_dollar_C);
-		io_AppendText(*(char**) (d2_TutorialState[6] + 0x1c));
+		io_Text(str_dollar_C);
+		io_Text(*(char**) (d2_TutorialState[6] + 0x1c));
 		d2_SetFormVisibility(d2_TutorialState[13], 1);
 		if (*(int*) (d2_TutorialState[6] + 0x20) != 0) {
 			if (d2_TutorialState[5] != 0) {
-				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
-					sb_StopVoice(d2_TutorialState[5], 0);
+				if (sb_IsSamplePlaying(d2_TutorialState[5]) != 0) {
+					sb_Stop(d2_TutorialState[5], 0);
 				}
 				d2_TutorialState[5] = 0;
 			}
@@ -1895,11 +1895,11 @@ void d2_ShowTutorialStepMessage(void)
 void d2_HideTutorialPrompt(void)
 {
 	d2_SetForm(d2_TutorialState[13], 0);
-	io_AppendText(str_dollar_C);
+	io_Text(str_dollar_C);
 	d2_SetFormVisibility(d2_TutorialState[13], 0);
 	if (d2_TutorialState[5] != 0) {
-		if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
-			sb_StopVoice(d2_TutorialState[5], 0);
+		if (sb_IsSamplePlaying(d2_TutorialState[5]) != 0) {
+			sb_Stop(d2_TutorialState[5], 0);
 		}
 		d2_TutorialState[5] = 0;
 	}
@@ -2010,9 +2010,9 @@ int d2_ShowTutorialStep(void)
 		if (((struct tutor*) d2_TutorialState)->state ==
 			((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].kind) {
 			d2_SetForm(((struct tutor*) d2_TutorialState)->dlg, 1);
-			io_AppendText("$C");
+			io_Text("$C");
 			d2_SetForm(((struct tutor*) d2_TutorialState)->dlg, 2);
-			io_AppendText("$C");
+			io_Text("$C");
 		}
 		else {
 			if (((struct tutor*) d2_TutorialState)->dlg != -1) {
@@ -2044,16 +2044,16 @@ int d2_ShowTutorialStep(void)
 				((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].kind;
 		}
 		d2_SetForm(((struct tutor*) d2_TutorialState)->dlg, 1);
-		io_AppendText(
+		io_Text(
 			(char*) (((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].text)
 		);
 		d2_SetForm(((struct tutor*) d2_TutorialState)->dlg, 2);
 		((struct tutor*) d2_TutorialState)->button =
-			d2_GetWindowListItem(((struct tutor*) d2_TutorialState)->dlg, 2, io_AppendText("$Z%s", 0x7d));
+			d2_GetWindowListItem(((struct tutor*) d2_TutorialState)->dlg, 2, io_Text("$Z%s", 0x7d));
 		if (((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].sound != 0) {
 			if (((struct tutor*) d2_TutorialState)->sound != 0) {
-				if (sb_CheckVoicePlaying(((struct tutor*) d2_TutorialState)->sound) != 0) {
-					sb_StopVoice(((struct tutor*) d2_TutorialState)->sound, 0);
+				if (sb_IsSamplePlaying(((struct tutor*) d2_TutorialState)->sound) != 0) {
+					sb_Stop(((struct tutor*) d2_TutorialState)->sound, 0);
 				}
 				((struct tutor*) d2_TutorialState)->sound = 0;
 			}
