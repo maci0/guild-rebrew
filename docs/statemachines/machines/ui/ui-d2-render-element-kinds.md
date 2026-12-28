@@ -73,14 +73,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between controls | element |  | Which kind of control? | The next control in z order is due for drawing. |  | `d2_SetClipRect` | `0x0046a110` |
+| 0 | Between controls | element |  | Which kind of control? | The next control in z order is due for drawing. |  | `shp_SetClipping` | `0x0046a110` |
 | 1 | Which kind of control? | automatic | `kind == 1` | Picture | The control is of this kind, so the picture routine draws it. |  | `d2_GetResourceData` `d2_DrawSpriteFromSet` `d2_DrawHighlightSprite` `d2_DrawDimmedSpriteFrame` `d2_DrawScaledSpriteQuad` | `0x0046a380` |
 | 2 | Picture | automatic |  | Between controls | The picture is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
 | 3 | Which kind of control? | automatic | `kind == 4` | Animation | The control is of this kind, so the animation routine draws it. |  | `d2_DrawAnimationSlot` | `0x0046a514` |
 | 4 | Animation | automatic |  | Between controls | The animation is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
-| 5 | Which kind of control? | automatic | `kind == 5 \|\| kind == 8` | Picture button | The control is of this kind, so the picture button routine draws it. |  | `d2_GetResourceData` `d2_DrawSpriteFromSet` `d2_DrawScaledSpriteQuad` `d2_DrawHighlightSprite` `d2_DrawDimmedSpriteFrame` `d2_SetClipRect` `d2_SelectFont` `d2_GetElementResourceSize` `d2_DrawWordWrappedText` | `0x0046a52b` |
+| 5 | Which kind of control? | automatic | `kind == 5 \|\| kind == 8` | Picture button | The control is of this kind, so the picture button routine draws it. |  | `d2_GetResourceData` `d2_DrawSpriteFromSet` `d2_DrawScaledSpriteQuad` `d2_DrawHighlightSprite` `d2_DrawDimmedSpriteFrame` `shp_SetClipping` `d2_SelectFont` `d2_GetElementResourceSize` `d2_DrawWordWrappedText` | `0x0046a52b` |
 | 6 | Picture button | automatic |  | Between controls | The picture button is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
-| 7 | Which kind of control? | automatic | `kind == 9` | Text button | The control is of this kind, so the text button routine draws it. |  | `d2_DrawTextButton` | `0x0046aa7c` |
+| 7 | Which kind of control? | automatic | `kind == 9` | Text button | The control is of this kind, so the text button routine draws it. |  | `d2_UpdateButton` | `0x0046aa7c` |
 | 8 | Text button | automatic |  | Between controls | The text button is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
 | 9 | Which kind of control? | automatic | `kind == 0x40` | Window frame | The control is of this kind, so the window frame routine draws it. |  | `d2_DrawWindow` | `0x0046a8fa` |
 | 10 | Window frame | automatic |  | Between controls | The window frame is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |

@@ -55,8 +55,10 @@ Prefix witnesses in the current source tree:
 | `ch_` | Base `Units/character/character.c` and Gold's character queue, movement and animation calls. Match the action allocator and dispatcher by call order and queue fields. |
 | `bio_` | Base `Units/basic_io/basic_io.c` and Gold's stream argument widths and calls. Preserve the attested lowercase suffixes and separate T&L entry points. |
 | `bc_`, `err_`, `vfs_` | Base broadcast socket roles, error channel tables and virtual stream operations. Check each client's and server's implementation before sharing a name. |
-| `shp_` | Base `Units/d2/shapes/` assembly labels corroborated by instruction runs in both Gold DirectDraw clients. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
+| `shp_` | Base `Units/d2/shapes/` names the shape converters, bank operations and blitters. Check bank offsets, call targets and renderer-specific ownership. [Assembly audit](handwritten-asm.md#gold-directdraw-rle-blitters) |
 | `gfx_` | Base `Units/d2/gfx.c` surface and bitmap routines. Gold cites the later `Units/d2.v1/GFX.C` path in `gfx_CreateSurface`. |
+| `d2_` | Base `Units/d2/d2.c` names the paintbox, buttons and markup renderer. Gold retains their call relationships in `Units/d2.v1/d2.c`. |
+| `ls_` | Base `F3/loadsave.c` names save dispatch and record readers. Match the stream fields and callers in Gold. Preserve the archive spelling `ls_memread`. |
 | `dd_`, `d3d_` | Base `Units/dd_vesa/dd_vesa.c` and Gold display setup, buffer locks and pixel conversions. Preserve attested exceptions such as `mDDEnumCallback`. Check the renderer before binding a shared name. |
 | `d3d_`, `can_mipmap` | Base `Units/d3/d3_d3d.c` names the DirectDraw device callbacks, texture routines and render-state setters. Match their COM calls and arguments in Gold. `can_mipmap` is the one-byte capability set from the mip filter and read by the texture loaders. |
 | `d3_`, `d3io_` | Base `Units/d3/d3_io.c` names the mesh and stock operations. Confirm shared roles from Gold call order, directory writes and reference counts. Preserve attested exceptions including `CalculateObjectSize` and `CalculatePointNormals`. |

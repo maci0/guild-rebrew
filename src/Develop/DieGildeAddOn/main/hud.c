@@ -231,7 +231,7 @@ extern void d2_RunStadtStatistikDialog();
 extern int d2_SceneTooltipFormId;
 extern int d2_ScrollPergaForm;
 extern char* d2_SelectFont(int);
-extern void d2_SetClipRect(int left, int top, int right, int bottom);
+extern void shp_SetClipping(int left, int top, int right, int bottom);
 extern void d2_SetMouseTooltip();
 extern void d2_SetOverlayAnimation(int, int);
 extern void d2_ShowInventoryDialog();
@@ -1564,7 +1564,7 @@ void sv_HandleLoadingProgress(int phase, int cur, int max)
 /* --- d2_InitHudPanels.c --- */
 #ifdef REBREW_GOLD
 
-void d2_SetClipRect(int left, int top, int right, int bottom);
+void shp_SetClipping(int left, int top, int right, int bottom);
 int d2_AllocHudRectSlot(int x, int y, int w, int h, int flag);
 /* removed dup: int d2_CreateWindow(int x, int y, int w, int h, int flag); */
 /* removed dup: void d2_CenterWindow(int window, int flag); */
@@ -1586,7 +1586,7 @@ void sv_OpenPanel(int resource_id)
 	int surface_description[16];
 	char* shape;
 
-	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight);
+	shp_SetClipping(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight);
 	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = ((int (*)(int, int, int, int, int)) d2_CreateWindow)(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
@@ -1669,7 +1669,7 @@ typedef struct {
 
 /* removed dup: extern int tp_d2_GroundplanSurface; */
 
-void d2_SetClipRect(int, int, int, int);
+void shp_SetClipping(int, int, int, int);
 /* removed dup: int d2_CreateWindow(int, int, int, int, int); */
 D2_SURFACE_HUD* gfx_CreateSurface(D2_SURFACE_DESC_HUD*, int);
 /* removed conflicting: int gfx_LockSurface(D2_SURFACE_HUD*); */
@@ -1691,7 +1691,7 @@ void sv_OpenPanel(char* name)
 	char* themeResourceData;
 	D2_SURFACE_HUD* surface;
 
-	d2_SetClipRect(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
+	shp_SetClipping(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
 	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = ((int (*)(int, int, int, int, int)) d2_CreateWindow)(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
@@ -2871,7 +2871,7 @@ void gm_CollectGebaeudeUpgrades(unsigned char* e)
 /* removed conflicting: extern unsigned char* d2_InteriorBuilding; */
 /* removed conflicting: extern int d2_VisitedBuilding; */
 
-void d2_SetClipRect(int, int, int, int);
+void shp_SetClipping(int, int, int, int);
 int d2_DrawSprite(int, int, int, int);
 /* removed dup: void d2_UpdateBuildingGroundplan(int); */
 /* removed conflicting: char* d2_SelectFont(int); */
@@ -2905,7 +2905,7 @@ int d2_AddElementToWindow(short, short, int, int);
 int d2_ShowTxt(short, short, char*, int);
 /* removed dup: int d2_CreateElement(short, short, int); */
 void d2_PositionControl(short, short, int);
-int d2_BlitShape(int, int, int, int);
+int shp_ShowShape(int, int, int, int);
 
 #define HUD_CONTROL(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)])
 #define HUD_VISIBLE value_04c
@@ -2962,10 +2962,10 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 	}
 #ifdef REBREW_GOLD
 	if (d2_HudRightBarSurface) {
-		d2_BlitShape(d3_ViewportLeft_2, d3_ViewportTop_2, d2_ScreenSurface, d2_HudRightBarSurface);
+		shp_ShowShape(d3_ViewportLeft_2, d3_ViewportTop_2, d2_ScreenSurface, d2_HudRightBarSurface);
 	}
 #else
-	d2_SetClipRect(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
+	shp_SetClipping(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
 	if (d2_HudRightBarSurface) {
 		d2_DrawSprite(D3_SCREEN_WIDTH - 0x80, 0, d2_ScreenSurface, d2_HudRightBarSurface);
 	}
@@ -3376,7 +3376,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		d2_EventBarLastCount = d2_ActionPopupCount;
 	}
 	if (d2_EventBarExpanded) {
-		d2_SetClipRect(0, 0, d2_ViewportWidth - 0x8c, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
+		shp_SetClipping(0, 0, d2_ViewportWidth - 0x8c, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
 		res = d2_GetResourceData(d2_HudThemeResourceId + 3);
 		d2_DrawSpriteFromSet(
 			d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x37,
@@ -3385,7 +3385,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			res,
 			0
 		);
-		d2_SetClipRect(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
+		shp_SetClipping(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
 	}
 }
 
@@ -6944,7 +6944,7 @@ void d3_RefreshBuildingPennants(void)
 
 /* --- d2_CreateWindowTextButton.c --- */
 
-int d2_AddWindowTextButton(char* offsetX, int offsetY, int resourceId, int text, int windowId);
+int d2_CreateButtonOnWin(char* offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLD 0x00528840 */
@@ -6954,7 +6954,7 @@ int d2_CreateWindowTextButton(int a, int b, int c)
 {
 	int h;
 
-	h = d2_AddWindowTextButton((char*) a + 3, b, 0xc5, c, d2_CurrentWindowId);
+	h = d2_CreateButtonOnWin((char*) a + 3, b, 0xc5, c, d2_CurrentWindowId);
 	d2_SetElementFont(h, 0x54);
 #ifdef REBREW_GOLD
 	*(int*) ((char*) &d2_GuiElementTable[h] + 0x5c) = 1;
@@ -10627,7 +10627,7 @@ void d2_DrawCameraScrollArrows(void)
 			topState = 1;
 		}
 	}
-	d2_SetClipRect(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
+	shp_SetClipping(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
 	if (bottomState == 2) {
 		d2_DrawSpriteFromSet(
 			d2_ViewMidGroup.d2_ScreenHalfWidth - 0x10,
@@ -11228,7 +11228,7 @@ void d2_ShowStatusBanner(char* a)
 /* --- d2_CreateButtonRow.c --- */
 
 int d2_MeasureTextWidth(char* s, int font);
-/* removed conflicting: int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId); */
+/* removed conflicting: int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int windowId); */
 
 /* ADDRESS: GOLDTL 0x00533a60 */
 /* ADDRESS: GOLD 0x0052e380 */
@@ -11284,7 +11284,7 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 		step = start;
 	}
 	for (i = 0; i < labelCount; i++) {
-		w = d2_AddWindowTextButton((char*) (start + step * i - maxw / 2), y, 0xbf, (int) buf[i], windowId);
+		w = d2_CreateButtonOnWin((char*) (start + step * i - maxw / 2), y, 0xbf, (int) buf[i], windowId);
 		outIds[i] = w;
 #ifdef REBREW_GOLD
 		d2_GuiElementTable[w].font = 0x53;
@@ -11300,7 +11300,7 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 /* removed dup: extern Win_1015f40 d2_Windows[0x60]; */
 
 int d2_MeasureTextWidth(char* s, int font);
-/* removed conflicting: int d2_AddWindowTextButton(int x, int y, int resource_id, int text, int window_id); */
+/* removed conflicting: int d2_CreateButtonOnWin(int x, int y, int resource_id, int text, int window_id); */
 void d2_SetElementWidth(int element, int width);
 /* ADDRESS: GOLDTL 0x00533bb0 */
 /* ADDRESS: GOLDDETL 0x0051c4a0 */
@@ -11349,7 +11349,7 @@ void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelC
 	}
 
 	for (i = 0; i < labelCount; i++, start += step) {
-		w = d2_AddWindowTextButton((char*) (start - maxw / 2), y, 0xc5, (int) buf[i], windowId);
+		w = d2_CreateButtonOnWin((char*) (start - maxw / 2), y, 0xc5, (int) buf[i], windowId);
 		button_ids[i] = w;
 		((H105_D2_CONTROL_TL*) (d2_GuiElementTable))[w].font = 0x54;
 		d2_SetElementWidth(w, maxw);
@@ -11391,7 +11391,7 @@ void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelC
 		step = start;
 	}
 	for (i = 0; i < labelCount; i++) {
-		w = d2_AddWindowTextButton((char*) (start + step * i - maxw / 2), y, 0xc5, (int) buf[i], windowId);
+		w = d2_CreateButtonOnWin((char*) (start + step * i - maxw / 2), y, 0xc5, (int) buf[i], windowId);
 		button_ids[i] = w;
 		*(int*) (((char*) &((H105_D2_CONTROL_TL*) d2_GuiElementTable)[w].font)) = 0x54;
 		d2_SetElementWidth(w, maxw);
@@ -13777,7 +13777,7 @@ typedef struct Chat {
 void d2_CenterForm(int, int);
 /* removed conflicting void d2_SetForm(int, int); */
 int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
-/* removed conflicting: int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId); */
+/* removed conflicting: int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int windowId); */
 void d2_SetElementFont(int, int);
 int io_Text(char*, ...);
 int d2_GetWindowListItem(int, int, int);
@@ -13827,7 +13827,7 @@ void d2_RunChatConsole(void)
 			n++;
 		}
 	}
-	win = d2_AddWindowTextButton(0, 0, 0xc5, (int) txt_TextTable.txt_TextEntries[7362], d2_CurrentWindowId);
+	win = d2_CreateButtonOnWin(0, 0, 0xc5, (int) txt_TextTable.txt_TextEntries[7362], d2_CurrentWindowId);
 	d2_SetElementFont(win, 0x54);
 	d2_SetForm(dlg, 2);
 	edit = d2_GetWindowListItem(dlg, 2, io_Text((char*) (0x1cc3), ""));

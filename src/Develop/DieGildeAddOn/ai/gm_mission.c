@@ -2191,11 +2191,11 @@ int ls_LoadMissionJobs(void* stream)
 	if (stream == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(((char*) &gm_SelectedMissionIndex), 1, 1, stream)) {
+	if (!ls_memread(((char*) &gm_SelectedMissionIndex), 1, 1, stream)) {
 		return 0;
 	}
 	for (jobIndex = 0; jobIndex < 128; jobIndex++) {
-		if (!ls_ReadVfsDataChecked(
+		if (!ls_memread(
 				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].mission_id,
 				4,
 				1,
@@ -2203,7 +2203,7 @@ int ls_LoadMissionJobs(void* stream)
 			)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
+		if (!ls_memread(
 				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].entity_id,
 				4,
 				1,
@@ -2211,31 +2211,16 @@ int ls_LoadMissionJobs(void* stream)
 			)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
-				((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].st,
-				0xe,
-				1,
-				stream
-			)) {
+		if (!ls_memread(((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].st, 0xe, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
-				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].f18,
-				4,
-				1,
-				stream
-			)) {
+		if (!ls_memread(&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].f18, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
-				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].f1c,
-				4,
-				1,
-				stream
-			)) {
+		if (!ls_memread(&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].f1c, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(
+		if (!ls_memread(
 				&((rec24_ls_LoadMissionJobs*) gm_mission_Storage.gm_MissionJobs)[jobIndex].condition_satisfied,
 				1,
 				1,

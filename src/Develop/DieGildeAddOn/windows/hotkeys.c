@@ -465,11 +465,11 @@ int ls_LoadCameraBookmarks(void* saveStream)
 	int bookmarkIndex;
 
 	slotCount = 0;
-	if (ls_ReadVfsDataChecked(&slotCount, 4, 1, saveStream) == 0) {
+	if (ls_memread(&slotCount, 4, 1, saveStream) == 0) {
 		return 0;
 	}
 	for (bookmarkIndex = 0; bookmarkIndex < slotCount; bookmarkIndex++) {
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((BOOKMARK_SLOT_SAVE_VIEW*) main_CameraBookmarks)[bookmarkIndex].hotkey_scancode,
 				1,
 				1,
@@ -477,7 +477,7 @@ int ls_LoadCameraBookmarks(void* saveStream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((BOOKMARK_SLOT_SAVE_VIEW*) main_CameraBookmarks)[bookmarkIndex].scene_table_id,
 				4,
 				1,
@@ -485,7 +485,7 @@ int ls_LoadCameraBookmarks(void* saveStream)
 			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(
+		if (ls_memread(
 				&((BOOKMARK_SLOT_SAVE_VIEW*) main_CameraBookmarks)[bookmarkIndex].entity_record_id,
 				4,
 				1,

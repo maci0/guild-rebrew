@@ -381,7 +381,7 @@
   "size": 224,
   "verdict": "twin",
   "twin": "GOLDTL 0x004798c0",
-  "function": "d2_AppendShapeToBank",
+  "function": "shp_AddShapeToBank",
   "reason": "Same calls, constants and texts."
  },
  {

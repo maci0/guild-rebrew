@@ -49,7 +49,7 @@ stateDiagram-v2
 | 4 | Alchemist at work | command |  | Alchemist at work | A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect. An unknown command tag returns -3 and leaves the reply byte at 2. | `ret = 0` |  | `ahm_DispatchCommand:19` |
 | 5 | No alchemist | command |  | No alchemist | Commands for a character that is not an alchemist in a staffed laboratory are refused with -2 (or -1 when the character does not exist). | `ret = -2` |  | `ahm_DispatchCommand:16` |
 | 6 | Alchemist at work | fire |  | No alchemist | The alchemist is dismissed. Every known recipe leaves the laboratory's product list, the whole record is zeroed and the character is removed from the game. | `alchemist = 0`<br>`recipes = 0`<br>`ret = 1` | `gm_RemoveObjectByType` `gm_KillSpieler` | `ahm_HandleFireCommand:8` |
-| 7 | No alchemist | load |  | Alchemist at work | Loading a saved game reads the 0x3c byte record field by field and attaches it to the building. A read error leaves the building without a record. | `alchemist = 1` | `ls_ReadVfsDataChecked` `m_alloc` | `ahm_AllocAhmInfo:35` |
+| 7 | No alchemist | load |  | Alchemist at work | Loading a saved game reads the 0x3c byte record field by field and attaches it to the building. A read error leaves the building without a record. | `alchemist = 1` | `ls_memread` `m_alloc` | `ahm_AllocAhmInfo:35` |
 
 ## Events
 

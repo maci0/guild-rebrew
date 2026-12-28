@@ -146,7 +146,7 @@
       "to": "shown",
       "event": "render",
       "calls": [
-        "d2_SetClipRect",
+        "shp_SetClipping",
         "d2_DrawSpriteFromSet"
       ],
       "doc": "The frame starts by drawing the backdrop over the full screen.",

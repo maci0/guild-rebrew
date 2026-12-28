@@ -527,7 +527,7 @@
       "d2_UpdateTextureBytes",
       "d2_WriteBmpFile",
       "gfx_FastPlot",
-      "d2_WritePixelRgb",
+      "gfx_SetRGBPixel",
       "gfx_Plot"
     ],
     "verdict": "machine",

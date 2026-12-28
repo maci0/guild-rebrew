@@ -30,7 +30,7 @@
     "reason": "Recursively frees a tutorial lesson list through the +0x70 next link together with each node's two attached buffers."
   },
   {
-    "functions": ["d2_GrabBit8"],
+    "functions": ["shp_GrabBit8"],
     "verdict": "stateless",
     "reason": "Scans an 8-bit pixel rectangle for its used bounds and marker colors and encodes the rows into a run-length shape block that it returns."
   },
@@ -313,7 +313,7 @@
     "functions": ["ls_CaptureSavePreview"],
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
-    "reason": "Scales the current screen into a 160x120 surface and copies it into ls_SavePreviewPixels, which ls_WriteSaveHeader later writes into the save."
+    "reason": "Scales the current screen into a 160x120 surface and copies it into ls_SavePreviewPixels, which ls_SaveHeader later writes into the save."
   },
   {
     "functions": ["m_UnlinkAndFreeNode"],

@@ -152,9 +152,9 @@
 /INCLUDE:_gv_ExAllocGraveyardWorker
 /INCLUDE:_ls_LoadGraveyardData
 /INCLUDE:_InitNewDynastyEntity
-/INCLUDE:_ls_ReadVfsDataChecked
-/INCLUDE:_ls_LoadSavegameHeader
-/INCLUDE:_ls_LoadExistingEntities
+/INCLUDE:_ls_memread
+/INCLUDE:_ls_LoadHeader
+/INCLUDE:_ls_LoadObjects
 /INCLUDE:_ls_LoadBuildingEntityState
 /INCLUDE:_ls_LoadDynamicEntities
 /INCLUDE:_ls_LoadEntities

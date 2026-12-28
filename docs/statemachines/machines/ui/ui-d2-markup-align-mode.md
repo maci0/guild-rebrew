@@ -10,7 +10,7 @@ The alignment the markup renderer applies to the following text. It starts left 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 4 | 16 | `alignment flags local of d2_RenderMarkupText` |
+| fsm | 4 (Micro) | 4 | 16 | `alignment flags local of d2_TextOut` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RenderMarkupText` | native disassembly | EXACT | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_TextOut` | native disassembly | EXACT | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
 ## Notes
 

@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Collapsed | refresh | `selected >= 0 && toggle_clicked` | Expanded | A click on the toggle flips the flag and relays the bar out to the left. | `last_count = count` | `d2_SetForm` `d2_PositionControl` `d2_SetClipRect` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e38` |
+| 0 | Collapsed | refresh | `selected >= 0 && toggle_clicked` | Expanded | A click on the toggle flips the flag and relays the bar out to the left. | `last_count = count` | `d2_SetForm` `d2_PositionControl` `shp_SetClipping` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e38` |
 | 1 | Expanded | refresh | `selected >= 0 && count > 3 && toggle_clicked` | Collapsed | A second click collapses the bar back to its default position. | `last_count = count` | `d2_SetForm` `d2_PositionControl` | `0x00528e38` |
 | 2 | Expanded | refresh | `selected >= 0 && count <= 3 && !toggle_clicked` | Collapsed | With three icons or fewer the toggle button is hidden and the flag is cleared. | `last_count = count` | `d2_SetSlotVisibility` | `0x00528e07` |
-| 3 | Expanded | refresh | `selected >= 0 && count <= 3 && toggle_clicked` | Expanded | The flag is cleared for the small bar and then flipped back to 1 because the toggle click test runs afterwards, so a click in the same frame leaves the bar expanded. | `last_count = count` | `d2_SetClipRect` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e38` |
-| 4 | Expanded | refresh | `selected >= 0 && count > 3 && !toggle_clicked` | Expanded | The bar stays expanded; the expanded layout is recomputed only when the icon count differs from last_count. | `last_count = count` | `d2_SetForm` `d2_PositionControl` `d2_SetClipRect` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e46` |
+| 3 | Expanded | refresh | `selected >= 0 && count <= 3 && toggle_clicked` | Expanded | The flag is cleared for the small bar and then flipped back to 1 because the toggle click test runs afterwards, so a click in the same frame leaves the bar expanded. | `last_count = count` | `shp_SetClipping` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e38` |
+| 4 | Expanded | refresh | `selected >= 0 && count > 3 && !toggle_clicked` | Expanded | The bar stays expanded; the expanded layout is recomputed only when the icon count differs from last_count. | `last_count = count` | `d2_SetForm` `d2_PositionControl` `shp_SetClipping` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e46` |
 | 5 | Collapsed | refresh | `selected >= 0 && !toggle_clicked` | Collapsed | Without a click the bar stays collapsed; the toggle button is shown or hidden by count > 3 and the collapsed layout is reapplied only when the count changed. | `last_count = count` |  | `0x00528de8` |
 
 ## Events

@@ -162,7 +162,7 @@
         "d2_ClearRadioGroup",
         "d2_CreateRadioGroup",
         "vfs_Tfopen",
-        "ls_LoadSavegameHeader",
+        "ls_LoadHeader",
         "vfs_fclose",
         "d2_FindResourceByName",
         "d2_AddElementToWindow",
@@ -196,7 +196,7 @@
       "calls": [
         "WritePrivateProfileStringA",
         "vfs_Tfopen",
-        "ls_LoadSavegameHeader",
+        "ls_LoadHeader",
         "vfs_fclose",
         "d2_ClearRadioGroup",
         "d2_DestroyForm"

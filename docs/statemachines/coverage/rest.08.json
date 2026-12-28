@@ -182,7 +182,7 @@
     "reason": "Sets the hidden flag (value_048) of child a of page window b of the current form to 1 when c is 0, after a bounds check; a plain setter without callers in the source."
   },
   {
-    "functions": ["d2_SetClipRect"],
+    "functions": ["shp_SetClipping"],
     "verdict": "stateless",
     "reason": "Stores left, top, right and bottom in the 2D clip rectangle globals."
   },

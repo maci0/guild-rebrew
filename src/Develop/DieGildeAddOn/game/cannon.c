@@ -442,51 +442,51 @@ int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 {
 	int i;
 
-	if (!ls_ReadVfsDataChecked(gm_CannonLastUpdateTime, 4, 1, saveStream)) {
+	if (!ls_memread(gm_CannonLastUpdateTime, 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0x4), 2, 1, saveStream)) {
+	if (!ls_memread((gm_CannonLastUpdateTime + 0x4), 2, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0x6), 4, 1, saveStream)) {
+	if (!ls_memread((gm_CannonLastUpdateTime + 0x6), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0xa), 4, 1, saveStream)) {
+	if (!ls_memread((gm_CannonLastUpdateTime + 0xa), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[0]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[0]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[1]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[1]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[2]), 0xc, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[2]), 0xc, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[5]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[5]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[6]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[6]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, saveStream)) {
 		return 0;
 	}
 	for (i = 0; i < 8; i++) {
 		RenderSlot* slot = &((RenderSlot*) ((char*) gm_CannonTowers))[i];
 		RenderSlotEntry* entry = slot->entry;
 
-		if (!ls_ReadVfsDataChecked(&slot->id, 4, 1, saveStream)) {
+		if (!ls_memread(&slot->id, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&slot->s[0], 4, 1, saveStream)) {
+		if (!ls_memread(&slot->s[0], 4, 1, saveStream)) {
 			return 0;
 		}
 		if (saveVersion >= 0x10055) {
-			if (!ls_ReadVfsDataChecked(&slot->s[1], 4, 1, saveStream)) {
+			if (!ls_memread(&slot->s[1], 4, 1, saveStream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&slot->s[2], 4, 1, saveStream)) {
+			if (!ls_memread(&slot->s[2], 4, 1, saveStream)) {
 				return 0;
 			}
 		}
@@ -494,94 +494,94 @@ int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 			slot->s[1] = 1.0f;
 			slot->s[2] = 1.0f;
 		}
-		if (!ls_ReadVfsDataChecked(&slot->mode, 4, 1, saveStream)) {
+		if (!ls_memread(&slot->mode, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry->vec_0, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry->vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry->vec_10, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry->vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry->vec_20, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry->vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry->vec_40, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry->vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->f_50, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->f_54, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->f_58, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->state, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->steps, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->steps, 4, 1, saveStream)) {
 			return 0;
 		}
 		entry->ticks = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked(entry[1].vec_0, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[1].vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[1].vec_10, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[1].vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[1].vec_20, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[1].vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[1].vec_40, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[1].vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].f_50, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].f_54, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].f_58, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].state, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].steps, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].steps, 4, 1, saveStream)) {
 			return 0;
 		}
 		entry[1].ticks = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked(entry[2].vec_0, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[2].vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[2].vec_10, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[2].vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[2].vec_20, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[2].vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[2].vec_40, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[2].vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].f_50, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].f_54, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].f_58, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].state, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].steps, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].steps, 4, 1, saveStream)) {
 			return 0;
 		}
 		entry[2].ticks = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked(slot->active, 0xc, 1, saveStream)) {
+		if (!ls_memread(slot->active, 0xc, 1, saveStream)) {
 			return 0;
 		}
 		slot->ctx = &gm_CannonTowerSlotStates[i];

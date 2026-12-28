@@ -122,7 +122,7 @@ stateDiagram-v2
 | Events |  | normal | Pending actions and scheduled events are written. |  |
 | Cutscenes |  | normal | Running and queued cutscenes are written. |  |
 | History |  | normal | The chronicle state is written. |  |
-| Node pools |  | normal | Queue node pools are written. ls_LoadSavegame reads this block with ls_LoadCommandQueue. |  |
+| Node pools |  | normal | Queue node pools are written. ls_LoadGame reads this block with ls_LoadCommandQueue. |  |
 | Weather and slots |  | normal | Weather and the cannon tower slots are written. |  |
 | Figures and animation queue |  | normal | Walking figures and their animation queue are written. |  |
 | Mission jobs |  | normal | Mission goals of the players are written. |  |
@@ -140,10 +140,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not saving | call | `!open_ok` | Save failed | The save file cannot be created, so nothing is written. | `ret = 0` | `vfs_Tfopen` | `ls_SaveGame:6` |
 | 1 | Not saving | call |  | Header and counters | The save starts: the title is stored and the scene references are detached for writing. |  | `vfs_Tfopen` `ls_PrepareSavedSceneRefs` | `ls_SaveGame:9` |
-| 2 | Header and counters | step | `!ok` | Save failed | The header could not be written. The file is closed and the scene references are restored. | `ret = 0` | `ls_WriteSaveHeader` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:11` |
-| 3 | Header and counters | step |  | Objects | Header and the 12 counter fields are on disk. |  | `ls_WriteSaveHeader` `vfs_fwrite` | `ls_SaveGame:14` |
-| 4 | Objects | step | `!ok` | Save failed | The items cannot be written, for example on a full disk, so the game is not saved. ls_fio_SaveObjekteINST reported a write error and the file is closed. | `ret = 0` | `ls_fio_SaveObjekteINST` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:26` |
-| 5 | Objects | step |  | Buildings | The block is written and the next one follows. |  | `ls_fio_SaveObjekteINST` | `ls_SaveGame:26` |
+| 2 | Header and counters | step | `!ok` | Save failed | The header could not be written. The file is closed and the scene references are restored. | `ret = 0` | `ls_SaveHeader` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:11` |
+| 3 | Header and counters | step |  | Objects | Header and the 12 counter fields are on disk. |  | `ls_SaveHeader` `vfs_fwrite` | `ls_SaveGame:14` |
+| 4 | Objects | step | `!ok` | Save failed | The items cannot be written, for example on a full disk, so the game is not saved. ls_SaveObjects reported a write error and the file is closed. | `ret = 0` | `ls_SaveObjects` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:26` |
+| 5 | Objects | step |  | Buildings | The block is written and the next one follows. |  | `ls_SaveObjects` | `ls_SaveGame:26` |
 | 6 | Buildings | step | `!ok` | Save failed | The buildings cannot be written, so the game is not saved. ls_WriteBuildingEntityState reported a write error and the file is closed. | `ret = 0` | `ls_WriteBuildingEntityState` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:32` |
 | 7 | Buildings | step |  | Dynasties | The block is written and the next one follows. |  | `ls_WriteBuildingEntityState` | `ls_SaveGame:32` |
 | 8 | Dynasties | step | `!ok` | Save failed | The dynasties cannot be written, so the game is not saved. ls_SaveDynamicEntities reported a write error and the file is closed. | `ret = 0` | `ls_SaveDynamicEntities` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:38` |
@@ -167,10 +167,10 @@ stateDiagram-v2
 | 26 | Avatar states | step |  | Events | The block is written and the next one follows. |  | `ls_SaveAvatarStatesThunk` | `ls_SaveGame:86` |
 | 27 | Events | step | `!ok` | Save failed | The pending actions and events cannot be written, so the game is not saved. he_SaveEvents reported a write error and the file is closed. | `ret = 0` | `he_SaveEvents` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:92` |
 | 28 | Events | step |  | Cutscenes | The block is written and the next one follows. |  | `he_SaveEvents` | `ls_SaveGame:92` |
-| 29 | Cutscenes | step | `!ok` | Save failed | The running and queued cutscenes cannot be written, so the game is not saved. ls_SaveCutscenes reported a write error and the file is closed. | `ret = 0` | `ls_SaveCutscenes` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:98` |
-| 30 | Cutscenes | step |  | History | The block is written and the next one follows. |  | `ls_SaveCutscenes` | `ls_SaveGame:98` |
-| 31 | History | step | `!ok` | Save failed | The town chronicle cannot be written, so the game is not saved. ls_SaveHistoryState reported a write error and the file is closed. | `ret = 0` | `ls_SaveHistoryState` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:104` |
-| 32 | History | step |  | Node pools | The block is written and the next one follows. |  | `ls_SaveHistoryState` | `ls_SaveGame:104` |
+| 29 | Cutscenes | step | `!ok` | Save failed | The running and queued cutscenes cannot be written, so the game is not saved. ls_SaveCuts reported a write error and the file is closed. | `ret = 0` | `ls_SaveCuts` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:98` |
+| 30 | Cutscenes | step |  | History | The block is written and the next one follows. |  | `ls_SaveCuts` | `ls_SaveGame:98` |
+| 31 | History | step | `!ok` | Save failed | The town chronicle cannot be written, so the game is not saved. ls_SaveHistory reported a write error and the file is closed. | `ret = 0` | `ls_SaveHistory` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:104` |
+| 32 | History | step |  | Node pools | The block is written and the next one follows. |  | `ls_SaveHistory` | `ls_SaveGame:104` |
 | 33 | Node pools | step | `!ok` | Save failed | The commands still waiting in the queue cannot be written, so the game is not saved. ls_SaveNodePools reported a write error and the file is closed. | `ret = 0` | `ls_SaveNodePools` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:110` |
 | 34 | Node pools | step |  | Weather and slots | The block is written and the next one follows. |  | `ls_SaveNodePools` | `ls_SaveGame:110` |
 | 35 | Weather and slots | step | `!ok` | Save failed | The weather and the cannon towers cannot be written, so the game is not saved. ls_SaveWeatherAndSlots reported a write error and the file is closed. | `ret = 0` | `ls_SaveWeatherAndSlots` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:116` |
@@ -216,6 +216,6 @@ stateDiagram-v2
 ## Notes
 
 - The counters written after the header are, in order: gm_NextEntityId, he_NextEventSerial, gm_GameTime (14 bytes), gm_ActiveTownIndex, the id of gm_CityEntity, gm_NextNonHumanFamilyId, gm_CurrentHumanFamilyCount, gm_ActiveCharacterCount, g_773d7c, ai_NextTurnEntityIndex (24 bytes), cut_NextCutsceneId, cm_LastCrimeId (ls_SaveGame:14). Their vfs_fwrite results are not checked.
-- Only the call order in ls_SaveGame is modelled. The writers are opaque steps. ls_SaveEntities, ls_WriteSaveHeader, ls_SaveFiguresAndAnimQueue and ls_SaveRenderSlots were not used as evidence.
+- Only the call order in ls_SaveGame is modelled. The writers are opaque steps. ls_SaveEntities, ls_SaveHeader, ls_SaveFiguresAndAnimQueue and ls_SaveRenderSlots were not used as evidence.
 - Block meanings come from the writer names and ls_RecvGame's log texts for the matching loaders.
 - GOLD 0x005190e0 and GOLDDETL 0x00507350 build the same body, status RELOC.

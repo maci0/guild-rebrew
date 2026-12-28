@@ -60,7 +60,7 @@ stateDiagram-v2
 | 1 | Table not initialised | reset-table |  | Reset: 42 empty slots | Town setup or savegame loading wipes the office table so that every office is empty and unassigned. |  | `srv_InitBuildingTypeTable` | `srv_InitBuildingTypeTable:1` |
 | 2 | Reset: 42 empty slots | populate |  | Filling the 30 city offices | A new game starts: the town gets its first generation of office holders. |  | `amt_InitOfficeHolders` | `amt_InitOfficeHolders:1` |
 | 3 | Filling the 30 city offices | automatic |  | Populated (new game) | All 30 city offices have a holder. amt_InitOfficeHolders returns 1. |  |  | `amt_InitOfficeHolders:343` |
-| 4 | any state | load |  | Checking savegame slot count | The loader resets the table first, then reads the count. |  | `srv_InitBuildingTypeTable` `ls_ReadVfsDataChecked` | `amt_fio_LoadAemter:9` |
+| 4 | any state | load |  | Checking savegame slot count | The loader resets the table first, then reads the count. |  | `srv_InitBuildingTypeTable` `ls_memread` | `amt_fio_LoadAemter:9` |
 | 5 | Checking savegame slot count | automatic | `file_count != (version >= 0x10051 ? 42 : 37)` | Load failed | Count mismatch. The message text always names 42 as the expected count. | `ret = 0` |  | `amt_fio_LoadAemter:16` |
 | 6 | Checking savegame slot count | automatic | `!read_ok` | Load failed | The savegame ends early or is damaged, so the offices cannot be restored. | `ret = 0` |  | `amt_fio_LoadAemter:21` |
 | 7 | Checking savegame slot count | automatic |  | Loaded from savegame | Per slot the fields are read in the order id (1 byte), holder (4), role (1), applicant count (4), status (1), setter (4). | `ret = 1` |  | `amt_fio_LoadAemter:40` |

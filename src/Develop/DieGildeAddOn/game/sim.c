@@ -729,7 +729,7 @@ int gfx_LoadBMP24(char* path);
 int shp_CreateSpriteFromSurface(int originX, int originY, int width, int height, int surface, int mode, int alpha);
 typedef struct Shape Shape;
 typedef struct Bank Bank;
-int d2_AppendShapeToBank(Shape* shape, Bank* bank);
+int shp_AddShapeToBank(Shape* shape, Bank* bank);
 void m_free_debug(void*);
 void gfx_KillSurface(int h);
 char* m_alloc(int size, char* tag);
@@ -5928,7 +5928,7 @@ void sim_LoadBmpShape(char* path)
 	}
 	sprite = shp_CreateSpriteFromSurface(0, 0, packed_dimensions & 0xffff, packed_dimensions >> 16, surface, 0, 1);
 	if (sprite != 0) {
-		d2_AppendShapeToBank((Shape*) sprite, (Bank*) gm_ShapeBankIndex);
+		shp_AddShapeToBank((Shape*) sprite, (Bank*) gm_ShapeBankIndex);
 		m_free_debug((void*) sprite);
 		strcpy(gm_HeadIconEntries + gm_HeadIconCount * 0x30, strrchr(path, '\\') + 1);
 		extension = strrchr(gm_HeadIconEntries + gm_HeadIconCount * 0x30, '.');

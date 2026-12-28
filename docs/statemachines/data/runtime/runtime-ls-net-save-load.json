@@ -110,7 +110,7 @@
     {
       "id": "existing",
       "label": "Load existing entities",
-      "doc": "Entity slots that already exist on this client are matched with the save (ls_LoadExistingEntities).",
+      "doc": "Entity slots that already exist on this client are matched with the save (ls_LoadObjects).",
       "kind": "choice"
     },
     {
@@ -214,7 +214,7 @@
       "to": "header",
       "calls": [
         "vfs_mopen",
-        "ls_LoadSavegameHeader"
+        "ls_LoadHeader"
       ],
       "doc": "The stream is open and the header is read.",
       "src": "ls_WaitAndLoadNetSave:20"
@@ -245,13 +245,13 @@
         "m_free_debug"
       ],
       "doc": "The save data ends inside the global counters.",
-      "src": "ls_WaitAndLoadNetSave:35"
+      "src": "ls_WaitAndLoadNetSave:31"
     },
     {
       "from": "globals",
       "to": "existing",
       "doc": "The counters are in place. The sync time is set to the loaded game time; saves from version 0x10030 also carry the next cutscene id and from 0x1003d the last crime id (older saves start it at 1000000).",
-      "src": "ls_WaitAndLoadNetSave:52"
+      "src": "ls_WaitAndLoadNetSave:48"
     },
     {
       "from": "existing",
@@ -262,13 +262,13 @@
         "m_free_debug"
       ],
       "doc": "The existing entity block cannot be read.",
-      "src": "ls_WaitAndLoadNetSave:53"
+      "src": "ls_WaitAndLoadNetSave:49"
     },
     {
       "from": "existing",
       "to": "buildings",
       "doc": "Existing entities are matched.",
-      "src": "ls_WaitAndLoadNetSave:58"
+      "src": "ls_WaitAndLoadNetSave:54"
     },
     {
       "from": "buildings",
@@ -279,13 +279,13 @@
         "m_free_debug"
       ],
       "doc": "The building block cannot be read.",
-      "src": "ls_WaitAndLoadNetSave:59"
+      "src": "ls_WaitAndLoadNetSave:55"
     },
     {
       "from": "buildings",
       "to": "dynamic",
       "doc": "The buildings are known. Next come the records created while playing.",
-      "src": "ls_WaitAndLoadNetSave:64"
+      "src": "ls_WaitAndLoadNetSave:60"
     },
     {
       "from": "dynamic",
@@ -296,13 +296,13 @@
         "m_free_debug"
       ],
       "doc": "The dynamic entity block cannot be read.",
-      "src": "ls_WaitAndLoadNetSave:65"
+      "src": "ls_WaitAndLoadNetSave:61"
     },
     {
       "from": "dynamic",
       "to": "entities",
       "doc": "Dynamic entities are loaded.",
-      "src": "ls_WaitAndLoadNetSave:70"
+      "src": "ls_WaitAndLoadNetSave:66"
     },
     {
       "from": "entities",
@@ -313,13 +313,13 @@
         "m_free_debug"
       ],
       "doc": "The entity records cannot be read.",
-      "src": "ls_WaitAndLoadNetSave:71"
+      "src": "ls_WaitAndLoadNetSave:67"
     },
     {
       "from": "entities",
       "to": "town",
       "doc": "Entity records are loaded and the local human player records (kind 6) became computer dynasty records (kind 5).",
-      "src": "ls_WaitAndLoadNetSave:82"
+      "src": "ls_WaitAndLoadNetSave:78"
     },
     {
       "from": "town",
@@ -330,13 +330,13 @@
         "m_free_debug"
       ],
       "doc": "The town block cannot be read.",
-      "src": "ls_WaitAndLoadNetSave:83"
+      "src": "ls_WaitAndLoadNetSave:79"
     },
     {
       "from": "town",
       "to": "offices",
       "doc": "The town is known. Next come the Aemter (public offices).",
-      "src": "ls_WaitAndLoadNetSave:88"
+      "src": "ls_WaitAndLoadNetSave:84"
     },
     {
       "from": "offices",
@@ -348,13 +348,13 @@
         "m_free_debug"
       ],
       "doc": "The office block cannot be read.",
-      "src": "ls_WaitAndLoadNetSave:89"
+      "src": "ls_WaitAndLoadNetSave:85"
     },
     {
       "from": "offices",
       "to": "scene",
       "doc": "Offices are loaded, or the save is older than version 0x10045 and has none.",
-      "src": "ls_WaitAndLoadNetSave:94"
+      "src": "ls_WaitAndLoadNetSave:90"
     },
     {
       "from": "scene",
@@ -366,13 +366,13 @@
         "m_free_debug"
       ],
       "doc": "The scene block cannot be read.",
-      "src": "ls_WaitAndLoadNetSave:95"
+      "src": "ls_WaitAndLoadNetSave:91"
     },
     {
       "from": "scene",
       "to": "references",
       "doc": "Scene and terrain are loaded, or the save carries none.",
-      "src": "ls_WaitAndLoadNetSave:100"
+      "src": "ls_WaitAndLoadNetSave:96"
     },
     {
       "from": "references",
@@ -384,7 +384,7 @@
         "m_free_debug"
       ],
       "doc": "An id in the save points at an object that does not exist.",
-      "src": "ls_WaitAndLoadNetSave:101"
+      "src": "ls_WaitAndLoadNetSave:97"
     },
     {
       "from": "references",
@@ -398,14 +398,14 @@
         "m_free_debug"
       ],
       "doc": "Everything is linked. The multiplayer game can start on this client.",
-      "src": "ls_WaitAndLoadNetSave:106"
+      "src": "ls_WaitAndLoadNetSave:102"
     }
   ],
   "notes": [
     "Every failure path runs the same three steps: vfs_fclose, m_free_debug(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.",
-    "The return value of ls_LoadSavegameHeader is not checked (ls_WaitAndLoadNetSave:20). gm_CityEntity is cleared before it (ls_WaitAndLoadNetSave:19) and stays 0 when the header check fails.",
+    "The return value of ls_LoadHeader is not checked (ls_WaitAndLoadNetSave:20). gm_CityEntity is cleared before it (ls_WaitAndLoadNetSave:19) and stays 0 when the header check fails.",
     "The wait loop has no timeout. If the host never completes the transfer the client stays in it.",
-    "The reads at ls_WaitAndLoadNetSave:41 to ls_WaitAndLoadNetSave:47 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.",
+    "The reads at ls_WaitAndLoadNetSave:37 to ls_WaitAndLoadNetSave:43 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.",
     "The state is the person kind byte +0x02: 5 is a computer dynasty, 6 the local human player, 7 another human player (see entity-kind-lifecycle). Which record is made kind 6 again after the load was not traced here.",
     "GOLD 0x00520bb0 and GOLDDETL 0x0050ee10 are built from the same source text (status RELOC in all three targets)."
   ]

@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Every listed map file opened and ls_LoadSavegameHeader succeeded."
+      "doc": "Every listed map file opened and ls_LoadHeader succeeded."
     },
     {
       "name": "ret",
@@ -173,7 +173,7 @@
         "d3_ClearSceneObjectCache",
         "d2_ClearStatusTextSlots",
         "vfs_ListFilesByExtension",
-        "ls_LoadSavegameHeader",
+        "ls_LoadHeader",
         "d3_SpawnCityMapMarker",
         "RegisterStatusText"
       ],

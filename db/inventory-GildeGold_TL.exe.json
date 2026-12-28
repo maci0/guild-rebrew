@@ -7171,17 +7171,17 @@
   {
     "va": 4572784,
     "size": 250,
-    "name": "fcn.0045c670"
+    "name": "d2_CreateButton"
   },
   {
     "va": 4573040,
     "size": 76,
-    "name": "fcn.0045c770"
+    "name": "d2_CreateButtonOnWin"
   },
   {
     "va": 4573120,
     "size": 590,
-    "name": "fcn.0045c7c0"
+    "name": "d2_UpdateButton"
   },
   {
     "va": 4573712,
@@ -7450,7 +7450,7 @@
   {
     "va": 4586528,
     "size": 6068,
-    "name": "fcn.0045fc20",
+    "name": "d2_TextOut",
     "extent_history": [
       {
         "old_size": 6080,
@@ -7760,7 +7760,7 @@
   {
     "va": 4611568,
     "size": 544,
-    "name": "fcn.00465df0"
+    "name": "d2_Line"
   },
   {
     "va": 4612112,
@@ -8082,7 +8082,7 @@
   {
     "va": 4625136,
     "size": 39,
-    "name": "fcn.004692f0"
+    "name": "shp_SetClipping"
   },
   {
     "va": 4625184,
@@ -18558,7 +18558,7 @@
   {
     "va": 5273440,
     "size": 1344,
-    "name": "fcn.00507760"
+    "name": "ls_SaveHeader"
   },
   {
     "va": 5274784,
@@ -18578,7 +18578,7 @@
   {
     "va": 5275280,
     "size": 304,
-    "name": "fcn.00507e90"
+    "name": "ls_SaveObjects"
   },
   {
     "va": 5275584,
@@ -18643,12 +18643,12 @@
   {
     "va": 5285264,
     "size": 352,
-    "name": "fcn.0050a590"
+    "name": "ls_SaveCuts"
   },
   {
     "va": 5285616,
     "size": 272,
-    "name": "fcn.0050a6f0"
+    "name": "ls_SaveHistory"
   },
   {
     "va": 5285888,
@@ -18663,17 +18663,17 @@
   {
     "va": 5286848,
     "size": 37,
-    "name": "fcn.0050abc0"
+    "name": "ls_memread"
   },
   {
     "va": 5286896,
     "size": 1424,
-    "name": "fcn.0050abf0"
+    "name": "ls_LoadGame"
   },
   {
     "va": 5288320,
     "size": 1008,
-    "name": "fcn.0050b180"
+    "name": "ls_LoadHeader"
   },
   {
     "va": 5289328,
@@ -18683,7 +18683,7 @@
   {
     "va": 5289568,
     "size": 288,
-    "name": "fcn.0050b660"
+    "name": "ls_LoadObjects"
   },
   {
     "va": 5289856,
@@ -18748,12 +18748,12 @@
   {
     "va": 5300880,
     "size": 512,
-    "name": "fcn.0050e290"
+    "name": "ls_LoadCuts"
   },
   {
     "va": 5301392,
     "size": 272,
-    "name": "fcn.0050e490"
+    "name": "ls_LoadHistory"
   },
   {
     "va": 5301664,

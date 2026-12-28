@@ -447,7 +447,7 @@ int sv_AlertBox(int, int);
 int bc_LookupServer(int, int, char*, int);
 int d2_CreateRadioGroup(int n, ...);
 void d2_UpdateRadioGroup(int);
-int ls_LoadSavegameHeader(void*, char*);
+int ls_LoadHeader(void*, char*);
 char* strupr(char*);
 int d2_FindResourceByName(char*);
 int d2_SetElementFont(int, int);
@@ -2135,7 +2135,7 @@ int ls_LoadNetworkSaveHeader(void)
 		sprintf(networkSavePath, "gamedata/network/%s.SAV", io_SaveRegistry.ls_NetworkSavePath);
 		saveStream = vfs_Tfopen(networkSavePath, "rb", vfs_RootDir);
 		if (saveStream != 0) {
-			ls_LoadSavegameHeader(saveStream, saveHeader);
+			ls_LoadHeader(saveStream, saveHeader);
 			gm_PlayerCount = saveHeader[0x31];
 			memcpy(app_RuntimeRecords.nt_IniHostName, "127.0.0.1", 10);
 			*(int*) &gm_ClientModeFlags |= 0x50;
@@ -2357,7 +2357,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 					stream = (int) vfs_Tfopen(path, "rb", vfs_RootDir);
 					if (stream != 0) {
 						save_match = 1;
-						ls_LoadSavegameHeader((void*) stream, (char*) &header1);
+						ls_LoadHeader((void*) stream, (char*) &header1);
 						for (i = 0; i < header1.player_count; i++) {
 							if (((int*) hosts[row].player_ids)[i] != header1.player_ids[i]) {
 								save_match = 0;
@@ -2427,7 +2427,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 						memset(&header2, 0, sizeof(header2));
 						stream = (int) vfs_Tfopen(savePath, "rb", vfs_RootDir);
 						if (stream != 0) {
-							ls_LoadSavegameHeader((void*) stream, (char*) &header2);
+							ls_LoadHeader((void*) stream, (char*) &header2);
 							vfs_fclose((void*) stream);
 						}
 						memset((void*) ((int) lobbycommands_MainState.lb_SavedPlayerConfig.first_name), 0, 0x30);
@@ -2612,7 +2612,7 @@ int d2_AddMainMenuButton(int index, int text, int windowId)
 {
 	int id;
 
-	id = d2_AddWindowTextButton(0x20, index * 0x2b + 0xa, 0xbf, text, windowId);
+	id = d2_CreateButtonOnWin(0x20, index * 0x2b + 0xa, 0xbf, text, windowId);
 	((D2_CONTROL_TL*) (d2_GuiElementTable))[id].value_06c = 1;
 	d2_SetElementWidth(id, 0x12c);
 	return id;
@@ -2627,7 +2627,7 @@ int d2_AddStatusTextButton(int buttonIndex, int textId, int windowId)
 	int r;
 	int off;
 
-	r = d2_AddWindowTextButton(0x20, buttonIndex * 43 + 10, 0xbf, textId, windowId);
+	r = d2_CreateButtonOnWin(0x20, buttonIndex * 43 + 10, 0xbf, textId, windowId);
 	off = r * 187 * 4;
 	*(int*) ((char*) d2_GuiElementTable + off + 0x5c) = 1;
 	d2_SetElementWidth(r, 0x12c);
@@ -5770,7 +5770,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		if (h == 0) {
 			return 0;
 		}
-		if (ls_LoadSavegameHeader((void*) h, hdr) == 0) {
+		if (ls_LoadHeader((void*) h, hdr) == 0) {
 			vfs_fclose((void*) h);
 			return 0;
 		}
@@ -5992,7 +5992,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		if (h == 0) {
 			return 0;
 		}
-		if (ls_LoadSavegameHeader((void*) h, hdr) == 0) {
+		if (ls_LoadHeader((void*) h, hdr) == 0) {
 			vfs_fclose((void*) h);
 			return 0;
 		}
@@ -9063,7 +9063,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	if (gm_ClientModeFlags & 0x41) {
 		if (!(gm_ClientModeFlags & 4)) {
 			sprintf(name, "%s/%s.cty", main_CitiesDataPath, app_RuntimeRecords.d2_SelectedPlayerName);
-			if (((int (*)(char*, int)) ls_LoadSavegame)(name, 2) == 0) {
+			if (((int (*)(char*, int)) ls_LoadGame)(name, 2) == 0) {
 				main_ShutdownEngine();
 				return;
 			}
@@ -9109,7 +9109,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	}
 	else if (gm_ClientModeFlags & 2) {
 		gm_DifficultyLevel = io_GameOptions.io_OptDifficultyLevel;
-		if (((int (*)(char*, int)) ls_LoadSavegame)(io_SaveRegistry.ls_NetworkSavePath, 1) == 0) {
+		if (((int (*)(char*, int)) ls_LoadGame)(io_SaveRegistry.ls_NetworkSavePath, 1) == 0) {
 			hud_State.main_LoopFlags = 0x46086;
 			sv_MessageBox((void*) txt_TextTable.txt_TextEntries[7364], 0);
 			main_ExitGameLoopFlag = 1;

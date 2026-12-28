@@ -1040,9 +1040,6 @@ Game functions cited as the source of a machine.
 | `d2_RenderFormToTextures` | [UI control drawing by kind](machines/ui/ui-d2-render-element-kinds.md) | native | EXACT |
 | `d2_RenderHoverTooltips` | [Speech label above a person](machines/ui/ui-d2-person-speech-label.md) | native | EXACT |
 | `d2_RenderMarkupLine` | [Text line drawing tokens](machines/ui/ui-d2-markup-line-tokens.md) | native | EXACT |
-| `d2_RenderMarkupText` | [Text markup alignment mode](machines/ui/ui-d2-markup-align-mode.md) | native | EXACT |
-| `d2_RenderMarkupText` | [Text markup commands ($ escapes)](machines/ui/ui-d2-markup-text-escapes.md) | native | EXACT |
-| `d2_RenderMarkupText` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_RenderProduktionStockRows` | [Produktion stock row status icon](machines/ui/ui-d2-produktion-stock-row-icon.md) | native | EXACT |
 | `d2_ResetBuildingUiSlots` | [Produktion stock grid slot](machines/ui/ui-d2-produktion-stock-slot.md) | source | EXACT |
 | `d2_ResetBuildingUiSlots` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | EXACT |
@@ -1441,6 +1438,9 @@ Game functions cited as the source of a machine.
 | `d2_SweepFadeOverlays` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_SyncWareProduktionSlotGrid` | [Produktion stock grid slot](machines/ui/ui-d2-produktion-stock-slot.md) | source | EXACT |
 | `d2_SyncWareProduktionSlotGrid` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | EXACT |
+| `d2_TextOut` | [Text markup alignment mode](machines/ui/ui-d2-markup-align-mode.md) | native | EXACT |
+| `d2_TextOut` | [Text markup commands ($ escapes)](machines/ui/ui-d2-markup-text-escapes.md) | native | EXACT |
+| `d2_TextOut` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_TickFadeOverlays` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
 | `d2_ToggleMessageFilterFlag` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
 | `d2_ToggleMessageFilterFlag` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
@@ -2992,10 +2992,16 @@ Game functions cited as the source of a machine.
 | `LogClientMessage` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
 | `ls_ID2Ptr` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_LoadAvatarStates` | [Preset character slot state on load](machines/loadsave/ls-avatar-slot-restore.md) | source | EXACT |
-| `ls_LoadClientBuildingEntityState` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
-| `ls_LoadCrimeRecords` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
+| `ls_LoadClientBuildingEntityState` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
+| `ls_LoadCrimeRecords` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
 | `ls_LoadDynamicEntities` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | source | EXACT |
 | `ls_LoadEntities` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
+| `ls_LoadGame` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
+| `ls_LoadGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
+| `ls_LoadHeader` | [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
+| `ls_LoadHeader` | [ls_LoadHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
+| `ls_LoadHeader` | [ls_LoadHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
+| `ls_LoadHeader` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_LoadHighOfficeTargets` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
 | `ls_LoadNetworkGame` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `ls_LoadNetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | EXACT |
@@ -3003,12 +3009,6 @@ Game functions cited as the source of a machine.
 | `ls_LoadNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `ls_LoadNetworkSaveHeader` | [ls_LoadNetworkSaveHeader: host picks a saved network game](machines/loadsave/ls-load-network-save-header.md) | source | EXACT |
 | `ls_LoadNetworkSaveHeader` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
-| `ls_LoadSavegame` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
-| `ls_LoadSavegame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
-| `ls_LoadSavegameHeader` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_RecvGame` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
 | `ls_RecvGame` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_RecvGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |

@@ -47,7 +47,7 @@ stateDiagram-v2
 | Wait for role |  | initial | nt_NetSyncFlags is cleared, then the loading screen shows text 7352 "Waiting for the other players to connect..." while the client waits for the server's start command. |  |
 | Upload server save |  | normal | Host only. Status text 7348 "Sending town data...". The file Gamedata/network/<name>.SRV is sent to the server. |  |
 | Wait for go |  | normal | The client waits for mask 4. The server skips the relay and the player allocation for a saved network game, so the go command follows the upload directly. |  |
-| Load local save |  | normal | The client loads Gamedata/network/<name>.SAV from its own disk with ls_LoadSavegame. The result is not checked. |  |
+| Load local save |  | normal | The client loads Gamedata/network/<name>.SAV from its own disk with ls_LoadGame. The result is not checked. |  |
 | Sync and local data |  | normal | All clients meet at a sync point. Then status text 7351 "Initialising local data..." is shown and the local data is built. |  |
 | Game continued |  | final | The overlay is shown again and play resumes. |  |
 | Upload failed |  | final | The .SRV file could not be sent and the game does not start. |  |
@@ -63,7 +63,7 @@ stateDiagram-v2
 | 4 | Upload server save | step |  | Wait for go | The upload is done and the host tells everyone the player count (system message 6). |  | `ls_SendGame` `cm_RequestSysMessage` | `ls_LoadNetworkGame:22` |
 | 5 | Wait for go | step | `(sync_flags & 4) == 0` | Wait for go | The server has not released the start yet. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_LoadNetworkGame:27` |
 | 6 | Wait for go | step |  | Load local save | The server holds the world and lets the clients load. |  |  | `ls_LoadNetworkGame:31` |
-| 7 | Load local save | step |  | Sync and local data | The local save is read into the client. |  | `ls_LoadSavegame` | `ls_LoadNetworkGame:31` |
+| 7 | Load local save | step |  | Sync and local data | The local save is read into the client. |  | `ls_LoadGame` | `ls_LoadNetworkGame:31` |
 | 8 | Sync and local data | step | `!synced` | Sync and local data | Not every client finished loading. |  | `sv_WaitForNetworkSync` | `ls_LoadNetworkGame:32` |
 | 9 | Sync and local data | step |  | Game continued | All clients loaded the same save and build their local data. | `ret = 0` | `d2_ShowNetworkLoadStatus` `init_LocalData` | `ls_LoadNetworkGame:33` |
 

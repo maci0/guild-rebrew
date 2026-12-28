@@ -78,7 +78,7 @@
     {
       "id": "load",
       "label": "Load local save",
-      "doc": "The client loads Gamedata/network/<name>.SAV from its own disk with ls_LoadSavegame. The result is not checked."
+      "doc": "The client loads Gamedata/network/<name>.SAV from its own disk with ls_LoadGame. The result is not checked."
     },
     {
       "id": "sync",
@@ -178,7 +178,7 @@
       "to": "sync",
       "event": "step",
       "calls": [
-        "ls_LoadSavegame"
+        "ls_LoadGame"
       ],
       "doc": "The local save is read into the client.",
       "src": "ls_LoadNetworkGame:31"

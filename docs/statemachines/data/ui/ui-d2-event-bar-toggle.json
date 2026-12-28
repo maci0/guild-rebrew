@@ -80,7 +80,7 @@
       "calls": [
         "d2_SetForm",
         "d2_PositionControl",
-        "d2_SetClipRect",
+        "shp_SetClipping",
         "d2_GetResourceData",
         "d2_DrawSpriteFromSet"
       ],
@@ -127,7 +127,7 @@
       "doc": "The flag is cleared for the small bar and then flipped back to 1 because the toggle click test runs afterwards, so a click in the same frame leaves the bar expanded.",
       "src": "0x00528e38",
       "calls": [
-        "d2_SetClipRect",
+        "shp_SetClipping",
         "d2_GetResourceData",
         "d2_DrawSpriteFromSet"
       ]
@@ -143,7 +143,7 @@
       "calls": [
         "d2_SetForm",
         "d2_PositionControl",
-        "d2_SetClipRect",
+        "shp_SetClipping",
         "d2_GetResourceData",
         "d2_DrawSpriteFromSet"
       ],

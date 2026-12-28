@@ -131,7 +131,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_RenderMarkupText",
+      "function": "d2_TextOut",
       "module": "GOLDTL",
       "va": "0x0046c5a0",
       "status": "RELOC",

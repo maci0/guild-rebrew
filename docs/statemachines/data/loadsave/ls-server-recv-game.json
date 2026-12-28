@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "ls_LoadSavegameHeader",
+      "function": "ls_LoadHeader",
       "module": "SERVER",
       "va": "0x10012470",
       "basis": "source"
@@ -189,7 +189,7 @@
       "to": "header-check",
       "event": "step",
       "calls": [
-        "ls_LoadSavegameHeader"
+        "ls_LoadHeader"
       ],
       "doc": "The header is read. Its result is not tested.",
       "src": "ls_RecvGame:20"
@@ -223,7 +223,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_ReadVfsDataChecked",
+        "ls_memread",
         "vfs_fclose",
         "m_free_debug"
       ],
@@ -235,7 +235,7 @@
       "to": "objects",
       "event": "step",
       "calls": [
-        "ls_ReadVfsDataChecked"
+        "ls_memread"
       ],
       "doc": "The counters are set. The crime id counter defaults to 1000000 below version 0x1003d.",
       "src": "ls_RecvGame:47"
@@ -249,7 +249,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_LoadExistingEntities",
+        "ls_LoadObjects",
         "vfs_fclose",
         "m_free_debug"
       ],
@@ -261,7 +261,7 @@
       "to": "buildings",
       "event": "step",
       "calls": [
-        "ls_LoadExistingEntities"
+        "ls_LoadObjects"
       ],
       "doc": "The block was read and the next one follows.",
       "src": "ls_RecvGame:58"

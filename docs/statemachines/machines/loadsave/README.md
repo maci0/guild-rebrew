@@ -9,11 +9,11 @@ Generated. Do not edit.
 ## Hierarchy
 
 - [Saving and loading overview](loadsave-overview.md) (dispatcher, level 1, 8 states)
+  - [ls_LoadGame read sequence](ls-load-savegame.md) (sequence, level 2, 34 states)
+    - [ls_LoadHeader](ls-load-savegame-header.md) (sequence, level 3, 8 states)
+    - [Preset character slot state on load](ls-avatar-slot-restore.md) (fsm, level 4, 4 states)
   - [ls_LoadNetworkGame: client continues a saved network game](ls-load-network-game.md) (sequence, level 2, 7 states)
   - [ls_LoadNetworkSaveHeader: host picks a saved network game](ls-load-network-save-header.md) (sequence, level 2, 6 states)
-  - [ls_LoadSavegame read sequence](ls-load-savegame.md) (sequence, level 2, 34 states)
-    - [ls_LoadSavegameHeader](ls-load-savegame-header.md) (sequence, level 3, 8 states)
-    - [Preset character slot state on load](ls-avatar-slot-restore.md) (fsm, level 4, 4 states)
   - [ls_RecvGame: server loads the uploaded savegame](ls-server-recv-game.md) (sequence, level 2, 14 states)
   - [ls_SaveGame write sequence](ls-save-game.md) (sequence, level 2, 27 states)
   - [ls_SaveNetworkGame: saving a network game](ls-save-network-game.md) (protocol, level 2, 9 states)
@@ -26,10 +26,10 @@ Generated. Do not edit.
 | Machine | Kind | Level | States | Transitions | Evidence | Summary |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | [Client network sync flags (nt_NetSyncFlags)](ls-net-sync-flags.md) | flags | 3 | 3 | 10 | native | A client bit set the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client was first in the server's list at the last round end. |
+| [ls_LoadGame read sequence](ls-load-savegame.md) | sequence | 2 | 34 | 71 | source | Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene. Any failing block closes the file and returns 0. |
+| [ls_LoadHeader](ls-load-savegame-header.md) | sequence | 3 | 8 | 12 | source | Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture. |
 | [ls_LoadNetworkGame: client continues a saved network game](ls-load-network-game.md) | sequence | 2 | 7 | 10 | source | How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs. |
 | [ls_LoadNetworkSaveHeader: host picks a saved network game](ls-load-network-save-header.md) | sequence | 2 | 6 | 7 | source | Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings. |
-| [ls_LoadSavegame read sequence](ls-load-savegame.md) | sequence | 2 | 34 | 71 | source | Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene. Any failing block closes the file and returns 0. |
-| [ls_LoadSavegameHeader](ls-load-savegame-header.md) | sequence | 3 | 8 | 12 | source | Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture. |
 | [ls_RecvGame: server loads the uploaded savegame](ls-server-recv-game.md) | sequence | 2 | 14 | 23 | source | The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks. |
 | [ls_SaveGame write sequence](ls-save-game.md) | sequence | 2 | 27 | 51 | source | Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_LoadCitySelectionScene. |
 | [ls_SaveNetworkGame: saving a network game](ls-save-network-game.md) | protocol | 2 | 9 | 9 | source | Saving in a network game. The saving client syncs all clients, writes a header only file to compute a checksum of the save header, announces it with a system message, waits until every player answered, syncs again and then writes two files: the server part (.SRV, flags 6) and the client part (.SAV, flags 5). |

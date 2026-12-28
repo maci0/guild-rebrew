@@ -86,9 +86,9 @@ stateDiagram-v2
 | Network lobby |  | normal | The players of a network game meet in the lobby before the start. cm_ResetCommandQueue runs first in every mode. The lobby runs only for mode bits 0x44. |  |
 | Loading screen |  | normal | d2_SuppressOverlay = 1, d2_ShowLoadingScreen, progress 5 and 10, gm_InitGameSession, gm_CreateSetupFamily when bit 0x01 and main_NetworkModeGateFlag. |  |
 | World source |  | choice | Chooses where the world comes from: a fresh city file, a savegame, or data sent by the network server. |  |
-| New game from city file |  | normal | Loads gamedata/cities/<town>.cty with ls_LoadSavegame(name, 2), creates the setup family, city and trade state, local data, market stock and optionally the bonus start buildings. |  |
+| New game from city file |  | normal | Loads gamedata/cities/<town>.cty with ls_LoadGame(name, 2), creates the setup family, city and trade state, local data, market stock and optionally the bonus start buildings. |  |
 | Network game data |  | normal | The world of the network game is loaded: a saved one with ls_LoadNetworkGame (bit 0x40), a new one with ls_StartNetworkGame. gm_DifficultyLevel is fixed at 2. |  |
-| Load savegame |  | normal | A single player savegame is loaded with the difficulty from the options. gm_DifficultyLevel = io_OptDifficultyLevel, ls_LoadSavegame(ls_NetworkSavePath, 1), then the daylight schedule and the season are set from the loaded date. |  |
+| Load savegame |  | normal | A single player savegame is loaded with the difficulty from the options. gm_DifficultyLevel = io_OptDifficultyLevel, ls_LoadGame(ls_NetworkSavePath, 1), then the daylight schedule and the season are set from the loaded date. |  |
 | World and HUD setup |  | normal | Scene slot, starting credits for dynasties of kind 6 and 7 in a new local game (750000 with MO_MONEY, else (5 - difficulty) * 250 units), history text, city map, fade, HUD panels, world scene rebuild for new non-network-load games, viewport. A loaded game re-enters the building it was saved in. The tutorial start (bit 0x80) sends entity copy command 0x87. |  |
 | Round loop |  | normal | The game is being played, one round after another. | [Round loop of a session](app-round-loop.md) |
 | Teardown |  | normal | In a network game a message box reports a left player or a network error. d2_ShutdownTutorial for bit 0x80, then gm_ShutdownGameRuntime. |  |
@@ -121,11 +121,11 @@ stateDiagram-v2
 | 17 | World source | automatic | `mode & 0x41` | Network game data | Network game with a live connection: the world comes from the server. | `difficulty = 2` |  | `0x00543c7a` |
 | 18 | World source | automatic | `mode & 2` | Load savegame | The player chose a savegame in the menu. |  |  | `0x00543d0f` |
 | 19 | World source | automatic |  | World and HUD setup | No mode bit asks for world data, so setup continues with whatever is already in memory. |  |  | `0x00543d81` |
-| 20 | New game from city file | next | `!load_ok` | main_ShutdownEngine | The city file is missing or broken; the whole engine is shut down. |  | `ls_LoadSavegame` `main_ShutdownEngine` | `0x00543c1d` |
-| 21 | New game from city file | next |  | World and HUD setup | The town is loaded and the player's family, market and starting buildings are created. |  | `ls_LoadSavegame` `gm_CreateSetupFamily` `gm_InitCityAndTradeState` `init_LocalData` `gm_RestockTownMarket` `gm_InitStartingBuildingsAndWorkers` | `0x00543c22` |
+| 20 | New game from city file | next | `!load_ok` | main_ShutdownEngine | The city file is missing or broken; the whole engine is shut down. |  | `ls_LoadGame` `main_ShutdownEngine` | `0x00543c1d` |
+| 21 | New game from city file | next |  | World and HUD setup | The town is loaded and the player's family, market and starting buildings are created. |  | `ls_LoadGame` `gm_CreateSetupFamily` `gm_InitCityAndTradeState` `init_LocalData` `gm_RestockTownMarket` `gm_InitStartingBuildingsAndWorkers` | `0x00543c22` |
 | 22 | Network game data | next |  | World and HUD setup | The network world data arrived; setup continues like a local game. |  | `ls_LoadNetworkGame` `ls_StartNetworkGame` | `0x00543c83` |
-| 23 | Load savegame | next | `!load_ok` | Returned after runtime shutdown | The savegame could not be loaded. The player sees message txt_TextEntries[0x1cc4] and returns to the menu. main_LoopFlags = 0x46086. | `exit_loop = 1` | `ls_LoadSavegame` `sv_MessageBox` `gm_ShutdownGameRuntime` `main_FadeOutToBlack` | `0x00543d31` |
-| 24 | Load savegame | next |  | World and HUD setup | The savegame loaded; time of day and season are restored from it. |  | `ls_LoadSavegame` `gm_UpdateDaylightSchedule` `gm_QuerySeason` | `0x00543d65` |
+| 23 | Load savegame | next | `!load_ok` | Returned after runtime shutdown | The savegame could not be loaded. The player sees message txt_TextEntries[0x1cc4] and returns to the menu. main_LoopFlags = 0x46086. | `exit_loop = 1` | `ls_LoadGame` `sv_MessageBox` `gm_ShutdownGameRuntime` `main_FadeOutToBlack` | `0x00543d31` |
+| 24 | Load savegame | next |  | World and HUD setup | The savegame loaded; time of day and season are restored from it. |  | `ls_LoadGame` `gm_UpdateDaylightSchedule` `gm_QuerySeason` | `0x00543d65` |
 | 25 | World and HUD setup | next |  | Round loop | The world is ready, the loading screen fades out and the first round starts. |  | `init_AllocateKind0bSceneSlot` `cm_RequestSysMessage` `cm_RequestMoveCredits` `hst_LoadHistoryText` `d2_LoadCityMapImage` `main_FadeOutToBlack` `sv_OpenPanel` `d3_RebuildWorldScene` `d3_RebuildSceneQuadtree` `d2_InitDefaultBookmarks` `gm_ApplyGameSettings` `d3_SetViewVolume` `gm_UpdateWeatherAndSky` `init_LoadObjektScene` `init_LoadGebaeudeScene` `d2_EnterBuildingObjekt` `d2_StartTutorial` `cm_SendCopyEntityData` | `0x00543d81` |
 | 26 | Round loop | round-loop-ends |  | Teardown | The round loop ended: the player quit, lost, was disconnected or the round limit was reached. |  |  | `0x005446e9` |
 | 27 | Teardown | next |  | Returned | Tutorial and game runtime are shut down and the function returns. |  | `sv_MessageBox` `d2_ShutdownTutorial` `gm_ShutdownGameRuntime` | `0x00544747` |
@@ -147,7 +147,7 @@ stateDiagram-v2
 | `retry` | input | bool | 0 |  | sv_MessageBox result of the disc prompt. Nonzero shows the prompt again after one second. |
 | `dll_ok` | input | bool | 1 |  | LoadLibraryA(nt_ServerDllPath), GetProcAddress("Init") and Init(nt_LocalSessionInfo) all succeeded. |
 | `lobby_cancel` | input | bool | 0 |  | d2_RunNetLobbySetup() returned nonzero. |
-| `load_ok` | input | bool | 1 |  | ls_LoadSavegame() result for the city file or the savegame. |
+| `load_ok` | input | bool | 1 |  | ls_LoadGame() result for the city file or the savegame. |
 | `socket_ok` | input | bool | 1 |  | nt_ClientSocket (0x14cbca0) != -1. |
 | `quit_app` | output | bool | 1 |  | main_QuitAppFlag (0x774958). Nonzero makes WinMain run another session when this one returns. WinMain sets it to 1 before the call. |
 | `exit_loop` | output | bool | 0 |  | main_ExitGameLoopFlag (0x774954). |

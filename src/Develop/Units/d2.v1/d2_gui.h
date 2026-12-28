@@ -242,7 +242,7 @@ void d2_StartZollkasseTargetSelect(int building);
 #ifndef REBREW_SERVER
 void d2_UpdateEntityOverlays(int context);
 #endif
-int shp_ConvertTo16(char* p, int mode);
+int shp_ConvertShape(char* p, int mode);
 int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags);
 void d2_SetEditControlText(int slot, char* text);
 void d2_ShowAlchemyFormulaBook(int alchemyObjectArg);
@@ -380,7 +380,7 @@ int d2_CreateRouteWareSlot(
 );
 int sv_OpenScrollPerga(void);
 int d2_CreateShowTxtElement(D2_GUI_COORD xpos, D2_GUI_COORD ypos, char* name);
-int d2_CreateTextButton(int x, int y, int resourceId, int text);
+int d2_CreateButton(int x, int y, int resourceId, int text);
 int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 int d2_CreateWindowTextButton(int a, int b, int c);
 extern int d2_CurrentElementId;
@@ -430,7 +430,7 @@ int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, fl
 void d2_DrawSegmentedBar(int x0, int y, int len, int t);
 int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
 void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar);
-void d2_DrawTextButton(int slotIndex, int surface);
+void d2_UpdateButton(int slotIndex, int surface);
 void d2_DrawTexturedQuad(int a1, int a2, int a3, int a4, int tex, float alpha);
 void d2_DrawValueGauge(int slotIndex, int surfaceArg);
 void d2_DrawPanelFrame(int wnd, int page, int icon);
@@ -545,7 +545,7 @@ void d2_RenderDialogIconsAndText(int a);
 void d2_RenderDiceRollIcons(int a, unsigned char* p);
 void d2_RenderFormToTextures(int slot);
 void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int newflags, int xstart, int xlimit);
-void d2_RenderMarkupText(int a0, int a1);
+void d2_TextOut(int a0, int a1);
 void d2_RenderPlayerDiceIcons(int text, unsigned char* player);
 void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode);
 extern int d2_RenderSurfaceWidth;
@@ -763,7 +763,7 @@ void d2_UpdateVoteTallyIcons(int a1, int reset, int row);
 void d2_UpdateWindowScroll(int win);
 void d2_UpdateWorkerOverlaySlots(int book_window, int current_building);
 extern int d2_WorkerOverlayCartCount;
-void d2_WritePixelRgb(char* pixel, char r, char g, char b);
+void gfx_SetRGBPixel(char* pixel, char r, char g, char b);
 extern int d3_ActiveCameraAnimation;
 extern short io_CursorXGold;
 extern short io_CursorYGold;
@@ -798,7 +798,7 @@ void d2_SetElementEnabled(int idx, int flag);
 void d2_RenderAndPresentFrame(void);
 void d2_InitWindowBounds(int index);
 void main_Menue(void);
-int shp_BuildLightTable(signed char bias);
+int shp_InitLightTable(signed char bias);
 #endif
 
 #endif

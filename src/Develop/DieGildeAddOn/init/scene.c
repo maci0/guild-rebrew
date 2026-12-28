@@ -3667,7 +3667,7 @@ int ls_LoadNetworkGame(char* name)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	((int (*)(char*, int)) ls_LoadSavegame)(path, 5);
+	((int (*)(char*, int)) ls_LoadGame)(path, 5);
 	sv_WaitForNetworkSync(0x24087);
 	d2_ShowNetworkLoadStatus((unsigned int) txt_TextTable.txt_TextEntries[7351]);
 	init_LocalData();

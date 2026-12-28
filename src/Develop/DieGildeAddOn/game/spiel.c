@@ -15853,7 +15853,7 @@ int d2_AddElementToWindow(int, int, int, int);
 	*(int*) ((char*) (&d2_FramePool.d2_Windows) + (wid) * 0x3cc + 0x24) = 1
 #endif
 int d2_CloseWindow(int);
-void d2_DrawLine(int, int, int, int, int, int, int);
+void d2_Line(int, int, int, int, int, int, int);
 int d2_LoadForm(int a, int b, int c);
 void d2_SetForm(int h, int mode);
 int io_Text(char*, ...);
@@ -16487,7 +16487,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 /* ADDRESS: GOLDDE 0x0050c310 */
 void d2_DrawDependencyLine(int x0, int y0, int x1, int y1)
 {
-	d2_DrawLine(x0, y0, x1, y1, 0x58, 0x1f, 0x14);
+	d2_Line(x0, y0, x1, y1, 0x58, 0x1f, 0x14);
 }
 
 /* ADDRESS: GOLDDETL 0x004fa4c0 */

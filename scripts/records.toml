@@ -1405,7 +1405,7 @@ seed_params = [
 [records.d3_universe_gold.field_records]
 
 [records.d2_shape_bank]
-seed_locals = ["d2_ConvertShapeBankTo16:n"]
+seed_locals = ["shp_ConvertShapeBank:n"]
 struct_name = "D2_SHAPE_BANK"
 header = "src/Develop/Units/d2.v1/d2_shape_bank.h"
 include = "Develop/Units/d2.v1/d2_shape_bank.h"
@@ -1416,7 +1416,7 @@ table_struct_types = []
 producer_functions = []
 seed_params = [
     "d2_BuildShapeBank:0",
-    "d2_ConvertShapeBankTo16:0",
+    "shp_ConvertShapeBank:0",
     "d2_GetShapeListEntry:0",
 ]
 skip_files = [
@@ -1977,8 +1977,8 @@ struct_name = "SHP_SHAPE_HEADER"
 header = "src/Develop/Units/d2.v1/shp_shape_header.h"
 include = "Develop/Units/d2.v1/shp_shape_header.h"
 stride = 0x32
-producer_functions = ["shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS", "shp_Convert24To16", "shp_Convert8To16", "shp_EncodeSpriteBlock", "d2_GrabBit8", "d2_GetResourceBankEntry"]
-seed_locals = ["shp_EncodeSpriteBlock:b", "shp_GrabBit16:shapeBuf", "shp_GrabBit24:buf", "shp_GrabBit24NoRS:v6", "d2_GrabBit8:v7", "shp_Convert24To16:res", "shp_Convert8To16:res", "shp_Convert8To16:src"]
+producer_functions = ["shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS", "shp_Convert24To16", "shp_Convert8To16", "shp_EncodeSpriteBlock", "shp_GrabBit8", "d2_GetResourceBankEntry"]
+seed_locals = ["shp_EncodeSpriteBlock:b", "shp_GrabBit16:shapeBuf", "shp_GrabBit24:buf", "shp_GrabBit24NoRS:v6", "shp_GrabBit8:v7", "shp_Convert24To16:res", "shp_Convert8To16:res", "shp_Convert8To16:src"]
 
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.d3_particle_system]

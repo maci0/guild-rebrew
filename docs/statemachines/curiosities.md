@@ -536,7 +536,7 @@ Machine: [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cu
 
 The loader restores the alchemy seed and starts another shuffle of the prototype array already in memory. The same seed applies the same swaps to whatever order preceding shuffles left behind.
 
-Machine: [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) · Evidence: `GOLDTL 0x004edec0`, `GOLDTL 0x004ecaa0`, `GOLDTL 0x004ecb40`, `ls_LoadAlchemyDrawSlots:52`, `ahm_ResetAlchemyState:6` · Basis: byte-verified C source
+Machine: [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) · Evidence: `GOLDTL 0x004edec0`, `GOLDTL 0x004ecaa0`, `GOLDTL 0x004ecb40`, `ls_LoadAlchemyDrawSlots:52`, `ahm_ResetAlchemyState:6` · Basis: byte-verified C source
 
 ### The shelter search skips the last building it returned
 
@@ -1146,7 +1146,7 @@ Machine: [Character work animation scripts in buildings](machines/engine3d/d3-bu
 
 The object saver writes the bytes that contain a cart's current transport pointer. The load fix-up clears that field and rebuilds the pointer from the saved transport action and cart ID.
 
-Machine: [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) · Evidence: `GOLDTL 0x0051ebc0`, `GOLDTL 0x00525779`, `GOLDTL 0x005258eb`, `GOLDTL 0x005258f7`, `ls_fio_SaveObjekteINST:40` · Basis: read in the shipped program's code
+Machine: [ls_LoadGame read sequence](machines/loadsave/ls-load-savegame.md) · Evidence: `GOLDTL 0x0051ebc0`, `GOLDTL 0x00525779`, `GOLDTL 0x005258eb`, `GOLDTL 0x005258f7`, `ls_SaveObjects:40` · Basis: read in the shipped program's code
 
 ### An espionage agent's head set is drawn anew on lookup
 

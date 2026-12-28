@@ -877,7 +877,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		if (!file) {
 			continue;
 		}
-		if (!ls_LoadSavegameHeader(file, header) || (header[4] & 2)) {
+		if (!ls_LoadHeader(file, header) || (header[4] & 2)) {
 			vfs_fclose(file);
 			continue;
 		}
@@ -1014,7 +1014,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		if (!file) {
 			continue;
 		}
-		if (!ls_LoadSavegameHeader(file, header) || (header[4] & 2)) {
+		if (!ls_LoadHeader(file, header) || (header[4] & 2)) {
 			vfs_fclose(file);
 			continue;
 		}
@@ -2776,7 +2776,7 @@ int d2_AddMenuOptionButton(int option, int text, int window)
 {
 	int control;
 
-	control = d2_AddWindowTextButton(0x20, option * 46 + 10, 0xbf, text, window);
+	control = d2_CreateButtonOnWin(0x20, option * 46 + 10, 0xbf, text, window);
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[control].value_06c = 1;
 	d2_SetElementWidth(control, 300);
 	return control;
@@ -3133,7 +3133,7 @@ void ls_LoadSavePreview(char* name)
 	previewStream = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (previewStream != 0) {
 		rgbBuffer = m_alloc(0xe100, "ls:tmp");
-		ls_ReadVfsDataChecked(rgbBuffer, 0xe100, 1, previewStream);
+		ls_memread(rgbBuffer, 0xe100, 1, previewStream);
 		for (pixelY = 0; pixelY < 120; pixelY++) {
 			for (pixelX = 0; pixelX < 160; pixelX++) {
 				ls_SavePreviewPixels[pixelIndex] = ((
@@ -3244,12 +3244,12 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 		sprintf(networkSavePath, "Gamedata\\network\\%s.SAV", saveName);
 		saveStream = vfs_Tfopen(networkSavePath, "wb", vfs_RootDir);
 		if (saveStream != 0) {
-			ls_WriteSaveHeader(saveStream, 5);
+			ls_SaveHeader(saveStream, 5);
 			vfs_fclose(saveStream);
 		}
 		saveStream = vfs_Tfopen(networkSavePath, "rb", vfs_RootDir);
 		if (saveStream != 0) {
-			ls_LoadSavegameHeader(saveStream, saveHeader);
+			ls_LoadHeader(saveStream, saveHeader);
 			saveHeaderCrc = bio_crc32((unsigned char*) saveHeader, 0x78);
 			vfs_fclose(saveStream);
 		}

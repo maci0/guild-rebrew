@@ -151,7 +151,7 @@
         "d2_AddElementToWindow",
         "d2_ShowTxt",
         "d2_SetElementValue",
-        "d2_DrawLine"
+        "d2_Line"
       ],
       "doc": "The panel opens with the town summary, the history charts and five check boxes."
     },

@@ -3342,7 +3342,7 @@ typedef struct {
 	char pad0c[0x2c];
 } SelRow_5ccca0;
 
-int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
+int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int windowId);
 #if defined(REBREW_GOLD)
 #define D2_TAB_WIN_IDLE(w)                                                                                             \
 	(*(int*) ((char*) &((GuiWin*) ((GOLD_GUI_WINDOW*) (&d2_FramePool.d2_Windows)))[(w)] + 0x250) == 0)
@@ -3414,7 +3414,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 	y = 0;
 	for (i = 0; i < 8;) {
 #if defined(REBREW_GOLD)
-		d2_SelectionDialogTabs[i].element = d2_AddWindowTextButton(
+		d2_SelectionDialogTabs[i].element = d2_CreateButtonOnWin(
 			(((GuiWin*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0xb9) / 2,
 			y,
 			0xbf,
@@ -3422,7 +3422,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 			d2_CurrentWindowId
 		);
 #else
-		d2_SelectionDialogTabs[i].element = d2_AddWindowTextButton(
+		d2_SelectionDialogTabs[i].element = d2_CreateButtonOnWin(
 			(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0xb9) / 2,
 			y,
 			0xbf,
@@ -6550,7 +6550,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 			}
 
 			for (i = 0; i < 2; i++) {
-				d2_DrawLine(
+				d2_Line(
 					gen_eltern[i].x,
 					gen_eltern[i].y + bild_hoehe + 5,
 					gen_eltern[i].x,
@@ -6564,7 +6564,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 			x_max = gen_eltern[1].x;
 			for (i = 0; i < 6; i++) {
 				if (gen_mitte[i].entity_id_tmp != 0xffff && i != 3) {
-					d2_DrawLine(
+					d2_Line(
 						gen_mitte[i].x,
 						gen_mitte[i].y,
 						gen_mitte[i].x,
@@ -6581,7 +6581,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 					}
 				}
 			}
-			d2_DrawLine(
+			d2_Line(
 				x_min,
 				(gen_mitte[2].y - bild_hoehe - 0xa) / 2 + bild_hoehe + 0xa,
 				x_min != x_max ? x_max + 1 : x_max,
@@ -6658,7 +6658,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 			if (ehe_flag) {
 				x_max = gen_mitte[3].x;
 				for (i = 2; i < 4; i++) {
-					d2_DrawLine(
+					d2_Line(
 						gen_mitte[i].x,
 						gen_mitte[i].y + bild_hoehe + 5,
 						gen_mitte[i].x,
@@ -6668,7 +6668,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						0x10
 					);
 				}
-				d2_DrawLine(
+				d2_Line(
 					x_min,
 					(gen_kinder[0].y - gen_mitte[2].y - bild_hoehe) / 2 + gen_mitte[2].y + bild_hoehe,
 					x_max + 1,
@@ -6680,7 +6680,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 			}
 			for (i = 0; i < 5; i++) {
 				if (gen_kinder[i].entity_id_tmp != 0xffff) {
-					d2_DrawLine(
+					d2_Line(
 						gen_kinder[i].x,
 						gen_kinder[i].y,
 						gen_kinder[i].x,
@@ -6698,7 +6698,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 				}
 			}
 			if (kinder_zahl) {
-				d2_DrawLine(
+				d2_Line(
 					x_min,
 					(gen_kinder[0].y - gen_mitte[2].y - bild_hoehe) / 2 + gen_mitte[2].y + bild_hoehe,
 					x_max + 1,
@@ -6708,7 +6708,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 					0x10
 				);
 				if (!ehe_flag) {
-					d2_DrawLine(
+					d2_Line(
 						gen_mitte[2].x,
 						gen_mitte[2].y + bild_hoehe + 5,
 						gen_mitte[2].x,
@@ -7946,7 +7946,7 @@ int d2_DrawHistoryGraph(Arg5d36 s, int w, int h)
 	x0 = 0x2d;
 	for (i = 0; i < 15; i++) {
 		x1 = x0 + step;
-		d2_DrawLine(
+		d2_Line(
 			x0,
 			(by - gm_CityHistorySamples[i].city_population * sy),
 			x1,
@@ -7957,7 +7957,7 @@ int d2_DrawHistoryGraph(Arg5d36 s, int w, int h)
 		);
 		x0 = x1;
 	}
-	d2_DrawLine(
+	d2_Line(
 		step * 15 + 0x2d,
 		(int) (by - gm_CityHistorySamples[15].city_population * sy),
 		step * 16 + 0x2d,
@@ -8009,10 +8009,10 @@ void d2_DrawMoodHistoryGraph(MOOD_GRAPH_VALUES s, int w, int h)
 		x1 = x0 + step;
 		t = gm_CityHistorySamples[i].d;
 		u = gm_CityHistorySamples[i + 1].d;
-		d2_DrawLine(x0, (by - t * sy), x1, (by - u * sy), 0x10, 0xee, 0x10);
+		d2_Line(x0, (by - t * sy), x1, (by - u * sy), 0x10, 0xee, 0x10);
 		x0 = x1;
 	}
-	d2_DrawLine(
+	d2_Line(
 		step * 15 + 0x2d,
 		(by - gm_CityHistorySamples[15].d * sy),
 		step * 16 + 0x2d,
@@ -8050,20 +8050,12 @@ void d2_DrawYellowHistoryGraph(GRAPH_VALUE cur, int w, int h)
 		previous = (((gm_CityHistorySamples[i - 1].a) > 0.0 ? (gm_CityHistorySamples[i - 1].a) : 0.0));
 		sample = (((gm_CityHistorySamples[i].a) > 0.0 ? (gm_CityHistorySamples[i].a) : 0.0));
 		nx = x + step;
-		d2_DrawLine(x, (base - previous * scale), nx, (base - sample * scale), 0xee, 0xee, 0x10);
+		d2_Line(x, (base - previous * scale), nx, (base - sample * scale), 0xee, 0xee, 0x10);
 		x = nx;
 	}
 	previous = (((gm_CityHistorySamples[15].a) > 0.0 ? (gm_CityHistorySamples[15].a) : 0.0));
 	sample = (((cur.a) > 0.0 ? (cur.a) : 0.0));
-	d2_DrawLine(
-		step * 15 + 0x2d,
-		(base - previous * scale),
-		step * 16 + 0x2d,
-		(base - sample * scale),
-		0xee,
-		0xee,
-		0x10
-	);
+	d2_Line(step * 15 + 0x2d, (base - previous * scale), step * 16 + 0x2d, (base - sample * scale), 0xee, 0xee, 0x10);
 }
 
 /* --- d2_DrawMagentaHistoryGraph.c --- */
@@ -8097,14 +8089,14 @@ void d2_DrawMagentaHistoryGraph(GRAPH_VALUE cur, int w, int h)
 				  ? (gm_CityHistorySamples[i].missing_residence_rate)
 				  : 0.0));
 		nx = x + step;
-		d2_DrawLine(x, (base - prevValue * scale), nx, (base - nextValue * scale), 0xee, 0x10, 0xee);
+		d2_Line(x, (base - prevValue * scale), nx, (base - nextValue * scale), 0xee, 0x10, 0xee);
 		x = nx;
 	}
 	prevValue =
 		(((gm_CityHistorySamples[15].missing_residence_rate) > 0.0 ? (gm_CityHistorySamples[15].missing_residence_rate)
 																   : 0.0));
 	nextValue = (((cur.c) > 0.0 ? (cur.c) : 0.0));
-	d2_DrawLine(
+	d2_Line(
 		step * 15 + 0x2d,
 		(base - prevValue * scale),
 		step * 16 + 0x2d,
@@ -8147,12 +8139,12 @@ void d2_DrawRedHistoryGraph(GRAPH_VALUE cur, int w, int h)
 		prevValue = (((gm_CityHistorySamples[i - 1].b) > 0.0 ? (gm_CityHistorySamples[i - 1].b) : 0.0));
 		nextValue = (((gm_CityHistorySamples[i].b) > 0.0 ? (gm_CityHistorySamples[i].b) : 0.0));
 		nx = x + step;
-		d2_DrawLine(x, (base - prevValue * scale), nx, (base - nextValue * scale), 0xee, 0x10, 0x10);
+		d2_Line(x, (base - prevValue * scale), nx, (base - nextValue * scale), 0xee, 0x10, 0x10);
 		x = nx;
 	}
 	prevValue = (((gm_CityHistorySamples[15].b) > 0.0 ? (gm_CityHistorySamples[15].b) : 0.0));
 	nextValue = (((cur.b) > 0.0 ? (cur.b) : 0.0));
-	d2_DrawLine(
+	d2_Line(
 		step * 15 + 0x2d,
 		(base - prevValue * scale),
 		step * 16 + 0x2d,
@@ -8228,13 +8220,13 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 		d2_DrawMagentaHistoryGraph(*(GRAPH_VALUE*) &g, w - 1, h);
 	}
 	(*(unsigned char*) &d2_PlotRadius) = 0;
-	d2_DrawLine(0x2d, 8, 0x2d, h - 0x13, 0x10, 0x10, 0x10);
-	d2_DrawLine(0x2d, h - 0x13, w - 0x3b, h - 0x13, 0x10, 0x10, 0x10);
+	d2_Line(0x2d, 8, 0x2d, h - 0x13, 0x10, 0x10, 0x10);
+	d2_Line(0x2d, h - 0x13, w - 0x3b, h - 0x13, 0x10, 0x10, 0x10);
 	y = (float) h - 30.0f;
 	for (i = 0; i < 4; i++) {
 		float t = (float) i * 0.25f;
 		n = (t * y + 8.0f);
-		d2_DrawLine(0x28, n, 0x2d, n, 0x10, 0x10, 0x10);
+		d2_Line(0x28, n, 0x2d, n, 0x10, 0x10, 0x10);
 	}
 	for (i = 0, n = 0x64; n > 0; i++, n -= 0x19) {
 		float t = (float) i * 0.25f;
@@ -8245,10 +8237,10 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 	}
 	if (m != 0) {
 		x1 = w - 0x3c;
-		d2_DrawLine(x1, 8, x1, h - 0x13, 0x10, 0x10, 0x10);
+		d2_Line(x1, 8, x1, h - 0x13, 0x10, 0x10, 0x10);
 		x2 = w - 0x37;
-		d2_DrawLine(x2, 8, x1, 8, 0x10, 0x10, 0x10);
-		d2_DrawLine(x2, (h - 0x1e) / 2 + 8, x1, (h - 0x1e) / 2 + 8, 0x10, 0x10, 0x10);
+		d2_Line(x2, 8, x1, 8, 0x10, 0x10, 0x10);
+		d2_Line(x2, (h - 0x1e) / 2 + 8, x1, (h - 0x1e) / 2 + 8, 0x10, 0x10, 0x10);
 		io_sprintf(loc.buf, (int) "%i", m);
 		d = d2_MeasureTextWidth(loc.buf, 0x55) + 2;
 		id = d2_ShowTxt(w - 0x3c, 5, loc.buf, d2_CurrentWindowId);
@@ -8274,13 +8266,13 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 	gm_PackGameTime(loc.src, loc.out);
 	for (i = 0xf; i > 0; i--) {
 		n = step * i + 0x2d;
-		d2_DrawLine(n, h - 0x13, n, h - 0x10, 0x10, 0x10, 0x10);
+		d2_Line(n, h - 0x13, n, h - 0x10, 0x10, 0x10, 0x10);
 		if (loc.out[1] == 1) {
 			io_sprintf(loc.buf, (int) "%i", *(short*) (loc.out + 2));
 			d = d2_MeasureTextWidth(loc.buf, 0x55);
 			id = d2_ShowTxt(step * i + 0x2d, h - 0xd, loc.buf, d2_CurrentWindowId);
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].width) = d;
-			d2_DrawLine(n, h - 0x13, n, h - 0xd, 0x10, 0x10, 0x10);
+			d2_Line(n, h - 0x13, n, h - 0xd, 0x10, 0x10, 0x10);
 		}
 		loc.src[0]--;
 		gm_PackGameTime(loc.src, loc.out);
@@ -8401,7 +8393,7 @@ void d2_RunStadtStatistikDialog(void)
 		((struct Ctrl*) d2_GuiElementTable)[n].value_048 = 1;
 		d2_SetElementValue(n, flag);
 		for (j = 0; j < 10; j++) {
-			d2_DrawLine(
+			d2_Line(
 				((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].width - 1,
 				row * 30 + 9 + j,
 				((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].width - 0xb,
@@ -8528,7 +8520,7 @@ void d2_RunStadtStatistikDialog(void)
 		(((D2_GUI_CONTROL*) d2_GuiElementTable)[n].value_058) = 1;
 		d2_SetElementValue(n, mask);
 		for (j = 0; j < 10; j++) {
-			((void (*)(int, int, int, int, unsigned char, unsigned char, unsigned char)) d2_DrawLine)(
+			((void (*)(int, int, int, int, unsigned char, unsigned char, unsigned char)) d2_Line)(
 				(((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
 									(d2_CurrentWindowId) *D2_WINDOW_SIZE))
 					 ->width) -

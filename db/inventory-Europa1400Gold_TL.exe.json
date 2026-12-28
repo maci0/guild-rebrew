@@ -27528,7 +27528,7 @@
   {
     "va": 4623600,
     "size": 250,
-    "name": "fcn.00468cf0",
+    "name": "d2_CreateButton",
     "extent_history": [
       {
         "old_size": 250,
@@ -27549,7 +27549,7 @@
   {
     "va": 4623856,
     "size": 76,
-    "name": "fcn.00468df0",
+    "name": "d2_CreateButtonOnWin",
     "extent_history": [
       {
         "old_size": 76,
@@ -27570,7 +27570,7 @@
   {
     "va": 4623936,
     "size": 590,
-    "name": "fcn.00468e40",
+    "name": "d2_UpdateButton",
     "extent_history": [
       {
         "old_size": 590,
@@ -28441,7 +28441,7 @@
   {
     "va": 4638112,
     "size": 6068,
-    "name": "fcn.0046c5a0",
+    "name": "d2_TextOut",
     "extent_history": [
       {
         "old_size": 6080,
@@ -29603,7 +29603,7 @@
   {
     "va": 4664368,
     "size": 531,
-    "name": "fcn.00472c30",
+    "name": "d2_Line",
     "extent_history": [
       {
         "old_size": 544,
@@ -30540,7 +30540,7 @@
   {
     "va": 4675504,
     "size": 25,
-    "name": "fcn.004757b0",
+    "name": "gfx_SetRGBPixel",
     "extent_history": [
       {
         "old_size": 25,
@@ -31481,7 +31481,7 @@
   {
     "va": 4686848,
     "size": 1185,
-    "name": "fcn.00478400",
+    "name": "shp_GrabBit8",
     "extent_history": [
       {
         "old_size": 1185,
@@ -31663,7 +31663,7 @@
   {
     "va": 4689856,
     "size": 322,
-    "name": "fcn.00478fc0",
+    "name": "shp_ShowShape",
     "extent_history": [
       {
         "old_size": 336,
@@ -31740,7 +31740,7 @@
   {
     "va": 4691488,
     "size": 52,
-    "name": "fcn.00479620",
+    "name": "shp_ConvertShape",
     "extent_history": [
       {
         "old_size": 64,
@@ -31754,7 +31754,7 @@
   {
     "va": 4691552,
     "size": 464,
-    "name": "fcn.00479660",
+    "name": "shp_ConvertShapeBank",
     "extent_history": [
       {
         "old_size": 560,
@@ -31789,7 +31789,7 @@
   {
     "va": 4692112,
     "size": 36,
-    "name": "fcn.00479890",
+    "name": "shp_SetPalette",
     "extent_history": [
       {
         "old_size": 48,
@@ -31803,7 +31803,7 @@
   {
     "va": 4692160,
     "size": 216,
-    "name": "fcn.004798c0",
+    "name": "shp_AddShapeToBank",
     "extent_history": [
       {
         "old_size": 224,
@@ -31999,7 +31999,7 @@
   {
     "va": 4694080,
     "size": 39,
-    "name": "fcn.0047a040",
+    "name": "shp_SetClipping",
     "extent_history": [
       {
         "old_size": 39,
@@ -69780,7 +69780,7 @@
   {
     "va": 5366928,
     "size": 1340,
-    "name": "fcn.0051e490",
+    "name": "ls_SaveHeader",
     "extent_history": [
       {
         "old_size": 1344,
@@ -69885,7 +69885,7 @@
   {
     "va": 5368768,
     "size": 299,
-    "name": "fcn.0051ebc0",
+    "name": "ls_SaveObjects",
     "extent_history": [
       {
         "old_size": 304,
@@ -70186,7 +70186,7 @@
   {
     "va": 5378752,
     "size": 342,
-    "name": "fcn.005212c0",
+    "name": "ls_SaveCuts",
     "extent_history": [
       {
         "old_size": 352,
@@ -70200,7 +70200,7 @@
   {
     "va": 5379104,
     "size": 261,
-    "name": "fcn.00521420",
+    "name": "ls_SaveHistory",
     "extent_history": [
       {
         "old_size": 272,
@@ -70256,7 +70256,7 @@
   {
     "va": 5380336,
     "size": 37,
-    "name": "fcn.005218f0",
+    "name": "ls_memread",
     "extent_history": [
       {
         "old_size": 37,
@@ -70277,7 +70277,7 @@
   {
     "va": 5380384,
     "size": 1421,
-    "name": "fcn.00521920",
+    "name": "ls_LoadGame",
     "extent_history": [
       {
         "old_size": 1424,
@@ -70410,7 +70410,7 @@
   {
     "va": 5381808,
     "size": 995,
-    "name": "fcn.00521eb0",
+    "name": "ls_LoadHeader",
     "extent_history": [
       {
         "old_size": 1008,
@@ -70445,7 +70445,7 @@
   {
     "va": 5383056,
     "size": 282,
-    "name": "fcn.00522390",
+    "name": "ls_LoadObjects",
     "extent_history": [
       {
         "old_size": 288,
@@ -70749,7 +70749,7 @@
   {
     "va": 5394368,
     "size": 498,
-    "name": "fcn.00524fc0",
+    "name": "ls_LoadCuts",
     "extent_history": [
       {
         "old_size": 512,
@@ -70777,7 +70777,7 @@
   {
     "va": 5394880,
     "size": 263,
-    "name": "fcn.005251c0",
+    "name": "ls_LoadHistory",
     "extent_history": [
       {
         "old_size": 272,

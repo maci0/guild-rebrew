@@ -31,7 +31,7 @@
     "reason": "Fills the candidate panel of an accusation or fight dialog with one icon per law severity step and the candidate's skill text and bar."
   },
   {
-    "functions": ["d2_DrawLine"],
+    "functions": ["d2_Line"],
     "verdict": "stateless",
     "reason": "Plots a colored line between two points, with straight runs for horizontal and vertical lines and a Bresenham error term otherwise."
   },
@@ -174,7 +174,7 @@
     "reason": "Draws a texture as one alpha blended screen quad at the depth taken from d2_DrawDepthIndex and advances that counter by one."
   },
   {
-    "functions": ["d2_DrawTextButton"],
+    "functions": ["d2_UpdateButton"],
     "verdict": "part-of",
     "machine": "ui-d2-mouse-click-dispatch",
     "reason": "Draws a three part text button and first updates its shown pressed flag (+0x3c) from hover, the toggle value (+0x38) and the disabled flag, which the click dispatch also writes."

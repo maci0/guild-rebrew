@@ -153,7 +153,7 @@
         "slot_state = 0x7f"
       ],
       "calls": [
-        "ls_LoadSavegameHeader"
+        "ls_LoadHeader"
       ],
       "doc": "The header is read and the session record is filled from it.",
       "src": "ls_LoadNetworkSaveHeader:13"
@@ -185,7 +185,7 @@
     }
   ],
   "notes": [
-    "The result of ls_LoadSavegameHeader is not checked.",
+    "The result of ls_LoadHeader is not checked.",
     "lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear (GOLDTL 0x9badc0, 0x9badc4, 0x9badc8, 0x9badcc) are not session settings. Their only reader, d2_RunNetLobbySetup (0x005928b8 to 0x005928e6, d2_RunNetLobbySetup:105-123), copies them into the local player's lobby entry when the published slot state is 0x7f, in place of the values it reads from the [Network] section of the ini file: header +0x60 to Beruf (profession, entry +0xb), +0x6c to Geschlecht (gender, +0x10), +0x63 to Glauben (faith, +0x11) and +0x64 minus 0x59a to Wappen (coat of arms, +0xc), together with the saved first and family names. A loaded network game thus re-creates the saved player character in the lobby. The names are inherited and misleading.",
     "GOLD 0x00532ae0 and GOLDDETL 0x00520e00 build the same body, status RELOC."
   ]

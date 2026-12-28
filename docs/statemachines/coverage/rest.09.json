@@ -156,7 +156,7 @@
     "reason": "Creates the parchment scroll form only while d2_ScrollPergaForm is -1 and animates its top and bottom roll frames from the window scroll offset."
   },
   {
-    "functions": ["d2_AppendShapeToBank", "d2_SetShapeBankPalette"],
+    "functions": ["shp_AddShapeToBank", "shp_SetPalette"],
     "verdict": "stateless",
     "reason": "Copies a palette into a shape bank and appends a shape to a bank buffer, initialising the header on first use and tracking count and maximum size."
   },
@@ -195,12 +195,12 @@
     "reason": "Returns 1 unconditionally."
   },
   {
-    "functions": ["shp_BuildLightTable"],
+    "functions": ["shp_InitLightTable"],
     "verdict": "stateless",
     "reason": "Allocates the 64K entry 16 bit light table and fills it with every color brightened by a bias, clamped at 255 per channel; also holds a clip rect setter."
   },
   {
-    "functions": ["shp_ConvertTo16"],
+    "functions": ["shp_ConvertShape"],
     "verdict": "stateless",
     "reason": "Routes a 24 bit or 8 bit shape to the matching 16 bit converter when mode is 1."
   },

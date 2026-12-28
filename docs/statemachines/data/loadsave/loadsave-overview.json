@@ -20,7 +20,7 @@
       "basis": "source"
     },
     {
-      "function": "ls_LoadSavegame",
+      "function": "ls_LoadGame",
       "module": "GOLDTL",
       "va": "0x00521920",
       "basis": "source"
@@ -64,8 +64,8 @@
     },
     {
       "id": "to-ls-load-savegame",
-      "label": "ls_LoadSavegame read sequence",
-      "doc": "A savegame or a city file is loaded: ls_LoadSavegame read sequence."
+      "label": "ls_LoadGame read sequence",
+      "doc": "A savegame or a city file is loaded: ls_LoadGame read sequence."
     },
     {
       "id": "to-ls-save-game",
@@ -114,7 +114,7 @@
     },
     {
       "id": "ls-load-savegame",
-      "label": "ls_LoadSavegame read sequence",
+      "label": "ls_LoadGame read sequence",
       "doc": "Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene.",
       "machine": "ls-load-savegame"
     },
@@ -178,7 +178,7 @@
       "from": "ls-load-savegame",
       "to": "idle",
       "event": "done",
-      "doc": "ls_LoadSavegame read sequence has finished its step and control returns to the caller."
+      "doc": "ls_LoadGame read sequence has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

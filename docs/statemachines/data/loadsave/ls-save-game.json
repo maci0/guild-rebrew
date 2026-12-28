@@ -155,7 +155,7 @@
     {
       "id": "node-pools",
       "label": "Node pools",
-      "doc": "Queue node pools are written. ls_LoadSavegame reads this block with ls_LoadCommandQueue."
+      "doc": "Queue node pools are written. ls_LoadGame reads this block with ls_LoadCommandQueue."
     },
     {
       "id": "weather",
@@ -245,7 +245,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_WriteSaveHeader",
+        "ls_SaveHeader",
         "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
@@ -257,7 +257,7 @@
       "to": "objects",
       "event": "step",
       "calls": [
-        "ls_WriteSaveHeader",
+        "ls_SaveHeader",
         "vfs_fwrite"
       ],
       "doc": "Header and the 12 counter fields are on disk.",
@@ -272,11 +272,11 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_fio_SaveObjekteINST",
+        "ls_SaveObjects",
         "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
-      "doc": "The items cannot be written, for example on a full disk, so the game is not saved. ls_fio_SaveObjekteINST reported a write error and the file is closed.",
+      "doc": "The items cannot be written, for example on a full disk, so the game is not saved. ls_SaveObjects reported a write error and the file is closed.",
       "src": "ls_SaveGame:26"
     },
     {
@@ -284,7 +284,7 @@
       "to": "buildings",
       "event": "step",
       "calls": [
-        "ls_fio_SaveObjekteINST"
+        "ls_SaveObjects"
       ],
       "doc": "The block is written and the next one follows.",
       "src": "ls_SaveGame:26"
@@ -600,11 +600,11 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_SaveCutscenes",
+        "ls_SaveCuts",
         "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
-      "doc": "The running and queued cutscenes cannot be written, so the game is not saved. ls_SaveCutscenes reported a write error and the file is closed.",
+      "doc": "The running and queued cutscenes cannot be written, so the game is not saved. ls_SaveCuts reported a write error and the file is closed.",
       "src": "ls_SaveGame:98"
     },
     {
@@ -612,7 +612,7 @@
       "to": "history",
       "event": "step",
       "calls": [
-        "ls_SaveCutscenes"
+        "ls_SaveCuts"
       ],
       "doc": "The block is written and the next one follows.",
       "src": "ls_SaveGame:98"
@@ -626,11 +626,11 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_SaveHistoryState",
+        "ls_SaveHistory",
         "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
-      "doc": "The town chronicle cannot be written, so the game is not saved. ls_SaveHistoryState reported a write error and the file is closed.",
+      "doc": "The town chronicle cannot be written, so the game is not saved. ls_SaveHistory reported a write error and the file is closed.",
       "src": "ls_SaveGame:104"
     },
     {
@@ -638,7 +638,7 @@
       "to": "node-pools",
       "event": "step",
       "calls": [
-        "ls_SaveHistoryState"
+        "ls_SaveHistory"
       ],
       "doc": "The block is written and the next one follows.",
       "src": "ls_SaveGame:104"
@@ -883,7 +883,7 @@
   ],
   "notes": [
     "The counters written after the header are, in order: gm_NextEntityId, he_NextEventSerial, gm_GameTime (14 bytes), gm_ActiveTownIndex, the id of gm_CityEntity, gm_NextNonHumanFamilyId, gm_CurrentHumanFamilyCount, gm_ActiveCharacterCount, g_773d7c, ai_NextTurnEntityIndex (24 bytes), cut_NextCutsceneId, cm_LastCrimeId (ls_SaveGame:14). Their vfs_fwrite results are not checked.",
-    "Only the call order in ls_SaveGame is modelled. The writers are opaque steps. ls_SaveEntities, ls_WriteSaveHeader, ls_SaveFiguresAndAnimQueue and ls_SaveRenderSlots were not used as evidence.",
+    "Only the call order in ls_SaveGame is modelled. The writers are opaque steps. ls_SaveEntities, ls_SaveHeader, ls_SaveFiguresAndAnimQueue and ls_SaveRenderSlots were not used as evidence.",
     "Block meanings come from the writer names and ls_RecvGame's log texts for the matching loaders.",
     "GOLD 0x005190e0 and GOLDDETL 0x00507350 build the same body, status RELOC."
   ]

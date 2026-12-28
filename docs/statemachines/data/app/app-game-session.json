@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ls_LoadSavegame() result for the city file or the savegame."
+      "doc": "ls_LoadGame() result for the city file or the savegame."
     },
     {
       "name": "socket_ok",
@@ -159,7 +159,7 @@
     {
       "id": "new-city",
       "label": "New game from city file",
-      "doc": "Loads gamedata/cities/<town>.cty with ls_LoadSavegame(name, 2), creates the setup family, city and trade state, local data, market stock and optionally the bonus start buildings."
+      "doc": "Loads gamedata/cities/<town>.cty with ls_LoadGame(name, 2), creates the setup family, city and trade state, local data, market stock and optionally the bonus start buildings."
     },
     {
       "id": "net-game",
@@ -169,7 +169,7 @@
     {
       "id": "load-save",
       "label": "Load savegame",
-      "doc": "A single player savegame is loaded with the difficulty from the options. gm_DifficultyLevel = io_OptDifficultyLevel, ls_LoadSavegame(ls_NetworkSavePath, 1), then the daylight schedule and the season are set from the loaded date."
+      "doc": "A single player savegame is loaded with the difficulty from the options. gm_DifficultyLevel = io_OptDifficultyLevel, ls_LoadGame(ls_NetworkSavePath, 1), then the daylight schedule and the season are set from the loaded date."
     },
     {
       "id": "world",
@@ -427,7 +427,7 @@
       "event": "next",
       "guard": "!load_ok",
       "calls": [
-        "ls_LoadSavegame",
+        "ls_LoadGame",
         "main_ShutdownEngine"
       ],
       "doc": "The city file is missing or broken; the whole engine is shut down.",
@@ -438,7 +438,7 @@
       "to": "world",
       "event": "next",
       "calls": [
-        "ls_LoadSavegame",
+        "ls_LoadGame",
         "gm_CreateSetupFamily",
         "gm_InitCityAndTradeState",
         "init_LocalData",
@@ -468,7 +468,7 @@
         "exit_loop = 1"
       ],
       "calls": [
-        "ls_LoadSavegame",
+        "ls_LoadGame",
         "sv_MessageBox",
         "gm_ShutdownGameRuntime",
         "main_FadeOutToBlack"
@@ -481,7 +481,7 @@
       "to": "world",
       "event": "next",
       "calls": [
-        "ls_LoadSavegame",
+        "ls_LoadGame",
         "gm_UpdateDaylightSchedule",
         "gm_QuerySeason"
       ],

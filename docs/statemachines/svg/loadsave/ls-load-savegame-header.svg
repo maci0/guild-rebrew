@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642 1120" width="642" height="1120" role="img" aria-labelledby="t d" data-machine="ls-load-savegame-header" data-key="e17aee708572" data-body="0 74 642 1046">
-<title id="t">ls_LoadSavegameHeader</title><desc id="d">Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642 1120" width="642" height="1120" role="img" aria-labelledby="t d" data-machine="ls-load-savegame-header" data-key="10c50125d899" data-body="0 74 642 1046">
+<title id="t">ls_LoadHeader</title><desc id="d">Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="642" height="1120" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · loadsave · 8 states · 12 transitions</text>
-<text class="fa-title" x="24" y="53">ls_LoadSavegameHeader</text>
+<text class="fa-title" x="24" y="53">ls_LoadHeader</text>
 <line class="fa-rule" x1="24" y1="66" x2="305" y2="66"/><line class="fa-rule" x1="337" y1="66" x2="618" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="321.0" cy="66.0" r="7"/><circle cx="321.0" cy="66.0" r="2.4"/><line x1="328.0" y1="66.0" x2="331.0" y2="66.0"/><line x1="325.9" y1="70.9" x2="328.1" y2="73.1"/><line x1="321.0" y1="73.0" x2="321.0" y2="76.0"/><line x1="316.1" y1="70.9" x2="313.9" y2="73.1"/><line x1="314.0" y1="66.0" x2="311.0" y2="66.0"/><line x1="316.1" y1="61.1" x2="313.9" y2="58.9"/><line x1="321.0" y1="59.0" x2="321.0" y2="56.0"/><line x1="325.9" y1="61.1" x2="328.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

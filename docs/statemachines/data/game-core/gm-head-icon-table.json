@@ -119,7 +119,7 @@
         "gfx_GetBMP24Size",
         "gfx_LoadBMP24",
         "shp_CreateSpriteFromSurface",
-        "d2_AppendShapeToBank",
+        "shp_AddShapeToBank",
         "m_free_debug",
         "gfx_KillSurface"
       ],

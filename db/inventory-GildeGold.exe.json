@@ -7403,17 +7403,17 @@
   {
     "va": 4636160,
     "size": 264,
-    "name": "fcn.0046be00"
+    "name": "d2_CreateButton"
   },
   {
     "va": 4636432,
     "size": 80,
-    "name": "fcn.0046bf10"
+    "name": "d2_CreateButtonOnWin"
   },
   {
     "va": 4636512,
     "size": 612,
-    "name": "fcn.0046bf60"
+    "name": "d2_UpdateButton"
   },
   {
     "va": 4637136,
@@ -7593,7 +7593,7 @@
   {
     "va": 4651936,
     "size": 6169,
-    "name": "fcn.0046fba0"
+    "name": "d2_TextOut"
   },
   {
     "va": 4658112,
@@ -7882,7 +7882,7 @@
   {
     "va": 4678896,
     "size": 531,
-    "name": "fcn.004764f0"
+    "name": "d2_Line"
   },
   {
     "va": 4679440,
@@ -8037,7 +8037,7 @@
   {
     "va": 4688224,
     "size": 25,
-    "name": "fcn.00478960"
+    "name": "gfx_SetRGBPixel"
   },
   {
     "va": 4688256,
@@ -8157,7 +8157,7 @@
   {
     "va": 4693248,
     "size": 230,
-    "name": "fcn.00479d00"
+    "name": "shp_InitLightTable"
   },
   {
     "va": 4693488,
@@ -8197,7 +8197,7 @@
   {
     "va": 4697408,
     "size": 1233,
-    "name": "fcn.0047ad40"
+    "name": "shp_GrabBit8"
   },
   {
     "va": 4698656,
@@ -8227,7 +8227,7 @@
   {
     "va": 4701552,
     "size": 336,
-    "name": "fcn.0047bd70"
+    "name": "shp_ShowShape"
   },
   {
     "va": 4701888,
@@ -8242,22 +8242,22 @@
   {
     "va": 4703184,
     "size": 64,
-    "name": "fcn.0047c3d0"
+    "name": "shp_ConvertShape"
   },
   {
     "va": 4703248,
     "size": 464,
-    "name": "fcn.0047c410"
+    "name": "shp_ConvertShapeBank"
   },
   {
     "va": 4703712,
     "size": 48,
-    "name": "fcn.0047c5e0"
+    "name": "shp_SetPalette"
   },
   {
     "va": 4703760,
     "size": 224,
-    "name": "fcn.0047c610"
+    "name": "shp_AddShapeToBank"
   },
   {
     "va": 4703984,
@@ -8297,7 +8297,7 @@
   {
     "va": 4705088,
     "size": 39,
-    "name": "fcn.0047cb40"
+    "name": "shp_SetClipping"
   },
   {
     "va": 4705136,
@@ -18673,7 +18673,7 @@
   {
     "va": 5346496,
     "size": 1340,
-    "name": "fcn.005194c0"
+    "name": "ls_SaveHeader"
   },
   {
     "va": 5347840,
@@ -18693,7 +18693,7 @@
   {
     "va": 5348336,
     "size": 304,
-    "name": "fcn.00519bf0"
+    "name": "ls_SaveObjects"
   },
   {
     "va": 5348640,
@@ -18767,12 +18767,12 @@
   {
     "va": 5358320,
     "size": 342,
-    "name": "fcn.0051c2f0"
+    "name": "ls_SaveCuts"
   },
   {
     "va": 5358672,
     "size": 261,
-    "name": "fcn.0051c450"
+    "name": "ls_SaveHistory"
   },
   {
     "va": 5358944,
@@ -18787,17 +18787,17 @@
   {
     "va": 5359904,
     "size": 37,
-    "name": "fcn.0051c920"
+    "name": "ls_memread"
   },
   {
     "va": 5359952,
     "size": 1421,
-    "name": "fcn.0051c950"
+    "name": "ls_LoadGame"
   },
   {
     "va": 5361376,
     "size": 995,
-    "name": "fcn.0051cee0"
+    "name": "ls_LoadHeader"
   },
   {
     "va": 5362384,
@@ -18807,7 +18807,7 @@
   {
     "va": 5362640,
     "size": 282,
-    "name": "fcn.0051d3d0"
+    "name": "ls_LoadObjects"
   },
   {
     "va": 5362928,
@@ -18890,12 +18890,12 @@
   {
     "va": 5373952,
     "size": 498,
-    "name": "fcn.00520000"
+    "name": "ls_LoadCuts"
   },
   {
     "va": 5374464,
     "size": 263,
-    "name": "fcn.00520200"
+    "name": "ls_LoadHistory"
   },
   {
     "va": 5374736,

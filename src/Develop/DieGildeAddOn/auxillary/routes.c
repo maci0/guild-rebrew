@@ -199,7 +199,7 @@ char* gm_FindCityItemHolder(int);
 int gm_GetMsgField(char*, char*);
 int gm_eval_SlotVoll(char*, int, int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-int ls_ReadVfsDataChecked(void* dst, int size, int count, int fileHandle);
+int ls_memread(void* dst, int size, int count, int fileHandle);
 
 /* ADDRESS: GOLD 0x00602a70 */
 /* ADDRESS: GOLDTL 0x006816d8 */
@@ -1752,21 +1752,21 @@ int ls_LoadRoutePoints(int streamHandle)
 	int recordCount;
 
 	fileHandle = streamHandle;
-	if (ls_ReadVfsDataChecked(&recordCount, 4, 1, fileHandle) == 0) {
+	if (ls_memread(&recordCount, 4, 1, fileHandle) == 0) {
 		return 0;
 	}
 	savedRouteRecords = m_alloc(recordCount * sizeof(LS_SAVED_ROUTE_POINT), "rt_load");
 	for (recordIndex = 0; recordIndex < recordCount; recordIndex++) {
-		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].owner_entity_id, 4, 1, fileHandle) == 0) {
+		if (ls_memread(&savedRouteRecords[recordIndex].owner_entity_id, 4, 1, fileHandle) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].target_table_id, 4, 1, fileHandle) == 0) {
+		if (ls_memread(&savedRouteRecords[recordIndex].target_table_id, 4, 1, fileHandle) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].upper_ware_slots, 0x18, 1, fileHandle) == 0) {
+		if (ls_memread(&savedRouteRecords[recordIndex].upper_ware_slots, 0x18, 1, fileHandle) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].lower_ware_slots, 0x18, 1, fileHandle) == 0) {
+		if (ls_memread(&savedRouteRecords[recordIndex].lower_ware_slots, 0x18, 1, fileHandle) == 0) {
 			return 0;
 		}
 	}

@@ -183,7 +183,7 @@
       "event": "load",
       "calls": [
         "srv_InitBuildingTypeTable",
-        "ls_ReadVfsDataChecked"
+        "ls_memread"
       ],
       "doc": "The loader resets the table first, then reads the count.",
       "src": "amt_fio_LoadAemter:9"

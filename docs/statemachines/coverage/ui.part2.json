@@ -338,7 +338,7 @@
     "reason": "Same kind switch for drawing a form into book page textures, differences are in the notes."
   },
   {
-    "functions": ["d2_FindResourceByName", "d2_RenderMarkupText"],
+    "functions": ["d2_FindResourceByName", "d2_TextOut"],
     "verdict": "machine",
     "machine": "ui-d2-markup-text-escapes"
   },

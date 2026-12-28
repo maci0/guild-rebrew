@@ -177,7 +177,7 @@
       "to": "open",
       "calls": [
         "d2_AddWindowValueGauge",
-        "d2_AddWindowTextButton",
+        "d2_CreateButtonOnWin",
         "d2_DrawSegmentedBar",
         "d2_GetWindowListItem"
       ],
@@ -230,7 +230,7 @@
       "to": "open",
       "calls": [
         "d2_AddWindowValueGauge",
-        "d2_AddWindowTextButton",
+        "d2_CreateButtonOnWin",
         "d2_DrawSegmentedBar"
       ],
       "doc": "The alchemist is still there. His bars and buttons are drawn again with fresh values.",

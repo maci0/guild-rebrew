@@ -2,7 +2,7 @@
 
 Generated from [`data/loadsave/ls-avatar-slot-restore.json`](../../data/loadsave/ls-avatar-slot-restore.json). Do not edit.
 
-[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_LoadSavegame read sequence](ls-load-savegame.md)
+[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_LoadGame read sequence](ls-load-savegame.md)
 
 While ls_LoadAvatarStates reads the saved avatar list, each of the 32 preset character slots is first marked unseen. A saved record with the slot's key restores its state. Slots that no record named end with state 0.
 

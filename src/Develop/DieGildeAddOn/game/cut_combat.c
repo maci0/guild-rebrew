@@ -439,7 +439,7 @@ void d2_PositionControl(int x, int y, int slot);
 int d2_LoadForm(int, int, char*);
 void d3_ChangeObjectTransparency(char*, char*, V43a3f0);
 void d3_SetObjectAngleDirect(char*, int, float, int);
-void d2_SetClipRect(int, int, int, int);
+void shp_SetClipping(int, int, int, int);
 char d3sm_Screen2SuperMap(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
 void d2_DestroyElement(int id);
@@ -2123,7 +2123,7 @@ void d2_DrawCameraPanArrows(void)
 			d = 1;
 		}
 	}
-	d2_SetClipRect(0, 0, ((int*) d2_ScreenSurface)[1], ((int*) d2_ScreenSurface)[2]);
+	shp_SetClipping(0, 0, ((int*) d2_ScreenSurface)[1], ((int*) d2_ScreenSurface)[2]);
 	if (c == 2) {
 		d2_DrawSpriteFromSet(HALF_H - 0x14, (d2_UiCenterScale * 525.0f - 30.0f), d2_ScreenSurface, rec, 0);
 	}
@@ -2205,7 +2205,7 @@ void d2_DrawCameraPanArrows(void)
 			down = 1;
 		}
 	}
-	d2_SetClipRect(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
+	shp_SetClipping(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
 	if (up == 2) {
 		d2_DrawSpriteFromSet(
 			d2_ViewportWidth / 2 - 0x14,
@@ -5777,7 +5777,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id);
 void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
 int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity);
 int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
-int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, unsigned int text, unsigned int windowId);
+int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, unsigned int text, unsigned int windowId);
 float gm_GetEntityHealthRatio(char* ent);
 void d3r_World(char* node, char* pt, float* out);
 
@@ -7212,7 +7212,7 @@ void d2_InitCombatHud(void)
 	*(unsigned int*) ((int) &d2_CurrentWindowId + HUD_DIALOG_SLOT_OFF) = dialog;
 	d2_CenterForm(dialog, 3);
 	d2_SetForm(dialog, 0);
-	*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) = d2_AddWindowTextButton(
+	*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) = d2_CreateButtonOnWin(
 		0x10,
 		0xc,
 		0xbf,

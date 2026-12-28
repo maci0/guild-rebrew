@@ -74,7 +74,7 @@
     "reason": "Switch over the draw mode (1 remap, 2 half-dark, 3 blend, default palette expand) inside one blit call; the scratch globals are reset at entry. Native GOLD 0x0047d700 checked."
   },
   {
-    "functions": ["d2_BlitShape"],
+    "functions": ["shp_ShowShape"],
     "verdict": "lookup",
     "reason": "Switch over the shape kind (0, 1, 2) that picks the blitter."
   },

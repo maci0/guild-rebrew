@@ -222,7 +222,7 @@
         "d2_ClearPaintbox",
         "d2_ClearWindowChildren",
         "d2_AddElementToWindow",
-        "d2_DrawLine",
+        "d2_Line",
         "io_sprintf",
         "d2_ShowCenteredText"
       ],

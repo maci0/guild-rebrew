@@ -85,13 +85,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting for upload | call | `!open_ok` | Load failed | Log "ls_RecvGame(): Can't open File". The upload is empty or not a valid stream. | `ret = 0` | `vfs_mopen` `m_free_debug` | `ls_RecvGame:12` |
 | 1 | Waiting for upload | call |  | Header | The uploaded bytes are opened for reading. |  | `vfs_mopen` | `ls_RecvGame:7` |
-| 2 | Header | step |  | Header check | The header is read. Its result is not tested. |  | `ls_LoadSavegameHeader` | `ls_RecvGame:20` |
+| 2 | Header | step |  | Header check | The header is read. Its result is not tested. |  | `ls_LoadHeader` | `ls_RecvGame:20` |
 | 3 | Header check | automatic | `!server_flag \|\| version > 0x1005a \|\| version < 0x10013` | Load failed | Log "ls_RecvGame(): Can't load Counter". The host sent a normal single player save or a file from another game version. | `ret = 0` | `vfs_fclose` `m_free_debug` | `ls_RecvGame:21` |
 | 4 | Header check | automatic |  | Counters and clock | The file is a server save of a supported version. |  |  | `ls_RecvGame:29` |
-| 5 | Counters and clock | step | `!ok` | Load failed | Log "ls_RecvGame(): Can't load Counter". One of the eight checked counter reads failed. | `ret = 0` | `ls_ReadVfsDataChecked` `vfs_fclose` `m_free_debug` | `ls_RecvGame:38` |
-| 6 | Counters and clock | step |  | Objects | The counters are set. The crime id counter defaults to 1000000 below version 0x1003d. |  | `ls_ReadVfsDataChecked` | `ls_RecvGame:47` |
-| 7 | Objects | step | `!ok` | Load failed | Log "ls_RecvGame(): Can't load Objects". The server world stays incomplete. | `ret = 0` | `ls_LoadExistingEntities` `vfs_fclose` `m_free_debug` | `ls_RecvGame:59` |
-| 8 | Objects | step |  | Buildings | The block was read and the next one follows. |  | `ls_LoadExistingEntities` | `ls_RecvGame:58` |
+| 5 | Counters and clock | step | `!ok` | Load failed | Log "ls_RecvGame(): Can't load Counter". One of the eight checked counter reads failed. | `ret = 0` | `ls_memread` `vfs_fclose` `m_free_debug` | `ls_RecvGame:38` |
+| 6 | Counters and clock | step |  | Objects | The counters are set. The crime id counter defaults to 1000000 below version 0x1003d. |  | `ls_memread` | `ls_RecvGame:47` |
+| 7 | Objects | step | `!ok` | Load failed | Log "ls_RecvGame(): Can't load Objects". The server world stays incomplete. | `ret = 0` | `ls_LoadObjects` `vfs_fclose` `m_free_debug` | `ls_RecvGame:59` |
+| 8 | Objects | step |  | Buildings | The block was read and the next one follows. |  | `ls_LoadObjects` | `ls_RecvGame:58` |
 | 9 | Buildings | step | `!ok` | Load failed | Log "LoadGame(): Can't load Buildings". The server world stays incomplete. | `ret = 0` | `ls_LoadBuildingEntityState` `vfs_fclose` `m_free_debug` | `ls_RecvGame:69` |
 | 10 | Buildings | step |  | Dynasties | The block was read and the next one follows. |  | `ls_LoadBuildingEntityState` | `ls_RecvGame:68` |
 | 11 | Dynasties | step | `!ok` | Load failed | Log "ls_RecvGame(): Can't load Dynasties". The server world stays incomplete. | `ret = 0` | `ls_LoadDynamicEntities` `vfs_fclose` `m_free_debug` | `ls_RecvGame:79` |
@@ -130,7 +130,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ls_RecvGame` | C source | EXACT | SERVER `0x10014260` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `ls_ID2Ptr` | C source | EXACT | SERVER `0x10014070` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `ls_LoadSavegameHeader` | C source | EXACT | SERVER `0x10012470` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_LoadHeader` | C source | EXACT | SERVER `0x10012470` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes
 

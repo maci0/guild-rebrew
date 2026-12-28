@@ -105814,12 +105814,12 @@ kind = "FUNCTION"
 ["GOLD.0x0046bdf0"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-symbol = "_d2_CreateTextButton"
+symbol = "_d2_CreateButton"
 kind = "FUNCTION"
-name = "d2_CreateTextButton"
+name = "d2_CreateButton"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateTextButton.c"
 
@@ -105848,11 +105848,11 @@ measured_at = "2026-12-27T14:12:23+00:00"
 ["GOLD.0x0046bf00"]
 size = 80
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_AddWindowTextButton"
-symbol = "_d2_AddWindowTextButton"
+name = "d2_CreateButtonOnWin"
+symbol = "_d2_CreateButtonOnWin"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_AddWindowTextButton.c"
@@ -105947,11 +105947,11 @@ kind = "FUNCTION"
 ["GOLD.0x0046bf50"]
 size = 612
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_DrawTextButton"
-symbol = "_d2_DrawTextButton"
+name = "d2_UpdateButton"
+symbol = "_d2_UpdateButton"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DrawTextButton.c"
@@ -110178,11 +110178,11 @@ updated_by = "test"
 size = 6169
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x0046c5a0. GUI text-box markup layout/render pass. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.358964 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:38+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_RenderMarkupText"
-symbol = "_d2_RenderMarkupText"
+name = "d2_TextOut"
+symbol = "_d2_TextOut"
 kind = "FUNCTION"
 similarity = 97.089452
 moved_from = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
@@ -115206,11 +115206,11 @@ kind = "FUNCTION"
 ["GOLD.0x004764e0"]
 size = 531
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_DrawLine"
-symbol = "_d2_DrawLine"
+name = "d2_Line"
+symbol = "_d2_Line"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DrawLine.c"
@@ -117907,11 +117907,11 @@ kind = "FUNCTION"
 ["GOLD.0x00478950"]
 size = 25
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_WritePixelRgb"
-symbol = "_d2_WritePixelRgb"
+name = "gfx_SetRGBPixel"
+symbol = "_gfx_SetRGBPixel"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
@@ -120276,11 +120276,11 @@ kind = "FUNCTION"
 ["GOLD.0x00479cf0"]
 size = 230
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "shp_BuildLightTable"
-symbol = "_shp_BuildLightTable"
+name = "shp_InitLightTable"
+symbol = "_shp_InitLightTable"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
@@ -121087,11 +121087,11 @@ updated_by = "test"
 ["GOLD.0x0047ad30"]
 size = 1233
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_GrabBit8"
-symbol = "_d2_GrabBit8"
+name = "shp_GrabBit8"
+symbol = "_shp_GrabBit8"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_GrabBit8.c"
@@ -121739,11 +121739,11 @@ updated_by = "test"
 ["GOLD.0x0047bd60"]
 size = 322
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_BlitShape"
-symbol = "_d2_BlitShape"
+name = "shp_ShowShape"
+symbol = "_shp_ShowShape"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitShape.c"
@@ -122074,11 +122074,11 @@ updated_by = "test"
 ["GOLD.0x0047c3c0"]
 size = 52
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "shp_ConvertTo16"
-symbol = "_shp_ConvertTo16"
+name = "shp_ConvertShape"
+symbol = "_shp_ConvertShape"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/shp_ConvertTo16.c"
@@ -122185,11 +122185,11 @@ kind = "FUNCTION"
 ["GOLD.0x0047c400"]
 size = 464
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_ConvertShapeBankTo16"
-symbol = "_d2_ConvertShapeBankTo16"
+name = "shp_ConvertShapeBank"
+symbol = "_shp_ConvertShapeBank"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ConvertShapeBankTo16.c"
@@ -122290,12 +122290,12 @@ updated_by = "test"
 ["GOLD.0x0047c5d0"]
 size = 36
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-symbol = "_d2_SetShapeBankPalette"
+symbol = "_shp_SetPalette"
 kind = "FUNCTION"
-name = "d2_SetShapeBankPalette"
+name = "shp_SetPalette"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_shape_bank.c"
 
@@ -122336,11 +122336,11 @@ updated_by = "verify"
 ["GOLD.0x0047c600"]
 size = 216
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_AppendShapeToBank"
-symbol = "_d2_AppendShapeToBank"
+name = "shp_AddShapeToBank"
+symbol = "_shp_AddShapeToBank"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_shape_bank.c"
@@ -123026,11 +123026,11 @@ kind = "FUNCTION"
 ["GOLD.0x0047cb30"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_SetClipRect"
-symbol = "_d2_SetClipRect"
+name = "shp_SetClipping"
+symbol = "_shp_SetClipping"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetClipRect.c"
@@ -253657,11 +253657,11 @@ kind = "FUNCTION"
 ["GOLD.0x005194f0"]
 size = 1340
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_WriteSaveHeader"
-symbol = "_ls_WriteSaveHeader"
+name = "ls_SaveHeader"
+symbol = "_ls_SaveHeader"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_WriteSaveHeader.c"
@@ -253865,12 +253865,12 @@ measured_at = "2026-12-27T14:12:29+00:00"
 ["GOLD.0x00519c20"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_fio_SaveObjekteINST"
+symbol = "_ls_SaveObjects"
 kind = "FUNCTION"
-name = "ls_fio_SaveObjekteINST"
+name = "ls_SaveObjects"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_fio_SaveObjekteINST.c"
 
@@ -254977,12 +254977,12 @@ measured_at = "2026-12-27T14:12:29+00:00"
 ["GOLD.0x0051c320"]
 size = 342
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_SaveCutscenes"
+symbol = "_ls_SaveCuts"
 kind = "FUNCTION"
-name = "ls_SaveCutscenes"
+name = "ls_SaveCuts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCutscenes.c"
 
@@ -255023,12 +255023,12 @@ updated_by = "test"
 ["GOLD.0x0051c480"]
 size = 261
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_SaveHistoryState"
+symbol = "_ls_SaveHistory"
 kind = "FUNCTION"
-name = "ls_SaveHistoryState"
+name = "ls_SaveHistory"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHistoryState.c"
 
@@ -255221,12 +255221,12 @@ updated_by = "test"
 ["GOLD.0x0051c950"]
 size = 37
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T04:52:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_ReadVfsDataChecked"
+symbol = "_ls_memread"
 kind = "FUNCTION"
-name = "ls_ReadVfsDataChecked"
+name = "ls_memread"
 similarity = 100.0
 
 ["GOLD.0x0051c950".verification]
@@ -255254,11 +255254,11 @@ measured_at = "2026-12-27T14:12:29+00:00"
 ["GOLD.0x0051c980"]
 size = 1421
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadSavegame"
-symbol = "_ls_LoadSavegame"
+name = "ls_LoadGame"
+symbol = "_ls_LoadGame"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
@@ -255360,11 +255360,11 @@ updated_by = "test"
 ["GOLD.0x0051cf10"]
 size = 995
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T11:14:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadSavegameHeader"
-symbol = "_ls_LoadSavegameHeader"
+name = "ls_LoadHeader"
+symbol = "_ls_LoadHeader"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -255577,12 +255577,12 @@ updated_by = "test"
 ["GOLD.0x0051d400"]
 size = 282
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T04:44:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadExistingEntities"
+symbol = "_ls_LoadObjects"
 kind = "FUNCTION"
-name = "ls_LoadExistingEntities"
+name = "ls_LoadObjects"
 similarity = 100.0
 
 ["GOLD.0x0051d400".verification]
@@ -256555,11 +256555,11 @@ updated_by = "test"
 ["GOLD.0x00520030"]
 size = 498
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadCutscenes"
-symbol = "_ls_LoadCutscenes"
+name = "ls_LoadCuts"
+symbol = "_ls_LoadCuts"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCutscenes.c"
@@ -256655,12 +256655,12 @@ kind = "FUNCTION"
 ["GOLD.0x00520230"]
 size = 263
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadHistoryState"
+symbol = "_ls_LoadHistory"
 kind = "FUNCTION"
-name = "ls_LoadHistoryState"
+name = "ls_LoadHistory"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHistoryState.c"
 
@@ -417967,12 +417967,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0046be00"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_CreateTextButton"
+name = "d2_CreateButton"
 kind = "FUNCTION"
-symbol = "_d2_CreateTextButton"
+symbol = "_d2_CreateButton"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateTextButton.c"
 
@@ -418001,12 +418001,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0046bf10"]
 size = 80
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_AddWindowTextButton"
+name = "d2_CreateButtonOnWin"
 kind = "FUNCTION"
-symbol = "_d2_AddWindowTextButton"
+symbol = "_d2_CreateButtonOnWin"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_AddWindowTextButton.c"
 
@@ -418035,12 +418035,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0046bf60"]
 size = 612
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_DrawTextButton"
+name = "d2_UpdateButton"
 kind = "FUNCTION"
-symbol = "_d2_DrawTextButton"
+symbol = "_d2_UpdateButton"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DrawTextButton.c"
 
@@ -419318,12 +419318,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0046fba0"]
 size = 6169
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:38+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_RenderMarkupText"
+name = "d2_TextOut"
 kind = "FUNCTION"
-symbol = "_d2_RenderMarkupText"
+symbol = "_d2_TextOut"
 similarity = 98.044397
 moved_from = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 
@@ -421299,12 +421299,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x004764f0"]
 size = 531
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_DrawLine"
+name = "d2_Line"
 kind = "FUNCTION"
-symbol = "_d2_DrawLine"
+symbol = "_d2_Line"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DrawLine.c"
 
@@ -422389,12 +422389,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00478960"]
 size = 25
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:44+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-name = "d2_WritePixelRgb"
+name = "gfx_SetRGBPixel"
 kind = "FUNCTION"
-symbol = "_d2_WritePixelRgb"
+symbol = "_gfx_SetRGBPixel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
 
@@ -423229,12 +423229,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00479d00"]
 size = 230
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "shp_BuildLightTable"
+name = "shp_InitLightTable"
 kind = "FUNCTION"
-symbol = "_shp_BuildLightTable"
+symbol = "_shp_InitLightTable"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
 
@@ -423507,12 +423507,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0047ad40"]
 size = 1233
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_GrabBit8"
+name = "shp_GrabBit8"
 kind = "FUNCTION"
-symbol = "_d2_GrabBit8"
+symbol = "_shp_GrabBit8"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_GrabBit8.c"
 
@@ -423740,12 +423740,12 @@ updated_by = "test"
 ["GOLDDE.0x0047bd70"]
 size = 322
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_BlitShape"
+name = "shp_ShowShape"
 kind = "FUNCTION"
-symbol = "_d2_BlitShape"
+symbol = "_shp_ShowShape"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_BlitShape.c"
 
@@ -423842,12 +423842,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0047c3d0"]
 size = 52
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "shp_ConvertTo16"
+name = "shp_ConvertShape"
 kind = "FUNCTION"
-symbol = "_shp_ConvertTo16"
+symbol = "_shp_ConvertShape"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/shp_ConvertTo16.c"
 
@@ -423876,12 +423876,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0047c410"]
 size = 464
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_ConvertShapeBankTo16"
+name = "shp_ConvertShapeBank"
 kind = "FUNCTION"
-symbol = "_d2_ConvertShapeBankTo16"
+symbol = "_shp_ConvertShapeBank"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ConvertShapeBankTo16.c"
 
@@ -423915,12 +423915,12 @@ updated_by = "test"
 ["GOLDDE.0x0047c5e0"]
 size = 36
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_SetShapeBankPalette"
+name = "shp_SetPalette"
 kind = "FUNCTION"
-symbol = "_d2_SetShapeBankPalette"
+symbol = "_shp_SetPalette"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_shape_bank.c"
 
@@ -423949,12 +423949,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0047c610"]
 size = 216
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_AppendShapeToBank"
+name = "shp_AddShapeToBank"
 kind = "FUNCTION"
-symbol = "_d2_AppendShapeToBank"
+symbol = "_shp_AddShapeToBank"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_shape_bank.c"
 
@@ -424221,12 +424221,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0047cb40"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_SetClipRect"
+name = "shp_SetClipping"
 kind = "FUNCTION"
-symbol = "_d2_SetClipRect"
+symbol = "_shp_SetClipping"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetClipRect.c"
 
@@ -486930,12 +486930,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x005194c0"]
 size = 1340
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_WriteSaveHeader"
+name = "ls_SaveHeader"
 kind = "FUNCTION"
-symbol = "_ls_WriteSaveHeader"
+symbol = "_ls_SaveHeader"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_WriteSaveHeader.c"
 
@@ -487072,12 +487072,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00519bf0"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_fio_SaveObjekteINST"
+name = "ls_SaveObjects"
 kind = "FUNCTION"
-symbol = "_ls_fio_SaveObjekteINST"
+symbol = "_ls_SaveObjects"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_fio_SaveObjekteINST.c"
 
@@ -487513,12 +487513,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0051c2f0"]
 size = 342
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_SaveCutscenes"
+name = "ls_SaveCuts"
 kind = "FUNCTION"
-symbol = "_ls_SaveCutscenes"
+symbol = "_ls_SaveCuts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCutscenes.c"
 
@@ -487547,12 +487547,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0051c450"]
 size = 261
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_SaveHistoryState"
+name = "ls_SaveHistory"
 kind = "FUNCTION"
-symbol = "_ls_SaveHistoryState"
+symbol = "_ls_SaveHistory"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHistoryState.c"
 
@@ -487649,12 +487649,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0051c920"]
 size = 37
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_ReadVfsDataChecked"
+name = "ls_memread"
 kind = "FUNCTION"
-symbol = "_ls_ReadVfsDataChecked"
+symbol = "_ls_memread"
 similarity = 100.0
 
 ["GOLDDE.0x0051c920".verification]
@@ -487682,12 +487682,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0051c950"]
 size = 1421
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadSavegame"
+name = "ls_LoadGame"
 kind = "FUNCTION"
-symbol = "_ls_LoadSavegame"
+symbol = "_ls_LoadGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 
@@ -487716,12 +487716,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0051cee0"]
 size = 995
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadSavegameHeader"
+name = "ls_LoadHeader"
 kind = "FUNCTION"
-symbol = "_ls_LoadSavegameHeader"
+symbol = "_ls_LoadHeader"
 similarity = 100.0
 
 ["GOLDDE.0x0051cee0".verification]
@@ -487789,12 +487789,12 @@ updated_by = "test"
 ["GOLDDE.0x0051d3d0"]
 size = 282
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadExistingEntities"
+name = "ls_LoadObjects"
 kind = "FUNCTION"
-symbol = "_ls_LoadExistingEntities"
+symbol = "_ls_LoadObjects"
 similarity = 100.0
 
 ["GOLDDE.0x0051d3d0".verification]
@@ -488234,12 +488234,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00520000"]
 size = 498
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadCutscenes"
+name = "ls_LoadCuts"
 kind = "FUNCTION"
-symbol = "_ls_LoadCutscenes"
+symbol = "_ls_LoadCuts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCutscenes.c"
 
@@ -488268,12 +488268,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00520200"]
 size = 263
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadHistoryState"
+name = "ls_LoadHistory"
 kind = "FUNCTION"
-symbol = "_ls_LoadHistoryState"
+symbol = "_ls_LoadHistory"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHistoryState.c"
 
@@ -583278,12 +583278,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x0045c670"]
 size = 250
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_CreateTextButton"
+name = "d2_CreateButton"
 kind = "FUNCTION"
-symbol = "_d2_CreateTextButton"
+symbol = "_d2_CreateButton"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateTextButton.c"
 
@@ -583312,12 +583312,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x0045c770"]
 size = 76
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_AddWindowTextButton"
+name = "d2_CreateButtonOnWin"
 kind = "FUNCTION"
-symbol = "_d2_AddWindowTextButton"
+symbol = "_d2_CreateButtonOnWin"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_AddWindowTextButton.c"
 
@@ -583346,12 +583346,12 @@ measured_at = "2026-12-27T14:09:31+00:00"
 ["GOLDDETL.0x0045c7c0"]
 size = 590
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_DrawTextButton"
+name = "d2_UpdateButton"
 kind = "FUNCTION"
-symbol = "_d2_DrawTextButton"
+symbol = "_d2_UpdateButton"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DrawTextButton.c"
 
@@ -584682,12 +584682,12 @@ measured_at = "2026-12-27T14:09:32+00:00"
 ["GOLDDETL.0x0045fc20"]
 size = 6068
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:38+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_RenderMarkupText"
+name = "d2_TextOut"
 kind = "FUNCTION"
-symbol = "_d2_RenderMarkupText"
+symbol = "_d2_TextOut"
 similarity = 97.97657
 moved_from = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 
@@ -586583,12 +586583,12 @@ updated_by = "test"
 ["GOLDDETL.0x00465df0"]
 size = 531
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:35:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-name = "d2_DrawLine"
+name = "d2_Line"
 kind = "FUNCTION"
-symbol = "_d2_DrawLine"
+symbol = "_d2_Line"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_DrawLine.c"
 
@@ -588720,12 +588720,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x004692f0"]
 size = 39
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-name = "d2_SetClipRect"
+name = "shp_SetClipping"
 kind = "FUNCTION"
-symbol = "_d2_SetClipRect"
+symbol = "_shp_SetClipping"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetClipRect.c"
 
@@ -654735,12 +654735,12 @@ updated_by = "test"
 ["GOLDDETL.0x00507760"]
 size = 1340
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_WriteSaveHeader"
+name = "ls_SaveHeader"
 kind = "FUNCTION"
-symbol = "_ls_WriteSaveHeader"
+symbol = "_ls_SaveHeader"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_WriteSaveHeader.c"
 
@@ -654877,12 +654877,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x00507e90"]
 size = 299
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_fio_SaveObjekteINST"
+name = "ls_SaveObjects"
 kind = "FUNCTION"
-symbol = "_ls_fio_SaveObjekteINST"
+symbol = "_ls_SaveObjects"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_fio_SaveObjekteINST.c"
 
@@ -655331,12 +655331,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050a590"]
 size = 342
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_SaveCutscenes"
+name = "ls_SaveCuts"
 kind = "FUNCTION"
-symbol = "_ls_SaveCutscenes"
+symbol = "_ls_SaveCuts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCutscenes.c"
 
@@ -655365,12 +655365,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050a6f0"]
 size = 261
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_SaveHistoryState"
+name = "ls_SaveHistory"
 kind = "FUNCTION"
-symbol = "_ls_SaveHistoryState"
+symbol = "_ls_SaveHistory"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHistoryState.c"
 
@@ -655473,12 +655473,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050abc0"]
 size = 37
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_ReadVfsDataChecked"
+name = "ls_memread"
 kind = "FUNCTION"
-symbol = "_ls_ReadVfsDataChecked"
+symbol = "_ls_memread"
 similarity = 100.0
 
 ["GOLDDETL.0x0050abc0".verification]
@@ -655506,12 +655506,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050abf0"]
 size = 1421
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadSavegame"
+name = "ls_LoadGame"
 kind = "FUNCTION"
-symbol = "_ls_LoadSavegame"
+symbol = "_ls_LoadGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 
@@ -655546,12 +655546,12 @@ updated_by = "test"
 ["GOLDDETL.0x0050b180"]
 size = 995
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T11:14:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadSavegameHeader"
+name = "ls_LoadHeader"
 kind = "FUNCTION"
-symbol = "_ls_LoadSavegameHeader"
+symbol = "_ls_LoadHeader"
 similarity = 100.0
 
 ["GOLDDETL.0x0050b180".verification]
@@ -655625,12 +655625,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050b660"]
 size = 282
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadExistingEntities"
+name = "ls_LoadObjects"
 kind = "FUNCTION"
-symbol = "_ls_LoadExistingEntities"
+symbol = "_ls_LoadObjects"
 similarity = 100.0
 
 ["GOLDDETL.0x0050b660".verification]
@@ -656076,12 +656076,12 @@ updated_by = "test"
 ["GOLDDETL.0x0050e290"]
 size = 498
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadCutscenes"
+name = "ls_LoadCuts"
 kind = "FUNCTION"
-symbol = "_ls_LoadCutscenes"
+symbol = "_ls_LoadCuts"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCutscenes.c"
 
@@ -656110,12 +656110,12 @@ measured_at = "2026-12-27T14:09:46+00:00"
 ["GOLDDETL.0x0050e490"]
 size = 263
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:38:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadHistoryState"
+name = "ls_LoadHistory"
 kind = "FUNCTION"
-symbol = "_ls_LoadHistoryState"
+symbol = "_ls_LoadHistory"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHistoryState.c"
 
@@ -814721,12 +814721,12 @@ updated_by = "verify"
 ["GOLDTL.0x00468cf0"]
 size = 250
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-symbol = "_d2_CreateTextButton"
+symbol = "_d2_CreateButton"
 kind = "FUNCTION"
-name = "d2_CreateTextButton"
+name = "d2_CreateButton"
 moved_from = "src/Develop/Units/d2.v1/d2_CreateTextButton.c"
 
 ["GOLDTL.0x00468cf0".verification]
@@ -814756,12 +814756,12 @@ updated_by = "verify"
 ["GOLDTL.0x00468df0"]
 size = 76
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-symbol = "_d2_AddWindowTextButton"
+symbol = "_d2_CreateButtonOnWin"
 kind = "FUNCTION"
-name = "d2_AddWindowTextButton"
+name = "d2_CreateButtonOnWin"
 moved_from = "src/Develop/Units/d2.v1/d2_AddWindowTextButton.c"
 
 ["GOLDTL.0x00468df0".verification]
@@ -814791,11 +814791,11 @@ updated_by = "verify"
 ["GOLDTL.0x00468e40"]
 size = 590
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-symbol = "_d2_DrawTextButton"
-name = "d2_DrawTextButton"
+symbol = "_d2_UpdateButton"
+name = "d2_UpdateButton"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_DrawTextButton.c"
 
@@ -816600,11 +816600,11 @@ updated_by = "verify"
 size = 6068
 status = "EXACT"
 note = "Goal63 native mapping. GUI text-box markup layout/render pass. Consumes the text-box string at slot+0x3c with stride0x3cc; selects _FONT, handles text parameters and _BUTTON_RED, advances drawing positions and stores measured content height. Evidence: 0x46d525 -> Unknown textparameter: %%%c. retain fcn_0046c5a0; role mapping only. Gold counterpart GOLD.0x0046fb90, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.358964 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
-name = "d2_RenderMarkupText"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:38+00:00"
+name = "d2_TextOut"
 file = "src/Develop/Units/d2.v1/d2.c"
-symbol = "_d2_RenderMarkupText"
+symbol = "_d2_TextOut"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 
@@ -819396,11 +819396,11 @@ updated_by = "verify"
 ["GOLDTL.0x00472c30"]
 size = 531
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/d2.c"
-symbol = "_d2_DrawLine"
-name = "d2_DrawLine"
+symbol = "_d2_Line"
+name = "d2_Line"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_DrawLine.c"
 
@@ -821537,12 +821537,12 @@ measured_at = "2026-12-28T08:47:44+00:00"
 ["GOLDTL.0x004757b0"]
 size = 25
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/GFX.c"
-symbol = "_d2_WritePixelRgb"
+symbol = "_gfx_SetRGBPixel"
 kind = "FUNCTION"
-name = "d2_WritePixelRgb"
+name = "gfx_SetRGBPixel"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
 
@@ -823640,11 +823640,11 @@ updated_by = "verify"
 ["GOLDTL.0x00478400"]
 size = 1185
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-symbol = "_d2_GrabBit8"
-name = "d2_GrabBit8"
+symbol = "_shp_GrabBit8"
+name = "shp_GrabBit8"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_GrabBit8.c"
 
@@ -824001,12 +824001,12 @@ updated_by = "verify"
 ["GOLDTL.0x00478fc0"]
 size = 322
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-symbol = "_d2_BlitShape"
+symbol = "_shp_ShowShape"
 kind = "FUNCTION"
-name = "d2_BlitShape"
+name = "shp_ShowShape"
 moved_from = "src/Develop/Units/d2.v1/d2_BlitShape.c"
 
 ["GOLDTL.0x00478fc0".verification]
@@ -824160,12 +824160,12 @@ updated_by = "verify"
 ["GOLDTL.0x00479620"]
 size = 52
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-symbol = "_shp_ConvertTo16"
+symbol = "_shp_ConvertShape"
 kind = "FUNCTION"
-name = "shp_ConvertTo16"
+name = "shp_ConvertShape"
 moved_from = "src/Develop/Units/d2.v1/shp_ConvertTo16.c"
 
 ["GOLDTL.0x00479620".verification]
@@ -824195,11 +824195,11 @@ updated_by = "verify"
 ["GOLDTL.0x00479660"]
 size = 464
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-symbol = "_d2_ConvertShapeBankTo16"
-name = "d2_ConvertShapeBankTo16"
+symbol = "_shp_ConvertShapeBank"
+name = "shp_ConvertShapeBank"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ConvertShapeBankTo16.c"
 
@@ -824289,12 +824289,12 @@ updated_by = "verify"
 ["GOLDTL.0x00479890"]
 size = 36
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-symbol = "_d2_SetShapeBankPalette"
+symbol = "_shp_SetPalette"
 kind = "FUNCTION"
-name = "d2_SetShapeBankPalette"
+name = "shp_SetPalette"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_shape_bank.c"
 
@@ -824323,12 +824323,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x004798c0"]
 size = 216
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-symbol = "_d2_AppendShapeToBank"
+symbol = "_shp_AddShapeToBank"
 kind = "FUNCTION"
-name = "d2_AppendShapeToBank"
+name = "shp_AddShapeToBank"
 moved_from = "src/Develop/Units/d2.v1/d2_shape_bank.c"
 
 ["GOLDTL.0x004798c0".verification]
@@ -824784,12 +824784,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047a040"]
 size = 39
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/Units/d2.v1/shp.c"
-symbol = "_d2_SetClipRect"
+symbol = "_shp_SetClipping"
 kind = "FUNCTION"
-name = "d2_SetClipRect"
+name = "shp_SetClipping"
 moved_from = "src/Develop/Units/d2.v1/d2_SetClipRect.c"
 
 ["GOLDTL.0x0047a040".verification]
@@ -912542,11 +912542,11 @@ updated_by = "verify"
 ["GOLDTL.0x0051e490"]
 size = 1340
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_WriteSaveHeader"
-name = "ls_WriteSaveHeader"
+symbol = "_ls_SaveHeader"
+name = "ls_SaveHeader"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_WriteSaveHeader.c"
 
@@ -912750,12 +912750,12 @@ updated_by = "verify"
 ["GOLDTL.0x0051ebc0"]
 size = 299
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_fio_SaveObjekteINST"
+symbol = "_ls_SaveObjects"
 kind = "FUNCTION"
-name = "ls_fio_SaveObjekteINST"
+name = "ls_SaveObjects"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_fio_SaveObjekteINST.c"
 
 ["GOLDTL.0x0051ebc0".verification]
@@ -913325,12 +913325,12 @@ updated_by = "verify"
 ["GOLDTL.0x005212c0"]
 size = 342
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_SaveCutscenes"
+symbol = "_ls_SaveCuts"
 kind = "FUNCTION"
-name = "ls_SaveCutscenes"
+name = "ls_SaveCuts"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCutscenes.c"
 
 ["GOLDTL.0x005212c0".verification]
@@ -913360,12 +913360,12 @@ updated_by = "verify"
 ["GOLDTL.0x00521420"]
 size = 261
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_SaveHistoryState"
+symbol = "_ls_SaveHistory"
 kind = "FUNCTION"
-name = "ls_SaveHistoryState"
+name = "ls_SaveHistory"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHistoryState.c"
 
 ["GOLDTL.0x00521420".verification]
@@ -913489,12 +913489,12 @@ updated_by = "verify"
 ["GOLDTL.0x005218f0"]
 size = 37
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_ReadVfsDataChecked"
+symbol = "_ls_memread"
 kind = "FUNCTION"
-name = "ls_ReadVfsDataChecked"
+name = "ls_memread"
 
 ["GOLDTL.0x005218f0".verification]
 source_hash = "0381bb94b4b68dcf5a8258d2c0685848eae63f815d4235e19254c3af8a74c455"
@@ -913529,11 +913529,11 @@ updated_by = "verify"
 ["GOLDTL.0x00521920"]
 size = 1421
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadSavegame"
-name = "ls_LoadSavegame"
+symbol = "_ls_LoadGame"
+name = "ls_LoadGame"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 
@@ -913856,12 +913856,12 @@ measured_at = "2026-10-23T09:43:40+00:00"
 ["GOLDTL.0x00521eb0"]
 size = 995
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadSavegameHeader"
+symbol = "_ls_LoadHeader"
 kind = "FUNCTION"
-name = "ls_LoadSavegameHeader"
+name = "ls_LoadHeader"
 
 ["GOLDTL.0x00521eb0".verification]
 source_hash = "0381bb94b4b68dcf5a8258d2c0685848eae63f815d4235e19254c3af8a74c455"
@@ -913967,12 +913967,12 @@ updated_by = "verify"
 ["GOLDTL.0x00522390"]
 size = 282
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadExistingEntities"
+symbol = "_ls_LoadObjects"
 kind = "FUNCTION"
-name = "ls_LoadExistingEntities"
+name = "ls_LoadObjects"
 
 ["GOLDTL.0x00522390".verification]
 source_hash = "0381bb94b4b68dcf5a8258d2c0685848eae63f815d4235e19254c3af8a74c455"
@@ -914515,11 +914515,11 @@ updated_by = "verify"
 ["GOLDTL.0x00524fc0"]
 size = 498
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadCutscenes"
-name = "ls_LoadCutscenes"
+symbol = "_ls_LoadCuts"
+name = "ls_LoadCuts"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCutscenes.c"
 
@@ -914580,12 +914580,12 @@ updated_by = "verify"
 ["GOLDTL.0x005251c0"]
 size = 263
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadHistoryState"
+symbol = "_ls_LoadHistory"
 kind = "FUNCTION"
-name = "ls_LoadHistoryState"
+name = "ls_LoadHistory"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHistoryState.c"
 
 ["GOLDTL.0x005251c0".verification]
@@ -1258552,12 +1258552,12 @@ updated_by = "verify"
 ["SERVER.0x10012440"]
 size = 37
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T18:51:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_ReadVfsDataChecked"
+symbol = "_ls_memread"
 kind = "FUNCTION"
-name = "ls_ReadVfsDataChecked"
+name = "ls_memread"
 
 ["SERVER.0x10012440".verification]
 source_hash = "a568211ab8fce89aab6c7bb7c75628e0696c78adc33a315a719478965239c5f8"
@@ -1259716,12 +1259716,12 @@ size = 857
 status = "EXACT"
 note = "ls_LoadSavegameHeader: Reads versioned savegame header from VFS stream. Allocates 0xE100 temp buffer, reads format version, player count, map name (32 bytes), timestamps, difficulty, player scores (8 entries for version > 0x10033), savegame description (96 bytes). Returns 1 on success, 0 on read failure."
 analysis = "ls_LoadSavegameHeader: Reads versioned savegame header from VFS stream. Allocates 0xE100 temp buffer, reads format version, player count, map name (32 bytes), timestamps, difficulty, player scores (8 entries for version > 0x10033), savegame description (96 bytes). Returns 1 on success, 0 on read failure."
-updated_by = "verify"
-updated_at = "2026-12-24T18:51:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadSavegameHeader"
+symbol = "_ls_LoadHeader"
 kind = "FUNCTION"
-name = "ls_LoadSavegameHeader"
+name = "ls_LoadHeader"
 
 ["SERVER.0x10012470".verification]
 source_hash = "a568211ab8fce89aab6c7bb7c75628e0696c78adc33a315a719478965239c5f8"
@@ -1260878,12 +1260878,12 @@ updated_by = "verify"
 ["SERVER.0x100127d0"]
 size = 282
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T18:51:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-symbol = "_ls_LoadExistingEntities"
+symbol = "_ls_LoadObjects"
 kind = "FUNCTION"
-name = "ls_LoadExistingEntities"
+name = "ls_LoadObjects"
 
 ["SERVER.0x100127d0".verification]
 source_hash = "a568211ab8fce89aab6c7bb7c75628e0696c78adc33a315a719478965239c5f8"
@@ -1388038,12 +1388038,12 @@ updated_by = "verify"
 ["SERVERDE.0x10011170"]
 size = 37
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:10:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_ReadVfsDataChecked"
+name = "ls_memread"
 kind = "FUNCTION"
-symbol = "_ls_ReadVfsDataChecked"
+symbol = "_ls_memread"
 
 ["SERVERDE.0x10011170".verification]
 source_hash = "a568211ab8fce89aab6c7bb7c75628e0696c78adc33a315a719478965239c5f8"
@@ -1388108,12 +1388108,12 @@ updated_by = "verify"
 ["SERVERDE.0x100111a0"]
 size = 851
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:10:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:13+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadSavegameHeader"
+name = "ls_LoadHeader"
 kind = "FUNCTION"
-symbol = "_ls_LoadSavegameHeader"
+symbol = "_ls_LoadHeader"
 
 ["SERVERDE.0x100111a0".verification]
 source_hash = "a568211ab8fce89aab6c7bb7c75628e0696c78adc33a315a719478965239c5f8"
@@ -1388178,12 +1388178,12 @@ updated_by = "verify"
 ["SERVERDE.0x10011500"]
 size = 282
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:10:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T14:01:14+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "ls_LoadExistingEntities"
+name = "ls_LoadObjects"
 kind = "FUNCTION"
-symbol = "_ls_LoadExistingEntities"
+symbol = "_ls_LoadObjects"
 
 ["SERVERDE.0x10011500".verification]
 source_hash = "a568211ab8fce89aab6c7bb7c75628e0696c78adc33a315a719478965239c5f8"
@@ -1397889,11 +1397889,11 @@ source_hash = "dfc0f4277f0caadaf53cd35a2f6c155e8d1b8a5b00729846c7cb3880eafdda5d"
 evidence = "The German GildeGold.exe body at 0x005a8560 equals Gold 0x005a86b0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a85b8, 0x5a865e. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".ls_LoadProdSettings.GOLD]
-source_hash = "d251ee246aa21cffb698a62d761a69441398b46396d2d39ea8c4347752f1adca"
+source_hash = "4707df2228fc61814d84b3432b923e225f3ee01e882ec5eff1e394b727936100"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8bd6. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".ls_LoadProdSettings.GOLDDE]
-source_hash = "d251ee246aa21cffb698a62d761a69441398b46396d2d39ea8c4347752f1adca"
+source_hash = "4707df2228fc61814d84b3432b923e225f3ee01e882ec5eff1e394b727936100"
 evidence = "The German GildeGold.exe body at 0x005a8a20 equals Gold 0x005a8b70 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a8a86. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/script/script.c".evt_AllocLocalVar.GOLD]
@@ -1398607,19 +1398607,20 @@ evidence = "German native 0x4d22e6..0x4d2308 is the fixed-EBX zero-fill core (mo
 source_hash = "d17845d4b9e21a7e09e9c18f9cdab441e3f3830b6d3784feef94c336543a6235"
 evidence = "German GildeGold.exe body at 0x004e4060 (Gold 0x004e4060, paired by link order); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e4100. The reviewed GOLDDETL evidence for this definition applies. Rechecked 2026-12-22 after a rebrew-sr declaration swap and a reorder of three independent global loads and stores: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-23 after declaration and cast cleanup: no __asm instruction changed."
 
-[source.definitions."src/Develop/Units/d2.v1/d2.c".d2_RenderMarkupText.GOLDTL]
+
+[source.definitions."src/Develop/Units/d2.v1/d2.c".d2_TextOut.GOLDTL]
 source_hash = "6be49b33d501c58da7f819bcf385c21fa9f83e89b6654cbb12a1252b38bb9cce"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46ca72, 0x46cc0e, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d2.v1/d2.c".d2_RenderMarkupText.GOLDDETL]
+[source.definitions."src/Develop/Units/d2.v1/d2.c".d2_TextOut.GOLDDETL]
 source_hash = "6be49b33d501c58da7f819bcf385c21fa9f83e89b6654cbb12a1252b38bb9cce"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4600f2, 0x46028e, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d2.v1/d2.c".d2_RenderMarkupText.GOLD]
+[source.definitions."src/Develop/Units/d2.v1/d2.c".d2_TextOut.GOLD]
 source_hash = "6be49b33d501c58da7f819bcf385c21fa9f83e89b6654cbb12a1252b38bb9cce"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x470098, 0x470240, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d2.v1/d2.c".d2_RenderMarkupText.GOLDDE]
+[source.definitions."src/Develop/Units/d2.v1/d2.c".d2_TextOut.GOLDDE]
 source_hash = "6be49b33d501c58da7f819bcf385c21fa9f83e89b6654cbb12a1252b38bb9cce"
 evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4700a8, 0x470250, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 

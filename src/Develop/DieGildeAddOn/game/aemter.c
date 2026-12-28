@@ -5349,7 +5349,7 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 		return 0;
 	}
 
-	if (!ls_ReadVfsDataChecked(&value, 4, 1, streamCtx)) {
+	if (!ls_memread(&value, 4, 1, streamCtx)) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", 0xe73, "amt_fio_LoadAemter(): Can't load count", 1);
 		return 0;
 	}
@@ -5359,11 +5359,11 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 		return 0;
 	}
 	for (i = 0; i < count; i++) {
-		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].id, 1, 1, streamCtx)) {
+		if (!ls_memread(&((OFFICE_SLOT*) amt_OfficeSlots)[i].id, 1, 1, streamCtx)) {
 			err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", 0xe82, "amt_fio_LoadAemter(): Can't load id", 1);
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].mplayerid, 4, 1, streamCtx)) {
+		if (!ls_memread(&((OFFICE_SLOT*) amt_OfficeSlots)[i].mplayerid, 4, 1, streamCtx)) {
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 				0xe83,
@@ -5372,11 +5372,11 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 			);
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt, 1, 1, streamCtx)) {
+		if (!ls_memread(&((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt, 1, 1, streamCtx)) {
 			err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", 0xe84, "amt_fio_LoadAemter(): Can't load mamt", 1);
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].pcount, 4, 1, streamCtx)) {
+		if (!ls_memread(&((OFFICE_SLOT*) amt_OfficeSlots)[i].pcount, 4, 1, streamCtx)) {
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 				0xe85,
@@ -5385,7 +5385,7 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 			);
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].status, 1, 1, streamCtx)) {
+		if (!ls_memread(&((OFFICE_SLOT*) amt_OfficeSlots)[i].status, 1, 1, streamCtx)) {
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 				0xe86,
@@ -5394,7 +5394,7 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 			);
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((OFFICE_SLOT*) amt_OfficeSlots)[i].msetter, 4, 1, streamCtx)) {
+		if (!ls_memread(&((OFFICE_SLOT*) amt_OfficeSlots)[i].msetter, 4, 1, streamCtx)) {
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\aemter.c",
 				0xe87,
@@ -5424,7 +5424,7 @@ int amt_fio_LoadAemter(void* file, int version)
 	if (file == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, file)) {
+	if (!ls_memread(&cnt, 4, 1, file)) {
 		return 0;
 	}
 	if ((unsigned int) cnt != n) {
@@ -5432,22 +5432,22 @@ int amt_fio_LoadAemter(void* file, int version)
 		return 0;
 	}
 	for (i = 0; i < n; i++) {
-		if (!ls_ReadVfsDataChecked(&((Rec_4ec520*) amt_OfficeSlots)[i].a, 1, 1, file)) {
+		if (!ls_memread(&((Rec_4ec520*) amt_OfficeSlots)[i].a, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((Rec_4ec520*) amt_OfficeSlots)[i].b, 4, 1, file)) {
+		if (!ls_memread(&((Rec_4ec520*) amt_OfficeSlots)[i].b, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((Rec_4ec520*) amt_OfficeSlots)[i].c, 1, 1, file)) {
+		if (!ls_memread(&((Rec_4ec520*) amt_OfficeSlots)[i].c, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((Rec_4ec520*) amt_OfficeSlots)[i].d, 4, 1, file)) {
+		if (!ls_memread(&((Rec_4ec520*) amt_OfficeSlots)[i].d, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((Rec_4ec520*) amt_OfficeSlots)[i].e, 1, 1, file)) {
+		if (!ls_memread(&((Rec_4ec520*) amt_OfficeSlots)[i].e, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&((Rec_4ec520*) amt_OfficeSlots)[i].f, 4, 1, file)) {
+		if (!ls_memread(&((Rec_4ec520*) amt_OfficeSlots)[i].f, 4, 1, file)) {
 			return 0;
 		}
 	}

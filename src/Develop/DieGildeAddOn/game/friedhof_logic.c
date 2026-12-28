@@ -162,7 +162,7 @@ int gm_SubObjectNoKill(int, int, int);
 int gm_RandomMod(unsigned short range);
 float gm_RandomFloat01(void);
 int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
-int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+int ls_memread(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 void* gv_FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type);
 void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 int gv_eval_SlotFrei(void* unused, int* entry);
@@ -3396,56 +3396,56 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 	if (slot == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(slot, 4, 1, stream_ctx)) {
+	if (!ls_memread(slot, 4, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->type, 4, 1, stream_ctx)) {
+	if (!ls_memread(&slot->type, 4, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->work_type_0_active, 1, 1, stream_ctx)) {
+	if (!ls_memread(&slot->work_type_0_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->work_type_1_active, 1, 1, stream_ctx)) {
+	if (!ls_memread(&slot->work_type_1_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->work_type_2_active, 1, 1, stream_ctx)) {
+	if (!ls_memread(&slot->work_type_2_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->work_type_3_active, 1, 1, stream_ctx)) {
+	if (!ls_memread(&slot->work_type_3_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
 	entry = (char*) slot->entry_table;
 	n = gv_FieldEntryCapacity[slot->type];
 	counter = 0;
 	while (counter < n) {
-		if (!ls_ReadVfsDataChecked(entry, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 4, 0x10, 1, stream_ctx)) {
+		if (!ls_memread(entry + 4, 0x10, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x14, 0x10, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x14, 0x10, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x24, 5, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x24, 5, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x2c, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x2c, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x30, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x30, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x34, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x34, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x38, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x38, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x3c, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x3c, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x40, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x40, 4, 1, stream_ctx)) {
 			return 0;
 		}
 		n = gv_FieldEntryCapacity[slot->type];
@@ -3459,22 +3459,22 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 	while (i < gv_FieldWorkerCapacity[slot->type]) {
 		int sid;
 
-		if (!ls_ReadVfsDataChecked(worker, 4, 1, stream_ctx)) {
+		if (!ls_memread(worker, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(worker + 4, 4, 1, stream_ctx)) {
+		if (!ls_memread(worker + 4, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(worker + 8, 2, 1, stream_ctx)) {
+		if (!ls_memread(worker + 8, 2, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(worker + 0xa, 2, 1, stream_ctx)) {
+		if (!ls_memread(worker + 0xa, 2, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(worker + 0xc, 1, 1, stream_ctx)) {
+		if (!ls_memread(worker + 0xc, 1, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&sid, 4, 1, stream_ctx)) {
+		if (!ls_memread(&sid, 4, 1, stream_ctx)) {
 			return 0;
 		}
 		*(void**) (worker + 0x10) = (void*) &((int*) slot->entry_table)[sid * 0x11];

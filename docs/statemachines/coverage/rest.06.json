@@ -377,7 +377,7 @@
     "reason": "Allocates a text label control (kind 0x46, mode 2) inside an active window with the window font and records it as a child; -1 when inactive or full."
   },
   {
-    "functions": ["d2_AddWindowTextButton"],
+    "functions": ["d2_CreateButtonOnWin"],
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "Creates a text button at a window-relative position and links it as a child of the window."
@@ -908,7 +908,7 @@
     "reason": "Modal buy-or-use dialog for a special object; on confirm calls gm_UseSpecialObject, the sell button sells the marked inventory items after a second confirm."
   },
   {
-    "functions": ["d2_ConvertShapeBankTo16"],
+    "functions": ["shp_ConvertShapeBank"],
     "verdict": "stateless",
     "reason": "Builds a copy of a shape bank with every shape converted to 16-bit and optionally frees the original; returns the bank unchanged when no conversion is needed."
   },
@@ -1023,7 +1023,7 @@
     "reason": "Allocates a 0x43 text element with its own copy of the string, default font and full-screen clip."
   },
   {
-    "functions": ["d2_CreateTextButton"],
+    "functions": ["d2_CreateButton"],
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
     "reason": "Allocates a text button element sized from its resource, sets its text and adds a resource reference."

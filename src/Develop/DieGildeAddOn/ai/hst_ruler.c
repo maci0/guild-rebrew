@@ -1166,27 +1166,27 @@ void gm_ReplenishOfficeCandidates(void)
 int ls_LoadHighOfficeTargets(void* saveStream, int version)
 {
 	(void) version;
-	if (!ls_ReadVfsDataChecked(&gm_CurrentHistoricalOfficeId, 4, 1, saveStream)) {
+	if (!ls_memread(&gm_CurrentHistoricalOfficeId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_NextHistoricalOfficeId, 4, 1, saveStream)) {
+	if (!ls_memread(&gm_NextHistoricalOfficeId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_CurrentHistoricalRulerId, 4, 1, saveStream)) {
+	if (!ls_memread(&gm_CurrentHistoricalRulerId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_NextHistoricalRulerId, 4, 1, saveStream)) {
+	if (!ls_memread(&gm_NextHistoricalRulerId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&amt_SelectedSpecialOfficeIdx, 4, 1, saveStream)) {
+	if (!ls_memread(&amt_SelectedSpecialOfficeIdx, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;

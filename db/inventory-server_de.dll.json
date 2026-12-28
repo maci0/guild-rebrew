@@ -2544,12 +2544,12 @@
   {
     "va": 268505456,
     "size": 37,
-    "name": "fcn.10011170"
+    "name": "ls_memread"
   },
   {
     "va": 268505504,
     "size": 851,
-    "name": "fcn.100111a0",
+    "name": "ls_LoadHeader",
     "extent_history": [
       {
         "old_size": 864,
@@ -2563,7 +2563,7 @@
   {
     "va": 268506368,
     "size": 282,
-    "name": "fcn.10011500"
+    "name": "ls_LoadObjects"
   },
   {
     "va": 268506656,

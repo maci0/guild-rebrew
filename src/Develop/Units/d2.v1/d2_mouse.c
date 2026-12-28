@@ -341,7 +341,7 @@ typedef struct {
 void d2_SetMouseTooltip(char* text);
 extern int d2_ExtraSymbolsResourceId;
 extern int d2_MouseCursorResourceId;
-void d2_SetClipRect(int, int, int, int);
+void shp_SetClipping(int, int, int, int);
 int d2_FindResourceByName(const char* name);
 int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
 extern int d2_HoverWheelWindow;
@@ -609,7 +609,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	old_y = d2_ClipTop;
 	old_width = d2_ClipRight;
 	old_height = d2_ClipBottom;
-	d2_SetClipRect(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
+	shp_SetClipping(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
 	if (d2_OverlayAnimSlotId == -1) {
 		d2_DrawSpriteFromSet(x, y, (int) obj, d2_CursorShapeBank, (unsigned char) d2_CursorStateId);
 	}
@@ -661,7 +661,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	}
 	d2_AddDirtyRect(x, y, 128, 128);
 	d2_SelectFont(old_font);
-	d2_SetClipRect(old_x, old_y, old_width, old_height);
+	shp_SetClipping(old_x, old_y, old_width, old_height);
 	if (had_surface == 0) {
 		gfx_UnlockSurface(obj);
 	}
@@ -694,7 +694,7 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 	y0 = d2_ClipTop;
 	x1 = d2_ClipRight;
 	y1 = d2_ClipBottom;
-	d2_SetClipRect(0, 0, c->w, c->h);
+	shp_SetClipping(0, 0, c->w, c->h);
 	if (d2_OverlayAnimSlotId == -1) {
 		d2_DrawSpriteFromSet(x, y, c, (*(int*) &d2_CursorShapeBank), (*(int*) &d2_CursorStateId) & 0xffff);
 	}
@@ -732,7 +732,7 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 		}
 	}
 	d2_SelectFont(old);
-	d2_SetClipRect(x0, y0, x1, y1);
+	shp_SetClipping(x0, y0, x1, y1);
 }
 
 #endif

@@ -1,9 +1,9 @@
 #ifndef LOADSAVE_H
 #define LOADSAVE_H
 
-int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
-int ls_LoadSavegameHeader(void* stream, char* dest);
-int ls_LoadExistingEntities(void* stream);
+int ls_memread(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+int ls_LoadHeader(void* stream, char* dest);
+int ls_LoadObjects(void* stream);
 unsigned int ls_LoadBuildingEntityState(void* stream);
 int ls_LoadDynamicEntities(void* stream);
 int ls_LoadEntities(void* stream);
@@ -14,7 +14,7 @@ int ls_LoadGraveyardData(void* stream, unsigned char* field);
 char d3_ClearSceneObjectActiveFlag(unsigned char* obj);
 int ls_LoadHighOfficeTargets(void*, int); /* stream, file version */
 int ls_ReloadAvatarStatesWrapper(void* stream);
-int ls_LoadSavegame(char* cpath);
+int ls_LoadGame(char* cpath);
 #endif
 
 /* Client-only callers; declared in server sources these move server code. */
@@ -37,8 +37,8 @@ int ls_LoadCharacter(void* stream);
 int ls_LoadClientBuildingEntityState(void* stream);
 int ls_LoadCommandQueue(void* fp);
 int ls_LoadCrimeRecords(void* f);
-int ls_LoadCutscenes(void* fp);
-int ls_LoadHistoryState(void* file);
+int ls_LoadCuts(void* fp);
+int ls_LoadHistory(void* file);
 int ls_LoadProdSettings(void* fh);
 int ls_LoadMissionJobs(void* stream);
 int ls_LoadNetworkSaveHeader(void);

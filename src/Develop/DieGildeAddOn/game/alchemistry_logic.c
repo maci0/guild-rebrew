@@ -996,50 +996,50 @@ int ls_LoadAlchemyDrawSlots(void* file)
 {
 	int drawSlotIndex;
 
-	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotYCursor, 4, 1, file)) {
+	if (!ls_memread(&ahm_DrawSlotYCursor, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotYStep, 4, 1, file)) {
+	if (!ls_memread(&ahm_DrawSlotYStep, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotXCursor, 4, 1, file)) {
+	if (!ls_memread(&ahm_DrawSlotXCursor, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotXStep, 4, 1, file)) {
+	if (!ls_memread(&ahm_DrawSlotXStep, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_PlayerPrototypeDrawIdx, 4, 1, file)) {
+	if (!ls_memread(&ahm_PlayerPrototypeDrawIdx, 4, 1, file)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&ahm_AlchemyRngSeed, 2, 1, file)) {
+	if (!ls_memread(&ahm_AlchemyRngSeed, 2, 1, file)) {
 		return 0;
 	}
 	for (drawSlotIndex = 0; drawSlotIndex < 3; drawSlotIndex++) {
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].is_active, 4, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].is_active, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].screen_y, 4, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].screen_y, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].screen_x, 4, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].screen_x, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_0, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_0, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_1, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_1, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_2, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_2, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_3, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_3, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.alchemist_kind, 1, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.alchemist_kind, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.recipe_object_id, 4, 1, file)) {
+		if (!ls_memread(&ahm_DrawSlots[drawSlotIndex].player_prototype.recipe_object_id, 4, 1, file)) {
 			return 0;
 		}
 	}
@@ -2100,29 +2100,29 @@ int ahm_AllocAhmInfo(void* stream, int arg2)
 	char buf[0x3c];
 	int i;
 
-	if (!ls_ReadVfsDataChecked(buf, 4, 1, stream)) {
+	if (!ls_memread(buf, 4, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 4, 4, 1, stream)) {
+	if (!ls_memread(buf + 4, 4, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 8, 1, 1, stream)) {
+	if (!ls_memread(buf + 8, 1, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 9, 1, 1, stream)) {
+	if (!ls_memread(buf + 9, 1, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 0xa, 1, 1, stream)) {
+	if (!ls_memread(buf + 0xa, 1, 1, stream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(buf + 0xb, 1, 1, stream)) {
+	if (!ls_memread(buf + 0xb, 1, 1, stream)) {
 		return 0;
 	}
 	for (i = 0; i < 6; i++) {
-		if (!ls_ReadVfsDataChecked(buf + 0xc + i * 8, 4, 1, stream)) {
+		if (!ls_memread(buf + 0xc + i * 8, 4, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(buf + 0x10 + i * 8, 4, 1, stream)) {
+		if (!ls_memread(buf + 0x10 + i * 8, 4, 1, stream)) {
 			return 0;
 		}
 	}
@@ -2241,7 +2241,7 @@ int ahm_fio_LoadAvatars(void* file)
 	if (file == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&count, 4, 1, file)) {
+	if (!ls_memread(&count, 4, 1, file)) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
@@ -2260,7 +2260,7 @@ int ahm_fio_LoadAvatars(void* file)
 		ahm_AvatarTable[4 + k * 0xf4 + 0xf2] = 0xff;
 	}
 	for (i = 0; i < count; i++) {
-		if (!ls_ReadVfsDataChecked(&key, 4, 1, file)) {
+		if (!ls_memread(&key, 4, 1, file)) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
@@ -2270,7 +2270,7 @@ int ahm_fio_LoadAvatars(void* file)
 			);
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&state, 1, 1, file)) {
+		if (!ls_memread(&state, 1, 1, file)) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",

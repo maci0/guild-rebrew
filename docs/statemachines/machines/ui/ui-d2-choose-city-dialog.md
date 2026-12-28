@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Map headers readable? | The new game setup starts with the map of cities. | `ret = 0` | `d3_ClearSceneObjectCache` `d2_ClearStatusTextSlots` `vfs_ListFilesByExtension` `ls_LoadSavegameHeader` `d3_SpawnCityMapMarker` `RegisterStatusText` | `0x0053ed60` |
+| 0 | Not open | open |  | Map headers readable? | The new game setup starts with the map of cities. | `ret = 0` | `d3_ClearSceneObjectCache` `d2_ClearStatusTextSlots` `vfs_ListFilesByExtension` `ls_LoadHeader` `d3_SpawnCityMapMarker` `RegisterStatusText` | `0x0053ed60` |
 | 1 | Map headers readable? | automatic | `!maps_ok` | Returned 0 early | A city map file could not be opened or its header not read, so the player gets no city choice (d2_RunChooseCityDialog:43-50). |  |  | `0x0053ed60` |
 | 2 | Map headers readable? | automatic |  | City map | The fifth listed city is preselected and the tower model is placed on it. The script Startmenu/A_Stadtwahl.esc plays with loop flags 0x12d6. Two forms are loaded: header and info. |  | `d3_CreateSceneModelObject` `d3t_StartAnimation` `cut_PlayEventScript` `cut_WaitForScript` `d2_LoadForm` `d2_CreateButtonRow` | `0x0053ed60` |
 | 3 | City map | click-city |  | City map | The player picks another city on the map. |  | `d3t_SetObject` `txt_FindEntryIndex` `d3_SetObjectVisible` | `0x0053f1a8` |
@@ -108,7 +108,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `network` | input | bool | 0 |  | Second argument. Lists NET maps instead of CTY maps and skips the single player wizard. |
-| `maps_ok` | input | bool | 1 |  | Every listed map file opened and ls_LoadSavegameHeader succeeded. |
+| `maps_ok` | input | bool | 1 |  | Every listed map file opened and ls_LoadHeader succeeded. |
 | `ret` | output | int | 0 |  | Return value: 1 when the setup was completed. |
 
 ## Sources

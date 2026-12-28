@@ -68,9 +68,9 @@ extern unsigned char gm_ActiveTownIndex;
 /* Entity record array walked with a 0xa9 stride (0xa900 bytes total).
  * GOLDTL.ai_StartWohnsitzKaufen.c and row 0x00498670. */
 
-/* Graph and frame drawing. d2_DrawLine draws one line segment.
+/* Graph and frame drawing. d2_Line draws one line segment.
  * Matched sibling 0x005d3c20. */
-void d2_DrawLine(int x0, int y0, int x1, int y1, unsigned char r, unsigned char g, unsigned char b);
+void d2_Line(int x0, int y0, int x1, int y1, unsigned char r, unsigned char g, unsigned char b);
 
 /* Graph drawers, all matched RELOC. */
 void d2_DrawYellowHistoryGraph(GRAPH_VALUE cur, int w, int h);

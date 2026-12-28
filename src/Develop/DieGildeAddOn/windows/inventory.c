@@ -6155,7 +6155,7 @@ void d2_SetElementFont(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 
 int d2_MeasureTextWidth(char* s, int font);
-int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
+int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int windowId);
 int gm_CalcPersonWealth(unsigned short);
 
 /* ADDRESS: GOLDTL 0x005bf580 */

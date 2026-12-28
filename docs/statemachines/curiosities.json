@@ -1422,7 +1422,7 @@
       "GOLDTL 0x00525779",
       "GOLDTL 0x005258eb",
       "GOLDTL 0x005258f7",
-      "ls_fio_SaveObjekteINST:40"
+      "ls_SaveObjects:40"
     ],
     "basis": "native"
   },

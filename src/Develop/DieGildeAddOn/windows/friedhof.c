@@ -443,7 +443,7 @@ typedef struct {
 } Packet;
 
 void d2_SetElementFont(int, int);
-int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
+int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int windowId);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void d2_SetOverlayAnimation(int, int);
 void d2_SetFormVisibility(int, int);
@@ -882,7 +882,7 @@ void d2_PopulateHireCandidateRows(
 		io_Text("$7<$R%s$0<$4>$L%s$A$0>", 0x4103, (int) display_text);
 		if (picker_mode == 1) {
 			window_control_or_row_index = d2_CurrentWindowId;
-			action_button_id = d2_AddWindowTextButton(
+			action_button_id = d2_CreateButtonOnWin(
 				(HIRE_WIDTH(window_control_or_row_index) - 0xb4) / 2,
 				HIRE_HEIGHT(window_control_or_row_index) - 0x21,
 				0xbf,
