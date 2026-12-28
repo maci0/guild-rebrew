@@ -3188,7 +3188,7 @@ void d3t_DrawRain(D3_RAIN* l)
 	d3t_UpdateRain(l, dt);
 #ifdef REBREW_GOLD
 	d3d_BeginScene(0, 0, 1);
-	d3d_SetBlendAndAlphaState(1, 0, 0);
+	d3d_SetRenderStates(1, 0, 0);
 	n = l->count;
 	fade = 1.0f - n * 0.0005f;
 	c1 = (128.0f * fade);
@@ -3759,7 +3759,7 @@ void d3t_DrawSnow(D3_SNOW* l)
 	d3t_UpdateSnow(l, dt);
 #ifdef REBREW_GOLD
 	d3d_BeginScene(0, 0, 1);
-	d3d_SetBlendAndAlphaState(1, 1, 0);
+	d3d_SetRenderStates(1, 1, 0);
 	d3d_LastResult = (*(DeviceVtbl**) d3d_Device)->SetTexture(d3d_Device, 0, *(void**) (l->texture + 0x64));
 	if (d3d_LastResult != 0) {
 		dd_HandleDDCError(

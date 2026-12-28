@@ -54,7 +54,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_BuildTextureMipMaps",
+      "function": "d3d_SetMipMaps",
       "module": "GOLD",
       "va": "0x004371d0",
       "status": "RELOC",
@@ -161,7 +161,7 @@
     {
       "id": "d3-gold-mip-chain-build",
       "label": "Texture mip chain build",
-      "doc": "GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.",
+      "doc": "GOLD d3d_SetMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.",
       "machine": "d3-gold-mip-chain-build"
     }
   ],

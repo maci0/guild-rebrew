@@ -12330,7 +12330,7 @@ int d2_CreateRenderableForm(int, int, int);
 /* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
 void d2_RenderFormToTextures(int);
 void d2_SetFormControlsEnabled(int, int);
-void d3_SetZEnable(int);
+void d3d_SetWBufferMode(int);
 /* removed dup: SOUND_VOICE* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
 /* ADDRESS: GOLD 0x0052f390 */
@@ -12399,7 +12399,7 @@ char* sv_OpenBook(int model, char* parent, signed char count, ...)
 		flag = d3_WBufferEnabled;
 		if (flag != 0) {
 			book->f_272 = flag;
-			d3_SetZEnable(0);
+			d3d_SetWBufferMode(0);
 		}
 	}
 	sb_PlayByName((char*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
@@ -12416,7 +12416,7 @@ int d2_CreateRenderableForm(int, int, int);
 /* removed conflicting: void d2_CaptureFormPageTextures(int, void*, void*); */
 void d2_RenderFormToTextures(int);
 void d2_SetFormControlsEnabled(int, int);
-void d3_SetZEnable(int);
+void d3d_SetWBufferMode(int);
 /* removed dup: SOUND_VOICE* sb_PlayByName(char*, const char*, int, int, int, int, int); */
 
 int d3t_KillAllAnimations(char*);
@@ -12449,7 +12449,7 @@ void sv_CloseBook(char* book)
 			d2_DestroyElement(*(int*) (book + 0x26c));
 		}
 		if (book[0x272] != 0) {
-			d3_SetZEnable(1);
+			d3d_SetWBufferMode(1);
 		}
 		m_free_debug(book);
 		sb_PlayByName((char*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);

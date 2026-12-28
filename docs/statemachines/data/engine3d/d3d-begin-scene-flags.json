@@ -5,7 +5,7 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetBlendAndAlphaState.",
+  "summary": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetRenderStates.",
   "stateVar": "d3d_AlternateBlend (fog), d3d_BlendDisablesZWrite (depth)",
   "sources": [
     {
@@ -42,14 +42,14 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3d_AlternateBlend, the remembered fog switch. d3d_SetBlendAndAlphaState turns fog off for additive blending and on again for normal blending only when it is set."
+      "doc": "d3d_AlternateBlend, the remembered fog switch. d3d_SetRenderStates turns fog off for additive blending and on again for normal blending only when it is set."
     },
     {
       "name": "depth",
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3d_BlendDisablesZWrite, the remembered depth switch. When it is set, d3d_SetBlendAndAlphaState turns depth writes off as blending starts and on again as it ends."
+      "doc": "d3d_BlendDisablesZWrite, the remembered depth switch. When it is set, d3d_SetRenderStates turns depth writes off as blending starts and on again as it ends."
     },
     {
       "name": "zwrite",
@@ -170,6 +170,6 @@
     "Every call also clears texture stage 0 and sets the alpha test: reference 0xbf (state 0x18) and function 5, greater (state 0x19). Pixels with alpha of 191 or less are discarded where alpha testing is enabled.",
     "Render state numbers follow the DirectX 6 enum: 7 ZENABLE, 0xe ZWRITEENABLE, 0x18 ALPHAREF, 0x19 ALPHAFUNC, 0x1c FOGENABLE, 0x22 FOGCOLOR. The vtable slots (9, 38, 22) are read as BeginScene, SetTexture, SetRenderState of IDirect3DDevice3. The interface was not confirmed from a type definition.",
     "Each failing call is logged through dd_HandleDDCError with original line numbers 0x4cb to 0x4d5.",
-    "d3d_SetBlendAndAlphaState, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine."
+    "d3d_SetRenderStates, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine."
   ]
 }

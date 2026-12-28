@@ -157,7 +157,7 @@
     "functions": ["d3a_GetStrongest"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-weight-fade",
-    "reason": "Returns the attached animation slot with the highest current weight (slot +0x40); the Gold build of the file also holds the texture pixel format choice and d3d_SelectRenderDevice, which runs the dd device enumeration and asks with the selection dialog until a device is known."
+    "reason": "Returns the attached animation slot with the highest current weight (slot +0x40); the Gold build of the file also holds the texture pixel format choice and d3d_Use3DHardware, which runs the dd device enumeration and asks with the selection dialog until a device is known."
   },
   {
     "functions": ["d3_SelectDisplayMode"],
@@ -396,7 +396,7 @@
     "functions": ["d3_SetViewVolume"],
     "verdict": "part-of",
     "machine": "map-engine3d-frame",
-    "reason": "Gold-only: when any viewport or projection parameter changed it stores them, recomputes centres and inverse far plane, and on a new viewport rectangle clears the two viewport-cleared flags that d3_ClearViewport tests, then updates the frustum and invalidates the render cache."
+    "reason": "Gold-only: when any viewport or projection parameter changed it stores them, recomputes centres and inverse far plane, and on a new viewport rectangle clears the two viewport-cleared flags that d3d_Clear tests, then updates the frustum and invalidates the render cache."
   },
   {
     "functions": ["d3_SetupD3DLight"],
@@ -645,34 +645,34 @@
   },
   {
     "functions": [
-      "d3_BuildTextureMipMaps",
-      "d3_ClearViewport",
-      "d3_PrecacheTexture",
-      "d3_SetZEnable",
-      "d3d_ApplyRenderOptions",
+      "d3d_SetMipMaps",
+      "d3d_Clear",
+      "d3d_PrecacheTexture",
+      "d3d_SetWBufferMode",
+      "d3d_InitD3DRenderState",
       "d3d_BeginScene",
       "d3d_BitsDistance",
-      "d3d_ChooseTextureFormats",
+      "d3d_InitTextures",
       "d3d_CountMaskBits",
-      "d3d_CreateRenderDevice",
-      "d3d_CreateSquareTexture",
-      "d3d_DrawTriangleList",
+      "d3d_InitDirect3D",
+      "d3d_CreateTexture",
+      "d3d_RenderVertexBuffer",
       "d3d_EndScene",
-      "d3d_GetVertexBufferStorage",
-      "d3d_LoadTextureResources",
-      "d3d_ReleaseRenderDevice",
-      "d3d_SelectDepthPixelFormat",
-      "d3d_SelectRenderDevice",
-      "d3d_SelectTexturePixelFormat",
-      "d3d_SetBlendAndAlphaState",
-      "d3d_SetTexturePaletteAndColorKey",
-      "d3d_SetViewportProjection",
+      "d3d_GetVertexBuffer",
+      "d3d_LoadTexture",
+      "d3d_Close",
+      "d3d_EnumZBufferFormatsCallback",
+      "d3d_Use3DHardware",
+      "d3d_EnumTextureFormatsCallback",
+      "d3d_SetRenderStates",
+      "d3d_PrepSurface",
+      "d3d_SetViewport",
       "d3d_SumMasks",
       "main_ReturnTrue8000"
     ],
     "verdict": "part-of",
     "machine": "dd-gold-frame-present",
-    "reason": "Gold d3_ClearViewport clears the depth and target buffers unless the per frame cleared flags at 0x00631222/0x00631223 are already set and then sets both; the file also has texture precache helpers, d3d_EndScene and d3d_SetBlendAndAlphaState, which only issues render state changes when the cached blend, additive and alpha test bytes 0x0063342e..0x00633431 differ."
+    "reason": "Gold d3d_Clear clears the depth and target buffers unless the per frame cleared flags at 0x00631222/0x00631223 are already set and then sets both; the file also has texture precache helpers, d3d_EndScene and d3d_SetRenderStates, which only issues render state changes when the cached blend, additive and alpha test bytes 0x0063342e..0x00633431 differ."
   },
   {
     "functions": ["DoFloodFill"],

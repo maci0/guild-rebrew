@@ -178,9 +178,9 @@ unsigned int d3_SceneShortFrameCount = 0;
 /* --- DrawPolys_D3D.c --- */
 #if defined(REBREW_GOLD)
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
-int d3d_GetVertexBufferStorage(void** out_ptr, int* out_count);
-void d3d_DrawTriangleList(int a, int b, unsigned int c);
-void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
+int d3d_GetVertexBuffer(void** out_ptr, int* out_count);
+void d3d_RenderVertexBuffer(int a, int b, unsigned int c);
+void d3d_SetRenderStates(unsigned char blend, unsigned char additive, unsigned char test);
 
 /* D3DTLVERTEX, SIZE 0x20 */
 typedef struct D3_SCREEN_VERTEX {
@@ -2272,7 +2272,7 @@ void DrawPolys_D3D(void)
 	near_depth = d3_FrameDepthBuffers.d3_FrameMinDepth > 0.0f ? d3_FrameDepthBuffers.d3_FrameMinDepth : 0.0f;
 	d3_DepthScale = 1.0f / (d3_FrameDepthBuffers.d3_FrameMaxDepth + 50.0f - near_depth);
 	d3d_BeginScene(d3_FogEnabled, d3_FogColor, 1);
-	storage = d3d_GetVertexBufferStorage(&buffer, &limit);
+	storage = d3d_GetVertexBuffer(&buffer, &limit);
 	limit -= 0x80;
 	next = (D3_SCREEN_VERTEX*) buffer;
 	count = 0;
@@ -2281,8 +2281,8 @@ void DrawPolys_D3D(void)
 		planes = triangle->planes;
 		triangle_uv = triangle->uv;
 		if (texture != triangle->texture) {
-			d3d_DrawTriangleList(storage, (int) buffer, count);
-			storage = d3d_GetVertexBufferStorage(&buffer, &limit);
+			d3d_RenderVertexBuffer(storage, (int) buffer, count);
+			storage = d3d_GetVertexBuffer(&buffer, &limit);
 			limit -= 0x80;
 			next = (D3_SCREEN_VERTEX*) buffer;
 			count = 0;
@@ -2310,11 +2310,7 @@ void DrawPolys_D3D(void)
 			}
 			if (texture != 0) {
 				environment = texture->flags & 1;
-				d3d_SetBlendAndAlphaState(
-					texture->opacity < 0xff,
-					texture->blend_flags & 1,
-					(texture->blend_flags >> 1) & 1
-				);
+				d3d_SetRenderStates(texture->opacity < 0xff, texture->blend_flags & 1, (texture->blend_flags >> 1) & 1);
 			}
 		}
 		if (texture != 0) {
@@ -2450,14 +2446,14 @@ void DrawPolys_D3D(void)
 			}
 		}
 		if (count >= (unsigned int) limit) {
-			d3d_DrawTriangleList(storage, (int) buffer, count);
-			storage = d3d_GetVertexBufferStorage(&buffer, &limit);
+			d3d_RenderVertexBuffer(storage, (int) buffer, count);
+			storage = d3d_GetVertexBuffer(&buffer, &limit);
 			limit -= 0x80;
 			next = (D3_SCREEN_VERTEX*) buffer;
 			count = 0;
 		}
 	}
-	d3d_DrawTriangleList(storage, (int) buffer, count);
+	d3d_RenderVertexBuffer(storage, (int) buffer, count);
 	d3d_EndScene();
 }
 #endif
@@ -3431,7 +3427,7 @@ extern int d3_ViewportBottomFixed16;
 extern float d3_ViewportAspectScale;
 #endif
 
-void d3d_SetViewportProjection(float, float, float, float, float, float);
+void d3d_SetViewport(float, float, float, float, float, float);
 void SetupClippingPlanes(void);
 /* forward decl removed: d3_InvalidateAll defined above */
 /* ADDRESS: GOLD 0x0043b950 */
@@ -3452,7 +3448,7 @@ void d3_SetViewVolume(float w, float h, float x, float y, float znear, float zfa
 	}
 
 	if (d3_HardwareAvailable) {
-		d3d_SetViewportProjection(w, h, x, y, znear, zfar);
+		d3d_SetViewport(w, h, x, y, znear, zfar);
 	}
 
 	*(int*) &D3_VIEWPORT_SCREEN_WIDTH = sw;
@@ -3782,7 +3778,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 			return 0;
 		}
 		if (!(!(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).useD3D)) {
-			d3_HardwareAvailable = d3d_SelectRenderDevice(
+			d3_HardwareAvailable = d3d_Use3DHardware(
 				(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).driver,
 				(HWND) window,
 				instance
@@ -3856,15 +3852,15 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 		0x40
 	);
 	if (d3_HardwareAvailable) {
-		d3_HardwareAvailable = d3d_CreateRenderDevice(
+		d3_HardwareAvailable = d3d_InitDirect3D(
 			8,
 			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f2c,
 			dd_RedBits + dd_GreenBits + dd_BlueBits,
 			(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f28
 		);
 		if (d3_HardwareAvailable) {
-			d3d_ApplyRenderOptions((D3D_RENDER_OPTIONS*) d3_DefaultRenderStateFlags);
-			d3_SetZEnable(1);
+			d3d_InitD3DRenderState((D3D_RENDER_OPTIONS*) d3_DefaultRenderStateFlags);
+			d3d_SetWBufferMode(1);
 			d3_FogColor = 0;
 			d3_TextureMipSkip = (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b3c;
 		}
@@ -4258,7 +4254,7 @@ void d3ps_Done(void);
 void d3sky_Done(void);
 void d3fl_Done(void);
 void d3l_Done(void);
-void d3d_ReleaseRenderDevice(void);
+void d3d_Close(void);
 void dd_Close(void);
 
 /* ADDRESS: GOLD 0x0043c240 */
@@ -4357,7 +4353,7 @@ void d3_Close(void)
 	d3l_Done();
 	d3_ObjectBasePathDir = 0;
 	if (d3_HardwareAvailable != 0) {
-		d3d_ReleaseRenderDevice();
+		d3d_Close();
 	}
 	dd_Close();
 }
@@ -6648,7 +6644,7 @@ typedef void (*MaterialStateFn)(unsigned char, unsigned char, int, unsigned char
 typedef void (*BeginPassFn)(unsigned char, int, char);
 #ifdef REBREW_GOLD
 
-void d3_ClearViewport(void);
+void d3d_Clear(void);
 void dd_EraseBack(void*, unsigned char, unsigned char, unsigned char);
 typedef struct FLOOR FLOOR;
 void d3fl_Draw(FLOOR* floor, unsigned char animate);
@@ -6690,7 +6686,7 @@ void d3_Draw(unsigned int pass, int overlay)
 	hardware = d3_HardwareRendering;
 	d3_SceneRenderLock = 1;
 	if (hardware) {
-		((void (*)(void*)) d3_ClearViewport)(d3_RootData.d3_ViewportRect);
+		((void (*)(void*)) d3d_Clear)(d3_RootData.d3_ViewportRect);
 	}
 	else {
 		dd_EraseBack(

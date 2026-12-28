@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3d-begin-scene-flags.json`](../../data/engine3d/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetBlendAndAlphaState.
+Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetRenderStates.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3d-begin-scene-flags)
 
@@ -61,8 +61,8 @@ stateDiagram-v2
 | `fog_arg` | input | bool | 0 |  | First argument: the frame uses distance fog. |
 | `depth_arg` | input | bool | 1 |  | Third argument (named light in the C text): the frame uses the depth buffer. |
 | `no_zwrite` | input | bool | 0 |  | d3d_balpha: alpha blending is on, so depth writes stay off. |
-| `fog` | output | bool | 0 |  | d3d_AlternateBlend, the remembered fog switch. d3d_SetBlendAndAlphaState turns fog off for additive blending and on again for normal blending only when it is set. |
-| `depth` | output | bool | 0 |  | d3d_BlendDisablesZWrite, the remembered depth switch. When it is set, d3d_SetBlendAndAlphaState turns depth writes off as blending starts and on again as it ends. |
+| `fog` | output | bool | 0 |  | d3d_AlternateBlend, the remembered fog switch. d3d_SetRenderStates turns fog off for additive blending and on again for normal blending only when it is set. |
+| `depth` | output | bool | 0 |  | d3d_BlendDisablesZWrite, the remembered depth switch. When it is set, d3d_SetRenderStates turns depth writes off as blending starts and on again as it ends. |
 | `zwrite` | output | bool | 0 |  | Render state 0xe (D3DRENDERSTATE_ZWRITEENABLE) as set. |
 
 ## Sources
@@ -76,4 +76,4 @@ stateDiagram-v2
 - Every call also clears texture stage 0 and sets the alpha test: reference 0xbf (state 0x18) and function 5, greater (state 0x19). Pixels with alpha of 191 or less are discarded where alpha testing is enabled.
 - Render state numbers follow the DirectX 6 enum: 7 ZENABLE, 0xe ZWRITEENABLE, 0x18 ALPHAREF, 0x19 ALPHAFUNC, 0x1c FOGENABLE, 0x22 FOGCOLOR. The vtable slots (9, 38, 22) are read as BeginScene, SetTexture, SetRenderState of IDirect3DDevice3. The interface was not confirmed from a type definition.
 - Each failing call is logged through dd_HandleDDCError with original line numbers 0x4cb to 0x4d5.
-- d3d_SetBlendAndAlphaState, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine.
+- d3d_SetRenderStates, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine.

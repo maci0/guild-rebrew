@@ -6826,7 +6826,7 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 								fltx_CreateTexture(buffer, tile_cells + 0x10);
 								dd_UnlockSurface(*(void**) (texture + 0x60));
 								if (d3_FloorMipmapEnabled) {
-									d3_BuildTextureMipMaps(*(void**) (texture + 0x60), 0);
+									d3d_SetMipMaps(*(void**) (texture + 0x60), 0);
 								}
 								tile_cells[0x40] = 1;
 							}
@@ -6925,14 +6925,14 @@ int d3fl_Precache(D3_FLOOR_GOLD* floor)
 									fltx_CreateTexture(buffer, description + 0x10);
 									dd_UnlockSurface(*(void**) (resource + 0x60));
 									if (d3_FloorMipmapEnabled != 0) {
-										d3_BuildTextureMipMaps(*(void**) (resource + 0x60), 0);
+										d3d_SetMipMaps(*(void**) (resource + 0x60), 0);
 									}
 									description[0x40] = 1;
 									created++;
 								}
 							}
 							if ((*(unsigned char*) (resource + 0x68) & 0x80) == 0) {
-								d3_PrecacheTexture(*(void**) (resource + 0x64));
+								d3d_PrecacheTexture(*(void**) (resource + 0x64));
 								*(unsigned char*) (resource + 0x68) |= 0x80;
 							}
 						}

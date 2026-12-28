@@ -432,7 +432,7 @@ void d3_PlaceBuildingProxyBoxes(char* name);
 #if !defined(REBREW_GOLD)
 void d3_PrecacheAllSceneTextures(int flag);
 #endif
-void d3_PrecacheTexture(void* texture);
+void d3d_PrecacheTexture(void* texture);
 void ch_AniPreloadLowPoly(char* obj, int n, ...);
 void d3_PresentFrame(void);
 void d3s_CalculateMaybeHelper(char* node);
@@ -606,7 +606,7 @@ extern unsigned char d3_WindowedModeFlag;
 void vAngleSimplify(float* a, float* b, float* oa, float* ob);
 float vGetYAngleBetween(int left, int right);
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
-void d3d_CreateSquareTexture(
+void d3d_CreateTexture(
 	unsigned int size,
 	unsigned int* format,
 	void** surface,
@@ -615,10 +615,10 @@ void d3d_CreateSquareTexture(
 	unsigned char* rgb,
 	unsigned int requestedLevels
 );
-void d3d_ReleaseRenderDevice(void);
-int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* selection);
-void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
-void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb);
+void d3d_Close(void);
+int __stdcall d3d_EnumZBufferFormatsCallback(unsigned int* format, unsigned int* selection);
+void d3d_SetRenderStates(unsigned char blend, unsigned char additive, unsigned char test);
+void d3d_PrepSurface(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb);
 extern void* d3d_VertexBuffer;
 void d3e_ReadSceneEvents(void* r);
 #if defined(REBREW_GOLD)

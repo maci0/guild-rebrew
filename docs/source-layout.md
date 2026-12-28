@@ -271,6 +271,14 @@ particle call sequences. `d3t_Update` runs the camera and sun-ray frame step.
 `d3t_UpdateSun` advances the sun-ray object. The archived emitter names
 distinguish sphere flow, blood, explosion, smoke and spray.
 
+### DirectDraw device
+
+Base v1.01 `Units/d3/d3_d3d.c` names the device setup, format callbacks,
+texture routines and render-state setters retained by Gold DirectDraw.
+Matching call sites and COM operations identify both Gold DirectDraw entries
+for each restored name. The T&L device and material routines retain their
+own contracts. `can_mipmap` keeps its one-byte storage in `d3_d3d.c`.
+
 ### Binary scene parser
 
 Base v1.01 `d3_io_binary.c` names the `LoadBF` parser and its chunk handlers.

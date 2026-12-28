@@ -116,7 +116,7 @@ void vNormalize(float* v);
 #ifdef REBREW_GOLD
 extern unsigned char d3_HardwareRendering;
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
-void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
+void d3d_SetRenderStates(unsigned char blend, unsigned char additive, unsigned char test);
 
 /* IDirect3DDevice3 view */
 typedef struct SKY_DEVICE SKY_DEVICE;
@@ -170,7 +170,7 @@ char d3sky_DrawLayer(SKY_DOME* dome, SKY_LAYER* layer)
 			"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, l->t->surftext)"
 		);
 	}
-	d3d_SetBlendAndAlphaState(layer->alpha < 0xff, layer->style.bytes[2] & 1, (layer->style.bytes[2] >> 1) & 1);
+	d3d_SetRenderStates(layer->alpha < 0xff, layer->style.bytes[2] & 1, (layer->style.bytes[2] >> 1) & 1);
 	if (layer->style.bytes[2] & 1) {
 		rgb[2] = dome->color[2] * dome->color[3] >> 8;
 		rgb[1] = dome->color[1] * dome->color[3] >> 8;

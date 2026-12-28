@@ -202,7 +202,7 @@
         "used--"
       ],
       "calls": [
-        "d3d_SetTexturePaletteAndColorKey"
+        "d3d_PrepSurface"
       ],
       "doc": "A matching cached surface is handed to the texture, its slot width is cleared and the palette set.",
       "src": "0x0045f931"
@@ -216,7 +216,7 @@
         "used--"
       ],
       "calls": [
-        "d3d_SetTexturePaletteAndColorKey"
+        "d3d_PrepSurface"
       ],
       "doc": "A matching cached surface is reused, which frees one slot.",
       "src": "0x0045f931"

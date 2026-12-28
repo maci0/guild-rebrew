@@ -4391,62 +4391,62 @@
   {
     "va": 4413936,
     "size": 594,
-    "name": "fcn.004359f0"
+    "name": "d3d_EnumTextureFormatsCallback"
   },
   {
     "va": 4414544,
     "size": 273,
-    "name": "fcn.00435c50"
+    "name": "d3d_InitTextures"
   },
   {
     "va": 4414832,
     "size": 567,
-    "name": "fcn.00435d70"
+    "name": "d3d_Use3DHardware"
   },
   {
     "va": 4415408,
     "size": 190,
-    "name": "fcn.00435fb0"
+    "name": "d3d_Clear"
   },
   {
     "va": 4415600,
     "size": 110,
-    "name": "fcn.00436070"
+    "name": "d3d_EnumZBufferFormatsCallback"
   },
   {
     "va": 4415712,
     "size": 117,
-    "name": "fcn.004360e0"
+    "name": "d3d_PrecacheTexture"
   },
   {
     "va": 4415840,
     "size": 903,
-    "name": "fcn.00436160"
+    "name": "d3d_InitDirect3D"
   },
   {
     "va": 4416752,
     "size": 25,
-    "name": "fcn.004364f0"
+    "name": "d3d_GetVertexBuffer"
   },
   {
     "va": 4416784,
     "size": 74,
-    "name": "fcn.00436510"
+    "name": "d3d_RenderVertexBuffer"
   },
   {
     "va": 4416864,
     "size": 2164,
-    "name": "fcn.00436560"
+    "name": "d3d_InitD3DRenderState"
   },
   {
     "va": 4419040,
     "size": 635,
-    "name": "fcn.00436de0"
+    "name": "d3d_SetViewport"
   },
   {
     "va": 4419680,
     "size": 106,
-    "name": "fcn.00437060"
+    "name": "d3d_SetWBufferMode"
   },
   {
     "va": 4419792,
@@ -4456,27 +4456,27 @@
   {
     "va": 4419808,
     "size": 240,
-    "name": "fcn.004370e0"
+    "name": "d3d_Close"
   },
   {
     "va": 4420048,
     "size": 433,
-    "name": "fcn.004371d0"
+    "name": "d3d_SetMipMaps"
   },
   {
     "va": 4420496,
     "size": 3554,
-    "name": "fcn.00437390"
+    "name": "d3d_LoadTexture"
   },
   {
     "va": 4424064,
     "size": 592,
-    "name": "fcn.00438180"
+    "name": "d3d_PrepSurface"
   },
   {
     "va": 4424656,
     "size": 454,
-    "name": "fcn.004383d0"
+    "name": "d3d_CreateTexture"
   },
   {
     "va": 4425120,
@@ -4491,7 +4491,7 @@
   {
     "va": 4425648,
     "size": 1140,
-    "name": "fcn.004387b0"
+    "name": "d3d_SetRenderStates"
   },
   {
     "va": 4426800,

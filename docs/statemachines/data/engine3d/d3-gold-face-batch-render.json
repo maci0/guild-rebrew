@@ -112,7 +112,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Batches handed to d3d_DrawTriangleList. A batch with fewer than 3 vertices is dropped there."
+      "doc": "Batches handed to d3d_RenderVertexBuffer. A batch with fewer than 3 vertices is dropped there."
     }
   ],
   "events": [
@@ -172,7 +172,7 @@
       "calls": [
         "SortPolys",
         "d3d_BeginScene",
-        "d3d_GetVertexBufferStorage"
+        "d3d_GetVertexBuffer"
       ],
       "doc": "The frame is ready to be drawn. Depth scale and counters are set and the Direct3D scene is opened.",
       "src": "0x0043a844"
@@ -199,8 +199,8 @@
         "verts = 0"
       ],
       "calls": [
-        "d3d_DrawTriangleList",
-        "d3d_GetVertexBufferStorage"
+        "d3d_RenderVertexBuffer",
+        "d3d_GetVertexBuffer"
       ],
       "doc": "The face needs another texture, so everything collected so far is drawn.",
       "src": "0x0043a8b7"
@@ -214,7 +214,7 @@
         "verts = 0"
       ],
       "calls": [
-        "d3d_DrawTriangleList",
+        "d3d_RenderVertexBuffer",
         "d3d_EndScene"
       ],
       "doc": "The last face is done. The rest of the buffer is drawn and the scene is closed.",
@@ -229,7 +229,7 @@
       ],
       "calls": [
         "SetTexture",
-        "d3d_SetBlendAndAlphaState"
+        "d3d_SetRenderStates"
       ],
       "doc": "A new picture is bound, its memory size is added to the frame total and transparency is set from the texture flags.",
       "src": "0x0043a920"
@@ -239,7 +239,7 @@
       "to": "emit",
       "guard": "has_texture",
       "calls": [
-        "d3d_SetBlendAndAlphaState"
+        "d3d_SetRenderStates"
       ],
       "doc": "The same picture stays bound and only transparency is set again.",
       "src": "0x0043a9a4"
@@ -281,8 +281,8 @@
         "verts = 0"
       ],
       "calls": [
-        "d3d_DrawTriangleList",
-        "d3d_GetVertexBufferStorage"
+        "d3d_RenderVertexBuffer",
+        "d3d_GetVertexBuffer"
       ],
       "doc": "The buffer is nearly full. The batch is drawn and a fresh buffer opened with the same texture.",
       "src": "0x0043b00a"

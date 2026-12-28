@@ -54068,11 +54068,11 @@ kind = "FUNCTION"
 ["GOLD.0x004359f0"]
 size = 594
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:24:01+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SelectTexturePixelFormat"
-symbol = "_d3d_SelectTexturePixelFormat@8"
+name = "d3d_EnumTextureFormatsCallback"
+symbol = "_d3d_EnumTextureFormatsCallback@8"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -54173,11 +54173,11 @@ updated_by = "test"
 ["GOLD.0x00435c50"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:24:17+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_ChooseTextureFormats"
-symbol = "_d3d_ChooseTextureFormats"
+name = "d3d_InitTextures"
+symbol = "_d3d_InitTextures"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -54278,11 +54278,11 @@ updated_by = "test"
 ["GOLD.0x00435d70"]
 size = 567
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:24:35+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SelectRenderDevice"
-symbol = "_d3d_SelectRenderDevice"
+name = "d3d_Use3DHardware"
+symbol = "_d3d_Use3DHardware"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -54383,11 +54383,11 @@ updated_by = "test"
 ["GOLD.0x00435fb0"]
 size = 190
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:24:53+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3_ClearViewport"
-symbol = "_d3_ClearViewport"
+name = "d3d_Clear"
+symbol = "_d3d_Clear"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -54495,11 +54495,11 @@ updated_by = "test"
 ["GOLD.0x00436070"]
 size = 110
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:25:07+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SelectDepthPixelFormat"
-symbol = "_d3d_SelectDepthPixelFormat@8"
+name = "d3d_EnumZBufferFormatsCallback"
+symbol = "_d3d_EnumZBufferFormatsCallback@8"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -54607,11 +54607,11 @@ updated_by = "test"
 ["GOLD.0x004360e0"]
 size = 117
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:25:18+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3_PrecacheTexture"
-symbol = "_d3_PrecacheTexture"
+name = "d3d_PrecacheTexture"
+symbol = "_d3d_PrecacheTexture"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -54706,11 +54706,11 @@ kind = "FUNCTION"
 ["GOLD.0x00436160"]
 size = 903
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:25:32+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_CreateRenderDevice"
-symbol = "_d3d_CreateRenderDevice"
+name = "d3d_InitDirect3D"
+symbol = "_d3d_InitDirect3D"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -54823,11 +54823,11 @@ updated_by = "test"
 ["GOLD.0x004364f0"]
 size = 25
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:26:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_GetVertexBufferStorage"
-symbol = "_d3d_GetVertexBufferStorage"
+name = "d3d_GetVertexBuffer"
+symbol = "_d3d_GetVertexBuffer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -54946,11 +54946,11 @@ kind = "FUNCTION"
 ["GOLD.0x00436510"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:26:27+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_DrawTriangleList"
-symbol = "_d3d_DrawTriangleList"
+name = "d3d_RenderVertexBuffer"
+symbol = "_d3d_RenderVertexBuffer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -55045,11 +55045,11 @@ kind = "FUNCTION"
 ["GOLD.0x00436560"]
 size = 2164
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:26:59+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_ApplyRenderOptions"
-symbol = "_d3d_ApplyRenderOptions"
+name = "d3d_InitD3DRenderState"
+symbol = "_d3d_InitD3DRenderState"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -55150,11 +55150,11 @@ updated_by = "test"
 ["GOLD.0x00436de0"]
 size = 635
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:27:35+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SetViewportProjection"
-symbol = "_d3d_SetViewportProjection"
+name = "d3d_SetViewport"
+symbol = "_d3d_SetViewport"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -55255,11 +55255,11 @@ updated_by = "test"
 ["GOLD.0x00437060"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:28:12+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3_SetZEnable"
-symbol = "_d3_SetZEnable"
+name = "d3d_SetWBufferMode"
+symbol = "_d3d_SetWBufferMode"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -55425,11 +55425,11 @@ measured_at = "2026-12-27T14:12:21+00:00"
 ["GOLD.0x004370e0"]
 size = 240
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:28:49+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_ReleaseRenderDevice"
-symbol = "_d3d_ReleaseRenderDevice"
+name = "d3d_Close"
+symbol = "_d3d_Close"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -55531,11 +55531,11 @@ updated_by = "test"
 ["GOLD.0x004371d0"]
 size = 433
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:29:20+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3_BuildTextureMipMaps"
-symbol = "_d3_BuildTextureMipMaps"
+name = "d3d_SetMipMaps"
+symbol = "_d3d_SetMipMaps"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -55636,11 +55636,11 @@ updated_by = "test"
 ["GOLD.0x00437390"]
 size = 3554
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:29:40+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_LoadTextureResources"
-symbol = "_d3d_LoadTextureResources"
+name = "d3d_LoadTexture"
+symbol = "_d3d_LoadTexture"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -55742,11 +55742,11 @@ updated_by = "test"
 ["GOLD.0x00438180"]
 size = 592
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:30:03+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SetTexturePaletteAndColorKey"
-symbol = "_d3d_SetTexturePaletteAndColorKey"
+name = "d3d_PrepSurface"
+symbol = "_d3d_PrepSurface"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -55848,11 +55848,11 @@ updated_by = "test"
 ["GOLD.0x004383d0"]
 size = 454
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:30:15+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_CreateSquareTexture"
-symbol = "_d3d_CreateSquareTexture"
+name = "d3d_CreateTexture"
+symbol = "_d3d_CreateTexture"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -56124,11 +56124,11 @@ updated_by = "verify"
 ["GOLD.0x004387b0"]
 size = 1140
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:30:32+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SetBlendAndAlphaState"
-symbol = "_d3d_SetBlendAndAlphaState"
+name = "d3d_SetRenderStates"
+symbol = "_d3d_SetRenderStates"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
@@ -396125,12 +396125,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x004359f0"]
 size = 594
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:24:01+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SelectTexturePixelFormat"
+name = "d3d_EnumTextureFormatsCallback"
 kind = "FUNCTION"
-symbol = "_d3d_SelectTexturePixelFormat@8"
+symbol = "_d3d_EnumTextureFormatsCallback@8"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396164,12 +396164,12 @@ updated_by = "test"
 ["GOLDDE.0x00435c50"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:24:17+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_ChooseTextureFormats"
+name = "d3d_InitTextures"
 kind = "FUNCTION"
-symbol = "_d3d_ChooseTextureFormats"
+symbol = "_d3d_InitTextures"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396203,12 +396203,12 @@ updated_by = "test"
 ["GOLDDE.0x00435d70"]
 size = 567
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:24:35+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SelectRenderDevice"
+name = "d3d_Use3DHardware"
 kind = "FUNCTION"
-symbol = "_d3d_SelectRenderDevice"
+symbol = "_d3d_Use3DHardware"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396242,12 +396242,12 @@ updated_by = "test"
 ["GOLDDE.0x00435fb0"]
 size = 190
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:24:53+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3_ClearViewport"
+name = "d3d_Clear"
 kind = "FUNCTION"
-symbol = "_d3_ClearViewport"
+symbol = "_d3d_Clear"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396276,12 +396276,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00436070"]
 size = 110
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:25:07+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SelectDepthPixelFormat"
+name = "d3d_EnumZBufferFormatsCallback"
 kind = "FUNCTION"
-symbol = "_d3d_SelectDepthPixelFormat@8"
+symbol = "_d3d_EnumZBufferFormatsCallback@8"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396322,12 +396322,12 @@ updated_by = "test"
 ["GOLDDE.0x004360e0"]
 size = 117
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:25:18+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3_PrecacheTexture"
+name = "d3d_PrecacheTexture"
 kind = "FUNCTION"
-symbol = "_d3_PrecacheTexture"
+symbol = "_d3d_PrecacheTexture"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396356,12 +396356,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00436160"]
 size = 903
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:25:32+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_CreateRenderDevice"
+name = "d3d_InitDirect3D"
 kind = "FUNCTION"
-symbol = "_d3d_CreateRenderDevice"
+symbol = "_d3d_InitDirect3D"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396407,12 +396407,12 @@ updated_by = "test"
 ["GOLDDE.0x004364f0"]
 size = 25
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:26:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_GetVertexBufferStorage"
+name = "d3d_GetVertexBuffer"
 kind = "FUNCTION"
-symbol = "_d3d_GetVertexBufferStorage"
+symbol = "_d3d_GetVertexBuffer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396441,12 +396441,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00436510"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:26:27+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_DrawTriangleList"
+name = "d3d_RenderVertexBuffer"
 kind = "FUNCTION"
-symbol = "_d3d_DrawTriangleList"
+symbol = "_d3d_RenderVertexBuffer"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396475,12 +396475,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x00436560"]
 size = 2164
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:26:59+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_ApplyRenderOptions"
+name = "d3d_InitD3DRenderState"
 kind = "FUNCTION"
-symbol = "_d3d_ApplyRenderOptions"
+symbol = "_d3d_InitD3DRenderState"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396514,12 +396514,12 @@ updated_by = "test"
 ["GOLDDE.0x00436de0"]
 size = 635
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:27:35+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SetViewportProjection"
+name = "d3d_SetViewport"
 kind = "FUNCTION"
-symbol = "_d3d_SetViewportProjection"
+symbol = "_d3d_SetViewport"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396553,12 +396553,12 @@ updated_by = "test"
 ["GOLDDE.0x00437060"]
 size = 106
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:28:12+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3_SetZEnable"
+name = "d3d_SetWBufferMode"
 kind = "FUNCTION"
-symbol = "_d3_SetZEnable"
+symbol = "_d3d_SetWBufferMode"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396621,12 +396621,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004370e0"]
 size = 240
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:28:49+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_ReleaseRenderDevice"
+name = "d3d_Close"
 kind = "FUNCTION"
-symbol = "_d3d_ReleaseRenderDevice"
+symbol = "_d3d_Close"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396655,12 +396655,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004371d0"]
 size = 433
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:29:20+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3_BuildTextureMipMaps"
+name = "d3d_SetMipMaps"
 kind = "FUNCTION"
-symbol = "_d3_BuildTextureMipMaps"
+symbol = "_d3d_SetMipMaps"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396694,12 +396694,12 @@ updated_by = "test"
 ["GOLDDE.0x00437390"]
 size = 3554
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:29:40+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_LoadTextureResources"
+name = "d3d_LoadTexture"
 kind = "FUNCTION"
-symbol = "_d3d_LoadTextureResources"
+symbol = "_d3d_LoadTexture"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396734,12 +396734,12 @@ updated_by = "test"
 ["GOLDDE.0x00438180"]
 size = 592
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:30:03+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SetTexturePaletteAndColorKey"
+name = "d3d_PrepSurface"
 kind = "FUNCTION"
-symbol = "_d3d_SetTexturePaletteAndColorKey"
+symbol = "_d3d_PrepSurface"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396774,12 +396774,12 @@ updated_by = "test"
 ["GOLDDE.0x004383d0"]
 size = 454
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:30:15+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_CreateSquareTexture"
+name = "d3d_CreateTexture"
 kind = "FUNCTION"
-symbol = "_d3d_CreateSquareTexture"
+symbol = "_d3d_CreateTexture"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -396881,12 +396881,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004387b0"]
 size = 1140
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T06:41:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:30:32+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
-name = "d3d_SetBlendAndAlphaState"
+name = "d3d_SetRenderStates"
 kind = "FUNCTION"
-symbol = "_d3d_SetBlendAndAlphaState"
+symbol = "_d3d_SetRenderStates"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -1398795,91 +1398795,91 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 source_hash = "278e622c9585a771a6f0b6133a27affb078b9891254365b2982d2e88f6d8c66c"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ce6df, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SelectTexturePixelFormat.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_EnumTextureFormatsCallback.GOLD]
 source_hash = "17484da6d108c21b3b3c1c79c012ac26fa4464a6e8b4e507bbfbabb13aa025c0"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435a49, 0x435b0f, 0x435c1a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SelectTexturePixelFormat.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_EnumTextureFormatsCallback.GOLDDE]
 source_hash = "17484da6d108c21b3b3c1c79c012ac26fa4464a6e8b4e507bbfbabb13aa025c0"
 evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435a49, 0x435b0f, 0x435c1a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_ChooseTextureFormats.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitTextures.GOLD]
 source_hash = "c4cbb701fa26b849571953e33c2301eeecd3693d30d0a01956655ff7984d6c2b"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435c67, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_ChooseTextureFormats.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitTextures.GOLDDE]
 source_hash = "c4cbb701fa26b849571953e33c2301eeecd3693d30d0a01956655ff7984d6c2b"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435c67, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SelectRenderDevice.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_Use3DHardware.GOLD]
 source_hash = "4f6ec6f9886afc1409d5a9bf0d2ef0817f385168ab9d16c03d6f18b0a67ccc75"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435f4b, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SelectRenderDevice.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_Use3DHardware.GOLDDE]
 source_hash = "4f6ec6f9886afc1409d5a9bf0d2ef0817f385168ab9d16c03d6f18b0a67ccc75"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435f4b, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SelectDepthPixelFormat.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_EnumZBufferFormatsCallback.GOLD]
 source_hash = "32bc6fcbc539420356cca299429e865783c43a63765994f61f2d8170801651c3"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4360b6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SelectDepthPixelFormat.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_EnumZBufferFormatsCallback.GOLDDE]
 source_hash = "32bc6fcbc539420356cca299429e865783c43a63765994f61f2d8170801651c3"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4360b6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateRenderDevice.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitDirect3D.GOLD]
 source_hash = "958f2dde67ce39c48f9921f262d03214fc3877d20b77e6480b8b3593780880dc"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43624a, 0x4362a6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateRenderDevice.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitDirect3D.GOLDDE]
 source_hash = "958f2dde67ce39c48f9921f262d03214fc3877d20b77e6480b8b3593780880dc"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43624a, 0x4362a6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_ApplyRenderOptions.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitD3DRenderState.GOLD]
 source_hash = "34f6b20e101528ddd10802cc624bded0ee511effc97ae81a119c48c5b3e3edde"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4368a8, 0x436db3, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_ApplyRenderOptions.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitD3DRenderState.GOLDDE]
 source_hash = "34f6b20e101528ddd10802cc624bded0ee511effc97ae81a119c48c5b3e3edde"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4368a8, 0x436db3, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewportProjection.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewport.GOLD]
 source_hash = "db91b17ea01ff8896d05324ddd5b666e51547747a39741eef4800778daab6bd7"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x436e5c, 0x436f5c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewportProjection.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewport.GOLDDE]
 source_hash = "db91b17ea01ff8896d05324ddd5b666e51547747a39741eef4800778daab6bd7"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x436e5c, 0x436f5c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3_BuildTextureMipMaps.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetMipMaps.GOLD]
 source_hash = "c75f9a36300e85a1e932219770a68e1a480add22902517492acd41eeaceda379"
 evidence = "Gold native 0x437228 to 0x437240 and 0x4372a1 to 0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3_BuildTextureMipMaps.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetMipMaps.GOLDDE]
 source_hash = "c75f9a36300e85a1e932219770a68e1a480add22902517492acd41eeaceda379"
 evidence = "The German GildeGold.exe body at 0x004371d0 equals Gold 0x004371d0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x437228, 0x4372a1. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTextureResources.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTexture.GOLD]
 source_hash = "e259beb438b4e3c537b667de7f26fbcdb3a9c7bc2bd5156a72b53439931e9ddb"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4373f7, 0x43742a, 0x4374f6, 0x437569, 0x43761c, 0x4376a4, 0x43788b, 0x437dbe, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTextureResources.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTexture.GOLDDE]
 source_hash = "e259beb438b4e3c537b667de7f26fbcdb3a9c7bc2bd5156a72b53439931e9ddb"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4373f7, 0x43742a, 0x4374f6, 0x437569, 0x43761c, 0x4376a4, 0x43788b, 0x437dbe, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetTexturePaletteAndColorKey.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_PrepSurface.GOLD]
 source_hash = "20947a08bf082eb2c26047a4a58537836590d6a76c23ff62a85d8157b37fc4d7"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438223, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetTexturePaletteAndColorKey.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_PrepSurface.GOLDDE]
 source_hash = "20947a08bf082eb2c26047a4a58537836590d6a76c23ff62a85d8157b37fc4d7"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438223, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateSquareTexture.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateTexture.GOLD]
 source_hash = "6ad0ba94cc71b25c7bf117791427eda7df4e879c1a4fbdefcc11f755ec2b7f56"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438449, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateSquareTexture.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateTexture.GOLDDE]
 source_hash = "6ad0ba94cc71b25c7bf117791427eda7df4e879c1a4fbdefcc11f755ec2b7f56"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438449, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
@@ -1399144,11 +1399144,11 @@ source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455217, 0x455312, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".d3_Init.GOLD]
-source_hash = "5276be8132e42ab28fc4506b0281c1fd9819c28e7f4bd5cf87f9a88d662bb256"
+source_hash = "9a34049cb4bc5f74ac849f79183597f9030bc8b2b21645b2a6189de283b98ebf"
 evidence = "German base v1.01 uses the 11-instruction copy at 0x005a64bb and the 11-instruction fill at 0x005a69d1. Both Gold DirectDraw clients preserve the same LEA alignment and REP MOVS/STOS operations at 0x0043bc49 and 0x0043c140."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".d3_Init.GOLDDE]
-source_hash = "5276be8132e42ab28fc4506b0281c1fd9819c28e7f4bd5cf87f9a88d662bb256"
+source_hash = "9a34049cb4bc5f74ac849f79183597f9030bc8b2b21645b2a6189de283b98ebf"
 evidence = "German base v1.01 uses the 11-instruction copy at 0x005a64bb and the 11-instruction fill at 0x005a69d1. Both Gold DirectDraw clients preserve the same LEA alignment and REP MOVS/STOS operations at 0x0043bc49 and 0x0043c140."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".DrawPolys_Software.GOLD]
@@ -1399168,11 +1399168,11 @@ source_hash = "97482464159d45fc7ac221200b2bef4cfe63e3ab630708d1f37b57259127f4b1"
 evidence = "Native loads absolute table addresses with lea ebx,[0xfc29c0] (0x43b381) and counts with inc/dec dword ptr [ebx], which MSVC 6 does not emit from C; the block fill prelude stands at 0x43b33a, 0x43b3f0, 0x43b4b3 and 0x43b569."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".DrawPolys_D3D.GOLD]
-source_hash = "f3742616b615354568cd352e74159e425b05c8aada55a29dc23022f2ec47da9e"
+source_hash = "cb6d48befc249b3c307a7a238face45c3c6630f4a92db2acf5795e9e8bfdda4b"
 evidence = "The German base v1.01 gilde.dbg names DrawPolys_D3D. At 0x005a55f9 its clipped vertex copy uses the same 11-instruction sequence as the routine at 0x0043ae81 in both Gold DirectDraw clients, including LEA scaling, masked byte count, and three REP MOVS instructions. The Gold diagnostic cites d3_engine.c."
 
 [source.definitions."src/Develop/Units/d3/d3_engine.c".DrawPolys_D3D.GOLDDE]
-source_hash = "f3742616b615354568cd352e74159e425b05c8aada55a29dc23022f2ec47da9e"
+source_hash = "cb6d48befc249b3c307a7a238face45c3c6630f4a92db2acf5795e9e8bfdda4b"
 evidence = "The German base v1.01 gilde.dbg names DrawPolys_D3D. At 0x005a55f9 its clipped vertex copy uses the same 11-instruction sequence as the routine at 0x0043ae81 in both Gold DirectDraw clients, including LEA scaling, masked byte count, and three REP MOVS instructions. The Gold diagnostic cites d3_engine.c."
 
 [source.definitions."src/Develop/Units/script/commands_d3.c".CreateEmitter.GOLDTL]

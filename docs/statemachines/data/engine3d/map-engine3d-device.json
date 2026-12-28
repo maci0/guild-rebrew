@@ -60,7 +60,7 @@
       "basis": "source"
     },
     {
-      "function": "d3d_ApplyRenderOptions",
+      "function": "d3d_InitD3DRenderState",
       "module": "GOLD",
       "va": "0x00436560",
       "basis": "native"
@@ -200,7 +200,7 @@
     {
       "id": "d3d-gold-render-options",
       "label": "Gold render option cache",
-      "doc": "Gold only. d3d_ApplyRenderOptions sends a 12 byte render option block (option bits, filter or blend word at +4, mip level at +8) to the Direct3D device.",
+      "doc": "Gold only. d3d_InitD3DRenderState sends a 12 byte render option block (option bits, filter or blend word at +4, mip level at +8) to the Direct3D device.",
       "machine": "d3d-gold-render-options"
     },
     {

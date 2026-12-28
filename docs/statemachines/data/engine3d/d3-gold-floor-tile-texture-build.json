@@ -94,7 +94,7 @@
         "fltx_CacheGet",
         "d3_EnsureTextureSurface",
         "dd_LockSurfaceFlags",
-        "d3_PrecacheTexture"
+        "d3d_PrecacheTexture"
       ],
       "doc": "The surface cannot be locked: nothing is drawn and the built flag stays clear, so the next pass tries again, but the texture is still handed to the cache once if bit 0x80 is not yet set.",
       "src": "0x004462e3"
@@ -109,7 +109,7 @@
         "dd_LockSurfaceFlags",
         "fltx_CreateTexture",
         "dd_UnlockSurface",
-        "d3_BuildTextureMipMaps"
+        "d3d_SetMipMaps"
       ],
       "doc": "A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile, the surface is unlocked (0x004462f3) and, because floor mipmapping is on, the mip chain is built (0x0044630a).",
       "src": "0x00446316",
@@ -140,7 +140,7 @@
       "doc": "First use: the texture is precached and bit 0x80 marks it so this happens once.",
       "src": "0x0044632a",
       "calls": [
-        "d3_PrecacheTexture"
+        "d3d_PrecacheTexture"
       ]
     },
     {

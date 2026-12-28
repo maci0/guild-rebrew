@@ -186,7 +186,7 @@ extern unsigned char d3_HardwareRendering; /* hardware rendering */
 extern unsigned int d3_CurrentTick;
 
 unsigned int dd_Colword(unsigned char r, unsigned char g, unsigned char b);
-void d3d_CreateSquareTexture(
+void d3d_CreateTexture(
 	unsigned int size,
 	D3D_PIXEL_FORMAT* format,
 	TEXTURE_COM** surface,
@@ -195,8 +195,8 @@ void d3d_CreateSquareTexture(
 	unsigned char* rgb,
 	unsigned int requestedLevels
 );
-void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, TEXTURE_COM* surface, unsigned int count, unsigned char* rgb);
-void d3d_LoadTextureResources(
+void d3d_PrepSurface(unsigned int* desc, TEXTURE_COM* surface, unsigned int count, unsigned char* rgb);
+void d3d_LoadTexture(
 	char* path,
 	D3D_PIXEL_FORMAT* format,
 	TEXTURE_COM** surface,
@@ -355,7 +355,7 @@ void d3_AllocTextureSurface(D3_TEXTURE* texture, unsigned int paletteCount, unsi
 		mip_levels = d3_DefaultMipLevels;
 	}
 	if (texture->alpha_format) {
-		d3d_CreateSquareTexture(
+		d3d_CreateTexture(
 			texture->width,
 			&d3d_UsedTexFormat.alpha_format,
 			&texture->surface,
@@ -366,7 +366,7 @@ void d3_AllocTextureSurface(D3_TEXTURE* texture, unsigned int paletteCount, unsi
 		);
 	}
 	else {
-		d3d_CreateSquareTexture(
+		d3d_CreateTexture(
 			texture->width,
 			&d3d_UsedTexFormat.format,
 			&texture->surface,
@@ -395,7 +395,7 @@ void d3_AcquireCachedSurface(D3_TEXTURE* texture, unsigned int paletteCount, uns
 				d3_SurfaceCacheUsed--;
 				texture->surface = slot->surface;
 				texture->handle = slot->handle;
-				d3d_SetTexturePaletteAndColorKey(0, texture->surface, paletteCount, rgb);
+				d3d_PrepSurface(0, texture->surface, paletteCount, rgb);
 				return;
 			}
 		}
@@ -1505,7 +1505,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 
 						d3_TextureMipSkip = texture->disable_mip_skip ? 0 : saved_mip_skip;
 						if (texture->alpha_format) {
-							d3d_LoadTextureResources(
+							d3d_LoadTexture(
 								path,
 								&d3d_UsedTexFormat.alpha_format,
 								&texture->surface,
@@ -1518,7 +1518,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 							texture->bits = d3d_UsedTexFormat.alpha_bits;
 						}
 						else {
-							d3d_LoadTextureResources(
+							d3d_LoadTexture(
 								path,
 								&d3d_UsedTexFormat.format,
 								&texture->surface,

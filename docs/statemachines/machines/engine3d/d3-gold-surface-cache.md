@@ -58,8 +58,8 @@ stateDiagram-v2
 | 3 | Free slots left | store |  | Count changed | The released surface goes into the first slot with width 0, stamped with the current tick. | `used++` | `d3_StoreSurfaceCacheSlot` | `0x0045f82c` |
 | 4 | All slots used | store | `older_slot` | All slots used | The pool is full: the slot with the oldest tick below the current one releases its surfaces and takes the new one. |  | `d3_StoreSurfaceCacheSlot` | `0x0045f7c7` |
 | 5 | All slots used | store |  | All slots used | Every slot was filled in the current tick, so the released texture's two interfaces are released instead of cached. |  |  | `0x0045f7df` |
-| 6 | Free slots left | acquire | `used > 0 && match` | Count changed | A matching cached surface is handed to the texture, its slot width is cleared and the palette set. | `used--` | `d3d_SetTexturePaletteAndColorKey` | `0x0045f931` |
-| 7 | All slots used | acquire | `match` | Count changed | A matching cached surface is reused, which frees one slot. | `used--` | `d3d_SetTexturePaletteAndColorKey` | `0x0045f931` |
+| 6 | Free slots left | acquire | `used > 0 && match` | Count changed | A matching cached surface is handed to the texture, its slot width is cleared and the palette set. | `used--` | `d3d_PrepSurface` | `0x0045f931` |
+| 7 | All slots used | acquire | `match` | Count changed | A matching cached surface is reused, which frees one slot. | `used--` | `d3d_PrepSurface` | `0x0045f931` |
 | 8 | Free slots left | acquire |  | Free slots left | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `0x0045f924` |
 | 9 | All slots used | acquire |  | All slots used | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `0x0045f924` |
 | 10 | Count changed | automatic | `used == capacity` | All slots used | The last empty slot was filled. |  |  | `d3_EvictOrCacheSurface:9` |

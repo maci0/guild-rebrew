@@ -51,16 +51,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No scene open | flush |  | Collect faces | The frame is ready to be drawn. Depth scale and counters are set and the Direct3D scene is opened. | `faces = queued`<br>`verts = 0`<br>`binds = 0`<br>`draws = 0` | `SortPolys` `d3d_BeginScene` `d3d_GetVertexBufferStorage` | `0x0043a844` |
+| 0 | No scene open | flush |  | Collect faces | The frame is ready to be drawn. Depth scale and counters are set and the Direct3D scene is opened. | `faces = queued`<br>`verts = 0`<br>`binds = 0`<br>`draws = 0` | `SortPolys` `d3d_BeginScene` `d3d_GetVertexBuffer` | `0x0043a844` |
 | 1 | Collect faces | face | `faces > 0 && same_texture` | Write the face | The face looks like the one before and joins the open batch. | `faces--` |  | `0x0043a8a8` |
-| 2 | Collect faces | face | `faces > 0` | Texture changes | The face needs another texture, so everything collected so far is drawn. | `faces--`<br>`draws++`<br>`verts = 0` | `d3d_DrawTriangleList` `d3d_GetVertexBufferStorage` | `0x0043a8b7` |
-| 3 | Collect faces | face |  | No scene open | The last face is done. The rest of the buffer is drawn and the scene is closed. | `draws++`<br>`verts = 0` | `d3d_DrawTriangleList` `d3d_EndScene` | `0x0043b060` |
-| 4 | Texture changes | automatic | `has_texture && new_surface && !textures_off` | Write the face | A new picture is bound, its memory size is added to the frame total and transparency is set from the texture flags. | `binds++` | `SetTexture` `d3d_SetBlendAndAlphaState` | `0x0043a920` |
-| 5 | Texture changes | automatic | `has_texture` | Write the face | The same picture stays bound and only transparency is set again. |  | `d3d_SetBlendAndAlphaState` | `0x0043a9a4` |
+| 2 | Collect faces | face | `faces > 0` | Texture changes | The face needs another texture, so everything collected so far is drawn. | `faces--`<br>`draws++`<br>`verts = 0` | `d3d_RenderVertexBuffer` `d3d_GetVertexBuffer` | `0x0043a8b7` |
+| 3 | Collect faces | face |  | No scene open | The last face is done. The rest of the buffer is drawn and the scene is closed. | `draws++`<br>`verts = 0` | `d3d_RenderVertexBuffer` `d3d_EndScene` | `0x0043b060` |
+| 4 | Texture changes | automatic | `has_texture && new_surface && !textures_off` | Write the face | A new picture is bound, its memory size is added to the frame total and transparency is set from the texture flags. | `binds++` | `SetTexture` `d3d_SetRenderStates` | `0x0043a920` |
+| 5 | Texture changes | automatic | `has_texture` | Write the face | The same picture stays bound and only transparency is set again. |  | `d3d_SetRenderStates` | `0x0043a9a4` |
 | 6 | Texture changes | automatic |  | Write the face | The face has no texture. The texture position offsets become 0; the bound picture and transparency stay. |  |  | `0x0043aa06` |
 | 7 | Write the face | automatic | `clipped` | Check buffer space | The face crosses the edge of the view. It is cut and written as a fan of triangles that all start at the first corner. | `verts += 3 * pieces` | `ClipPoly2ArbPlanes` | `0x0043acb4` |
 | 8 | Write the face | automatic |  | Check buffer space | The face is fully visible and its three corners are copied. | `verts += 3` |  | `0x0043aa51` |
-| 9 | Check buffer space | automatic | `verts >= limit` | Collect faces | The buffer is nearly full. The batch is drawn and a fresh buffer opened with the same texture. | `draws++`<br>`verts = 0` | `d3d_DrawTriangleList` `d3d_GetVertexBufferStorage` | `0x0043b00a` |
+| 9 | Check buffer space | automatic | `verts >= limit` | Collect faces | The buffer is nearly full. The batch is drawn and a fresh buffer opened with the same texture. | `draws++`<br>`verts = 0` | `d3d_RenderVertexBuffer` `d3d_GetVertexBuffer` | `0x0043b00a` |
 | 10 | Check buffer space | automatic |  | Collect faces | There is room for more faces. |  |  | `0x0043b03e` |
 
 ## Events
@@ -85,7 +85,7 @@ stateDiagram-v2
 | `faces` | internal | int | 0 |  | Faces not yet handled in this frame. |
 | `verts` | internal | int | 0 |  | Vertices collected in the open batch, three per triangle. |
 | `binds` | output | int | 0 |  | Texture changes in this frame, counter 0x00fe75b4. |
-| `draws` | output | int | 0 |  | Batches handed to d3d_DrawTriangleList. A batch with fewer than 3 vertices is dropped there. |
+| `draws` | output | int | 0 |  | Batches handed to d3d_RenderVertexBuffer. A batch with fewer than 3 vertices is dropped there. |
 
 ## Sources
 

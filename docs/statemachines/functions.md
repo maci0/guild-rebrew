@@ -1566,8 +1566,6 @@ Game functions cited as the source of a machine.
 | `d3_BeginSelectionBox` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_BindEntitySceneObject` | [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md) | source | EXACT |
 | `d3_BindEntitySceneObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
-| `d3_BuildTextureMipMaps` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | native | RELOC |
-| `d3_BuildTextureMipMaps` | [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md) | native | RELOC |
 | `d3_CalculateFogValues` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
 | `d3_ChangeObjectTransparency` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
 | `d3_ChangeObjectTransparency` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
@@ -1703,7 +1701,6 @@ Game functions cited as the source of a machine.
 | `d3_SetRenderMaterialState` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | EXACT |
 | `d3_SetSubObjectVisibleCallback` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_SetSubtreeVisible` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
-| `d3_SetZEnable` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
 | `d3_SetZEnableMode` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_SetZEnableMode` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | EXACT |
 | `d3_ShowDisplaySetupDialog` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | EXACT |
@@ -1801,15 +1798,18 @@ Game functions cited as the source of a machine.
 | `d3a_GetNextBaseFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
 | `d3a_UpdateDummies` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
 | `d3a_UpdateDummies` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | EXACT |
-| `d3d_ApplyRenderOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
-| `d3d_ApplyRenderOptions` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
 | `d3d_BeginScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3d_BeginScene` | [Frame start render switches (Gold)](machines/engine3d/d3d-begin-scene-flags.md) | source | RELOC |
-| `d3d_CreateRenderDevice` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
-| `d3d_CreateRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | RELOC |
+| `d3d_Close` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
 | `d3d_EnumDeviceCallback` | [GOLD Direct3D device list callback](machines/runtime/runtime-dd-device-enum.md) | native | RELOC |
 | `d3d_EnumDeviceCallback` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | RELOC |
-| `d3d_ReleaseRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
+| `d3d_InitD3DRenderState` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
+| `d3d_InitD3DRenderState` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
+| `d3d_InitDirect3D` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
+| `d3d_InitDirect3D` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | RELOC |
+| `d3d_SetMipMaps` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | native | RELOC |
+| `d3d_SetMipMaps` | [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md) | native | RELOC |
+| `d3d_SetWBufferMode` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |

@@ -221339,11 +221339,11 @@ file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633434"]
 type = "unsigned char"
-name = "d3d_HasMultitexture"
+name = "can_mipmap"
 size = 1
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:30:48+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_d3d.c"
 
@@ -222323,11 +222323,11 @@ file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633434"]
 type = "unsigned char"
-name = "d3d_HasMultitexture"
+name = "can_mipmap"
 size = 1
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:37:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:30:48+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_d3d.c"
 

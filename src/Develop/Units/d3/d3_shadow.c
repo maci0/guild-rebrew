@@ -653,7 +653,7 @@ extern unsigned char d3_HardwareRendering;
 #if defined(REBREW_GOLD)
 void dd_ClearSurface(int surf, int a, int b);
 int dd_LockSurfaceFlags(unsigned int surf, int flags);
-void d3_BuildTextureMipMaps(unsigned int surf, int a);
+void d3d_SetMipMaps(unsigned int surf, int a);
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size);
 #else
 D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
@@ -1697,7 +1697,7 @@ void RecalcShadowTexture(
 		((void (*)(unsigned int)) dd_UnlockSurface)(*(unsigned int*) (tex + 0x60));
 		*(int*) &dd_LockedPixels = 0;
 		if (*(char*) (decal[2] + 0x10) != 0) {
-			d3_BuildTextureMipMaps(*(unsigned int*) (tex + 0x60), 0);
+			d3d_SetMipMaps(*(unsigned int*) (tex + 0x60), 0);
 		}
 	}
 }

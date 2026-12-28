@@ -264,7 +264,7 @@ unsigned char d3d_ColorKeyMode = 0;
 unsigned char d3d_ColorKeyEnabled = 0;
 unsigned char d3d_AlternateBlend = 0;
 unsigned char d3d_OptionsCached = 0;
-unsigned char d3d_HasMultitexture = 0;
+unsigned char can_mipmap = 0;
 #else
 /* Render state last sent to the device. */
 char d3_RenderAmbientOnly = 0;
@@ -289,7 +289,7 @@ char d3_D3DViewport[sizeof(struct D3D_VIEWPORT8)];
 #endif
 
 #if defined(REBREW_GOLD)
-/* Inferred inline helpers of d3d_SelectTexturePixelFormat. */
+/* Inline helpers of d3d_EnumTextureFormatsCallback. */
 __inline static int d3d_BitsDistance(unsigned int bits, unsigned int wanted)
 {
 	int difference = bits - wanted;
@@ -317,7 +317,7 @@ __inline static void d3d_CountMaskBits(unsigned int mask, unsigned char* count)
 /* Inferred name: native Direct3D pixel-format enumeration callback (RET 8). */
 /* ADDRESS: GOLD 0x004359f0 */
 /* ADDRESS: GOLDDE 0x004359f0 */
-int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FORMATS* selection)
+int __stdcall d3d_EnumTextureFormatsCallback(D3D_PIXEL_FORMAT* format, D3D_TEX_FORMATS* selection)
 {
 	unsigned int bits = format->bits;
 	unsigned char redBits = 0;
@@ -483,7 +483,7 @@ int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FOR
 /* Inferred name: enumerates and publishes the selected texture pixel formats. */
 /* ADDRESS: GOLD 0x00435c50 */
 /* ADDRESS: GOLDDE 0x00435c50 */
-void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned int secondaryBits)
+void d3d_InitTextures(unsigned int bits, unsigned int fourCC, unsigned int secondaryBits)
 {
 	{
 		int bytes = sizeof d3d_UsedTexFormat;
@@ -528,7 +528,7 @@ void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned i
 	d3d_UsedTexFormat.alpha_matches_screen = 0;
 	d3d_LastResult = ((int(__stdcall*)(void*, void*, void*))(
 		*(void***) d3d_Device
-	)[8])(d3d_Device, (void*) d3d_SelectTexturePixelFormat, &d3d_UsedTexFormat);
+	)[8])(d3d_Device, (void*) d3d_EnumTextureFormatsCallback, &d3d_UsedTexFormat);
 	if (d3d_LastResult != 0) {
 		dd_HandleDDCError(
 			"D:\\develop\\Units\\d3\\d3_d3d.c",
@@ -553,7 +553,7 @@ void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned i
 /* Inferred name: selects an enumerated Direct3D device and publishes its caps. */
 /* ADDRESS: GOLD 0x00435d70 */
 /* ADDRESS: GOLDDE 0x00435d70 */
-char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
+char d3d_Use3DHardware(int bits, HWND owner, int dialogOption)
 {
 	void* object;
 	int selected;
@@ -667,14 +667,14 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 		}
 #endif
 	}
-	d3d_HasMultitexture = d3d_UsedCard.info.mipfilter > 1;
+	can_mipmap = d3d_UsedCard.info.mipfilter > 1;
 	d3d_ZBufferMemoryCaps = d3d_UsedCard.info.software ? 0x800 : 0x6000;
 	return 1;
 }
 
 /* ADDRESS: GOLD 0x00435fb0 */
 /* ADDRESS: GOLDDE 0x00435fb0 */
-void d3_ClearViewport(void)
+void d3d_Clear(void)
 {
 	int mr[4];
 	unsigned char first;
@@ -719,7 +719,7 @@ void d3_ClearViewport(void)
 /* Inferred name: native depth-format enumeration callback, RET 8. */
 /* ADDRESS: GOLD 0x00436070 */
 /* ADDRESS: GOLDDE 0x00436070 */
-int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* selection)
+int __stdcall d3d_EnumZBufferFormatsCallback(unsigned int* format, unsigned int* selection)
 {
 	unsigned int type;
 	unsigned int count;
@@ -789,7 +789,7 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 
 /* ADDRESS: GOLD 0x004360e0 */
 /* ADDRESS: GOLDDE 0x004360e0 */
-void d3_PrecacheTexture(void* texture)
+void d3d_PrecacheTexture(void* texture)
 {
 	if (texture != 0) {
 		d3d_LastResult = ((int(__stdcall*)(void*, int, void*))(*(int**) d3d_Device)[0x98 / 4])(d3d_Device, 0, texture);
@@ -817,7 +817,7 @@ void d3_PrecacheTexture(void* texture)
 /* Inferred name: creates Gold's depth surface, device and current viewport. */
 /* ADDRESS: GOLD 0x00436160 */
 /* ADDRESS: GOLDDE 0x00436160 */
-char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int secondaryBits, int depthBits)
+char d3d_InitDirect3D(unsigned int bits, unsigned int fourCC, unsigned int secondaryBits, int depthBits)
 {
 	unsigned int desc[31];
 	void* object;
@@ -843,7 +843,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		object = d3d_D3D;
 		d3d_LastResult = ((int(__stdcall*)(void*, void*, void*, void*))(
 			*(void***) object
-		)[10])(object, &d3d_UsedCard.guid, (void*) d3d_SelectDepthPixelFormat, &d3d_UsedZBufferFormat.used);
+		)[10])(object, &d3d_UsedCard.guid, (void*) d3d_EnumZBufferFormatsCallback, &d3d_UsedZBufferFormat.used);
 		if (d3d_LastResult != 0) {
 			dd_HandleDDCError(
 				"D:\\develop\\Units\\d3\\d3_d3d.c",
@@ -1020,13 +1020,13 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	}
 	d3d_VertexBuffer = m_alloc(0x10000, "d3d:VertexBuffer");
 	d3d_OptionsCached = 0;
-	d3d_ChooseTextureFormats(bits, fourCC, secondaryBits);
+	d3d_InitTextures(bits, fourCC, secondaryBits);
 	return 1;
 }
 
 /* ADDRESS: GOLD 0x004364f0 */
 /* ADDRESS: GOLDDE 0x004364f0 */
-int d3d_GetVertexBufferStorage(void** out_ptr, int* out_count)
+int d3d_GetVertexBuffer(void** out_ptr, int* out_count)
 {
 	*out_ptr = d3d_VertexBuffer;
 	*out_count = 0x800;
@@ -1035,7 +1035,7 @@ int d3d_GetVertexBufferStorage(void** out_ptr, int* out_count)
 
 /* ADDRESS: GOLD 0x00436510 */
 /* ADDRESS: GOLDDE 0x00436510 */
-void d3d_DrawTriangleList(int a, int b, unsigned int c)
+void d3d_RenderVertexBuffer(int a, int b, unsigned int c)
 {
 	void* obj;
 	int result;
@@ -1058,10 +1058,10 @@ void d3d_DrawTriangleList(int a, int b, unsigned int c)
 	}
 }
 
-/* Inferred name: initializes or updates the native 12-byte render-option cache. */
+/* Initializes or updates the native 12-byte render-option cache. */
 /* ADDRESS: GOLD 0x00436560 */
 /* ADDRESS: GOLDDE 0x00436560 */
-void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
+void d3d_InitD3DRenderState(D3D_RENDER_OPTIONS* options)
 {
 	int level;
 
@@ -1427,7 +1427,7 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 /* Inferred name: updates the native viewport and cached projection transforms. */
 /* ADDRESS: GOLD 0x00436de0 */
 /* ADDRESS: GOLDDE 0x00436de0 */
-void d3d_SetViewportProjection(float width, float height, float x, float y, float nearClip, float farClip)
+void d3d_SetViewport(float width, float height, float x, float y, float nearClip, float farClip)
 {
 	if (d3d_Device == 0 || d3d_Viewport == 0) {
 		return;
@@ -1571,7 +1571,7 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 
 /* ADDRESS: GOLD 0x00437060 */
 /* ADDRESS: GOLDDE 0x00437060 */
-void d3_SetZEnable(unsigned char mode)
+void d3d_SetWBufferMode(unsigned char mode)
 {
 	if (d3d_Device != 0 && d3d_ZBuffer != 0 && d3d_UsedCard.info.wBuffer && mode != d3_WBufferEnabled) {
 		d3d_UsedCard.info.zmode = (mode != 0) + 1;
@@ -1598,7 +1598,7 @@ unsigned char main_ReturnTrue8000(void)
 /* Inferred name: releases Gold's depth surface, viewport and rendering device. */
 /* ADDRESS: GOLD 0x004370e0 */
 /* ADDRESS: GOLDDE 0x004370e0 */
-void d3d_ReleaseRenderDevice(void)
+void d3d_Close(void)
 {
 	void* object;
 
@@ -1650,7 +1650,7 @@ void d3d_ReleaseRenderDevice(void)
 
 /* ADDRESS: GOLD 0x004371d0 */
 /* ADDRESS: GOLDDE 0x004371d0 */
-void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
+void d3d_SetMipMaps(void* tex, unsigned int* back)
 {
 	unsigned int ddsd_back[31];
 	unsigned int ddsd2[31];
@@ -1764,7 +1764,7 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 		);
 	}
 	dd_StretchCopySurf(ddsd2, back);
-	d3_BuildTextureMipMaps(tex2, ddsd2);
+	d3d_SetMipMaps(tex2, ddsd2);
 	d3d_LastResult = ((int(__stdcall*)(void*, int)) TEX_VTBL(tex2)[32])(tex2, 0);
 	if (d3d_LastResult != 0) {
 		dd_HandleDDCError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x31b, "tex2->lpVtbl->Unlock(tex2, NULL)");
@@ -1780,7 +1780,7 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 /* Inferred name; uploads BMP pixels and attached mip levels to DirectDraw textures. */
 /* ADDRESS: GOLD 0x00437390 */
 /* ADDRESS: GOLDDE 0x00437390 */
-void d3d_LoadTextureResources(
+void d3d_LoadTexture(
 	char* bitmap_path,
 	int* pixel_format_or_resize_desc,
 	int* surface_output_or_tag_delta,
@@ -1814,7 +1814,7 @@ void d3d_LoadTextureResources(
 	key[0] = 0;
 	key[1] = 0;
 	loadt = NULL;
-	if (d3d_HasMultitexture == 0) {
+	if (can_mipmap == 0) {
 		mipmap_limit_or_level = 0;
 	}
 	if (*surface_output_or_tag_delta != 0) {
@@ -2687,7 +2687,7 @@ void d3d_LoadTextureResources(
 /* Inferred name; applies an RGB palette and color key throughout a mip chain. */
 /* ADDRESS: GOLD 0x00438180 */
 /* ADDRESS: GOLDDE 0x00438180 */
-void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb)
+void d3d_PrepSurface(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb)
 {
 	unsigned int localDesc[31];
 	unsigned char rgba[1024];
@@ -2821,7 +2821,7 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 /* Inferred name; creates a square DirectDraw texture with optional mip levels. */
 /* ADDRESS: GOLD 0x004383d0 */
 /* ADDRESS: GOLDDE 0x004383d0 */
-void d3d_CreateSquareTexture(
+void d3d_CreateTexture(
 	unsigned int size,
 	unsigned int* format,
 	void** surface,
@@ -2845,7 +2845,7 @@ void d3d_CreateSquareTexture(
 		dd_ComResult = ((int(__stdcall*)(void*)) TEX_VTBL(*texture)[2])(*texture);
 		*texture = 0;
 	}
-	if (d3d_HasMultitexture == 0) {
+	if (can_mipmap == 0) {
 		*(unsigned char*) &requestedLevels = 0;
 	}
 	if ((format[1] & 4) != 0) {
@@ -2935,7 +2935,7 @@ void d3d_CreateSquareTexture(
 		);
 	}
 	dd_SetSurfaceUserData(*surface, "texture(createtexture(dyn))", 0);
-	d3d_SetTexturePaletteAndColorKey(desc, *surface, paletteCount, rgb);
+	d3d_PrepSurface(desc, *surface, paletteCount, rgb);
 	d3d_LastResult = ((int(__stdcall*)(void*, const GUID*, void**))
 						  TEX_VTBL(*surface)[0])(*surface, &IID_IDirect3DTexture2, texture);
 	if (d3d_LastResult != 0) {
@@ -3065,7 +3065,7 @@ void d3d_EndScene(void)
 /* Inferred name: preserves Gold's cached blending and alpha-test transitions. */
 /* ADDRESS: GOLD 0x004387b0 */
 /* ADDRESS: GOLDDE 0x004387b0 */
-void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test)
+void d3d_SetRenderStates(unsigned char blend, unsigned char additive, unsigned char test)
 {
 	int enabled;
 

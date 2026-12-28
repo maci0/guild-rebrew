@@ -533,7 +533,7 @@ typedef struct {
 
 int d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 int d3fl_Precache(int);
-void d3_ClearViewport(void*);
+void d3d_Clear(void*);
 void dd_EraseBack(void*, unsigned char, unsigned char, unsigned char);
 void d3l_FreeRandomData(void);
 void* d3sm_Create(int, int, int);
@@ -1499,7 +1499,7 @@ void d3_PrecacheObjectTextures(char* object)
 					resource = *(void**) (texture + d3_RESOURCE_OFFSET);
 					if (resource != 0 && !(texture[d3_FLAG_OFFSET] & d3_FLAG_BIT)) {
 #ifdef REBREW_GOLD
-						d3_PrecacheTexture(resource);
+						d3d_PrecacheTexture(resource);
 #else
 						((int(__stdcall*)(void*))(*(void***) resource)[9])(resource);
 #endif
@@ -2169,14 +2169,7 @@ char d3_DrawRotatedTextureQuad(
 	oldX = d3d_ViewportX;
 	oldY = d3d_ViewportY;
 
-	d3d_SetViewportProjection(
-		(float) D3_SCREEN_WIDTH,
-		(float) D3_SCREEN_HEIGHT,
-		0,
-		0,
-		d3d_ViewportNearClip,
-		d3d_ViewportFarClip
-	);
+	d3d_SetViewport((float) D3_SCREEN_WIDTH, (float) D3_SCREEN_HEIGHT, 0, 0, d3d_ViewportNearClip, d3d_ViewportFarClip);
 	d3d_BeginScene(0, 0, 0);
 
 	vertexBytes = sizeof vertices;
@@ -2228,7 +2221,7 @@ char d3_DrawRotatedTextureQuad(
 		);
 	}
 
-	d3d_SetBlendAndAlphaState(texture->alpha < 0xff, texture->color_flags & 1, (texture->color_flags >> 1) & 1);
+	d3d_SetRenderStates(texture->alpha < 0xff, texture->color_flags & 1, (texture->color_flags >> 1) & 1);
 
 	width *= 0.5f;
 	height *= 0.5f;
@@ -2276,7 +2269,7 @@ char d3_DrawRotatedTextureQuad(
 	}
 
 	d3d_EndScene();
-	d3d_SetViewportProjection(oldWidth, oldHeight, oldX, oldY, d3d_ViewportNearClip, d3d_ViewportFarClip);
+	d3d_SetViewport(oldWidth, oldHeight, oldX, oldY, d3d_ViewportNearClip, d3d_ViewportFarClip);
 	--d3_SceneRenderLock;
 	return 1;
 }
@@ -2551,7 +2544,7 @@ void d3_RenderDefaultFrame(void)
 		return;
 	}
 	if (d3_HardwareRendering) {
-		d3_ClearViewport(d3_RootData.d3_ViewportRect);
+		d3d_Clear(d3_RootData.d3_ViewportRect);
 	}
 	else if (!dd_BackBufferCleared) {
 		dd_EraseBack(

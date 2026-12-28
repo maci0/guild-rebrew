@@ -143,7 +143,7 @@
         "d2_CaptureFormPageTextures",
         "d2_RenderFormToTextures",
         "d2_SetFormControlsEnabled",
-        "d3_SetZEnable",
+        "d3d_SetWBufferMode",
         "sb_PlayByName"
       ],
       "doc": "Every page form is drawn into the model's upper and lower page textures and the opening sound Aufklappen_s plays.",
@@ -160,7 +160,7 @@
         "d2_RestoreFormPageTextures",
         "d2_DestroyForm",
         "d2_DestroyElement",
-        "d3_SetZEnable",
+        "d3d_SetWBufferMode",
         "m_free_debug",
         "sb_PlayByName"
       ],
