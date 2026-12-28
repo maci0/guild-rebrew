@@ -210,7 +210,7 @@
   "size": 721,
   "verdict": "part-of",
   "machine": "d3-gold-material-clip-plane",
-  "reason": "Builds the clip planes of the mirror. d3_PrepareObjectMaterialClipPlane calls it."
+  "reason": "Builds the clip planes of the mirror. d3_PrepareMirrorData calls it."
  },
  {
   "module": "GOLD",
@@ -218,7 +218,7 @@
   "size": 358,
   "verdict": "part-of",
   "machine": "d3-gold-material-clip-plane",
-  "reason": "Mirrors the 8 box corners of an object and rejects the object when it lies outside one clip plane. d3_RenderMirroredObject calls it."
+  "reason": "Mirrors the 8 box corners of an object and rejects the object when it lies outside one clip plane. HandleMirror calls it."
  },
  {
   "module": "GOLD",

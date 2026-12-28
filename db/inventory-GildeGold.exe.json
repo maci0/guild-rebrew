@@ -6150,37 +6150,37 @@
   {
     "va": 4540288,
     "size": 266,
-    "name": "fcn.00454780"
+    "name": "CalcConvexHullGiftWrap"
   },
   {
     "va": 4540560,
     "size": 844,
-    "name": "d3_CreateOutline"
+    "name": "CreateOutlineFromPoints"
   },
   {
     "va": 4541408,
     "size": 721,
-    "name": "d3_AllocMaterialClipBuffer"
+    "name": "CreateClippingPlanes4Texture"
   },
   {
     "va": 4542144,
     "size": 165,
-    "name": "fcn.00454ec0"
+    "name": "mirror_func"
   },
   {
     "va": 4542320,
     "size": 358,
-    "name": "d3_IsMirroredObjectVisible"
+    "name": "d3_ObjectMirrorVisible"
   },
   {
     "va": 4542688,
     "size": 974,
-    "name": "fcn.004550e0"
+    "name": "HandleMirror"
   },
   {
     "va": 4543664,
     "size": 369,
-    "name": "fcn.004554b0"
+    "name": "d3_PrepareMirrorData"
   },
   {
     "va": 4544048,

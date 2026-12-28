@@ -199473,8 +199473,9 @@ updated_at = "2026-12-26T04:58:00+00:00"
 ["GOLD.0x00fb9900"]
 name = "d3_MirrorClipContext"
 type = "char[]"
-updated_by = "rename"
-updated_at = "2026-12-26T12:25:11+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T05:36:05+00:00"
+note = "Base v1.01 gilde.dbg names the 48-byte context GlobalMirror. Gold passes this address to d3_PrepareMirrorData and HandleMirror. The full Gold extent and storage owner remain open."
 
 ["GOLD.0x00fb9904"]
 name = "d3_SceneResourceCount"
@@ -211714,8 +211715,9 @@ updated_at = "2026-12-26T04:58:02+00:00"
 ["GOLDDE.0x00fb9900"]
 name = "d3_MirrorClipContext"
 type = "char[]"
-updated_by = "rename"
-updated_at = "2026-12-26T12:25:11+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T05:36:13+00:00"
+note = "Base v1.01 gilde.dbg names the 48-byte context GlobalMirror. Gold passes this address to d3_PrepareMirrorData and HandleMirror. The full Gold extent and storage owner remain open."
 
 ["GOLDDE.0x00fb9904"]
 name = "d3_SceneResourceCount"

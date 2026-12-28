@@ -83122,28 +83122,28 @@ measured_at = "2026-12-24T22:14:48+00:00"
 ["GOLD.0x00454770"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_CollectHullEdges"
-symbol = "_d3_CollectHullEdges"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "CalcConvexHullGiftWrap"
+symbol = "_CalcConvexHullGiftWrap"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
 ["GOLD.0x00454770".verification]
-source_hash = "13aec633ab3faf278e6d93dc7301956a84eaf27ebacb083713f2856d86b53d01"
+source_hash = "deb4fb85a6a27e4e4b444cb46badcd58ba7781655c77c2c8a0e992536b6054eb"
 reference_hash = "4fa3c964ecf05eddb97724ce8c88f8aaeb26a8ab272a6ca7286ce06ac6192454"
 reference_size = "266"
-headers_hash = "f6cdb19a7d0b40ea598a495fcb64be40a4e73050809b6f3117119d3e35fa0a17"
-compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+headers_hash = "21c7ec9956bcc5de363374257d7d4890f00924b08381f79ce51b5d8eacead545"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x454770"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "5b0af897ef0c2d54da2ccd9f8e506d56e3490685b2dd9b3c6522e24f6c7ab44e"
+input_hash = "331906874d3ac8d2955fd772156b3553ed9df56373b6986ae99fd575f5b12cbc"
 aligned_pairs = 93
 target_instructions = 93
 candidate_instructions = 93
@@ -83151,7 +83151,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-27T14:12:22+00:00"
+measured_at = "2026-12-28T05:43:00+00:00"
 
 [["GOLD.0x00454770".binding_history]]
 action = "retire"
@@ -83222,28 +83222,28 @@ kind = "FUNCTION"
 ["GOLD.0x00454880"]
 size = 844
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_CreateOutline"
-symbol = "_d3_CreateOutline"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "CreateOutlineFromPoints"
+symbol = "_CreateOutlineFromPoints"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
 ["GOLD.0x00454880".verification]
-source_hash = "13aec633ab3faf278e6d93dc7301956a84eaf27ebacb083713f2856d86b53d01"
+source_hash = "deb4fb85a6a27e4e4b444cb46badcd58ba7781655c77c2c8a0e992536b6054eb"
 reference_hash = "d0e788dc316ab6e7f5a1b47e0069c2bd62ae1fe9064eed9e60935e67025148a7"
 reference_size = "844"
-headers_hash = "f6cdb19a7d0b40ea598a495fcb64be40a4e73050809b6f3117119d3e35fa0a17"
-compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+headers_hash = "21c7ec9956bcc5de363374257d7d4890f00924b08381f79ce51b5d8eacead545"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x454880"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "7137a4ef1b54f4e1e96274122845d315df6a96c786c7de58ec709bf349d04ec9"
+input_hash = "e63d22d328bbe4044a556ccf6e8622677cb37ffaf207fd9755b0886154686a19"
 aligned_pairs = 303
 target_instructions = 303
 candidate_instructions = 303
@@ -83251,7 +83251,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-27T14:12:22+00:00"
+measured_at = "2026-12-28T05:43:00+00:00"
 
 [["GOLD.0x00454880".binding_history]]
 action = "retire"
@@ -83333,28 +83333,28 @@ updated_by = "test"
 ["GOLD.0x00454bd0"]
 size = 721
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_AllocMaterialClipBuffer"
-symbol = "_d3_AllocMaterialClipBuffer"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "CreateClippingPlanes4Texture"
+symbol = "_CreateClippingPlanes4Texture"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
 ["GOLD.0x00454bd0".verification]
-source_hash = "13aec633ab3faf278e6d93dc7301956a84eaf27ebacb083713f2856d86b53d01"
+source_hash = "deb4fb85a6a27e4e4b444cb46badcd58ba7781655c77c2c8a0e992536b6054eb"
 reference_hash = "bc57692d20e2c9272924cdcb9651497f5209beb708ba34331b61f8de5f5c46b1"
 reference_size = "721"
-headers_hash = "f6cdb19a7d0b40ea598a495fcb64be40a4e73050809b6f3117119d3e35fa0a17"
-compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+headers_hash = "21c7ec9956bcc5de363374257d7d4890f00924b08381f79ce51b5d8eacead545"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x454bd0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bcb1241ffeeedb19cee512c26dee5cecd68f97ed93a0f48c8dcd30e949cd735b"
+input_hash = "0b98dc8342aabd6023bb693ab7e4b66ae73ce0fa1cdbb9dadadecf4700c279ea"
 aligned_pairs = 280
 target_instructions = 280
 candidate_instructions = 280
@@ -83362,7 +83362,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-27T14:12:22+00:00"
+measured_at = "2026-12-28T05:43:00+00:00"
 
 [["GOLD.0x00454bd0".binding_history]]
 action = "retire"
@@ -83451,28 +83451,28 @@ updated_by = "test"
 ["GOLD.0x00454eb0"]
 size = 165
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_ProjectPointsToScreen"
-symbol = "_d3_ProjectPointsToScreen"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "mirror_func"
+symbol = "_mirror_func"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
 ["GOLD.0x00454eb0".verification]
-source_hash = "13aec633ab3faf278e6d93dc7301956a84eaf27ebacb083713f2856d86b53d01"
+source_hash = "deb4fb85a6a27e4e4b444cb46badcd58ba7781655c77c2c8a0e992536b6054eb"
 reference_hash = "6992c3d158bf6e23f967579e02c4dbbd387a99cd9281e0f683962e6562730383"
 reference_size = "165"
-headers_hash = "f6cdb19a7d0b40ea598a495fcb64be40a4e73050809b6f3117119d3e35fa0a17"
-compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+headers_hash = "21c7ec9956bcc5de363374257d7d4890f00924b08381f79ce51b5d8eacead545"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x454eb0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "453fd4f85201a0a20637f4b941f728b792e38c7bdf09e8a05c582a3f31f7fc16"
+input_hash = "7348e68ddd1bfb28b37ff21ca473389650442c4cb9b80768a6e6a8304d6c4ec4"
 aligned_pairs = 44
 target_instructions = 44
 candidate_instructions = 44
@@ -83480,7 +83480,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-27T14:12:22+00:00"
+measured_at = "2026-12-28T05:43:00+00:00"
 
 [["GOLD.0x00454eb0".binding_history]]
 action = "retire"
@@ -83551,28 +83551,28 @@ kind = "FUNCTION"
 ["GOLD.0x00454f60"]
 size = 358
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_IsMirroredObjectVisible"
-symbol = "_d3_IsMirroredObjectVisible"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "d3_ObjectMirrorVisible"
+symbol = "_d3_ObjectMirrorVisible"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
 ["GOLD.0x00454f60".verification]
-source_hash = "13aec633ab3faf278e6d93dc7301956a84eaf27ebacb083713f2856d86b53d01"
+source_hash = "deb4fb85a6a27e4e4b444cb46badcd58ba7781655c77c2c8a0e992536b6054eb"
 reference_hash = "bd2bfc21a7aada920f33610f3042224c308eff5946bb74a7ff3a673086bbafa1"
 reference_size = "358"
-headers_hash = "f6cdb19a7d0b40ea598a495fcb64be40a4e73050809b6f3117119d3e35fa0a17"
-compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+headers_hash = "21c7ec9956bcc5de363374257d7d4890f00924b08381f79ce51b5d8eacead545"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x454f60"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a1e507e1500c91b1fa9ff786205f5a024dde94801fa2ec819ea4b301f6459eb5"
+input_hash = "0218a346c64d344318b048b5a7984637f08c92776b474188f05dc8502a7cfc3f"
 aligned_pairs = 124
 target_instructions = 124
 candidate_instructions = 124
@@ -83580,7 +83580,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-27T14:12:22+00:00"
+measured_at = "2026-12-28T05:43:00+00:00"
 
 [["GOLD.0x00454f60".binding_history]]
 action = "retire"
@@ -83669,28 +83669,28 @@ updated_by = "test"
 ["GOLD.0x004550d0"]
 size = 974
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_RenderMirroredObject"
-symbol = "_d3_RenderMirroredObject"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "HandleMirror"
+symbol = "_HandleMirror"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
 ["GOLD.0x004550d0".verification]
-source_hash = "13aec633ab3faf278e6d93dc7301956a84eaf27ebacb083713f2856d86b53d01"
+source_hash = "deb4fb85a6a27e4e4b444cb46badcd58ba7781655c77c2c8a0e992536b6054eb"
 reference_hash = "fe5657ef8cabe6f255999310e874104b9e6906d70940ef7df5d03315522e37fa"
 reference_size = "974"
-headers_hash = "f6cdb19a7d0b40ea598a495fcb64be40a4e73050809b6f3117119d3e35fa0a17"
-compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+headers_hash = "21c7ec9956bcc5de363374257d7d4890f00924b08381f79ce51b5d8eacead545"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4550d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1499b2b48807e72fa7c7f24974591b727bbf2a559b9b78b8f097fbe9c0ab66fc"
+input_hash = "55d7e103615828edc21da284f633e1c846f8c029fd24fcc830e980352931ec14"
 aligned_pairs = 297
 target_instructions = 297
 candidate_instructions = 297
@@ -83698,7 +83698,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-27T14:12:22+00:00"
+measured_at = "2026-12-28T05:43:00+00:00"
 
 [["GOLD.0x004550d0".binding_history]]
 action = "retire"
@@ -83787,28 +83787,28 @@ updated_by = "test"
 ["GOLD.0x004554a0"]
 size = 369
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_PrepareObjectMaterialClipPlane"
-symbol = "_d3_PrepareObjectMaterialClipPlane"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "d3_PrepareMirrorData"
+symbol = "_d3_PrepareMirrorData"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
 ["GOLD.0x004554a0".verification]
-source_hash = "13aec633ab3faf278e6d93dc7301956a84eaf27ebacb083713f2856d86b53d01"
+source_hash = "deb4fb85a6a27e4e4b444cb46badcd58ba7781655c77c2c8a0e992536b6054eb"
 reference_hash = "bc9dcd4839b1b453584a4d4f4fd4420c4393805bc3d5f0eacd08884e7ab94921"
 reference_size = "369"
-headers_hash = "f6cdb19a7d0b40ea598a495fcb64be40a4e73050809b6f3117119d3e35fa0a17"
-compiler_hash = "05d2a2a434621b79ece417d0aff4546e2c83db67702ebadcc9b96c14c609f3af"
+headers_hash = "21c7ec9956bcc5de363374257d7d4890f00924b08381f79ce51b5d8eacead545"
+compiler_hash = "40bafebbc088b210fa1f4d4752e2ea4db5920bdeb2cac7b32b148e3968a47b38"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4554a0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "874c7436ee6eb1a5ac3ae446f3a91bf4be90b6a04a1fd0b7d0e8814f07f208c3"
+input_hash = "f2a9a4f28f4a0b7bda12b3e213515e8c51957fddd56aeb540a52aa388287de26"
 aligned_pairs = 137
 target_instructions = 137
 candidate_instructions = 137
@@ -83816,7 +83816,7 @@ hunks = 0
 similarity = 100.0
 writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-27T14:12:22+00:00"
+measured_at = "2026-12-28T05:43:00+00:00"
 
 [["GOLD.0x004554a0".binding_history]]
 action = "retire"
@@ -409317,12 +409317,12 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00454780"]
 size = 266
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_CollectHullEdges"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "CalcConvexHullGiftWrap"
 kind = "FUNCTION"
-symbol = "_d3_CollectHullEdges"
+symbol = "_CalcConvexHullGiftWrap"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
@@ -409351,12 +409351,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00454890"]
 size = 844
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_CreateOutline"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "CreateOutlineFromPoints"
 kind = "FUNCTION"
-symbol = "_d3_CreateOutline"
+symbol = "_CreateOutlineFromPoints"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
@@ -409396,12 +409396,12 @@ updated_by = "test"
 ["GOLDDE.0x00454be0"]
 size = 721
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_AllocMaterialClipBuffer"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "CreateClippingPlanes4Texture"
 kind = "FUNCTION"
-symbol = "_d3_AllocMaterialClipBuffer"
+symbol = "_CreateClippingPlanes4Texture"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
@@ -409448,12 +409448,12 @@ updated_by = "test"
 ["GOLDDE.0x00454ec0"]
 size = 165
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_ProjectPointsToScreen"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "mirror_func"
 kind = "FUNCTION"
-symbol = "_d3_ProjectPointsToScreen"
+symbol = "_mirror_func"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
@@ -409482,12 +409482,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00454f70"]
 size = 358
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_IsMirroredObjectVisible"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "d3_ObjectMirrorVisible"
 kind = "FUNCTION"
-symbol = "_d3_IsMirroredObjectVisible"
+symbol = "_d3_ObjectMirrorVisible"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
@@ -409534,12 +409534,12 @@ updated_by = "test"
 ["GOLDDE.0x004550e0"]
 size = 974
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_RenderMirroredObject"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "HandleMirror"
 kind = "FUNCTION"
-symbol = "_d3_RenderMirroredObject"
+symbol = "_HandleMirror"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
@@ -409580,12 +409580,12 @@ updated_by = "test"
 ["GOLDDE.0x004554b0"]
 size = 369
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:24+00:00"
-file = "src/Develop/Units/d3/d3_mirror_clip.c"
-name = "d3_PrepareObjectMaterialClipPlane"
+updated_by = "rename"
+updated_at = "2026-12-28T05:34:56+00:00"
+file = "src/Develop/Units/d3/d3_mirror.c"
+name = "d3_PrepareMirrorData"
 kind = "FUNCTION"
-symbol = "_d3_PrepareObjectMaterialClipPlane"
+symbol = "_d3_PrepareMirrorData"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_mirror_gold.c"
 
@@ -1399699,30 +1399699,6 @@ evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same stru
 source_hash = "96fcde1c8b2d023ea8cd78d11a9e8193d82aec1047ee674f21af66b10ae94a0b"
 evidence = "The German GildeGold.exe body at 0x0043bc20 equals Gold 0x0043bc20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x43bc49, 0x43c140. The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
 
-[source.definitions."src/Develop/Units/d3/d3_mirror_clip.c".d3_CreateOutline.GOLD]
-source_hash = "f03d362f6c5bf27a2045d456730d30d8e1fd1fe04a4e4966fbf6725102e6306f"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45490e, 0x454b3c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_mirror_clip.c".d3_CreateOutline.GOLDDE]
-source_hash = "f03d362f6c5bf27a2045d456730d30d8e1fd1fe04a4e4966fbf6725102e6306f"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45491e, 0x454b4c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_mirror_clip.c".d3_AllocMaterialClipBuffer.GOLD]
-source_hash = "af5593ba2579221e08d8c15b31722944a6390b8c008210a111b664c51d2d5be6"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x454e80, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_mirror_clip.c".d3_AllocMaterialClipBuffer.GOLDDE]
-source_hash = "af5593ba2579221e08d8c15b31722944a6390b8c008210a111b664c51d2d5be6"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x454e90, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_mirror_clip.c".d3_RenderMirroredObject.GOLD]
-source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455207, 0x455302, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_mirror_clip.c".d3_RenderMirroredObject.GOLDDE]
-source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455217, 0x455312, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_scene_read.c".d3_int_io_LoadFloor.GOLDTL]
 source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x447e65, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1399958,6 +1399934,30 @@ evidence = "Native GOLDDE 0x48d07f is the conditional bare INT3 debug trap (coun
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_meister.c".ai_MeisterTradeFernEinkauf.GOLD]
 source_hash = "cf557b2263a869a4be8b29004e0e60237afb57f77054323fd7d090e54834ff24"
 evidence = "The native GOLD body contains the breakpoint instruction int 3 (0xcc) at 0x48d06f, inside the function. No C statement of MSVC 6 emits it."
+
+[source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateOutlineFromPoints.GOLD]
+source_hash = "394866828d0999d0c1985c7369383562bdce742dab07f0183eec1bd1b7461d11"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45490e, 0x454b3c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateOutlineFromPoints.GOLDDE]
+source_hash = "394866828d0999d0c1985c7369383562bdce742dab07f0183eec1bd1b7461d11"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45491e, 0x454b4c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateClippingPlanes4Texture.GOLD]
+source_hash = "de31505feb3f68693ed56da110a3b8d30108627be1f8c892a0e8ca98508d310e"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x454e80, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_mirror.c".CreateClippingPlanes4Texture.GOLDDE]
+source_hash = "de31505feb3f68693ed56da110a3b8d30108627be1f8c892a0e8ca98508d310e"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x454e90, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_mirror.c".HandleMirror.GOLD]
+source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455207, 0x455302, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_mirror.c".HandleMirror.GOLDDE]
+source_hash = "1f76fb3c0cc8f215d75e254a6c03db561b64008e91475f9fb332a98197a1ff00"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455217, 0x455312, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

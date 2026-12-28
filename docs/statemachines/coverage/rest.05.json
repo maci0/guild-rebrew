@@ -1035,7 +1035,7 @@
     "reason": "Gold twin of the message filter dialog: nine check boxes for message types 0x605 to 0x60d; right click or Escape closes it and writes each box through d2_ToggleMessageFilterFlag."
   },
   {
-    "functions": ["d3_ProjectPointsToScreen"],
+    "functions": ["mirror_func"],
     "verdict": "stateless",
     "reason": "Gold-only: mirrors each 20-float vertex across the reflection plane, stores the plane distance and projects it to screen x and y."
   },

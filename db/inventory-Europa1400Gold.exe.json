@@ -8603,12 +8603,12 @@
   {
     "va": 4540272,
     "size": 266,
-    "name": "fcn.00454770"
+    "name": "CalcConvexHullGiftWrap"
   },
   {
     "va": 4540544,
     "size": 844,
-    "name": "d3_CreateOutline",
+    "name": "CreateOutlineFromPoints",
     "extent_history": [
       {
         "old_size": 848,
@@ -8622,7 +8622,7 @@
   {
     "va": 4541392,
     "size": 721,
-    "name": "d3_AllocMaterialClipBuffer",
+    "name": "CreateClippingPlanes4Texture",
     "extent_history": [
       {
         "old_size": 736,
@@ -8636,12 +8636,12 @@
   {
     "va": 4542128,
     "size": 165,
-    "name": "fcn.00454eb0"
+    "name": "mirror_func"
   },
   {
     "va": 4542304,
     "size": 358,
-    "name": "d3_IsMirroredObjectVisible",
+    "name": "d3_ObjectMirrorVisible",
     "extent_history": [
       {
         "old_size": 368,
@@ -8655,12 +8655,12 @@
   {
     "va": 4542672,
     "size": 974,
-    "name": "fcn.004550d0"
+    "name": "HandleMirror"
   },
   {
     "va": 4543648,
     "size": 369,
-    "name": "fcn.004554a0",
+    "name": "d3_PrepareMirrorData",
     "extent_history": [
       {
         "old_size": 384,

@@ -1270,7 +1270,7 @@
     "reason": "Renders the scene, (TL) clears the frame face and vertex counters, then runs the scene update."
   },
   {
-    "functions": ["d3_RenderMirroredObject"],
+    "functions": ["HandleMirror"],
     "verdict": "part-of",
     "machine": "d3-gold-face-batch-render",
     "reason": "GOLD object visit: stores the visibility bit 0x40 of +0x211, rebuilds the cached vertex and face copies when the mesh changed, and queues the visible faces into the render queue."
@@ -1306,7 +1306,7 @@
     "reason": "GOLD object render callback: updates the +0x210 visibility and LOD bits, draws or schedules the object, and queues its visible faces with sort keys into the render queue."
   },
   {
-    "functions": ["d3_AllocMaterialClipBuffer", "d3_CollectHullEdges", "d3_CreateOutline"],
+    "functions": ["CreateClippingPlanes4Texture", "CalcConvexHullGiftWrap", "CreateOutlineFromPoints"],
     "verdict": "stateless",
     "reason": "Builds the clipping planes of a mirror face from the visible outline and the view frustum; no state is kept."
   },
@@ -1327,7 +1327,7 @@
     "reason": "Visitor callback: appends flagged objects to a list of four."
   },
   {
-    "functions": ["d3_IsMirroredObjectVisible"],
+    "functions": ["d3_ObjectMirrorVisible"],
     "verdict": "stateless",
     "reason": "Tests the mirrored bounding box of an object against the clipping planes; no state is kept."
   },

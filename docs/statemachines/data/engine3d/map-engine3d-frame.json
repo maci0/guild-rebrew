@@ -42,7 +42,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_PrepareObjectMaterialClipPlane",
+      "function": "d3_PrepareMirrorData",
       "module": "GOLD",
       "va": "0x004554a0",
       "status": "RELOC",
@@ -230,7 +230,7 @@
     {
       "id": "d3-gold-material-clip-plane",
       "label": "Per-frame clip plane object",
-      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
+      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareMirrorData is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
       "machine": "d3-gold-material-clip-plane"
     },
     {

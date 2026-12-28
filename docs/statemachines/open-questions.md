@@ -3905,9 +3905,9 @@ instruction, and edition differences.
 
 ### [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md)
 
-- Material flag 0x20 marks a mirror: d3_AllocMaterialClipBuffer, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_RenderScene:75 that needs the plane visits the scene with d3_RenderMirroredObject.
+- Material flag 0x20 marks a mirror: CreateClippingPlanes4Texture, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at GOLD.d3_RenderScene:75 that needs the plane visits the scene with HandleMirror.
 - The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.
-- d3_AllocMaterialClipBuffer (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok.
+- CreateClippingPlanes4Texture (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok.
 
 ### [Player camera controller](machines/engine3d/d3-camera-controller.md)
 

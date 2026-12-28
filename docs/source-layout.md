@@ -164,6 +164,24 @@ Gold material-index and version tags share skip helpers in some editions.
 Mesh completion has edition-specific callbacks. Keep those identities tied
 to the later behavior.
 
+### DirectDraw mirrors
+
+Base v1.01 `Units/d3/d3_mirror.c` names seven routines from
+`CalcConvexHullGiftWrap` through `d3_PrepareMirrorData`. The whole run retains
+its order and instruction bytes outside address operands from base v1.05 to
+both Gold DirectDraw clients. The allocation tags tie the outline, clipping
+planes and reflected mesh routines to that run. Readable v1.01 callers pass
+`GlobalMirror` to `d3_PrepareMirrorData` and supply it with `HandleMirror` to
+scene traversal. Gold retains both call sites. The T&L clients render planar
+reflections through their own matrix and traversal code in
+`d3_mirror_reflection.c`.
+
+The v1.01 catalog records 48 bytes for `GlobalMirror`. Gold passes
+`0x00FB9900` to the same routines and accesses context fields through offset
+`0x28`. Current Gold rows at `+0x04`, `+0x08` and `+0x28` name fields
+separately. Establish the full Gold extent and storage owner before restoring
+the aggregate name.
+
 ### Random turn events
 
 Base v1.01 `F3/f3_randomevents.c` contains `rndv_ExecEvent`,

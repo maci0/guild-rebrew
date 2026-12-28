@@ -57,6 +57,9 @@ differs. Strip Watcom name decoration and resolve the Gold address independently
 links and four child nodes recursively. Keep the catalog and validated
 base addresses distinct in the evidence record.
 
+Keep the nonstandard spellings in `d3_mirror.c`, including
+`CalcConvexHullGiftWrap`, `CreateClippingPlanes4Texture` and `mirror_func`.
+
 Use CRT headers for library functions. A private runtime helper's identity does
 not make it a game routine or prove a selected archive provider.
 

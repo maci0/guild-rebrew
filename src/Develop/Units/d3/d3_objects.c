@@ -1666,7 +1666,7 @@ typedef struct OBJECT_STATE_BITS {
 
 char d3_UpdateObjectLighting(char* object);
 void d3_UpdateObjectShadowMaps(char* object);
-void d3_PrepareObjectMaterialClipPlane(char* object, char* context);
+void d3_PrepareMirrorData(char* object, char* context);
 
 #if defined(REBREW_GOLD)
 extern int d3_FrameTestedObjectCount;
@@ -1778,7 +1778,7 @@ char d3_RenderSceneObject(char* object, void* context)
 				d3_FrameUpdatedObjectCount += *(int*) (mesh + 8);
 				d3_UpdateObjectLighting(object);
 			}
-			d3_PrepareObjectMaterialClipPlane(object, d3_MirrorClipContext);
+			d3_PrepareMirrorData(object, d3_MirrorClipContext);
 			if (object == (char*) D3_FRAME_VERTEX_COUNT || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
 				sort_base = 0x4000;
 			}
@@ -6663,7 +6663,7 @@ typedef struct FLOOR FLOOR;
 void d3_RenderFloor(FLOOR* floor, unsigned char animate);
 void d3_CollectFlaggedObjects(void);
 char d3_RenderSceneObject(char*, void*);
-char d3_RenderMirroredObject(char*, void*);
+char HandleMirror(char*, void*);
 void d3_UpdateAndRenderEffect(char*);
 void d3_UpdateAndRenderSky(void*);
 void d3_UpdateSceneOverlayObjects(void);
@@ -6758,7 +6758,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	}
 	if (d3d_UsedZBufferFormat.applied.mirrors == 1 && d3_MirrorObject && d3_SceneResourceCount &&
 		d3_SceneResourceTable && (d3_MirrorRenderFlags & 1)) {
-		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderMirroredObject, d3_MirrorClipContext);
+		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, HandleMirror, d3_MirrorClipContext);
 	}
 	if (d3_FrameDepthBuffers.d3_FrameMinDepth == 10000000000.0f) {
 		d3_FrameDepthBuffers.d3_FrameMinDepth = 0.0f;

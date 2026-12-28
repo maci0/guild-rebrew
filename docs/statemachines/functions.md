@@ -1683,8 +1683,8 @@ Game functions cited as the source of a machine.
 | `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_PrecacheObjectTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_PreloadLowPolyAnims` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | EXACT |
-| `d3_PrepareObjectMaterialClipPlane` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
-| `d3_PrepareObjectMaterialClipPlane` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
+| `d3_PrepareMirrorData` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
+| `d3_PrepareMirrorData` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
 | `d3_ProjectObjectToSupermap` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | native | RELOC |
 | `d3_PruneEventGfxSlots` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
 | `d3_QuantizeImageOctree` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |

@@ -287,7 +287,7 @@
     "machine": "d3-anim-stream-preload"
   },
   {
-    "functions": ["d3_PrepareObjectMaterialClipPlane"],
+    "functions": ["d3_PrepareMirrorData"],
     "verdict": "machine",
     "machine": "d3-gold-material-clip-plane"
   },

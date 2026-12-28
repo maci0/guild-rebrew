@@ -144,15 +144,21 @@ void* d3_MirrorObject;
 #endif
 
 void m_FreeTracked(void* block);
-unsigned char d3_IsMirroredObjectVisible(char* object, char* context);
+unsigned char d3_ObjectMirrorVisible(char* object, char* context);
 
 void d3_TransformDirectionToView(Object*, char*, Vec3*, Vec3*);
-void* d3_AllocMaterialClipBuffer(char* object, char* material);
-void d3_ProjectPointsToScreen(float* points, int count);
+void* CreateClippingPlanes4Texture(char* object, char* material);
+void mirror_func(float* points, int count);
 
 /* ADDRESS: GOLD 0x00454770 */
 /* ADDRESS: GOLDDE 0x00454780 */
-unsigned char d3_CollectHullEdges(unsigned int count, unsigned char* flags, float** points, int* out_count, float** out)
+unsigned char CalcConvexHullGiftWrap(
+	unsigned int count,
+	unsigned char* flags,
+	float** points,
+	int* out_count,
+	float** out
+)
 {
 	unsigned int i, j, k;
 	float normal[4];
@@ -193,7 +199,7 @@ unsigned char d3_CollectHullEdges(unsigned int count, unsigned char* flags, floa
  * The caller frees *out_points. Returns 0 for fewer than three points. */
 /* ADDRESS: GOLD 0x00454880 */
 /* ADDRESS: GOLDDE 0x00454890 */
-unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int* out_count, float*** out_points)
+unsigned char CreateOutlineFromPoints(float** points, unsigned int count, unsigned int* out_count, float*** out_points)
 {
 	unsigned int edge_count;
 	float** edges;
@@ -218,7 +224,7 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 	}
 	edges = m_alloc(count * 8 * sizeof(float*), "d3_mir:CreateOutlineMaxOut");
 	tried = m_alloc((count + 8) * count, "d3_mir:track_connections");
-	d3_CollectHullEdges(count, tried, points, &edge_count, edges);
+	CalcConvexHullGiftWrap(count, tried, points, &edge_count, edges);
 	outline = m_alloc(edge_count * sizeof(float*), "d3_mir:CreateOutlineOutput");
 	outline_count = 0;
 	if (edge_count > 0) {
@@ -390,7 +396,7 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
  * the set. Returns 0 when no usable outline remains. */
 /* ADDRESS: GOLD 0x00454bd0 */
 /* ADDRESS: GOLDDE 0x00454be0 */
-void* d3_AllocMaterialClipBuffer(char* object, char* material)
+void* CreateClippingPlanes4Texture(char* object, char* material)
 {
 	char* mesh;
 	D3_CLIP_FACE* face;
@@ -471,7 +477,7 @@ void* d3_AllocMaterialClipBuffer(char* object, char* material)
 		m_FreeTracked(points);
 		return 0;
 	}
-	if (!d3_CreateOutline(outline, unique_count, &outline_count, &outline)) {
+	if (!CreateOutlineFromPoints(outline, unique_count, &outline_count, &outline)) {
 		m_FreeTracked(points);
 		return 0;
 	}
@@ -538,9 +544,10 @@ void* d3_AllocMaterialClipBuffer(char* object, char* material)
 	return set;
 }
 
+/* Reflects each vertex and projects it into screen space. */
 /* ADDRESS: GOLD 0x00454eb0 */
 /* ADDRESS: GOLDDE 0x00454ec0 */
-void d3_ProjectPointsToScreen(float* points, int count)
+void mirror_func(float* points, int count)
 {
 	float reflectionDistance;
 	float inverseDepth;
@@ -570,7 +577,7 @@ void d3_ProjectPointsToScreen(float* points, int count)
  * against the mirror's clip planes. A visible box widens the frame depth range. */
 /* ADDRESS: GOLD 0x00454f60 */
 /* ADDRESS: GOLDDE 0x00454f70 */
-unsigned char d3_IsMirroredObjectVisible(char* object, char* context)
+unsigned char d3_ObjectMirrorVisible(char* object, char* context)
 {
 	char* mesh;
 	char* model;
@@ -631,10 +638,10 @@ unsigned char d3_IsMirroredObjectVisible(char* object, char* context)
 	return 1;
 }
 
-/* Inferred: draws one object in the mirror plane described by context. */
+/* Draws one object reflected in the plane described by context. */
 /* ADDRESS: GOLD 0x004550d0 */
 /* ADDRESS: GOLDDE 0x004550e0 */
-char d3_RenderMirroredObject(char* object, char* context)
+char HandleMirror(char* object, char* context)
 {
 	char* mesh;
 	D3_MIRROR_FACE* face;
@@ -652,7 +659,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 	if (mesh == 0 || object == (char*) D3_FRAME_VERTEX_COUNT) {
 		return 1;
 	}
-	((D3_MIRROR_FLAGS*) (object + 0x211))->visible = d3_IsMirroredObjectVisible(object, context);
+	((D3_MIRROR_FLAGS*) (object + 0x211))->visible = d3_ObjectMirrorVisible(object, context);
 	if (((D3_MIRROR_FLAGS*) (object + 0x211))->visible) {
 		refresh = (context[0x28] & 2) || (object[0x210] & 8);
 		if (mesh != (*(D3_MIRROR_INSTANCE**) (object + 0x1ec))->mirror_mesh) {
@@ -829,7 +836,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 
 /* ADDRESS: GOLD 0x004554a0 */
 /* ADDRESS: GOLDDE 0x004554b0 */
-Object* d3_PrepareObjectMaterialClipPlane(Object* object, ClipContext* context)
+Object* d3_PrepareMirrorData(Object* object, ClipContext* context)
 {
 	Mesh* mesh;
 	Model* model;
@@ -877,7 +884,7 @@ found_material:
 				context->mesh = mesh;
 				context->object = object;
 				context->face = face;
-				context->prepare = (void (*)(void)) d3_ProjectPointsToScreen;
+				context->prepare = (void (*)(void)) mirror_func;
 				break;
 			}
 		}
@@ -908,7 +915,7 @@ found_material:
 			point = *(Vec3**) selected_face;
 			x = normal->x;
 			context->distance = point->z * context->normal.z + point->y * context->normal.y + x * point->x;
-			context->buffer = d3_AllocMaterialClipBuffer((char*) owner, selected_material);
+			context->buffer = CreateClippingPlanes4Texture((char*) owner, selected_material);
 		}
 	}
 	if (context->buffer != 0) {
