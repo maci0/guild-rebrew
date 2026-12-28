@@ -245,27 +245,15 @@ int io_MouseRightBound = 790;
 int io_MouseBottomBound = 599;
 int CursorOsBypass = 1;
 
-#if !defined(REBREW_GOLD)
 int io_SavedMouseRightBound = 0;
-#endif
 int io_RepeatKeyTick = 0;
-
-#if defined(REBREW_GOLD)
-int io_MouseLeftBound = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
 int io_SavedMouseBottomBound = 0;
 int io_SavedMouseTopBound = 0;
 int io_SavedMouseLeftBound = 0;
-#endif
 /* 8 bytes no function names in any client; type, number and names are unknown. */
 int io_Unused1 = 0;
 int io_Unused2 = 0;
-
-#if !defined(REBREW_GOLD)
 int io_MouseLeftBound = 0;
-#endif
 int io_MouseTopBound = 0;
 
 int io_MouseAcquireFlags = 0;
@@ -1396,7 +1384,6 @@ void io_PopQueuedInputState(void)
 	io_PollKeyboardInput();
 }
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004127a0 */
 void d2_ToggleMouseClipBounds(int save)
 {
@@ -1417,8 +1404,6 @@ void d2_ToggleMouseClipBounds(int save)
 		io_MouseTopBound = io_SavedMouseTopBound;
 	}
 }
-
-#endif
 /* ADDRESS: GOLD 0x004115b0 */
 /* ADDRESS: GOLDTL 0x00412830 */
 /* ADDRESS: GOLDDE 0x004115b0 */
