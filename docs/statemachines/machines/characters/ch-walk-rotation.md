@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `yaw_mrad` | input | int | 0 |  | Yaw to the waypoint from d3_ComputeYawToTarget, in thousandths of a radian. |
+| `yaw_mrad` | input | int | 0 |  | Yaw to the waypoint from d3_GetYRotationAngle, in thousandths of a radian. |
 | `clamped` | input | bool | 0 |  | The stepped angle passed the target angle and was clamped to it. |
 | `missed` | input | bool | 0 |  | Distance to the waypoint exceeds 1.4 times the segment length (+0x10c). |
 | `last_waypoint` | input | bool | 0 |  | Waypoint index is at count - 1 or beyond. |

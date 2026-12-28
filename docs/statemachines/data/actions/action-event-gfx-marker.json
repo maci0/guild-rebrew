@@ -147,7 +147,7 @@
       "calls": [
         "d3_FreeEventGfxSlot",
         "he_ArrangeEntityMarkers",
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "The player switched building info off. The icon object is destroyed and the remaining icons over that building are rearranged.",
       "src": "d3_PruneEventGfxSlots:9"

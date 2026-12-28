@@ -319,7 +319,7 @@
       "calls": [
         "ch_DeleteActionQueue",
         "ch_KillMorph",
-        "d3_DestroyObject",
+        "d3_KillObject",
         "ch_FreeAuxData",
         "m_free_debug"
       ],
@@ -337,7 +337,7 @@
       "calls": [
         "ch_DeleteActionQueue",
         "ch_KillMorph",
-        "d3_DestroyObject",
+        "d3_KillObject",
         "ch_FreeAuxData",
         "m_free_debug"
       ],
@@ -354,7 +354,7 @@
       "calls": [
         "ch_DeleteActionQueue",
         "ch_KillMorph",
-        "d3_DestroyObject",
+        "d3_KillObject",
         "ch_FreeAuxData",
         "m_free_debug"
       ],

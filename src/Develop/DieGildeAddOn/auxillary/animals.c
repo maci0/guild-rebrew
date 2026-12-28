@@ -30,7 +30,7 @@ typedef struct {
 } pickctx;
 
 int gm_GetSeason(char*);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 unsigned short gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);
 AMBIENT_ANIMAL_SLOT* gm_AllocAmbientAnimalSlot(void);
@@ -115,7 +115,7 @@ void gm_UpdateAmbientAnimals(void)
 
 	saved = d3_CurrentContextIndex;
 	season = gm_GetSeason(((char*) (&gm_ClockTimestampNow)));
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	if (io_GameOptions.d3_GfxDetails == 0) {
 		lim = 0;
 	}
@@ -190,7 +190,7 @@ void gm_UpdateAmbientAnimals(void)
 			gm_DestroyAmbientAnimal(animal_slot);
 		}
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	gm_AmbientAnimalRetireCursor = (gm_AmbientAnimalRetireCursor + 1) % 32;
 }
 
@@ -511,7 +511,7 @@ int gm_PickRandomBuildingPoint(float* out)
 		}
 	}
 	e = list[gm_RandomMod(n)];
-	r = d3_FindSceneObject((char*) *(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
+	r = d3_FindObject((char*) *(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
 	if (r != 0) {
 		d3r_World((int) r, (int) (r + 0x4c), out);
 	}

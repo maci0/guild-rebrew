@@ -95,7 +95,7 @@
         "smoking = 1"
       ],
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "evt_OpenScript",
         "evt_RunScriptWithCommandline"
       ],

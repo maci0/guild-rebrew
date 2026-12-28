@@ -119,7 +119,7 @@
       ],
       "calls": [
         "m_is_valid_ptr",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3ps_Delete",
         "he_FreeAction"
       ],
@@ -166,7 +166,7 @@
         "effect_ptr = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "he_SpawnTimedRauchEffect",
         "he_SpawnTimedPunkteEffect"
       ],

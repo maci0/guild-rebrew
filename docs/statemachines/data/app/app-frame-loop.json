@@ -252,7 +252,7 @@
         "d3_UpdateDaylightPhase",
         "d3q_MarkHidden",
         "d3t_Update",
-        "d3_RenderDefaultFrame"
+        "d3_Update"
       ],
       "doc": "The town or interior was rendered, unless drawing is blocked.",
       "src": "main_RunFrameLoop:130"

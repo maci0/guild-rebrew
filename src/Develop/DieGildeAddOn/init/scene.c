@@ -489,8 +489,8 @@ typedef struct {
 
 /* d3_DetachEntitySceneSubtree -- notify the helper while a global handle is live. */
 void d3q_RemoveObjectTree(int, int);
-void d3_SetSubtreeVisible(char*, int);
-void d3_SelectSceneContext(int, int);
+void d3_SetObjectTreeVisible(char*, int);
+void d3_SelectUniverse(int, int);
 int gm_AllocGebaeude(int geb_type, int owner);
 void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 void d3sm_Update(char*, int);
@@ -566,7 +566,7 @@ void gm_UpdateBuildingSmokeEffect(char*);
 char* gm_FindCityItemHolder(int id);
 void init_LoadObjektScene(int object_type);
 void* evt_OpenScript(char* name);
-void SelectTextureSet(char* record, int target, char mode, int flag);
+void d3_SelectTextureSet(char* record, int target, char mode, int flag);
 int gm_FindBuildingOwner(void*);
 VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
 int evt_LoadScript(char*);
@@ -1005,7 +1005,7 @@ void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 		if ((((BUILDING_PROTOTYPE*) t)->category) != 10) {
 			((D3_OBJECT*) obj)->scene_kind = 3;
 			if (*(int*) (obj + 0x218) == d3_OBJECT_HIDDEN && (ent[0x5a] & 1) == 0) {
-				d3_SetSubtreeVisible(obj, 1);
+				d3_SetObjectTreeVisible(obj, 1);
 			}
 		}
 		else {
@@ -1050,23 +1050,23 @@ void d3_ClearAllSceneContexts(void)
 {
 	int i;
 
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if (d3_SceneCellTree != 0) {
 		d3q_Delete(d3_SceneCellTree);
 		d3_SceneCellTree = 0;
 	}
-	d3_ClearSceneState();
+	d3_KickScene();
 	for (i = 0; i < 0x2dc; i++) {
 		if ((*(signed char (*)[1]) init_SceneContextIndices)[i] > 0) {
-			d3_SelectSceneContext((*(signed char (*)[1]) init_SceneContextIndices)[i], 0);
-			d3_ClearSceneState();
+			d3_SelectUniverse((*(signed char (*)[1]) init_SceneContextIndices)[i], 0);
+			d3_KickScene();
 			(*(signed char (*)[1]) init_SceneContextIndices)[i] = -1;
 		}
 	}
 	for (i = 0; i < 0x22; i++) {
 		if (d3_BuildingCategorySceneIndices[i] > 0) {
-			d3_SelectSceneContext(d3_BuildingCategorySceneIndices[i], 0);
-			d3_ClearSceneState();
+			d3_SelectUniverse(d3_BuildingCategorySceneIndices[i], 0);
+			d3_KickScene();
 			d3_BuildingCategorySceneIndices[i] = -1;
 		}
 	}
@@ -1086,23 +1086,23 @@ void d3_ClearAllSceneContexts(void)
 {
 	int i;
 
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if (d3_SceneCellTree != 0) {
 		((void (*)(int)) d3q_Delete)(d3_SceneCellTree);
 		d3_SceneCellTree = 0;
 	}
-	d3_ClearSceneState();
+	d3_KickScene();
 	for (i = 0; i < 0x2dc; i++) {
 		if (((signed char*) init_SceneContextIndices)[i] > 0) {
-			d3_SelectSceneContext(((signed char*) init_SceneContextIndices)[i], 0);
-			d3_ClearSceneState();
+			d3_SelectUniverse(((signed char*) init_SceneContextIndices)[i], 0);
+			d3_KickScene();
 			((signed char*) init_SceneContextIndices)[i] = -1;
 		}
 	}
 	for (i = 0; i < 0x22; i++) {
 		if (d3_BuildingCategorySceneIndices[i] > 0) {
-			d3_SelectSceneContext(d3_BuildingCategorySceneIndices[i], 0);
-			d3_ClearSceneState();
+			d3_SelectUniverse(d3_BuildingCategorySceneIndices[i], 0);
+			d3_KickScene();
 			d3_BuildingCategorySceneIndices[i] = -1;
 		}
 	}
@@ -1287,11 +1287,11 @@ void init_LoadObjektScene(int objectTypeIndex)
 		if (contextIndex == -1) {
 			err_Inform("init_LoadObjektScene:Could not find a free universe...");
 		}
-		d3_SelectSceneContext(contextIndex, 0);
+		d3_SelectUniverse(contextIndex, 0);
 		sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 		strupr(path);
 		if (((char (*)(char*, int, int)) d3_LoadScene)(path, 0, progressCallback)) {
-			d3_SelectSceneContext(d3_CurrentContextIndex, 0);
+			d3_SelectUniverse(d3_CurrentContextIndex, 0);
 			d3_EnumObjectsUniverseNoUserData(
 				(int) (*(char**) &d3_ActiveScene),
 				0,
@@ -1305,7 +1305,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				(void*) d3_InitBuildingSceneAnimRates
 			);
 			((signed char*) init_SceneContextIndices)[objectTypeIndex] = (signed char) contextIndex;
-			d3_SelectSceneContext(savedContext, 0);
+			d3_SelectUniverse(savedContext, 0);
 		}
 		if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
 			tb_PauseFunction((int) gm_AdvanceGameClock, 0);
@@ -1316,11 +1316,11 @@ void init_LoadObjektScene(int objectTypeIndex)
 		if (d3_SceneCtxData
 				.d3_Universes[((signed char*) init_SceneContextIndices)[objectTypeIndex] * 0xf8 * 4 + 0x3d5] != 0) {
 			contextIndex = ((signed char*) init_SceneContextIndices)[objectTypeIndex];
-			d3_SelectSceneContext(contextIndex, 0);
+			d3_SelectUniverse(contextIndex, 0);
 			sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 			strupr(path);
 			if (((char (*)(char*, int, int)) d3_LoadScene)(path, 0, progressCallback)) {
-				d3_SelectSceneContext(d3_CurrentContextIndex, 0);
+				d3_SelectUniverse(d3_CurrentContextIndex, 0);
 				d3sm_Destroy(*(char**) ((*(char**) &d3_ActiveScene) + 0xb0));
 				*(int*) ((*(char**) &d3_ActiveScene) + 0xb0) = 0;
 				ch_GetSupermapForUniverse((*(char**) &d3_ActiveScene));
@@ -1344,10 +1344,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 						*(int*) (character + 0x88) == (int) (d3_SceneCtxData.d3_Universes + contextIndex * 0xf8 * 4)) {
 						if (vCmp((float*) (character + 0x38), (float*) d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
+								 (placementNode = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_GetPossibleEntryDummy()) != 0 ||
-								((placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
+								((placementNode = d3_FindObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
+								 (placementNode = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
 								{
 									float* dst;
 									float* src;
@@ -1368,7 +1368,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				} while ((int) characterSlot < ((int) (ch_Storage.ch_CharacterStock + 0x300)));
 				contextIndex = ((signed char*) init_SceneContextIndices)[objectTypeIndex];
 				d3_SceneCtxData.d3_Universes[contextIndex * 0xf8 * 4 + 0x3d5] = 0;
-				d3_SelectSceneContext(savedContext, 0);
+				d3_SelectUniverse(savedContext, 0);
 			}
 		}
 	}
@@ -1426,15 +1426,15 @@ void init_LoadObjektScene(int objectTypeIndex)
 		if (contextIndex == -1) {
 			err_Inform("init_LoadObjektScene:Could not find a free universe...");
 		}
-		d3_SelectSceneContext(contextIndex, 0);
+		d3_SelectUniverse(contextIndex, 0);
 		sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 		strupr(path);
 		if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
-			d3_SelectSceneContext(d3_CurrentContextIndex, 0);
+			d3_SelectUniverse(d3_CurrentContextIndex, 0);
 			d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1e0, (void (*)(void)) d3_ResolveSceneObjectProtoId);
 			d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
 			init_SceneContextIndices[objectTypeIndex] = contextIndex;
-			d3_SelectSceneContext(savedContext, 0);
+			d3_SelectUniverse(savedContext, 0);
 		}
 		if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
 			tb_PauseFunction((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
@@ -1445,11 +1445,11 @@ void init_LoadObjektScene(int objectTypeIndex)
 		if (d3_SceneCtxData.d3_Universes[(signed char) init_SceneContextIndices[objectTypeIndex] * 0xf7 * 4 + 0x3d5] !=
 			0) {
 			contextIndex = (signed char) init_SceneContextIndices[objectTypeIndex];
-			d3_SelectSceneContext(contextIndex, 0);
+			d3_SelectUniverse(contextIndex, 0);
 			sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 			strupr(path);
 			if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
-				d3_SelectSceneContext(d3_CurrentContextIndex, 0);
+				d3_SelectUniverse(d3_CurrentContextIndex, 0);
 				d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 				*(int*) (d3_ActiveScene + 0xb0) = 0;
 				ch_GetSupermapForUniverse((char*) d3_ActiveScene);
@@ -1468,10 +1468,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 						*(int*) (character + 0x88) == (int) (d3_SceneCtxData.d3_Universes + contextIndex * 0xf7 * 4)) {
 						if (vCmp((float*) (character + 0x38), d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
+								 (placementNode = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_GetPossibleEntryDummy()) != 0 ||
-								((placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
+								((placementNode = d3_FindObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
+								 (placementNode = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
 								{
 									float* dst;
 									float* src;
@@ -1492,7 +1492,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				} while ((int) characterSlot < ((int) (ch_Storage.ch_CharacterStock + 0x300)));
 				contextIndex = (signed char) init_SceneContextIndices[objectTypeIndex];
 				d3_SceneCtxData.d3_Universes[contextIndex * 0xf7 * 4 + 0x3d5] = 0;
-				d3_SelectSceneContext(savedContext, 0);
+				d3_SelectUniverse(savedContext, 0);
 			}
 		}
 	}
@@ -1571,27 +1571,27 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		if (v == -1) {
 			err_Inform("init_LoadGebaeudeScene:Could not find a free universe...");
 		}
-		d3_SelectSceneContext(v, 0);
+		d3_SelectUniverse(v, 0);
 		init_GetGebaeudeSceneName(prototypeIndex, tmp);
 		sprintf(name, "scenes/*gb_%s.ed3", tmp);
 		strupr(name);
 		sprintf(tmp, "init_LoadGebaeudeScene: %s", name);
 		if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
-			d3_SelectSceneContext(saved, 0);
+			d3_SelectUniverse(saved, 0);
 			if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 				((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 			}
 			return;
 		}
-		d3_SelectSceneContext(v, 0);
+		d3_SelectUniverse(v, 0);
 		if ((*(char**) &d3_CurrentFloor) != 0) {
 			d3_UpdateSceneDetailLevel((*(char**) &d3_CurrentFloor), 1);
 		}
-		d3_SelectSceneContext(d3_CurrentContextIndex, 0);
+		d3_SelectUniverse(d3_CurrentContextIndex, 0);
 		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
 		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
 		*p = v;
-		d3_SelectSceneContext(saved, 0);
+		d3_SelectUniverse(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 		}
@@ -1622,12 +1622,12 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		progress = ((int) sv_HandleLoadingProgress);
 	}
 	obj = *p;
-	d3_SelectSceneContext(obj, 0);
+	d3_SelectUniverse(obj, 0);
 	init_GetGebaeudeSceneName(prototypeIndex, scene);
 	sprintf(name, "scenes/*gb_%s.ed3", scene);
 	strupr(name);
 	if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
-		d3_SelectSceneContext(saved, 0);
+		d3_SelectUniverse(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 		}
@@ -1636,7 +1636,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if ((*(char**) &d3_CurrentFloor) != 0) {
 		d3_UpdateSceneDetailLevel((*(char**) &d3_CurrentFloor), 1);
 	}
-	d3_SelectSceneContext(d3_CurrentContextIndex, 0);
+	d3_SelectUniverse(d3_CurrentContextIndex, 0);
 	d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	ch_GetSupermapForUniverse((char*) d3_ActiveScene);
@@ -1650,10 +1650,9 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			if (vCmp((float*) (e + 0x38), (float*) d3_ZeroVec4, 0.5f)) {
 				char* d;
 
-				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
-					(d = ch_GetPossibleEntryDummy()) == 0 &&
-					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
-					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
+				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
+					(d = ch_GetPossibleEntryDummy()) == 0 && (d = d3_FindObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
+					(d = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
 					continue;
 				}
 				d3r_World(d, d + 0x4c, (float*) pos);
@@ -1665,7 +1664,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		}
 	}
 	d3_SceneCtxData.d3_Universes[*p * 0x3e0 + 0x3d5] = 0;
-	d3_SelectSceneContext(saved, 0);
+	d3_SelectUniverse(saved, 0);
 	if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 		((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
 	}
@@ -1720,27 +1719,27 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		if (v == -1) {
 			err_Inform("init_LoadGebaeudeScene:Could not find a free universe...");
 		}
-		d3_SelectSceneContext(v, 0);
+		d3_SelectUniverse(v, 0);
 		init_GetGebaeudeSceneName(prototypeIndex, tmp);
 		sprintf(name, "scenes/*gb_%s.ed3", tmp);
 		strupr(name);
 		sprintf(tmp, "init_LoadGebaeudeScene: %s", name);
 		if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
-			d3_SelectSceneContext(saved, 0);
+			d3_SelectUniverse(saved, 0);
 			if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 				tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 			}
 			return;
 		}
-		d3_SelectSceneContext(v, 0);
+		d3_SelectUniverse(v, 0);
 		if ((*(char**) &d3_CurrentFloor) != 0) {
 			d3_UpdateSceneDetailLevel((*(char**) &d3_CurrentFloor), 1);
 		}
-		d3_SelectSceneContext(d3_CurrentContextIndex, 0);
+		d3_SelectUniverse(d3_CurrentContextIndex, 0);
 		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
 		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
 		*p = v;
-		d3_SelectSceneContext(saved, 0);
+		d3_SelectUniverse(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 			tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 		}
@@ -1770,12 +1769,12 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		progress = ((int) sv_HandleLoadingProgress);
 	}
 	obj = *p;
-	d3_SelectSceneContext(obj, 0);
+	d3_SelectUniverse(obj, 0);
 	init_GetGebaeudeSceneName(prototypeIndex, scene);
 	sprintf(name, "scenes/*gb_%s.ed3", scene);
 	strupr(name);
 	if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
-		d3_SelectSceneContext(saved, 0);
+		d3_SelectUniverse(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 			tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 		}
@@ -1784,7 +1783,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if ((*(char**) &d3_CurrentFloor) != 0) {
 		d3_UpdateSceneDetailLevel((*(char**) &d3_CurrentFloor), 1);
 	}
-	d3_SelectSceneContext(d3_CurrentContextIndex, 0);
+	d3_SelectUniverse(d3_CurrentContextIndex, 0);
 	d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	ch_GetSupermapForUniverse((char*) d3_ActiveScene);
@@ -1798,10 +1797,9 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			if (vCmp((float*) (e + 0x38), (float*) d3_ZeroVec4, 0.5f)) {
 				char* d;
 
-				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
-					(d = ch_GetPossibleEntryDummy()) == 0 &&
-					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
-					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
+				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
+					(d = ch_GetPossibleEntryDummy()) == 0 && (d = d3_FindObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
+					(d = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
 					continue;
 				}
 				d3r_World(d, d + 0x4c, (float*) pos);
@@ -1813,7 +1811,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		}
 	}
 	d3_SceneCtxData.d3_Universes[*p * 0x3dc + 0x3d5] = 0;
-	d3_SelectSceneContext(saved, 0);
+	d3_SelectUniverse(saved, 0);
 	if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 		tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
 	}
@@ -3304,16 +3302,16 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 		oo = q.list[j];
 		e = d3_SpawnObject(2, name);
 		d3_RegisterObject(e);
-		d3_ReparentObject((struct Ent*) e, *(struct Ent**) (oo + D3_OBJ_PARENT_OFF));
+		d3_MoveObject2Object((struct Ent*) e, *(struct Ent**) (oo + D3_OBJ_PARENT_OFF));
 		d3_SetObjectPosition(e, (float*) (oo + 0x4c));
 		d3_SetObjectAngle(e, (float*) (oo + 0x84));
 		c = *(char**) (oo + D3_OBJ_CHILD_OFF);
 		while (c != 0) {
 			next = *(char**) (c + D3_OBJ_NEXT_OFF);
-			d3_ReparentObject((struct Ent*) c, (struct Ent*) e);
+			d3_MoveObject2Object((struct Ent*) c, (struct Ent*) e);
 			c = next;
 		}
-		d3_DestroyObject((D3_OBJECT*) oo);
+		d3_KillObject((D3_OBJECT*) oo);
 	}
 }
 
@@ -3328,7 +3326,7 @@ int gm_LoadCityMap(char* map)
 
 	gm_NextEntityId = 1;
 	gm_LoadCityIniData(map, 0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if (d3_LoadCityScene(map) == 0) {
 		return 1;
 	}
@@ -3337,13 +3335,13 @@ int gm_LoadCityMap(char* map)
 #if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 	/* The German build removes no language folder from the city scene. */
 	if (main_GetLanguage() != 0) {
-		folder = d3_FindSceneObject(0, 0x100, 0, "ordner_CITIES_GER");
+		folder = d3_FindObject(0, 0x100, 0, "ordner_CITIES_GER");
 	}
 	else {
-		folder = d3_FindSceneObject(0, 0x100, 0, "ordner_CITIES_INT");
+		folder = d3_FindObject(0, 0x100, 0, "ordner_CITIES_INT");
 	}
 	if (folder != 0) {
-		d3_DestroyObject((folder));
+		d3_KillObject((folder));
 	}
 #endif
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x140, gm_BindBuildingSceneObjects);
@@ -3417,8 +3415,8 @@ int gm_LoadCityMap(char* map)
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_StepCommandQueue();
 	}
-	d3_SelectSceneContext(1, 0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_SelectUniverse(0, 0);
 	if (((Device*) d3_CurrentFloor)->kind == 0x80) {
 		((Scene*) d3_ActiveScene)->view =
 			((int (*)(Device*, int, int)) d3sm_Create)(((Device*) d3_CurrentFloor), 0x100, 2);
@@ -3512,12 +3510,12 @@ int ls_StartNetworkGame(char* path)
 	previous_scene_context_index = d3_CurrentContextIndex;
 	d2_SuppressOverlay = 0;
 	session = d3t_GetFreeUniverse();
-	d3_SelectSceneContext(session, 0);
+	d3_SelectUniverse(session, 0);
 	d3_LoadScene("scenes/*network.ed3", 0, 0);
 	d2_SetFormVisibility(app_RuntimeRecords.d2_LoadingScreenFormId, 0);
 	d2_SuppressOverlay = 1;
-	d3_ClearSceneState();
-	d3_SelectSceneContext(previous_scene_context_index, 0);
+	d3_KickScene();
+	d3_SelectUniverse(previous_scene_context_index, 0);
 	d2_SetFormVisibility(app_RuntimeRecords.d2_LoadingScreenFormId, 1);
 	WritePrivateProfileStringA("Network", "Name", d2_NewGameSlots.d2_MenuPlayerSetup + 0x0a, file);
 	WritePrivateProfileStringA("Network", "Familienname", d2_NewGameSlots.d2_MenuPlayerSetup + 0x2a, file);
@@ -3624,11 +3622,11 @@ int ls_StartNetworkGame(char* path)
 	if (*&gm_SelectedMissionIndex > -1 && *&gm_SelectedMissionIndex <= 5) {
 		previous_scene_context_index = d3_CurrentContextIndex;
 		session = d3t_GetFreeUniverse();
-		d3_SelectSceneContext(session, 0);
+		d3_SelectUniverse(session, 0);
 		d3_LoadScene("scenes/*network.ed3", 0, 0);
 		d2_ShowMissionForEntity(*(int*) (player_entity_record + 4));
-		d3_ClearSceneState();
-		d3_SelectSceneContext(previous_scene_context_index, 0);
+		d3_KickScene();
+		d3_SelectUniverse(previous_scene_context_index, 0);
 	}
 	return 0;
 }
@@ -3822,10 +3820,10 @@ void d3_ReparentFackelLights(int x)
 		for (o = *(char**) (l.a[i] + D3_OBJ_CHILD_OFF); o != 0; o = next) {
 			next = *(char**) (o + D3_OBJ_NEXT_OFF);
 			if (*(int*) (o + 0x218) >= 5 && strstr(o, "rLicht") != 0) {
-				d3_ReparentObject((struct Ent*) o, (struct Ent*) x);
+				d3_MoveObject2Object((struct Ent*) o, (struct Ent*) x);
 			}
 		}
-		d3_DestroyObject((D3_OBJECT*) (l.a[i]));
+		d3_KillObject((D3_OBJECT*) (l.a[i]));
 	}
 }
 
@@ -3999,7 +3997,7 @@ void init_LocalData(void)
 	int i;
 	int n;
 
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if ((gm_ClientModeFlags & 0x40) == 0) {
 		gm_UpdateAllTownSeasonPrices();
 		for (i = 0; i < 4; i++) {
@@ -4257,7 +4255,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 
 					other = gm_ff_Objekt((int) list, 1, 0, id2);
 					if (other != 0) {
-						d3_SetSubtreeVisible(record, 1);
+						d3_SetObjectTreeVisible(record, 1);
 						*(char**) (record + 0x200) = slot;
 						*(unsigned int*) (record + 0x224) = 0;
 						*(char**) (slot + 0x18) = record;
@@ -4291,7 +4289,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 										}
 									}
 									if (best != -1 && best > second) {
-										d3_SetSubtreeVisible(record, 0);
+										d3_SetObjectTreeVisible(record, 0);
 									}
 								}
 								item = gm_fn_Objekt();
@@ -4302,19 +4300,19 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 							item = gm_ff_Objekt((int) list, 1, 4, *proto);
 							while (item != 0) {
 								if (*item > *other) {
-									d3_SetSubtreeVisible(record, 0);
+									d3_SetObjectTreeVisible(record, 0);
 								}
 								item = gm_fn_Objekt();
 							}
 						}
 					}
 					else {
-						d3_SetSubtreeVisible(record, 0);
+						d3_SetObjectTreeVisible(record, 0);
 						*(unsigned int*) (record + 0x200) = 0;
 					}
 				}
 				else {
-					d3_SetSubtreeVisible(record, 1);
+					d3_SetObjectTreeVisible(record, 1);
 					*(char**) (record + 0x200) = slot;
 					*(unsigned int*) (record + 0x224) = 0;
 					*(char**) (slot + 0x18) = record;
@@ -4322,7 +4320,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 						item = gm_ff_Objekt((int) list, 1, 4, *entry);
 						while (item != 0) {
 							if (*item > *(unsigned short*) slot) {
-								d3_SetSubtreeVisible(record, 0);
+								d3_SetObjectTreeVisible(record, 0);
 							}
 							item = gm_fn_Objekt();
 						}
@@ -4333,7 +4331,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				unsigned short* item;
 
 				proto = (unsigned char*) (lpObjektePROT + id * 65);
-				d3_SetSubtreeVisible(record, 1);
+				d3_SetObjectTreeVisible(record, 1);
 				*(char**) (record + 0x200) = slot;
 				if (*proto != 0x1d) {
 					*(unsigned int*) (record + 0x224) = 0;
@@ -4343,7 +4341,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 					item = gm_ff_Objekt((int) list, 1, 4, *proto);
 					while (item != 0) {
 						if (*item > *(unsigned short*) slot) {
-							d3_SetSubtreeVisible(record, 0);
+							d3_SetObjectTreeVisible(record, 0);
 						}
 						item = gm_fn_Objekt();
 					}
@@ -4355,7 +4353,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 			(slot = gm_ff_Objekt(*(int*) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 2, 6, 0, id)) != 0
 		) {
 			{
-				d3_SetSubtreeVisible(record, 1);
+				d3_SetObjectTreeVisible(record, 1);
 				*(char**) (record + 0x200) = slot;
 				if ((*entry == 6 || *entry == 2) && (*(char**) &d2_InteriorBuilding) != 0) {
 					if (gm_GetEntityUiFlags(gm_LocalPlayerSlot, scene_Globals.d3_ViewedBuildingRecord, slot, 0) &
@@ -4375,7 +4373,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				if (*(int*) (record + 0x218) == 1) {
 					break;
 				}
-				d3_SetSubtreeVisible(record, 0);
+				d3_SetObjectTreeVisible(record, 0);
 			} while (0);
 		}
 	label_5aab:
@@ -4416,28 +4414,28 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		if (idx != -1) {
 			if (lpObjektePROT[idx * 65] == 2) {
 				if (gm_ff_Objekt(*(int*) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0) {
-					d3_SetSubtreeVisible(record, 0);
+					d3_SetObjectTreeVisible(record, 0);
 				}
 				else {
-					d3_SetSubtreeVisible(record, 1);
+					d3_SetObjectTreeVisible(record, 1);
 				}
 			}
 			else {
 				if (gm_ff_Objekt((int) list, 1, 0, idx) != 0) {
-					d3_SetSubtreeVisible(record, 0);
+					d3_SetObjectTreeVisible(record, 0);
 				}
 				else {
-					d3_SetSubtreeVisible(record, 1);
+					d3_SetObjectTreeVisible(record, 1);
 				}
 			}
 		}
 	}
 	else if (strncmp(record, "pfl_", 4) == 0 || strncmp(record, "vg_", 3) == 0) {
 		if (*(int*) (record + 0x1cc) != 0) {
-			SelectTextureSet(record, *(int*) (record + 0x1cc), d3_CurrentSeason, 1);
+			d3_SelectTextureSet(record, *(int*) (record + 0x1cc), d3_CurrentSeason, 1);
 			return;
 		}
-		SelectTextureSet(record, *(int*) (record + 0x1ec) + 0xf4, d3_CurrentSeason, 1);
+		d3_SelectTextureSet(record, *(int*) (record + 0x1ec) + 0xf4, d3_CurrentSeason, 1);
 	}
 }
 
@@ -4494,7 +4492,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 
 				other = gm_ff_Objekt((int) list, 1, 0, id2);
 				if (other != 0) {
-					d3_SetSubtreeVisible(record, 1);
+					d3_SetObjectTreeVisible(record, 1);
 					((SLOT_RECORD_VIEW*) record)->f_204.p = (char*) slot;
 					((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 					slot->f_18.p = record;
@@ -4528,7 +4526,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 									}
 								}
 								if (best != -1 && best > second) {
-									d3_SetSubtreeVisible(record, 0);
+									d3_SetObjectTreeVisible(record, 0);
 								}
 							}
 							item = gm_fn_Objekt();
@@ -4539,19 +4537,19 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 						item = gm_ff_Objekt((int) list, 1, 4, *proto);
 						while (item != 0) {
 							if (*item > *other) {
-								d3_SetSubtreeVisible(record, 0);
+								d3_SetObjectTreeVisible(record, 0);
 							}
 							item = gm_fn_Objekt();
 						}
 					}
 				}
 				else {
-					d3_SetSubtreeVisible(record, 0);
+					d3_SetObjectTreeVisible(record, 0);
 					((SLOT_RECORD_VIEW*) record)->f_204.u32 = 0;
 				}
 			}
 			else {
-				d3_SetSubtreeVisible(record, 1);
+				d3_SetObjectTreeVisible(record, 1);
 				((SLOT_RECORD_VIEW*) record)->f_204.p = (char*) slot;
 				((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 				slot->f_18.p = record;
@@ -4559,7 +4557,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 					item = gm_ff_Objekt((int) list, 1, 4, *entry);
 					while (item != 0) {
 						if (*item > slot->type.u16) {
-							d3_SetSubtreeVisible(record, 0);
+							d3_SetObjectTreeVisible(record, 0);
 						}
 						item = gm_fn_Objekt();
 					}
@@ -4568,7 +4566,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		}
 		else {
 			proto = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id];
-			d3_SetSubtreeVisible(record, 1);
+			d3_SetObjectTreeVisible(record, 1);
 			((SLOT_RECORD_VIEW*) record)->f_204.p = (char*) slot;
 			if (*proto != 0x1d) {
 				((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
@@ -4578,7 +4576,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				item = gm_ff_Objekt((int) list, 1, 4, *proto);
 				while (item != 0) {
 					if (*item > slot->type.u16) {
-						d3_SetSubtreeVisible(record, 0);
+						d3_SetObjectTreeVisible(record, 0);
 					}
 					item = gm_fn_Objekt();
 				}
@@ -4589,7 +4587,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		if (*entry != 0x1d) {
 			slot = gm_ff_Objekt((int) *(void**) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 2, 6, 0, id);
 			if (slot != 0) {
-				d3_SetSubtreeVisible(record, 1);
+				d3_SetObjectTreeVisible(record, 1);
 				((SLOT_RECORD_VIEW*) record)->f_204.p = (char*) slot;
 				if ((*entry == 6 || *entry == 2) && d2_InteriorBuilding != 0) {
 					if (((int (*)(int a, void* table, void* record, int mode))
@@ -4612,7 +4610,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 			((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x21) {
 			((SLOT_RECORD_VIEW*) record)->f_204.u32 = 0;
 			if (((SLOT_RECORD_VIEW*) record)->flags2.s32 != 1) {
-				d3_SetSubtreeVisible(record, 0);
+				d3_SetObjectTreeVisible(record, 0);
 			}
 		}
 	play_slot_upgrade_effect:
@@ -4647,28 +4645,28 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		if (idx != -1) {
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[idx].kind == 2) {
 				if (gm_ff_Objekt(*(int*) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0) {
-					d3_SetSubtreeVisible(record, 0);
+					d3_SetObjectTreeVisible(record, 0);
 				}
 				else {
-					d3_SetSubtreeVisible(record, 1);
+					d3_SetObjectTreeVisible(record, 1);
 				}
 			}
 			else {
 				if (gm_ff_Objekt((int) list, 1, 0, idx) != 0) {
-					d3_SetSubtreeVisible(record, 0);
+					d3_SetObjectTreeVisible(record, 0);
 				}
 				else {
-					d3_SetSubtreeVisible(record, 1);
+					d3_SetObjectTreeVisible(record, 1);
 				}
 			}
 		}
 	}
 	else if (strncmp(record, "pfl_", 4) == 0 || strncmp(record, "vg_", 3) == 0) {
 		if (((SLOT_RECORD_VIEW*) record)->kontext.s32 != 0) {
-			SelectTextureSet(record, ((SLOT_RECORD_VIEW*) record)->kontext.s32, d3_CurrentSeason, 1);
+			d3_SelectTextureSet(record, ((SLOT_RECORD_VIEW*) record)->kontext.s32, d3_CurrentSeason, 1);
 			return;
 		}
-		SelectTextureSet(record, ((SLOT_RECORD_VIEW*) record)->zeichendaten.s32 + 0xf4, d3_CurrentSeason, 1);
+		d3_SelectTextureSet(record, ((SLOT_RECORD_VIEW*) record)->zeichendaten.s32 + 0xf4, d3_CurrentSeason, 1);
 	}
 }
 
@@ -5100,7 +5098,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 void d3_ApplyVegetationTextureSet(char* obj)
 {
 	if (!strncmp(obj, "pfl_", 4) || !strncmp(obj, "vg_", 3) || strncmp(obj, "!vg_", 4) == 0) {
-		SelectTextureSet(obj, *(int*) (obj + 0x1cc), (*(char*) &d3_CurrentSeason), 1);
+		d3_SelectTextureSet(obj, *(int*) (obj + 0x1cc), (*(char*) &d3_CurrentSeason), 1);
 	}
 }
 
@@ -5113,10 +5111,10 @@ char d3_ApplySeasonTextureSet(char* obj)
 	scene_kind = ((D3_OBJECT*) obj)->scene_kind;
 	if (scene_kind != 2 && scene_kind != 4) {
 		if (scene_kind == 3) { /* NOLINT(bugprone-branch-clone): Both branches preserve the measured native layout. */
-			SelectTextureSet(obj, *(int*) (obj + 0x1ec) + 0xf4, (*(char*) &d3_CurrentSeason), 1);
+			d3_SelectTextureSet(obj, *(int*) (obj + 0x1ec) + 0xf4, (*(char*) &d3_CurrentSeason), 1);
 		}
 		else {
-			SelectTextureSet(obj, *(int*) (obj + 0x1ec) + 0xf4, (*(char*) &d3_CurrentSeason), 1);
+			d3_SelectTextureSet(obj, *(int*) (obj + 0x1ec) + 0xf4, (*(char*) &d3_CurrentSeason), 1);
 		}
 	}
 	return 1;
@@ -5142,7 +5140,7 @@ char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent)
 	}
 	if (strncmp(obj, "pfl_", 4) != 0 && strncmp(obj, "vg_", 3) != 0 && strncmp(obj, "!vg_", 4) != 0) {
 		for (i = 0; i <= max_level; i++) {
-			SelectTextureSet(obj, *(int*) (obj + 0x1cc), i, 1);
+			d3_SelectTextureSet(obj, *(int*) (obj + 0x1cc), i, 1);
 		}
 	}
 	return 1;
@@ -5230,13 +5228,13 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 		(d2_InteriorBuilding != 0 && (unsigned char*) d2_InteriorBuilding != building)) {
 		return;
 	}
-	obj = (unsigned char*) d3_FindSceneObject(0, 0x180, 0, "ordner_DETAILS");
+	obj = (unsigned char*) d3_FindObject(0, 0x180, 0, "ordner_DETAILS");
 	if (obj != 0) {
 		if (!io_GameOptions.d3_GfxDetails) {
-			((char (*)(int, unsigned char)) d3_SetSubtreeVisible)((int) obj, 0);
+			((char (*)(int, unsigned char)) d3_SetObjectTreeVisible)((int) obj, 0);
 		}
 		else {
-			((char (*)(int, unsigned char)) d3_SetSubtreeVisible)((int) obj, 1);
+			((char (*)(int, unsigned char)) d3_SetObjectTreeVisible)((int) obj, 1);
 		}
 	}
 	ch_RenderSceneId = *(int*) (building + 1);
@@ -5383,18 +5381,18 @@ void d3_SetupInteriorScene(Player_d3_SetupInteriorScene* p, void* unit)
 	if (unit == 0) {
 		unit = gm_ff_Objekt(p->home, 2, 6, 0, 0xfd);
 	}
-	c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF");
+	c = (Contact*) d3_FindObject(0, 0xa0, 0, "contact_EINKAUF");
 	if (c == 0) {
-		c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_METALL");
+		c = (Contact*) d3_FindObject(0, 0xa0, 0, "contact_EINKAUF_METALL");
 	}
 	if (c == 0) {
-		c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_SKRIPTE");
+		c = (Contact*) d3_FindObject(0, 0xa0, 0, "contact_EINKAUF_SKRIPTE");
 	}
 	if (c == 0) {
-		c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_HOLZ");
+		c = (Contact*) d3_FindObject(0, 0xa0, 0, "contact_EINKAUF_HOLZ");
 	}
 	if (c == 0) {
-		c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_STEIN");
+		c = (Contact*) d3_FindObject(0, 0xa0, 0, "contact_EINKAUF_STEIN");
 	}
 	if (c != 0) {
 		if (p->slot == gm_LocalPlayerSlot) {
@@ -5416,7 +5414,7 @@ void d3_SetupInteriorScene(Player_d3_SetupInteriorScene* p, void* unit)
 	}
 	d3_UpdateSceneDetailLevel((char*) d3_CurrentFloor, 0);
 	d3_UpdateTerrainSeasonTextures();
-	d3_PrecacheAllSceneTextures(0);
+	d3_PrecacheTextures(0);
 	d3_ApplySceneLightingPreset();
 }
 
@@ -5680,9 +5678,9 @@ void d3_ResetWorldSceneState(void)
 	d3_FogDistanceScale = 1.0f - (unsigned char) (*(int*) (&io_GameOptions.d3_FogDensitySetting)) * 0.01f;
 	d3_UpdateDaylightPhase(&(*(char*) &gm_ClockTimestampNow));
 	if (d3_SceneContextSwitched != 0) {
-		d3_PrecacheAllSceneTextures(0);
+		d3_PrecacheTextures(0);
 	}
 	else {
-		d3_PrecacheAllSceneTextures(1);
+		d3_PrecacheTextures(1);
 	}
 }

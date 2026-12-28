@@ -327,7 +327,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "init_AllocateGebaeudeSceneSlot",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_InflateUniverse",
         "plt_UpdatePlantStages",
         "d3_DeflateUniverse",

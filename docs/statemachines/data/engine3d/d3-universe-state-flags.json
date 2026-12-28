@@ -37,14 +37,14 @@
       "basis": "source"
     },
     {
-      "function": "d3_ClearSceneState",
+      "function": "d3_KickScene",
       "module": "GOLDTL",
       "va": "0x00442e30",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_DisposeSceneContext",
+      "function": "d3_DeleteUniverse",
       "module": "GOLDTL",
       "va": "0x004437a0",
       "status": "RELOC",
@@ -85,7 +85,7 @@
     {
       "id": "clear",
       "label": "scene cleared",
-      "doc": "d3_ClearSceneState or d3_DisposeSceneContext zero the flags."
+      "doc": "d3_KickScene or d3_DeleteUniverse zero the flags."
     }
   ],
   "initial": "s0",
@@ -165,8 +165,8 @@
       "actions": [
         "f = 0"
       ],
-      "doc": "Also d3_DisposeSceneContext:59.",
-      "src": "d3_ClearSceneState:106"
+      "doc": "Also d3_DeleteUniverse:59.",
+      "src": "d3_KickScene:106"
     },
     {
       "from": "route",
@@ -198,7 +198,7 @@
     }
   ],
   "notes": [
-    "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext:42,182).",
+    "The value is saved per context at slot +0x3d8 and restored by d3_SelectUniverse (d3_SelectUniverse:42,182).",
     "Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.",
     "d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence."
   ]

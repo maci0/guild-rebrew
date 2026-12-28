@@ -52,9 +52,9 @@ stateDiagram-v2
 | 0 | any state | call |  | Build file name | A plant needs its 3D object: after planting, after a round update, or when a worker claims or releases it. The growth stage is divided by the plant's stage divisor to pick one of the model files, never below model 1. | `model_stage = max(1, stage / divisor)` |  | `0x004bcf50` |
 | 1 | Build file name | automatic | `mode == 0` | Load object | "%svegetation/*pfl_%s_0%i.ogr" | `fall = 0` |  | `0x004bcf6d` |
 | 2 | Build file name | automatic |  | Load object | "%svegetation/*pfl_%s_0%i_FALL.ogr" | `fall = 1` |  | `0x004bcf8a` |
-| 3 | Load object | automatic | `!load_ok` | Load failed | The model file is missing or broken. The player gets an error message and the plant stays invisible. |  | `d3_LoadObjectFile` `err_Inform` | `0x004bcfbf` |
-| 4 | Load object | automatic | `!floor` | Loaded, not placed | The model loaded but no building floor is active, so the plant object is not moved to its cell. |  | `d3_LoadObjectFile` | `0x004bd037` |
-| 5 | Load object | automatic |  | Loaded and placed | The model loaded, is placed on its garden cell at floor height and becomes clickable (pick mask 1). |  | `d3_LoadObjectFile` `d3_SetObjectPosition` | `0x004bd12f` |
+| 3 | Load object | automatic | `!load_ok` | Load failed | The model file is missing or broken. The player gets an error message and the plant stays invisible. |  | `d3_LoadObjectGroup` `err_Inform` | `0x004bcfbf` |
+| 4 | Load object | automatic | `!floor` | Loaded, not placed | The model loaded but no building floor is active, so the plant object is not moved to its cell. |  | `d3_LoadObjectGroup` | `0x004bd037` |
+| 5 | Load object | automatic |  | Loaded and placed | The model loaded, is placed on its garden cell at floor height and becomes clickable (pick mask 1). |  | `d3_LoadObjectGroup` `d3_SetObjectPosition` | `0x004bd12f` |
 
 ## Events
 

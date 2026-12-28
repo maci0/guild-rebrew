@@ -231,7 +231,7 @@
         "d3snd_PlayOnce",
         "d3snd_QueueSound",
         "he_MessageBoxQuickjump",
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "evt_OpenScript",
         "evt_RunScriptWithCommandline",
         "gm_AddTime",
@@ -280,7 +280,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_FindNearestBuildingByKind",
         "gm_LookupEntityRecordById",
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "vCmp",
         "ch_StartMovement"
       ],
@@ -302,7 +302,7 @@
         "d3snd_QueueSound",
         "gm_AddTime",
         "gm_LookupEntityRecordById",
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "vCmp",
         "ch_StartMovement"
       ],
@@ -324,7 +324,7 @@
         "d3snd_QueueSound",
         "gm_AddTime",
         "gm_LookupEntityRecordById",
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "vCmp",
         "ch_StartMovement",
         "cm_SendSetHE"

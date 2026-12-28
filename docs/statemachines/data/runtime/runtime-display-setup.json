@@ -212,7 +212,7 @@
       "to": "engine",
       "calls": [
         "d3_Init",
-        "d3_CreateSceneCameras",
+        "d3_temp_init",
         "ShowCursor"
       ],
       "doc": "The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own.",

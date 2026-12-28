@@ -378,7 +378,7 @@
       "event": "advance",
       "calls": [
         "cut_SpawnCombatActor",
-        "SelectTextureSet"
+        "d3_SelectTextureSet"
       ],
       "src": "0x004d2608",
       "doc": "No cart bookkeeping is needed."
@@ -389,7 +389,7 @@
       "event": "advance",
       "calls": [
         "cut_SpawnCombatActor",
-        "SelectTextureSet"
+        "d3_SelectTextureSet"
       ],
       "src": "0x004d2604",
       "doc": "All queued commands are confirmed."
@@ -400,16 +400,16 @@
       "event": "advance",
       "calls": [
         "d3_EnumObjectsUniverseNoUserData",
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3_SetObjectVisible",
         "gm_ShuffleBytes",
         "gm_ff_Objekt",
         "gm_FindRecordById",
         "gm_fn_Objekt",
         "d3r_World",
-        "d3_LoadObjectFile",
+        "d3_LoadObjectGroup",
         "d3_SetObjectPosition",
-        "d3_SetSubtreeVisible"
+        "d3_SetObjectTreeVisible"
       ],
       "src": "0x004d270b",
       "doc": "The units standing in the arena scene are collected into ch_ContextCharacters."

@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-debug-camera-hotkeys.json`](../../data/engine3
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md)
 
-d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.
+HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-debug-camera-hotkeys)
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | d3_HandleDebugCameraHotkeys() | The debug key check runs with the last keyboard scancode. |
+| `frame` | HandleKeys() | The debug key check runs with the last keyboard scancode. |
 
 ## Variables
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_HandleDebugCameraHotkeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
+| `HandleKeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
 
 ## Sub-machines
 

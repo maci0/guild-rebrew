@@ -317,7 +317,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 void he_NotifyOfficeAction(void* setter, void* recipient);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int packet);
-int d3_SelectSceneContext(int, int);
+int d3_SelectUniverse(int, int);
 int d3r_World(char*, char*, int*);
 void lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, int*);
@@ -4338,7 +4338,7 @@ void amt_calc_zuenfte(unsigned int kind)
 			t = gm_StartFilteredEntitySearch(1, 5, sel);
 			if (t == 0) {
 				found = (unsigned int) d3_CurrentContextIndex;
-				d3_SelectSceneContext(0, 1);
+				d3_SelectUniverse(0, 1);
 #if defined(REBREW_GOLD)
 				rowbase = (char*) &((BUILDING_PROTOTYPE*) ((char*) gm_QueryBaseRegistry.lpGebaeudePROT))[row];
 #else
@@ -4360,7 +4360,7 @@ void amt_calc_zuenfte(unsigned int kind)
 				if (rec != 0) {
 					d3r_World(rec, rec + 0x4c, (int*) info.position);
 					d3_ComputeObjectYawToTarget(rotation, (int) rec);
-					d3_SelectSceneContext((int) found, 1);
+					d3_SelectUniverse((int) found, 1);
 					strcpy((char*) cand, "gb_");
 					strcat((char*) cand, rowbase + 1);
 					strupr((char*) cand + 2);

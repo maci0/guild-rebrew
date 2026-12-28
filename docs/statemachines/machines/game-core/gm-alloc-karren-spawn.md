@@ -64,10 +64,10 @@ stateDiagram-v2
 | 2 | Walk up to building | step |  | Alloc load object 0x1dd | The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1. |  | `gm_ResolveEntityById` | `gm_AllocObjekt:160` |
 | 3 | Alloc load object 0x1dd | step | `is_client` | Select building scene | The cart gets its load space. Small, medium and large carts get capacity 1, 2 or 3. The client then builds the visible cart. | `load_amount = type - 0x133` | `gm_AllocObjekt` | `gm_AllocObjekt:186` |
 | 4 | Alloc load object 0x1dd | step | `!is_client` | Break | The cart gets its load space. Servers have no scene, so they are done. | `load_amount = type - 0x133` | `gm_AllocObjekt` | `gm_AllocObjekt:186` |
-| 5 | Select building scene | step |  | Create puller character | The client switches to the scene the cart will appear in: the building's interior or the town. |  | `gm_StartFilteredEntitySearch` `gm_CheckEntityType` `init_AllocateGebaeudeSceneSlot` `d3_SelectSceneContext` | `0x005032db` |
-| 6 | Create puller character | step |  | Create cart model | The puller appears at the building's transporter spot: a random worker type for hand carts, a horse for the large cart. |  | `d3_FindSceneObject` `d3r_World` `gm_RandomMod` `ch_Load` `ch_AniPreload` `d3_BindEntitySceneObject` | `0x00503337` |
-| 7 | Create cart model | step |  | Set visibility and location | The cart model matching the size is attached to the puller and coloured in the owner's dynasty colour. |  | `d3_CreateSceneModelObject` `ch_AttachTransport` `SelectTextureSet` `d3_BindEntitySceneObject` | `0x0050341a` |
-| 8 | Set visibility and location | step |  | Break | A cart inside a normal building is hidden until it leaves. The previous scene is restored. | `visible = !in_building \|\| indoor_type` | `gm_CheckEntityType` `ch_SetVisible` `d3_SelectSceneContext` | `0x00503532` |
+| 5 | Select building scene | step |  | Create puller character | The client switches to the scene the cart will appear in: the building's interior or the town. |  | `gm_StartFilteredEntitySearch` `gm_CheckEntityType` `init_AllocateGebaeudeSceneSlot` `d3_SelectUniverse` | `0x005032db` |
+| 6 | Create puller character | step |  | Create cart model | The puller appears at the building's transporter spot: a random worker type for hand carts, a horse for the large cart. |  | `d3_FindObject` `d3r_World` `gm_RandomMod` `ch_Load` `ch_AniPreload` `d3_BindEntitySceneObject` | `0x00503337` |
+| 7 | Create cart model | step |  | Set visibility and location | The cart model matching the size is attached to the puller and coloured in the owner's dynasty colour. |  | `d3_CreateObject` `ch_AttachTransport` `d3_SelectTextureSet` `d3_BindEntitySceneObject` | `0x0050341a` |
+| 8 | Set visibility and location | step |  | Break | A cart inside a normal building is hidden until it leaves. The previous scene is restored. | `visible = !in_building \|\| indoor_type` | `gm_CheckEntityType` `ch_SetVisible` `d3_SelectUniverse` | `0x00503532` |
 
 ## Events
 
@@ -97,4 +97,4 @@ stateDiagram-v2
 ## Notes
 
 - The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at gm_AllocObjekt:193-288. The exact flag bits set on the cart model (gm_AllocObjekt:248-254, different for GOLD) were not rechecked against the bytes.
-- GOLD uses d3_FindSceneObject and d3_CreateSceneModelObject and binds through a raw function address (the OBJ_ macros above gm_AllocKarren).
+- GOLD uses d3_FindObject and d3_CreateObject and binds through a raw function address (the OBJ_ macros above gm_AllocKarren).

@@ -5,11 +5,11 @@
   "parent": "map-engine3d-camera",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.",
+  "summary": "HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.",
   "stateVar": "d3_DebugHotkeyLastScancode",
   "sources": [
     {
-      "function": "d3_HandleDebugCameraHotkeys",
+      "function": "HandleKeys",
       "module": "GOLDTL",
       "va": "0x00448b10",
       "status": "RELOC",
@@ -71,7 +71,7 @@
   "events": [
     {
       "id": "frame",
-      "label": "d3_HandleDebugCameraHotkeys()",
+      "label": "HandleKeys()",
       "doc": "The debug key check runs with the last keyboard scancode."
     }
   ],

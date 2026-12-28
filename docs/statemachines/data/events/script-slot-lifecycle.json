@@ -373,7 +373,7 @@
       "to": "exiting",
       "event": "tick",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "evt_ParseLine"
       ],
       "doc": "The exit function keeps running. A script in this state is stepped even when its scene is not active; the scene context is switched for the step and restored after it.",

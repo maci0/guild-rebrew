@@ -88,7 +88,7 @@
       "event": "set",
       "guard": "mode == 0",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "ch_LeaveLowPolyUnchanged",
         "ch_Updatelowpoly"
       ],
@@ -101,7 +101,7 @@
       "event": "set",
       "guard": "mode == 1",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "ch_LeaveLowPolyUnchanged",
         "ch_Updatelowpoly"
       ],
@@ -114,9 +114,9 @@
       "event": "set",
       "guard": "mode == 2",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3t_KillAllAnimations",
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed.",
       "src": "ch_SetCharacterDetail:13"

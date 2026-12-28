@@ -78,11 +78,11 @@ stateDiagram-v2
 | 0 | Before the scene | start |  | Deathbed | The scene opens with music and a blue sky. |  | `cut_StartSceneCutscene` `d3_InitSkyLayer` | `0x004e2c19` |
 | 1 | Deathbed | step |  | Last words | The speaker begins. |  | `d3snd_QueueSoundIfAllowed` | `0x004e2c72` |
 | 2 | Last words | step |  | Fog rises | The last words are spoken. |  |  | `0x004e2cef` |
-| 3 | Fog rises | step |  | Silence in the fog | The picture has vanished in the fog. |  | `d3_InterpolateSceneFog` | `0x004e2db4` |
+| 3 | Fog rises | step |  | Silence in the fog | The picture has vanished in the fog. |  | `d3_SetFogSet` | `0x004e2db4` |
 | 4 | Silence in the fog | step |  | Bell tolls | The silence ends. |  | `sb_PlayByName` | `0x004e2dda` |
 | 5 | Deathbed | right-click |  | Bell tolls | The player skips the scene. |  | `sb_PlayByName` | `0x004e2c62` |
 | 6 | Last words | right-click |  | Bell tolls | The player skips the scene. |  | `sb_PlayByName` | `0x004e2cf1` |
-| 7 | Fog rises | right-click |  | Silence in the fog | The player cuts the rising fog short. |  | `d3_InterpolateSceneFog` | `0x004e2d13` |
+| 7 | Fog rises | right-click |  | Silence in the fog | The player cuts the rising fog short. |  | `d3_SetFogSet` | `0x004e2d13` |
 | 8 | Silence in the fog | right-click |  | Bell tolls | The player cuts the silence short. |  | `sb_PlayByName` | `0x004e2dc2` |
 | 9 | Bell tolls | automatic | `heir && second_chance` | Second chance? | There is an heir, but the dead person could also return. |  | `gm_CountChildren` `d2_ShowMessageBox` | `0x004e2e2a` |
 | 10 | Bell tolls | automatic | `heir` | Family tree | There is an heir and no way back. |  | `gm_CountChildren` `d2_RunStammbaumDialog` | `0x004e2e5e` |

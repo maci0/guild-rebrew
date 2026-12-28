@@ -69792,11 +69792,11 @@ kind = "FUNCTION"
 ["GOLD.0x00446e10"]
 size = 280
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CreateSceneModelObject"
-symbol = "_d3_CreateSceneModelObject"
+name = "d3_CreateObject"
+symbol = "_d3_CreateObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneModelObject.c"
@@ -69898,11 +69898,11 @@ updated_by = "test"
 ["GOLD.0x00446f30"]
 size = 601
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "SelectTextureSet"
-symbol = "_SelectTextureSet"
+name = "d3_SelectTextureSet"
+symbol = "_d3_SelectTextureSet"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/SelectTextureSet.c"
@@ -70005,12 +70005,12 @@ updated_by = "test"
 size = 32
 status = "RELOC"
 note = "Inferred d3_DestroyObject name and d3_object.c placement from scene-object unlink/dispose semantics; no wrapper name/path string. Shared char(D3_OBJECT*) contract; both complete 32-byte native bodies and four shifted-callee controls pass. TL calls43a0a0/4398d0; Gold43d0e0/43c7a0. Disposal provider bodies differ (450/637) and remain separate. Header/layouts and 31 target/source contexts checked; caller proof does not verify full client images. See docs/naming_conventions.md and .scratch/goal39/wrapper-native-proof.json."
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_DestroyObject"
+symbol = "_d3_KillObject"
 kind = "FUNCTION"
-name = "d3_DestroyObject"
+name = "d3_KillObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_object.c"
 
@@ -70091,12 +70091,12 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00447260"]
 size = 147
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_SetSubObjectVisibleCallback"
+symbol = "_SetTreeVisibleHelper"
 kind = "FUNCTION"
-name = "d3_SetSubObjectVisibleCallback"
+name = "SetTreeVisibleHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c"
 
@@ -70137,11 +70137,11 @@ updated_by = "test"
 ["GOLD.0x00447300"]
 size = 51
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_SetSubtreeVisible"
-symbol = "_d3_SetSubtreeVisible"
+name = "d3_SetObjectTreeVisible"
+symbol = "_d3_SetObjectTreeVisible"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubtreeVisible.c"
@@ -70236,11 +70236,11 @@ kind = "FUNCTION"
 ["GOLD.0x00447340"]
 size = 163
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ReplaceObjectModel"
-symbol = "_d3_ReplaceObjectModel"
+name = "d3_ReplaceObject"
+symbol = "_d3_ReplaceObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReplaceObjectModel.c"
@@ -70341,11 +70341,11 @@ kind = "FUNCTION"
 ["GOLD.0x004473f0"]
 size = 502
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:04:00+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ClearSceneState"
-symbol = "_d3_ClearSceneState"
+name = "d3_KickScene"
+symbol = "_d3_KickScene"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearSceneState.c"
@@ -70453,11 +70453,11 @@ updated_by = "test"
 ["GOLD.0x004475f0"]
 size = 514
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:04:36+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InitializeSceneLevel"
-symbol = "_d3_InitializeSceneLevel"
+name = "d3_InitUniverse"
+symbol = "_d3_InitUniverse"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InitializeSceneLevel.c"
@@ -70665,11 +70665,11 @@ updated_by = "test"
 ["GOLD.0x00447800"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PrecacheObjectTextures"
-symbol = "_d3_PrecacheObjectTextures"
+name = "PrecacheTextureEnumHelper"
+symbol = "_PrecacheTextureEnumHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PrecacheObjectTextures.c"
@@ -70764,11 +70764,11 @@ kind = "FUNCTION"
 ["GOLD.0x00447860"]
 size = 113
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_PrecacheAllSceneTextures"
-name = "d3_PrecacheAllSceneTextures"
+symbol = "_d3_PrecacheTextures"
+name = "d3_PrecacheTextures"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c"
@@ -70804,11 +70804,11 @@ updated_by = "test"
 ["GOLD.0x004478e0"]
 size = 1400
 status = "RELOC"
-updated_by = "blocker"
-updated_at = "2026-12-24T19:45:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:05:24+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_SelectSceneContext"
-symbol = "_d3_SelectSceneContext"
+name = "d3_SelectUniverse"
+symbol = "_d3_SelectUniverse"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SelectSceneContext.c"
@@ -70916,11 +70916,11 @@ updated_by = "test"
 ["GOLD.0x00447e60"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:45:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_DisposeSceneContext"
-symbol = "_d3_DisposeSceneContext"
+name = "d3_DeleteUniverse"
+symbol = "_d3_DeleteUniverse"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
@@ -71121,11 +71121,11 @@ kind = "FUNCTION"
 ["GOLD.0x00447fd0"]
 size = 516
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:45:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_MoveObjectToScene"
-symbol = "_d3_MoveObjectToScene"
+name = "d3_MoveObject2Universe"
+symbol = "_d3_MoveObject2Universe"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
@@ -71221,11 +71221,11 @@ kind = "FUNCTION"
 ["GOLD.0x004481e0"]
 size = 18
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:45:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ReleaseSceneResource"
-symbol = "_d3_ReleaseSceneResource"
+name = "d3_DoneTransparency"
+symbol = "_d3_DoneTransparency"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResource.c"
@@ -71320,11 +71320,11 @@ kind = "FUNCTION"
 ["GOLD.0x00448200"]
 size = 102
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:44:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CreateSceneResource"
-symbol = "_d3_CreateSceneResource"
+name = "d3_InitTransparency"
+symbol = "_d3_InitTransparency"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneResource.c"
@@ -71431,11 +71431,11 @@ kind = "FUNCTION"
 ["GOLD.0x00448270"]
 size = 711
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:44:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:05:52+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_DrawRotatedTextureQuad"
-symbol = "_d3_DrawRotatedTextureQuad"
+name = "d3_Transparency"
+symbol = "_d3_Transparency"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneResource.c"
@@ -71537,12 +71537,12 @@ updated_by = "test"
 ["GOLD.0x00448540"]
 size = 238
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_PickClosestObjectCallback"
+symbol = "_GetObjectDistanceHelper"
 kind = "FUNCTION"
-name = "d3_PickClosestObjectCallback"
+name = "GetObjectDistanceHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickClosestObjectCallback.c"
 
@@ -71571,12 +71571,12 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00448630"]
 size = 164
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_FindSceneObjectAtScreenPoint"
+symbol = "_d3_GetObject"
 kind = "FUNCTION"
-name = "d3_FindSceneObjectAtScreenPoint"
+name = "d3_GetObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindSceneObjectAtScreenPoint.c"
 
@@ -71605,11 +71605,11 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x004486e0"]
 size = 547
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_GetObjectScreenRect"
-symbol = "_d3_GetObjectScreenRect"
+name = "d3_GetRect"
+symbol = "_d3_GetRect"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectScreenRect.c"
@@ -71711,11 +71711,11 @@ updated_by = "test"
 ["GOLD.0x00448910"]
 size = 310
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CreateSceneCameras"
-symbol = "_d3_CreateSceneCameras"
+name = "d3_temp_init"
+symbol = "_d3_temp_init"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneCameras.c"
@@ -71852,11 +71852,11 @@ updated_by = "test"
 ["GOLD.0x00448a50"]
 size = 110
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_RenderDefaultFrame"
-symbol = "_d3_RenderDefaultFrame"
+name = "d3_Update"
+symbol = "_d3_Update"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RenderDefaultFrame.c"
@@ -71964,11 +71964,11 @@ updated_by = "test"
 ["GOLD.0x00448ac0"]
 size = 347
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ComputeYawToTarget"
-symbol = "_d3_ComputeYawToTarget"
+name = "d3_GetYRotationAngle"
+symbol = "_d3_GetYRotationAngle"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeYawToTarget.c"
@@ -72076,11 +72076,11 @@ updated_by = "test"
 ["GOLD.0x00448c20"]
 size = 573
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CollectPolyScreenCorners"
-symbol = "_d3_CollectPolyScreenCorners"
+name = "FindTextureBBox"
+symbol = "_FindTextureBBox"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectPolyScreenCorners.c"
@@ -72182,11 +72182,11 @@ updated_by = "test"
 ["GOLD.0x00448e60"]
 size = 1923
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PickObjectSurfaceUV"
-symbol = "_d3_PickObjectSurfaceUV"
+name = "d3_GetTextureCoords"
+symbol = "_d3_GetTextureCoords"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickObjectSurfaceUV.c"
@@ -72288,12 +72288,12 @@ updated_by = "test"
 ["GOLD.0x004495f0"]
 size = 156
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_MatchSceneObjectCallback"
+symbol = "_FindObjHelper"
 kind = "FUNCTION"
-name = "d3_MatchSceneObjectCallback"
+name = "FindObjHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 
@@ -72322,11 +72322,11 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00449690"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObject"
-symbol = "_d3_FindSceneObject"
+name = "d3_FindObject"
+symbol = "_d3_FindObject"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_lookup.c"
@@ -72422,12 +72422,12 @@ kind = "FUNCTION"
 ["GOLD.0x00449710"]
 size = 81
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObjectMatchCallback"
+name = "FindObjHelperInSensitive"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectMatchCallback"
+symbol = "_FindObjHelperInSensitive"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_find.c"
 
@@ -72456,12 +72456,12 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00449770"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_FindSceneObjectByPtrOrName"
+symbol = "_d3_FindObjectInSensitive"
 kind = "FUNCTION"
-name = "d3_FindSceneObjectByPtrOrName"
+name = "d3_FindObjectInSensitive"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_find.c"
 
@@ -72502,12 +72502,12 @@ updated_by = "test"
 ["GOLD.0x004497f0"]
 size = 304
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_TransformWorldToParent"
+symbol = "_d3_Object2World"
 kind = "FUNCTION"
-name = "d3_TransformWorldToParent"
+name = "d3_Object2World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformWorldToParent.c"
 
@@ -72536,12 +72536,12 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00449920"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_ApplyWorldTransformToObject"
+symbol = "_d3_MoveObject2World"
 kind = "FUNCTION"
-name = "d3_ApplyWorldTransformToObject"
+name = "d3_MoveObject2World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyWorldTransformToObject.c"
 
@@ -72570,11 +72570,11 @@ measured_at = "2026-12-27T14:12:22+00:00"
 ["GOLD.0x00449960"]
 size = 446
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ReparentObject"
-symbol = "_d3_ReparentObject"
+name = "d3_MoveObject2Object"
+symbol = "_d3_MoveObject2Object"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReparentObject.c"
@@ -72676,11 +72676,11 @@ updated_by = "test"
 ["GOLD.0x00449b20"]
 size = 599
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateObjectKeyframe"
-symbol = "_d3_InterpolateObjectKeyframe"
+name = "d3_SetObjectLightSet"
+symbol = "_d3_SetObjectLightSet"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateObjectKeyframe.c"
@@ -72788,11 +72788,11 @@ updated_by = "test"
 ["GOLD.0x00449d80"]
 size = 25
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ScaleNodeIntensityCallback"
-symbol = "_d3_ScaleNodeIntensityCallback"
+name = "SetPLightScaleHelper"
+symbol = "_SetPLightScaleHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScaleNodeIntensityCallback.c"
@@ -72887,11 +72887,11 @@ kind = "FUNCTION"
 ["GOLD.0x00449da0"]
 size = 57
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateObjectSlotCallback"
-symbol = "_d3_InterpolateObjectSlotCallback"
+name = "SetLightSetHelper"
+symbol = "_SetLightSetHelper"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateObjectSlotCallback.c"
@@ -72986,11 +72986,11 @@ kind = "FUNCTION"
 ["GOLD.0x00449de0"]
 size = 898
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_BlendSceneLightingPreset"
-symbol = "_d3_BlendSceneLightingPreset"
+name = "d3_SetLightSet"
+symbol = "_d3_SetLightSet"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BlendSceneLightingPreset.c"
@@ -73098,11 +73098,11 @@ updated_by = "test"
 ["GOLD.0x0044a170"]
 size = 324
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateSceneFog"
-symbol = "_d3_InterpolateSceneFog"
+name = "d3_SetFogSet"
+symbol = "_d3_SetFogSet"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateSceneFog.c"
@@ -73315,11 +73315,11 @@ updated_by = "test"
 ["GOLD.0x0044a770"]
 size = 612
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface_io.c"
-symbol = "_d3_SaveFloor"
-name = "d3_SaveFloor"
+symbol = "_wr_floor"
+name = "wr_floor"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SaveFloor.c"
@@ -73715,11 +73715,11 @@ updated_by = "test"
 size = 1330
 status = "RELOC"
 note = "Goal72 Inferred terrain reader: two arguments, terrain-pointer/NULL result, borrowed stream remains open; allocations and cleanup order reviewed. Original identifier unknown. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "rehome"
-updated_at = "2026-12-26T16:17:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:06:13+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-name = "d3_int_io_LoadFloor"
-symbol = "_d3_int_io_LoadFloor"
+name = "rd_floor"
+symbol = "_rd_floor"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_interface_io.c"
@@ -73950,11 +73950,11 @@ updated_by = "verify"
 ["GOLD.0x0044c3f0"]
 size = 288
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T16:17:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-name = "d3_LoadObjectFile"
-symbol = "_d3_LoadObjectFile"
+name = "d3_LoadObjectGroup"
+symbol = "_d3_LoadObjectGroup"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_interface_io.c"
@@ -403515,12 +403515,12 @@ kind = "FUNCTION"
 ["GOLDDE.0x00446e10"]
 size = 280
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CreateSceneModelObject"
+name = "d3_CreateObject"
 kind = "FUNCTION"
-symbol = "_d3_CreateSceneModelObject"
+symbol = "_d3_CreateObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneModelObject.c"
 
@@ -403549,12 +403549,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00446f30"]
 size = 601
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "SelectTextureSet"
+name = "d3_SelectTextureSet"
 kind = "FUNCTION"
-symbol = "_SelectTextureSet"
+symbol = "_d3_SelectTextureSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/SelectTextureSet.c"
 
@@ -403583,12 +403583,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00447190"]
 size = 32
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_DestroyObject"
+name = "d3_KillObject"
 kind = "FUNCTION"
-symbol = "_d3_DestroyObject"
+symbol = "_d3_KillObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_object.c"
 
@@ -403651,12 +403651,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00447260"]
 size = 147
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_SetSubObjectVisibleCallback"
+name = "SetTreeVisibleHelper"
 kind = "FUNCTION"
-symbol = "_d3_SetSubObjectVisibleCallback"
+symbol = "_SetTreeVisibleHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c"
 
@@ -403685,12 +403685,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00447300"]
 size = 51
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_SetSubtreeVisible"
+name = "d3_SetObjectTreeVisible"
 kind = "FUNCTION"
-symbol = "_d3_SetSubtreeVisible"
+symbol = "_d3_SetObjectTreeVisible"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubtreeVisible.c"
 
@@ -403719,12 +403719,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00447340"]
 size = 163
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ReplaceObjectModel"
+name = "d3_ReplaceObject"
 kind = "FUNCTION"
-symbol = "_d3_ReplaceObjectModel"
+symbol = "_d3_ReplaceObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReplaceObjectModel.c"
 
@@ -403753,12 +403753,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004473f0"]
 size = 502
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:04:00+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ClearSceneState"
+name = "d3_KickScene"
 kind = "FUNCTION"
-symbol = "_d3_ClearSceneState"
+symbol = "_d3_KickScene"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearSceneState.c"
 
@@ -403793,12 +403793,12 @@ updated_by = "test"
 ["GOLDDE.0x004475f0"]
 size = 514
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:04:36+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InitializeSceneLevel"
+name = "d3_InitUniverse"
 kind = "FUNCTION"
-symbol = "_d3_InitializeSceneLevel"
+symbol = "_d3_InitUniverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InitializeSceneLevel.c"
 
@@ -403839,12 +403839,12 @@ updated_by = "test"
 ["GOLDDE.0x00447800"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PrecacheObjectTextures"
+name = "PrecacheTextureEnumHelper"
 kind = "FUNCTION"
-symbol = "_d3_PrecacheObjectTextures"
+symbol = "_PrecacheTextureEnumHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PrecacheObjectTextures.c"
 
@@ -403873,12 +403873,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00447860"]
 size = 113
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PrecacheAllSceneTextures"
+name = "d3_PrecacheTextures"
 kind = "FUNCTION"
-symbol = "_d3_PrecacheAllSceneTextures"
+symbol = "_d3_PrecacheTextures"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c"
 
@@ -403907,12 +403907,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004478e0"]
 size = 1400
 status = "RELOC"
-updated_by = "blocker"
-updated_at = "2026-12-24T19:45:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:05:24+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_SelectSceneContext"
+name = "d3_SelectUniverse"
 kind = "FUNCTION"
-symbol = "_d3_SelectSceneContext"
+symbol = "_d3_SelectUniverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 
@@ -403947,12 +403947,12 @@ updated_by = "test"
 ["GOLDDE.0x00447e60"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:45:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_DisposeSceneContext"
+name = "d3_DeleteUniverse"
 kind = "FUNCTION"
-symbol = "_d3_DisposeSceneContext"
+symbol = "_d3_DeleteUniverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
 
@@ -404015,12 +404015,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00447fd0"]
 size = 516
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:45:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_MoveObjectToScene"
+name = "d3_MoveObject2Universe"
 kind = "FUNCTION"
-symbol = "_d3_MoveObjectToScene"
+symbol = "_d3_MoveObject2Universe"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
 
@@ -404049,12 +404049,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004481e0"]
 size = 18
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:45:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ReleaseSceneResource"
+name = "d3_DoneTransparency"
 kind = "FUNCTION"
-symbol = "_d3_ReleaseSceneResource"
+symbol = "_d3_DoneTransparency"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResource.c"
 
@@ -404083,12 +404083,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00448200"]
 size = 102
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:44:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CreateSceneResource"
+name = "d3_InitTransparency"
 kind = "FUNCTION"
-symbol = "_d3_CreateSceneResource"
+symbol = "_d3_InitTransparency"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneResource.c"
 
@@ -404117,12 +404117,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00448270"]
 size = 711
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:44:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:05:52+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_DrawRotatedTextureQuad"
+name = "d3_Transparency"
 kind = "FUNCTION"
-symbol = "_d3_DrawRotatedTextureQuad"
+symbol = "_d3_Transparency"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneResource.c"
 
@@ -404157,12 +404157,12 @@ updated_by = "test"
 ["GOLDDE.0x00448540"]
 size = 238
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PickClosestObjectCallback"
+name = "GetObjectDistanceHelper"
 kind = "FUNCTION"
-symbol = "_d3_PickClosestObjectCallback"
+symbol = "_GetObjectDistanceHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickClosestObjectCallback.c"
 
@@ -404191,12 +404191,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00448630"]
 size = 164
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObjectAtScreenPoint"
+name = "d3_GetObject"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectAtScreenPoint"
+symbol = "_d3_GetObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindSceneObjectAtScreenPoint.c"
 
@@ -404225,12 +404225,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004486e0"]
 size = 547
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_GetObjectScreenRect"
+name = "d3_GetRect"
 kind = "FUNCTION"
-symbol = "_d3_GetObjectScreenRect"
+symbol = "_d3_GetRect"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectScreenRect.c"
 
@@ -404265,12 +404265,12 @@ updated_by = "test"
 ["GOLDDE.0x00448910"]
 size = 310
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CreateSceneCameras"
+name = "d3_temp_init"
 kind = "FUNCTION"
-symbol = "_d3_CreateSceneCameras"
+symbol = "_d3_temp_init"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneCameras.c"
 
@@ -404299,12 +404299,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00448a50"]
 size = 110
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_RenderDefaultFrame"
+name = "d3_Update"
 kind = "FUNCTION"
-symbol = "_d3_RenderDefaultFrame"
+symbol = "_d3_Update"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RenderDefaultFrame.c"
 
@@ -404333,12 +404333,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00448ac0"]
 size = 347
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ComputeYawToTarget"
+name = "d3_GetYRotationAngle"
 kind = "FUNCTION"
-symbol = "_d3_ComputeYawToTarget"
+symbol = "_d3_GetYRotationAngle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeYawToTarget.c"
 
@@ -404367,12 +404367,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00448c20"]
 size = 573
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CollectPolyScreenCorners"
+name = "FindTextureBBox"
 kind = "FUNCTION"
-symbol = "_d3_CollectPolyScreenCorners"
+symbol = "_FindTextureBBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectPolyScreenCorners.c"
 
@@ -404407,12 +404407,12 @@ updated_by = "test"
 ["GOLDDE.0x00448e60"]
 size = 1923
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PickObjectSurfaceUV"
+name = "d3_GetTextureCoords"
 kind = "FUNCTION"
-symbol = "_d3_PickObjectSurfaceUV"
+symbol = "_d3_GetTextureCoords"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickObjectSurfaceUV.c"
 
@@ -404447,12 +404447,12 @@ updated_by = "test"
 ["GOLDDE.0x004495f0"]
 size = 156
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_MatchSceneObjectCallback"
+name = "FindObjHelper"
 kind = "FUNCTION"
-symbol = "_d3_MatchSceneObjectCallback"
+symbol = "_FindObjHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 
@@ -404481,12 +404481,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00449690"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObject"
+name = "d3_FindObject"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObject"
+symbol = "_d3_FindObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 
@@ -404515,12 +404515,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00449710"]
 size = 81
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObjectMatchCallback"
+name = "FindObjHelperInSensitive"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectMatchCallback"
+symbol = "_FindObjHelperInSensitive"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_find.c"
 
@@ -404549,12 +404549,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00449770"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObjectByPtrOrName"
+name = "d3_FindObjectInSensitive"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectByPtrOrName"
+symbol = "_d3_FindObjectInSensitive"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_find.c"
 
@@ -404583,12 +404583,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x004497f0"]
 size = 304
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_TransformWorldToParent"
+name = "d3_Object2World"
 kind = "FUNCTION"
-symbol = "_d3_TransformWorldToParent"
+symbol = "_d3_Object2World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformWorldToParent.c"
 
@@ -404617,12 +404617,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00449920"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ApplyWorldTransformToObject"
+name = "d3_MoveObject2World"
 kind = "FUNCTION"
-symbol = "_d3_ApplyWorldTransformToObject"
+symbol = "_d3_MoveObject2World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyWorldTransformToObject.c"
 
@@ -404651,12 +404651,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00449960"]
 size = 446
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ReparentObject"
+name = "d3_MoveObject2Object"
 kind = "FUNCTION"
-symbol = "_d3_ReparentObject"
+symbol = "_d3_MoveObject2Object"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReparentObject.c"
 
@@ -404685,12 +404685,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00449b20"]
 size = 599
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateObjectKeyframe"
+name = "d3_SetObjectLightSet"
 kind = "FUNCTION"
-symbol = "_d3_InterpolateObjectKeyframe"
+symbol = "_d3_SetObjectLightSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateObjectKeyframe.c"
 
@@ -404725,12 +404725,12 @@ updated_by = "test"
 ["GOLDDE.0x00449d80"]
 size = 25
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ScaleNodeIntensityCallback"
+name = "SetPLightScaleHelper"
 kind = "FUNCTION"
-symbol = "_d3_ScaleNodeIntensityCallback"
+symbol = "_SetPLightScaleHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScaleNodeIntensityCallback.c"
 
@@ -404759,12 +404759,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00449da0"]
 size = 57
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateObjectSlotCallback"
+name = "SetLightSetHelper"
 kind = "FUNCTION"
-symbol = "_d3_InterpolateObjectSlotCallback"
+symbol = "_SetLightSetHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateObjectSlotCallback.c"
 
@@ -404793,12 +404793,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x00449de0"]
 size = 898
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_BlendSceneLightingPreset"
+name = "d3_SetLightSet"
 kind = "FUNCTION"
-symbol = "_d3_BlendSceneLightingPreset"
+symbol = "_d3_SetLightSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BlendSceneLightingPreset.c"
 
@@ -404839,12 +404839,12 @@ updated_by = "test"
 ["GOLDDE.0x0044a170"]
 size = 324
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateSceneFog"
+name = "d3_SetFogSet"
 kind = "FUNCTION"
-symbol = "_d3_InterpolateSceneFog"
+symbol = "_d3_SetFogSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateSceneFog.c"
 
@@ -404907,12 +404907,12 @@ measured_at = "2026-12-27T14:14:24+00:00"
 ["GOLDDE.0x0044a770"]
 size = 612
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface_io.c"
-name = "d3_SaveFloor"
+name = "wr_floor"
 kind = "FUNCTION"
-symbol = "_d3_SaveFloor"
+symbol = "_wr_floor"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SaveFloor.c"
 
@@ -405066,12 +405066,12 @@ updated_by = "test"
 ["GOLDDE.0x0044b920"]
 size = 1330
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T16:17:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:06:13+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-name = "d3_int_io_LoadFloor"
+name = "rd_floor"
 kind = "FUNCTION"
-symbol = "_d3_int_io_LoadFloor"
+symbol = "_rd_floor"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_interface_io.c"
 
@@ -405151,12 +405151,12 @@ updated_by = "verify"
 ["GOLDDE.0x0044c3f0"]
 size = 288
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T16:17:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-name = "d3_LoadObjectFile"
+name = "d3_LoadObjectGroup"
 kind = "FUNCTION"
-symbol = "_d3_LoadObjectFile"
+symbol = "_d3_LoadObjectGroup"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_interface_io.c"
 
@@ -564253,11 +564253,11 @@ measured_at = "2026-12-27T14:09:28+00:00"
 size = 106
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-28T06:39:28+00:00"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_engine.c"
-name = "d3_TestObjectFrustum"
+name = "ObjectRemove"
 kind = "FUNCTION"
-symbol = "_d3_TestObjectFrustum"
+symbol = "_ObjectRemove"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -569059,12 +569059,12 @@ kind = "FUNCTION"
 ["GOLDDETL.0x0043ad60"]
 size = 278
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CreateSceneModelObject"
+name = "d3_CreateObject"
 kind = "FUNCTION"
-symbol = "_d3_CreateSceneModelObject"
+symbol = "_d3_CreateObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneModelObject.c"
 
@@ -569093,12 +569093,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043ae80"]
 size = 430
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "SelectTextureSet"
+name = "d3_SelectTextureSet"
 kind = "FUNCTION"
-symbol = "_SelectTextureSet"
+symbol = "_d3_SelectTextureSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/SelectTextureSet.c"
 
@@ -569127,12 +569127,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043b030"]
 size = 32
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_DestroyObject"
+name = "d3_KillObject"
 kind = "FUNCTION"
-symbol = "_d3_DestroyObject"
+symbol = "_d3_KillObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_object.c"
 
@@ -569195,12 +569195,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043b100"]
 size = 147
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_SetSubObjectVisibleCallback"
+name = "SetTreeVisibleHelper"
 kind = "FUNCTION"
-symbol = "_d3_SetSubObjectVisibleCallback"
+symbol = "_SetTreeVisibleHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c"
 
@@ -569229,12 +569229,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043b1a0"]
 size = 51
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_SetSubtreeVisible"
+name = "d3_SetObjectTreeVisible"
 kind = "FUNCTION"
-symbol = "_d3_SetSubtreeVisible"
+symbol = "_d3_SetObjectTreeVisible"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SetSubtreeVisible.c"
 
@@ -569263,12 +569263,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043b1e0"]
 size = 152
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ReplaceObjectModel"
+name = "d3_ReplaceObject"
 kind = "FUNCTION"
-symbol = "_d3_ReplaceObjectModel"
+symbol = "_d3_ReplaceObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReplaceObjectModel.c"
 
@@ -569298,12 +569298,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 size = 497
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:04:00+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ClearSceneState"
+name = "d3_KickScene"
 kind = "FUNCTION"
-symbol = "_d3_ClearSceneState"
+symbol = "_d3_KickScene"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ClearSceneState.c"
 
@@ -569333,12 +569333,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 size = 503
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InitSceneLevel"
+name = "d3_InitUniverse"
 kind = "FUNCTION"
-symbol = "_d3_InitSceneLevel"
+symbol = "_d3_InitUniverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InitSceneLevel.c"
 
@@ -569367,12 +569367,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043b680"]
 size = 62
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PrecacheAllSceneTextures"
+name = "d3_PrecacheTextures"
 kind = "FUNCTION"
-symbol = "_d3_PrecacheAllSceneTextures"
+symbol = "_d3_PrecacheTextures"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c"
 
@@ -569401,12 +569401,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043b6c0"]
 size = 89
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PrecacheObjectTextures"
+name = "PrecacheTextureEnumHelper"
 kind = "FUNCTION"
-symbol = "_d3_PrecacheObjectTextures"
+symbol = "_PrecacheTextureEnumHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PrecacheObjectTextures.c"
 
@@ -569436,12 +569436,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 size = 1223
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:45:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:05:24+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_SelectSceneContext"
+name = "d3_SelectUniverse"
 kind = "FUNCTION"
-symbol = "_d3_SelectSceneContext"
+symbol = "_d3_SelectUniverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 
@@ -569470,12 +569470,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043bbf0"]
 size = 269
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_DisposeSceneContext"
+name = "d3_DeleteUniverse"
 kind = "FUNCTION"
-symbol = "_d3_DisposeSceneContext"
+symbol = "_d3_DeleteUniverse"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
 
@@ -569504,12 +569504,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043bd00"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_TransferObjectSceneCallback"
+name = "DeletePSystemHelper"
 kind = "FUNCTION"
-symbol = "_d3_TransferObjectSceneCallback"
+symbol = "_DeletePSystemHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c"
 
@@ -569538,12 +569538,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043bd50"]
 size = 507
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:46:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_MoveObjectToScene"
+name = "d3_MoveObject2Universe"
 kind = "FUNCTION"
-symbol = "_d3_MoveObjectToScene"
+symbol = "_d3_MoveObject2Universe"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
 
@@ -569572,12 +569572,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043bf50"]
 size = 238
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PickClosestObjectCallback"
+name = "GetObjectDistanceHelper"
 kind = "FUNCTION"
-symbol = "_d3_PickClosestObjectCallback"
+symbol = "_GetObjectDistanceHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickClosestObjectCallback.c"
 
@@ -569606,12 +569606,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043c040"]
 size = 164
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObjectAtScreenPoint"
+name = "d3_GetObject"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectAtScreenPoint"
+symbol = "_d3_GetObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FindSceneObjectAtScreenPoint.c"
 
@@ -569640,12 +569640,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043c0f0"]
 size = 553
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_GetObjectScreenRect"
+name = "d3_GetRect"
 kind = "FUNCTION"
-symbol = "_d3_GetObjectScreenRect"
+symbol = "_d3_GetRect"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_GetObjectScreenRect.c"
 
@@ -569692,12 +569692,12 @@ updated_by = "test"
 ["GOLDDETL.0x0043c320"]
 size = 310
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CreateSceneCameras"
+name = "d3_temp_init"
 kind = "FUNCTION"
-symbol = "_d3_CreateSceneCameras"
+symbol = "_d3_temp_init"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CreateSceneCameras.c"
 
@@ -569726,12 +569726,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043c460"]
 size = 33
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_RenderDefaultFrame"
+name = "d3_Update"
 kind = "FUNCTION"
-symbol = "_d3_RenderDefaultFrame"
+symbol = "_d3_Update"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_RenderDefaultFrame.c"
 
@@ -569760,12 +569760,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043c490"]
 size = 347
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ComputeYawToTarget"
+name = "d3_GetYRotationAngle"
 kind = "FUNCTION"
-symbol = "_d3_ComputeYawToTarget"
+symbol = "_d3_GetYRotationAngle"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ComputeYawToTarget.c"
 
@@ -569806,12 +569806,12 @@ updated_by = "test"
 ["GOLDDETL.0x0043c5f0"]
 size = 1923
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PickObjectSurfaceUV"
+name = "d3_GetTextureCoords"
 kind = "FUNCTION"
-symbol = "_d3_PickObjectSurfaceUV"
+symbol = "_d3_GetTextureCoords"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PickObjectSurfaceUV.c"
 
@@ -569846,12 +569846,12 @@ updated_by = "test"
 ["GOLDDETL.0x0043cd80"]
 size = 1379
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_CollectObjectScreenCorners"
+name = "FindTextureBBox"
 kind = "FUNCTION"
-symbol = "_d3_CollectObjectScreenCorners"
+symbol = "_FindTextureBBox"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_CollectObjectScreenCorners.c"
 
@@ -569886,12 +569886,12 @@ updated_by = "test"
 ["GOLDDETL.0x0043d2f0"]
 size = 156
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_MatchSceneObjectCallback"
+name = "FindObjHelper"
 kind = "FUNCTION"
-symbol = "_d3_MatchSceneObjectCallback"
+symbol = "_FindObjHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 
@@ -569920,12 +569920,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043d390"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObject"
+name = "d3_FindObject"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObject"
+symbol = "_d3_FindObject"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 
@@ -569954,12 +569954,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043d410"]
 size = 81
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObjectMatchCallback"
+name = "FindObjHelperInSensitive"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectMatchCallback"
+symbol = "_FindObjHelperInSensitive"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_find.c"
 
@@ -569988,12 +569988,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043d470"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObjectByPtrOrName"
+name = "d3_FindObjectInSensitive"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectByPtrOrName"
+symbol = "_d3_FindObjectInSensitive"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_find.c"
 
@@ -570022,12 +570022,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043d4f0"]
 size = 309
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_TransformWorldToParent"
+name = "d3_Object2World"
 kind = "FUNCTION"
-symbol = "_d3_TransformWorldToParent"
+symbol = "_d3_Object2World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_TransformWorldToParent.c"
 
@@ -570056,12 +570056,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043d630"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ApplyWorldTransformToObject"
+name = "d3_MoveObject2World"
 kind = "FUNCTION"
-symbol = "_d3_ApplyWorldTransformToObject"
+symbol = "_d3_MoveObject2World"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ApplyWorldTransformToObject.c"
 
@@ -570090,12 +570090,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043d670"]
 size = 446
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ReparentObject"
+name = "d3_MoveObject2Object"
 kind = "FUNCTION"
-symbol = "_d3_ReparentObject"
+symbol = "_d3_MoveObject2Object"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReparentObject.c"
 
@@ -570124,12 +570124,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043d830"]
 size = 599
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateObjectKeyframe"
+name = "d3_SetObjectLightSet"
 kind = "FUNCTION"
-symbol = "_d3_InterpolateObjectKeyframe"
+symbol = "_d3_SetObjectLightSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateObjectKeyframe.c"
 
@@ -570170,12 +570170,12 @@ updated_by = "test"
 ["GOLDDETL.0x0043da90"]
 size = 25
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_ScaleNodeIntensityCallback"
+name = "SetPLightScaleHelper"
 kind = "FUNCTION"
-symbol = "_d3_ScaleNodeIntensityCallback"
+symbol = "_SetPLightScaleHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScaleNodeIntensityCallback.c"
 
@@ -570204,12 +570204,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043dab0"]
 size = 57
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateObjectSlotCallback"
+name = "SetLightSetHelper"
 kind = "FUNCTION"
-symbol = "_d3_InterpolateObjectSlotCallback"
+symbol = "_SetLightSetHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateObjectSlotCallback.c"
 
@@ -570238,12 +570238,12 @@ measured_at = "2026-12-27T14:09:29+00:00"
 ["GOLDDETL.0x0043daf0"]
 size = 849
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_BlendSceneLightingPreset"
+name = "d3_SetLightSet"
 kind = "FUNCTION"
-symbol = "_d3_BlendSceneLightingPreset"
+symbol = "_d3_SetLightSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_BlendSceneLightingPreset.c"
 
@@ -570278,12 +570278,12 @@ updated_by = "test"
 ["GOLDDETL.0x0043de50"]
 size = 324
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_InterpolateSceneFog"
+name = "d3_SetFogSet"
 kind = "FUNCTION"
-symbol = "_d3_InterpolateSceneFog"
+symbol = "_d3_SetFogSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_InterpolateSceneFog.c"
 
@@ -570312,12 +570312,12 @@ measured_at = "2026-12-27T14:09:30+00:00"
 ["GOLDDETL.0x0043dfa0"]
 size = 1172
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:14:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface_io.c"
-name = "d3_WriteSceneNodeTree"
+name = "wr_object"
 kind = "FUNCTION"
-symbol = "_d3_WriteSceneNodeTree"
+symbol = "_wr_object"
 similarity = 95.348837
 moved_from = "src/Develop/Units/d3/d3_WriteSceneNodeTree.c"
 
@@ -570352,12 +570352,12 @@ updated_by = "test"
 ["GOLDDETL.0x0043e440"]
 size = 632
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:10:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface_io.c"
-name = "d3_SaveFloor"
+name = "wr_floor"
 kind = "FUNCTION"
-symbol = "_d3_SaveFloor"
+symbol = "_wr_floor"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SaveFloor.c"
 
@@ -570488,12 +570488,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0043f5b0"]
 size = 1319
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T16:17:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:06:13+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-name = "d3_int_io_LoadFloor"
+name = "rd_floor"
 kind = "FUNCTION"
-symbol = "_d3_int_io_LoadFloor"
+symbol = "_rd_floor"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_interface_io.c"
 
@@ -570568,12 +570568,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x00440060"]
 size = 288
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T16:17:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-name = "d3_LoadObjectFile"
+name = "d3_LoadObjectGroup"
 kind = "FUNCTION"
-symbol = "_d3_LoadObjectFile"
+symbol = "_d3_LoadObjectGroup"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_interface_io.c"
 
@@ -771170,11 +771170,11 @@ updated_by = "verify"
 size = 106
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-12-28T06:39:28+00:00"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_engine.c"
-symbol = "_d3_TestObjectFrustum"
+symbol = "_ObjectRemove"
 kind = "FUNCTION"
-name = "d3_TestObjectFrustum"
+name = "ObjectRemove"
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
 ["GOLDTL.0x00438270".verification]
@@ -771476,10 +771476,10 @@ updated_by = "verify"
 size = 6
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-12-28T06:39:28+00:00"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_engine.c"
-symbol = "_d3_GetLastRenderedFaceCount"
-name = "d3_GetLastRenderedFaceCount"
+symbol = "_d3_GetPolysDraw"
+name = "d3_GetPolysDraw"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -771523,10 +771523,10 @@ updated_by = "verify"
 size = 6
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-12-28T06:39:28+00:00"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_engine.c"
-symbol = "_d3_GetLastFrameFaceCount"
-name = "d3_GetLastFrameFaceCount"
+symbol = "_d3_GetPolysTotal"
+name = "d3_GetPolysTotal"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -771629,10 +771629,10 @@ updated_by = "verify"
 size = 6
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-12-28T06:39:28+00:00"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_engine.c"
-symbol = "_d3_GetLastRenderedVertexCount"
-name = "d3_GetLastRenderedVertexCount"
+symbol = "_d3_GetPointsDraw"
+name = "d3_GetPointsDraw"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -771676,10 +771676,10 @@ updated_by = "verify"
 size = 6
 status = "EXACT"
 updated_by = "rename"
-updated_at = "2026-12-28T06:39:28+00:00"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_engine.c"
-symbol = "_d3_GetLastFramePolyCount"
-name = "d3_GetLastFramePolyCount"
+symbol = "_d3_GetPointsTotal"
+name = "d3_GetPointsTotal"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_core.c"
 
@@ -778002,12 +778002,12 @@ updated_by = "verify"
 ["GOLDTL.0x00442910"]
 size = 278
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_CreateSceneModelObject"
+symbol = "_d3_CreateObject"
 kind = "FUNCTION"
-name = "d3_CreateSceneModelObject"
+name = "d3_CreateObject"
 moved_from = "src/Develop/Units/d3/d3_CreateSceneModelObject.c"
 
 ["GOLDTL.0x00442910".verification]
@@ -778049,12 +778049,12 @@ updated_by = "verify"
 ["GOLDTL.0x00442a30"]
 size = 430
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_SelectTextureSet"
+symbol = "_d3_SelectTextureSet"
 kind = "FUNCTION"
-name = "SelectTextureSet"
+name = "d3_SelectTextureSet"
 moved_from = "src/Develop/Units/d3/SelectTextureSet.c"
 
 ["GOLDTL.0x00442a30".verification]
@@ -778097,12 +778097,12 @@ updated_by = "verify"
 size = 32
 status = "EXACT"
 note = "Inferred d3_DestroyObject name and d3_object.c placement from scene-object unlink/dispose semantics; no wrapper name/path string. Shared char(D3_OBJECT*) contract; both complete 32-byte native bodies and four shifted-callee controls pass. TL calls43a0a0/4398d0; Gold43d0e0/43c7a0. Disposal provider bodies differ (450/637) and remain separate. Header/layouts and 31 target/source contexts checked; caller proof does not verify full client images. See docs/naming_conventions.md and .scratch/goal39/wrapper-native-proof.json."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_DestroyObject"
+symbol = "_d3_KillObject"
 kind = "FUNCTION"
-name = "d3_DestroyObject"
+name = "d3_KillObject"
 moved_from = "src/Develop/Units/d3/d3_object.c"
 
 ["GOLDTL.0x00442be0".verification]
@@ -778419,12 +778419,12 @@ updated_by = "verify"
 ["GOLDTL.0x00442cb0"]
 size = 147
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_SetSubObjectVisibleCallback"
+symbol = "_SetTreeVisibleHelper"
 kind = "FUNCTION"
-name = "d3_SetSubObjectVisibleCallback"
+name = "SetTreeVisibleHelper"
 moved_from = "src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c"
 
 ["GOLDTL.0x00442cb0".verification]
@@ -778706,12 +778706,12 @@ updated_by = "verify"
 ["GOLDTL.0x00442d50"]
 size = 51
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_SetSubtreeVisible"
+symbol = "_d3_SetObjectTreeVisible"
 kind = "FUNCTION"
-name = "d3_SetSubtreeVisible"
+name = "d3_SetObjectTreeVisible"
 moved_from = "src/Develop/Units/d3/d3_SetSubtreeVisible.c"
 
 ["GOLDTL.0x00442d50".verification]
@@ -778741,12 +778741,12 @@ updated_by = "verify"
 ["GOLDTL.0x00442d90"]
 size = 152
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_ReplaceObjectModel"
+symbol = "_d3_ReplaceObject"
 kind = "FUNCTION"
-name = "d3_ReplaceObjectModel"
+name = "d3_ReplaceObject"
 moved_from = "src/Develop/Units/d3/d3_ReplaceObjectModel.c"
 
 ["GOLDTL.0x00442d90".verification]
@@ -778777,12 +778777,12 @@ updated_by = "verify"
 size = 497
 status = "EXACT"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:04:00+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_ClearSceneState"
+symbol = "_d3_KickScene"
 kind = "FUNCTION"
-name = "d3_ClearSceneState"
+name = "d3_KickScene"
 moved_from = "src/Develop/Units/d3/d3_ClearSceneState.c"
 
 ["GOLDTL.0x00442e30".verification]
@@ -778813,12 +778813,12 @@ updated_by = "verify"
 size = 503
 status = "EXACT"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_InitSceneLevel"
+symbol = "_d3_InitUniverse"
 kind = "FUNCTION"
-name = "d3_InitSceneLevel"
+name = "d3_InitUniverse"
 moved_from = "src/Develop/Units/d3/d3_InitSceneLevel.c"
 
 ["GOLDTL.0x00443030".verification]
@@ -778860,12 +778860,12 @@ updated_by = "verify"
 ["GOLDTL.0x00443230"]
 size = 62
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_PrecacheAllSceneTextures"
+symbol = "_d3_PrecacheTextures"
 kind = "FUNCTION"
-name = "d3_PrecacheAllSceneTextures"
+name = "d3_PrecacheTextures"
 moved_from = "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c"
 
 ["GOLDTL.0x00443230".verification]
@@ -778895,12 +778895,12 @@ updated_by = "verify"
 ["GOLDTL.0x00443270"]
 size = 89
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_PrecacheObjectTextures"
+name = "PrecacheTextureEnumHelper"
 kind = "FUNCTION"
-symbol = "_d3_PrecacheObjectTextures"
+symbol = "_PrecacheTextureEnumHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_PrecacheObjectTextures.c"
 
@@ -778931,11 +778931,11 @@ size = 1223
 status = "EXACT"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 note = "Goal70 native-only role mapping: Universe state selection and save/restore. Rejects signed indices >=64, short-circuits the same current index, snapshots current universe lists/terrain/render state into the indexed row, restores the selected row and global pointer/index, and updates camera/shadow/cache state. Negative indices are not rejected by the entry guard; no lower-bound validation is invented. Original function identifier and source-unit placement remain unresolved; retain the address placeholder. Complete executable extent 1223 bytes, inventory span 1232 bytes; trailing alignment is separate. Native role and decoded initializer call destinations support Gold 0x4478e0 (1400 executable bytes), not a shared compiled body, complete operand proof or selected provider. The cached 7,102,296-signature scan includes DirectX signatures and has no hit at this entry; a miss is inconclusive and library origin remains unresolved. No C source, original prototype, comparison status, allocation owner, library classification or raw-link provider is registered. Evidence .scratch/goal70/no-source-resources/manifest.json and REPORT.md."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
-name = "d3_SelectSceneContext"
+updated_by = "rename"
+updated_at = "2026-12-28T15:05:24+00:00"
+name = "d3_SelectUniverse"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_SelectSceneContext"
+symbol = "_d3_SelectUniverse"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 
@@ -778978,12 +778978,12 @@ updated_by = "verify"
 ["GOLDTL.0x004437a0"]
 size = 269
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_DisposeSceneContext"
+symbol = "_d3_DeleteUniverse"
 kind = "FUNCTION"
-name = "d3_DisposeSceneContext"
+name = "d3_DeleteUniverse"
 moved_from = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
 
 ["GOLDTL.0x004437a0".verification]
@@ -779025,12 +779025,12 @@ updated_by = "verify"
 ["GOLDTL.0x004438b0"]
 size = 74
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_TransferObjectSceneCallback"
+symbol = "_DeletePSystemHelper"
 kind = "FUNCTION"
-name = "d3_TransferObjectSceneCallback"
+name = "DeletePSystemHelper"
 moved_from = "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c"
 
 ["GOLDTL.0x004438b0".verification]
@@ -779060,12 +779060,12 @@ updated_by = "verify"
 ["GOLDTL.0x00443900"]
 size = 507
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_MoveObjectToScene"
+symbol = "_d3_MoveObject2Universe"
 kind = "FUNCTION"
-name = "d3_MoveObjectToScene"
+name = "d3_MoveObject2Universe"
 moved_from = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
 
 ["GOLDTL.0x00443900".verification]
@@ -779095,12 +779095,12 @@ updated_by = "verify"
 ["GOLDTL.0x00443b00"]
 size = 238
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_PickClosestObjectCallback"
+symbol = "_GetObjectDistanceHelper"
 kind = "FUNCTION"
-name = "d3_PickClosestObjectCallback"
+name = "GetObjectDistanceHelper"
 moved_from = "src/Develop/Units/d3/d3_PickClosestObjectCallback.c"
 
 ["GOLDTL.0x00443b00".verification]
@@ -779130,12 +779130,12 @@ updated_by = "verify"
 ["GOLDTL.0x00443bf0"]
 size = 164
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_FindSceneObjectAtScreenPoint"
+symbol = "_d3_GetObject"
 kind = "FUNCTION"
-name = "d3_FindSceneObjectAtScreenPoint"
+name = "d3_GetObject"
 moved_from = "src/Develop/Units/d3/d3_FindSceneObjectAtScreenPoint.c"
 
 ["GOLDTL.0x00443bf0".verification]
@@ -779235,11 +779235,11 @@ updated_by = "verify"
 ["GOLDTL.0x00443e10"]
 size = 553
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_GetObjectScreenRect"
-name = "d3_GetObjectScreenRect"
+symbol = "_d3_GetRect"
+name = "d3_GetRect"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_GetObjectScreenRect.c"
 
@@ -779294,12 +779294,12 @@ updated_by = "verify"
 ["GOLDTL.0x00444040"]
 size = 310
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_CreateSceneCameras"
+symbol = "_d3_temp_init"
 kind = "FUNCTION"
-name = "d3_CreateSceneCameras"
+name = "d3_temp_init"
 moved_from = "src/Develop/Units/d3/d3_CreateSceneCameras.c"
 
 ["GOLDTL.0x00444040".verification]
@@ -779381,12 +779381,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x00444190"]
 size = 33
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_RenderDefaultFrame"
+symbol = "_d3_Update"
 kind = "FUNCTION"
-name = "d3_RenderDefaultFrame"
+name = "d3_Update"
 moved_from = "src/Develop/Units/d3/d3_RenderDefaultFrame.c"
 
 ["GOLDTL.0x00444190".verification]
@@ -779469,11 +779469,11 @@ updated_by = "verify"
 ["GOLDTL.0x00444700"]
 size = 347
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_ComputeYawToTarget"
-name = "d3_ComputeYawToTarget"
+symbol = "_d3_GetYRotationAngle"
+name = "d3_GetYRotationAngle"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_ComputeYawToTarget.c"
 
@@ -779522,11 +779522,11 @@ updated_by = "verify"
 ["GOLDTL.0x00444860"]
 size = 1923
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_PickObjectSurfaceUV"
-name = "d3_PickObjectSurfaceUV"
+symbol = "_d3_GetTextureCoords"
+name = "d3_GetTextureCoords"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_PickObjectSurfaceUV.c"
 
@@ -779569,11 +779569,11 @@ updated_by = "verify"
 ["GOLDTL.0x00444ff0"]
 size = 1379
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_CollectObjectScreenCorners"
-name = "d3_CollectObjectScreenCorners"
+symbol = "_FindTextureBBox"
+name = "FindTextureBBox"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_CollectObjectScreenCorners.c"
 
@@ -779616,12 +779616,12 @@ updated_by = "verify"
 ["GOLDTL.0x00445560"]
 size = 156
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_MatchSceneObjectCallback"
+symbol = "_FindObjHelper"
 kind = "FUNCTION"
-name = "d3_MatchSceneObjectCallback"
+name = "FindObjHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 
@@ -779650,12 +779650,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x00445600"]
 size = 127
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_FindSceneObject"
+symbol = "_d3_FindObject"
 kind = "FUNCTION"
-name = "d3_FindSceneObject"
+name = "d3_FindObject"
 moved_from = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 
 ["GOLDTL.0x00445600".verification]
@@ -779685,11 +779685,11 @@ updated_by = "verify"
 ["GOLDTL.0x00445680"]
 size = 81
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-name = "d3_FindSceneObjectMatchCallback"
-symbol = "_d3_FindSceneObjectMatchCallback"
+name = "FindObjHelperInSensitive"
+symbol = "_FindObjHelperInSensitive"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_scene_object_find.c"
 
@@ -779726,12 +779726,12 @@ updated_by = "verify"
 ["GOLDTL.0x004456e0"]
 size = 127
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_FindSceneObjectByPtrOrName"
+symbol = "_d3_FindObjectInSensitive"
 kind = "FUNCTION"
-name = "d3_FindSceneObjectByPtrOrName"
+name = "d3_FindObjectInSensitive"
 moved_from = "src/Develop/Units/d3/d3_scene_object_find.c"
 
 ["GOLDTL.0x004456e0".verification]
@@ -779761,12 +779761,12 @@ updated_by = "verify"
 ["GOLDTL.0x00445760"]
 size = 309
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_TransformWorldToParent"
+symbol = "_d3_Object2World"
 kind = "FUNCTION"
-name = "d3_TransformWorldToParent"
+name = "d3_Object2World"
 moved_from = "src/Develop/Units/d3/d3_TransformWorldToParent.c"
 
 ["GOLDTL.0x00445760".verification]
@@ -779808,12 +779808,12 @@ updated_by = "verify"
 ["GOLDTL.0x004458a0"]
 size = 64
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_ApplyWorldTransformToObject"
+symbol = "_d3_MoveObject2World"
 kind = "FUNCTION"
-name = "d3_ApplyWorldTransformToObject"
+name = "d3_MoveObject2World"
 moved_from = "src/Develop/Units/d3/d3_ApplyWorldTransformToObject.c"
 
 ["GOLDTL.0x004458a0".verification]
@@ -779867,12 +779867,12 @@ updated_by = "verify"
 ["GOLDTL.0x004458e0"]
 size = 446
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_ReparentObject"
+symbol = "_d3_MoveObject2Object"
 kind = "FUNCTION"
-name = "d3_ReparentObject"
+name = "d3_MoveObject2Object"
 moved_from = "src/Develop/Units/d3/d3_ReparentObject.c"
 
 ["GOLDTL.0x004458e0".verification]
@@ -779914,11 +779914,11 @@ updated_by = "verify"
 ["GOLDTL.0x00445aa0"]
 size = 599
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_InterpolateObjectKeyframe"
-name = "d3_InterpolateObjectKeyframe"
+symbol = "_d3_SetObjectLightSet"
+name = "d3_SetObjectLightSet"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_InterpolateObjectKeyframe.c"
 
@@ -779979,12 +779979,12 @@ updated_by = "verify"
 ["GOLDTL.0x00445d00"]
 size = 25
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_ScaleNodeIntensityCallback"
+symbol = "_SetPLightScaleHelper"
 kind = "FUNCTION"
-name = "d3_ScaleNodeIntensityCallback"
+name = "SetPLightScaleHelper"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ScaleNodeIntensityCallback.c"
 
@@ -780013,12 +780013,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x00445d20"]
 size = 57
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_InterpolateObjectSlotCallback"
+symbol = "_SetLightSetHelper"
 kind = "FUNCTION"
-name = "d3_InterpolateObjectSlotCallback"
+name = "SetLightSetHelper"
 moved_from = "src/Develop/Units/d3/d3_InterpolateObjectSlotCallback.c"
 
 ["GOLDTL.0x00445d20".verification]
@@ -780048,12 +780048,12 @@ updated_by = "verify"
 ["GOLDTL.0x00445d60"]
 size = 223
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_SaveObjectKeyframe"
+symbol = "_d3_RecoverLightSet"
 kind = "FUNCTION"
-name = "d3_SaveObjectKeyframe"
+name = "d3_RecoverLightSet"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_SaveObjectKeyframe.c"
 
@@ -780083,12 +780083,12 @@ measured_at = "2026-12-27T14:07:18+00:00"
 size = 127
 status = "EXACT"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_SaveSceneLightingPreset"
+symbol = "_d3_SaveCurrentDataToFogSet"
 kind = "FUNCTION"
-name = "d3_SaveSceneLightingPreset"
+name = "d3_SaveCurrentDataToFogSet"
 moved_from = "src/Develop/Units/d3/d3_SaveSceneLightingPreset.c"
 
 ["GOLDTL.0x00445e40".verification]
@@ -780177,11 +780177,11 @@ updated_by = "verify"
 ["GOLDTL.0x00445f50"]
 size = 849
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_BlendSceneLightingPreset"
-name = "d3_BlendSceneLightingPreset"
+symbol = "_d3_SetLightSet"
+name = "d3_SetLightSet"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_BlendSceneLightingPreset.c"
 
@@ -780224,12 +780224,12 @@ updated_by = "verify"
 ["GOLDTL.0x004462b0"]
 size = 248
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_CheckObjectHasActiveSlot"
+symbol = "_ValidLightSetHelper"
 kind = "FUNCTION"
-name = "d3_CheckObjectHasActiveSlot"
+name = "ValidLightSetHelper"
 moved_from = "src/Develop/Units/d3/d3_scene_slot_scan.c"
 
 ["GOLDTL.0x004462b0".verification]
@@ -780318,12 +780318,12 @@ updated_by = "verify"
 ["GOLDTL.0x004463f0"]
 size = 324
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface.c"
-symbol = "_d3_InterpolateSceneFog"
+symbol = "_d3_SetFogSet"
 kind = "FUNCTION"
-name = "d3_InterpolateSceneFog"
+name = "d3_SetFogSet"
 moved_from = "src/Develop/Units/d3/d3_InterpolateSceneFog.c"
 
 ["GOLDTL.0x004463f0".verification]
@@ -780365,11 +780365,11 @@ updated_by = "verify"
 ["GOLDTL.0x00446540"]
 size = 1172
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface_io.c"
-symbol = "_d3_WriteSceneNodeTree"
-name = "d3_WriteSceneNodeTree"
+symbol = "_wr_object"
+name = "wr_object"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_WriteSceneNodeTree.c"
 
@@ -780424,12 +780424,12 @@ updated_by = "verify"
 ["GOLDTL.0x004469e0"]
 size = 632
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_interface_io.c"
-symbol = "_d3_SaveFloor"
+symbol = "_wr_floor"
 kind = "FUNCTION"
-name = "d3_SaveFloor"
+name = "wr_floor"
 moved_from = "src/Develop/Units/d3/d3_SaveFloor.c"
 
 ["GOLDTL.0x004469e0".verification]
@@ -780964,11 +780964,11 @@ updated_by = "verify"
 size = 1319
 status = "EXACT"
 note = "Goal72 Inferred terrain reader: two arguments, terrain-pointer/NULL result, borrowed stream remains open; allocations and cleanup order reviewed. Original identifier unknown. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "rehome"
-updated_at = "2026-12-26T16:16:48+00:00"
-name = "d3_int_io_LoadFloor"
+updated_by = "rename"
+updated_at = "2026-12-28T15:06:13+00:00"
+name = "rd_floor"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-symbol = "_d3_int_io_LoadFloor"
+symbol = "_rd_floor"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_interface_io.c"
 
@@ -781065,11 +781065,11 @@ updated_by = "verify"
 ["GOLDTL.0x004488e0"]
 size = 288
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T16:16:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-symbol = "_d3_LoadObjectFile"
-name = "d3_LoadObjectFile"
+symbol = "_d3_LoadObjectGroup"
+name = "d3_LoadObjectGroup"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_interface_io.c"
 
@@ -781177,11 +781177,11 @@ updated_by = "verify"
 ["GOLDTL.0x00448b10"]
 size = 425
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:06:26+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-symbol = "_d3_HandleDebugCameraHotkeys"
-name = "d3_HandleDebugCameraHotkeys"
+symbol = "_HandleKeys"
+name = "HandleKeys"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_debug_object_input.c"
 
@@ -781236,11 +781236,11 @@ updated_by = "verify"
 ["GOLDTL.0x00448cc0"]
 size = 1111
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:19:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T15:03:23+00:00"
 file = "src/Develop/Units/d3/d3_scene_read.c"
-symbol = "_d3_StepObjectBasisTransform"
-name = "d3_StepObjectBasisTransform"
+symbol = "_ConvertInput"
+name = "ConvertInput"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d3/d3_debug_object_input.c"
 
@@ -1397580,45 +1397580,45 @@ evidence = "The native code saves ebx around mov eax,x; mov ebx,y; mov edx,eax; 
 source_hash = "743ca11d671f8f83fe827d8127d653080a4d1ec0bccbceb8f4cf27aeb28daeb4"
 evidence = "The native code saves ebx around mov eax,x; mov ebx,y; mov edx,eax; sar edx,0x10; shl eax,0x10; idiv ebx (GOLD 0x45a6dc-0x45a6f3; GOLDDE 16 bytes later). MSVC 6 compiles a 64-bit division to a call of __alldiv."
 
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_DrawRotatedTextureQuad.GOLD]
-source_hash = "7c681bcd34386d0740064b857cbbe4fbf910bb6525999ee27328a36a778e6b51"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
-
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_DrawRotatedTextureQuad.GOLDDE]
-source_hash = "7c681bcd34386d0740064b857cbbe4fbf910bb6525999ee27328a36a778e6b51"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
-
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectSceneContext.GOLD]
-source_hash = "d3dbd172637e46cf24fecfb7192412c255b117e50d3201a35cc866bdf4d3c097"
-evidence = "Previously reviewed original fixed-EBX inline copy provenance retained after binding the scene-render-list head to its canonical name. The four assembly blocks are unchanged. Native cores 0x447a3c..0x447a5f, 0x447aa5..0x447ac8, 0x447c6d..0x447c90 and 0x447ca5..0x447cc8 retain LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVSB/MOVSD/MOVSB with C-local operands and the same fixed source or destination constants. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-25 after 0095901fe joined the bodies of all clients: the four blocks hold the same instructions as the former Gold body."
-
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectSceneContext.GOLDDE]
-source_hash = "d3dbd172637e46cf24fecfb7192412c255b117e50d3201a35cc866bdf4d3c097"
-evidence = "The German GildeGold.exe body at 0x004478e0 equals Gold 0x004478e0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x447a47, 0x447ab0, 0x447c78, 0x447cb0. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-25 after 0095901fe joined the bodies of all clients: the four blocks hold the same instructions as the former Gold body."
-
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_ClearSceneState.GOLDTL]
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_KickScene.GOLDTL]
 source_hash = "600706a4f01a9f9988499af0809c495ff94354ba9d255e02cd97de78e942cebb"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442f8a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_ClearSceneState.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_KickScene.GOLD]
 source_hash = "600706a4f01a9f9988499af0809c495ff94354ba9d255e02cd97de78e942cebb"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x447554, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_ClearSceneState.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_KickScene.GOLDDE]
 source_hash = "600706a4f01a9f9988499af0809c495ff94354ba9d255e02cd97de78e942cebb"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x447554, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_ClearSceneState.GOLDDETL]
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_KickScene.GOLDDETL]
 source_hash = "600706a4f01a9f9988499af0809c495ff94354ba9d255e02cd97de78e942cebb"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43b3da, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_InitializeSceneLevel.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_InitUniverse.GOLD]
 source_hash = "ea0e54334de99d0db2b4f43b4219ffa97a3e572d1d56eb93441a67320c29bed9"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4477aa, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_InitializeSceneLevel.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_InitUniverse.GOLDDE]
 source_hash = "ea0e54334de99d0db2b4f43b4219ffa97a3e572d1d56eb93441a67320c29bed9"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4477aa, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectUniverse.GOLD]
+source_hash = "d3dbd172637e46cf24fecfb7192412c255b117e50d3201a35cc866bdf4d3c097"
+evidence = "Previously reviewed original fixed-EBX inline copy provenance retained after binding the scene-render-list head to its canonical name. The four assembly blocks are unchanged. Native cores 0x447a3c..0x447a5f, 0x447aa5..0x447ac8, 0x447c6d..0x447c90 and 0x447ca5..0x447cc8 retain LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVSB/MOVSD/MOVSB with C-local operands and the same fixed source or destination constants. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-25 after 0095901fe joined the bodies of all clients: the four blocks hold the same instructions as the former Gold body."
+
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectUniverse.GOLDDE]
+source_hash = "d3dbd172637e46cf24fecfb7192412c255b117e50d3201a35cc866bdf4d3c097"
+evidence = "The German GildeGold.exe body at 0x004478e0 equals Gold 0x004478e0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x447a47, 0x447ab0, 0x447c78, 0x447cb0. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-25 after 0095901fe joined the bodies of all clients: the four blocks hold the same instructions as the former Gold body."
+
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_Transparency.GOLD]
+source_hash = "7c681bcd34386d0740064b857cbbe4fbf910bb6525999ee27328a36a778e6b51"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_Transparency.GOLDDE]
+source_hash = "7c681bcd34386d0740064b857cbbe4fbf910bb6525999ee27328a36a778e6b51"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CloneTexture.GOLD]
 source_hash = "92ed68409b77f222f9c9f8b68c83b8fc8d0bca4d07e2283ba36b2e29faac33e0"
@@ -1397761,19 +1397761,19 @@ source_hash = "bf3d23802a721d13cf533e2e9b36d4de6f6490a28cc1d95bb60ca90f63d80fd1"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDTL]
-source_hash = "1eedb37ddc2f42b8534d0a9e38cc713b21abcdc503beb56cf6b5c888926b0565"
+source_hash = "77884fb29284bd479edfd8f5244a58664227f8343aa67bb4820411148ec3f1fa"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414d93, 0x414dc2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLD]
-source_hash = "1eedb37ddc2f42b8534d0a9e38cc713b21abcdc503beb56cf6b5c888926b0565"
+source_hash = "77884fb29284bd479edfd8f5244a58664227f8343aa67bb4820411148ec3f1fa"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413743, 0x413772, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDDE]
-source_hash = "1eedb37ddc2f42b8534d0a9e38cc713b21abcdc503beb56cf6b5c888926b0565"
+source_hash = "77884fb29284bd479edfd8f5244a58664227f8343aa67bb4820411148ec3f1fa"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413743, 0x413772, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3t_CameraFly.GOLDDETL]
-source_hash = "1eedb37ddc2f42b8534d0a9e38cc713b21abcdc503beb56cf6b5c888926b0565"
+source_hash = "77884fb29284bd479edfd8f5244a58664227f8343aa67bb4820411148ec3f1fa"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413343, 0x413372, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_HasMmx.GOLD]
@@ -1398884,23 +1398884,23 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 source_hash = "6ad0ba94cc71b25c7bf117791427eda7df4e879c1a4fbdefcc11f755ec2b7f56"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438449, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_scene_read.c".d3_int_io_LoadFloor.GOLDTL]
+[source.definitions."src/Develop/Units/d3/d3_scene_read.c".rd_floor.GOLDTL]
 source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x447e65, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_scene_read.c".d3_int_io_LoadFloor.GOLDDETL]
+[source.definitions."src/Develop/Units/d3/d3_scene_read.c".rd_floor.GOLDDETL]
 source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43f5e5, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_scene_read.c".d3_int_io_LoadFloor.GOLD]
+[source.definitions."src/Develop/Units/d3/d3_scene_read.c".rd_floor.GOLD]
 source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b955, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_scene_read.c".d3_int_io_LoadFloor.GOLDDE]
+[source.definitions."src/Develop/Units/d3/d3_scene_read.c".rd_floor.GOLDDE]
 source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b955, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_scene_read.c".d3_HandleDebugCameraHotkeys.GOLDTL]
+[source.definitions."src/Develop/Units/d3/d3_scene_read.c".HandleKeys.GOLDTL]
 source_hash = "7d76ee4810f1aeec999f428de76a4023ae1fa128590f79f60fa35eba82d2073a"
 evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x00448b39..0x00448b5d: the C locals dst and count are spilled to [ebp-8]/[ebp-4] and reloaded into EDI and EBX around MOV ESI,0x1052bd0, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the same copy macro reviewed in d3_SelectSceneContext. No MSVC 6 memcpy spelling emits this sequence."
 
@@ -1399234,11 +1399234,11 @@ source_hash = "cc788f75983d097033555a330fc38000f39af44c7aa409226224fb07a0e67964"
 evidence = "The German GildeGold.exe body at 0x00404860 equals Gold 0x00404860 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00404877, 0x00404884, 0x0040489b remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLD]
-source_hash = "d4bc54c574db10a8bbe783fb7ff1920b513bf29cffa556743e5ebada57502c91"
+source_hash = "65e1bd0f4617316124d3ce89bee0220696fa02696559287d14bf5f56c7219359"
 evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_WalkOnPathRC.GOLDDE]
-source_hash = "d4bc54c574db10a8bbe783fb7ff1920b513bf29cffa556743e5ebada57502c91"
+source_hash = "65e1bd0f4617316124d3ce89bee0220696fa02696559287d14bf5f56c7219359"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409d09 remain in their assertion branches and the source assembly blocks are unchanged."
 
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLD]

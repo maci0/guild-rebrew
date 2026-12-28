@@ -6175,7 +6175,7 @@ typedef struct {
 } MAP_TABLE_MARKER;
 /* SIZE 0x2f4 */
 
-char* d3_CreateSceneModelObject(int, float*, char*, char*);
+char* d3_CreateObject(int, float*, char*, char*);
 void d3t_StartAnimation(char*, char*, int);
 
 void d3_ShowMapTableTowerMarkers(void)
@@ -6194,8 +6194,8 @@ void d3_ShowMapTableTowerMarkers(void)
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
 	pos[3] = 0.0f;
-	a = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
-	b = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
+	a = (D3_OBJECT_VIEW_TL*) d3_FindObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
+	b = (D3_OBJECT_VIEW_TL*) d3_FindObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
 	if (a == 0 || b == 0) {
 		return;
 	}
@@ -6217,7 +6217,7 @@ void d3_ShowMapTableTowerMarkers(void)
 			tz = ((MAP_TABLE_MARKER*) gm_TownBaseBlock.gm_TownTable)[i].b * 0.0013333333f;
 			pos[2] = tz * dz + z;
 		}
-		o = d3_CreateSceneModelObject(0, pos, ((char*) a) + 0x84, "sp_STADTTURM");
+		o = d3_CreateObject(0, pos, ((char*) a) + 0x84, "sp_STADTTURM");
 		o[0x215] |= 1;
 		o[0x216] = (o[0x216] & ~2) | 1;
 		objs[i] = o;
@@ -6229,7 +6229,7 @@ void d3_ShowMapTableTowerMarkers(void)
 		}
 	}
 	for (i = 0; i < 4; i++) {
-		d3_DestroyObject((D3_OBJECT*) (objs[i]));
+		d3_KillObject((D3_OBJECT*) (objs[i]));
 	}
 }
 #endif

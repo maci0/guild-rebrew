@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Slot empty | spawn |  | Bomb lying on the ground | The first free slot gets a bomb model at the given place, with the current tick stored as fuse start. |  | `d3_CreateSceneModelObject` | `d3_SpawnBombObject:12` |
+| 0 | Slot empty | spawn |  | Bomb lying on the ground | The first free slot gets a bomb model at the given place, with the current tick stored as fuse start. |  | `d3_CreateObject` | `d3_SpawnBombObject:11` |
 | 1 | Bomb lying on the ground | update | `age <= 0x15e` | Bomb lying on the ground | The fuse of 0x15e (350) ticks has not run out; the bomb is counted as alive. | `alive += 1` |  | `cut_UpdateActiveBombs:23` |
-| 2 | Bomb lying on the ground | update |  | Slot empty | The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed. | `alive += 1` | `sb_PlayByName` `d3t_PartCreateExpSmoke` `d3t_PartCreateExpSpray` `d3t_PartCreateExp` `d3_ScheduleActionTimer` `cut_HandleUnitDefeat` `ch_PlayAnimation` `d3_DestroyObject` | `cut_UpdateActiveBombs:89` |
+| 2 | Bomb lying on the ground | update |  | Slot empty | The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed. | `alive += 1` | `sb_PlayByName` `d3t_PartCreateExpSmoke` `d3t_PartCreateExpSpray` `d3t_PartCreateExp` `d3_ScheduleActionTimer` `cut_HandleUnitDefeat` `ch_PlayAnimation` `d3_KillObject` | `cut_UpdateActiveBombs:89` |
 | 3 | Slot empty | update |  | Slot empty | No bomb lies here, so nothing can explode. |  |  | `cut_UpdateActiveBombs:21` |
 
 ## Events

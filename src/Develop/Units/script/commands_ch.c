@@ -64,7 +64,7 @@ char* ch_GetSupermap(char*);
 void d3fl_Project(char*, float*, int, int*, int*, float*);
 char d3_SetObjectVisible(char*, char);
 int d3t_KillAllAnimations(char*);
-D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
+D3_OBJECT* d3_CreateObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateObject(char*, int);
 void ch_AniPreload(char*, int, ...);
 int ch_DropObjectLeft(char* e, char* name, char* name2, int param);
@@ -599,7 +599,7 @@ int DropObject(char** character, char** name, int* param, char** scene_object_na
 		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DropObject(): Invalid character");
 		return 1;
 	}
-	if (*scene_object_name != 0 && !d3_FindSceneObject(0, 0x40, *scene_object_name, 0)) {
+	if (*scene_object_name != 0 && !d3_FindObject(0, 0x40, *scene_object_name, 0)) {
 		return 1;
 	}
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) DropObject) {
@@ -624,7 +624,7 @@ int DropObjectLeft(char** character, char** name, int* param, char** scene_objec
 		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DropObjectLeft(): Invalid character");
 		return 1;
 	}
-	if (*scene_object_name != 0 && !d3_FindSceneObject(0, 0x40, *scene_object_name, 0)) {
+	if (*scene_object_name != 0 && !d3_FindObject(0, 0x40, *scene_object_name, 0)) {
 		return 1;
 	}
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) DropObjectLeft) {
@@ -932,7 +932,7 @@ int LookAtCharacter(char** character, char** target_character)
 		);
 		return 1;
 	}
-	yaw_radians = d3_ComputeYawToTarget(*(int*) (*character + 0x34), *(char**) (*target_character + 0x34) + 0x4c);
+	yaw_radians = d3_GetYRotationAngle(*(int*) (*character + 0x34), *(char**) (*target_character + 0x34) + 0x4c);
 	turn_angles[0] = 0.0f;
 	turn_angles[1] = yaw_radians;
 	turn_angles[2] = 0.0f;
@@ -961,7 +961,7 @@ int LookAtObject(char** character, char** target_object)
 		return 1;
 	}
 	d3r_World(*target_object, *target_object + 0x4c, target_position);
-	yaw_degrees = d3_ComputeYawToTarget(*(int*) (*character + 0x34), target_position) * 57.295776f;
+	yaw_degrees = d3_GetYRotationAngle(*(int*) (*character + 0x34), target_position) * 57.295776f;
 	ch_Action(*character, 7, (int) yaw_degrees, 0);
 	return 0;
 }
@@ -1033,7 +1033,7 @@ int GetCharacterSubObjectHandle(char** character, int* selector)
 		);
 		return 0;
 	}
-	return (int) d3_FindSceneObject((char*) *(int*) (p + 0x34), 0x140, 0, (char*) *selector);
+	return (int) d3_FindObject((char*) *(int*) (p + 0x34), 0x140, 0, (char*) *selector);
 }
 
 /* ADDRESS: GOLDDETL 0x0040cd90 */

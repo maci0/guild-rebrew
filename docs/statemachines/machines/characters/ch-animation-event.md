@@ -45,7 +45,7 @@ stateDiagram-v2
 | 0 | New entry (call counter 0) | tick | `has_name && !model_anim && hold_last` | Clip running | The clip is stored in +0x70 and in the seat slot +0x74. | `anim_event = 1` | `ch_AttachAni` `d3_SetAnimFrame` | `ch_SittingDown:12` |
 | 1 | New entry (call counter 0) | tick | `has_name && !model_anim` | Clip running | The named clip is attached into +0x70 and the seat slot +0x74 and the character is marked as busy with an animation event. The attached clip then gets started = 1, its flag mask 3 cleared and its loop bit set. | `anim_event = 1` | `ch_AttachAni` | `ch_SittingDown:18` |
 | 2 | New entry (call counter 0) | tick |  | Clip running | The character keeps its current animation, because the action names no clip or the model has its own animation block. An existing clip in +0x70 gets started = 1 and its loop bit. |  |  | `ch_SittingDown:23` |
-| 3 | Clip running | tick | `finish_ret == -1` | Entry removed | The clip ended. The character now counts as sitting and the action is removed. | `sitting = 1`<br>`anim_event = 0` | `ch_UpdateAni` `d3_SelectSceneContext` `ch_DeleteAction` | `ch_SittingDown:29` |
+| 3 | Clip running | tick | `finish_ret == -1` | Entry removed | The clip ended. The character now counts as sitting and the action is removed. | `sitting = 1`<br>`anim_event = 0` | `ch_UpdateAni` `d3_SelectUniverse` `ch_DeleteAction` | `ch_SittingDown:29` |
 | 4 | Clip running | tick |  | Clip running | The character is still sitting down, because the clip has not ended. |  | `ch_UpdateAni` | `ch_SittingDown:29` |
 
 ## Events

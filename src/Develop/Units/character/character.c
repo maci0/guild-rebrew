@@ -65,7 +65,7 @@ void* ch_PathGridMap = 0;
 
 /* --- d3sm_supermaps.c --- */
 int d3t_GetUniverseByPtr(void* obj);
-void d3_SelectSceneContext(int a, int b);
+void d3_SelectUniverse(int a, int b);
 void d3_InflateUniverse(int flags);
 struct Grid;
 void ch_BackupSupermap(struct Grid* grid_view);
@@ -93,7 +93,7 @@ int ch_GetSupermap(void* obj_arg)
 			ctx_flags = *(int*) (scene + 0x3d8);
 		}
 		if (*(scene + 0x3d5) == 0 && ctx_flags != 0) {
-			d3_SelectSceneContext(d3t_GetUniverseByPtr(scene), 1);
+			d3_SelectUniverse(d3t_GetUniverseByPtr(scene), 1);
 			flags = ctx_flags & ~2;
 			d3_InflateUniverse(flags);
 		}
@@ -106,7 +106,7 @@ int ch_GetSupermap(void* obj_arg)
 		}
 		if (flags != 0) {
 			d3_DeflateUniverse(flags);
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectUniverse(saved, 1);
 		}
 	}
 	return supermap;
@@ -132,7 +132,7 @@ int ch_GetSupermapForUniverse(char* scene)
 			ctx_flags = *(int*) (scene + 0x3d8);
 		}
 		if (*(scene + 0x3d5) == 0 && ctx_flags != 0) {
-			d3_SelectSceneContext(d3t_GetUniverseByPtr(scene), 1);
+			d3_SelectUniverse(d3t_GetUniverseByPtr(scene), 1);
 			flags = ctx_flags & ~2;
 			d3_InflateUniverse(flags);
 		}
@@ -143,7 +143,7 @@ int ch_GetSupermapForUniverse(char* scene)
 		}
 		if (flags != 0) {
 			d3_DeflateUniverse(flags);
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectUniverse(saved, 1);
 		}
 	}
 	return supermap;
@@ -297,7 +297,7 @@ void ch_StartFade(char* e, char b)
 
 /* --- ch_SetVisible.c --- */
 
-char d3_SetSubtreeVisible(void* model, int visible);
+char d3_SetObjectTreeVisible(void* model, int visible);
 char d3_SetObjectVisible(void* model, int visible);
 void d3l_CalcObject(char* model);
 
@@ -310,7 +310,7 @@ void ch_SetVisible(char* character, int visible)
 		err_Inform("ch_SetVisible(): invalid character");
 		return;
 	}
-	d3_SetSubtreeVisible(*(void**) (character + 0x34), visible);
+	d3_SetObjectTreeVisible(*(void**) (character + 0x34), visible);
 	if (*(char**) (character + 0x64) != 0) {
 		d3_SetObjectVisible(*(char**) (character + 0x64), visible);
 	}
@@ -318,7 +318,7 @@ void ch_SetVisible(char* character, int visible)
 		d3l_CalcObject((char*) *(int*) (character + 0x34));
 	}
 	if (*(int**) (character + 0x124) != 0) {
-		d3_SetSubtreeVisible((void*) **(int**) (character + 0x124), visible);
+		d3_SetObjectTreeVisible((void*) **(int**) (character + 0x124), visible);
 		if (visible != 0) {
 			d3l_CalcObject((char*) **(int**) (character + 0x124));
 		}
@@ -340,12 +340,12 @@ void ch_SetVisible(char* character, int visible)
 void ch_SetVisible(char* e, int on)
 {
 	if (e != 0 && *(void**) (e + 0x34) != 0) {
-		d3_SetSubtreeVisible(*(void**) (e + 0x34), on);
+		d3_SetObjectTreeVisible(*(void**) (e + 0x34), on);
 		if (*(void**) (e + 0x64) != 0) {
 			d3_SetObjectVisible(*(void**) (e + 0x64), on);
 		}
 		if (*(void***) (e + 0x124) != 0) {
-			d3_SetSubtreeVisible(**(void***) (e + 0x124), on);
+			d3_SetObjectTreeVisible(**(void***) (e + 0x124), on);
 		}
 		if (*(void**) (e + 0x22c) != 0) {
 			d3_SetObjectVisible(*(void**) (e + 0x22c), on);
@@ -412,7 +412,7 @@ void evt_ScriptError(char*, int, const char*);
 void d3_SetObjectAngle(void* obj, void* rot);
 void d3fl_Project(char*, float*, int, int*, int*, float*);
 
-D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
+D3_OBJECT* d3_CreateObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateObject(char*, int);
 void ch_AniPreload(char*, int, ...);
 
@@ -806,21 +806,21 @@ int ch_Kill(char* obj)
 				ch_KillMorph(obj);
 				if (d3_ActiveScene != *(int*) (obj + 0x88)) {
 					saved = d3_CurrentContextIndex;
-					d3_SelectSceneContext(d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)), 1);
+					d3_SelectUniverse(d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)), 1);
 				}
 				if (*(void (**)(char*))(obj + 0x228) != 0) {
 					(*(void (**)(char*))(obj + 0x228))(obj);
 				}
-				d3_DestroyObject((*(void**) (obj + 0x34)));
+				d3_KillObject((*(void**) (obj + 0x34)));
 				*(int*) (obj + 0x34) = 0;
 				if (*(void***) (obj + 0x124) != 0 && **(void***) (obj + 0x124) != 0) {
-					d3_DestroyObject((**(void***) (obj + 0x124)));
+					d3_KillObject((**(void***) (obj + 0x124)));
 				}
 				if (*(void**) (obj + 0x22c) != 0) {
-					d3_DestroyObject((*(void**) (obj + 0x22c)));
+					d3_KillObject((*(void**) (obj + 0x22c)));
 				}
 				if (saved != -1) {
-					d3_SelectSceneContext(saved, 1);
+					d3_SelectUniverse(saved, 1);
 				}
 			}
 			if (*(int*) (obj + 0x124) != 0) {
@@ -949,11 +949,11 @@ void ch_SetCharacterDetail(unsigned char mode)
 	do {
 		e = *p;
 		if (e != 0) {
-			d3_SelectSceneContext(d3t_GetUniverseByPtr((void*) *(int*) (e + 0x88)), 1);
+			d3_SelectUniverse(d3t_GetUniverseByPtr((void*) *(int*) (e + 0x88)), 1);
 			if (mode == 2) {
 				if (*(int*) (e + 0x22c) != 0) {
 					d3t_KillAllAnimations(*(int*) (e + 0x22c));
-					d3_DestroyObject((D3_OBJECT*) (*(int*) (e + 0x22c)));
+					d3_KillObject((D3_OBJECT*) (*(int*) (e + 0x22c)));
 					*(int*) (e + 0x22c) = 0;
 				}
 			}
@@ -965,7 +965,7 @@ void ch_SetCharacterDetail(unsigned char mode)
 		p++;
 	} while ((int) p < (int) (((char**) ch_Storage.ch_CharacterStock) + 0x300));
 	ch_LowPolyMode = 2 - mode;
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 }
 
 /* --- ch_Updatelowpoly.c --- */
@@ -1145,7 +1145,7 @@ void d3fl_Project(char*, float*, int, int*, int*, float*);
 
 void vfs_ConvertSlashes(char*);
 
-D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
+D3_OBJECT* d3_CreateObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateObject(char*, int);
 void ch_AniPreload(char*, int, ...);
 
@@ -1315,7 +1315,7 @@ int ch_CreateMesh(char* model, char* resource, float* position)
 	if (model == NULL) {
 		return 0;
 	}
-	*(D3_OBJECT**) (model + 0x34) = d3_CreateSceneModelObject(NULL, position, rotation, resource);
+	*(D3_OBJECT**) (model + 0x34) = d3_CreateObject(NULL, position, rotation, resource);
 	*(int*) (model + 0x28) = -1;
 	if (*(D3_OBJECT**) (model + 0x34) == NULL) {
 		sprintf(buffer, "ch_CreateMesh(): Could not load 3D-Character: %s", resource);
@@ -1418,13 +1418,13 @@ int ch_MoveCharacter2Universe(char* obj, void* universe)
 	D3_OBJECT* n;
 
 	if (obj != 0 && *(void**) (obj + 0x88) != 0 && universe != 0 &&
-		d3_MoveObjectToScene(*(void**) (obj + 0x34), *(void**) (obj + 0x88), universe)) {
+		d3_MoveObject2Universe(*(void**) (obj + 0x34), *(void**) (obj + 0x88), universe)) {
 		d3_SetObjectPostCenter(*(void**) (obj + 0x34), (int*) d3_ZeroVec4);
 		if (*(void***) (obj + 0x124) != 0) {
-			d3_MoveObjectToScene(**(void***) (obj + 0x124), *(void**) (obj + 0x88), universe);
+			d3_MoveObject2Universe(**(void***) (obj + 0x124), *(void**) (obj + 0x88), universe);
 		}
 		if (*(void**) (obj + 0x22c) != 0) {
-			d3_MoveObjectToScene(*(void**) (obj + 0x22c), *(void**) (obj + 0x88), universe);
+			d3_MoveObject2Universe(*(void**) (obj + 0x22c), *(void**) (obj + 0x88), universe);
 		}
 		*(void**) (obj + 0x88) = universe;
 		if (d3t_GetUniverseByPtr(universe) == 0) {
@@ -1585,7 +1585,7 @@ void ch_UpdateTransport(char* obj, unsigned char force)
 	position[1] = *(float*) (model + 0x50) - relative[1];
 	position[2] = *(float*) (model + 0x54) - relative[2];
 	d3_SetObjectPosition(attachment, (int*) position);
-	angle = -(6.2831855f - d3_ComputeYawToTarget(attachment, (float*) (model + 0x4c)));
+	angle = -(6.2831855f - d3_GetYRotationAngle(attachment, (float*) (model + 0x4c)));
 	*(int*) &rotation[0] = *(int*) (attachment + 0x84);
 	*(int*) &rotation[1] = *(int*) (attachment + 0x88);
 	*(int*) &rotation[2] = *(int*) (attachment + 0x8c);
@@ -3297,10 +3297,10 @@ void ch_SittingDown(char* ev)
 	}
 	else if (ch_UpdateAni(ev) == -1) {
 		saved = d3_CurrentContextIndex;
-		d3_SelectSceneContext(d3t_GetUniverseByPtr(*(char**) (obj + 0x88)), 1);
+		d3_SelectUniverse(d3t_GetUniverseByPtr(*(char**) (obj + 0x88)), 1);
 		*(short*) (*(char**) (ev + 0x14) + 0x8c) |= 0x10;
 		*(short*) (*(char**) (ev + 0x14) + 0x8c) &= ~2;
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		ch_DeleteAction(ev);
 	}
 }
@@ -3443,7 +3443,7 @@ void d3r_World(char*, char*, float*);
 #if defined(REBREW_GOLD)
 /* Native405bb0..405bbd select the 992-byte Gold scene record. */
 #define GATE_SCENE_MAP(room) (((char**) ((char*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0)))[(room) * 248])
-char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+char* d3_FindObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 #else
 #define GATE_SCENE_MAP(room)                                                                                           \
 	(((struct room_4066d0*) ((char*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0)))[room].map)
@@ -3478,8 +3478,8 @@ void ch_UsingGate(char* ev)
 		ch_DeleteAction(ev);
 		return;
 	}
-	d3_SelectSceneContext(room, 1);
-	door = d3_FindSceneObject(0, 0x120, 0, ev + 0x130);
+	d3_SelectUniverse(room, 1);
+	door = d3_FindObject(0, 0x120, 0, ev + 0x130);
 	if (door != 0) {
 		map = GATE_SCENE_MAP(room);
 		d3r_World(door, door + 0x4c, pos);
@@ -3490,7 +3490,7 @@ void ch_UsingGate(char* ev)
 			sprintf(msg, "UsingGate: d3sm_3D2SuperMap() failed... scene:%s   object:%s", *(int*) (obj + 0x88), door);
 		}
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	if (*(int*) (*(char**) (obj + 0x34) + 0x218) != 1) {
 		ch_InsertAction(obj, ev, 0x38, 0);
 	}
@@ -3803,7 +3803,7 @@ void ch_LookAt(char* ev)
 	target = *(char**) (ev + 0x30);
 	actor = *(char**) (ev + 0x14);
 	d3r_World(target, target + 0x4c, target_position);
-	yaw_radians = d3_ComputeYawToTarget(*(void**) (actor + 0x34), target_position);
+	yaw_radians = d3_GetYRotationAngle(*(void**) (actor + 0x34), target_position);
 	turn_angles[1] = yaw_radians;
 	turn_angles[0] = 0.0f;
 	turn_angles[2] = 0.0f;
@@ -3928,8 +3928,8 @@ char* ch_GetPossibleEntryDummy(void)
 /* --- ch_Move2Universe.c --- */
 
 void err_Inform(const char* msg);
-char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
-char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
+char* d3_FindObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+char d3_SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDETL 0x00406530 */
@@ -3984,12 +3984,12 @@ void ch_Move2Universe(char* handlung_rec)
 		int characterSceneId;
 
 		saved = d3_CurrentContextIndex;
-		d3_SelectSceneContext(*(int*) (action + 0x30), 1);
+		d3_SelectUniverse(*(int*) (action + 0x30), 1);
 		contextIndex = *(int*) (action + 0x30);
 		characterSceneId = *(int*) (character + 0x2c);
 		if (contextIndex == 0) {
 			if (ch_RenderSceneId == characterSceneId) {
-				SelectTextureSet(
+				d3_SelectTextureSet(
 					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
 					0,
@@ -3999,7 +3999,7 @@ void ch_Move2Universe(char* handlung_rec)
 		}
 		else if (contextIndex != 0) {
 			if (ch_RenderSceneId == characterSceneId) {
-				SelectTextureSet(
+				d3_SelectTextureSet(
 					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
 					*(unsigned char*) (character + 0x23a),
@@ -4021,9 +4021,9 @@ void ch_Move2Universe(char* handlung_rec)
 				*(int*) (entrance_name + 8) = *(int*) ((char*) ((void*) "dummy_EINGANG") + 8);
 				*(short*) (entrance_name + 12) = *(short*) ((char*) ((void*) "dummy_EINGANG") + 12);
 			}
-			entrance_object = d3_FindSceneObject(0, 0x100, 0, entrance_name);
-			if (entrance_object != 0 || (entrance_object = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
-				(entrance_object = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0) {
+			entrance_object = d3_FindObject(0, 0x100, 0, entrance_name);
+			if (entrance_object != 0 || (entrance_object = d3_FindObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
+				(entrance_object = d3_FindObject(0, 0x100, 0, "dummy_EINGANG")) != 0) {
 				d3r_World(entrance_object, entrance_object + 0x4c, (float*) entrance_position);
 				ch_SetPosition(character, (float*) entrance_position, 0);
 			}
@@ -4043,7 +4043,7 @@ void ch_Move2Universe(char* handlung_rec)
 		if (*(int*) (action + 0x28) != 0 && *(char*) (*(int*) (action + 0x28) + 9) == 0x38) {
 			ch_SetVisible(character, 0);
 		}
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		ch_DeleteAction(action);
 	}
 }
@@ -4179,14 +4179,14 @@ void ch_AttachObject(char* e, int mode, char* name)
 	}
 	if (name) {
 		previous = d3_CurrentContextIndex;
-		d3_SelectSceneContext(d3t_GetUniverseByPtr(*(char**) (e + 0x88)), 1);
+		d3_SelectUniverse(d3t_GetUniverseByPtr(*(char**) (e + 0x88)), 1);
 		if (*slot) {
-			d3_DestroyObject((D3_OBJECT*) *slot);
+			d3_KillObject((D3_OBJECT*) *slot);
 			*slot = 0;
 		}
-		*slot = (char*) d3_CreateSceneModelObject((D3_OBJECT*) *(int*) (e + 0x34), position, rotation, name);
+		*slot = (char*) d3_CreateObject((D3_OBJECT*) *(int*) (e + 0x34), position, rotation, name);
 		if (!*slot) {
-			d3_SelectSceneContext(previous, 1);
+			d3_SelectUniverse(previous, 1);
 			return;
 		}
 #ifdef REBREW_GOLD
@@ -4211,16 +4211,16 @@ void ch_AttachObject(char* e, int mode, char* name)
 		else if (mode == 3) {
 			d3_LinkSubObject2Dummy(*slot, "d3_Head");
 		}
-		d3_SelectSceneContext(previous, 1);
+		d3_SelectUniverse(previous, 1);
 		return;
 	}
 	previous = d3_CurrentContextIndex;
-	d3_SelectSceneContext(d3t_GetUniverseByPtr(*(char**) (e + 0x88)), 1);
+	d3_SelectUniverse(d3t_GetUniverseByPtr(*(char**) (e + 0x88)), 1);
 	if (*slot) {
-		d3_DestroyObject((D3_OBJECT*) *slot);
+		d3_KillObject((D3_OBJECT*) *slot);
 		*slot = 0;
 	}
-	d3_SelectSceneContext(previous, 1);
+	d3_SelectUniverse(previous, 1);
 }
 
 /* --- ch_Null.c --- */
@@ -5949,7 +5949,7 @@ Lafter:
 	*(float*) (eventEntry + 0x128) = delay_or_y_delta_or_world_offset + *(float*) (eventEntry + 0x128);
 	delay_or_y_delta_or_world_offset = *(float*) ((int) &ch_WalkPathWorldOffset + 0x8);
 	*(float*) (eventEntry + 0x12c) = delay_or_y_delta_or_world_offset + *(float*) (eventEntry + 0x12c);
-	*(float*) (eventEntry + 0x108) = d3_ComputeYawToTarget((char*) *(int*) (character + 0x34), waypoint_world_position);
+	*(float*) (eventEntry + 0x108) = d3_GetYRotationAngle((char*) *(int*) (character + 0x34), waypoint_world_position);
 	nearby_count_or_replan_result_or_scene_object = *(int*) (*(int*) (eventEntry + 0x14) + 0x34);
 	delay_or_x_delta_or_distance =
 		*(float*) (nearby_count_or_replan_result_or_scene_object + 0x4c) - *waypoint_world_position;
@@ -6022,7 +6022,7 @@ void ch_WalkOnPathRotation(char* obj)
 	inst = *(char**) (obj + 0x14);
 	if (*(float*) (obj + 0x108) < 0.0f) {
 		o = *(char**) (inst + 0x34);
-		turnDelta = d3_ComputeYawToTarget(o, (float*) (obj + 0x124));
+		turnDelta = d3_GetYRotationAngle(o, (float*) (obj + 0x124));
 		base = *(float*) (o + 0x88);
 		*(float*) (obj + 0x108) = turnDelta;
 		if (turnDelta <= 0.04 && turnDelta >= -0.04) {
@@ -6068,7 +6068,7 @@ void ch_WalkOnPathRotation(char* obj)
 	}
 	if (*(float*) (obj + 0x108) > 0.0f) {
 		o = *(char**) (inst + 0x34);
-		turnDelta = d3_ComputeYawToTarget(o, (float*) (obj + 0x124));
+		turnDelta = d3_GetYRotationAngle(o, (float*) (obj + 0x124));
 		base = *(float*) (o + 0x88);
 		*(float*) (obj + 0x108) = turnDelta;
 		if (turnDelta <= 0.04 && turnDelta >= -0.04) {
@@ -6316,7 +6316,7 @@ void ch_WalkOnPath(char* obj)
 
 /* --- ch_WalkOnPathRC.c --- */
 
-float d3_ComputeYawToTarget(char*, float*);
+float d3_GetYRotationAngle(char*, float*);
 
 /* ADDRESS: GOLDTL 0x0040aa00 */
 /* ADDRESS: GOLD 0x00409bd0 */
@@ -6589,7 +6589,7 @@ void ch_WalkOnPathRC(char* obj)
 		j = *(unsigned char*) (table + i * 2 + 1);
 		t = *(unsigned char*) (table + i * 2);
 		d3sm_SuperMap23D((char*) v, t, j, (float*) (obj + 0x124));
-		d = d3_ComputeYawToTarget(*(char**) (inst + 0x34), (float*) (obj + 0x124));
+		d = d3_GetYRotationAngle(*(char**) (inst + 0x34), (float*) (obj + 0x124));
 		*(float*) (obj + 0x108) = d;
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 		relative[0] = *(float*) (o + 0x4c) - *(float*) (obj + 0x124);
@@ -6633,7 +6633,7 @@ void ch_WalkOnPathRC(char* obj)
 	o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 	if (*(float*) (obj + 0x108) < 0.0f) {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
-		d = d3_ComputeYawToTarget(o, (float*) (obj + 0x124));
+		d = d3_GetYRotationAngle(o, (float*) (obj + 0x124));
 		base = *(float*) (o + 0x88);
 		*(float*) (obj + 0x108) = d;
 		if (d <= 0.04 && d >= -0.04) {
@@ -6676,7 +6676,7 @@ void ch_WalkOnPathRC(char* obj)
 	}
 	else if (*(float*) (obj + 0x108) > 0.0f) {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
-		d = d3_ComputeYawToTarget(o, (float*) (obj + 0x124));
+		d = d3_GetYRotationAngle(o, (float*) (obj + 0x124));
 		base = *(float*) (o + 0x88);
 		*(float*) (obj + 0x108) = d;
 		if (d <= 0.04 && d >= -0.04) {
@@ -6841,7 +6841,7 @@ void ch_WalkToRandomDummy(char* ev)
 		ch_DeleteAction(ev);
 		return;
 	}
-	d3_SelectSceneContext(room, 1);
+	d3_SelectUniverse(room, 1);
 	door = ch_GetPossibleEntryDummy();
 	if (door != 0 && map != 0) {
 		d3r_World(door, door + 0x4c, pos);
@@ -6855,7 +6855,7 @@ void ch_WalkToRandomDummy(char* ev)
 		}
 	}
 	ch_DeleteAction(ev);
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 }
 
 /* --- ch_WalkToDummyAndRotate.c --- */

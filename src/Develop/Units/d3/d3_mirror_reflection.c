@@ -75,7 +75,7 @@ struct D3MeshObject {
 };
 
 D3MeshObject* d3_GetObjectMesh(char* o, float* r);
-unsigned char d3_TestObjectFrustum(char* e, char* o, char* world);
+unsigned char ObjectRemove(char* e, char* o, char* world);
 void* m_pool_alloc(void* pool, int size, int grow);
 void __stdcall D3DXMatrixMultiply(void* out, void* a, void* b);
 void __stdcall D3DXMatrixTranslation(SceneMatrix* out, float x, float y, float z);
@@ -153,7 +153,7 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 		);
 		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 0x15fc, &t);
 		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 0x15fc, d3_ActiveCamera + 0x18c);
-		if (!(d3_TestObjectFrustum(e, o, *(char**) (e + 0x1ec) + 0x15fc) & 0x40)) {
+		if (!(ObjectRemove(e, o, *(char**) (e + 0x1ec) + 0x15fc) & 0x40)) {
 			detail = *(char**) (o + 0x318);
 			f += *(float*) (detail + 0x1dc);
 			g = *(float*) (*(char**) (e + 0x1ec) + 0x15f8);

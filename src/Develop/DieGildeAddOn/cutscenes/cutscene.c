@@ -107,7 +107,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 #if !defined(REBREW_GOLD)
 char* cut_getrandseed(void);
 void gfx_Clear();
-void d3_BlendSceneLightingPreset(int, int, float, int);
+void d3_SetLightSet(int, int, float, int);
 void* evt_FindById(int);
 void* evt_OpenScript();
 int gm_FindPlayerById(int);
@@ -245,7 +245,7 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 	pos[2] = 0.0f;
 	pos[3] = 0.0f;
 	sprintf(name, "%s_%02i", prefix, idx + 1);
-	w = d3_FindSceneObject(0, 0x100, 0, name);
+	w = d3_FindObject(0, 0x100, 0, name);
 	if (w == 0) {
 		goto fail;
 	}
@@ -1225,7 +1225,7 @@ char* cut_FindCutsceneById(int);
 
 #if defined(REBREW_GOLD)
 char* cut_getrandseed(void);
-void d3_BlendSceneLightingPreset(int, int, float, int);
+void d3_SetLightSet(int, int, float, int);
 void* evt_FindById(int);
 void* evt_OpenScript();
 int gm_FindPlayerById(int);
@@ -1749,7 +1749,7 @@ void cut_FormatProzessPunishment(int a, int b, char* s);
 void cut_ExecuteProzessPunishment(int a, int b, int c, int d, int e);
 void gm_IncrementMissionActionCount(int a, int b);
 
-void d3_SelectSceneContext(int a, int b);
+void d3_SelectUniverse(int a, int b);
 
 typedef struct S2d {
 	char b[0x2d];
@@ -2376,7 +2376,7 @@ void cut_RunProzess(char* event_arg)
 			cut_WaitForScript(skript_hnd);
 		}
 		if (cut_SkipMode == 0 && szenen_kontext != -1) {
-			d3_SelectSceneContext(szenen_kontext, 0);
+			d3_SelectUniverse(szenen_kontext, 0);
 		}
 	}
 	/* 0x4de6e0 */
@@ -3046,7 +3046,7 @@ void gfx_Clear();
 #endif
 /* --- d3_SpawnBlutlacheEffect.c --- */
 
-int d3_CreateSceneModelObject(int a, char* pos, float* rot, char* name);
+int d3_CreateObject(int a, char* pos, float* rot, char* name);
 int d3t_StartAnimation(int h, char* name, int k);
 
 /* ADDRESS: GOLD 0x004de4b0 */
@@ -3062,7 +3062,7 @@ int d3_SpawnBlutlacheEffect(char* e)
 	rot[1] = 0.0f;
 	rot[2] = 0.0f;
 	rot[1] = ((unsigned int (*)(int)) cut_rnd)(0x168) * 3.1415927f * 0.005555555555555556;
-	h = d3_CreateSceneModelObject(0, *(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c, rot, "ub_Blutlache");
+	h = d3_CreateObject(0, *(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c, rot, "ub_Blutlache");
 	return d3t_StartAnimation(h, "sonstiges\\ub_Blutlache.baf", 0x12);
 }
 
@@ -3537,8 +3537,8 @@ void cut_MainDuell(char* event_slot)
 	else if (sel == 1) {
 		sel = 2;
 	}
-	d3_BlendSceneLightingPreset(sel, 0.0f, 1.0f, 1);
-	d3_InterpolateSceneFog(0, 1, 0.0f);
+	d3_SetLightSet(sel, 0.0f, 1.0f, 1);
+	d3_SetFogSet(0, 1, 0.0f);
 	d3_ResetActionTimers();
 	if (sel == 0) {
 		msx_StartMusicIfAllowed("cd2\\satisfaktion.mp3");
@@ -3583,10 +3583,10 @@ void cut_MainDuell(char* event_slot)
 			i++;
 		} while (i < 3);
 
-		ch_WalkToDummy((char*) sB.entity, d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_START_A"));
-		ch_Action((char*) sB.entity, 0x35, (int) d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_A"));
-		ch_WalkToDummy((char*) sA.entity, d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_START_B"));
-		ch_Action((char*) sA.entity, 0x35, (int) d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_B"));
+		ch_WalkToDummy((char*) sB.entity, d3_FindObject(0, 0x100, 0, "dummy_DUELL_START_A"));
+		ch_Action((char*) sB.entity, 0x35, (int) d3_FindObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_A"));
+		ch_WalkToDummy((char*) sA.entity, d3_FindObject(0, 0x100, 0, "dummy_DUELL_START_B"));
+		ch_Action((char*) sA.entity, 0x35, (int) d3_FindObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_B"));
 
 		d2_SetForm(cut_DuelHudFormId, 0);
 		io_Text(str_dollar_C);
@@ -3598,10 +3598,10 @@ void cut_MainDuell(char* event_slot)
 		cut_RunTurnRound((unsigned char*) event_slot, 0);
 		e = (char*) gm_FindPlayerById(sB.idx);
 		if (*(unsigned char*) (e + 0x94) == 1) {
-			p = d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_BETRUG_A");
+			p = d3_FindObject(0, 0x100, 0, "dummy_DUELL_BETRUG_A");
 		}
 		else {
-			p = d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_A");
+			p = d3_FindObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_A");
 		}
 		ch_WalkToDummy((char*) sB.entity, p);
 		ch_Action((char*) sB.entity, 0x35, *(int*) (sA.entity + 0x34));
@@ -3620,10 +3620,10 @@ void cut_MainDuell(char* event_slot)
 
 		e = (char*) gm_FindPlayerById(sA.idx);
 		if (*(unsigned char*) (e + 0x94) == 1) {
-			p = d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_BETRUG_B");
+			p = d3_FindObject(0, 0x100, 0, "dummy_DUELL_BETRUG_B");
 		}
 		else {
-			p = d3_FindSceneObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_B");
+			p = d3_FindObject(0, 0x100, 0, "dummy_DUELL_SCHUSS_B");
 		}
 		ch_WalkToDummy((char*) sA.entity, p);
 		ch_Action((char*) sA.entity, 0x35, *(int*) (sB.entity + 0x34));
@@ -4125,7 +4125,7 @@ int cut_NotifyHinrichtung(char* x)
 struct CHARACTER_PORTRAIT_SPEC;
 
 void cut_StartSceneCutscene(char*);
-char d3_InterpolateSceneFog(unsigned int, unsigned int, float);
+char d3_SetFogSet(unsigned int, unsigned int, float);
 void d3_InitSkyLayer(char*);
 void d3_CreateSceneRain(int);
 
@@ -4169,8 +4169,8 @@ void cut_PlayHinrichtung(char* eventRecord_arg)
 	cut_EventLoopFlags = 0x702c6;
 	d2_SuppressOverlay = 1;
 	cut_StartSceneCutscene("Richtplatz.ed3");
-	d3_BlendSceneLightingPreset(0, 0, 1.0f, 1);
-	d3_InterpolateSceneFog(0, 0, 0.0f);
+	d3_SetLightSet(0, 0, 1.0f, 1);
+	d3_SetFogSet(0, 0, 0.0f);
 	if (mode == 1) {
 		d3_InitSkyLayer((char*) (cut_rnd(3) * 0x4c + (int) gm_DarkSkyPresets));
 	}
@@ -4728,8 +4728,8 @@ void cut_PlayDeathCutscene(char* arg)
 	handle = sb_LoadLocalizedSampleBank("tod.sbf", 1);
 	cut_StartSceneCutscene("Tod.ed3");
 	d3_InitSkyLayer("Sky_Schoen_02");
-	d3_BlendSceneLightingPreset(state, idxval, 1.0f, 1);
-	d3_InterpolateSceneFog(idxval, idxval, 0.0f);
+	d3_SetLightSet(state, idxval, 1.0f, 1);
+	d3_SetFogSet(idxval, idxval, 0.0f);
 	xslot = evt_StartGfxScript("cutscenes\\tod\\enter_TOD.esc", "");
 	state = cut_WaitForTimeoutOrInput(3000, idxval, idxval);
 	if (state == 0) {
@@ -4755,9 +4755,9 @@ void cut_PlayDeathCutscene(char* arg)
 			else {
 				f10 = 1.0f;
 			}
-			d3_InterpolateSceneFog(0, 1, f10);
+			d3_SetFogSet(0, 1, f10);
 		}
-		d3_InterpolateSceneFog(0, 1, 1.0f);
+		d3_SetFogSet(0, 1, 1.0f);
 		cut_WaitForTimeoutOrInput(0x2cec, 0, 0);
 	}
 	idxval = 0;
@@ -4888,8 +4888,8 @@ void cut_RunPleiteCutscene(char* arg)
 	handle = sb_LoadLocalizedSampleBank("pleite.sbf", 1);
 	msx_StartMusicIfAllowed("cd2\\DerSeuchenzug.mp3");
 	cut_StartSceneCutscene("Pleite.ed3");
-	d3_BlendSceneLightingPreset(state, 0, 1.0f, 1);
-	d3_InterpolateSceneFog(0, 0, 0.0f);
+	d3_SetLightSet(state, 0, 1.0f, 1);
+	d3_SetFogSet(0, 0, 0.0f);
 	d3_InitSkyLayer("sky_dunkel_01");
 	sprintf(f.path, "%i", state);
 	h2 = evt_StartGfxScript("cutscenes\\pleite\\enter_Pleite.esc", f.path);
@@ -5003,7 +5003,7 @@ typedef struct {
 } AUCTION_SLOT;
 
 int cut_rnd(int a);
-void SelectTextureSet(int a, int b, int c, int d);
+void d3_SelectTextureSet(int a, int b, int c, int d);
 
 void d2_CenterForm(int dlg, int a);
 void cut_WaitTicks(int a);
@@ -5098,16 +5098,16 @@ void cut_RunAuction(char* arg_c)
 	bank_bids = (int) sb_LoadLocalizedSampleBankIfAllowed("VERSTEIGERUNG_GEBOTE.sbf", 0);
 	bank_comments = (int) sb_LoadLocalizedSampleBankIfAllowed("VERSTEIGERUNG_KOMMENTARE.sbf", 0);
 	cut_StartSceneCutscene("Versteigerung.ed3");
-	npc = (int) d3_FindSceneObject(0, 0x40, 0, "ub_STAFELEI");
+	npc = (int) d3_FindObject(0, 0x40, 0, "ub_STAFELEI");
 	if (npc != 0) {
 		if (proto->kind == 0x0b) {
-			SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 0, 1);
+			d3_SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 0, 1);
 		}
 		else if (proto->kind == 0x0c) {
-			SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 1, 1);
+			d3_SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 1, 1);
 		}
 		else if (proto->kind == 0x0d) {
-			SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 2, 1);
+			d3_SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 2, 1);
 		}
 	}
 	if (result == 0) {
@@ -5125,7 +5125,7 @@ void cut_RunAuction(char* arg_c)
 		sprintf(line, str_fmt_s, "buergerin2_FRAU");
 		sprintf(label, str_fmt_s, "W1");
 	}
-	npc = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_AUKTIONATOR");
+	npc = (int) d3_FindObject(0, 0x100, 0, "dummy_AUKTIONATOR");
 	if (npc != 0) {
 		d3r_World((char*) npc, (char*) (npc + 0x4c), bid);
 	}
@@ -5137,7 +5137,7 @@ void cut_RunAuction(char* arg_c)
 	}
 	for (i = 0; i < *(unsigned char*) (((char*) arg) + 0x30); i++) {
 		sprintf(temp, "dummy_RP_%02i", i);
-		npc2 = d3_FindSceneObject(0, 0x100, 0, temp);
+		npc2 = d3_FindObject(0, 0x100, 0, temp);
 		if (npc2 != 0) {
 			d3r_World((char*) npc2, (char*) ((int) npc2 + 0x4c), bid);
 		}
@@ -5514,7 +5514,7 @@ unsigned char* d2_StartScreenFade(
 int gm_CheckEntityType(unsigned char*);
 void init_LoadGebaeudeScene(int);
 void init_LoadObjektScene(int objectTypeIndex);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 void d3_InflateUniverse(char);
 
 /* ADDRESS: GOLD 0x004e2860 */
@@ -5592,7 +5592,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 						SCENE_BUSY_FLAGS[init_SceneContextIndices[sceneId] * SCENE_CONTEXT_STRIDE]) {
 						init_LoadObjektScene(sceneId);
 					}
-					d3_SelectSceneContext(init_SceneContextIndices[sceneId], 0);
+					d3_SelectUniverse(init_SceneContextIndices[sceneId], 0);
 					d3_UpdateBuildingView(entity, sceneId);
 				}
 			}
@@ -5609,7 +5609,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 							((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*entity].category
 						);
 					}
-					d3_SelectSceneContext(
+					d3_SelectUniverse(
 						d3_BuildingCategorySceneIndices
 							[((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*entity].category],
 						0
@@ -5905,11 +5905,11 @@ void cut_StartSceneCutscene(char* sceneName)
 		int s;
 
 		s = d3t_GetFreeUniverse();
-		d3_SelectSceneContext(s, 0);
+		d3_SelectUniverse(s, 0);
 		sprintf(buf, "scenes/*%s", sceneName);
 		d3_LoadScene(buf, 0, 0);
-		d3_SelectSceneContext(0, 1);
-		d3_SelectSceneContext(s, 0);
+		d3_SelectUniverse(0, 1);
+		d3_SelectUniverse(s, 0);
 	}
 	if (((char*) d3_CurrentFloor) != 0) {
 		if ((*(char*) (&io_GameOptions.d3_TerrainDetailSetting)) == 0) {
@@ -5970,7 +5970,7 @@ void cut_StartSceneCutscene(char* sceneName)
 		}
 	}
 	cut_SceneScriptId = evt_LastGfxScriptId;
-	d3_PrecacheAllSceneTextures(1);
+	d3_PrecacheTextures(1);
 	if ((*(int*) &cut_BlackFadeOverlay) != 0) {
 		d2_ReleaseOverlaySprite((void*) (*(int*) &cut_BlackFadeOverlay));
 		(*(int*) &cut_BlackFadeOverlay) = 0;
@@ -6063,7 +6063,7 @@ void cut_CleanupCutscene(void)
 	d3a_DeleteObject(d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
-	d3_ClearSceneState();
+	d3_KickScene();
 	cut_SceneCutsceneDepth--;
 }
 
@@ -7211,7 +7211,7 @@ fill_tail:
 				}
 			}
 		}
-		d3_SelectSceneContext(cut_PreviousContextIndex, 0);
+		d3_SelectUniverse(cut_PreviousContextIndex, 0);
 		if (d3_ActiveSky != 0) {
 			d3sky_Invalidate((char*) d3_ActiveSky, 1);
 		}
@@ -7221,14 +7221,14 @@ fill_tail:
 		hud_State.d3_CameraTargetRotation[0] = rot.x;
 		hud_State.d3_CameraTargetRotation[1] = rot.y;
 		hud_State.d3_CameraTargetRotation[2] = rot.z;
-		d3_InterpolateSceneFog(0, 1, 0);
+		d3_SetFogSet(0, 1, 0);
 		d3_FloorFogClampEnabled = savedFogClamp;
 		ch_GameWalkSpeedScale = savedSpeed;
 		if (d2_VisitedBuilding == 0 && d2_InteriorBuilding == 0) {
 			d3_FogDistanceScale = 1.0 - ((*(int*) (&io_GameOptions.d3_FogDensitySetting)) & 0xff) * 0.01;
 		}
 		d3_UpdateSceneDetailLevel(d3_CurrentFloor, 0);
-		d3_PrecacheAllSceneTextures(1);
+		d3_PrecacheTextures(1);
 		if (cut_BlackFadeOverlay != 0) {
 			d2_ReleaseOverlaySprite((void*) cut_BlackFadeOverlay);
 			cut_BlackFadeOverlay = 0;
@@ -7921,7 +7921,7 @@ float cut_rndfloat(void)
 
 /* --- d3_ApplyObjectTextureSetCallback.c --- */
 
-void SelectTextureSet(int, int, int, int);
+void d3_SelectTextureSet(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004e6da0 */
 char d3_ApplyObjectTextureSetCallback(char* obj, int* id)
@@ -7933,7 +7933,7 @@ char d3_ApplyObjectTextureSetCallback(char* obj, int* id)
 	kind = ((D3_OBJECT*) obj)->scene_kind;
 	if (kind != 2 && kind != 4 && kind != 3) {
 		if (strncmp(obj, "pfl_", 4) != 0 && strncmp(obj, "vg_", 3) != 0 && strncmp(obj, "!vg_", 4) != 0) {
-			SelectTextureSet((int) obj, *(int*) (obj + 0x1cc), who, 1);
+			d3_SelectTextureSet((int) obj, *(int*) (obj + 0x1cc), who, 1);
 		}
 	}
 	return 1;

@@ -180,22 +180,22 @@ void d2_SetOverlayAnimation(int, int);
 void sv_ClearObjectSelection(void);
 void* d2_StartScreenFade(int, int, int, int, int, int, int);
 void d3_SetViewVolume(float, float, float, float, float, float, float, int, int);
-void d3_SelectSceneContext(int, char);
+void d3_SelectUniverse(int, char);
 void d3sky_Invalidate(char*, char);
 void d3_ComputeObjectWorldBounds(float*, float*, char*);
 void d3r_World(char*, float*, float*);
-char* d3_CreateSceneModelObject(int, const float*, float*, char*);
+char* d3_CreateObject(int, const float*, float*, char*);
 int d3t_StartAnimation(char*, char*, int);
 int gfx_Clear(void*);
 char d3_SetObjectVisible(char*, char);
-char d3_SetSubtreeVisible(int, unsigned char);
+char d3_SetObjectTreeVisible(int, unsigned char);
 void he_SetGfxInfoEnabledByKey(int, int);
 void d2_DestroyForm(int);
 void d2_ShowStatusBanner(char*);
 void d3_SetObjectPosition(void*, float*);
 void d3_SetObjectAngle(void*, float*);
 void d3_UpdateSceneDetailLevel(int, int);
-void d3_PrecacheAllSceneTextures(int);
+void d3_PrecacheTextures(int);
 #if defined(REBREW_GOLD)
 void vMatInverse(int* src, int* dst);
 #define TRANSPOSE_MATRIX(out, in) vMatInverse((int*) (in), (int*) (out))
@@ -455,7 +455,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	v[0] = *(float*) ((char*) g + 0x84);
 	v[1] = *(float*) ((char*) g + 0x88);
 	v[2] = *(float*) ((char*) g + 0x8c);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if (d3_ActiveSky != 0) {
 		d3sky_Invalidate((char*) d3_ActiveSky, 1);
 	}
@@ -482,21 +482,21 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		anchor[1] = S_record->f_14.f32;
 		anchor[2] = S_record->f_18.f32;
 		anchor[0] = 0.0f;
-		S_record->f_98 = d3_CreateSceneModelObject(0, d3_ZeroVec4, anchor, (char*) "KANONE_UNTERBAU_Aa");
+		S_record->f_98 = d3_CreateObject(0, d3_ZeroVec4, anchor, (char*) "KANONE_UNTERBAU_Aa");
 	}
-	*(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject(
+	*(char**) ((char*) S + 0x8c) = d3_CreateObject(
 		(int) S_record->f_98,
 		d3_ZeroVec4,
 		(float*) ((int) d3_ZeroRotationVec4),
 		(char*) "KANONE_ROHR_Aa"
 	);
-	S_record->f_90.p = d3_CreateSceneModelObject(
+	S_record->f_90.p = d3_CreateObject(
 		(int) S_record->f_98,
 		d3_ZeroVec4,
 		(float*) ((int) d3_ZeroRotationVec4),
 		(char*) "KANONE_DOPPEL_ROHR_Aa"
 	);
-	S_record->f_94.p = d3_CreateSceneModelObject(
+	S_record->f_94.p = d3_CreateObject(
 		(int) S_record->f_98,
 		d3_ZeroVec4,
 		(float*) ((int) d3_ZeroRotationVec4),
@@ -506,7 +506,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	S_record->f_20 = 0.0f;
 	d3_SetObjectPosition(S_record->f_98, (float*) S);
 	d3_SetObjectAngle(S_record->f_98, (float*) ((char*) S + 0x10));
-	S_record->f_9c = d3_CreateSceneModelObject(
+	S_record->f_9c = d3_CreateObject(
 		(int) S_record->f_98,
 		(float*) ((int) d2_CannonBarrelBasePos),
 		(float*) ((int) d3_ZeroRotationVec4),
@@ -545,7 +545,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + i * 4), 0);
 	}
 	d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + S_record->f_a0 * 4), 1);
-	d3_SetSubtreeVisible(obj->scene_object.s32, 0);
+	d3_SetObjectTreeVisible(obj->scene_object.s32, 0);
 	he_SetGfxInfoEnabledByKey(obj->scene_object.s32, 0);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	d3_UpdateCannonAimMatrices((char*) S);
@@ -609,21 +609,21 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d2_DestroyElement(S_record->f_d4);
 	d2_DestroyElement(S_record->f_d8);
 	if (S_record->f_8c != 0) {
-		d3_DestroyObject((D3_OBJECT*) S_record->f_8c);
+		d3_KillObject((D3_OBJECT*) S_record->f_8c);
 	}
 	if (S_record->f_90.s32 != 0) {
-		d3_DestroyObject((D3_OBJECT*) S_record->f_90.s32);
+		d3_KillObject((D3_OBJECT*) S_record->f_90.s32);
 	}
 	if (S_record->f_94.s32 != 0) {
-		d3_DestroyObject((D3_OBJECT*) S_record->f_94.s32);
+		d3_KillObject((D3_OBJECT*) S_record->f_94.s32);
 	}
 	if (S_record->f_9c != 0) {
-		d3_DestroyObject((D3_OBJECT*) S_record->f_9c);
+		d3_KillObject((D3_OBJECT*) S_record->f_9c);
 	}
 	if (S_record->f_98 != 0) {
-		d3_DestroyObject((D3_OBJECT*) S_record->f_98);
+		d3_KillObject((D3_OBJECT*) S_record->f_98);
 	}
-	d3_SetSubtreeVisible(obj->scene_object.s32, 1);
+	d3_SetObjectTreeVisible(obj->scene_object.s32, 1);
 	he_SetGfxInfoEnabledByKey(obj->scene_object.s32, 1);
 	for (i = 0; i < count; i++) {
 		((D2_CONTROL_TL*) d2_GuiElementTable)[idx[i]].value_048 = 0;
@@ -645,14 +645,14 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d2_BoundsBlock.d2_DirtyMinY = saved[3];
 	d2_UpdateHudVisibility(1);
 	d2_RestoreHudPanels();
-	d3_SelectSceneContext(g28, 0);
+	d3_SelectUniverse(g28, 0);
 	if (d3_ActiveSky != 0) {
 		d3sky_Invalidate((char*) d3_ActiveSky, 1);
 	}
 	d3_SetObjectPosition((char*) d3_ActiveCamera, p);
 	d3_SetObjectAngle((char*) d3_ActiveCamera, v);
 	d3_UpdateSceneDetailLevel((int) d3_CurrentFloor, 0);
-	d3_PrecacheAllSceneTextures(1);
+	d3_PrecacheTextures(1);
 	d2_ReleaseOverlaySprite(sp);
 	d2_StartScreenFade(
 		0,

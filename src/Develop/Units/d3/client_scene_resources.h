@@ -46,7 +46,7 @@ extern int d3_TextureReloadResetState;
 void d3_ReleaseTexture(SCENE_RESOURCE* resource);
 SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 #endif
-void d3_ReleaseSceneResource(SCENE_RESOURCE* resource);
+void d3_DoneTransparency(SCENE_RESOURCE* resource);
 #if defined(REBREW_GOLD)
 void d3sky_LayerReplaceTexture(void* owner, const char* name);
 #endif

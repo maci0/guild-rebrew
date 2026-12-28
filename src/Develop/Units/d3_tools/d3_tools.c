@@ -528,9 +528,9 @@ int d3t_GetFloorHeightInLine(Map* map, int* lo, int* hi, int x0, int x1, int y);
 void d3_SetObjectAngleDirect(char*, int, int, int);
 void d3r_World(char*, const float*, float*);
 int* d3ps_Create(int count, const char* texture_name, Bytes4 style, float size, int scene_object, void (*update)(void));
-char* d3_CreateSceneModelObject(char*, float*, float*, char*);
+char* d3_CreateObject(char*, float*, float*, char*);
 void d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
-void d3_SelectSceneContext(int context, int mode);
+void d3_SelectUniverse(int context, int mode);
 
 int d3_ActiveSelectionSlot = -1;
 #if defined(REBREW_GOLD)
@@ -1045,8 +1045,8 @@ void d3_DisposeAllSceneContexts(void)
 	int i;
 
 	for (i = 0; i < 0x40; i++) {
-		d3_SelectSceneContext(i, 0);
-		d3_ClearSceneState();
+		d3_SelectUniverse(i, 0);
+		d3_KickScene();
 	}
 }
 
@@ -1806,7 +1806,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 
 	link = *(int*) (self + 0x1f8);
 	if (link != 0) {
-		d3_ReparentObject((struct Ent*) self, 0);
+		d3_MoveObject2Object((struct Ent*) self, 0);
 		d3_SetObjectAngleDirect(self, 0, *(int*) (self + 0x88), 0);
 	}
 	else {
@@ -1814,7 +1814,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 	}
 	if (*(int*) (self + 0x1cc) == 0) {
 		if (link != 0) {
-			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+			d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
@@ -1831,7 +1831,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 		d3_SetObjectPosition(d3_ActiveCamera, savedCameraPosition);
 		d3_SetObjectAngle(d3_ActiveCamera, savedCameraRotation);
 		if (link != 0) {
-			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+			d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
@@ -1840,7 +1840,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 		d3_SetObjectPosition(d3_ActiveCamera, savedCameraPosition);
 		d3_SetObjectAngle(d3_ActiveCamera, savedCameraRotation);
 		if (link != 0) {
-			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+			d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
@@ -1849,7 +1849,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 #else
 	link = *(int*) (self + 0x1fc);
 	if (link != 0) {
-		d3_ReparentObject((struct Ent*) self, 0);
+		d3_MoveObject2Object((struct Ent*) self, 0);
 		d3_SetObjectAngleDirect(self, 0, *(int*) (self + 0x88), 0);
 	}
 	else {
@@ -1857,21 +1857,21 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 	}
 	if (*(int*) (self + 0x1cc) == 0) {
 		if (link != 0) {
-			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+			d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
 	box.obj = self;
 	if (d3t_GetObjectExtentY(self, &box.lo, &box.hi) != 0) {
 		if (link != 0) {
-			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+			d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
 	box.level = (box.hi - box.lo) * 0.1f + box.lo;
 	if (d3t_GetObjectBaseBBox(self, box.level, box.pt[0], box.pt[1], box.pt[2], box.pt[3]) != 0) {
 		if (link != 0) {
-			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+			d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
@@ -1887,7 +1887,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 				box.pt[3]
 			) != 0) {
 			if (link != 0) {
-				d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+				d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 			}
 			return 1;
 		}
@@ -1905,7 +1905,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 #endif
 			*(float*) (self + 0x50) = value - box.lo + *(float*) (self + 0x50);
 			if (link != 0) {
-				d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+				d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 			}
 			return 0;
 		}
@@ -1913,7 +1913,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 	else {
 		if (arg1 != 0) {
 			if (link != 0) {
-				d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+				d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 			}
 			return 1;
 		}
@@ -1987,7 +1987,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 #endif
 	if (ok != 0 && d3_CurrentFloor == 0) {
 		if (link != 0) {
-			d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+			d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 		}
 		return 1;
 	}
@@ -2004,7 +2004,7 @@ int d3t_DropObject(char* self, int arg1, int arg2)
 #endif
 	*(float*) (self + 0x50) = value - box.lo + *(float*) (self + 0x50);
 	if (link != 0) {
-		d3_ReparentObject((struct Ent*) self, (struct Ent*) link);
+		d3_MoveObject2Object((struct Ent*) self, (struct Ent*) link);
 	}
 	return 0;
 }
@@ -2539,7 +2539,7 @@ int d3t_CameraFly(int duration, int count, ...)
 		script_waypoint_name = va_arg(waypoint_args, char*);
 		strcpy(waypoint_name, script_waypoint_name);
 		if (waypoint_name[0] != 0) {
-			found_object = (char*) d3_FindSceneObject(0, 0x160, 0, waypoint_name);
+			found_object = (char*) d3_FindObject(0, 0x160, 0, waypoint_name);
 			waypoint_objects[resolved_waypoint_count] = found_object;
 			if (found_object == 0) {
 				return 0;
@@ -5236,7 +5236,7 @@ char* d3t_CreateSun(void)
 	char* licht;
 	float value;
 
-	licht = d3_FindSceneObject(0, 8, 0, "pLicht");
+	licht = d3_FindObject(0, 8, 0, "pLicht");
 	rotation[0] = 0.0f;
 	value = *(float*) (licht + 0x88);
 	rotation[2] = 0.0f;
@@ -5247,7 +5247,7 @@ char* d3t_CreateSun(void)
 	position[1] = value;
 	value = *(float*) (d3_ActiveCamera + 0x54);
 	position[2] = value;
-	SonnenstrahlenObjekt = d3_CreateSceneModelObject(0, position, rotation, "sonnenstrahlen");
+	SonnenstrahlenObjekt = d3_CreateObject(0, position, rotation, "sonnenstrahlen");
 #if defined(REBREW_GOLD)
 	SonnenstrahlenObjekt[0x212] |= 0x0c;
 	SonnenstrahlenObjekt[0x211] &= ~2;
@@ -5311,12 +5311,12 @@ void d3t_UpdateSun(char* object)
 		D3_OBJECT_VIEW_GOLD* light;
 		float rotation[3];
 
-		light = (D3_OBJECT_VIEW_GOLD*) d3_FindSceneObject(0, 8, 0, "pLicht");
+		light = (D3_OBJECT_VIEW_GOLD*) d3_FindObject(0, 8, 0, "pLicht");
 #else
 		D3_OBJECT_VIEW_TL* light;
 		float rotation[3];
 
-		light = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 8, 0, "pLicht");
+		light = (D3_OBJECT_VIEW_TL*) d3_FindObject(0, 8, 0, "pLicht");
 #endif
 		if (light != 0) {
 			a = light->rotationY.f32 - *(float*) (object + 0x88);
@@ -5391,18 +5391,18 @@ void d3t_DestroySun(char* object)
 #if defined(REBREW_GOLD)
 	if (*(int*) (object + 0x208) != d3_ActiveScene) {
 		context = d3t_GetUniverseByPtr(*(char**) (object + 0x208));
-		d3_SelectSceneContext(context, 1);
+		d3_SelectUniverse(context, 1);
 	}
 #else
 	if (*(int*) (object + 0x20c) != d3_ActiveScene) {
 		context = d3t_GetUniverseByPtr(*(char**) (object + 0x20c));
-		d3_SelectSceneContext(context, 1);
+		d3_SelectUniverse(context, 1);
 	}
 #endif
-	d3_DestroyObject((void*) object);
+	d3_KillObject((void*) object);
 	SonnenstrahlenAktiv = 0;
 	if (context != -1) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 }
 

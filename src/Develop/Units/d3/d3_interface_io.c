@@ -314,7 +314,7 @@ struct WntNode {
 
 /* ADDRESS: GOLDTL 0x00446540 */
 /* ADDRESS: GOLDDETL 0x0043dfa0 */
-void d3_WriteSceneNodeTree(int stream_arg, struct Node* n_arg)
+void wr_object(int stream_arg, struct Node* n_arg)
 {
 	void* stream;
 	WntNode* n;
@@ -429,7 +429,7 @@ tail:
 		;
 	bio_wr_byte(stream, p2 != 0);
 	if (p2 != 0) {
-		d3_WriteSceneNodeTree((int) stream, (struct Node*) p2);
+		wr_object((int) stream, (struct Node*) p2);
 	}
 	for (p2 = n->next; p2 != 0; p2 = p2->next) {
 		if ((p2->flags & 1) == 1) {
@@ -441,7 +441,7 @@ tail:
 	}
 	bio_wr_byte(stream, p2 != 0);
 	if (p2 != 0) {
-		d3_WriteSceneNodeTree((int) stream, (struct Node*) p2);
+		wr_object((int) stream, (struct Node*) p2);
 	}
 	d3_WriteEventTable(stream, n->event);
 }
@@ -477,7 +477,7 @@ typedef struct {
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044a770 */
 /* ADDRESS: GOLDDE 0x0044a770 */
-void d3_SaveFloor(void* stream, char* model)
+void wr_floor(void* stream, char* model)
 {
 	char* name;
 	char* row;
@@ -568,7 +568,7 @@ void d3_SaveFloor(void* stream, char* model)
 #else
 /* ADDRESS: GOLDTL 0x004469e0 */
 /* ADDRESS: GOLDDETL 0x0043e440 */
-void d3_SaveFloor(void* s, char* o)
+void wr_floor(void* s, char* o)
 {
 	void* buf;
 	int i;
@@ -666,7 +666,7 @@ char d3_WriteSceneObjectCallback(void* node, void* stream)
 	bio_wr_byte(stream, 1);
 	saved = *(int*) ((char*) node + 0x1f4);
 	*(int*) ((char*) node + 0x1f4) = 0;
-	d3_WriteSceneNodeTree((int) stream, (struct Node*) node);
+	wr_object((int) stream, (struct Node*) node);
 	*(int*) ((char*) node + 0x1f4) = saved;
 	return 1;
 }
@@ -915,12 +915,12 @@ void d3_SaveScene(const char* name, void* stream)
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
 		 p = d3_GetNextObject(p)) {
-		d3_WriteSceneNodeTree((int) s, (struct Node*) p);
+		wr_object((int) s, (struct Node*) p);
 	}
 #endif
 	bio_wr_byte(s, d3_CurrentFloor != 0);
 	if (d3_CurrentFloor != 0) {
-		d3_SaveFloor(s, (char*) d3_CurrentFloor);
+		wr_floor(s, (char*) d3_CurrentFloor);
 	}
 	d3_WriteEventTable(s, (void*) ((SCENE_CONFIG*) d3_ActiveScene)->x3c8);
 	if (stream == 0) {

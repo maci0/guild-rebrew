@@ -134,7 +134,7 @@ stateDiagram-v2
 | 33 | 5 Cancel | tick | `cmd_done` | 0 No task | The actor actions are cancelled and the task is reported as done. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8dee` |
 | 34 | 5 Cancel | tick |  | 5 Cancel | The last command is still running; wait. |  |  | `0x004d8dc4` |
 | 35 | 6 Carry loot | tick | `unit_lost` | 0 No task | The carrier died; the record is released. |  |  | `0x004d8da1` |
-| 36 | 6 Carry loot | tick | `cmd_done && loot_gone` | 0 No task | The loot item is no longer on the ground (someone else took it), so the task is reported as done. | `reports++` | `d3_FindSceneObject` `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d98d8` |
+| 36 | 6 Carry loot | tick | `cmd_done && loot_gone` | 0 No task | The loot item is no longer on the ground (someone else took it), so the task is reported as done. | `reports++` | `d3_FindObject` `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d98d8` |
 | 37 | 6 Carry loot | tick | `cmd_done && arrived && walking` | 0 No task | The last phase of the child machine finished: the loot is delivered. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d9b11` |
 | 38 | 6 Carry loot | tick |  | 6 Carry loot | One of the carry phases is in progress. |  |  | `0x004d98ec` |
 | 39 | 7 Move to tile, second kind | tick | `unit_lost` | 0 No task | The unit died; the record is released. |  |  | `0x004d8da1` |

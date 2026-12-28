@@ -115,6 +115,11 @@ Keep `vMatConcenate`, `FSCalculatePointNormals` and `FSCalculateObjectSize`
 as spelled in the base catalog.
 Keep `LoadTextureSoft` for the DirectDraw palette loader. The T&L texture
 creation path has its own binding.
+Keep `wr_object`, `rd_floor` and `wr_floor` for the scene stream routines.
+Match object queries by their lookup arguments and traversal callbacks.
+The T&L callback uses `DeletePSystemHelper`. DirectDraw keeps
+`d3_RefreshObjectEffects` at the original shared declaration position to
+preserve byte identity.
 
 For script callbacks, check the registered command token, return descriptor
 and argument descriptors in each edition. Preserve the native token and

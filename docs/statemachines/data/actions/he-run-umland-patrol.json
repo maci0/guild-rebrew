@@ -282,7 +282,7 @@
       "guard": "!hold",
       "calls": [
         "gm_AddTime",
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3r_World",
         "he_CharacterBehavior",
         "cm_SendSetHE"

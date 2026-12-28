@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No sun rays | create |  | Fading in | The sun comes out: the model sonnenstrahlen is created at the camera, facing like the scene light, and starts invisible. | `aktiv = 1`<br>`elapsed = 0`<br>`alpha_pm = 0` | `d3_FindSceneObject` `d3_CreateSceneModelObject` `StartSonnenstrahlen` `d3t_UpdateSun` | `d3t_CreateSun:18` |
+| 0 | No sun rays | create |  | Fading in | The sun comes out: the model sonnenstrahlen is created at the camera, facing like the scene light, and starts invisible. | `aktiv = 1`<br>`elapsed = 0`<br>`alpha_pm = 0` | `d3_FindObject` `d3_CreateObject` `StartSonnenstrahlen` `d3t_UpdateSun` | `d3t_CreateSun:18` |
 | 1 | Fading in | stop |  | Fading out | The weather turns before the rays were fully visible. The fade out starts from full strength, so the rays can jump brighter for a moment. | `aktiv = -1`<br>`elapsed = 0` |  | `d3t_FadeOutSun:3` |
 | 2 | Shown | stop |  | Fading out | The weather turns and the rays begin to vanish. | `aktiv = -1`<br>`elapsed = 0` |  | `d3t_FadeOutSun:3` |
 | 3 | Fading in | update | `ready && elapsed >= 500` | Shown | The fade in is complete (elapsed * 0.002 reached 1). This last frame's fade factor is not clamped, so it can slightly exceed 1. | `aktiv = 0`<br>`alpha_pm = elapsed * 2` |  | `0x00418a35` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 - d3t_CreateSun and d3t_FadeOutSun are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) d3_UpdateLightningAndThunder:42,50. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.
 - d3t_FadeOutSun itself does not check for a ray object, but its only caller (d3_UpdateLightningAndThunder) calls it only while SonnenstrahlenObjekt is nonzero.
 - SonnenstrahlenPhase is written by start (0) and stop (the argument) and has no reader in the files of this part.
-- Gold d3t_UpdateSun (0x004172e0) and GOLDDETL 0x00416660 were read natively and have the GOLDTL instruction sequence with relocated addresses. GOLD calls d3_FindSceneObject and d3t_DestroySun and compares the fade out limit with a float 0.0 (0x005eb788) where GOLDTL uses a double 0.0; the fade step is 0.002 per tick in both (500 ticks).
+- Gold d3t_UpdateSun (0x004172e0) and GOLDDETL 0x00416660 were read natively and have the GOLDTL instruction sequence with relocated addresses. GOLD calls d3_FindObject and d3t_DestroySun and compares the fade out limit with a float 0.0 (0x005eb788) where GOLDTL uses a double 0.0; the fade step is 0.002 per tick in both (500 ticks).
 - The state part of d3t_UpdateSun in GoldTL (0x00418a02 to 0x00418ac4) was read natively and agrees with the C body: SonnenstrahlenAktiv at 0x006b5cfc, object pointer at 0x006b5cf8, start tick at 0x0067754c.
 - The part before 0x00418a02 was read natively too and agrees: the model follows the camera, turns toward pLicht by 0.0002 per frame while the angles differ by 0.01 or more, and two smoothstep factors are computed, from 1.0995574 to pi for the angle to the sun and from -1.1780972 to 0 for the camera pitch.
 - Final alpha byte = fade * smoothstep(camera pitch) * smoothstep(angle to sun) * 128.

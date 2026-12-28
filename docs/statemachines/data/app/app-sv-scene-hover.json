@@ -134,7 +134,7 @@
         "cursor = 0"
       ],
       "calls": [
-        "d3_FindSceneObjectAtScreenPoint",
+        "d3_GetObject",
         "d2_ClearAnimationSlot"
       ],
       "doc": "The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip.",
@@ -291,7 +291,7 @@
   ],
   "notes": [
     "Read from the GoldTL bytes at 0x52fde0. The native control flow agrees with the C source.",
-    "The pick tries object class mask 0x20 first and 0x40 second (d3_FindSceneObjectAtScreenPoint).",
+    "The pick tries object class mask 0x20 first and 0x40 second (d3_GetObject).",
     "Inside a building a contact_gate_ object is matched by name against the building's fittings (gm_ff_Objekt with class 6 inside, 2 when visiting); fitting type 0xfd is the fallback exit.",
     "With picking switched off the function returns after the pick, so d2_HoveredSceneObject is updated but the typed hover pointers keep their old values. The simulator keeps the state in that case.",
     "Cursor ids are passed to the cursor code as numbers; their pictures are not defined in this function.",

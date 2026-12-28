@@ -26,7 +26,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Yaw to the waypoint from d3_ComputeYawToTarget, in thousandths of a radian."
+      "doc": "Yaw to the waypoint from d3_GetYRotationAngle, in thousandths of a radian."
     },
     {
       "name": "clamped",

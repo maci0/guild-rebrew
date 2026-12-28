@@ -1,10 +1,10 @@
-# d3_SelectSceneContext call phases
+# d3_SelectUniverse call phases
 
 Generated from [`data/engine3d/d3-select-scene-context-steps.json`](../../data/engine3d/d3-select-scene-context-steps.json). Do not edit.
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md) / [Scene context (universe) slot lifecycle](d3-scene-context.md)
 
-Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event the next.
+Phases of one d3_SelectUniverse call that really switches context. The call event enters the first phase, each step event the next.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-select-scene-context-steps)
 
@@ -14,7 +14,7 @@ Phases of one d3_SelectSceneContext call that really switches context. The call 
 
 Reviewed: a second reader compared every transition with the code.
 
-![d3_SelectSceneContext call phases](../../svg/engine3d/d3-select-scene-context-steps.svg)
+![d3_SelectUniverse call phases](../../svg/engine3d/d3-select-scene-context-steps.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -47,7 +47,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not in a call |  | initial | No context switch is running; the engine renders whichever scene is current. |  |
 | Save outgoing context |  | normal | List heads, floor, sky, flags, lighting, fog and MegaCam transform of d3_CurrentContextIndex are stored in its slot. |  |
-| Initialize empty target |  | normal | d3_InitSceneLevel spawns the MegaCam, sets default ambient 200 and links the sentinels. |  |
+| Initialize empty target |  | normal | d3_InitUniverse spawns the MegaCam, sets default ambient 200 and links the sentinels. |  |
 | Load target into globals |  | normal | Also sets d3_ActiveCamera to 0, d3_CurrentContextIndex and d3_ActiveScene. d3_DebugSelectedNode follows the MegaCam if it pointed at the old one. |  |
 | Reapply MegaCam |  | normal | The target scene's main camera (MegaCam) is put back where it stood when the scene was last left and becomes the active camera. |  |
 | Interior supermap |  | normal | Indoor scenes without terrain get a shadow height map of their own; scenes with terrain drop it. | [Interior supermap presence](d3-interior-supermap.md) |
@@ -57,25 +57,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not in a call | call | `!index_valid` | Not in a call | An index of 64 or more is rejected and the call returns 0 without touching any scene. | `ret = 0` |  | `d3_SelectSceneContext:3` |
-| 1 | Not in a call | call | `same_index` | Not in a call | The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch). | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `d3_SelectSceneContext:317` |
-| 2 | Not in a call | call |  | Save outgoing context | A real switch starts: the scene being left is written back to its slot so it can be resumed later. |  |  | `d3_SelectSceneContext:17` |
-| 3 | Save outgoing context | step | `target_empty` | Initialize empty target | The target slot was never used, so it first gets a camera and default lighting. |  | `d3_InitSceneLevel` | `d3_SelectSceneContext:159` |
-| 4 | Save outgoing context | step |  | Load target into globals | The target slot already holds a scene; its saved state is loaded into the engine globals. |  |  | `d3_SelectSceneContext:171` |
-| 5 | Initialize empty target | step |  | Load target into globals | The freshly initialized scene is loaded into the engine globals like any other. |  |  | `d3_SelectSceneContext:171` |
-| 6 | Load target into globals | step | `has_megacam` | Reapply MegaCam | The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera. |  | `d3_SetObjectPosition` `d3_SetObjectAngle` `d3_SetActiveCamera` | `d3_SelectSceneContext:279` |
-| 7 | Load target into globals | step | `quiet` | Not in a call | Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag. | `ret = 1` |  | `d3_SelectSceneContext:290` |
-| 8 | Load target into globals | step |  | Interior supermap | A visible switch without a main camera goes straight to the shadow map handling. |  |  | `d3_SelectSceneContext:290` |
-| 9 | Reapply MegaCam | step | `quiet` | Not in a call | Quiet switches stop after the camera is restored. | `ret = 1` |  | `d3_SelectSceneContext:290` |
-| 10 | Reapply MegaCam | step |  | Interior supermap | A visible switch continues with the shadow map handling. |  |  | `d3_SelectSceneContext:290` |
-| 11 | Interior supermap | step |  | Fog and switched flag | d3_RenderedFaceCount is reset to 0. |  |  | `d3_SelectSceneContext:308` |
-| 12 | Fog and switched flag | step |  | Not in a call | d3_SetFogMode takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4). | `switched = 1`<br>`ret = 1` | `d3_SetFogMode` | `d3_SelectSceneContext:310` |
+| 0 | Not in a call | call | `!index_valid` | Not in a call | An index of 64 or more is rejected and the call returns 0 without touching any scene. | `ret = 0` |  | `d3_SelectUniverse:3` |
+| 1 | Not in a call | call | `same_index` | Not in a call | The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch). | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `d3_SelectUniverse:317` |
+| 2 | Not in a call | call |  | Save outgoing context | A real switch starts: the scene being left is written back to its slot so it can be resumed later. |  |  | `d3_SelectUniverse:17` |
+| 3 | Save outgoing context | step | `target_empty` | Initialize empty target | The target slot was never used, so it first gets a camera and default lighting. |  | `d3_InitUniverse` | `d3_SelectUniverse:159` |
+| 4 | Save outgoing context | step |  | Load target into globals | The target slot already holds a scene; its saved state is loaded into the engine globals. |  |  | `d3_SelectUniverse:171` |
+| 5 | Initialize empty target | step |  | Load target into globals | The freshly initialized scene is loaded into the engine globals like any other. |  |  | `d3_SelectUniverse:171` |
+| 6 | Load target into globals | step | `has_megacam` | Reapply MegaCam | The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera. |  | `d3_SetObjectPosition` `d3_SetObjectAngle` `d3_SetActiveCamera` | `d3_SelectUniverse:279` |
+| 7 | Load target into globals | step | `quiet` | Not in a call | Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag. | `ret = 1` |  | `d3_SelectUniverse:290` |
+| 8 | Load target into globals | step |  | Interior supermap | A visible switch without a main camera goes straight to the shadow map handling. |  |  | `d3_SelectUniverse:290` |
+| 9 | Reapply MegaCam | step | `quiet` | Not in a call | Quiet switches stop after the camera is restored. | `ret = 1` |  | `d3_SelectUniverse:290` |
+| 10 | Reapply MegaCam | step |  | Interior supermap | A visible switch continues with the shadow map handling. |  |  | `d3_SelectUniverse:290` |
+| 11 | Interior supermap | step |  | Fog and switched flag | d3_RenderedFaceCount is reset to 0. |  |  | `d3_SelectUniverse:308` |
+| 12 | Fog and switched flag | step |  | Not in a call | d3_SetFogMode takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4). | `switched = 1`<br>`ret = 1` | `d3_SetFogMode` | `d3_SelectUniverse:310` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | d3_SelectSceneContext(index, quiet) | Game code switches the 3D engine to another scene context, for example from the town map to a building interior. |
+| `call` | d3_SelectUniverse(index, quiet) | Game code switches the 3D engine to another scene context, for example from the town map to a building interior. |
 | `step` | next phase | Continue inside the same call. |
 
 ## Variables
@@ -94,8 +94,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SelectSceneContext` | C source | EXACT | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_InitSceneLevel` | C source | EXACT | GOLDTL `0x00443030` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_SelectUniverse` | C source | EXACT | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_InitUniverse` | C source | EXACT | GOLDTL `0x00443030` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Sub-machines
 
@@ -103,5 +103,5 @@ stateDiagram-v2
 
 ## Notes
 
-- One body serves all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Update, d3sm_Create, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
-- d3_InitSceneLevel does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectSceneContext ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitSceneLevel, first test).
+- One body serves all four clients. GOLD d3_SelectUniverse (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitUniverse for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Update, d3sm_Create, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
+- d3_InitUniverse does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectUniverse ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitUniverse, first test).

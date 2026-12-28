@@ -106,7 +106,7 @@
       "event": "update",
       "guard": "lit_context && flash",
       "calls": [
-        "d3_InterpolateSceneFog"
+        "d3_SetFogSet"
       ],
       "doc": "Lightning is flashing over an outdoor scene, so the clock based lighting must not run this frame.",
       "src": "d3_UpdateDaylightPhase:54"
@@ -117,7 +117,7 @@
       "event": "update",
       "guard": "small_change || cam_anim",
       "calls": [
-        "d3_InterpolateSceneFog"
+        "d3_SetFogSet"
       ],
       "doc": "The flash has ended. Fog returns to the cloud based value; the light presets are left alone because the clock barely moved or a camera flight is playing.",
       "src": "d3_UpdateDaylightPhase:59"
@@ -131,8 +131,8 @@
         "blends++"
       ],
       "calls": [
-        "d3_InterpolateSceneFog",
-        "d3_BlendSceneLightingPreset"
+        "d3_SetFogSet",
+        "d3_SetLightSet"
       ],
       "doc": "The flash has ended and the normal daylight is blended back in.",
       "src": "d3_UpdateDaylightPhase:96"
@@ -143,7 +143,7 @@
       "event": "update",
       "guard": "small_change || cam_anim",
       "calls": [
-        "d3_InterpolateSceneFog"
+        "d3_SetFogSet"
       ],
       "doc": "Nothing visible would change, or a cutscene camera is flying and lighting should stay steady, so only the fog is refreshed.",
       "src": "d3_UpdateDaylightPhase:64"
@@ -157,8 +157,8 @@
         "blends++"
       ],
       "calls": [
-        "d3_BlendSceneLightingPreset",
-        "d3_InterpolateSceneFog"
+        "d3_SetLightSet",
+        "d3_SetFogSet"
       ],
       "doc": "The clock moved far enough: the lighting preset for the current phase is blended with the next one by the phase fraction.",
       "src": "d3_UpdateDaylightPhase:96"

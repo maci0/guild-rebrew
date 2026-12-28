@@ -86,7 +86,7 @@
         "map = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_InflateUniverse",
         "d3sm_Create",
         "ch_BackupSupermap",
@@ -116,7 +116,7 @@
       "event": "get",
       "guard": "!built",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_InflateUniverse",
         "d3sm_Create",
         "d3_DeflateUniverse"

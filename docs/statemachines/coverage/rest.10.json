@@ -102,7 +102,7 @@
   {
     "functions": ["d3_FindObjectsAtScreenPoint"],
     "verdict": "stateless",
-    "reason": "Resets the nine-hit pick context, stores camera, mask and cursor offset, and visits scene objects with d3_PickClosestObjectCallback; the global context is per-call scratch returned to the caller."
+    "reason": "Resets the nine-hit pick context, stores camera, mask and cursor offset, and visits scene objects with GetObjectDistanceHelper; the global context is per-call scratch returned to the caller."
   },
   {
     "functions": ["d3_FindSceneEventId"],
@@ -110,7 +110,7 @@
     "reason": "Maps a scene event name to its numeric id through d3_SceneEvents, 0 when unknown."
   },
   {
-    "functions": ["d3_FindSceneObjectAtScreenPoint"],
+    "functions": ["d3_GetObject"],
     "verdict": "stateless",
     "reason": "Fills a local nine-hit pick context and returns the hit with the smallest screen distance."
   },
@@ -254,22 +254,22 @@
     "reason": "Returns the water type of the run in the block's water table that contains the grid cell, -1 when none."
   },
   {
-    "functions": ["d3_GetLastFrameFaceCount"],
+    "functions": ["d3_GetPolysTotal"],
     "verdict": "stateless",
     "reason": "Getter for d3_LastFrameFaceCount."
   },
   {
-    "functions": ["d3_GetLastFramePolyCount", "d3_GetLastSceneAuxiliaryStatistic", "d3_GetLastSceneStatistic"],
+    "functions": ["d3_GetPointsTotal", "d3_GetLastSceneAuxiliaryStatistic", "d3_GetLastSceneStatistic"],
     "verdict": "stateless",
     "reason": "Three getters for frame statistics at 0x6b8038 to 0x6b8040."
   },
   {
-    "functions": ["d3_GetLastRenderedFaceCount"],
+    "functions": ["d3_GetPolysDraw"],
     "verdict": "stateless",
     "reason": "Getter for the rendered face count at 0x6b802c."
   },
   {
-    "functions": ["d3_GetLastRenderedVertexCount"],
+    "functions": ["d3_GetPointsDraw"],
     "verdict": "stateless",
     "reason": "Getter for the rendered vertex count at 0x6b8044."
   },
@@ -306,7 +306,7 @@
     "reason": "Returns the mesh to draw for an object: for an animated object (+0x4a0) whose model has an original mesh and flag 2, the blended mesh, created once at model+0x268 and refilled by d3_BlendMeshVertices; otherwise the original mesh. Checked against GOLDTL 0x00436930, same control flow."
   },
   {
-    "functions": ["d3_GetObjectScreenRect"],
+    "functions": ["d3_GetRect"],
     "verdict": "stateless",
     "reason": "Projects an object's position and radius, or its eight box corners, to screen space and clamps the rectangle to the viewport."
   },
@@ -453,25 +453,19 @@
     "reason": "GOLDTL per-chunk setup called by d3_InitFloorGrid: sets byte +0x1ee to 0xff and clears a few counters and pointers of one floor chunk record."
   },
   {
-    "functions": ["d3_InitializeSceneLevel"],
-    "verdict": "part-of",
-    "machine": "d3-scene-context",
-    "reason": "GOLD body of d3_InitSceneLevel: refuses an already set up level, otherwise spawns the MegaCam camera, links it as the level's camera and root, and fills the default light and fog slots."
-  },
-  {
-    "functions": ["d3_InterpolateObjectKeyframe"],
+    "functions": ["d3_SetObjectLightSet"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
-    "reason": "Places a light object (kind 5 to 8) between two of its seven day keyframes at a fraction, interpolating position, rotation, range and strength; d3_BlendSceneLightingPreset drives it through d3_InterpolateObjectSlotCallback."
+    "reason": "Places a light object (kind 5 to 8) between two of its seven day keyframes at a fraction, interpolating position, rotation, range and strength; d3_SetLightSet drives it through SetLightSetHelper."
   },
   {
-    "functions": ["d3_InterpolateObjectSlotCallback"],
+    "functions": ["SetLightSetHelper"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
-    "reason": "Visitor that splits the preset position into key index and fraction and calls d3_InterpolateObjectKeyframe; used by d3_BlendSceneLightingPreset and building upgrade commands."
+    "reason": "Visitor that splits the preset position into key index and fraction and calls d3_SetObjectLightSet; used by d3_SetLightSet and building upgrade commands."
   },
   {
-    "functions": ["d3_InterpolateSceneFog"],
+    "functions": ["d3_SetFogSet"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
     "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFogMode and records slotA in d3_ActiveFogPaletteIndex; d3_UpdateDaylightPhase calls it every phase step."
@@ -567,7 +561,7 @@
     "reason": "Frees any old path, reads an .oam keyframe path for a kind 3 or 4 object into a new 0x44-byte state at object+0x1d0 with the loop bit, start pose and starting record indexes (from the end when reverse bit 0x02 of +0x2d is set), and stamps the start tick."
   },
   {
-    "functions": ["d3_LoadObjectFile"],
+    "functions": ["d3_LoadObjectGroup"],
     "verdict": "stateless",
     "reason": "Opens an object file (or uses the given stream), reads one object or a counted list with rd_object, links siblings and attaches them under the parent; it clears d3_MissingLodFlag, which rd_object only ever sets and nothing reads."
   },
@@ -796,7 +790,7 @@
     "reason": "Randomly scales a particle's velocity and adds spread and lift offsets unless the particle is already marked (+0x64), copying the result to its second vector."
   },
   {
-    "functions": ["d3_PickClosestObjectCallback"],
+    "functions": ["GetObjectDistanceHelper"],
     "verdict": "stateless",
     "reason": "Pick visitor: filters by pick mask and draw data, projects the object's bounding sphere and keeps the closest hit per object kind in the caller's pick context."
   },
@@ -811,7 +805,7 @@
     "reason": "Picks the scene object nearest a screen point for a given camera (center adjusted in quad view) using a local nine-hit context."
   },
   {
-    "functions": ["d3_PickObjectSurfaceUV"],
+    "functions": ["d3_GetTextureCoords"],
     "verdict": "stateless",
     "reason": "Intersects the view ray through a screen point with the quad spanned by an object's four screen corners and returns the texture UV hit, if any."
   },
@@ -832,13 +826,13 @@
     "reason": "Frees a quad tree node's four children, collects the active mesh objects under it and splits it again (cell tree used by the frustum walk)."
   },
   {
-    "functions": ["d3_PrecacheAllSceneTextures"],
+    "functions": ["d3_PrecacheTextures"],
     "verdict": "part-of",
     "machine": "d3-resource-visit-marks",
-    "reason": "Starts a precache pass: clears the visited bit 0x40 of every texture slot, then visits all scene objects with d3_PrecacheObjectTextures."
+    "reason": "Starts a precache pass: clears the visited bit 0x40 of every texture slot, then visits all scene objects with PrecacheTextureEnumHelper."
   },
   {
-    "functions": ["d3_PrecacheObjectTextures"],
+    "functions": ["PrecacheTextureEnumHelper"],
     "verdict": "part-of",
     "machine": "d3-resource-visit-marks",
     "reason": "Precaches each texture of an object's material table once per pass: only when the visited bit (0x40 at +0x54, GOLD 0x80 at +0x68) is clear, then sets it."
@@ -1224,7 +1218,7 @@
     "reason": "Visits the node's subtree with the tree's object mask and removes each object from the quad tree."
   },
   {
-    "functions": ["d3_RenderDefaultFrame"],
+    "functions": ["d3_Update"],
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "Renders and updates one default frame only when the engine is initialized and the scene render lock is free; GOLD clears the hardware or software viewport first."

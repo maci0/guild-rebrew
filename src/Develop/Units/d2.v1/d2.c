@@ -214,7 +214,7 @@ void d2_PositionControl(D2_COORD x, D2_COORD y, int id);
 void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short height, short mode);
 int d2_DrawSpriteFromSet(int, int, int, void*, int);
 int gfx_LockSurface(void* surface);
-char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
+char d3_Transparency(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
 #endif
 
 /* --- vfs_ShutdownResources.c --- */
@@ -717,7 +717,7 @@ void vfs_ShutdownResources(void)
 	}
 	d2_FreeSpriteRemapLut();
 	if (d2_BlackTexture != 0) {
-		d3_ReleaseSceneResource((SCENE_RESOURCE*) d2_BlackTexture);
+		d3_DoneTransparency((SCENE_RESOURCE*) d2_BlackTexture);
 		d2_BlackTexture = 0;
 	}
 	if (d2_ResourceFile != 0) {
@@ -5615,7 +5615,7 @@ int d2_DrawResource(int x, int y, int idx, int surface)
 #if defined(REBREW_GOLD)
 int gfx_LockSurface(void* s);
 int gfx_UnlockSurface(void* obj);
-char d3_DrawRotatedTextureQuad(char* tex, int x, int y, int a4, float sx, float sy, float alpha);
+char d3_Transparency(char* tex, int x, int y, int a4, float sx, float sy, float alpha);
 #else
 
 char* d2_SelectFont(int font);
@@ -5670,7 +5670,7 @@ void d2_DrawElementTooltip(char* e)
 		d2_SelectFont(fnt != 0 ? fnt : d2_DefaultFontId + 1);
 		if (*(int*) (e + 0x1c0) & backdrop) {
 			gfx_UnlockSurface(*(void**) &d2_ScreenSurface);
-			d3_DrawRotatedTextureQuad(
+			d3_Transparency(
 				d2_BlackTexture,
 				*(short*) (e + 0x10) + *(int*) (e + 0x1c4) / 2,
 				*(short*) (e + 0x12) + *(int*) (e + 0x1c8) / 2,
@@ -6885,7 +6885,7 @@ int d2_HitTestRenderableForm(int screenX, int screenY)
 			if (!obj) {
 				continue;
 			}
-			if (!d3_PickObjectSurfaceUV((float) screenX, HIT_PICK_Y(screenY), 0, (int) obj, &f1, &f2)) {
+			if (!d3_GetTextureCoords((float) screenX, HIT_PICK_Y(screenY), 0, (int) obj, &f1, &f2)) {
 				continue;
 			}
 			goto found;
@@ -8118,7 +8118,7 @@ int d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
 #define WRAP_GLYPH_ADVANCE(glyph) (*(unsigned short*) ((char*) (glyph) + 0x1a))
 #define WRAP_GET_GLYPH(bank, c) ((D2_SHAPE_ENTRY*) d2_GetResourceBankEntry(bank, c))
 void* d2_GetResourceBankEntry(void* bank, unsigned short c);
-char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
+char d3_Transparency(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
 void shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char c);
 int shp_ShowShapeFromBankWithMode(int x, int y, int surface, void* bank, unsigned char c);
 int gfx_UnlockSurface(void* surface);
@@ -8226,7 +8226,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, voi
 		if (visible) {
 #ifdef REBREW_GOLD
 			gfx_UnlockSurface((void*) surface);
-			d3_DrawRotatedTextureQuad(
+			d3_Transparency(
 				d2_BlackTexture,
 				bg_width + bg_x / 2,
 				bg_y + bg_height / 2,
@@ -9743,7 +9743,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(int*) (rec + 0x270) == 2 && d2_DirectDrawModeFlag != 1) {
 		if (d2_BlackTexture != 0 && surf == d2_ScreenSurface) {
 			gfx_UnlockSurface((char*) d2_ScreenSurface);
-			d3_DrawRotatedTextureQuad(
+			d3_Transparency(
 				d2_BlackTexture,
 				a + c / 2,
 				b + d / 2,
@@ -9780,7 +9780,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && d2_DirectDrawModeFlag == 1) {
 		if (d2_BlackTexture != 0 && surf == d2_ScreenSurface) {
 			gfx_UnlockSurface((char*) d2_ScreenSurface);
-			d3_DrawRotatedTextureQuad(
+			d3_Transparency(
 				d2_BlackTexture,
 				a + c / 2,
 				b + d / 2,
@@ -9804,7 +9804,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 
 	if (*(char**) (rec + 0x390) != 0 && surf == d2_ScreenSurface) {
 		gfx_UnlockSurface((char*) d2_ScreenSurface);
-		d3_DrawRotatedTextureQuad(
+		d3_Transparency(
 			*(char**) (rec + 0x390),
 			a + c / 2,
 			b + d / 2,
@@ -10564,8 +10564,8 @@ void d2_WindowScrollChangedNoop(void)
 #ifdef REBREW_GOLD
 /* Offset of the texture and the opacity of the window background. */
 #define WINDOW_BACKGROUND 0x390
-void* d3_CreateSceneResource(const char* name, int flag);
-#define LOAD_TEXTURE d3_CreateSceneResource
+void* d3_InitTransparency(const char* name, int flag);
+#define LOAD_TEXTURE d3_InitTransparency
 #else
 #define WINDOW_BACKGROUND 0x3a0
 void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
@@ -10591,7 +10591,7 @@ void d2_SetBackgroundTexture(char* name, int index)
 	window = &((WINDOW_BACKGROUND_VIEW*) d2_FramePool.d2_Windows)[index];
 	if (window->texture) {
 #ifdef REBREW_GOLD
-		d3_ReleaseSceneResource((SCENE_RESOURCE*) window->texture);
+		d3_DoneTransparency((SCENE_RESOURCE*) window->texture);
 #else
 		d3_SafeReleaseSceneResource((int) window->texture);
 #endif
@@ -11772,7 +11772,7 @@ int d2_DestroyElementWindow(int win)
 		gfx_KillSurface((void*) w->surface);
 	}
 	if ((int) w->background_texture != 0) {
-		d3_ReleaseSceneResource((SCENE_RESOURCE*) w->background_texture);
+		d3_DoneTransparency((SCENE_RESOURCE*) w->background_texture);
 	}
 	if (w->text_buffer != 0) {
 		m_free_debug(w->text_buffer);
@@ -12923,7 +12923,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		gfx_UnlockSurface((void*) d2_ScreenSurface);
 	}
 	d2_SelectFont(d2_FindResourceByName("_FONT"));
-	d2_BlackTexture = (char*) d3_CreateSceneResource("BLACK", 0);
+	d2_BlackTexture = (char*) d3_InitTransparency("BLACK", 0);
 	if (d2_BlackTexture == 0) {
 		err_Inform("d2_Open: Could not init transparency...");
 	}
@@ -16238,8 +16238,8 @@ typedef struct Sprite {
 /* SIZE 0x64 */
 
 #ifdef REBREW_GOLD
-void* d3_CreateSceneResource(const char* name, int top);
-#define LOAD_FADE_TEXTURE(name) d3_CreateSceneResource((const char*) (name), 1)
+void* d3_InitTransparency(const char* name, int top);
+#define LOAD_FADE_TEXTURE(name) d3_InitTransparency((const char*) (name), 1)
 #else
 void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
 #define LOAD_FADE_TEXTURE(name) d3_LoadTextureWithDefaultTint((const char*) (name), 0)
@@ -16300,7 +16300,7 @@ void d2_ReleaseOverlaySprite(void* node)
 		if (d2_IconTable[i] == node) {
 			d2_IconTable[i] = 0;
 #ifdef REBREW_GOLD
-			d3_ReleaseSceneResource(*(SCENE_RESOURCE**) ((char*) node + 0x60));
+			d3_DoneTransparency(*(SCENE_RESOURCE**) ((char*) node + 0x60));
 #else
 			if (*(int*) ((char*) node + 0x60) != 0) {
 				d3_SafeReleaseSceneResource(*(int*) ((char*) node + 0x60));
@@ -16465,7 +16465,7 @@ int d2_DrawAnimatedSprite(void* spriteArg, char* surface)
 		gfx_UnlockSurface(surface);
 		unlocked = 1;
 	}
-	d3_DrawRotatedTextureQuad(
+	d3_Transparency(
 		sprite->texture,
 		x,
 		y,

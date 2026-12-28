@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 538" width="1087" height="538" role="img" aria-labelledby="t d" data-machine="d3-scene-context" data-key="9b557d590189" data-body="0 74 1087 464">
-<title id="t">Scene context (universe) slot lifecycle</title><desc id="d">Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DisposeSceneContext. Every transition is one call of the listed function.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 538" width="1087" height="538" role="img" aria-labelledby="t d" data-machine="d3-scene-context" data-key="5d369a218aac" data-body="0 74 1087 464">
+<title id="t">Scene context (universe) slot lifecycle</title><desc id="d">Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DeleteUniverse. Every transition is one call of the listed function.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

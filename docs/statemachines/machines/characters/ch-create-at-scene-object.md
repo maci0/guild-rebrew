@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No character | create | `!object_found` | No character | The scene has no marker of that name, so no character is created. |  |  | `ch_CreateCharacterAtSceneObject:9` |
 | 1 | No character | create | `!create_ok` | No character | The marker exists but the character could not be created. |  | `d3r_World` `ch_Load` | `ch_CreateCharacterAtSceneObject:13` |
-| 2 | No character | create |  | Character created and placed | The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1. | `walker_class = 4`<br>`active = 1` | `d3_FindSceneObject` `d3r_World` `ch_Load` `d3r_WorldNormal` `vGetYAngleBetweenOneWay` `d3_SetObjectAngle` `ch_UpdateCharacterHeight` `d3_InvalidateObject` `ch_AniPreload` `RegisterStatusText` | `ch_CreateCharacterAtSceneObject:22` |
+| 2 | No character | create |  | Character created and placed | The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1. | `walker_class = 4`<br>`active = 1` | `d3_FindObject` `d3r_World` `ch_Load` `d3r_WorldNormal` `vGetYAngleBetweenOneWay` `d3_SetObjectAngle` `ch_UpdateCharacterHeight` `d3_InvalidateObject` `ch_AniPreload` `RegisterStatusText` | `ch_CreateCharacterAtSceneObject:22` |
 | 3 | Character created and placed | create | `object_found && create_ok` | Character created and placed | Each successful call creates another character. | `walker_class = 4`<br>`active = 1` |  | `ch_CreateCharacterAtSceneObject:12` |
 
 ## Events
@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `object_found` | input | bool | 1 |  | d3_FindSceneObject found the named object (flags 0x100). |
+| `object_found` | input | bool | 1 |  | d3_FindObject found the named object (flags 0x100). |
 | `create_ok` | input | bool | 1 |  | ch_Load returned a character. |
 | `walker_class` | output | int | 0 |  | Byte +0x240, passed to pf_FindPath by the walk code. |
 | `active` | output | bool | 0 |  | Field +0x2c. |

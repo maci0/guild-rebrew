@@ -285,7 +285,7 @@ extern char d3_CameraDirPresets[];
 char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(void));
 void d3_InvalidateAll(Byte);
 void d3_UpdateSceneDetailLevel(int, int);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 void d3_ChangeDetailSettings(Byte, int, Byte, Byte, int);
 /* Channel masks of the current display mode. */
 extern unsigned int dd_RedMask;
@@ -385,7 +385,7 @@ int d2_CreateChildWindow(int, int, int, int, int, int);
 int d2_AddWindowBitmapElement(int, int, int, int, void*, int);
 int d2_AddElementToWindow(int, int, int, int);
 void d3_UpdateSceneDetailLevel(int, int);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 void d2_SetValueGaugeLabel(int, char*);
 Tex* gfx_CreateSurface(TexDesc*, int);
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
@@ -1904,9 +1904,9 @@ void d3_ApplyGraphicsOptions(void)
 	if (modelDetail != d3_ModelDetailMode) {
 		context = d3_CurrentContextIndex;
 		d3_ModelDetailMode = modelDetail;
-		d3_SelectSceneContext(0, 0);
+		d3_SelectUniverse(0, 0);
 		d3_ReloadSceneResources(64, 3, 0);
-		d3_SelectSceneContext(context, 0);
+		d3_SelectUniverse(context, 0);
 	}
 
 	d3_ChangeDetailSettings(
@@ -1945,7 +1945,7 @@ void d3_ApplyGraphicsOptions(void)
 	}
 
 	context = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3_ReleaseUnusedSceneObjects();
 	if ((*(unsigned char*) &(*(int*) &io_GameOptions.d3_GfxDetails)) == 0) {
 		d3_SetHighlightMode(0);
@@ -1953,7 +1953,7 @@ void d3_ApplyGraphicsOptions(void)
 	else {
 		d3_SetHighlightMode(1);
 	}
-	d3_SelectSceneContext(context, 1);
+	d3_SelectUniverse(context, 1);
 }
 #else
 /* ADDRESS: GOLDDETL 0x005c3800 */
@@ -1997,9 +1997,9 @@ void d3_ApplyGraphicsOptions(void)
 	if (depth != d3_ModelDetailMode) {
 		saved = d3_CurrentContextIndex;
 		d3_ModelDetailMode = depth;
-		d3_SelectSceneContext(0, 0);
+		d3_SelectUniverse(0, 0);
 		d3_ReloadSceneResources(0x40, 3, 0);
-		d3_SelectSceneContext(saved, 0);
+		d3_SelectUniverse(saved, 0);
 	}
 	d3_ConfigureSceneRenderQuality(
 		io_GameOptions.d3_OptFloorMipmapping,
@@ -2027,7 +2027,7 @@ void d3_ApplyGraphicsOptions(void)
 		d3_SetFloorMipmapping(io_GameOptions.d3_OptFloorMipmapping);
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3_ReleaseUnusedSceneObjects();
 	if ((*(unsigned char*) &(*(int*) &io_GameOptions.d3_GfxDetails)) == 0) {
 		d3_SetHighlightMode(0);
@@ -2035,7 +2035,7 @@ void d3_ApplyGraphicsOptions(void)
 	else {
 		d3_SetHighlightMode(1);
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	s = (io_GameOptions.io_OptGfxOffsetMaster + 0.5f) * 0.5f;
 	for (i = 0; i < 3; i++) {
 		a[i] = s + io_GameOptions.io_OptGfxOffsetChannels[i] - 0.5f;

@@ -300,7 +300,7 @@
         "ret = 0"
       ],
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3r_World",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
@@ -315,7 +315,7 @@
       "event": "next",
       "guard": "wide_map",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
         "d3sm_Destroy"
@@ -328,7 +328,7 @@
       "to": "painted",
       "event": "next",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
         "d3sm_Destroy"

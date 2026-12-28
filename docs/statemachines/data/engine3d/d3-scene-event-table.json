@@ -39,7 +39,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ClearSceneState",
+      "function": "d3_KickScene",
       "module": "GOLDTL",
       "va": "0x00442e30",
       "basis": "source"
@@ -88,7 +88,7 @@
     {
       "id": "free",
       "label": "scene or object teardown",
-      "doc": "d3_ClearSceneState, d3_ResetScene and d3_Close free the scene table; d3_DisposeObject frees the object table."
+      "doc": "d3_KickScene, d3_ResetScene and d3_Close free the scene table; d3_DisposeObject frees the object table."
     }
   ],
   "initial": "none",
@@ -182,7 +182,7 @@
         "m_free_debug"
       ],
       "doc": "Scene teardown frees the table whatever slots are set.",
-      "src": "d3_ClearSceneState:27"
+      "src": "d3_KickScene:27"
     }
   ],
   "notes": [

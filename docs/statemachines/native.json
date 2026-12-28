@@ -133,7 +133,7 @@
   "size": 288,
   "verdict": "twin",
   "twin": "GOLDTL 0x004488e0",
-  "function": "d3_LoadObjectFile",
+  "function": "d3_LoadObjectGroup",
   "reason": "Same calls and constants."
  },
  {

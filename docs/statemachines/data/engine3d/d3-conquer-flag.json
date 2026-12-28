@@ -81,7 +81,7 @@
       "event": "update",
       "guard": "has_unit && same_owner",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "gm_LookupEntityRecordIn32SlotTable",
         "io_sprintf",
         "d2_ShowStatusBanner"
@@ -98,15 +98,15 @@
         "flags_made++"
       ],
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "gm_LookupEntityRecordIn32SlotTable",
         "io_sprintf",
         "d2_ShowStatusBanner",
-        "d3_DestroyObject",
+        "d3_KillObject",
         "d3r_World",
-        "d3_CreateSceneModelObject",
+        "d3_CreateObject",
         "d3t_StartAnimation",
-        "SelectTextureSet"
+        "d3_SelectTextureSet"
       ],
       "doc": "A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured by the holder's home building when that is of type 5, 6 or 7. The player sees a banner naming the unit.",
       "src": "0x004d88c7"
@@ -116,7 +116,7 @@
       "to": "bare",
       "event": "update",
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "The point is no longer held by anyone, so its flag is removed.",
       "src": "0x004d899c"

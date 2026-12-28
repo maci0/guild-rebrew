@@ -92,7 +92,7 @@
       "calls": [
         "d3_EnumObjectsUniverse",
         "d3q_RemoveObjectTree",
-        "d3_SetSubtreeVisible"
+        "d3_SetObjectTreeVisible"
       ],
       "doc": "Construction has not begun. All parts are switched to scene kind 5, taken out of the cell tree and hidden.",
       "src": "d3_UpdateBuildStageMeshes:43"
@@ -104,8 +104,8 @@
       "guard": "stage > total",
       "calls": [
         "gm_SearchTable67",
-        "d3_SetSubtreeVisible",
-        "d3_DestroyObject"
+        "d3_SetObjectTreeVisible",
+        "d3_KillObject"
       ],
       "doc": "The building is finished: the finished model is made visible and the construction site object is destroyed.",
       "src": "d3_UpdateBuildStageMeshes:128"
@@ -135,7 +135,7 @@
       ],
       "calls": [
         "d3_EnumObjectsUniverse",
-        "d3_SetSubtreeVisible"
+        "d3_SetObjectTreeVisible"
       ],
       "doc": "The numbers at the end of its name show or hide each part: one number means visible from that stage on, two numbers mean visible only between them.",
       "src": "d3_UpdateBuildStageMeshes:101"

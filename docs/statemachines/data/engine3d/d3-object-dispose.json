@@ -148,7 +148,7 @@
         "switched = foreign_universe"
       ],
       "calls": [
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "A foreign universe formats 'd3_DisposeObject(): invalid universe by object %s', computes the slot index from the pointer and selects it quietly.",
       "src": "d3_DisposeObject:16"
@@ -208,7 +208,7 @@
         "d3snd_DisposalUpdate",
         "FreeObjectMemory",
         "m_free_debug",
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe.",
       "src": "d3_DisposeObject:59"

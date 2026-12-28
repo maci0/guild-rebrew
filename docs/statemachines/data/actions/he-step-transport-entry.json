@@ -102,7 +102,7 @@
         "cm_RequestMoveObjekt",
         "cm_RequestChrMoveToUniverse",
         "init_AllocateGebaeudeSceneSlot",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "he_PickRandomTransporterDummy",
         "d3sm_3D2SuperMap",
         "cm_RequestWalkOnPath",

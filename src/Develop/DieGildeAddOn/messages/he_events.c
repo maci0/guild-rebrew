@@ -870,7 +870,7 @@ int gm_PickRandomGedicht(short);
 BARD_EVENT* gm_GetBardEventEntry(short);
 EVT_SCRIPT_RECORD* evt_OpenScript(char*);
 void evt_RunScriptWithCommandline(char*, int, int);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 float gm_GetCityStatsSummary(char*);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
 float gm_GetEntityHealth(char*);
@@ -879,7 +879,7 @@ void d3t_PartCreateSphereFlow(int, char*, int, struct RGBA_COLOR, float*, int, i
 void* gm_SearchTable67(int id);
 unsigned short* sim_StartEntityQueryByType(unsigned char* arg1);
 extern float d3_UnitAxisVectors[3];
-int d3_CreateSceneModelObject(int parent, float* position, float* rotation, char* model_id);
+int d3_CreateObject(int parent, float* position, float* rotation, char* model_id);
 void d3t_StartAnimation(int object, char* name, int flags);
 void d3_SetObjectPosition(char*, float*);
 void d3r_WorldNormal(void*, void*, float*);
@@ -6920,7 +6920,7 @@ void he_RunUmlandPatrol(char* obj)
 		not_found:
 			gm_AddTime(time, 0, 0xa, 0);
 			if (d3_CurrentContextIndex == 0) {
-				rec = d3_FindSceneObject(0, 0x140, 0, obj + 0xac);
+				rec = d3_FindObject(0, 0x140, 0, obj + 0xac);
 				if (rec != 0) {
 					float pos[4];
 
@@ -7992,7 +7992,7 @@ void he_RunBarde(char* obj)
 				x = gm_GetBardEventEntry(((HE_ACTION_RECORD*) obj)->f_ac.u16);
 				sprintf(buf, "%i", x->f_8);
 				t = *(int*) &d3_CurrentContextIndex;
-				d3_SelectSceneContext(0, 1);
+				d3_SelectUniverse(0, 1);
 				q = evt_OpenScript("SpecialEvents\\barde\\barde_create.esc");
 				if (q != 0) {
 					q->f_0 = 0x68427244;
@@ -8000,7 +8000,7 @@ void he_RunBarde(char* obj)
 					evt_RunScriptWithCommandline((char*) q, 1, x->f_8);
 					q->f_104 = 0;
 				}
-				d3_SelectSceneContext(t, 1);
+				d3_SelectUniverse(t, 1);
 			}
 		}
 		else {
@@ -9087,14 +9087,14 @@ void he_RunTimedEffectAction(char* action)
 			goto kill;
 		}
 		saved_ctx = d3_CurrentContextIndex;
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		if (*(unsigned short*) (action + 0xc2) == 0x177) {
 			*(char**) (action + 0xb0) = ((char* (*)(char*) ) he_SpawnTimedRauchEffect)(target);
 		}
 		else if (*(unsigned short*) (action + 0xc2) == 0x178) {
 			*(char**) (action + 0xb0) = ((char* (*)(char*) ) he_SpawnTimedPunkteEffect)(target);
 		}
-		d3_SelectSceneContext(saved_ctx, 1);
+		d3_SelectUniverse(saved_ctx, 1);
 		((HE_ACTION_RECORD*) action)->action_state = *(char**) (action + 0xb0) != 0 ? 1 : -1;
 		break;
 	case 1:
@@ -9118,9 +9118,9 @@ void he_RunTimedEffectAction(char* action)
 		gm_ResolveEntityById((void**) (&target), 0, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (*(char**) (action + 0xb0) != 0 && m_is_valid_ptr(*(char**) (action + 0xb0)) != 0) {
 			saved_ctx = d3_CurrentContextIndex;
-			d3_SelectSceneContext(0, 1);
+			d3_SelectUniverse(0, 1);
 			d3ps_Delete(*(char**) (action + 0xb0));
-			d3_SelectSceneContext(saved_ctx, 1);
+			d3_SelectUniverse(saved_ctx, 1);
 		}
 	kill:
 		he_FreeAction(action);
@@ -9213,7 +9213,7 @@ int he_SpawnSensenmann(char* action)
 	VEC dir;
 
 	savedContext = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	action_addr = (int) action;
 	gm_ResolveEntityById(&out, 0, 0, ((HE_ACTION_RECORD*) action_addr)->f_b0);
 	obj = (int) out;
@@ -9267,10 +9267,10 @@ int he_SpawnSensenmann(char* action)
 			dir.y = pos.y - cur.y;
 			dir.z = pos.z - cur.z;
 		}
-		obj = d3_CreateSceneModelObject(0, &cur.x, &rot.x, "Sensenmann");
+		obj = d3_CreateObject(0, &cur.x, &rot.x, "Sensenmann");
 		((HE_ACTION_RECORD*) action_addr)->f_c8.s32 = obj;
 		if (obj == 0) {
-			d3_SelectSceneContext(savedContext, 1);
+			d3_SelectUniverse(savedContext, 1);
 			return 0;
 		}
 		{
@@ -9296,12 +9296,12 @@ int he_SpawnSensenmann(char* action)
 #endif
 			d3t_StartAnimation(((HE_ACTION_RECORD*) action_addr)->f_c8.s32, "*sensenmann.baf", 1);
 			((HE_ACTION_RECORD*) action_addr)->f_ec = gm_GameTicks;
-			d3_SelectSceneContext(savedContext, 1);
+			d3_SelectUniverse(savedContext, 1);
 			return 1;
 		}
 	}
 fail:
-	d3_SelectSceneContext(savedContext, 1);
+	d3_SelectUniverse(savedContext, 1);
 	return 0;
 }
 
@@ -9318,7 +9318,7 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 	int ret;
 
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	block = action->f_c8.s32;
 	if (block != 0) {
 		rec = *(int*) (block + 0x1cc);
@@ -9337,7 +9337,7 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 
 						if (*(int*) (action->f_c8.s32 + 0x1d0) != 0) {
 							action->f_ec = gm_GameTicks;
-							d3_SelectSceneContext(saved, 1);
+							d3_SelectUniverse(saved, 1);
 							return 1;
 						}
 						d3r_World((char*) rec, (char*) rec + 0x4c, pos1);
@@ -9405,14 +9405,14 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						*(float*) (((char*) action) + 0xd8) = pos1[2];
 						d3_SetObjectPosition((char*) rec, pos1);
 					done:
-						d3_SelectSceneContext(saved, 1);
+						d3_SelectUniverse(saved, 1);
 						return ret;
 					}
 				}
 			}
 		}
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return 0;
 }
 
@@ -9428,7 +9428,7 @@ int he_AimSensenmann(HE_ACTION_RECORD* u)
 	char* c;
 
 	t = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	c = u->f_c8.p;
 	if (c != 0 && *(char**) (c + 0x1cc) != 0 && *(char**) (*(char**) (c + 0x1cc) + SENS_MODEL_OFS) != 0) {
 		gm_ResolveEntityById((void**) (&x), 0, 0, u->f_b4.s32);
@@ -9449,11 +9449,11 @@ int he_AimSensenmann(HE_ACTION_RECORD* u)
 			*(float*) (((char*) u) + 0xd4) = b.y;
 			*(float*) (((char*) u) + 0xd8) = b.z;
 			u->f_c4.s32 = 1;
-			d3_SelectSceneContext(t, 1);
+			d3_SelectUniverse(t, 1);
 			return 1;
 		}
 	}
-	d3_SelectSceneContext(t, 1);
+	d3_SelectUniverse(t, 1);
 	return 0;
 }
 
@@ -9475,7 +9475,7 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	char* view;
 
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 
 	view = eventRecord->f_c8.p;
 	if (view == 0) {
@@ -9525,10 +9525,10 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	aim[2] = *(float*) (view + 0x8c);
 	aim[1] = aim[1] + angle;
 	d3t_SetObject(view, to, aim, 0x78, 8);
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return 1;
 fail:
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return 0;
 }
 
@@ -9602,7 +9602,7 @@ void he_RunSensenmann(char* e)
 
 	if (((HE_ACTION_RECORD*) e)->action_state == -2 || ((HE_ACTION_RECORD*) e)->action_state == -1) {
 		if (((HE_ACTION_RECORD*) e)->f_c8.s32 != 0) {
-			d3_DestroyObject((D3_OBJECT*) (((HE_ACTION_RECORD*) e)->f_c8.s32));
+			d3_KillObject((D3_OBJECT*) (((HE_ACTION_RECORD*) e)->f_c8.s32));
 		}
 		if (he_SensenmannMusicActive != 0) {
 			msx_RestoreMusicIfAllowed();

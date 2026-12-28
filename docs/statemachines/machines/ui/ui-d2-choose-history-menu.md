@@ -73,7 +73,7 @@ stateDiagram-v2
 | 9 | Creation mode dialog | intro-back |  | Player data wizard | The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path. |  | `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:118` |
 | 10 | Parent profession selection | parents-done |  | Returned 1 | Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero. | `mode_flag8 = players >= 1`<br>`ret = 1` |  | `d2_RunChooseHistoryMenu:124` |
 | 11 | Profession dialog | profession-ok |  | Returned 1 | A profession was picked; the setup is complete. | `mode_flag8 = players >= 1`<br>`ret = 1` | `gm_GetStatRecord` `gm_FindHeadIconIndex` | `d2_RunChooseHistoryMenu:103` |
-| 12 | Profession dialog | profession-back |  | Player data wizard | The player backed out of the profession choice. |  | `d3_SelectSceneContext` `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:113` |
+| 12 | Profession dialog | profession-back |  | Player data wizard | The player backed out of the profession choice. |  | `d3_SelectUniverse` `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:113` |
 
 ## Events
 

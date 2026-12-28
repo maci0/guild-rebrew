@@ -41,7 +41,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 
 #if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
+#undef d3_FindObject
 #endif
 /* clang-format on */
 
@@ -495,7 +495,7 @@ HE_ACTION* he_fn_Handlung(void);
 void d3r_World(char*, float*, float*);
 void d3_SetObjectPosition(char*, int*);
 
-char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
+char* d3_CreateObject(int parent, float* pos, float* dir, char* name);
 
 #if defined(REBREW_GOLD)
 void d3_ChangeObjectTransparency(char* obj, char* context, MarkerColor color);
@@ -504,7 +504,7 @@ int d3a_CreateObject(char* obj, AnimationFlags flags, int count, AnimationFrame*
 void d3_ChangeObjectTransparency(char* a, char* b, COLOR546590 c);
 int d3a_CreateObject(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
 #endif
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 char* gm_SearchTable67(int id);
 void d3_SetObjectVisible(int, int);
 void he_CreateEventGfxInfo(HE_ACTION*);
@@ -1721,7 +1721,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	d3r_World(entity, (float*) (entity + 0x4c), pos);
 	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
-	obj = d3_CreateSceneModelObject(0, pos, (float*) d3_ZeroVec4, name);
+	obj = d3_CreateObject(0, pos, (float*) d3_ZeroVec4, name);
 	*(char**) (effectState + 0xc) = obj;
 	*(char**) (effectState + 8) = entity;
 	if (obj != 0) {
@@ -1771,7 +1771,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	d3r_World(entity, (float*) (entity + 0x4c), pos);
 	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
-	obj = d3_CreateSceneModelObject(0, pos, d3_ZeroVec4, name);
+	obj = d3_CreateObject(0, pos, d3_ZeroVec4, name);
 	*(char**) (effectState + 0xc) = obj;
 	*(char**) (effectState + 8) = entity;
 	if (obj != 0) {
@@ -1815,8 +1815,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 #undef d3t_HighlightObjectColored
 #undef d3t_GetObjectExtentY
 /* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
+#define d3_FindObject(root, flags, ptr, name) d3_FindObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
 #endif
 /* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */
@@ -1843,11 +1842,11 @@ void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 		goto done;
 	}
 	slot = &((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i];
-	d3_SelectSceneContext(0, 1);
-	created = d3_FindSceneObject(0, 0x40, entity, 0);
+	d3_SelectUniverse(0, 1);
+	created = d3_FindObject(0, 0x40, entity, 0);
 	if (created == 0) {
 		sprintf(buf, "he_CreateGfxInfo(): invalid parent :%s", entity);
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 	else {
 		slot->b = (char*) p;
@@ -1855,7 +1854,7 @@ void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 		slot->c = 0;
 		p->event_gfx_slot.up = (unsigned char*) slot;
 		he_CreateAnimatedEntityMarker((char*) slot, name, entity);
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 done:
 	return;
@@ -1872,19 +1871,19 @@ void d3_FreeEventGfxSlot(int* s)
 	if (s[3] != 0) {
 		save = d3_CurrentContextIndex;
 		s[2] = 0;
-		d3_SelectSceneContext(0, 1);
-		if (h != 0 && (int) d3_FindSceneObject(0, 0x1c0, (char*) h, 0) != 0) {
+		d3_SelectUniverse(0, 1);
+		if (h != 0 && (int) d3_FindObject(0, 0x1c0, (char*) h, 0) != 0) {
 			he_ArrangeEntityMarkers(h);
 		}
-		d3_DestroyObject((D3_OBJECT*) ((char*) s[3]));
+		d3_KillObject((D3_OBJECT*) ((char*) s[3]));
 		s[3] = 0;
-		d3_SelectSceneContext(save, 1);
+		d3_SelectUniverse(save, 1);
 	}
 	s[1] = 0;
 	s[0] = -1;
 }
 #if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
+#undef d3_FindObject
 
 #endif
 /* ADDRESS: GOLD 0x0053eb10 */
@@ -1941,7 +1940,7 @@ void he_CreateEventGfxInfo(HE_ACTION* event)
 	case 0x35:
 		o = (unsigned short*) gm_LookupEntityRecordById(action->f_bc);
 		if (o != 0 && *o == gm_LocalPlayerSlot && d3_CurrentContextIndex == 0) {
-			v = (int) d3_FindSceneObject(0, 0x40, 0, "ob_SCHWARZES_BRETT");
+			v = (int) d3_FindObject(0, 0x40, 0, "ob_SCHWARZES_BRETT");
 			if (v != 0) {
 				he_CreateGfxInfo((HE_ACTION_RECORD*) p, "he_ausrufezeichen", (char*) v);
 			}
@@ -1950,7 +1949,7 @@ void he_CreateEventGfxInfo(HE_ACTION* event)
 	case 0x6b:
 		if (action->action_state == 2 && d3_CurrentContextIndex == 0 &&
 			(((int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x1c8))[gm_LocalPlayerSlot * 135] & 0x20000) == 0) {
-			v = (int) d3_FindSceneObject(0, 0x40, 0, "ob_TRIBUENE");
+			v = (int) d3_FindObject(0, 0x40, 0, "ob_TRIBUENE");
 			if (v != 0) {
 				he_CreateGfxInfo((HE_ACTION_RECORD*) p, "he_ausrufezeichen", (char*) v);
 			}

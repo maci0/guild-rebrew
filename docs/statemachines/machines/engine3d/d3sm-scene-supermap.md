@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No map | get | `unloaded && built` | Map built | The scene's universe is loaded temporarily (flags with bit 0x2 cleared), the map is built from its floor, copied to the path grid when the scene is an active sub-scene, and the universe is released and the previous context selected again. | `map = 1` | `d3_SelectSceneContext` `d3_InflateUniverse` `d3sm_Create` `ch_BackupSupermap` `d3_DeflateUniverse` | `ch_GetSupermapForUniverse:16` |
+| 0 | No map | get | `unloaded && built` | Map built | The scene's universe is loaded temporarily (flags with bit 0x2 cleared), the map is built from its floor, copied to the path grid when the scene is an active sub-scene, and the universe is released and the previous context selected again. | `map = 1` | `d3_SelectUniverse` `d3_InflateUniverse` `d3sm_Create` `ch_BackupSupermap` `d3_DeflateUniverse` | `ch_GetSupermapForUniverse:16` |
 | 1 | No map | get | `!unloaded && built` | Map built | The universe is already loaded: the map is built from the current floor and, for an active sub-scene, copied to the path grid. | `map = 1` | `d3sm_Create` `ch_BackupSupermap` | `ch_GetSupermapForUniverse:21` |
-| 2 | No map | get | `!built` | No map | d3sm_Create failed; 0 is stored and returned, so the next call tries again. An unloaded universe is still loaded and released around the attempt; ch_BackupSupermap is skipped. |  | `d3_SelectSceneContext` `d3_InflateUniverse` `d3sm_Create` `d3_DeflateUniverse` | `ch_GetSupermapForUniverse:22` |
+| 2 | No map | get | `!built` | No map | d3sm_Create failed; 0 is stored and returned, so the next call tries again. An unloaded universe is still loaded and released around the attempt; ch_BackupSupermap is skipped. |  | `d3_SelectUniverse` `d3_InflateUniverse` `d3sm_Create` `d3_DeflateUniverse` | `ch_GetSupermapForUniverse:22` |
 | 3 | Map built | get |  | Map built | The stored map is returned without work. |  |  | `ch_GetSupermapForUniverse:11` |
 | 4 | Map built | clear |  | No map | Clearing the scene contexts frees every stored supermap and zeroes the pointer (d3sm_Destroy). | `map = 0` | `d3sm_Destroy` | `0x0050d527` |
 

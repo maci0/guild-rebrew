@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 577 1184" width="577" height="1184" role="img" aria-labelledby="t d" data-machine="d3-select-scene-context-steps" data-key="b09a6bbd5e6c" data-body="0 74 577 1110">
-<title id="t">d3_SelectSceneContext call phases</title><desc id="d">Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event the next.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 577 1184" width="577" height="1184" role="img" aria-labelledby="t d" data-machine="d3-select-scene-context-steps" data-key="116be9295c25" data-body="0 74 577 1110">
+<title id="t">d3_SelectUniverse call phases</title><desc id="d">Phases of one d3_SelectUniverse call that really switches context. The call event enters the first phase, each step event the next.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="577" height="1184" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · engine3d · 7 states · 13 transitions</text>
-<text class="fa-title" x="24" y="53">d3_SelectSceneContext call phases</text>
+<text class="fa-title" x="24" y="53">d3_SelectUniverse call phases</text>
 <line class="fa-rule" x1="24" y1="66" x2="272.5" y2="66"/><line class="fa-rule" x1="304.5" y1="66" x2="553" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="288.5" cy="66.0" r="7"/><circle cx="288.5" cy="66.0" r="2.4"/><line x1="295.5" y1="66.0" x2="298.5" y2="66.0"/><line x1="293.4" y1="70.9" x2="295.6" y2="73.1"/><line x1="288.5" y1="73.0" x2="288.5" y2="76.0"/><line x1="283.6" y1="70.9" x2="281.4" y2="73.1"/><line x1="281.5" y1="66.0" x2="278.5" y2="66.0"/><line x1="283.6" y1="61.1" x2="281.4" y2="58.9"/><line x1="288.5" y1="59.0" x2="288.5" y2="56.0"/><line x1="293.4" y1="61.1" x2="295.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

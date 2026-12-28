@@ -129,7 +129,7 @@ void* he_fn_Handlung(void);
 int init_AllocateGebaeudeSceneSlot(void*);
 int io_Text(void*, ...);
 void io_sprintf(void*, int, ...);
-int d3_SelectSceneContext(int, int);
+int d3_SelectUniverse(int, int);
 void* plt_FindRecordById(void*, int);
 void sb_PlayByName(int, char*, int, int, int, int, int);
 void* sb_GetHandle(int, void*);
@@ -1571,7 +1571,7 @@ void he_StepTransportCart(char* action)
 			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(3, action);
 		}
 	}
-	d3_SelectSceneContext(saved_context_index, 1);
+	d3_SelectUniverse(saved_context_index, 1);
 }
 
 /* --- he_StepTransportCarrier.c --- */
@@ -1746,7 +1746,7 @@ void he_StepTransportCarrier(char* e)
 		}
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(3, e);
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 }
 
 /* --- he_TransportStadtStadt.c --- */
@@ -1787,7 +1787,7 @@ void he_TransportStadtStadt(char* transportEvent)
 		(BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_b4.s32);
 	if (((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 == *(int*) (source_building + 1) && !transportEvent[0xd0]) {
 		saved_context_index = d3_CurrentContextIndex;
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		dummy = he_PickRandomTransporterDummy(destination_building->scene_object.p);
 		if (dummy) {
 			d3r_World(dummy, (float*) (dummy + 0x4c), loc.destination);
@@ -1850,7 +1850,7 @@ void he_TransportStadtStadt(char* transportEvent)
 		else {
 			gm_ff_Objekt(0, 2, 7, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		}
-		d3_SelectSceneContext(saved_context_index, 1);
+		d3_SelectUniverse(saved_context_index, 1);
 		((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 = transit_building->entity_id.s32;
 		return;
 	}
@@ -2028,7 +2028,7 @@ void he_StepTransportEntry(char* ev)
 			"dummy_TRANSPORTER_ENTRY"
 		);
 		n7 = init_AllocateGebaeudeSceneSlot((unsigned char*) dst_building);
-		d3_SelectSceneContext(n7, 1);
+		d3_SelectUniverse(n7, 1);
 		if (he_PickRandomTransporterDummy(0)) {
 			idx = ((char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0))[n7 * TRANSPORT_PATH_STRIDE];
 			if (idx != 0 && d3sm_3D2SuperMap((float*) idx, position, (int*) &cellX, (int*) &cellY, (float*) map_out)) {
@@ -2147,7 +2147,7 @@ void he_StepTransportEntry(char* ev)
 		ch_StartMovement(e->entity_id.u32, dst_building->entity_id.u32, 0xffffffff, 0, 1, "Trans");
 		((HE_ACTION_RECORD*) ev)->f_d4 = 0;
 	}
-	d3_SelectSceneContext(saved_ctx, 1);
+	d3_SelectUniverse(saved_ctx, 1);
 }
 
 /* --- he_RunTransport.c --- */
@@ -4198,7 +4198,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 				}
 				scale = 3.0f;
 			}
-			d3_SelectSceneContext(0, 1);
+			d3_SelectUniverse(0, 1);
 			object = building->scene_object.p;
 			if (object != 0) {
 				if ((((unsigned char*) &(action)->f_c0)[2]) == 0) {
@@ -4217,12 +4217,12 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 					cm_SendCopyEntityData((char*) &message);
 				}
 				else {
-					object = d3_FindSceneObject(building->scene_object.p, 0x100, 0, names[gm_RandomMod(3)]);
+					object = d3_FindObject(building->scene_object.p, 0x100, 0, names[gm_RandomMod(3)]);
 					if (object != 0) {
 						d3r_World(object, (float*) (object + 0x4c), position);
 					}
 					else {
-						object = d3_FindSceneObject(building->scene_object.p, 0x100, 0, "dummy_TUER");
+						object = d3_FindObject(building->scene_object.p, 0x100, 0, "dummy_TUER");
 					}
 				}
 				if (object != 0 && context == 0) {
@@ -4278,7 +4278,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			*((pos14_7f4c00*) &(action)->due_year) = gm_ClockTimestampNow;
 			gm_AddTime(((pos14_7f4c00*) &(action)->due_year), 0, gm_RandomMod(2), 0);
 			(((unsigned char*) &(action)->f_c0)[2])++;
-			d3_SelectSceneContext(context, 1);
+			d3_SelectUniverse(context, 1);
 			break;
 		}
 		action->action_state = 6;
@@ -6943,7 +6943,7 @@ void he_RunBefoerdern(char* action)
 				character_scene_context = d3t_GetUniverseByPtr(*(unsigned int*) (old_character + 0x88));
 				name[0] = ""[0];
 				memset(name + 1, 0, 0x7f);
-				d3_SelectSceneContext(character_scene_context, 1);
+				d3_SelectUniverse(character_scene_context, 1);
 				old_character = ent->character_instance.s32;
 				pos[0] = *(float*) (*(int*) (old_character + 0x34) + 0x4c);
 				pos[1] = *(float*) (*(int*) (old_character + 0x34) + 0x50);
@@ -6980,7 +6980,7 @@ void he_RunBefoerdern(char* action)
 						*(unsigned int*) (p + 0xc8c) = 1;
 					}
 				}
-				d3_SelectSceneContext(saved_scene_context, 1);
+				d3_SelectUniverse(saved_scene_context, 1);
 				o = action;
 			}
 			if ((unsigned char) o[0x78] & 2) {
@@ -10225,8 +10225,8 @@ check_raid_proximity:
 		count = 0;
 		prev = -1;
 		saved = d3_CurrentContextIndex;
-		d3_SelectSceneContext(0, 1);
-		door = d3_FindSceneObject(0, 0x100, 0, obj + 0xac);
+		d3_SelectUniverse(0, 1);
+		door = d3_FindObject(0, 0x100, 0, obj + 0xac);
 		if (door != 0) {
 			d3r_World(door, (float*) (door + 0x4c), (float*) &pos);
 		}
@@ -10334,7 +10334,7 @@ check_raid_proximity:
 		if (gm_AllEntitiesControllable) {
 			limit = 0;
 		}
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		if (count != 0 && cut_FindCutscene(3, -1) == 0 && (gm_RandomMod(100) & 0xffff) > limit) {
 			slot = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_10);
 			if (slot != 0) {
@@ -11052,7 +11052,7 @@ void he_RunEvtBrand(char* action)
 				int saved_scene_context = d3_CurrentContextIndex;
 
 				if (e->scene_object.s32 != 0) {
-					d3_SelectSceneContext(0, 1);
+					d3_SelectUniverse(0, 1);
 					if (action[0xb4] == 1) {
 						r = sb_GetHandle(0, "Brand_l");
 						if (r != 0 &&
@@ -11084,7 +11084,7 @@ void he_RunEvtBrand(char* action)
 							}
 						}
 					}
-					r = d3_FindSceneObject(
+					r = d3_FindObject(
 						(char*) e->scene_object.s32,
 						0x100,
 						0,
@@ -11094,7 +11094,7 @@ void he_RunEvtBrand(char* action)
 						d3r_World(r, (float*) (r + 0x4c), pos);
 					}
 					else {
-						r = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, "dummy_FAHNE");
+						r = d3_FindObject((char*) e->scene_object.s32, 0x100, 0, "dummy_FAHNE");
 					}
 					if (r != 0) {
 						d3r_World(r, (float*) (r + 0x4c), pos);
@@ -11123,7 +11123,7 @@ void he_RunEvtBrand(char* action)
 				*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) &gm_ClockTimestampNow;
 
 				gm_AddTime(action + 0x52, 0, 4, 0);
-				d3_SelectSceneContext(saved_scene_context, 1);
+				d3_SelectUniverse(saved_scene_context, 1);
 			}
 		}
 		else {
@@ -11221,7 +11221,7 @@ void he_RunEvtBrand(char* action)
 						r = gm_LookupEntityRecordById(*p);
 						if (r != 0 && (m = *(char**) (r + 0x184)) != 0 && *(int*) (m + 0x2c) == -1 &&
 							*(int*) (m + 0x128) == 0 &&
-							(m = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, "dummy_TUER")) != 0) {
+							(m = d3_FindObject((char*) e->scene_object.s32, 0x100, 0, "dummy_TUER")) != 0) {
 							d3r_World(m, (float*) (m + 0x4c), pos);
 							if (vCmp((float*) (*(int*) (*(int*) (r + 0x184) + 0x34) + 0x4c), pos, 80.0f) == 0) {
 								ch_StartMovement(*p, e->entity_id.s32, -1, 0, 1, "Brand");

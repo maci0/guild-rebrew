@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_FindSceneObject found the named object (flags 0x100)."
+      "doc": "d3_FindObject found the named object (flags 0x100)."
     },
     {
       "name": "create_ok",
@@ -94,7 +94,7 @@
         "active = 1"
       ],
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3r_World",
         "ch_Load",
         "d3r_WorldNormal",

@@ -98,9 +98,9 @@
       "to": "park",
       "event": "load",
       "calls": [
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
-      "doc": "d3_SelectSceneContext(1, 0).",
+      "doc": "d3_SelectUniverse(1, 0).",
       "src": "d3_LoadSceneAndTerrain:5"
     },
     {
@@ -108,7 +108,7 @@
       "to": "disposed",
       "event": "step",
       "calls": [
-        "d3_DisposeSceneContext"
+        "d3_DeleteUniverse"
       ],
       "doc": "The previous world scene is destroyed before the new one is read.",
       "src": "d3_LoadSceneAndTerrain:6"
@@ -118,7 +118,7 @@
       "to": "loaded",
       "event": "step",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_LoadScene"
       ],
       "doc": "d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress).",
@@ -129,7 +129,7 @@
       "to": "reselected",
       "event": "step",
       "calls": [
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "Selecting context 1 and back stores the new scene in its slot and reloads it, the same way any later switch will.",
       "src": "d3_LoadSceneAndTerrain:9"
@@ -152,7 +152,7 @@
       "to": "bound",
       "event": "step",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_EnumObjectsUniverseNoUserData"
       ],
       "doc": "The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag.",
@@ -166,7 +166,7 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "The context that was current before the bind phase is selected again.",
       "src": "d3_LoadSceneAndTerrain:28"

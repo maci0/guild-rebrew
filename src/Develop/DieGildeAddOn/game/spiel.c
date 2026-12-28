@@ -3744,28 +3744,27 @@ int gm_GetDefaultObjektResult(void)
 /* 0x1001a299 */
 #include "../../Units/d3/d3_object.h"
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
-void d3_SelectSceneContext(int, int);
-char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+void d3_SelectUniverse(int, int);
+char* d3_FindObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3r_World(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_AniPreload(char*, int, ...);
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 #if !defined(REBREW_GOLD)
-D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
+D3_OBJECT* d3_CreateObject(D3_OBJECT*, float*, float*, char*);
 #endif
 void* ch_AttachTransport(char*, D3_OBJECT*);
-char SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);
+char d3_SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);
 void ch_SetVisible(char*, int);
 #endif
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
-char* d3_CreateSceneModelObject(char*, float*, float*, char*);
+char* d3_FindObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+char* d3_CreateObject(char*, float*, float*, char*);
 #define OBJ_ENTITY_ID_FIELD (*(int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 4))
-#define OBJ_CREATE_MODEL(parent, pos, rot, name)                                                                       \
-	((D3_OBJECT*) d3_CreateSceneModelObject((char*) (parent), pos, rot, name))
+#define OBJ_CREATE_MODEL(parent, pos, rot, name) ((D3_OBJECT*) d3_CreateObject((char*) (parent), pos, rot, name))
 #else
 #define OBJ_ENTITY_ID_FIELD (*(int*) ((char*) &spiel_ActorSlots.gm_EntitySlotTable + 0x4))
-#define OBJ_CREATE_MODEL d3_CreateSceneModelObject
+#define OBJ_CREATE_MODEL d3_CreateObject
 #endif
 
 /* ADDRESS: GOLD 0x00500190 */
@@ -3970,12 +3969,12 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 			universe = init_AllocateGebaeudeSceneSlot((unsigned char*) existing);
 		}
 		saved_mode = d3_CurrentContextIndex;
-		d3_SelectSceneContext(universe, 1);
+		d3_SelectUniverse(universe, 1);
 		if (gm_CheckEntityType((unsigned char*) existing) != 0) {
-			found = d3_FindSceneObject(NULL, 0x100, NULL, "dummy_TRANSPORTER");
+			found = d3_FindObject(NULL, 0x100, NULL, "dummy_TRANSPORTER");
 		}
 		else {
-			found = d3_FindSceneObject(*(char**) ((char*) existing + 0x61), 0x100, NULL, "dummy_TRANSPORTER");
+			found = d3_FindObject(*(char**) ((char*) existing + 0x61), 0x100, NULL, "dummy_TRANSPORTER");
 		}
 		if (found != NULL) {
 			d3r_World(found, (float*) (found + 0x4c), position);
@@ -4041,7 +4040,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 				lod = 0;
 			}
 			if (lod != 0) {
-				SelectTextureSet(scene, scene->kontext, lod, 1);
+				d3_SelectTextureSet(scene, scene->kontext, lod, 1);
 			}
 			scene->pick_mask = 1;
 			d3_BindEntitySceneObject((char*) scene, (unsigned char*) slot, 1);
@@ -4060,7 +4059,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 			*(int*) (model + 0x2c) = -1;
 		}
 		*(int*) (slot + 0x24) = 0;
-		d3_SelectSceneContext(saved_mode, 1);
+		d3_SelectUniverse(saved_mode, 1);
 #endif
 		break;
 	case 0x15e:
@@ -6248,7 +6247,7 @@ typedef struct {
 #if !defined(REBREW_GOLD)
 void d3_EnumObjectsUniverse(int scene, int node, int flags, int (*cb)(void), Hits* out);
 #endif
-void d3_SetSubtreeVisible(int id, int on);
+void d3_SetObjectTreeVisible(int id, int on);
 /* ADDRESS: GOLDDETL 0x004f0c30 */
 /* ADDRESS: GOLDDE 0x00502a60 */
 void d3_UpdateEntityStageMeshes(int unused, int who, int id)
@@ -6273,10 +6272,10 @@ void d3_UpdateEntityStageMeshes(int unused, int who, int id)
 		memset(&hits, 0, sizeof(hits));
 		d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0xc0, (int (*)(void)) d3_CollectEntityStageMeshNode, &hits);
 		for (k = 0; k < hits.count; k++) {
-			d3_SetSubtreeVisible(hits.ids[k], 0);
+			d3_SetObjectTreeVisible(hits.ids[k], 0);
 			for (i = 0; i < 5; i++) {
 				if (hits.vals[k] == want[i]) {
-					d3_SetSubtreeVisible(hits.ids[k], 1);
+					d3_SetObjectTreeVisible(hits.ids[k], 1);
 				}
 			}
 		}
@@ -6357,12 +6356,12 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 			else {
 				sc = 0;
 			}
-			d3_SelectSceneContext(d3t_GetUniverseByPtr(model->res), 1);
+			d3_SelectUniverse(d3t_GetUniverseByPtr(model->res), 1);
 			if (model->body->visible == 0) {
 				ch_InflateCharacter((char*) model);
 			}
-			SelectTextureSet((D3_OBJECT*) *model->parts, (void*) (*model->parts)->visible, (unsigned char) sc, 1);
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectTextureSet((D3_OBJECT*) *model->parts, (void*) (*model->parts)->visible, (unsigned char) sc, 1);
+			d3_SelectUniverse(saved, 1);
 		}
 		obj++;
 	}
@@ -6370,16 +6369,16 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 	if (slot_ent != ((Entity*) gm_CityEntity) && building->placed != 0 &&
 		(slot_ent->type == 6 || slot_ent->type == 7 || slot_ent->type == 5)) {
 		saved = d3_CurrentContextIndex;
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		d3_DestroyEntityWimpelNodes((char*) building);
 		d3_CreateEntityFlagPennant(building);
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		return;
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3_DestroyEntityWimpelNodes((char*) building);
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 }
 
 /* ADDRESS: GOLDDETL 0x004f1000 */
@@ -6725,9 +6724,9 @@ void gm_RemoveClientEntityLink(char* p)
 	}
 	r = *(char**) (p + 0x3b);
 	if (r != 0) {
-		d3_SelectSceneContext(d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) r)->scene_context_handle), 1);
+		d3_SelectUniverse(d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) r)->scene_context_handle), 1);
 		ch_Kill(r);
-		d3_SelectSceneContext(save, 1);
+		d3_SelectUniverse(save, 1);
 	}
 	e = (char*) gm_EntityAccumulate(p);
 	if (e != 0) {

@@ -22,7 +22,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_HandleDebugCameraHotkeys",
+      "function": "HandleKeys",
       "module": "GOLDTL",
       "va": "0x00448b10",
       "status": "RELOC",
@@ -35,7 +35,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_SelectSceneContext",
+      "function": "d3_SelectUniverse",
       "module": "GOLDTL",
       "va": "0x004432d0",
       "status": "RELOC",
@@ -108,7 +108,7 @@
     {
       "id": "d3-debug-camera-hotkeys",
       "label": "Debug render hotkeys",
-      "doc": "d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.",
+      "doc": "HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.",
       "machine": "d3-debug-camera-hotkeys"
     },
     {
@@ -120,7 +120,7 @@
     {
       "id": "d3-scene-context",
       "label": "Scene context slot lifecycle",
-      "doc": "Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DisposeSceneContext.",
+      "doc": "Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DeleteUniverse.",
       "machine": "d3-scene-context"
     },
     {

@@ -188,11 +188,11 @@ unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char
 int d2_ActiveCannonUiState[8];
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern Set_ls_LoadRenderSlots gm_CannonTowerSlotStates[8];
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 int gm_GetElapsedMinutes(char*, char*);
 int d3_StepBallisticProjectile(Sefde0Entry*);
 int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj);
-char* d3_CreateSceneModelObject(int, float*, float*, char*);
+char* d3_CreateObject(int, float*, float*, char*);
 void d3_SetObjectPosition(char*, int*);
 
 void d3r_World(char* obj, float* in, float* out);
@@ -617,16 +617,16 @@ void d3_DestroySceneSlotObjects(void)
 	int j;
 
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 3; j++) {
 			if (gm_CannonTowers[i].h[j] != 0) {
-				d3_DestroyObject((D3_OBJECT*) (gm_CannonTowers[i].h[j]));
+				d3_KillObject((D3_OBJECT*) (gm_CannonTowers[i].h[j]));
 				gm_CannonTowers[i].h[j] = 0;
 			}
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectUniverse(save, 1);
 }
 
 /* ADDRESS: GOLDDETL 0x004dc0a0 */
@@ -698,7 +698,7 @@ void d3_UpdateCannonProjectiles(void)
 	*(pos14_7f4c00*) gm_CannonLastUpdateTime = gm_ClockTimestampNow;
 	step *= 0.1f;
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (slot = 0; slot < 8; slot++) {
 		if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].id != -1) {
 			count = 0;
@@ -739,12 +739,8 @@ void d3_UpdateCannonProjectiles(void)
 						}
 						if (runs != 0) {
 							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] == 0) {
-								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = d3_CreateSceneModelObject(
-									0,
-									(float*) &d3_ZeroVec4,
-									(float*) &d3_ZeroRotationVec4,
-									"kugel"
-								);
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] =
+									d3_CreateObject(0, (float*) &d3_ZeroVec4, (float*) &d3_ZeroRotationVec4, "kugel");
 #if defined(REBREW_GOLD)
 								*(unsigned char*) (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] + 0x211) |=
 									4;
@@ -768,7 +764,7 @@ void d3_UpdateCannonProjectiles(void)
 						}
 						if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state == 3) {
 							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] != 0) {
-								d3_DestroyObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
+								d3_KillObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
 								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = 0;
 							}
 							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data != 0) {
@@ -786,7 +782,7 @@ void d3_UpdateCannonProjectiles(void)
 						else if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state == 2) {
 							count++;
 							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] != 0) {
-								d3_DestroyObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
+								d3_KillObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
 								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = 0;
 							}
 							gm_ApplyCannonImpact(
@@ -818,7 +814,7 @@ void d3_UpdateCannonProjectiles(void)
 			}
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectUniverse(save, 1);
 }
 
 /* ADDRESS: GOLD 0x004ee360 */

@@ -13,15 +13,15 @@
     "functions": ["d3_ReparentFackelLights"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
-    "reason": "Collects the torch (Fackel) objects under a node, moves each torch's \"rLicht\" light children to that node with d3_ReparentObject and destroys the torch."
+    "reason": "Collects the torch (Fackel) objects under a node, moves each torch's \"rLicht\" light children to that node with d3_MoveObject2Object and destroys the torch."
   },
   {
-    "functions": ["d3_ReparentObject"],
+    "functions": ["d3_MoveObject2Object"],
     "verdict": "stateless",
     "reason": "Moves an object to a new parent (or to the scene top level) while keeping its world position, rotation and, for kind 5 and up, its seven slot transforms; returns 0 when the move would form a cycle."
   },
   {
-    "functions": ["d3_ReplaceObjectModel"],
+    "functions": ["d3_ReplaceObject"],
     "verdict": "part-of",
     "machine": "d3-object-dispose",
     "reason": "Disposes the object's attached and first child objects, cleans its draw data, loads the named model, attaches its parts and reloads textures; returns whether the new model has a mesh."
@@ -114,17 +114,17 @@
     "reason": "Looks up the supermap cell under a point and returns the scaled sum of the 8 by 8 surrounding height samples (edge cells use the point's own height), or a fixed empty height without a map."
   },
   {
-    "functions": ["d3_SaveObjectKeyframe"],
+    "functions": ["d3_RecoverLightSet"],
     "verdict": "stateless",
     "reason": "Copies an object's position, rotation and light colour, intensity, range and attenuation into keyframe record 0..6 of its +0x1e8 array; no code branches on these records as a state."
   },
   {
-    "functions": ["d3_SaveSceneLightingPreset"],
+    "functions": ["d3_SaveCurrentDataToFogSet"],
     "verdict": "stateless",
     "reason": "Writes the current fog colour and range back into the active fog palette entry and copies the 0x48 byte fog palette into lighting preset slot idx."
   },
   {
-    "functions": ["d3_ScaleNodeIntensityCallback"],
+    "functions": ["SetPLightScaleHelper"],
     "verdict": "stateless",
     "reason": "Scene visit callback that multiplies a node's intensity at +0x94 by the given factor."
   },
@@ -168,7 +168,7 @@
     "functions": ["SelectAllTextureSetsHelper"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
-    "reason": "Scene visit callback that calls SelectTextureSet with the visitor's LOD byte and refresh set when the object has a texture set list and its name contains the visitor's name."
+    "reason": "Scene visit callback that calls d3_SelectTextureSet with the visitor's LOD byte and refresh set when the object has a texture set list and its name contains the visitor's name."
   },
   {
     "functions": ["d3_SelectShadowTextureFormat"],
@@ -370,7 +370,7 @@
     "reason": "Stores the scene ambient colour and relights the scene."
   },
   {
-    "functions": ["d3_SetSubObjectVisibleCallback"],
+    "functions": ["SetTreeVisibleHelper"],
     "verdict": "part-of",
     "machine": "d3-object-kind-toggle",
     "reason": "Scene visit callback that hides an object (saving its kind at +0x21c and setting kind 1) or restores the saved kind, stripping a leading '!' from the name and relighting when a light comes back."
@@ -381,10 +381,10 @@
     "reason": "Applies one RGB colour to an object and, when bit 0 of its flag byte is set, to its siblings below it as well, by visiting the subtree with HighlightColoredHelper."
   },
   {
-    "functions": ["d3_SetSubtreeVisible"],
+    "functions": ["d3_SetObjectTreeVisible"],
     "verdict": "part-of",
     "machine": "d3-object-kind-toggle",
-    "reason": "Hides or shows every object of a subtree through d3_SetSubObjectVisibleCallback."
+    "reason": "Hides or shows every object of a subtree through SetTreeVisibleHelper."
   },
   {
     "functions": ["d3_ChangeDetailSettings"],
@@ -506,7 +506,7 @@
     "reason": "Computes the shadow patch colour from its light entity and the alpha capability, then refills the patch's vertex and index buffers (recreating them when too small) either by walking the terrain under the patch rectangle or as one flat quad; returns whether triangles were written."
   },
   {
-    "functions": ["ObjectRemove", "d3_TestObjectFrustum"],
+    "functions": ["ObjectRemove"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Returns the frustum test mask of an object's bounding box (fully inside when the object is flagged always visible, unknown without a box); the Gold build also refreshes the camera transform first."
@@ -562,7 +562,7 @@
     "reason": "Transforms a point through the object's own rotation and parents and then into a reference node's frame."
   },
   {
-    "functions": ["d3_TransformWorldToParent"],
+    "functions": ["d3_Object2World"],
     "verdict": "stateless",
     "reason": "Converts a world position and rotation matrix into the parent's local position and Euler angles."
   },
@@ -715,12 +715,12 @@
     "reason": "d3_SpawnPhysicsParticle starts a ballistic test particle for the cannon volley: velocity from direction, speed and the sphere mass computed by d3_CalcParticleSphereMass, default colour, start position, active flag, start tick and age 0."
   },
   {
-    "functions": ["d3_FindSceneObjectByPtrOrName", "d3_FindSceneObjectMatchCallback"],
+    "functions": ["d3_FindObjectInSensitive", "FindObjHelperInSensitive"],
     "verdict": "stateless",
     "reason": "Finds the first scene node below a root that matches a pointer, a case-insensitive name (ignoring a leading '!') or both, through a visit callback."
   },
   {
-    "functions": ["d3_FindSceneObject", "d3_MatchSceneObjectCallback"],
+    "functions": ["d3_FindObject", "FindObjHelper"],
     "verdict": "stateless",
     "reason": "Finds the first scene node below a root that matches a pointer, a case-sensitive name (ignoring a leading '!') or both, through a visit callback."
   },
@@ -1008,7 +1008,7 @@
     "reason": "Script command that frees a tracked emitter object, or logs a script error for an invalid handle."
   },
   {
-    "functions": ["SelectTextureSet"],
+    "functions": ["d3_SelectTextureSet"],
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Switches a draw part to texture set lod (returns at once when that set is already current), sets the dirty bit 0x04 of the owner's flag byte +0x214, loads each replacement texture, rebinds it and releases the old one; fails when the set index is out of range or a texture is missing."

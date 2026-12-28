@@ -160,7 +160,7 @@ BUILDING_RECORD* gm_SearchTable67(int);
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 int init_EnsureObjektSceneContext(int);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 EVT_SCRIPT_RECORD* evt_OpenScript(char*);
 void evt_RunScriptWithCommandline(void*, int, int);
 void gm_GenerateShuffledIndices(int, int*);
@@ -798,14 +798,14 @@ void he_UpdateEvent0a0(char* p)
 			);
 			gfx = d3_CurrentContextIndex;
 			r = init_EnsureObjektSceneContext((int) wnd);
-			d3_SelectSceneContext(r, 1);
+			d3_SelectUniverse(r, 1);
 			e = evt_OpenScript("locations/zirkuszelt/theaterauffuehrung.esc");
 			if (e != 0) {
 				e->f_104 = wnd->entity_id.s32;
 				e->f_c8c = 1;
 				evt_RunScriptWithCommandline(e, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
 			}
-			d3_SelectSceneContext(gfx, 1);
+			d3_SelectUniverse(gfx, 1);
 		}
 		((HE_ACTION_RECORD*) p)->due_minute = 0;
 		((HE_ACTION_RECORD*) p)->action_state = 1;

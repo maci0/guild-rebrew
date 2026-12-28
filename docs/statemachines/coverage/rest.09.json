@@ -522,7 +522,7 @@
     "reason": "Scene visitor that gives an sp_WIMPEL pennant the texture set of the owning entity's color (value +0x54 plus 0x66)."
   },
   {
-    "functions": ["d3_ApplyWorldTransformToObject"],
+    "functions": ["d3_MoveObject2World"],
     "verdict": "stateless",
     "reason": "Converts a world position and rotation matrix into the object's parent space and sets them."
   },
@@ -553,7 +553,7 @@
     "reason": "GOLD: sums the weighted morph frame deltas of the three animation layers into a mesh's vertices, transforms them by the matrix (tracking frame depth extremes for flag 0x20 objects) and regenerates environment UVs."
   },
   {
-    "functions": ["d3_BlendSceneLightingPreset"],
+    "functions": ["d3_SetLightSet"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
     "reason": "Blends lighting preset slot and slot+1 by t into object lights, ambient color, light vector, fog palette and sky color, calls d3l_Calc and stores the slot at 0x67a95c; rejects slot >= 7 or t outside 0..1."
@@ -812,11 +812,6 @@
     "reason": "GOLD: computes one point light's contribution to an object's vertices and appends the lit vertices with their clamped colors to the light's contribution list."
   },
   {
-    "functions": ["d3_CollectPolyScreenCorners"],
-    "verdict": "stateless",
-    "reason": "GOLD: finds the screen corners of the visible polygons using a texture and, from them, the texture coordinates under a screen point."
-  },
-  {
     "functions": ["d3_CollectPrefixSceneObjects"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists bk_ (or prefixed) objects that do not lie within 100 units of an existing building."
@@ -917,7 +912,7 @@
     "reason": "Computes the Hermite position and rotation tangents of a spline key from its neighbours, weighted by key durations."
   },
   {
-    "functions": ["d3_ComputeYawToTarget"],
+    "functions": ["d3_GetYRotationAngle"],
     "verdict": "stateless",
     "reason": "Returns the signed horizontal angle between an object's forward axis and the direction to a target point."
   },
@@ -987,12 +982,12 @@
     "reason": "Creates the rain and snow vertex buffers on the Direct3D device."
   },
   {
-    "functions": ["d3_CreateSceneCameras"],
+    "functions": ["d3_temp_init"],
     "verdict": "stateless",
     "reason": "Spawns the main camera and, in editor mode, the top, front and side view cameras at fixed poses."
   },
   {
-    "functions": ["d3_CreateSceneModelObject"],
+    "functions": ["d3_CreateObject"],
     "verdict": "machine",
     "machine": "d3-spawn-model-object"
   },

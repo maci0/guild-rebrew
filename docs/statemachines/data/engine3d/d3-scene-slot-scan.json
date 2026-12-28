@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_CheckObjectHasActiveSlot",
+      "function": "ValidLightSetHelper",
       "module": "GOLDTL",
       "va": "0x004462b0",
       "basis": "source"
@@ -78,7 +78,7 @@
     {
       "id": "visit",
       "label": "callback for one object",
-      "doc": "d3_EnumObjectsUniverse calls d3_CheckObjectHasActiveSlot for one object (mask 0x1e)."
+      "doc": "d3_EnumObjectsUniverse calls ValidLightSetHelper for one object (mask 0x1e)."
     },
     {
       "id": "end",
@@ -138,7 +138,7 @@
         "found = 1"
       ],
       "doc": "For kinds 5 and 6 either of the two strength fields makes the slot live.",
-      "src": "d3_CheckObjectHasActiveSlot:11"
+      "src": "ValidLightSetHelper:11"
     },
     {
       "from": "scanning",
@@ -149,14 +149,14 @@
         "found = 1"
       ],
       "doc": "For kind 7 only the first strength field counts.",
-      "src": "d3_CheckObjectHasActiveSlot:20"
+      "src": "ValidLightSetHelper:20"
     },
     {
       "from": "scanning",
       "to": "scanning",
       "event": "visit",
       "doc": "This object has no live slot n, or is of kind 8 or another kind. The walk goes on.",
-      "src": "d3_CheckObjectHasActiveSlot:28"
+      "src": "ValidLightSetHelper:28"
     },
     {
       "from": "scanning",
@@ -175,7 +175,7 @@
   ],
   "notes": [
     "Slot record: 0x38 bytes with floats a to e at +0x18 to +0x28. The table pointer is at object +0x1e8 and the kind at +0x218.",
-    "The slot table at object +0x1e8 is the data pointer whose seven 0x38 byte sub records d3_WriteSceneNodeTree writes for kinds 5 to 8, so fields a to e are the writer's vector c and the words at +0x24 and +0x28. No source read names their meaning, so shaped and strength still only describe the tests. d3_HasAnySceneObjectSlot (0x004463b0) has no call reference and its address is not stored anywhere in the GOLDTL image, so nothing in GOLDTL asks this question.",
-    "Only GOLDTL has rows for d3_HasAnySceneObjectSlot (0x004463b0) and d3_CheckObjectHasActiveSlot (0x004462b0)."
+    "The slot table at object +0x1e8 is the data pointer whose seven 0x38 byte sub records wr_object writes for kinds 5 to 8, so fields a to e are the writer's vector c and the words at +0x24 and +0x28. No source read names their meaning, so shaped and strength still only describe the tests. d3_HasAnySceneObjectSlot (0x004463b0) has no call reference and its address is not stored anywhere in the GOLDTL image, so nothing in GOLDTL asks this question.",
+    "Only GOLDTL has rows for d3_HasAnySceneObjectSlot (0x004463b0) and ValidLightSetHelper (0x004462b0)."
   ]
 }

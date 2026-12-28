@@ -886,7 +886,7 @@
       "event": "step",
       "calls": [
         "gm_RebuildLoadedReferences",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_RebuildWorldScene",
         "d3_RebuildSceneQuadtree"
       ],

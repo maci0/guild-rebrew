@@ -402,7 +402,7 @@ extern unsigned int d3_AnimCacheBudget;
 
 /* Shared prototypes */
 void gm_AddTime(void*, int, int, int);
-int d3_SelectSceneContext(int, int);
+int d3_SelectUniverse(int, int);
 void sb_Exit(void);
 void d3snd_Exit(void);
 void d3sndw_Exit(void);
@@ -454,7 +454,7 @@ int d2_SetElementFont(int, int);
 void d2_CloseWindow(int);
 void ctr_Update(void);
 void evt_Reset(void);
-void d3_ClearSceneState(void);
+void d3_KickScene(void);
 int main_GetLanguage(void);
 void msx_SetFadeMsTime(int);
 void d2_SetSlotVisibility(int, int);
@@ -552,7 +552,7 @@ void d3r_WorldNormal(char*, char*, float*);
 void d3_InvalidateObject(Model*, int);
 void d3_ClearSceneObjectCache(void);
 void d3_InitSkyLayer(char*);
-void d3_BlendSceneLightingPreset(int, int, float, int);
+void d3_SetLightSet(int, int, float, int);
 void d3a_DeleteObject(void*);
 void d3t_SetObject(char*, Vec3*, Vec3*, int, int);
 void d3_DestroySkyLayer(void);
@@ -560,7 +560,7 @@ void d3t_StartAnimation(char*, char*, int);
 void d3_SetObjectPosition(char*, int*);
 void d3l_CalcObject(char*);
 char d3_SetObjectVisible(char*, char);
-char* d3_FindSceneObjectAtScreenPoint(float, float, int, int);
+char* d3_GetObject(float, float, int, int);
 int d3t_KillAnimation(char*, char*);
 char* d3_SpawnCityMarkerObject(char* name);
 
@@ -834,7 +834,7 @@ void main_ShutdownSubsystems(void)
 	io_Close();
 	io_SaveIniSettings();
 	vfs_ShutdownResources();
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	SHUTDOWN_FREE_BUFFERS();
 	d3_Close();
 #if !defined(REBREW_GOLD)
@@ -1407,7 +1407,7 @@ int main_CreateGameWindowAndDevice(int mode)
 		((unsigned char*) d3_DefaultRenderStateFlags)[1] =
 			(((unsigned char*) d3_DefaultRenderStateFlags)[1] & 0xf9) | 1;
 		if (d3_Init(&g, main_GameWindow, *(int*) app_RuntimeRecords.main_AppInstance)) {
-			d3_CreateSceneCameras();
+			d3_temp_init();
 			while (ShowCursor(0) > 0)
 				;
 			if (g.mode == 3) {
@@ -1540,7 +1540,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	if (!d3_Init(&g, (HWND) main_GameWindow, (*(int*) (&app_RuntimeRecords.main_AppInstance)))) {
 		return 0;
 	}
-	d3_CreateSceneCameras();
+	d3_temp_init();
 	while (ShowCursor(0) > 0)
 		;
 	if (topmost == 0) {
@@ -1986,8 +1986,8 @@ void main_LoadCitySelectionScene(char* name, int net)
 {
 	char path[0x104];
 
-	d3_SelectSceneContext(0, 0);
-	d3_ClearSceneState();
+	d3_SelectUniverse(0, 0);
+	d3_KickScene();
 	gm_LoadCityMap(name);
 	if (net != 0) {
 		sprintf(path, "%s/%s.NET", main_CitiesDataPath, name);
@@ -2003,8 +2003,8 @@ void main_LoadCitySelectionScene(char* name, int net)
 	gm_ResetAllEntities();
 	gm_CleanupObjectEntities();
 	d3_ClearAllSceneContexts();
-	d3_SelectSceneContext(0, 0);
-	d3_ClearSceneState();
+	d3_SelectUniverse(0, 0);
+	d3_KickScene();
 	if (main_GetLanguage() == 0) {
 		d3_LoadScene("scenes/*ChooseCity.ed3", 0, 0);
 	}
@@ -2680,8 +2680,8 @@ void main_Menue(void)
 		main_RunFrameLoop(0, 0x24087);
 	}
 	d2_SuppressOverlay = 1;
-	d3_SelectSceneContext(0, 0);
-	d3_ClearSceneState();
+	d3_SelectUniverse(0, 0);
+	d3_KickScene();
 	if (main_GetLanguage() == 0) {
 		d3_LoadScene("scenes/*ChooseCity.ed3", 0, 0);
 	}
@@ -2689,8 +2689,8 @@ void main_Menue(void)
 		d3_LoadScene("scenes/*ChooseCity_Europa.ed3", 0, 0);
 	}
 	main_PumpWindowMessages();
-	d3_SelectSceneContext(1, 0);
-	d3_ClearSceneState();
+	d3_SelectUniverse(1, 0);
+	d3_KickScene();
 	if (!d3_LoadScene("scenes/*spielerauswahl.ed3", 0, 0)) {
 		err_Inform("main_Menue:Could not load 3D-scene...");
 	}
@@ -2952,10 +2952,10 @@ void main_Menue(void)
 	d2_ClearRadioGroup(radio_group_id);
 	d2_DestroyForm(dialog_id);
 	d2_ClearScreen();
-	d3_SelectSceneContext(0, 0);
-	d3_ClearSceneState();
-	d3_SelectSceneContext(1, 0);
-	d3_ClearSceneState();
+	d3_SelectUniverse(0, 0);
+	d3_KickScene();
+	d3_SelectUniverse(1, 0);
+	d3_KickScene();
 	msx_SetFadeMsTime(1000);
 	if (d2_MenuMusicTrack != 0) {
 		msx_StopTrackByHandle((Chan_14cc460*) d2_MenuMusicTrack, 1);
@@ -3027,8 +3027,8 @@ void main_Menue(void)
 		main_RunFrameLoop(0, 0x24087);
 	}
 	d2_SuppressOverlay = 1;
-	d3_SelectSceneContext(0, 0);
-	d3_ClearSceneState();
+	d3_SelectUniverse(0, 0);
+	d3_KickScene();
 	if (main_GetLanguage() == 0) {
 		d3_LoadScene("scenes/*ChooseCity.ed3", 0, 0);
 	}
@@ -3036,8 +3036,8 @@ void main_Menue(void)
 		d3_LoadScene("scenes/*ChooseCity_Europa.ed3", 0, 0);
 	}
 	main_PumpWindowMessages();
-	d3_SelectSceneContext(1, 0);
-	d3_ClearSceneState();
+	d3_SelectUniverse(1, 0);
+	d3_KickScene();
 	if (!d3_LoadScene("scenes/*spielerauswahl.ed3", 0, 0)) {
 		err_Inform("main_Menue:Could not load 3D-scene...");
 	}
@@ -3310,10 +3310,10 @@ void main_Menue(void)
 	d2_ClearRadioGroup(setup_bytes_or_radio_group_id);
 	d2_DestroyForm(dialog_id_or_music_track);
 	d2_ClearScreen();
-	d3_SelectSceneContext(0, 0);
-	d3_ClearSceneState();
-	d3_SelectSceneContext(1, 0);
-	d3_ClearSceneState();
+	d3_SelectUniverse(0, 0);
+	d3_KickScene();
+	d3_SelectUniverse(1, 0);
+	d3_KickScene();
 	msx_SetFadeMsTime(1000);
 	dialog_id_or_music_track = main_MenuMusicTrack;
 	if (dialog_id_or_music_track != 0) {
@@ -3478,7 +3478,7 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 	char* h;
 	Figure* f;
 
-	h = d3_FindSceneObject(0, 0x100, 0, res);
+	h = d3_FindObject(0, 0x100, 0, res);
 	if (h == 0) {
 		return 0;
 	}
@@ -3967,7 +3967,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 
 	idx = gm_MapEntityStatRange(jobCode);
 
-	dummy_spieler = d3_FindSceneObject(0, 0x100, 0, "dummy_SPIELER");
+	dummy_spieler = d3_FindObject(0, 0x100, 0, "dummy_SPIELER");
 	if (dummy_spieler != 0) {
 		d3r_World(dummy_spieler, (float*) ((char*) dummy_spieler + 0x4c), pos);
 	}
@@ -4176,7 +4176,7 @@ int d2_RunParentProfessionSelection(void)
 	);
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
-	d3_SelectSceneContext(1, 0);
+	d3_SelectUniverse(1, 0);
 	base = d3_ActiveScene;
 	if (base != 0) {
 		sub = *(int*) (base + 0x3c8);
@@ -4206,7 +4206,7 @@ int d2_RunParentProfessionSelection(void)
 	d2_CenterForm(obj, 1);
 	i = 4;
 	d3_InitSkyLayer("Sky_Mittel_02");
-	d3_BlendSceneLightingPreset(i, (int) obj2, 1.0f, 1);
+	d3_SetLightSet(i, (int) obj2, 1.0f, 1);
 	if (d2_HistoryMessageBoxForm != -1) {
 		d2_DestroyForm(d2_HistoryMessageBoxForm);
 		d2_HistoryMessageBoxForm = -1;
@@ -4283,7 +4283,7 @@ int d2_RunParentProfessionSelection(void)
 					slot_found:
 						(*(ParentSelection*) (&app_RuntimeRecords.d2_ParentSelection)).slots[i] = mode;
 						obj2->target = i;
-						found = d3_FindSceneObject(0, 0x100, 0, buf[i]);
+						found = d3_FindObject(0, 0x100, 0, buf[i]);
 						if (found != 0) {
 							ch_WalkToDummyAndRotate((char*) obj2, found);
 						}
@@ -5125,7 +5125,7 @@ int d2_RunChooseHistoryDialog(void)
 					d2_SuppressOverlay = intro;
 					d2_HistoryMessageBoxForm = sv_AlertBox(*(int*) ((char*) txt_TextTable.txt_TextEntries + 0x6be4), 0);
 					if (((int (*)(int)) d2_RunParentProfessionSelection)(0) == 0) {
-						d3_SelectSceneContext(0, 0);
+						d3_SelectUniverse(0, 0);
 						goto label_53dfae;
 					}
 					else {
@@ -5144,7 +5144,7 @@ int d2_RunChooseHistoryDialog(void)
 						d2_DialogCloseRequested = again;
 						goto label_setvis;
 					}
-					d3_SelectSceneContext(0, 0);
+					d3_SelectUniverse(0, 0);
 					again = 0;
 					retry = 1;
 					goto label_setvis;
@@ -5280,7 +5280,7 @@ int d2_RunChooseHistoryMenu(void)
 					d2_SuppressOverlay = r;
 					d2_HistoryMessageBoxForm = sv_AlertBox((int) txt_TextTable.txt_TextEntries[6905], 0);
 					if (((int (*)(int)) d2_RunParentProfessionSelection)(0) == 0) {
-						d3_SelectSceneContext(0, 0);
+						d3_SelectUniverse(0, 0);
 						retry_selection = 1;
 					}
 				}
@@ -5295,7 +5295,7 @@ int d2_RunChooseHistoryMenu(void)
 							gm_FindHeadIconIndex("patrizier_MANN2") + 0x639;
 					}
 					else {
-						d3_SelectSceneContext(0, 0);
+						d3_SelectUniverse(0, 0);
 						accepted_selection = 0;
 						retry_selection = 1;
 					}
@@ -5453,11 +5453,11 @@ char* d3_CreateMapTableTowerMarker(float tx, float tz)
 	v.z = 0.0f;
 	v.w = 0.0f;
 #if defined(REBREW_GOLD)
-	p = d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
-	q = d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
+	p = d3_FindObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
+	q = d3_FindObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
 #else
-	p = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
-	q = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
+	p = (D3_OBJECT_VIEW_TL*) d3_FindObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
+	q = (D3_OBJECT_VIEW_TL*) d3_FindObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
 #endif
 	if (p == 0 || q == 0) {
 		return 0;
@@ -5491,7 +5491,7 @@ char* d3_CreateMapTableTowerMarker(float tx, float tz)
 		v.x = (v.x + tx * (1.0f / 700.0f) * dx);
 		v.z = (tz * (1.0f / 750.0f) * dz + pz);
 	}
-	r = (char*) d3_CreateSceneModelObject(0, &v, ((char*) p) + 0x84, "sp_STADTTURM");
+	r = (char*) d3_CreateObject(0, &v, ((char*) p) + 0x84, "sp_STADTTURM");
 	r[0x215] |= 1;
 #if defined(REBREW_GOLD)
 	*(int*) (r + 0x220) = 4;
@@ -5524,12 +5524,12 @@ char* d3_SpawnCityMapMarker(char* name)
 	strcpy(upper, name);
 	strupr(upper);
 	sprintf(dummy, "dummy_%s", upper);
-	p = d3_FindSceneObject(0, 0x140, 0, dummy);
+	p = d3_FindObject(0, 0x140, 0, dummy);
 	if (p == 0) {
 		return 0;
 	}
 	d3r_World(p, (float*) (p + 0x4c), (float*) &v);
-	r = (char*) d3_CreateSceneModelObject(0, &v, &(*(struct vec4*) d3_ZeroVec4), "sp_STADTPUNKT_K");
+	r = (char*) d3_CreateObject(0, &v, &(*(struct vec4*) d3_ZeroVec4), "sp_STADTPUNKT_K");
 	r[0x215] |= 1;
 #if defined(REBREW_GOLD)
 	*(int*) (r + 0x220) = 4;
@@ -5755,10 +5755,10 @@ int d2_RunChooseCityDialog(int unused, int network)
 	highlight = -1;
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	d3_SetObjectPosition(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x5c));
 	d3_SetObjectAngle(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
-	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
+	d3_SetLightSet(0, 0, 1.0f, 0);
 	if (network == 0) {
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, ".CTY", names);
 	}
@@ -5802,7 +5802,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		pos[0] = *(float*) (city + 0x4c);
 		pos[1] = *(float*) (city + 0x50);
 		pos[2] = *(float*) (city + 0x54);
-		obj = (char*) d3_CreateSceneModelObject(0, pos, dir, "sp_STADTTURM");
+		obj = (char*) d3_CreateObject(0, pos, dir, "sp_STADTTURM");
 		obj[0x211] |= 4;
 		obj[0x212] = (obj[0x212] & 0xf7) | 4;
 		d3l_CalcObject(obj);
@@ -5844,7 +5844,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	info_id = tmp_ids[1];
 	while (main_RunFrameLoop((int) d2_RunChooseCityDialog, 0x10d6) != 0) {
 		sv_ClickedObjekt = 0;
-		image = d3_FindSceneObjectAtScreenPoint((float) io_CursorXGold, (float) io_CursorYGold, 0x60, 1);
+		image = d3_GetObject((float) io_CursorXGold, (float) io_CursorYGold, 0x60, 1);
 		d2_HoveredSceneObject = image;
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0) {
 			sv_ClickedObjekt = image;
@@ -5934,11 +5934,11 @@ int d2_RunChooseCityDialog(int unused, int network)
 	}
 	if (obj != 0) {
 		d3t_KillAnimation(obj, "wimpel_STADTTURM");
-		d3_DestroyObject((D3_OBJECT*) obj);
+		d3_KillObject((D3_OBJECT*) obj);
 	}
 	for (i = 0; i < count; i++) {
 		if (cities[i] != 0) {
-			d3_DestroyObject((D3_OBJECT*) cities[i]);
+			d3_KillObject((D3_OBJECT*) cities[i]);
 		}
 	}
 	return result;
@@ -5977,10 +5977,10 @@ int d2_RunChooseCityDialog(int unused, int network)
 	highlight = -1;
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	d3_SetObjectPosition(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x5c));
 	d3_SetObjectAngle(d3_ActiveCamera, (float*) (d3_ActiveCamera + 0x90));
-	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
+	d3_SetLightSet(0, 0, 1.0f, 0);
 	if (network == 0) {
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ((int) ".CTY"), names);
 	}
@@ -6024,7 +6024,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		pos[0] = *(float*) (city + 0x4c);
 		pos[1] = *(float*) (city + 0x50);
 		pos[2] = *(float*) (city + 0x54);
-		obj = (char*) d3_CreateSceneModelObject(0, pos, dir, (char*) ((int) "sp_STADTTURM"));
+		obj = (char*) d3_CreateObject(0, pos, dir, (char*) ((int) "sp_STADTTURM"));
 		obj[0x215] = obj[0x215] | 1;
 		obj[0x216] = (obj[0x216] & 0xfd) | 1;
 		d3t_StartAnimation(obj, (char*) ((int) "sonstiges\\wimpel_STADTTURM.baf"), 1);
@@ -6065,7 +6065,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	info_id = tmp_ids[1];
 	while (main_RunFrameLoop((int) d2_RunChooseCityDialog, 0x10d6) != 0) {
 		sv_ClickedObjekt = 0;
-		image = d3_FindSceneObjectAtScreenPoint(
+		image = d3_GetObject(
 			(float) io_MouseTable.io_ActiveCursorX,
 			(float) (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)),
 			0x60,
@@ -6162,11 +6162,11 @@ int d2_RunChooseCityDialog(int unused, int network)
 	}
 	if (obj != 0) {
 		d3t_KillAnimation(obj, (char*) ((int) "wimpel_STADTTURM"));
-		d3_DestroyObject((D3_OBJECT*) obj);
+		d3_KillObject((D3_OBJECT*) obj);
 	}
 	for (i = 0; i < count; i++) {
 		if (cities[i] != 0) {
-			d3_DestroyObject((D3_OBJECT*) cities[i]);
+			d3_KillObject((D3_OBJECT*) cities[i]);
 		}
 	}
 	return result;
@@ -8619,7 +8619,7 @@ void gm_RunRoundUpdate(void)
 			tmpIdx = init_AllocateGebaeudeSceneSlot((unsigned char*) bldPtr);
 			if (tmpIdx != -1) {
 				tmpVal = d3_CurrentContextIndex;
-				d3_SelectSceneContext(
+				d3_SelectUniverse(
 					(
 						int
 					) *(char*) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[bldPtr->type.u8].category +
@@ -8629,7 +8629,7 @@ void gm_RunRoundUpdate(void)
 				d3_InflateUniverse(3);
 				plt_UpdatePlantStages((void*) bldPtr->plant_map.u32);
 				d3_DeflateUniverse(3);
-				d3_SelectSceneContext(tmpVal, 1);
+				d3_SelectUniverse(tmpVal, 1);
 			}
 		}
 		else if (proto->category == 7) {
@@ -9162,7 +9162,7 @@ void main_RunGameLoop(int skipBuildingInit)
 #else
 	sv_OpenPanel((char*) d2_GetHudThemeResourceId());
 #endif
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if ((gm_ClientModeFlags & 1) && (!(gm_ClientModeFlags & 0x40))) {
 		d3_RebuildWorldScene();
 		d3_RebuildSceneQuadtree();

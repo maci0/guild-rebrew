@@ -154,7 +154,7 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3a_CreateObject"
       ],
       "doc": "A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots.",

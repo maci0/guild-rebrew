@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Before the scene | start |  | Ruined house | The scene opens. |  | `gm_LookupEntityRecordById` `sb_LoadLocalizedSampleBank` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `d3_BlendSceneLightingPreset` `d3_InterpolateSceneFog` `d3_InitSkyLayer` `evt_StartGfxScript` `cut_WaitForTimeoutOrInput` | `cut_RunPleiteCutscene:33` |
+| 0 | Before the scene | start |  | Ruined house | The scene opens. |  | `gm_LookupEntityRecordById` `sb_LoadLocalizedSampleBank` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `d3_SetLightSet` `d3_SetFogSet` `d3_InitSkyLayer` `evt_StartGfxScript` `cut_WaitForTimeoutOrInput` | `cut_RunPleiteCutscene:33` |
 | 1 | Ruined house | step |  | First speech | The speaker begins. |  | `d3snd_QueueSoundIfAllowed` | `cut_RunPleiteCutscene:40` |
 | 2 | First speech | step |  | Rain | The weather turns bad. |  | `d3_CreateSceneRain` | `cut_RunPleiteCutscene:46` |
 | 3 | Rain | step |  | Second speech | The speaker goes on. |  | `d3snd_QueueSoundIfAllowed` | `cut_RunPleiteCutscene:49` |

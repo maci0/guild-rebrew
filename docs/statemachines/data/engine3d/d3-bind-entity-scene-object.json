@@ -104,7 +104,7 @@
         "scene_kind = 3"
       ],
       "calls": [
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "d3_ResolveSceneObjectProtoId"
       ],
       "doc": "A building model that was loaded hidden, and whose building flag bit 0 is clear, is made visible with its subtree and becomes a clickable building.",

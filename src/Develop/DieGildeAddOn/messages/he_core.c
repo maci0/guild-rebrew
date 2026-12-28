@@ -34,7 +34,7 @@
 #include "Develop/Units/d3/d3_scene_lookup.h"
 
 #if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
+#undef d3_FindObject
 #undef d3_EnumObjectsUniverse
 #endif
 /* clang-format on */
@@ -239,16 +239,16 @@ int gm_GetSeasonTreasury(char*, unsigned char);
 char* cm_GetCommandResult(int);
 int d3_CollectUnusedSceneObjects(char*, char*);
 int d3_FindNearestSceneObject(char*, char*);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 /* SIZE 0xc */
 void d3t_SetObject(char*, char*, D3_VEC3_BUILD*, int, int);
 
 #if !defined(REBREW_GOLD)
 void d3_EnumObjectsUniverse(int scene, int node, int flags, int callback, void* context);
 #endif
-void d3_SetSubtreeVisible(int, int);
+void d3_SetObjectTreeVisible(int, int);
 void d3q_RemoveObjectTree(int, int);
-int d3_LoadObjectFile(char* path, void* stream, char* parent);
+int d3_LoadObjectGroup(char* path, void* stream, char* parent);
 void d3_SetObjectPosition(char*, struct vec3*);
 void d3_SetObjectAngle(char*, float*);
 
@@ -1863,22 +1863,22 @@ void he_AllocGebaeudeBauen(char* u)
 	}
 	saved = d3_CurrentContextIndex;
 	memset(list, 0, sizeof(list));
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	n = d3_CollectUnusedSceneObjects(text, list);
 	if (n == 0) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		he_FreeAction(u);
 		return;
 	}
 	for (i = 0; i < n; i++) {
 		if (d3_FindNearestSceneObject(u + 0xd4, list) == 0) {
 			he_FreeAction(u);
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectUniverse(saved, 1);
 			return;
 		}
 	}
 	io_sprintf(text, (int) "he_AllocGebaeudeBauen: %1N1", ((HE_ACTION_RECORD*) u)->house);
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 }
 
@@ -1907,8 +1907,7 @@ char d3_CollectObjectCallback(int v, int* list)
 
 #if defined(REBREW_GOLD)
 /* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
+#define d3_FindObject(root, flags, ptr, name) d3_FindObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
 /* Gold 0x438d40 follows children at +0x1fc and siblings at +0x1f0. */
 #define d3_EnumObjectsUniverse(scene, node, flags, callback, context)                                                  \
 	d3_EnumObjectsUniverse(                                                                                            \
@@ -1942,9 +1941,9 @@ void d3_UpdateBuildStageMeshes(int action)
 	char* p;
 
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	sprintf(name, "he_%i", *(int*) (action + 4));
-	obj = (int) d3_FindSceneObject(0, 0x1c0, 0, name);
+	obj = (int) d3_FindObject(0, 0x1c0, 0, name);
 	cur = *(int*) (action + 0xc8);
 	if (cur == -1 && obj != 0) {
 		list.count = 0;
@@ -1967,7 +1966,7 @@ void d3_UpdateBuildStageMeshes(int action)
 		next_mark:
 			idx++;
 		}
-		d3_SetSubtreeVisible(obj, 0);
+		d3_SetObjectTreeVisible(obj, 0);
 		goto done;
 	}
 	if (cur >= *(int*) (action + 0xc4) || obj == 0) {
@@ -2025,18 +2024,18 @@ void d3_UpdateBuildStageMeshes(int action)
 			} while (p != 0);
 			if (num == 1) {
 				if (*(int*) (action + 0xc8) >= range[0]) {
-					d3_SetSubtreeVisible((int) list.items[idx], 1);
+					d3_SetObjectTreeVisible((int) list.items[idx], 1);
 				}
 				else {
-					d3_SetSubtreeVisible((int) list.items[idx], 0);
+					d3_SetObjectTreeVisible((int) list.items[idx], 0);
 				}
 			}
 			else if (num == 2) {
 				if (*(int*) (action + 0xc8) <= range[0] && *(int*) (action + 0xc8) >= range[1]) {
-					d3_SetSubtreeVisible((int) list.items[idx], 1);
+					d3_SetObjectTreeVisible((int) list.items[idx], 1);
 				}
 				else {
-					d3_SetSubtreeVisible((int) list.items[idx], 0);
+					d3_SetObjectTreeVisible((int) list.items[idx], 0);
 				}
 			}
 		}
@@ -2046,16 +2045,16 @@ void d3_UpdateBuildStageMeshes(int action)
 release:
 	slot = gm_SearchTable67(*(int*) (action + 0xb8));
 	if (slot != 0 && *(int*) (slot + 0x61) != 0) {
-		d3_SetSubtreeVisible(*(int*) (slot + 0x61), 1);
+		d3_SetObjectTreeVisible(*(int*) (slot + 0x61), 1);
 	}
 	if (obj != 0) {
 		if (d3_SceneCellTree != 0) {
 			d3q_RemoveObjectTree(obj, d3_SceneCellTree);
 		}
-		d3_DestroyObject((D3_OBJECT*) obj);
+		d3_KillObject((D3_OBJECT*) obj);
 	}
 done:
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 }
 /* ADDRESS: GOLDDETL 0x0055a0d0 */
 /* ADDRESS: GOLDDE 0x0056bac0 */
@@ -2074,9 +2073,9 @@ int d3_CountBuildStageMeshes(char* action)
 
 	best = 0;
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	sprintf(buf, "he_%i", ((HE_ACTION_RECORD*) action)->serial);
-	l.handle = (int) d3_FindSceneObject(0, 0x1c0, 0, buf);
+	l.handle = (int) d3_FindObject(0, 0x1c0, 0, buf);
 	l.count = 0;
 	d3_EnumObjectsUniverse(d3_ActiveScene, l.handle, 0x2c0, (int) d3_CollectObjectCallback, &l);
 	for (i = 1; i < l.count; i++) {
@@ -2101,12 +2100,12 @@ int d3_CountBuildStageMeshes(char* action)
 			best = vals[0];
 		}
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return best;
 }
 #if defined(REBREW_GOLD)
 #undef d3_EnumObjectsUniverse
-#undef d3_FindSceneObject
+#undef d3_FindObject
 #endif
 
 /* ADDRESS: GOLDDETL 0x0055a260 */
@@ -2138,10 +2137,10 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 		strcpy(name, he_BuildingSceneModels[i].name);
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
-	h = ((char* (*)(char* name, int a, int b)) d3_LoadObjectFile)(name, 0, 0);
+	d3_SelectUniverse(0, 1);
+	h = ((char* (*)(char* name, int a, int b)) d3_LoadObjectGroup)(name, 0, 0);
 	if (h == 0) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		return 0;
 	}
 	d3_SetObjectPosition(h, pos);
@@ -2153,9 +2152,9 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 	h[0x214] |= 0x80;
 #endif
 	sprintf(h, "he_%i", ((HE_ACTION_RECORD*) u)->serial);
-	h = ((char* (*)(char* name, int a, int b)) d3_LoadObjectFile)(model, 0, 0);
+	h = ((char* (*)(char* name, int a, int b)) d3_LoadObjectGroup)(model, 0, 0);
 	if (h == 0) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		return 0;
 	}
 	d3_SetObjectPosition(h, pos);
@@ -2167,14 +2166,14 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 		*(float*) (h + 0x50) = pos->y;
 		*(float*) (h + 0x54) = pos->z;
 	}
-	d3_SetSubtreeVisible((int) h, 0);
+	d3_SetObjectTreeVisible((int) h, 0);
 #if defined(REBREW_GOLD)
 	d3l_CalcObjectTree(h);
 #endif
 	((HE_ACTION_RECORD*) u)->f_bc = ((HE_ACTION_RECORD*) u)->f_c8.s32 = -1;
 	d3_UpdateBuildStageMeshes((int) u);
 	d3_BindEntitySceneObject(h, kind, 2);
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return h;
 }
 
@@ -2325,7 +2324,7 @@ void gm_HandleHausbau(char* action_record)
 		);
 		if (!state_or_stage_result) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
-			d3_SelectSceneContext(savedContext, 1);
+			d3_SelectUniverse(savedContext, 1);
 			return;
 		}
 		d3_BindEntitySceneObject(
@@ -2354,12 +2353,12 @@ void gm_HandleHausbau(char* action_record)
 
 	case 7:
 		((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		gm_ResolveEntityById((void**) &construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!construction_building ||
 			!lc_GetGebaeudeBauplatz((LC_GEBAEUDE_BAUPLATZ*) lot_geometry, construction_building)) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
-			d3_SelectSceneContext(savedContext, 1);
+			d3_SelectUniverse(savedContext, 1);
 			return;
 		}
 		command_id_or_scene_selection = 0;
@@ -2387,7 +2386,7 @@ void gm_HandleHausbau(char* action_record)
 					position_delta_or_sphere_center[0] * position_delta_or_sphere_center[0]
 				);
 				if (candidate_distance < nearest_distance_or_sphere_radius &&
-					((int) d3_FindSceneObject(
+					((int) d3_FindObject(
 						(char*) *(int*) (&spiel_BuildingStateData.lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9] +
 										 0x61),
 						0x100,
@@ -2403,7 +2402,7 @@ void gm_HandleHausbau(char* action_record)
 		} while (stage_count_or_loop_cursor < 0x100);
 		if (!command_id_or_scene_selection) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
-			d3_SelectSceneContext(savedContext, 1);
+			d3_SelectUniverse(savedContext, 1);
 			return;
 		}
 		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 33; stage_count_or_loop_cursor++) {
@@ -2421,7 +2420,7 @@ void gm_HandleHausbau(char* action_record)
 			 stage_count_or_loop_cursor++) {
 			state_or_stage_result = lot_scene_objects[stage_count_or_loop_cursor];
 			neighbor_building_or_anchor = (unsigned char*)
-				d3_FindSceneObject((char*) *(int*) (command_id_or_scene_selection + 0x61), 0x100, 0, "dummy_TUER");
+				d3_FindObject((char*) *(int*) (command_id_or_scene_selection + 0x61), 0x100, 0, "dummy_TUER");
 			if (state_or_stage_result && *(int*) (state_or_stage_result + 0x218) != 1 && neighbor_building_or_anchor) {
 				object_or_script_handle = evt_OpenScript((char*) ((int) "SpecialEvents\\Hausbau.esc"));
 				if (object_or_script_handle) {
@@ -2443,7 +2442,7 @@ void gm_HandleHausbau(char* action_record)
 		*(pos14_7f4c00*) (buildAction + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
 		((HE_ACTION_RECORD*) buildAction)->action_state = ((HE_ACTION_RECORD*) buildAction)->action_state + 1;
-		d3_SelectSceneContext(savedContext, 1);
+		d3_SelectUniverse(savedContext, 1);
 		return;
 
 	case 8:
@@ -2452,11 +2451,11 @@ void gm_HandleHausbau(char* action_record)
 		if (((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0]) {
 			break;
 		}
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		gm_ResolveEntityById((void**) &construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!lc_GetGebaeudeBauplatz((LC_GEBAEUDE_BAUPLATZ*) lot_geometry, construction_building)) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
-			d3_SelectSceneContext(savedContext, 1);
+			d3_SelectUniverse(savedContext, 1);
 			return;
 		}
 		command_id_or_scene_selection = *(int*) (lot_geometry + 0x50);
@@ -2475,14 +2474,14 @@ void gm_HandleHausbau(char* action_record)
 			if (d3_SceneCellTree) {
 				d3q_RemoveObjectTree(lot_scene_objects[stage_count_or_loop_cursor], d3_SceneCellTree);
 			}
-			d3_DestroyObject((D3_OBJECT*) lot_scene_objects[stage_count_or_loop_cursor]);
+			d3_KillObject((D3_OBJECT*) lot_scene_objects[stage_count_or_loop_cursor]);
 		}
 		*(pos14_7f4c00*) (buildAction + 0x60) = gm_ClockTimestampNow;
 		*(pos14_7f4c00*) (buildAction + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
 		((HE_ACTION_RECORD*) buildAction)->action_state = ((HE_ACTION_RECORD*) buildAction)->action_state + 1;
 		((HE_ACTION_RECORD*) buildAction)->f_b4.s32 = 0;
-		d3_SelectSceneContext(savedContext, 1);
+		d3_SelectUniverse(savedContext, 1);
 		return;
 
 	case 9:
@@ -2500,11 +2499,11 @@ void gm_HandleHausbau(char* action_record)
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc == -1 && ((HE_ACTION_RECORD*) buildAction)->f_c8.s32 >= 2) {
 			char world_position_or_game_time[16];
 
-			d3_SelectSceneContext(0, 1);
+			d3_SelectUniverse(0, 1);
 			command_id_or_scene_selection = 0;
 			sprintf(object_name_or_message_payload, (char*) ((int) "he_%i"), ((HE_ACTION_RECORD*) buildAction)->serial);
-			state_or_stage_result = (int)
-				d3_FindSceneObject((char*) command_id_or_scene_selection, 0x1c0, 0, object_name_or_message_payload);
+			state_or_stage_result =
+				(int) d3_FindObject((char*) command_id_or_scene_selection, 0x1c0, 0, object_name_or_message_payload);
 			d3r_World(
 				(char*) state_or_stage_result,
 				(char*) (state_or_stage_result + 0x4c),
@@ -2535,7 +2534,7 @@ void gm_HandleHausbau(char* action_record)
 						position_delta_or_sphere_center[0] * position_delta_or_sphere_center[0]
 					);
 					if (candidate_distance < nearest_distance_or_sphere_radius &&
-						(object_or_script_handle = (int) d3_FindSceneObject(
+						(object_or_script_handle = (int) d3_FindObject(
 							 (
 								 char*
 							 ) *(int*) (&spiel_BuildingStateData.lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9] +
@@ -2564,7 +2563,7 @@ void gm_HandleHausbau(char* action_record)
 				((HE_ACTION_RECORD*) buildAction)->f_bc = *(int*) (object_or_script_handle + 0x100);
 				evt_ExecuteScript(object_or_script_handle);
 			}
-			d3_SelectSceneContext(savedContext, 1);
+			d3_SelectUniverse(savedContext, 1);
 		}
 		stage_count_or_loop_cursor = ((HE_ACTION_RECORD*) buildAction)->f_c0;
 		((HE_ACTION_RECORD*) buildAction)->f_c8.s32 =
@@ -2584,7 +2583,7 @@ void gm_HandleHausbau(char* action_record)
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_c8.s32 > ((HE_ACTION_RECORD*) buildAction)->f_c4.s32) {
 			float sphere_radius;
-			d3_SelectSceneContext(0, 1);
+			d3_SelectUniverse(0, 1);
 			if (((HE_ACTION_RECORD*) buildAction)->f_bc != -1) {
 				state_or_stage_result = evt_FindById(((HE_ACTION_RECORD*) buildAction)->f_bc);
 				if (state_or_stage_result) {
@@ -2622,7 +2621,7 @@ void gm_HandleHausbau(char* action_record)
 			}
 			state_or_stage_result = ((BUILDING_RECORD*) construction_building)->scene_object.s32;
 			if (state_or_stage_result && *(int*) (state_or_stage_result + 0x218) == 1) {
-				d3_SetSubtreeVisible(state_or_stage_result, 1);
+				d3_SetObjectTreeVisible(state_or_stage_result, 1);
 			}
 			owner_kind_or_building_type =
 				((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable +
@@ -2781,7 +2780,7 @@ void gm_HandleHausbau(char* action_record)
 				)[((BUILDING_RECORD*) construction_building)->slot_index.u16]),
 				(int) construction_building
 			);
-			d3_SelectSceneContext(savedContext, 1);
+			d3_SelectUniverse(savedContext, 1);
 			*(int*) (buildAction + 0x7c) = 0;
 			he_FreeAction((void*) buildAction);
 			return;
@@ -2791,7 +2790,7 @@ void gm_HandleHausbau(char* action_record)
 	case 0:
 	case 1:
 		gm_ResolveEntityById((void**) &construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc != -1) {
 			state_or_stage_result = evt_FindById(((HE_ACTION_RECORD*) buildAction)->f_bc);
 			if (state_or_stage_result) {
@@ -2808,7 +2807,7 @@ void gm_HandleHausbau(char* action_record)
 			}
 			cm_RequestSysMessage(0xc, object_name_or_message_payload);
 		}
-		d3_SelectSceneContext(savedContext, 1);
+		d3_SelectUniverse(savedContext, 1);
 		he_FreeAction((void*) buildAction);
 		return;
 	}

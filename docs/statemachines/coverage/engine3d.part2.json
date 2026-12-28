@@ -165,7 +165,7 @@
     "machine": "d3-projectile-flight"
   },
   {
-    "functions": ["d3_StepObjectBasisTransform"],
+    "functions": ["ConvertInput"],
     "verdict": "part-of",
     "machine": "d3-free-camera-input",
     "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. Bytes not read."

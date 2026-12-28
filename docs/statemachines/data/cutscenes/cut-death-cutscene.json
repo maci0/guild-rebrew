@@ -180,7 +180,7 @@
       "to": "rest",
       "event": "step",
       "calls": [
-        "d3_InterpolateSceneFog"
+        "d3_SetFogSet"
       ],
       "src": "0x004e2db4",
       "doc": "The picture has vanished in the fog."
@@ -220,7 +220,7 @@
       "to": "rest",
       "event": "right-click",
       "calls": [
-        "d3_InterpolateSceneFog"
+        "d3_SetFogSet"
       ],
       "src": "0x004e2d13",
       "doc": "The player cuts the rising fog short."

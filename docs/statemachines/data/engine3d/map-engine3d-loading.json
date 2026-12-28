@@ -35,7 +35,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_WriteSceneNodeTree",
+      "function": "wr_object",
       "module": "GOLDTL",
       "va": "0x00446540",
       "basis": "source"

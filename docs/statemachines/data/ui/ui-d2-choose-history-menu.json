@@ -309,7 +309,7 @@
       "to": "player",
       "event": "profession-back",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "cut_PlayEventScript",
         "d2_RunChoosePlayerDialog"
       ],

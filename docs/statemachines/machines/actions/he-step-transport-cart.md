@@ -69,4 +69,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The stepper saves d3_CurrentContextIndex and restores it with d3_SelectSceneContext on every path after the transporter lookup.
+- The stepper saves d3_CurrentContextIndex and restores it with d3_SelectUniverse on every path after the transporter lookup.

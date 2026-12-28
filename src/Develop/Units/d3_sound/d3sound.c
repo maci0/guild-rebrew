@@ -293,7 +293,7 @@ int d3snd_AttachNamedObjectSound(int sample_name, int object_name, int volume, i
 	int sound_source_handle;
 
 	sound_source_handle = 0;
-	scene_object = d3_FindSceneObject(0, 0x140, 0, (char*) object_name);
+	scene_object = d3_FindObject(0, 0x140, 0, (char*) object_name);
 	if (scene_object != 0) {
 		voice = sb_GetHandle(0, (char*) sample_name);
 		if (voice != 0) {

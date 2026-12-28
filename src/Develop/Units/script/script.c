@@ -149,7 +149,7 @@ int evt_ParseExpression(char* pEnd);
 unsigned int evt_AllocGlobalVars(char* script, unsigned int kind);
 void evt_ExecuteScript(char* c);
 int ecmd_Sleep();
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 int evt_ExecuteCommand(EVT_COMMAND* c);
 EVT_COMMAND* evt_FindCommand(const char* name);
 int evt_ExitFunction(EVT_SCRIPT* s);
@@ -2488,7 +2488,7 @@ void evt_ExecuteScript(char* s)
 		}
 		if (*(int*) (s + 0xc8c) != 0 || (s[0x124] & evt_SCRIPT_EXIT_REQUESTED)) {
 			saved = d3_CurrentContextIndex;
-			d3_SelectSceneContext(*(int*) (s + 0xc90), 1);
+			d3_SelectUniverse(*(int*) (s + 0xc90), 1);
 		}
 		if (*(int*) (s + 0xc60) != 0) {
 			evt_ReenterCommand(s);
@@ -2499,7 +2499,7 @@ void evt_ExecuteScript(char* s)
 			} while (*(int*) (s + 0xc84) == 2 && (s[0x124] & evt_SCRIPT_RUNNING));
 		}
 		if (saved != -1) {
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectUniverse(saved, 1);
 		}
 	}
 	if (evt_GfxScriptStackDepth > 0) {

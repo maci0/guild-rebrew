@@ -9784,7 +9784,7 @@ void d3t_SetObject(int a, float* p, int b, int c, int d);
 void d2_SelectRadioGroup(int a, int b);
 int plt_FindPlantInfo(int a);
 
-int d3_LoadObjectFile(char* path, void* stream, char* parent);
+int d3_LoadObjectGroup(char* path, void* stream, char* parent);
 void d3_ChangeObjectTreeTransparency(int a, int p);
 
 void d2_ClearRadioGroup(int a);
@@ -10030,10 +10030,10 @@ void ob_HandleBepflanzung(char* building)
 			query_item_or_plant_info = (unsigned short*) plt_FindPlantInfo(plant_type_ids[selected_plant_index]);
 			selected_plant_info = query_item_or_plant_info;
 			if (preview_object) {
-				d3_DestroyObject((D3_OBJECT*) preview_object);
+				d3_KillObject((D3_OBJECT*) preview_object);
 			}
 			sprintf(preview_object_path, "%svegetation/*pfl_%s_04.ogr", d3_GroupsPath, &query_item_or_plant_info[1]);
-			preview_object = d3_LoadObjectFile(preview_object_path, 0, 0);
+			preview_object = d3_LoadObjectGroup(preview_object_path, 0, 0);
 			if (!preview_object) {
 				sprintf(
 					load_error_message,
@@ -10055,7 +10055,7 @@ void ob_HandleBepflanzung(char* building)
 		}
 		if (!main_RunFrameLoop((void*) ob_HandleBepflanzung, 0x677cf)) {
 			if (preview_object) {
-				d3_DestroyObject((D3_OBJECT*) preview_object);
+				d3_KillObject((D3_OBJECT*) preview_object);
 			}
 			d2_ClearRadioGroup(plant_radio_group_id);
 			if (d2_InfoPanelFormId != -1) {

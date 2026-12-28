@@ -211,9 +211,9 @@
       "event": "step",
       "guard": "is_client",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "ch_InflateCharacter",
-        "SelectTextureSet"
+        "d3_SelectTextureSet"
       ],
       "doc": "Carts based at this building now belong to the new owner and are repainted in the owner's colour.",
       "src": "gm_AssignBuildingOwner:81"

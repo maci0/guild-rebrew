@@ -109,7 +109,7 @@
         "d3_UpdateTerrainSeasonTextures",
         "d3_UpdateSceneDetailLevel",
         "d3_UpdateDaylightPhase",
-        "d3_PrecacheAllSceneTextures"
+        "d3_PrecacheTextures"
       ],
       "doc": "The town view is restored. The camera returns to the player's saved pose (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options.",
       "src": "d3_ResetWorldSceneState:87"
@@ -132,8 +132,8 @@
       ],
       "calls": [
         "d3_SetInteriorLightingDefaults",
-        "d3_FindSceneObject",
-        "d3_SetSubtreeVisible",
+        "d3_FindObject",
+        "d3_SetObjectTreeVisible",
         "d3_EnumObjectsUniverseNoUserData",
         "ch_CollectContextCharacters",
         "d3_UpdateBuildingSlotVisibility",
@@ -155,8 +155,8 @@
       ],
       "calls": [
         "d3_SetExteriorLightingDefaults",
-        "d3_FindSceneObject",
-        "d3_SetSubtreeVisible",
+        "d3_FindObject",
+        "d3_SetObjectTreeVisible",
         "d3_EnumObjectsUniverseNoUserData",
         "ch_CollectContextCharacters",
         "d3_UpdateBuildingSlotVisibility",
@@ -197,7 +197,7 @@
   ],
   "notes": [
     "d3_UpdateBuildingView also sets ch_RenderSceneId and evt_ActiveContextId to the building (d3_UpdateBuildingView:41-47), limits lighting updates to 0x800 vertices (d3_UpdateBuildingView:62), shows the Pflanzen (plant) map entries for building type 0x1e (d3_UpdateBuildingView:68) and updates the owner decoration of residences (d3_UpdateBuildingView:74).",
-    "d3_FindSceneObject finds the scene node ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc), whose whole subtree the d3_GfxDetails option shows or hides (d3_UpdateBuildingView:32).",
+    "d3_FindObject finds the scene node ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc), whose whole subtree the d3_GfxDetails option shows or hides (d3_UpdateBuildingView:32).",
     "d3_ResetWorldSceneState notifies the scene hook with code 4 (d3_ResetWorldSceneState:78) and precaches textures in mode 0 after a context switch, otherwise mode 1 (d3_ResetWorldSceneState:91).",
     "GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (d3_ResetWorldSceneState:71)."
   ]

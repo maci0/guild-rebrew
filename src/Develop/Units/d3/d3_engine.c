@@ -1268,7 +1268,7 @@ typedef int (*D3_BBOX_QUERY_FN)(char*, char*, int);
 unsigned char d3_IsBBoxVisible(float*, float*, float*);
 
 /* ADDRESS: GOLDDETL 0x004314c0 */
-D3C_29_Res d3_TestObjectFrustum(char* a, char* b, int c)
+D3C_29_Res ObjectRemove(char* a, char* b, int c)
 {
 	D3C_29_Res r;
 	char* t;
@@ -1865,7 +1865,7 @@ typedef struct {
 } ObjFlags214;
 
 /* forward decls removed: d3_GetActiveLOD and d3_UpdateObjectMatrices defined above */
-D3C_29_Res d3_TestObjectFrustum(char* a0, char* a1, int a2);
+D3C_29_Res ObjectRemove(char* a0, char* a1, int a2);
 
 /* ADDRESS: GOLDTL 0x00438450 */
 /* ADDRESS: GOLDDETL 0x004316a0 */
@@ -1897,7 +1897,7 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 		else if (sel != 0 || ((ObjFlags214*) (o + 0x214))->force != 0) {
 			d3_UpdateObjectMatrices((char*) o, d3_ActiveCamera, 0);
 			{
-				D3C_29_Res fr = d3_TestObjectFrustum(o, (char*) transformObject, *(int*) (o + 0x1ec) + 0x48);
+				D3C_29_Res fr = ObjectRemove(o, (char*) transformObject, *(int*) (o + 0x1ec) + 0x48);
 				*(unsigned char*) (p + 0x163d) = *(unsigned char*) &fr;
 			}
 			((D3_DRAW_PART_TL*) transformObject)->f_300.f32 = 0.0f;
@@ -3133,14 +3133,14 @@ extern int d3_LastSceneAuxStat;
 extern int d3_LastSceneStat;
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00438a10 */
-int d3_GetLastRenderedFaceCount(void)
+int d3_GetPolysDraw(void)
 {
 	return d3_LastRenderedFaceCount;
 }
 
 /* --- d3_GetLastFrameFaceCount.c --- */
 /* ADDRESS: GOLDTL 0x00438a20 */
-int d3_GetLastFrameFaceCount(void)
+int d3_GetPolysTotal(void)
 {
 	return d3_LastFrameFaceCount;
 }
@@ -3154,14 +3154,14 @@ int d3_GetAuxiliaryFrameStatistic(void)
 
 /* --- d3_GetLastRenderedVertexCount.c --- */
 /* ADDRESS: GOLDTL 0x00438a40 */
-int d3_GetLastRenderedVertexCount(void)
+int d3_GetPointsDraw(void)
 {
 	return d3_LastRenderedVertexCount;
 }
 
 /* --- d3_GetLastFrameStats.c --- */
 /* ADDRESS: GOLDTL 0x00438a50 */
-int d3_GetLastFramePolyCount(void)
+int d3_GetPointsTotal(void)
 {
 	return d3_LastFramePolyCount;
 }
@@ -4135,7 +4135,7 @@ typedef void (*D3_NODE_CLEANUP_FN)(char* node);
 
 extern char* d3_MegaCamera;
 
-void d3_SelectSceneContext(int a, int b);
+void d3_SelectUniverse(int a, int b);
 #ifdef REBREW_GOLD
 void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj);
 void d3_ReleaseRenderDeviceContext(D3_FLOOR_GOLD* a);
@@ -4175,7 +4175,7 @@ void d3_ResetScene(void)
 	saved = d3_CurrentContextIndex;
 	for (i = 0; i < 64; i++) {
 		if (i != saved && ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80))[i].used != 0) {
-			d3_SelectSceneContext(i, 1);
+			d3_SelectUniverse(i, 1);
 			while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
 				   d3_RootData.d3_SceneRootSentinel) {
 				d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
@@ -4199,7 +4199,7 @@ void d3_ResetScene(void)
 		}
 	}
 	if (saved != d3_CurrentContextIndex) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 	while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
 		   d3_RootData.d3_SceneRootSentinel) {
@@ -4246,7 +4246,7 @@ extern int d3_SceneResourceCount;
 extern void* d3_SceneResourceTable;
 #endif
 #ifdef REBREW_GOLD
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 void d3ps_Delete(char*);
 void d3fl_Dispose(char*);
 void d3sky_Delete(char*);
@@ -4279,7 +4279,7 @@ void d3_Close(void)
 	context = (char*) d3_SceneCtxData.d3_Universes + 0x80;
 	do {
 		if (i != saved && *(int*) context != 0) {
-			d3_SelectSceneContext(i, 1);
+			d3_SelectUniverse(i, 1);
 			while ((temp = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))) !=
 				   d3_RootData.d3_SceneRootSentinel) {
 				d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) temp);
@@ -4308,7 +4308,7 @@ void d3_Close(void)
 		i++;
 	} while ((int) context < (int) ((char*) d3_SceneCtxData.d3_InitConfig + 0x40));
 	if (saved != d3_CurrentContextIndex) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 	while ((temp = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))) !=
 		   d3_RootData.d3_SceneRootSentinel) {
@@ -4366,7 +4366,7 @@ typedef struct {
 
 typedef void (*node_fn_439490)(char* node);
 
-void d3_SelectSceneContext(int a, int b);
+void d3_SelectUniverse(int a, int b);
 void d3ps_Delete(char* p);
 void m_free_debug(void* p);
 void d3_ReleaseRenderVertexBuffer(void);
@@ -4391,7 +4391,7 @@ void d3_Close(void)
 	for (i = 0; i < 64; i++) {
 		if (i != saved &&
 			((Slot_439490*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80)))[i].used != 0) {
-			d3_SelectSceneContext(i, 1);
+			d3_SelectUniverse(i, 1);
 			while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
 				   d3_RootData.d3_SceneRootSentinel) {
 				d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
@@ -4415,7 +4415,7 @@ void d3_Close(void)
 		}
 	}
 	if (saved != d3_CurrentContextIndex) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 	while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
 		   d3_RootData.d3_SceneRootSentinel) {
@@ -4533,7 +4533,7 @@ typedef struct Player {
 	char rest[0x3d8];
 } Player;
 
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 
 /* ADDRESS: GOLDDETL 0x004325a0 */
 void d3_ConfigureSceneRenderQuality(
@@ -4554,11 +4554,11 @@ void d3_ConfigureSceneRenderQuality(
 		if (context_index != (unsigned int) previous_context &&
 			((Player*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80)))[context_index]
 					.active != 0) {
-			d3_SelectSceneContext(context_index, 1);
+			d3_SelectUniverse(context_index, 1);
 			d3_ResetSceneAuxSlots();
 		}
 	}
-	d3_SelectSceneContext(previous_context, 1);
+	d3_SelectUniverse(previous_context, 1);
 	max_shadow_texture_size = d3_shadow_Globals.d3_ShadowMaxTextureSize;
 	d3_ReleaseAllShadowTextures();
 	d3_d3d_Storage.d3_RenderQualityFlags.shadows = requested_shadow_texture_size > 0;
@@ -4728,7 +4728,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	if (*(char**) &d3_ActiveScene != u) {
 		sprintf(msg, "d3_DisposeObject(): invalid universe by object %s", obj);
 		idx = (unsigned int) (u - (char*) ((char (*)[992])(&d3_SceneCtxData.d3_Universes))) / 0x3e0;
-		d3_SelectSceneContext(idx, 1);
+		d3_SelectUniverse(idx, 1);
 	}
 	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
 		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
@@ -4796,7 +4796,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	FreeObjectMemory((D3_OBJECT*) obj);
 	m_free_debug(obj);
 	if (idx != -1) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 }
 #else
@@ -4821,7 +4821,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (((char*) d3_ActiveScene) != u) {
 		sprintf(msg, "d3_DisposeObject(): invalid universe by object %s", obj);
 		idx = (unsigned int) (u - (char*) ((char (*)[992])(&d3_SceneCtxData.d3_Universes))) / 0x3dc;
-		d3_SelectSceneContext(idx, 1);
+		d3_SelectUniverse(idx, 1);
 	}
 	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
 		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
@@ -4865,7 +4865,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	FreeObjectMemory((D3_OBJECT*) (obj));
 	m_free_debug(obj);
 	if (idx != -1) {
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 	}
 }
 #endif
@@ -7097,7 +7097,7 @@ struct IRes {
 };
 
 void d3_ReleaseSkyDomeBuffers(int a);
-void d3_SelectSceneContext(int a, int b);
+void d3_SelectUniverse(int a, int b);
 /* forward decl removed: d3_RebuildFloorMeshes defined above */
 void d3_CreateSkyDomeBuffers(int a);
 
@@ -7130,7 +7130,7 @@ char d3_ResetDeviceObjects(void)
 	saved = d3_CurrentContextIndex;
 	for (i = 0; i < 0x40; i++) {
 		if (i != saved) {
-			d3_SelectSceneContext(i, 1);
+			d3_SelectUniverse(i, 1);
 			if (d3_CurrentFloor != 0) {
 				d3_ReleaseTerrainSurfaces((char*) d3_CurrentFloor);
 			}
@@ -7140,7 +7140,7 @@ char d3_ResetDeviceObjects(void)
 			d3_ResetSceneAuxSlots();
 		}
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	d3_ReleaseAllShadowTextures();
 	d3_InvalidateDeviceResources();
 	d3_ResetGraphicsDevice();
@@ -7157,7 +7157,7 @@ char d3_ResetDeviceObjects(void)
 		d3_AllocShadowTextures();
 		for (i = 0; i < 0x40; i++) {
 			if (i != saved) {
-				d3_SelectSceneContext(i, 1);
+				d3_SelectUniverse(i, 1);
 				if (d3_CurrentFloor != 0) {
 					d3_RebuildFloorMeshes((char*) d3_CurrentFloor);
 					d3l_Calc(1);
@@ -7167,7 +7167,7 @@ char d3_ResetDeviceObjects(void)
 				}
 			}
 		}
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		d3l_Calc(1);
 		r = 1;
 	}

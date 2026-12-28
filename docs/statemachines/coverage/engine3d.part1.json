@@ -95,7 +95,7 @@
     "machine": "d3-gold-floor-tile-texture-build"
   },
   {
-    "functions": ["d3_ClearSceneState"],
+    "functions": ["d3_KickScene"],
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
@@ -106,9 +106,9 @@
     "reason": "Direct3D 8 edition counterpart (GoldTL 0x00534f30, GOLDDETL 0x0051d820) of the GOLD sv_CloseBook modelled in ui-d2-book-lifecycle: finishes a pending page swap, destroys the page forms and buttons, frees the book record and plays the closing sound. The book dialog machines of the ui slice call it on their close transition."
   },
   {
-    "functions": ["D3DXMatrixIdentity", "d3_CollectObjectScreenCorners"],
+    "functions": ["D3DXMatrixIdentity", "FindTextureBBox"],
     "verdict": "stateless",
-    "reason": "Finds the texture slot named in selectionBounds[0], projects the mesh vertices and records the four extreme screen corners of the faces that use that texture, setting the hit byte at +0x84. Geometry only. Native GOLDTL 0x00444ff0 checked: no global writes."
+    "reason": "Finds the texture slot named in selectionBounds[0], projects the mesh vertices and records the four extreme screen corners of the faces that use that texture, setting the hit byte at +0x84. Geometry only. Native GOLDTL 0x00444ff0 checked: no global writes. GOLD uses the screen corners to find the texture coordinates under a screen point."
   },
   {
     "functions": ["d3t_ObjectFlight"],
@@ -167,14 +167,14 @@
   },
   {
     "functions": [
-      "d3_CreateSceneResource",
-      "d3_DisposeSceneContext",
-      "d3_DrawRotatedTextureQuad",
-      "d3_MoveObjectToScene",
+      "d3_InitTransparency",
+      "d3_DeleteUniverse",
+      "d3_Transparency",
+      "d3_MoveObject2Universe",
+      "DeletePSystemHelper",
       "d3_RefreshObjectEffects",
-      "d3_ReleaseSceneResource",
-      "d3_SelectSceneContext",
-      "d3_TransferObjectSceneCallback"
+      "d3_DoneTransparency",
+      "d3_SelectUniverse"
     ],
     "verdict": "part-of",
     "machine": "d3-scene-context"
@@ -220,7 +220,7 @@
     "machine": "d3-camera-control"
   },
   {
-    "functions": ["d3_HandleDebugCameraHotkeys"],
+    "functions": ["HandleKeys"],
     "verdict": "machine",
     "machine": "d3-debug-camera-hotkeys"
   },
@@ -333,9 +333,10 @@
     "reason": "GOLD floor helpers (texture layer rebuild, mipmap reload, patch load from a spec, chunk bounds, water batch). They build data in one pass; the floor texture mode they read is modelled in d3-floor-texture-mode. DrawFloorWater also adds to per-frame face and vertex counters and appends faces to the render queue (cursor 0xfc2dc8, count 0xfc2dcc), a queue and not a mode. Native GOLD 0x00442390, 0x00442ac0 and 0x004430c0 checked."
   },
   {
-    "functions": ["d3_InitSceneLevel"],
+    "functions": ["d3_InitUniverse"],
     "verdict": "part-of",
-    "machine": "d3-scene-context"
+    "machine": "d3-scene-context",
+    "reason": "GOLD refuses an initialized level. It spawns MegaCam, links it as the camera and root, and fills default light and fog slots."
   },
   {
     "functions": ["d3t_GetFreeUniverse"],

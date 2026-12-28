@@ -95,7 +95,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "he_PickRandomTransporterDummy",
         "d3r_World",
         "gm_IsWarehouse",
@@ -117,7 +117,7 @@
       "event": "step",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "he_PickRandomTransporterDummy",
         "d3r_World",
         "gm_IsWarehouse",

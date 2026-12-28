@@ -264,7 +264,7 @@
       "to": "start-dialog",
       "event": "advance",
       "calls": [
-        "d3_BlendSceneLightingPreset",
+        "d3_SetLightSet",
         "d3_UpdateDaylightPhase",
         "cut_RunCombatStartDialog"
       ],

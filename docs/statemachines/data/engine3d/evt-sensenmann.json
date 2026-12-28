@@ -121,7 +121,7 @@
       "to": "freed",
       "event": "run",
       "calls": [
-        "d3_DestroyObject",
+        "d3_KillObject",
         "msx_RestoreMusicIfAllowed",
         "he_FreeAction"
       ],

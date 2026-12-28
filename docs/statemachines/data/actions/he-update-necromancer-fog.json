@@ -126,7 +126,7 @@
         "gm_StartFilteredEntitySearch",
         "evt_FindById",
         "evt_OpenScript",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3r_World",
         "evt_RunScriptWithCommandline"
       ],
@@ -149,7 +149,7 @@
         "he_StartHandlungSearch",
         "gm_StartFilteredEntitySearch",
         "evt_FindById",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "evt_ExitScript",
         "he_FreeAction"
       ],
@@ -174,7 +174,7 @@
         "gm_StartFilteredEntitySearch",
         "evt_FindById",
         "evt_OpenScript",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3r_World",
         "evt_RunScriptWithCommandline"
       ],

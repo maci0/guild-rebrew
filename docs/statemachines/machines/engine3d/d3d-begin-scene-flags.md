@@ -34,7 +34,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No fog, no depth |  | initial | A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_CreateSceneResource (0, 0, 0) and the sky dome pass when fog is off. |  |
+| No fog, no depth |  | initial | A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_InitTransparency (0, 0, 0) and the sky dome pass when fog is off. |  |
 | Depth only |  | normal | A 3D pass without fog. |  |
 | Fog only |  | normal | Fog without depth testing. The sky dome pass uses it when fog is on: d3sky_Draw calls d3d_BeginScene(d3_FogEnabled, colour, 0) (GOLD.d3sky_Draw:44). |  |
 | Fog and depth |  | normal | The normal outdoor 3D pass: far objects fade into the fog colour and the depth buffer sorts the scene. |  |

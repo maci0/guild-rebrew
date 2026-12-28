@@ -272,12 +272,12 @@
       ],
       "calls": [
         "d3_SetViewVolume",
-        "d3_SelectSceneContext",
-        "d3_CreateSceneModelObject",
+        "d3_SelectUniverse",
+        "d3_CreateObject",
         "d2_CreateCannonControls",
         "d2_UpdateKanoneDialog",
         "d3_SetObjectVisible",
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "he_SetGfxInfoEnabledByKey",
         "d3_UpdateCannonAimMatrices"
       ],
@@ -379,10 +379,10 @@
       "event": "fade-done",
       "calls": [
         "d2_DestroyForm",
-        "d3_DestroyObject",
+        "d3_KillObject",
         "d3_SetViewVolume",
         "d2_RestoreHudPanels",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "gm_SetSlotCallback"
       ],
       "doc": "Everything created for the cannon view is removed and the town view returns with a fade in.",

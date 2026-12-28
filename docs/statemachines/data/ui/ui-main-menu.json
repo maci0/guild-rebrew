@@ -265,8 +265,8 @@
         "restoreBackdrop = 0"
       ],
       "calls": [
-        "d3_SelectSceneContext",
-        "d3_ClearSceneState",
+        "d3_SelectUniverse",
+        "d3_KickScene",
         "d3_LoadScene",
         "d3_SetViewVolume",
         "d2_ClearScreen",
@@ -623,8 +623,8 @@
         "d2_ClearRadioGroup",
         "d2_DestroyForm",
         "d2_ClearScreen",
-        "d3_SelectSceneContext",
-        "d3_ClearSceneState",
+        "d3_SelectUniverse",
+        "d3_KickScene",
         "msx_SetFadeMsTime",
         "msx_StopTrackByHandle"
       ],
@@ -639,8 +639,8 @@
         "d2_ClearRadioGroup",
         "d2_DestroyForm",
         "d2_ClearScreen",
-        "d3_SelectSceneContext",
-        "d3_ClearSceneState",
+        "d3_SelectUniverse",
+        "d3_KickScene",
         "msx_SetFadeMsTime"
       ],
       "src": "main_Menue:335",

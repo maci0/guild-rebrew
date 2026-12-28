@@ -257,7 +257,7 @@ extern void d3_DrawSelectionBox();
 float d3_MouseDragRotation[3];
 char sv_EntityGreyTintFlags[768];
 int d3_LastDaylightContextIndex;
-extern void d3_RenderDefaultFrame();
+extern void d3_Update();
 extern void d3t_DrawRain();
 extern void d3_SetZEnableMode(int on);
 extern void d3r_World(char*, char*, float*);
@@ -3788,7 +3788,7 @@ int gm_IsEntityAtBuilding(char* a, char* b)
 		if (d == 0) {
 			return 0;
 		}
-		x = d3_FindSceneObject(*(char**) (b + 0x61), 0x100, 0, "dummy_TUER");
+		x = d3_FindObject(*(char**) (b + 0x61), 0x100, 0, "dummy_TUER");
 		if (x != 0) {
 			d3r_World(x, x + 0x4c, pos);
 		}
@@ -3829,7 +3829,7 @@ int ch_IsEntityNearBuildingDoor(OBJECT_INSTANCE* actor, unsigned char* building)
 			return 0;
 		}
 		if (*(char**) (fig + 0x88) == d3_SceneCtxData.d3_Universes) {
-			door = d3_FindSceneObject(*(char**) (building + 0x61), 0x100, 0, "dummy_TUER");
+			door = d3_FindObject(*(char**) (building + 0x61), 0x100, 0, "dummy_TUER");
 			if (door != 0) {
 				d3r_World(door, door + 0x4c, pos);
 			}
@@ -4510,7 +4510,7 @@ int d3sky_CreateLayer(int, int, int, Col, float, int, float, float);
 void d3sky_LayerSetMove(int, int, float);
 /* removed dup: void d3sky_DeleteLayer(int, int); */
 void gm_InitWeatherWave(int, int, Vec24*, Vec24*);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 void d3t_DeleteRain(int);
 int* d3t_CreateSnow(int);
 void d3t_DeleteSnow(int);
@@ -4764,11 +4764,11 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	player = d3_CurrentContextIndex;
 	for (i = 0; i < 64; i++) {
 		if (((D3_CONTEXT_SLOT*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80)))[i].f2c != 0) {
-			d3_SelectSceneContext(i, 1);
+			d3_SelectUniverse(i, 1);
 			d3_ApplySceneLightingPreset();
 		}
 	}
-	d3_SelectSceneContext(player, 1);
+	d3_SelectUniverse(player, 1);
 	hud_State.d3_LastDaylightTimelinePos = -100;
 	d3_DaylightLampStage = 0;
 	d3_UpdateDaylightPhase(now);
@@ -4895,7 +4895,7 @@ int abs(int);
 #pragma intrinsic(fabs, abs)
 
 /* removed dup: void d3_EnumObjectsUniverse(int scene, int node, int mask, char (*fn)(char*, int), int arg); */
-void d3_BlendSceneLightingPreset(int idx, float frac, float w, int changed);
+void d3_SetLightSet(int idx, float frac, float w, int changed);
 
 /* Day-light phase from the clock. v is reused for the truncated phase so it
  * shares the dead parameter slot, and the 0.2 test is written !(d > 0.2)
@@ -4954,18 +4954,18 @@ void d3_UpdateDaylightPhase(char* now)
 								.samples.lightning_times[0] +
 							(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4))
 								.samples.lightning_times[1])) {
-		d3_InterpolateSceneFog(0, 2, 1.0f);
+		d3_SetFogSet(0, 2, 1.0f);
 		d3_DaylightLightingFrozen = 1;
 		return;
 	}
 	if (d3_DaylightLightingFrozen != 0) {
-		d3_InterpolateSceneFog(0, 1, light);
+		d3_SetFogSet(0, 1, light);
 		d3_DaylightLightingFrozen = 0;
 	}
 	if ((fabs(hud_State.d3_DaylightCloudFactor - 1.0f) < 0.1 && abs(hud_State.d3_LastDaylightTimelinePos - v) < 10 &&
 		 d3_LastDaylightContextIndex == d3_CurrentContextIndex) ||
 		d3_ActiveCameraAnimation != 0) {
-		d3_InterpolateSceneFog(0, 1, light);
+		d3_SetFogSet(0, 1, light);
 		return;
 	}
 	if (!(fabs(hud_State.d3_DaylightCloudFactor - 1.0f) > 0.2) && abs(hud_State.d3_LastDaylightTimelinePos - v) < 100) {
@@ -4997,8 +4997,8 @@ void d3_UpdateDaylightPhase(char* now)
 	d3_DaylightPhaseIndex = idx;
 	frac = x - v;
 	d3_DaylightPhaseFraction = frac;
-	d3_BlendSceneLightingPreset(idx, frac, 1.0f, changed);
-	d3_InterpolateSceneFog(0, 1, light);
+	d3_SetLightSet(idx, frac, 1.0f, changed);
+	d3_SetFogSet(0, 1, light);
 }
 
 /* --- d3_SetCameraHeightFraction.c --- */
@@ -6562,9 +6562,9 @@ void d3_AnimateCameraToStoredTransform(void)
 /* --- d3_CreatePennantAtFlagDummy.c --- */
 int strcmpi(const char*, const char*);
 /* removed conflicting: void d3r_World(char*, float*, float*); */
-int d3_CreateSceneModelObject(void*, void*, void*, const char*);
-void d3_ApplyWorldTransformToObject(void*, void*, void*);
-char SelectTextureSet(void*, int, unsigned char, char);
+int d3_CreateObject(void*, void*, void*, const char*);
+void d3_MoveObject2World(void*, void*, void*);
+char d3_SelectTextureSet(void*, int, unsigned char, char);
 /* removed conflicting: int d3t_StartAnimation(void*, const char*, int); */
 
 /* ADDRESS: GOLD 0x005281c0 */
@@ -6585,14 +6585,14 @@ char d3_CreatePennantAtFlagDummy(char* e, char* o)
 	rot[1] = 0;
 	rot[2] = 0;
 	d3r_World(e, (char*) (e + 0x4c), (float*) name);
-	obj = (void*) d3_CreateSceneModelObject(*(void**) (o + 0x61), name, rot, "sp_WIMPEL");
+	obj = (void*) d3_CreateObject(*(void**) (o + 0x61), name, rot, "sp_WIMPEL");
 	rot[0] = 0;
 	rot[1] = 3.14159274f;
 	rot[2] = 0;
 	vMatCalculateRotation(rot, m);
-	d3_ApplyWorldTransformToObject(obj, name, m);
+	d3_MoveObject2World(obj, name, m);
 	if (*(unsigned short*) (o + 0x27) != 0xffff) {
-		SelectTextureSet(
+		d3_SelectTextureSet(
 			obj,
 			*(int*) ((char*) obj + 0x1cc),
 			(*(char*) (*(unsigned short*) (o + 0x27) * 0x21c +
@@ -6622,7 +6622,7 @@ int strcmpi(const char*, const char*);
 char d3_ApplyWimpelTextureCallback(char* obj, char* building)
 {
 	if (strcmpi(obj, "sp_WIMPEL") == 0 && *(unsigned short*) (building + 0x27) != 0xffff) {
-		SelectTextureSet(
+		d3_SelectTextureSet(
 			obj,
 			*(int*) (obj + 0x1cc),
 			*(char*) &(
@@ -6705,7 +6705,7 @@ struct s_7f4ca0_2 {
 	char pad3[0x1c4];
 };
 
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 /* removed conflicting: char* gm_StartFilteredEntitySearch(int, int, int); */
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
@@ -6727,7 +6727,7 @@ void d3_UpdateBuildingWimpelTextures(int idx)
 
 	save = d3_CurrentContextIndex;
 	r = ((struct s_7f4ca0_2*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]);
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (e = gm_StartFilteredEntitySearch(1, 4, idx); e != 0; e = gm_FindNextFilteredEntity()) {
 		if (*(char**) (e + 0x61) != 0) {
 			d3_EnumObjectsUniverse(
@@ -6742,16 +6742,16 @@ void d3_UpdateBuildingWimpelTextures(int idx)
 	for (e = gm_ff_Objekt(0, 3, 7, 3, idx, 4, 0x1d); e != 0; e = gm_fn_Objekt()) {
 		d = *(char**) (e + 0x3b);
 		if (d != 0) {
-			d3_SelectSceneContext(d3t_GetUniverseByPtr(*(int*) (d + 0x88)), 1);
+			d3_SelectUniverse(d3t_GetUniverseByPtr(*(int*) (d + 0x88)), 1);
 			if (r != 0 && r->res != 0 && (r->kind == 5 || r->kind == 6 || r->kind == 7)) {
 				n = r->res - 0x599;
 				if (n != 0) {
-					SelectTextureSet(**(char***) (d + 0x124), *(int*) (**(char***) (d + 0x124) + 0x1cc), n, 1);
+					d3_SelectTextureSet(**(char***) (d + 0x124), *(int*) (**(char***) (d + 0x124) + 0x1cc), n, 1);
 				}
 			}
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectUniverse(save, 1);
 }
 
 /* --- gm_UpdateBuildingSmokeEffect.c --- */
@@ -6825,8 +6825,8 @@ create:
 		return;
 	}
 	ctx = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
-	pScene = d3_FindSceneObject((char*) *(int*) (b + 0x61), 0x100, 0, "dummy_RAUCH_0");
+	d3_SelectUniverse(0, 1);
+	pScene = d3_FindObject((char*) *(int*) (b + 0x61), 0x100, 0, "dummy_RAUCH_0");
 	if (pScene != 0) {
 		pScript = evt_OpenScript("effekte\\Schornstein_dunkel.esc");
 		if (pScript != 0) {
@@ -6837,7 +6837,7 @@ create:
 			*(int*) ((char*) pScript + 0x104) = 0;
 		}
 	}
-	d3_SelectSceneContext(ctx, 1);
+	d3_SelectUniverse(ctx, 1);
 }
 
 /* --- d3_CollectWimpelNodes.c --- */
@@ -6897,7 +6897,7 @@ void d3_DestroyEntityWimpelNodes(char* e)
 			if (d3_SceneCellTree != 0) {
 				d3q_RemoveObjectTree(l.a[i], d3_SceneCellTree);
 			}
-			d3_DestroyObject((D3_OBJECT*) (l.a[i]));
+			d3_KillObject((D3_OBJECT*) (l.a[i]));
 		}
 	}
 }
@@ -6910,7 +6910,7 @@ struct s_7f4ca0_3 {
 	char pad2[0x219];
 };
 
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 /* removed conflicting: char* gm_StartFilteredEntitySearch(int, int); */
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
@@ -6926,7 +6926,7 @@ void d3_RefreshBuildingPennants(void)
 
 	save = d3_CurrentContextIndex;
 	r = 0;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = gm_FindNextFilteredEntity()) {
 		if (((BUILDING_RECORD*) e)->slot_index.u16 != 0xffff) {
 			r = ((struct s_7f4ca0_3*) &(
@@ -6939,7 +6939,7 @@ void d3_RefreshBuildingPennants(void)
 			d3_CreateEntityFlagPennant(e);
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectUniverse(save, 1);
 }
 
 /* --- d2_CreateWindowTextButton.c --- */
@@ -8184,8 +8184,8 @@ void sv_UpdateSceneHover(void)
 	sv_HoverCursorY = cursorY = (*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2));
 	if (cursorX > d3_ViewportLeft_2 && cursorX < d3_ViewportRight_2 && cursorY > d3_ViewportTop_2 &&
 		cursorY < d3_ViewportBottom_2 && d2_mouse_TailRegistry.d2_HoveredWindow == -1 && sv_ActiveSceneDialogId == -1) {
-		if ((d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(cursorX, cursorY, 0x20, 1)) == 0) {
-			d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(
+		if ((d2_HoveredSceneObject = d3_GetObject(cursorX, cursorY, 0x20, 1)) == 0) {
+			d2_HoveredSceneObject = d3_GetObject(
 				io_MouseTable.io_ActiveCursorX,
 				(*(short*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x2)),
 				0x40,
@@ -8592,7 +8592,7 @@ void sv_HandleObjects(void)
 				(d2_InteriorBuilding != 0 && sv_SelectedBuilding == 0 && d2_InsideBuildingActive.entered.objekt != 0 &&
 				 *(unsigned short*) d2_InsideBuildingActive.entered.objekt == 0xfd)) {
 				if (d2_InsideBuildingActive.entered.name[0] != 0) {
-					found = d3_FindSceneObject(0, 0x60, 0, d2_InsideBuildingActive.entered.name);
+					found = d3_FindObject(0, 0x60, 0, d2_InsideBuildingActive.entered.name);
 					if (found != 0) {
 						d2_HoveredSceneObject = found;
 						created = 1;
@@ -8612,7 +8612,7 @@ void sv_HandleObjects(void)
 				(d2_InsideBuildingActive.entered.objekt == 0 ||
 				 *(unsigned short*) d2_InsideBuildingActive.entered.objekt == 0xfd)) {
 				if (d2_InsideBuildingActive.entered.name[0] != 0) {
-					found = d3_FindSceneObject(0, 0x60, 0, d2_InsideBuildingActive.entered.name);
+					found = d3_FindObject(0, 0x60, 0, d2_InsideBuildingActive.entered.name);
 					if (found != 0) {
 						d2_HoveredSceneObject = found;
 						created = 1;
@@ -9534,7 +9534,7 @@ L192f:
 	}
 	ei = -1;
 	sprintf(u.buf, "dummy_%s", (char*) sv_ClickedObjekt + 8);
-	if (d3_FindSceneObject((char*) sv_ClickedObjekt, 0x100, 0, u.buf) == 0) {
+	if (d3_FindObject((char*) sv_ClickedObjekt, 0x100, 0, u.buf) == 0) {
 		strcpy(u.buf, (char*) sv_ClickedObjekt);
 	}
 	for (pp = hud_State.ch_ContextCharacters; (int) pp < (int) (hud_State.ch_ContextCharacters + 32); pp++) {
@@ -10082,7 +10082,7 @@ void d2_UpdateHoverTooltip(void)
 /* removed dup struct s_7e6060 */
 
 /* removed conflicting: void d2_SelectFont(int); */
-unsigned char d3_GetObjectScreenRect(char*, int*);
+unsigned char d3_GetRect(char*, int*);
 /* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 
 /* ADDRESS: GOLDTL 0x00532650 */
@@ -10112,7 +10112,7 @@ void d2_RenderHoverTooltips(void)
 			continue;
 		}
 		if (*(int*) (m + 0x218) != 1) {
-			if (!d3_GetObjectScreenRect(m, r)) {
+			if (!d3_GetRect(m, r)) {
 				continue;
 			}
 		}
@@ -10124,7 +10124,7 @@ void d2_RenderHoverTooltips(void)
 			if (*(int*) (m + 0x218) == 1) {
 				continue;
 			}
-			if (!d3_GetObjectScreenRect(m, r)) {
+			if (!d3_GetRect(m, r)) {
 				continue;
 			}
 		}
@@ -10162,7 +10162,7 @@ typedef struct {
 	char text[0x100];
 } FloatingMessageSlot;
 
-unsigned char d3_GetObjectScreenRect(char*, int*);
+unsigned char d3_GetRect(char*, int*);
 
 /* ADDRESS: GOLD 0x0052cf20 */
 /* ADDRESS: GOLDDE 0x0052cef0 */
@@ -10190,13 +10190,13 @@ void d2_RenderFloatingMessages(void)
 			continue;
 		}
 		if (*(int*) (entity + 0x218) != 1) {
-			if (!d3_GetObjectScreenRect(entity, rect)) {
+			if (!d3_GetRect(entity, rect)) {
 				continue;
 			}
 		}
 		else {
 			entity = *(char**) (slots[i].actor + 0x22c);
-			if (!entity || *(int*) (entity + 0x218) == 1 || !d3_GetObjectScreenRect(entity, rect)) {
+			if (!entity || *(int*) (entity + 0x218) == 1 || !d3_GetRect(entity, rect)) {
 				continue;
 			}
 		}
@@ -10225,7 +10225,7 @@ void d2_RenderFloatingMessages(void)
 
 /* removed conflicting: unsigned short* gm_fn_Objekt(void); */
 /* removed conflicting void* gm_ff_Objekt(int, int, ...); */
-unsigned char d3_GetObjectScreenRect(char*, int*);
+unsigned char d3_GetRect(char*, int*);
 /* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 
 typedef struct UpgradeWareRecord {
@@ -10307,7 +10307,7 @@ found:
 			txt_TextTable.txt_TextEntries[TXT_HOVER_ENTER_BUILDING_HINT]
 		);
 	}
-	if (d3_GetObjectScreenRect(sceneNode, rc)) {
+	if (d3_GetRect(sceneNode, rc)) {
 #if defined(REBREW_GOLD)
 		int y = rc[1];
 		int x = (rc[2] - rc[0]) / 2 + rc[0] - 0x50;
@@ -10350,7 +10350,7 @@ void d2_DrawBuildingUpgradeLabels(void)
 #if defined(REBREW_GOLD)
 		/* Gold also marks the label's rectangle dirty */
 		if (e != 0 && (*(int*) (e + 0x1cc) != 0 || *(int*) (e + 0x218) == 0)) {
-			if (d3_GetObjectScreenRect(e, r) != 0) {
+			if (d3_GetRect(e, r) != 0) {
 				y = r[1];
 				x = r[0] + (r[2] - r[0]) / 2 - 0x50;
 				d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, p->name, 0x28);
@@ -10358,7 +10358,7 @@ void d2_DrawBuildingUpgradeLabels(void)
 			}
 		}
 #else
-		if (e != 0 && (*(int*) (e + 0x1cc) != 0 || *(int*) (e + 0x218) == 0) && d3_GetObjectScreenRect(e, r) != 0) {
+		if (e != 0 && (*(int*) (e + 0x1cc) != 0 || *(int*) (e + 0x218) == 0) && d3_GetRect(e, r) != 0) {
 			d2_DrawWordWrappedText(r[0] + (r[2] - r[0]) / 2 - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface, p->name, 0x28);
 		}
 #endif
@@ -10403,7 +10403,7 @@ typedef struct {
 
 /* removed conflicting void* gm_ff_Objekt(int, int, int, ...); */
 /* removed conflicting: void d2_SelectFont(int); */
-unsigned char d3_GetObjectScreenRect(char*, int*);
+unsigned char d3_GetRect(char*, int*);
 /* removed conflicting: void d2_DrawWordWrappedText(int, int, int, int, int, char*, int); */
 /* removed dup H93_Unit* gm_fn_Objekt */
 
@@ -10439,7 +10439,7 @@ void d2_DrawBuildingItemLabels(void)
 	d2_SelectFont(0x54);
 	for (u = gm_ff_Objekt(home, 1, 5); u != 0; u = gm_fn_Objekt()) {
 		w = &((OBJECT_PROTOTYPE*) lpObjektePROT)[u->slot];
-		if (u->model != 0 && w->kind != 6 && w->kind != 2 && d3_GetObjectScreenRect(u->model, r)) {
+		if (u->model != 0 && w->kind != 6 && w->kind != 2 && d3_GetRect(u->model, r)) {
 #ifdef REBREW_GOLD
 			y = r[1];
 			x = (r[2] - r[0]) / 2 + r[0] - 0x50;
@@ -10474,7 +10474,7 @@ void d2_DrawBuildingItemLabels(void)
 	}
 	for (u = gm_ff_Objekt(home, 2, 5, 6); u != 0; u = gm_fn_Objekt()) {
 		w = &((OBJECT_PROTOTYPE*) lpObjektePROT)[u->slot];
-		if (u->model != 0 && (w->kind == 6 || w->kind == 2) && d3_GetObjectScreenRect(u->model, r)) {
+		if (u->model != 0 && (w->kind == 6 || w->kind == 2) && d3_GetRect(u->model, r)) {
 #ifdef REBREW_GOLD
 			y = r[1];
 			x = (r[2] - r[0]) / 2 + r[0] - 0x50;
@@ -12359,12 +12359,8 @@ char* sv_OpenBook(int model, char* parent, signed char count, ...)
 		d3_SetObjectVisible(object, 0);
 		book->f_4.p = book->f_0;
 		object = book->f_0;
-		book->f_0 = (char*) d3_CreateSceneModelObject(
-			*(char**) (object + 0x1f8),
-			(float*) (object + 0x4c),
-			(float*) (object + 0x84),
-			parent
-		);
+		book->f_0 = (char*)
+			d3_CreateObject(*(char**) (object + 0x1f8), (float*) (object + 0x4c), (float*) (object + 0x84), parent);
 	}
 	else {
 		book->f_4.s32 = 0;
@@ -12435,7 +12431,7 @@ void sv_CloseBook(char* book)
 		d3t_KillAllAnimations(*(char**) book);
 		if (*(char**) (book + 4) != 0) {
 			d3_SetObjectVisible(*(char**) (book + 4), 1);
-			d3_DestroyObject(*(D3_OBJECT**) book);
+			d3_KillObject(*(D3_OBJECT**) book);
 			*(char**) book = *(char**) (book + 4);
 		}
 		for (i = 0; i < *(signed char*) (book + 0x271); ++i) {
@@ -12488,7 +12484,7 @@ int* sv_OpenBook(unsigned int sceneObjectName, int createModelInstance, char pag
 		d3_SetObjectVisible(tmp, 0);
 		tmp = *journalBook;
 		journalBook[1] = tmp;
-		*journalBook = d3_CreateSceneModelObject(
+		*journalBook = d3_CreateObject(
 			*(void**) (tmp + 0x1fc),
 			(void*) (tmp + 0x4c),
 			(void*) (tmp + 0x84),
@@ -12628,7 +12624,7 @@ void sv_CloseBook(Pager* p)
 					}
 				}
 			}
-			d3_DestroyObject((D3_OBJECT*) (p->obj));
+			d3_KillObject((D3_OBJECT*) (p->obj));
 			p->obj = p->next;
 		}
 		for (i = 0; i < p->count; i++) {
@@ -13601,7 +13597,7 @@ void d2_DispatchDebugHotkey(void)
 		if (hud_State.d2_SelectedBuilding == 0) {
 			return;
 		}
-		d3_DestroyObject(*(D3_OBJECT**) (hud_State.d2_SelectedBuilding + 0x61));
+		d3_KillObject(*(D3_OBJECT**) (hud_State.d2_SelectedBuilding + 0x61));
 		return;
 	case 0x2e: {
 		int n;
@@ -14509,7 +14505,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				d3q_MarkHidden((void*) d3_SceneCellTree, (char*) d3_ActiveCamera, d3_CurrentTick);
 			}
 			d3t_Update();
-			d3_RenderDefaultFrame();
+			d3_Update();
 		}
 	}
 	active_building = (int) d2_VisitedBuilding;

@@ -890,7 +890,7 @@ char* d3_LoadFloorPatch(char*);
 /* ADDRESS: GOLDDE 0x0044b920 */
 /* ADDRESS: GOLDTL 0x00447e30 */
 /* ADDRESS: GOLDDETL 0x0043f5b0 */
-int d3_int_io_LoadFloor(char* stream, unsigned int version)
+int rd_floor(char* stream, unsigned int version)
 {
 	typedef struct FLOOR_VECTOR4 {
 		float x;
@@ -1287,7 +1287,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 		bio_rd_byte(s, &present);
 		if (present != 0) {
-			d3_CurrentFloor = (int) d3_int_io_LoadFloor(s, version);
+			d3_CurrentFloor = (int) rd_floor(s, version);
 		}
 		obj = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		while (obj != d3_RootData.d3_SceneRootSentinel) {
@@ -1366,7 +1366,7 @@ void d3_AddSubObject(char* object, char* child);
 /* ADDRESS: GOLDDETL 0x00440060 */
 /* ADDRESS: GOLDDE 0x0044c3f0 */
 /* ADDRESS: GOLD 0x0044c3f0 */
-int d3_LoadObjectFile(char* path, void* stream, char* parent)
+int d3_LoadObjectGroup(char* path, void* stream, char* parent)
 {
 	int magic;
 	int count;
@@ -1485,9 +1485,9 @@ void d3_SetZEnableMode(char on);
 void d3_EnumObjectsUniverseNoUserData(int list, char* p, int mask, void (*fn)(char*));
 void d3_InvalidateAll(unsigned char a);
 void ctr_SetMouse(int x, int y);
-char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB);
+char ConvertInput(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB);
 int d3_SelectDebugLightAxis(int a);
-char d3_HandleDebugCameraHotkeys(void);
+char HandleKeys(void);
 
 int vCmp(float*, float*, float);
 void d3_ComposeObserverMatrix(void*, void*, int, float*);
@@ -1527,7 +1527,7 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		bio_wr_int((int) cont, 0x3a6c00bb);
 		bio_wr_int((int) cont, count);
 		for (i = 0; i < count; i++) {
-			d3_WriteSceneNodeTree((int) cont, (struct Node*) list[i]);
+			wr_object((int) cont, (struct Node*) list[i]);
 		}
 		vfs_fclose(cont);
 		return;
@@ -1539,13 +1539,13 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 	cont = vfs_Tfopen(name, "wb", vfs_RootDir);
 	bio_wr_int((int) cont, 0x3a6c00bb);
 	bio_wr_int((int) cont, 1);
-	d3_WriteSceneNodeTree((int) cont, (struct Node*) list[0]);
+	wr_object((int) cont, (struct Node*) list[0]);
 	vfs_fclose(cont);
 }
 
 /* --- d3_HandleDebugCameraHotkeys.c --- */
 /* ADDRESS: GOLDTL 0x00448b10 */
-char d3_HandleDebugCameraHotkeys(void)
+char HandleKeys(void)
 {
 	unsigned char flags[8];
 	char* node;
@@ -1652,7 +1652,7 @@ char d3_HandleDebugCameraHotkeys(void)
  * entity's own view object (or the pass-through view when it has none), the direction vector is
  * rotated into that basis and both out-points receive the tracker and the position marker. */
 /* ADDRESS: GOLDTL 0x00448cc0 */
-char d3_StepObjectBasisTransform(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB)
+char ConvertInput(void* selfArg, float* dir, float* pos, void* view, float* outA, float* outB)
 {
 	D3_OBJECT_VIEW_TL* self = (D3_OBJECT_VIEW_TL*) selfArg;
 	STEP_VEC4 t;
@@ -1947,7 +1947,7 @@ char d3_UpdateFreeCameraInput(void)
 		rotate[1] = (float) (control_QueueBuffers.ctr_KeyDown[0x0f] * 0x28) + vertical_drag_delta;
 	}
 	if (position_or_input_changed != 0 || rotation_changed != 0) {
-		char transform_change_flags = d3_StepObjectBasisTransform(
+		char transform_change_flags = ConvertInput(
 			(void*) d3_DebugSelectedNode,
 			rotate,
 			motion,
@@ -1973,7 +1973,7 @@ check_lighting_and_hotkeys:
 		d3l_Calc(0);
 		position_or_input_changed = 1;
 	}
-	return (d3_HandleDebugCameraHotkeys() | position_or_input_changed) || rotation_changed;
+	return (HandleKeys() | position_or_input_changed) || rotation_changed;
 }
 
 /* --- d3_debug_object_input.c --- */
@@ -2164,7 +2164,7 @@ char d3_HandleDebugObjectInput(void)
 				p34[1] = f04;
 			}
 		}
-		dirty = d3_StepObjectBasisTransform((void*) d3_DebugSelectedNode, p34, p28, (void*) handle, p44, rotation);
+		dirty = ConvertInput((void*) d3_DebugSelectedNode, p34, p28, (void*) handle, p44, rotation);
 		changed = (u8) dirty >> 1;
 		dirty &= 1;
 		if (dirty != 0) {
@@ -2185,6 +2185,6 @@ char d3_HandleDebugObjectInput(void)
 		d3l_Calc(1);
 		dirty = 1;
 	}
-	return (u8) (d3_HandleDebugCameraHotkeys() | dirty) || changed;
+	return (u8) (HandleKeys() | dirty) || changed;
 }
 #endif

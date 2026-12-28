@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No smoke | update | `worker_busy && !worker_hidden && open && has_chimney` | Smoking | Work has started: the smoke script is started at the world position of the chimney marker. | `smoking = 1` | `d3_FindSceneObject` `evt_OpenScript` `evt_RunScriptWithCommandline` | `gm_UpdateBuildingSmokeEffect:61` |
+| 0 | No smoke | update | `worker_busy && !worker_hidden && open && has_chimney` | Smoking | Work has started: the smoke script is started at the world position of the chimney marker. | `smoking = 1` | `d3_FindObject` `evt_OpenScript` `evt_RunScriptWithCommandline` | `gm_UpdateBuildingSmokeEffect:61` |
 | 1 | No smoke | update |  | No smoke | Nobody works, it is outside opening hours, or the building has no chimney marker. |  |  | `gm_UpdateBuildingSmokeEffect:47` |
 | 2 | Smoking | update | `!worker_busy \|\| worker_hidden` | No smoke | Work has stopped: the script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindById` `evt_ExitScript` | `gm_UpdateBuildingSmokeEffect:34` |
 | 3 | Smoking | update |  | Smoking | Still working; the running script is left alone, also after closing time. |  |  | `gm_UpdateBuildingSmokeEffect:43` |

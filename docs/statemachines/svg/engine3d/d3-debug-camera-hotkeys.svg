@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 609 585" width="609" height="585" role="img" aria-labelledby="t d" data-machine="d3-debug-camera-hotkeys" data-key="fbff4a7f5f12" data-body="0 74 609 511">
-<title id="t">Debug render hotkeys</title><desc id="d">d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 609 585" width="609" height="585" role="img" aria-labelledby="t d" data-machine="d3-debug-camera-hotkeys" data-key="5b3a19b1f766" data-body="0 74 609 511">
+<title id="t">Debug render hotkeys</title><desc id="d">HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

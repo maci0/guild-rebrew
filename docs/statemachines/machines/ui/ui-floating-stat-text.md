@@ -49,12 +49,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Slot free | schedule |  | Scheduled, no element | The first free slot gets ticks = duration / (owner float +0x1c * 0.01), the owner, speed 64.0 and arg. The ticks value is the number shown. | `riseHalf = 128`<br>`format = 0`<br>`visible = 0` |  | `d3_ScheduleActionTimer:6` |
 | 1 | Scheduled, no element | update | `!onScreen` | Scheduled, no element | Owner not on screen: the function returns at once and later slots are not updated in this call. |  |  | `d2_UpdateFloatingStatTexts:15` |
-| 2 | Scheduled, no element | update | `style == 1` | Text element exists | The element is created at (rect left + 0x10, rect top - 0x30 + speed). | `format = 2`<br>`visible = 1`<br>`riseHalf--` | `d3_GetObjectScreenRect` `sprintf` `d2_CreateShowTxtElement` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:25` |
-| 3 | Scheduled, no element | update | `style == 2` | Text element exists | Style 2: the text is a minus sign and the number between chars 0x5e and 0x5f. | `format = 3`<br>`visible = 1`<br>`riseHalf--` | `d3_GetObjectScreenRect` `sprintf` `d2_CreateShowTxtElement` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:28` |
-| 4 | Scheduled, no element | update |  | Text element exists | Any other style: the plain number. | `format = 1`<br>`visible = 1`<br>`riseHalf--` | `d3_GetObjectScreenRect` `sprintf` `d2_CreateShowTxtElement` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:31` |
+| 2 | Scheduled, no element | update | `style == 1` | Text element exists | The element is created at (rect left + 0x10, rect top - 0x30 + speed). | `format = 2`<br>`visible = 1`<br>`riseHalf--` | `d3_GetRect` `sprintf` `d2_CreateShowTxtElement` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:25` |
+| 3 | Scheduled, no element | update | `style == 2` | Text element exists | Style 2: the text is a minus sign and the number between chars 0x5e and 0x5f. | `format = 3`<br>`visible = 1`<br>`riseHalf--` | `d3_GetRect` `sprintf` `d2_CreateShowTxtElement` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:28` |
+| 4 | Scheduled, no element | update |  | Text element exists | Any other style: the plain number. | `format = 1`<br>`visible = 1`<br>`riseHalf--` | `d3_GetRect` `sprintf` `d2_CreateShowTxtElement` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:31` |
 | 5 | Text element exists | update | `!onScreen` | Text element exists | Owner left the screen: the element is hidden and the function returns without advancing this or any later slot. | `visible = 0` | `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:17` |
 | 6 | Text element exists | update | `riseHalf <= 1` | 0 Slot free | The number has finished rising (speed 0) and disappears: the element is destroyed, ticks = 0, handle = -1, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_PositionControl` `d2_DestroyElement` | `d2_UpdateFloatingStatTexts:51` |
-| 7 | Text element exists | update |  | Text element exists | The element follows the owner and the offset shrinks by 0.5. | `visible = 1`<br>`riseHalf--` | `d3_GetObjectScreenRect` `d2_PositionControl` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:42` |
+| 7 | Text element exists | update |  | Text element exists | The element follows the owner and the offset shrinks by 0.5. | `visible = 1`<br>`riseHalf--` | `d3_GetRect` `d2_PositionControl` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts:42` |
 | 8 | Scheduled, no element | clear-all |  | 0 Slot free | Slot without element: ticks and owner are reset. | `riseHalf = 0`<br>`visible = 0` |  | `d3_ClearActionTimers:9` |
 | 9 | Text element exists | clear-all |  | 0 Slot free | All floating numbers are removed at once. For each of the 16 slots the element, if any, is destroyed, handle = -1, ticks = 0, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_DestroyElement` | `d3_ClearActionTimers:6` |
 | 10 | 0 Slot free | clear-all |  | 0 Slot free | A free slot is rewritten with the same free values. |  |  | `d3_ClearActionTimers:9` |
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `onScreen` | input | bool | 1 |  | d3_GetObjectScreenRect succeeded for the owner's 3D object. |
+| `onScreen` | input | bool | 1 |  | d3_GetRect succeeded for the owner's 3D object. |
 | `style` | input | int | 0 | 0 = plain number, 1 = 1: minus number in chars 0x5c and 0x5d, 2 = 2: minus number in chars 0x5e and 0x5f | Slot field arg (+0x10), the third argument of d3_ScheduleActionTimer. |
 | `riseHalf` | internal | int | 0 | 0..128 | Slot field speed (+0x00, float) times 2. Starts at 64.0 and drops by 0.5 per update. It is added to the text Y position. |
 | `format` | output | int | 0 | 0 = none, 1 = %i, 2 = %c-%i%c with 0x5c, 0x5d, 3 = %c-%i%c with 0x5e, 0x5f | Format used for the text element. |

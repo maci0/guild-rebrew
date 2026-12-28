@@ -304,7 +304,7 @@ int gm_GetKindRecord(int type, int* out);
 int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out);
 EVT_SCRIPT_RECORD* evt_FindById(int);
 EVT_SCRIPT_RECORD* evt_OpenScript(const char* name);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 void d3r_World(char*, char*, float*);
 void evt_RunScriptWithCommandline(char* o, int n, ...);
 void evt_ExitScript(char*);
@@ -1986,9 +1986,9 @@ void he_UpdateNecromancerFog(char* u)
 		o = evt_FindById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0 && o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 			saved = d3_CurrentContextIndex;
-			d3_SelectSceneContext(0, 1);
+			d3_SelectUniverse(0, 1);
 			evt_ExitScript((char*) o);
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectUniverse(saved, 1);
 		}
 		he_FreeAction(u);
 		return;
@@ -2017,12 +2017,12 @@ void he_UpdateNecromancerFog(char* u)
 	o->f_0 = 0x66675073;
 	o->f_4 = ((HE_ACTION_RECORD*) u)->f_10;
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3r_World(e->scene_object.p, e->scene_object.p + 0x4c, pos);
 	pos[1] += 500.0f;
 	evt_RunScriptWithCommandline((char*) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
 	o->f_104 = 0;
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	((HE_ACTION_RECORD*) u)->f_b0 = o->f_100;
 }
 

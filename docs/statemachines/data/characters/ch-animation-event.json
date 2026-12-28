@@ -138,7 +138,7 @@
       ],
       "calls": [
         "ch_UpdateAni",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "ch_DeleteAction"
       ],
       "src": "ch_SittingDown:29",

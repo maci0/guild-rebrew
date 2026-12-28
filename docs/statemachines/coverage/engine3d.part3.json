@@ -84,7 +84,7 @@
       "d3s_DeleteAllTextures",
       "FreeObjectMemory",
       "ClipPoly2ArbPlanes",
-      "d3_DestroyObject",
+      "d3_KillObject",
       "FreeOneLOD",
       "d3_UnregisterObject",
       "d3_EntangleObject"
@@ -99,7 +99,7 @@
     "machine": "d3-emitter-particle-life"
   },
   {
-    "functions": ["d3_CheckObjectHasActiveSlot", "d3_HasAnySceneObjectSlot"],
+    "functions": ["ValidLightSetHelper", "d3_HasAnySceneObjectSlot"],
     "verdict": "machine",
     "machine": "d3-scene-slot-scan"
   },
@@ -142,17 +142,12 @@
     "machine": "d3snd-voice-queue"
   },
   {
-    "functions": ["wr_object"],
-    "verdict": "part-of",
-    "machine": "d3-scene-node-tree-writer"
-  },
-  {
     "functions": ["d3ps_CreateEmitter"],
     "verdict": "machine",
     "machine": "d3-particle-emitter-lifecycle"
   },
   {
-    "functions": ["d3_WriteSceneNodeTree"],
+    "functions": ["wr_object"],
     "verdict": "machine",
     "machine": "d3-scene-node-tree-writer"
   },

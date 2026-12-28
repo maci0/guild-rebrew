@@ -118,7 +118,7 @@
       "event": "start",
       "calls": [
         "d3t_GetFreeUniverse",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_LoadScene"
       ],
       "doc": "The free context s is selected, 'scenes/*<name>' is loaded, then context 0 is selected quietly and s again.",
@@ -174,7 +174,7 @@
       "to": "idle",
       "event": "step",
       "calls": [
-        "d3_PrecacheAllSceneTextures",
+        "d3_PrecacheTextures",
         "d2_ReleaseOverlaySprite",
         "d2_StartScreenFade"
       ],

@@ -587,7 +587,7 @@
       "calls": [
         "sb_GetHandle",
         "d3snd_PlayOnce",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "gm_RandomMod",
         "cm_SendCopyEntityData",
         "d3r_World",

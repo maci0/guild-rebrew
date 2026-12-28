@@ -144,9 +144,9 @@ typedef struct {
 	AI_WALK_CELL* cells;
 } AI_WALK_MAP;
 
-int d3_LoadObjectFile(char* path, void* stream, char* parent);
+int d3_LoadObjectGroup(char* path, void* stream, char* parent);
 void d3_SetObjectPosition(void*, float*);
-void d3_SetSubtreeVisible(void*, int);
+void d3_SetObjectTreeVisible(void*, int);
 char* d3sm_Create(int* floor, int n, int mode);
 int lc_GetBauplatzPrefix(int key, char* out);
 int d3r_World(char* object, char* pos, float* result);
@@ -576,14 +576,14 @@ char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int
 			else {
 				slot->state = 0xff;
 				if (slot->object != 0) {
-					d3_DestroyObject(slot->object);
+					d3_KillObject(slot->object);
 					slot->object = 0;
 				}
 			}
 		}
 		else {
 			if (slot->object != 0) {
-				d3_DestroyObject(slot->object);
+				d3_KillObject(slot->object);
 				slot->object = 0;
 			}
 			init_SetPflanzenMap((char*) slot, mode);
@@ -615,7 +615,7 @@ void plt_UpdatePlantStages(void* entries)
 	for (i = 0; i < 64; i++) {
 		if (tab[i].state != -1) {
 			if (tab[i].obj != 0) {
-				d3_DestroyObject((tab[i].obj));
+				d3_KillObject((tab[i].obj));
 				tab[i].obj = 0;
 			}
 			id = tab[i].id;
@@ -662,7 +662,7 @@ void init_SetPflanzenMap(char* slot, int mode)
 		}
 		sprintf(model_path, "%svegetation/*pfl_%s_0%i_FALL.ogr", d3_GroupsPath, info + 2, growth_stage);
 	}
-	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(model_path, 0, 0);
+	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectGroup)(model_path, 0, 0);
 	if (obj == NULL) {
 		sprintf(text_buffer, "init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...", model_path);
 		err_Inform(text_buffer);
@@ -718,7 +718,7 @@ void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
 						continue;
 					}
 				}
-				d3_SetSubtreeVisible(tab[i].obj, 1);
+				d3_SetObjectTreeVisible(tab[i].obj, 1);
 			}
 		}
 	}
@@ -734,7 +734,7 @@ void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
 	if (slots != 0) {
 		for (i = 0; i < 64; i++) {
 			if (slots[i].state != 0xff && slots[i].obj != 0) {
-				d3_SetSubtreeVisible(slots[i].obj, 0);
+				d3_SetObjectTreeVisible(slots[i].obj, 0);
 			}
 		}
 	}
@@ -950,7 +950,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 			pz += step;
 		}
 	}
-	dst = d3_FindSceneObject((char*) sceneObjectArg, 0x100, 0, "dummy_TUER");
+	dst = d3_FindObject((char*) sceneObjectArg, 0x100, 0, "dummy_TUER");
 	if (dst == 0) {
 		dst = (char*) sceneObjectArg;
 	}

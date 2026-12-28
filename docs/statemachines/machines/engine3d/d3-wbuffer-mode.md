@@ -72,5 +72,5 @@ stateDiagram-v2
 
 - Gold d3d_SetWBufferMode also stores the render state value at 0x00fe79a0 (d3d_SetWBufferMode:6) and logs a device error at line 0x2bb of d3d.c when the call fails.
 - Gold d3d_InitDirect3D clears 0x0063342d at its start (d3d_InitDirect3D:7; the store was checked in native at 0x00436174).
-- TL sv_OpenBook (sv_OpenBook:98) and Gold sv_OpenBook (GOLD.sv_OpenBook:62) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
+- TL sv_OpenBook (sv_OpenBook:98) and Gold sv_OpenBook (GOLD.sv_OpenBook:58) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
 - The TL setter is named d3_SetZEnableMode in source, but it writes render state 7 (D3DRS_ZENABLE) and the flag it compares is d3_WBufferEnabled.

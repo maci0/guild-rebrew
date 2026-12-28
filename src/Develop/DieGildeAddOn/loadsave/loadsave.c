@@ -603,7 +603,7 @@ int ls_SaveHeader(void* f, int flags)
 
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 
 /* The scene objects and the command results name their records by id while the
  * savegame is written. */
@@ -618,7 +618,7 @@ void ls_PrepareSavedSceneRefs(void)
 	int referenceIndex;
 
 	savedContextIndex = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
 		if (((char*) spiel_BuildingStateData.lpGebaeudeINST)[buildingIndex * 0xa9] != 0 &&
 			*(char**) (((char*) spiel_BuildingStateData.lpGebaeudeINST) + buildingIndex * 0xa9 + 0x61) != 0) {
@@ -627,7 +627,7 @@ void ls_PrepareSavedSceneRefs(void)
 				*(int*) (((char*) spiel_BuildingStateData.lpGebaeudeINST) + buildingIndex * 0xa9 + 1);
 		}
 	}
-	d3_SelectSceneContext(savedContextIndex, 1);
+	d3_SelectUniverse(savedContextIndex, 1);
 	for (referenceIndex = 0; referenceIndex < 0x8000; referenceIndex++) {
 		if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result != 0) {
 			if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].f1 == 1) {
@@ -663,14 +663,14 @@ void ls_RebindSavedSceneRefs(void)
 	char* buildingRecord;
 
 	savedContextIndex = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
 		buildingRecord = ((char*) spiel_BuildingStateData.lpGebaeudeINST) + buildingIndex * 0xa9;
 		if (*buildingRecord != 0 && ((BUILDING_RECORD*) buildingRecord)->scene_object.p != 0) {
 			*(char**) (((BUILDING_RECORD*) buildingRecord)->scene_object.p + SCENE_OBJECT_ENTITY_ID) = buildingRecord;
 		}
 	}
-	d3_SelectSceneContext(savedContextIndex, 1);
+	d3_SelectUniverse(savedContextIndex, 1);
 	for (referenceIndex = 0; referenceIndex < 0x8000; referenceIndex++) {
 		if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result != 0) {
 			if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].f1 == 1) {
@@ -706,7 +706,7 @@ int gm_SaveSceneSnapshot(int a)
 	char* e;
 
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (i = 0; i < 0x100; i++) {
 		if (((char*) spiel_BuildingStateData.lpGebaeudeINST)[i * 0xa9] != 0 &&
 			*(char**) (((char*) spiel_BuildingStateData.lpGebaeudeINST) + i * 0xa9 + 0x61) != 0) {
@@ -722,7 +722,7 @@ int gm_SaveSceneSnapshot(int a)
 			*(char**) (((BUILDING_RECORD*) e)->scene_object.p + SCENE_OBJECT_ENTITY_ID) = e;
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectUniverse(save, 1);
 	return 1;
 }
 #endif
@@ -2817,7 +2817,7 @@ int ls_LoadGame(char* savegamePath)
 		vfs_fclose(stream);
 		return 0;
 	}
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3_RebuildWorldScene();
 	d3_RebuildSceneQuadtree();
 	if (ls_LoadCharacter(stream) == 0) {
@@ -3034,7 +3034,7 @@ extern unsigned int ls_ID2Ptr(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 extern char d3_FloorDetailStep;
-char d3_DisposeSceneContext(int idx);
+char d3_DeleteUniverse(int idx);
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 
 #if defined(REBREW_GOLD)
@@ -3056,12 +3056,12 @@ int d3_LoadSceneAndTerrain(void* stream)
 {
 	int save;
 
-	d3_SelectSceneContext(1, 0);
-	d3_DisposeSceneContext(0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_DeleteUniverse(0);
+	d3_SelectUniverse(0, 0);
 	d3_LoadScene(0, stream, (SCENE_PROGRESS) d2_UpdateSceneLoadProgress);
-	d3_SelectSceneContext(1, 0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_SelectUniverse(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x80) {
 		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create(d3_CurrentFloor, 0x100, 2);
@@ -3073,7 +3073,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 		*(struct D3SM**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create(d3_CurrentFloor, 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor) != 0) {
 		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
 		d3fl_SetTextureSize(0x80);
@@ -3090,7 +3090,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 		0xc0,
 		(void (*)(char*)) d3_ClearSceneObjectActiveFlag
 	);
-	d3_SelectSceneContext(save, 0);
+	d3_SelectUniverse(save, 0);
 	return 1;
 }
 #else
@@ -3110,12 +3110,12 @@ int d3_LoadSceneAndTerrain(void* stream)
 {
 	int save;
 
-	d3_SelectSceneContext(1, 0);
-	d3_DisposeSceneContext(0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_DeleteUniverse(0);
+	d3_SelectUniverse(0, 0);
 	d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress);
-	d3_SelectSceneContext(1, 0);
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(1, 0);
+	d3_SelectUniverse(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 	if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->kind == 0x80) {
 		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create((int*) d3_CurrentFloor, 0x100, 2);
@@ -3127,13 +3127,13 @@ int d3_LoadSceneAndTerrain(void* stream)
 		*(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0) = d3sm_Create((int*) d3_CurrentFloor, 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor) != 0) {
 		((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
 	}
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1c0, (void*) d3_BindBuildingSceneObjects);
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearSceneObjectActiveFlag);
-	d3_SelectSceneContext(save, 0);
+	d3_SelectUniverse(save, 0);
 	return 1;
 }
 #endif
@@ -4244,8 +4244,8 @@ int vfs_TFindFileName(char*, void*, void*, char*);
 int ch_CreateMesh(void*, char*, void*);
 void ch_StartLoopingAnimation(void*, void*);
 void d3_SetObjectAngle(void*, void*);
-char* d3_CreateSceneModelObject(int, void*, void*, char*);
-char SelectTextureSet(void*, void*, unsigned char, char);
+char* d3_CreateObject(int, void*, void*, char*);
+char d3_SelectTextureSet(void*, void*, unsigned char, char);
 int ch_AttachTransport(void*, void*);
 void ch_SetVisible(void*, int);
 int init_EnsureObjektSceneContext(char*);
@@ -4322,7 +4322,7 @@ int ls_LoadCharacter(void* stream)
 			else {
 				v = 0;
 			}
-			d3_SelectSceneContext(v, 1);
+			d3_SelectUniverse(v, 1);
 			sprintf(name, "%s_%s", rec + 0x170, rec + 0x130);
 			if (strstr(name, "hozfaeller") != 0) {
 				sprintf(name, "holzfaeller_%s", rec + 0x130);
@@ -4376,16 +4376,13 @@ int ls_LoadCharacter(void* stream)
 					sprintf(*(char**) (rec + 0x34), "sp_%i", *(unsigned int*) ((char*) u + 2));
 					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
 					if (*(unsigned short*) u == 0x134) {
-						found =
-							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_klein");
+						found = (unsigned short*) d3_CreateObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_klein");
 					}
 					else if (*(unsigned short*) u == 0x135) {
-						found =
-							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_mittel");
+						found = (unsigned short*) d3_CreateObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_mittel");
 					}
 					else if (*(unsigned short*) u == 0x136) {
-						found =
-							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_GROSS");
+						found = (unsigned short*) d3_CreateObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_GROSS");
 					}
 					else {
 						found = 0;
@@ -4400,7 +4397,7 @@ int ls_LoadCharacter(void* stream)
 						else {
 							*(unsigned char*) &tex = 0;
 						}
-						SelectTextureSet(found, *(void**) ((char*) found + 0x1cc), tex, 1);
+						d3_SelectTextureSet(found, *(void**) ((char*) found + 0x1cc), tex, 1);
 						ch_AttachTransport(rec, found);
 #if defined(REBREW_GOLD)
 						((SCENE_OBJECT_VIEW*) found)->pick_mask = 1;
@@ -4417,7 +4414,7 @@ int ls_LoadCharacter(void* stream)
 		}
 		list++;
 	} while ((int) list < (int) (ch_Storage.ch_CharacterStock + 0x300));
-	d3_SelectSceneContext(total, 1);
+	d3_SelectUniverse(total, 1);
 	{
 		*(unsigned int*) ch_ActionQueue = 0;
 		n = 0;
@@ -6115,7 +6112,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 		}
 	}
 	savedContext = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 0);
+	d3_SelectUniverse(0, 0);
 	for (i = 0; i < 0x400; i++) {
 		action = &he_State.he_ActionSlots[i];
 		if (action->kind) {
@@ -6163,7 +6160,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 			}
 		}
 	}
-	d3_SelectSceneContext(savedContext, 0);
+	d3_SelectUniverse(savedContext, 0);
 	for (i = 0; i < 0x100; i++) {
 		if (he_State.he_EventDeals[i].id != 0) {
 			he_State.he_EventDeals[i].id = he_StartHandlungSearch(1, 1, he_State.he_EventDeals[i].id);

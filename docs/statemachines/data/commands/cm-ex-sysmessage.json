@@ -475,7 +475,7 @@
         "status = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3sm_Update"
       ],
       "src": "0x004c97c6",

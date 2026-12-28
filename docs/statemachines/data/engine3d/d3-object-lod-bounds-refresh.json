@@ -122,7 +122,7 @@
       "calls": [
         "d3_GetActiveLOD",
         "d3_UpdateObjectMatrices",
-        "d3_TestObjectFrustum"
+        "ObjectRemove"
       ],
       "doc": "The moved object is placed in front of the camera again and tested against the view. Averages the eight transformed box corners into the draw part centre at +0x300.",
       "src": "0x0043850e"
@@ -151,7 +151,7 @@
       "calls": [
         "d3_GetActiveLOD",
         "d3_UpdateObjectMatrices",
-        "d3_TestObjectFrustum"
+        "ObjectRemove"
       ],
       "src": "0x004384fc",
       "doc": "This object is flagged to be re-placed on every visit even when it did not move."

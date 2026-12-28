@@ -9,7 +9,7 @@
   "stateVar": "d3_ShadowRenderEnabled, quality flags & 0x1c",
   "sources": [
     {
-      "function": "d3_HandleDebugCameraHotkeys",
+      "function": "HandleKeys",
       "module": "GOLDTL",
       "va": "0x00448b10",
       "status": "RELOC",

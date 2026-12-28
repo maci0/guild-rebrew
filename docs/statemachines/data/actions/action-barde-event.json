@@ -314,7 +314,7 @@
       ],
       "calls": [
         "gm_GetBardEventEntry",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "evt_OpenScript",
         "evt_RunScriptWithCommandline",
         "d3_FreeEventGfxSlot"

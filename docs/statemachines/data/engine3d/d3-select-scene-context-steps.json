@@ -1,21 +1,21 @@
 {
   "id": "d3-select-scene-context-steps",
-  "title": "d3_SelectSceneContext call phases",
+  "title": "d3_SelectUniverse call phases",
   "level": 3,
   "parent": "d3-scene-context",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event the next.",
+  "summary": "Phases of one d3_SelectUniverse call that really switches context. The call event enters the first phase, each step event the next.",
   "sources": [
     {
-      "function": "d3_SelectSceneContext",
+      "function": "d3_SelectUniverse",
       "module": "GOLDTL",
       "va": "0x004432d0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_InitSceneLevel",
+      "function": "d3_InitUniverse",
       "module": "GOLDTL",
       "va": "0x00443030",
       "status": "RELOC",
@@ -76,7 +76,7 @@
   "events": [
     {
       "id": "call",
-      "label": "d3_SelectSceneContext(index, quiet)",
+      "label": "d3_SelectUniverse(index, quiet)",
       "doc": "Game code switches the 3D engine to another scene context, for example from the town map to a building interior."
     },
     {
@@ -100,7 +100,7 @@
     {
       "id": "init-target",
       "label": "Initialize empty target",
-      "doc": "d3_InitSceneLevel spawns the MegaCam, sets default ambient 200 and links the sentinels."
+      "doc": "d3_InitUniverse spawns the MegaCam, sets default ambient 200 and links the sentinels."
     },
     {
       "id": "restore",
@@ -134,7 +134,7 @@
         "ret = 0"
       ],
       "doc": "An index of 64 or more is rejected and the call returns 0 without touching any scene.",
-      "src": "d3_SelectSceneContext:3"
+      "src": "d3_SelectUniverse:3"
     },
     {
       "from": "idle",
@@ -146,14 +146,14 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch).",
-      "src": "d3_SelectSceneContext:317"
+      "src": "d3_SelectUniverse:317"
     },
     {
       "from": "idle",
       "to": "save-outgoing",
       "event": "call",
       "doc": "A real switch starts: the scene being left is written back to its slot so it can be resumed later.",
-      "src": "d3_SelectSceneContext:17"
+      "src": "d3_SelectUniverse:17"
     },
     {
       "from": "save-outgoing",
@@ -161,24 +161,24 @@
       "event": "step",
       "guard": "target_empty",
       "calls": [
-        "d3_InitSceneLevel"
+        "d3_InitUniverse"
       ],
       "doc": "The target slot was never used, so it first gets a camera and default lighting.",
-      "src": "d3_SelectSceneContext:159"
+      "src": "d3_SelectUniverse:159"
     },
     {
       "from": "save-outgoing",
       "to": "restore",
       "event": "step",
       "doc": "The target slot already holds a scene; its saved state is loaded into the engine globals.",
-      "src": "d3_SelectSceneContext:171"
+      "src": "d3_SelectUniverse:171"
     },
     {
       "from": "init-target",
       "to": "restore",
       "event": "step",
       "doc": "The freshly initialized scene is loaded into the engine globals like any other.",
-      "src": "d3_SelectSceneContext:171"
+      "src": "d3_SelectUniverse:171"
     },
     {
       "from": "restore",
@@ -191,7 +191,7 @@
         "d3_SetActiveCamera"
       ],
       "doc": "The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera.",
-      "src": "d3_SelectSceneContext:279"
+      "src": "d3_SelectUniverse:279"
     },
     {
       "from": "restore",
@@ -202,14 +202,14 @@
         "ret = 1"
       ],
       "doc": "Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag.",
-      "src": "d3_SelectSceneContext:290"
+      "src": "d3_SelectUniverse:290"
     },
     {
       "from": "restore",
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch without a main camera goes straight to the shadow map handling.",
-      "src": "d3_SelectSceneContext:290"
+      "src": "d3_SelectUniverse:290"
     },
     {
       "from": "camera",
@@ -220,21 +220,21 @@
         "ret = 1"
       ],
       "doc": "Quiet switches stop after the camera is restored.",
-      "src": "d3_SelectSceneContext:290"
+      "src": "d3_SelectUniverse:290"
     },
     {
       "from": "camera",
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch continues with the shadow map handling.",
-      "src": "d3_SelectSceneContext:290"
+      "src": "d3_SelectUniverse:290"
     },
     {
       "from": "supermap",
       "to": "fog",
       "event": "step",
       "doc": "d3_RenderedFaceCount is reset to 0.",
-      "src": "d3_SelectSceneContext:308"
+      "src": "d3_SelectUniverse:308"
     },
     {
       "from": "fog",
@@ -248,11 +248,11 @@
         "d3_SetFogMode"
       ],
       "doc": "d3_SetFogMode takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4).",
-      "src": "d3_SelectSceneContext:310"
+      "src": "d3_SelectUniverse:310"
     }
   ],
   "notes": [
-    "One body serves all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Update, d3sm_Create, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.",
-    "d3_InitSceneLevel does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectSceneContext ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitSceneLevel, first test)."
+    "One body serves all four clients. GOLD d3_SelectUniverse (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitUniverse for an empty target (0x00447b6e), MegaCam restore through d3_SetObjectPosition, d3_SetObjectAngle and d3_SetActiveCamera, supermap rebuild (d3sm_Update, d3sm_Create, d3_EnumObjectsUniverseNoUserData, d3sm_Destroy) and d3_SetFogMode (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_free_debug and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.",
+    "d3_InitUniverse does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectUniverse ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitUniverse, first test)."
   ]
 }

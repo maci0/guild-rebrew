@@ -147,7 +147,7 @@
       "to": "load-failed",
       "guard": "!load_ok",
       "calls": [
-        "d3_LoadObjectFile",
+        "d3_LoadObjectGroup",
         "err_Inform"
       ],
       "src": "0x004bcfbf",
@@ -158,7 +158,7 @@
       "to": "unplaced",
       "guard": "!floor",
       "calls": [
-        "d3_LoadObjectFile"
+        "d3_LoadObjectGroup"
       ],
       "src": "0x004bd037",
       "doc": "The model loaded but no building floor is active, so the plant object is not moved to its cell."
@@ -167,7 +167,7 @@
       "from": "load",
       "to": "placed",
       "calls": [
-        "d3_LoadObjectFile",
+        "d3_LoadObjectGroup",
         "d3_SetObjectPosition"
       ],
       "src": "0x004bd12f",

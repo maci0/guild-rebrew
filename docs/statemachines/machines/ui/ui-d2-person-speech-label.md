@@ -47,7 +47,7 @@ stateDiagram-v2
 | 2 | Line shown | say | `same_person` | Line shown | The person is still speaking. Further clicks do not change the line. |  |  | `d2_SetHoverTooltip:14` |
 | 3 | Line shown | say | `all_used && in_scene` | Line shown | Every label is in use, so an older line makes room for the new one. |  |  | `d2_SetHoverTooltip:29` |
 | 4 | Line shown | frame | `expired` | Label free | The line has been up long enough and disappears. |  |  | `0x00532670` |
-| 5 | Line shown | frame | `on_screen` | Line shown | The line is drawn above the character. |  | `d3_GetObjectScreenRect` `d2_DrawWordWrappedText` | `0x00532729` |
+| 5 | Line shown | frame | `on_screen` | Line shown | The line is drawn above the character. |  | `d3_GetRect` `d2_DrawWordWrappedText` | `0x00532729` |
 | 6 | Line shown | frame |  | Line shown | The character is out of view, so nothing is drawn while the time keeps running. |  |  | `0x005326b4` |
 | 7 | Line shown | person-gone |  | Label free | The character left the scene and takes the line along. |  | `d2_ClearHoverTooltipSlot` | `d2_SetHoverTooltip:41` |
 

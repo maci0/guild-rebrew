@@ -677,7 +677,7 @@ int evt_ExitScript(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
 extern int d3_CurrentContextIndex;
 extern signed char d3_BuildingCategorySceneIndices[36];
-void d3_SelectSceneContext(int a, int b);
+void d3_SelectUniverse(int a, int b);
 char* ch_Action(char*, int, ...);
 int ch_FindCharacter(void* name);
 int init_EnsureObjektSceneContext(char*);
@@ -687,7 +687,7 @@ void d3r_World(char*, char*, char*);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
 int d3t_GetUniverseByPtr(int);
 char* ch_UseGate(char*, char*, char*, int, int, int);
-char* d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
+char* d3_FindObjectInSensitive(char*, int, int, char*);
 /* tp_ch_PathGrid is a byte array of 0x3dc-byte (GOLD 0x3e0) scene-context slots; slot k is at byte offset k*stride*4, not a char* array. */
 int ch_PlayAnimation(int, char*, int);
 extern void* vfs_RootDir;
@@ -703,7 +703,7 @@ void gv_UpgradeField(uchar*);
 
 #if !defined(REBREW_SERVER)
 int vfs_TFindFileName(char* path, int a, int b, char* out);
-int d3_LoadObjectFile(char* path, void* stream, char* parent);
+int d3_LoadObjectGroup(char* path, void* stream, char* parent);
 void d3r_WorldNormal(char*, float*, float*);
 void d3_SetObjectPosition(int h, void* p);
 void d3_SetObjectAngle(int h, void* p);
@@ -717,7 +717,7 @@ char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*
 void d3_EnumObjectsUniverse(int a, int b, int c, int d, void* out);
 void gm_UpdateBuildingSmokeEffect(char*);
 char* gm_FindBuildingPrimarySlot(ushort*);
-char* d3_CreateSceneModelObject(int, float*, float*, char*);
+char* d3_CreateObject(int, float*, float*, char*);
 void gm_UpdateCityEconomyStats(void*);
 void gm_UpdateResidenceOwnerDecor(unsigned char*);
 void ch_AssignHeadIcon(unsigned short*);
@@ -10482,9 +10482,9 @@ int cm_ExSysMessage(char* pkt, char* out)
 			break;
 		case 12:
 			saved = *(int*) &d3_CurrentContextIndex;
-			d3_SelectSceneContext(0, 1);
+			d3_SelectUniverse(0, 1);
 			d3sm_Update(*(int*) (*(int*) &d3_ActiveScene + 0xb0), *(int*) &d3_CurrentFloor);
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectUniverse(saved, 1);
 			*(char**) &ch_PathGridSceneCache = 0;
 			break;
 		case 13:
@@ -11079,17 +11079,17 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 				*(unsigned char*) (cmd + 0x19)
 			);
 			if (found != (char*) 0x0 && *(int*) (found + 0x10) == *(int*) (cmd + 0x1d)) {
-				d3_SelectSceneContext(
+				d3_SelectUniverse(
 					(int) d3_BuildingCategorySceneIndices[(
 						(unsigned char*) gm_QueryBaseRegistry.lpGebaeudePROT + *(unsigned char*) entity
 					)[*(unsigned char*) entity * 0x24c]],
 					1
 				);
-				d3_DestroyObject((D3_OBJECT*) *(void**) (found + 0x14));
+				d3_KillObject((D3_OBJECT*) *(void**) (found + 0x14));
 				*(void**) (found + 0x14) = 0;
 				init_SetPflanzenMap(found, 0);
 				*(int*) (found + 0x10) = -1;
-				d3_SelectSceneContext(saved, 1);
+				d3_SelectUniverse(saved, 1);
 			}
 			if (result == (char*) 0x0) {
 				return 0;
@@ -11101,7 +11101,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 		}
 
 		if (needs_create != 0) {
-			d3_SelectSceneContext(
+			d3_SelectUniverse(
 				(int) d3_BuildingCategorySceneIndices[(
 					(unsigned char*) gm_QueryBaseRegistry.lpGebaeudePROT + *(unsigned char*) entity
 				)[*(unsigned char*) entity * 0x24c]],
@@ -11114,7 +11114,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 				*(unsigned short*) (cmd + 0x1a),
 				*(unsigned char*) (cmd + 0x1c)
 			);
-			d3_SelectSceneContext(saved, 1);
+			d3_SelectUniverse(saved, 1);
 		}
 
 		if (found != (char*) 0x0) {
@@ -11371,9 +11371,9 @@ int cm_ExChrWalkToDummy(char* command, char* result)
 		return 3;
 	}
 	if (command[0x1c] != 0) {
-		d3_SelectSceneContext(k, 1);
-		dummy = d3_FindSceneObject(0, 0x160, 0, command + 0x1c);
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(k, 1);
+		dummy = d3_FindObject(0, 0x160, 0, command + 0x1c);
+		d3_SelectUniverse(saved, 1);
 		if (dummy == 0) {
 			return 4;
 		}
@@ -11468,8 +11468,8 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 			r = ch_Action(o, 0x33, 0, -1, -1);
 			if (r != 0) {
 				saved = d3_CurrentContextIndex;
-				d3_SelectSceneContext(0, 1);
-				m = d3_FindSceneObject((char*) s->scene_object.s32, 0x100, 0, x + 0x1c);
+				d3_SelectUniverse(0, 1);
+				m = d3_FindObject((char*) s->scene_object.s32, 0x100, 0, x + 0x1c);
 				if (m != 0) {
 					d3r_World(m, m + 0x4c, r + 0x180);
 					r[0x17c] = 1;
@@ -11477,7 +11477,7 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 				else {
 					strcpy(r + 0xf0, x + 0x1c);
 				}
-				d3_SelectSceneContext(saved, 1);
+				d3_SelectUniverse(saved, 1);
 			}
 		}
 		ch_Action(o, 0x38, 1);
@@ -11630,7 +11630,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	saved = d3_CurrentContextIndex;
 	if (C != 0 && gm_CheckEntityType((char*) C) != 0) {
 		k = d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) o)->scene_context_handle);
-		d3_SelectSceneContext(k, 1);
+		d3_SelectUniverse(k, 1);
 		if (k < 0) {
 			goto end;
 		}
@@ -11659,8 +11659,8 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			if (k < 0) {
 				goto end;
 			}
-			d3_SelectSceneContext(k, 1);
-			u = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY");
+			d3_SelectUniverse(k, 1);
+			u = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY");
 			if (u != 0) {
 				m = *(char**) (((char*) d3_SceneCtxData.d3_Universes + 0xb0) + k * PATHGRID_STRIDE * 4);
 				d3r_World(u, u + 0x4c, (char*) pos);
@@ -11676,15 +11676,15 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			r = ch_Action(o, 0x33, 0, -1, -1);
 			ch_Action(o, 0x38, 1);
 			if (r == 0) {
-				d3_SelectSceneContext(saved, 1);
+				d3_SelectUniverse(saved, 1);
 				return 1;
 			}
 			strcpy(r + 0x70, e + 0x3d);
 			if (C->scene_object.s32 != 0) {
-				d3_SelectSceneContext(0, 1);
-				u = d3_FindSceneObject((char*) C->scene_object.s32, 0x100, 0, "dummy_TUER");
+				d3_SelectUniverse(0, 1);
+				u = d3_FindObject((char*) C->scene_object.s32, 0x100, 0, "dummy_TUER");
 				if (u == 0) {
-					u = d3_FindSceneObjectByPtrOrName(B->scene_object.p, 0x100, 0, "dummy_TUER");
+					u = d3_FindObjectInSensitive(B->scene_object.p, 0x100, 0, "dummy_TUER");
 				}
 				if (u != 0) {
 					d3r_World(u, u + 0x4c, (char*) pos);
@@ -11706,9 +11706,9 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			if (k < 0) {
 				goto end;
 			}
-			d3_SelectSceneContext(k, 1);
+			d3_SelectUniverse(k, 1);
 			ch_GetUp(o, "sitzend/aufstehen");
-			u = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG");
+			u = d3_FindObject(0, 0x100, 0, "dummy_EINGANG");
 			if (u != 0) {
 				m = *(char**) (((char*) d3_SceneCtxData.d3_Universes + 0xb0) + k * PATHGRID_STRIDE * 4);
 				d3r_World(u, u + 0x4c, (char*) pos);
@@ -11733,7 +11733,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				}
 				strcpy(r + 0xf0, "dummy_TUER");
 				if (C != 0) {
-					u = d3_FindSceneObject((char*) C->scene_object.s32, 0x100, 0, "dummy_TUER");
+					u = d3_FindObject((char*) C->scene_object.s32, 0x100, 0, "dummy_TUER");
 					if (u != 0) {
 						d3r_World(u, u + 0x4c, (char*) pos);
 					}
@@ -11753,18 +11753,18 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	}
 
 	if (gm_CheckEntityType((char*) B) == 0) {
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		if (e[0x1d]) {
-			u = d3_FindSceneObject(0, 0x100, 0, e + 0x1d);
+			u = d3_FindObject(0, 0x100, 0, e + 0x1d);
 		}
 		else if (B->scene_object.s32 != 0) {
 			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0) {
 				u = he_PickRandomTransporterDummy(B->scene_object.p);
 			}
 			else {
-				u = d3_FindSceneObject((char*) B->scene_object.s32, 0x100, 0, "dummy_TUER");
+				u = d3_FindObject((char*) B->scene_object.s32, 0x100, 0, "dummy_TUER");
 				if (u == 0) {
-					u = d3_FindSceneObjectByPtrOrName(B->scene_object.p, 0x100, 0, "dummy_TUER");
+					u = d3_FindObjectInSensitive(B->scene_object.p, 0x100, 0, "dummy_TUER");
 				}
 			}
 			if (u == 0) {
@@ -11815,10 +11815,10 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	}
 	else {
 		if (B->entity_id.s32 != ((CH_CHARACTER_RECORD*) o)->building_entity_id) {
-			d3_SelectSceneContext(0, 1);
-			u = d3_FindSceneObject((char*) B->scene_object.s32, 0x100, 0, "dummy_TUER");
+			d3_SelectUniverse(0, 1);
+			u = d3_FindObject((char*) B->scene_object.s32, 0x100, 0, "dummy_TUER");
 			if (u == 0) {
-				u = d3_FindSceneObjectByPtrOrName(B->scene_object.p, 0x100, 0, "dummy_TUER");
+				u = d3_FindObjectInSensitive(B->scene_object.p, 0x100, 0, "dummy_TUER");
 			}
 			if (u != 0) {
 				m = *(char**) ((char*) d3_SceneCtxData.d3_Universes + 0xb0);
@@ -11867,12 +11867,12 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				strcpy(r + 0xf0, "dummy_TRANSPORTER_ENTRY");
 			}
 			ch_Action(o, 0x38, 1);
-			d3_SelectSceneContext(k, 1);
+			d3_SelectUniverse(k, 1);
 			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0) {
-				u = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER");
+				u = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER");
 			}
 			else {
-				u = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG");
+				u = d3_FindObject(0, 0x100, 0, "dummy_EINGANG");
 			}
 			if (u == 0) {
 				goto saved_exit;
@@ -11900,7 +11900,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	}
 
 saved_exit:
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	if (out != 0) {
 		out[0] = 1;
 		out[1] = 7;
@@ -12188,10 +12188,10 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		}
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	h = upgradeBuilding->scene_object.s32;
 	d3r_World((char*) h, (char*) (h + 0x4c), (char*) vec);
-	obj = d3_LoadObjectFile(path, 0, 0);
+	obj = d3_LoadObjectGroup(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
 		err_Inform(name);
@@ -12211,7 +12211,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		if (d3_SceneCellTree != 0) {
 			d3q_RemoveObjectTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
 		}
-		d3_DestroyObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
+		d3_KillObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
 		if (*(int*) (obj + 0x1cc) == 0) {
 			d3_InflateObject((char*) obj);
 		}
@@ -12265,7 +12265,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 				(int) ((unsigned int) d3_ActiveScene),
 				(int) upgradeBuilding->scene_object.p,
 				0x21e,
-				(int) d3_InterpolateObjectSlotCallback,
+				(int) SetLightSetHelper,
 				&f
 			);
 			d3l_CalcObjectTree((char*) upgradeBuilding->scene_object.s32);
@@ -12280,7 +12280,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		}
 	}
 restore:
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 done:
 	gm_ObjectsAvailble(gm_ActiveTownIndex);
 	if (replyData != 0) {
@@ -12363,10 +12363,10 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		}
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	h = upgradeBuilding->scene_object.s32;
 	d3r_World((char*) h, (char*) (h + 0x4c), (char*) (int*) vec);
-	obj = d3_LoadObjectFile(path, 0, 0);
+	obj = d3_LoadObjectGroup(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
 		err_Inform(name);
@@ -12386,7 +12386,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		if (d3_SceneCellTree != 0) {
 			d3q_RemoveObjectTree(upgradeBuilding->scene_object.s32, (int*) d3_SceneCellTree);
 		}
-		d3_DestroyObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
+		d3_KillObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
 		if (*(int*) (obj + 0x1ec) != 0 && d3t_GetObjectRadius((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
 			h = (int) evt_OpenScript((int) "Effekte/geb_upgrade.esc");
@@ -12436,7 +12436,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 				d3_ActiveScene,
 				upgradeBuilding->scene_object.s32,
 				0x21e,
-				(int) d3_InterpolateObjectSlotCallback,
+				(int) SetLightSetHelper,
 				&f
 			);
 			if (upgradeBuilding->smoke_script_id != -1) {
@@ -12450,7 +12450,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		}
 	}
 restore:
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 done:
 	gm_ObjectsAvailble(gm_ActiveTownIndex);
 	if (replyData != 0) {
@@ -12637,11 +12637,11 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 	} while ((int) slot_scan < (int) (spiel_ActorSlots.gm_EntitySlotTable + 0x6556c));
 
 #if !defined(REBREW_SERVER)
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	if (d3_SceneCellTree != 0) {
 		d3q_RemoveObjectTree(*(int*) ((char*) building + 0x61), (int*) d3_SceneCellTree);
 	}
-	d3_DestroyObject((D3_OBJECT*) (*(void**) ((char*) building + 0x61)));
+	d3_KillObject((D3_OBJECT*) (*(void**) ((char*) building + 0x61)));
 	if (*(int*) ((char*) building + 0x95) != -1) {
 		handle = evt_FindById(*(int*) ((char*) building + 0x95));
 		if (handle != 0) {
@@ -12649,7 +12649,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 		}
 		*(int*) ((char*) building + 0x95) = -1;
 	}
-	d3_SelectSceneContext(saved_mode, 1);
+	d3_SelectUniverse(saved_mode, 1);
 #endif
 	gm_FreeGebaeude((uchar*) building);
 
@@ -12828,7 +12828,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 		return 1;
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(d3t_GetUniverseByPtr(*(int*) (o->character_instance.p + 0x88)), 1);
+	d3_SelectUniverse(d3t_GetUniverseByPtr(*(int*) (o->character_instance.p + 0x88)), 1);
 	{
 		float pos[4];
 		float rot[3];
@@ -12840,12 +12840,12 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 		rot[1] = *(float*) (*(char**) (o->character_instance.p + 0x34) + 0x88);
 		rot[2] = *(float*) (*(char**) (o->character_instance.p + 0x34) + 0x8c);
 		keep = *(int*) (*(char**) (o->character_instance.p + 0x34) + 0x200);
-		n = d3_CreateSceneModelObject(0, pos, rot, cmd + 0x14);
+		n = d3_CreateObject(0, pos, rot, cmd + 0x14);
 	}
 	if (n != 0) {
 		strcpy(n, *(char**) (o->character_instance.p + 0x34));
 		strcpy(o->character_instance.p + 8, cmd + 0x14);
-		d3_DestroyObject((D3_OBJECT*) (*(char**) (o->character_instance.p + 0x34)));
+		d3_KillObject((D3_OBJECT*) (*(char**) (o->character_instance.p + 0x34)));
 		*(char**) (o->character_instance.p + 0x34) = n;
 		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x200) = keep;
 		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x48) = 0x3000000;
@@ -12872,7 +12872,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 				*(o->character_instance.p + 0x130) = ""[0];
 			}
 		}
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		if (result != 0) {
 			result[0] = 2;
 			result[1] = 1;
@@ -12880,7 +12880,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 		}
 		return 0;
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return 1;
 }
 
@@ -12903,7 +12903,7 @@ int cm_ExSwapEntityModel(char* cmd, char* result)
 		return 1;
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(d3t_GetUniverseByPtr(*(int*) (o->character_instance.p + 0x88)), 1);
+	d3_SelectUniverse(d3t_GetUniverseByPtr(*(int*) (o->character_instance.p + 0x88)), 1);
 	{
 		float pos[4];
 		float rot[3];
@@ -12915,12 +12915,12 @@ int cm_ExSwapEntityModel(char* cmd, char* result)
 		rot[1] = *(float*) (*(char**) (o->character_instance.p + 0x34) + 0x88);
 		rot[2] = *(float*) (*(char**) (o->character_instance.p + 0x34) + 0x8c);
 		keep = *(int*) (*(char**) (o->character_instance.p + 0x34) + 0x204);
-		n = d3_CreateSceneModelObject(0, pos, rot, cmd + 0x14);
+		n = d3_CreateObject(0, pos, rot, cmd + 0x14);
 	}
 	if (n != 0) {
 		strcpy(n, *(char**) (o->character_instance.p + 0x34));
 		strcpy(o->character_instance.p + 8, cmd + 0x14);
-		d3_DestroyObject((D3_OBJECT*) (*(char**) (o->character_instance.p + 0x34)));
+		d3_KillObject((D3_OBJECT*) (*(char**) (o->character_instance.p + 0x34)));
 		*(char**) (o->character_instance.p + 0x34) = n;
 		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x204) = keep;
 		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x48) = 0x3000000;
@@ -12946,7 +12946,7 @@ int cm_ExSwapEntityModel(char* cmd, char* result)
 				*(o->character_instance.p + 0x130) = ""[0];
 			}
 		}
-		d3_SelectSceneContext(saved, 1);
+		d3_SelectUniverse(saved, 1);
 		if (result != 0) {
 			result[0] = 2;
 			result[1] = 1;
@@ -12954,7 +12954,7 @@ int cm_ExSwapEntityModel(char* cmd, char* result)
 		}
 		return 0;
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return 1;
 }
 
@@ -13680,11 +13680,11 @@ int cm_ExCreateGeb(char* request, char* out)
 	goto done;
 load:
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	pos[0] = *(int*) (request + 0x19);
 	pos[1] = *(int*) (request + 0x1d);
 	pos[2] = *(int*) (request + 0x21);
-	handle = d3_LoadObjectFile(path, 0, 0);
+	handle = d3_LoadObjectGroup(path, 0, 0);
 	if (handle == 0) {
 		sprintf(name, "cm_ExCreateGeb(): Could not load 3D-Object-Group '%s'...", path);
 		goto destroy;
@@ -13719,7 +13719,7 @@ load:
 			}
 			sprintf(msg, "cm_ExCreateGeb(): killing objectptr: %s", list.items[i]);
 			sprintf(msg, "cm_ExCreateGeb(): killing objectname: %s", list.items[i]);
-			d3_DestroyObject((D3_OBJECT*) list.items[i]);
+			d3_KillObject((D3_OBJECT*) list.items[i]);
 		}
 	}
 	else {
@@ -13728,7 +13728,7 @@ load:
 	d3_CreateEntityFlagPennant(geb);
 	rd_ConnectBuildingToSupermap(*(int*) (geb + 0x61), *geb);
 destroy:
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 done:
 	if (out != 0) {
 		out[0] = 1;

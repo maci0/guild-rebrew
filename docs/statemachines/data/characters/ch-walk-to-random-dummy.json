@@ -87,7 +87,7 @@
         "walk_inserted = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "ch_GetPossibleEntryDummy",
         "d3r_World",
         "d3sm_3D2SuperMap",
@@ -102,7 +102,7 @@
       "to": "removed",
       "event": "tick",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "ch_GetPossibleEntryDummy",
         "ch_DeleteAction"
       ],

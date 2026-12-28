@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_FindSceneObject(0, 0x100, 0, +0xac) finds the ambush point in scene context 0."
+      "doc": "d3_FindObject(0, 0x100, 0, +0xac) finds the ambush point in scene context 0."
     },
     {
       "name": "cutscene_busy",
@@ -200,7 +200,7 @@
         "attacks++"
       ],
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "he_CharacterBehavior",
         "he_StartHandlungSearch",
         "he_fn_Handlung",

@@ -29,7 +29,7 @@ int ls_SaveWeatherAndSlots(int stream);
 int ls_WriteBuildingEntityState(char* file);
 int txt_GetCitySelectInfo(char* key, char* out);
 struct Node;
-void d3_WriteSceneNodeTree(int stream, struct Node* n);
+void wr_object(int stream, struct Node* n);
 #endif
 
 int vfs_CompareNames(const char* a, const char* b);

@@ -206,12 +206,12 @@
       "calls": [
         "d3_ClearSceneObjectCache",
         "d2_ClearStatusTextSlots",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "ch_CreateCharacterAtSceneObject",
         "d2_LoadForm",
         "d2_CenterForm",
         "d3_InitSkyLayer",
-        "d3_BlendSceneLightingPreset"
+        "d3_SetLightSet"
       ],
       "doc": "The new game setup reaches the step where the player chooses the parents' professions."
     },
@@ -244,7 +244,7 @@
       ],
       "src": "0x0053ca94",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "ch_WalkToDummyAndRotate"
       ],
       "doc": "The player clicks a male figure; its profession becomes the father's and it walks to the father's place, dummy_VATER. Writes the mode into slot 4 and 4 into figure field +0x23c."
@@ -266,7 +266,7 @@
       ],
       "src": "0x0053ca94",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "ch_WalkToDummyAndRotate"
       ],
       "doc": "The player clicks a female figure; its profession becomes the mother's and it walks to the mother's place, dummy_MUTTER. Writes the mode into slot 5. The next frame finds no free slot, so i becomes 6."
@@ -288,7 +288,7 @@
       ],
       "src": "0x0053ca82",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "ch_WalkToDummyAndRotate"
       ],
       "doc": "After backing out of a later dialog the player clicks a male figure that is still free (+0x23c is -1). With i at 6 the parity test treats it as a father pick: slot 4 is overwritten with its profession and it walks to dummy_VATER, while the old father figure stays there. The chain is skipped for this frame and runs again on the next one."

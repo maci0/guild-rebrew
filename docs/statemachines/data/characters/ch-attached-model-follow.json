@@ -128,7 +128,7 @@
       ],
       "calls": [
         "d3_SetObjectPosition",
-        "d3_ComputeYawToTarget",
+        "d3_GetYRotationAngle",
         "d3_SetObjectAngle",
         "d3sm_3D2SuperMap"
       ],
@@ -145,7 +145,7 @@
       ],
       "calls": [
         "d3_SetObjectPosition",
-        "d3_ComputeYawToTarget",
+        "d3_GetYRotationAngle",
         "d3_SetObjectAngle",
         "d3sm_3D2SuperMap",
         "d3fl_Project"
@@ -163,7 +163,7 @@
       ],
       "calls": [
         "d3_SetObjectPosition",
-        "d3_ComputeYawToTarget",
+        "d3_GetYRotationAngle",
         "d3_SetObjectAngle",
         "d3sm_3D2SuperMap",
         "d3fl_Project"
@@ -180,7 +180,7 @@
       ],
       "calls": [
         "d3_SetObjectPosition",
-        "d3_ComputeYawToTarget",
+        "d3_GetYRotationAngle",
         "d3_SetObjectAngle",
         "d3sm_3D2SuperMap"
       ],

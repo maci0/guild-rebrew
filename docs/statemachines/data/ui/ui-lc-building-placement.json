@@ -58,7 +58,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The randomly picked variant model loads (d3_LoadObjectFile returns an object)."
+      "doc": "The randomly picked variant model loads (d3_LoadObjectGroup returns an object)."
     },
     {
       "name": "map_pick",
@@ -294,7 +294,7 @@
       "calls": [
         "d3_CollectUnusedSceneObjects",
         "d3r_World",
-        "d3_LoadObjectFile",
+        "d3_LoadObjectGroup",
         "d3_ChangeObjectTransparency",
         "d3t_HighlightObjectTreeColored",
         "d3t_StartAnimation"
@@ -308,7 +308,7 @@
       "guard": "!load_ok",
       "calls": [
         "err_Inform",
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "The chosen variant model fails to load; the pennants are removed.",
       "src": "0x00598dc0"
@@ -324,7 +324,7 @@
         "d3l_Calc",
         "io_ClearInputButtonFlags",
         "gm_RandomMod",
-        "d3_LoadObjectFile",
+        "d3_LoadObjectGroup",
         "d3t_DropObject",
         "d3_FindNearestSceneObject",
         "d3t_HighlightObjectTreeColored",
@@ -488,7 +488,7 @@
       "to": "placed",
       "guard": "result",
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "The pennants and the ghost are removed and the variant path is copied to name_aus.",
       "src": "0x005992d5"
@@ -498,7 +498,7 @@
       "to": "cancelled",
       "guard": "!result",
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "The ghost and the pennants are removed and name_aus is set to an empty string.",
       "src": "0x005992b9"

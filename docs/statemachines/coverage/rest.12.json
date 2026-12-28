@@ -176,7 +176,7 @@
     "reason": "GOLDDETL teardown of the light lists: zeroes the light counters, frees both lists and resets d3_SceneRenderLock to 0."
   },
   {
-    "functions": ["d3_SaveFloor"],
+    "functions": ["wr_floor"],
     "verdict": "stateless",
     "reason": "Writes the floor name, water regions with their flag bits, patch and texture names to a scene stream; a serializer with no state of its own."
   },
@@ -187,7 +187,7 @@
     "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0."
   },
   {
-    "functions": ["d3_int_io_LoadFloor"],
+    "functions": ["rd_floor"],
     "verdict": "stateless",
     "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's body was checked at 0x0044b920 and branches on the same version constants."
   },

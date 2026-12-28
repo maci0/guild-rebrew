@@ -451,7 +451,7 @@
       ],
       "calls": [
         "d3t_GetUniverseByPtr",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "ch_Kill",
         "ch_SpawnEntityCharacter",
         "ch_AttachObject",

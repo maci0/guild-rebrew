@@ -106,7 +106,7 @@ void d3_ReloadFloorTextureSlots(void* o);
 #ifndef REBREW_SERVER
 struct D3_SCENE_CTX;
 struct D3_SCENE_OBJ;
-char d3_MoveObjectToScene(struct D3_SCENE_OBJ* o, struct D3_SCENE_CTX* from, struct D3_SCENE_CTX* to);
+char d3_MoveObject2Universe(struct D3_SCENE_OBJ* o, struct D3_SCENE_CTX* from, struct D3_SCENE_CTX* to);
 #endif
 
 #ifndef REBREW_SERVER

@@ -71,7 +71,7 @@
     {
       "id": "plain",
       "label": "No fog, no depth",
-      "doc": "A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_CreateSceneResource (0, 0, 0) and the sky dome pass when fog is off."
+      "doc": "A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_InitTransparency (0, 0, 0) and the sky dome pass when fog is off."
     },
     {
       "id": "depth",

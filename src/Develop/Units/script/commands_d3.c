@@ -290,26 +290,26 @@ void d3_EnumObjectsUniverse(int scene, int node, int flags, void* cb, void* cont
 #endif
 
 #if defined(REBREW_GOLD)
-char* d3_CreateSceneModelObject(char* parent, float* pos, float* rot, char* name);
+char* d3_CreateObject(char* parent, float* pos, float* rot, char* name);
 char d3l_CalcObject(char* o);
 #else
-void d3_CreateSceneModelObject(int, int*, float*, int);
+void d3_CreateObject(int, int*, float*, int);
 #endif
 void d3r_World(char*, char*, char*);
-int d3_LoadObjectFile(char* path, void* stream, char* parent);
+int d3_LoadObjectGroup(char* path, void* stream, char* parent);
 void d3_SetObjectPosition(char* h, float* pos);
 void d3_SetObjectAngle(char* h, float* v);
-void d3_ReplaceObjectModel(char* object, int model_name);
+void d3_ReplaceObject(char* object, int model_name);
 int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
 int d3t_KillAllAnimations(int);
-extern char SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
+extern char d3_SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
 #if defined(REBREW_GOLD)
 extern unsigned char d3_TexturingDisabled;
 #else
 extern unsigned char d3_NoTextures;
 #endif
-void d3_BlendSceneLightingPreset(int, float, float, int);
+void d3_SetLightSet(int, float, float, int);
 int d3t_CameraFly(int duration, int count, ...);
 void d3t_ObjectFlight(int, int, int, int*);
 int d3t_DeleteRain(int value);
@@ -350,7 +350,7 @@ int ecmd_GetObjectHandle(int* id)
 	char buf[0x200];
 	int r;
 
-	r = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *id);
+	r = (int) d3_FindObject(0, 0x140, 0, (char*) *id);
 	if (r == 0) {
 		sprintf(buf, "GetObjectHandle: Could not find object '%s'", *id);
 		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
@@ -443,7 +443,7 @@ int ecmd_GetSubObjectHandle(int* parent, char** name)
 	char buf[0x200];
 	int handle;
 
-	handle = (int) d3_FindSceneObject((char*) *parent, 0x140, 0, *name);
+	handle = (int) d3_FindObject((char*) *parent, 0x140, 0, *name);
 	if (handle == 0) {
 		sprintf(buf, "GetSubObjectHandle: Could not find object '%s'", *name);
 		evt_ScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
@@ -466,7 +466,7 @@ char* ecmd_CreateObject(int* x, int* y, int* z, char** model)
 	pos[2] = *z;
 	rot[1] = 0;
 	rot[2] = 0;
-	createdObject = d3_CreateSceneModelObject(0, (float*) pos, (float*) rot, *model);
+	createdObject = d3_CreateObject(0, (float*) pos, (float*) rot, *model);
 	if (createdObject) {
 		d3l_CalcObject(createdObject);
 	}
@@ -486,7 +486,7 @@ void ecmd_CreateObject(int* x, int* y, int* z, int* nameRef)
 	position[1] = *y;
 	rotation[2] = 0.0f;
 	position[2] = *z;
-	d3_CreateSceneModelObject(0, position, rotation, *nameRef);
+	d3_CreateObject(0, position, rotation, *nameRef);
 }
 
 #endif
@@ -504,14 +504,13 @@ int ecmd_CreateObjectAtDummy(int* name, char** dummy)
 	}
 	d3r_World(*dummy, *dummy + 0x4c, transformedPosition);
 #if defined(REBREW_GOLD)
-	createdObject =
-		((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *name);
+	createdObject = ((int (*)(int, char*, char*, int)) d3_CreateObject)(0, transformedPosition, *dummy + 0x84, *name);
 	if (createdObject != 0) {
 		((void (*)(int)) d3l_CalcObject)(createdObject);
 	}
 	return createdObject;
 #else
-	return ((int (*)(int, char*, char*, int)) d3_CreateSceneModelObject)(0, transformedPosition, *dummy + 0x84, *name);
+	return ((int (*)(int, char*, char*, int)) d3_CreateObject)(0, transformedPosition, *dummy + 0x84, *name);
 #endif
 }
 
@@ -528,7 +527,7 @@ int CreateObjectGroupAtDummy(char** name, char** a)
 		return 0;
 	}
 	d3r_World(*a, *a + 0x4c, pos);
-	h = d3_LoadObjectFile(*name, 0, 0);
+	h = d3_LoadObjectGroup(*name, 0, 0);
 	d3_SetObjectPosition((char*) h, pos);
 	d3r_WorldAngle(*a, rot);
 	d3_SetObjectAngle((char*) h, rot);
@@ -548,7 +547,7 @@ int ecmd_KillObject(void* objectRef)
 
 	p = *(void**) objectRef;
 	if (p != 0) {
-		d3_DestroyObject((p));
+		d3_KillObject((p));
 		return 1;
 	}
 	evt_ScriptError(
@@ -730,7 +729,7 @@ int ecmd_CalcLight(char* p)
 int ecmd_ReplaceObject(char** a, int* v)
 {
 	if (*a != 0) {
-		d3_ReplaceObjectModel(*a, *v);
+		d3_ReplaceObject(*a, *v);
 		return 1;
 	}
 	evt_ScriptError(
@@ -1062,7 +1061,7 @@ char SelectAllTextureSetsHelper(void* self, void* other)
 {
 	if (*(void**) ((char*) self + 0x1cc) != 0) {
 		if (strstr((char*) self, (char*) other) != 0) {
-			SelectTextureSet(self, *(void**) ((char*) self + 0x1cc), *(unsigned char*) ((char*) other + 0xc8), 1);
+			d3_SelectTextureSet(self, *(void**) ((char*) self + 0x1cc), *(unsigned char*) ((char*) other + 0xc8), 1);
 		}
 	}
 	return 1;
@@ -1105,7 +1104,7 @@ int ecmd_NoTextures(int* value)
 /* ADDRESS: GOLDDE 0x0040e640 */
 int ecmd_SetLightSet(int* preset)
 {
-	d3_BlendSceneLightingPreset(preset[0], 1.0f, 1.0f, 0);
+	d3_SetLightSet(preset[0], 1.0f, 1.0f, 0);
 	return 1;
 }
 
@@ -1113,7 +1112,7 @@ int ecmd_SetLightSet(int* preset)
 /* ADDRESS: GOLDDE 0x0040e670 */
 int ecmd_SetFogSet(int* a, int* b, int* pct)
 {
-	d3_InterpolateSceneFog(*a, *b, MAX(MIN(*pct * 0.01f, 1.0f), 0.0f));
+	d3_SetFogSet(*a, *b, MAX(MIN(*pct * 0.01f, 1.0f), 0.0f));
 	return 1;
 }
 
@@ -1257,11 +1256,11 @@ int ObjectFlight(
 		);
 		return 0;
 	}
-	waypoint_objects[0] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_1);
-	waypoint_objects[1] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_2);
-	waypoint_objects[2] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_3);
-	waypoint_objects[3] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_4);
-	waypoint_objects[4] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_5);
+	waypoint_objects[0] = (int) d3_FindObject(0, 0x140, 0, (char*) *waypoint_name_1);
+	waypoint_objects[1] = (int) d3_FindObject(0, 0x140, 0, (char*) *waypoint_name_2);
+	waypoint_objects[2] = (int) d3_FindObject(0, 0x140, 0, (char*) *waypoint_name_3);
+	waypoint_objects[3] = (int) d3_FindObject(0, 0x140, 0, (char*) *waypoint_name_4);
+	waypoint_objects[4] = (int) d3_FindObject(0, 0x140, 0, (char*) *waypoint_name_5);
 	for (waypoint_index = 0; waypoint_index < 5; waypoint_index++) {
 		if (waypoint_objects[waypoint_index] != 0) {
 			waypoint_count++;
@@ -1288,7 +1287,7 @@ int ZoomOnObject(int* duration, int* object_name)
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(int*) (evt_CurrentScript + 0xc60) = (int) ZoomOnObject;
 	}
-	handle = (int) d3_FindSceneObject(0, 0x160, 0, (char*) *object_name);
+	handle = (int) d3_FindObject(0, 0x160, 0, (char*) *object_name);
 	if (handle != 0) {
 		d3t_ZoomOnObject(handle, *duration / 17);
 	}

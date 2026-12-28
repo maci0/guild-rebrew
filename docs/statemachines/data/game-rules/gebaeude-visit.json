@@ -191,7 +191,7 @@
         "gm_ff_Objekt",
         "init_LoadObjektScene",
         "d3_DeflateUniverse",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_InflateUniverse",
         "ch_PreloadBuildingMotions",
         "d3_UpdateBuildingView",
@@ -255,7 +255,7 @@
         "sv_ResetSelectionState",
         "sv_ClearObjectSelection",
         "d3snd_FreeObjectSoundBanks",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_ResetWorldSceneState",
         "sb_PlayByName"
       ],

@@ -586,7 +586,7 @@
         "reports++"
       ],
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "cm_SendCutCommand55",
         "cm_SendUpdateCutsceneEntitySlot"
       ],

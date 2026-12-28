@@ -26,7 +26,7 @@ and `src/*.h` holds cross-cutting declaration headers.
 | `DieGildeAddOn/windows/` | 17 | In-game dialogs and UI windows (inferred folder) |
 | `DieGildeAddOn/world/` | 2 | World physics and weather (inferred folder) |
 | `DieGildeAddOnServer/` | 1 | Server entry and shared declarations |
-| `Units/` | 70 | Engine units: attested (`basic_io/`, `character/`, `controls/`, `d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `sfx/`, `vfs/`) and organized unit directories (`a_util/`, `bmp/`, `cmd/`, `config/`, `d8_vesa/`, `evt/`, `movie/`, `path/`, `script/`, `text/`, `timer/`, `trace/`, `util/`) |
+| `Units/` | 70 | Engine units: attested (`basic_io/`, `character/`, `controls/`, `d2.v1/`, `d3/`, `d3_sound/`, `d3_tools/`, `dd_vesa/`, `Error/`, `m_alloc/`, `Msx/`, `net/`, `pathfind/`, `script/`, `sfx/`, `timebase/`, `vfs/`) and organized unit directories (`a_util/`, `bmp/`, `cmd/`, `config/`, `d8_vesa/`, `evt/`, `movie/`, `text/`, `trace/`, `util/`) |
 
 Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide

@@ -757,7 +757,7 @@ int gm_GetBuildingTechEffect(int building, int kind, int flag);
 int io_sprintf(char* buf, int id, ...);
 void he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, int extra);
 void gm_ResolveHeadSetIcons(HEAD_SET* hs);
-int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int* matchName);
+int d3_FindObject(int rootObj, int flags, int matchPtr, int* matchName);
 
 /* --- gm_PushCityHistorySample.c --- */
 typedef struct {
@@ -3368,7 +3368,7 @@ HEAD_SET* gm_PickRandomWorkerHeadSet(void)
 }
 
 /* --- d3_UpdateEntityTextureVariant.c --- */
-extern char SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
+extern char d3_SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
 
 /* ADDRESS: GOLDTL 0x004fdcf0 */
 /* ADDRESS: GOLDDETL 0x004e9770 */
@@ -3415,7 +3415,7 @@ void d3_UpdateEntityTextureVariant(int* entityRecord)
 		sceneObject[0x23a] = variantIndex;
 	}
 	if (ch_RenderSceneId == *(int*) (sceneObject + 0x2c)) {
-		SelectTextureSet(sceneContext, textureResource, variantIndex, 1);
+		d3_SelectTextureSet(sceneContext, textureResource, variantIndex, 1);
 	}
 }
 
@@ -3789,9 +3789,9 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 	if (sceneCtx < 0) {
 		return 0;
 	}
-	d3_SelectSceneContext(sceneCtx, 1);
+	d3_SelectUniverse(sceneCtx, 1);
 	if (dummyName != 0) {
-		dummy_or_head_set = d3_FindSceneObject(parentObj, 0x100, 0, dummyName);
+		dummy_or_head_set = d3_FindObject(parentObj, 0x100, 0, dummyName);
 		if (dummy_or_head_set != 0) {
 			found = 1;
 		}
@@ -3826,7 +3826,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 			}
 		}
 	}
-	d3_SelectSceneContext(savedContext, 1);
+	d3_SelectUniverse(savedContext, 1);
 	return *(int*) (entity + 0x184);
 }
 
@@ -3877,7 +3877,7 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 	if (h < 0) {
 		return 0;
 	}
-	d3_SelectSceneContext(h, 1);
+	d3_SelectUniverse(h, 1);
 	if (q != 0) {
 		m = ch_GetPossibleEntryDummy();
 		if (m != 0) {
@@ -3893,7 +3893,7 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 	if (o->character_instance.p != 0) {
 		ch_AniPreload(o->character_instance.p, 1, "bewegung/gehen");
 	}
-	d3_SelectSceneContext(old, 1);
+	d3_SelectUniverse(old, 1);
 	if (o->character_instance.p == 0) {
 		return 0;
 	}

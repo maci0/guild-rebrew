@@ -7235,7 +7235,7 @@
   {
     "va": 4484624,
     "size": 280,
-    "name": "fcn.00446e10",
+    "name": "d3_CreateObject",
     "extent_history": [
       {
         "old_size": 288,
@@ -7249,7 +7249,7 @@
   {
     "va": 4484912,
     "size": 601,
-    "name": "fcn.00446f30",
+    "name": "d3_SelectTextureSet",
     "extent_history": [
       {
         "old_size": 608,
@@ -7263,7 +7263,7 @@
   {
     "va": 4485520,
     "size": 32,
-    "name": "fcn.00447190"
+    "name": "d3_KillObject"
   },
   {
     "va": 4485552,
@@ -7273,17 +7273,17 @@
   {
     "va": 4485728,
     "size": 160,
-    "name": "fcn.00447260"
+    "name": "SetTreeVisibleHelper"
   },
   {
     "va": 4485888,
     "size": 64,
-    "name": "fcn.00447300"
+    "name": "d3_SetObjectTreeVisible"
   },
   {
     "va": 4485952,
     "size": 163,
-    "name": "fcn.00447340",
+    "name": "d3_ReplaceObject",
     "extent_history": [
       {
         "old_size": 176,
@@ -7297,12 +7297,12 @@
   {
     "va": 4486128,
     "size": 502,
-    "name": "fcn.004473f0"
+    "name": "d3_KickScene"
   },
   {
     "va": 4486640,
     "size": 514,
-    "name": "fcn.004475f0",
+    "name": "d3_InitUniverse",
     "extent_history": [
       {
         "old_size": 528,
@@ -7316,17 +7316,17 @@
   {
     "va": 4487168,
     "size": 86,
-    "name": "fcn.00447800"
+    "name": "PrecacheTextureEnumHelper"
   },
   {
     "va": 4487264,
     "size": 113,
-    "name": "fcn.00447860"
+    "name": "d3_PrecacheTextures"
   },
   {
     "va": 4487392,
     "size": 1400,
-    "name": "fcn.004478e0",
+    "name": "d3_SelectUniverse",
     "extent_history": [
       {
         "old_size": 1408,
@@ -7340,7 +7340,7 @@
   {
     "va": 4488800,
     "size": 264,
-    "name": "fcn.00447e60",
+    "name": "d3_DeleteUniverse",
     "extent_history": [
       {
         "old_size": 272,
@@ -7359,7 +7359,7 @@
   {
     "va": 4489168,
     "size": 516,
-    "name": "fcn.00447fd0",
+    "name": "d3_MoveObject2Universe",
     "extent_history": [
       {
         "old_size": 528,
@@ -7373,12 +7373,12 @@
   {
     "va": 4489696,
     "size": 18,
-    "name": "fcn.004481e0"
+    "name": "d3_DoneTransparency"
   },
   {
     "va": 4489728,
     "size": 102,
-    "name": "fcn.00448200",
+    "name": "d3_InitTransparency",
     "extent_history": [
       {
         "old_size": 112,
@@ -7392,7 +7392,7 @@
   {
     "va": 4489840,
     "size": 711,
-    "name": "fcn.00448270",
+    "name": "d3_Transparency",
     "extent_history": [
       {
         "old_size": 720,
@@ -7406,17 +7406,17 @@
   {
     "va": 4490560,
     "size": 240,
-    "name": "fcn.00448540"
+    "name": "GetObjectDistanceHelper"
   },
   {
     "va": 4490800,
     "size": 164,
-    "name": "fcn.00448630"
+    "name": "d3_GetObject"
   },
   {
     "va": 4490976,
     "size": 547,
-    "name": "fcn.004486e0",
+    "name": "d3_GetRect",
     "extent_history": [
       {
         "old_size": 560,
@@ -7430,12 +7430,12 @@
   {
     "va": 4491536,
     "size": 310,
-    "name": "fcn.00448910"
+    "name": "d3_temp_init"
   },
   {
     "va": 4491856,
     "size": 110,
-    "name": "fcn.00448a50",
+    "name": "d3_Update",
     "extent_history": [
       {
         "old_size": 112,
@@ -7449,12 +7449,12 @@
   {
     "va": 4491968,
     "size": 347,
-    "name": "fcn.00448ac0"
+    "name": "d3_GetYRotationAngle"
   },
   {
     "va": 4492320,
     "size": 573,
-    "name": "fcn.00448c20",
+    "name": "FindTextureBBox",
     "extent_history": [
       {
         "old_size": 576,
@@ -7468,7 +7468,7 @@
   {
     "va": 4492896,
     "size": 1923,
-    "name": "fcn.00448e60",
+    "name": "d3_GetTextureCoords",
     "extent_history": [
       {
         "old_size": 1936,
@@ -7482,12 +7482,12 @@
   {
     "va": 4494832,
     "size": 156,
-    "name": "fcn.004495f0"
+    "name": "FindObjHelper"
   },
   {
     "va": 4494992,
     "size": 127,
-    "name": "fcn.00449690",
+    "name": "d3_FindObject",
     "extent_history": [
       {
         "old_size": 224,
@@ -7501,7 +7501,7 @@
   {
     "va": 4495120,
     "size": 81,
-    "name": "fcn.00449710",
+    "name": "FindObjHelperInSensitive",
     "extent_history": [
       {
         "old_size": null,
@@ -7515,22 +7515,22 @@
   {
     "va": 4495216,
     "size": 128,
-    "name": "fcn.00449770"
+    "name": "d3_FindObjectInSensitive"
   },
   {
     "va": 4495344,
     "size": 304,
-    "name": "fcn.004497f0"
+    "name": "d3_Object2World"
   },
   {
     "va": 4495648,
     "size": 64,
-    "name": "fcn.00449920"
+    "name": "d3_MoveObject2World"
   },
   {
     "va": 4495712,
     "size": 446,
-    "name": "fcn.00449960",
+    "name": "d3_MoveObject2Object",
     "extent_history": [
       {
         "old_size": 448,
@@ -7544,7 +7544,7 @@
   {
     "va": 4496160,
     "size": 599,
-    "name": "fcn.00449b20",
+    "name": "d3_SetObjectLightSet",
     "extent_history": [
       {
         "old_size": 608,
@@ -7558,17 +7558,17 @@
   {
     "va": 4496768,
     "size": 25,
-    "name": "fcn.00449d80"
+    "name": "SetPLightScaleHelper"
   },
   {
     "va": 4496800,
     "size": 57,
-    "name": "fcn.00449da0"
+    "name": "SetLightSetHelper"
   },
   {
     "va": 4496864,
     "size": 898,
-    "name": "fcn.00449de0",
+    "name": "d3_SetLightSet",
     "extent_history": [
       {
         "old_size": 912,
@@ -7582,7 +7582,7 @@
   {
     "va": 4497776,
     "size": 336,
-    "name": "fcn.0044a170"
+    "name": "d3_SetFogSet"
   },
   {
     "va": 4498112,
@@ -7592,7 +7592,7 @@
   {
     "va": 4499312,
     "size": 612,
-    "name": "fcn.0044a770"
+    "name": "wr_floor"
   },
   {
     "va": 4499936,
@@ -7630,7 +7630,7 @@
   {
     "va": 4503840,
     "size": 1330,
-    "name": "fcn.0044b920",
+    "name": "rd_floor",
     "extent_history": [
       {
         "old_size": 1344,
@@ -7658,7 +7658,7 @@
   {
     "va": 4506608,
     "size": 288,
-    "name": "fcn.0044c3f0"
+    "name": "d3_LoadObjectGroup"
   },
   {
     "va": 4506896,

@@ -97,7 +97,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "init_EnsureObjektSceneContext",
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "evt_OpenScript",
         "evt_RunScriptWithCommandline"
       ],

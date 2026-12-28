@@ -86,7 +86,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_LoadObjectFile loaded the preview group."
+      "doc": "d3_LoadObjectGroup loaded the preview group."
     },
     {
       "name": "clicked",
@@ -264,7 +264,7 @@
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
         "plt_FindPlantInfo",
-        "d3_LoadObjectFile"
+        "d3_LoadObjectGroup"
       ],
       "doc": "Hides the info panel, builds one radio button per plant type and loads the first preview in the first loop pass.",
       "src": "0x005c543e"
@@ -407,8 +407,8 @@
       "calls": [
         "d2_SelectRadioGroup",
         "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c583e",
       "doc": "The next plant of the list is selected and its preview model replaces the old one."
@@ -425,8 +425,8 @@
       "calls": [
         "d2_SelectRadioGroup",
         "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c583e",
       "doc": "The next plant of the list is selected and its preview model replaces the old one."
@@ -443,8 +443,8 @@
       "calls": [
         "d2_SelectRadioGroup",
         "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c583e",
       "doc": "The previous plant of the list is selected and its preview model replaces the old one."
@@ -461,8 +461,8 @@
       "calls": [
         "d2_SelectRadioGroup",
         "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c583e",
       "doc": "The previous plant of the list is selected and its preview model replaces the old one."
@@ -478,8 +478,8 @@
       ],
       "calls": [
         "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c57ef",
       "doc": "The clicked plant is selected and its preview model replaces the old one."
@@ -495,8 +495,8 @@
       ],
       "calls": [
         "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c57ef",
       "doc": "The clicked plant is selected and its preview model replaces the old one."
@@ -511,7 +511,7 @@
       ],
       "calls": [
         "main_RunFrameLoop",
-        "d3_DestroyObject",
+        "d3_KillObject",
         "d2_ClearRadioGroup",
         "d2_SetFormVisibility",
         "d2_DestroyForm"
@@ -529,7 +529,7 @@
       ],
       "calls": [
         "main_RunFrameLoop",
-        "d3_DestroyObject",
+        "d3_KillObject",
         "d2_ClearRadioGroup",
         "d2_SetFormVisibility",
         "d2_DestroyForm"

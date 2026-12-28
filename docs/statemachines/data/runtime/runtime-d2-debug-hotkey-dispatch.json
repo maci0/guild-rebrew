@@ -346,7 +346,7 @@
         "action = 11"
       ],
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "L destroys the 3D object of the selected building, so the building vanishes from the scene.",
       "src": "0x0053638d"

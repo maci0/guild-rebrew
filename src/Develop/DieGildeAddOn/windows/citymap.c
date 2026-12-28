@@ -121,7 +121,7 @@ unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
 void d3r_World(char*, float*, float*);
 void d2_PositionControl(D2_GUI_COORD, D2_GUI_COORD, int);
-void d3_SelectSceneContext(int, int);
+void d3_SelectUniverse(int, int);
 extern int d2_CityMapPreviewSurface;
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
@@ -483,7 +483,7 @@ void d2_BuildCityScrollMap(char* town)
 
 	if (g_town_flags(town) & 4) {
 		mode = d3_CurrentContextIndex;
-		d3_SelectSceneContext(0, 1);
+		d3_SelectUniverse(0, 1);
 		d2_CurrentWindowId = g_town_dir(town);
 		d2_CurrentWindow = CITY_WINDOW(d2_CurrentWindowId);
 		for (i = 0; i < 0x10; i++) {
@@ -491,7 +491,7 @@ void d2_BuildCityScrollMap(char* town)
 		}
 		tab = (int*) (town + 0x26dc);
 		for (i = 0; i < 8; i++) {
-			obj = d3_FindSceneObject(0, 0x100, 0, g_AmbushLocationNames[i]);
+			obj = d3_FindObject(0, 0x100, 0, g_AmbushLocationNames[i]);
 			if (obj != 0) {
 				d3r_World(obj, (float*) (obj + 0x4c), pos);
 				d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
@@ -509,7 +509,7 @@ void d2_BuildCityScrollMap(char* town)
 				tab++;
 			}
 		}
-		d3_SelectSceneContext(mode, 1);
+		d3_SelectUniverse(mode, 1);
 	}
 
 	if (g_town_flags(town) & 8) {

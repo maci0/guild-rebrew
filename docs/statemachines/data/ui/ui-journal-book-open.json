@@ -196,7 +196,7 @@
       "guard": "createInstance",
       "calls": [
         "d3_SetObjectVisible",
-        "d3_CreateSceneModelObject"
+        "d3_CreateObject"
       ],
       "doc": "Hide the scene object, keep it in +0x04, and create a model object from its model (+0x1fc), position (+0x4c) and rotation (+0x84). Bit 0x08 of the object's byte +0x215 is cleared.",
       "src": "sv_OpenBook:22"

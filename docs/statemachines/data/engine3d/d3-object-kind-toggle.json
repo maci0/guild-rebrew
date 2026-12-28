@@ -15,13 +15,13 @@
       "basis": "source"
     },
     {
-      "function": "d3_SetSubObjectVisibleCallback",
+      "function": "SetTreeVisibleHelper",
       "module": "GOLDDETL",
       "va": "0x0043b100",
       "basis": "source"
     },
     {
-      "function": "d3_SetSubtreeVisible",
+      "function": "d3_SetObjectTreeVisible",
       "module": "GOLDDETL",
       "va": "0x0043b1a0",
       "basis": "source"
@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "1 for d3_SetObjectVisible on one object, 0 for d3_SetSubObjectVisibleCallback during a d3_SetSubtreeVisible walk. Only the single-object path relights for a saved kind 6."
+      "doc": "1 for d3_SetObjectVisible on one object, 0 for SetTreeVisibleHelper during a d3_SetObjectTreeVisible walk. Only the single-object path relights for a saved kind 6."
     },
     {
       "name": "name_r",
@@ -188,7 +188,7 @@
     }
   ],
   "notes": [
-    "d3_SetSubtreeVisible applies d3_SetSubObjectVisibleCallback to every object below the given node with visit mask 0x3ff (d3_SetSubtreeVisible:4).",
+    "d3_SetObjectTreeVisible applies SetTreeVisibleHelper to every object below the given node with visit mask 0x3ff (d3_SetObjectTreeVisible:4).",
     "d3_ToggleObjectHighlightCallback is the GOLD callback of d3_SetHighlightMode; the GOLDTL and GOLDDETL counterpart is d3_ToggleObjectHighlightCallback (GOLDTL 0x0043ac80), the same toggle without the d3l_FreeRandomData call (see d3-object-highlight-mode).",
     "The '!' prefix is stripped on show but never added on hide in these functions; where it is added was not traced."
   ],

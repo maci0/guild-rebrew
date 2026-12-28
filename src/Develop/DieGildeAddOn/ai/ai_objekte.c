@@ -179,7 +179,7 @@ void d3_GetObjectWorldPosition(char* a, int b);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
 void err_Inform(const char*);
-int d3_SelectSceneContext(int, int);
+int d3_SelectUniverse(int, int);
 int d3r_World(char*, char*, void*);
 int amt_RequestSetAmtInst(unsigned char, char*, char*, int, int);
 void amt_NotifyOfficeAppointed(void*, unsigned int);
@@ -1038,7 +1038,7 @@ char* amt_FindBauplatz(char* u, int key)
 	int cnt;
 
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	if (lc_GetBauplatzPrefix(key, text) != 0) {
 		memset(list, 0, sizeof(list));
 		n = d3_CollectUnusedSceneObjects(text, list);
@@ -1062,7 +1062,7 @@ char* amt_FindBauplatz(char* u, int key)
 						}
 					}
 				}
-				d3_SelectSceneContext(saved, 1);
+				d3_SelectUniverse(saved, 1);
 				return found;
 			}
 			if (gm_MarketEntity != 0 && *(char**) (gm_MarketEntity + 0x61) != 0) {
@@ -1084,21 +1084,21 @@ char* amt_FindBauplatz(char* u, int key)
 						}
 					}
 				}
-				d3_SelectSceneContext(saved, 1);
+				d3_SelectUniverse(saved, 1);
 				return found;
 			}
 			cnt = n;
 			i = gm_RandomMod(n);
 			do {
 				if (list[i] != 0) {
-					d3_SelectSceneContext(saved, 1);
+					d3_SelectUniverse(saved, 1);
 					return list[i];
 				}
 				i = (i + 1) % n;
 			} while (--cnt != 0);
 		}
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return 0;
 }
 
@@ -1944,12 +1944,12 @@ int gm_GetCannonShotEndpoints(char* a, float* pa, char* b, float* pb)
 	if (!a || !b || !*(char**) (a + 0x61) || !*(char**) (b + 0x61) || a == b) {
 		return -1;
 	}
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	d3r_World(*(char**) (a + 0x61), *(char**) (a + 0x61) + 0x4c, pa);
 	d3_ComputeObjectWorldBounds(&v.n[0], &v.m[0], *(char**) (a + 0x61));
 	pa[1] += (v.m[1] - v.n[1]) * 0.8f;
 	d3r_World(*(char**) (b + 0x61), *(char**) (b + 0x61) + 0x4c, pb);
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	return 0;
 }
 

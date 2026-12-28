@@ -191,7 +191,7 @@
       "from": "c-load",
       "to": "browsing",
       "calls": [
-        "d3_CreateSceneModelObject",
+        "d3_CreateObject",
         "d3t_StartAnimation",
         "cut_PlayEventScript",
         "cut_WaitForScript",

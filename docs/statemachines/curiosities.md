@@ -236,7 +236,7 @@ Machine: [Meisterpruefung training notice (action 0x25)](machines/actions/action
 
 A cannonball that leaves the map clears just its own hit ID before passing the shared hit buffer to the cannon window. The window copies the full record, including other fields left over from earlier updates.
 
-Machine: [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) · Evidence: `GOLDTL 0x004efde0`, `GOLDTL 0x00586bd0`, `d3_UpdateCannonProjectiles:88`, `d2_OnKanoneSlotUpdate:9` · Basis: byte-verified C source
+Machine: [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) · Evidence: `GOLDTL 0x004efde0`, `GOLDTL 0x00586bd0`, `d3_UpdateCannonProjectiles:84`, `d2_OnKanoneSlotUpdate:9` · Basis: byte-verified C source
 
 ### Crime severity can boost an AI action's score
 

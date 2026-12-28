@@ -40,7 +40,7 @@
       "ecmd_SetAngle"
     ],
     "verdict": "stateless",
-    "reason": "Six script commands (SetAngle, MoveObject, RotateObject, the two relative variants, ReplaceObject) that write an object's rotation or hand absolute or relative targets to d3t_SetObjectDirect or d3_ReplaceObjectModel, logging an error for a missing object."
+    "reason": "Six script commands (SetAngle, MoveObject, RotateObject, the two relative variants, ReplaceObject) that write an object's rotation or hand absolute or relative targets to d3t_SetObjectDirect or d3_ReplaceObject, logging an error for a missing object."
   },
   {
     "functions": ["CallUserFunction", "CallUserFunctionExtended", "ecmd_KillAllLocalScripts"],
