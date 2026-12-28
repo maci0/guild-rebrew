@@ -155,7 +155,7 @@ EVT_COMMAND* evt_FindCommand(const char* name);
 int evt_ExitFunction(EVT_SCRIPT* s);
 
 /* The variables of this unit, in native order. */
-char evt_ScriptPath[256] = "x:\\engine\\gfx\\scripts\\";
+char evt_Path[256] = "x:\\engine\\gfx\\scripts\\";
 int evt_ActiveContextId = -1;
 int evt_NextScriptId = 1;
 int evt_LastGfxScriptId = -1;
@@ -949,7 +949,7 @@ EVT_SCRIPT* evt_LoadScript(char* name)
 	sc->anzahl_funktionen = 0;
 	sc->frame = 0;
 	strcpy(sc->skript_text_basis, out);
-	strcpy(sc->name, name + strlen(evt_ScriptPath));
+	strcpy(sc->name, name + strlen(evt_Path));
 	memset(sc->frames, 0, sizeof(sc->frames));
 	if (tmp != 0) {
 		m_free_debug(tmp);
@@ -973,7 +973,7 @@ EVT_SCRIPT* evt_OpenScript(const char* name)
 {
 	char path[0x100];
 
-	sprintf(path, "%s%s", evt_ScriptPath, name);
+	sprintf(path, "%s%s", evt_Path, name);
 	return evt_LoadScript(path);
 }
 

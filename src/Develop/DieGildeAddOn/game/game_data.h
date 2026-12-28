@@ -1270,7 +1270,7 @@ extern int* evt_CommandLineArgs;
 extern int evt_LastTokenKind;
 extern int evt_NextScriptId;
 extern int evt_ScriptErrorCount;
-extern char evt_ScriptPath[];
+extern char evt_Path[];
 extern int evt_ShopIntroScriptId;
 extern int evt_SoundVarHS;
 extern int evt_SoundVarM1;

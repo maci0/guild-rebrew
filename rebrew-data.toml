@@ -46530,11 +46530,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006790c8"]
 type = "char[256]"
-name = "evt_ScriptPath"
+name = "evt_Path"
 size = 256
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T16:34:14+00:00"
 file = "src/Develop/Units/script/script.c"
 storage_kind = "object"
 status = "EXACT"
@@ -62588,11 +62588,11 @@ definition_hash = "a11edb88b355007f08a1950a57c7c53be2c147e2089f7b0d50ef91d61e70f
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f8330"]
 type = "char[256]"
-name = "evt_ScriptPath"
+name = "evt_Path"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:30:05+00:00"
 file = "src/Develop/Units/script/script.c"
 storage_kind = "object"
 
@@ -73462,11 +73462,11 @@ updated_at = "2026-12-03T15:56:45+00:00"
 
 ["GOLDDETL.0x00623df0"]
 type = "char[256]"
-name = "evt_ScriptPath"
+name = "evt_Path"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:30:05+00:00"
 file = "src/Develop/Units/script/script.c"
 storage_kind = "object"
 
@@ -176686,12 +176686,12 @@ storage_kind = "literal"
 link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLDDE.0x005f8330"]
-name = "evt_ScriptPath"
+name = "evt_Path"
 type = "char[256]"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:30:05+00:00"
 file = "src/Develop/Units/script/script.c"
 storage_kind = "object"
 

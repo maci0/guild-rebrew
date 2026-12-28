@@ -1422,7 +1422,7 @@ int main_CreateGameWindowAndDevice(int mode)
 			strcpy(d3_AnimDir, "animations/");
 			d3_InitObjectDir((int) "objects/");
 			strcpy(d3_GroupsPath, "groups/");
-			strcpy(evt_ScriptPath, "scripts/");
+			strcpy(evt_Path, "scripts/");
 			sprintf(d2_FormsPath, "forms\\");
 			d3_ApplyGraphicsOptions();
 			sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
@@ -1561,7 +1561,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	strcpy(d3_AnimDir, "animations/");
 	d3_SetObjectBasePath((int) "objects/");
 	strcpy(d3_GroupsPath, "groups/");
-	strcpy(evt_ScriptPath, "scripts/");
+	strcpy(evt_Path, "scripts/");
 	sprintf(d2_FormsPath, "forms\\");
 	d3_ApplyGraphicsOptions();
 	sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);

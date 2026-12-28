@@ -6574,7 +6574,7 @@ void he_RunErnten(char* harvest_action)
 							)[(unsigned char) building->type.c];
 
 							sprintf(erm, "Ernten_start_%s", plantInfo + 2);
-							sprintf(path, "%slocations/%s/%s_%s.esc", evt_ScriptPath, ent + 1, erm, ent + 1);
+							sprintf(path, "%slocations/%s/%s_%s.esc", evt_Path, ent + 1, erm, ent + 1);
 							if (vfs_TFindFileAndDir(path, vfs_RootDir, (VFS_DIR**) &found)) {
 								EVT_SCRIPT_RECORD* script = evt_LoadScript(path);
 
@@ -6630,7 +6630,7 @@ void he_RunErnten(char* harvest_action)
 							)[(unsigned char) building->type.c];
 
 							sprintf(erm, "Ernten_end_%s", plantInfo + 2);
-							sprintf(path, "%slocations/%s/%s_%s.esc", evt_ScriptPath, ent + 1, erm, ent + 1);
+							sprintf(path, "%slocations/%s/%s_%s.esc", evt_Path, ent + 1, erm, ent + 1);
 							if (vfs_TFindFileAndDir(path, vfs_RootDir, (VFS_DIR**) &found)) {
 								EVT_SCRIPT_RECORD* script = evt_LoadScript(path);
 

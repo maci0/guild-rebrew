@@ -4738,7 +4738,7 @@ found:
 			sprintf(
 				path,
 				"%slocations\\%s\\Einkauf_%s.esc",
-				evt_ScriptPath,
+				evt_Path,
 				owner_prototype_or_script,
 				owner_prototype_or_script
 			);
@@ -4748,7 +4748,7 @@ found:
 			sprintf(
 				path,
 				"%slocations\\%s\\Einkauf_%s.esc",
-				evt_ScriptPath,
+				evt_Path,
 				owner_prototype_or_script,
 				owner_prototype_or_script
 			);
