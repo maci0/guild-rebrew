@@ -295,9 +295,22 @@ Gold's `d3_io_b:` allocation tags support the current unit name. The six
 dispatch tables retain tag order and child counts in all four Gold clients.
 `LoadBF` passes seven root entries to `LoadBFHelper` in both base and Gold.
 Use those Gold entries for the extent of `bgftable`.
-Gold material-index and version tags share skip helpers in some editions.
-Mesh completion has edition-specific callbacks. Keep those identities tied
-to the later behavior.
+`BFGetHeader` and `BFGetTimeIndex` retain their root and mesh table
+entries. English Gold T&L has dedicated `BFGetVersion` and `BFDoneMesh`
+handlers. The other clients retain their shared DWORD skip for version
+and material index and their shared binary and text mesh completion.
+
+### Bitmap and VFS
+
+Base bitmap header reads, palette conversion and BGR row writes identify
+the routines in Gold's `Units/bmp/bmp.c`. The octree quantizer remains in
+`Units/dd_vesa/dd_vesa_octree.c`. German Gold T&L uses its existing D3DX
+screenshot writer.
+
+Base v1.01 records `vfs_Init_` at `0x0044b7e0`. Its operand at
+`0x0044b81f` points to the lowercase `vfs_init: root` diagnostic.
+Gold DirectDraw uses the same literal at `0x005f9234`, and Gold T&L
+uses it at `0x0067a090` in English and `0x00624cf4` in German.
 
 ### DirectDraw mirrors
 

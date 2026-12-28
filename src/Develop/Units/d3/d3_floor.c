@@ -4661,7 +4661,7 @@ int d3fl_LoadTexture(char* floor, char* name, int slot)
 			resolved = d3_ResolveTexturePath(path);
 			if (resolved != 0) {
 				*(char**) (floor + 0x30 + idx * 4 + i * 32) = m_alloc(0x4000, "d3_fl:fltx_SourceData");
-				vfs_LoadBmpBuffer(resolved, *(char**) (floor + 0x30 + idx * 4 + i * 32), 0, 0x11);
+				bmp_GetData(resolved, *(char**) (floor + 0x30 + idx * 4 + i * 32), 0, 0x11);
 			}
 			else {
 				strcat(path, " not found (FloorTexture)!");
@@ -4717,7 +4717,7 @@ void d3fl_ReloadTextures(char* floor)
 			if (resolved != 0) {
 				pixels = *(char**) (floor + 0x30 + slot * 4 + level * 32);
 				if (pixels != 0) {
-					vfs_LoadBmpBuffer(resolved, pixels, 0, 0x11);
+					bmp_GetData(resolved, pixels, 0, 0x11);
 				}
 			}
 		}
@@ -4799,10 +4799,10 @@ int* d3fl_Create(D3_FLOOR_SPEC* floorSpec)
 		} while (path[i++]);
 		strcat(path, (char*) floorSpec->height_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
+		if (bmp_GetSize(path, &width, &height, 0) && width == height) {
 			floor->heightGridSide.s32 = width;
 			floor->heightMap.up = (unsigned char*) m_alloc(width * width, "d3_fl:Height");
-			vfs_LoadBmpBuffer(path, (char*) floor->heightMap.up, 0, 5);
+			bmp_GetData(path, (char*) floor->heightMap.up, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open HeightMap-File %s or HeightMap has wrong size!!!", path);
@@ -4829,10 +4829,10 @@ int* d3fl_Create(D3_FLOOR_SPEC* floorSpec)
 			} while (prefix[i++]);
 			strcat(path, (char*) floorSpec->height_map_basename);
 			strcat(path, "_w.bmp");
-			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
+			if (bmp_GetSize(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
 				floor->waterHeightMap.up = (unsigned char*)
 					m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(height)");
-				vfs_LoadBmpBuffer(path, (char*) floor->waterHeightMap.up, 0, 5);
+				bmp_GetData(path, (char*) floor->waterHeightMap.up, 0, 5);
 			}
 			else {
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
@@ -4864,10 +4864,10 @@ int* d3fl_Create(D3_FLOOR_SPEC* floorSpec)
 		} while (prefix[i++]);
 		strcat(path, (char*) floorSpec->texture_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
+		if (bmp_GetSize(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
 			floor->textureMap =
 				(unsigned char*) m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Texture");
-			vfs_LoadBmpBuffer(path, (char*) floor->textureMap, 0, 5);
+			bmp_GetData(path, (char*) floor->textureMap, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);
@@ -5487,11 +5487,11 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		}
 		strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
+		if (bmp_GetSize(path, &width, &height, 0) && width == height) {
 			*floor_patch = width;
 			dst = m_alloc(width * width, "d3_fl:Height");
 			floor_patch[4] = (int) dst;
-			vfs_LoadBmpBuffer(path, dst, 0, 5);
+			bmp_GetData(path, dst, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open HeightMap-File %s or HeightMap has wrong size!!!", path);
@@ -5515,10 +5515,10 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 			}
 			strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
 			strcat(path, "_w.bmp");
-			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
+			if (bmp_GetSize(path, &width, &height, 0) && width == height && width == *floor_patch) {
 				dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
 				floor_patch[6] = (int) dst;
-				vfs_LoadBmpBuffer(path, dst, 0, 5);
+				bmp_GetData(path, dst, 0, 5);
 			}
 			else {
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
@@ -5547,10 +5547,10 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		}
 		strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
+		if (bmp_GetSize(path, &width, &height, 0) && width == height && width == *floor_patch) {
 			dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
 			floor_patch[5] = (int) dst;
-			vfs_LoadBmpBuffer(path, dst, 0, 5);
+			bmp_GetData(path, dst, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);

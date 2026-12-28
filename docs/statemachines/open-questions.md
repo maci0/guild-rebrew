@@ -3432,7 +3432,7 @@ instruction, and edition differences.
 
 ### [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md)
 
-- The handler roles for token 0x28 come from the native tables of the English T&L client, which pair 0x28 (at 0x0067b720 and 0x0067b7c8) with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (d3_FinalizeBinMeshSection).
+- The handler roles for token 0x28 come from the native tables of the English T&L client, which pair 0x28 (at 0x0067b720 and 0x0067b7c8) with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (BFDoneMesh).
 - The value 0x27 doubles as the end token and as the not-found result of GetBFTagID.
 - The caller must raise d3_BinaryChunkDepth before the outermost call; that code is not covered by this machine.
 
@@ -4295,7 +4295,7 @@ instruction, and edition differences.
 ### [Text model block parser](machines/engine3d/d3-text-block-parser.md)
 
 - The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock:41. A truncated file inside an unknown block therefore crashes instead of ending the parse.
-- d3_FinalizeMeshSection (0x0044d550) has the same body as d3_FinalizeBinMeshSection. It is the *DONE* handler (entry 1) of the 7 entry text mesh table at 0x0067b370 (*INIT* with no handler, *DONE*, TIME_INDEX, NUM_VERTICES and the others), which the MESH keyword entry at 0x0067b3f4 names as its sub table. The parser calls it when the MESH block's closing brace is read.
+- d3_FinalizeMeshSection (0x0044d550) has the same body as BFDoneMesh. It is the *DONE* handler (entry 1) of the 7 entry text mesh table at 0x0067b370 (*INIT* with no handler, *DONE*, TIME_INDEX, NUM_VERTICES and the others), which the MESH keyword entry at 0x0067b3f4 names as its sub table. The parser calls it when the MESH block's closing brace is read.
 - d3_ParseTextBlock has only a GOLDTL address.
 
 ### [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md)
@@ -5812,12 +5812,12 @@ instruction, and edition differences.
 ### [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md)
 
 - The branches of vfs_IAddFile were checked in the native code: lookup call 0x0042e76d, sorted insert 0x0042e862, first entry of an empty table 0x0042e9a4, pending list walk 0x0042ea5c, pool allocations 0x0042eaa0 and 0x0042eca0.
-- The sort uses vfs_ISortCompareI when the flag given to vfs_init is nonzero and vfs_ISortCompare otherwise (vfs_ISortFiles:36).
+- The sort uses vfs_ISortCompareI when the flag given to vfs_Init is nonzero and vfs_ISortCompare otherwise (vfs_ISortFiles:36).
 - The collision text is only logged in SERVER builds. The client formats it and drops it.
 
 ### [Engine runtime bring-up and teardown](machines/runtime/runtime-engine-lifecycle.md)
 
-- main_InitRuntime ignores the return values of tr_startup, vfs_init and tb_Open.
+- main_InitRuntime ignores the return values of tr_startup, vfs_Init and tb_Open.
 - main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_done_debug and err_Close only (main_CreateGameWindowAndDevice:90). See runtime-display-setup.
 - The files main_InitRuntime and main_ShutdownClientSubsystems sit under Units/m_alloc and Units/vfs because of their address, they are client start code.
 
@@ -6050,8 +6050,8 @@ instruction, and edition differences.
 
 ### [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md)
 
-- vfs_init has no guard against a second call. It would replace the root pointer without freeing the old tree.
-- The SERVER builds name the same pools vfs_ItemPool and vfs_StreamPool and log "vfs_init(): enter" style lines through err_DoLog. The client build compiles the log macro to nothing.
+- vfs_Init has no guard against a second call. It would replace the root pointer without freeing the old tree.
+- The SERVER builds name the same pools vfs_ItemPool and vfs_StreamPool and log "vfs_Init(): enter" style lines through err_DoLog. The client build compiles the log macro to nothing.
 - The source comment says the SERVER link discards the body of vfs_Done.
 
 ### [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md)
@@ -6359,13 +6359,13 @@ instruction, and edition differences.
 
 ### [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md)
 
-- In gfx_GetBMPData end of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) its loop would not end on that escape. vfs_LoadBmpBuffer uses abs(biHeight) there and ends.
+- In gfx_GetBMPData end of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) its loop would not end on that escape. bmp_GetData uses abs(biHeight) there and ends.
 - The decoder does not bound col or row against the buffer size.
 - The open call at 0x004754be goes to 0x0064e2f9, which pushes share mode 0x40 and calls __fsopen 0x0064e2c8; that calls __openfile 0x00656f4b, which parses the mode a byte at a time (0x00656f64). So the call is fopen with a narrow path and the narrow mode "rb" at 0x006750e8 (bytes 72 62 00). The library listing names 0x0064e2f9 __wfopen because fopen and _wfopen have the same bytes apart from the call target.
 - The function has a GOLDTL address only.
-- vfs_LoadBmpBuffer is RELOC. Its decode loop was read in native code (GOLDTL 0x004018b1 to 0x004019d6: pair read 0x004018ba, escape 0 at 0x00401959, escape 1 at 0x0040194a, escape 2 at 0x0040191a, literal run reading code + (code & 1) bytes at 0x004018e2, encoded run at 0x0040195f, loop test 0x004019d4) and matches the transitions except escape 1. The C source shows the same loop at vfs_LoadBmpBuffer:105 to vfs_LoadBmpBuffer:132.
+- bmp_GetData is RELOC. Its decode loop was read in native code (GOLDTL 0x004018b1 to 0x004019d6: pair read 0x004018ba, escape 0 at 0x00401959, escape 1 at 0x0040194a, escape 2 at 0x0040191a, literal run reading code + (code & 1) bytes at 0x004018e2, encoded run at 0x0040195f, loop test 0x004019d4) and matches the transitions except escape 1. The C source shows the same loop at bmp_GetData:105 to bmp_GetData:132.
 - The loop checks neither the column against the bitmap width nor the read call's result. A damaged file can write outside the row.
-- Only biPlanes == 1 with 24 bit uncompressed or 8 bit (uncompressed or RLE8) bitmaps are accepted (vfs_LoadBmpBuffer:39 to vfs_LoadBmpBuffer:46). Header checks, palette conversion and the vertical flip around the loop were read in C only and are not modeled.
+- Only biPlanes == 1 with 24 bit uncompressed or 8 bit (uncompressed or RLE8) bitmaps are accepted (bmp_GetData:39 to bmp_GetData:46). Header checks, palette conversion and the vertical flip around the loop were read in C only and are not modeled.
 - GOLD 0x004014d0 and GOLDDETL 0x004014d0 hold the same function.
 
 ### [Bonus amount dialog](machines/ui/ui-d2-bonus-amount-dialog.md)

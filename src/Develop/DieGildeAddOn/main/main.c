@@ -420,7 +420,7 @@ int main_ExitToFrameHandler(void*);
 void main_RunGameLoop(int skipBuildingInit);
 void err_Init(void*, void*, int, int);
 void m_init(int);
-void vfs_init(char*, int);
+void vfs_Init(char*, int);
 void tb_Open(int, int);
 void m_done_debug(void);
 void main_PumpWindowMessages(void);
@@ -1251,7 +1251,7 @@ int main_InitRuntime(void)
 	tr_startup(0x80);
 	sprintf(path, "%sgamedata\\Screenshots", main_GfxPath);
 	CreateDirectoryA(path, 0);
-	vfs_init(main_GfxPath, 0);
+	vfs_Init(main_GfxPath, 0);
 	tb_Open(0xe, 0);
 	return 1;
 }

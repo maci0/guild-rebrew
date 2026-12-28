@@ -453,7 +453,7 @@
     "reason": "Reads and discards one dword from a binary scene stream."
   },
   {
-    "functions": ["d3_SkipBinVersionChunk"],
+    "functions": ["BFGetVersion"],
     "verdict": "stateless",
     "reason": "Reads and discards the version dword of a binary chunk."
   },

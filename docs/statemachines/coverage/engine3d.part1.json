@@ -190,7 +190,7 @@
     "machine": "d3-scene-pass"
   },
   {
-    "functions": ["d3_FinalizeBinMeshSection"],
+    "functions": ["BFDoneMesh"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch"
   },

@@ -855,7 +855,7 @@
     "reason": "Clears the node's shadow-visible bit (+0x216 bit 0x80, GOLD +0x213 bit 2), projects its box onto the ground for each shadow light and, when the result is in the frustum, sets the bit and updates the node's shadow map."
   },
   {
-    "functions": ["d3_QuantizeImageOctree"],
+    "functions": ["dl1quant"],
     "verdict": "machine",
     "machine": "d3-octree-color-quantize"
   },
@@ -883,12 +883,6 @@
     "functions": ["d3a_GetObjectPosLocal"],
     "verdict": "stateless",
     "reason": "Copies the position and rotation of one animation frame record."
-  },
-  {
-    "functions": ["d3_ReadBgiHeaderValue"],
-    "verdict": "part-of",
-    "machine": "d3-binary-chunk-dispatch",
-    "reason": "GOLD chunk handler that reads one dword into +4 of the context."
   },
   {
     "functions": ["BFGetDummies"],
@@ -1011,7 +1005,7 @@
     "reason": "Material chunk handler that reads the V tiling dword (+0xd0) of the current material."
   },
   {
-    "functions": ["d3_ReadMeshTimeIndex"],
+    "functions": ["BFGetTimeIndex"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Mesh chunk handler that reads the time index dword into +4 of the context."

@@ -5,7 +5,7 @@
   "size": 439,
   "verdict": "twin",
   "twin": "GOLDTL 0x00401ed0",
-  "function": "SaveBMP24",
+  "function": "bmp_Save24Bit",
   "reason": "Same calls, constants and texts."
  },
  {

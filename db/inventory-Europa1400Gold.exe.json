@@ -82,12 +82,12 @@
   {
     "va": 4199440,
     "size": 192,
-    "name": "fcn.00401410"
+    "name": "bmp_GetSize"
   },
   {
     "va": 4199632,
     "size": 1718,
-    "name": "fcn.004014d0",
+    "name": "bmp_GetData",
     "extent_history": [
       {
         "old_size": 1728,
@@ -101,7 +101,7 @@
   {
     "va": 4201360,
     "size": 439,
-    "name": "fcn.00401b90",
+    "name": "bmp_Save24Bit",
     "extent_history": [
       {
         "old_size": 448,
@@ -4119,7 +4119,7 @@
   {
     "va": 4327120,
     "size": 176,
-    "name": "fcn.004206d0"
+    "name": "dl1quant"
   },
   {
     "va": 4327296,
@@ -6037,7 +6037,7 @@
   {
     "va": 4396176,
     "size": 119,
-    "name": "fcn.00431490"
+    "name": "vfs_Init"
   },
   {
     "va": 4396304,
@@ -8236,7 +8236,7 @@
   {
     "va": 4519456,
     "size": 16,
-    "name": "fcn.0044f620",
+    "name": "BFGetTimeIndex",
     "extent_history": [
       {
         "old_size": 82,
@@ -8307,7 +8307,7 @@
   {
     "va": 4519840,
     "size": 23,
-    "name": "fcn.0044f7a0"
+    "name": "BFGetHeader"
   },
   {
     "va": 4519872,

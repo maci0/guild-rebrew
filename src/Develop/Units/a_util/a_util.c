@@ -32,7 +32,7 @@ void bio_wr_byte(int, int);
 void vfs_fseek(void* f, int off, int whence);
 void* m_alloc(int size, const char* tag);
 void m_free_debug(void* p);
-int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
+int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
 const unsigned int vfs_Crc32Table[256] = {
 	0,          0x77073096, 0xee0e612c, 0x990951ba, 0x76dc419,  0x706af48f, 0xe963a535, 0x9e6495a3, 0xedb8832,

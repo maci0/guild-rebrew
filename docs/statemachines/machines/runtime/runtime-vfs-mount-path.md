@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | mount |  | Classify the path | A path arrives, either the data root from vfs_init or a sub path from the recursion. | `files = 0`<br>`subdirs = 0`<br>`archives = 0`<br>`finished = 0`<br>`ret = 0` |  | `vfs_ReadDir:22` |
+| 0 | Idle | mount |  | Classify the path | A path arrives, either the data root from vfs_Init or a sub path from the recursion. | `files = 0`<br>`subdirs = 0`<br>`archives = 0`<br>`finished = 0`<br>`ret = 0` |  | `vfs_ReadDir:22` |
 | 1 | Classify the path | automatic | `!ends_with_slash && ext_kind == 1 && zip_opens` | Idle | The path is a game archive. Every member with a nonzero size is entered under a directory named like the archive without its extension, with its position in the zip and its DOS date. | `archives = 1` | `vfs_ScanArchive` `unzOpen` `vfs_IAddDir` `vfs_AddPath` `unzClose` | `vfs_ReadDir:32` |
 | 2 | Classify the path | automatic | `!ends_with_slash && ext_kind == 1` | Idle | The archive cannot be opened as a zip file and contributes nothing to the tree. |  |  | `vfs_ScanArchive:12` |
 | 3 | Classify the path | automatic | `!ends_with_slash && ext_kind == 2` | Idle | A path with some other extension is neither archive nor folder. Nothing is mounted. |  |  | `vfs_ReadDir:29` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `is_root` | input | bool | 1 |  | parent == 0: the outermost call, made by vfs_init. |
+| `is_root` | input | bool | 1 |  | parent == 0: the outermost call, made by vfs_Init. |
 | `ends_with_slash` | input | bool | 1 |  | The path ends in '/' or '\', which marks it as a folder. |
 | `ext_kind` | input | int | 0 | 0 = none, 1 = archive (.BIN5 .BIN4 .BIN3 .BIN2 .BIN1 .BIN0 .BIN), 2 = other | Extension of the path. |
 | `dir_exists` | input | bool | 1 |  | FindFirstFileA finds at least one entry in the folder. |

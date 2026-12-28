@@ -251,11 +251,11 @@ void BFGetMaterialRef(void* stream, D3_MESH_STREAM_CTX* c);
 
 #if defined(REBREW_GOLD)
 void d3_AccumulateMeshCounts(int unused, int* a);
-void d3_ReadBgiHeaderValue(void* a, char* b);
+void BFGetTimeIndex(void* a, char* b);
 #endif
 
 #if !defined(REBREW_GOLD)
-void d3_FinalizeBinMeshSection(int unused, D3_BIN_MESH_BUILD_CTX* ctx);
+void BFDoneMesh(int unused, D3_BIN_MESH_BUILD_CTX* ctx);
 #endif
 void BFGetNumVertices(void* stream, D3_BIN_POINT_BUF* r);
 
@@ -264,14 +264,14 @@ void BFGetVertices(void* r, char* o);
 void BFGetName(void* inputStream);
 void BFGetHasShadow(void* stream, void* unused);
 void BFGetSpace(void* stream, char* out);
-int vfs_SkipDword(void* stream);
+int BFGetHeader(void* stream);
 
 #if defined(REBREW_GOLD)
 void vfs_SkipInt(void* a);
 #endif
 
 #if !defined(REBREW_GOLD)
-void d3_SkipBinVersionChunk(void* stream);
+void BFGetVersion(void* stream);
 #endif
 void BFGetDummies(void* stream, char* obj);
 
@@ -332,9 +332,9 @@ D3_CHUNK_ENTRY BFfacetable[5] = {
 /* ADDRESS: GOLDDE 0x005fc818 */
 D3_CHUNK_ENTRY BFmeshtable[6] = {
 #if defined(REBREW_GOLD)
-	{0x18, (void*) d3_ReadBgiHeaderValue, 0},
+	{0x18, (void*) BFGetTimeIndex, 0},
 #else
-	{0x18, (void*) d3_ReadMeshTimeIndex, 0},
+	{0x18, (void*) BFGetTimeIndex, 0},
 #endif
 	{0x19, (void*) BFGetNumVertices, 0},
 	{0x1a, (void*) BFGetNumFaces, 0},
@@ -345,7 +345,7 @@ D3_CHUNK_ENTRY BFmeshtable[6] = {
 #elif defined(REBREW_GOLDDETL)
 	{0x28, (void*) d3_FinalizeMeshSection, 0},
 #else
-	{0x28, (void*) d3_FinalizeBinMeshSection, 0},
+	{0x28, (void*) BFDoneMesh, 0},
 #endif
 };
 /* ADDRESS: GOLDTL 0x0067b7d0 */
@@ -369,9 +369,9 @@ D3_CHUNK_ENTRY bgftable[7] = {
 #elif defined(REBREW_GOLDDETL)
 	{0x01, (void*) d3_SkipMatDword, 0},
 #else
-	{0x01, (void*) d3_SkipBinVersionChunk, 0},
+	{0x01, (void*) BFGetVersion, 0},
 #endif
-	{0x00, (void*) vfs_SkipDword, 0},
+	{0x00, (void*) BFGetHeader, 0},
 	{0x03, BFmattable, 3},
 	{0x14, BFobjtable, 4},
 	{0x37, (void*) BFGetDummies, 0},
@@ -793,7 +793,7 @@ void d3_AccumulateMeshCounts(int unused, int* a)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044f620 */
 /* ADDRESS: GOLDDE 0x0044f650 */
-void d3_ReadBgiHeaderValue(void* a, char* b)
+void BFGetTimeIndex(void* a, char* b)
 {
 	bio_rd_int(a, b + 4);
 }
@@ -802,7 +802,7 @@ void d3_ReadBgiHeaderValue(void* a, char* b)
 
 #if !defined(REBREW_GOLD)
 /* SIZE 0x30 */
-void d3_FinalizeBinMeshSection(int unused, D3_BIN_MESH_BUILD_CTX* ctx)
+void BFDoneMesh(int unused, D3_BIN_MESH_BUILD_CTX* ctx)
 {
 	ctx->accumulatedSectionValueA += ctx->pendingSectionValueA;
 	ctx->pendingSectionValueA = 0;
@@ -815,7 +815,7 @@ void d3_FinalizeBinMeshSection(int unused, D3_BIN_MESH_BUILD_CTX* ctx)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044df50 */
 /* ADDRESS: GOLDDETL 0x00443c60 */
-void d3_ReadMeshTimeIndex(void* stream, char* out)
+void BFGetTimeIndex(void* stream, char* out)
 {
 	vfs_ReadDwordTL(stream, out + 4);
 }
@@ -921,7 +921,7 @@ void BFGetSpace(void* stream, char* out)
 
 /* ADDRESS: GOLDDETL 0x00443de0 */
 /* ADDRESS: GOLDDE 0x0044f7d0 */
-int vfs_SkipDword(void* stream)
+int BFGetHeader(void* stream)
 {
 	return vfs_fread((char*) &stream, 4, 1, stream);
 }
@@ -938,7 +938,7 @@ void vfs_SkipInt(void* a)
 #endif
 
 #if !defined(REBREW_GOLD)
-void d3_SkipBinVersionChunk(void* stream)
+void BFGetVersion(void* stream)
 {
 	int x;
 

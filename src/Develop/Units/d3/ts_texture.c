@@ -901,7 +901,7 @@ void LoadTextureSoft(const char* name, void* tex)
 	}
 	texture = tex;
 	tempPixels = m_alloc(texture->width * texture->width, "d3_ts:tLoadTextureSoft");
-	vfs_LoadBmpBuffer(name, (char*) tempPixels, (char*) pal, 7);
+	bmp_GetData(name, (char*) tempPixels, (char*) pal, 7);
 	totalPixels = texture->width * texture->width;
 	for (i = 0; i < totalPixels; i++) {
 		used[tempPixels[i]] = 1;
@@ -1145,7 +1145,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 	}
 	src = d3_ResolveTexturePath(name);
 	if (src != 0) {
-		avail = (unsigned char) vfs_ReadBmpInfo(src, &width, &height, &source_bits);
+		avail = (unsigned char) bmp_GetSize(src, &width, &height, &source_bits);
 	}
 	else {
 		avail = 1;

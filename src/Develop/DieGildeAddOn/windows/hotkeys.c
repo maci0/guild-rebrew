@@ -510,7 +510,7 @@ void m_free_debug(void*);
 void dd_StartDrawing(void);
 void gfx_Copy16To24(int, int, int, int, int, int, int, void*);
 void dd_StopDrawing(void);
-char SaveBMP24(char*, int, int, unsigned char*); /* GOLD 0x00401b90 SaveBMP24 */
+char bmp_Save24Bit(char*, int, int, unsigned char*); /* GOLD 0x00401b90 SaveBMP24 */
 #endif
 
 /* ADDRESS: GOLDDETL 0x005780b0 */
@@ -538,7 +538,12 @@ void d2_SaveScreenshot(void)
 		p
 	);
 	dd_StopDrawing();
-	SaveBMP24(buf, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)), (unsigned char*) p);
+	bmp_Save24Bit(
+		buf,
+		d2_ViewportWidth,
+		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)),
+		(unsigned char*) p
+	);
 	m_free_debug(p);
 	d2_ShowStatusBanner(*(char**) ((char*) txt_TextTable.txt_TextEntries + 0x10bf4));
 #else

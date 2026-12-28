@@ -720,12 +720,12 @@ updated_by = "test"
 ["GOLD.0x00401410"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-symbol = "_vfs_ReadBmpInfo"
+symbol = "_bmp_GetSize"
 kind = "FUNCTION"
-name = "vfs_ReadBmpInfo"
+name = "bmp_GetSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -766,11 +766,11 @@ updated_by = "test"
 ["GOLD.0x004014d0"]
 size = 1718
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-name = "vfs_LoadBmpBuffer"
-symbol = "_vfs_LoadBmpBuffer"
+name = "bmp_GetData"
+symbol = "_bmp_GetData"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
@@ -872,11 +872,11 @@ updated_by = "test"
 size = 439
 status = "RELOC"
 note = "Inferred native name SaveBMP24 from the original !bmp:SaveBMP24(temp_row) allocation label; this is not an independently attested original function identifier. This corrects older Goal63/65 attested-name wording. Complete paired body439 bytes plus9alignment NOPs within unchanged448-byte inventory spans: TL401ed0 /Gold401b90,399fixed bytes and10 corresponding address operands. Writes24-bit BMP with14-byte file header,44-byte info block,pixel offset0x3a,RGB-to-BGR temp-row conversion and bottom-up writes. Full hashes,label references,entry/caller proof and independent review in .scratch/goal69/native-names/{manifest.json,review.md,independent-evidence.json}. No C definition/symbol/source binding,comparison verdict,selected build provider or extent change. Existing stock-library misses are inconclusive; VFS/resource/source-provider contracts remain unresolved."
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-name = "SaveBMP24"
-symbol = "_SaveBMP24"
+name = "bmp_Save24Bit"
+symbol = "_bmp_Save24Bit"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/SaveBMP24.c"
@@ -33194,12 +33194,12 @@ updated_by = "test"
 ["GOLD.0x004206d0"]
 size = 171
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/dd_vesa/dd_vesa_octree.c"
-symbol = "_d3_QuantizeImageOctree"
+symbol = "_dl1quant"
 kind = "FUNCTION"
-name = "d3_QuantizeImageOctree"
+name = "dl1quant"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_QuantizeImageOctree.c"
 
@@ -51698,11 +51698,11 @@ updated_by = "test"
 ["GOLD.0x00431490"]
 size = 119
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-08T09:03:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/vfs/vfs.c"
-name = "vfs_init"
-symbol = "_vfs_init"
+name = "vfs_Init"
+symbol = "_vfs_Init"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -78818,11 +78818,11 @@ kind = "FUNCTION"
 ["GOLD.0x0044f620"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:52:04+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-name = "d3_ReadBgiHeaderValue"
-symbol = "_d3_ReadBgiHeaderValue"
+name = "BFGetTimeIndex"
+symbol = "_BFGetTimeIndex"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReadBgiHeaderValue.c"
@@ -79301,11 +79301,11 @@ measured_at = "2026-12-24T20:27:30+00:00"
 ["GOLD.0x0044f7a0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-name = "vfs_SkipDword"
-symbol = "_vfs_SkipDword"
+name = "BFGetHeader"
+symbol = "_BFGetHeader"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/vfs_SkipDword.c"
@@ -372208,12 +372208,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x00401410"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-name = "vfs_ReadBmpInfo"
+name = "bmp_GetSize"
 kind = "FUNCTION"
-symbol = "_vfs_ReadBmpInfo"
+symbol = "_bmp_GetSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -372242,12 +372242,12 @@ measured_at = "2026-12-27T14:14:22+00:00"
 ["GOLDDE.0x004014d0"]
 size = 1718
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-name = "vfs_LoadBmpBuffer"
+name = "bmp_GetData"
 kind = "FUNCTION"
-symbol = "_vfs_LoadBmpBuffer"
+symbol = "_bmp_GetData"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -372281,12 +372281,12 @@ updated_by = "test"
 ["GOLDDE.0x00401b90"]
 size = 439
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-name = "SaveBMP24"
+name = "bmp_Save24Bit"
 kind = "FUNCTION"
-symbol = "_SaveBMP24"
+symbol = "_bmp_Save24Bit"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/SaveBMP24.c"
 
@@ -386144,12 +386144,12 @@ measured_at = "2026-12-27T14:14:23+00:00"
 ["GOLDDE.0x004206d0"]
 size = 171
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/dd_vesa/dd_vesa_octree.c"
-name = "d3_QuantizeImageOctree"
+name = "dl1quant"
 kind = "FUNCTION"
-symbol = "_d3_QuantizeImageOctree"
+symbol = "_dl1quant"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_QuantizeImageOctree.c"
 
@@ -395179,12 +395179,12 @@ updated_by = "test"
 ["GOLDDE.0x00431490"]
 size = 119
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/vfs/vfs.c"
-name = "vfs_init"
+name = "vfs_Init"
 kind = "FUNCTION"
-symbol = "_vfs_init"
+symbol = "_vfs_Init"
 similarity = 100.0
 
 ["GOLDDE.0x00431490".verification]
@@ -407543,12 +407543,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0044f650"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:52:04+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-name = "d3_ReadBgiHeaderValue"
+name = "BFGetTimeIndex"
 kind = "FUNCTION"
-symbol = "_d3_ReadBgiHeaderValue"
+symbol = "_BFGetTimeIndex"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReadBgiHeaderValue.c"
 
@@ -407781,12 +407781,12 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0044f7d0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-name = "vfs_SkipDword"
+name = "BFGetHeader"
 kind = "FUNCTION"
-symbol = "_vfs_SkipDword"
+symbol = "_BFGetHeader"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/vfs_SkipDword.c"
 
@@ -539514,12 +539514,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x00401410"]
 size = 177
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-name = "vfs_ReadBmpInfo"
+name = "bmp_GetSize"
 kind = "FUNCTION"
-symbol = "_vfs_ReadBmpInfo"
+symbol = "_bmp_GetSize"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -539548,12 +539548,12 @@ measured_at = "2026-12-27T14:09:25+00:00"
 ["GOLDDETL.0x004014d0"]
 size = 1718
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-name = "vfs_LoadBmpBuffer"
+name = "bmp_GetData"
 kind = "FUNCTION"
-symbol = "_vfs_LoadBmpBuffer"
+symbol = "_bmp_GetData"
 similarity = 100.0
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -553253,12 +553253,12 @@ updated_by = "test"
 ["GOLDDETL.0x00419970"]
 size = 171
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/dd_vesa/dd_vesa_octree.c"
-name = "d3_QuantizeImageOctree"
+name = "dl1quant"
 kind = "FUNCTION"
-symbol = "_d3_QuantizeImageOctree"
+symbol = "_dl1quant"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_QuantizeImageOctree.c"
 
@@ -562551,12 +562551,12 @@ updated_by = "test"
 ["GOLDDETL.0x0042a780"]
 size = 119
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/vfs/vfs.c"
-name = "vfs_init"
+name = "vfs_Init"
 kind = "FUNCTION"
-symbol = "_vfs_init"
+symbol = "_vfs_Init"
 similarity = 100.0
 
 ["GOLDDETL.0x0042a780".verification]
@@ -573019,12 +573019,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x00443c60"]
 size = 16
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:52:39+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-name = "d3_ReadMeshTimeIndex"
+name = "BFGetTimeIndex"
 kind = "FUNCTION"
-symbol = "_d3_ReadMeshTimeIndex"
+symbol = "_BFGetTimeIndex"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_ReadMeshTimeIndex.c"
 
@@ -573257,12 +573257,12 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x00443de0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-name = "vfs_SkipDword"
+name = "BFGetHeader"
 kind = "FUNCTION"
-symbol = "_vfs_SkipDword"
+symbol = "_BFGetHeader"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/vfs_SkipDword.c"
 
@@ -727438,12 +727438,12 @@ updated_by = "verify"
 ["GOLDTL.0x00401590"]
 size = 177
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-symbol = "_vfs_ReadBmpInfo"
+symbol = "_bmp_GetSize"
 kind = "FUNCTION"
-name = "vfs_ReadBmpInfo"
+name = "bmp_GetSize"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
 ["GOLDTL.0x00401590".verification]
@@ -727485,11 +727485,11 @@ updated_by = "verify"
 ["GOLDTL.0x00401650"]
 size = 1718
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/bmp/bmp.c"
-symbol = "_vfs_LoadBmpBuffer"
-name = "vfs_LoadBmpBuffer"
+symbol = "_bmp_GetData"
+name = "bmp_GetData"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/vfs/vfs_low.c"
 
@@ -727569,11 +727569,11 @@ updated_by = "verify"
 size = 439
 status = "EXACT"
 note = "Inferred native name SaveBMP24 from the original !bmp:SaveBMP24(temp_row) allocation label; this is not an independently attested original function identifier. This corrects older Goal63/65 attested-name wording. Complete paired body439 bytes plus9alignment NOPs within unchanged448-byte inventory spans: TL401ed0 /Gold401b90,399fixed bytes and10 corresponding address operands. Writes24-bit BMP with14-byte file header,44-byte info block,pixel offset0x3a,RGB-to-BGR temp-row conversion and bottom-up writes. Full hashes,label references,entry/caller proof and independent review in .scratch/goal69/native-names/{manifest.json,review.md,independent-evidence.json}. No C definition/symbol/source binding,comparison verdict,selected build provider or extent change. Existing stock-library misses are inconclusive; VFS/resource/source-provider contracts remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:53+00:00"
-name = "SaveBMP24"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
+name = "bmp_Save24Bit"
 file = "src/Develop/Units/bmp/bmp.c"
-symbol = "_SaveBMP24"
+symbol = "_bmp_Save24Bit"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/vfs/SaveBMP24.c"
 
@@ -750266,12 +750266,12 @@ updated_by = "verify"
 ["GOLDTL.0x0041bcd0"]
 size = 171
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/dd_vesa/dd_vesa_octree.c"
-symbol = "_d3_QuantizeImageOctree"
+symbol = "_dl1quant"
 kind = "FUNCTION"
-name = "d3_QuantizeImageOctree"
+name = "dl1quant"
 moved_from = "src/Develop/Units/d3/d3_QuantizeImageOctree.c"
 similarity = 100.0
 
@@ -768519,11 +768519,11 @@ updated_by = "verify"
 ["GOLDTL.0x00431070"]
 size = 119
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/vfs/vfs.c"
-name = "vfs_init"
-symbol = "_vfs_init"
+name = "vfs_Init"
+symbol = "_vfs_Init"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -789483,12 +789483,12 @@ kind = "FUNCTION"
 ["GOLDTL.0x0044df20"]
 size = 37
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-symbol = "_d3_FinalizeBinMeshSection"
+symbol = "_BFDoneMesh"
 kind = "FUNCTION"
-name = "d3_FinalizeBinMeshSection"
+name = "BFDoneMesh"
 similarity = 100.0
 moved_from = "src/Develop/Units/d3/d3_FinalizeBinMeshSection.c"
 
@@ -789517,12 +789517,12 @@ measured_at = "2026-12-28T04:41:25+00:00"
 ["GOLDTL.0x0044df50"]
 size = 16
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:52:39+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-symbol = "_d3_ReadMeshTimeIndex"
+symbol = "_BFGetTimeIndex"
 kind = "FUNCTION"
-name = "d3_ReadMeshTimeIndex"
+name = "BFGetTimeIndex"
 moved_from = "src/Develop/Units/d3/d3_ReadMeshTimeIndex.c"
 
 ["GOLDTL.0x0044df50".verification]
@@ -791055,12 +791055,12 @@ updated_by = "verify"
 ["GOLDTL.0x0044e0d0"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-symbol = "_vfs_SkipDword"
+symbol = "_BFGetHeader"
 kind = "FUNCTION"
-name = "vfs_SkipDword"
+name = "BFGetHeader"
 moved_from = "src/Develop/Units/d3/vfs_SkipDword.c"
 
 ["GOLDTL.0x0044e0d0".verification]
@@ -791090,12 +791090,12 @@ updated_by = "verify"
 ["GOLDTL.0x0044e0f0"]
 size = 28
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T13:51:40+00:00"
 file = "src/Develop/Units/d3/d3_io_b.c"
-symbol = "_d3_SkipBinVersionChunk"
+symbol = "_BFGetVersion"
 kind = "FUNCTION"
-name = "d3_SkipBinVersionChunk"
+name = "BFGetVersion"
 moved_from = "src/Develop/Units/d3/d3_SkipBinVersionChunk.c"
 
 ["GOLDTL.0x0044e0f0".verification]

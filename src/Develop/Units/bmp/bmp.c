@@ -45,13 +45,13 @@ void vfs_fseek(void* f, int off, int whence);
 void* m_alloc(int size, const char* tag);
 #endif
 void m_free_debug(void* p);
-int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
+int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
 /* ADDRESS: GOLDDETL 0x00401410 */
 /* ADDRESS: GOLD 0x00401410 */
 /* ADDRESS: GOLDTL 0x00401590 */
 /* ADDRESS: GOLDDE 0x00401410 */
-char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
+char bmp_GetSize(const char* name, int* width, int* height, int* bpp)
 {
 	BITMAPINFOHEADER bih;
 	char result;
@@ -155,7 +155,7 @@ __inline static void vfs_FillBytes(char* dst, int value, int n)
 /* ADDRESS: GOLDTL 0x00401650 */
 /* ADDRESS: GOLDDETL 0x004014d0 */
 /* ADDRESS: GOLDDE 0x004014d0 */
-char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
+char bmp_GetData(const char* name, char* buf, char* palbuf, int flags)
 {
 	BmpInfoHeader bih;
 	char pal[0x300];
@@ -326,7 +326,7 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 			if (pal2 == 0) {
 				pal2 = palbuf;
 			}
-			d3_QuantizeImageOctree(pixels, buf, bih.biWidth, abs(bih.biHeight), 0x100, 1, pal);
+			dl1quant(pixels, buf, bih.biWidth, abs(bih.biHeight), 0x100, 1, pal);
 			if (pal2 != 0) {
 				for (i = 0; i < 0x100; i++) {
 					pal2[i * 3 + 0] = pal[i];
@@ -480,7 +480,7 @@ char SaveBMP8(char* path, int width, int height, unsigned char* pixels, unsigned
 /* ADDRESS: GOLD 0x00401b90 */
 /* ADDRESS: GOLDTL 0x00401ed0 */
 /* ADDRESS: GOLDDE 0x00401b90 */
-char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
+char bmp_Save24Bit(char* path, int width, int height, unsigned char* pixels)
 {
 	BITMAPFILEHEADER header;
 	BITMAPINFO info;
@@ -551,7 +551,7 @@ char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 		int w;
 		int h;
 
-		if (!vfs_ReadBmpInfo(name, &w, &h, 0)) {
+		if (!bmp_GetSize(name, &w, &h, 0)) {
 			return 0;
 		}
 		n = w * h;
@@ -560,7 +560,7 @@ char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 		return 0;
 	}
 	pix = m_alloc(n, "!bmp:GetColor(data)");
-	if (vfs_LoadBmpBuffer(name, pix, pal, 7)) {
+	if (bmp_GetData(name, pix, pal, 7)) {
 		{
 			int len;
 			unsigned int* d;

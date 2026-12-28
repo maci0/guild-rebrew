@@ -173,7 +173,7 @@
       "vfs_fseek",
       "vfs_ftell",
       "vfs_fwrite",
-      "vfs_init"
+      "vfs_Init"
     ],
     "verdict": "machine",
     "machine": "runtime-vfs-stream-lifecycle"
@@ -193,8 +193,8 @@
       "vfs_CopyBytes",
       "bio_fileexists",
       "vfs_FillBytes",
-      "vfs_LoadBmpBuffer",
-      "vfs_ReadBmpInfo",
+      "bmp_GetData",
+      "bmp_GetSize",
       "bio_rd_byte",
       "bio_rd_string",
       "vfs_ReadConfigLine",

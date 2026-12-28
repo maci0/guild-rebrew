@@ -2838,7 +2838,7 @@ char vfs_EnumFiles(VFS_DIR* start, char siblings, char* ext, char (*cb)(VFS_FILE
  * root was found. TL client 0x431070; getcwd is called by its old name. */
 /* ADDRESS: GOLDDETL 0x0042a780 */
 /* ADDRESS: GOLDDE 0x00431490 */
-int vfs_init(char* name, char flag)
+int vfs_Init(char* name, char flag)
 {
 	char cwd[0x100];
 	char buf[0x100];

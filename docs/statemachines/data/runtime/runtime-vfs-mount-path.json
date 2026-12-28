@@ -26,7 +26,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "parent == 0: the outermost call, made by vfs_init."
+      "doc": "parent == 0: the outermost call, made by vfs_Init."
     },
     {
       "name": "ends_with_slash",
@@ -159,7 +159,7 @@
         "finished = 0",
         "ret = 0"
       ],
-      "doc": "A path arrives, either the data root from vfs_init or a sub path from the recursion.",
+      "doc": "A path arrives, either the data root from vfs_Init or a sub path from the recursion.",
       "src": "vfs_ReadDir:22"
     },
     {

@@ -427,6 +427,8 @@ Game functions cited as the source of a machine.
 | `bc_LookupServer` | [LAN server discovery](machines/network/net-server-discovery.md) | source | EXACT |
 | `bc_LookupServer` | [Network overview](machines/network/network-overview.md) | source | EXACT |
 | `bc_Send` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
+| `BFDoneMesh` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
+| `bmp_GetData` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | native | EXACT |
 | `CalculateShadow` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | EXACT |
 | `cfg_CloseConfig` | [Registry key handle for display settings](machines/app/app-io-registry-key.md) | source | EXACT |
 | `cfg_OpenConfig` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
@@ -1611,7 +1613,6 @@ Game functions cited as the source of a machine.
 | `d3_EvictOrCacheSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
 | `d3_FillCameCoord` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_FillCameCoordObject` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
-| `d3_FinalizeBinMeshSection` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
 | `d3_FinalizeMeshSection` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
 | `d3_FreeEventGfxSlot` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
 | `d3_GetActiveLOD` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | EXACT |
@@ -1660,8 +1661,6 @@ Game functions cited as the source of a machine.
 | `d3_PrepareMirrorData` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_PrepareMirrorData` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
 | `d3_PruneEventGfxSlots` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
-| `d3_QuantizeImageOctree` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
-| `d3_QuantizeImageOctree` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | EXACT |
 | `d3_ReadObjectEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3_ReadRegistryConfig` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | EXACT |
 | `d3_ReduceOctreeColors` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | EXACT |
@@ -1940,6 +1939,8 @@ Game functions cited as the source of a machine.
 | `dd_StartDrawing` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `dd_StartDrawingNoSysLock` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
 | `dd_StopDrawing` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
+| `dl1quant` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
+| `dl1quant` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | EXACT |
 | `DrawPolys_D3D` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NO_SOURCE |
 | `DrawPolys_D3D` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | NO_SOURCE |
 | `ecmd_AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
@@ -3458,9 +3459,8 @@ Game functions cited as the source of a machine.
 | `vfs_IAddFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | native | EXACT |
 | `vfs_IAddFile` | [File entry source override](machines/runtime/runtime-vfs-file-entry-override.md) | native | EXACT |
 | `vfs_IGetFile` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
-| `vfs_init` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
+| `vfs_Init` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
 | `vfs_ISortFiles` | [Directory node lifecycle](machines/runtime/runtime-vfs-dir-node-lifecycle.md) | source | EXACT |
-| `vfs_LoadBmpBuffer` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | native | EXACT |
 | `vfs_mopen` | [Open mode letters](machines/runtime/runtime-vfs-open-mode-flags.md) | source | EXACT |
 | `vfs_mopen` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |
 | `vfs_mopen` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | native | EXACT |

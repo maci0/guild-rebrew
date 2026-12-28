@@ -53,7 +53,7 @@ stateDiagram-v2
 | Error handler started |  | normal | err_Init(main_ShutdownEngine, main_NoopCrashCallback, main_GameWindow, 0x10). | [Log and error handler lifecycle](runtime-err-handler-lifecycle.md) |
 | Allocator ready |  | normal | The game can now request memory, and each block is recorded. m_init(0xbb80): 48000 tracked block slots. | [Tracked allocator lifecycle](runtime-m-alloc-heap-lifecycle.md) |
 | Error context stack allocated |  | normal | The game can now note what it is doing, so an error report can say where it happened. tr_startup(0x80): 128 frames of 0x84 bytes. | [Error context stack](runtime-err-context-stack.md) |
-| VFS mounted |  | normal | The Screenshots directory is created first, then vfs_init(main_GfxPath, 0) scans the data tree. | [Virtual file system lifecycle](runtime-vfs-lifecycle.md) |
+| VFS mounted |  | normal | The Screenshots directory is created first, then vfs_Init(main_GfxPath, 0) scans the data tree. | [Virtual file system lifecycle](runtime-vfs-lifecycle.md) |
 | Timer running |  | normal | The base services are up and the game clock ticks. tb_Open(0xe, 0): periodic 14 ms multimedia timer. | [Time base timer lifecycle](runtime-tb-timer-lifecycle.md) |
 | Timer stopped |  | normal | The game clock no longer ticks, so no timed game callback can run during the rest of the teardown. |  |
 | VFS closed |  | normal | No game file can be opened any more. vfs_Done(1) reports streams that are still open. |  |
@@ -69,7 +69,7 @@ stateDiagram-v2
 | 0 | Not started | init-runtime |  | Error handler started | Client start: logging and the crash dump filter come first so that every later start step can report problems. |  | `err_Init` | `main_InitRuntime:5` |
 | 1 | Error handler started | automatic |  | Allocator ready | The game gets a memory manager that notices forgotten memory. It has room for 48000 live blocks. |  | `m_init` | `main_InitRuntime:6` |
 | 2 | Allocator ready | automatic |  | Error context stack allocated | Reserves the 128 frame stack on which game code notes what it is doing, for the tracker log. |  | `tr_startup` | `main_InitRuntime:7` |
-| 3 | Error context stack allocated | automatic |  | VFS mounted | Creates the Screenshots folder and indexes the game data tree and its archives, so that later code can open game files by name. |  | `CreateDirectoryA` `vfs_init` | `main_InitRuntime:10` |
+| 3 | Error context stack allocated | automatic |  | VFS mounted | Creates the Screenshots folder and indexes the game data tree and its archives, so that later code can open game files by name. |  | `CreateDirectoryA` `vfs_Init` | `main_InitRuntime:10` |
 | 4 | VFS mounted | automatic |  | Timer running | Starts the 14 ms clock that drives game ticks and timed callbacks. The start function reports success from here. | `ret = 1` | `tb_Open` | `main_InitRuntime:11` |
 | 5 | Timer running | shutdown |  | Timer stopped | Client exit begins by stopping the game clock so nothing ticks during teardown. |  | `tb_Close` | `main_ShutdownClientSubsystems:3` |
 | 6 | Timer stopped | automatic |  | VFS closed | The game files are closed, with a warning about any file that was left open. |  | `vfs_Done` | `main_ShutdownClientSubsystems:4` |
@@ -104,10 +104,10 @@ stateDiagram-v2
 - [Log and error handler lifecycle](runtime-err-handler-lifecycle.md): Start and stop of the Error unit. The handler counts as started while the panic callback pointer is nonzero. The output flag word given at start selects log file, message box, debugger and console output for every later report.
 - [Time base timer lifecycle](runtime-tb-timer-lifecycle.md): The time base is a Windows multimedia timer. tb_Open raises the timer resolution, arms a periodic or one-shot event that calls tb_TimerEvent and seeds the random generator. tb_Close kills the event and restores the resolution.
 - [Tracked allocator lifecycle](runtime-m-alloc-heap-lifecycle.md): m_init allocates the table of block slots and resets the statistics and the root group. m_done_debug reports blocks that are still allocated, frees them, frees the group list and the slot table. While the slot table pointer is 0 every m_alloc call returns 0.
-- [Virtual file system lifecycle](runtime-vfs-lifecycle.md): vfs_init scans the game data folder and its archives into a directory tree, so that game code can open files by a path relative to that root. vfs_Done frees the tree, reports and closes streams still open and releases the entry pool.
+- [Virtual file system lifecycle](runtime-vfs-lifecycle.md): vfs_Init scans the game data folder and its archives into a directory tree, so that game code can open files by a path relative to that root. vfs_Done frees the tree, reports and closes streams still open and releases the entry pool.
 
 ## Notes
 
-- main_InitRuntime ignores the return values of tr_startup, vfs_init and tb_Open.
+- main_InitRuntime ignores the return values of tr_startup, vfs_Init and tb_Open.
 - main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_done_debug and err_Close only (main_CreateGameWindowAndDevice:90). See runtime-display-setup.
 - The files main_InitRuntime and main_ShutdownClientSubsystems sit under Units/m_alloc and Units/vfs because of their address, they are client start code.

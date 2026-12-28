@@ -41,7 +41,7 @@ void bio_wr_int(int, int);
 #endif
 void bio_wr_byte(int, int);
 void vfs_fseek(void* f, int off, int whence);
-int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
+int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 extern int vfs_ReadDwordTL(void* stream, void* dst);

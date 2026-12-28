@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-octree-color-quantize.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Model, scene and texture files](map-engine3d-loading.md)
 
-Reduces a true color image to a palette when the file loader (vfs_LoadBmpBuffer:172; 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.
+Reduces a true color image to a palette when the file loader (bmp_GetData:172; 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-octree-color-quantize)
 
@@ -52,22 +52,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | quantize | `!tables_ready` | Tables checked | The first call of the run builds the lookup tables and sets the latch. | `tables_ready = 1` | `d3_InitOctreeTables` | `d3_QuantizeImageOctree:3` |
-| 1 | Idle | quantize |  | Tables checked | Later calls reuse the tables. |  |  | `d3_QuantizeImageOctree:3` |
-| 2 | Done | quantize |  | Tables checked | Another image is quantized with the existing tables. |  |  | `d3_QuantizeImageOctree:3` |
-| 3 | Tables checked | automatic | `alloc_ok` | Tree allocated | Node memory for the octree is allocated. |  | `d3_AllocOctreeNodes` | `d3_QuantizeImageOctree:7` |
-| 4 | Tables checked | automatic |  | Done | Allocation failed; partial memory is freed and the image stays unconverted. | `result = 0` | `d3_FreeOctreeNodes` | `d3_QuantizeImageOctree:8` |
-| 5 | Tree allocated | automatic | `histogram_ok` | Histogram built | Every pixel's color is counted in the tree. |  | `d3_BuildOctreeHistogram` | `d3_QuantizeImageOctree:11` |
-| 6 | Tree allocated | automatic |  | Done | Building the histogram failed; the tree is freed. | `result = 0` | `d3_FreeOctreeNodes` | `d3_QuantizeImageOctree:12` |
-| 7 | Histogram built | automatic | `pixels_ok` | Pixels mapped | Heap nodes are merged into their parents until at most the requested number of colors remain, palette indexes are assigned and the pixels mapped. |  | `d3_ReduceOctreeColors` `d3_AssignOctreePalette` `d3_QuantizeImagePixels` | `d3_QuantizeImageOctree:15` |
-| 8 | Histogram built | automatic |  | Done | Mapping the pixels failed; the tree is freed. | `result = 0` | `d3_ReduceOctreeColors` `d3_AssignOctreePalette` `d3_FreeOctreeNodes` | `d3_QuantizeImageOctree:18` |
-| 9 | Pixels mapped | automatic |  | Done | The tree is freed and the palette copied to the caller. | `result = 1` | `d3_FreeOctreeNodes` `d3_CopyOctreePalette` | `d3_QuantizeImageOctree:21` |
+| 0 | Idle | quantize | `!tables_ready` | Tables checked | The first call of the run builds the lookup tables and sets the latch. | `tables_ready = 1` | `d3_InitOctreeTables` | `dl1quant:3` |
+| 1 | Idle | quantize |  | Tables checked | Later calls reuse the tables. |  |  | `dl1quant:3` |
+| 2 | Done | quantize |  | Tables checked | Another image is quantized with the existing tables. |  |  | `dl1quant:3` |
+| 3 | Tables checked | automatic | `alloc_ok` | Tree allocated | Node memory for the octree is allocated. |  | `d3_AllocOctreeNodes` | `dl1quant:7` |
+| 4 | Tables checked | automatic |  | Done | Allocation failed; partial memory is freed and the image stays unconverted. | `result = 0` | `d3_FreeOctreeNodes` | `dl1quant:8` |
+| 5 | Tree allocated | automatic | `histogram_ok` | Histogram built | Every pixel's color is counted in the tree. |  | `d3_BuildOctreeHistogram` | `dl1quant:11` |
+| 6 | Tree allocated | automatic |  | Done | Building the histogram failed; the tree is freed. | `result = 0` | `d3_FreeOctreeNodes` | `dl1quant:12` |
+| 7 | Histogram built | automatic | `pixels_ok` | Pixels mapped | Heap nodes are merged into their parents until at most the requested number of colors remain, palette indexes are assigned and the pixels mapped. |  | `d3_ReduceOctreeColors` `d3_AssignOctreePalette` `d3_QuantizeImagePixels` | `dl1quant:15` |
+| 8 | Histogram built | automatic |  | Done | Mapping the pixels failed; the tree is freed. | `result = 0` | `d3_ReduceOctreeColors` `d3_AssignOctreePalette` `d3_FreeOctreeNodes` | `dl1quant:18` |
+| 9 | Pixels mapped | automatic |  | Done | The tree is freed and the palette copied to the caller. | `result = 1` | `d3_FreeOctreeNodes` `d3_CopyOctreePalette` | `dl1quant:21` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `quantize` | d3_QuantizeImageOctree(dst, src, w, h, colors, pitch, palette) | The image loader asks for a palette version of a true color image. |
+| `quantize` | dl1quant(dst, src, w, h, colors, pitch, palette) | The image loader asks for a palette version of a true color image. |
 
 ## Variables
 
@@ -77,13 +77,13 @@ stateDiagram-v2
 | `alloc_ok` | input | bool | 1 |  | d3_AllocOctreeNodes got the node memory. |
 | `histogram_ok` | input | bool | 1 |  | d3_BuildOctreeHistogram inserted every pixel color. |
 | `pixels_ok` | input | bool | 1 |  | d3_QuantizeImagePixels mapped every pixel to a palette index. |
-| `result` | output | int | 0 | 0 = failed, 1 = image quantized | Return value of d3_QuantizeImageOctree. |
+| `result` | output | int | 0 | 0 = failed, 1 = image quantized | Return value of dl1quant. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_QuantizeImageOctree` | C source | EXACT | GOLDTL `0x0041bcd0` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
+| `dl1quant` | C source | EXACT | GOLDTL `0x0041bcd0` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
 | `d3_ReduceOctreeColors` | C source | EXACT | GOLDTL `0x0041c290` | [`dd_vesa_octree.c`](../../../../src/Develop/Units/dd_vesa/dd_vesa_octree.c) |
 
 ## Notes

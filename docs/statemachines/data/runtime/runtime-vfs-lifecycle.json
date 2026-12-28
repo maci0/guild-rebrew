@@ -5,11 +5,11 @@
   "parent": "runtime-engine-lifecycle",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "vfs_init scans the game data folder and its archives into a directory tree, so that game code can open files by a path relative to that root. vfs_Done frees the tree, reports and closes streams still open and releases the entry pool.",
+  "summary": "vfs_Init scans the game data folder and its archives into a directory tree, so that game code can open files by a path relative to that root. vfs_Done frees the tree, reports and closes streams still open and releases the entry pool.",
   "stateVar": "vfs_RootDir",
   "sources": [
     {
-      "function": "vfs_init",
+      "function": "vfs_Init",
       "module": "GOLDTL",
       "va": "0x00431070",
       "basis": "source"
@@ -55,14 +55,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Second argument of vfs_init, stored as the name compare mode. The client passes 0."
+      "doc": "Second argument of vfs_Init, stored as the name compare mode. The client passes 0."
     },
     {
       "name": "ret",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of vfs_init: 1 when the root folder was found."
+      "doc": "Return value of vfs_Init: 1 when the root folder was found."
     },
     {
       "name": "warned",
@@ -82,7 +82,7 @@
   "events": [
     {
       "id": "init",
-      "label": "vfs_init(root, flag)",
+      "label": "vfs_Init(root, flag)",
       "doc": "Client start mounts the data folder named by main_GfxPath."
     },
     {
@@ -128,7 +128,7 @@
         "getcwd"
       ],
       "doc": "The open stream counter is reset, the name compare mode stored and the root folder scanned.",
-      "src": "vfs_init:8"
+      "src": "vfs_Init:8"
     },
     {
       "from": "scanning",
@@ -138,7 +138,7 @@
         "ret = 1"
       ],
       "doc": "The data folder was found and indexed. The game can now load its files.",
-      "src": "vfs_init:16"
+      "src": "vfs_Init:16"
     },
     {
       "from": "scanning",
@@ -147,7 +147,7 @@
         "ret = 0"
       ],
       "doc": "The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail.",
-      "src": "vfs_init:16"
+      "src": "vfs_Init:16"
     },
     {
       "from": "mounted",
@@ -207,8 +207,8 @@
     }
   ],
   "notes": [
-    "vfs_init has no guard against a second call. It would replace the root pointer without freeing the old tree.",
-    "The SERVER builds name the same pools vfs_ItemPool and vfs_StreamPool and log \"vfs_init(): enter\" style lines through err_DoLog. The client build compiles the log macro to nothing.",
+    "vfs_Init has no guard against a second call. It would replace the root pointer without freeing the old tree.",
+    "The SERVER builds name the same pools vfs_ItemPool and vfs_StreamPool and log \"vfs_Init(): enter\" style lines through err_DoLog. The client build compiles the log macro to nothing.",
     "The source comment says the SERVER link discards the body of vfs_Done."
   ]
 }

@@ -2045,7 +2045,7 @@ void d3d_LoadTexture(
 				("loadt->lpVtbl->Lock(loadt, 0, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, NULL)")
 			);
 		}
-		vfs_LoadBmpBuffer(bitmap_path, (char*) sourceDesc[9], (char*) rgb, 7);
+		bmp_GetData(bitmap_path, (char*) sourceDesc[9], (char*) rgb, 7);
 	}
 	else {
 		{
@@ -2166,7 +2166,7 @@ void d3d_LoadTexture(
 				("loadt->lpVtbl->Lock(loadt, 0, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, NULL)")
 			);
 		}
-		vfs_LoadBmpBuffer(bitmap_path, (char*) sourceDesc[9], (char*) rgb, 9);
+		bmp_GetData(bitmap_path, (char*) sourceDesc[9], (char*) rgb, 9);
 	}
 	if (width != mip.mainDesc[2] || height != mip.mainDesc[2]) {
 		resizeDesc[2] = mip.mainDesc[2];

@@ -443,7 +443,7 @@ void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int u
 void d3_RebuildSceneQuadtreeAndLighting(void);
 void d3_RebuildWorldScene(void);
 #if !defined(REBREW_GOLD)
-void d3_ReadMeshTimeIndex(void* stream, char* out);
+void BFGetTimeIndex(void* stream, char* out);
 void d3_SkipMatDword(void* stream);
 #endif
 void d3_ReduceOctreeColors(unsigned int limit);

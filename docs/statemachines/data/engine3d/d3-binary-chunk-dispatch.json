@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_FinalizeBinMeshSection",
+      "function": "BFDoneMesh",
       "module": "GOLDTL",
       "va": "0x0044df20",
       "status": "EXACT",
@@ -120,7 +120,7 @@
       "actions": [
         "depth -= 1"
       ],
-      "doc": "Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (d3_FinalizeBinMeshSection).",
+      "doc": "Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (BFDoneMesh).",
       "src": "LoadBFHelper:20"
     },
     {
@@ -151,7 +151,7 @@
     }
   ],
   "notes": [
-    "The handler roles for token 0x28 come from the native tables of the English T&L client, which pair 0x28 (at 0x0067b720 and 0x0067b7c8) with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (d3_FinalizeBinMeshSection).",
+    "The handler roles for token 0x28 come from the native tables of the English T&L client, which pair 0x28 (at 0x0067b720 and 0x0067b7c8) with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (BFDoneMesh).",
     "The value 0x27 doubles as the end token and as the not-found result of GetBFTagID.",
     "The caller must raise d3_BinaryChunkDepth before the outermost call; that code is not covered by this machine."
   ]

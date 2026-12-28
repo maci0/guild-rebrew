@@ -110,5 +110,5 @@ stateDiagram-v2
 ## Notes
 
 - The branches of vfs_IAddFile were checked in the native code: lookup call 0x0042e76d, sorted insert 0x0042e862, first entry of an empty table 0x0042e9a4, pending list walk 0x0042ea5c, pool allocations 0x0042eaa0 and 0x0042eca0.
-- The sort uses vfs_ISortCompareI when the flag given to vfs_init is nonzero and vfs_ISortCompare otherwise (vfs_ISortFiles:36).
+- The sort uses vfs_ISortCompareI when the flag given to vfs_Init is nonzero and vfs_ISortCompare otherwise (vfs_ISortFiles:36).
 - The collision text is only logged in SERVER builds. The client formats it and drops it.
