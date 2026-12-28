@@ -7037,7 +7037,11 @@ void cut_ExecuteCutscene(int* event)
 	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 	 * (docs/handwritten-asm.md). */
 	__asm {
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+        mov edi, offset cutscene_Workspace + 0x960     ; edi = destination
+#else
         mov edi, offset cutscene_Workspace + 0xb60     ; edi = destination
+#endif
         mov ebx, a                   ; ebx = byte count
         xor eax, eax                 ; fill value 0
         lea ecx, [edi+edi*2]         ; ecx = 3 * destination
